@@ -1,0 +1,21 @@
+import 'dart:io';
+
+/// 应用设置
+class AppConfig {
+  AppConfig._();
+
+  /// 应用名称
+  static const String appName = 'weclubbing';
+
+  /// 应用描述
+  static const String appDescription = 'weclubbing';
+
+  /// 区分app和小程序标识
+  static const client = 'js.rn';
+
+  /// 区分平台标识
+  static String platform = Platform.operatingSystem;
+
+  /// 区分行业APP标识
+  static const industry = 'vicpalm';
+}

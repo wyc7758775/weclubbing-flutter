@@ -1,0 +1,23 @@
+# Read about `build.yaml` at https://pub.dartlang.org/packages/build_config
+targets:
+  $default:
+    builders:
+      get_x_route|collector:
+        enabled: true
+        generate_for:
+          exclude: ['**.g.dart', '*.rua_internal.dart', 'lib/generated/**']
+
+builders:
+  collector:
+    import: 'package:get_x_route/src/builder.dart'
+    builder_factories: ['collector']
+    build_extensions: { '.dart': ['.get_x_route_cache.dart'] }
+    auto_apply: dependents
+    build_to: cache
+    runs_before: ['get_x_route|writer']
+  writer:
+    import: 'package:get_x_route/src/builder.dart'
+    builder_factories: ['writer']
+    build_extensions: { '.dart': ['.get_x_route.dart'] }
+    auto_apply: dependents
+    build_to: source
