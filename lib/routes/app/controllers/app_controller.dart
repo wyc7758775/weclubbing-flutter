@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:flutter/material.dart';
 import 'package:random_string/random_string.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -56,7 +55,7 @@ class AppController extends GetxController {
   ).obs;
 
   /// 主题
-  final theme = const ThemeModel(mode: ThemeMode.light).obs;
+  final theme = ThemeModel(mode: AppThemeMode.light).obs;
 
   /// 回话id
   final ssdid = ''.obs;
@@ -72,7 +71,7 @@ class AppController extends GetxController {
     return encrypt.Encrypter(encrypt.AES(
       encrypt.Key.fromUtf8(salt16.value),
       mode: encrypt.AESMode.cbc,
-      padding: 'PKCS7',
+      // padding: 'PKCS7',
     ));
   }
 
@@ -163,7 +162,7 @@ class AppController extends GetxController {
     /// 有效判断
     if (_data == null || _data.mode == null) {
       /// 默认
-      _data = getDefaultAppTheme();
+      _data = ThemeModel();
     }
 
     /// 更新并返回
@@ -180,14 +179,14 @@ class AppController extends GetxController {
   }
 
   /// 设置主题
-  Future<void> setAppTheme(ThemeModel data) async {
+  Future<void> setAppTheme(AppThemeMode mode) async {
+    final data = ThemeModel(mode: mode);
+
     /// 更新
     theme(data);
 
     /// 设置
-    Get.changeTheme(
-      data.mode == ThemeMode.light ? ThemeData.light() : ThemeData.dark(),
-    );
+    Get.changeTheme(data.appTheme.themeData);
 
     /// 缓存
     cacheAppTheme(data);

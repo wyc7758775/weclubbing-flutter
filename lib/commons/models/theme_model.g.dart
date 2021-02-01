@@ -8,14 +8,14 @@ part of 'theme_model.dart';
 
 ThemeModel _$ThemeModelFromJson(Map<String, dynamic> json) {
   return ThemeModel(
-    mode: _$enumDecodeNullable(_$ThemeModeEnumMap, json['mode']),
+    mode: _$enumDecodeNullable(_$AppThemeModeEnumMap, json['mode']),
     brightness: (json['brightness'] as num)?.toDouble(),
   );
 }
 
 Map<String, dynamic> _$ThemeModelToJson(ThemeModel instance) =>
     <String, dynamic>{
-      'mode': _$ThemeModeEnumMap[instance.mode],
+      'mode': _$AppThemeModeEnumMap[instance.mode],
       'brightness': instance.brightness,
     };
 
@@ -51,8 +51,8 @@ T _$enumDecodeNullable<T>(
   return _$enumDecode<T>(enumValues, source, unknownValue: unknownValue);
 }
 
-const _$ThemeModeEnumMap = {
-  ThemeMode.system: 'system',
-  ThemeMode.light: 'light',
-  ThemeMode.dark: 'dark',
+const _$AppThemeModeEnumMap = {
+  AppThemeMode.system: 'system',
+  AppThemeMode.light: 'light',
+  AppThemeMode.dart: 'dart',
 };

@@ -24,7 +24,10 @@ class SignInPage extends GetView<SignController> {
   void signIn() {
     if (!_signController.isSignIn) {
       _signController.signIn(
-        SignInRequestModel(username: '18074927355', password: 'lifehale1993'),
+        SignInRequestModel(
+          username: '18074927355',
+          password: 'lifehale1993',
+        ),
       );
     } else {
       Get.toNamed<dynamic>(UserPageKeys.user);

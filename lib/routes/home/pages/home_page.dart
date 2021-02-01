@@ -5,7 +5,7 @@ import 'package:get_x_route/get_x_route.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/models/language_model.dart';
-import 'package:weclubbing/commons/models/theme_model.dart';
+import 'package:weclubbing/commons/theme/theme.dart';
 
 import 'package:weclubbing/routes/app/controllers/app_controller.dart';
 
@@ -51,11 +51,10 @@ class HomePage extends GetView<HomeController> {
 
   /// 改变主题
   void changeTheme() {
-    if (_appController.theme.value.mode == ThemeMode.light) {
-      _appController.setAppTheme(const ThemeModel(mode: ThemeMode.dark));
-    } else {
-      _appController.setAppTheme(const ThemeModel(mode: ThemeMode.light));
-    }
+    final mode = _appController.theme.value.mode == AppThemeMode.light
+        ? AppThemeMode.dart
+        : AppThemeMode.light;
+    _appController.setAppTheme(mode);
   }
 
   /// 构建渲染
@@ -90,7 +89,7 @@ class HomePage extends GetView<HomeController> {
             RaisedButton(
               onPressed: changeTheme,
               child: Obx(() => Text(
-                    '${'theme'.tr}${'(${_appController.theme.value.mode == ThemeMode.light ? 'light' : 'dark'})'}',
+                    '${'theme'.tr}${'(${_appController.theme.value.mode == AppThemeMode.light ? 'light' : 'dark'})'}',
                   )),
             ),
             RaisedButton(

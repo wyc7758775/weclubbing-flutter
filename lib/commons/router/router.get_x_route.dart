@@ -20,18 +20,6 @@ class GetXRoutePages {
     //   ...,
     // ),
     get_x.GetPage(
-      name: '/signIn',
-      page: () => SignInPage(),
-      popGesture: null,
-      transition: get_x.Transition.cupertino,
-      maintainState: true,
-      opaque: true,
-      fullscreenDialog: false,
-      binding: SignBinding(),
-      bindings: null,
-    ),
-
-    get_x.GetPage(
       name: '/',
       page: () => HomePage(),
       popGesture: null,
@@ -52,6 +40,18 @@ class GetXRoutePages {
       opaque: true,
       fullscreenDialog: false,
       binding: UserBinding(),
+      bindings: null,
+    ),
+
+    get_x.GetPage(
+      name: '/signIn',
+      page: () => SignInPage(),
+      popGesture: null,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: SignBinding(),
       bindings: null,
     ),
   ];

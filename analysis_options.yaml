@@ -202,4 +202,4 @@ analyzer:
     - "**/*.gr.dart"
     - "**/intl_*.dart"
     - "**/*.get_x_route.dart"
-    - "lib/commons/di/di.config.dart"
+    - "lib/commons/di/di.util.dart"

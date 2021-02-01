@@ -310,6 +310,7 @@ class UserInfoModel {
 ///
 @JsonSerializable(nullable: true)
 class CertListDataModel {
+  ///
   String id;
 
   ///

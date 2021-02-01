@@ -9,6 +9,7 @@ import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/m_logger/m_logger.dart';
 import 'package:weclubbing/commons/network/network_info.dart';
 import 'package:weclubbing/commons/sp/sp.dart';
+import 'package:weclubbing/commons/theme/theme.dart';
 import 'package:weclubbing/constants/env.dart';
 
 import 'package:weclubbing/routes/app/controllers/app_controller.dart';
@@ -36,6 +37,9 @@ class GetX {
 
     /// 国际化依赖
     get_x.Get.put(L10NTranslations());
+
+    /// 主题依赖
+    get_x.Get.put(AppTheme());
 
     /// 缓存依赖
     final _sp = SP(await SharedPreferences.getInstance());
