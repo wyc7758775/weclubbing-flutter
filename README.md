@@ -5,9 +5,16 @@ com.weclubbing
 
 # 运行环境
 ```
-Flutter(1.22.5)
-Dart(2.10.4)
+Flutter(1.22.6)
+
+Dart(2.10.5)
+
+Editor(IntelliJ IDEA/Android Studio)
 ```
+
+# 编辑器(IntelliJ IDEA/Android Studio)
+
+- [Json2json_serializable](https://github.com/liujingtech/IntelliJ-Json2json_serializable)
 
 # 环境搭建
 [中文文档](https://flutterchina.club/get-started/install)
@@ -17,169 +24,62 @@ Dart(2.10.4)
 # 项目结构
 ```shell
 .
-├── README.md
-├── analysis_options.yaml
-├── android
-├── assets
-│   ├── fonts
-│   ├── icons
-│   └── images
-├── bin
-│   ├── build-launcher-icons.sh
-│   ├── build-runner-clean-watch.sh
-│   ├── build-runner-clean.sh
-│   └── build-runner-watch.sh
-├── ios
-├── lib
-│   ├── business_widgets
-│   ├── commons
+├── README.md # 说明文档
+├── analysis_options.yaml # 代码规定
+├── android # android
+├── assets # 静态资源
+│   ├── fonts # 字体
+│   ├── icons # 图标
+│   └── images # 图片
+├── bin # 命令
+│   ├── build-launcher-icons.sh # 生成启动图标
+│   ├── build-runner-clean-watch.sh # 代码生成清理及监听
+│   ├── build-runner-clean.sh # 代码生成清理
+│   └── build-runner-watch.sh # 代码生成监听
+├── generators # 代码生成器依赖（注解）
+├── ios # ios
+├── lib # 主目录
+│   ├── business_widgets # 业务组件
+│   ├── commons # 公共模块
 │   │   ├── api_client
-│   │   │   ├── api_client.dart
-│   │   │   ├── api_dio.dart
-│   │   │   ├── api_errors
-│   │   │   │   ├── api_error_message_error.dart
-│   │   │   │   ├── api_error_message_error.g.dart
-│   │   │   │   ├── bad_network_api_error.dart
-│   │   │   │   ├── internal_server_api_error.dart
-│   │   │   │   └── unauthorized_api_error.dart
-│   │   │   ├── interceptors
-│   │   │   │   ├── api_error_message_interceptor.dart
-│   │   │   │   ├── auth_interceptor.dart
-│   │   │   │   ├── bad_network_error_interceptor.dart
-│   │   │   │   ├── common_headers_interceptor.dart
-│   │   │   │   ├── internal_server_error_interceptor.dart
-│   │   │   │   └── unauthorized_interceptor.dart
-│   │   │   └── transformer
-│   │   │       └── isolate_transformer.dart
-│   │   ├── dc
-│   │   │   └── dc.dart
-│   │   ├── exceptions
-│   │   │   └── exceptions.dart
-│   │   ├── get_x
-│   │   │   └── get_x.dart
-│   │   ├── helpers
-│   │   │   └── util_helper.dart
-│   │   ├── l10n
-│   │   │   ├── intl_en_US.dart
-│   │   │   ├── intl_zh_CN.dart
-│   │   │   └── l10n.dart
-│   │   ├── m_logger
-│   │   │   └── m_logger.dart
-│   │   ├── models
-│   │   │   ├── language_model.dart
-│   │   │   ├── language_model.g.dart
-│   │   │   ├── theme_model.dart
-│   │   │   └── theme_model.g.dart
-│   │   ├── network
-│   │   │   └── network_info.dart
-│   │   ├── router
-│   │   │   ├── navigation.dart
-│   │   │   ├── router.dart
-│   │   │   └── router.get_x_route.dart
-│   │   ├── sp
-│   │   │   └── sp.dart
-│   │   └── theme
-│   │       ├── base_theme_config.dart
-│   │       ├── dark_theme_config.dart
-│   │       ├── light_theme_config.dart
-│   │       ├── theme.dart
-│   │       └── util.dart
-│   ├── constants
-│   │   ├── app_config.dart
-│   │   ├── cache_keys.dart
-│   │   ├── env.dart
-│   │   └── urls.dart
-│   ├── design_widgets
-│   ├── main.dart
-│   └── routes
-│       ├── app
-│       │   ├── bindings
-│       │   │   └── app_binding.dart
-│       │   ├── constants
-│       │   │   └── cache_keys.dart
-│       │   ├── controllers
-│       │   │   └── app_controller.dart
-│       │   ├── l10n
-│       │   │   ├── intl_en_US.dart
-│       │   │   └── intl_zh_CN.dart
-│       │   ├── models
-│       │   │   ├── rsa_response_model.dart
-│       │   │   └── rsa_response_model.g.dart
-│       │   ├── pages
-│       │   │   └── app.dart
-│       │   └── repositories
-│       │       ├── app_repository.dart
-│       │       └── app_repository.g.dart
-│       ├── home
-│       │   ├── bindings
-│       │   │   └── home_binding.dart
-│       │   ├── constants
-│       │   │   └── page_keys.dart
-│       │   ├── controllers
-│       │   │   └── home_controller.dart
-│       │   ├── l10n
-│       │   │   ├── intl_en_US.dart
-│       │   │   └── intl_zh_CN.dart
-│       │   └── pages
-│       │       └── home_page.dart
-│       ├── sign
-│       │   ├── bindings
-│       │   │   └── sign_binding.dart
-│       │   ├── constants
-│       │   │   ├── cache_keys.dart
-│       │   │   └── page_keys.dart
-│       │   ├── controllers
-│       │   │   └── sign_controller.dart
-│       │   ├── l10n
-│       │   │   ├── intl_en_US.dart
-│       │   │   └── intl_zh_CN.dart
-│       │   ├── models
-│       │   │   ├── sign_in_request_model.dart
-│       │   │   ├── sign_in_request_model.g.dart
-│       │   │   ├── sign_in_response_model.dart
-│       │   │   ├── sign_in_response_model.g.dart
-│       │   │   └── user_model.dart
-│       │   ├── pages
-│       │   │   └── sign_in.dart
-│       │   └── repositories
-│       │       ├── sign_repository.dart
-│       │       └── sign_repository.g.dart
-│       ├── template
-│       │   ├── README.md
-│       │   ├── bindings
-│       │   │   └── bindings.dart
-│       │   ├── constants
-│       │   │   ├── cache_keys.dart
-│       │   │   └── page_keys.dart
-│       │   ├── controllers
-│       │   │   └── template_controller.dart
-│       │   ├── l10n
-│       │   │   ├── intl_en_US.dart
-│       │   │   └── intl_zh_CN.dart
-│       │   └── pages
-│       │       └── template_page.dart
-│       └── user
-│           ├── bindings
-│           │   └── user_binding.dart
-│           ├── constants
-│           │   ├── cache_keys.dart
-│           │   └── page_keys.dart
-│           ├── controllers
-│           │   └── user_controller.dart
-│           ├── l10n
-│           │   ├── intl_en.dart
-│           │   └── intl_zh_Hans.dart
-│           ├── models
-│           │   ├── user_info_request_model.dart
-│           │   ├── user_info_request_model.g.dart
-│           │   ├── user_info_response_model.dart
-│           │   └── user_info_response_model.g.dart
-│           ├── pages
-│           │   └── user_page.dart
-│           └── repositories
-│               ├── user_repository.dart
-│               └── user_repository.g.dart
-├── pubspec.lock
-├── pubspec.yaml
-└── test
+│   │   │   ├── api_client.dart # api客户端
+│   │   │   ├── api_dio.dart # dio客户端
+│   │   │   ├── api_errors # api错误
+│   │   │   ├── interceptors # api拦截器
+│   │   │   └── transformer # api适配器
+│   │   ├── dc # 数据通道
+│   │   ├── exceptions # 异常
+│   │   ├── get_x # 第三方get（路由，状态，依赖管理）
+│   │   ├── helpers # 常用工具
+│   │   ├── l10n # 国际化
+│   │   ├── m_logger # 日志
+│   │   ├── models # 模型
+│   │   ├── network # 网络详情
+│   │   ├── router # 路由
+│   │   ├── sp # 缓存
+│   │   └── theme # 主题
+│   ├── constants # 常量
+│   ├── design_widgets # 设计组件
+│   ├── main.dart # 入口
+│   └── routes # 路由模块
+│       ├── app # app模块
+│       ├── home # 主页模块
+│       ├── sign # 登录模块
+│       ├── template # 模块通用模板
+│       │   ├── README.md # 模板说明
+│       │   ├── bindings # 绑定类
+│       │   ├── constants # 常量
+│       │   ├── controllers # 控制器
+│       │   ├── l10n # 国际化
+│       │   └── pages # 页面
+│       └── user # 用户模块
+├── pubspec.lock # 依赖
+├── pubspec.yaml # 依赖
+└── test # 测试
 ```
+
+# 开发提示
+
+- 开发前请先搭建好相关环境
+- 开发时请先在命令行运行"bin"目录下"xxx-clean-watch.sh"或者"xxx-watch.sh"文件，以自动生成路由，模型等相关代码
+- 编码时请打开 "Dart Analysis" 以检测是否符合代码规范
