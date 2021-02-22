@@ -8,24 +8,24 @@ part 'theme_model.g.dart';
 @JsonSerializable()
 class ThemeModel {
   /// 主题模型
-  AppThemeMode mode;
+  CustomThemeMode mode;
 
   /// 亮度
   double brightness;
 
   /// 初始化
   ThemeModel({
-    this.mode = AppThemeMode.system,
+    this.mode = CustomThemeMode.system,
     this.brightness = 1,
   }) {
-    _appTheme = AppTheme(mode: mode);
+    _customTheme = CustomTheme(mode: mode);
   }
 
   /// 主题
-  AppTheme _appTheme;
+  CustomTheme _customTheme;
 
   /// 主题
-  AppTheme get appTheme => _appTheme;
+  CustomTheme get customTheme => _customTheme;
 
   /// 序列化
   factory ThemeModel.fromJson(Map<String, dynamic> json) =>

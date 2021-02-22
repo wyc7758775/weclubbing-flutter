@@ -36,7 +36,7 @@ dependencies:
   url_launcher: ^5.7.10
   # 摄像头
   camera: ^0.7.0
-  # l
+  # 浏览器
   webview_flutter: ^1.0.7
 
   # 国际化(bin/build-intl-generate.sh)
@@ -55,14 +55,6 @@ dependencies:
 
   # IOS 风格图标
   cupertino_icons: ^1.0.0
-
-#  # 数据流
-#  mobx: ^1.2.1+4
-#  flutter_mobx: ^1.1.0+2
-#
-#  # 服务定位模式
-#  get_it: ^5.0.4
-#  injectable: ^1.0.7
 
   # 网络请求
   dio: ^3.0.10
@@ -105,6 +97,9 @@ dependencies:
   get_x_route:
     path: ./generators/get_x_route
 
+  # 样式扩展、处理(https://github.com/ReinBentdal/styled_widget)
+  styled_widget: ^0.2.2
+
 # 开发环境依赖
 dev_dependencies:
   flutter_test:
@@ -118,15 +113,6 @@ dev_dependencies:
 
   # 自动生成应用图标(bin/build-launcher-icons.sh)
   flutter_launcher_icons: ^0.8.1
-
-  # 注入生成器
-  # injectable_generator: ^1.0.7
-
-  # MobX 生成器
-  # mobx_codegen: ^1.1.2
-
-  # 路由
-  # auto_route_generator: ^1.0.0-beta.7
   
   # dio 网络请求生成器
   retrofit_generator: ^1.4.1

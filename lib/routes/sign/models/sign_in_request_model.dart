@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'sign_in_request_model.g.dart';
 
-/// 登模型
+/// 登录请求模型
 @JsonSerializable(nullable: false)
 class SignInRequestModel {
   /// 用户名

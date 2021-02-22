@@ -21,6 +21,25 @@ Editor(IntelliJ IDEA/Android Studio)
 
 [英文文档](https://flutter.dev/docs/get-started/install)
 
+# 注意
+- 禁止使用FlatButton、RaisedButton、OutlineButton，[迁移参考](https://flutter.dev/go/material-button-migration-guide)
+```
+/// Please use one or more of the new buttons and their themes instead:
+///
+///  * [TextButton], [TextButtonTheme], [TextButtonThemeData],
+///  * [ElevatedButton], [ElevatedButtonTheme], [ElevatedButtonThemeData],
+///  * [OutlinedButton], [OutlinedButtonTheme], [OutlinedButtonThemeData]
+///
+/// FlatButton, RaisedButton, and OutlineButton have been replaced by
+/// TextButton, ElevatedButton, and OutlinedButton respectively.
+/// ButtonTheme has been replaced by TextButtonTheme,
+/// ElevatedButtonTheme, and OutlinedButtonTheme. The original classes
+/// will be deprecated soon, please migrate code that uses them.
+/// There's a detailed migration guide for the new button and button
+/// theme classes in
+/// [flutter.dev/go/material-button-migration-guide](https://flutter.dev/go/material-button-migration-guide).
+```
+
 # 项目结构
 ```shell
 .

@@ -8,12 +8,6 @@ import 'package:uuid/uuid.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/helpers/util_helper.dart';
-import 'package:weclubbing/commons/l10n/l10n.dart';
-import 'package:weclubbing/commons/models/language_model.dart';
-import 'package:weclubbing/commons/models/theme_model.dart';
-import 'package:weclubbing/commons/theme/theme.dart';
-
-import 'package:weclubbing/constants/cache_keys.dart';
 
 import 'package:weclubbing/routes/app/constants/cache_keys.dart';
 import 'package:weclubbing/routes/app/models/rsa_response_model.dart';
@@ -41,21 +35,8 @@ class AppController extends GetxController {
   Future<void> init() async {
     await getAutoSSDID();
     await getAutoSalt16();
-    getAppLanguageFromCache();
-    getAppThemeFromCache();
     getAutoRsa();
   }
-
-  /// 语言
-  final language = const LanguageModel(
-    languageCode: 'zh',
-    scriptCode: 'Hans',
-    countryCode: 'CN',
-    locale: 'zh_CN',
-  ).obs;
-
-  /// 主题
-  final theme = ThemeModel(mode: AppThemeMode.light).obs;
 
   /// 回话id
   final ssdid = ''.obs;
@@ -87,109 +68,6 @@ class AppController extends GetxController {
       UtilHelper.base64ToBigInt(rsa.value.modulus),
       UtilHelper.base64ToBigInt(rsa.value.exponent),
     );
-  }
-
-  /// 获取缓存的语言设置
-  Future<LanguageModel> getAppLanguageFromCache() async {
-    /// 初始化模型
-    LanguageModel _data;
-    try {
-      /// 从缓存获取
-      final jsonString = _sp.getString(CacheKeys.appLanguageSetting);
-
-      /// 序列化
-      if (jsonString != null) {
-        _data = LanguageModel.fromJson(
-          json.decode(jsonString) as Map<String, dynamic>,
-        );
-      }
-    } on Exception {
-      ///
-    }
-
-    /// 有效判断
-    if (_data == null ||
-        _data.locale == null ||
-        _data.languageCode == null ||
-        _data.countryCode == null) {
-      /// 默认
-      _data ??= getDefaultAppLanguage();
-    }
-
-    /// 更新并返回
-    language(_data);
-    return _data;
-  }
-
-  /// 缓存语言设置
-  void cacheAppLanguage(LanguageModel languageData) {
-    _sp.setString(
-      CacheKeys.appLanguageSetting,
-      json.encode(languageData?.toJson()),
-    );
-  }
-
-  /// 设置语言
-  Future<void> setAppLanguage(LanguageModel data) async {
-    /// 更新
-    language(data);
-
-    /// 设置
-    Get.updateLocale(data.toLocale());
-
-    /// 缓存
-    cacheAppLanguage(data);
-  }
-
-  /// 获取缓存的主题设置
-  Future<ThemeModel> getAppThemeFromCache() async {
-    /// 初始化模型
-    ThemeModel _data;
-    try {
-      /// 从缓存获取
-      final jsonString = _sp.getString(CacheKeys.appThemeSetting);
-
-      /// 序列化
-      if (jsonString != null) {
-        _data = ThemeModel.fromJson(
-          json.decode(jsonString) as Map<String, dynamic>,
-        );
-      }
-    } on Exception {
-      ///
-    }
-
-    /// 有效判断
-    if (_data == null || _data.mode == null) {
-      /// 默认
-      _data = ThemeModel();
-    }
-
-    /// 更新并返回
-    theme(_data);
-    return _data;
-  }
-
-  /// 缓存主题设置
-  void cacheAppTheme(ThemeModel data) {
-    _sp.setString(
-      CacheKeys.appThemeSetting,
-      json.encode(data?.toJson()),
-    );
-  }
-
-  /// 设置主题
-  Future<void> setAppTheme(AppThemeMode mode) async {
-    final data = ThemeModel(mode: mode);
-
-    /// 更新
-    theme(data);
-
-    /// 设置
-    Get.changeTheme(data.appTheme.themeData);
-
-    /// 缓存
-    cacheAppTheme(data);
   }
 
   /// 获取回话id

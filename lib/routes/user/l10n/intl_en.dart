@@ -1,2 +1,2 @@
 /// 国际化英语
-final Map<String, String> userEnLocaleHashMap = {};
+final Map<String, String> userEnUSLocaleHashMap = {};

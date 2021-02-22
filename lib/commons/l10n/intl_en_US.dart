@@ -1,3 +1,5 @@
+import 'package:weclubbing/design_widgets/l10n/intl_en_US.dart';
+
 import 'package:weclubbing/routes/app/l10n/intl_en_US.dart';
 import 'package:weclubbing/routes/home/l10n/intl_en_US.dart';
 import 'package:weclubbing/routes/sign/l10n/intl_en_US.dart';
@@ -8,7 +10,8 @@ final Map<String, String> enUSLocaleMap = {
   'language': 'Language',
   'theme': 'Theme',
   'go_to_sign_in': 'SignIn',
-  ...appEnLocaleMap,
-  ...homeEnLocaleMap,
-  ...signEnLocaleMap
+  ...designWidgetsEnUSLocaleMap,
+  ...appEnUSLocaleMap,
+  ...homeEnUSLocaleMap,
+  ...signEnUSLocaleMap
 };
