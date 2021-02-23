@@ -12,27 +12,23 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 mixin ViewExampleStyles {
   ///
   ViewStyles get stackContainerStyles => ViewStyles(
-        layout: StylesheetLayoutStyles(
-          display: StylesheetDisplay.stack,
-        ),
+        display: ViewStylesDisplay.stack,
       );
 
   ///
   ViewStyles get redContainerStyles => ViewStyles(
-        layout: StylesheetLayoutStyles(
-          position: StylesheetPosition.absolute,
-          top: 50,
-          left: 50,
-          flexDirection: StylesheetFlexDirection.row,
-          justifyContent: StylesheetJustifyContent.spaceEvenly,
-          alignItems: StylesheetAlignItems.flexStart,
-          flexWrap: StylesheetFlexWrap.wrap,
-          width: 300,
-          height: 150,
-          borderWidth: 1,
-          overflow: StylesheetOverflow.hidden,
-          // paddingHorizontal: 200,
-        ),
+        position: ViewStylesPosition.absolute,
+        top: 50,
+        left: 50,
+        flexDirection: ViewStylesFlexDirection.row,
+        justifyContent: ViewStylesJustifyContent.spaceEvenly,
+        alignItems: ViewStylesAlignItems.flexStart,
+        flexWrap: ViewStylesFlexWrap.wrap,
+        width: 300,
+        height: 150,
+        borderWidth: 1,
+        overflow: ViewStylesOverflow.hidden,
+        // paddingHorizontal: 200,
         // opacity: 0.5,
         // elevation: 100,
         // borderRadius: 150,
@@ -41,34 +37,28 @@ mixin ViewExampleStyles {
 
   ///
   ViewStyles get blueContainerStyles => ViewStyles(
-        layout: StylesheetLayoutStyles(
-          flexDirection: StylesheetFlexDirection.column,
-          justifyContent: StylesheetJustifyContent.center,
-          alignItems: StylesheetAlignItems.center,
-          width: double.infinity,
-          height: 1500,
-          // paddingVertical: 50,
-        ),
+        flexDirection: ViewStylesFlexDirection.column,
+        justifyContent: ViewStylesJustifyContent.center,
+        alignItems: ViewStylesAlignItems.center,
+        width: double.infinity,
+        height: 1500,
+        // paddingVertical: 50,
         backgroundColor: Colors.blue,
       );
 
   ///
   ViewStyles get greenChildStyles => ViewStyles(
-        layout: StylesheetLayoutStyles(
-          // flex: 1,
-          width: 50,
-          height: 50,
-        ),
+        // flex: 1,
+        width: 50,
+        height: 50,
         backgroundColor: Colors.green,
       );
 
   ///
   ViewStyles get yellowChildStyles => ViewStyles(
-        layout: StylesheetLayoutStyles(
-          // flex: 1,
-          width: 40,
-          height: 40,
-        ),
+        // flex: 1,
+        width: 40,
+        height: 40,
         backgroundColor: Colors.yellow,
       );
 }

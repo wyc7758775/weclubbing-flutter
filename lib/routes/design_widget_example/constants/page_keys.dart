@@ -9,6 +9,9 @@ class DesignWidgetExamplePageKeys {
   /// 文字视图
   static const String designWidgetTextViewExample = '/designWidgetTextViewExample';
 
+  /// 触摸点击
+  static const String designWidgetTouchableExample = '/designWidgetTouchableExample';
+
   /// 按钮
   static const String designWidgetButtonExample = '/designWidgetButtonExample';
 }

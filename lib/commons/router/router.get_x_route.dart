@@ -8,6 +8,7 @@ import 'package:get/get.dart' as get_x;
 import 'package:weclubbing/routes/design_widget_example/pages/button_example.dart';
 import 'package:weclubbing/routes/design_widget_example/pages/design_widget_example.dart';
 import 'package:weclubbing/routes/design_widget_example/pages/text_view_example.dart';
+import 'package:weclubbing/routes/design_widget_example/pages/touchable_example.dart';
 import 'package:weclubbing/routes/design_widget_example/pages/view_example.dart';
 import 'package:weclubbing/routes/home/bindings/home_binding.dart';
 import 'package:weclubbing/routes/home/pages/home_page.dart';
@@ -98,6 +99,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: '/designWidgetTextViewExample',
       page: () => TextViewExample(),
+      popGesture: null,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: null,
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetTouchableExample',
+      page: () => TouchableExample(),
       popGesture: null,
       transition: get_x.Transition.cupertino,
       maintainState: true,

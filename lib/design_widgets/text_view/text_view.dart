@@ -7,7 +7,7 @@ import 'package:styled_widget/styled_widget.dart';
 import 'package:weclubbing/commons/controllers/theme_controller.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
 
-import 'package:weclubbing/design_widgets/text_view/text_view_types.dart';
+import 'package:weclubbing/design_widgets/text_view/text_view_styles_types.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 
 /// 视图
@@ -17,9 +17,6 @@ class TextView extends GetView<ThemeController> {
 
   /// t10-1
   final TextViewType type;
-
-  /// 动画
-  final bool animate;
 
   /// 样式
   final TextViewStyles styles;
@@ -35,16 +32,10 @@ class TextView extends GetView<ThemeController> {
     Key key,
     this.text,
     this.type = TextViewType.t5,
-    this.animate = false,
     this.styles,
     this.locale,
     // this.children,
   }) : super(key: key);
-
-  /// 样式
-  // TextStyle get style {
-  //   return TextStyle();
-  // }
 
   /// fontStyle
   FontStyle get fontStyle {
@@ -358,9 +349,7 @@ class TextView extends GetView<ThemeController> {
       maxLines: styles?.maxLines,
       // String semanticsLabel,
       // TextWidthBasis textWidthBasis,
-      animate: animate,
     );
-
     return styledWidget;
   }
 
@@ -376,7 +365,6 @@ class TextView extends GetView<ThemeController> {
 
     properties.add(DiagnosticsProperty<String>('text', text));
     properties.add(DiagnosticsProperty<TextViewType>('type', type));
-    properties.add(DiagnosticsProperty<bool>('animate', animate));
     properties.add(DiagnosticsProperty<TextViewStyles>('styles', styles));
     properties.add(DiagnosticsProperty<Locale>('locale', locale));
     // properties.add(DiagnosticsProperty<List<Widget>>('children', children));

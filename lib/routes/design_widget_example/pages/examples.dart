@@ -14,6 +14,11 @@ const List<ExampleModel> examples = [
   ),
 
   ExampleModel(
+    'Touchable 触摸点击',
+    DesignWidgetExamplePageKeys.designWidgetTouchableExample,
+  ),
+
+  ExampleModel(
     'Button 按钮',
     DesignWidgetExamplePageKeys.designWidgetButtonExample,
   ),

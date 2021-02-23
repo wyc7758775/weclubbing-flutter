@@ -6,38 +6,7 @@ import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/helpers/enum_helper.dart';
 import 'package:weclubbing/commons/theme/theme_config.dart';
 
-/// 按钮类型
-enum ButtonType {
-  /// 默认按钮
-  normal,
-
-  /// 主要按钮
-  primary,
-
-  /// 信息按钮
-  success,
-
-  /// 危险按钮
-  danger,
-
-  ///警告按钮
-  warning,
-}
-
-/// 按钮尺寸
-enum ButtonSize {
-  /// 超小尺寸
-  mini,
-
-  /// 小尺寸
-  small,
-
-  /// 正常尺寸
-  normal,
-
-  /// 大尺寸
-  large,
-}
+import 'package:weclubbing/design_widgets/button/button_types.dart';
 
 /// 按钮
 class Button extends GetView<ThemeController> {

@@ -1,0 +1,256 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import 'package:weclubbing/design_widgets/design_widgets.dart';
+
+/// 组件
+class Touchable extends StatefulWidget {
+  /// 初始化
+  const Touchable({
+    Key key,
+    this.activeOpacity = 0.2,
+    this.underlayColor = Colors.transparent,
+    this.styles,
+    this.onPress,
+    this.onLongPress,
+    @required this.child,
+  })  : assert(activeOpacity == null ||
+            (activeOpacity >= 0.0 && activeOpacity <= 1.0)),
+        super(key: key);
+
+  /// 点击透明度
+  final double activeOpacity;
+
+  /// 点击背景
+  final Color underlayColor;
+
+  /// 样式
+  final ViewStyles styles;
+
+  /// 点击回调
+  final VoidCallback onPress;
+
+  /// 长按回调
+  final VoidCallback onLongPress;
+
+  /// 子元素
+  final Widget child;
+
+  /// 是否失效
+  bool get disabled => onPress != null || onLongPress != null;
+
+  /// 样式
+  ViewStyles get containerStyles {
+    /// 样式
+    final defaultContainerStyles = ViewStyles(
+      borderWidth: 0,
+      borderTopWidth: 0,
+      borderBottomWidth: 0,
+      borderLeftWidth: 0,
+      borderRightWidth: 0,
+      borderRadius: 0,
+      borderTopLeftRadius: 0,
+      borderTopRightRadius: 0,
+      borderBottomLeftRadius: 0,
+      borderBottomRightRadius: 0,
+      opacity: 1,
+      backgroundColor: Colors.transparent,
+    );
+    return styles != null
+        ? styles.merge(defaultContainerStyles)
+        : defaultContainerStyles;
+  }
+
+  /// 创建状态
+  @override
+  _TouchableState createState() => _TouchableState();
+
+  /// 调试属性
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+
+    properties.add(DiagnosticsProperty<bool>('disabled', disabled));
+    properties.add(DiagnosticsProperty<ViewStyles>('styles', styles));
+  }
+}
+
+/// 组件状态
+class _TouchableState extends State<Touchable>
+    with SingleTickerProviderStateMixin {
+  /// 动画时间设置
+  static const Duration kFadeOutDuration = Duration(milliseconds: 10);
+  static const Duration kFadeInDuration = Duration(milliseconds: 100);
+
+  /// 动画控制器
+  AnimationController _animationController;
+
+  /// 透明插值
+  final Tween<double> _opacityTween = Tween<double>(begin: 1.0, end: 0.0);
+
+  /// 透明动画
+  Animation<double> _opacityAnimation;
+
+  /// 颜色插值
+  final DecorationTween _backgroundColorTween = DecorationTween(
+    begin: const BoxDecoration(
+      color: Colors.transparent,
+    ),
+    end: const BoxDecoration(
+      color: Colors.transparent,
+      // No shadow.
+    ),
+  );
+
+  /// 背景颜色动画
+  Animation<Decoration> _backgroundColorAnimation;
+
+  /// 初始化状态
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 200),
+      value: 0.0,
+      vsync: this,
+    );
+    _opacityAnimation = _opacityTween.animate(CurvedAnimation(
+      parent: _animationController,
+      curve: const Interval(0.0, 1.0),
+    ));
+    _backgroundColorAnimation =
+        _backgroundColorTween.animate(_animationController);
+    _setTween();
+  }
+
+  /// 更新组件
+  @override
+  void didUpdateWidget(Touchable old) {
+    super.didUpdateWidget(old);
+    _setTween();
+  }
+
+  /// 设置插值
+  void _setTween() {
+    _opacityTween.begin = widget.styles?.opacity ?? 1.0;
+    _opacityTween.end = widget.activeOpacity ?? 1.0;
+
+    _backgroundColorTween.begin = BoxDecoration(
+      color: widget.styles?.backgroundColor ?? Colors.transparent,
+      border: widget.styles?.nativeBorder,
+      borderRadius: widget.styles.nativeBorderRadius,
+    );
+    _backgroundColorTween.end = BoxDecoration(
+      color: widget.underlayColor ?? Colors.transparent,
+      border: widget.styles?.nativeBorder,
+      borderRadius: widget.styles.nativeBorderRadius,
+    );
+  }
+
+  /// 销毁组件
+  @override
+  void dispose() {
+    _animationController.dispose();
+    _animationController = null;
+    super.dispose();
+  }
+
+  /// 是否按压
+  bool _isHeldDown = false;
+
+  /// 点击按下回调
+  void _handlePressDown(TapDownDetails event) {
+    if (!_isHeldDown) {
+      _isHeldDown = true;
+      _animate();
+    }
+  }
+
+  /// 点击松开回调
+  void _handlePressUp(TapUpDetails event) {
+    if (_isHeldDown) {
+      _isHeldDown = false;
+      _animate();
+    }
+  }
+
+  /// 点击取消回调
+  void _handlePressCancel() {
+    if (_isHeldDown && widget.onLongPress == null) {
+      _isHeldDown = false;
+      _animate();
+    }
+  }
+
+  /// 长按开始回调
+  void _handleLongPressStart(LongPressStartDetails d) {
+    if (!_isHeldDown) {
+      _isHeldDown = true;
+      _animate();
+    }
+  }
+
+  /// 长按结束回调
+  void _handleLongPressEnd(LongPressEndDetails d) {
+    if (_isHeldDown) {
+      _isHeldDown = false;
+      _animate();
+    }
+  }
+
+  /// 动画
+  void _animate() {
+    if (_animationController.isAnimating) {
+      return;
+    }
+    final bool wasHeldDown = _isHeldDown;
+    final TickerFuture ticker = wasHeldDown
+        ? _animationController.animateTo(1.0, duration: kFadeOutDuration)
+        : _animationController.animateTo(0.0, duration: kFadeInDuration);
+    ticker.then<void>((void value) {
+      if (mounted && wasHeldDown != _isHeldDown) {
+        _animate();
+      }
+    });
+  }
+
+  /// 构建渲染
+  @override
+  Widget build(BuildContext context) {
+    /// 无子元素返回
+    if (widget.child == null) {
+      return const View();
+    }
+
+    /// 是否失效
+    final bool disabled = widget.disabled;
+
+    /// 渲染
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: disabled ? _handlePressDown : null,
+      onTapUp: disabled ? _handlePressUp : null,
+      onTapCancel: disabled ? _handlePressCancel : null,
+      onTap: widget.onPress,
+      onLongPress: widget.onLongPress,
+      onLongPressStart: _handleLongPressStart,
+      onLongPressEnd: _handleLongPressEnd,
+      child: Semantics(
+        button: true,
+        child: FadeTransition(
+          opacity: _opacityAnimation,
+          child: DecoratedBoxTransition(
+            decoration: _backgroundColorAnimation,
+            child: View(
+              styles: widget.containerStyles,
+              children: [
+                widget.child,
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

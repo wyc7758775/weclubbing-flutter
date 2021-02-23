@@ -69,7 +69,7 @@ Editor(IntelliJ IDEA/Android Studio)
 │   │   ├── dc # 数据通道
 │   │   ├── exceptions # 异常
 │   │   ├── get_x # 第三方get（路由，状态，依赖管理）
-│   │   ├── helpers # 常用工具
+│   │   ├── helpers.dart # 常用工具
 │   │   ├── l10n # 国际化
 │   │   ├── m_logger # 日志
 │   │   ├── models # 模型

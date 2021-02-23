@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:weclubbing/design_widgets/text_view/text_view_types.dart';
+import 'package:weclubbing/design_widgets/text_view/text_view_styles_types.dart';
 
 /// 文字视图样式
 class TextViewStyles with Diagnosticable {
@@ -101,6 +101,91 @@ class TextViewStyles with Diagnosticable {
     this.scaleFactor = 1,
     this.maxLines,
   });
+
+  ///
+  TextViewStyles copyWith({
+    Color color,
+    Color backgroundColor,
+    String fontFamily,
+    List<String> fontFamilyFallback,
+    String fontFamilyPackage,
+    double fontSize,
+    TextViewFontStyle fontStyle,
+    List<TextViewFontVariant> fontVariant,
+    TextViewFontWeight fontWeight,
+    double letterSpacing,
+    double wordSpacing,
+    TextViewBaseLine baseline,
+    double lineHeight,
+    TextViewTextAlign textAlign,
+    TextViewDecorationLine textDecorationLine,
+    TextViewDecorationStyle textDecorationStyle,
+    Color textDecorationColor,
+
+    // final Color textShadowColor;
+    // textShadowOffset?: { width: number; height: number };
+    // textShadowRadius?: number;
+    // textTransform?: 'none' | 'capitalize' | 'uppercase' | 'lowercase';
+
+    TextViewWritingDirection writingDirection,
+    TextViewWrap wrap,
+    TextViewOverflow overflow,
+    double scaleFactor,
+    int maxLines,
+  }) {
+    return TextViewStyles(
+      color: color ?? this.color,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      fontFamily: fontFamily ?? this.fontFamily,
+      fontFamilyFallback: fontFamilyFallback ?? this.fontFamilyFallback,
+      fontFamilyPackage: fontFamilyPackage ?? this.fontFamilyPackage,
+      fontSize: fontSize ?? this.fontSize,
+      fontStyle: fontStyle ?? this.fontStyle,
+      fontVariant: fontVariant ?? this.fontVariant,
+      fontWeight: fontWeight ?? this.fontWeight,
+      letterSpacing: letterSpacing ?? this.letterSpacing,
+      wordSpacing: wordSpacing ?? this.wordSpacing,
+      baseline: baseline ?? this.baseline,
+      lineHeight: lineHeight ?? this.lineHeight,
+      textAlign: textAlign ?? this.textAlign,
+      textDecorationLine: textDecorationLine ?? this.textDecorationLine,
+      textDecorationStyle: textDecorationStyle ?? this.textDecorationStyle,
+      textDecorationColor: textDecorationColor ?? this.textDecorationColor,
+      writingDirection: writingDirection ?? this.writingDirection,
+      wrap: wrap ?? this.wrap,
+      overflow: overflow ?? this.overflow,
+      scaleFactor: scaleFactor ?? this.scaleFactor,
+      maxLines: maxLines ?? this.maxLines,
+    );
+  }
+
+  ///
+  TextViewStyles merge(TextViewStyles other) {
+    return copyWith(
+      color: other.color,
+      backgroundColor: other.backgroundColor,
+      fontFamily: other.fontFamily,
+      fontFamilyFallback: other.fontFamilyFallback,
+      fontFamilyPackage: other.fontFamilyPackage,
+      fontSize: other.fontSize,
+      fontStyle: other.fontStyle,
+      fontVariant: other.fontVariant,
+      fontWeight: other.fontWeight,
+      letterSpacing: other.letterSpacing,
+      wordSpacing: other.wordSpacing,
+      baseline: other.baseline,
+      lineHeight: other.lineHeight,
+      textAlign: other.textAlign,
+      textDecorationLine: other.textDecorationLine,
+      textDecorationStyle: other.textDecorationStyle,
+      textDecorationColor: other.textDecorationColor,
+      writingDirection: other.writingDirection,
+      wrap: other.wrap,
+      overflow: other.overflow,
+      scaleFactor: other.scaleFactor,
+      maxLines: other.maxLines,
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

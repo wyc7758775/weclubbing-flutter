@@ -1,5 +1,5 @@
 /// alignItems
-enum StylesheetAlignItems {
+enum ViewStylesAlignItems {
   ///
   flexStart,
 
@@ -17,7 +17,7 @@ enum StylesheetAlignItems {
 }
 
 ///
-enum StylesheetBorderStyle {
+enum ViewStylesBorderStyle {
   ///
   none,
 
@@ -32,7 +32,7 @@ enum StylesheetBorderStyle {
 }
 
 /// display
-enum StylesheetDisplay {
+enum ViewStylesDisplay {
   /// 弹性布局
   flex,
 
@@ -44,7 +44,7 @@ enum StylesheetDisplay {
 }
 
 /// flexDirection
-enum StylesheetFlexDirection {
+enum ViewStylesFlexDirection {
   ///
   row,
 
@@ -59,7 +59,7 @@ enum StylesheetFlexDirection {
 }
 
 /// flexWrap
-enum StylesheetFlexWrap {
+enum ViewStylesFlexWrap {
   ///
   nowrap,
 
@@ -68,7 +68,7 @@ enum StylesheetFlexWrap {
 }
 
 /// justifyContent
-enum StylesheetJustifyContent {
+enum ViewStylesJustifyContent {
   ///
   flexStart,
 
@@ -89,7 +89,7 @@ enum StylesheetJustifyContent {
 }
 
 /// direction
-enum StylesheetOverflow {
+enum ViewStylesOverflow {
   ///
   visible,
 
@@ -98,7 +98,7 @@ enum StylesheetOverflow {
 }
 
 /// position
-enum StylesheetPosition {
+enum ViewStylesPosition {
   ///
   absolute,
 
@@ -107,7 +107,7 @@ enum StylesheetPosition {
 }
 
 /// text direction
-enum StylesheetTextDirection {
+enum ViewStylesTextDirection {
   ///
   ltr,
 
@@ -116,7 +116,7 @@ enum StylesheetTextDirection {
 }
 
 /// vertical direction
-enum StylesheetVerticalDirection {
+enum ViewStylesVerticalDirection {
   ///
   up,
 
