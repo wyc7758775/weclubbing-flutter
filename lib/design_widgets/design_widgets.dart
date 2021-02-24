@@ -14,3 +14,9 @@ export 'package:weclubbing/design_widgets/touchable/touchable.dart';
 /// Button 按钮
 export 'package:weclubbing/design_widgets/button/button_types.dart';
 export 'package:weclubbing/design_widgets/button/button.dart';
+
+/// Loading 加载图标
+export 'package:weclubbing/design_widgets/loading/loading_types.dart';
+export 'package:weclubbing/design_widgets/loading/circular.dart';
+export 'package:weclubbing/design_widgets/loading/spinner.dart';
+export 'package:weclubbing/design_widgets/loading/loading.dart';

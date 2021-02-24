@@ -126,9 +126,15 @@ class ButtonExample extends GetView<dynamic> {
                 runSpacing: 12,
                 children: <Widget>[
                   Button(
+                      text: "加载状态",
+                      loading: true,
+                      loadingText: '加载中...',
+                      onPress: () {}),
+                  Button(
                       type: ButtonType.success,
                       text: "加载状态",
                       loading: true,
+                      loadingText: '加载中...',
                       onPress: () {}),
                   Button(
                       type: ButtonType.primary,

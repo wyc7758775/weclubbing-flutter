@@ -2,8 +2,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'package:styled_widget/styled_widget.dart';
-
 import 'package:weclubbing/commons/controllers/theme_controller.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/helpers/enum_helper.dart';
@@ -61,8 +59,8 @@ class Button extends GetView<ThemeController> {
   /// 加载状态提示文字
   final String loadingText;
 
-  /// TODO 加载状态图标类型，可选值为 spinner circular
-  // loadingType
+  /// 加载状态图标类型
+  final LoadingType loadingType;
 
   /// 加载图标大小
   final double loadingSize;
@@ -103,6 +101,7 @@ class Button extends GetView<ThemeController> {
     this.hairline = false,
     this.loading = false,
     this.loadingText,
+    this.loadingType = LoadingType.spinner,
     this.loadingSize,
     this.activeOpacity = 0.4,
     this.underlayColor,
@@ -237,10 +236,10 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 外层样式
-  ViewStyles get touchableStyles {
+  ViewStyles get _styles {
     final _opacity =
         disabled ? themeConfig.components.buttonDisabledOpacity : 1.0;
-    final touchableStyles = ViewStyles(
+    final _styles = ViewStyles(
       flexDirection: ViewStylesFlexDirection.row,
       justifyContentSize: ViewStylesJustifyContentSize.min,
       justifyContent: ViewStylesJustifyContent.center,
@@ -253,22 +252,22 @@ class Button extends GetView<ThemeController> {
       backgroundColor: backgroundColor,
       opacity: _opacity,
     );
-    return touchableStyles.merge(styles);
+    return _styles.merge(styles);
   }
 
   /// 内层样式
-  ViewStyles get touchableContainerStyles {
-    final touchableContainerStyles = ViewStyles(
+  ViewStyles get _containerStyles {
+    final _containerStyles = ViewStyles(
       flexDirection: ViewStylesFlexDirection.row,
       justifyContentSize: ViewStylesJustifyContentSize.min,
       justifyContent: ViewStylesJustifyContent.center,
       alignItems: ViewStylesAlignItems.center,
     );
-    return touchableContainerStyles.merge(containerStyles);
+    return _containerStyles.merge(containerStyles);
   }
 
   /// 加载内容样式
-  ViewStyles get loadingContentStyles {
+  ViewStyles get _loadingContentStyles {
     return ViewStyles(
       flexDirection: ViewStylesFlexDirection.row,
       justifyContentSize: ViewStylesJustifyContentSize.min,
@@ -277,36 +276,33 @@ class Button extends GetView<ThemeController> {
     );
   }
 
-  /// 加载外层样式
-  ViewStyles get loadingContainerStyles {
-    return ViewStyles(
-      flexDirection: ViewStylesFlexDirection.row,
-      justifyContentSize: ViewStylesJustifyContentSize.min,
-      justifyContent: ViewStylesJustifyContent.center,
-      alignItems: ViewStylesAlignItems.center,
-      width: loadingSquareSize,
-      height: loadingSquareSize,
-    );
-  }
-
-  /// 加载文字外层样式
-  ViewStyles get loadingTextContainerStyles {
-    return ViewStyles(
-      flexDirection: ViewStylesFlexDirection.row,
-      justifyContentSize: ViewStylesJustifyContentSize.min,
-      justifyContent: ViewStylesJustifyContent.center,
-      alignItems: ViewStylesAlignItems.center,
-      marginLeft: themeConfig.base.spaceSm,
-    );
+  /// 文字外层样式
+  ViewStyles get _loadingTextViewContainerStyles {
+    double value = 0;
+    switch (size) {
+      case ButtonSize.mini:
+        value = themeConfig.base.spaceXs;
+        break;
+      case ButtonSize.small:
+        value = themeConfig.base.spaceXs;
+        break;
+      case ButtonSize.normal:
+        value = themeConfig.base.spaceXs;
+        break;
+      case ButtonSize.large:
+        value = themeConfig.base.spaceSm;
+        break;
+    }
+    return ViewStyles(marginLeft: value);
   }
 
   /// 文字样式
-  TextViewStyles get loadingTextStyles {
-    final loadingTextStyles = TextViewStyles(
+  TextViewStyles get _textViewStyles {
+    final _textViewStyles = TextViewStyles(
       color: fontColor,
       fontSize: fontSize,
     );
-    return loadingTextStyles.merge(textViewStyles);
+    return _textViewStyles.merge(textViewStyles);
   }
 
   /// 点击回调
@@ -329,25 +325,17 @@ class Button extends GetView<ThemeController> {
   /// 加载中
   Widget buildLoading() {
     return View(
-      styles: loadingContentStyles,
+      styles: _loadingContentStyles,
       children: [
-        View(
-          styles: loadingContainerStyles,
-          children: [
-            CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation(fontColor),
-              backgroundColor: backgroundColor,
-              strokeWidth: themeConfig.base.borderWidthBase,
-            ).constrained(width: loadingSquareSize, height: loadingSquareSize),
-          ],
+        Loading(
+          type: loadingType,
+          size: loadingSquareSize,
+          text: loadingText,
+          color: fontColor,
+          circularBackgroundColor: backgroundColor,
+          textViewContainerStyles: _loadingTextViewContainerStyles,
+          textViewStyles: _textViewStyles,
         ),
-        if (loadingText != null)
-          View(
-            styles: loadingTextContainerStyles,
-            children: [
-              TextView(text: loadingText, styles: loadingTextStyles),
-            ],
-          ),
       ],
     );
   }
@@ -358,17 +346,17 @@ class Button extends GetView<ThemeController> {
     // 是否可点击
     final clickable = !disabled && !loading;
     return Touchable(
-      styles: touchableStyles,
+      styles: _styles,
       activeOpacity: activeOpacity,
       underlayColor: underlayColor ?? backgroundColor,
       onPress: clickable ? handlePress : null,
       onLongPress: clickable ? handleLongPress : null,
       child: View(
-        styles: touchableContainerStyles,
+        styles: _containerStyles,
         children: [
           if (loading) buildLoading(),
           if (!loading && text != null)
-            TextView(text: text, styles: loadingTextStyles),
+            TextView(text: text, styles: _textViewStyles),
         ],
       ),
     );
