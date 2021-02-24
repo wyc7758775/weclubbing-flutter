@@ -35,7 +35,7 @@ mixin TextViewExampleStyles {
         textDecorationLine: TextViewDecorationLine.underline,
         textDecorationStyle: TextViewDecorationStyle.wavy,
         textDecorationColor: Colors.red,
-        writingDirection: TextViewWritingDirection.rtl,
+        textDirection: TextViewTextDirection.rtl,
         wrap: TextViewWrap.wrap,
         overflow: TextViewOverflow.ellipsis,
         maxLines: 3,

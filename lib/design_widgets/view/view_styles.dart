@@ -129,10 +129,19 @@ class ViewStyles with Diagnosticable {
   final int zIndex;
 
   ///
-  // final ShadowStyles shadow;
+  final BoxShadow shadow;
+
+  ///
+  final List<BoxShadow> shadows;
 
   ///
   final Color backgroundColor;
+
+  ///
+  final Gradient backgroundGradient;
+
+  ///
+  final DecorationImage backgroundImage;
 
   ///
   final Color borderBottomColor;
@@ -216,8 +225,11 @@ class ViewStyles with Diagnosticable {
     this.verticalDirection = ViewStylesVerticalDirection.down,
     this.width,
     this.zIndex = 0,
-    // this.shadow,
+    this.shadow,
+    this.shadows,
     this.backgroundColor,
+    this.backgroundGradient,
+    this.backgroundImage,
     this.borderBottomColor,
     this.borderBottomLeftRadius,
     this.borderBottomRightRadius,
@@ -394,7 +406,7 @@ class ViewStyles with Diagnosticable {
       // break;
       case ViewStylesAlignItems.baseline:
       // TODO
-      //   break;
+      // break;
       default:
         value = WrapCrossAlignment.start;
     }
@@ -562,6 +574,17 @@ class ViewStyles with Diagnosticable {
     return BorderRadius.zero;
   }
 
+  /// 阴影
+  List<BoxShadow> get nativeBoxShadowList {
+    if (shadows != null && shadows.isNotEmpty) {
+      return shadows;
+    }
+    if (shadow != null) {
+      return [shadow];
+    }
+    return null;
+  }
+
   ///
   ViewStyles copyWith({
     ViewStylesAlignItems alignItems,
@@ -605,8 +628,11 @@ class ViewStyles with Diagnosticable {
     ViewStylesVerticalDirection verticalDirection,
     double width,
     int zIndex,
-    // ShadowStyles shadow,
+    BoxShadow shadow,
+    List<BoxShadow> shadows,
     Color backgroundColor,
+    Gradient backgroundGradient,
+    DecorationImage backgroundImage,
     Color borderBottomColor,
     double borderBottomLeftRadius,
     double borderBottomRightRadius,
@@ -666,8 +692,11 @@ class ViewStyles with Diagnosticable {
           ViewStylesVerticalDirection.down,
       width: width ?? this.width,
       zIndex: zIndex ?? this.zIndex ?? 0,
-      // shadow: shadow ?? this.shadow,
+      shadow: shadow ?? this.shadow,
+      shadows: shadows ?? this.shadows,
       backgroundColor: backgroundColor ?? this.backgroundColor,
+      backgroundGradient: backgroundGradient ?? this.backgroundGradient,
+      backgroundImage: backgroundImage ?? this.backgroundImage,
       borderBottomColor: borderBottomColor ?? this.borderBottomColor,
       borderBottomLeftRadius:
           borderBottomLeftRadius ?? this.borderBottomLeftRadius,
@@ -730,8 +759,11 @@ class ViewStyles with Diagnosticable {
       verticalDirection: other?.verticalDirection,
       width: other?.width,
       zIndex: other?.zIndex,
-      // shadow: other?.shadow,
+      shadow: other?.shadow,
+      shadows: other?.shadows,
       backgroundColor: other?.backgroundColor,
+      backgroundGradient: other?.backgroundGradient,
+      backgroundImage: other?.backgroundImage,
       borderBottomColor: other?.borderBottomColor,
       borderBottomLeftRadius: other?.borderBottomLeftRadius,
       borderBottomRightRadius: other?.borderBottomRightRadius,
@@ -813,9 +845,14 @@ class ViewStyles with Diagnosticable {
         "verticalDirection", verticalDirection));
     properties.add(DiagnosticsProperty<double>("width", width));
     properties.add(DiagnosticsProperty<int>("zIndex", zIndex));
-    // properties.add(DiagnosticsProperty<ShadowStyles>("shadow", shadow));
+    properties.add(DiagnosticsProperty<BoxShadow>("shadow", shadow));
+    properties.add(DiagnosticsProperty<List<BoxShadow>>("shadows", shadows));
     properties
         .add(DiagnosticsProperty<Color>("backgroundColor", backgroundColor));
+    properties.add(DiagnosticsProperty<Gradient>(
+        "backgroundGradient", backgroundGradient));
+    properties.add(DiagnosticsProperty<DecorationImage>(
+        "backgroundImage", backgroundImage));
     properties.add(
         DiagnosticsProperty<Color>("borderBottomColor", borderBottomColor));
     properties.add(DiagnosticsProperty<double>(

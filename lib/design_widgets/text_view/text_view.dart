@@ -24,8 +24,8 @@ class TextView extends GetView<ThemeController> {
   ///
   final Locale locale;
 
-  /// 文字组件
-  // final List<Widget> children;
+  /// 文字列表
+  final List<InlineSpan> children;
 
   /// 构造
   const TextView({
@@ -34,202 +34,8 @@ class TextView extends GetView<ThemeController> {
     this.type = TextViewType.t5,
     this.styles,
     this.locale,
-    // this.children,
+    this.children,
   }) : super(key: key);
-
-  /// fontStyle
-  FontStyle get fontStyle {
-    FontStyle value;
-    switch (styles?.fontStyle) {
-      case TextViewFontStyle.normal:
-        value = FontStyle.normal;
-        break;
-      case TextViewFontStyle.italic:
-        value = FontStyle.italic;
-        break;
-      default:
-        value = FontStyle.normal;
-    }
-    return value;
-  }
-
-  /// textBaseline
-  TextBaseline get textBaseline {
-    TextBaseline value;
-    switch (styles?.baseline) {
-      case TextViewBaseLine.alphabetic:
-        value = TextBaseline.alphabetic;
-        break;
-      case TextViewBaseLine.ideographic:
-        value = TextBaseline.ideographic;
-        break;
-      default:
-        value = TextBaseline.alphabetic;
-    }
-    return value;
-  }
-
-  /// fontVariant
-  List<FontFeature> get fontVariant {
-    final List<FontFeature> value = [];
-    if (styles?.fontVariant != null && styles.fontVariant.isNotEmpty) {
-      for (final fv in styles?.fontVariant) {
-        switch (fv) {
-          case TextViewFontVariant.smallCaps:
-            value.add(const FontFeature.enable('smcp'));
-            break;
-          case TextViewFontVariant.oldstyleNums:
-            value.add(const FontFeature.oldstyleFigures());
-            break;
-          case TextViewFontVariant.liningNums:
-            value.add(const FontFeature.enable('lnum'));
-            break;
-          case TextViewFontVariant.tabularNums:
-            value.add(const FontFeature.tabularFigures());
-            break;
-          case TextViewFontVariant.proportionalNums:
-            value.add(const FontFeature.proportionalFigures());
-            break;
-        }
-      }
-    }
-    return value;
-  }
-
-  /// fontWeight
-  FontWeight get fontWeight {
-    FontWeight value;
-    switch (styles?.fontWeight) {
-      case TextViewFontWeight.normal:
-        value = FontWeight.normal;
-        break;
-      case TextViewFontWeight.bold:
-        value = FontWeight.bold;
-        break;
-      case TextViewFontWeight.fw100:
-        value = FontWeight.w100;
-        break;
-      case TextViewFontWeight.fw200:
-        value = FontWeight.w200;
-        break;
-      case TextViewFontWeight.fw300:
-        value = FontWeight.w300;
-        break;
-      case TextViewFontWeight.fw400:
-        value = FontWeight.w400;
-        break;
-      case TextViewFontWeight.fw500:
-        value = FontWeight.w500;
-        break;
-      case TextViewFontWeight.fw600:
-        value = FontWeight.w600;
-        break;
-      case TextViewFontWeight.fw700:
-        value = FontWeight.w700;
-        break;
-      case TextViewFontWeight.fw800:
-        value = FontWeight.w800;
-        break;
-      case TextViewFontWeight.fw900:
-        value = FontWeight.w900;
-        break;
-      default:
-        value = FontWeight.normal;
-        break;
-    }
-    return value;
-  }
-
-  /// textAlign
-  TextAlign get textAlign {
-    TextAlign value;
-    switch (styles?.textAlign) {
-      case TextViewTextAlign.auto:
-        value = TextAlign.left;
-        break;
-      case TextViewTextAlign.left:
-        value = TextAlign.left;
-        break;
-      case TextViewTextAlign.right:
-        value = TextAlign.right;
-        break;
-      case TextViewTextAlign.center:
-        value = TextAlign.center;
-        break;
-      case TextViewTextAlign.justify:
-        value = TextAlign.justify;
-        break;
-      default:
-        value = TextAlign.left;
-    }
-    return value;
-  }
-
-  /// textDecorationLine
-  TextDecoration get textDecorationLine {
-    TextDecoration value;
-    switch (styles?.textDecorationLine) {
-      case TextViewDecorationLine.none:
-        value = TextDecoration.none;
-        break;
-      case TextViewDecorationLine.underline:
-        value = TextDecoration.underline;
-        break;
-      case TextViewDecorationLine.lineThrough:
-        value = TextDecoration.lineThrough;
-        break;
-      case TextViewDecorationLine.underlineLineThrough:
-        value = TextDecoration.overline;
-        break;
-      default:
-        value = TextDecoration.none;
-    }
-    return value;
-  }
-
-  /// textDecorationStyle
-  TextDecorationStyle get textDecorationStyle {
-    TextDecorationStyle value;
-    switch (styles?.textDecorationStyle) {
-      case TextViewDecorationStyle.solid:
-        value = TextDecorationStyle.solid;
-        break;
-      case TextViewDecorationStyle.double:
-        value = TextDecorationStyle.double;
-        break;
-      case TextViewDecorationStyle.dotted:
-        value = TextDecorationStyle.dotted;
-        break;
-      case TextViewDecorationStyle.dashed:
-        value = TextDecorationStyle.dashed;
-        break;
-      case TextViewDecorationStyle.wavy:
-        value = TextDecorationStyle.wavy;
-        break;
-      default:
-        value = TextDecorationStyle.solid;
-    }
-    return value;
-  }
-
-  /// writingDirection
-  TextDirection get writingDirection {
-    TextDirection value;
-    switch (styles?.writingDirection) {
-      case TextViewWritingDirection.auto:
-        value = TextDirection.ltr;
-        break;
-      case TextViewWritingDirection.ltr:
-        value = TextDirection.ltr;
-        break;
-      case TextViewWritingDirection.rtl:
-        value = TextDirection.rtl;
-        break;
-      default:
-        value = TextDirection.ltr;
-    }
-    return value;
-  }
 
   /// 样式
   TextStyle get styleFromType {
@@ -277,19 +83,19 @@ class TextView extends GetView<ThemeController> {
       color: styles?.color ?? styleFromType?.color ?? Colors.black,
       backgroundColor: styles?.backgroundColor ?? Colors.transparent,
       fontSize: styles?.fontSize ?? styleFromType?.fontSize ?? 16,
-      fontWeight: fontWeight ?? styleFromType?.fontWeight ?? FontWeight.normal,
-      fontStyle: fontStyle,
+      fontWeight: styles?.nativeFontWeight,
+      fontStyle: styles?.nativeFontStyle,
       letterSpacing: styles?.letterSpacing,
       wordSpacing: styles?.wordSpacing,
-      textBaseline: textBaseline,
+      textBaseline: styles?.nativeTextBaseline,
       height: styles?.lineHeight,
       // foreground: foreground,
       // background: background,
-      // shadows: shadows,
-      fontFeatures: fontVariant,
-      decoration: textDecorationLine,
+      shadows: styles?.nativeShadowList,
+      fontFeatures: styles?.nativeFontFeatureList,
+      decoration: styles?.nativeTextDecoration,
       decorationColor: styles?.textDecorationColor,
-      decorationStyle: textDecorationStyle,
+      decorationStyle: styles?.nativeTextDecorationStyle,
       fontFamily: styles?.fontFamily,
       fontFamilyFallback: styles?.fontFamilyFallback,
       package: styles?.fontFamilyPackage,
@@ -334,29 +140,43 @@ class TextView extends GetView<ThemeController> {
     return value;
   }
 
-  /// 渲染
-  Widget renderTextView() {
+  /// 构建渲染
+  @override
+  Widget build(BuildContext context) {
+    if (children != null && children.isNotEmpty) {
+      return RichText(
+        text: TextSpan(
+          text: text,
+          style: style,
+          children: children,
+        ),
+        strutStyle: styles?.strutStyle,
+        textAlign: styles?.nativeTextAlign,
+        textDirection: styles?.nativeTextDirection,
+        locale: locale,
+        softWrap: wrap,
+        overflow: overflow,
+        textScaleFactor: styles?.scaleFactor,
+        maxLines: styles?.maxLines,
+        // String semanticsLabel,
+        textWidthBasis: styles?.nativeTextWidthBasis,
+      );
+    }
     final styledWidget = Styled.text(
       text,
       style: style,
-      // StrutStyle strutStyle,
-      textAlign: textAlign,
-      textDirection: writingDirection,
+      strutStyle: styles?.strutStyle,
+      textAlign: styles?.nativeTextAlign,
+      textDirection: styles?.nativeTextDirection,
       locale: locale,
       softWrap: wrap,
       overflow: overflow,
       textScaleFactor: styles?.scaleFactor,
       maxLines: styles?.maxLines,
       // String semanticsLabel,
-      // TextWidthBasis textWidthBasis,
+      textWidthBasis: styles?.nativeTextWidthBasis,
     );
     return styledWidget;
-  }
-
-  /// 构建
-  @override
-  Widget build(BuildContext context) {
-    return renderTextView();
   }
 
   @override
@@ -367,6 +187,6 @@ class TextView extends GetView<ThemeController> {
     properties.add(DiagnosticsProperty<TextViewType>('type', type));
     properties.add(DiagnosticsProperty<TextViewStyles>('styles', styles));
     properties.add(DiagnosticsProperty<Locale>('locale', locale));
-    // properties.add(DiagnosticsProperty<List<Widget>>('children', children));
+    properties.add(DiagnosticsProperty<List<InlineSpan>>('children', children));
   }
 }

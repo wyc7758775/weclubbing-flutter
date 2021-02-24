@@ -27,12 +27,17 @@ mixin ViewExampleStyles {
         width: 300,
         height: 150,
         borderWidth: 1,
-        overflow: ViewStylesOverflow.hidden,
+        // overflow: ViewStylesOverflow.hidden,
         // paddingHorizontal: 200,
         // opacity: 0.5,
         // elevation: 100,
         // borderRadius: 150,
         backgroundColor: Colors.red,
+        shadow: const BoxShadow(
+          color: Colors.green,
+          offset: Offset(10, 10),
+          blurRadius: 10,
+        ),
       );
 
   ///
@@ -52,6 +57,11 @@ mixin ViewExampleStyles {
         width: 50,
         height: 50,
         backgroundColor: Colors.green,
+        shadow: const BoxShadow(
+          color: Colors.green,
+          offset: Offset.zero,
+          blurRadius: 10,
+        ),
       );
 
   ///
@@ -60,6 +70,11 @@ mixin ViewExampleStyles {
         width: 40,
         height: 40,
         backgroundColor: Colors.yellow,
+        shadow: const BoxShadow(
+          color: Colors.green,
+          offset: Offset.zero,
+          blurRadius: 10,
+        ),
       );
 }
 

@@ -93,15 +93,14 @@ class View extends GetView<ThemeController> {
 
     styledWidget = styledWidget.decorated(
       color: styles?.backgroundColor,
-      // DecorationImage image,
+      image: styles?.backgroundImage,
       border: styles?.nativeBorder,
       borderRadius: styles?.nativeBorderRadius,
-      // TODO
-      // List<BoxShadow> boxShadow,
-      // Gradient gradient,
+      boxShadow: styles?.nativeBoxShadowList,
+      gradient: styles?.backgroundGradient,
       // BlendMode backgroundBlendMode,
-      // shape: BoxShape.rectangle,
-      // DecorationPosition position = DecorationPosition.background,
+      shape: BoxShape.rectangle,
+      position: DecorationPosition.background,
     );
 
     if (styles?.overflow == ViewStylesOverflow.hidden) {

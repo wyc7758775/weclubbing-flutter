@@ -155,7 +155,7 @@ enum TextViewFontVariant {
 }
 
 ///
-enum TextViewWritingDirection {
+enum TextViewTextDirection {
   ///
   auto,
 
@@ -164,6 +164,15 @@ enum TextViewWritingDirection {
 
   ///
   rtl,
+}
+
+///
+enum TextViewTextWidthBasis {
+  ///
+  parent,
+
+  ///
+  longestLine
 }
 
 ///
