@@ -11,7 +11,6 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 ///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetButtonExample)
 class ButtonExample extends GetView<dynamic> {
-
   ///
   Widget title(String title) {
     return Padding(
@@ -59,13 +58,13 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(text: "默认按钮", onClick: () {}),
+                  Button(text: "默认按钮", onPress: () {}),
                   Button(
-                      type: ButtonType.primary, text: "主要按钮", onClick: () {}),
+                      type: ButtonType.primary, text: "主要按钮", onPress: () {}),
                   Button(
-                      type: ButtonType.success, text: "成功按钮", onClick: () {}),
-                  Button(type: ButtonType.danger, text: "危险按钮", onClick: () {}),
-                  Button(type: ButtonType.warning, text: "警告按钮", onClick: () {})
+                      type: ButtonType.success, text: "成功按钮", onPress: () {}),
+                  Button(type: ButtonType.danger, text: "危险按钮", onPress: () {}),
+                  Button(type: ButtonType.warning, text: "警告按钮", onPress: () {})
                 ],
               ),
               title("朴素按钮"),
@@ -77,12 +76,12 @@ class ButtonExample extends GetView<dynamic> {
                       type: ButtonType.success,
                       text: "朴素按钮",
                       plain: true,
-                      onClick: () {}),
+                      onPress: () {}),
                   Button(
                       type: ButtonType.primary,
                       text: "朴素按钮",
                       plain: true,
-                      onClick: () {}),
+                      onPress: () {}),
                 ],
               ),
               title("细边框"),
@@ -95,13 +94,13 @@ class ButtonExample extends GetView<dynamic> {
                       text: "朴素按钮",
                       plain: true,
                       hairline: true,
-                      onClick: () {}),
+                      onPress: () {}),
                   Button(
                       type: ButtonType.primary,
                       text: "朴素按钮",
                       plain: true,
                       hairline: true,
-                      onClick: () {}),
+                      onPress: () {}),
                 ],
               ),
               title("禁用状态"),
@@ -113,32 +112,32 @@ class ButtonExample extends GetView<dynamic> {
                       type: ButtonType.success,
                       text: "禁用状态",
                       disabled: true,
-                      onClick: () {}),
+                      onPress: () {}),
                   Button(
                       type: ButtonType.primary,
                       text: "禁用状态",
                       disabled: true,
-                      onClick: () {}),
+                      onPress: () {}),
                 ],
               ),
-              // title("加载状态"),
-              // Wrap(
-              //   spacing: 12,
-              //   runSpacing: 12,
-              //   children: <Widget>[
-              //     Button(
-              //         type: ButtonType.success,
-              //         text: "加载状态",
-              //         loading: true,
-              //         onClick: () {}),
-              //     Button(
-              //         type: ButtonType.primary,
-              //         text: "加载状态",
-              //         loading: true,
-              //         loadingText: '加载中...',
-              //         onClick: () {}),
-              //   ],
-              // ),
+              title("加载状态"),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: <Widget>[
+                  Button(
+                      type: ButtonType.success,
+                      text: "加载状态",
+                      loading: true,
+                      onPress: () {}),
+                  Button(
+                      type: ButtonType.primary,
+                      text: "加载状态",
+                      loading: true,
+                      loadingText: '加载中...',
+                      onPress: () {}),
+                ],
+              ),
               title("按钮形状"),
               Wrap(
                 spacing: 12,
@@ -148,12 +147,12 @@ class ButtonExample extends GetView<dynamic> {
                       type: ButtonType.success,
                       text: "方形按钮",
                       square: true,
-                      onClick: () {}),
+                      onPress: () {}),
                   Button(
                       type: ButtonType.primary,
                       text: "圆形按钮",
                       round: true,
-                      onClick: () {}),
+                      onPress: () {}),
                 ],
               ),
               // TODO 图标按钮
@@ -167,22 +166,22 @@ class ButtonExample extends GetView<dynamic> {
                       type: ButtonType.success,
                       size: ButtonSize.large,
                       text: "大号按钮",
-                      onClick: () {}),
+                      onPress: () {}),
                   Button(
                       type: ButtonType.success,
                       size: ButtonSize.normal,
                       text: "普通按钮",
-                      onClick: () {}),
+                      onPress: () {}),
                   Button(
                       type: ButtonType.success,
                       size: ButtonSize.small,
                       text: "小型按钮",
-                      onClick: () {}),
+                      onPress: () {}),
                   Button(
                       type: ButtonType.success,
                       size: ButtonSize.mini,
                       text: "迷你按钮",
-                      onClick: () {}),
+                      onPress: () {}),
                 ],
               ),
               title("块级元素"),
@@ -195,7 +194,7 @@ class ButtonExample extends GetView<dynamic> {
                       size: ButtonSize.large,
                       text: "块级元素",
                       block: true,
-                      onClick: () {}),
+                      onPress: () {}),
                 ],
               ),
               // title("自定义颜色"),
@@ -208,14 +207,14 @@ class ButtonExample extends GetView<dynamic> {
               //         size: ButtonSize.large,
               //         text: "单色按钮",
               //         color: const Color(0xFF7232DD),
-              //         onClick: () {}),
+              //         onPress: () {}),
               //     Button(
               //         type: ButtonType.success,
               //         size: ButtonSize.large,
               //         text: "单色按钮",
               //         color: const Color(0xFF7232DD),
               //         plain: true,
-              //         onClick: () {}),
+              //         onPress: () {}),
               //     Button(
               //         type: ButtonType.normal,
               //         size: ButtonSize.large,
@@ -225,7 +224,7 @@ class ButtonExample extends GetView<dynamic> {
               //             end: Alignment.bottomCenter,
               //             colors: [Colors.blueAccent, Colors.redAccent]),
               //         plain: true,
-              //         onClick: () {}),
+              //         onPress: () {}),
               //     Button(
               //         type: ButtonType.normal,
               //         size: ButtonSize.large,
@@ -234,7 +233,7 @@ class ButtonExample extends GetView<dynamic> {
               //             radius: 2,
               //             colors: [Colors.blueAccent, Colors.redAccent]),
               //         plain: true,
-              //         onClick: () {}),
+              //         onPress: () {}),
               //   ],
               // ),
             ],

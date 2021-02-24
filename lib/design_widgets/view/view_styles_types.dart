@@ -88,6 +88,15 @@ enum ViewStylesJustifyContent {
   spaceEvenly
 }
 
+/// justifyContent
+enum ViewStylesJustifyContentSize {
+  ///
+  min,
+
+  ///
+  max
+}
+
 /// direction
 enum ViewStylesOverflow {
   ///

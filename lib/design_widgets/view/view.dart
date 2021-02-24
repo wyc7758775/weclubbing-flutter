@@ -186,7 +186,7 @@ class View extends GetView<ThemeController> {
                 (styles.isRowReverse ? children.reversed.toList() : children)
                     .toRow(
               mainAxisAlignment: styles?.nativeMainAxisAlignment,
-              mainAxisSize: MainAxisSize.max,
+              mainAxisSize: styles?.nativeMainAxisSize,
               crossAxisAlignment: styles?.nativeCrossAxisAlignment,
               textDirection: styles?.nativeTextDirection,
               verticalDirection: styles?.nativeVerticalDirection,
@@ -197,7 +197,7 @@ class View extends GetView<ThemeController> {
                 (styles.isColumnReverse ? children.reversed.toList() : children)
                     .toColumn(
               mainAxisAlignment: styles?.nativeMainAxisAlignment,
-              mainAxisSize: MainAxisSize.max,
+              mainAxisSize: styles?.nativeMainAxisSize,
               crossAxisAlignment: styles?.nativeCrossAxisAlignment,
               textDirection: styles?.nativeTextDirection,
               verticalDirection: styles?.nativeVerticalDirection,

@@ -45,6 +45,9 @@ class ViewStyles with Diagnosticable {
   final ViewStylesJustifyContent justifyContent;
 
   ///
+  final ViewStylesJustifyContentSize justifyContentSize;
+
+  ///
   final double left;
 
   ///
@@ -185,6 +188,7 @@ class ViewStyles with Diagnosticable {
     this.flexWrap = ViewStylesFlexWrap.nowrap,
     this.height,
     this.justifyContent,
+    this.justifyContentSize,
     this.left,
     this.margin,
     this.marginBottom,
@@ -397,6 +401,22 @@ class ViewStyles with Diagnosticable {
     return value;
   }
 
+  /// 非换行-主轴大小 justifyContentSize
+  MainAxisSize get nativeMainAxisSize {
+    MainAxisSize value;
+    switch (justifyContentSize) {
+      case ViewStylesJustifyContentSize.min:
+        value = MainAxisSize.min;
+        break;
+      case ViewStylesJustifyContentSize.max:
+        value = MainAxisSize.max;
+        break;
+      default:
+        value = MainAxisSize.max;
+    }
+    return value;
+  }
+
   /// 非换行-主轴 justifyContent
   MainAxisAlignment get nativeMainAxisAlignment {
     MainAxisAlignment value;
@@ -557,6 +577,7 @@ class ViewStyles with Diagnosticable {
     ViewStylesFlexWrap flexWrap,
     double height,
     ViewStylesJustifyContent justifyContent,
+    ViewStylesJustifyContentSize justifyContentSize,
     double left,
     double margin,
     double marginBottom,
@@ -614,6 +635,7 @@ class ViewStyles with Diagnosticable {
       flexWrap: flexWrap ?? this.flexWrap ?? ViewStylesFlexWrap.nowrap,
       height: height ?? this.height,
       justifyContent: justifyContent ?? this.justifyContent,
+      justifyContentSize: justifyContentSize ?? this.justifyContentSize,
       left: left ?? this.left,
       margin: margin ?? this.margin,
       marginBottom: marginBottom ?? this.marginBottom,
@@ -667,61 +689,62 @@ class ViewStyles with Diagnosticable {
   ///
   ViewStyles merge(ViewStyles other) {
     return copyWith(
-      alignItems: other.alignItems,
-      borderBottomWidth: other.borderBottomWidth,
-      borderLeftWidth: other.borderLeftWidth,
-      borderRightWidth: other.borderRightWidth,
-      borderTopWidth: other.borderTopWidth,
-      borderWidth: other.borderWidth,
-      bottom: other.bottom,
-      display: other.display,
-      flex: other.flex,
-      flexDirection: other.flexDirection,
-      flexWrap: other.flexWrap,
-      height: other.height,
-      justifyContent: other.justifyContent,
-      left: other.left,
-      margin: other.margin,
-      marginBottom: other.marginBottom,
-      marginHorizontal: other.marginHorizontal,
-      marginLeft: other.marginLeft,
-      marginRight: other.marginRight,
-      marginTop: other.marginTop,
-      marginVertical: other.marginVertical,
-      maxHeight: other.maxHeight,
-      maxWidth: other.maxWidth,
-      minHeight: other.minHeight,
-      minWidth: other.minWidth,
-      overflow: other.overflow,
-      padding: other.padding,
-      paddingBottom: other.paddingBottom,
-      paddingHorizontal: other.paddingHorizontal,
-      paddingLeft: other.paddingLeft,
-      paddingRight: other.paddingRight,
-      paddingTop: other.paddingTop,
-      paddingVertical: other.paddingVertical,
-      position: other.position,
-      right: other.right,
-      textDirection: other.textDirection,
-      top: other.top,
-      verticalDirection: other.verticalDirection,
-      width: other.width,
-      zIndex: other.zIndex,
-      // shadow: other.shadow,
-      backgroundColor: other.backgroundColor,
-      borderBottomColor: other.borderBottomColor,
-      borderBottomLeftRadius: other.borderBottomLeftRadius,
-      borderBottomRightRadius: other.borderBottomRightRadius,
-      borderColor: other.borderColor,
-      borderLeftColor: other.borderLeftColor,
-      borderRadius: other.borderRadius,
-      borderRightColor: other.borderRightColor,
-      borderStyle: other.borderStyle,
-      borderTopColor: other.borderTopColor,
-      borderTopLeftRadius: other.borderTopLeftRadius,
-      borderTopRightRadius: other.borderTopRightRadius,
-      opacity: other.opacity,
-      elevation: other.elevation,
+      alignItems: other?.alignItems,
+      borderBottomWidth: other?.borderBottomWidth,
+      borderLeftWidth: other?.borderLeftWidth,
+      borderRightWidth: other?.borderRightWidth,
+      borderTopWidth: other?.borderTopWidth,
+      borderWidth: other?.borderWidth,
+      bottom: other?.bottom,
+      display: other?.display,
+      flex: other?.flex,
+      flexDirection: other?.flexDirection,
+      flexWrap: other?.flexWrap,
+      height: other?.height,
+      justifyContent: other?.justifyContent,
+      justifyContentSize: other?.justifyContentSize,
+      left: other?.left,
+      margin: other?.margin,
+      marginBottom: other?.marginBottom,
+      marginHorizontal: other?.marginHorizontal,
+      marginLeft: other?.marginLeft,
+      marginRight: other?.marginRight,
+      marginTop: other?.marginTop,
+      marginVertical: other?.marginVertical,
+      maxHeight: other?.maxHeight,
+      maxWidth: other?.maxWidth,
+      minHeight: other?.minHeight,
+      minWidth: other?.minWidth,
+      overflow: other?.overflow,
+      padding: other?.padding,
+      paddingBottom: other?.paddingBottom,
+      paddingHorizontal: other?.paddingHorizontal,
+      paddingLeft: other?.paddingLeft,
+      paddingRight: other?.paddingRight,
+      paddingTop: other?.paddingTop,
+      paddingVertical: other?.paddingVertical,
+      position: other?.position,
+      right: other?.right,
+      textDirection: other?.textDirection,
+      top: other?.top,
+      verticalDirection: other?.verticalDirection,
+      width: other?.width,
+      zIndex: other?.zIndex,
+      // shadow: other?.shadow,
+      backgroundColor: other?.backgroundColor,
+      borderBottomColor: other?.borderBottomColor,
+      borderBottomLeftRadius: other?.borderBottomLeftRadius,
+      borderBottomRightRadius: other?.borderBottomRightRadius,
+      borderColor: other?.borderColor,
+      borderLeftColor: other?.borderLeftColor,
+      borderRadius: other?.borderRadius,
+      borderRightColor: other?.borderRightColor,
+      borderStyle: other?.borderStyle,
+      borderTopColor: other?.borderTopColor,
+      borderTopLeftRadius: other?.borderTopLeftRadius,
+      borderTopRightRadius: other?.borderTopRightRadius,
+      opacity: other?.opacity,
+      elevation: other?.elevation,
     );
   }
 
@@ -753,6 +776,8 @@ class ViewStyles with Diagnosticable {
     properties.add(DiagnosticsProperty<double>("height", height));
     properties.add(DiagnosticsProperty<ViewStylesJustifyContent>(
         "justifyContent", justifyContent));
+    properties.add(DiagnosticsProperty<ViewStylesJustifyContentSize>(
+        "justifyContentSize", justifyContentSize));
     properties.add(DiagnosticsProperty<double>("left", left));
     properties.add(DiagnosticsProperty<double>("margin", margin));
     properties.add(DiagnosticsProperty<double>("marginBottom", marginBottom));

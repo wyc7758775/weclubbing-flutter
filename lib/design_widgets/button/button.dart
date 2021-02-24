@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+
 import 'package:styled_widget/styled_widget.dart';
 
 import 'package:weclubbing/commons/controllers/theme_controller.dart';
@@ -6,7 +9,7 @@ import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/helpers/enum_helper.dart';
 import 'package:weclubbing/commons/theme/theme_config.dart';
 
-import 'package:weclubbing/design_widgets/button/button_types.dart';
+import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 按钮
 class Button extends GetView<ThemeController> {
@@ -20,7 +23,7 @@ class Button extends GetView<ThemeController> {
   final String text;
 
   /// 按钮文字样式
-  final TextStyle textStyle;
+  final TextViewStyles textViewStyles;
 
   /// 按钮颜色
   final Color color;
@@ -64,14 +67,23 @@ class Button extends GetView<ThemeController> {
   /// 加载图标大小
   final double loadingSize;
 
-  /// 内边距
-  final EdgeInsets padding;
+  /// 点击透明度
+  final double activeOpacity;
 
-  /// 边框半径
-  final BorderRadius borderRadius;
+  /// 点击背景
+  final Color underlayColor;
+
+  /// 外层样式
+  final ViewStyles styles;
+
+  /// 内层样式
+  final ViewStyles containerStyles;
 
   /// 点击后回调
-  final Function() onClick;
+  final VoidCallback onLongPress;
+
+  /// 长按后回调
+  final VoidCallback onPress;
 
   /// 初始化
   Button({
@@ -79,7 +91,7 @@ class Button extends GetView<ThemeController> {
     this.type = ButtonType.normal,
     this.size = ButtonSize.normal,
     this.text,
-    this.textStyle,
+    this.textViewStyles,
     this.color,
     this.gradientColor,
     this.icon,
@@ -92,9 +104,12 @@ class Button extends GetView<ThemeController> {
     this.loading = false,
     this.loadingText,
     this.loadingSize,
-    this.padding,
-    this.borderRadius,
-    this.onClick,
+    this.activeOpacity = 0.4,
+    this.underlayColor,
+    this.styles,
+    this.containerStyles,
+    this.onPress,
+    this.onLongPress,
   })  : assert(
           size is ButtonSize,
           "button_size_must_be_one_of_mini_small_normal_large".tr,
@@ -111,7 +126,7 @@ class Button extends GetView<ThemeController> {
       controller.themeModel.value.customTheme.themeConfig;
 
   /// 背景颜色
-  Color getBackgroundColorByType() {
+  Color get backgroundColor {
     final Color backgroundColor =
         themeConfig.components.buttonNormalTypeBackgroundColor;
     if (plain) {
@@ -126,7 +141,7 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 边框颜色
-  Color getBorderColorByType() {
+  Color get borderColor {
     final Color borderColor =
         themeConfig.components.buttonNormalTypeBorderColor;
     if (color != null) {
@@ -138,10 +153,10 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 字体颜色
-  Color getFontColorByType() {
+  Color get fontColor {
     final Color color = themeConfig.components.buttonNormalTypeColor;
     if (plain) {
-      return getBorderColorByType();
+      return borderColor;
     }
     final String key =
         'button${enumStringValue(type).capitalizeFirst}TypeColor';
@@ -149,30 +164,27 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 内边距
-  EdgeInsets getPaddingBySize() {
-    if (padding != null) {
-      return padding;
-    }
-    double paddingHorizontal;
+  double get paddingHorizontal {
+    double value = 0;
     switch (size) {
       case ButtonSize.mini:
-        paddingHorizontal = themeConfig.base.spaceXs1;
+        value = themeConfig.base.spaceXs1;
         break;
       case ButtonSize.small:
-        paddingHorizontal = themeConfig.base.spaceXs;
+        value = themeConfig.base.spaceXs;
         break;
       case ButtonSize.normal:
-        paddingHorizontal = themeConfig.base.spaceSm;
+        value = themeConfig.base.spaceSm;
         break;
       case ButtonSize.large:
-        paddingHorizontal = themeConfig.base.spaceLg;
+        value = themeConfig.base.spaceLg;
         break;
     }
-    return EdgeInsets.symmetric(horizontal: paddingHorizontal);
+    return value;
   }
 
   /// 高度
-  double getHeightBySize() {
+  double get height {
     double height;
     final String key =
         'button${enumStringValue(size).capitalizeFirst}SizeHeight';
@@ -180,7 +192,7 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 字体大小
-  double getFontSizeBySize() {
+  double get fontSize {
     double fontSize = themeConfig.base.fontSizeMd;
     switch (size) {
       case ButtonSize.mini:
@@ -200,130 +212,164 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 边框
-  Border getBorder() {
+  double get borderWidth {
     if (gradientColor != null) {
-      return null;
+      return 0;
     }
-    return Border.all(
-      color: getBorderColorByType(),
-      width: hairline
-          ? themeConfig.base.borderWidthHairline
-          : themeConfig.components.buttonBorderWidth,
-    );
+    return hairline
+        ? themeConfig.base.borderWidthHairline
+        : themeConfig.components.buttonBorderWidth;
   }
 
   /// 边框半径
-  BorderRadius getBorderRadius() {
-    if (borderRadius != null) {
-      return borderRadius;
-    }
+  double get borderRadius {
     if (square) {
-      return null;
+      return 0;
     }
-    return BorderRadius.circular(
-      round
-          ? themeConfig.components.buttonRoundBorderRadius
-          : themeConfig.components.buttonBorderRadius,
+    return round
+        ? themeConfig.components.buttonRoundBorderRadius
+        : themeConfig.components.buttonBorderRadius;
+  }
+
+  /// 加载图标大小
+  double get loadingSquareSize {
+    return max<double>(24, loadingSize ?? fontSize);
+  }
+
+  /// 外层样式
+  ViewStyles get touchableStyles {
+    final _opacity =
+        disabled ? themeConfig.components.buttonDisabledOpacity : 1.0;
+    final touchableStyles = ViewStyles(
+      flexDirection: ViewStylesFlexDirection.row,
+      justifyContentSize: ViewStylesJustifyContentSize.min,
+      justifyContent: ViewStylesJustifyContent.center,
+      alignItems: ViewStylesAlignItems.center,
+      height: height,
+      paddingHorizontal: paddingHorizontal,
+      borderWidth: borderWidth,
+      borderColor: borderColor,
+      borderRadius: borderRadius,
+      backgroundColor: backgroundColor,
+      opacity: _opacity,
+    );
+    return touchableStyles.merge(styles);
+  }
+
+  /// 内层样式
+  ViewStyles get touchableContainerStyles {
+    final touchableContainerStyles = ViewStyles(
+      flexDirection: ViewStylesFlexDirection.row,
+      justifyContentSize: ViewStylesJustifyContentSize.min,
+      justifyContent: ViewStylesJustifyContent.center,
+      alignItems: ViewStylesAlignItems.center,
+    );
+    return touchableContainerStyles.merge(containerStyles);
+  }
+
+  /// 加载内容样式
+  ViewStyles get loadingContentStyles {
+    return ViewStyles(
+      flexDirection: ViewStylesFlexDirection.row,
+      justifyContentSize: ViewStylesJustifyContentSize.min,
+      justifyContent: ViewStylesJustifyContent.center,
+      alignItems: ViewStylesAlignItems.center,
+    );
+  }
+
+  /// 加载外层样式
+  ViewStyles get loadingContainerStyles {
+    return ViewStyles(
+      flexDirection: ViewStylesFlexDirection.row,
+      justifyContentSize: ViewStylesJustifyContentSize.min,
+      justifyContent: ViewStylesJustifyContent.center,
+      alignItems: ViewStylesAlignItems.center,
+      width: loadingSquareSize,
+      height: loadingSquareSize,
+    );
+  }
+
+  /// 加载文字外层样式
+  ViewStyles get loadingTextContainerStyles {
+    return ViewStyles(
+      flexDirection: ViewStylesFlexDirection.row,
+      justifyContentSize: ViewStylesJustifyContentSize.min,
+      justifyContent: ViewStylesJustifyContent.center,
+      alignItems: ViewStylesAlignItems.center,
+      marginLeft: themeConfig.base.spaceSm,
     );
   }
 
   /// 文字样式
-  TextStyle getTextStyle() {
-    return textStyle ??
-        TextStyle(color: getFontColorByType(), fontSize: getFontSizeBySize());
+  TextViewStyles get loadingTextStyles {
+    final loadingTextStyles = TextViewStyles(
+      color: fontColor,
+      fontSize: fontSize,
+    );
+    return loadingTextStyles.merge(textViewStyles);
   }
 
   /// 点击回调
-  void handleClick() {
-    if (!disabled && !loading && onClick != null && onClick is Function) {
-      onClick();
+  void handlePress() {
+    if (!disabled && !loading && onPress != null && onPress is Function) {
+      onPress();
+    }
+  }
+
+  /// 长按回调
+  void handleLongPress() {
+    if (!disabled &&
+        !loading &&
+        onLongPress != null &&
+        onLongPress is Function) {
+      onLongPress();
     }
   }
 
   /// 加载中
   Widget buildLoading() {
-    final size = loadingSize ?? getFontSizeBySize();
-    return <Widget>[
-      SizedBox(
-        width: size,
-        height: size,
-        child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation(getFontColorByType()),
-          backgroundColor: getBackgroundColorByType(),
-          strokeWidth: themeConfig.base.borderWidthBase,
+    return View(
+      styles: loadingContentStyles,
+      children: [
+        View(
+          styles: loadingContainerStyles,
+          children: [
+            CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation(fontColor),
+              backgroundColor: backgroundColor,
+              strokeWidth: themeConfig.base.borderWidthBase,
+            ).constrained(width: loadingSquareSize, height: loadingSquareSize),
+          ],
         ),
-      ),
-      if (loadingText != null)
-        Container(
-          margin: EdgeInsets.only(left: themeConfig.base.spaceSm),
-          child: Text(loadingText, style: getTextStyle()),
-        ),
-    ].toRow();
-  }
-
-  /// 内容
-  Widget buildContent() {
-    return Container(
-      height: getHeightBySize(),
-      padding: getPaddingBySize(),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: block ? MainAxisSize.max : MainAxisSize.min,
-        children: <Widget>[
-          if (loading) buildLoading(),
-          if (!loading && text != null) Text(text, style: getTextStyle()),
-        ],
-      ),
+        if (loadingText != null)
+          View(
+            styles: loadingTextContainerStyles,
+            children: [
+              TextView(text: loadingText, styles: loadingTextStyles),
+            ],
+          ),
+      ],
     );
   }
 
   /// 渲染
   @override
   Widget build(BuildContext context) {
-    // 透明度
-    final _opacity =
-        disabled ? themeConfig.components.buttonDisabledOpacity : 1.0;
     // 是否可点击
     final clickable = !disabled && !loading;
-    // 边框半径
-    final _borderRadius = getBorderRadius();
-    // 点击选中颜色
-    final focusColor = !clickable
-        ? themeConfig.colors.transparent
-        : Theme.of(context).focusColor;
-    // 点击高亮颜色
-    final highlightColor = !clickable
-        ? themeConfig.colors.transparent
-        : Theme.of(context).highlightColor;
-    // 点击悬停颜色
-    final hoverColor = !clickable
-        ? themeConfig.colors.transparent
-        : Theme.of(context).hoverColor;
-    // 点击溅射颜色
-    final splashColor = !clickable
-        ? themeConfig.colors.transparent
-        : Theme.of(context).splashColor;
-    return Opacity(
-      opacity: _opacity,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: getBackgroundColorByType(),
-          gradient: gradientColor,
-          border: getBorder(),
-          borderRadius: _borderRadius,
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            focusColor: focusColor,
-            highlightColor: highlightColor,
-            hoverColor: hoverColor,
-            splashColor: splashColor,
-            borderRadius: _borderRadius,
-            onTap: handleClick,
-            child: buildContent(),
-          ),
-        ),
+    return Touchable(
+      styles: touchableStyles,
+      activeOpacity: activeOpacity,
+      underlayColor: underlayColor ?? backgroundColor,
+      onPress: clickable ? handlePress : null,
+      onLongPress: clickable ? handleLongPress : null,
+      child: View(
+        styles: touchableContainerStyles,
+        children: [
+          if (loading) buildLoading(),
+          if (!loading && text != null)
+            TextView(text: text, styles: loadingTextStyles),
+        ],
       ),
     );
   }

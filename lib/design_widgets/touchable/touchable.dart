@@ -139,12 +139,12 @@ class _TouchableState extends State<Touchable>
     _backgroundColorTween.begin = BoxDecoration(
       color: widget.styles?.backgroundColor ?? Colors.transparent,
       border: widget.styles?.nativeBorder,
-      borderRadius: widget.styles.nativeBorderRadius,
+      borderRadius: widget.styles?.nativeBorderRadius,
     );
     _backgroundColorTween.end = BoxDecoration(
       color: widget.underlayColor ?? Colors.transparent,
       border: widget.styles?.nativeBorder,
-      borderRadius: widget.styles.nativeBorderRadius,
+      borderRadius: widget.styles?.nativeBorderRadius,
     );
   }
 
@@ -234,8 +234,8 @@ class _TouchableState extends State<Touchable>
       onTapCancel: disabled ? _handlePressCancel : null,
       onTap: widget.onPress,
       onLongPress: widget.onLongPress,
-      onLongPressStart: _handleLongPressStart,
-      onLongPressEnd: _handleLongPressEnd,
+      onLongPressStart: disabled ? _handleLongPressStart : null,
+      onLongPressEnd: disabled ? _handleLongPressEnd : null,
       child: Semantics(
         button: true,
         child: FadeTransition(
