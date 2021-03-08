@@ -1,34 +1,33 @@
 import 'package:dio/dio.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:meta/meta.dart';
 
 part 'api_error_message_error.g.dart';
 
 /// api 异常类
-@JsonSerializable(nullable: true)
+@JsonSerializable()
 class ApiErrorMessageError implements DioError {
   /// 初始化
   ApiErrorMessageError({
-    @required this.errorMessage,
+    this.errorMessage,
     this.request,
     this.response,
-    this.type,
+    this.type = DioErrorType.other,
     this.error,
   });
 
   /// 异常消息
   @JsonKey(name: 'error_message')
-  final String errorMessage;
+  final String? errorMessage;
 
   /// 请求参数
   @override
   @JsonKey(ignore: true)
-  RequestOptions request;
+  RequestOptions? request;
 
   /// 返回参数
   @override
   @JsonKey(ignore: true)
-  Response response;
+  Response? response;
 
   /// 异常类型
   @override
@@ -42,7 +41,7 @@ class ApiErrorMessageError implements DioError {
 
   /// 错误消息
   @override
-  String get message => error?.toString();
+  String get message => error?.toString() ?? "";
 
   /// 序列化
   factory ApiErrorMessageError.fromJson(Map<String, dynamic> json) =>

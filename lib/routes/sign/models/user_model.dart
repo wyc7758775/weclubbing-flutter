@@ -5,7 +5,7 @@
 // part 'sign_in_response_model.g.dart';
 //
 // /// 登录请求返回模型
-// @JsonSerializable(nullable: true)
+// @JsonSerializable()
 // class SignInResponseModel extends Equatable {
 //   /// 初始化
 //   const SignInResponseModel({

@@ -7,7 +7,8 @@ class InternalServerErrorInterceptor extends Interceptor {
   @override
   Future onError(DioError error) async {
     if (error.response != null) {
-      if (error.response.statusCode >= 500 && error.response.statusCode < 600) {
+      if (error.response!.statusCode! >= 500 &&
+          error.response!.statusCode! < 600) {
         return InternalServerApiError();
       }
     }

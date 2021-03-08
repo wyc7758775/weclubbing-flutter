@@ -7,12 +7,12 @@ import 'package:weclubbing/commons/network/network_info.dart';
 /// 网络异常拦截器
 class BadNetworkErrorInterceptor extends Interceptor {
   /// 网络详情实例
-  final _networkInfo = Get.find<NetworkInfo>();
+  late final NetworkInfo? _networkInfo = Get.find<NetworkInfo>();
 
   /// 异常调用
   @override
   Future onError(DioError error) async {
-    if (error.response == null && !await _networkInfo.isConnected) {
+    if (error.response == null && !await _networkInfo!.isConnected) {
       return BadNetworkApiError();
     }
     return null;

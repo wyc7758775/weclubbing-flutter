@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'sign_in_request_model.g.dart';
 
 /// 登录请求模型
-@JsonSerializable(nullable: false)
+@JsonSerializable()
 class SignInRequestModel {
   /// 用户名
   String username;
@@ -19,8 +19,8 @@ class SignInRequestModel {
 
   /// 初始化
   SignInRequestModel({
-    this.username,
-    this.password,
+    required this.username,
+    required this.password,
     this.loginType = 'mobile',
     this.key = '',
   });

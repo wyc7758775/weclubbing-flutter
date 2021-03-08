@@ -8,7 +8,7 @@ part of 'user_info_request_model.dart';
 
 UserInfoRequestModel _$UserInfoRequestModelFromJson(Map<String, dynamic> json) {
   return UserInfoRequestModel(
-    json['userId'] as String,
+    json['userId'] as String?,
   );
 }
 

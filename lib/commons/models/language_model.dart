@@ -1,35 +1,33 @@
-import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:meta/meta.dart';
 
 part 'language_model.g.dart';
 
 /// 语言模型
 @JsonSerializable()
-class LanguageModel extends Equatable {
+class LanguageModel {
   /// locale
-  final String locale;
+  final String? locale;
 
   /// 语言种类
-  final String languageCode;
+  final String? languageCode;
 
   ///
-  final String scriptCode;
+  final String? scriptCode;
 
   /// 国家代码
-  final String countryCode;
+  final String? countryCode;
 
   /// 初始化
   const LanguageModel({
-    @required this.languageCode,
-    @required this.scriptCode,
-    @required this.countryCode,
-    @required this.locale,
+    this.languageCode,
+    this.scriptCode,
+    this.countryCode,
+    this.locale,
   });
 
   /// 转换为 Locale
-  Locale toLocale() => Locale(languageCode, countryCode);
+  Locale toLocale() => Locale(languageCode!, countryCode);
 
   /// 序列化
   factory LanguageModel.fromJson(Map<String, dynamic> json) =>
@@ -40,9 +38,9 @@ class LanguageModel extends Equatable {
 
   @override
   List<Object> get props => [
-        locale,
-        languageCode,
-        scriptCode,
-        countryCode,
+        locale!,
+        languageCode!,
+        scriptCode!,
+        countryCode!,
       ];
 }

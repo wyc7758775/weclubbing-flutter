@@ -26,7 +26,7 @@ class GetXRoutePages {
       opaque: true,
       fullscreenDialog: false,
       binding: null,
-      bindings: null,
+      bindings: [],
     ),
 
     get_x.GetPage(
@@ -52,7 +52,7 @@ class GetXRoutePages {
       opaque: true,
       fullscreenDialog: false,
       binding: module_2.Binding1(),
-      bindings: null,
+      bindings: [],
     ),
 
     get_x.GetPage(

@@ -22,7 +22,7 @@ class GetXRouteConfigModel {
   // String title;
 
   /// 动画
-  String? transition;
+  String transition;
 
   //  Curve curve;
   //  Alignment alignment;
@@ -45,8 +45,8 @@ class GetXRouteConfigModel {
   //  List<GetPage> children;
   //  List<GetMiddleware> middlewares;
 
-  GetXRouteConfigBindingModel? binding;
-  List<GetXRouteConfigBindingModel>? bindings;
+  GetXRouteConfigBindingModel binding;
+  List<GetXRouteConfigBindingModel> bindings;
 
   GetXRouteConfigModel(
     this.path,
@@ -82,7 +82,7 @@ class GetXRouteConfigModel {
         : GetXRouteConfigBindingModel.fromJson(
             json['binding'] as Map<String, dynamic>);
     final bindings = <GetXRouteConfigBindingModel>[];
-    final List? jsonBindings = json['bindings'] as List;
+    final List jsonBindings = json['bindings'] as List;
     if (jsonBindings != null && jsonBindings.isNotEmpty) {
       for (final v in jsonBindings) {
         if (v != null) {

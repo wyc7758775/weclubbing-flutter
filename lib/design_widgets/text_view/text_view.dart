@@ -13,23 +13,23 @@ import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 /// 视图
 class TextView extends GetView<ThemeController> {
   /// 文字字符
-  final String text;
+  final String? text;
 
   /// t10-1
   final TextViewType type;
 
   /// 样式
-  final TextViewStyles styles;
+  final TextViewStyles? styles;
 
   ///
-  final Locale locale;
+  final Locale? locale;
 
   /// 文字列表
-  final List<InlineSpan> children;
+  final List<InlineSpan>? children;
 
   /// 构造
   const TextView({
-    Key key,
+    Key? key,
     this.text,
     this.type = TextViewType.t5,
     this.styles,
@@ -41,7 +41,7 @@ class TextView extends GetView<ThemeController> {
   TextStyle get styleFromType {
     TextStyle value;
     final textStyles =
-        controller.themeModel.value.customTheme.themeConfig.textStyles;
+        controller.themeModel.value!.customTheme.themeConfig.textStyles;
     switch (type) {
       case TextViewType.t10:
         value = textStyles.t10;
@@ -80,9 +80,9 @@ class TextView extends GetView<ThemeController> {
   /// 样式
   TextStyle get style {
     return styleFromType.merge(TextStyle(
-      color: styles?.color ?? styleFromType?.color ?? Colors.black,
+      color: styles?.color ?? styleFromType.color ?? Colors.black,
       backgroundColor: styles?.backgroundColor ?? Colors.transparent,
-      fontSize: styles?.fontSize ?? styleFromType?.fontSize ?? 16,
+      fontSize: styles?.fontSize ?? styleFromType.fontSize ?? 16,
       fontWeight: styles?.nativeFontWeight,
       fontStyle: styles?.nativeFontStyle,
       letterSpacing: styles?.letterSpacing,
@@ -143,7 +143,7 @@ class TextView extends GetView<ThemeController> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    if (children != null && children.isNotEmpty) {
+    if (children != null && children!.isNotEmpty) {
       return RichText(
         text: TextSpan(
           text: text,
@@ -151,19 +151,19 @@ class TextView extends GetView<ThemeController> {
           children: children,
         ),
         strutStyle: styles?.strutStyle,
-        textAlign: styles?.nativeTextAlign,
+        textAlign: styles!.nativeTextAlign,
         textDirection: styles?.nativeTextDirection,
         locale: locale,
         softWrap: wrap,
         overflow: overflow,
-        textScaleFactor: styles?.scaleFactor,
+        textScaleFactor: styles!.scaleFactor,
         maxLines: styles?.maxLines,
         // String semanticsLabel,
-        textWidthBasis: styles?.nativeTextWidthBasis,
+        textWidthBasis: styles!.nativeTextWidthBasis,
       );
     }
     final styledWidget = Styled.text(
-      text,
+      text!,
       style: style,
       strutStyle: styles?.strutStyle,
       textAlign: styles?.nativeTextAlign,

@@ -13,7 +13,7 @@ class _UserApis implements UserApis {
 
   final Dio _dio;
 
-  String baseUrl;
+  String? baseUrl;
 
   @override
   Future<UserInfoResponseModel> getUserInfo(userId) async {
@@ -24,11 +24,8 @@ class _UserApis implements UserApis {
     final _result = await _dio.request<Map<String, dynamic>>(
         '/remote/personal/info',
         queryParameters: queryParameters,
-        options: RequestOptions(
-            method: 'GET',
-            headers: <String, dynamic>{},
-            extra: _extra,
-            baseUrl: baseUrl),
+        options:
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra),
         data: _data);
     final value = UserInfoResponseModel.fromJson(_result.data);
     return value;

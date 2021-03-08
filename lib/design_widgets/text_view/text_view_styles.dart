@@ -8,31 +8,31 @@ import 'package:weclubbing/design_widgets/text_view/text_view_styles_types.dart'
 /// 文字视图样式
 class TextViewStyles with Diagnosticable {
   ///
-  final Color color;
+  final Color? color;
 
   ///
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   ///
-  final String fontFamily;
+  final String? fontFamily;
 
   ///
-  final List<String> fontFamilyFallback;
+  final List<String>? fontFamilyFallback;
 
   ///
-  final String fontFamilyPackage;
+  final String? fontFamilyPackage;
 
   ///
-  final double fontSize;
+  final double? fontSize;
 
   ///
-  final TextViewFontStyle fontStyle;
+  final TextViewFontStyle? fontStyle;
 
   ///
-  final List<TextViewFontVariant> fontVariant;
+  final List<TextViewFontVariant>? fontVariant;
 
   ///
-  final TextViewFontWeight fontWeight;
+  final TextViewFontWeight? fontWeight;
 
   ///
   final double letterSpacing;
@@ -44,7 +44,7 @@ class TextViewStyles with Diagnosticable {
   final TextViewBaseLine baseline;
 
   ///
-  final double lineHeight;
+  final double? lineHeight;
 
   ///
   final TextViewTextAlign textAlign;
@@ -74,16 +74,16 @@ class TextViewStyles with Diagnosticable {
   final double scaleFactor;
 
   ///
-  final int maxLines;
+  final int? maxLines;
 
   ///
-  final ui.Shadow shadow;
+  final ui.Shadow? shadow;
 
   ///
-  final List<ui.Shadow> shadows;
+  final List<ui.Shadow>? shadows;
 
   ///
-  final StrutStyle strutStyle;
+  final StrutStyle? strutStyle;
 
   ///
   TextViewStyles({
@@ -150,8 +150,8 @@ class TextViewStyles with Diagnosticable {
   /// fontVariant
   List<ui.FontFeature> get nativeFontFeatureList {
     final List<ui.FontFeature> value = [];
-    if (fontVariant != null && fontVariant.isNotEmpty) {
-      for (final fv in fontVariant) {
+    if (fontVariant != null && fontVariant!.isNotEmpty) {
+      for (final fv in fontVariant!) {
         switch (fv) {
           case TextViewFontVariant.smallCaps:
             value.add(const ui.FontFeature.enable('smcp'));
@@ -326,44 +326,44 @@ class TextViewStyles with Diagnosticable {
   }
 
   /// 阴影
-  List<ui.Shadow> get nativeShadowList {
-    if (shadows != null && shadows.isNotEmpty) {
+  List<ui.Shadow>? get nativeShadowList {
+    if (shadows != null && shadows!.isNotEmpty) {
       return shadows;
     }
     if (shadow != null) {
-      return [shadow];
+      return [shadow!];
     }
     return null;
   }
 
   ///
   TextViewStyles copyWith({
-    Color color,
-    Color backgroundColor,
-    String fontFamily,
-    List<String> fontFamilyFallback,
-    String fontFamilyPackage,
-    double fontSize,
-    TextViewFontStyle fontStyle,
-    List<TextViewFontVariant> fontVariant,
-    TextViewFontWeight fontWeight,
-    double letterSpacing,
-    double wordSpacing,
-    TextViewBaseLine baseline,
-    double lineHeight,
-    TextViewTextAlign textAlign,
-    TextViewDecorationLine textDecorationLine,
-    TextViewDecorationStyle textDecorationStyle,
-    Color textDecorationColor,
-    TextViewTextDirection textDirection,
-    TextViewTextWidthBasis textWidthBasis,
-    TextViewWrap wrap,
-    TextViewOverflow overflow,
-    double scaleFactor,
-    int maxLines,
-    ui.Shadow shadow,
-    List<ui.Shadow> shadows,
-    StrutStyle strutStyle,
+    Color? color,
+    Color? backgroundColor,
+    String? fontFamily,
+    List<String>? fontFamilyFallback,
+    String? fontFamilyPackage,
+    double? fontSize,
+    TextViewFontStyle? fontStyle,
+    List<TextViewFontVariant>? fontVariant,
+    TextViewFontWeight? fontWeight,
+    double? letterSpacing,
+    double? wordSpacing,
+    TextViewBaseLine? baseline,
+    double? lineHeight,
+    TextViewTextAlign? textAlign,
+    TextViewDecorationLine? textDecorationLine,
+    TextViewDecorationStyle? textDecorationStyle,
+    Color? textDecorationColor,
+    TextViewTextDirection? textDirection,
+    TextViewTextWidthBasis? textWidthBasis,
+    TextViewWrap? wrap,
+    TextViewOverflow? overflow,
+    double? scaleFactor,
+    int? maxLines,
+    ui.Shadow? shadow,
+    List<ui.Shadow>? shadows,
+    StrutStyle? strutStyle,
   }) {
     return TextViewStyles(
       color: color ?? this.color,
@@ -396,7 +396,7 @@ class TextViewStyles with Diagnosticable {
   }
 
   ///
-  TextViewStyles merge(TextViewStyles other) {
+  TextViewStyles merge(TextViewStyles? other) {
     return copyWith(
       color: other?.color,
       backgroundColor: other?.backgroundColor,

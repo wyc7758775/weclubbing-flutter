@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+// import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import 'package:weclubbing/commons/api_client/interceptors/api_error_message_interceptor.dart';
 import 'package:weclubbing/commons/api_client/interceptors/bad_network_error_interceptor.dart';
@@ -57,15 +57,15 @@ class ApiDio {
     dio.interceptors.add(ApiErrorMessageInterceptor());
 
     /// 开发模式下，设置打印拦截器
-    if (Env.data.debugApiClient) {
-      dio.interceptors.add(PrettyDioLogger(
-        requestHeader: true,
-        requestBody: true,
-        responseHeader: true,
-        // responseBody: true,
-        // error: true,
-        // compact: true,
-      ));
-    }
+    // if (Env.data.debugApiClient) {
+    //   dio.interceptors.add(PrettyDioLogger(
+    //     requestHeader: true,
+    //     requestBody: true,
+    //     responseHeader: true,
+    //     // responseBody: true,
+    //     // error: true,
+    //     // compact: true,
+    //   ));
+    // }
   }
 }

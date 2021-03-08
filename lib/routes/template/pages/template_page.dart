@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-// import 'package:get_x_route/get_x_route.dart';
+// import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 
@@ -18,13 +18,13 @@ class TemplatePage extends GetView<TemplateController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('template'.tr),
+        title: Text('template'.tr!),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text('template'.tr),
+            Text('template'.tr!),
           ],
         ),
       ),

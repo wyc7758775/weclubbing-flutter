@@ -39,7 +39,7 @@ class L10nController extends GetxController {
   /// 获取缓存的语言设置
   Future<LanguageModel> getAppLanguageFromCache() async {
     /// 初始化模型
-    LanguageModel _data;
+    LanguageModel? _data;
     try {
       /// 从缓存获取
       final jsonString = _sp.getString(CacheKeys.appLanguageSetting);
@@ -72,7 +72,7 @@ class L10nController extends GetxController {
   void cacheAppLanguage(LanguageModel languageData) {
     _sp.setString(
       CacheKeys.appLanguageSetting,
-      json.encode(languageData?.toJson()),
+      json.encode(languageData.toJson()),
     );
   }
 

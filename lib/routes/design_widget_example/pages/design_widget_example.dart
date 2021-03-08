@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get_x_route/get_x_route.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
@@ -12,7 +12,7 @@ import 'package:weclubbing/routes/design_widget_example/pages/examples.dart';
 class DesignWidgetExample extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
-    Widget page({Widget child}) => Styled.widget(child: child)
+    Widget page({required Widget child}) => Styled.widget(child: child)
         .padding(vertical: 30, horizontal: 20)
         .backgroundColor(const Color(0xFFFFFFFF))
         .constrained(minHeight: MediaQuery.of(context).size.height - (2 * 30))
@@ -57,7 +57,7 @@ class Example extends GetView<dynamic> {
 
   @override
   Widget build(BuildContext context) {
-    Widget settingsItem({Widget child}) => Styled.widget(child: child);
+    Widget settingsItem({required Widget child}) => Styled.widget(child: child);
 
     final Widget nameText = Text(
       name,

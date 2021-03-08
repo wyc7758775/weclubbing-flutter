@@ -36,13 +36,13 @@ class App extends StatelessWidget {
       // 国际化
       translations: L10NTranslations(),
       // 当前国际化语言
-      locale: _l10nController.language.value.toLocale(),
+      locale: _l10nController.language.value!.toLocale(),
       // 后备（回退）语言
       fallbackLocale: const Locale('zh', 'CN'),
       // 主题模型
-      themeMode: _themeController.themeModel.value.customTheme.themeMode,
+      themeMode: _themeController.themeModel.value!.customTheme.themeMode,
       // 当前主题数据
-      theme: _themeController.themeModel.value.customTheme.themeData,
+      theme: _themeController.themeModel.value!.customTheme.themeData,
     );
   }
 }

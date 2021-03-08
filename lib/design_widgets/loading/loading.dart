@@ -14,11 +14,11 @@ import 'package:weclubbing/design_widgets/loading/spinner.dart';
 class Loading extends GetView<ThemeController> {
   /// 主题配置
   ThemeConfig get themeConfig =>
-      controller.themeModel.value.customTheme.themeConfig;
+      controller.themeModel.value!.customTheme.themeConfig;
 
   /// 初始化
   const Loading({
-    Key key,
+    Key? key,
     this.type = LoadingType.circular,
     this.value,
     this.size,
@@ -36,31 +36,31 @@ class Loading extends GetView<ThemeController> {
   final LoadingType type;
 
   /// 进度(0-1)
-  final double value;
+  final double? value;
 
   /// 加载大小
-  final double size;
+  final double? size;
 
   /// 加载颜色
-  final Color color;
+  final Color? color;
 
   /// circular 加载背景颜色
-  final Color circularBackgroundColor;
+  final Color? circularBackgroundColor;
 
   /// 加载描述
-  final String text;
+  final String? text;
 
   /// 加载条排列方式
   final bool vertical;
 
   /// 外层样式
-  final ViewStyles styles;
+  final ViewStyles? styles;
 
   /// 加载描述外层样式
-  final ViewStyles textViewContainerStyles;
+  final ViewStyles? textViewContainerStyles;
 
   /// 加载描述样式
-  final TextViewStyles textViewStyles;
+  final TextViewStyles? textViewStyles;
 
   /// 自定义内容
   // final Widget loading;
@@ -99,21 +99,21 @@ class Loading extends GetView<ThemeController> {
       children: [
         if (type == LoadingType.circular)
           LoadingCircular(
-            size: size,
+            size: size!,
             valueColor: color,
             backgroundColor: circularBackgroundColor,
           )
         else
           LoadingSpinner(
-            size: size / 3,
-            valueColor: color,
+            size: size! / 3,
+            valueColor: color!,
           ),
         if (text != null)
           View(
             styles: _textViewContainerStyles,
             children: [
               TextView(
-                text: text,
+                text: text!,
                 styles: _textViewStyles,
               ),
             ],

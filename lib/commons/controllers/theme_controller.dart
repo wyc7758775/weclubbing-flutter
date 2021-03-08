@@ -34,7 +34,7 @@ class ThemeController extends GetxController {
   /// 获取缓存的主题设置
   Future<ThemeModel> getAppThemeFromCache() async {
     /// 初始化模型
-    ThemeModel _data;
+    ThemeModel? _data;
     try {
       /// 从缓存获取
       final jsonString = _sp.getString(CacheKeys.appThemeSetting);
@@ -64,7 +64,7 @@ class ThemeController extends GetxController {
   void cacheAppTheme(ThemeModel data) {
     _sp.setString(
       CacheKeys.appThemeSetting,
-      json.encode(data?.toJson()),
+      json.encode(data.toJson()),
     );
   }
 

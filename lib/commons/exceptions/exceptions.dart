@@ -1,5 +1,3 @@
-import 'package:meta/meta.dart';
-
 /// 缓存异常
 class CacheException implements Exception {}
 
@@ -15,8 +13,10 @@ class UnauthenticatedException implements Exception {}
 /// api 异常
 class ApiErrorMessageException implements Exception {
   /// 错误消息
-  final String errorMessage;
+  final String? errorMessage;
 
   /// 初始化
-  ApiErrorMessageException({@required this.errorMessage});
+  ApiErrorMessageException({
+    this.errorMessage,
+  });
 }

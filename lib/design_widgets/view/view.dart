@@ -14,14 +14,14 @@ import 'package:weclubbing/design_widgets/view/view_styles.dart';
 /// 视图
 class View extends GetView<ThemeController> {
   /// 样式
-  final ViewStyles styles;
+  final ViewStyles? styles;
 
   /// 子元素
-  final List<Widget> children;
+  final List<Widget>? children;
 
   /// 构造
   const View({
-    Key key,
+    Key? key,
     this.styles,
     this.children,
   }) : super(key: key);
@@ -33,7 +33,7 @@ class View extends GetView<ThemeController> {
       if (a?.styles != null && b?.styles != null) {
         return (a.styles as ViewStyles)
             .zIndex
-            .compareTo((b.styles as ViewStyles)?.zIndex);
+            .compareTo((b.styles as ViewStyles).zIndex);
       } else {
         return 0;
       }
@@ -45,9 +45,9 @@ class View extends GetView<ThemeController> {
   List<Widget> get sortedChildren {
     final List<Widget> relatives = [];
     final List<Widget> absolutes = [];
-    for (final dynamic value in children) {
+    for (final dynamic value in children!) {
       if (value?.styles != null &&
-          (value.styles as ViewStyles)?.position ==
+          (value.styles as ViewStyles).position ==
               ViewStylesPosition.absolute) {
         absolutes.add(value as Widget);
       } else {
@@ -66,12 +66,12 @@ class View extends GetView<ThemeController> {
   }
 
   /// 父元素
-  Widget styledView({Widget child}) {
+  Widget styledView({required Widget child}) {
     // 父元素
     Widget styledWidget = Styled.widget(child: child);
 
     // 内边距
-    if (styles.isPaddingAvailable) {
+    if (styles!.isPaddingAvailable) {
       styledWidget = styledWidget.padding(
         all: styles?.padding,
         horizontal: styles?.paddingHorizontal,
@@ -84,7 +84,7 @@ class View extends GetView<ThemeController> {
     }
 
     // 宽高
-    if (styles.isLayoutAvailable) {
+    if (styles!.isLayoutAvailable) {
       styledWidget = styledWidget.constrained(
         width: styles?.width,
         height: styles?.height,
@@ -115,18 +115,18 @@ class View extends GetView<ThemeController> {
       );
     }
 
-    if (styles.isOpacityAvailable) {
+    if (styles!.isOpacityAvailable) {
       styledWidget = styledWidget.opacity(
-        styles?.opacity,
+        styles!.opacity!,
       );
     }
 
-    if (styles.isElevationAvailable) {
-      styledWidget = styledWidget.elevation(styles?.elevation);
+    if (styles!.isElevationAvailable) {
+      styledWidget = styledWidget.elevation(styles!.elevation!);
     }
 
     // 外边距
-    if (styles.isMarginAvailable) {
+    if (styles!.isMarginAvailable) {
       styledWidget = styledWidget.padding(
         all: styles?.margin,
         horizontal: styles?.marginHorizontal,
@@ -151,7 +151,7 @@ class View extends GetView<ThemeController> {
     // flex
     if (styles?.position == ViewStylesPosition.relative &&
         styles?.flex != null) {
-      styledWidget = styledWidget.expanded(flex: styles?.flex);
+      styledWidget = styledWidget.expanded(flex: styles!.flex!);
     }
 
     // 返回
@@ -164,48 +164,50 @@ class View extends GetView<ThemeController> {
     Widget renderWidget = Container(width: 0, height: 0);
 
     // 有内容
-    if (children != null && children.isNotEmpty) {
+    if (children != null && children!.isNotEmpty) {
       // 流式布局
-      if (styles.isFlex) {
+      if (styles!.isFlex) {
         // 换行
-        if (styles.isWrap) {
+        if (styles!.isWrap) {
           renderWidget = Wrap(
-            direction: styles?.direction,
-            alignment: styles?.nativeWrapAlignment,
-            runAlignment: styles?.nativeWrapAlignment,
-            crossAxisAlignment: styles?.nativeWrapCrossAlignment,
-            children: styles.isReverse ? children.reversed.toList() : children,
+            direction: styles!.direction,
+            alignment: styles!.nativeWrapAlignment,
+            runAlignment: styles!.nativeWrapAlignment,
+            crossAxisAlignment: styles!.nativeWrapCrossAlignment,
+            children:
+                styles!.isReverse ? children!.reversed.toList() : children!,
           );
         }
         // 非换行
         else {
           // 横向
-          if (styles.isRow) {
+          if (styles!.isRow) {
             renderWidget =
-                (styles.isRowReverse ? children.reversed.toList() : children)
+                (styles!.isRowReverse ? children!.reversed.toList() : children)!
                     .toRow(
-              mainAxisAlignment: styles?.nativeMainAxisAlignment,
-              mainAxisSize: styles?.nativeMainAxisSize,
-              crossAxisAlignment: styles?.nativeCrossAxisAlignment,
-              textDirection: styles?.nativeTextDirection,
-              verticalDirection: styles?.nativeVerticalDirection,
+              mainAxisAlignment: styles!.nativeMainAxisAlignment,
+              mainAxisSize: styles!.nativeMainAxisSize,
+              crossAxisAlignment: styles!.nativeCrossAxisAlignment,
+              textDirection: styles!.nativeTextDirection,
+              verticalDirection: styles!.nativeVerticalDirection,
             );
           } else {
             // 纵向
-            renderWidget =
-                (styles.isColumnReverse ? children.reversed.toList() : children)
-                    .toColumn(
-              mainAxisAlignment: styles?.nativeMainAxisAlignment,
-              mainAxisSize: styles?.nativeMainAxisSize,
-              crossAxisAlignment: styles?.nativeCrossAxisAlignment,
-              textDirection: styles?.nativeTextDirection,
-              verticalDirection: styles?.nativeVerticalDirection,
+            renderWidget = (styles!.isColumnReverse
+                    ? children!.reversed.toList()
+                    : children)!
+                .toColumn(
+              mainAxisAlignment: styles!.nativeMainAxisAlignment,
+              mainAxisSize: styles!.nativeMainAxisSize,
+              crossAxisAlignment: styles!.nativeCrossAxisAlignment,
+              textDirection: styles!.nativeTextDirection,
+              verticalDirection: styles!.nativeVerticalDirection,
             );
           }
         }
       }
       // 叠加布局
-      else if (styles.isStack) {
+      else if (styles!.isStack) {
         renderWidget = sortedChildren.toStack(
           textDirection: styles?.nativeTextDirection,
         );

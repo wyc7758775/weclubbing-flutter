@@ -15,11 +15,11 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 class LoadingSpinner extends GetView<ThemeController> {
   /// 主题配置
   ThemeConfig get themeConfig =>
-      controller.themeModel.value.customTheme.themeConfig;
+      controller.themeModel.value!.customTheme.themeConfig;
 
   /// 初始化
   const LoadingSpinner({
-    Key key,
+    Key? key,
     this.value,
     this.size = 24,
     this.valueColor,
@@ -27,16 +27,16 @@ class LoadingSpinner extends GetView<ThemeController> {
   }) : super(key: key);
 
   /// 进度(0-1)
-  final double value;
+  final double? value;
 
   /// 大小
   final double size;
 
   /// 转动圆圈颜色
-  final Color valueColor;
+  final Color? valueColor;
 
   /// 样式
-  final ViewStyles styles;
+  final ViewStyles? styles;
 
   /// 加载外层样式
   ViewStyles get _styles {
@@ -83,22 +83,21 @@ const double _kDefaultIndicatorRadius = 10.0;
 class SpinnerIndicator extends StatefulWidget {
   /// 初始化
   const SpinnerIndicator({
-    Key key,
+    Key? key,
     this.valueColor,
     this.radius = _kDefaultIndicatorRadius,
     this.value,
-  })  : assert(radius != null),
-        assert(radius > 0.0),
+  })  : assert(radius > 0.0),
         super(key: key);
 
   /// 颜色
-  final Color valueColor;
+  final Color? valueColor;
 
   /// 大小
   final double radius;
 
   /// 进度
-  final double value;
+  final double? value;
 
   @override
   _SpinnerIndicatorState createState() => _SpinnerIndicatorState();
@@ -106,7 +105,7 @@ class SpinnerIndicator extends StatefulWidget {
 
 class _SpinnerIndicatorState extends State<SpinnerIndicator>
     with SingleTickerProviderStateMixin {
-  AnimationController _controller;
+  late AnimationController _controller;
 
   @override
   void initState() {
@@ -145,9 +144,9 @@ class _SpinnerIndicatorState extends State<SpinnerIndicator>
       child: CustomPaint(
         painter: _SpinnerIndicatorPainter(
           position: _controller,
-          valueColor: widget.valueColor,
+          valueColor: widget.valueColor!,
           radius: widget.radius,
-          value: widget.value,
+          value: widget.value!,
         ),
       ),
     );
@@ -173,11 +172,11 @@ const alphaValues = <int>[
 
 class _SpinnerIndicatorPainter extends CustomPainter {
   _SpinnerIndicatorPainter({
-    @required this.position,
-    @required this.valueColor,
-    @required this.radius,
-    @required this.value,
-  })  : tickFundamentalRRect = RRect.fromLTRBXY(
+    required this.position,
+    required this.valueColor,
+    required this.radius,
+    required this.value,
+  })   : tickFundamentalRRect = RRect.fromLTRBXY(
           -radius / _kDefaultIndicatorRadius,
           -radius / 3.0,
           radius / _kDefaultIndicatorRadius,
@@ -204,11 +203,10 @@ class _SpinnerIndicatorPainter extends CustomPainter {
 
     final int activeTick = (tickCount * position.value).floor();
 
-    for (int i = 0; i < tickCount * (value ?? 1); ++i) {
+    for (int i = 0; i < tickCount * value; ++i) {
       final int t = (i - activeTick) % tickCount;
-      paint.color = valueColor.withAlpha(value != null && value < 1
-          ? _partiallyRevealedAlpha
-          : alphaValues[t]);
+      paint.color = valueColor
+          .withAlpha(value < 1 ? _partiallyRevealedAlpha : alphaValues[t]);
       canvas.drawRRect(tickFundamentalRRect, paint);
       canvas.rotate(_kTwoPI / tickCount);
     }

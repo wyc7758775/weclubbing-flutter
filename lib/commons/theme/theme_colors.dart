@@ -27,32 +27,27 @@ class ThemeColors {
   final Color orange; // 辅助色，价格色，玩法tag色
 
   /// 透明颜色
-  Color transparent; // 透明色
+  Color transparent = Colors.transparent; // 透明色
 
   ThemeColors({
-    @required this.primary,
-    @required this.secondary,
-    @required this.black,
-    @required this.white,
-    @required this.gray_1,
-    @required this.gray_2,
-    @required this.gray_3,
-    @required this.gray_4,
-    @required this.gray_5,
-    @required this.gray_6,
-    @required this.red,
-    @required this.green,
-    @required this.blue,
-    @required this.orange,
-  }) {
-    transparent = Colors.transparent;
-  }
+    required this.primary,
+    required this.secondary,
+    required this.black,
+    required this.white,
+    required this.gray_1,
+    required this.gray_2,
+    required this.gray_3,
+    required this.gray_4,
+    required this.gray_5,
+    required this.gray_6,
+    required this.red,
+    required this.green,
+    required this.blue,
+    required this.orange,
+  });
 
   /// 属性值
-  T keyValue<T>(String key) {
-    if (key == null) {
-      return null;
-    }
+  T? keyValue<T>(String key) {
     final map = toMap();
     if (map.containsKey(key) && map[key] is T) {
       return map[key] as T;

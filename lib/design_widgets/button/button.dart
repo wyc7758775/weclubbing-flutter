@@ -18,22 +18,22 @@ class Button extends GetView<ThemeController> {
   final ButtonSize size;
 
   /// 按钮文字
-  final String text;
+  final String? text;
 
   /// 按钮文字样式
-  final TextViewStyles textViewStyles;
+  final TextViewStyles? textViewStyles;
 
   /// 按钮颜色
-  final Color color;
+  final Color? color;
 
   /// 按钮渐变颜色
-  final Gradient gradientColor;
+  final Gradient? gradientColor;
 
   /// 左侧图标
-  final Widget icon;
+  final Widget? icon;
 
   /// TODO 左侧图标链接
-  // final String iconUrl;
+  // final String? iconUrl;
 
   /// 是否为块级元素
   final bool block;
@@ -57,35 +57,35 @@ class Button extends GetView<ThemeController> {
   final bool loading;
 
   /// 加载状态提示文字
-  final String loadingText;
+  final String? loadingText;
 
   /// 加载状态图标类型
   final LoadingType loadingType;
 
   /// 加载图标大小
-  final double loadingSize;
+  final double? loadingSize;
 
   /// 点击透明度
   final double activeOpacity;
 
   /// 点击背景
-  final Color underlayColor;
+  final Color? underlayColor;
 
   /// 外层样式
-  final ViewStyles styles;
+  final ViewStyles? styles;
 
   /// 内层样式
-  final ViewStyles containerStyles;
+  final ViewStyles? containerStyles;
 
   /// 点击后回调
-  final VoidCallback onLongPress;
+  final VoidCallback? onLongPress;
 
   /// 长按后回调
-  final VoidCallback onPress;
+  final VoidCallback? onPress;
 
   /// 初始化
-  Button({
-    Key key,
+  const Button({
+    Key? key,
     this.type = ButtonType.normal,
     this.size = ButtonSize.normal,
     this.text,
@@ -109,23 +109,14 @@ class Button extends GetView<ThemeController> {
     this.containerStyles,
     this.onPress,
     this.onLongPress,
-  })  : assert(
-          size is ButtonSize,
-          "button_size_must_be_one_of_mini_small_normal_large".tr,
-        ),
-        assert(
-          type is ButtonType,
-          "button_type_must_be_one_of_default_primary_success_danger_warning"
-              .tr,
-        ),
-        super(key: key);
+  }) : super(key: key);
 
   /// 主题配置
   ThemeConfig get themeConfig =>
-      controller.themeModel.value.customTheme.themeConfig;
+      controller.themeModel.value!.customTheme.themeConfig;
 
   /// 背景颜色
-  Color get backgroundColor {
+  Color? get backgroundColor {
     final Color backgroundColor =
         themeConfig.components.buttonNormalTypeBackgroundColor;
     if (plain) {
@@ -135,30 +126,30 @@ class Button extends GetView<ThemeController> {
       return color;
     }
     final String key =
-        'button${enumStringValue(type).capitalizeFirst}TypeBackgroundColor';
+        'button${enumStringValue(type)!.capitalizeFirst}TypeBackgroundColor';
     return themeConfig.components.keyValue<Color>(key) ?? backgroundColor;
   }
 
   /// 边框颜色
-  Color get borderColor {
+  Color? get borderColor {
     final Color borderColor =
         themeConfig.components.buttonNormalTypeBorderColor;
     if (color != null) {
       return color;
     }
     final String key =
-        'button${enumStringValue(type).capitalizeFirst}TypeBorderColor';
+        'button${enumStringValue(type)!.capitalizeFirst}TypeBorderColor';
     return themeConfig.components.keyValue<Color>(key) ?? borderColor;
   }
 
   /// 字体颜色
-  Color get fontColor {
+  Color? get fontColor {
     final Color color = themeConfig.components.buttonNormalTypeColor;
     if (plain) {
       return borderColor;
     }
     final String key =
-        'button${enumStringValue(type).capitalizeFirst}TypeColor';
+        'button${enumStringValue(type)!.capitalizeFirst}TypeColor';
     return themeConfig.components.keyValue<Color>(key) ?? color;
   }
 
@@ -184,10 +175,9 @@ class Button extends GetView<ThemeController> {
 
   /// 高度
   double get height {
-    double height;
     final String key =
-        'button${enumStringValue(size).capitalizeFirst}SizeHeight';
-    return themeConfig.components.keyValue<double>(key) ?? height;
+        'button${enumStringValue(size)!.capitalizeFirst}SizeHeight';
+    return themeConfig.components.keyValue<double>(key) ?? 0;
   }
 
   /// 字体大小
@@ -308,7 +298,7 @@ class Button extends GetView<ThemeController> {
   /// 点击回调
   void handlePress() {
     if (!disabled && !loading && onPress != null && onPress is Function) {
-      onPress();
+      onPress!();
     }
   }
 
@@ -318,7 +308,7 @@ class Button extends GetView<ThemeController> {
         !loading &&
         onLongPress != null &&
         onLongPress is Function) {
-      onLongPress();
+      onLongPress!();
     }
   }
 
@@ -348,7 +338,7 @@ class Button extends GetView<ThemeController> {
     return Touchable(
       styles: _styles,
       activeOpacity: activeOpacity,
-      underlayColor: underlayColor ?? backgroundColor,
+      underlayColor: underlayColor ?? backgroundColor ?? Colors.transparent,
       onPress: clickable ? handlePress : null,
       onLongPress: clickable ? handleLongPress : null,
       child: View(
@@ -356,7 +346,7 @@ class Button extends GetView<ThemeController> {
         children: [
           if (loading) buildLoading(),
           if (!loading && text != null)
-            TextView(text: text, styles: _textViewStyles),
+            TextView(text: text!, styles: _textViewStyles),
         ],
       ),
     );

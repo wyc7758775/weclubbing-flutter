@@ -2,7 +2,7 @@ import 'package:example/bindings/binding_2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:get_x_route/get_x_route.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 class Page2Binding extends Bindings {
   @override
@@ -13,6 +13,6 @@ class Page2Binding extends Bindings {
 class Page2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return null;
+    return Container(width: 0, height: 0);
   }
 }

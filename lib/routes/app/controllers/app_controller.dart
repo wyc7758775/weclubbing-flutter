@@ -22,7 +22,10 @@ class AppController extends GetxController {
   final SharedPreferences _sp;
 
   /// 初始化
-  AppController(this._appRepository, this._sp);
+  AppController(
+    this._appRepository,
+    this._sp,
+  );
 
   /// 初始化
   @override
@@ -46,11 +49,8 @@ class AppController extends GetxController {
 
   /// 根据salt16自动生成加密控制器
   encrypt.Encrypter get salt16Encryptor {
-    if (salt16 == null) {
-      return null;
-    }
     return encrypt.Encrypter(encrypt.AES(
-      encrypt.Key.fromUtf8(salt16.value),
+      encrypt.Key.fromUtf8(salt16.value!),
       mode: encrypt.AESMode.cbc,
       // padding: 'PKCS7',
     ));
@@ -60,29 +60,29 @@ class AppController extends GetxController {
   final rsa = RsaModel().obs;
 
   /// 根据rsa自动生成公钥
-  RSAPublicKey get computedRSAPublicKey {
-    if (rsa.value?.modulus == null || rsa.value.exponent == null) {
-      return null;
+  RSAPublicKey? get computedRSAPublicKey {
+    if (rsa.value!.modulus != null && rsa.value!.exponent != null) {
+      return RSAPublicKey(
+        UtilHelper.base64ToBigInt(rsa.value!.modulus!),
+        UtilHelper.base64ToBigInt(rsa.value!.exponent!),
+      );
     }
-    return RSAPublicKey(
-      UtilHelper.base64ToBigInt(rsa.value.modulus),
-      UtilHelper.base64ToBigInt(rsa.value.exponent),
-    );
+    return null;
   }
 
   /// 获取回话id
   Future<String> getAutoSSDID() async {
-    String ssdidFromCache;
+    String ssdidFromCache = Uuid().v4();
     String nextSsdid;
     try {
       /// 从缓存获取
-      ssdidFromCache = _sp.getString(AppCacheKeys.ssdidCacheKey);
+      ssdidFromCache = _sp.getString(AppCacheKeys.ssdidCacheKey)!;
     } on Exception {
       ///
     }
 
     /// 生成并缓存
-    nextSsdid = ssdidFromCache ?? Uuid().v4();
+    nextSsdid = ssdidFromCache;
     _sp.setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
 
     /// 更新并返回
@@ -92,17 +92,17 @@ class AppController extends GetxController {
 
   /// 获取 16 位字符串
   Future<String> getAutoSalt16() async {
-    String saltFromCache;
+    String saltFromCache = randomNumeric(16);
     String nextSalt16;
     try {
       /// 从缓存获取
-      saltFromCache = _sp.getString(AppCacheKeys.salt16CacheKey);
+      saltFromCache = _sp.getString(AppCacheKeys.salt16CacheKey)!;
     } on Exception {
       ///
     }
 
     /// 生成并缓存
-    nextSalt16 = saltFromCache ?? randomNumeric(16);
+    nextSalt16 = saltFromCache;
     _sp.setString(AppCacheKeys.salt16CacheKey, nextSalt16);
 
     /// 更新并返回
@@ -111,8 +111,8 @@ class AppController extends GetxController {
   }
 
   /// 获取 rsa
-  Future<RsaModel> getAutoRsa() async {
-    RsaResponseModel _cachedData;
+  Future<RsaModel?> getAutoRsa() async {
+    RsaResponseModel? _cachedData;
     try {
       /// 从缓存获取
       final _cachedRsaDataString = _sp.getString(AppCacheKeys.rsaCacheKey);
@@ -131,24 +131,23 @@ class AppController extends GetxController {
     if (_cachedData?.data == null) {
       /// 从服务器获取
       try {
-        _cachedData = await _appRepository.getRsa();
-        if (_cachedData != null &&
-            _cachedData.data != null &&
-            _cachedData.data.modulus != null &&
-            _cachedData.data.exponent != null) {
-          /// 缓存
-          _sp.setString(
-            AppCacheKeys.rsaCacheKey,
-            json.encode(_cachedData.toJson()),
-          );
-        }
+        // _cachedData = await _appRepository.getRsa();
+        // if (_cachedData.data != null &&
+        //     _cachedData.data!.modulus != null &&
+        //     _cachedData.data!.exponent != null) {
+        //   /// 缓存
+        //   _sp.setString(
+        //     AppCacheKeys.rsaCacheKey,
+        //     json.encode(_cachedData.toJson()),
+        //   );
+        // }
       } on Exception {
         ///
       }
     }
 
     /// 更新并返回
-    rsa(_cachedData.data);
+    rsa(_cachedData!.data);
     return _cachedData.data;
   }
 }

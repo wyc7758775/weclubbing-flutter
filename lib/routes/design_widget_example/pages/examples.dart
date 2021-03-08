@@ -7,17 +7,14 @@ const List<ExampleModel> examples = [
     'View 视图',
     DesignWidgetExamplePageKeys.designWidgetViewExample,
   ),
-
   ExampleModel(
     'TextView 文字视图',
     DesignWidgetExamplePageKeys.designWidgetTextViewExample,
   ),
-
   ExampleModel(
     'Touchable 触摸点击',
     DesignWidgetExamplePageKeys.designWidgetTouchableExample,
   ),
-
   ExampleModel(
     'Button 按钮',
     DesignWidgetExamplePageKeys.designWidgetButtonExample,

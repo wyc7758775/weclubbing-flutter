@@ -40,11 +40,16 @@ class UserController extends GetxController {
   /// 获取登录用户信息
   Future<DC<Exception, UserInfoModel>> getUserInfo(
       UserInfoRequestModel params) async {
+    if (params.userId == null) {
+      /// 错误
+      return DC.error(Exception('userId error'));
+    }
+
     /// 请求
-    final _data = await _userRepository.getUserInfo(params.userId);
+    final _data = await _userRepository.getUserInfo(params.userId!);
 
     /// 有效判断
-    if (_data.result && _data.data != null) {
+    if (_data.result! && _data.data != null) {
       /// 更新
       userInfo(_data.data);
 
@@ -52,7 +57,7 @@ class UserController extends GetxController {
       cacheUserInfo(_data);
 
       /// 返回
-      return DC.data(_data.data);
+      return DC.data(_data.data!);
     }
 
     /// 错误
@@ -68,10 +73,10 @@ class UserController extends GetxController {
         _data = UserInfoResponseModel.fromJson(
           json.decode(jsonString) as Map<String, dynamic>,
         );
-        if (_data != null && _data.data != null) {
+        if (_data.data != null) {
           /// 更新
           userInfo(_data.data);
-          return DC.data(_data.data);
+          return DC.data(_data.data!);
         }
       }
       return DC.error(CacheException());
@@ -85,7 +90,7 @@ class UserController extends GetxController {
     try {
       return await _sp.setString(
         UserCacheKeys.userInfoCacheKey,
-        json.encode(data?.toJson()),
+        json.encode(data.toJson()),
       );
     } on Exception {
       ///
@@ -94,7 +99,7 @@ class UserController extends GetxController {
   }
 
   /// 删除缓存登录用户信息
-  Future<void> deleteCachedUserInfo() async {
+  Future<bool> deleteCachedUserInfo() async {
     /// 更新
     userInfo(UserInfoModel());
 

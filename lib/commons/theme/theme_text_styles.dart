@@ -45,15 +45,15 @@ class ThemeTextStyles {
   final TextStyle t1;
 
   ThemeTextStyles({
-    this.t10,
-    this.t9,
-    this.t8,
-    this.t7,
-    this.t6,
-    this.t5,
-    this.t4,
-    this.t3,
-    this.t2,
-    this.t1,
+    required this.t10,
+    required this.t9,
+    required this.t8,
+    required this.t7,
+    required this.t6,
+    required this.t5,
+    required this.t4,
+    required this.t3,
+    required this.t2,
+    required this.t1,
   });
 }

@@ -3,13 +3,12 @@ import 'dart:async';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:build/build.dart';
-import 'package:get_x_route/src/models/config_model.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:source_gen/source_gen.dart';
 
-import 'package:get_x_route/src/annotations/base_annotation.dart';
-
-import 'package:get_x_route/src/utils/cache_utils.dart';
-import 'package:get_x_route/src/utils/get_x_utils.dart';
+import 'package:get_x_route_generator/src/models/config_model.dart';
+import 'package:get_x_route_generator/src/utils/cache_utils.dart';
+import 'package:get_x_route_generator/src/utils/get_x_utils.dart';
 
 const TypeChecker typeChecker = TypeChecker.fromRuntime(BaseGetPage);
 
@@ -18,7 +17,7 @@ class GetXRouteCollector extends Generator {
   GetXRouteCollector();
 
   @override
-  FutureOr<String?> generate(LibraryReader library, BuildStep buildStep) async {
+  FutureOr<String> generate(LibraryReader library, BuildStep buildStep) async {
     final allConfInStep = <GetXRouteConfigModel>[];
     for (final annotatedElement in library.annotatedWith(typeChecker)) {
       if (annotatedElement.element != null &&
@@ -34,7 +33,7 @@ class GetXRouteCollector extends Generator {
     return allConfInStep.isNotEmpty ? CacheUtils.encode(allConfInStep) : null;
   }
 
-  GetXRouteConfigModel? resolver(
+  GetXRouteConfigModel resolver(
     Element element,
     ConstantReader annotation,
     BuildStep buildStep,
@@ -84,7 +83,7 @@ class GetXRouteCollector extends Generator {
         config.bindings ??= [];
         final bindingsItem = resolveBinding(obj.toTypeValue());
         if (bindingsItem != null) {
-          config.bindings!.add(bindingsItem);
+          config.bindings.add(bindingsItem);
         }
       }
     }
@@ -96,10 +95,10 @@ class GetXRouteCollector extends Generator {
     return config;
   }
 
-  GetXRouteConfigBindingModel? resolveBinding(DartType? type) {
+  GetXRouteConfigBindingModel resolveBinding(DartType type) {
     if (type?.element?.name != null && type?.element?.source?.uri != null) {
       return GetXRouteConfigBindingModel(
-        type!.element.source.uri.toString(),
+        type.element.source.uri.toString(),
         type.element.name.toString(),
       );
     }

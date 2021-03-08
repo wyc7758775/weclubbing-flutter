@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:get_x_route/src/models/config_model.dart';
+import 'package:get_x_route_generator/src/models/config_model.dart';
 
 abstract class CacheUtils {
   static String encode(List<GetXRouteConfigModel> allConf) {

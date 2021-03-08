@@ -28,9 +28,9 @@ class ThemeConfig {
 
   /// 初始化
   ThemeConfig({
-    @required this.colors,
-    @required this.base,
-    @required this.textStyles,
-    @required this.components,
+    required this.colors,
+    required this.base,
+    required this.textStyles,
+    required this.components,
   });
 }

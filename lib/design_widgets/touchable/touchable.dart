@@ -8,31 +8,30 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 class Touchable extends StatefulWidget {
   /// 初始化
   const Touchable({
-    Key key,
+    Key? key,
     this.activeOpacity = 0.2,
     this.underlayColor = Colors.transparent,
     this.styles,
     this.onPress,
     this.onLongPress,
-    @required this.child,
-  })  : assert(activeOpacity == null ||
-            (activeOpacity >= 0.0 && activeOpacity <= 1.0)),
+    required this.child,
+  })   : assert(activeOpacity >= 0.0 && activeOpacity <= 1.0),
         super(key: key);
 
   /// 点击透明度
   final double activeOpacity;
 
   /// 点击背景
-  final Color underlayColor;
+  final Color? underlayColor;
 
   /// 样式
-  final ViewStyles styles;
+  final ViewStyles? styles;
 
   /// 点击回调
-  final VoidCallback onPress;
+  final VoidCallback? onPress;
 
   /// 长按回调
-  final VoidCallback onLongPress;
+  final VoidCallback? onLongPress;
 
   /// 子元素
   final Widget child;
@@ -58,7 +57,7 @@ class Touchable extends StatefulWidget {
       backgroundColor: Colors.transparent,
     );
     return styles != null
-        ? styles.merge(defaultContainerStyles)
+        ? styles!.merge(defaultContainerStyles)
         : defaultContainerStyles;
   }
 
@@ -84,13 +83,13 @@ class _TouchableState extends State<Touchable>
   static const Duration kFadeInDuration = Duration(milliseconds: 100);
 
   /// 动画控制器
-  AnimationController _animationController;
+  late AnimationController _animationController;
 
   /// 透明插值
   final Tween<double> _opacityTween = Tween<double>(begin: 1.0, end: 0.0);
 
   /// 透明动画
-  Animation<double> _opacityAnimation;
+  late Animation<double> _opacityAnimation;
 
   /// 颜色插值
   final DecorationTween _backgroundColorTween = DecorationTween(
@@ -104,7 +103,7 @@ class _TouchableState extends State<Touchable>
   );
 
   /// 背景颜色动画
-  Animation<Decoration> _backgroundColorAnimation;
+  late Animation<Decoration> _backgroundColorAnimation;
 
   /// 初始化状态
   @override
@@ -134,7 +133,7 @@ class _TouchableState extends State<Touchable>
   /// 设置插值
   void _setTween() {
     _opacityTween.begin = widget.styles?.opacity ?? 1.0;
-    _opacityTween.end = widget.activeOpacity ?? 1.0;
+    _opacityTween.end = widget.activeOpacity;
 
     _backgroundColorTween.begin = BoxDecoration(
       color: widget.styles?.backgroundColor ?? Colors.transparent,
@@ -142,7 +141,7 @@ class _TouchableState extends State<Touchable>
       borderRadius: widget.styles?.nativeBorderRadius,
     );
     _backgroundColorTween.end = BoxDecoration(
-      color: widget.underlayColor ?? Colors.transparent,
+      color: widget.underlayColor,
       border: widget.styles?.nativeBorder,
       borderRadius: widget.styles?.nativeBorderRadius,
     );
@@ -152,7 +151,6 @@ class _TouchableState extends State<Touchable>
   @override
   void dispose() {
     _animationController.dispose();
-    _animationController = null;
     super.dispose();
   }
 
@@ -218,11 +216,6 @@ class _TouchableState extends State<Touchable>
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    /// 无子元素返回
-    if (widget.child == null) {
-      return const View();
-    }
-
     /// 是否失效
     final bool disabled = widget.disabled;
 

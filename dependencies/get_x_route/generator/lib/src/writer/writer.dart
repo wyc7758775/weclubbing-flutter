@@ -1,10 +1,10 @@
 import 'package:analyzer/dart/element/element.dart';
 import 'package:build/build.dart';
 import 'package:glob/glob.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:source_gen/source_gen.dart';
 
-import 'package:get_x_route/src/annotations/base_annotation.dart';
-import 'package:get_x_route/src/utils/template_utils.dart';
+import 'package:get_x_route_generator/src/utils/template_utils.dart';
 
 class GetXRouteWriter extends GeneratorForAnnotation<BaseGetPages> {
   @override

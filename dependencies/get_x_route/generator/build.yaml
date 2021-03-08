@@ -9,14 +9,14 @@ targets:
 
 builders:
   collector:
-    import: 'package:get_x_route/src/builder.dart'
+    import: 'package:get_x_route_generator/src/builder.dart'
     builder_factories: ['collector']
     build_extensions: { '.dart': ['.get_x_route_cache.dart'] }
     auto_apply: dependents
     build_to: cache
-    runs_before: ['get_x_route|writer']
+    runs_before: ['get_x_route_generator|writer']
   writer:
-    import: 'package:get_x_route/src/builder.dart'
+    import: 'package:get_x_route_generator/src/builder.dart'
     builder_factories: ['writer']
     build_extensions: { '.dart': ['.get_x_route.dart'] }
     auto_apply: dependents

@@ -13,11 +13,11 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 class LoadingCircular extends GetView<ThemeController> {
   /// 主题配置
   ThemeConfig get themeConfig =>
-      controller.themeModel.value.customTheme.themeConfig;
+      controller.themeModel.value!.customTheme.themeConfig;
 
   /// 初始化
   const LoadingCircular({
-    Key key,
+    Key? key,
     this.value,
     this.size = 24,
     this.valueColor,
@@ -27,22 +27,22 @@ class LoadingCircular extends GetView<ThemeController> {
   }) : super(key: key);
 
   /// 进度(0-1)
-  final double value;
+  final double? value;
 
   /// 大小
   final double size;
 
   /// 转动圆圈颜色
-  final Color valueColor;
+  final Color? valueColor;
 
   /// 圆圈背景颜色
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   /// 圆圈宽度
-  final double strokeWidth;
+  final double? strokeWidth;
 
   /// 样式
-  final ViewStyles styles;
+  final ViewStyles? styles;
 
   /// 加载外层样式
   ViewStyles get _styles {

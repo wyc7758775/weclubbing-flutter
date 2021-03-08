@@ -8,10 +8,10 @@ part of 'language_model.dart';
 
 LanguageModel _$LanguageModelFromJson(Map<String, dynamic> json) {
   return LanguageModel(
-    languageCode: json['languageCode'] as String,
-    scriptCode: json['scriptCode'] as String,
-    countryCode: json['countryCode'] as String,
-    locale: json['locale'] as String,
+    languageCode: json['languageCode'] as String?,
+    scriptCode: json['scriptCode'] as String?,
+    countryCode: json['countryCode'] as String?,
+    locale: json['locale'] as String?,
   );
 }
 

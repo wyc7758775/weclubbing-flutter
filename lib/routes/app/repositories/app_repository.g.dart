@@ -13,7 +13,7 @@ class _AppApis implements AppApis {
 
   final Dio _dio;
 
-  String baseUrl;
+  String? baseUrl;
 
   @override
   Future<RsaResponseModel> getRsa() async {
@@ -22,11 +22,8 @@ class _AppApis implements AppApis {
     final _data = <String, dynamic>{};
     final _result = await _dio.request<Map<String, dynamic>>('/remote/rsa',
         queryParameters: queryParameters,
-        options: RequestOptions(
-            method: 'GET',
-            headers: <String, dynamic>{},
-            extra: _extra,
-            baseUrl: baseUrl),
+        options:
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra),
         data: _data);
     final value = RsaResponseModel.fromJson(_result.data);
     return value;

@@ -5,17 +5,23 @@
 // **************************************************************************
 
 import 'package:get/get.dart' as get_x;
-import 'package:weclubbing/routes/design_widget_example/pages/button_example.dart';
-import 'package:weclubbing/routes/design_widget_example/pages/design_widget_example.dart';
-import 'package:weclubbing/routes/design_widget_example/pages/text_view_example.dart';
-import 'package:weclubbing/routes/design_widget_example/pages/touchable_example.dart';
-import 'package:weclubbing/routes/design_widget_example/pages/view_example.dart';
-import 'package:weclubbing/routes/home/bindings/home_binding.dart';
-import 'package:weclubbing/routes/home/pages/home_page.dart';
-import 'package:weclubbing/routes/sign/bindings/sign_binding.dart';
-import 'package:weclubbing/routes/sign/pages/sign_in.dart';
-import 'package:weclubbing/routes/user/bindings/user_binding.dart';
-import 'package:weclubbing/routes/user/pages/user_page.dart';
+import 'package:weclubbing/routes/home/pages/home_page/home_page.dart'
+    as module_1;
+import 'package:weclubbing/routes/home/bindings/home_binding.dart' as module_2;
+import 'package:weclubbing/routes/design_widget_example/pages/button_example.dart'
+    as module_3;
+import 'package:weclubbing/routes/design_widget_example/pages/view_example.dart'
+    as module_4;
+import 'package:weclubbing/routes/design_widget_example/pages/design_widget_example.dart'
+    as module_5;
+import 'package:weclubbing/routes/design_widget_example/pages/text_view_example.dart'
+    as module_6;
+import 'package:weclubbing/routes/design_widget_example/pages/touchable_example.dart'
+    as module_7;
+import 'package:weclubbing/routes/user/pages/user_page.dart' as module_8;
+import 'package:weclubbing/routes/user/bindings/user_binding.dart' as module_9;
+import 'package:weclubbing/routes/sign/pages/sign_in.dart' as module_10;
+import 'package:weclubbing/routes/sign/bindings/sign_binding.dart' as module_11;
 
 class GetXRoutePages {
   final pages = [
@@ -26,98 +32,98 @@ class GetXRoutePages {
     // ),
     get_x.GetPage(
       name: '/',
-      page: () => HomePage(),
-      popGesture: null,
+      page: () => module_1.HomePage(),
+      popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
       opaque: true,
       fullscreenDialog: false,
-      binding: HomeBinding(),
-      bindings: null,
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetExample',
-      page: () => DesignWidgetExample(),
-      popGesture: null,
-      transition: get_x.Transition.cupertino,
-      maintainState: true,
-      opaque: true,
-      fullscreenDialog: false,
-      binding: null,
-      bindings: null,
-    ),
-
-    get_x.GetPage(
-      name: '/user',
-      page: () => UserPage(),
-      popGesture: null,
-      transition: get_x.Transition.cupertino,
-      maintainState: true,
-      opaque: true,
-      fullscreenDialog: false,
-      binding: UserBinding(),
-      bindings: null,
-    ),
-
-    get_x.GetPage(
-      name: '/signIn',
-      page: () => SignInPage(),
-      popGesture: null,
-      transition: get_x.Transition.cupertino,
-      maintainState: true,
-      opaque: true,
-      fullscreenDialog: false,
-      binding: SignBinding(),
-      bindings: null,
+      binding: module_2.HomeBinding(),
+      bindings: [],
     ),
 
     get_x.GetPage(
       name: '/designWidgetButtonExample',
-      page: () => ButtonExample(),
-      popGesture: null,
+      page: () => module_3.ButtonExample(),
+      popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
       opaque: true,
       fullscreenDialog: false,
       binding: null,
-      bindings: null,
+      bindings: [],
     ),
 
     get_x.GetPage(
       name: '/designWidgetViewExample',
-      page: () => ViewExample(),
-      popGesture: null,
+      page: () => module_4.ViewExample(),
+      popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
       opaque: true,
       fullscreenDialog: false,
       binding: null,
-      bindings: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetExample',
+      page: () => module_5.DesignWidgetExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
     ),
 
     get_x.GetPage(
       name: '/designWidgetTextViewExample',
-      page: () => TextViewExample(),
-      popGesture: null,
+      page: () => module_6.TextViewExample(),
+      popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
       opaque: true,
       fullscreenDialog: false,
       binding: null,
-      bindings: null,
+      bindings: [],
     ),
 
     get_x.GetPage(
       name: '/designWidgetTouchableExample',
-      page: () => TouchableExample(),
-      popGesture: null,
+      page: () => module_7.TouchableExample(),
+      popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
       opaque: true,
       fullscreenDialog: false,
       binding: null,
-      bindings: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/user',
+      page: () => module_8.UserPage(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: module_9.UserBinding(),
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/signIn',
+      page: () => module_10.SignInPage(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: module_11.SignBinding(),
+      bindings: [],
     ),
   ];
 }

@@ -2,23 +2,23 @@ name: example
 description: example
 
 environment:
-  sdk: ">=2.10.4 <3.0.0"
-  flutter: ">=1.22.0"
+  sdk: ">=2.12.0 <3.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  mockito: any
   get: #^3.25.6
     git:
       url: git://github.com/jonataslaw/getx.git
       ref: null-safety
-  get_x_route:
-    path: ../
+  get_x_route_annotation:
+    path: ../../annotation
 
 dev_dependencies:
-  lint: any
   build_runner: any
+  get_x_route_generator:
+    path: ../../generator
+  lint: any
 
 flutter:
   uses-material-design: false

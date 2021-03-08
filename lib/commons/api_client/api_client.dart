@@ -28,11 +28,14 @@ class ApiClient {
   }
 
   /// 请求
-  Future<Response<T>> base<T>(ApiClientMethod method, String path,
-      {Map<String, dynamic> data,
-      Map<String, dynamic> queryParameters,
-      Options options,
-      CancelToken cancelToken}) async {
+  Future<Response<T>> base<T>(
+    ApiClientMethod method,
+    String path, {
+    Map<String, dynamic>? data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+  }) async {
     try {
       switch (method) {
         case ApiClientMethod.get:
@@ -40,17 +43,14 @@ class ApiClient {
               queryParameters: queryParameters,
               options: options,
               cancelToken: cancelToken);
-          break;
         case ApiClientMethod.post:
           return dio.post<T>(path,
               data: data,
               queryParameters: queryParameters,
               options: options,
               cancelToken: cancelToken);
-          break;
         default:
           throw ApiErrorMessageError(errorMessage: "None ApiClientMethod!");
-          break;
       }
     } on BadNetworkApiError {
       throw BadNetworkException();
@@ -68,9 +68,9 @@ class ApiClient {
   /// get 请求
   Future<Response<T>> get<T>(
     String path, {
-    Map<String, dynamic> queryParameters,
-    Options options,
-    CancelToken cancelToken,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
   }) async =>
       base<T>(ApiClientMethod.get, path,
           queryParameters: queryParameters,
@@ -80,10 +80,10 @@ class ApiClient {
   /// post 请求
   Future<Response<T>> post<T>(
     String path, {
-    Map<String, dynamic> data,
-    Map<String, dynamic> queryParameters,
-    Options options,
-    CancelToken cancelToken,
+    Map<String, dynamic>? data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
   }) async =>
       base<T>(ApiClientMethod.post, path,
           data: data,

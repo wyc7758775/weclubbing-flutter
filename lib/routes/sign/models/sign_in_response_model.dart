@@ -9,108 +9,115 @@ class SignInResponseModel {
   bool result;
 
   /// 是否成功代码
-  String resultCode;
+  String? resultCode;
 
   /// 提示消息
-  String message;
+  String? message;
 
   /// 数据
-  SignInModel data;
+  SignInModel? data;
 
   /// 初始化
-  SignInResponseModel({this.result, this.resultCode, this.message, this.data});
+  SignInResponseModel({
+    this.result = false,
+    this.resultCode,
+    this.message,
+    this.data,
+  });
 
   /// 序列化
-  factory SignInResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$SignInResponseModelFromJson(json);
+  factory SignInResponseModel.fromJson(Map<String, dynamic>? json) =>
+      json != null
+          ? _$SignInResponseModelFromJson(json)
+          : SignInResponseModel();
 
   /// 序列化
   Map<String, dynamic> toJson() => _$SignInResponseModelToJson(this);
 }
 
 /// 登录请求数据
-@JsonSerializable(nullable: true)
+@JsonSerializable()
 class SignInModel {
   ///
-  String id;
+  String? id;
 
   ///
-  num createdTime;
+  num? createdTime;
 
   ///
-  num modifiedTime;
+  num? modifiedTime;
 
   ///
-  num status;
+  num? status;
 
   ///
-  String name;
+  String? name;
 
   ///
-  String sex;
+  String? sex;
 
   ///
-  String phone;
+  String? phone;
 
   ///
-  String headimg;
+  String? headimg;
 
   ///
-  dynamic email;
+  dynamic? email;
 
   ///
-  num birthday;
+  num? birthday;
 
   ///
-  String username;
+  String? username;
 
   ///
-  String credentials;
+  String? credentials;
 
   ///
-  dynamic creatorId;
+  dynamic? creatorId;
 
   ///
-  String sno;
+  String? sno;
 
   ///
-  String nickname;
+  String? nickname;
 
   ///
-  String salt;
+  String? salt;
 
   ///
-  dynamic token;
+  dynamic? token;
 
   ///
-  dynamic refreshToken;
+  dynamic? refreshToken;
 
   ///
-  bool enable;
+  bool? enable;
 
   ///
-  bool disable;
+  bool? disable;
 
   ///
-  String principalId;
+  String? principalId;
 
   ///
-  String mobile;
+  String? mobile;
 
   ///
-  bool locked;
+  bool? locked;
 
   ///
-  String principal;
+  String? principal;
 
   ///
-  String nameWithPhone;
+  String? nameWithPhone;
 
   ///
-  String nameWithNickname;
+  String? nameWithNickname;
 
   ///
-  String nameWithNicknameWithPhone;
+  String? nameWithNicknameWithPhone;
 
   /// 初始化
   SignInModel(
@@ -143,8 +150,8 @@ class SignInModel {
       this.nameWithNicknameWithPhone});
 
   /// 序列化
-  factory SignInModel.fromJson(Map<String, dynamic> json) =>
-      _$SignInModelFromJson(json);
+  factory SignInModel.fromJson(Map<String, dynamic>? json) =>
+      json != null ? _$SignInModelFromJson(json) : SignInModel();
 
   /// 序列化
   Map<String, dynamic> toJson() => _$SignInModelToJson(this);

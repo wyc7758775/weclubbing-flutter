@@ -6,181 +6,181 @@ import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 /// 容器视图样式
 class ViewStyles with Diagnosticable {
   ///
-  final ViewStylesAlignItems alignItems;
+  final ViewStylesAlignItems? alignItems;
 
   ///
-  final double borderBottomWidth;
+  final double? borderBottomWidth;
 
   ///
-  final double borderLeftWidth;
+  final double? borderLeftWidth;
 
   ///
-  final double borderRightWidth;
+  final double? borderRightWidth;
 
   ///
-  final double borderTopWidth;
+  final double? borderTopWidth;
 
   ///
-  final double borderWidth;
+  final double? borderWidth;
 
   ///
-  final double bottom;
+  final double? bottom;
 
   ///
   final ViewStylesDisplay display;
 
   ///
-  final int flex;
+  final int? flex;
 
   ///
-  final ViewStylesFlexDirection flexDirection;
+  final ViewStylesFlexDirection? flexDirection;
 
   ///
   final ViewStylesFlexWrap flexWrap;
 
   ///
-  final double height;
+  final double? height;
 
   ///
-  final ViewStylesJustifyContent justifyContent;
+  final ViewStylesJustifyContent? justifyContent;
 
   ///
-  final ViewStylesJustifyContentSize justifyContentSize;
+  final ViewStylesJustifyContentSize? justifyContentSize;
 
   ///
-  final double left;
+  final double? left;
 
   ///
-  final double margin;
+  final double? margin;
 
   ///
-  final double marginBottom;
+  final double? marginBottom;
 
   ///
-  final double marginHorizontal;
+  final double? marginHorizontal;
 
   ///
-  final double marginLeft;
+  final double? marginLeft;
 
   ///
-  final double marginRight;
+  final double? marginRight;
 
   ///
-  final double marginTop;
+  final double? marginTop;
 
   ///
-  final double marginVertical;
+  final double? marginVertical;
 
   ///
-  final double maxHeight;
+  final double? maxHeight;
 
   ///
-  final double maxWidth;
+  final double? maxWidth;
 
   ///
-  final double minHeight;
+  final double? minHeight;
 
   ///
-  final double minWidth;
+  final double? minWidth;
 
   ///
   final ViewStylesOverflow overflow;
 
   ///
-  final double padding;
+  final double? padding;
 
   ///
-  final double paddingBottom;
+  final double? paddingBottom;
 
   ///
-  final double paddingHorizontal;
+  final double? paddingHorizontal;
 
   ///
-  final double paddingLeft;
+  final double? paddingLeft;
 
   ///
-  final double paddingRight;
+  final double? paddingRight;
 
   ///
-  final double paddingTop;
+  final double? paddingTop;
 
   ///
-  final double paddingVertical;
+  final double? paddingVertical;
 
   ///
   final ViewStylesPosition position;
 
   ///
-  final double right;
+  final double? right;
 
   ///
   final ViewStylesTextDirection textDirection;
 
   ///
-  final double top;
+  final double? top;
 
   ///
   final ViewStylesVerticalDirection verticalDirection;
 
   ///
-  final double width;
+  final double? width;
 
   ///
   final int zIndex;
 
   ///
-  final BoxShadow shadow;
+  final BoxShadow? shadow;
 
   ///
-  final List<BoxShadow> shadows;
+  final List<BoxShadow>? shadows;
 
   ///
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   ///
-  final Gradient backgroundGradient;
+  final Gradient? backgroundGradient;
 
   ///
-  final DecorationImage backgroundImage;
+  final DecorationImage? backgroundImage;
 
   ///
-  final Color borderBottomColor;
+  final Color? borderBottomColor;
 
   ///
-  final double borderBottomLeftRadius;
+  final double? borderBottomLeftRadius;
 
   ///
-  final double borderBottomRightRadius;
+  final double? borderBottomRightRadius;
 
   ///
-  final Color borderColor;
+  final Color? borderColor;
 
   ///
-  final Color borderLeftColor;
+  final Color? borderLeftColor;
 
   ///
-  final double borderRadius;
+  final double? borderRadius;
 
   ///
-  final Color borderRightColor;
+  final Color? borderRightColor;
 
   ///
-  final ViewStylesBorderStyle borderStyle;
+  final ViewStylesBorderStyle? borderStyle;
 
   ///
-  final Color borderTopColor;
+  final Color? borderTopColor;
 
   ///
-  final double borderTopLeftRadius;
+  final double? borderTopLeftRadius;
 
   ///
-  final double borderTopRightRadius;
+  final double? borderTopRightRadius;
 
   ///
-  final double opacity;
+  final double? opacity;
 
   ///
-  final double elevation;
+  final double? elevation;
 
   ///
   ViewStyles({
@@ -246,54 +246,51 @@ class ViewStyles with Diagnosticable {
   });
 
   /// 判断double数值是否有效
-  bool availableDouble(double value, {double lowerLimit}) {
-    if (value != null) {
-      if (lowerLimit != null) {
-        return value > lowerLimit;
-      }
-      return true;
+  bool availableDouble(double value, {double? lowerLimit}) {
+    if (lowerLimit != null) {
+      return value > lowerLimit;
     }
-    return false;
+    return true;
   }
 
   /// 内边距是否有效
   bool get isPaddingAvailable {
-    return availableDouble(padding, lowerLimit: 0) ||
-        availableDouble(paddingHorizontal, lowerLimit: 0) ||
-        availableDouble(paddingVertical, lowerLimit: 0) ||
-        availableDouble(paddingLeft, lowerLimit: 0) ||
-        availableDouble(paddingRight, lowerLimit: 0) ||
-        availableDouble(paddingTop, lowerLimit: 0) ||
-        availableDouble(paddingBottom, lowerLimit: 0);
+    return availableDouble(padding!, lowerLimit: 0) ||
+        availableDouble(paddingHorizontal!, lowerLimit: 0) ||
+        availableDouble(paddingVertical!, lowerLimit: 0) ||
+        availableDouble(paddingLeft!, lowerLimit: 0) ||
+        availableDouble(paddingRight!, lowerLimit: 0) ||
+        availableDouble(paddingTop!, lowerLimit: 0) ||
+        availableDouble(paddingBottom!, lowerLimit: 0);
   }
 
   /// 内边距是否有效
   bool get isLayoutAvailable {
-    return availableDouble(width, lowerLimit: 0) ||
-        availableDouble(minWidth, lowerLimit: 0) ||
-        availableDouble(height, lowerLimit: 0) ||
-        availableDouble(minHeight, lowerLimit: 0);
+    return availableDouble(width!, lowerLimit: 0) ||
+        availableDouble(minWidth!, lowerLimit: 0) ||
+        availableDouble(height!, lowerLimit: 0) ||
+        availableDouble(minHeight!, lowerLimit: 0);
   }
 
   /// 透明度是否有效
   bool get isOpacityAvailable {
-    return availableDouble(opacity, lowerLimit: 0);
+    return availableDouble(opacity!, lowerLimit: 0);
   }
 
   /// 阴影是否有效
   bool get isElevationAvailable {
-    return availableDouble(elevation, lowerLimit: 0);
+    return availableDouble(elevation!, lowerLimit: 0);
   }
 
   /// 外边距是否有效
   bool get isMarginAvailable {
-    return availableDouble(margin, lowerLimit: 0) ||
-        availableDouble(marginHorizontal, lowerLimit: 0) ||
-        availableDouble(marginVertical, lowerLimit: 0) ||
-        availableDouble(marginLeft, lowerLimit: 0) ||
-        availableDouble(marginRight, lowerLimit: 0) ||
-        availableDouble(marginTop, lowerLimit: 0) ||
-        availableDouble(marginBottom, lowerLimit: 0);
+    return availableDouble(margin!, lowerLimit: 0) ||
+        availableDouble(marginHorizontal!, lowerLimit: 0) ||
+        availableDouble(marginVertical!, lowerLimit: 0) ||
+        availableDouble(marginLeft!, lowerLimit: 0) ||
+        availableDouble(marginRight!, lowerLimit: 0) ||
+        availableDouble(marginTop!, lowerLimit: 0) ||
+        availableDouble(marginBottom!, lowerLimit: 0);
   }
 
   /// 边框样式
@@ -515,39 +512,39 @@ class ViewStyles with Diagnosticable {
   }
 
   /// 边框
-  Border get nativeBorder {
-    if (availableDouble(borderWidth, lowerLimit: 0) ||
-        availableDouble(borderTopWidth, lowerLimit: 0) ||
-        availableDouble(borderBottomWidth, lowerLimit: 0) ||
-        availableDouble(borderLeftWidth, lowerLimit: 0) ||
-        availableDouble(borderRightWidth, lowerLimit: 0)) {
+  Border? get nativeBorder {
+    if (availableDouble(borderWidth!, lowerLimit: 0) ||
+        availableDouble(borderTopWidth!, lowerLimit: 0) ||
+        availableDouble(borderBottomWidth!, lowerLimit: 0) ||
+        availableDouble(borderLeftWidth!, lowerLimit: 0) ||
+        availableDouble(borderRightWidth!, lowerLimit: 0)) {
       return Border(
         left: (borderLeftWidth ?? borderWidth) == null
             ? BorderSide.none
             : BorderSide(
                 color: borderLeftColor ?? borderColor ?? Colors.black,
-                width: borderLeftWidth ?? borderWidth,
+                width: borderLeftWidth ?? borderWidth ?? 0,
                 style: nativeBorderStyle,
               ),
         right: (borderRightWidth ?? borderWidth) == null
             ? BorderSide.none
             : BorderSide(
                 color: borderRightColor ?? borderColor ?? Colors.black,
-                width: borderRightWidth ?? borderWidth,
+                width: borderRightWidth ?? borderWidth ?? 0,
                 style: nativeBorderStyle,
               ),
         top: (borderTopWidth ?? borderWidth) == null
             ? BorderSide.none
             : BorderSide(
                 color: borderBottomColor ?? borderColor ?? Colors.black,
-                width: borderTopWidth ?? borderWidth,
+                width: borderTopWidth ?? borderWidth ?? 0,
                 style: nativeBorderStyle,
               ),
         bottom: (borderBottomWidth ?? borderWidth) == null
             ? BorderSide.none
             : BorderSide(
                 color: borderBottomColor ?? borderColor ?? Colors.black,
-                width: borderBottomWidth ?? borderWidth,
+                width: borderBottomWidth ?? borderWidth ?? 0,
                 style: nativeBorderStyle,
               ),
       );
@@ -557,11 +554,11 @@ class ViewStyles with Diagnosticable {
 
   /// 边框圆角
   BorderRadius get nativeBorderRadius {
-    if (availableDouble(borderRadius, lowerLimit: 0) ||
-        availableDouble(borderTopLeftRadius, lowerLimit: 0) ||
-        availableDouble(borderTopRightRadius, lowerLimit: 0) ||
-        availableDouble(borderBottomLeftRadius, lowerLimit: 0) ||
-        availableDouble(borderBottomRightRadius, lowerLimit: 0)) {
+    if (availableDouble(borderRadius!, lowerLimit: 0) ||
+        availableDouble(borderTopLeftRadius!, lowerLimit: 0) ||
+        availableDouble(borderTopRightRadius!, lowerLimit: 0) ||
+        availableDouble(borderBottomLeftRadius!, lowerLimit: 0) ||
+        availableDouble(borderBottomRightRadius!, lowerLimit: 0)) {
       return BorderRadius.only(
         topLeft: Radius.circular(borderTopLeftRadius ?? borderRadius ?? 0.0),
         topRight: Radius.circular(borderTopRightRadius ?? borderRadius ?? 0.0),
@@ -575,77 +572,77 @@ class ViewStyles with Diagnosticable {
   }
 
   /// 阴影
-  List<BoxShadow> get nativeBoxShadowList {
-    if (shadows != null && shadows.isNotEmpty) {
+  List<BoxShadow>? get nativeBoxShadowList {
+    if (shadows != null && shadows!.isNotEmpty) {
       return shadows;
     }
     if (shadow != null) {
-      return [shadow];
+      return [shadow!];
     }
     return null;
   }
 
   ///
   ViewStyles copyWith({
-    ViewStylesAlignItems alignItems,
-    double borderBottomWidth,
-    double borderLeftWidth,
-    double borderRightWidth,
-    double borderTopWidth,
-    double borderWidth,
-    double bottom,
-    ViewStylesDisplay display,
-    int flex,
-    ViewStylesFlexDirection flexDirection,
-    ViewStylesFlexWrap flexWrap,
-    double height,
-    ViewStylesJustifyContent justifyContent,
-    ViewStylesJustifyContentSize justifyContentSize,
-    double left,
-    double margin,
-    double marginBottom,
-    double marginHorizontal,
-    double marginLeft,
-    double marginRight,
-    double marginTop,
-    double marginVertical,
-    double maxHeight,
-    double maxWidth,
-    double minHeight,
-    double minWidth,
-    ViewStylesOverflow overflow,
-    double padding,
-    double paddingBottom,
-    double paddingHorizontal,
-    double paddingLeft,
-    double paddingRight,
-    double paddingTop,
-    double paddingVertical,
-    ViewStylesPosition position,
-    double right,
-    ViewStylesTextDirection textDirection,
-    double top,
-    ViewStylesVerticalDirection verticalDirection,
-    double width,
-    int zIndex,
-    BoxShadow shadow,
-    List<BoxShadow> shadows,
-    Color backgroundColor,
-    Gradient backgroundGradient,
-    DecorationImage backgroundImage,
-    Color borderBottomColor,
-    double borderBottomLeftRadius,
-    double borderBottomRightRadius,
-    Color borderColor,
-    Color borderLeftColor,
-    double borderRadius,
-    Color borderRightColor,
-    ViewStylesBorderStyle borderStyle,
-    Color borderTopColor,
-    double borderTopLeftRadius,
-    double borderTopRightRadius,
-    double opacity,
-    double elevation,
+    ViewStylesAlignItems? alignItems,
+    double? borderBottomWidth,
+    double? borderLeftWidth,
+    double? borderRightWidth,
+    double? borderTopWidth,
+    double? borderWidth,
+    double? bottom,
+    ViewStylesDisplay? display,
+    int? flex,
+    ViewStylesFlexDirection? flexDirection,
+    ViewStylesFlexWrap? flexWrap,
+    double? height,
+    ViewStylesJustifyContent? justifyContent,
+    ViewStylesJustifyContentSize? justifyContentSize,
+    double? left,
+    double? margin,
+    double? marginBottom,
+    double? marginHorizontal,
+    double? marginLeft,
+    double? marginRight,
+    double? marginTop,
+    double? marginVertical,
+    double? maxHeight,
+    double? maxWidth,
+    double? minHeight,
+    double? minWidth,
+    ViewStylesOverflow? overflow,
+    double? padding,
+    double? paddingBottom,
+    double? paddingHorizontal,
+    double? paddingLeft,
+    double? paddingRight,
+    double? paddingTop,
+    double? paddingVertical,
+    ViewStylesPosition? position,
+    double? right,
+    ViewStylesTextDirection? textDirection,
+    double? top,
+    ViewStylesVerticalDirection? verticalDirection,
+    double? width,
+    int? zIndex,
+    BoxShadow? shadow,
+    List<BoxShadow>? shadows,
+    Color? backgroundColor,
+    Gradient? backgroundGradient,
+    DecorationImage? backgroundImage,
+    Color? borderBottomColor,
+    double? borderBottomLeftRadius,
+    double? borderBottomRightRadius,
+    Color? borderColor,
+    Color? borderLeftColor,
+    double? borderRadius,
+    Color? borderRightColor,
+    ViewStylesBorderStyle? borderStyle,
+    Color? borderTopColor,
+    double? borderTopLeftRadius,
+    double? borderTopRightRadius,
+    double? opacity,
+    double? elevation,
   }) {
     return ViewStyles(
       alignItems: alignItems ?? this.alignItems,
@@ -655,10 +652,10 @@ class ViewStyles with Diagnosticable {
       borderTopWidth: borderTopWidth ?? this.borderTopWidth,
       borderWidth: borderWidth ?? this.borderWidth,
       bottom: bottom ?? this.bottom,
-      display: display ?? this.display ?? ViewStylesDisplay.flex,
+      display: display ?? this.display,
       flex: flex ?? this.flex,
       flexDirection: flexDirection ?? this.flexDirection,
-      flexWrap: flexWrap ?? this.flexWrap ?? ViewStylesFlexWrap.nowrap,
+      flexWrap: flexWrap ?? this.flexWrap,
       height: height ?? this.height,
       justifyContent: justifyContent ?? this.justifyContent,
       justifyContentSize: justifyContentSize ?? this.justifyContentSize,
@@ -674,7 +671,7 @@ class ViewStyles with Diagnosticable {
       maxWidth: maxWidth ?? this.maxWidth,
       minHeight: minHeight ?? this.minHeight,
       minWidth: minWidth ?? this.minWidth,
-      overflow: overflow ?? this.overflow ?? ViewStylesOverflow.visible,
+      overflow: overflow ?? this.overflow,
       padding: padding ?? this.padding,
       paddingBottom: paddingBottom ?? this.paddingBottom,
       paddingHorizontal: paddingHorizontal ?? this.paddingHorizontal,
@@ -682,16 +679,13 @@ class ViewStyles with Diagnosticable {
       paddingRight: paddingRight ?? this.paddingRight,
       paddingTop: paddingTop ?? this.paddingTop,
       paddingVertical: paddingVertical ?? this.paddingVertical,
-      position: position ?? this.position ?? ViewStylesPosition.relative,
+      position: position ?? this.position,
       right: right ?? this.right,
-      textDirection:
-          textDirection ?? this.textDirection ?? ViewStylesTextDirection.ltr,
+      textDirection: textDirection ?? this.textDirection,
       top: top ?? this.top,
-      verticalDirection: verticalDirection ??
-          this.verticalDirection ??
-          ViewStylesVerticalDirection.down,
+      verticalDirection: verticalDirection ?? this.verticalDirection,
       width: width ?? this.width,
-      zIndex: zIndex ?? this.zIndex ?? 0,
+      zIndex: zIndex ?? this.zIndex,
       shadow: shadow ?? this.shadow,
       shadows: shadows ?? this.shadows,
       backgroundColor: backgroundColor ?? this.backgroundColor,
@@ -716,7 +710,7 @@ class ViewStyles with Diagnosticable {
   }
 
   ///
-  ViewStyles merge(ViewStyles other) {
+  ViewStyles merge(ViewStyles? other) {
     return copyWith(
       alignItems: other?.alignItems,
       borderBottomWidth: other?.borderBottomWidth,

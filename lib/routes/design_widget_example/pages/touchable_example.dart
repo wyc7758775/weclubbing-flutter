@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get_x_route/get_x_route.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/m_logger/m_logger.dart';

@@ -1,4 +1,4 @@
-import 'package:get_x_route/get_x_route.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'router.get_x_route.dart';
 

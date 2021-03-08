@@ -5,9 +5,9 @@ import 'package:weclubbing/commons/theme/theme_config.dart';
 /// 根据设计规范，返回主题数据
 ThemeData resolveThemeData(
   ThemeConfig theme, {
-  Brightness brightness,
-  Brightness primaryColorBrightness,
-  Brightness accentColorBrightness,
+  Brightness? brightness,
+  Brightness? primaryColorBrightness,
+  Brightness? accentColorBrightness,
 }) {
   // return ThemeData.light();
 
@@ -227,10 +227,10 @@ ThemeData resolveThemeData(
 }
 
 ///
-MaterialColor hexColor2MaterialColor({Color color, int hexColor}) {
+MaterialColor hexColor2MaterialColor({Color? color, int? hexColor}) {
   assert(color != null || hexColor != null);
 
-  final _color = color ?? Color(hexColor);
+  final _color = color ?? Color(hexColor!);
   final _hexColor = hexColor ?? colorToInt(colorToHex(_color));
 
   final r = _color.red;

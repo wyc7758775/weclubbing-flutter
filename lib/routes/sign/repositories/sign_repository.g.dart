@@ -13,7 +13,7 @@ class _SignApis implements SignApis {
 
   final Dio _dio;
 
-  String baseUrl;
+  String? baseUrl;
 
   @override
   Future<SignInResponseModel> signIn(username, password, loginType, key) async {
@@ -32,11 +32,8 @@ class _SignApis implements SignApis {
     final _result = await _dio.request<Map<String, dynamic>>(
         '/remote/login/client',
         queryParameters: queryParameters,
-        options: RequestOptions(
-            method: 'POST',
-            headers: <String, dynamic>{},
-            extra: _extra,
-            baseUrl: baseUrl),
+        options: Options(
+            method: 'POST', headers: <String, dynamic>{}, extra: _extra),
         data: _data);
     final value = SignInResponseModel.fromJson(_result.data);
     return value;

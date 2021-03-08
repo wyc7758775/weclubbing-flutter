@@ -1,9 +1,9 @@
-import 'package:get_x_route/src/models/config_model.dart';
-import 'package:get_x_route/src/templates/get_pages_template.dart';
-import 'package:get_x_route/src/templates/get_page_template.dart';
+import 'package:get_x_route_generator/src/models/config_model.dart';
+import 'package:get_x_route_generator/src/templates/get_pages_template.dart';
+import 'package:get_x_route_generator/src/templates/get_page_template.dart';
 
-import 'package:get_x_route/src/utils/import_utils.dart';
-import 'package:get_x_route/src/utils/cache_utils.dart';
+import 'package:get_x_route_generator/src/utils/import_utils.dart';
+import 'package:get_x_route_generator/src/utils/cache_utils.dart';
 
 abstract class TemplateUtils {
   /// 创建模板
@@ -29,7 +29,7 @@ abstract class TemplateUtils {
           importCounts++;
         }
         if (conf.binding != null) {
-          path = conf.binding!.path;
+          path = conf.binding.path;
           importItem = importHelper.addPath(path);
           if (!imports.contains(importItem.toString())) {
             imports.add(importItem.toString());
@@ -37,8 +37,8 @@ abstract class TemplateUtils {
             importCounts++;
           }
         }
-        if (conf.bindings != null && conf.bindings!.isNotEmpty) {
-          for (final binding in conf.bindings!) {
+        if (conf.bindings != null && conf.bindings.isNotEmpty) {
+          for (final binding in conf.bindings) {
             path = binding.path;
             importItem = importHelper.addPath(path);
             if (!imports.contains(importItem.toString())) {
@@ -82,8 +82,8 @@ abstract class TemplateUtils {
         "null";
 
     final List<String> bindings = [];
-    if (config.bindings != null && config.bindings!.isNotEmpty) {
-      for (final binding in config.bindings!) {
+    if (config.bindings != null && config.bindings.isNotEmpty) {
+      for (final binding in config.bindings) {
         final bindingsItemString = applyBindingString(
           binding,
           imports,
@@ -100,25 +100,25 @@ abstract class TemplateUtils {
         .replaceAll("{{{name}}}", config.name)
         .replaceAll("{{{page}}}", pageString)
         .replaceAll("{{{popGesture}}}", config.popGesture.toString())
-        .replaceAll("{{{transition}}}", config.transition!)
+        .replaceAll("{{{transition}}}", config.transition)
         .replaceAll("{{{maintainState}}}", config.maintainState.toString())
         .replaceAll("{{{opaque}}}", config.opaque.toString())
         .replaceAll(
             "{{{fullscreenDialog}}}", config.fullscreenDialog.toString())
         .replaceAll("{{{binding}}}", bindingString)
         .replaceAll("{{{bindings}}}",
-            bindings.isNotEmpty ? "[\n${bindings.join("\n")}]" : "null");
+            bindings.isNotEmpty ? "[\n${bindings.join("\n")}]" : "[]");
   }
 
-  static String? applyBindingString(
-    GetXRouteConfigBindingModel? binding,
+  static String applyBindingString(
+    GetXRouteConfigBindingModel binding,
     List<String> imports,
     List<String> importsNames, {
-    String? lastString,
+    String lastString,
   }) {
-    String? bindingString;
+    String bindingString;
     if (binding?.className != null) {
-      bindingString = "${binding!.className}()${lastString ?? ""}";
+      bindingString = "${binding.className}()${lastString ?? ""}";
       final ImportHelper importHelper = ImportHelper();
       final bindingImport = importHelper.addPath(binding.path);
       final int importNameIndex = imports.indexOf(bindingImport.toString());

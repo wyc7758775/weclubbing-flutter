@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get_x_route/get_x_route.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 
@@ -12,12 +12,12 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 mixin TextViewExampleStyles {
   ///
   ViewStyles get containerStyles => ViewStyles(
-    flexDirection: ViewStylesFlexDirection.column,
-    justifyContent: ViewStylesJustifyContent.spaceBetween,
-    alignItems: ViewStylesAlignItems.flexStart,
-    width: double.infinity,
-    height: 600,
-    paddingHorizontal: 20,
+        flexDirection: ViewStylesFlexDirection.column,
+        justifyContent: ViewStylesJustifyContent.spaceBetween,
+        alignItems: ViewStylesAlignItems.flexStart,
+        width: double.infinity,
+        height: 600,
+        paddingHorizontal: 20,
       );
 
   ///

@@ -1,7 +1,7 @@
 class ImportHelper {
   final List<_ImportObject> _imports = [];
 
-  _ImportObject? addPath(String? path) {
+  _ImportObject addPath(String path) {
     if (path == null || path == "") {
       return null;
     }

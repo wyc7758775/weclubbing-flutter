@@ -13,9 +13,9 @@ class MLogger {
   /// verbose 消息
   void verbose(
     dynamic message, {
-    dynamic error,
+    dynamic? error,
     bool showInRelease = false,
-    StackTrace stackTrace,
+    StackTrace? stackTrace,
   }) {
     if (Env.isRelease && !showInRelease) {
       return;
@@ -26,9 +26,9 @@ class MLogger {
   /// debug 消息
   void debug(
     dynamic message, {
-    dynamic error,
+    dynamic? error,
     bool showInRelease = false,
-    StackTrace stackTrace,
+    StackTrace? stackTrace,
   }) {
     if (Env.isRelease && !showInRelease) {
       return;
@@ -39,9 +39,9 @@ class MLogger {
   /// info 消息
   void info(
     dynamic message, {
-    dynamic error,
+    dynamic? error,
     bool showInRelease = false,
-    StackTrace stackTrace,
+    StackTrace? stackTrace,
   }) {
     if (Env.isRelease && !showInRelease) {
       return;
@@ -52,9 +52,9 @@ class MLogger {
   /// warn 消息
   void warn(
     dynamic message, {
-    dynamic error,
+    dynamic? error,
     bool showInRelease = false,
-    StackTrace stackTrace,
+    StackTrace? stackTrace,
   }) {
     if (Env.isRelease && !showInRelease) {
       return;
@@ -65,9 +65,9 @@ class MLogger {
   /// error 消息
   void error(
     dynamic message, {
-    dynamic error,
+    dynamic? error,
     bool showInRelease = false,
-    StackTrace stackTrace,
+    StackTrace? stackTrace,
   }) {
     if (Env.isRelease && !showInRelease) {
       return;
@@ -78,9 +78,9 @@ class MLogger {
   /// wtf 消息
   void wtf(
     dynamic message, {
-    dynamic error,
+    dynamic? error,
     bool showInRelease = false,
-    StackTrace stackTrace,
+    StackTrace? stackTrace,
   }) {
     if (Env.isRelease && !showInRelease) {
       return;

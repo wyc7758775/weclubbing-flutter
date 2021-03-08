@@ -6,400 +6,408 @@ part 'user_info_response_model.g.dart';
 @JsonSerializable()
 class UserInfoResponseModel {
   /// 是否成功
-  bool result;
+  bool? result;
 
   /// 是否成功代码
-  String resultCode;
+  String? resultCode;
 
   /// 提示消息
-  String message;
+  String? message;
 
   /// 数据
-  UserInfoModel data;
+  UserInfoModel? data;
 
   /// 初始化
-  UserInfoResponseModel(
-      {this.result, this.resultCode, this.message, this.data});
+  UserInfoResponseModel({
+    this.result,
+    this.resultCode,
+    this.message,
+    this.data,
+  });
 
   /// 序列化
-  factory UserInfoResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$UserInfoResponseModelFromJson(json);
+  factory UserInfoResponseModel.fromJson(Map<String, dynamic>? json) =>
+      json != null
+          ? _$UserInfoResponseModelFromJson(json)
+          : UserInfoResponseModel();
 
   /// 序列化
   Map<String, dynamic> toJson() => _$UserInfoResponseModelToJson(this);
 }
 
 /// 用户详情请求数据
-@JsonSerializable(nullable: true)
+@JsonSerializable()
 class UserInfoModel {
   /// 用户 id
-  String id;
+  String? id;
 
   /// 创建时间
-  num createdTime;
+  num? createdTime;
 
   /// 修改时间
-  num modifiedTime;
+  num? modifiedTime;
 
   /// 状态
-  num status;
+  num? status;
 
   /// 名称
-  String name;
+  String? name;
 
   /// 性别
-  String sex;
+  String? sex;
 
   /// 手机号码
-  String phone;
+  String? phone;
 
   /// 头像
-  String headimg;
+  String? headimg;
 
   /// 邮箱
-  String email;
+  String? email;
 
   /// 生日
-  num birthday;
+  num? birthday;
 
   /// 用户名称
-  String username;
+  String? username;
 
   ///
-  String credentials;
+  String? credentials;
 
   /// 创建人 id
-  num creatorId;
+  num? creatorId;
 
   ///
-  String sno;
+  String? sno;
 
   /// 用户昵称
-  String nickname;
+  String? nickname;
 
   ///
-  String code;
+  String? code;
 
   /// 城市 id
-  num cityId;
+  num? cityId;
 
   /// 城市名称
-  String cityName;
+  String? cityName;
 
   ///
-  String vip;
+  String? vip;
 
   ///
-  String creditD;
+  String? creditD;
 
   ///
-  String creditS;
+  String? creditS;
 
   ///
-  String lvD;
+  String? lvD;
 
   ///
-  String lvS;
+  String? lvS;
 
   ///
-  num ratio;
+  num? ratio;
 
   ///
-  num sort;
+  num? sort;
 
   /// 邀请代码
-  String inviteCode;
+  String? inviteCode;
 
   /// 描述
-  String intro;
+  String? intro;
 
   /// 位置名称
-  String locationName;
+  String? locationName;
 
   /// 位置地址
-  String locationAddr;
+  String? locationAddr;
 
   /// 位置
-  num lng;
+  num? lng;
 
   /// 位置
-  num lat;
+  num? lat;
 
   ///
-  num dis;
+  num? dis;
 
   ///
-  List<CertListDataModel> certList;
+  List<CertListDataModel>? certList;
 
   ///
-  String bgUrl;
+  String? bgUrl;
 
   ///
-  List<String> bgFileUrls;
+  List<String>? bgFileUrls;
 
   ///
-  num score;
+  num? score;
 
   ///
-  dynamic commentTags;
+  dynamic? commentTags;
 
   ///
-  String unionid;
+  String? unionid;
 
   ///
-  String wxmlOpenId;
+  String? wxmlOpenId;
 
   ///
-  String appOpenId;
+  String? appOpenId;
 
   ///
-  String jsapiOpenId;
+  String? jsapiOpenId;
 
   ///
-  dynamic merchantCode;
+  dynamic? merchantCode;
 
   ///
-  dynamic merchantTagCode;
+  dynamic? merchantTagCode;
 
   ///
-  dynamic merchantTagName;
+  dynamic? merchantTagName;
 
   ///
-  num smsRemind;
+  num? smsRemind;
 
   ///
-  num promoter;
+  num? promoter;
 
   ///
-  dynamic promoterCode;
+  dynamic? promoterCode;
 
   ///
-  num merchantPermissions;
+  num? merchantPermissions;
 
   ///
-  num offlinePayment;
+  num? offlinePayment;
 
   ///
-  dynamic stepInfo;
+  dynamic? stepInfo;
 
   ///
-  dynamic merchantType;
+  dynamic? merchantType;
 
   ///
-  num merchantTypeStatus;
+  num? merchantTypeStatus;
 
   ///
-  dynamic merchantTypeAudit;
+  dynamic? merchantTypeAudit;
 
   ///
-  dynamic mainStoreCode;
+  dynamic? mainStoreCode;
 
   ///
-  num merchant;
+  num? merchant;
 
   ///
-  num ultimate;
+  num? ultimate;
 
   ///
-  num channel;
+  num? channel;
 
   ///
-  String principalId;
+  String? principalId;
 
   ///
-  String mobile;
+  String? mobile;
 
   ///
-  String nameWithNickname;
+  String? nameWithNickname;
 
   ///
-  String nameWithPhone;
+  String? nameWithPhone;
 
   ///
-  String nameWithNicknameWithPhone;
+  String? nameWithNicknameWithPhone;
 
   ///
-  String principal;
+  String? principal;
 
   ///
-  bool enable;
+  bool? enable;
 
   ///
-  bool disable;
+  bool? disable;
 
   ///
-  bool locked;
+  bool? locked;
 
   ///
-  UserInfoModel(
-      {this.id,
-      this.createdTime,
-      this.modifiedTime,
-      this.status,
-      this.name,
-      this.sex,
-      this.phone,
-      this.headimg,
-      this.email,
-      this.birthday,
-      this.username,
-      this.credentials,
-      this.creatorId,
-      this.sno,
-      this.nickname,
-      this.code,
-      this.cityId,
-      this.cityName,
-      this.vip,
-      this.creditD,
-      this.creditS,
-      this.lvD,
-      this.lvS,
-      this.ratio,
-      this.sort,
-      this.inviteCode,
-      this.intro,
-      this.locationName,
-      this.locationAddr,
-      this.lng,
-      this.lat,
-      this.dis,
-      this.certList,
-      this.bgUrl,
-      this.bgFileUrls,
-      this.score,
-      this.commentTags,
-      this.unionid,
-      this.wxmlOpenId,
-      this.appOpenId,
-      this.jsapiOpenId,
-      this.merchantCode,
-      this.merchantTagCode,
-      this.merchantTagName,
-      this.smsRemind,
-      this.promoter,
-      this.promoterCode,
-      this.merchantPermissions,
-      this.offlinePayment,
-      this.stepInfo,
-      this.merchantType,
-      this.merchantTypeStatus,
-      this.merchantTypeAudit,
-      this.mainStoreCode,
-      this.merchant,
-      this.ultimate,
-      this.channel,
-      this.principalId,
-      this.mobile,
-      this.nameWithNickname,
-      this.nameWithPhone,
-      this.nameWithNicknameWithPhone,
-      this.principal,
-      this.enable,
-      this.disable,
-      this.locked});
+  UserInfoModel({
+    this.id,
+    this.createdTime,
+    this.modifiedTime,
+    this.status,
+    this.name,
+    this.sex,
+    this.phone,
+    this.headimg,
+    this.email,
+    this.birthday,
+    this.username,
+    this.credentials,
+    this.creatorId,
+    this.sno,
+    this.nickname,
+    this.code,
+    this.cityId,
+    this.cityName,
+    this.vip,
+    this.creditD,
+    this.creditS,
+    this.lvD,
+    this.lvS,
+    this.ratio,
+    this.sort,
+    this.inviteCode,
+    this.intro,
+    this.locationName,
+    this.locationAddr,
+    this.lng,
+    this.lat,
+    this.dis,
+    this.certList,
+    this.bgUrl,
+    this.bgFileUrls,
+    this.score,
+    this.commentTags,
+    this.unionid,
+    this.wxmlOpenId,
+    this.appOpenId,
+    this.jsapiOpenId,
+    this.merchantCode,
+    this.merchantTagCode,
+    this.merchantTagName,
+    this.smsRemind,
+    this.promoter,
+    this.promoterCode,
+    this.merchantPermissions,
+    this.offlinePayment,
+    this.stepInfo,
+    this.merchantType,
+    this.merchantTypeStatus,
+    this.merchantTypeAudit,
+    this.mainStoreCode,
+    this.merchant,
+    this.ultimate,
+    this.channel,
+    this.principalId,
+    this.mobile,
+    this.nameWithNickname,
+    this.nameWithPhone,
+    this.nameWithNicknameWithPhone,
+    this.principal,
+    this.enable,
+    this.disable,
+    this.locked,
+  });
 
   ///
   factory UserInfoModel.fromJson(Map<String, dynamic> json) =>
-      _$UserInfoModelFromJson(json);
+      json != null ? _$UserInfoModelFromJson(json) : UserInfoModel();
 
   ///
   Map<String, dynamic> toJson() => _$UserInfoModelToJson(this);
 }
 
 ///
-@JsonSerializable(nullable: true)
+@JsonSerializable()
 class CertListDataModel {
   ///
-  String id;
+  String? id;
 
   ///
-  num createdTime;
+  num? createdTime;
 
   ///
-  num modifiedTime;
+  num? modifiedTime;
 
   ///
-  num status;
+  num? status;
 
   ///
-  String userId;
+  String? userId;
 
   ///
-  String type;
+  String? type;
 
   ///
-  dynamic name;
+  dynamic? name;
 
   ///
-  dynamic urls;
+  dynamic? urls;
 
   ///
-  String url;
+  String? url;
 
   ///
-  dynamic memo;
+  dynamic? memo;
 
   ///
-  dynamic operatorId;
+  dynamic? operatorId;
 
   ///
-  dynamic operatorTime;
+  dynamic? operatorTime;
 
   ///
-  num audit;
+  num? audit;
 
   ///
-  dynamic validST;
+  dynamic? validST;
 
   ///
-  dynamic validET;
+  dynamic? validET;
 
   ///
-  dynamic batchCode;
+  dynamic? batchCode;
 
   ///
-  dynamic bankCardData;
+  dynamic? bankCardData;
 
   ///
-  dynamic corpName;
+  dynamic? corpName;
 
   ///
-  dynamic corpIdCard;
+  dynamic? corpIdCard;
 
   ///
-  dynamic corpIdCardPic;
+  dynamic? corpIdCardPic;
 
   ///
-  dynamic corpValidST;
+  dynamic? corpValidST;
 
   ///
-  dynamic corpValidET;
+  dynamic? corpValidET;
 
   ///
-  CertListDataModel(
-      {this.id,
-      this.createdTime,
-      this.modifiedTime,
-      this.status,
-      this.userId,
-      this.type,
-      this.name,
-      this.urls,
-      this.url,
-      this.memo,
-      this.operatorId,
-      this.operatorTime,
-      this.audit,
-      this.validST,
-      this.validET,
-      this.batchCode,
-      this.bankCardData,
-      this.corpName,
-      this.corpIdCard,
-      this.corpIdCardPic,
-      this.corpValidST,
-      this.corpValidET});
+  CertListDataModel({
+    this.id,
+    this.createdTime,
+    this.modifiedTime,
+    this.status,
+    this.userId,
+    this.type,
+    this.name,
+    this.urls,
+    this.url,
+    this.memo,
+    this.operatorId,
+    this.operatorTime,
+    this.audit,
+    this.validST,
+    this.validET,
+    this.batchCode,
+    this.bankCardData,
+    this.corpName,
+    this.corpIdCard,
+    this.corpIdCardPic,
+    this.corpValidST,
+    this.corpValidET,
+  });
 
   ///
   factory CertListDataModel.fromJson(Map<String, dynamic> json) =>
