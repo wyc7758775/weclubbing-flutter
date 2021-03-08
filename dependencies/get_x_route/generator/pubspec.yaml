@@ -1,0 +1,27 @@
+name: get_x_route
+description: get_x_route
+version: 1.0.0+1
+#homepage:
+
+environment:
+  sdk: ">=2.12.0-0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  build: any
+  source_gen: any
+  path: any
+  glob: any
+  analyzer: any
+  collection: any
+
+dev_dependencies:
+  lint: any
+  build_runner: any
+  build_test: any
+  mockito: any
+  test: any
+
+flutter:
+  uses-material-design: false
