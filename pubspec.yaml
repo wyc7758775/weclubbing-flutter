@@ -21,7 +21,7 @@ environment:
   sdk: ">=2.12.0-0 <3.0.0"
 
 # 运行环境依赖
-deps:
+dependencies:
   flutter:
     sdk: flutter
 
@@ -119,7 +119,7 @@ deps:
   # pull_to_refresh_notification: ^1.1.2
 
 # 开发环境依赖
-dev_deps:
+dev_dependencies:
   flutter_test:
     sdk: flutter
 
