@@ -287,7 +287,10 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
             value.forEach((iconData) {
               children.add(DSIcon(
                 iconData,
+                color: Colors.blue,
                 size: 48,
+                onPress: () {},
+                onLongPress: () {},
               ));
             })
           }

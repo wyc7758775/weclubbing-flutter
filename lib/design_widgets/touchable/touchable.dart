@@ -36,8 +36,14 @@ class DSTouchable extends StatefulWidget {
   /// 子元素
   final Widget child;
 
+  /// 是否点击失效
+  bool get disabledPress => onPress == null;
+
+  /// 是否长按失效
+  bool get disabledLongPress => onLongPress == null;
+
   /// 是否失效
-  bool get disabled => onPress != null || onLongPress != null;
+  bool get disabled => disabledPress && disabledLongPress;
 
   /// 样式
   DSViewStyles get containerStyles {
@@ -175,7 +181,7 @@ class _DSTouchableState extends State<DSTouchable>
 
   /// 点击取消回调
   void _handlePressCancel() {
-    if (_isHeldDown && widget.onLongPress == null) {
+    if (_isHeldDown && widget.onPress != null && widget.onLongPress == null) {
       _isHeldDown = false;
       _animate();
     }
@@ -183,7 +189,7 @@ class _DSTouchableState extends State<DSTouchable>
 
   /// 长按开始回调
   void _handleLongPressStart(LongPressStartDetails d) {
-    if (!_isHeldDown) {
+    if (!_isHeldDown && widget.onLongPress != null) {
       _isHeldDown = true;
       _animate();
     }
@@ -191,7 +197,7 @@ class _DSTouchableState extends State<DSTouchable>
 
   /// 长按结束回调
   void _handleLongPressEnd(LongPressEndDetails d) {
-    if (_isHeldDown) {
+    if (_isHeldDown && widget.onLongPress != null) {
       _isHeldDown = false;
       _animate();
     }
@@ -216,19 +222,17 @@ class _DSTouchableState extends State<DSTouchable>
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    /// 是否失效
-    final bool disabled = widget.disabled;
-
     /// 渲染
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapDown: disabled ? _handlePressDown : null,
-      onTapUp: disabled ? _handlePressUp : null,
-      onTapCancel: disabled ? _handlePressCancel : null,
+      onTapDown: !widget.disabledPress ? _handlePressDown : null,
+      onTapUp: !widget.disabledPress ? _handlePressUp : null,
+      onTapCancel: !widget.disabledPress ? _handlePressCancel : null,
       onTap: widget.onPress,
       onLongPress: widget.onLongPress,
-      onLongPressStart: disabled ? _handleLongPressStart : null,
-      onLongPressEnd: disabled ? _handleLongPressEnd : null,
+      onLongPressStart:
+          !widget.disabledLongPress ? _handleLongPressStart : null,
+      onLongPressEnd: !widget.disabledLongPress ? _handleLongPressEnd : null,
       child: Semantics(
         button: true,
         child: FadeTransition(

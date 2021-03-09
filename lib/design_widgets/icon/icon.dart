@@ -60,7 +60,12 @@ class DSIcon extends StatelessWidget {
       textDirection: textDirection,
     );
     if (onPress != null || onLongPress != null) {
-      return DSTouchable(styles: styles, child: iconElement);
+      return DSTouchable(
+        styles: styles,
+        onPress: onPress,
+        onLongPress: onLongPress,
+        child: iconElement,
+      );
     }
     return DSView(styles: styles, children: [iconElement]);
   }

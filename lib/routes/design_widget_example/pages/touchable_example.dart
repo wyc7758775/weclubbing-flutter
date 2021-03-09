@@ -17,7 +17,7 @@ mixin TouchableExampleStyles {
         justifyContent: DSViewStylesJustifyContent.spaceBetween,
         alignItems: DSViewStylesAlignItems.flexStart,
         width: double.infinity,
-        height: 600,
+        height: 1000,
         paddingHorizontal: 20,
       );
 
@@ -57,9 +57,25 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               underlayColor: Colors.blue,
               styles: super.touchableStyles,
               onPress: handlePress,
+              child: const DSTextView(
+                text: 'Touchable press',
+              ),
+            ),
+            DSTouchable(
+              underlayColor: Colors.blue,
+              styles: super.touchableStyles,
               onLongPress: handleLongPress,
               child: const DSTextView(
-                text: 'Touchable',
+                text: 'Touchable long press',
+              ),
+            ),
+            DSTouchable(
+              underlayColor: Colors.blue,
+              styles: super.touchableStyles,
+              onPress: handlePress,
+              onLongPress: handleLongPress,
+              child: const DSTextView(
+                text: 'Touchable press and long press',
               ),
             )
           ],
