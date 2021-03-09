@@ -19,4 +19,7 @@ class DesignWidgetExamplePageKeys {
 
   /// 图标
   static const String designWidgetIconExample = '/designWidgetIconExample';
+
+  ///Layout布局
+  static const String designWidgetLayoutExample = '/designWidgetLayoutExample';
 }

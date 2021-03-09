@@ -23,4 +23,8 @@ const List<ExampleModel> examples = [
     'Icon 图标',
     DesignWidgetExamplePageKeys.designWidgetIconExample,
   ),
+  ExampleModel(
+    'layout 布局',
+    DesignWidgetExamplePageKeys.designWidgetLayoutExample,
+  ),
 ];
