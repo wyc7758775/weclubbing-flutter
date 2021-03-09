@@ -16,4 +16,7 @@ class DesignWidgetExamplePageKeys {
 
   /// 按钮
   static const String designWidgetButtonExample = '/designWidgetButtonExample';
+
+  /// 图标
+  static const String designWidgetIconExample = '/designWidgetIconExample';
 }

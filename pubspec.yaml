@@ -151,16 +151,21 @@ flutter_icons:
 
 # 配置
 flutter:
-
   # 是否使用 material design 风格图标
   uses-material-design: true
+
+  # 字体
+  fonts:
+    - family: vant-icon
+      fonts:
+        - asset: assets/fonts/vant-icon.ttf
+
 
   # 静态文件，详见 assets 文件夹
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
-  # 字体
   # fonts:
   #   - family: Schyler
   #     fonts:
