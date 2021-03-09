@@ -18,13 +18,13 @@ class TemplatePage extends GetView<TemplateController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('template'.tr!),
+        title: Text('template'.tr),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text('template'.tr!),
+            Text('template'.tr),
           ],
         ),
       ),

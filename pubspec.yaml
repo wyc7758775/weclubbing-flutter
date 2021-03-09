@@ -156,7 +156,7 @@ flutter:
 
   # 字体
   fonts:
-    - family: vant-icon
+    - family: vantIcon
       fonts:
         - asset: assets/fonts/vant-icon.ttf
 

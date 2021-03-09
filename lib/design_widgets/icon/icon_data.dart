@@ -8,6 +8,6 @@ class DSIconData extends material.IconData {
     String? fontFamily,
   }) : super(
           codePoint,
-          fontFamily: fontFamily ?? "vant-icon",
+          fontFamily: fontFamily ?? "vantIcon",
         );
 }

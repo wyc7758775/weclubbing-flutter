@@ -23,7 +23,7 @@ class DSIcon extends StatelessWidget {
   final IconData icon;
 
   /// TODO 是否显示图标右上角小红点
-  final bool dot;
+  final bool? dot;
 
   /// TODO 图标右上角徽标的内容
   final String? badge;
