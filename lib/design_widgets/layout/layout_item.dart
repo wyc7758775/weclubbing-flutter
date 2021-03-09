@@ -18,7 +18,7 @@ class LayoutItem extends StatefulWidget{
   final double? offset;
 
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   final Widget child;
 
@@ -38,7 +38,7 @@ class _LayoutItemState extends State<LayoutItem>{
   @override
   Widget build(BuildContext context) {
 
-    return View(
+    return DSView(
 
       styles: widget.styles,
       children: [widget.child],

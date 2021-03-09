@@ -1,5 +1,5 @@
 /// alignItems
-enum ViewStylesAlignItems {
+enum DSViewStylesAlignItems {
   ///
   flexStart,
 
@@ -17,7 +17,7 @@ enum ViewStylesAlignItems {
 }
 
 ///
-enum ViewStylesBorderStyle {
+enum DSViewStylesBorderStyle {
   ///
   none,
 
@@ -32,7 +32,7 @@ enum ViewStylesBorderStyle {
 }
 
 /// display
-enum ViewStylesDisplay {
+enum DSViewStylesDisplay {
   /// 弹性布局
   flex,
 
@@ -44,7 +44,7 @@ enum ViewStylesDisplay {
 }
 
 /// flexDirection
-enum ViewStylesFlexDirection {
+enum DSViewStylesFlexDirection {
   ///
   row,
 
@@ -59,7 +59,7 @@ enum ViewStylesFlexDirection {
 }
 
 /// flexWrap
-enum ViewStylesFlexWrap {
+enum DSViewStylesFlexWrap {
   ///
   nowrap,
 
@@ -68,7 +68,7 @@ enum ViewStylesFlexWrap {
 }
 
 /// justifyContent
-enum ViewStylesJustifyContent {
+enum DSViewStylesJustifyContent {
   ///
   flexStart,
 
@@ -89,7 +89,7 @@ enum ViewStylesJustifyContent {
 }
 
 /// justifyContent
-enum ViewStylesJustifyContentSize {
+enum DSViewStylesJustifyContentSize {
   ///
   min,
 
@@ -98,7 +98,7 @@ enum ViewStylesJustifyContentSize {
 }
 
 /// direction
-enum ViewStylesOverflow {
+enum DSViewStylesOverflow {
   ///
   visible,
 
@@ -107,7 +107,7 @@ enum ViewStylesOverflow {
 }
 
 /// position
-enum ViewStylesPosition {
+enum DSViewStylesPosition {
   ///
   absolute,
 
@@ -116,7 +116,7 @@ enum ViewStylesPosition {
 }
 
 /// text direction
-enum ViewStylesTextDirection {
+enum DSViewStylesTextDirection {
   ///
   ltr,
 
@@ -125,7 +125,7 @@ enum ViewStylesTextDirection {
 }
 
 /// vertical direction
-enum ViewStylesVerticalDirection {
+enum DSViewStylesVerticalDirection {
   ///
   up,
 

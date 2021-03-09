@@ -12,15 +12,15 @@ import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 import 'package:weclubbing/design_widgets/view/view_styles.dart';
 
 /// 视图
-class View extends GetView<ThemeController> {
+class DSView extends GetView<ThemeController> {
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 子元素
   final List<Widget>? children;
 
   /// 构造
-  const View({
+  const DSView({
     Key? key,
     this.styles,
     this.children,
@@ -31,9 +31,9 @@ class View extends GetView<ThemeController> {
     final List<Widget> sorts = [...widgets];
     sorts.sort((dynamic a, dynamic b) {
       if (a?.styles != null && b?.styles != null) {
-        return (a.styles as ViewStyles)
+        return (a.styles as DSViewStyles)
             .zIndex
-            .compareTo((b.styles as ViewStyles).zIndex);
+            .compareTo((b.styles as DSViewStyles).zIndex);
       } else {
         return 0;
       }
@@ -47,8 +47,8 @@ class View extends GetView<ThemeController> {
     final List<Widget> absolutes = [];
     for (final dynamic value in children!) {
       if (value?.styles != null &&
-          (value.styles as ViewStyles).position ==
-              ViewStylesPosition.absolute) {
+          (value.styles as DSViewStyles).position ==
+              DSViewStylesPosition.absolute) {
         absolutes.add(value as Widget);
       } else {
         relatives.add(value as Widget);
@@ -59,7 +59,7 @@ class View extends GetView<ThemeController> {
 
   /// 隐藏
   bool get shouldRender {
-    if (styles == null || styles?.display == ViewStylesDisplay.none) {
+    if (styles == null || styles?.display == DSViewStylesDisplay.none) {
       return false;
     }
     return true;
@@ -103,7 +103,7 @@ class View extends GetView<ThemeController> {
       position: DecorationPosition.background,
     );
 
-    if (styles?.overflow == ViewStylesOverflow.hidden) {
+    if (styles?.overflow == DSViewStylesOverflow.hidden) {
       styledWidget = styledWidget.clipRRect(
         all: styles?.borderRadius ?? 0.0,
         topLeft: styles?.borderTopLeftRadius ?? styles?.borderRadius ?? 0.0,
@@ -139,7 +139,7 @@ class View extends GetView<ThemeController> {
     }
 
     // 定位
-    if (styles?.position == ViewStylesPosition.absolute) {
+    if (styles?.position == DSViewStylesPosition.absolute) {
       styledWidget = styledWidget.positioned(
         left: styles?.left,
         top: styles?.top,
@@ -149,7 +149,7 @@ class View extends GetView<ThemeController> {
     }
 
     // flex
-    if (styles?.position == ViewStylesPosition.relative &&
+    if (styles?.position == DSViewStylesPosition.relative &&
         styles?.flex != null) {
       styledWidget = styledWidget.expanded(flex: styles!.flex!);
     }
@@ -232,7 +232,7 @@ class View extends GetView<ThemeController> {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
 
-    properties.add(DiagnosticsProperty<ViewStyles>('styles', styles));
+    properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
     properties.add(DiagnosticsProperty<List<Widget>>('children', children));
   }
 }

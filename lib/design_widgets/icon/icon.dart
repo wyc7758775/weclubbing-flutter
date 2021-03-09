@@ -1,26 +1,26 @@
-import 'package:flutter/material.dart' as m;
+import 'package:flutter/material.dart';
 
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 图标
-class Icon extends m.StatelessWidget {
+class DSIcon extends StatelessWidget {
   /// 初始化
-  const Icon(
+  const DSIcon(
     this.icon, {
-    m.Key? key,
+    Key? key,
     this.dot = false,
     this.badge,
-    this.color = m.Colors.black,
+    this.color = Colors.black,
     this.size = 16,
     this.semanticLabel,
-    this.textDirection = m.TextDirection.rtl,
+    this.textDirection = TextDirection.rtl,
     this.onPress,
     this.onLongPress,
     this.styles,
   }) : super(key: key);
 
   /// icon 源数据
-  final m.IconData icon;
+  final IconData icon;
 
   /// TODO 是否显示图标右上角小红点
   final bool dot;
@@ -29,7 +29,7 @@ class Icon extends m.StatelessWidget {
   final String? badge;
 
   /// 图标颜色
-  final m.Color? color;
+  final Color? color;
 
   /// 图标大小
   final double? size;
@@ -38,21 +38,21 @@ class Icon extends m.StatelessWidget {
   final String? semanticLabel;
 
   /// 方向
-  final m.TextDirection? textDirection;
+  final TextDirection? textDirection;
 
   /// 点击回调
-  final m.VoidCallback? onPress;
+  final VoidCallback? onPress;
 
   /// 长按回调
-  final m.VoidCallback? onLongPress;
+  final VoidCallback? onLongPress;
 
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 构建渲染
   @override
-  m.Widget build(m.BuildContext context) {
-    final iconElement = m.Icon(
+  Widget build(BuildContext context) {
+    final iconElement = Icon(
       icon,
       size: size,
       color: color,
@@ -60,8 +60,8 @@ class Icon extends m.StatelessWidget {
       textDirection: textDirection,
     );
     if (onPress != null || onLongPress != null) {
-      return Touchable(styles: styles, child: iconElement);
+      return DSTouchable(styles: styles, child: iconElement);
     }
-    return View(styles: styles, children: [iconElement]);
+    return DSView(styles: styles, children: [iconElement]);
   }
 }

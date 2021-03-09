@@ -10,13 +10,13 @@ import 'package:weclubbing/commons/theme/theme_config.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 加载圆圈
-class LoadingCircular extends GetView<ThemeController> {
+class DSLoadingCircular extends GetView<ThemeController> {
   /// 主题配置
   ThemeConfig get themeConfig =>
       controller.themeModel.value!.customTheme.themeConfig;
 
   /// 初始化
-  const LoadingCircular({
+  const DSLoadingCircular({
     Key? key,
     this.value,
     this.size = 24,
@@ -42,15 +42,15 @@ class LoadingCircular extends GetView<ThemeController> {
   final double? strokeWidth;
 
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 加载外层样式
-  ViewStyles get _styles {
-    return ViewStyles(
-      flexDirection: ViewStylesFlexDirection.row,
-      justifyContentSize: ViewStylesJustifyContentSize.min,
-      justifyContent: ViewStylesJustifyContent.center,
-      alignItems: ViewStylesAlignItems.center,
+  DSViewStyles get _styles {
+    return DSViewStyles(
+      flexDirection: DSViewStylesFlexDirection.row,
+      justifyContentSize: DSViewStylesJustifyContentSize.min,
+      justifyContent: DSViewStylesJustifyContent.center,
+      alignItems: DSViewStylesAlignItems.center,
       width: size,
       height: size,
     ).merge(styles);
@@ -59,7 +59,7 @@ class LoadingCircular extends GetView<ThemeController> {
   /// 渲染
   @override
   Widget build(BuildContext context) {
-    return View(
+    return DSView(
       styles: _styles,
       children: [
         CircularProgressIndicator(
@@ -83,6 +83,6 @@ class LoadingCircular extends GetView<ThemeController> {
     properties
         .add(DiagnosticsProperty<Color>('backgroundColor', backgroundColor));
     properties.add(DiagnosticsProperty<double>('strokeWidth', strokeWidth));
-    properties.add(DiagnosticsProperty<ViewStyles>('styles', styles));
+    properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
   }
 }

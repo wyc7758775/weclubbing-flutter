@@ -4,7 +4,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 
-import 'package:weclubbing/design_widgets/design_widgets.dart' hide Icon, Icons;
+import 'package:weclubbing/design_widgets/design_widgets.dart' hide DSIcon, DSIcons;
 
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
@@ -58,13 +58,13 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(text: "默认按钮", onPress: () {}),
-                  Button(
-                      type: ButtonType.primary, text: "主要按钮", onPress: () {}),
-                  Button(
-                      type: ButtonType.success, text: "成功按钮", onPress: () {}),
-                  Button(type: ButtonType.danger, text: "危险按钮", onPress: () {}),
-                  Button(type: ButtonType.warning, text: "警告按钮", onPress: () {})
+                  DSButton(text: "默认按钮", onPress: () {}),
+                  DSButton(
+                      type: DSButtonType.primary, text: "主要按钮", onPress: () {}),
+                  DSButton(
+                      type: DSButtonType.success, text: "成功按钮", onPress: () {}),
+                  DSButton(type: DSButtonType.danger, text: "危险按钮", onPress: () {}),
+                  DSButton(type: DSButtonType.warning, text: "警告按钮", onPress: () {})
                 ],
               ),
               title("朴素按钮"),
@@ -72,13 +72,13 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(
-                      type: ButtonType.success,
+                  DSButton(
+                      type: DSButtonType.success,
                       text: "朴素按钮",
                       plain: true,
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.primary,
+                  DSButton(
+                      type: DSButtonType.primary,
                       text: "朴素按钮",
                       plain: true,
                       onPress: () {}),
@@ -89,14 +89,14 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(
-                      type: ButtonType.success,
+                  DSButton(
+                      type: DSButtonType.success,
                       text: "朴素按钮",
                       plain: true,
                       hairline: true,
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.primary,
+                  DSButton(
+                      type: DSButtonType.primary,
                       text: "朴素按钮",
                       plain: true,
                       hairline: true,
@@ -108,13 +108,13 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(
-                      type: ButtonType.success,
+                  DSButton(
+                      type: DSButtonType.success,
                       text: "禁用状态",
                       disabled: true,
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.primary,
+                  DSButton(
+                      type: DSButtonType.primary,
                       text: "禁用状态",
                       disabled: true,
                       onPress: () {}),
@@ -125,19 +125,19 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(
+                  DSButton(
                       text: "加载状态",
                       loading: true,
                       loadingText: '加载中...',
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.success,
+                  DSButton(
+                      type: DSButtonType.success,
                       text: "加载状态",
                       loading: true,
                       loadingText: '加载中...',
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.primary,
+                  DSButton(
+                      type: DSButtonType.primary,
                       text: "加载状态",
                       loading: true,
                       loadingText: '加载中...',
@@ -149,13 +149,13 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(
-                      type: ButtonType.success,
+                  DSButton(
+                      type: DSButtonType.success,
                       text: "方形按钮",
                       square: true,
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.primary,
+                  DSButton(
+                      type: DSButtonType.primary,
                       text: "圆形按钮",
                       round: true,
                       onPress: () {}),
@@ -168,24 +168,24 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(
-                      type: ButtonType.success,
-                      size: ButtonSize.large,
+                  DSButton(
+                      type: DSButtonType.success,
+                      size: DSButtonSize.large,
                       text: "大号按钮",
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.success,
-                      size: ButtonSize.normal,
+                  DSButton(
+                      type: DSButtonType.success,
+                      size: DSButtonSize.normal,
                       text: "普通按钮",
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.success,
-                      size: ButtonSize.small,
+                  DSButton(
+                      type: DSButtonType.success,
+                      size: DSButtonSize.small,
                       text: "小型按钮",
                       onPress: () {}),
-                  Button(
-                      type: ButtonType.success,
-                      size: ButtonSize.mini,
+                  DSButton(
+                      type: DSButtonType.success,
+                      size: DSButtonSize.mini,
                       text: "迷你按钮",
                       onPress: () {}),
                 ],
@@ -195,9 +195,9 @@ class ButtonExample extends GetView<dynamic> {
                 spacing: 12,
                 runSpacing: 12,
                 children: <Widget>[
-                  Button(
-                      type: ButtonType.success,
-                      size: ButtonSize.large,
+                  DSButton(
+                      type: DSButtonType.success,
+                      size: DSButtonSize.large,
                       text: "块级元素",
                       block: true,
                       onPress: () {}),

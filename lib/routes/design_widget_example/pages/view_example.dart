@@ -11,19 +11,19 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 ///
 mixin ViewExampleStyles {
   ///
-  ViewStyles get stackContainerStyles => ViewStyles(
-        display: ViewStylesDisplay.stack,
+  DSViewStyles get stackContainerStyles => DSViewStyles(
+        display: DSViewStylesDisplay.stack,
       );
 
   ///
-  ViewStyles get redContainerStyles => ViewStyles(
-        position: ViewStylesPosition.absolute,
+  DSViewStyles get redContainerStyles => DSViewStyles(
+        position: DSViewStylesPosition.absolute,
         top: 50,
         left: 50,
-        flexDirection: ViewStylesFlexDirection.row,
-        justifyContent: ViewStylesJustifyContent.spaceEvenly,
-        alignItems: ViewStylesAlignItems.flexStart,
-        flexWrap: ViewStylesFlexWrap.wrap,
+        flexDirection: DSViewStylesFlexDirection.row,
+        justifyContent: DSViewStylesJustifyContent.spaceEvenly,
+        alignItems: DSViewStylesAlignItems.flexStart,
+        flexWrap: DSViewStylesFlexWrap.wrap,
         width: 300,
         height: 150,
         borderWidth: 1,
@@ -41,10 +41,10 @@ mixin ViewExampleStyles {
       );
 
   ///
-  ViewStyles get blueContainerStyles => ViewStyles(
-        flexDirection: ViewStylesFlexDirection.column,
-        justifyContent: ViewStylesJustifyContent.center,
-        alignItems: ViewStylesAlignItems.center,
+  DSViewStyles get blueContainerStyles => DSViewStyles(
+        flexDirection: DSViewStylesFlexDirection.column,
+        justifyContent: DSViewStylesJustifyContent.center,
+        alignItems: DSViewStylesAlignItems.center,
         width: double.infinity,
         height: 1500,
         // paddingVertical: 50,
@@ -52,7 +52,7 @@ mixin ViewExampleStyles {
       );
 
   ///
-  ViewStyles get greenChildStyles => ViewStyles(
+  DSViewStyles get greenChildStyles => DSViewStyles(
         // flex: 1,
         width: 50,
         height: 50,
@@ -65,7 +65,7 @@ mixin ViewExampleStyles {
       );
 
   ///
-  ViewStyles get yellowChildStyles => ViewStyles(
+  DSViewStyles get yellowChildStyles => DSViewStyles(
         // flex: 1,
         width: 40,
         height: 40,
@@ -86,29 +86,29 @@ class ViewExample extends GetView<dynamic> with ViewExampleStyles {
     return Scaffold(
         body: SafeArea(
       child: SingleChildScrollView(
-        child: View(
+        child: DSView(
           styles: super.stackContainerStyles,
           children: [
-            View(
+            DSView(
               styles: super.redContainerStyles,
               children: [
-                View(styles: super.greenChildStyles),
-                View(styles: super.yellowChildStyles),
-                View(styles: super.greenChildStyles),
-                View(styles: super.yellowChildStyles),
-                View(styles: super.greenChildStyles),
-                View(styles: super.yellowChildStyles),
-                View(styles: super.greenChildStyles),
-                View(styles: super.yellowChildStyles),
-                View(styles: super.greenChildStyles),
-                View(styles: super.yellowChildStyles),
+                DSView(styles: super.greenChildStyles),
+                DSView(styles: super.yellowChildStyles),
+                DSView(styles: super.greenChildStyles),
+                DSView(styles: super.yellowChildStyles),
+                DSView(styles: super.greenChildStyles),
+                DSView(styles: super.yellowChildStyles),
+                DSView(styles: super.greenChildStyles),
+                DSView(styles: super.yellowChildStyles),
+                DSView(styles: super.greenChildStyles),
+                DSView(styles: super.yellowChildStyles),
               ],
             ),
-            View(
+            DSView(
               styles: super.blueContainerStyles,
               children: [
-                View(styles: super.greenChildStyles),
-                View(styles: super.yellowChildStyles),
+                DSView(styles: super.greenChildStyles),
+                DSView(styles: super.yellowChildStyles),
               ],
             ),
           ],

@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 
 /// 容器视图样式
-class ViewStyles with Diagnosticable {
+class DSViewStyles with Diagnosticable {
   ///
-  final ViewStylesAlignItems? alignItems;
+  final DSViewStylesAlignItems? alignItems;
 
   ///
   final double? borderBottomWidth;
@@ -27,25 +27,25 @@ class ViewStyles with Diagnosticable {
   final double? bottom;
 
   ///
-  final ViewStylesDisplay display;
+  final DSViewStylesDisplay display;
 
   ///
   final int? flex;
 
   ///
-  final ViewStylesFlexDirection? flexDirection;
+  final DSViewStylesFlexDirection? flexDirection;
 
   ///
-  final ViewStylesFlexWrap flexWrap;
+  final DSViewStylesFlexWrap flexWrap;
 
   ///
   final double? height;
 
   ///
-  final ViewStylesJustifyContent? justifyContent;
+  final DSViewStylesJustifyContent? justifyContent;
 
   ///
-  final ViewStylesJustifyContentSize? justifyContentSize;
+  final DSViewStylesJustifyContentSize? justifyContentSize;
 
   ///
   final double? left;
@@ -84,7 +84,7 @@ class ViewStyles with Diagnosticable {
   final double? minWidth;
 
   ///
-  final ViewStylesOverflow overflow;
+  final DSViewStylesOverflow overflow;
 
   ///
   final double? padding;
@@ -108,19 +108,19 @@ class ViewStyles with Diagnosticable {
   final double? paddingVertical;
 
   ///
-  final ViewStylesPosition position;
+  final DSViewStylesPosition position;
 
   ///
   final double? right;
 
   ///
-  final ViewStylesTextDirection textDirection;
+  final DSViewStylesTextDirection textDirection;
 
   ///
   final double? top;
 
   ///
-  final ViewStylesVerticalDirection verticalDirection;
+  final DSViewStylesVerticalDirection verticalDirection;
 
   ///
   final double? width;
@@ -165,7 +165,7 @@ class ViewStyles with Diagnosticable {
   final Color? borderRightColor;
 
   ///
-  final ViewStylesBorderStyle? borderStyle;
+  final DSViewStylesBorderStyle? borderStyle;
 
   ///
   final Color? borderTopColor;
@@ -183,7 +183,7 @@ class ViewStyles with Diagnosticable {
   final double? elevation;
 
   ///
-  ViewStyles({
+  DSViewStyles({
     this.alignItems,
     this.borderBottomWidth,
     this.borderLeftWidth,
@@ -191,10 +191,10 @@ class ViewStyles with Diagnosticable {
     this.borderTopWidth,
     this.borderWidth,
     this.bottom,
-    this.display = ViewStylesDisplay.flex,
+    this.display = DSViewStylesDisplay.flex,
     this.flex,
     this.flexDirection,
-    this.flexWrap = ViewStylesFlexWrap.nowrap,
+    this.flexWrap = DSViewStylesFlexWrap.nowrap,
     this.height,
     this.justifyContent,
     this.justifyContentSize,
@@ -210,7 +210,7 @@ class ViewStyles with Diagnosticable {
     this.maxWidth,
     this.minHeight,
     this.minWidth,
-    this.overflow = ViewStylesOverflow.visible,
+    this.overflow = DSViewStylesOverflow.visible,
     this.padding,
     this.paddingBottom,
     this.paddingHorizontal,
@@ -218,11 +218,11 @@ class ViewStyles with Diagnosticable {
     this.paddingRight,
     this.paddingTop,
     this.paddingVertical,
-    this.position = ViewStylesPosition.relative,
+    this.position = DSViewStylesPosition.relative,
     this.right,
-    this.textDirection = ViewStylesTextDirection.ltr,
+    this.textDirection = DSViewStylesTextDirection.ltr,
     this.top,
-    this.verticalDirection = ViewStylesVerticalDirection.down,
+    this.verticalDirection = DSViewStylesVerticalDirection.down,
     this.width,
     this.zIndex = 0,
     this.shadow,
@@ -297,15 +297,15 @@ class ViewStyles with Diagnosticable {
   BorderStyle get nativeBorderStyle {
     BorderStyle value;
     switch (borderStyle) {
-      case ViewStylesBorderStyle.none:
+      case DSViewStylesBorderStyle.none:
         value = BorderStyle.none;
         break;
-      case ViewStylesBorderStyle.solid:
+      case DSViewStylesBorderStyle.solid:
         value = BorderStyle.solid;
         break;
-      case ViewStylesBorderStyle.dotted:
+      case DSViewStylesBorderStyle.dotted:
       // break;
-      case ViewStylesBorderStyle.dashed:
+      case DSViewStylesBorderStyle.dashed:
       // break;
       default:
         value = BorderStyle.solid;
@@ -315,26 +315,26 @@ class ViewStyles with Diagnosticable {
 
   /// 弹性布局
   bool get isFlex {
-    return display == ViewStylesDisplay.flex;
+    return display == DSViewStylesDisplay.flex;
   }
 
   /// 叠加布局
   bool get isStack {
-    return display == ViewStylesDisplay.stack;
+    return display == DSViewStylesDisplay.stack;
   }
 
   /// 方向
   Axis get direction {
-    return flexDirection == ViewStylesFlexDirection.row ||
-            flexDirection == ViewStylesFlexDirection.rowReverse
+    return flexDirection == DSViewStylesFlexDirection.row ||
+            flexDirection == DSViewStylesFlexDirection.rowReverse
         ? Axis.horizontal
         : Axis.vertical;
   }
 
   /// 是否方向-反转
   bool get isReverse {
-    return flexDirection == ViewStylesFlexDirection.rowReverse ||
-        flexDirection == ViewStylesFlexDirection.columnReverse;
+    return flexDirection == DSViewStylesFlexDirection.rowReverse ||
+        flexDirection == DSViewStylesFlexDirection.columnReverse;
   }
 
   /// 是否横向
@@ -344,39 +344,39 @@ class ViewStyles with Diagnosticable {
 
   /// 是否横向-反转
   bool get isRowReverse {
-    return isRow && flexDirection == ViewStylesFlexDirection.rowReverse;
+    return isRow && flexDirection == DSViewStylesFlexDirection.rowReverse;
   }
 
   /// 是否纵向-反转
   bool get isColumnReverse {
-    return !isRow && flexDirection == ViewStylesFlexDirection.columnReverse;
+    return !isRow && flexDirection == DSViewStylesFlexDirection.columnReverse;
   }
 
   /// 是否换行
   bool get isWrap {
-    return flexWrap == ViewStylesFlexWrap.wrap;
+    return flexWrap == DSViewStylesFlexWrap.wrap;
   }
 
   /// 换行-主轴 justifyContentOfWrap
   WrapAlignment get nativeWrapAlignment {
     WrapAlignment value;
     switch (justifyContent) {
-      case ViewStylesJustifyContent.flexStart:
+      case DSViewStylesJustifyContent.flexStart:
         value = WrapAlignment.start;
         break;
-      case ViewStylesJustifyContent.flexEnd:
+      case DSViewStylesJustifyContent.flexEnd:
         value = WrapAlignment.end;
         break;
-      case ViewStylesJustifyContent.center:
+      case DSViewStylesJustifyContent.center:
         value = WrapAlignment.center;
         break;
-      case ViewStylesJustifyContent.spaceBetween:
+      case DSViewStylesJustifyContent.spaceBetween:
         value = WrapAlignment.spaceBetween;
         break;
-      case ViewStylesJustifyContent.spaceAround:
+      case DSViewStylesJustifyContent.spaceAround:
         value = WrapAlignment.spaceAround;
         break;
-      case ViewStylesJustifyContent.spaceEvenly:
+      case DSViewStylesJustifyContent.spaceEvenly:
         value = WrapAlignment.spaceEvenly;
         break;
       default:
@@ -389,19 +389,19 @@ class ViewStyles with Diagnosticable {
   WrapCrossAlignment get nativeWrapCrossAlignment {
     WrapCrossAlignment value;
     switch (alignItems) {
-      case ViewStylesAlignItems.flexStart:
+      case DSViewStylesAlignItems.flexStart:
         value = WrapCrossAlignment.start;
         break;
-      case ViewStylesAlignItems.flexEnd:
+      case DSViewStylesAlignItems.flexEnd:
         value = WrapCrossAlignment.end;
         break;
-      case ViewStylesAlignItems.center:
+      case DSViewStylesAlignItems.center:
         value = WrapCrossAlignment.center;
         break;
-      case ViewStylesAlignItems.stretch:
+      case DSViewStylesAlignItems.stretch:
       // TODO
       // break;
-      case ViewStylesAlignItems.baseline:
+      case DSViewStylesAlignItems.baseline:
       // TODO
       // break;
       default:
@@ -414,10 +414,10 @@ class ViewStyles with Diagnosticable {
   MainAxisSize get nativeMainAxisSize {
     MainAxisSize value;
     switch (justifyContentSize) {
-      case ViewStylesJustifyContentSize.min:
+      case DSViewStylesJustifyContentSize.min:
         value = MainAxisSize.min;
         break;
-      case ViewStylesJustifyContentSize.max:
+      case DSViewStylesJustifyContentSize.max:
         value = MainAxisSize.max;
         break;
       default:
@@ -430,22 +430,22 @@ class ViewStyles with Diagnosticable {
   MainAxisAlignment get nativeMainAxisAlignment {
     MainAxisAlignment value;
     switch (justifyContent) {
-      case ViewStylesJustifyContent.flexStart:
+      case DSViewStylesJustifyContent.flexStart:
         value = MainAxisAlignment.start;
         break;
-      case ViewStylesJustifyContent.flexEnd:
+      case DSViewStylesJustifyContent.flexEnd:
         value = MainAxisAlignment.end;
         break;
-      case ViewStylesJustifyContent.center:
+      case DSViewStylesJustifyContent.center:
         value = MainAxisAlignment.center;
         break;
-      case ViewStylesJustifyContent.spaceBetween:
+      case DSViewStylesJustifyContent.spaceBetween:
         value = MainAxisAlignment.spaceBetween;
         break;
-      case ViewStylesJustifyContent.spaceAround:
+      case DSViewStylesJustifyContent.spaceAround:
         value = MainAxisAlignment.spaceAround;
         break;
-      case ViewStylesJustifyContent.spaceEvenly:
+      case DSViewStylesJustifyContent.spaceEvenly:
         value = MainAxisAlignment.spaceEvenly;
         break;
       default:
@@ -458,19 +458,19 @@ class ViewStyles with Diagnosticable {
   CrossAxisAlignment get nativeCrossAxisAlignment {
     CrossAxisAlignment value;
     switch (alignItems) {
-      case ViewStylesAlignItems.flexStart:
+      case DSViewStylesAlignItems.flexStart:
         value = CrossAxisAlignment.start;
         break;
-      case ViewStylesAlignItems.flexEnd:
+      case DSViewStylesAlignItems.flexEnd:
         value = CrossAxisAlignment.end;
         break;
-      case ViewStylesAlignItems.center:
+      case DSViewStylesAlignItems.center:
         value = CrossAxisAlignment.center;
         break;
-      case ViewStylesAlignItems.stretch:
+      case DSViewStylesAlignItems.stretch:
       // TODO
       // break;
-      case ViewStylesAlignItems.baseline:
+      case DSViewStylesAlignItems.baseline:
       // TODO
       //   break;
       default:
@@ -483,10 +483,10 @@ class ViewStyles with Diagnosticable {
   TextDirection get nativeTextDirection {
     TextDirection value;
     switch (textDirection) {
-      case ViewStylesTextDirection.ltr:
+      case DSViewStylesTextDirection.ltr:
         value = TextDirection.ltr;
         break;
-      case ViewStylesTextDirection.rtl:
+      case DSViewStylesTextDirection.rtl:
         value = TextDirection.rtl;
         break;
       default:
@@ -499,10 +499,10 @@ class ViewStyles with Diagnosticable {
   VerticalDirection get nativeVerticalDirection {
     VerticalDirection value;
     switch (verticalDirection) {
-      case ViewStylesVerticalDirection.up:
+      case DSViewStylesVerticalDirection.up:
         value = VerticalDirection.up;
         break;
-      case ViewStylesVerticalDirection.down:
+      case DSViewStylesVerticalDirection.down:
         value = VerticalDirection.down;
         break;
       default:
@@ -583,21 +583,21 @@ class ViewStyles with Diagnosticable {
   }
 
   ///
-  ViewStyles copyWith({
-    ViewStylesAlignItems? alignItems,
+  DSViewStyles copyWith({
+    DSViewStylesAlignItems? alignItems,
     double? borderBottomWidth,
     double? borderLeftWidth,
     double? borderRightWidth,
     double? borderTopWidth,
     double? borderWidth,
     double? bottom,
-    ViewStylesDisplay? display,
+    DSViewStylesDisplay? display,
     int? flex,
-    ViewStylesFlexDirection? flexDirection,
-    ViewStylesFlexWrap? flexWrap,
+    DSViewStylesFlexDirection? flexDirection,
+    DSViewStylesFlexWrap? flexWrap,
     double? height,
-    ViewStylesJustifyContent? justifyContent,
-    ViewStylesJustifyContentSize? justifyContentSize,
+    DSViewStylesJustifyContent? justifyContent,
+    DSViewStylesJustifyContentSize? justifyContentSize,
     double? left,
     double? margin,
     double? marginBottom,
@@ -610,7 +610,7 @@ class ViewStyles with Diagnosticable {
     double? maxWidth,
     double? minHeight,
     double? minWidth,
-    ViewStylesOverflow? overflow,
+    DSViewStylesOverflow? overflow,
     double? padding,
     double? paddingBottom,
     double? paddingHorizontal,
@@ -618,11 +618,11 @@ class ViewStyles with Diagnosticable {
     double? paddingRight,
     double? paddingTop,
     double? paddingVertical,
-    ViewStylesPosition? position,
+    DSViewStylesPosition? position,
     double? right,
-    ViewStylesTextDirection? textDirection,
+    DSViewStylesTextDirection? textDirection,
     double? top,
-    ViewStylesVerticalDirection? verticalDirection,
+    DSViewStylesVerticalDirection? verticalDirection,
     double? width,
     int? zIndex,
     BoxShadow? shadow,
@@ -637,14 +637,14 @@ class ViewStyles with Diagnosticable {
     Color? borderLeftColor,
     double? borderRadius,
     Color? borderRightColor,
-    ViewStylesBorderStyle? borderStyle,
+    DSViewStylesBorderStyle? borderStyle,
     Color? borderTopColor,
     double? borderTopLeftRadius,
     double? borderTopRightRadius,
     double? opacity,
     double? elevation,
   }) {
-    return ViewStyles(
+    return DSViewStyles(
       alignItems: alignItems ?? this.alignItems,
       borderBottomWidth: borderBottomWidth ?? this.borderBottomWidth,
       borderLeftWidth: borderLeftWidth ?? this.borderLeftWidth,
@@ -710,7 +710,7 @@ class ViewStyles with Diagnosticable {
   }
 
   ///
-  ViewStyles merge(ViewStyles? other) {
+  DSViewStyles merge(DSViewStyles? other) {
     return copyWith(
       alignItems: other?.alignItems,
       borderBottomWidth: other?.borderBottomWidth,
@@ -782,7 +782,7 @@ class ViewStyles with Diagnosticable {
       ..emptyBodyDescription = '<no decorations specified>';
 
     properties.add(
-        DiagnosticsProperty<ViewStylesAlignItems>("alignItems", alignItems));
+        DiagnosticsProperty<DSViewStylesAlignItems>("alignItems", alignItems));
     properties.add(
         DiagnosticsProperty<double>("borderBottomWidth", borderBottomWidth));
     properties
@@ -793,16 +793,16 @@ class ViewStyles with Diagnosticable {
         .add(DiagnosticsProperty<double>("borderTopWidth", borderTopWidth));
     properties.add(DiagnosticsProperty<double>("borderWidth", borderWidth));
     properties.add(DiagnosticsProperty<double>("bottom", bottom));
-    properties.add(DiagnosticsProperty<ViewStylesDisplay>("display", display));
+    properties.add(DiagnosticsProperty<DSViewStylesDisplay>("display", display));
     properties.add(DiagnosticsProperty<int>("flex", flex));
-    properties.add(DiagnosticsProperty<ViewStylesFlexDirection>(
+    properties.add(DiagnosticsProperty<DSViewStylesFlexDirection>(
         "flexDirection", flexDirection));
     properties
-        .add(DiagnosticsProperty<ViewStylesFlexWrap>("flexWrap", flexWrap));
+        .add(DiagnosticsProperty<DSViewStylesFlexWrap>("flexWrap", flexWrap));
     properties.add(DiagnosticsProperty<double>("height", height));
-    properties.add(DiagnosticsProperty<ViewStylesJustifyContent>(
+    properties.add(DiagnosticsProperty<DSViewStylesJustifyContent>(
         "justifyContent", justifyContent));
-    properties.add(DiagnosticsProperty<ViewStylesJustifyContentSize>(
+    properties.add(DiagnosticsProperty<DSViewStylesJustifyContentSize>(
         "justifyContentSize", justifyContentSize));
     properties.add(DiagnosticsProperty<double>("left", left));
     properties.add(DiagnosticsProperty<double>("margin", margin));
@@ -819,7 +819,7 @@ class ViewStyles with Diagnosticable {
     properties.add(DiagnosticsProperty<double>("minHeight", minHeight));
     properties.add(DiagnosticsProperty<double>("minWidth", minWidth));
     properties
-        .add(DiagnosticsProperty<ViewStylesOverflow>("overflow", overflow));
+        .add(DiagnosticsProperty<DSViewStylesOverflow>("overflow", overflow));
     properties.add(DiagnosticsProperty<double>("padding", padding));
     properties.add(DiagnosticsProperty<double>("paddingBottom", paddingBottom));
     properties.add(
@@ -830,12 +830,12 @@ class ViewStyles with Diagnosticable {
     properties
         .add(DiagnosticsProperty<double>("paddingVertical", paddingVertical));
     properties
-        .add(DiagnosticsProperty<ViewStylesPosition>("position", position));
+        .add(DiagnosticsProperty<DSViewStylesPosition>("position", position));
     properties.add(DiagnosticsProperty<double>("right", right));
-    properties.add(DiagnosticsProperty<ViewStylesTextDirection>(
+    properties.add(DiagnosticsProperty<DSViewStylesTextDirection>(
         "textDirection", textDirection));
     properties.add(DiagnosticsProperty<double>("top", top));
-    properties.add(DiagnosticsProperty<ViewStylesVerticalDirection>(
+    properties.add(DiagnosticsProperty<DSViewStylesVerticalDirection>(
         "verticalDirection", verticalDirection));
     properties.add(DiagnosticsProperty<double>("width", width));
     properties.add(DiagnosticsProperty<int>("zIndex", zIndex));
@@ -860,7 +860,7 @@ class ViewStyles with Diagnosticable {
     properties
         .add(DiagnosticsProperty<Color>("borderRightColor", borderRightColor));
     properties.add(
-        DiagnosticsProperty<ViewStylesBorderStyle>("borderStyle", borderStyle));
+        DiagnosticsProperty<DSViewStylesBorderStyle>("borderStyle", borderStyle));
     properties
         .add(DiagnosticsProperty<Color>("borderTopColor", borderTopColor));
     properties.add(DiagnosticsProperty<double>(

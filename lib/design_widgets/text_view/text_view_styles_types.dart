@@ -1,5 +1,5 @@
 ///
-enum TextViewType {
+enum DSTextViewType {
   ///
   t10,
 
@@ -32,7 +32,7 @@ enum TextViewType {
 }
 
 ///
-enum TextViewFontStyle {
+enum DSTextViewFontStyle {
   ///
   normal,
 
@@ -41,7 +41,7 @@ enum TextViewFontStyle {
 }
 
 ///
-enum TextViewFontWeight {
+enum DSTextViewFontWeight {
   ///
   normal,
 
@@ -77,7 +77,7 @@ enum TextViewFontWeight {
 }
 
 ///
-enum TextViewBaseLine {
+enum DSTextViewBaseLine {
   ///
   alphabetic,
 
@@ -86,7 +86,7 @@ enum TextViewBaseLine {
 }
 
 ///
-enum TextViewTextAlign {
+enum DSTextViewTextAlign {
   ///
   auto,
 
@@ -104,7 +104,7 @@ enum TextViewTextAlign {
 }
 
 ///
-enum TextViewDecorationLine {
+enum DSTextViewDecorationLine {
   ///
   none,
 
@@ -119,7 +119,7 @@ enum TextViewDecorationLine {
 }
 
 ///
-enum TextViewDecorationStyle {
+enum DSTextViewDecorationStyle {
   ///
   solid,
 
@@ -137,7 +137,7 @@ enum TextViewDecorationStyle {
 }
 
 ///
-enum TextViewFontVariant {
+enum DSTextViewFontVariant {
   ///
   smallCaps,
 
@@ -167,7 +167,7 @@ enum TextViewTextDirection {
 }
 
 ///
-enum TextViewTextWidthBasis {
+enum DSTextViewTextWidthBasis {
   ///
   parent,
 
@@ -176,7 +176,7 @@ enum TextViewTextWidthBasis {
 }
 
 ///
-enum TextViewWrap {
+enum DSTextViewWrap {
   ///
   wrap,
 
@@ -185,7 +185,7 @@ enum TextViewWrap {
 }
 
 ///
-enum TextViewOverflow {
+enum DSTextViewOverflow {
   ///
   clip,
 

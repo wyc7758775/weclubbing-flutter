@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart' as material;
 
 /// 图标数据类
-class IconData extends material.IconData {
+class DSIconData extends material.IconData {
   /// 初始化
-  const IconData(
+  const DSIconData(
     int codePoint, {
     String? fontFamily,
   }) : super(

@@ -10,18 +10,18 @@ import 'package:weclubbing/commons/theme/theme_config.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 按钮
-class Button extends GetView<ThemeController> {
+class DSButton extends GetView<ThemeController> {
   /// 类型，可选值为 normal primary success warning danger
-  final ButtonType type;
+  final DSButtonType type;
 
   /// 尺寸，可选值为 mini small normal large
-  final ButtonSize size;
+  final DSButtonSize size;
 
   /// 按钮文字
   final String? text;
 
   /// 按钮文字样式
-  final TextViewStyles? textViewStyles;
+  final DSTextViewStyles? textViewStyles;
 
   /// 按钮颜色
   final Color? color;
@@ -60,7 +60,7 @@ class Button extends GetView<ThemeController> {
   final String? loadingText;
 
   /// 加载状态图标类型
-  final LoadingType loadingType;
+  final DSLoadingType loadingType;
 
   /// 加载图标大小
   final double? loadingSize;
@@ -72,10 +72,10 @@ class Button extends GetView<ThemeController> {
   final Color? underlayColor;
 
   /// 外层样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 内层样式
-  final ViewStyles? containerStyles;
+  final DSViewStyles? containerStyles;
 
   /// 点击后回调
   final VoidCallback? onLongPress;
@@ -84,10 +84,10 @@ class Button extends GetView<ThemeController> {
   final VoidCallback? onPress;
 
   /// 初始化
-  const Button({
+  const DSButton({
     Key? key,
-    this.type = ButtonType.normal,
-    this.size = ButtonSize.normal,
+    this.type = DSButtonType.normal,
+    this.size = DSButtonSize.normal,
     this.text,
     this.textViewStyles,
     this.color,
@@ -101,7 +101,7 @@ class Button extends GetView<ThemeController> {
     this.hairline = false,
     this.loading = false,
     this.loadingText,
-    this.loadingType = LoadingType.spinner,
+    this.loadingType = DSLoadingType.spinner,
     this.loadingSize,
     this.activeOpacity = 0.4,
     this.underlayColor,
@@ -157,16 +157,16 @@ class Button extends GetView<ThemeController> {
   double get paddingHorizontal {
     double value = 0;
     switch (size) {
-      case ButtonSize.mini:
+      case DSButtonSize.mini:
         value = themeConfig.base.spaceXs1;
         break;
-      case ButtonSize.small:
+      case DSButtonSize.small:
         value = themeConfig.base.spaceXs;
         break;
-      case ButtonSize.normal:
+      case DSButtonSize.normal:
         value = themeConfig.base.spaceSm;
         break;
-      case ButtonSize.large:
+      case DSButtonSize.large:
         value = themeConfig.base.spaceLg;
         break;
     }
@@ -184,16 +184,16 @@ class Button extends GetView<ThemeController> {
   double get fontSize {
     double fontSize = themeConfig.base.fontSizeMd;
     switch (size) {
-      case ButtonSize.mini:
+      case DSButtonSize.mini:
         fontSize = themeConfig.base.fontSizeXs;
         break;
-      case ButtonSize.small:
+      case DSButtonSize.small:
         fontSize = themeConfig.base.fontSizeSm;
         break;
-      case ButtonSize.normal:
+      case DSButtonSize.normal:
         fontSize = themeConfig.base.fontSizeMd;
         break;
-      case ButtonSize.large:
+      case DSButtonSize.large:
         fontSize = themeConfig.base.fontSizeLg;
         break;
     }
@@ -226,14 +226,14 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 外层样式
-  ViewStyles get _styles {
+  DSViewStyles get _styles {
     final _opacity =
         disabled ? themeConfig.components.buttonDisabledOpacity : 1.0;
-    final _styles = ViewStyles(
-      flexDirection: ViewStylesFlexDirection.row,
-      justifyContentSize: ViewStylesJustifyContentSize.min,
-      justifyContent: ViewStylesJustifyContent.center,
-      alignItems: ViewStylesAlignItems.center,
+    final _styles = DSViewStyles(
+      flexDirection: DSViewStylesFlexDirection.row,
+      justifyContentSize: DSViewStylesJustifyContentSize.min,
+      justifyContent: DSViewStylesJustifyContent.center,
+      alignItems: DSViewStylesAlignItems.center,
       height: height,
       paddingHorizontal: paddingHorizontal,
       borderWidth: borderWidth,
@@ -246,49 +246,49 @@ class Button extends GetView<ThemeController> {
   }
 
   /// 内层样式
-  ViewStyles get _containerStyles {
-    final _containerStyles = ViewStyles(
-      flexDirection: ViewStylesFlexDirection.row,
-      justifyContentSize: ViewStylesJustifyContentSize.min,
-      justifyContent: ViewStylesJustifyContent.center,
-      alignItems: ViewStylesAlignItems.center,
+  DSViewStyles get _containerStyles {
+    final _containerStyles = DSViewStyles(
+      flexDirection: DSViewStylesFlexDirection.row,
+      justifyContentSize: DSViewStylesJustifyContentSize.min,
+      justifyContent: DSViewStylesJustifyContent.center,
+      alignItems: DSViewStylesAlignItems.center,
     );
     return _containerStyles.merge(containerStyles);
   }
 
   /// 加载内容样式
-  ViewStyles get _loadingContentStyles {
-    return ViewStyles(
-      flexDirection: ViewStylesFlexDirection.row,
-      justifyContentSize: ViewStylesJustifyContentSize.min,
-      justifyContent: ViewStylesJustifyContent.center,
-      alignItems: ViewStylesAlignItems.center,
+  DSViewStyles get _loadingContentStyles {
+    return DSViewStyles(
+      flexDirection: DSViewStylesFlexDirection.row,
+      justifyContentSize: DSViewStylesJustifyContentSize.min,
+      justifyContent: DSViewStylesJustifyContent.center,
+      alignItems: DSViewStylesAlignItems.center,
     );
   }
 
   /// 文字外层样式
-  ViewStyles get _loadingTextViewContainerStyles {
+  DSViewStyles get _loadingTextViewContainerStyles {
     double value = 0;
     switch (size) {
-      case ButtonSize.mini:
+      case DSButtonSize.mini:
         value = themeConfig.base.spaceXs;
         break;
-      case ButtonSize.small:
+      case DSButtonSize.small:
         value = themeConfig.base.spaceXs;
         break;
-      case ButtonSize.normal:
+      case DSButtonSize.normal:
         value = themeConfig.base.spaceXs;
         break;
-      case ButtonSize.large:
+      case DSButtonSize.large:
         value = themeConfig.base.spaceSm;
         break;
     }
-    return ViewStyles(marginLeft: value);
+    return DSViewStyles(marginLeft: value);
   }
 
   /// 文字样式
-  TextViewStyles get _textViewStyles {
-    final _textViewStyles = TextViewStyles(
+  DSTextViewStyles get _textViewStyles {
+    final _textViewStyles = DSTextViewStyles(
       color: fontColor,
       fontSize: fontSize,
     );
@@ -314,10 +314,10 @@ class Button extends GetView<ThemeController> {
 
   /// 加载中
   Widget buildLoading() {
-    return View(
+    return DSView(
       styles: _loadingContentStyles,
       children: [
-        Loading(
+        DSLoading(
           type: loadingType,
           size: loadingSquareSize,
           text: loadingText,
@@ -335,18 +335,18 @@ class Button extends GetView<ThemeController> {
   Widget build(BuildContext context) {
     // 是否可点击
     final clickable = !disabled && !loading;
-    return Touchable(
+    return DSTouchable(
       styles: _styles,
       activeOpacity: activeOpacity,
       underlayColor: underlayColor ?? backgroundColor ?? Colors.transparent,
       onPress: clickable ? handlePress : null,
       onLongPress: clickable ? handleLongPress : null,
-      child: View(
+      child: DSView(
         styles: _containerStyles,
         children: [
           if (loading) buildLoading(),
           if (!loading && text != null)
-            TextView(text: text!, styles: _textViewStyles),
+            DSTextView(text: text!, styles: _textViewStyles),
         ],
       ),
     );

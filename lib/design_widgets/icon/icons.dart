@@ -3,12 +3,12 @@ import 'package:flutter/material.dart' as material;
 import 'package:weclubbing/design_widgets/icon/icon_data.dart';
 
 /// 图标集
-class Icons {
+class DSIcons {
   /// 初始化
-  Icons._();
+  DSIcons._();
 
   ///
-  static const material.IconData addO = IconData(61440);
+  static const material.IconData addO = DSIconData(61440);
 
   ///
   // static const material.IconData stepforward = IconData(58880);

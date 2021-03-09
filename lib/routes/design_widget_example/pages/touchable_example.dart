@@ -12,17 +12,17 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 ///
 mixin TouchableExampleStyles {
   ///
-  ViewStyles get containerStyles => ViewStyles(
-        flexDirection: ViewStylesFlexDirection.column,
-        justifyContent: ViewStylesJustifyContent.spaceBetween,
-        alignItems: ViewStylesAlignItems.flexStart,
+  DSViewStyles get containerStyles => DSViewStyles(
+        flexDirection: DSViewStylesFlexDirection.column,
+        justifyContent: DSViewStylesJustifyContent.spaceBetween,
+        alignItems: DSViewStylesAlignItems.flexStart,
         width: double.infinity,
         height: 600,
         paddingHorizontal: 20,
       );
 
   ///
-  ViewStyles get touchableStyles => ViewStyles(
+  DSViewStyles get touchableStyles => DSViewStyles(
         padding: 20,
         borderWidth: 1,
         borderRadius: 1000,
@@ -50,15 +50,15 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
     return Scaffold(
         body: SafeArea(
       child: SingleChildScrollView(
-        child: View(
+        child: DSView(
           styles: super.containerStyles,
           children: [
-            Touchable(
+            DSTouchable(
               underlayColor: Colors.blue,
               styles: super.touchableStyles,
               onPress: handlePress,
               onLongPress: handleLongPress,
-              child: const TextView(
+              child: const DSTextView(
                 text: 'Touchable',
               ),
             )

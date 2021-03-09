@@ -5,9 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 组件
-class Touchable extends StatefulWidget {
+class DSTouchable extends StatefulWidget {
   /// 初始化
-  const Touchable({
+  const DSTouchable({
     Key? key,
     this.activeOpacity = 0.2,
     this.underlayColor = Colors.transparent,
@@ -25,7 +25,7 @@ class Touchable extends StatefulWidget {
   final Color? underlayColor;
 
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 点击回调
   final VoidCallback? onPress;
@@ -40,9 +40,9 @@ class Touchable extends StatefulWidget {
   bool get disabled => onPress != null || onLongPress != null;
 
   /// 样式
-  ViewStyles get containerStyles {
+  DSViewStyles get containerStyles {
     /// 样式
-    final defaultContainerStyles = ViewStyles(
+    final defaultContainerStyles = DSViewStyles(
       borderWidth: 0,
       borderTopWidth: 0,
       borderBottomWidth: 0,
@@ -63,7 +63,7 @@ class Touchable extends StatefulWidget {
 
   /// 创建状态
   @override
-  _TouchableState createState() => _TouchableState();
+  _DSTouchableState createState() => _DSTouchableState();
 
   /// 调试属性
   @override
@@ -71,12 +71,12 @@ class Touchable extends StatefulWidget {
     super.debugFillProperties(properties);
 
     properties.add(DiagnosticsProperty<bool>('disabled', disabled));
-    properties.add(DiagnosticsProperty<ViewStyles>('styles', styles));
+    properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
   }
 }
 
 /// 组件状态
-class _TouchableState extends State<Touchable>
+class _DSTouchableState extends State<DSTouchable>
     with SingleTickerProviderStateMixin {
   /// 动画时间设置
   static const Duration kFadeOutDuration = Duration(milliseconds: 10);
@@ -125,7 +125,7 @@ class _TouchableState extends State<Touchable>
 
   /// 更新组件
   @override
-  void didUpdateWidget(Touchable old) {
+  void didUpdateWidget(DSTouchable old) {
     super.didUpdateWidget(old);
     _setTween();
   }
@@ -235,7 +235,7 @@ class _TouchableState extends State<Touchable>
           opacity: _opacityAnimation,
           child: DecoratedBoxTransition(
             decoration: _backgroundColorAnimation,
-            child: View(
+            child: DSView(
               styles: widget.containerStyles,
               children: [
                 widget.child,

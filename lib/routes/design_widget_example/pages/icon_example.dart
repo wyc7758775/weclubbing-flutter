@@ -10,10 +10,10 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 ///
 mixin TouchableExampleStyles {
   ///
-  ViewStyles get containerStyles => ViewStyles(
-        flexDirection: ViewStylesFlexDirection.column,
-        justifyContent: ViewStylesJustifyContent.spaceBetween,
-        alignItems: ViewStylesAlignItems.flexStart,
+  DSViewStyles get containerStyles => DSViewStyles(
+        flexDirection: DSViewStylesFlexDirection.column,
+        justifyContent: DSViewStylesJustifyContent.spaceBetween,
+        alignItems: DSViewStylesAlignItems.flexStart,
         width: double.infinity,
         height: 600,
         paddingHorizontal: 20,
@@ -28,11 +28,11 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
     return Scaffold(
         body: SafeArea(
       child: SingleChildScrollView(
-        child: View(
+        child: DSView(
           styles: super.containerStyles,
           children: const [
-            Icon(
-              Icons.addO,
+            DSIcon(
+              DSIcons.addO,
             ),
           ],
         ),

@@ -28,31 +28,31 @@ class LayoutExample extends GetView<dynamic>{
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Layout(
-                styles: ViewStyles(
+                styles: DSViewStyles(
                     height: 400,
                 ),
                 children: [
                   LayoutItem(
                     span: 2,
                     offset: 2,
-                    styles: ViewStyles(
+                    styles: DSViewStyles(
                         height: 200,
-                        justifyContent: ViewStylesJustifyContent.center,
-                        alignItems: ViewStylesAlignItems.center,
+                        justifyContent: DSViewStylesJustifyContent.center,
+                        alignItems: DSViewStylesAlignItems.center,
                         backgroundColor: Colors.red
                     ),
-                    child: TextView(text: "aa",),
+                    child: DSTextView(text: "aa",),
                   ),
                   LayoutItem(
                     span: 4,
                     offset: 4,
-                    styles: ViewStyles(
+                    styles: DSViewStyles(
                         height: 200,
-                        justifyContent: ViewStylesJustifyContent.center,
-                        alignItems: ViewStylesAlignItems.center,
+                        justifyContent: DSViewStylesJustifyContent.center,
+                        alignItems: DSViewStylesAlignItems.center,
                         backgroundColor: Colors.yellow
                     ),
-                    child: TextView(text: "aa",),
+                    child: DSTextView(text: "aa",),
                   )
                 ]),
           ],

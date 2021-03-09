@@ -19,7 +19,7 @@ class Layout extends StatefulWidget{
   final double? offset;
 
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 子元素
   final List<LayoutItem> children;
@@ -46,7 +46,7 @@ class _LayoutState extends State<Layout>{
 
     return LayoutBuilder(builder: (context,constraints){
 
-      var direction = widget.styles?.direction ?? ViewStylesFlexDirection.column;
+      var direction = widget.styles?.direction ?? DSViewStylesFlexDirection.column;
 
       double cell = constraints.maxWidth/cellCount;
 
@@ -64,11 +64,11 @@ class _LayoutState extends State<Layout>{
 
       Widget res = Row(
         mainAxisAlignment: widget.styles?.nativeMainAxisAlignment ?? MainAxisAlignment.start,
-        textDirection:direction == ViewStylesFlexDirection.rowReverse ? TextDirection.rtl : TextDirection.ltr,
+        textDirection:direction == DSViewStylesFlexDirection.rowReverse ? TextDirection.rtl : TextDirection.ltr,
         children: list,
       );
 
-      return View(
+      return DSView(
         styles: widget.styles,
         children:[res],
       );
