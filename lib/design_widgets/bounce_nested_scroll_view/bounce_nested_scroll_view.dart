@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide NestedScrollView;
 
 /// Signature used by [NestedScrollView] for building its header.
 ///
@@ -341,12 +341,12 @@ typedef NestedScrollViewHeaderSliversBuilder = List<Widget> Function(
 ///    extent to be treated as overlap.
 ///  * [SliverOverlapInjector], a sliver that has a sliver geometry based on
 ///    the values stored in a [SliverOverlapAbsorberHandle].
-class NestedScrollView extends StatefulWidget {
+class BounceNestedScrollView extends StatefulWidget {
   /// Creates a nested scroll view.
   ///
   /// The [reverse], [headerSliverBuilder], and [body] arguments must not be
   /// null.
-  const NestedScrollView({
+  const BounceNestedScrollView({
     Key? key,
     this.controller,
     this.scrollDirection = Axis.vertical,
@@ -519,7 +519,7 @@ class NestedScrollView extends StatefulWidget {
 /// }
 /// ```
 /// {@end-tool}
-class NestedScrollViewState extends State<NestedScrollView> {
+class NestedScrollViewState extends State<BounceNestedScrollView> {
   final SliverOverlapAbsorberHandle _absorberHandle =
       SliverOverlapAbsorberHandle();
 
@@ -574,7 +574,7 @@ class NestedScrollViewState extends State<NestedScrollView> {
   }
 
   @override
-  void didUpdateWidget(NestedScrollView oldWidget) {
+  void didUpdateWidget(BounceNestedScrollView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller)
       _coordinator!.setParent(widget.controller);
@@ -924,10 +924,12 @@ class _NestedScrollCoordinator
     double pixels, minRange, maxRange, correctionOffset;
     double extra = 0.0;
     if (innerPosition.pixels == innerPosition.minScrollExtent) {
-      pixels = _outerPosition!.pixels.clamp(
-        _outerPosition!.minScrollExtent,
-        _outerPosition!.maxScrollExtent,
-      ); // TODO(ianh): gracefully handle out-of-range outer positions
+      // changed 取消 clamp
+      pixels = _outerPosition!.pixels;
+      // .clamp(
+      //   _outerPosition!.minScrollExtent,
+      //   _outerPosition!.maxScrollExtent,
+      // ); // TODO(ianh): gracefully handle out-of-range outer positions
       minRange = _outerPosition!.minScrollExtent;
       maxRange = _outerPosition!.maxScrollExtent;
       assert(minRange <= maxRange);
@@ -952,7 +954,7 @@ class _NestedScrollCoordinator
         assert(extra >= 0.0);
         minRange = pixels;
         maxRange = pixels + extra;
-        /// TODO did overscroll(取消惯性滚动不允许 overscroll)
+        // changed
         // assert(minRange <= maxRange);
         correctionOffset = _outerPosition!.pixels - pixels;
       } else if ((velocity < 0.0) &&
@@ -960,11 +962,11 @@ class _NestedScrollCoordinator
         // This handles going backward (fling down) and inner list is
         // underscrolled. We want to grab the extra pixels immediately to grow.
         extra = _outerPosition!.pixels - _outerPosition!.minScrollExtent;
-        /// TODO did overscroll(取消惯性滚动不允许 overscroll)
+        // changed
         // assert(extra >= 0.0);
         minRange = pixels - extra;
         maxRange = pixels;
-        /// TODO did overscroll(取消惯性滚动不允许 overscroll)
+        // changed
         // assert(minRange <= maxRange);
         correctionOffset = _outerPosition!.pixels - pixels;
       } else {
@@ -981,11 +983,12 @@ class _NestedScrollCoordinator
               (_outerPosition!.maxScrollExtent -
                   _outerPosition!.minScrollExtent);
         }
-        /// TODO did overscroll(取消惯性滚动不允许 overscroll)
+        // changed
         // assert(extra <= 0.0);
         minRange = _outerPosition!.minScrollExtent;
         maxRange = _outerPosition!.maxScrollExtent + extra;
-        assert(minRange <= maxRange);
+        // changed
+        // assert(minRange <= maxRange);
         correctionOffset = 0.0;
       }
     }
@@ -1173,7 +1176,6 @@ class _NestedScrollCoordinator
     return drag;
   }
 
-  /// TODO did overscroll(取消惯性滚动不允许 overscroll)
   @override
   void applyUserOffset(double delta) {
     updateUserScrollDirection(
@@ -1225,7 +1227,7 @@ class _NestedScrollCoordinator
           outerDelta = math.max(outerDelta, overscroll);
           overscrolls.add(overscroll);
         }
-        // TODO did overscroll(取消惯性滚动不允许 overscroll)
+        // changed 拖动
         if (outerDelta != 0.0)
           _outerPosition!.applyFullDragUpdate(outerDelta);
         //   outerDelta -= _outerPosition!.applyClampedDragUpdate(outerDelta);
@@ -1680,7 +1682,7 @@ class _NestedOuterBallisticScrollActivity extends BallisticScrollActivity {
   bool applyMoveTo(double value) {
     bool done = false;
     if (velocity > 0.0) {
-      /// TODO did overscroll(取消惯性滚动不允许 overscroll)
+      // changed 取消最小限制
       // if (value < metrics.minRange) return true;
       if (value > metrics.maxRange) {
         value = metrics.maxRange;
@@ -1688,7 +1690,7 @@ class _NestedOuterBallisticScrollActivity extends BallisticScrollActivity {
       }
     } else if (velocity < 0.0) {
       if (value > metrics.maxRange) return true;
-      /// TODO did overscroll(取消惯性滚动不允许 overscroll)
+      // changed 取消最小限制
       // if (value < metrics.minRange) {
         // value = metrics.minRange;
         // done = true;
@@ -1697,7 +1699,8 @@ class _NestedOuterBallisticScrollActivity extends BallisticScrollActivity {
       value = value.clamp(metrics.minRange, metrics.maxRange);
       done = true;
     }
-    final bool result = super.applyMoveTo(value + metrics.correctionOffset);
+    // final bool result =
+    super.applyMoveTo(value + metrics.correctionOffset);
     // assert(
     //     result); // since we tried to pass an in-range value, it shouldn't ever overflow
     return !done;
