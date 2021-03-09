@@ -19,4 +19,7 @@ const List<ExampleModel> examples = [
     'Button 按钮',
     DesignWidgetExamplePageKeys.designWidgetButtonExample,
   ),
+  ExampleModel('layout',
+    DesignWidgetExamplePageKeys.designWidgetLayoutExample
+  ),
 ];

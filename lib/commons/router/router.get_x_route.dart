@@ -18,10 +18,12 @@ import 'package:weclubbing/routes/design_widget_example/pages/text_view_example.
     as module_6;
 import 'package:weclubbing/routes/design_widget_example/pages/touchable_example.dart'
     as module_7;
-import 'package:weclubbing/routes/user/pages/user_page.dart' as module_8;
-import 'package:weclubbing/routes/user/bindings/user_binding.dart' as module_9;
-import 'package:weclubbing/routes/sign/pages/sign_in.dart' as module_10;
-import 'package:weclubbing/routes/sign/bindings/sign_binding.dart' as module_11;
+import 'package:weclubbing/routes/design_widget_example/pages/layout_example.dart'
+    as module_8;
+import 'package:weclubbing/routes/user/pages/user_page.dart' as module_9;
+import 'package:weclubbing/routes/user/bindings/user_binding.dart' as module_10;
+import 'package:weclubbing/routes/sign/pages/sign_in.dart' as module_11;
+import 'package:weclubbing/routes/sign/bindings/sign_binding.dart' as module_12;
 
 class GetXRoutePages {
   final pages = [
@@ -103,26 +105,38 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: '/user',
-      page: () => module_8.UserPage(),
+      name: '/designWidgetLayoutExample',
+      page: () => module_8.LayoutExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
       opaque: true,
       fullscreenDialog: false,
-      binding: module_9.UserBinding(),
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/user',
+      page: () => module_9.UserPage(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: module_10.UserBinding(),
       bindings: [],
     ),
 
     get_x.GetPage(
       name: '/signIn',
-      page: () => module_10.SignInPage(),
+      page: () => module_11.SignInPage(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
       opaque: true,
       fullscreenDialog: false,
-      binding: module_11.SignBinding(),
+      binding: module_12.SignBinding(),
       bindings: [],
     ),
   ];
