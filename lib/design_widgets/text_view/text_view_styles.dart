@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view_styles_types.dart';
 
 /// 文字视图样式
-class TextViewStyles with Diagnosticable {
+class DSTextViewStyles with Diagnosticable {
   ///
   final Color? color;
 
@@ -26,13 +26,13 @@ class TextViewStyles with Diagnosticable {
   final double? fontSize;
 
   ///
-  final TextViewFontStyle? fontStyle;
+  final DSTextViewFontStyle? fontStyle;
 
   ///
-  final List<TextViewFontVariant>? fontVariant;
+  final List<DSTextViewFontVariant>? fontVariant;
 
   ///
-  final TextViewFontWeight? fontWeight;
+  final DSTextViewFontWeight? fontWeight;
 
   ///
   final double letterSpacing;
@@ -41,19 +41,19 @@ class TextViewStyles with Diagnosticable {
   final double wordSpacing;
 
   ///
-  final TextViewBaseLine baseline;
+  final DSTextViewBaseLine baseline;
 
   ///
   final double? lineHeight;
 
   ///
-  final TextViewTextAlign textAlign;
+  final DSTextViewTextAlign textAlign;
 
   ///
-  final TextViewDecorationLine textDecorationLine;
+  final DSTextViewDecorationLine textDecorationLine;
 
   ///
-  final TextViewDecorationStyle textDecorationStyle;
+  final DSTextViewDecorationStyle textDecorationStyle;
 
   ///
   final Color textDecorationColor;
@@ -62,13 +62,13 @@ class TextViewStyles with Diagnosticable {
   final TextViewTextDirection textDirection;
 
   ///
-  final TextViewTextWidthBasis textWidthBasis;
+  final DSTextViewTextWidthBasis textWidthBasis;
 
   ///
-  final TextViewWrap wrap;
+  final DSTextViewWrap wrap;
 
   ///
-  final TextViewOverflow overflow;
+  final DSTextViewOverflow overflow;
 
   ///
   final double scaleFactor;
@@ -86,7 +86,7 @@ class TextViewStyles with Diagnosticable {
   final StrutStyle? strutStyle;
 
   ///
-  TextViewStyles({
+  DSTextViewStyles({
     this.color,
     this.backgroundColor,
     this.fontFamily,
@@ -98,16 +98,16 @@ class TextViewStyles with Diagnosticable {
     this.fontWeight,
     this.letterSpacing = 0,
     this.wordSpacing = 0,
-    this.baseline = TextViewBaseLine.alphabetic,
+    this.baseline = DSTextViewBaseLine.alphabetic,
     this.lineHeight,
-    this.textAlign = TextViewTextAlign.auto,
-    this.textDecorationLine = TextViewDecorationLine.none,
-    this.textDecorationStyle = TextViewDecorationStyle.solid,
+    this.textAlign = DSTextViewTextAlign.auto,
+    this.textDecorationLine = DSTextViewDecorationLine.none,
+    this.textDecorationStyle = DSTextViewDecorationStyle.solid,
     this.textDecorationColor = Colors.black,
     this.textDirection = TextViewTextDirection.auto,
-    this.textWidthBasis = TextViewTextWidthBasis.parent,
-    this.wrap = TextViewWrap.wrap,
-    this.overflow = TextViewOverflow.visible,
+    this.textWidthBasis = DSTextViewTextWidthBasis.parent,
+    this.wrap = DSTextViewWrap.wrap,
+    this.overflow = DSTextViewOverflow.visible,
     this.scaleFactor = 1,
     this.maxLines,
     this.shadow,
@@ -119,10 +119,10 @@ class TextViewStyles with Diagnosticable {
   FontStyle get nativeFontStyle {
     FontStyle value;
     switch (fontStyle) {
-      case TextViewFontStyle.normal:
+      case DSTextViewFontStyle.normal:
         value = FontStyle.normal;
         break;
-      case TextViewFontStyle.italic:
+      case DSTextViewFontStyle.italic:
         value = FontStyle.italic;
         break;
       default:
@@ -135,10 +135,10 @@ class TextViewStyles with Diagnosticable {
   TextBaseline get nativeTextBaseline {
     TextBaseline value;
     switch (baseline) {
-      case TextViewBaseLine.alphabetic:
+      case DSTextViewBaseLine.alphabetic:
         value = TextBaseline.alphabetic;
         break;
-      case TextViewBaseLine.ideographic:
+      case DSTextViewBaseLine.ideographic:
         value = TextBaseline.ideographic;
         break;
       default:
@@ -153,19 +153,19 @@ class TextViewStyles with Diagnosticable {
     if (fontVariant != null && fontVariant!.isNotEmpty) {
       for (final fv in fontVariant!) {
         switch (fv) {
-          case TextViewFontVariant.smallCaps:
+          case DSTextViewFontVariant.smallCaps:
             value.add(const ui.FontFeature.enable('smcp'));
             break;
-          case TextViewFontVariant.oldstyleNums:
+          case DSTextViewFontVariant.oldstyleNums:
             value.add(const ui.FontFeature.oldstyleFigures());
             break;
-          case TextViewFontVariant.liningNums:
+          case DSTextViewFontVariant.liningNums:
             value.add(const ui.FontFeature.enable('lnum'));
             break;
-          case TextViewFontVariant.tabularNums:
+          case DSTextViewFontVariant.tabularNums:
             value.add(const ui.FontFeature.tabularFigures());
             break;
-          case TextViewFontVariant.proportionalNums:
+          case DSTextViewFontVariant.proportionalNums:
             value.add(const ui.FontFeature.proportionalFigures());
             break;
         }
@@ -178,37 +178,37 @@ class TextViewStyles with Diagnosticable {
   FontWeight get nativeFontWeight {
     FontWeight value;
     switch (fontWeight) {
-      case TextViewFontWeight.normal:
+      case DSTextViewFontWeight.normal:
         value = FontWeight.normal;
         break;
-      case TextViewFontWeight.bold:
+      case DSTextViewFontWeight.bold:
         value = FontWeight.bold;
         break;
-      case TextViewFontWeight.fw100:
+      case DSTextViewFontWeight.fw100:
         value = FontWeight.w100;
         break;
-      case TextViewFontWeight.fw200:
+      case DSTextViewFontWeight.fw200:
         value = FontWeight.w200;
         break;
-      case TextViewFontWeight.fw300:
+      case DSTextViewFontWeight.fw300:
         value = FontWeight.w300;
         break;
-      case TextViewFontWeight.fw400:
+      case DSTextViewFontWeight.fw400:
         value = FontWeight.w400;
         break;
-      case TextViewFontWeight.fw500:
+      case DSTextViewFontWeight.fw500:
         value = FontWeight.w500;
         break;
-      case TextViewFontWeight.fw600:
+      case DSTextViewFontWeight.fw600:
         value = FontWeight.w600;
         break;
-      case TextViewFontWeight.fw700:
+      case DSTextViewFontWeight.fw700:
         value = FontWeight.w700;
         break;
-      case TextViewFontWeight.fw800:
+      case DSTextViewFontWeight.fw800:
         value = FontWeight.w800;
         break;
-      case TextViewFontWeight.fw900:
+      case DSTextViewFontWeight.fw900:
         value = FontWeight.w900;
         break;
       default:
@@ -222,19 +222,19 @@ class TextViewStyles with Diagnosticable {
   TextAlign get nativeTextAlign {
     TextAlign value;
     switch (textAlign) {
-      case TextViewTextAlign.auto:
+      case DSTextViewTextAlign.auto:
         value = TextAlign.left;
         break;
-      case TextViewTextAlign.left:
+      case DSTextViewTextAlign.left:
         value = TextAlign.left;
         break;
-      case TextViewTextAlign.right:
+      case DSTextViewTextAlign.right:
         value = TextAlign.right;
         break;
-      case TextViewTextAlign.center:
+      case DSTextViewTextAlign.center:
         value = TextAlign.center;
         break;
-      case TextViewTextAlign.justify:
+      case DSTextViewTextAlign.justify:
         value = TextAlign.justify;
         break;
       default:
@@ -247,16 +247,16 @@ class TextViewStyles with Diagnosticable {
   TextDecoration get nativeTextDecoration {
     TextDecoration value;
     switch (textDecorationLine) {
-      case TextViewDecorationLine.none:
+      case DSTextViewDecorationLine.none:
         value = TextDecoration.none;
         break;
-      case TextViewDecorationLine.underline:
+      case DSTextViewDecorationLine.underline:
         value = TextDecoration.underline;
         break;
-      case TextViewDecorationLine.lineThrough:
+      case DSTextViewDecorationLine.lineThrough:
         value = TextDecoration.lineThrough;
         break;
-      case TextViewDecorationLine.underlineLineThrough:
+      case DSTextViewDecorationLine.underlineLineThrough:
         value = TextDecoration.overline;
         break;
       default:
@@ -269,19 +269,19 @@ class TextViewStyles with Diagnosticable {
   TextDecorationStyle get nativeTextDecorationStyle {
     TextDecorationStyle value;
     switch (textDecorationStyle) {
-      case TextViewDecorationStyle.solid:
+      case DSTextViewDecorationStyle.solid:
         value = TextDecorationStyle.solid;
         break;
-      case TextViewDecorationStyle.double:
+      case DSTextViewDecorationStyle.double:
         value = TextDecorationStyle.double;
         break;
-      case TextViewDecorationStyle.dotted:
+      case DSTextViewDecorationStyle.dotted:
         value = TextDecorationStyle.dotted;
         break;
-      case TextViewDecorationStyle.dashed:
+      case DSTextViewDecorationStyle.dashed:
         value = TextDecorationStyle.dashed;
         break;
-      case TextViewDecorationStyle.wavy:
+      case DSTextViewDecorationStyle.wavy:
         value = TextDecorationStyle.wavy;
         break;
       default:
@@ -313,10 +313,10 @@ class TextViewStyles with Diagnosticable {
   TextWidthBasis get nativeTextWidthBasis {
     TextWidthBasis value;
     switch (textWidthBasis) {
-      case TextViewTextWidthBasis.parent:
+      case DSTextViewTextWidthBasis.parent:
         value = TextWidthBasis.parent;
         break;
-      case TextViewTextWidthBasis.longestLine:
+      case DSTextViewTextWidthBasis.longestLine:
         value = TextWidthBasis.longestLine;
         break;
       default:
@@ -337,35 +337,35 @@ class TextViewStyles with Diagnosticable {
   }
 
   ///
-  TextViewStyles copyWith({
+  DSTextViewStyles copyWith({
     Color? color,
     Color? backgroundColor,
     String? fontFamily,
     List<String>? fontFamilyFallback,
     String? fontFamilyPackage,
     double? fontSize,
-    TextViewFontStyle? fontStyle,
-    List<TextViewFontVariant>? fontVariant,
-    TextViewFontWeight? fontWeight,
+    DSTextViewFontStyle? fontStyle,
+    List<DSTextViewFontVariant>? fontVariant,
+    DSTextViewFontWeight? fontWeight,
     double? letterSpacing,
     double? wordSpacing,
-    TextViewBaseLine? baseline,
+    DSTextViewBaseLine? baseline,
     double? lineHeight,
-    TextViewTextAlign? textAlign,
-    TextViewDecorationLine? textDecorationLine,
-    TextViewDecorationStyle? textDecorationStyle,
+    DSTextViewTextAlign? textAlign,
+    DSTextViewDecorationLine? textDecorationLine,
+    DSTextViewDecorationStyle? textDecorationStyle,
     Color? textDecorationColor,
     TextViewTextDirection? textDirection,
-    TextViewTextWidthBasis? textWidthBasis,
-    TextViewWrap? wrap,
-    TextViewOverflow? overflow,
+    DSTextViewTextWidthBasis? textWidthBasis,
+    DSTextViewWrap? wrap,
+    DSTextViewOverflow? overflow,
     double? scaleFactor,
     int? maxLines,
     ui.Shadow? shadow,
     List<ui.Shadow>? shadows,
     StrutStyle? strutStyle,
   }) {
-    return TextViewStyles(
+    return DSTextViewStyles(
       color: color ?? this.color,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       fontFamily: fontFamily ?? this.fontFamily,
@@ -396,7 +396,7 @@ class TextViewStyles with Diagnosticable {
   }
 
   ///
-  TextViewStyles merge(TextViewStyles? other) {
+  DSTextViewStyles merge(DSTextViewStyles? other) {
     return copyWith(
       color: other?.color,
       backgroundColor: other?.backgroundColor,
@@ -444,29 +444,29 @@ class TextViewStyles with Diagnosticable {
         DiagnosticsProperty<String>("fontFamilyPackage", fontFamilyPackage));
     properties.add(DiagnosticsProperty<double>("fontSize", fontSize));
     properties
-        .add(DiagnosticsProperty<TextViewFontStyle>("fontStyle", fontStyle));
-    properties.add(DiagnosticsProperty<List<TextViewFontVariant>>(
+        .add(DiagnosticsProperty<DSTextViewFontStyle>("fontStyle", fontStyle));
+    properties.add(DiagnosticsProperty<List<DSTextViewFontVariant>>(
         "fontVariant", fontVariant));
     properties
-        .add(DiagnosticsProperty<TextViewFontWeight>("fontWeight", fontWeight));
+        .add(DiagnosticsProperty<DSTextViewFontWeight>("fontWeight", fontWeight));
     properties.add(DiagnosticsProperty<double>("letterSpacing", letterSpacing));
     properties.add(DiagnosticsProperty<double>("wordSpacing", wordSpacing));
-    properties.add(DiagnosticsProperty<TextViewBaseLine>("baseline", baseline));
+    properties.add(DiagnosticsProperty<DSTextViewBaseLine>("baseline", baseline));
     properties.add(DiagnosticsProperty<double>("lineHeight", lineHeight));
     properties
-        .add(DiagnosticsProperty<TextViewTextAlign>("textAlign", textAlign));
-    properties.add(DiagnosticsProperty<TextViewDecorationLine>(
+        .add(DiagnosticsProperty<DSTextViewTextAlign>("textAlign", textAlign));
+    properties.add(DiagnosticsProperty<DSTextViewDecorationLine>(
         "textDecorationLine", textDecorationLine));
-    properties.add(DiagnosticsProperty<TextViewDecorationStyle>(
+    properties.add(DiagnosticsProperty<DSTextViewDecorationStyle>(
         "textDecorationStyle", textDecorationStyle));
     properties.add(
         DiagnosticsProperty<Color>("textDecorationColor", textDecorationColor));
     properties.add(DiagnosticsProperty<TextViewTextDirection>(
         "textDirection", textDirection));
-    properties.add(DiagnosticsProperty<TextViewTextWidthBasis>(
+    properties.add(DiagnosticsProperty<DSTextViewTextWidthBasis>(
         "textWidthBasis", textWidthBasis));
-    properties.add(DiagnosticsProperty<TextViewWrap>("wrap", wrap));
-    properties.add(DiagnosticsProperty<TextViewOverflow>("overflow", overflow));
+    properties.add(DiagnosticsProperty<DSTextViewWrap>("wrap", wrap));
+    properties.add(DiagnosticsProperty<DSTextViewOverflow>("overflow", overflow));
     properties.add(DiagnosticsProperty<double>("scaleFactor", scaleFactor));
     properties.add(DiagnosticsProperty<int>("maxLines", maxLines));
     properties.add(DiagnosticsProperty<ui.Shadow>("shadow", shadow));

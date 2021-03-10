@@ -11,15 +11,15 @@ import 'package:weclubbing/design_widgets/text_view/text_view_styles_types.dart'
 import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 
 /// 视图
-class TextView extends GetView<ThemeController> {
+class DSTextView extends GetView<ThemeController> {
   /// 文字字符
   final String? text;
 
   /// t10-1
-  final TextViewType type;
+  final DSTextViewType type;
 
   /// 样式
-  final TextViewStyles? styles;
+  final DSTextViewStyles? styles;
 
   ///
   final Locale? locale;
@@ -28,10 +28,10 @@ class TextView extends GetView<ThemeController> {
   final List<InlineSpan>? children;
 
   /// 构造
-  const TextView({
+  const DSTextView({
     Key? key,
     this.text,
-    this.type = TextViewType.t5,
+    this.type = DSTextViewType.t5,
     this.styles,
     this.locale,
     this.children,
@@ -43,34 +43,34 @@ class TextView extends GetView<ThemeController> {
     final textStyles =
         controller.themeModel.value!.customTheme.themeConfig.textStyles;
     switch (type) {
-      case TextViewType.t10:
+      case DSTextViewType.t10:
         value = textStyles.t10;
         break;
-      case TextViewType.t9:
+      case DSTextViewType.t9:
         value = textStyles.t9;
         break;
-      case TextViewType.t8:
+      case DSTextViewType.t8:
         value = textStyles.t8;
         break;
-      case TextViewType.t7:
+      case DSTextViewType.t7:
         value = textStyles.t7;
         break;
-      case TextViewType.t6:
+      case DSTextViewType.t6:
         value = textStyles.t6;
         break;
-      case TextViewType.t5:
+      case DSTextViewType.t5:
         value = textStyles.t5;
         break;
-      case TextViewType.t4:
+      case DSTextViewType.t4:
         value = textStyles.t4;
         break;
-      case TextViewType.t3:
+      case DSTextViewType.t3:
         value = textStyles.t3;
         break;
-      case TextViewType.t2:
+      case DSTextViewType.t2:
         value = textStyles.t2;
         break;
-      case TextViewType.t1:
+      case DSTextViewType.t1:
         value = textStyles.t1;
         break;
     }
@@ -106,10 +106,10 @@ class TextView extends GetView<ThemeController> {
   bool get wrap {
     bool value;
     switch (styles?.wrap) {
-      case TextViewWrap.wrap:
+      case DSTextViewWrap.wrap:
         value = true;
         break;
-      case TextViewWrap.nowrap:
+      case DSTextViewWrap.nowrap:
         value = false;
         break;
       default:
@@ -122,16 +122,16 @@ class TextView extends GetView<ThemeController> {
   TextOverflow get overflow {
     TextOverflow value;
     switch (styles?.overflow) {
-      case TextViewOverflow.clip:
+      case DSTextViewOverflow.clip:
         value = TextOverflow.clip;
         break;
-      case TextViewOverflow.fade:
+      case DSTextViewOverflow.fade:
         value = TextOverflow.fade;
         break;
-      case TextViewOverflow.ellipsis:
+      case DSTextViewOverflow.ellipsis:
         value = TextOverflow.ellipsis;
         break;
-      case TextViewOverflow.visible:
+      case DSTextViewOverflow.visible:
         value = TextOverflow.visible;
         break;
       default:
@@ -184,8 +184,8 @@ class TextView extends GetView<ThemeController> {
     super.debugFillProperties(properties);
 
     properties.add(DiagnosticsProperty<String>('text', text));
-    properties.add(DiagnosticsProperty<TextViewType>('type', type));
-    properties.add(DiagnosticsProperty<TextViewStyles>('styles', styles));
+    properties.add(DiagnosticsProperty<DSTextViewType>('type', type));
+    properties.add(DiagnosticsProperty<DSTextViewStyles>('styles', styles));
     properties.add(DiagnosticsProperty<Locale>('locale', locale));
     properties.add(DiagnosticsProperty<List<InlineSpan>>('children', children));
   }

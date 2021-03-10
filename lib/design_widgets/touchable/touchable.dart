@@ -5,9 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 组件
-class Touchable extends StatefulWidget {
+class DSTouchable extends StatefulWidget {
   /// 初始化
-  const Touchable({
+  const DSTouchable({
     Key? key,
     this.activeOpacity = 0.2,
     this.underlayColor = Colors.transparent,
@@ -25,7 +25,7 @@ class Touchable extends StatefulWidget {
   final Color? underlayColor;
 
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 点击回调
   final VoidCallback? onPress;
@@ -36,13 +36,19 @@ class Touchable extends StatefulWidget {
   /// 子元素
   final Widget child;
 
+  /// 是否点击失效
+  bool get disabledPress => onPress == null;
+
+  /// 是否长按失效
+  bool get disabledLongPress => onLongPress == null;
+
   /// 是否失效
-  bool get disabled => onPress != null || onLongPress != null;
+  bool get disabled => disabledPress && disabledLongPress;
 
   /// 样式
-  ViewStyles get containerStyles {
+  DSViewStyles get containerStyles {
     /// 样式
-    final defaultContainerStyles = ViewStyles(
+    final defaultContainerStyles = DSViewStyles(
       borderWidth: 0,
       borderTopWidth: 0,
       borderBottomWidth: 0,
@@ -63,7 +69,7 @@ class Touchable extends StatefulWidget {
 
   /// 创建状态
   @override
-  _TouchableState createState() => _TouchableState();
+  _DSTouchableState createState() => _DSTouchableState();
 
   /// 调试属性
   @override
@@ -71,12 +77,12 @@ class Touchable extends StatefulWidget {
     super.debugFillProperties(properties);
 
     properties.add(DiagnosticsProperty<bool>('disabled', disabled));
-    properties.add(DiagnosticsProperty<ViewStyles>('styles', styles));
+    properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
   }
 }
 
 /// 组件状态
-class _TouchableState extends State<Touchable>
+class _DSTouchableState extends State<DSTouchable>
     with SingleTickerProviderStateMixin {
   /// 动画时间设置
   static const Duration kFadeOutDuration = Duration(milliseconds: 10);
@@ -125,7 +131,7 @@ class _TouchableState extends State<Touchable>
 
   /// 更新组件
   @override
-  void didUpdateWidget(Touchable old) {
+  void didUpdateWidget(DSTouchable old) {
     super.didUpdateWidget(old);
     _setTween();
   }
@@ -175,7 +181,7 @@ class _TouchableState extends State<Touchable>
 
   /// 点击取消回调
   void _handlePressCancel() {
-    if (_isHeldDown && widget.onLongPress == null) {
+    if (_isHeldDown && widget.onPress != null && widget.onLongPress == null) {
       _isHeldDown = false;
       _animate();
     }
@@ -183,7 +189,7 @@ class _TouchableState extends State<Touchable>
 
   /// 长按开始回调
   void _handleLongPressStart(LongPressStartDetails d) {
-    if (!_isHeldDown) {
+    if (!_isHeldDown && widget.onLongPress != null) {
       _isHeldDown = true;
       _animate();
     }
@@ -191,7 +197,7 @@ class _TouchableState extends State<Touchable>
 
   /// 长按结束回调
   void _handleLongPressEnd(LongPressEndDetails d) {
-    if (_isHeldDown) {
+    if (_isHeldDown && widget.onLongPress != null) {
       _isHeldDown = false;
       _animate();
     }
@@ -216,26 +222,24 @@ class _TouchableState extends State<Touchable>
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    /// 是否失效
-    final bool disabled = widget.disabled;
-
     /// 渲染
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapDown: disabled ? _handlePressDown : null,
-      onTapUp: disabled ? _handlePressUp : null,
-      onTapCancel: disabled ? _handlePressCancel : null,
+      onTapDown: !widget.disabledPress ? _handlePressDown : null,
+      onTapUp: !widget.disabledPress ? _handlePressUp : null,
+      onTapCancel: !widget.disabledPress ? _handlePressCancel : null,
       onTap: widget.onPress,
       onLongPress: widget.onLongPress,
-      onLongPressStart: disabled ? _handleLongPressStart : null,
-      onLongPressEnd: disabled ? _handleLongPressEnd : null,
+      onLongPressStart:
+          !widget.disabledLongPress ? _handleLongPressStart : null,
+      onLongPressEnd: !widget.disabledLongPress ? _handleLongPressEnd : null,
       child: Semantics(
         button: true,
         child: FadeTransition(
           opacity: _opacityAnimation,
           child: DecoratedBoxTransition(
             decoration: _backgroundColorAnimation,
-            child: View(
+            child: DSView(
               styles: widget.containerStyles,
               children: [
                 widget.child,

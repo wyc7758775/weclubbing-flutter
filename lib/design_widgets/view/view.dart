@@ -12,28 +12,29 @@ import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 import 'package:weclubbing/design_widgets/view/view_styles.dart';
 
 /// 视图
-class View extends GetView<ThemeController> {
+class DSView extends GetView<ThemeController> {
+  /// 构造
+  DSView({
+    Key? key,
+    DSViewStyles? styles,
+    this.children,
+  })  : styles = styles ?? DSViewStyles(),
+        super(key: key);
+
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles styles;
 
   /// 子元素
   final List<Widget>? children;
-
-  /// 构造
-  const View({
-    Key? key,
-    this.styles,
-    this.children,
-  }) : super(key: key);
 
   /// 排序子元素
   List<Widget> sortWidgets(List<Widget> widgets) {
     final List<Widget> sorts = [...widgets];
     sorts.sort((dynamic a, dynamic b) {
       if (a?.styles != null && b?.styles != null) {
-        return (a.styles as ViewStyles)
+        return (a.styles as DSViewStyles)
             .zIndex
-            .compareTo((b.styles as ViewStyles).zIndex);
+            .compareTo((b.styles as DSViewStyles).zIndex);
       } else {
         return 0;
       }
@@ -47,8 +48,8 @@ class View extends GetView<ThemeController> {
     final List<Widget> absolutes = [];
     for (final dynamic value in children!) {
       if (value?.styles != null &&
-          (value.styles as ViewStyles).position ==
-              ViewStylesPosition.absolute) {
+          (value.styles as DSViewStyles).position ==
+              DSViewStylesPosition.absolute) {
         absolutes.add(value as Widget);
       } else {
         relatives.add(value as Widget);
@@ -59,7 +60,7 @@ class View extends GetView<ThemeController> {
 
   /// 隐藏
   bool get shouldRender {
-    if (styles == null || styles?.display == ViewStylesDisplay.none) {
+    if (styles.display == DSViewStylesDisplay.none) {
       return false;
     }
     return true;
@@ -71,87 +72,86 @@ class View extends GetView<ThemeController> {
     Widget styledWidget = Styled.widget(child: child);
 
     // 内边距
-    if (styles!.isPaddingAvailable) {
+    if (styles.isPaddingAvailable) {
       styledWidget = styledWidget.padding(
-        all: styles?.padding,
-        horizontal: styles?.paddingHorizontal,
-        vertical: styles?.paddingVertical,
-        top: styles?.paddingTop,
-        bottom: styles?.paddingBottom,
-        left: styles?.paddingLeft,
-        right: styles?.paddingRight,
+        all: styles.padding,
+        horizontal: styles.paddingHorizontal,
+        vertical: styles.paddingVertical,
+        top: styles.paddingTop,
+        bottom: styles.paddingBottom,
+        left: styles.paddingLeft,
+        right: styles.paddingRight,
       );
     }
 
     // 宽高
-    if (styles!.isLayoutAvailable) {
+    if (styles.isLayoutAvailable) {
       styledWidget = styledWidget.constrained(
-        width: styles?.width,
-        height: styles?.height,
+        width: styles.width,
+        height: styles.height,
       );
     }
 
     styledWidget = styledWidget.decorated(
-      color: styles?.backgroundColor,
-      image: styles?.backgroundImage,
-      border: styles?.nativeBorder,
-      borderRadius: styles?.nativeBorderRadius,
-      boxShadow: styles?.nativeBoxShadowList,
-      gradient: styles?.backgroundGradient,
+      color: styles.backgroundColor,
+      image: styles.backgroundImage,
+      border: styles.nativeBorder,
+      borderRadius: styles.nativeBorderRadius,
+      boxShadow: styles.nativeBoxShadowList,
+      gradient: styles.backgroundGradient,
       // BlendMode backgroundBlendMode,
       shape: BoxShape.rectangle,
       position: DecorationPosition.background,
     );
 
-    if (styles?.overflow == ViewStylesOverflow.hidden) {
+    if (styles.overflow == DSViewStylesOverflow.hidden) {
       styledWidget = styledWidget.clipRRect(
-        all: styles?.borderRadius ?? 0.0,
-        topLeft: styles?.borderTopLeftRadius ?? styles?.borderRadius ?? 0.0,
-        topRight: styles?.borderTopRightRadius ?? styles?.borderRadius ?? 0.0,
-        bottomLeft:
-            styles?.borderBottomLeftRadius ?? styles?.borderRadius ?? 0.0,
+        all: styles.borderRadius ?? 0.0,
+        topLeft: styles.borderTopLeftRadius ?? styles.borderRadius ?? 0.0,
+        topRight: styles.borderTopRightRadius ?? styles.borderRadius ?? 0.0,
+        bottomLeft: styles.borderBottomLeftRadius ?? styles.borderRadius ?? 0.0,
         bottomRight:
-            styles?.borderBottomRightRadius ?? styles?.borderRadius ?? 0.0,
+            styles.borderBottomRightRadius ?? styles.borderRadius ?? 0.0,
       );
     }
 
-    if (styles!.isOpacityAvailable) {
+    if (styles.isOpacityAvailable) {
       styledWidget = styledWidget.opacity(
-        styles!.opacity!,
+        styles.opacity!,
       );
     }
 
-    if (styles!.isElevationAvailable) {
-      styledWidget = styledWidget.elevation(styles!.elevation!);
+    if (styles.isElevationAvailable) {
+      styledWidget = styledWidget.elevation(styles.elevation!);
     }
 
     // 外边距
-    if (styles!.isMarginAvailable) {
+    if (styles.isMarginAvailable) {
       styledWidget = styledWidget.padding(
-        all: styles?.margin,
-        horizontal: styles?.marginHorizontal,
-        vertical: styles?.marginVertical,
-        top: styles?.marginTop,
-        bottom: styles?.marginBottom,
-        left: styles?.marginLeft,
-        right: styles?.marginRight,
+        all: styles.margin,
+        horizontal: styles.marginHorizontal,
+        vertical: styles.marginVertical,
+        top: styles.marginTop,
+        bottom: styles.marginBottom,
+        left: styles.marginLeft,
+        right: styles.marginRight,
       );
     }
 
     // 定位
-    if (styles?.position == ViewStylesPosition.absolute) {
+    if (styles.position == DSViewStylesPosition.absolute) {
       styledWidget = styledWidget.positioned(
-        left: styles?.left,
-        top: styles?.top,
-        right: styles?.right,
-        bottom: styles?.bottom,
+        left: styles.left,
+        top: styles.top,
+        right: styles.right,
+        bottom: styles.bottom,
       );
     }
 
     // flex
-    if (styles?.position == ViewStylesPosition.relative &&
-        styles?.flex != null) {
-      styledWidget = styledWidget.expanded(flex: styles!.flex!);
+    if (styles.position == DSViewStylesPosition.relative &&
+        styles.flex != null) {
+      styledWidget = styledWidget.expanded(flex: styles.flex!);
     }
 
     // 返回
@@ -166,50 +166,50 @@ class View extends GetView<ThemeController> {
     // 有内容
     if (children != null && children!.isNotEmpty) {
       // 流式布局
-      if (styles!.isFlex) {
+      if (styles.isFlex) {
         // 换行
-        if (styles!.isWrap) {
+        if (styles.isWrap) {
           renderWidget = Wrap(
-            direction: styles!.direction,
-            alignment: styles!.nativeWrapAlignment,
-            runAlignment: styles!.nativeWrapAlignment,
-            crossAxisAlignment: styles!.nativeWrapCrossAlignment,
+            direction: styles.direction,
+            alignment: styles.nativeWrapAlignment,
+            runAlignment: styles.nativeWrapAlignment,
+            crossAxisAlignment: styles.nativeWrapCrossAlignment,
             children:
-                styles!.isReverse ? children!.reversed.toList() : children!,
+                styles.isReverse ? children!.reversed.toList() : children!,
           );
         }
         // 非换行
         else {
           // 横向
-          if (styles!.isRow) {
+          if (styles.isRow) {
             renderWidget =
-                (styles!.isRowReverse ? children!.reversed.toList() : children)!
+                (styles.isRowReverse ? children!.reversed.toList() : children)!
                     .toRow(
-              mainAxisAlignment: styles!.nativeMainAxisAlignment,
-              mainAxisSize: styles!.nativeMainAxisSize,
-              crossAxisAlignment: styles!.nativeCrossAxisAlignment,
-              textDirection: styles!.nativeTextDirection,
-              verticalDirection: styles!.nativeVerticalDirection,
+              mainAxisAlignment: styles.nativeMainAxisAlignment,
+              mainAxisSize: styles.nativeMainAxisSize,
+              crossAxisAlignment: styles.nativeCrossAxisAlignment,
+              textDirection: styles.nativeTextDirection,
+              verticalDirection: styles.nativeVerticalDirection,
             );
           } else {
             // 纵向
-            renderWidget = (styles!.isColumnReverse
+            renderWidget = (styles.isColumnReverse
                     ? children!.reversed.toList()
                     : children)!
                 .toColumn(
-              mainAxisAlignment: styles!.nativeMainAxisAlignment,
-              mainAxisSize: styles!.nativeMainAxisSize,
-              crossAxisAlignment: styles!.nativeCrossAxisAlignment,
-              textDirection: styles!.nativeTextDirection,
-              verticalDirection: styles!.nativeVerticalDirection,
+              mainAxisAlignment: styles.nativeMainAxisAlignment,
+              mainAxisSize: styles.nativeMainAxisSize,
+              crossAxisAlignment: styles.nativeCrossAxisAlignment,
+              textDirection: styles.nativeTextDirection,
+              verticalDirection: styles.nativeVerticalDirection,
             );
           }
         }
       }
       // 叠加布局
-      else if (styles!.isStack) {
+      else if (styles.isStack) {
         renderWidget = sortedChildren.toStack(
-          textDirection: styles?.nativeTextDirection,
+          textDirection: styles.nativeTextDirection,
         );
       }
     }
@@ -232,7 +232,7 @@ class View extends GetView<ThemeController> {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
 
-    properties.add(DiagnosticsProperty<ViewStyles>('styles', styles));
+    properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
     properties.add(DiagnosticsProperty<List<Widget>>('children', children));
   }
 }

@@ -19,7 +19,12 @@ const List<ExampleModel> examples = [
     'Button 按钮',
     DesignWidgetExamplePageKeys.designWidgetButtonExample,
   ),
-  ExampleModel('layout',
-    DesignWidgetExamplePageKeys.designWidgetLayoutExample
+  ExampleModel(
+    'Icon 图标',
+    DesignWidgetExamplePageKeys.designWidgetIconExample,
+  ),
+  ExampleModel(
+    'layout 布局',
+    DesignWidgetExamplePageKeys.designWidgetLayoutExample,
   ),
 ];

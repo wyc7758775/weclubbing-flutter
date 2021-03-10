@@ -1,5 +1,5 @@
 /// 按钮类型
-enum ButtonType {
+enum DSButtonType {
   /// 默认按钮
   normal,
 
@@ -17,7 +17,7 @@ enum ButtonType {
 }
 
 /// 按钮尺寸
-enum ButtonSize {
+enum DSButtonSize {
   /// 超小尺寸
   mini,
 

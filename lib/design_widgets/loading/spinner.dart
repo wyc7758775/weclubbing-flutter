@@ -12,13 +12,13 @@ import 'package:weclubbing/commons/theme/theme_config.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 加载圆圈
-class LoadingSpinner extends GetView<ThemeController> {
+class DSLoadingSpinner extends GetView<ThemeController> {
   /// 主题配置
   ThemeConfig get themeConfig =>
       controller.themeModel.value!.customTheme.themeConfig;
 
   /// 初始化
-  const LoadingSpinner({
+  const DSLoadingSpinner({
     Key? key,
     this.value,
     this.size = 24,
@@ -36,15 +36,15 @@ class LoadingSpinner extends GetView<ThemeController> {
   final Color? valueColor;
 
   /// 样式
-  final ViewStyles? styles;
+  final DSViewStyles? styles;
 
   /// 加载外层样式
-  ViewStyles get _styles {
-    return ViewStyles(
-      flexDirection: ViewStylesFlexDirection.row,
-      justifyContentSize: ViewStylesJustifyContentSize.min,
-      justifyContent: ViewStylesJustifyContent.center,
-      alignItems: ViewStylesAlignItems.center,
+  DSViewStyles get _styles {
+    return DSViewStyles(
+      flexDirection: DSViewStylesFlexDirection.row,
+      justifyContentSize: DSViewStylesJustifyContentSize.min,
+      justifyContent: DSViewStylesJustifyContent.center,
+      alignItems: DSViewStylesAlignItems.center,
       width: size,
       height: size,
     ).merge(styles);
@@ -53,7 +53,7 @@ class LoadingSpinner extends GetView<ThemeController> {
   /// 渲染
   @override
   Widget build(BuildContext context) {
-    return View(
+    return DSView(
       styles: _styles.merge(styles),
       children: [
         SpinnerIndicator(
@@ -72,7 +72,7 @@ class LoadingSpinner extends GetView<ThemeController> {
     properties.add(DiagnosticsProperty<double>('value', value));
     properties.add(DiagnosticsProperty<double>('size', size));
     properties.add(DiagnosticsProperty<Color>('valueColor', valueColor));
-    properties.add(DiagnosticsProperty<ViewStyles>('styles', styles));
+    properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
   }
 }
 
