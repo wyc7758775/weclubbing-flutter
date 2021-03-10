@@ -163,6 +163,9 @@ class _DSTouchableState extends State<DSTouchable>
   /// 是否按压
   bool _isHeldDown = false;
 
+  /// 是否长按
+  bool _isLongPress = false;
+
   /// 点击按下回调
   void _handlePressDown(TapDownDetails event) {
     if (!_isHeldDown) {
@@ -181,23 +184,23 @@ class _DSTouchableState extends State<DSTouchable>
 
   /// 点击取消回调
   void _handlePressCancel() {
-    if (_isHeldDown && widget.onPress != null && widget.onLongPress == null) {
-      _isHeldDown = false;
-      _animate();
-    }
+    Future.delayed(const Duration(milliseconds: 10), () {
+      if (_isHeldDown && !_isLongPress) {
+        _isHeldDown = false;
+        _animate();
+      }
+    });
   }
 
   /// 长按开始回调
   void _handleLongPressStart(LongPressStartDetails d) {
-    if (!_isHeldDown && widget.onLongPress != null) {
-      _isHeldDown = true;
-      _animate();
-    }
+    _isLongPress = true;
   }
 
-  /// 长按结束回调
-  void _handleLongPressEnd(LongPressEndDetails d) {
-    if (_isHeldDown && widget.onLongPress != null) {
+  /// 长按松开回调
+  void _handleLongPressUp() {
+    if (_isHeldDown && _isLongPress) {
+      _isLongPress = false;
       _isHeldDown = false;
       _animate();
     }
@@ -225,14 +228,14 @@ class _DSTouchableState extends State<DSTouchable>
     /// 渲染
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapDown: !widget.disabledPress ? _handlePressDown : null,
-      onTapUp: !widget.disabledPress ? _handlePressUp : null,
-      onTapCancel: !widget.disabledPress ? _handlePressCancel : null,
-      onTap: widget.onPress,
-      onLongPress: widget.onLongPress,
+      onTapDown: !widget.disabled ? _handlePressDown : null,
+      onTapUp: !widget.disabled ? _handlePressUp : null,
+      onTapCancel: !widget.disabled ? _handlePressCancel : null,
       onLongPressStart:
           !widget.disabledLongPress ? _handleLongPressStart : null,
-      onLongPressEnd: !widget.disabledLongPress ? _handleLongPressEnd : null,
+      onLongPressUp: !widget.disabledLongPress ? _handleLongPressUp : null,
+      onTap: widget.onPress,
+      onLongPress: widget.onLongPress,
       child: Semantics(
         button: true,
         child: FadeTransition(
