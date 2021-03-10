@@ -6,20 +6,15 @@ class Layout extends StatefulWidget{
   /// 初始化
   const Layout({
     Key? key,
-    this.span,
-    this.offset,
     this.styles,
+    this.gutter = 0,
     required this.children,
   }) : super(key: key);
 
-  /// 列宽
-  final double? span;
-
-  /// 列元素偏移距离
-  final double? offset;
-
   /// 样式
   final ViewStyles? styles;
+
+  final double gutter;
 
   /// 子元素
   final List<LayoutItem> children;
@@ -46,25 +41,45 @@ class _LayoutState extends State<Layout>{
 
     return LayoutBuilder(builder: (context,constraints){
 
-      var direction = widget.styles?.direction ?? ViewStylesFlexDirection.column;
+      double width = constraints.maxWidth - (widget.gutter * (widget.children.length - 1));
+      double cell = width/cellCount;
 
-      double cell = constraints.maxWidth/cellCount;
-
-      List<Widget> list = widget.children.map((item){
+      List<Widget> list = [];
+      for(var i = 0;i < widget.children.length;i++){
+        var item = widget.children[i];
         if(item.span != null){
-          return Container(
+
+          item.styles?.copyWith(width: (item.span??0) * cell,marginRight: (i == widget.children.length - 1) ? 0 : widget.gutter,marginLeft: (item.offset??0) * cell);
+
+//          list.add(View(
+//            styles: ViewStyles(
+//              width: (item.span??0) * cell,
+//              height: 40,
+//              backgroundColor: Colors.red[i*200],
+//              marginRight: (i == widget.children.length - 1) ? 0 : widget.gutter,
+//              marginLeft: (item.offset??0) * cell,
+//            ),
+//            children: [
+//              item
+//            ],
+//          ));
+
+//          list.add(item);
+          list.add(Container(
             width: (item.span??0) * cell,
-            margin: EdgeInsets.only(left: (item.offset??0) * cell),
+            margin: EdgeInsets.only(left: (item.offset??0) * cell,right: (i == widget.children.length - 1) ? 0 : widget.gutter),
             child: item,
-          );
+          ));
         }else {
           return item;
         }
-      }).toList();
+      }
 
-      Widget res = Row(
-        mainAxisAlignment: widget.styles?.nativeMainAxisAlignment ?? MainAxisAlignment.start,
-        textDirection:direction == ViewStylesFlexDirection.rowReverse ? TextDirection.rtl : TextDirection.ltr,
+      Widget res = View(
+        styles: ViewStyles(
+          flexDirection: ViewStylesFlexDirection.row,
+          justifyContent: widget.styles?.justifyContent,
+        ),
         children: list,
       );
 
