@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
-import 'package:weclubbing/commons/m_logger/m_logger.dart';
 
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
@@ -36,14 +35,10 @@ mixin TouchableExampleStyles {
     name: DesignWidgetExamplePageKeys.designWidgetTouchableExample)
 class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
   ///
-  void handlePress() {
-    Get.find<MLogger>().logger.v('on press');
-  }
+  void handlePress() {}
 
   ///
-  void handleLongPress() {
-    Get.find<MLogger>().logger.v('on long press');
-  }
+  void handleLongPress() {}
 
   @override
   Widget build(BuildContext context) {
