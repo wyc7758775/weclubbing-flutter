@@ -14,8 +14,10 @@ class DSTouchable extends StatefulWidget {
     this.styles,
     this.onPress,
     this.onLongPress,
-    required this.child,
-  })   : assert(activeOpacity >= 0.0 && activeOpacity <= 1.0),
+    this.children,
+    this.child,
+  })  : assert(children != null || child != null),
+        assert(activeOpacity >= 0.0 && activeOpacity <= 1.0),
         super(key: key);
 
   /// 点击透明度
@@ -33,8 +35,11 @@ class DSTouchable extends StatefulWidget {
   /// 长按回调
   final VoidCallback? onLongPress;
 
+  /// 子元素集
+  final List<Widget>? children;
+
   /// 子元素
-  final Widget child;
+  final Widget? child;
 
   /// 是否点击失效
   bool get disabledPress => onPress == null;
@@ -49,6 +54,7 @@ class DSTouchable extends StatefulWidget {
   DSViewStyles get containerStyles {
     /// 样式
     final defaultContainerStyles = DSViewStyles(
+      flex: 0,
       borderWidth: 0,
       borderTopWidth: 0,
       borderBottomWidth: 0,
@@ -245,9 +251,11 @@ class _DSTouchableState extends State<DSTouchable>
             decoration: _backgroundColorAnimation,
             child: DSView(
               styles: widget.containerStyles,
-              children: [
-                widget.child,
-              ],
+              children: widget.children != null && widget.children!.isNotEmpty
+                  ? widget.children
+                  : widget.child != null
+                      ? [widget.child!]
+                      : [],
             ),
           ),
         ),

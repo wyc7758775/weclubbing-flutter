@@ -43,16 +43,17 @@ class DSRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final render = DSView(
+    if (onPress != null || onLongPress != null) {
+      return DSTouchable(
+        onPress: onPress,
+        onLongPress: onLongPress,
+        styles: _containerStyles,
+        children: children,
+      );
+    }
+    return DSView(
       styles: _containerStyles,
       children: children,
     );
-    if (onPress != null || onLongPress != null) {
-      return DSTouchable(
-        styles: _containerStyles,
-        child: render,
-      );
-    }
-    return render;
   }
 }

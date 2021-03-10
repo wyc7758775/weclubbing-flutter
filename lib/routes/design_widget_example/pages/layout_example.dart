@@ -14,7 +14,10 @@ mixin LayoutExampleStyles {
       DSViewStyles(flexDirection: DSViewStylesFlexDirection.column);
 
   ///
-  DSViewStyles get rowStyles => DSViewStyles(height: 40, marginBottom: 10);
+  DSViewStyles get rowStyles => DSViewStyles(
+        height: 40,
+        marginBottom: 10,
+      );
 
   ///
   DSViewStyles get colStyles => DSViewStyles(
@@ -57,10 +60,14 @@ class LayoutExample extends GetView<dynamic> with LayoutExampleStyles {
           children: [
             ///
             DSRow(
+              onPress: () {},
+              onLongPress: () {},
               styles: super.rowStyles,
               children: [
                 DSCol(
                   flex: 1,
+                  onPress: () {},
+                  onLongPress: () {},
                   styles: super.colStyles,
                   children: [
                     DSTextView(text: "flex: 1", styles: super.textStyles)

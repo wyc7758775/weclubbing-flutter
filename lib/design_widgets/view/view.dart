@@ -150,7 +150,8 @@ class DSView extends GetView<ThemeController> {
 
     // flex
     if (styles.position == DSViewStylesPosition.relative &&
-        styles.flex != null) {
+        styles.flex != null &&
+        styles.flex! > 0) {
       styledWidget = styledWidget.expanded(flex: styles.flex!);
     }
 
