@@ -135,7 +135,7 @@ class DSLoading extends GetView<ThemeController> {
     properties.add(DiagnosticsProperty<String>('text', text));
     properties.add(DiagnosticsProperty<bool>('vertical', vertical));
     properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
-    properties.add(
-        DiagnosticsProperty<DSTextViewStyles>('textViewStyles', textViewStyles));
+    properties.add(DiagnosticsProperty<DSTextViewStyles>(
+        'textViewStyles', textViewStyles));
   }
 }

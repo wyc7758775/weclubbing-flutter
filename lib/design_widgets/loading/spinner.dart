@@ -203,10 +203,10 @@ class _SpinnerIndicatorPainter extends CustomPainter {
 
     final int activeTick = (tickCount * position.value).floor();
 
-    for (int i = 0; i < tickCount * (value??0); ++i) {
+    for (int i = 0; i < tickCount * (value ?? 0); ++i) {
       final int t = (i - activeTick) % tickCount;
-      paint.color = valueColor
-          .withAlpha((value??0) < 1 ? _partiallyRevealedAlpha : alphaValues[t]);
+      paint.color = valueColor.withAlpha(
+          (value ?? 0) < 1 ? _partiallyRevealedAlpha : alphaValues[t]);
       canvas.drawRRect(tickFundamentalRRect, paint);
       canvas.rotate(_kTwoPI / tickCount);
     }

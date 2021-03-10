@@ -1228,8 +1228,7 @@ class _NestedScrollCoordinator
           overscrolls.add(overscroll);
         }
         // changed 拖动
-        if (outerDelta != 0.0)
-          _outerPosition!.applyFullDragUpdate(outerDelta);
+        if (outerDelta != 0.0) _outerPosition!.applyFullDragUpdate(outerDelta);
         //   outerDelta -= _outerPosition!.applyClampedDragUpdate(outerDelta);
 
         // Now deal with any overscroll
@@ -1692,8 +1691,8 @@ class _NestedOuterBallisticScrollActivity extends BallisticScrollActivity {
       if (value > metrics.maxRange) return true;
       // changed 取消最小限制
       // if (value < metrics.minRange) {
-        // value = metrics.minRange;
-        // done = true;
+      // value = metrics.minRange;
+      // done = true;
       // }
     } else {
       value = value.clamp(metrics.minRange, metrics.maxRange);

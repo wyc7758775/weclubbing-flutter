@@ -19,6 +19,10 @@ export 'package:weclubbing/design_widgets/button/button.dart';
 export 'package:weclubbing/design_widgets/icon/icons.dart';
 export 'package:weclubbing/design_widgets/icon/icon.dart';
 
+/// Layout 图标
+export 'package:weclubbing/design_widgets/layout/row.dart';
+export 'package:weclubbing/design_widgets/layout/col.dart';
+
 /// Loading 加载图标
 export 'package:weclubbing/design_widgets/loading/loading_types.dart';
 export 'package:weclubbing/design_widgets/loading/circular.dart';

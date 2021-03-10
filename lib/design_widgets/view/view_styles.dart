@@ -246,51 +246,51 @@ class DSViewStyles with Diagnosticable {
   });
 
   /// 判断double数值是否有效
-  bool availableDouble(double? value, {double? lowerLimit}) {
-    if (lowerLimit != null) {
-      return  (value??0) > lowerLimit;
+  bool availableDouble(double? value, double lowerLimit) {
+    if (value == null) {
+      return false;
     }
-    return true;
+    return value > lowerLimit;
   }
 
   /// 内边距是否有效
   bool get isPaddingAvailable {
-    return availableDouble(padding, lowerLimit: 0) ||
-        availableDouble(paddingHorizontal, lowerLimit: 0) ||
-        availableDouble(paddingVertical, lowerLimit: 0) ||
-        availableDouble(paddingLeft, lowerLimit: 0) ||
-        availableDouble(paddingRight, lowerLimit: 0) ||
-        availableDouble(paddingTop, lowerLimit: 0) ||
-        availableDouble(paddingBottom, lowerLimit: 0);
+    return availableDouble(padding, 0) ||
+        availableDouble(paddingHorizontal, 0) ||
+        availableDouble(paddingVertical, 0) ||
+        availableDouble(paddingLeft, 0) ||
+        availableDouble(paddingRight, 0) ||
+        availableDouble(paddingTop, 0) ||
+        availableDouble(paddingBottom, 0);
   }
 
   /// 内边距是否有效
   bool get isLayoutAvailable {
-    return availableDouble(width, lowerLimit: 0) ||
-        availableDouble(minWidth, lowerLimit: 0) ||
-        availableDouble(height, lowerLimit: 0) ||
-        availableDouble(minHeight, lowerLimit: 0);
+    return availableDouble(width, 0) ||
+        availableDouble(minWidth, 0) ||
+        availableDouble(height, 0) ||
+        availableDouble(minHeight, 0);
   }
 
   /// 透明度是否有效
   bool get isOpacityAvailable {
-    return availableDouble(opacity, lowerLimit: 0);
+    return availableDouble(opacity, 0);
   }
 
   /// 阴影是否有效
   bool get isElevationAvailable {
-    return availableDouble(elevation, lowerLimit: 0);
+    return availableDouble(elevation, 0);
   }
 
   /// 外边距是否有效
   bool get isMarginAvailable {
-    return availableDouble(margin, lowerLimit: 0) ||
-        availableDouble(marginHorizontal, lowerLimit: 0) ||
-        availableDouble(marginVertical, lowerLimit: 0) ||
-        availableDouble(marginLeft, lowerLimit: 0) ||
-        availableDouble(marginRight, lowerLimit: 0) ||
-        availableDouble(marginTop, lowerLimit: 0) ||
-        availableDouble(marginBottom, lowerLimit: 0);
+    return availableDouble(margin, 0) ||
+        availableDouble(marginHorizontal, 0) ||
+        availableDouble(marginVertical, 0) ||
+        availableDouble(marginLeft, 0) ||
+        availableDouble(marginRight, 0) ||
+        availableDouble(marginTop, 0) ||
+        availableDouble(marginBottom, 0);
   }
 
   /// 边框样式
@@ -513,11 +513,11 @@ class DSViewStyles with Diagnosticable {
 
   /// 边框
   Border? get nativeBorder {
-    if (availableDouble(borderWidth, lowerLimit: 0) ||
-        availableDouble(borderTopWidth, lowerLimit: 0) ||
-        availableDouble(borderBottomWidth, lowerLimit: 0) ||
-        availableDouble(borderLeftWidth, lowerLimit: 0) ||
-        availableDouble(borderRightWidth, lowerLimit: 0)) {
+    if (availableDouble(borderWidth, 0) ||
+        availableDouble(borderTopWidth, 0) ||
+        availableDouble(borderBottomWidth, 0) ||
+        availableDouble(borderLeftWidth, 0) ||
+        availableDouble(borderRightWidth, 0)) {
       return Border(
         left: (borderLeftWidth ?? borderWidth) == null
             ? BorderSide.none
@@ -554,11 +554,11 @@ class DSViewStyles with Diagnosticable {
 
   /// 边框圆角
   BorderRadius get nativeBorderRadius {
-    if (availableDouble(borderRadius, lowerLimit: 0) ||
-        availableDouble(borderTopLeftRadius, lowerLimit: 0) ||
-        availableDouble(borderTopRightRadius, lowerLimit: 0) ||
-        availableDouble(borderBottomLeftRadius, lowerLimit: 0) ||
-        availableDouble(borderBottomRightRadius, lowerLimit: 0)) {
+    if (availableDouble(borderRadius, 0) ||
+        availableDouble(borderTopLeftRadius, 0) ||
+        availableDouble(borderTopRightRadius, 0) ||
+        availableDouble(borderBottomLeftRadius, 0) ||
+        availableDouble(borderBottomRightRadius, 0)) {
       return BorderRadius.only(
         topLeft: Radius.circular(borderTopLeftRadius ?? borderRadius ?? 0.0),
         topRight: Radius.circular(borderTopRightRadius ?? borderRadius ?? 0.0),
@@ -793,7 +793,8 @@ class DSViewStyles with Diagnosticable {
         .add(DiagnosticsProperty<double>("borderTopWidth", borderTopWidth));
     properties.add(DiagnosticsProperty<double>("borderWidth", borderWidth));
     properties.add(DiagnosticsProperty<double>("bottom", bottom));
-    properties.add(DiagnosticsProperty<DSViewStylesDisplay>("display", display));
+    properties
+        .add(DiagnosticsProperty<DSViewStylesDisplay>("display", display));
     properties.add(DiagnosticsProperty<int>("flex", flex));
     properties.add(DiagnosticsProperty<DSViewStylesFlexDirection>(
         "flexDirection", flexDirection));
@@ -859,8 +860,8 @@ class DSViewStyles with Diagnosticable {
     properties.add(DiagnosticsProperty<double>("borderRadius", borderRadius));
     properties
         .add(DiagnosticsProperty<Color>("borderRightColor", borderRightColor));
-    properties.add(
-        DiagnosticsProperty<DSViewStylesBorderStyle>("borderStyle", borderStyle));
+    properties.add(DiagnosticsProperty<DSViewStylesBorderStyle>(
+        "borderStyle", borderStyle));
     properties
         .add(DiagnosticsProperty<Color>("borderTopColor", borderTopColor));
     properties.add(DiagnosticsProperty<double>(

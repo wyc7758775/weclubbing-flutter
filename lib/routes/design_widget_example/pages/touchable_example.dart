@@ -52,7 +52,7 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               underlayColor: Colors.blue,
               styles: super.touchableStyles,
               onPress: handlePress,
-              child: const DSTextView(
+              child: DSTextView(
                 text: 'Touchable press',
               ),
             ),
@@ -60,7 +60,7 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               underlayColor: Colors.blue,
               styles: super.touchableStyles,
               onLongPress: handleLongPress,
-              child: const DSTextView(
+              child: DSTextView(
                 text: 'Touchable long press',
               ),
             ),
@@ -69,7 +69,7 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               styles: super.touchableStyles,
               onPress: handlePress,
               onLongPress: handleLongPress,
-              child: const DSTextView(
+              child: DSTextView(
                 text: 'Touchable press and long press',
               ),
             )

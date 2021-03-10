@@ -447,11 +447,12 @@ class DSTextViewStyles with Diagnosticable {
         .add(DiagnosticsProperty<DSTextViewFontStyle>("fontStyle", fontStyle));
     properties.add(DiagnosticsProperty<List<DSTextViewFontVariant>>(
         "fontVariant", fontVariant));
-    properties
-        .add(DiagnosticsProperty<DSTextViewFontWeight>("fontWeight", fontWeight));
+    properties.add(
+        DiagnosticsProperty<DSTextViewFontWeight>("fontWeight", fontWeight));
     properties.add(DiagnosticsProperty<double>("letterSpacing", letterSpacing));
     properties.add(DiagnosticsProperty<double>("wordSpacing", wordSpacing));
-    properties.add(DiagnosticsProperty<DSTextViewBaseLine>("baseline", baseline));
+    properties
+        .add(DiagnosticsProperty<DSTextViewBaseLine>("baseline", baseline));
     properties.add(DiagnosticsProperty<double>("lineHeight", lineHeight));
     properties
         .add(DiagnosticsProperty<DSTextViewTextAlign>("textAlign", textAlign));
@@ -466,7 +467,8 @@ class DSTextViewStyles with Diagnosticable {
     properties.add(DiagnosticsProperty<DSTextViewTextWidthBasis>(
         "textWidthBasis", textWidthBasis));
     properties.add(DiagnosticsProperty<DSTextViewWrap>("wrap", wrap));
-    properties.add(DiagnosticsProperty<DSTextViewOverflow>("overflow", overflow));
+    properties
+        .add(DiagnosticsProperty<DSTextViewOverflow>("overflow", overflow));
     properties.add(DiagnosticsProperty<double>("scaleFactor", scaleFactor));
     properties.add(DiagnosticsProperty<int>("maxLines", maxLines));
     properties.add(DiagnosticsProperty<ui.Shadow>("shadow", shadow));

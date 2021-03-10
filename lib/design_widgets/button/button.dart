@@ -78,10 +78,10 @@ class DSButton extends GetView<ThemeController> {
   final DSViewStyles? containerStyles;
 
   /// 点击后回调
-  final VoidCallback? onLongPress;
+  final VoidCallback? onPress;
 
   /// 长按后回调
-  final VoidCallback? onPress;
+  final VoidCallback? onLongPress;
 
   /// 初始化
   const DSButton({

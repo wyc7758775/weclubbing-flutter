@@ -12,6 +12,17 @@ import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 
 /// 视图
 class DSTextView extends GetView<ThemeController> {
+  /// 构造
+  DSTextView({
+    Key? key,
+    this.text,
+    this.type = DSTextViewType.t5,
+    DSTextViewStyles? styles,
+    this.locale,
+    this.children,
+  })  : styles = styles ?? DSTextViewStyles(),
+        super(key: key);
+
   /// 文字字符
   final String? text;
 
@@ -19,23 +30,13 @@ class DSTextView extends GetView<ThemeController> {
   final DSTextViewType type;
 
   /// 样式
-  final DSTextViewStyles? styles;
+  final DSTextViewStyles styles;
 
   ///
   final Locale? locale;
 
   /// 文字列表
   final List<InlineSpan>? children;
-
-  /// 构造
-  const DSTextView({
-    Key? key,
-    this.text,
-    this.type = DSTextViewType.t5,
-    this.styles,
-    this.locale,
-    this.children,
-  }) : super(key: key);
 
   /// 样式
   TextStyle get styleFromType {
@@ -80,32 +81,32 @@ class DSTextView extends GetView<ThemeController> {
   /// 样式
   TextStyle get style {
     return styleFromType.merge(TextStyle(
-      color: styles?.color ?? styleFromType.color ?? Colors.black,
-      backgroundColor: styles?.backgroundColor ?? Colors.transparent,
-      fontSize: styles?.fontSize ?? styleFromType.fontSize ?? 16,
-      fontWeight: styles?.nativeFontWeight,
-      fontStyle: styles?.nativeFontStyle,
-      letterSpacing: styles?.letterSpacing,
-      wordSpacing: styles?.wordSpacing,
-      textBaseline: styles?.nativeTextBaseline,
-      height: styles?.lineHeight,
+      color: styles.color ?? styleFromType.color ?? Colors.black,
+      backgroundColor: styles.backgroundColor ?? Colors.transparent,
+      fontSize: styles.fontSize ?? styleFromType.fontSize ?? 16,
+      fontWeight: styles.nativeFontWeight,
+      fontStyle: styles.nativeFontStyle,
+      letterSpacing: styles.letterSpacing,
+      wordSpacing: styles.wordSpacing,
+      textBaseline: styles.nativeTextBaseline,
+      height: styles.lineHeight,
       // foreground: foreground,
       // background: background,
-      shadows: styles?.nativeShadowList,
-      fontFeatures: styles?.nativeFontFeatureList,
-      decoration: styles?.nativeTextDecoration,
-      decorationColor: styles?.textDecorationColor,
-      decorationStyle: styles?.nativeTextDecorationStyle,
-      fontFamily: styles?.fontFamily,
-      fontFamilyFallback: styles?.fontFamilyFallback,
-      package: styles?.fontFamilyPackage,
+      shadows: styles.nativeShadowList,
+      fontFeatures: styles.nativeFontFeatureList,
+      decoration: styles.nativeTextDecoration,
+      decorationColor: styles.textDecorationColor,
+      decorationStyle: styles.nativeTextDecorationStyle,
+      fontFamily: styles.fontFamily,
+      fontFamilyFallback: styles.fontFamilyFallback,
+      package: styles.fontFamilyPackage,
     ));
   }
 
   /// 换行
   bool get wrap {
     bool value;
-    switch (styles?.wrap) {
+    switch (styles.wrap) {
       case DSTextViewWrap.wrap:
         value = true;
         break;
@@ -121,7 +122,7 @@ class DSTextView extends GetView<ThemeController> {
   /// 超出
   TextOverflow get overflow {
     TextOverflow value;
-    switch (styles?.overflow) {
+    switch (styles.overflow) {
       case DSTextViewOverflow.clip:
         value = TextOverflow.clip;
         break;
@@ -150,31 +151,31 @@ class DSTextView extends GetView<ThemeController> {
           style: style,
           children: children,
         ),
-        strutStyle: styles?.strutStyle,
-        textAlign: styles!.nativeTextAlign,
-        textDirection: styles?.nativeTextDirection,
+        strutStyle: styles.strutStyle,
+        textAlign: styles.nativeTextAlign,
+        textDirection: styles.nativeTextDirection,
         locale: locale,
         softWrap: wrap,
         overflow: overflow,
-        textScaleFactor: styles!.scaleFactor,
-        maxLines: styles?.maxLines,
+        textScaleFactor: styles.scaleFactor,
+        maxLines: styles.maxLines,
         // String semanticsLabel,
-        textWidthBasis: styles!.nativeTextWidthBasis,
+        textWidthBasis: styles.nativeTextWidthBasis,
       );
     }
     final styledWidget = Styled.text(
       text!,
       style: style,
-      strutStyle: styles?.strutStyle,
-      textAlign: styles?.nativeTextAlign,
-      textDirection: styles?.nativeTextDirection,
+      strutStyle: styles.strutStyle,
+      textAlign: styles.nativeTextAlign,
+      textDirection: styles.nativeTextDirection,
       locale: locale,
       softWrap: wrap,
       overflow: overflow,
-      textScaleFactor: styles?.scaleFactor,
-      maxLines: styles?.maxLines,
+      textScaleFactor: styles.scaleFactor,
+      maxLines: styles.maxLines,
       // String semanticsLabel,
-      textWidthBasis: styles?.nativeTextWidthBasis,
+      textWidthBasis: styles.nativeTextWidthBasis,
     );
     return styledWidget;
   }

@@ -184,6 +184,7 @@ class _DSTouchableState extends State<DSTouchable>
 
   /// 点击取消回调
   void _handlePressCancel() {
+    // TODO 延迟回调
     Future.delayed(const Duration(milliseconds: 10), () {
       if (_isHeldDown && !_isLongPress) {
         _isHeldDown = false;

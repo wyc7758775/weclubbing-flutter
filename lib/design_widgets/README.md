@@ -16,6 +16,7 @@
 - TextView(文字视图)
 - Touchable(触摸点击)
 - Button(按钮)
+- Cell(单元格)
 - Icon(图标)
 - Image(图片)
 - Layout(布局)
@@ -28,6 +29,7 @@
 | TextView(文字视图） | 3 | 1 | 刘锋 | 100 |
 | Touchable(触摸点击) | 3 | 1 | 刘锋 | 100 |
 | Button(按钮) | 3 | 1 | 刘锋 | 100 |
+| Cell(单元格) | 3 | 1 | 刘锋 | 100 |
 | Icon(图标) | 4 | 1.5 | 刘锋 | 0 |
 | Image(图片) | 5 | 2 | 刘锋 | 0 |
 | Layout(布局) | 2 | 0.5 | 莫诗华 | 0 |
