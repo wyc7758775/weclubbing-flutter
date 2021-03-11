@@ -268,8 +268,10 @@ class DSViewStyles with Diagnosticable {
   bool get isLayoutAvailable {
     return availableDouble(width, 0) ||
         availableDouble(minWidth, 0) ||
+        availableDouble(maxWidth, 0) ||
         availableDouble(height, 0) ||
-        availableDouble(minHeight, 0);
+        availableDouble(minHeight, 0) ||
+        availableDouble(maxHeight, 0);
   }
 
   /// 透明度是否有效
@@ -311,6 +313,11 @@ class DSViewStyles with Diagnosticable {
         value = BorderStyle.solid;
     }
     return value;
+  }
+
+  /// 隐藏
+  bool get isNone {
+    return display == DSViewStylesDisplay.none;
   }
 
   /// 弹性布局

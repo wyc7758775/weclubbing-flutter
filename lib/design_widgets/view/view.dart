@@ -60,7 +60,7 @@ class DSView extends GetView<ThemeController> {
 
   /// 隐藏
   bool get shouldRender {
-    if (styles.display == DSViewStylesDisplay.none) {
+    if (styles.isNone) {
       return false;
     }
     return true;
@@ -89,6 +89,10 @@ class DSView extends GetView<ThemeController> {
       styledWidget = styledWidget.constrained(
         width: styles.width,
         height: styles.height,
+        minWidth: styles.minWidth ?? 0,
+        maxWidth: styles.maxWidth ?? double.infinity,
+        minHeight: styles.minHeight ?? 0,
+        maxHeight: styles.maxHeight ?? double.infinity,
       );
     }
 

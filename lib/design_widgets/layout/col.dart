@@ -45,10 +45,6 @@ class DSCol extends StatelessWidget {
         alignItems: align ?? DSViewStylesAlignItems.flexStart,
       ).merge(styles);
 
-  /// 样式
-  DSViewStyles get _touchableStyles =>
-      _containerStyles.copyWith(width: double.infinity);
-
   @override
   Widget build(BuildContext context) {
     if (onPress != null || onLongPress != null) {
@@ -58,7 +54,7 @@ class DSCol extends StatelessWidget {
           DSTouchable(
             onPress: onPress,
             onLongPress: onLongPress,
-            styles: _touchableStyles,
+            styles: _containerStyles,
             children: children,
           )
         ],

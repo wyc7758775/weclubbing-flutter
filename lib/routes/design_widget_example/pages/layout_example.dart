@@ -10,18 +10,26 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 /// 样式
 mixin LayoutExampleStyles {
   ///
-  DSViewStyles get containerStyles =>
-      DSViewStyles(flexDirection: DSViewStylesFlexDirection.column);
+  DSViewStyles get containerStyles => DSViewStyles(
+        width: double.infinity,
+        flexDirection: DSViewStylesFlexDirection.column,
+      );
 
   ///
   DSViewStyles get rowStyles => DSViewStyles(
-        height: 40,
-        marginBottom: 10,
+        padding: 10,
+        justifyContent: DSViewStylesJustifyContent.center,
+        alignItems: DSViewStylesAlignItems.center,
+        backgroundColor: Colors.red,
+      );
+
+  ///
+  DSViewStyles get row2Styles => rowStyles.copyWith(
+        backgroundColor: Colors.green,
       );
 
   ///
   DSViewStyles get colStyles => DSViewStyles(
-        height: 40,
         justifyContent: DSViewStylesJustifyContent.center,
         alignItems: DSViewStylesAlignItems.center,
         backgroundColor: Colors.blue,
@@ -29,7 +37,7 @@ mixin LayoutExampleStyles {
 
   ///
   DSTextViewStyles get textStyles => DSTextViewStyles(
-        color: Colors.white,
+        color: Colors.black,
         textAlign: DSTextViewTextAlign.center,
       );
 }
@@ -37,61 +45,174 @@ mixin LayoutExampleStyles {
 ///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetLayoutExample)
 class LayoutExample extends GetView<dynamic> with LayoutExampleStyles {
-  ///
-  Widget title(String title) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Text(title,
-          style: const TextStyle(
-            fontSize: 14,
-            color: Colors.grey,
-          )),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
         child: DSView(
           styles: super.containerStyles,
           children: [
-            ///
-            DSRow(
-              onPress: () {},
-              onLongPress: () {},
-              styles: super.rowStyles,
-              children: [
-                DSCol(
-                  flex: 1,
-                  onPress: () {},
-                  onLongPress: () {},
-                  styles: super.colStyles,
-                  children: [
-                    DSTextView(text: "flex: 1", styles: super.textStyles)
-                  ],
-                ),
-                DSCol(
-                  flex: 1,
-                  styles: super.colStyles,
-                  children: [
-                    DSTextView(text: "flex: 1", styles: super.textStyles)
-                  ],
-                ),
-                DSCol(
-                  flex: 1,
-                  styles: super.colStyles,
-                  children: [
-                    DSTextView(text: "flex: 1", styles: super.textStyles)
-                  ],
-                )
-              ],
-            ),
+            DSTextView(text: "不可点击", styles: super.textStyles),
+            ...renderExample(false),
+            DSTextView(text: "可点击", styles: super.textStyles),
+            ...renderExample(true),
           ],
         ),
       ),
     );
+  }
+
+  List<Widget> renderExample(bool touchable) {
+    return [
+      DSTextView(text: "1层", styles: super.textStyles),
+      DSRow(
+        onPress: touchable ? () {} : null,
+        onLongPress: touchable ? () {} : null,
+        styles: super.rowStyles,
+        children: [DSTextView(text: "row", styles: super.textStyles)],
+      ),
+      DSTextView(text: "2层", styles: super.textStyles),
+      DSRow(
+        onPress: touchable ? () {} : null,
+        onLongPress: touchable ? () {} : null,
+        styles: super.rowStyles,
+        children: [
+          DSCol(
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles,
+            children: [DSTextView(text: "f: 1", styles: super.textStyles)],
+          ),
+          DSCol(
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles,
+            children: [DSTextView(text: "f: 1", styles: super.textStyles)],
+          )
+        ],
+      ),
+      DSRow(
+        onPress: touchable ? () {} : null,
+        onLongPress: touchable ? () {} : null,
+        styles: super.rowStyles,
+        children: [
+          DSCol(
+            flex: 0,
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles.copyWith(
+                  width: 100,
+                  backgroundColor: Colors.green,
+                ),
+            children: [
+              DSTextView(text: "f: 0,w: 100", styles: super.textStyles)
+            ],
+          ),
+          DSCol(
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles,
+            children: [DSTextView(text: "f: 1", styles: super.textStyles)],
+          )
+        ],
+      ),
+      DSRow(
+        onPress: touchable ? () {} : null,
+        onLongPress: touchable ? () {} : null,
+        styles: super.rowStyles,
+        children: [
+          DSCol(
+            flex: 0,
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles.copyWith(
+                  backgroundColor: Colors.green,
+                ),
+            children: [DSTextView(text: "f: 0", styles: super.textStyles)],
+          ),
+          DSCol(
+            flex: 0,
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles,
+            children: [DSTextView(text: "f: 0", styles: super.textStyles)],
+          )
+        ],
+      ),
+      DSTextView(text: "3层", styles: super.textStyles),
+      DSRow(
+        onPress: touchable ? () {} : null,
+        onLongPress: touchable ? () {} : null,
+        styles: super.rowStyles,
+        children: [
+          DSCol(
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles,
+            children: [
+              DSRow(
+                onPress: touchable ? () {} : null,
+                onLongPress: touchable ? () {} : null,
+                styles: super.row2Styles,
+                children: [
+                  DSCol(
+                    flex: 0,
+                    onPress: touchable ? () {} : null,
+                    onLongPress: touchable ? () {} : null,
+                    styles: super.colStyles.copyWith(
+                          backgroundColor: Colors.red,
+                        ),
+                    children: [
+                      DSTextView(text: "f: 0", styles: super.textStyles)
+                    ],
+                  ),
+                  DSCol(
+                    styles: super.colStyles,
+                    children: [
+                      DSTextView(text: "f: 1", styles: super.textStyles)
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          DSCol(
+            onPress: touchable ? () {} : null,
+            onLongPress: touchable ? () {} : null,
+            styles: super.colStyles,
+            children: [
+              DSRow(
+                onPress: touchable ? () {} : null,
+                onLongPress: touchable ? () {} : null,
+                styles: super.row2Styles,
+                children: [
+                  DSCol(
+                    flex: 0,
+                    onPress: touchable ? () {} : null,
+                    onLongPress: touchable ? () {} : null,
+                    styles: super.colStyles.copyWith(
+                          width: 100,
+                          backgroundColor: Colors.red,
+                        ),
+                    children: [
+                      DSTextView(text: "f: 0,w: 100", styles: super.textStyles)
+                    ],
+                  ),
+                  DSCol(
+                    onPress: touchable ? () {} : null,
+                    onLongPress: touchable ? () {} : null,
+                    styles: super.colStyles,
+                    children: [
+                      DSTextView(text: "f: 1", styles: super.textStyles)
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    ];
   }
 }

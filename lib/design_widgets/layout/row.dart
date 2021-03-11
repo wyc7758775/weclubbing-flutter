@@ -37,8 +37,9 @@ class DSRow extends StatelessWidget {
   DSViewStyles get _containerStyles => DSViewStyles(
         flexDirection: DSViewStylesFlexDirection.row,
         justifyContent: justify ?? DSViewStylesJustifyContent.flexStart,
+        justifyContentSize: DSViewStylesJustifyContentSize.max,
         alignItems: align ?? DSViewStylesAlignItems.flexStart,
-        width: double.infinity,
+        // width: double.infinity,
       ).merge(styles);
 
   @override
