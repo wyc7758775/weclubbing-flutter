@@ -232,20 +232,20 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
   }
 
   ///全选
-//  void selectAll() {
-//    for (var i = 0; i < (widget.checkList ?? []).length; i++) {
-//      widget.checkList?[i] = true;
-//      widget.children?[i].check = true;
-//    }
-//    setState(() {});
-//  }
-//
-//  ///反选
-//  void selectInvert() {
-//    for (var i = 0; i < (widget.checkList ?? []).length; i++) {
-//      widget.checkList?[i] = !(widget.checkList?[i] ?? false);
-//      widget.children?[i].check = widget.checkList?[i];
-//    }
-//    setState(() {});
-//  }
+  void selectAll() {
+    for (var i = 0; i < (widget.checkList ?? []).length; i++) {
+      widget.checkList?[i] = true;
+      widget.children?[i].check = true;
+    }
+    setState(() {});
+  }
+
+  ///反选
+  void selectInvert() {
+    for (var i = 0; i < (widget.checkList ?? []).length; i++) {
+      widget.checkList?[i] = !(widget.checkList?[i] ?? false);
+      widget.children?[i].check = widget.checkList?[i];
+    }
+    setState(() {});
+  }
 }

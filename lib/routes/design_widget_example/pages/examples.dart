@@ -20,6 +20,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetButtonExample,
   ),
   ExampleModel(
+    'Cell 单元格',
+    DesignWidgetExamplePageKeys.designWidgetCellExample,
+  ),
+  ExampleModel(
     'Icon 图标',
     DesignWidgetExamplePageKeys.designWidgetIconExample,
   ),
@@ -34,5 +38,9 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'checkbox复选框',
     DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
+  ),
+  ExampleModel(
+    'Divider 分割线',
+    DesignWidgetExamplePageKeys.designWidgetDividerExample,
   ),
 ];

@@ -560,7 +560,7 @@ class DSViewStyles with Diagnosticable {
   }
 
   /// 边框圆角
-  BorderRadius get nativeBorderRadius {
+  BorderRadius? get nativeBorderRadius {
     if (availableDouble(borderRadius, 0) ||
         availableDouble(borderTopLeftRadius, 0) ||
         availableDouble(borderTopRightRadius, 0) ||
@@ -575,7 +575,7 @@ class DSViewStyles with Diagnosticable {
             Radius.circular(borderBottomRightRadius ?? borderRadius ?? 0.0),
       );
     }
-    return BorderRadius.zero;
+    return null;
   }
 
   /// 阴影

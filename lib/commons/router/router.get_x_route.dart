@@ -30,6 +30,10 @@ import 'package:weclubbing/routes/design_widget_example/pages/toast_example.dart
     as module_14;
 import 'package:weclubbing/routes/design_widget_example/pages/checkbox_example.dart'
     as module_15;
+import 'package:weclubbing/routes/design_widget_example/pages/divider_example.dart'
+    as module_16;
+import 'package:weclubbing/routes/design_widget_example/pages/cell_example.dart'
+    as module_17;
 
 class GetXRoutePages {
   final pages = [
@@ -173,6 +177,30 @@ class GetXRoutePages {
     get_x.GetPage(
       name: 'designWidgetCheckboxExample',
       page: () => module_15.ToastExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetDividerExample',
+      page: () => module_16.DividerExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetCellExample',
+      page: () => module_17.CellExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
