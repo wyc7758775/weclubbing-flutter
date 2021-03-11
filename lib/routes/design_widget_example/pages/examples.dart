@@ -27,4 +27,12 @@ const List<ExampleModel> examples = [
     'layout 布局',
     DesignWidgetExamplePageKeys.designWidgetLayoutExample,
   ),
+  ExampleModel(
+    'toast(轻提示)',
+    DesignWidgetExamplePageKeys.designWidgetToastExample,
+  ),
+  ExampleModel(
+    'checkbox复选框',
+    DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
+  ),
 ];

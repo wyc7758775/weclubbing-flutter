@@ -22,4 +22,11 @@ class DesignWidgetExamplePageKeys {
 
   ///Layout布局
   static const String designWidgetLayoutExample = '/designWidgetLayoutExample';
+
+  ///Toast布局
+  static const String designWidgetToastExample = '/designWidgetToastExample';
+
+  ///CheckBox
+  static const String designWidgetCheckboxExample = 'designWidgetCheckboxExample';
+
 }
