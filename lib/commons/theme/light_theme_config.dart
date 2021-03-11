@@ -31,7 +31,7 @@ final lightThemeBase = ThemeBase(
   spaceXs2: 2.0,
   spaceXs1: 4.0,
   spaceXs: 8.0,
-  spaceSm: 23.0,
+  spaceSm: 13.0,
   spaceMd: 16.0,
   spaceLg: 24.0,
   fontSizeXs2: 10.0,

@@ -30,6 +30,7 @@ mixin LayoutExampleStyles {
 
   ///
   DSViewStyles get colStyles => DSViewStyles(
+        minHeight: 60,
         justifyContent: DSViewStylesJustifyContent.center,
         alignItems: DSViewStylesAlignItems.center,
         backgroundColor: Colors.blue,

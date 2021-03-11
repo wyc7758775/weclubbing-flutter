@@ -27,4 +27,8 @@ const List<ExampleModel> examples = [
     'layout 布局',
     DesignWidgetExamplePageKeys.designWidgetLayoutExample,
   ),
+  ExampleModel(
+    'Divider 分割线',
+    DesignWidgetExamplePageKeys.designWidgetDividerExample,
+  ),
 ];

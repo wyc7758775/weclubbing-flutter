@@ -1,25 +1,28 @@
 /// 路由字段集
 class DesignWidgetExamplePageKeys {
-  /// 主页
+  /// Home 主页
   static const String designWidgetExample = '/designWidgetExample';
 
-  /// 视图
+  /// View 视图
   static const String designWidgetViewExample = '/designWidgetViewExample';
 
-  /// 文字视图
+  /// TextView 文字视图
   static const String designWidgetTextViewExample =
       '/designWidgetTextViewExample';
 
-  /// 触摸点击
+  /// Touchable 触摸点击
   static const String designWidgetTouchableExample =
       '/designWidgetTouchableExample';
 
-  /// 按钮
+  /// Button 按钮
   static const String designWidgetButtonExample = '/designWidgetButtonExample';
 
-  /// 图标
+  /// Icon 图标
   static const String designWidgetIconExample = '/designWidgetIconExample';
 
-  ///Layout布局
+  /// Divider 布局
+  static const String designWidgetDividerExample = '/designWidgetDividerExample';
+
+  /// Layout 布局
   static const String designWidgetLayoutExample = '/designWidgetLayoutExample';
 }
