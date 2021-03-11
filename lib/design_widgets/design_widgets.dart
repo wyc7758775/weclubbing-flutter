@@ -16,6 +16,10 @@ export 'package:weclubbing/design_widgets/touchable/touchable.dart';
 export 'package:weclubbing/design_widgets/button/button_types.dart';
 export 'package:weclubbing/design_widgets/button/button.dart';
 
+/// Cell 单元格
+export 'package:weclubbing/design_widgets/cell/cell_group.dart';
+export 'package:weclubbing/design_widgets/cell/cell.dart';
+
 /// Icon 图标
 export 'package:weclubbing/design_widgets/icon/icons.dart';
 export 'package:weclubbing/design_widgets/icon/icon.dart';
@@ -37,6 +41,5 @@ export 'package:weclubbing/design_widgets/loading/loading.dart';
 /// divider 分割线
 export 'package:weclubbing/design_widgets/divider/divider_types.dart';
 export 'package:weclubbing/design_widgets/divider/divider.dart';
-
 
 /// Navigation Components(导航组件)

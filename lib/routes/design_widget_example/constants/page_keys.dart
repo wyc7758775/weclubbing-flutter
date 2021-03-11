@@ -17,6 +17,9 @@ class DesignWidgetExamplePageKeys {
   /// Button 按钮
   static const String designWidgetButtonExample = '/designWidgetButtonExample';
 
+  /// Cell 单元格
+  static const String designWidgetCellExample = '/designWidgetCellExample';
+
   /// Icon 图标
   static const String designWidgetIconExample = '/designWidgetIconExample';
 

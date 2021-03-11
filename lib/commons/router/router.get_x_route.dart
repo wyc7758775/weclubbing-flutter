@@ -28,6 +28,8 @@ import 'package:weclubbing/routes/user/pages/user_page.dart' as module_11;
 import 'package:weclubbing/routes/user/bindings/user_binding.dart' as module_12;
 import 'package:weclubbing/routes/sign/pages/sign_in.dart' as module_13;
 import 'package:weclubbing/routes/sign/bindings/sign_binding.dart' as module_14;
+import 'package:weclubbing/routes/design_widget_example/pages/cell_example.dart'
+    as module_15;
 
 class GetXRoutePages {
   final pages = [
@@ -74,7 +76,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: '/designWidgetDividerExample',
-      page: () => module_5.LayoutExample(),
+      page: () => module_5.DividerExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
@@ -165,6 +167,18 @@ class GetXRoutePages {
       opaque: true,
       fullscreenDialog: false,
       binding: module_14.SignBinding(),
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetCellExample',
+      page: () => module_15.CellExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
       bindings: [],
     ),
   ];

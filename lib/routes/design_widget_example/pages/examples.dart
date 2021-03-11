@@ -20,6 +20,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetButtonExample,
   ),
   ExampleModel(
+    'Cell 单元格',
+    DesignWidgetExamplePageKeys.designWidgetCellExample,
+  ),
+  ExampleModel(
     'Icon 图标',
     DesignWidgetExamplePageKeys.designWidgetIconExample,
   ),

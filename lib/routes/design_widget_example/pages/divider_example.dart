@@ -8,7 +8,7 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
 /// 样式
-mixin LayoutExampleStyles {
+mixin DividerExampleStyles {
   ///
   DSViewStyles get containerStyles => DSViewStyles(
         width: double.infinity,
@@ -37,7 +37,7 @@ mixin LayoutExampleStyles {
 
 ///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetDividerExample)
-class LayoutExample extends GetView<dynamic> with LayoutExampleStyles {
+class DividerExample extends GetView<dynamic> with DividerExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
