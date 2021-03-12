@@ -32,6 +32,14 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetLayoutExample,
   ),
   ExampleModel(
+    'toast(轻提示)',
+    DesignWidgetExamplePageKeys.designWidgetToastExample,
+  ),
+  ExampleModel(
+    'checkbox复选框',
+    DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
+  ),
+  ExampleModel(
     'Divider 分割线',
     DesignWidgetExamplePageKeys.designWidgetDividerExample,
   ),
