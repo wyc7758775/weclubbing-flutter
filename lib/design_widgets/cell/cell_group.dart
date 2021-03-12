@@ -12,18 +12,22 @@ class CellGroup extends GetView<ThemeController> {
   const CellGroup({
     Key? key,
     this.title,
+    this.titleWidget,
     this.border = true,
-    this.children,
     this.containerStyles,
     this.titleContainerStyles,
     this.titleStyles,
+    this.children,
   }) : super(key: key);
 
   /// 分组标题
   final String? title;
 
+  /// 分组标题组件
+  final Widget? titleWidget;
+
   /// 是否显示外边框
-  final bool? border;
+  final bool border;
 
   /// 分组外层样式
   final DSViewStyles? containerStyles;
@@ -41,73 +45,70 @@ class CellGroup extends GetView<ThemeController> {
   ThemeConfig get themeConfig =>
       controller.themeModel.value!.customTheme.themeConfig;
 
+  /// 边框样式
   DSViewStyles get _containerBorderStyles => DSViewStyles(
-        borderColor: themeConfig.base.borderColor,
+        borderColor: themeConfig.components.cellGroupBorderColor,
         borderTopWidth: themeConfig.base.borderWidthHairline,
         borderBottomWidth: themeConfig.base.borderWidthHairline,
       ).merge(containerStyles);
 
+  /// 外层样式
   DSViewStyles get _containerStyles => DSViewStyles(
-        backgroundColor: themeConfig.base.backgroundColor,
-      )
-          .merge(border ?? true ? _containerBorderStyles : null)
-          .merge(containerStyles);
+        backgroundColor: themeConfig.components.cellGroupBackgroundColor,
+      ).merge(border ? _containerBorderStyles : null).merge(containerStyles);
 
-  /// 分组标题
-  Widget renderTitle() {
-    return DSRow(
-      styles: titleContainerStyles,
+  /// 外层标题样式
+  DSViewStyles get _titleContainerStyles => DSViewStyles(
+        paddingVertical: themeConfig.components.cellGroupTitleVerticalPadding,
+        paddingHorizontal:
+            themeConfig.components.cellGroupTitleHorizontalPadding,
+      ).merge(titleContainerStyles);
+
+  /// 标题样式
+  DSTextViewStyles get _titleStyles => DSTextViewStyles(
+        color: themeConfig.components.cellGroupTitleColor,
+        fontSize: themeConfig.components.cellGroupTitleFontSize,
+        // lineHeight: themeConfig.components.cellGroupTitleLineHeight,
+      ).merge(titleStyles);
+
+  @override
+  Widget build(BuildContext context) {
+    if (children != null && children!.isNotEmpty) {
+      final lastCellIndex = children!.lastIndexWhere((element) {
+        return element.runtimeType.toString() == "DSCell";
+      });
+      final isInLast =
+          lastCellIndex != -1 && (lastCellIndex + 1) == children!.length;
+      if (isInLast && border && (children![lastCellIndex] as DSCell).border) {
+        (children![lastCellIndex] as DSCell).border = false;
+      }
+    }
+    return DSView(
       children: [
-        DSTextView(
-          text: title,
-          styles: titleStyles,
-        ),
+        if (titleWidget != null || title != null) renderTitle(),
+        if (children != null && children!.isNotEmpty)
+          DSView(
+            styles: _containerStyles,
+            children: children,
+          ),
       ],
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return DSView(
+  /// 分组标题
+  Widget renderTitle() {
+    return DSRow(
+      styles: _titleContainerStyles,
       children: [
-        if (title != null) renderTitle(),
-        DSView(
-          styles: _containerStyles,
-          children: children,
-        ),
+        if (titleWidget != null)
+          titleWidget!
+        else
+          DSTextView(
+            type: DSTextViewType.t7,
+            text: title,
+            styles: _titleStyles,
+          ),
       ],
     );
-    //   return Column(
-    //     crossAxisAlignment: CrossAxisAlignment.start,
-    //     children: <Widget>[
-    //       title != null
-    //           ? Padding(
-    //               padding: Style.cellGroupTitlePadding,
-    //               child: Text(title,
-    //                   style: TextStyle(
-    //                       fontSize: Style.cellGroupTitleFontSize,
-    //                       color: Colors.grey)),
-    //             )
-    //           : Container(),
-    //       Container(
-    //         decoration: decoration ??
-    //             BoxDecoration(
-    //                 border: border
-    //                     ? Border(
-    //                         top: BorderSide(
-    //                             width: Style.borderWidthBase,
-    //                             color: Style.cellBorderColor),
-    //                         bottom: BorderSide(
-    //                             width: Style.borderWidthBase,
-    //                             color: Style.cellBorderColor),
-    //                       )
-    //                     : null,
-    //                 color: Colors.white),
-    //         child: Column(
-    //           children: buildItems(children),
-    //         ),
-    //       )
-    //     ],
-    //   );
   }
 }

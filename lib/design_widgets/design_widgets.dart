@@ -17,6 +17,7 @@ export 'package:weclubbing/design_widgets/button/button_types.dart';
 export 'package:weclubbing/design_widgets/button/button.dart';
 
 /// Cell 单元格
+export 'package:weclubbing/design_widgets/cell/cell_types.dart';
 export 'package:weclubbing/design_widgets/cell/cell_group.dart';
 export 'package:weclubbing/design_widgets/cell/cell.dart';
 

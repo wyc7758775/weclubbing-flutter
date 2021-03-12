@@ -54,8 +54,88 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
   ///
   List<Widget> renderExample() {
     return [
-      const CellGroup(
+      CellGroup(
         title: '基础用法',
+        children: [
+          DSCell(
+            title: '单元格',
+            value: '内容',
+          ),
+          DSCell(
+            title: '单元格',
+            value: '内容',
+            label: '描述信息',
+          ),
+        ],
+      ),
+      CellGroup(
+        title: '展示图标',
+        children: [
+          DSCell(
+            leftIcon: DSIcons.locationO,
+            title: '单元格',
+            value: '内容',
+            label: '描述信息',
+          ),
+          DSCell(
+            leftIcon: DSIcons.locationO,
+            title: '单元格',
+            value: '内容',
+            label: '描述信息',
+            rightIcon: DSIcons.locationO,
+          ),
+        ],
+      ),
+      CellGroup(
+        title: '只设置 value',
+        children: [
+          DSCell(
+            value: '内容',
+          ),
+        ],
+      ),
+      CellGroup(
+        title: '展示箭头',
+        children: [
+          DSCell(
+            title: '单元格',
+            arrowDirection: CellArrowDirection.right,
+            onPress: () {},
+          ),
+          DSCell(
+            title: '单元格',
+            value: '内容',
+            arrowDirection: CellArrowDirection.right,
+            onPress: () {},
+          ),
+          DSCell(
+            title: '单元格',
+            value: '内容',
+            arrowDirection: CellArrowDirection.down,
+            onPress: () {},
+          ),
+        ],
+      ),
+      CellGroup(
+        title: '垂直居中',
+        children: [
+          DSCell(
+            title: '单元格',
+            value: '内容',
+            label: '描述信息',
+          ),
+        ],
+      ),
+      CellGroup(
+        title: 'large',
+        children: [
+          DSCell(
+            size: CellSize.large,
+            title: '单元格',
+            value: '内容',
+            label: '描述信息',
+          ),
+        ],
       ),
     ];
   }

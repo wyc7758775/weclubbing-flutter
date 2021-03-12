@@ -57,6 +57,36 @@ class ThemeComponents {
   // 禁用按钮配置
   final double buttonDisabledOpacity;
 
+  /// 单元格
+  final double cellFontSize;
+  final double cellLineHeight;
+  final double cellVerticalPadding;
+  final double cellHorizontalPadding;
+  final Color cellTextColor;
+  final Color cellBackgroundColor;
+  final Color cellBorderColor;
+  final Color cellActiveColor;
+  final Color cellRequiredColor;
+  final Color cellLabelColor;
+  final double cellLabelFontSize;
+  final double cellLabelLineHeight;
+  final double cellLabelMarginBottom;
+  final Color cellValueColor;
+  final double cellIconSize;
+  final Color cellRightIconColor;
+  final double cellLargeVerticalPadding;
+  final double cellLargeTitleFontSize;
+  final double cellLargeLabelFontSize;
+
+  /// 单元格组
+  final Color cellGroupBackgroundColor;
+  final Color cellGroupBorderColor;
+  final Color cellGroupTitleColor;
+  final double cellGroupTitleVerticalPadding;
+  final double cellGroupTitleHorizontalPadding;
+  final double cellGroupTitleFontSize;
+  final double cellGroupTitleLineHeight;
+
   ThemeComponents({
     required this.iconSize12,
     required this.iconSize16,
@@ -96,6 +126,32 @@ class ThemeComponents {
     required this.buttonRoundBorderRadius,
     required this.buttonPlainBackgroundColor,
     required this.buttonDisabledOpacity,
+    required this.cellFontSize,
+    required this.cellLineHeight,
+    required this.cellVerticalPadding,
+    required this.cellHorizontalPadding,
+    required this.cellTextColor,
+    required this.cellBackgroundColor,
+    required this.cellBorderColor,
+    required this.cellActiveColor,
+    required this.cellRequiredColor,
+    required this.cellLabelColor,
+    required this.cellLabelFontSize,
+    required this.cellLabelLineHeight,
+    required this.cellLabelMarginBottom,
+    required this.cellValueColor,
+    required this.cellIconSize,
+    required this.cellRightIconColor,
+    required this.cellLargeVerticalPadding,
+    required this.cellLargeTitleFontSize,
+    required this.cellLargeLabelFontSize,
+    required this.cellGroupBackgroundColor,
+    required this.cellGroupBorderColor,
+    required this.cellGroupTitleColor,
+    required this.cellGroupTitleVerticalPadding,
+    required this.cellGroupTitleHorizontalPadding,
+    required this.cellGroupTitleFontSize,
+    required this.cellGroupTitleLineHeight,
   });
 
   /// 属性值
@@ -147,5 +203,31 @@ class ThemeComponents {
         "buttonRoundBorderRadius": buttonRoundBorderRadius,
         "buttonPlainBackgroundColor": buttonPlainBackgroundColor,
         "buttonDisabledOpacity": buttonDisabledOpacity,
+        "cellFontSize": cellFontSize,
+        "cellLineHeight": cellLineHeight,
+        "cellVerticalPadding": cellVerticalPadding,
+        "cellHorizontalPadding": cellHorizontalPadding,
+        "cellTextColor": cellTextColor,
+        "cellBackgroundColor": cellBackgroundColor,
+        "cellBorderColor": cellBorderColor,
+        "cellActiveColor": cellActiveColor,
+        "cellRequiredColor": cellRequiredColor,
+        "cellLabelColor": cellLabelColor,
+        "cellLabelFontSize": cellLabelFontSize,
+        "cellLabelLineHeight": cellLabelLineHeight,
+        "cellLabelMarginTop": cellLabelMarginBottom,
+        "cellValueColor": cellValueColor,
+        "cellIconSize": cellIconSize,
+        "cellRightIconColor": cellRightIconColor,
+        "cellLargeVerticalPadding": cellLargeVerticalPadding,
+        "cellLargeTitleFontSize": cellLargeTitleFontSize,
+        "cellLargeLabelFontSize": cellLargeLabelFontSize,
+        "cellGroupBackgroundColor": cellGroupBackgroundColor,
+        "cellGroupBorderColor": cellGroupBorderColor,
+        "cellGroupTitleColor": cellGroupTitleColor,
+        "cellGroupTitleVerticalPadding": cellGroupTitleVerticalPadding,
+        "cellGroupTitleHorizontalPadding": cellGroupTitleHorizontalPadding,
+        "cellGroupTitleFontSize": cellGroupTitleFontSize,
+        "cellGroupTitleLineHeight": cellGroupTitleLineHeight,
       };
 }
