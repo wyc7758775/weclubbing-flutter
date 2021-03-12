@@ -35,4 +35,9 @@ class DesignWidgetExamplePageKeys {
   ///CheckBox
   static const String designWidgetCheckboxExample = 'designWidgetCheckboxExample';
 
+  ///Radio
+  static const String designWidgetRadioExample = 'designWidgetRadioExample';
+
+  ///Rate
+  static const String designWidgetRateExample = 'designWidgetRateExample';
 }

@@ -34,6 +34,10 @@ import 'package:weclubbing/routes/design_widget_example/pages/divider_example.da
     as module_16;
 import 'package:weclubbing/routes/design_widget_example/pages/cell_example.dart'
     as module_17;
+import 'package:weclubbing/routes/design_widget_example/pages/radio_example.dart'
+    as module_18;
+import 'package:weclubbing/routes/design_widget_example/pages/rate_example.dart'
+    as module_19;
 
 class GetXRoutePages {
   final pages = [
@@ -201,6 +205,30 @@ class GetXRoutePages {
     get_x.GetPage(
       name: '/designWidgetCellExample',
       page: () => module_17.CellExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetRadioExample',
+      page: () => module_18.RadioExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetRateExample',
+      page: () => module_19.RateExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,

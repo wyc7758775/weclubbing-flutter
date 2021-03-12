@@ -101,7 +101,7 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
 
       item.check = (widget.checkList??[])[i];
       item.iconSize = widget.iconSize ?? 20;
-      item.checkColor = widget.checkedColor ?? Colors.black;
+      item.checkedColor = widget.checkedColor ?? Colors.black;
 
       list.add(DSView(
         styles: DSViewStyles(marginRight: 10),
@@ -110,14 +110,14 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
             styles: item.styles,
             text: item.text,
             iconSize: item.iconSize,
-            lableSize: item.lableSize,
-            lableColor: item.lableColor,
+            labelSize: item.labelSize,
+            labelColor: item.labelColor,
             labelDisabled: item.labelDisabled,
             normalIcon: item.normalIcon,
             normalColor: item.normalColor,
             check: item.check,
-            checkIcon: item.checkIcon,
-            checkColor: item.checkColor,
+            checkedIcon: item.checkedIcon,
+            checkedColor: item.checkedColor,
             onChange: (check) {
               if (check ?? false) {
                 if ((widget.max ?? 0) > 0) {

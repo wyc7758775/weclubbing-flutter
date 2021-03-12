@@ -35,12 +35,12 @@ class DSCheckbox extends StatefulWidget {
       this.enable = true,
       this.labelDisabled = true,
       this.onChange,
-      this.checkIcon,
-      this.checkColor,
+      this.checkedIcon,
+      this.checkedColor,
       this.normalIcon,
       this.normalColor,
-      this.lableColor,
-      this.lableSize = 14,
+      this.labelColor,
+      this.labelSize = 14,
       this.iconSize = 20,
       this.checkboxDirection = DSCheckboxDirection.left,
       this.spacing = 10,
@@ -69,7 +69,7 @@ class DSCheckbox extends StatefulWidget {
   Function(bool?)? onChange;
 
   ///选中图标
-  DSIcon? checkIcon;
+  DSIcon? checkedIcon;
 
   ///未选中图标
   DSIcon? normalIcon;
@@ -78,13 +78,13 @@ class DSCheckbox extends StatefulWidget {
   Color? normalColor;
 
   ///选中颜色
-  Color? checkColor;
+  Color? checkedColor;
 
   ///文字颜色
-  Color? lableColor;
+  Color? labelColor;
 
   ///文字大小
-  double? lableSize;
+  double? labelSize;
 
   ///图标大小
   double? iconSize;
@@ -123,28 +123,26 @@ class DSCheckBoxState extends State<DSCheckbox> {
 
     if(widget.check ?? false){
       icon =
-          DSIcon(
+            widget.checkedIcon ??
+            DSIcon(
             widget.shape == DSCheckboxShape.circle
                 ? DSIcons.checked
                 : DSIcons.success,
             size: widget.iconSize,
             color: (widget.enable ?? true)
-                ? ((widget.check ?? false)
-                ? widget.checkColor
-                : widget.normalColor)
+                ? (widget.checkedColor ?? Colors.blue)
                 : Colors.grey,
           );
     }else{
       icon =
-          DSIcon(
+            widget.normalIcon ??
+            DSIcon(
             widget.shape == DSCheckboxShape.circle
                 ? DSIcons.circle
                 : DSIcons.cross,
             size: widget.iconSize,
             color: (widget.enable ?? true)
-                ? ((widget.check ?? false)
-                ? widget.checkColor
-                : widget.normalColor)
+                ? (widget.normalColor ?? Colors.black)
                 : Colors.grey,
           );
     }
@@ -163,7 +161,7 @@ class DSCheckBoxState extends State<DSCheckbox> {
             text: widget.text,
             styles: DSTextViewStyles(
                 color: (widget.enable ?? true)
-                    ? (widget.lableColor ?? Colors.black)
+                    ? (widget.labelColor ?? Colors.black)
                     : Colors.grey),
           )
         ],

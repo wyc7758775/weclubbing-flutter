@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing/design_widgets/icon/icon.dart';
+import 'package:weclubbing/design_widgets/icon/icons.dart';
+import 'package:weclubbing/design_widgets/radio/radio.dart';
+import 'package:weclubbing/design_widgets/radio/radio_group.dart';
+import 'package:weclubbing/design_widgets/text_view/text_view.dart';
+import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
+import 'package:weclubbing/design_widgets/view/view.dart';
+import 'package:weclubbing/design_widgets/view/view_styles.dart';
+import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
+import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
+
+///Radio示例样式
+mixin RadioExampleStyles {
+  ///标题容器样式
+  DSViewStyles get titleContainerStyle => DSViewStyles(
+        height: 50,
+        justifyContent: DSViewStylesJustifyContent.center,
+      );
+
+  ///标题文字样式
+  DSTextViewStyles get titleStyle => DSTextViewStyles(color: Color(0xff999999));
+}
+
+@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetRadioExample)
+
+///单选框示例
+class RadioExample extends GetView<dynamic> with RadioExampleStyles {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: DSTextView(
+          text: "单选框",
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "基础用法",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "水平排列",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              direction: DSRadioGroupDirection.horizontal,
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "禁用状态",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              direction: DSRadioGroupDirection.horizontal,
+              disabled: false,
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "自定义形状",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              shape: DSRadioShape.square,
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "自定义颜色",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              checkedColor: Colors.red,
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "自定义大小",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              iconSize: 30,
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "自定义图标",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              checkedIcon: DSIcon(
+                DSIcons.smileComment,
+                size: 20,
+              ),
+              normalIcon: DSIcon(
+                DSIcons.medalO,
+                size: 20,
+              ),
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "禁用文本点击",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              labelDisabled: false,
+              optionList: ["单选框1", "单选框2"],
+            ),
+            DSView(
+              styles: super.titleContainerStyle,
+              children: [
+                DSTextView(
+                  text: "横向固定数量",
+                  styles: super.titleStyle,
+                )
+              ],
+            ),
+            DSRadioGroup(
+              colNum: 3,
+              labelDisabled: false,
+              optionList: ["单选框1", "单选框2", "单选框3", "单选框4", "单选框5", "单选框6"],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
