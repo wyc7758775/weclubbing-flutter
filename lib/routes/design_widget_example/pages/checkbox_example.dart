@@ -6,30 +6,35 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
-import 'package:weclubbing/design_widgets/layout/col.dart';
-import 'package:weclubbing/design_widgets/layout/row.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetCheckboxExample)
-class ToastExample extends GetView<dynamic> {
+///Checkbox示例样式
+mixin CheckboxExampleStyles{
 
-  DSViewStyles _titleContainerStyle = DSViewStyles(
+  ///标题容器样式
+  DSViewStyles get titleContainerStyle => DSViewStyles(
     height: 50,
     justifyContent: DSViewStylesJustifyContent.center,
   );
 
-  DSViewStyles _rowStyle = DSViewStyles(
-    display: DSViewStylesDisplay.flex,
-    flexDirection: DSViewStylesFlexDirection.row
+  ///居中行样式
+  DSViewStyles get rowStyle => DSViewStyles(
+      display: DSViewStylesDisplay.flex,
+      flexDirection: DSViewStylesFlexDirection.row
   );
 
-  DSTextViewStyles _titleStyle = DSTextViewStyles(
+  ///标题样式
+  DSTextViewStyles get titleStyle => DSTextViewStyles(
       color: Color(0xff999999)
   );
+  
+}
+
+@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetCheckboxExample)
+///复选框
+class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
 
   GlobalKey<DSCheckboxGroupState> _checkboxGroupKye = GlobalKey();
-
-  bool temp = false;
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +48,11 @@ class ToastExample extends GetView<dynamic> {
           children: [
 
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "基础用法",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -59,7 +64,7 @@ class ToastExample extends GetView<dynamic> {
               ),
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "禁用状态",
@@ -79,11 +84,11 @@ class ToastExample extends GetView<dynamic> {
               text: "复选框",
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "自定义形状",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -93,26 +98,26 @@ class ToastExample extends GetView<dynamic> {
               text: "自定义形状",
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "自定义颜色",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
             DSCheckbox(
               check: true,
               text: "自定义颜色",
-              checkColor: Colors.red,
+              checkedColor: Colors.red,
               normalColor: Colors.blue,
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "自定义大小",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -122,11 +127,11 @@ class ToastExample extends GetView<dynamic> {
               iconSize: 30,
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "自定义图标",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -134,15 +139,15 @@ class ToastExample extends GetView<dynamic> {
               check: true,
               text: "自定义图标",
               iconSize: 30,
-              checkIcon: DSIcon(DSIcons.balancePay,size: 20,),
+              checkedIcon: DSIcon(DSIcons.balancePay,size: 20,),
               normalIcon: DSIcon(DSIcons.friends,size: 20,),
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "禁用文本点击",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -152,11 +157,11 @@ class ToastExample extends GetView<dynamic> {
               labelDisabled: false,
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "复选框组",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -192,11 +197,11 @@ class ToastExample extends GetView<dynamic> {
               ],
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "复选框组",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -227,11 +232,11 @@ class ToastExample extends GetView<dynamic> {
               ],
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "全选与反选",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),
@@ -261,7 +266,7 @@ class ToastExample extends GetView<dynamic> {
               ],
             ),
             DSView(
-              styles: _rowStyle,
+              styles: rowStyle,
               children: [
                 DSTouchable(
                   onPress: (){
@@ -284,11 +289,11 @@ class ToastExample extends GetView<dynamic> {
               ],
             ),
             DSView(
-              styles: _titleContainerStyle,
+              styles: super.titleContainerStyle,
               children: [
                 DSTextView(
                   text: "横向固定数量",
-                  styles: _titleStyle,
+                  styles: super.titleStyle,
                 )
               ],
             ),

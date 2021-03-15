@@ -43,4 +43,12 @@ const List<ExampleModel> examples = [
     'Divider 分割线',
     DesignWidgetExamplePageKeys.designWidgetDividerExample,
   ),
+  ExampleModel(
+    'Radio单选框',
+    DesignWidgetExamplePageKeys.designWidgetRadioExample,
+  ),
+  ExampleModel(
+    'Rate评分',
+    DesignWidgetExamplePageKeys.designWidgetRateExample,
+  )
 ];
