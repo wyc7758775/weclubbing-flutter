@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:weclubbing/commons/controllers/theme_controller.dart';
-import 'package:weclubbing/commons/get_x/get_x.dart';
-import 'package:weclubbing/commons/theme/theme_config.dart';
-
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
-///
-class DSDivider extends GetView<ThemeController> {
+/// 分割线
+class DSDivider extends StatelessWidget {
   /// 初始化
   const DSDivider({
     Key? key,
@@ -16,15 +12,12 @@ class DSDivider extends GetView<ThemeController> {
     this.hairline = true,
     this.borderColor,
     this.textColor,
-    this.contentLeftWidth = 20,
-    this.contentRightWidth = 20,
+    this.containerHorizontalPadding,
+    this.contentLeftWidth,
+    this.contentRightWidth,
     this.contentPosition = DSDividerContentTypes.center,
-    this.containerStyles,
-    this.contentStyles,
-    this.contentTextStyles,
-    this.contentLineStyles,
-    this.contentLeftLineStyles,
-    this.contentRightLineStyles,
+    this.theme,
+    this.styles,
   }) : super(key: key);
 
   /// 文字
@@ -42,6 +35,9 @@ class DSDivider extends GetView<ThemeController> {
   /// 文字颜色
   final Color? textColor;
 
+  /// 外层横向内边距
+  final double? containerHorizontalPadding;
+
   /// 左线宽度
   final double? contentLeftWidth;
 
@@ -51,91 +47,40 @@ class DSDivider extends GetView<ThemeController> {
   /// 内容位置，可选值为 left center right
   final DSDividerContentTypes contentPosition;
 
-  /// 外层样式
-  final DSViewStyles? containerStyles;
+  /// 自定义主题
+  final DSDividerTheme? theme;
 
-  /// 文字外层样式
-  final DSViewStyles? contentStyles;
+  /// 自定义样式
+  final DSDividerStyles? styles;
 
-  /// 文字样式
-  final DSTextViewStyles? contentTextStyles;
-
-  /// 线样式
-  final DSViewStyles? contentLineStyles;
-
-  /// 左线样式
-  final DSViewStyles? contentLeftLineStyles;
-
-  /// 右线样式
-  final DSViewStyles? contentRightLineStyles;
-
-  /// 主题配置
-  ThemeConfig get themeConfig =>
-      controller.themeModel.value!.customTheme.themeConfig;
-
-  /// 分割线高度
-  double get _lineHeight => hairline
-      ? themeConfig.base.borderWidthHairline
-      : themeConfig.base.borderWidthBase;
-
-  /// 外层样式
-  DSViewStyles get _containerStyles => DSViewStyles(
-        justifyContent: DSViewStylesJustifyContent.center,
-        alignItems: DSViewStylesAlignItems.center,
-      ).merge(containerStyles);
-
-  /// 文字外层样式
-  DSViewStyles get _contentStyles => DSViewStyles(
-        marginHorizontal: themeConfig.base.spaceMd,
-        justifyContent: DSViewStylesJustifyContent.center,
-        alignItems: DSViewStylesAlignItems.center,
-      ).merge(contentStyles);
-
-  /// 文字样式
-  DSTextViewStyles get _contentTextStyles => DSTextViewStyles(
-        textAlign: DSTextViewTextAlign.center,
-      ).copyWith(color: textColor).merge(contentTextStyles);
-
-  /// 线样式
-  DSViewStyles get _contentLineStyles => DSViewStyles(
-        height: _lineHeight,
-        borderBottomWidth: _lineHeight,
-        borderBottomColor: borderColor ?? themeConfig.base.borderColor,
-        borderStyle: dashed
-            ? DSViewStylesBorderStyle.dashed
-            : DSViewStylesBorderStyle.solid,
-      ).merge(contentLineStyles);
-
-  /// 左线样式
-  DSViewStyles get _contentLeftLineStyles => _contentLineStyles
-      .copyWith(
-        flex: 0,
-        width: contentLeftWidth ?? 0,
-      )
-      .merge(contentLeftLineStyles);
-
-  /// 右线样式
-  DSViewStyles get _contentRightLineStyles => _contentLineStyles
-      .copyWith(
-        flex: 0,
-        width: contentRightWidth ?? 0,
-      )
-      .merge(contentRightLineStyles);
+  /// 当前组件样式(Null Safety)
+  DSDividerStyles get _styles => styles ?? DSDividerStyles(theme: theme);
 
   @override
   Widget build(BuildContext context) {
     return DSRow(
-      styles: _containerStyles,
+      styles: _styles.getContainerStyles(
+          containerHorizontalPadding: containerHorizontalPadding),
       children: [
         renderLine(
           lineStyles: contentPosition == DSDividerContentTypes.left
-              ? _contentLeftLineStyles
+              ? _styles.getContentLeftLineStyles(
+                  hairline: hairline,
+                  dashed: dashed,
+                  borderColor: borderColor,
+                  contentLeftWidth: contentLeftWidth,
+                )
               : null,
         ),
         renderContent(),
         renderLine(
           lineStyles: contentPosition == DSDividerContentTypes.right
-              ? _contentRightLineStyles
+              ? _styles.getContentRightLineStyles(
+                  hairline: hairline,
+                  dashed: dashed,
+                  borderColor: borderColor,
+                  contentRightWidth: contentRightWidth,
+                )
               : null,
         ),
       ],
@@ -145,7 +90,13 @@ class DSDivider extends GetView<ThemeController> {
   /// 分割线
   Widget renderLine({DSViewStyles? lineStyles}) {
     return DSCol(
-      styles: _contentLineStyles.merge(lineStyles),
+      styles: _styles
+          .getContentLineStyles(
+            hairline: hairline,
+            dashed: dashed,
+            borderColor: borderColor,
+          )
+          .merge(lineStyles),
       children: [DSView()],
     );
   }
@@ -156,10 +107,10 @@ class DSDivider extends GetView<ThemeController> {
       return DSView();
     }
     return DSView(
-      styles: _contentStyles,
+      styles: _styles.getContentStyles(),
       children: [
         DSTextView(
-          styles: _contentTextStyles,
+          styles: _styles.getContentTextStyles(textColor: textColor),
           text: text,
         )
       ],
