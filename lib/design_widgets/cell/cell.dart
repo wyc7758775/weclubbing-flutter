@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:weclubbing/commons/controllers/theme_controller.dart';
-import 'package:weclubbing/commons/get_x/get_x.dart';
-import 'package:weclubbing/commons/theme/theme_config.dart';
-
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 单元格
-class DSCell extends GetView<ThemeController> {
+class DSCell extends StatelessWidget {
   /// 构造
-  DSCell({
+  const DSCell({
     Key? key,
     this.title,
     this.titleWidget,
@@ -22,24 +18,15 @@ class DSCell extends GetView<ThemeController> {
     this.leftIconWidget,
     this.rightIcon,
     this.rightIconWidget,
-    bool? border,
+    this.border = true,
     // this.required = false,
     this.center = false,
     this.arrowDirection,
     this.onPress,
     this.onLongPress,
-    this.containerStyles,
-    this.contentContainerStyles,
-    this.leftIconContainerStyles,
-    this.rightIconContainerStyles,
-    this.titleContainerStyles,
-    this.titleStyles,
-    this.valueContainerStyles,
-    this.valueStyles,
-    this.labelContainerStyles,
-    this.labelStyles,
-  })  : border = border ?? true,
-        super(key: key);
+    this.theme,
+    this.styles,
+  }) : super(key: key);
 
   /// 左侧标题
   final String? title;
@@ -75,12 +62,12 @@ class DSCell extends GetView<ThemeController> {
   final Widget? rightIconWidget;
 
   /// 是否显示内边框
-  bool border;
+  final bool border;
 
   /// 是否显示表单必填星号
   // final bool required;
 
-  /// center
+  /// 是否使内容垂直居中
   final bool center;
 
   /// 箭头方向，可选值为 left right up down
@@ -92,106 +79,14 @@ class DSCell extends GetView<ThemeController> {
   /// 长按回调
   final VoidCallback? onLongPress;
 
-  /// 外层样式
-  final DSViewStyles? containerStyles;
+  /// 自定义主题
+  final DSCellTheme? theme;
 
-  /// 内容外层样式
-  final DSViewStyles? contentContainerStyles;
+  /// 自定义样式
+  final DSCellStyles? styles;
 
-  /// 左侧图标外层样式
-  final DSViewStyles? leftIconContainerStyles;
-
-  /// 右侧图标外层样式
-  final DSViewStyles? rightIconContainerStyles;
-
-  /// 标题外层样式
-  final DSViewStyles? titleContainerStyles;
-
-  /// 标题样式
-  final DSTextViewStyles? titleStyles;
-
-  /// 右侧内容外层样式
-  final DSViewStyles? valueContainerStyles;
-
-  /// 右侧内容样式
-  final DSTextViewStyles? valueStyles;
-
-  /// 描述外层样式
-  final DSViewStyles? labelContainerStyles;
-
-  /// 右侧样式
-  final DSTextViewStyles? labelStyles;
-
-  /// 主题配置
-  ThemeConfig get themeConfig =>
-      controller.themeModel.value!.customTheme.themeConfig;
-
-  /// 外层样式
-  DSViewStyles get _containerStyles => DSViewStyles(
-        paddingHorizontal: themeConfig.components.cellHorizontalPadding,
-        backgroundColor: themeConfig.components.cellBackgroundColor,
-      ).merge(containerStyles);
-
-  /// 内容外层样式
-  DSViewStyles get _contentContainerStyles => DSViewStyles(
-        paddingVertical: size == CellSize.normal
-            ? themeConfig.components.cellVerticalPadding
-            : themeConfig.components.cellLargeVerticalPadding,
-        alignItems: DSViewStylesAlignItems.center,
-      ).merge(contentContainerStyles);
-
-  /// 左侧图标外层样式
-  DSViewStyles get _leftIconContainerStyles => DSViewStyles(
-        marginRight: themeConfig.base.spaceXs,
-      ).merge(leftIconContainerStyles);
-
-  /// 右侧图标外层样式
-  DSViewStyles get _rightIconContainerStyles => DSViewStyles(
-        marginLeft: themeConfig.base.spaceXs,
-      ).merge(rightIconContainerStyles);
-
-  /// 标题外层样式
-  DSViewStyles get _titleContainerStyles =>
-      DSViewStyles().merge(titleContainerStyles);
-
-  /// 标题样式
-  DSTextViewStyles get _titleStyles => DSTextViewStyles(
-        color: themeConfig.components.cellTextColor,
-        fontSize: size == CellSize.normal
-            ? themeConfig.components.cellFontSize
-            : themeConfig.components.cellLargeTitleFontSize,
-        // lineHeight: themeConfig.components.cellLineHeight,
-      ).merge(titleStyles);
-
-  /// 右侧内容外层样式
-  DSViewStyles get _valueContainerStyles => DSViewStyles(
-        justifyContent: DSViewStylesJustifyContent.center,
-        alignItems: hasTitle
-            ? DSViewStylesAlignItems.flexEnd
-            : DSViewStylesAlignItems.flexStart,
-      ).merge(valueContainerStyles);
-
-  /// 右侧内容样式
-  DSTextViewStyles get _valueStyles => _titleStyles
-      .copyWith(
-        color: themeConfig.components.cellValueColor,
-      )
-      .merge(valueStyles);
-
-  /// 描述外层样式
-  DSViewStyles get _labelContainerStyles => DSViewStyles(
-        marginTop: !center ? 0 : themeConfig.components.cellLabelMarginBottom,
-        marginBottom: center ? 0 : themeConfig.components.cellLabelMarginBottom,
-      ).merge(labelContainerStyles);
-
-  /// 右侧样式
-  DSTextViewStyles get _labelStyles => DSTextViewStyles(
-        color: themeConfig.components.cellLabelColor,
-        fontSize: size == CellSize.normal
-            ? themeConfig.components.cellLabelFontSize
-            : themeConfig.components.cellLargeLabelFontSize,
-        // lineHeight: themeConfig.components.cellLabelLineHeight,
-      ).merge(labelStyles);
+  /// 当前组件样式(Null Safety)
+  DSCellStyles get _styles => styles ?? DSCellStyles(theme: theme);
 
   /// 是否可点击
   bool get _clickable => onPress != null || onLongPress != null;
@@ -203,7 +98,7 @@ class DSCell extends GetView<ThemeController> {
   Widget build(BuildContext context) {
     final children = [
       DSRow(
-        styles: _contentContainerStyles,
+        styles: _styles.getContentContainerStyles(size),
         children: [
           if (leftIconWidget != null || leftIcon != null) renderLeftIcon(),
           if (hasTitle) renderTitle(),
@@ -219,16 +114,16 @@ class DSCell extends GetView<ThemeController> {
     ];
     if (_clickable) {
       return DSTouchable(
-        styles: _containerStyles,
+        styles: _styles.getContainerStyles(),
         activeOpacity: 1,
-        underlayColor: themeConfig.components.cellActiveColor,
+        underlayColor: _styles.activeTheme.cellActiveColor,
         onPress: onPress,
         onLongPress: onLongPress,
         children: children,
       );
     }
     return DSView(
-      styles: _containerStyles,
+      styles: _styles.getContainerStyles(),
       children: children,
     );
   }
@@ -236,15 +131,15 @@ class DSCell extends GetView<ThemeController> {
   /// 单元格左侧图标
   Widget renderLeftIcon() {
     return DSView(
-      styles: _leftIconContainerStyles,
+      styles: _styles.getLeftIconContainerStyles(),
       children: [
         if (leftIconWidget != null)
           leftIconWidget!
         else if (leftIcon != null)
           DSIcon(
             leftIcon!,
-            size: themeConfig.components.cellIconSize,
-            color: themeConfig.components.cellTextColor,
+            size: _styles.activeTheme.cellIconSize,
+            color: _styles.activeTheme.cellTextColor,
           ),
       ],
     );
@@ -267,21 +162,21 @@ class DSCell extends GetView<ThemeController> {
   /// 单元格左侧图标
   Widget renderRightIcon() {
     return DSView(
-      styles: _rightIconContainerStyles,
+      styles: _styles.getRightIconContainerStyles(),
       children: [
         if (rightIconWidget != null)
           rightIconWidget!
         else if (rightIcon != null)
           DSIcon(
             rightIcon!,
-            size: themeConfig.components.cellIconSize,
-            color: themeConfig.components.cellRightIconColor,
+            size: _styles.activeTheme.cellIconSize,
+            color: _styles.activeTheme.cellRightIconColor,
           )
         else if (arrowDirection != null)
           DSIcon(
             arrowIconData,
-            size: themeConfig.components.cellIconSize,
-            color: themeConfig.components.cellRightIconColor,
+            size: _styles.activeTheme.cellIconSize,
+            color: _styles.activeTheme.cellRightIconColor,
           )
       ],
     );
@@ -290,14 +185,14 @@ class DSCell extends GetView<ThemeController> {
   /// 单元格左侧标题
   Widget renderTitle() {
     return DSCol(
-      styles: _titleContainerStyles,
+      styles: _styles.getTitleContainerStyles(),
       children: [
         if (titleWidget != null)
           titleWidget!
         else if (title != null)
           DSTextView(
             text: title,
-            styles: _titleStyles,
+            styles: _styles.getTitleStyles(size),
           ),
         if (center && (labelWidget != null || label != null)) renderLabel(),
       ],
@@ -307,14 +202,14 @@ class DSCell extends GetView<ThemeController> {
   /// 单元格右侧内容
   Widget renderValue() {
     return DSCol(
-      styles: _valueContainerStyles,
+      styles: _styles.getValueContainerStyles(hasTitle: hasTitle),
       children: [
         if (valueWidget != null)
           valueWidget!
         else if (value != null)
           DSTextView(
             text: value,
-            styles: _valueStyles,
+            styles: _styles.getValueStyles(size),
           ),
       ],
     );
@@ -323,14 +218,14 @@ class DSCell extends GetView<ThemeController> {
   /// 单元格描述信息
   Widget renderLabel() {
     return DSView(
-      styles: _labelContainerStyles,
+      styles: _styles.getLabelContainerStyles(center: center),
       children: [
         if (labelWidget != null)
           labelWidget!
         else if (label != null)
           DSTextView(
             text: label,
-            styles: _labelStyles,
+            styles: _styles.getLabelStyles(size),
           ),
       ],
     );

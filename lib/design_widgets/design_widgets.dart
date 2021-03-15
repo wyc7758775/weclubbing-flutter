@@ -17,8 +17,12 @@ export 'package:weclubbing/design_widgets/button/button_types.dart';
 export 'package:weclubbing/design_widgets/button/button.dart';
 
 /// Cell 单元格
-export 'package:weclubbing/design_widgets/cell/cell_types.dart';
+export 'package:weclubbing/design_widgets/cell/cell_group_theme.dart';
+export 'package:weclubbing/design_widgets/cell/cell_group_styles.dart';
 export 'package:weclubbing/design_widgets/cell/cell_group.dart';
+export 'package:weclubbing/design_widgets/cell/cell_theme.dart';
+export 'package:weclubbing/design_widgets/cell/cell_types.dart';
+export 'package:weclubbing/design_widgets/cell/cell_styles.dart';
 export 'package:weclubbing/design_widgets/cell/cell.dart';
 
 /// Icon 图标
