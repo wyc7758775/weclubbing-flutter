@@ -38,16 +38,16 @@ class CellGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // if (children != null && children!.isNotEmpty) {
-    //   final lastCellIndex = children!.lastIndexWhere((element) {
-    //     return element.runtimeType.toString() == "DSCell";
-    //   });
-    //   final isInLast =
-    //       lastCellIndex != -1 && (lastCellIndex + 1) == children!.length;
-    //   if (isInLast && border && (children![lastCellIndex] as DSCell).border) {
-    //     (children![lastCellIndex] as DSCell).border = false;
-    //   }
-    // }
+    if (children != null && children!.isNotEmpty) {
+      final lastCellIndex = children!.lastIndexWhere((element) {
+        return element.runtimeType.toString() == "DSCell";
+      });
+      final isInLast =
+          lastCellIndex != -1 && (lastCellIndex + 1) == children!.length;
+      if (isInLast && border && (children![lastCellIndex] as DSCell).border) {
+        (children![lastCellIndex] as DSCell).border = false;
+      }
+    }
     return DSView(
       children: [
         if (titleWidget != null || title != null) renderTitle(),

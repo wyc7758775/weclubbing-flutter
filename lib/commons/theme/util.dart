@@ -201,7 +201,7 @@ ThemeData resolveThemeData(
             EdgeInsets.symmetric(horizontal: theme.base.spaceSm)),
         // 设置按钮的大小
         minimumSize: MaterialStateProperty.all(
-            Size(0.0, theme.components.buttonNormalSizeHeight)),
+            Size(0.0, theme.components.buttonTheme.buttonNormalSizeHeight)),
         // 设置边框
         side: MaterialStateProperty.all(BorderSide.none),
         // 外边框装饰 会覆盖 side 配置的样式

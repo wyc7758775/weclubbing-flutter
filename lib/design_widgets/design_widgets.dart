@@ -13,6 +13,8 @@ export 'package:weclubbing/design_widgets/text_view/text_view.dart';
 export 'package:weclubbing/design_widgets/touchable/touchable.dart';
 
 /// Button 按钮
+export 'package:weclubbing/design_widgets/button/button_theme.dart';
+export 'package:weclubbing/design_widgets/button/button_styles.dart';
 export 'package:weclubbing/design_widgets/button/button_types.dart';
 export 'package:weclubbing/design_widgets/button/button.dart';
 
@@ -26,6 +28,7 @@ export 'package:weclubbing/design_widgets/cell/cell_styles.dart';
 export 'package:weclubbing/design_widgets/cell/cell.dart';
 
 /// Icon 图标
+export 'package:weclubbing/design_widgets/icon/icon_theme.dart';
 export 'package:weclubbing/design_widgets/icon/icons.dart';
 export 'package:weclubbing/design_widgets/icon/icon.dart';
 
@@ -44,6 +47,8 @@ export 'package:weclubbing/design_widgets/loading/loading.dart';
 
 /// Display Components(展示组件)
 /// divider 分割线
+export 'package:weclubbing/design_widgets/divider/divider_theme.dart';
+export 'package:weclubbing/design_widgets/divider/divider_styles.dart';
 export 'package:weclubbing/design_widgets/divider/divider_types.dart';
 export 'package:weclubbing/design_widgets/divider/divider.dart';
 

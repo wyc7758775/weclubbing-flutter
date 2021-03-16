@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 单元格
+// ignore: must_be_immutable
 class DSCell extends StatelessWidget {
   /// 构造
-  const DSCell({
+  DSCell({
     Key? key,
     this.title,
     this.titleWidget,
@@ -62,7 +63,7 @@ class DSCell extends StatelessWidget {
   final Widget? rightIconWidget;
 
   /// 是否显示内边框
-  final bool border;
+  bool border;
 
   /// 是否显示表单必填星号
   // final bool required;
@@ -110,7 +111,7 @@ class DSCell extends StatelessWidget {
         ],
       ),
       if (!center && (labelWidget != null || label != null)) renderLabel(),
-      if (border) const DSDivider()
+      if (border) const DSDivider(containerHorizontalPadding: 0)
     ];
     if (_clickable) {
       return DSTouchable(

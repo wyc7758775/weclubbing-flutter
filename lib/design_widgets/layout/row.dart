@@ -9,9 +9,9 @@ class DSRow extends StatelessWidget {
     Key? key,
     this.justify = DSViewStylesJustifyContent.flexStart,
     this.align = DSViewStylesAlignItems.flexStart,
-    this.styles,
     this.onPress,
     this.onLongPress,
+    this.styles,
     required this.children,
   }) : super(key: key);
 
@@ -21,14 +21,14 @@ class DSRow extends StatelessWidget {
   /// 交叉轴对齐方式
   final DSViewStylesAlignItems? align;
 
-  /// 样式
-  final DSViewStyles? styles;
-
   /// 点击后回调
   final VoidCallback? onPress;
 
   /// 长按后回调
   final VoidCallback? onLongPress;
+
+  /// 样式
+  final DSViewStyles? styles;
 
   /// 子元素
   final List<Widget> children;
