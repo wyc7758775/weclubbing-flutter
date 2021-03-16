@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:weclubbing/commons/controllers/theme_controller.dart';
+import 'package:weclubbing/commons/theme/theme_components.dart';
 
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:get/get.dart' as getx;
@@ -25,6 +28,7 @@ enum DSCheckboxDirection {
 
 ///复选框
 class DSCheckbox extends StatefulWidget {
+
   ///复选框
   DSCheckbox(
       {Key? key,
@@ -43,7 +47,7 @@ class DSCheckbox extends StatefulWidget {
       this.labelSize = 14,
       this.iconSize = 20,
       this.checkboxDirection = DSCheckboxDirection.left,
-      this.spacing = 10,
+      this.spacing,
       this.shape = DSCheckboxShape.circle})
       : super(key: key);
 
@@ -114,6 +118,8 @@ class DSCheckBoxState extends State<DSCheckbox> {
         alignItems: DSViewStylesAlignItems.center,
       ).merge(widget.styles);
 
+  final ThemeComponents _themeComponents = Get.find<ThemeController>().themeModel.value!.customTheme.themeConfig.components;
+
   @override
   Widget build(BuildContext context) {
 
@@ -155,7 +161,7 @@ class DSCheckBoxState extends State<DSCheckbox> {
         }
       },
       child: DSView(
-        styles: DSViewStyles(marginLeft: widget.checkboxDirection == DSCheckboxDirection.left ? widget.spacing : 0,marginRight: widget.checkboxDirection == DSCheckboxDirection.right ? widget.spacing : 0,),
+//        styles: DSViewStyles(marginLeft: widget.checkboxDirection == DSCheckboxDirection.left ? (widget.spacing??_themeComponents.checkboxSpacing) : 0,marginRight: widget.checkboxDirection == DSCheckboxDirection.right ? (widget.spacing??_themeComponents.checkboxSpacing) : 0,),
         children: [
           DSTextView(
             text: widget.text,

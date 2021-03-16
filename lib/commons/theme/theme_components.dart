@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 
 /// 设计规范-组件规范
 class ThemeComponents {
@@ -47,6 +48,7 @@ class ThemeComponents {
     required this.buttonDisabledOpacity,
     required this.cellGroupTheme,
     required this.cellTheme,
+    required this.sliderTheme
   });
 
   /// 图标
@@ -108,6 +110,9 @@ class ThemeComponents {
   /// 单元格规范
   final DSCellTheme cellTheme;
 
+  ///slider规范
+  final DSSliderTheme sliderTheme;
+
   /// 属性值
   T? keyValue<T>(String key) {
     final map = toMap();
@@ -159,5 +164,6 @@ class ThemeComponents {
         "buttonDisabledOpacity": buttonDisabledOpacity,
         "DSCellGroupTheme": cellGroupTheme,
         "DSCellTheme": cellTheme,
+        "DSSliderTheme": sliderTheme
       };
 }

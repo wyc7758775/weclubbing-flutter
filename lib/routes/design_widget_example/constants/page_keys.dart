@@ -40,4 +40,7 @@ class DesignWidgetExamplePageKeys {
 
   ///Rate
   static const String designWidgetRateExample = 'designWidgetRateExample';
+
+  ///slider滑块
+  static const String designWidgetSliderExample = 'designWidgetSliderExample';
 }

@@ -50,5 +50,9 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'Rate评分',
     DesignWidgetExamplePageKeys.designWidgetRateExample,
+  ),
+  ExampleModel(
+    'slider滑块',
+    DesignWidgetExamplePageKeys.designWidgetSliderExample,
   )
 ];

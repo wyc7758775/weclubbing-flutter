@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:weclubbing/commons/theme/theme_config.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 
 final _themeColors = ThemeColors(
   primary: const Color(0xFF2F95FB),
@@ -217,6 +218,14 @@ final _themeComponents = ThemeComponents(
     cellLargeTitleFontSize: _themeBase.fontSizeLg,
     cellLargeLabelFontSize: _themeBase.fontSizeMd,
   ),
+  sliderTheme: DSSliderTheme(
+      barHeight: 2.0,
+      activeColor: _themeColors.blue,
+      inActiveColor: _themeColors.gray_3,
+      labelColor: _themeColors.black,
+      labelSize: 10.0,
+      sliderColor: _themeColors.white,
+      sliderSize: 24.0),
 );
 
 final darkThemeConfig = ThemeConfig(
