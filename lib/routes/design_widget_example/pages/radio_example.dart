@@ -5,6 +5,10 @@ import 'package:weclubbing/design_widgets/icon/icon.dart';
 import 'package:weclubbing/design_widgets/icon/icons.dart';
 import 'package:weclubbing/design_widgets/radio/radio.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group.dart';
+import 'package:weclubbing/design_widgets/radio/radio_group_styles.dart';
+import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
+import 'package:weclubbing/design_widgets/radio/radio_styles.dart';
+import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 import 'package:weclubbing/design_widgets/view/view.dart';
@@ -103,7 +107,11 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
               ],
             ),
             DSRadioGroup(
-              checkedColor: Colors.red,
+              styles: DSRadioGroupStyles(
+                  theme: DSRadioGroupTheme(
+                    checkedColor: Colors.red,
+                  )
+              ),
               optionList: ["单选框1", "单选框2"],
             ),
             DSView(
@@ -116,7 +124,11 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
               ],
             ),
             DSRadioGroup(
-              iconSize: 30,
+              styles: DSRadioGroupStyles(
+                  theme: DSRadioGroupTheme(
+                    iconSize: 30,
+                  )
+              ),
               optionList: ["单选框1", "单选框2"],
             ),
             DSView(
@@ -163,7 +175,6 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
             ),
             DSRadioGroup(
               colNum: 3,
-              labelDisabled: false,
               optionList: ["单选框1", "单选框2", "单选框3", "单选框4", "单选框5", "单选框6"],
             ),
           ],

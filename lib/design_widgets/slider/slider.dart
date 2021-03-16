@@ -15,14 +15,6 @@ class DSSlider extends StatefulWidget{
     this.max = 100,
     this.min = 0,
     this.step = 0,
-//    this.barHeight = 2,
-//    this.activeColor = Colors.blue,
-//    this.inActiveColor = Colors.grey,
-//    this.sliderSize = 20,
-//    this.labelColor = Colors.white,
-//    this.sliderColor = Colors.white,
-//    this.labelSize = 10,
-//    this.sliderStyle,
     this.showLabel = false,
     this.drag,
     this.change,
@@ -62,30 +54,6 @@ class DSSlider extends StatefulWidget{
   ///结束拖动时触发
   Function(double? value)? dragEnd;
 
-//  ///自定义滑块形状
-//  DSViewStyles? sliderStyle;
-//
-//  /// 进度条高度
-//  double barHeight;
-//
-//  /// 进度条前景色
-//  Color? activeColor;
-//
-//  /// 进度条背景色
-//  Color? inActiveColor;
-//
-//  ///进度文字颜色
-//  Color labelColor;
-//
-//  ///进度文字大小
-//  double labelSize;
-//
-//  ///滑块颜色
-//  Color sliderColor;
-//
-//  ///滑块大小
-//  double sliderSize;
-
   ///自定义主题
   DSSliderStyles? styles;
 
@@ -110,7 +78,7 @@ class _DSSliderState extends State<DSSlider>{
       height = widget._styles.getContainerStyles().height ?? widget._styles.getSliderStyles().height!;
 
       final Color activeColor = widget.disabled ? widget._styles.activeTheme.activeColor! : widget._styles.activeTheme.activeColor!.withOpacity(0.5);
-      final Color inActiveColor = widget.disabled ? widget._styles.activeTheme.inActiveColor! : widget._styles.activeTheme.inActiveColor!.withOpacity(0.5);
+      final Color inActiveColor = widget.disabled ? widget._styles.activeTheme.inActiveColor! : widget._styles.activeTheme.disableColor;
 
       final double value = (widget.value - widget.min) / (widget.max - widget.min) * 100;
 

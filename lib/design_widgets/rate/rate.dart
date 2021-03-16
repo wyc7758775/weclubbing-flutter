@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/icon/icon.dart';
 import 'package:weclubbing/design_widgets/icon/icons.dart';
+import 'package:weclubbing/design_widgets/rate/rate_style.dart';
 
 ///评分
 class DSRate extends StatefulWidget {
@@ -12,12 +13,8 @@ class DSRate extends StatefulWidget {
       this.rate = 0,
       this.selectedImage,
       this.unSelectedImage,
-      this.selectedColor = Colors.red,
-      this.unSelectedColor = Colors.grey,
-      this.size = 20,
       this.disable = true,
       this.readOnly = false,
-      this.spacing = 5,
       this.allowHalf = false,
       this.styles,
       this.onChange})
@@ -36,40 +33,28 @@ class DSRate extends StatefulWidget {
   ///未选中图标
   Widget? unSelectedImage;
 
-  ///选中颜色
-  Color selectedColor;
-
-  ///未选颜色
-  Color unSelectedColor;
-
-  ///大小
-  double size;
-
   ///禁用
   bool disable;
 
   ///只读
   bool readOnly;
 
-  ///间距
-  double spacing;
-
   ///是否半星
   bool allowHalf;
 
   ///样式
-  DSViewStyles? styles;
+  DSRateStyles? styles;
 
   ///监听分数改变
   Function(double?)? onChange;
+
+  DSRateStyles get _styles => styles ?? DSRateStyles();
 
   @override
   _DSRateState createState() => _DSRateState();
 }
 
 class _DSRateState extends State<DSRate> {
-  DSViewStyles get _containerStyles =>
-      DSViewStyles(display: DSViewStylesDisplay.stack).merge(widget.styles);
 
   DSViewStyles get _rowStyle => DSViewStyles(
       display: DSViewStylesDisplay.flex,
@@ -79,31 +64,23 @@ class _DSRateState extends State<DSRate> {
   double totalLength = 0;
 
   @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    totalLength = widget.size * widget.max + widget.spacing * (widget.max - 1);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        GestureDetector(
-          onHorizontalDragUpdate: _startDrag,
-          child: DSView(
+    totalLength = widget._styles.activeTheme.size! * widget.max + widget._styles.activeTheme.spacing! * (widget.max - 1);
+    return GestureDetector(
+      onHorizontalDragUpdate: _startDrag,
+      child: DSView(
+        styles: widget._styles.getContainerStyles(),
+        children: [
+          DSView(
             styles: _rowStyle,
             children: getUnselectImage(),
           ),
-        ),
-        GestureDetector(
-          onHorizontalDragUpdate: _startDrag,
-          child: DSView(
+          DSView(
             styles: _rowStyle,
             children: getSelectImage(),
-          ),
-        )
-      ],
+          )
+        ],
+      ),
     );
   }
 
@@ -111,8 +88,8 @@ class _DSRateState extends State<DSRate> {
     final Widget unSelectImage = widget.unSelectedImage ??
         DSIcon(
           DSIcons.starO,
-          size: widget.size,
-          color: widget.disable ? widget.unSelectedColor : Colors.grey,
+          size: widget._styles.activeTheme.size,
+          color: widget.disable ? widget._styles.activeTheme.unSelectedColor : widget._styles.activeTheme.disableColor,
         );
     final List<Widget> unSelectList = [];
     for (var index = 0; index < widget.max; index++) {
@@ -121,7 +98,7 @@ class _DSRateState extends State<DSRate> {
           changeRate(index, pos.localPosition);
         },
         child: DSView(
-          styles: DSViewStyles(marginRight: widget.spacing),
+          styles: widget._styles.getStartStyles(),
           children: [unSelectImage],
         ),
       ));
@@ -136,8 +113,8 @@ class _DSRateState extends State<DSRate> {
     final Widget selectedImage = widget.selectedImage ??
         DSIcon(
           DSIcons.star,
-          size: widget.size,
-          color: widget.disable ? widget.selectedColor : Colors.grey,
+          size: widget._styles.activeTheme.size,
+          color: widget.disable ? widget._styles.activeTheme.selectedColor : widget._styles.activeTheme.selectedColor!.withOpacity(0.5),
         );
 
     final List<Widget> selectedList = [];
@@ -147,7 +124,7 @@ class _DSRateState extends State<DSRate> {
           changeRate(i,pos.localPosition);
         },
         child: DSView(
-          styles: DSViewStyles(marginRight: widget.spacing),
+          styles: widget._styles.getStartStyles(),
           children: [selectedImage],
         ),
       ));
@@ -162,9 +139,9 @@ class _DSRateState extends State<DSRate> {
         },
         child: DSView(
           children:[ClipRect(
-            clipper: MyRectClipper(width: surplusCount * widget.size),
+            clipper: MyRectClipper(width: surplusCount * widget._styles.activeTheme.size!),
             child: DSView(
-              styles: DSViewStyles(marginRight: widget.spacing),
+              styles: widget._styles.getStartStyles(),
               children: [selectedImage],
             ),
           )]
@@ -182,7 +159,7 @@ class _DSRateState extends State<DSRate> {
     }
     double count = 1;
     if (widget.allowHalf) {
-      if (loc.dx < widget.size / 2) {
+      if (loc.dx < widget._styles.activeTheme.size! / 2) {
         count = 0.5;
       } else {
         count = 1;

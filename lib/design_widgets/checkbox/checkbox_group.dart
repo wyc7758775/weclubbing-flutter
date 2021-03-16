@@ -3,6 +3,7 @@ import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 
 import '../design_widgets.dart';
 import 'checkbox.dart';
+import 'checkbox_group_styles.dart';
 
 ///复选框组方向
 enum DSCheckboxGroupDirection {
@@ -18,15 +19,13 @@ class DSCheckboxGroup extends StatefulWidget {
   ///复选框组
   DSCheckboxGroup({
     Key? key,
+    this.styles,
     this.checkList,
     this.max = 0,
-    this.iconSize = 20,
-    this.checkedColor = Colors.black,
     this.direction = DSCheckboxGroupDirection.vertical,
     this.disabled = true,
     this.onChange,
     this.colNum = 1,
-    this.justify = DSViewStylesJustifyContent.flexStart,
     this.children,
   })  : assert(children != null),
         assert((checkList ?? []).length == 0 ||
@@ -34,26 +33,31 @@ class DSCheckboxGroup extends StatefulWidget {
         assert(children is List<DSCheckbox>),
         super(key: key);
 
-  ///选中颜色
-  Color? checkedColor;
-  ///Icon大小
-  double? iconSize;
   ///最大可选 默认为0，不限制
   int? max;
+
   ///是否可用
   bool? disabled;
+
   ///选中状态列表
   List<bool?>? checkList;
+
   ///子组件
   List<DSCheckbox>? children;
+
   ///复选框方向
-  DSCheckboxGroupDirection? direction;
+  DSCheckboxGroupDirection direction;
+
   ///复选框选中状态改变回调
   Function(List<bool> ?)? onChange;
+
   ///每行显示数量
   int? colNum;
-  ///主轴对齐方式
-  DSViewStylesJustifyContent? justify;
+
+  ///自定义样式
+  DSCheckboxGroupStyles? styles;
+
+  DSCheckboxGroupStyles get _styles => styles ?? DSCheckboxGroupStyles();
 
   @override
   State<StatefulWidget> createState() {
@@ -63,7 +67,6 @@ class DSCheckboxGroup extends StatefulWidget {
 
 ///复选框组State
 class DSCheckboxGroupState extends State<DSCheckboxGroup> {
-  DSViewStyles? _styles;
 
   @override
   void initState() {
@@ -90,18 +93,12 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
       direction = DSCheckboxGroupDirection.vertical;
       wrap = DSViewStylesFlexWrap.nowrap;
     }
-    _styles = DSViewStyles(
-      flexDirection: direction == DSCheckboxGroupDirection.horizontal ? DSViewStylesFlexDirection.row : DSViewStylesFlexDirection.column ,
-      flexWrap: wrap,
-    );
     List<Widget> list = [];
     List<Widget> rowList = [];
     for(var i=0;i<(widget.children ??[]).length;i++){
       DSCheckbox item = (widget.children ?? [])[i];
 
       item.check = (widget.checkList??[])[i];
-      item.iconSize = widget.iconSize ?? 20;
-      item.checkedColor = widget.checkedColor ?? Colors.black;
 
       list.add(DSView(
         styles: DSViewStyles(marginRight: 10),
@@ -109,15 +106,10 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
           DSCheckbox(
             styles: item.styles,
             text: item.text,
-            iconSize: item.iconSize,
-            labelSize: item.labelSize,
-            labelColor: item.labelColor,
             labelDisabled: item.labelDisabled,
             normalIcon: item.normalIcon,
-            normalColor: item.normalColor,
             check: item.check,
             checkedIcon: item.checkedIcon,
-            checkedColor: item.checkedColor,
             onChange: (check) {
               if (check ?? false) {
                 if ((widget.max ?? 0) > 0) {
@@ -147,11 +139,7 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
 
       if(widget.colNum != 1 && i == ((widget.colNum??0)-1)){
         rowList.add(DSView(
-          styles: DSViewStyles(
-            display: DSViewStylesDisplay.flex,
-            flexDirection: DSViewStylesFlexDirection.row,
-            justifyContent: widget.justify
-          ),
+          styles: widget._styles.getOptionStyles(),
           children: list,
         ));
         list = [];
@@ -161,17 +149,13 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
 
     if(list.length > 0 && widget.colNum != 1){
       rowList.add(DSView(
-        styles: DSViewStyles(
-            display: DSViewStylesDisplay.flex,
-            flexDirection: DSViewStylesFlexDirection.row,
-            justifyContent: widget.justify
-        ),
+        styles: widget._styles.getOptionStyles(),
         children: list,
       ));
     }
 
     return DSView(
-      styles: _styles,
+      styles: widget._styles.getContainerStyles(widget.direction,widget.colNum??0),
       children: widget.colNum == 1 ? list : rowList,
     );
 

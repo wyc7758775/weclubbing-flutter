@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/radio/radio_styles.dart';
+import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate.dart';
+import 'package:weclubbing/design_widgets/rate/rate_style.dart';
+import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 import 'package:weclubbing/design_widgets/view/view.dart';
@@ -72,13 +76,17 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
                 )
               ],
             ),
-            DSRate(
-              rate: 3.2,
-              size: 30,
-              selectedColor: Colors.blue,
-              unSelectedColor: Colors.green,
-              spacing: 15,
-            ),
+//            DSRate(
+//              rate: 3.2,
+//              styles: DSRateStyles(
+//                theme: DSRateTheme(
+//                  size: 30,
+//                  selectedColor: Colors.blue,
+//                  unSelectedColor: Colors.green,
+//                  spacing: 15,
+//                )
+//              ),
+//            ),
             DSView(
               styles: super.titleContainerStyle,
               children: [

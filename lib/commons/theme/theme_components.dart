@@ -1,4 +1,10 @@
+import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
+import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/radio/radio_group.dart';
+import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
+import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
+import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 
 /// 设计规范-组件规范
@@ -8,7 +14,12 @@ class ThemeComponents {
     required this.buttonTheme,
     required this.cellGroupTheme,
     required this.cellTheme,
+    required this.radioTheme,
+    required this.radioGroupTheme,
+    required this.checkboxTheme,
+    required this.checkboxGroupTheme,
     required this.sliderTheme,
+    required this.rateTheme,
     required this.iconTheme,
     required this.dividerTheme,
   });
@@ -22,8 +33,23 @@ class ThemeComponents {
   /// 单元格规范
   final DSCellTheme cellTheme;
 
+  ///单选框规范
+  final DSRadioTheme radioTheme;
+
+  ///单选框组规范
+  final DSRadioGroupTheme radioGroupTheme;
+
+  ///多选框规范
+  final DSCheckboxTheme checkboxTheme;
+
+  ///多选框组规范
+  final DSCheckboxGroupTheme checkboxGroupTheme;
+
   ///slider规范
   final DSSliderTheme sliderTheme;
+
+  ///rate规范
+  final DSRateTheme rateTheme;
 
   /// 图标规范
   final DSIconTheme iconTheme;
@@ -46,7 +72,12 @@ class ThemeComponents {
         "DSIconTheme": iconTheme,
         "DSCellGroupTheme": cellGroupTheme,
         "DSCellTheme": cellTheme,
+        "DSRadioTheme":radioTheme,
         "DSSliderTheme": sliderTheme,
+        "DSRateTheme":rateTheme,
         "DSDividerTheme": dividerTheme,
+        "DSRadioGroupTheme":radioGroupTheme,
+        "DSCheckboxTheme":checkboxTheme,
+        "DSCheckboxGroupTheme":checkboxGroupTheme
       };
 }

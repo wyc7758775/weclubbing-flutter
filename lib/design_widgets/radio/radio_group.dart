@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:weclubbing/design_widgets/radio/radio_group_styles.dart';
+import 'package:weclubbing/design_widgets/radio/radio_styles.dart';
+import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 
 import '../design_widgets.dart';
@@ -18,43 +21,27 @@ class DSRadioGroup extends StatefulWidget {
   ///复选框组
   DSRadioGroup({
     Key? key,
-    this.checkedColor,
+    this.styles,
     this.checkedIcon,
-    this.iconSize = 20,
     this.normalIcon,
-    this.normalColor,
     this.direction = DSRadioGroupDirection.vertical,
     this.disabled = true,
     this.labelDisabled = true,
     this.optionList,
     this.onChange,
     this.colNum = 1,
-    this.justify = DSViewStylesJustifyContent.flexStart,
     this.shape = DSRadioShape.circle,
-    this.labelColor,
-    this.labelSize,
     this.radioDirection = DSRadioDirection.left,
-    this.spacing = 10,
-    this.optionSpacing = 10,
   })  : assert(optionList != null),
         assert(optionList is List<String>),
         assert((optionList??[]).length > 0),
         super(key: key);
 
-  ///选中颜色
-  Color? checkedColor;
-
   ///选中图标
   DSIcon? checkedIcon;
 
-  ///Icon大小
-  double? iconSize;
-
   ///未选中图标
   DSIcon? normalIcon;
-
-  ///未选中颜色
-  Color? normalColor;
 
   ///单选框方向
   DSRadioGroupDirection direction;
@@ -74,26 +61,16 @@ class DSRadioGroup extends StatefulWidget {
   ///每行显示数量
   int? colNum;
 
-  ///主轴对齐方式
-  DSViewStylesJustifyContent? justify;
-
-  ///文字颜色
-  Color? labelColor;
-
-  ///文字大小
-  double? labelSize;
-
   ///图标形状 ，圆形，方形
   DSRadioShape? shape;
 
   ///文字方向
   DSRadioDirection? radioDirection;
 
-  ///图标与文字间距
-  double? spacing;
+  ///外部样式
+  DSRadioGroupStyles? styles;
 
-  ///选项间距离
-  double optionSpacing;
+  DSRadioGroupStyles get _styles => styles ?? DSRadioGroupStyles();
 
   @override
   State<StatefulWidget> createState() {
@@ -103,7 +80,6 @@ class DSRadioGroup extends StatefulWidget {
 
 ///复选框组State
 class DSRadioGroupState extends State<DSRadioGroup> {
-  DSViewStyles? _styles;
 
   ///选中索引
   int _select = -1;
@@ -116,49 +92,33 @@ class DSRadioGroupState extends State<DSRadioGroup> {
 
   @override
   Widget build(BuildContext context) {
-
-    DSRadioGroupDirection direction = widget.direction;
-    DSViewStylesFlexWrap wrap = DSViewStylesFlexWrap.nowrap;
-    if(direction == DSRadioGroupDirection.horizontal){
-      wrap = DSViewStylesFlexWrap.wrap;
-    }
-    if(direction == DSRadioGroupDirection.horizontal && (widget.colNum??0) > 1){
-      direction = DSRadioGroupDirection.vertical;
-      wrap = DSViewStylesFlexWrap.nowrap;
-    }
-    _styles = DSViewStyles(
-      flexDirection: direction == DSRadioGroupDirection.horizontal ? DSViewStylesFlexDirection.row : DSViewStylesFlexDirection.column ,
-      flexWrap: wrap,
-    );
     List<Widget> list = [];
     List<Widget> rowList = [];
     for(var i=0;i<(widget.optionList ??[]).length;i++){
 
-      String item = (widget.optionList ?? [])[i];
-      double marginRight = widget.optionSpacing;
-      double marginBottom = widget.optionSpacing;
-//      if(widget.direction == DSRadioGroupDirection.vertical){
-//        marginBottom = widget.optionSpacing;
-//      }else{
-//        marginRight = widget.optionSpacing;
-//      }
+      final String item = (widget.optionList ?? [])[i];
+      final double marginRight = widget._styles.activeTheme.optionSpacing!;
+      final double marginBottom = widget._styles.activeTheme.optionSpacing!;
       list.add(DSView(
         styles: DSViewStyles(marginRight: marginRight,marginBottom: marginBottom),
         children: [
           DSRadio(
             text: item,
-            disabled: widget.disabled,
-            labelDisabled: widget.labelDisabled,
+            disable: widget.disabled,
+            labelDisable: widget.labelDisabled,
             checked: i == _select,
-            checkedColor: widget.checkedColor,
             checkedIcon: widget.checkedIcon,
             normalIcon: widget.normalIcon,
-            normalColor: widget.normalColor,
-            labelColor: widget.labelColor,
-            iconSize: widget.iconSize,
             shape: widget.shape,
             radioDirection: widget.radioDirection,
-            spacing: widget.spacing,
+            styles: DSRadioStyles(
+              theme: DSRadioTheme(
+                checkedColor: widget._styles.activeTheme.checkedColor,
+                normalColor: widget._styles.activeTheme.normalColor,
+                labelColor: widget._styles.activeTheme.labelColor,
+                iconSize: widget._styles.activeTheme.iconSize,
+              )
+            ),
             onChange: (checked){
               _select = i;
               setState(() {
@@ -171,11 +131,7 @@ class DSRadioGroupState extends State<DSRadioGroup> {
 
       if(widget.colNum != 1 && i == ((widget.colNum??0)-1)){
         rowList.add(DSView(
-          styles: DSViewStyles(
-              display: DSViewStylesDisplay.flex,
-              flexDirection: DSViewStylesFlexDirection.row,
-              justifyContent: widget.justify
-          ),
+          styles: widget._styles.getOptionStyles(),
           children: list,
         ));
         list = [];
@@ -185,17 +141,13 @@ class DSRadioGroupState extends State<DSRadioGroup> {
 
     if(list.length > 0 && widget.colNum != 1){
       rowList.add(DSView(
-        styles: DSViewStyles(
-            display: DSViewStylesDisplay.flex,
-            flexDirection: DSViewStylesFlexDirection.row,
-            justifyContent: widget.justify
-        ),
+        styles: widget._styles.getOptionStyles(),
         children: list,
       ));
     }
 
     return DSView(
-      styles: _styles,
+      styles: widget._styles.getContainerStyles(widget.direction,widget.colNum??0),
       children: widget.colNum == 1 ? list : rowList,
     );
   }

@@ -7,6 +7,7 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:get/get.dart' as getx;
 
 import '../design_widgets.dart';
+import 'checkbox_styles.dart';
 
 ///复选框形状
 enum DSCheckboxShape {
@@ -36,23 +37,17 @@ class DSCheckbox extends StatefulWidget {
       this.onPress,
       this.text,
       this.check = false,
-      this.enable = true,
+      this.disable = true,
       this.labelDisabled = true,
       this.onChange,
       this.checkedIcon,
-      this.checkedColor,
       this.normalIcon,
-      this.normalColor,
-      this.labelColor,
-      this.labelSize = 14,
-      this.iconSize = 20,
       this.checkboxDirection = DSCheckboxDirection.left,
-      this.spacing,
       this.shape = DSCheckboxShape.circle})
       : super(key: key);
 
   /// 样式
-  final DSViewStyles? styles;
+  final DSCheckboxStyles? styles;
 
   /// 点击后回调
   final VoidCallback? onPress;
@@ -61,7 +56,7 @@ class DSCheckbox extends StatefulWidget {
   final String? text;
 
   /// 是否可用
-  final bool? enable;
+  final bool? disable;
 
   /// 文字是否可点击
   final bool? labelDisabled;
@@ -78,29 +73,13 @@ class DSCheckbox extends StatefulWidget {
   ///未选中图标
   DSIcon? normalIcon;
 
-  ///未选中颜色
-  Color? normalColor;
-
-  ///选中颜色
-  Color? checkedColor;
-
-  ///文字颜色
-  Color? labelColor;
-
-  ///文字大小
-  double? labelSize;
-
-  ///图标大小
-  double? iconSize;
-
   ///图标形状 ，圆形，方形
   DSCheckboxShape? shape;
 
   ///文字方向
   DSCheckboxDirection? checkboxDirection;
 
-  ///图标与文字间距
-  double? spacing;
+  DSCheckboxStyles get _styles => styles ?? DSCheckboxStyles();
 
   @override
   State<StatefulWidget> createState() {
@@ -110,15 +89,6 @@ class DSCheckbox extends StatefulWidget {
 
 ///复选框State
 class DSCheckBoxState extends State<DSCheckbox> {
-  DSViewStyles get _containerStyles => DSViewStyles(
-        display: DSViewStylesDisplay.flex,
-        flexWrap: DSViewStylesFlexWrap.wrap,
-        flexDirection: DSViewStylesFlexDirection.row,
-        justifyContent: DSViewStylesJustifyContent.flexStart,
-        alignItems: DSViewStylesAlignItems.center,
-      ).merge(widget.styles);
-
-  final ThemeComponents _themeComponents = Get.find<ThemeController>().themeModel.value!.customTheme.themeConfig.components;
 
   @override
   Widget build(BuildContext context) {
@@ -134,10 +104,10 @@ class DSCheckBoxState extends State<DSCheckbox> {
             widget.shape == DSCheckboxShape.circle
                 ? DSIcons.checked
                 : DSIcons.success,
-            size: widget.iconSize,
-            color: (widget.enable ?? true)
-                ? (widget.checkedColor ?? Colors.blue)
-                : Colors.grey,
+              size: widget._styles.activeTheme.iconSize,
+              color: (widget.disable ?? true)
+                  ? widget._styles.activeTheme.checkedColor
+                  : widget._styles.activeTheme.disableColor,
           );
     }else{
       icon =
@@ -146,10 +116,10 @@ class DSCheckBoxState extends State<DSCheckbox> {
             widget.shape == DSCheckboxShape.circle
                 ? DSIcons.circle
                 : DSIcons.cross,
-            size: widget.iconSize,
-            color: (widget.enable ?? true)
-                ? (widget.normalColor ?? Colors.black)
-                : Colors.grey,
+              size: widget._styles.activeTheme.iconSize,
+              color: (widget.disable ?? true)
+                  ? widget._styles.activeTheme.normalColor
+                  : widget._styles.activeTheme.disableColor,
           );
     }
 
@@ -161,14 +131,11 @@ class DSCheckBoxState extends State<DSCheckbox> {
         }
       },
       child: DSView(
-//        styles: DSViewStyles(marginLeft: widget.checkboxDirection == DSCheckboxDirection.left ? (widget.spacing??_themeComponents.checkboxSpacing) : 0,marginRight: widget.checkboxDirection == DSCheckboxDirection.right ? (widget.spacing??_themeComponents.checkboxSpacing) : 0,),
+        styles: DSViewStyles(marginLeft: widget.checkboxDirection == DSCheckboxDirection.left ? widget._styles.activeTheme.spacing : 0,marginRight: widget.checkboxDirection == DSCheckboxDirection.right ? widget._styles.activeTheme.spacing : 0,),
         children: [
           DSTextView(
             text: widget.text,
-            styles: DSTextViewStyles(
-                color: (widget.enable ?? true)
-                    ? (widget.labelColor ?? Colors.black)
-                    : Colors.grey),
+            styles: widget._styles.getLabelStyles(widget.disable!),
           )
         ],
       ),
@@ -183,14 +150,14 @@ class DSCheckBoxState extends State<DSCheckbox> {
     return DSTouchable(
       onPress: _click,
       child: DSView(
-        styles: _containerStyles,
+        styles: widget._styles.getContainerStyles(),
         children: children,
       ),
     );
   }
 
   void _click() {
-    if (!(widget.enable ?? true)) {
+    if (!(widget.disable ?? true)) {
       return;
     }
     widget.check = !(widget.check ?? false);

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:weclubbing/design_widgets/radio/radio_styles.dart';
 
 import '../design_widgets.dart';
 
@@ -29,24 +30,18 @@ class DSRadio extends StatefulWidget{
     this.styles,
     this.onPress,
     this.text,
-    this.disabled,
-    this.labelDisabled,
+    this.disable = true,
+    this.labelDisable,
     this.checked,
     this.onChange,
     this.checkedIcon,
-    this.normalColor,
     this.normalIcon,
-    this.checkedColor,
-    this.labelColor,
-    this.labelSize,
-    this.iconSize,
     this.shape,
     this.radioDirection = DSRadioDirection.left,
-    this.spacing = 10
   }):super(key: key);
 
   /// 样式
-  final DSViewStyles? styles;
+  final DSRadioStyles? styles;
 
   /// 点击后回调
   final VoidCallback? onPress;
@@ -55,10 +50,10 @@ class DSRadio extends StatefulWidget{
   final String? text;
 
   /// 是否可用
-  final bool? disabled;
+  final bool? disable;
 
   /// 文字是否可点击
-  final bool? labelDisabled;
+  final bool? labelDisable;
 
   /// 是否选中
   bool? checked;
@@ -72,29 +67,13 @@ class DSRadio extends StatefulWidget{
   ///未选中图标
   DSIcon? normalIcon;
 
-  ///未选中颜色
-  Color? normalColor;
-
-  ///选中颜色
-  Color? checkedColor;
-
-  ///文字颜色
-  Color? labelColor;
-
-  ///文字大小
-  double? labelSize;
-
-  ///图标大小
-  double? iconSize;
-
   ///图标形状 ，圆形，方形
   DSRadioShape? shape;
 
   ///文字方向
   DSRadioDirection? radioDirection;
 
-  ///图标与文字间距
-  double? spacing;
+  DSRadioStyles get _styles => styles ?? DSRadioStyles();
 
   @override
   State<StatefulWidget> createState() {
@@ -105,14 +84,6 @@ class DSRadio extends StatefulWidget{
 
 ///单选框state
 class DSRadioState extends State<DSRadio>{
-
-  DSViewStyles get _containerStyles => DSViewStyles(
-    display: DSViewStylesDisplay.flex,
-    flexWrap: DSViewStylesFlexWrap.wrap,
-    flexDirection: DSViewStylesFlexDirection.row,
-    justifyContent: DSViewStylesJustifyContent.flexStart,
-    alignItems: DSViewStylesAlignItems.center,
-  ).merge(widget.styles);
 
   @override
   Widget build(BuildContext context) {
@@ -127,10 +98,10 @@ class DSRadioState extends State<DSRadio>{
             widget.shape == DSRadioShape.circle
                 ? DSIcons.checked
                 : DSIcons.success,
-            size: widget.iconSize,
-            color: (widget.disabled ?? true)
-                ? (widget.checkedColor ?? Colors.blue)
-                : Colors.grey,
+            size: widget._styles.activeTheme.iconSize,
+            color: (widget.disable ?? true)
+                ? widget._styles.activeTheme.checkedColor
+                : widget._styles.activeTheme.disableColor,
           );
     }else{
       icon =
@@ -139,29 +110,26 @@ class DSRadioState extends State<DSRadio>{
             widget.shape == DSRadioShape.circle
                 ? DSIcons.circle
                 : DSIcons.cross,
-            size: widget.iconSize,
-            color: (widget.disabled ?? true)
-                ? (widget.normalColor ?? Colors.black)
-                : Colors.grey,
+            size: widget._styles.activeTheme.iconSize,
+            color: (widget.disable ?? true)
+                ? widget._styles.activeTheme.normalColor
+                : widget._styles.activeTheme.disableColor,
           );
     }
 
     children.add(icon);
     children.add(DSTouchable(
       onPress: () {
-        if (widget.labelDisabled ?? true) {
+        if (widget.labelDisable ?? true) {
           _click();
         }
       },
       child: DSView(
-        styles: DSViewStyles(marginLeft: widget.radioDirection == DSRadioDirection.left ? widget.spacing : 0,marginRight: widget.radioDirection == DSRadioDirection.right ? widget.spacing : 0,),
+        styles: DSViewStyles(marginLeft: widget.radioDirection == DSRadioDirection.left ? widget._styles.activeTheme.spacing : 0,marginRight: widget.radioDirection == DSRadioDirection.right ? widget._styles.activeTheme.spacing : 0,),
         children: [
           DSTextView(
             text: widget.text,
-            styles: DSTextViewStyles(
-                color: (widget.disabled ?? true)
-                    ? (widget.labelColor ?? Colors.black)
-                    : Colors.grey),
+            styles: widget._styles.getLabelStyles(widget.disable!),
           )
         ],
       ),
@@ -176,14 +144,14 @@ class DSRadioState extends State<DSRadio>{
     return DSTouchable(
       onPress: _click,
       child: DSView(
-        styles: _containerStyles,
+        styles: widget._styles.getContainerStyles(),
         children: children,
       ),
     );
   }
 
   void _click() {
-    if (!(widget.disabled ?? true)) {
+    if (!(widget.disable ?? true)) {
       return;
     }
     widget.checked = true;

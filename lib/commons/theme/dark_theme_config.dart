@@ -3,7 +3,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:weclubbing/commons/theme/theme_config.dart';
+import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
+import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
+import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
+import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 
 final _themeColors = ThemeColors(
@@ -213,7 +218,48 @@ final _themeComponents = ThemeComponents(
     cellLargeTitleFontSize: _themeBase.fontSizeLg,
     cellLargeLabelFontSize: _themeBase.fontSizeMd,
   ),
+  radioTheme:DSRadioTheme(
+      spacing: 10.0,
+      iconSize: 20.0,
+      checkedColor: _themeColors.blue,
+      normalColor: _themeColors.gray_5,
+      labelColor: _themeBase.textColor,
+      labelSize: 14.0,
+      disableColor: _themeColors.gray_2
+  ),
+  radioGroupTheme: DSRadioGroupTheme(
+      spacing: 10.0,
+      iconSize: 20.0,
+      checkedColor: _themeColors.blue,
+      normalColor: _themeColors.gray_5,
+      labelColor: _themeBase.textColor,
+      labelSize: 14.0,
+      disableColor: _themeColors.gray_3,
+      optionSpacing: 10.0,
+      justify: DSViewStylesJustifyContent.spaceBetween
+  ),
+  checkboxTheme: DSCheckboxTheme(
+      spacing: 10.0,
+      iconSize: 20.0,
+      checkedColor: _themeColors.blue,
+      normalColor: _themeColors.gray_5,
+      labelColor: _themeBase.textColor,
+      labelSize: 14.0,
+      disableColor: _themeColors.gray_3
+  ),
+  checkboxGroupTheme: DSCheckboxGroupTheme(
+      spacing: 10.0,
+      iconSize: 20.0,
+      checkedColor: _themeColors.blue,
+      normalColor: _themeColors.gray_5,
+      labelColor: _themeBase.textColor,
+      labelSize: 14.0,
+      disableColor: _themeColors.gray_3,
+      optionSpacing: 10.0,
+      justify: DSViewStylesJustifyContent.spaceBetween
+  ),
   sliderTheme: DSSliderTheme(
+      disableColor:_themeColors.gray_2,
       barHeight: 2.0,
       activeColor: _themeColors.blue,
       inActiveColor: _themeColors.gray_3,
@@ -221,6 +267,13 @@ final _themeComponents = ThemeComponents(
       labelSize: 10.0,
       sliderColor: _themeColors.white,
       sliderSize: 24.0),
+  rateTheme: DSRateTheme(
+      spacing: 5.0,
+      selectedColor: _themeColors.red,
+      unSelectedColor: _themeColors.gray_3,
+      size: 20.0,
+      disableColor: _themeColors.gray_2
+  ),
   iconTheme: DSIconTheme(
     iconSize12: 12.0,
     iconSize16: 16.0,
