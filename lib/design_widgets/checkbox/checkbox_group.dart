@@ -84,7 +84,7 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
       }
     }
 
-    DSCheckboxGroupDirection direction = widget.direction?? DSCheckboxGroupDirection.vertical;
+    DSCheckboxGroupDirection direction = widget.direction;
     DSViewStylesFlexWrap wrap = DSViewStylesFlexWrap.nowrap;
     if(direction == DSCheckboxGroupDirection.horizontal){
       wrap = DSViewStylesFlexWrap.wrap;
