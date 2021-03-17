@@ -1,5 +1,3 @@
-// ignore_for_file: public_member_api_docs
-
 import 'package:flutter/material.dart';
 
 import 'package:weclubbing/commons/theme/theme_config.dart';
@@ -237,8 +235,81 @@ final _themeComponents = ThemeComponents(
     imageErrorIconSize: 32.0,
     imageErrorIconColor: _themeColors.gray_4,
   ),
+  toastTheme: DSToastTheme(
+      labelColor: _themeColors.white,
+      labelSize: 14.0,
+      backgroundColor: const Color(0xAA000000),
+      borderRadius: 20.0,
+      borderColor: const Color(0x00000000),
+      borderWidth: 0,
+      iconSize: 44.0,
+      iconColor: _themeColors.white,
+      progressColor: _themeColors.white,
+      progressWidth: 2.0,
+      minHeight: 150,
+      minWidth: 150,
+      marginHorizontal: 20,
+      paddingHorizontal: 15,
+      paddingVertical: 10),
 
   /// Form Components(表单组件)
+  checkboxGroupTheme: DSCheckboxGroupTheme(
+    spacing: 10.0,
+    iconSize: 20.0,
+    checkedColor: _themeColors.blue,
+    normalColor: _themeColors.gray_5,
+    labelColor: _themeBase.textColor,
+    labelSize: 14.0,
+    disableColor: _themeColors.gray_3,
+    optionSpacing: 10.0,
+    justify: DSViewStylesJustifyContent.spaceBetween,
+  ),
+  checkboxTheme: DSCheckboxTheme(
+    spacing: 10.0,
+    iconSize: 20.0,
+    checkedColor: _themeColors.blue,
+    normalColor: _themeColors.gray_5,
+    labelColor: _themeBase.textColor,
+    labelSize: 14.0,
+    disableColor: _themeColors.gray_3,
+  ),
+  radioGroupTheme: DSRadioGroupTheme(
+    spacing: 10.0,
+    iconSize: 20.0,
+    checkedColor: _themeColors.blue,
+    normalColor: _themeColors.gray_5,
+    labelColor: _themeBase.textColor,
+    labelSize: 14.0,
+    disableColor: _themeColors.gray_3,
+    optionSpacing: 10.0,
+    justify: DSViewStylesJustifyContent.spaceBetween,
+  ),
+  radioTheme: DSRadioTheme(
+    spacing: 10.0,
+    iconSize: 20.0,
+    checkedColor: _themeColors.blue,
+    normalColor: _themeColors.gray_5,
+    labelColor: _themeBase.textColor,
+    labelSize: 14.0,
+    disableColor: _themeColors.gray_3,
+  ),
+  rateTheme: DSRateTheme(
+    spacing: 5.0,
+    selectedColor: _themeColors.red,
+    unSelectedColor: _themeColors.gray_5,
+    size: 20.0,
+    disableColor: _themeColors.gray_3,
+  ),
+  sliderTheme: DSSliderTheme(
+    disableColor: _themeColors.gray_2,
+    barHeight: 2.0,
+    activeColor: _themeColors.blue,
+    inActiveColor: _themeColors.gray_5,
+    labelColor: _themeColors.black,
+    labelSize: 10.0,
+    sliderColor: _themeColors.white,
+    sliderSize: 24.0,
+  ),
 
   /// Action Components(反馈组件)
   loadingTheme: DSLoadingTheme(
@@ -262,76 +333,9 @@ final _themeComponents = ThemeComponents(
   ),
 
   /// Navigation Components(导航组件)
-
-  toastTheme: DSToastTheme(
-      labelColor: _themeColors.white,
-      labelSize: 14.0,
-      backgroundColor: const Color(0xAA000000),
-      borderRadius: 20.0,
-      borderColor: const Color(0x00000000),
-      borderWidth: 0,
-      iconSize: 44.0,
-      iconColor: _themeColors.white,
-      progressColor: _themeColors.white,
-      progressWidth: 2.0,
-      minHeight: 150,
-      minWidth: 150,
-      marginHorizontal: 20,
-      paddingHorizontal: 15,
-      paddingVertical: 10),
-  radioTheme: DSRadioTheme(
-      spacing: 10.0,
-      iconSize: 20.0,
-      checkedColor: _themeColors.blue,
-      normalColor: _themeColors.gray_5,
-      labelColor: _themeBase.textColor,
-      labelSize: 14.0,
-      disableColor: _themeColors.gray_3),
-  radioGroupTheme: DSRadioGroupTheme(
-      spacing: 10.0,
-      iconSize: 20.0,
-      checkedColor: _themeColors.blue,
-      normalColor: _themeColors.gray_5,
-      labelColor: _themeBase.textColor,
-      labelSize: 14.0,
-      disableColor: _themeColors.gray_3,
-      optionSpacing: 10.0,
-      justify: DSViewStylesJustifyContent.spaceBetween),
-  checkboxTheme: DSCheckboxTheme(
-      spacing: 10.0,
-      iconSize: 20.0,
-      checkedColor: _themeColors.blue,
-      normalColor: _themeColors.gray_5,
-      labelColor: _themeBase.textColor,
-      labelSize: 14.0,
-      disableColor: _themeColors.gray_3),
-  checkboxGroupTheme: DSCheckboxGroupTheme(
-      spacing: 10.0,
-      iconSize: 20.0,
-      checkedColor: _themeColors.blue,
-      normalColor: _themeColors.gray_5,
-      labelColor: _themeBase.textColor,
-      labelSize: 14.0,
-      disableColor: _themeColors.gray_3,
-      optionSpacing: 10.0,
-      justify: DSViewStylesJustifyContent.spaceBetween),
-  sliderTheme: DSSliderTheme(
-      disableColor: _themeColors.gray_2,
-      barHeight: 2.0,
-      activeColor: _themeColors.blue,
-      inActiveColor: _themeColors.gray_5,
-      labelColor: _themeColors.black,
-      labelSize: 10.0,
-      sliderColor: _themeColors.white,
-      sliderSize: 24.0),
-  rateTheme: DSRateTheme(
-      spacing: 5.0,
-      selectedColor: _themeColors.red,
-      unSelectedColor: _themeColors.gray_5,
-      size: 20.0,
-      disableColor: _themeColors.gray_3),
 );
 
+/// 亮色主题配置
 final lightThemeConfig = ThemeConfig(
   colors: _themeColors,
   base: _themeBase,

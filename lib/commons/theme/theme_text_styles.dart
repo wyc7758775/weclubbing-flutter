@@ -1,9 +1,21 @@
-// ignore_for_file: public_member_api_docs
-
 import 'package:flutter/material.dart';
 
 /// 设计规范-视觉-字体样式规范
 class ThemeTextStyles {
+  /// 构造
+  ThemeTextStyles({
+    required this.t10,
+    required this.t9,
+    required this.t8,
+    required this.t7,
+    required this.t6,
+    required this.t5,
+    required this.t4,
+    required this.t3,
+    required this.t2,
+    required this.t1,
+  });
+
   /// 超大标题
   /// Bold 17pt 26H 600
   final TextStyle t10;
@@ -43,17 +55,4 @@ class ThemeTextStyles {
   /// 辅助文字3 最小阅读文字
   /// Medium 10pt 15H 500
   final TextStyle t1;
-
-  ThemeTextStyles({
-    required this.t10,
-    required this.t9,
-    required this.t8,
-    required this.t7,
-    required this.t6,
-    required this.t5,
-    required this.t4,
-    required this.t3,
-    required this.t2,
-    required this.t1,
-  });
 }

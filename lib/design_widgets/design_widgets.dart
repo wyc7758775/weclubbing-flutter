@@ -42,7 +42,38 @@ export 'package:weclubbing/design_widgets/image/image.dart';
 export 'package:weclubbing/design_widgets/layout/row.dart';
 export 'package:weclubbing/design_widgets/layout/col.dart';
 
+/// Toast
+export 'package:weclubbing/design_widgets/toast/toast_theme.dart';
+export 'package:weclubbing/design_widgets/toast/toast_styles.dart';
+export 'package:weclubbing/design_widgets/toast/toast.dart';
+
 /// Form Components(表单组件)
+
+/// Checkbox(多选框)
+export 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
+export 'package:weclubbing/design_widgets/checkbox/checkbox_group_styles.dart';
+export 'package:weclubbing/design_widgets/checkbox/checkbox_group.dart';
+export 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
+export 'package:weclubbing/design_widgets/checkbox/checkbox_styles.dart';
+export 'package:weclubbing/design_widgets/checkbox/checkbox.dart';
+
+/// Radio(单选)
+export 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
+export 'package:weclubbing/design_widgets/radio/radio_group_styles.dart';
+export 'package:weclubbing/design_widgets/radio/radio_group.dart';
+export 'package:weclubbing/design_widgets/radio/radio_theme.dart';
+export 'package:weclubbing/design_widgets/radio/radio_styles.dart';
+export 'package:weclubbing/design_widgets/radio/radio.dart';
+
+/// Rate评分
+export 'package:weclubbing/design_widgets/rate/rate_theme.dart';
+export 'package:weclubbing/design_widgets/rate/rate_style.dart';
+export 'package:weclubbing/design_widgets/rate/rate.dart';
+
+/// Slider(滑块)
+export 'package:weclubbing/design_widgets/slider/slider_theme.dart';
+export 'package:weclubbing/design_widgets/slider/slider_styles.dart';
+export 'package:weclubbing/design_widgets/slider/slider.dart';
 
 /// Action Components(反馈组件)
 
@@ -57,41 +88,10 @@ export 'package:weclubbing/design_widgets/loading/loading.dart';
 
 /// Display Components(展示组件)
 
-/// divider 分割线
+/// Divider 分割线
 export 'package:weclubbing/design_widgets/divider/divider_theme.dart';
 export 'package:weclubbing/design_widgets/divider/divider_styles.dart';
 export 'package:weclubbing/design_widgets/divider/divider_types.dart';
 export 'package:weclubbing/design_widgets/divider/divider.dart';
 
 /// Navigation Components(导航组件)
-
-///toast
-export 'package:weclubbing/design_widgets/toast/toast.dart';
-export 'package:weclubbing/design_widgets/toast/toast_styles.dart';
-export 'package:weclubbing/design_widgets/toast/toast_theme.dart';
-
-///checkbox(多选框)
-export 'package:weclubbing/design_widgets/checkbox/checkbox.dart';
-export 'package:weclubbing/design_widgets/checkbox/checkbox_group.dart';
-export 'package:weclubbing/design_widgets/checkbox/checkbox_styles.dart';
-export 'package:weclubbing/design_widgets/checkbox/checkbox_group_styles.dart';
-export 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
-export 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
-
-///radio(单选)
-export 'package:weclubbing/design_widgets/radio/radio.dart';
-export 'package:weclubbing/design_widgets/radio/radio_group.dart';
-export 'package:weclubbing/design_widgets/radio/radio_theme.dart';
-export 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
-export 'package:weclubbing/design_widgets/radio/radio_styles.dart';
-export 'package:weclubbing/design_widgets/radio/radio_group_styles.dart';
-
-///rate评分
-export 'package:weclubbing/design_widgets/rate/rate.dart';
-export 'package:weclubbing/design_widgets/rate/rate_style.dart';
-export 'package:weclubbing/design_widgets/rate/rate_theme.dart';
-
-///slider(滑块)
-export 'package:weclubbing/design_widgets/slider/slider.dart';
-export 'package:weclubbing/design_widgets/slider/slider_styles.dart';
-export 'package:weclubbing/design_widgets/slider/slider_theme.dart';

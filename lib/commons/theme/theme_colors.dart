@@ -1,34 +1,8 @@
-// ignore_for_file: public_member_api_docs
-
 import 'package:flutter/material.dart';
 
 /// 设计规范-视觉-颜色规范
 class ThemeColors {
-  /// 主要颜色
-  final Color primary; // 主要品牌色
-
-  /// 次要颜色
-  final Color secondary; // 次要品牌色
-
-  /// 中性颜色
-  final Color gray_1; // 背景色
-  final Color gray_2; // 边框、线色
-  final Color gray_3; // 文字色，指 disable、提示文字等
-  final Color gray_4; // 文字色，指辅助、说明文字
-  final Color gray_5; // 文字色，指主文字2
-  final Color gray_6; // 文字色，指主文字1
-  final Color black; // 黑色
-  final Color white; // 白色
-
-  /// 功能颜色
-  final Color red; // 警示色，强调色，报错颜色
-  final Color green; // 成功色
-  final Color blue; // 主要色
-  final Color orange; // 辅助色，价格色，玩法tag色
-
-  /// 透明颜色
-  Color transparent = Colors.transparent; // 透明色
-
+  /// 构造
   ThemeColors({
     required this.primary,
     required this.secondary,
@@ -45,6 +19,53 @@ class ThemeColors {
     required this.blue,
     required this.orange,
   });
+
+  /// 主要颜色
+  /// 主要品牌色
+  final Color primary;
+
+  /// 次要颜色
+  /// 次要品牌色
+  final Color secondary;
+
+  /// 中性颜色
+  /// 背景色
+  final Color gray_1;
+
+  /// 边框、线色
+  final Color gray_2;
+
+  /// 文字色，指 disable、提示文字等
+  final Color gray_3;
+
+  /// 文字色，指辅助、说明文字
+  final Color gray_4;
+
+  /// 文字色，指主文字2
+  final Color gray_5;
+
+  /// 文字色，指主文字1
+  final Color gray_6;
+
+  /// 黑色
+  final Color black;
+
+  /// 白色
+  final Color white;
+
+  /// 功能颜色
+  final Color red; // 警示色，强调色，报错颜色
+  /// 成功色
+  final Color green;
+
+  /// 主要色
+  final Color blue;
+
+  /// 辅助色，价格色，玩法tag色
+  final Color orange;
+
+  /// 透明颜色
+  Color transparent = Colors.transparent; // 透明色
 
   /// 属性值
   T? keyValue<T>(String key) {

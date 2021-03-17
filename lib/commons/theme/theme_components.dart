@@ -17,8 +17,15 @@ class ThemeComponents {
     required this.cellTheme,
     required this.iconTheme,
     required this.imageTheme,
+    required this.toastTheme,
 
     /// Form Components(表单组件)
+    required this.checkboxGroupTheme,
+    required this.checkboxTheme,
+    required this.radioTheme,
+    required this.radioGroupTheme,
+    required this.rateTheme,
+    required this.sliderTheme,
 
     /// Action Components(反馈组件)
     required this.loadingTheme,
@@ -27,14 +34,6 @@ class ThemeComponents {
     required this.dividerTheme,
 
     /// Navigation Components(导航组件)
-
-    required this.toastTheme,
-    required this.radioTheme,
-    required this.radioGroupTheme,
-    required this.checkboxTheme,
-    required this.checkboxGroupTheme,
-    required this.sliderTheme,
-    required this.rateTheme,
   });
 
   /// Basic Components(基础组件)
@@ -54,7 +53,28 @@ class ThemeComponents {
   /// 图片规范
   final DSImageTheme imageTheme;
 
+  /// 轻提示规范
+  final DSToastTheme toastTheme;
+
   /// Form Components(表单组件)
+
+  /// 多选框组规范
+  final DSCheckboxGroupTheme checkboxGroupTheme;
+
+  /// 多选框规范
+  final DSCheckboxTheme checkboxTheme;
+
+  /// 单选框组规范
+  final DSRadioGroupTheme radioGroupTheme;
+
+  /// 单选框规范
+  final DSRadioTheme radioTheme;
+
+  /// 评分规范
+  final DSRateTheme rateTheme;
+
+  /// 滑块规范
+  final DSSliderTheme sliderTheme;
 
   /// Action Components(反馈组件)
 
@@ -66,28 +86,6 @@ class ThemeComponents {
   final DSDividerTheme dividerTheme;
 
   /// Navigation Components(导航组件)
-
-  /// 单选框规范
-  ///toast规范
-  final DSToastTheme toastTheme;
-
-  ///单选框规范
-  final DSRadioTheme radioTheme;
-
-  /// 单选框组规范
-  final DSRadioGroupTheme radioGroupTheme;
-
-  /// 多选框规范
-  final DSCheckboxTheme checkboxTheme;
-
-  /// 多选框组规范
-  final DSCheckboxGroupTheme checkboxGroupTheme;
-
-  /// slider规范
-  final DSSliderTheme sliderTheme;
-
-  /// rate规范
-  final DSRateTheme rateTheme;
 
   /// 属性值
   T? keyValue<T>(String key) {
@@ -106,8 +104,15 @@ class ThemeComponents {
         "DSCellTheme": cellTheme,
         "DSIconTheme": iconTheme,
         "DSImageTheme": imageTheme,
+        "DSToastTheme": toastTheme,
 
         /// Form Components(表单组件)
+        "DSCheckboxGroupTheme": checkboxGroupTheme,
+        "DSCheckboxTheme": checkboxTheme,
+        "DSRadioGroupTheme": radioGroupTheme,
+        "DSRadioTheme": radioTheme,
+        "DSRateTheme": rateTheme,
+        "DSSliderTheme": sliderTheme,
 
         /// Action Components(反馈组件)
         "DSLoadingTheme": loadingTheme,
@@ -116,13 +121,5 @@ class ThemeComponents {
         "DSDividerTheme": dividerTheme,
 
         /// Navigation Components(导航组件)
-
-        "DSRadioTheme": radioTheme,
-        "DSSliderTheme": sliderTheme,
-        "DSRateTheme": rateTheme,
-        "DSRadioGroupTheme": radioGroupTheme,
-        "DSCheckboxTheme": checkboxTheme,
-        "DSCheckboxGroupTheme": checkboxGroupTheme,
-        "DSToastTheme": toastTheme,
       };
 }
