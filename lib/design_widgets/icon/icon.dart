@@ -46,8 +46,13 @@ class DSIcon extends StatelessWidget {
   /// 长按回调
   final VoidCallback? onLongPress;
 
-  /// 样式
+  /// 自定义样式
   final DSViewStyles? styles;
+
+  /// 当前组件样式(Null Safety)
+  DSViewStyles get _styles => DSViewStyles(
+        justifyContentSize: DSViewStylesJustifyContentSize.min,
+      ).merge(styles);
 
   /// 构建渲染
   @override
@@ -61,12 +66,12 @@ class DSIcon extends StatelessWidget {
     );
     if (onPress != null || onLongPress != null) {
       return DSTouchable(
-        styles: styles,
+        styles: _styles,
         onPress: onPress,
         onLongPress: onLongPress,
         child: iconElement,
       );
     }
-    return DSView(styles: styles, children: [iconElement]);
+    return DSView(styles: _styles, children: [iconElement]);
   }
 }

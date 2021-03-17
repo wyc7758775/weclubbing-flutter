@@ -6,6 +6,69 @@ import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 /// 容器视图样式
 class DSViewStyles with Diagnosticable {
   ///
+  DSViewStyles({
+    this.alignItems,
+    this.borderBottomWidth,
+    this.borderLeftWidth,
+    this.borderRightWidth,
+    this.borderTopWidth,
+    this.borderWidth,
+    this.bottom,
+    this.display = DSViewStylesDisplay.flex,
+    this.flex,
+    this.flexDirection,
+    this.flexWrap = DSViewStylesFlexWrap.nowrap,
+    this.height,
+    this.justifyContent,
+    this.justifyContentSize,
+    this.left,
+    this.margin,
+    this.marginBottom,
+    this.marginHorizontal,
+    this.marginLeft,
+    this.marginRight,
+    this.marginTop,
+    this.marginVertical,
+    this.maxHeight,
+    this.maxWidth,
+    this.minHeight,
+    this.minWidth,
+    this.overflow = DSViewStylesOverflow.visible,
+    this.padding,
+    this.paddingBottom,
+    this.paddingHorizontal,
+    this.paddingLeft,
+    this.paddingRight,
+    this.paddingTop,
+    this.paddingVertical,
+    this.position = DSViewStylesPosition.relative,
+    this.right,
+    this.textDirection = DSViewStylesTextDirection.ltr,
+    this.top,
+    this.verticalDirection = DSViewStylesVerticalDirection.down,
+    this.width,
+    this.zIndex = 0,
+    this.shadow,
+    this.shadows,
+    this.backgroundColor,
+    this.backgroundGradient,
+    this.backgroundImage,
+    this.borderBottomColor,
+    this.borderBottomLeftRadius,
+    this.borderBottomRightRadius,
+    this.borderColor,
+    this.borderLeftColor,
+    this.borderRadius,
+    this.borderRightColor,
+    this.borderStyle,
+    this.borderTopColor,
+    this.borderTopLeftRadius,
+    this.borderTopRightRadius,
+    this.opacity,
+    this.elevation,
+  });
+
+  ///
   final DSViewStylesAlignItems? alignItems;
 
   ///
@@ -182,69 +245,6 @@ class DSViewStyles with Diagnosticable {
   ///
   final double? elevation;
 
-  ///
-  DSViewStyles({
-    this.alignItems,
-    this.borderBottomWidth,
-    this.borderLeftWidth,
-    this.borderRightWidth,
-    this.borderTopWidth,
-    this.borderWidth,
-    this.bottom,
-    this.display = DSViewStylesDisplay.flex,
-    this.flex,
-    this.flexDirection,
-    this.flexWrap = DSViewStylesFlexWrap.nowrap,
-    this.height,
-    this.justifyContent,
-    this.justifyContentSize,
-    this.left,
-    this.margin,
-    this.marginBottom,
-    this.marginHorizontal,
-    this.marginLeft,
-    this.marginRight,
-    this.marginTop,
-    this.marginVertical,
-    this.maxHeight,
-    this.maxWidth,
-    this.minHeight,
-    this.minWidth,
-    this.overflow = DSViewStylesOverflow.visible,
-    this.padding,
-    this.paddingBottom,
-    this.paddingHorizontal,
-    this.paddingLeft,
-    this.paddingRight,
-    this.paddingTop,
-    this.paddingVertical,
-    this.position = DSViewStylesPosition.relative,
-    this.right,
-    this.textDirection = DSViewStylesTextDirection.ltr,
-    this.top,
-    this.verticalDirection = DSViewStylesVerticalDirection.down,
-    this.width,
-    this.zIndex = 0,
-    this.shadow,
-    this.shadows,
-    this.backgroundColor,
-    this.backgroundGradient,
-    this.backgroundImage,
-    this.borderBottomColor,
-    this.borderBottomLeftRadius,
-    this.borderBottomRightRadius,
-    this.borderColor,
-    this.borderLeftColor,
-    this.borderRadius,
-    this.borderRightColor,
-    this.borderStyle,
-    this.borderTopColor,
-    this.borderTopLeftRadius,
-    this.borderTopRightRadius,
-    this.opacity,
-    this.elevation,
-  });
-
   /// 判断double数值是否有效
   bool availableDouble(double? value, double lowerLimit) {
     if (value == null) {
@@ -295,6 +295,51 @@ class DSViewStyles with Diagnosticable {
         availableDouble(marginBottom, 0);
   }
 
+  /// 布局约束
+  BoxConstraints? get constraints {
+    if (!isLayoutAvailable) {
+      return null;
+    }
+    return BoxConstraints(
+      minWidth: minWidth ?? 0,
+      maxWidth: maxWidth ?? double.infinity,
+      minHeight: minHeight ?? 0,
+      maxHeight: maxHeight ?? double.infinity,
+    ).tighten(width: width, height: height);
+  }
+
+  /// 计算后最小宽
+  double? get computedMinWidth {
+    if (constraints == null) {
+      return null;
+    }
+    return constraints!.minWidth;
+  }
+
+  /// 计算后最大宽
+  double? get computedMaxWidth {
+    if (constraints == null) {
+      return null;
+    }
+    return constraints!.maxWidth;
+  }
+
+  /// 计算后最小高
+  double? get computedMinHeight {
+    if (constraints == null) {
+      return null;
+    }
+    return constraints!.minHeight;
+  }
+
+  /// 计算后最大高
+  double? get computedMaxHeight {
+    if (constraints == null) {
+      return null;
+    }
+    return constraints!.minHeight;
+  }
+
   /// 边框样式
   BorderStyle get nativeBorderStyle {
     BorderStyle value;
@@ -332,7 +377,8 @@ class DSViewStyles with Diagnosticable {
 
   /// 方向
   Axis get direction {
-    return flexDirection == DSViewStylesFlexDirection.row ||
+    return flexDirection == null ||
+            flexDirection == DSViewStylesFlexDirection.row ||
             flexDirection == DSViewStylesFlexDirection.rowReverse
         ? Axis.horizontal
         : Axis.vertical;

@@ -5,14 +5,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:styled_widget/styled_widget.dart';
 
-import 'package:weclubbing/commons/controllers/theme_controller.dart';
-import 'package:weclubbing/commons/get_x/get_x.dart';
-
 import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 import 'package:weclubbing/design_widgets/view/view_styles.dart';
 
 /// 视图
-class DSView extends GetView<ThemeController> {
+class DSView extends StatelessWidget {
   /// 构造
   DSView({
     Key? key,

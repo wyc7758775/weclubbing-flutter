@@ -64,8 +64,14 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
             ),
             DSRate(
               rate: 3.2,
-              selectedImage: DSIcon(DSIcons.share,size: 25,),
-              unSelectedImage: DSIcon(DSIcons.shareO,size: 25,),
+              selectedImage: DSIcon(
+                DSIcons.share,
+                size: 25,
+              ),
+              unSelectedImage: DSIcon(
+                DSIcons.shareO,
+                size: 25,
+              ),
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -151,7 +157,7 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
             ),
             DSRate(
               rate: 3.2,
-              onChange: (rate){
+              onChange: (rate) {
                 print(rate);
               },
             ),

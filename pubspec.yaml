@@ -117,6 +117,10 @@ dependencies:
   # waterfall_flow: ^2.0.5
   # 下拉刷新
   # pull_to_refresh_notification: ^1.1.2
+  # 图片
+  cached_network_image: ^3.0.0-nullsafety
+  # 缓存管理
+  flutter_cache_manager: ^3.0.0-nullsafety.1
 
 # 开发环境依赖
 dev_dependencies:
@@ -159,7 +163,6 @@ flutter:
     - family: vantIcon
       fonts:
         - asset: assets/fonts/vant-icon.ttf
-
 
   # 静态文件，详见 assets 文件夹
   # assets:

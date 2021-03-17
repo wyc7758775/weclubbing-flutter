@@ -132,10 +132,12 @@ class DSButton extends StatelessWidget {
           color: _styles.getFontColor(type, plain: plain, color: color),
           circularBackgroundColor:
               _styles.getBackgroundColor(type, color: color),
-          textViewContainerStyles:
-              _styles.getLoadingTextViewContainerStyles(size),
-          textViewStyles:
-              _styles.getTextViewStyles(type, size, plain: plain, color: color),
+          styles: DSLoadingStyles(
+            textViewContainerStyles:
+                _styles.getLoadingTextViewContainerStyles(size),
+            textViewStyles: _styles.getTextViewStyles(type, size,
+                plain: plain, color: color),
+          ),
         ),
       ],
     );

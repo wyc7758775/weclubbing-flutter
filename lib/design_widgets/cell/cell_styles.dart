@@ -56,6 +56,7 @@ class DSCellStyles extends ExtendTheme<DSCellTheme> {
 
   /// 外层样式
   DSViewStyles getContainerStyles() => DSViewStyles(
+        flexDirection: DSViewStylesFlexDirection.column,
         paddingHorizontal: activeTheme.cellHorizontalPadding,
         backgroundColor: activeTheme.cellBackgroundColor,
       ).merge(containerStyles);

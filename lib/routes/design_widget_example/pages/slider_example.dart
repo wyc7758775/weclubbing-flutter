@@ -13,19 +13,21 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
 ///slider示例样式
-mixin SliderExampleStyles{
+mixin SliderExampleStyles {
   ///标题容器样式
   DSViewStyles get titleContainerStyle => DSViewStyles(
-    height: 50,
-    justifyContent: DSViewStylesJustifyContent.center,
-  );
+        height: 50,
+        justifyContent: DSViewStylesJustifyContent.center,
+      );
 
   ///标题文字样式
   DSTextViewStyles get titleStyle => DSTextViewStyles(color: Color(0xff999999));
 }
+
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetSliderExample)
+
 ///slider
-class SliderExample extends GetView<dynamic> with SliderExampleStyles{
+class SliderExample extends GetView<dynamic> with SliderExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -103,10 +105,7 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles{
             DSSlider(
               value: 30,
               styles: DSSliderStyles(
-                sliderStyles: DSViewStyles(
-                  backgroundColor: Colors.red
-                )
-              ),
+                  sliderStyles: DSViewStyles(backgroundColor: Colors.red)),
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -122,18 +121,13 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles{
               min: 0,
               value: 0.5,
               styles: DSSliderStyles(
-                containerStyles: DSViewStyles(
-                  backgroundColor: Colors.red,
-                ),
-                sliderStyles: DSViewStyles(
-                  width: 40,
-                  height: 20,
-                  backgroundColor: Colors.yellow
-                )
-
-              ),
+                  containerStyles: DSViewStyles(
+                    backgroundColor: Colors.red,
+                  ),
+                  sliderStyles: DSViewStyles(
+                      width: 40, height: 20, backgroundColor: Colors.yellow)),
               showLabel: true,
-              change: (pro){
+              change: (pro) {
                 print(pro);
               },
             ),
@@ -142,5 +136,4 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles{
       ),
     );
   }
-
 }

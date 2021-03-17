@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart' hide Icon, Icons;
 import 'package:flutter/material.dart';
+
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';

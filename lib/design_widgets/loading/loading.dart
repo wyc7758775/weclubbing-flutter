@@ -1,35 +1,22 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:weclubbing/commons/controllers/theme_controller.dart';
-import 'package:weclubbing/commons/get_x/get_x.dart';
-import 'package:weclubbing/commons/theme/theme_config.dart';
-
 import 'package:weclubbing/design_widgets/design_widgets.dart';
-import 'package:weclubbing/design_widgets/loading/circular.dart';
-import 'package:weclubbing/design_widgets/loading/loading_types.dart';
-import 'package:weclubbing/design_widgets/loading/spinner.dart';
 
 /// 加载图标
-class DSLoading extends GetView<ThemeController> {
-  /// 主题配置
-  ThemeConfig get themeConfig =>
-      controller.themeModel.value!.customTheme.themeConfig;
-
-  /// 初始化
+class DSLoading extends StatelessWidget {
+  /// 构造
   const DSLoading({
     Key? key,
-    this.type = DSLoadingType.circular,
+    this.type = DSLoadingType.spinner,
     this.value,
     this.size,
     this.color,
     this.circularBackgroundColor,
     this.text,
     this.vertical = false,
+    this.theme,
     this.styles,
-    this.textViewContainerStyles,
-    this.textViewStyles,
-    // this.loading,
   }) : super(key: key);
 
   /// 加载图标类型
@@ -53,89 +40,46 @@ class DSLoading extends GetView<ThemeController> {
   /// 加载条排列方式
   final bool vertical;
 
-  /// 外层样式
-  final DSViewStyles? styles;
+  /// 自定义主题
+  final DSLoadingTheme? theme;
 
-  /// 加载描述外层样式
-  final DSViewStyles? textViewContainerStyles;
+  /// 自定义样式
+  final DSLoadingStyles? styles;
 
-  /// 加载描述样式
-  final DSTextViewStyles? textViewStyles;
-
-  /// 自定义内容
-  // final Widget loading;
-
-  /// 加载外层样式
-  DSViewStyles get _containerStyles {
-    return DSViewStyles(
-      flexDirection: DSViewStylesFlexDirection.row,
-      justifyContentSize: DSViewStylesJustifyContentSize.min,
-      justifyContent: DSViewStylesJustifyContent.center,
-      alignItems: DSViewStylesAlignItems.center,
-      height: size,
-    ).merge(styles);
-  }
-
-  /// 加载文字外层样式
-  DSViewStyles get _textViewContainerStyles {
-    return DSViewStyles(
-      flexDirection: DSViewStylesFlexDirection.row,
-      justifyContentSize: DSViewStylesJustifyContentSize.min,
-      justifyContent: DSViewStylesJustifyContent.center,
-      alignItems: DSViewStylesAlignItems.center,
-      marginLeft: themeConfig.base.spaceXs,
-    ).merge(textViewContainerStyles);
-  }
-
-  /// 加载文字样式
-  DSTextViewStyles get _textViewStyles {
-    return DSTextViewStyles().merge(textViewStyles);
-  }
+  /// 当前组件样式(Null Safety)
+  DSLoadingStyles get _styles => styles ?? DSLoadingStyles(theme: theme);
 
   @override
   Widget build(BuildContext context) {
+    final loadingSize = size ?? _styles.activeTheme.loadingSize;
+    final loadingColor = color ?? _styles.activeTheme.loadingColor;
+    final loadingCircularBackgroundColor = circularBackgroundColor ??
+        _styles.activeTheme.loadingCircularBackgroundColor;
     return DSView(
-      styles: _containerStyles,
+      styles: _styles.getContainerStyles(size: size),
       children: [
         if (type == DSLoadingType.circular)
           DSLoadingCircular(
-            size: size!,
-            valueColor: color,
-            backgroundColor: circularBackgroundColor,
+            size: loadingSize,
+            valueColor: loadingColor,
+            backgroundColor: loadingCircularBackgroundColor,
           )
         else
           DSLoadingSpinner(
-            size: size! / 3,
-            valueColor: color!,
+            size: loadingSize / 3,
+            valueColor: loadingColor,
           ),
         if (text != null)
           DSView(
-            styles: _textViewContainerStyles,
+            styles: _styles.getTextViewContainerStyles(),
             children: [
               DSTextView(
-                text: text!,
-                styles: _textViewStyles,
+                text: text,
+                styles: _styles.getTextViewStyles(),
               ),
             ],
           ),
       ],
     );
-  }
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-
-    properties.add(DiagnosticsProperty<DSLoadingType>('type', type));
-    properties.add(DiagnosticsProperty<double>('value', value));
-    properties.add(DiagnosticsProperty<double>('size', size));
-    properties.add(DiagnosticsProperty<Color>('color', color));
-    properties.add(DiagnosticsProperty<Color>(
-        'circularBackgroundColor', circularBackgroundColor));
-    properties.add(DiagnosticsProperty<String>('text', text));
-    properties.add(DiagnosticsProperty<bool>('vertical', vertical));
-    properties.add(DiagnosticsProperty<DSViewStyles>('styles', styles));
-    properties.add(DiagnosticsProperty<DSTextViewStyles>(
-        'textViewStyles', textViewStyles));
   }
 }

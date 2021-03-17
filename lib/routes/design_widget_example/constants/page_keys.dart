@@ -3,6 +3,8 @@ class DesignWidgetExamplePageKeys {
   /// Home 主页
   static const String designWidgetExample = '/designWidgetExample';
 
+  /// Basic Components(基础组件)
+
   /// View 视图
   static const String designWidgetViewExample = '/designWidgetViewExample';
 
@@ -23,24 +25,41 @@ class DesignWidgetExamplePageKeys {
   /// Icon 图标
   static const String designWidgetIconExample = '/designWidgetIconExample';
 
+  /// Image 图片
+  static const String designWidgetImageExample = '/designWidgetImageExample';
+
+  /// Form Components(表单组件)
+
+  /// Action Components(反馈组件)
+
+  /// Loading 加载
+  static const String designWidgetLoadingExample =
+      '/designWidgetLoadingExample';
+
+  /// Display Components(展示组件)
+
   /// Divider 布局
-  static const String designWidgetDividerExample = '/designWidgetDividerExample';
+  static const String designWidgetDividerExample =
+      '/designWidgetDividerExample';
+
+  /// Navigation Components(导航组件)
 
   /// Layout 布局
   static const String designWidgetLayoutExample = '/designWidgetLayoutExample';
 
-  ///Toast布局
+  /// Toast布局
   static const String designWidgetToastExample = '/designWidgetToastExample';
 
-  ///CheckBox
-  static const String designWidgetCheckboxExample = 'designWidgetCheckboxExample';
+  /// CheckBox
+  static const String designWidgetCheckboxExample =
+      'designWidgetCheckboxExample';
 
-  ///Radio
+  /// Radio
   static const String designWidgetRadioExample = 'designWidgetRadioExample';
 
-  ///Rate
+  /// Rate
   static const String designWidgetRateExample = 'designWidgetRateExample';
 
-  ///slider滑块
+  /// slider滑块
   static const String designWidgetSliderExample = 'designWidgetSliderExample';
 }

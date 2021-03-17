@@ -109,9 +109,8 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
             DSRadioGroup(
               styles: DSRadioGroupStyles(
                   theme: DSRadioGroupTheme(
-                    checkedColor: Colors.red,
-                  )
-              ),
+                checkedColor: Colors.red,
+              )),
               optionList: ["单选框1", "单选框2"],
             ),
             DSView(
@@ -126,9 +125,8 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
             DSRadioGroup(
               styles: DSRadioGroupStyles(
                   theme: DSRadioGroupTheme(
-                    iconSize: 30,
-                  )
-              ),
+                iconSize: 30,
+              )),
               optionList: ["单选框1", "单选框2"],
             ),
             DSView(

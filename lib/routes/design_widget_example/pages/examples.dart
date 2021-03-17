@@ -3,6 +3,7 @@ import 'package:weclubbing/routes/design_widget_example/models/example_model.dar
 
 ///
 const List<ExampleModel> examples = [
+  /// Basic Components(基础组件)
   ExampleModel(
     'View 视图',
     DesignWidgetExamplePageKeys.designWidgetViewExample,
@@ -28,9 +29,29 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetIconExample,
   ),
   ExampleModel(
+    'Image 图片',
+    DesignWidgetExamplePageKeys.designWidgetImageExample,
+  ),
+  ExampleModel(
     'layout 布局',
     DesignWidgetExamplePageKeys.designWidgetLayoutExample,
   ),
+
+  /// Form Components(表单组件)
+
+  /// Action Components(反馈组件)
+  ExampleModel(
+    'Loading 加载',
+    DesignWidgetExamplePageKeys.designWidgetLoadingExample,
+  ),
+
+  /// Display Components(展示组件)
+  ExampleModel(
+    'Divider 分割线',
+    DesignWidgetExamplePageKeys.designWidgetDividerExample,
+  ),
+
+  /// Navigation Components(导航组件)
   ExampleModel(
     'toast(轻提示)',
     DesignWidgetExamplePageKeys.designWidgetToastExample,
@@ -38,10 +59,6 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'checkbox复选框',
     DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
-  ),
-  ExampleModel(
-    'Divider 分割线',
-    DesignWidgetExamplePageKeys.designWidgetDividerExample,
   ),
   ExampleModel(
     'Radio单选框',

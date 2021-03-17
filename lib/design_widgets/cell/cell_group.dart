@@ -49,11 +49,12 @@ class CellGroup extends StatelessWidget {
       }
     }
     return DSView(
+      styles: _styles.getContainerStyles(),
       children: [
         if (titleWidget != null || title != null) renderTitle(),
         if (children != null && children!.isNotEmpty)
           DSView(
-            styles: _styles.getContainerStyles(border: border),
+            styles: _styles.getContentStyles(border: border),
             children: children,
           ),
       ],

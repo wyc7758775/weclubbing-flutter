@@ -4,7 +4,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 
-import 'package:weclubbing/design_widgets/design_widgets.dart' hide DSIcon, DSIcons;
+import 'package:weclubbing/design_widgets/design_widgets.dart'
+    hide DSIcon, DSIcons;
 
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
@@ -63,8 +64,10 @@ class ButtonExample extends GetView<dynamic> {
                       type: DSButtonType.primary, text: "主要按钮", onPress: () {}),
                   DSButton(
                       type: DSButtonType.success, text: "成功按钮", onPress: () {}),
-                  DSButton(type: DSButtonType.danger, text: "危险按钮", onPress: () {}),
-                  DSButton(type: DSButtonType.warning, text: "警告按钮", onPress: () {})
+                  DSButton(
+                      type: DSButtonType.danger, text: "危险按钮", onPress: () {}),
+                  DSButton(
+                      type: DSButtonType.warning, text: "警告按钮", onPress: () {})
                 ],
               ),
               title("朴素按钮"),
