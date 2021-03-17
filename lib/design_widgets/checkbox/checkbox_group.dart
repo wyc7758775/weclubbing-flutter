@@ -13,9 +13,9 @@ enum DSCheckboxGroupDirection {
   ///纵向
   vertical,
 }
+
 ///复选框组
 class DSCheckboxGroup extends StatefulWidget {
-
   ///复选框组
   DSCheckboxGroup({
     Key? key,
@@ -49,7 +49,7 @@ class DSCheckboxGroup extends StatefulWidget {
   DSCheckboxGroupDirection direction;
 
   ///复选框选中状态改变回调
-  Function(List<bool> ?)? onChange;
+  Function(List<bool>?)? onChange;
 
   ///每行显示数量
   int? colNum;
@@ -67,7 +67,6 @@ class DSCheckboxGroup extends StatefulWidget {
 
 ///复选框组State
 class DSCheckboxGroupState extends State<DSCheckboxGroup> {
-
   @override
   void initState() {
     // TODO: implement initState
@@ -76,7 +75,6 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
 
   @override
   Widget build(BuildContext context) {
-
     if (widget.checkList == null) {
       widget.checkList = [];
       for (DSCheckbox checkbox in widget.children ?? []) {
@@ -86,19 +84,20 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
 
     DSCheckboxGroupDirection direction = widget.direction;
     DSViewStylesFlexWrap wrap = DSViewStylesFlexWrap.nowrap;
-    if(direction == DSCheckboxGroupDirection.horizontal){
+    if (direction == DSCheckboxGroupDirection.horizontal) {
       wrap = DSViewStylesFlexWrap.wrap;
     }
-    if(direction == DSCheckboxGroupDirection.horizontal && (widget.colNum??0) > 1){
+    if (direction == DSCheckboxGroupDirection.horizontal &&
+        (widget.colNum ?? 0) > 1) {
       direction = DSCheckboxGroupDirection.vertical;
       wrap = DSViewStylesFlexWrap.nowrap;
     }
     List<Widget> list = [];
     List<Widget> rowList = [];
-    for(var i=0;i<(widget.children ??[]).length;i++){
+    for (var i = 0; i < (widget.children ?? []).length; i++) {
       DSCheckbox item = (widget.children ?? [])[i];
 
-      item.check = (widget.checkList??[])[i];
+      item.check = (widget.checkList ?? [])[i];
 
       list.add(DSView(
         styles: DSViewStyles(marginRight: 10),
@@ -137,17 +136,16 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
         ],
       ));
 
-      if(widget.colNum != 1 && i == ((widget.colNum??0)-1)){
+      if (widget.colNum != 1 && i == ((widget.colNum ?? 0) - 1)) {
         rowList.add(DSView(
           styles: widget._styles.getOptionStyles(),
           children: list,
         ));
         list = [];
       }
-
     }
 
-    if(list.length > 0 && widget.colNum != 1){
+    if (list.length > 0 && widget.colNum != 1) {
       rowList.add(DSView(
         styles: widget._styles.getOptionStyles(),
         children: list,
@@ -155,7 +153,8 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
     }
 
     return DSView(
-      styles: widget._styles.getContainerStyles(widget.direction,widget.colNum??0),
+      styles: widget._styles
+          .getContainerStyles(widget.direction, widget.colNum ?? 0),
       children: widget.colNum == 1 ? list : rowList,
     );
 

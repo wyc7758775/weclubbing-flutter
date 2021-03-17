@@ -29,7 +29,6 @@ enum DSCheckboxDirection {
 
 ///复选框
 class DSCheckbox extends StatefulWidget {
-
   ///复选框
   DSCheckbox(
       {Key? key,
@@ -89,37 +88,33 @@ class DSCheckbox extends StatefulWidget {
 
 ///复选框State
 class DSCheckBoxState extends State<DSCheckbox> {
-
   @override
   Widget build(BuildContext context) {
-
     DSIcon? icon;
 
     List<Widget> children = [];
 
-    if(widget.check ?? false){
-      icon =
-            widget.checkedIcon ??
-            DSIcon(
+    if (widget.check ?? false) {
+      icon = widget.checkedIcon ??
+          DSIcon(
             widget.shape == DSCheckboxShape.circle
                 ? DSIcons.checked
                 : DSIcons.success,
-              size: widget._styles.activeTheme.iconSize,
-              color: (widget.disable ?? true)
-                  ? widget._styles.activeTheme.checkedColor
-                  : widget._styles.activeTheme.disableColor,
+            size: widget._styles.activeTheme.iconSize,
+            color: (widget.disable ?? true)
+                ? widget._styles.activeTheme.checkedColor
+                : widget._styles.activeTheme.disableColor,
           );
-    }else{
-      icon =
-            widget.normalIcon ??
-            DSIcon(
+    } else {
+      icon = widget.normalIcon ??
+          DSIcon(
             widget.shape == DSCheckboxShape.circle
                 ? DSIcons.circle
                 : DSIcons.cross,
-              size: widget._styles.activeTheme.iconSize,
-              color: (widget.disable ?? true)
-                  ? widget._styles.activeTheme.normalColor
-                  : widget._styles.activeTheme.disableColor,
+            size: widget._styles.activeTheme.iconSize,
+            color: (widget.disable ?? true)
+                ? widget._styles.activeTheme.normalColor
+                : widget._styles.activeTheme.disableColor,
           );
     }
 
@@ -131,7 +126,14 @@ class DSCheckBoxState extends State<DSCheckbox> {
         }
       },
       child: DSView(
-        styles: DSViewStyles(marginLeft: widget.checkboxDirection == DSCheckboxDirection.left ? widget._styles.activeTheme.spacing : 0,marginRight: widget.checkboxDirection == DSCheckboxDirection.right ? widget._styles.activeTheme.spacing : 0,),
+        styles: DSViewStyles(
+          marginLeft: widget.checkboxDirection == DSCheckboxDirection.left
+              ? widget._styles.activeTheme.spacing
+              : 0,
+          marginRight: widget.checkboxDirection == DSCheckboxDirection.right
+              ? widget._styles.activeTheme.spacing
+              : 0,
+        ),
         children: [
           DSTextView(
             text: widget.text,
@@ -141,7 +143,8 @@ class DSCheckBoxState extends State<DSCheckbox> {
       ),
     ));
 
-    if((widget.checkboxDirection ?? DSCheckboxDirection.left) == DSCheckboxDirection.right){
+    if ((widget.checkboxDirection ?? DSCheckboxDirection.left) ==
+        DSCheckboxDirection.right) {
       var temp = children[0];
       children[0] = children[1];
       children[1] = temp;

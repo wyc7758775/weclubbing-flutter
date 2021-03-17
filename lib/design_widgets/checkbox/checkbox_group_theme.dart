@@ -1,22 +1,19 @@
-
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 
 ///单选框组样式
-class DSCheckboxGroupTheme{
-
+class DSCheckboxGroupTheme {
   ///单选框组样式
-  DSCheckboxGroupTheme({
-    this.spacing,
-    this.iconSize,
-    this.checkedColor,
-    this.normalColor,
-    this.labelColor,
-    this.labelSize,
-    this.disableColor,
-    this.optionSpacing,
-    this.justify
-  });
+  DSCheckboxGroupTheme(
+      {this.spacing,
+      this.iconSize,
+      this.checkedColor,
+      this.normalColor,
+      this.labelColor,
+      this.labelSize,
+      this.disableColor,
+      this.optionSpacing,
+      this.justify});
 
   ///间距
   double? spacing;
@@ -80,8 +77,7 @@ class DSCheckboxGroupTheme{
         normalColor: other?.normalColor,
         labelColor: other?.labelColor,
         optionSpacing: other?.optionSpacing,
-        justify: other?.justify
-    );
+        justify: other?.justify);
   }
 
   /// 属性值
@@ -95,12 +91,11 @@ class DSCheckboxGroupTheme{
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "spacing": spacing,
-    "iconSize": iconSize,
-    "labelSize": labelSize,
-    "checkedColor": checkedColor,
-    "normalColor": normalColor,
-    "labelColor": labelColor,
-  };
-
+        "spacing": spacing,
+        "iconSize": iconSize,
+        "labelSize": labelSize,
+        "checkedColor": checkedColor,
+        "normalColor": normalColor,
+        "labelColor": labelColor,
+      };
 }

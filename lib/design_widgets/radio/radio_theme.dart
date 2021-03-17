@@ -1,19 +1,16 @@
-
 import 'package:flutter/cupertino.dart';
 
 ///单选框样式
-class DSRadioTheme{
-
+class DSRadioTheme {
   ///单选框样式
-  DSRadioTheme({
-    this.spacing,
-    this.iconSize,
-    this.checkedColor,
-    this.normalColor,
-    this.labelColor,
-    this.labelSize,
-    this.disableColor
-  });
+  DSRadioTheme(
+      {this.spacing,
+      this.iconSize,
+      this.checkedColor,
+      this.normalColor,
+      this.labelColor,
+      this.labelSize,
+      this.disableColor});
 
   ///间距
   double? spacing;
@@ -47,14 +44,13 @@ class DSRadioTheme{
     Color? disableColor,
   }) {
     return DSRadioTheme(
-      spacing: spacing ?? this.spacing,
-      iconSize: iconSize ?? this.iconSize,
-      labelSize: labelSize ?? this.labelSize,
-      checkedColor: checkedColor ?? this.checkedColor,
-      normalColor: normalColor ?? this.normalColor,
-      labelColor: labelColor ?? this.labelColor,
-      disableColor: disableColor ?? this.disableColor
-    );
+        spacing: spacing ?? this.spacing,
+        iconSize: iconSize ?? this.iconSize,
+        labelSize: labelSize ?? this.labelSize,
+        checkedColor: checkedColor ?? this.checkedColor,
+        normalColor: normalColor ?? this.normalColor,
+        labelColor: labelColor ?? this.labelColor,
+        disableColor: disableColor ?? this.disableColor);
   }
 
   /// 合并
@@ -80,12 +76,11 @@ class DSRadioTheme{
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "spacing": spacing,
-    "iconSize": iconSize,
-    "labelSize": labelSize,
-    "checkedColor": checkedColor,
-    "normalColor": normalColor,
-    "labelColor": labelColor,
-  };
-
+        "spacing": spacing,
+        "iconSize": iconSize,
+        "labelSize": labelSize,
+        "checkedColor": checkedColor,
+        "normalColor": normalColor,
+        "labelColor": labelColor,
+      };
 }

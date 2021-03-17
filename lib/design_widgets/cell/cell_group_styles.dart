@@ -37,10 +37,10 @@ class DSCellGroupStyles extends ExtendTheme<DSCellGroupTheme> {
 
   /// 边框样式
   DSViewStyles getBorderStyles() => DSViewStyles(
-    borderColor: activeTheme.cellGroupBorderColor,
-    borderTopWidth: themeConfig.base.borderWidthHairline,
-    borderBottomWidth: themeConfig.base.borderWidthHairline,
-  ).merge(containerStyles);
+        borderColor: activeTheme.cellGroupBorderColor,
+        borderTopWidth: themeConfig.base.borderWidthHairline,
+        borderBottomWidth: themeConfig.base.borderWidthHairline,
+      ).merge(containerStyles);
 
   /// 内层样式
   DSViewStyles getContentStyles({bool border = true}) => DSViewStyles(

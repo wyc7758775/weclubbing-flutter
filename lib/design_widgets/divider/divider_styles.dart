@@ -49,8 +49,10 @@ class DSDividerStyles extends ExtendTheme<DSDividerTheme> {
           : themeConfig.base.borderWidthBase;
 
   /// 外层样式
-  DSViewStyles getContainerStyles({double? containerHorizontalPadding}) => DSViewStyles(
-        paddingHorizontal: containerHorizontalPadding ?? activeTheme.dividerHorizontalPadding,
+  DSViewStyles getContainerStyles({double? containerHorizontalPadding}) =>
+      DSViewStyles(
+        paddingHorizontal:
+            containerHorizontalPadding ?? activeTheme.dividerHorizontalPadding,
         justifyContent: DSViewStylesJustifyContent.center,
         alignItems: DSViewStylesAlignItems.center,
       ).merge(containerStyles);

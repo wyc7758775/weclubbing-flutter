@@ -5,6 +5,7 @@ import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
+import 'package:weclubbing/design_widgets/toast/toast_theme.dart';
 
 /// 设计规范-组件规范
 class ThemeComponents {
@@ -27,6 +28,7 @@ class ThemeComponents {
 
     /// Navigation Components(导航组件)
 
+    required this.toastTheme,
     required this.radioTheme,
     required this.radioGroupTheme,
     required this.checkboxTheme,
@@ -66,6 +68,10 @@ class ThemeComponents {
   /// Navigation Components(导航组件)
 
   /// 单选框规范
+  ///toast规范
+  final DSToastTheme toastTheme;
+
+  ///单选框规范
   final DSRadioTheme radioTheme;
 
   /// 单选框组规范
@@ -116,6 +122,7 @@ class ThemeComponents {
         "DSRateTheme": rateTheme,
         "DSRadioGroupTheme": radioGroupTheme,
         "DSCheckboxTheme": checkboxTheme,
-        "DSCheckboxGroupTheme": checkboxGroupTheme
+        "DSCheckboxGroupTheme": checkboxGroupTheme,
+        "DSToastTheme": toastTheme,
       };
 }

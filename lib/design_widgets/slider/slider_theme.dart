@@ -50,29 +50,27 @@ class DSSliderTheme {
     Color? disableColor,
   }) {
     return DSSliderTheme(
-      barHeight: barHeight ?? this.barHeight,
-      activeColor: activeColor ?? this.activeColor,
-      inActiveColor: inActiveColor ?? this.inActiveColor,
-      labelColor: labelColor ?? this.labelColor,
-      labelSize: labelSize ?? this.labelSize,
-      sliderColor: sliderColor ?? this.sliderColor,
-      sliderSize: sliderSize ?? this.sliderSize,
-      disableColor:disableColor??this.disableColor
-    );
+        barHeight: barHeight ?? this.barHeight,
+        activeColor: activeColor ?? this.activeColor,
+        inActiveColor: inActiveColor ?? this.inActiveColor,
+        labelColor: labelColor ?? this.labelColor,
+        labelSize: labelSize ?? this.labelSize,
+        sliderColor: sliderColor ?? this.sliderColor,
+        sliderSize: sliderSize ?? this.sliderSize,
+        disableColor: disableColor ?? this.disableColor);
   }
 
   /// 合并
   DSSliderTheme merge(DSSliderTheme? other) {
     return copyWith(
-      barHeight: other?.barHeight,
-      activeColor: other?.activeColor,
-      inActiveColor: other?.inActiveColor,
-      labelColor: other?.labelColor,
-      labelSize: other?.labelSize,
-      sliderColor: other?.sliderColor,
-      sliderSize: other?.sliderSize,
-      disableColor:other?.disableColor
-    );
+        barHeight: other?.barHeight,
+        activeColor: other?.activeColor,
+        inActiveColor: other?.inActiveColor,
+        labelColor: other?.labelColor,
+        labelSize: other?.labelSize,
+        sliderColor: other?.sliderColor,
+        sliderSize: other?.sliderSize,
+        disableColor: other?.disableColor);
   }
 
   /// 属性值
@@ -86,12 +84,12 @@ class DSSliderTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "barHeight": barHeight,
-    "activeColor": activeColor,
-    "inActiveColor": inActiveColor,
-    "labelColor": labelColor,
-    "labelSize": labelSize,
-    "sliderColor": sliderColor,
-    "sliderSize": sliderSize,
-  };
+        "barHeight": barHeight,
+        "activeColor": activeColor,
+        "inActiveColor": inActiveColor,
+        "labelColor": labelColor,
+        "labelSize": labelSize,
+        "sliderColor": sliderColor,
+        "sliderSize": sliderSize,
+      };
 }

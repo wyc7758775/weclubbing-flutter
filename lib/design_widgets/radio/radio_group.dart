@@ -15,9 +15,9 @@ enum DSRadioGroupDirection {
   ///纵向
   vertical,
 }
+
 ///复选框组
 class DSRadioGroup extends StatefulWidget {
-
   ///复选框组
   DSRadioGroup({
     Key? key,
@@ -34,7 +34,7 @@ class DSRadioGroup extends StatefulWidget {
     this.radioDirection = DSRadioDirection.left,
   })  : assert(optionList != null),
         assert(optionList is List<String>),
-        assert((optionList??[]).length > 0),
+        assert((optionList ?? []).length > 0),
         super(key: key);
 
   ///选中图标
@@ -56,7 +56,7 @@ class DSRadioGroup extends StatefulWidget {
   List<String>? optionList;
 
   ///复选框选中状态改变回调
-  Function(bool ?)? onChange;
+  Function(bool?)? onChange;
 
   ///每行显示数量
   int? colNum;
@@ -80,7 +80,6 @@ class DSRadioGroup extends StatefulWidget {
 
 ///复选框组State
 class DSRadioGroupState extends State<DSRadioGroup> {
-
   ///选中索引
   int _select = -1;
 
@@ -94,13 +93,13 @@ class DSRadioGroupState extends State<DSRadioGroup> {
   Widget build(BuildContext context) {
     List<Widget> list = [];
     List<Widget> rowList = [];
-    for(var i=0;i<(widget.optionList ??[]).length;i++){
-
+    for (var i = 0; i < (widget.optionList ?? []).length; i++) {
       final String item = (widget.optionList ?? [])[i];
       final double marginRight = widget._styles.activeTheme.optionSpacing!;
       final double marginBottom = widget._styles.activeTheme.optionSpacing!;
       list.add(DSView(
-        styles: DSViewStyles(marginRight: marginRight,marginBottom: marginBottom),
+        styles:
+            DSViewStyles(marginRight: marginRight, marginBottom: marginBottom),
         children: [
           DSRadio(
             text: item,
@@ -112,34 +111,30 @@ class DSRadioGroupState extends State<DSRadioGroup> {
             shape: widget.shape,
             radioDirection: widget.radioDirection,
             styles: DSRadioStyles(
-              theme: DSRadioTheme(
-                checkedColor: widget._styles.activeTheme.checkedColor,
-                normalColor: widget._styles.activeTheme.normalColor,
-                labelColor: widget._styles.activeTheme.labelColor,
-                iconSize: widget._styles.activeTheme.iconSize,
-              )
-            ),
-            onChange: (checked){
+                theme: DSRadioTheme(
+              checkedColor: widget._styles.activeTheme.checkedColor,
+              normalColor: widget._styles.activeTheme.normalColor,
+              labelColor: widget._styles.activeTheme.labelColor,
+              iconSize: widget._styles.activeTheme.iconSize,
+            )),
+            onChange: (checked) {
               _select = i;
-              setState(() {
-
-              });
+              setState(() {});
             },
           )
         ],
       ));
 
-      if(widget.colNum != 1 && i == ((widget.colNum??0)-1)){
+      if (widget.colNum != 1 && i == ((widget.colNum ?? 0) - 1)) {
         rowList.add(DSView(
           styles: widget._styles.getOptionStyles(),
           children: list,
         ));
         list = [];
       }
-
     }
 
-    if(list.length > 0 && widget.colNum != 1){
+    if (list.length > 0 && widget.colNum != 1) {
       rowList.add(DSView(
         styles: widget._styles.getOptionStyles(),
         children: list,
@@ -147,7 +142,8 @@ class DSRadioGroupState extends State<DSRadioGroup> {
     }
 
     return DSView(
-      styles: widget._styles.getContainerStyles(widget.direction,widget.colNum??0),
+      styles: widget._styles
+          .getContainerStyles(widget.direction, widget.colNum ?? 0),
       children: widget.colNum == 1 ? list : rowList,
     );
   }

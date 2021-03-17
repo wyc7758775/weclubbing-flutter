@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 
 /// 设计规范-组件规范-评分规范
-class DSRateTheme{
-
+class DSRateTheme {
   ///构造
   DSRateTheme({
     this.size,
@@ -37,23 +35,21 @@ class DSRateTheme{
     Color? disableColor,
   }) {
     return DSRateTheme(
-      size: size ?? this.size,
-      spacing: spacing ?? this.spacing,
-      selectedColor: selectedColor ?? this.selectedColor,
-      unSelectedColor: unSelectedColor ?? this.unSelectedColor,
-      disableColor: disableColor ?? this.disableColor
-    );
+        size: size ?? this.size,
+        spacing: spacing ?? this.spacing,
+        selectedColor: selectedColor ?? this.selectedColor,
+        unSelectedColor: unSelectedColor ?? this.unSelectedColor,
+        disableColor: disableColor ?? this.disableColor);
   }
 
   /// 合并
   DSRateTheme merge(DSRateTheme? other) {
     return copyWith(
-      size: other?.size,
-      spacing: other?.spacing,
-      selectedColor: other?.selectedColor,
-      unSelectedColor: other?.unSelectedColor,
-      disableColor: other?.disableColor
-    );
+        size: other?.size,
+        spacing: other?.spacing,
+        selectedColor: other?.selectedColor,
+        unSelectedColor: other?.unSelectedColor,
+        disableColor: other?.disableColor);
   }
 
   /// 属性值
@@ -67,10 +63,9 @@ class DSRateTheme{
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "size": size,
-    "spacing": spacing,
-    "selectedColor": selectedColor,
-    "unSelectedColor": unSelectedColor,
-  };
-
+        "size": size,
+        "spacing": spacing,
+        "selectedColor": selectedColor,
+        "unSelectedColor": unSelectedColor,
+      };
 }

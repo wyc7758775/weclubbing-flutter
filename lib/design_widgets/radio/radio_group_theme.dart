@@ -1,22 +1,19 @@
-
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 
 ///单选框组样式
-class DSRadioGroupTheme{
-
+class DSRadioGroupTheme {
   ///单选框组样式
-  DSRadioGroupTheme({
-    this.spacing,
-    this.iconSize,
-    this.checkedColor,
-    this.normalColor,
-    this.labelColor,
-    this.labelSize,
-    this.disableColor,
-    this.optionSpacing,
-    this.justify
-  });
+  DSRadioGroupTheme(
+      {this.spacing,
+      this.iconSize,
+      this.checkedColor,
+      this.normalColor,
+      this.labelColor,
+      this.labelSize,
+      this.disableColor,
+      this.optionSpacing,
+      this.justify});
 
   ///间距
   double? spacing;
@@ -58,30 +55,29 @@ class DSRadioGroupTheme{
     DSViewStylesJustifyContent? justify,
   }) {
     return DSRadioGroupTheme(
-        spacing: spacing ?? this.spacing,
-        iconSize: iconSize ?? this.iconSize,
-        labelSize: labelSize ?? this.labelSize,
-        checkedColor: checkedColor ?? this.checkedColor,
-        normalColor: normalColor ?? this.normalColor,
-        labelColor: labelColor ?? this.labelColor,
-        disableColor: disableColor ?? this.disableColor,
-        optionSpacing: optionSpacing ?? this.optionSpacing,
-        justify: justify ?? this.justify,
+      spacing: spacing ?? this.spacing,
+      iconSize: iconSize ?? this.iconSize,
+      labelSize: labelSize ?? this.labelSize,
+      checkedColor: checkedColor ?? this.checkedColor,
+      normalColor: normalColor ?? this.normalColor,
+      labelColor: labelColor ?? this.labelColor,
+      disableColor: disableColor ?? this.disableColor,
+      optionSpacing: optionSpacing ?? this.optionSpacing,
+      justify: justify ?? this.justify,
     );
   }
 
   /// 合并
   DSRadioGroupTheme merge(DSRadioGroupTheme? other) {
     return copyWith(
-      spacing: other?.spacing,
-      iconSize: other?.iconSize,
-      labelSize: other?.labelSize,
-      checkedColor: other?.checkedColor,
-      normalColor: other?.normalColor,
-      labelColor: other?.labelColor,
-      optionSpacing: other?.optionSpacing,
-      justify: other?.justify
-    );
+        spacing: other?.spacing,
+        iconSize: other?.iconSize,
+        labelSize: other?.labelSize,
+        checkedColor: other?.checkedColor,
+        normalColor: other?.normalColor,
+        labelColor: other?.labelColor,
+        optionSpacing: other?.optionSpacing,
+        justify: other?.justify);
   }
 
   /// 属性值
@@ -95,12 +91,11 @@ class DSRadioGroupTheme{
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "spacing": spacing,
-    "iconSize": iconSize,
-    "labelSize": labelSize,
-    "checkedColor": checkedColor,
-    "normalColor": normalColor,
-    "labelColor": labelColor,
-  };
-
+        "spacing": spacing,
+        "iconSize": iconSize,
+        "labelSize": labelSize,
+        "checkedColor": checkedColor,
+        "normalColor": normalColor,
+        "labelColor": labelColor,
+      };
 }

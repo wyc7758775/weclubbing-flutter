@@ -7,12 +7,8 @@ import 'slider_theme.dart';
 /// slider样式
 class DSSliderStyles extends ExtendTheme<DSSliderTheme> {
   /// 构造
-  DSSliderStyles({
-    this.theme,
-    this.containerStyles,
-    this.labelStyles,
-    this.sliderStyles
-  });
+  DSSliderStyles(
+      {this.theme, this.containerStyles, this.labelStyles, this.sliderStyles});
 
   /// 自定义主题
   DSSliderTheme? theme;
@@ -30,27 +26,25 @@ class DSSliderStyles extends ExtendTheme<DSSliderTheme> {
   DSSliderTheme get activeTheme => componentTheme!.merge(theme);
 
   /// 外层样式
-  DSViewStyles getContainerStyles() => DSViewStyles(
-  ).merge(containerStyles);
+  DSViewStyles getContainerStyles() => DSViewStyles().merge(containerStyles);
 
   /// 滑块样式
   DSViewStyles getSliderStyles() => DSViewStyles(
-    width: sliderStyles?.width ?? activeTheme.sliderSize,
-    height: sliderStyles?.height ?? activeTheme.sliderSize,
-    backgroundColor: activeTheme.sliderColor,
-    borderRadius: (sliderStyles?.height ?? activeTheme.sliderSize)/2,
-    display: sliderStyles?.display ?? DSViewStylesDisplay.flex,
-    justifyContent: sliderStyles?.justifyContent ?? DSViewStylesJustifyContent.center,
-    alignItems: sliderStyles?.alignItems ?? DSViewStylesAlignItems.center,
-    shadow: const BoxShadow(
-        offset:Offset(0,1),
-        color: Color(0xffdddddd),
-        blurRadius:1.0,
-        spreadRadius:1.0
-    )
-  ).merge(sliderStyles);
+          width: sliderStyles?.width ?? activeTheme.sliderSize,
+          height: sliderStyles?.height ?? activeTheme.sliderSize,
+          backgroundColor: activeTheme.sliderColor,
+          borderRadius: (sliderStyles?.height ?? activeTheme.sliderSize) / 2,
+          display: sliderStyles?.display ?? DSViewStylesDisplay.flex,
+          justifyContent:
+              sliderStyles?.justifyContent ?? DSViewStylesJustifyContent.center,
+          alignItems: sliderStyles?.alignItems ?? DSViewStylesAlignItems.center,
+          shadow: const BoxShadow(
+              offset: Offset(0, 1),
+              color: Color(0xffdddddd),
+              blurRadius: 1.0,
+              spreadRadius: 1.0))
+      .merge(sliderStyles);
 
   /// 进度文字样式
-  DSTextViewStyles getLabelStyles() =>
-      DSTextViewStyles().merge(labelStyles);
+  DSTextViewStyles getLabelStyles() => DSTextViewStyles().merge(labelStyles);
 }
