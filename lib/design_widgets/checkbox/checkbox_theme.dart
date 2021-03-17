@@ -1,19 +1,16 @@
-
 import 'package:flutter/cupertino.dart';
 
 ///单选框样式
-class DSCheckboxTheme{
-
+class DSCheckboxTheme {
   ///单选框样式
-  DSCheckboxTheme({
-    this.spacing,
-    this.iconSize,
-    this.checkedColor,
-    this.normalColor,
-    this.labelColor,
-    this.labelSize,
-    this.disableColor
-  });
+  DSCheckboxTheme(
+      {this.spacing,
+      this.iconSize,
+      this.checkedColor,
+      this.normalColor,
+      this.labelColor,
+      this.labelSize,
+      this.disableColor});
 
   ///间距
   double? spacing;
@@ -53,8 +50,7 @@ class DSCheckboxTheme{
         checkedColor: checkedColor ?? this.checkedColor,
         normalColor: normalColor ?? this.normalColor,
         labelColor: labelColor ?? this.labelColor,
-        disableColor: disableColor ?? this.disableColor
-    );
+        disableColor: disableColor ?? this.disableColor);
   }
 
   /// 合并
@@ -80,12 +76,11 @@ class DSCheckboxTheme{
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "spacing": spacing,
-    "iconSize": iconSize,
-    "labelSize": labelSize,
-    "checkedColor": checkedColor,
-    "normalColor": normalColor,
-    "labelColor": labelColor,
-  };
-
+        "spacing": spacing,
+        "iconSize": iconSize,
+        "labelSize": labelSize,
+        "checkedColor": checkedColor,
+        "normalColor": normalColor,
+        "labelColor": labelColor,
+      };
 }

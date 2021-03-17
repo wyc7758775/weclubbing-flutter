@@ -10,6 +10,7 @@ import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
+import 'package:weclubbing/design_widgets/toast/toast_theme.dart';
 
 final _themeColors = ThemeColors(
   primary: const Color(0xFF2F95FB),
@@ -217,6 +218,23 @@ final _themeComponents = ThemeComponents(
       cellLargeVerticalPadding: _themeBase.spaceSm,
       cellLargeTitleFontSize: _themeBase.fontSizeLg,
       cellLargeLabelFontSize: _themeBase.fontSizeMd,
+    ),
+    toastTheme: DSToastTheme(
+        labelColor: _themeColors.white,
+        labelSize: 14.0,
+        backgroundColor: const Color(0xAA000000),
+        borderRadius: 20.0,
+        borderColor: const Color(0x00000000),
+        borderWidth: 0,
+        iconSize: 44.0,
+        iconColor: _themeColors.white,
+        progressColor: _themeColors.white,
+        progressWidth: 2.0,
+        minHeight: 150,
+        minWidth: 150,
+        marginHorizontal: 20,
+        paddingHorizontal: 15,
+        paddingVertical: 10
     ),
     radioTheme:DSRadioTheme(
       spacing: 10.0,

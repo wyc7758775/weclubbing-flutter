@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/radio/radio_styles.dart';
 
@@ -21,9 +20,9 @@ enum DSRadioDirection {
   /// 文字在右
   right,
 }
-///单选框
-class DSRadio extends StatefulWidget{
 
+///单选框
+class DSRadio extends StatefulWidget {
   ///单选框
   DSRadio({
     Key? key,
@@ -38,7 +37,7 @@ class DSRadio extends StatefulWidget{
     this.normalIcon,
     this.shape,
     this.radioDirection = DSRadioDirection.left,
-  }):super(key: key);
+  }) : super(key: key);
 
   /// 样式
   final DSRadioStyles? styles;
@@ -79,21 +78,18 @@ class DSRadio extends StatefulWidget{
   State<StatefulWidget> createState() {
     return DSRadioState();
   }
-
 }
 
 ///单选框state
-class DSRadioState extends State<DSRadio>{
-
+class DSRadioState extends State<DSRadio> {
   @override
   Widget build(BuildContext context) {
     DSIcon? icon;
 
     List<Widget> children = [];
 
-    if(widget.checked ?? false){
-      icon =
-          widget.checkedIcon ??
+    if (widget.checked ?? false) {
+      icon = widget.checkedIcon ??
           DSIcon(
             widget.shape == DSRadioShape.circle
                 ? DSIcons.checked
@@ -103,9 +99,8 @@ class DSRadioState extends State<DSRadio>{
                 ? widget._styles.activeTheme.checkedColor
                 : widget._styles.activeTheme.disableColor,
           );
-    }else{
-      icon =
-          widget.normalIcon ??
+    } else {
+      icon = widget.normalIcon ??
           DSIcon(
             widget.shape == DSRadioShape.circle
                 ? DSIcons.circle
@@ -125,7 +120,14 @@ class DSRadioState extends State<DSRadio>{
         }
       },
       child: DSView(
-        styles: DSViewStyles(marginLeft: widget.radioDirection == DSRadioDirection.left ? widget._styles.activeTheme.spacing : 0,marginRight: widget.radioDirection == DSRadioDirection.right ? widget._styles.activeTheme.spacing : 0,),
+        styles: DSViewStyles(
+          marginLeft: widget.radioDirection == DSRadioDirection.left
+              ? widget._styles.activeTheme.spacing
+              : 0,
+          marginRight: widget.radioDirection == DSRadioDirection.right
+              ? widget._styles.activeTheme.spacing
+              : 0,
+        ),
         children: [
           DSTextView(
             text: widget.text,
@@ -135,7 +137,8 @@ class DSRadioState extends State<DSRadio>{
       ),
     ));
 
-    if((widget.radioDirection ?? DSRadioDirection.left) == DSRadioDirection.right){
+    if ((widget.radioDirection ?? DSRadioDirection.left) ==
+        DSRadioDirection.right) {
       var temp = children[0];
       children[0] = children[1];
       children[1] = temp;
@@ -155,10 +158,9 @@ class DSRadioState extends State<DSRadio>{
       return;
     }
     widget.checked = true;
-    if(widget.onChange != null){
+    if (widget.onChange != null) {
       widget.onChange!(widget.checked);
     }
     setState(() {});
   }
-
 }

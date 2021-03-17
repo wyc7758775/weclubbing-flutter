@@ -10,6 +10,7 @@ import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_styles.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/toast/toast.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
 ///Checkbox示例样式
@@ -295,7 +296,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
               children: [
                 DSTouchable(
                   onPress: (){
-//                    _checkboxGroupKye.currentState?.selectAll();
+                    _checkboxGroupKye.currentState?.selectAll();
                   },
                   child: DSView(
                     styles: DSViewStyles(width: 60,height: 50,backgroundColor: Colors.blue,borderRadius: 3,justifyContent: DSViewStylesJustifyContent.center,display: DSViewStylesDisplay.flex,alignItems: DSViewStylesAlignItems.center),
@@ -304,7 +305,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
                 ),
                 DSTouchable(
                   onPress: (){
-//                    _checkboxGroupKye.currentState?.selectInvert();
+                    _checkboxGroupKye.currentState?.selectInvert();
                   },
                   child: DSView(
                     styles: DSViewStyles(width: 60,height: 50,backgroundColor: Colors.blue,borderRadius: 3,justifyContent: DSViewStylesJustifyContent.center,display: DSViewStylesDisplay.flex,alignItems: DSViewStylesAlignItems.center,marginLeft: 10),

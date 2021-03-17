@@ -55,7 +55,6 @@ class DSRate extends StatefulWidget {
 }
 
 class _DSRateState extends State<DSRate> {
-
   DSViewStyles get _rowStyle => DSViewStyles(
       display: DSViewStylesDisplay.flex,
       flexWrap: DSViewStylesFlexWrap.wrap,
@@ -65,7 +64,8 @@ class _DSRateState extends State<DSRate> {
 
   @override
   Widget build(BuildContext context) {
-    totalLength = widget._styles.activeTheme.size! * widget.max + widget._styles.activeTheme.spacing! * (widget.max - 1);
+    totalLength = widget._styles.activeTheme.size! * widget.max +
+        widget._styles.activeTheme.spacing! * (widget.max - 1);
     return GestureDetector(
       onHorizontalDragUpdate: _startDrag,
       child: DSView(
@@ -89,7 +89,9 @@ class _DSRateState extends State<DSRate> {
         DSIcon(
           DSIcons.starO,
           size: widget._styles.activeTheme.size,
-          color: widget.disable ? widget._styles.activeTheme.unSelectedColor : widget._styles.activeTheme.disableColor,
+          color: widget.disable
+              ? widget._styles.activeTheme.unSelectedColor
+              : widget._styles.activeTheme.disableColor,
         );
     final List<Widget> unSelectList = [];
     for (var index = 0; index < widget.max; index++) {
@@ -114,14 +116,16 @@ class _DSRateState extends State<DSRate> {
         DSIcon(
           DSIcons.star,
           size: widget._styles.activeTheme.size,
-          color: widget.disable ? widget._styles.activeTheme.selectedColor : widget._styles.activeTheme.selectedColor!.withOpacity(0.5),
+          color: widget.disable
+              ? widget._styles.activeTheme.selectedColor
+              : widget._styles.activeTheme.selectedColor!.withOpacity(0.5),
         );
 
     final List<Widget> selectedList = [];
     for (int i = 0; i < solidCount; i++) {
       selectedList.add(GestureDetector(
-        onTapDown: (pos){
-          changeRate(i,pos.localPosition);
+        onTapDown: (pos) {
+          changeRate(i, pos.localPosition);
         },
         child: DSView(
           styles: widget._styles.getStartStyles(),
@@ -132,20 +136,20 @@ class _DSRateState extends State<DSRate> {
 
     if (surplusCount > 0) {
       final Widget surplusStar = GestureDetector(
-        onTap: (){
-        },
-        onTapDown: (pos){
+        onTap: () {},
+        onTapDown: (pos) {
           changeRate(widget.rate.floor(), pos.localPosition);
         },
-        child: DSView(
-          children:[ClipRect(
-            clipper: MyRectClipper(width: surplusCount * widget._styles.activeTheme.size!),
+        child: DSView(children: [
+          ClipRect(
+            clipper: MyRectClipper(
+                width: surplusCount * widget._styles.activeTheme.size!),
             child: DSView(
               styles: widget._styles.getStartStyles(),
               children: [selectedImage],
             ),
-          )]
-        ),
+          )
+        ]),
       );
 
       selectedList.add(surplusStar);
@@ -153,8 +157,8 @@ class _DSRateState extends State<DSRate> {
     return selectedList;
   }
 
-  void changeRate(int index,Offset loc){
-    if(!widget.disable || widget.readOnly){
+  void changeRate(int index, Offset loc) {
+    if (!widget.disable || widget.readOnly) {
       return;
     }
     double count = 1;
@@ -172,27 +176,25 @@ class _DSRateState extends State<DSRate> {
     setState(() {});
   }
 
-  void _startDrag(DragUpdateDetails pos){
-    if(!widget.disable || widget.readOnly){
+  void _startDrag(DragUpdateDetails pos) {
+    if (!widget.disable || widget.readOnly) {
       return;
     }
-    if(pos.localPosition.dx > totalLength){
+    if (pos.localPosition.dx > totalLength) {
       return;
     }
     widget.rate = pos.localPosition.dx / totalLength * widget.max;
-    if(widget.allowHalf){
-      widget.rate = widget.rate.floor() + ((widget.rate - widget.rate.floor() > 0.5) ? 1 : 0.5);
-    }else{
+    if (widget.allowHalf) {
+      widget.rate = widget.rate.floor() +
+          ((widget.rate - widget.rate.floor() > 0.5) ? 1 : 0.5);
+    } else {
       widget.rate = widget.rate.floor() + 1;
     }
     if (widget.onChange != null) {
       widget.onChange!(widget.rate);
     }
-    setState(() {
-
-    });
+    setState(() {});
   }
-
 }
 
 ///裁剪
