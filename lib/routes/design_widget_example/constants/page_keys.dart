@@ -47,19 +47,22 @@ class DesignWidgetExamplePageKeys {
   /// Layout 布局
   static const String designWidgetLayoutExample = '/designWidgetLayoutExample';
 
-  /// Toast布局
+  /// Toast 布局
   static const String designWidgetToastExample = '/designWidgetToastExample';
 
   /// CheckBox
   static const String designWidgetCheckboxExample =
       'designWidgetCheckboxExample';
 
-  /// Radio
+  /// Radio 单选
   static const String designWidgetRadioExample = 'designWidgetRadioExample';
 
-  /// Rate
+  /// Rate 评分
   static const String designWidgetRateExample = 'designWidgetRateExample';
 
-  /// slider滑块
+  /// Slider 滑块
   static const String designWidgetSliderExample = 'designWidgetSliderExample';
+
+  /// Popup 弹出层
+  static const String designWidgetPopupExample = 'designWidgetPopupExample';
 }

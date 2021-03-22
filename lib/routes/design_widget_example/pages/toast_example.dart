@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing/design_widgets/cell/cell.dart';
 import 'package:weclubbing/design_widgets/cell/cell_group.dart';
@@ -36,7 +35,7 @@ class ToastExample extends GetView<dynamic> {
                   title: '文字提示',
                   arrowDirection: CellArrowDirection.right,
                   onPress: () async {
-                    DSToast.show("aa");
+                    DSToast.showmessage("aa");
                   },
                 ),
                 DSCell(
@@ -52,9 +51,10 @@ class ToastExample extends GetView<dynamic> {
                   onPress: () {
                     DSToast.showSuccess(
                         message: "成功文案",
+                        through: false,
                         styles: DSToastStyles(
-                            labelStyles: DSTextViewStyles(
-                                fontSize: 20, color: Colors.yellow)));
+                        labelStyles: DSTextViewStyles(
+                            fontSize: 20, color: Colors.yellow)));
                   },
                 ),
                 DSCell(

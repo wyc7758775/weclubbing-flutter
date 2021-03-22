@@ -69,7 +69,11 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetRateExample,
   ),
   ExampleModel(
-    'slider滑块',
+    'Slider 滑块',
     DesignWidgetExamplePageKeys.designWidgetSliderExample,
-  )
+  ),
+  ExampleModel(
+    'Popup 弹出层',
+    DesignWidgetExamplePageKeys.designWidgetPopupExample,
+  ),
 ];

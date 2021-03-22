@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' as getx;
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/icon/icon_data.dart';
+
+import 'popup_styles.dart';
 
 ///toast对齐方式
 enum DSPopupPosition {
@@ -15,19 +18,35 @@ enum DSPopupPosition {
 
   ///右
   right,
+
+  ///居中
+  center,
+}
+
+enum DSPopupIconPosition {
+  topLeft,
+  topRight,
+  bottomLeft,
+  bottomRight,
+  topCenter,
+  leftCenter,
+  rightCenter,
+  bottomCenter
 }
 
 class DSPopup {
   static void show({
-    DSPopupPosition position = DSPopupPosition.bottom,
-    DSPopupPosition iconPosition = DSPopupPosition.right,
+    DSPopupPosition position = DSPopupPosition.center,
+    DSPopupIconPosition iconPosition = DSPopupIconPosition.topRight,
     bool showIcon = false,
+    DSPopupStyles? styles,
+    IconData iconData = DSIcons.close,
+    Function? open,
+    Function? close,
+    Function? overlayClick,
+    Function? iconClick,
     required Widget child,
   }) {
-    if (iconPosition == DSPopupPosition.top ||
-        iconPosition == DSPopupPosition.bottom) {
-      iconPosition = DSPopupPosition.right;
-    }
     Navigator.push<dynamic>(
         getx.Get.context!,
         PopRoute<dynamic>(
@@ -35,6 +54,12 @@ class DSPopup {
                 position: position,
                 showIcon: showIcon,
                 iconPosition: iconPosition,
+                styles: styles,
+                iconData: iconData,
+                open: open,
+                close: close,
+                overlayClick: overlayClick,
+                iconClick: iconClick,
                 child: child)));
   }
 
@@ -48,7 +73,13 @@ class DSPopupView extends StatefulWidget {
       {required this.position,
       required this.child,
       required this.showIcon,
-      required this.iconPosition});
+      required this.iconPosition,
+      required this.iconData,
+      required this.styles,
+      required this.open,
+      required this.close,
+      required this.iconClick,
+      required this.overlayClick});
 
   ///位置
   final DSPopupPosition position;
@@ -60,7 +91,28 @@ class DSPopupView extends StatefulWidget {
   final bool showIcon;
 
   ///图标位置
-  final DSPopupPosition iconPosition;
+  final DSPopupIconPosition iconPosition;
+
+  ///自定义图标
+  final IconData iconData;
+
+  ///popup样式
+  final DSPopupStyles? styles;
+
+  ///关闭触发
+  final Function? close;
+
+  ///打开触发
+  final Function? open;
+
+  ///点击遮罩层触发
+  final Function? overlayClick;
+
+  ///图标点击
+  final Function? iconClick;
+
+
+  DSPopupStyles get _styles => styles ?? DSPopupStyles();
 
   @override
   State<StatefulWidget> createState() {
@@ -86,8 +138,7 @@ class _DSPopupViewState extends State<DSPopupView>
 
     animation = Tween(begin: 0.0, end: 1.0).animate(curve!)
       ..addListener(() {
-        setState(() {
-        });
+        setState(() {});
       });
 
     controller!.forward();
@@ -95,40 +146,22 @@ class _DSPopupViewState extends State<DSPopupView>
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> childer = [];
-
-    final Widget child1 = Expanded(
-        child: GestureDetector(
-      onTap: () {
-        Navigator.of(context).pop();
-      },
-      child: Container(
-        color: Color(0x90000000),
-      ),
-    ));
-
-    final Widget child2 = Container();
-
-    if (widget.position == DSPopupPosition.left ||
-        widget.position == DSPopupPosition.top) {
-      childer.add(child2);
-      childer.add(child1);
-    } else {
-      childer.add(child1);
-      childer.add(child2);
-    }
 
     Matrix4 matrix4 = Matrix4.translationValues(
-      widget.position == DSPopupPosition.left ? (animation!.value - 1) * 100 :
-      widget.position == DSPopupPosition.right ? (1 - animation!.value) * 100 : 0,
-      widget.position == DSPopupPosition.top ? (animation!.value - 1) * 100 :
-      widget.position == DSPopupPosition.bottom ? (1 - animation!.value) * 100 : 0,
+      widget.position == DSPopupPosition.left
+          ? (animation!.value - 1) * 100
+          : widget.position == DSPopupPosition.right
+              ? (1 - animation!.value) * 100
+              : 0,
+      widget.position == DSPopupPosition.top
+          ? (animation!.value - 1) * 100
+          : widget.position == DSPopupPosition.bottom
+              ? (1 - animation!.value) * 100
+              : 0,
       0,
     );
 
     return Container(
-      margin: EdgeInsets.only(top: 300),
-      color: Colors.red,
       child: GestureDetector(
         onTap: () {
           Navigator.pop(context);
@@ -136,71 +169,49 @@ class _DSPopupViewState extends State<DSPopupView>
         child: Material(
           color: Color(0x90000000),
           child: DSView(
-            styles: DSViewStyles(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.height - 300,
-              display: DSViewStylesDisplay.flex,
-              flexDirection: (widget.position == DSPopupPosition.left ||
-                      widget.position == DSPopupPosition.right)
-                  ? DSViewStylesFlexDirection.row
-                  : DSViewStylesFlexDirection.column,
-              justifyContent: (widget.position == DSPopupPosition.left ||
-                      widget.position == DSPopupPosition.top)
-                  ? DSViewStylesJustifyContent.flexStart
-                  : DSViewStylesJustifyContent.flexEnd,
-            ),
+            styles: widget._styles.getBackgroundStyles(widget.position),
             children: [
               AnimatedBuilder(
-                  animation: controller!,
-                  builder: (context, child) {
-                    return Transform(
-                      transform: matrix4,
-                      alignment: Alignment.center,
-                      child: child,
-                    );
-                  },child: DSView(
-                styles: DSViewStyles(
-                    height: (widget.position == DSPopupPosition.left ||
-                        widget.position == DSPopupPosition.right)
-                        ? MediaQuery.of(context).size.height
-                        : null,
-                    width: (widget.position == DSPopupPosition.top ||
-                        widget.position == DSPopupPosition.bottom)
-                        ? MediaQuery.of(context).size.width
-                        : null,
-                    backgroundColor: Colors.white),
-                children: [
-                  if (widget.showIcon)
-                    DSView(
-                      styles: DSViewStyles(
-                          height: 45,
-                          display: DSViewStylesDisplay.flex,
-                          flexDirection:
-                          DSViewStylesFlexDirection.rowReverse,
-                          justifyContent:
-                          DSViewStylesJustifyContent.flexEnd,
-                          alignItems: DSViewStylesAlignItems.center,
-                          backgroundColor: Colors.white),
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                          child: DSIcon(
-                            DSIcons.close,
-                            size: 30,
-                            styles: DSViewStyles(
-                                marginRight: 10,
-                                display: DSViewStylesDisplay.flex,
-                                justifyContent:
-                                DSViewStylesJustifyContent.center),
-                          ),
-                        )
-                      ],
-                    ),
-                  widget.child
-                ],
-              ),)
+                animation: controller!,
+                builder: (context, child) {
+                  return Transform(
+                    transform: matrix4,
+                    alignment: Alignment.center,
+                    child: child,
+                  );
+                },
+                child: DSTouchable(
+                  onPress: () {},
+                  child: DSView(
+                    styles: widget._styles.getContainerStyles(
+                        widget.iconPosition, widget.position, context),
+                    children: [
+                      if (widget.showIcon)
+                        DSView(
+                          styles:
+                              widget._styles.getIconStyles(widget.position,widget.iconPosition,context),
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                Navigator.pop(context);
+                              },
+                              child: DSIcon(
+                                widget.iconData,
+                                size: 30,
+                                styles: DSViewStyles(
+                                    marginRight: 10,
+                                    display: DSViewStylesDisplay.flex,
+                                    justifyContent:
+                                        DSViewStylesJustifyContent.center),
+                              ),
+                            )
+                          ],
+                        ),
+                      widget.child
+                    ],
+                  ),
+                ),
+              )
             ],
           ),
         ),

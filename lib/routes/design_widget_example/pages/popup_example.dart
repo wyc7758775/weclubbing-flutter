@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,6 +10,7 @@ import 'package:weclubbing/design_widgets/cell/cell_group_styles.dart';
 import 'package:weclubbing/design_widgets/cell/cell_types.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/popup/popup.dart';
+import 'package:weclubbing/design_widgets/popup/popup_styles.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetPopupExample)
@@ -15,6 +18,7 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 ///popup轻提示示例
 class PopupExample extends GetView<dynamic> {
   GlobalKey _globalKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,12 +39,14 @@ class PopupExample extends GetView<dynamic> {
                   arrowDirection: CellArrowDirection.right,
                   onPress: () async {
                     DSPopup.show(
-                      position: DSPopupPosition.left,
-                        child: Container(
-                      width: 200,
+                      showIcon: true,
+                      iconPosition: DSPopupIconPosition.bottomRight,
+                      child: Container(
+                      width: 300,
                       height: 200,
                       color: Colors.red,
                     ));
+
                   },
                 ),
               ],
@@ -58,10 +64,14 @@ class PopupExample extends GetView<dynamic> {
 
                     DSPopup.show(
                         position: DSPopupPosition.top,
-                        child: Container(
-                          width: 200,
-                          height: 200,
-                          color: Colors.red,
+                        showIcon: true,
+                        iconPosition: DSPopupIconPosition.topCenter,
+                        child: DSView(
+                          styles: DSViewStyles(
+                            height: 200,
+                            width: MediaQuery.of(context).size.width,
+                            backgroundColor: Colors.red
+                          ),
                         ));
                   },
                 ),
@@ -70,10 +80,17 @@ class PopupExample extends GetView<dynamic> {
                   arrowDirection: CellArrowDirection.right,
                   onPress: () async {
                     DSPopup.show(
+                      iconData: DSIcons.arrow,
                       showIcon: true,
+                        styles: DSPopupStyles(
+                          containerStyles: DSViewStyles(
+                            backgroundColor: Colors.green
+                          )
+                        ),
                         position: DSPopupPosition.bottom,
+                        iconPosition: DSPopupIconPosition.bottomLeft,
                         child: Container(
-                          width: 200,
+                          width: MediaQuery.of(context).size.width,
                           height: 200,
                           color: Colors.green,
                         ));
@@ -85,10 +102,14 @@ class PopupExample extends GetView<dynamic> {
                   onPress: () async {
                     DSPopup.show(
                         position: DSPopupPosition.left,
-                        child: Container(
-                          width: 200,
-                          height: 200,
-                          color: Colors.blue,
+                        showIcon: true,
+                        iconPosition: DSPopupIconPosition.topLeft,
+                        child: DSView(
+                          styles: DSViewStyles(
+                            backgroundColor: Colors.blue,
+                            width: 200,
+                            flex: 1
+                          ),
                         ));
                   },
                 ),
@@ -116,31 +137,27 @@ class PopupExample extends GetView<dynamic> {
                             width: 1.0
                         )
                     ),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: () {
-                          RenderObject renderBox = _globalKey.currentContext!.findRenderObject()!;
-                          Rect box = renderBox.paintBounds;//.localToGlobal(Offset.zero) & renderBox.size;
-                          print(box);
-                          box = Rect.fromCenter(center: Offset(0,600), width: box.width, height: box.height);
-                          Navigator.push<dynamic>(context, _DropDownMenuRoute<dynamic>(position: box, menuHeight: 300));
-                        },
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: <Widget>[
-                            Text(
-                              "空间类型",
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  color: Color(0xff333333)
-                              ),
+                    child: InkWell(
+                      onTap: () {
+                        RenderBox renderBox = _globalKey.currentContext!.findRenderObject()! as RenderBox;
+                        Rect box = renderBox.localToGlobal(Offset.zero) & renderBox.size;
+                        box = Rect.fromCenter(center: box.center, width: box.width, height: box.height);
+                        Navigator.push<dynamic>(context, _DropDownMenuRoute<dynamic>(position: box, menuHeight: 300));
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: <Widget>[
+                          Text(
+                            "空间类型",
+                            style: TextStyle(
+                                fontSize: 16,
+                                color: Color(0xff333333)
                             ),
-                            Icon(Icons.arrow_drop_down, size: 24, color: Color(0xffe6e6e6))
-                          ],
-                        ),
+                          ),
+                          Icon(Icons.arrow_drop_down, size: 24, color: Color(0xffe6e6e6))
+                        ],
                       ),
                     ),
                   ),

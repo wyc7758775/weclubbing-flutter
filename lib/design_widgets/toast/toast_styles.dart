@@ -28,13 +28,12 @@ class DSToastStyles extends ExtendTheme<DSToastTheme> {
     return DSViewStyles(
             minHeight: showIcon ? activeTheme.minWidth : null,
             minWidth: showIcon ? activeTheme.minHeight : null,
-            display: DSViewStylesDisplay.flex,
             justifyContent: DSViewStylesJustifyContent.center,
             backgroundColor: activeTheme.backgroundColor,
             borderRadius: activeTheme.borderRadius,
-            marginHorizontal: 20,
             paddingVertical: 10,
             paddingHorizontal: 15,
+            flexDirection: DSViewStylesFlexDirection.column,
             justifyContentSize: DSViewStylesJustifyContentSize.min,
             alignItems: DSViewStylesAlignItems.center)
         .merge(containerStyles);
