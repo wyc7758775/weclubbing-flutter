@@ -88,6 +88,11 @@ export 'package:weclubbing/design_widgets/loading/loading.dart';
 
 /// Display Components(展示组件)
 
+/// Badge 徽标
+export 'package:weclubbing/design_widgets/badge/badge_theme.dart';
+export 'package:weclubbing/design_widgets/badge/badge_styles.dart';
+export 'package:weclubbing/design_widgets/badge/badge.dart';
+
 /// Divider 分割线
 export 'package:weclubbing/design_widgets/divider/divider_theme.dart';
 export 'package:weclubbing/design_widgets/divider/divider_styles.dart';

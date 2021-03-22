@@ -5,6 +5,7 @@ import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/image/image_theme.dart';
+import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
@@ -251,6 +252,11 @@ final _themeComponents = ThemeComponents(
       marginHorizontal: 20,
       paddingHorizontal: 15,
       paddingVertical: 10),
+  popupTheme: DSPopupTheme(
+      iconSize: 30.0,
+      iconColor: _themeColors.black,
+      backgroundColor: _themeColors.white,
+      borderRadio: 10.0),
 
   /// Form Components(表单组件)
   checkboxGroupTheme: DSCheckboxGroupTheme(
@@ -321,6 +327,16 @@ final _themeComponents = ThemeComponents(
   ),
 
   /// Display Components(展示组件)
+  badgeTheme: DSBadgeTheme(
+    badgeSize: 24.0,
+    badgeColor: _themeColors.white,
+    badgePadding: 3.0,
+    badgeFontSize: _themeBase.fontSizeSm,
+    badgeBorderWidth: _themeBase.borderWidthHairline,
+    badgeBackgroundColor: _themeColors.red,
+    badgeDotColor: _themeColors.red,
+    badgeDotSize: 8.0,
+  ),
   dividerTheme: DSDividerTheme(
     dividerHorizontalPadding: _themeBase.spaceMd,
     dividerTextColor: _themeColors.gray_6,

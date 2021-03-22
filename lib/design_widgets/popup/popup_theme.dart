@@ -3,12 +3,8 @@ import 'package:flutter/material.dart';
 /// 设计规范-组件规范-评分规范
 class DSPopupTheme {
   ///构造
-  DSPopupTheme({
-    this.iconSize,
-    this.iconColor,
-    this.backgroundColor,
-    this.borderRadio
-  });
+  DSPopupTheme(
+      {this.iconSize, this.iconColor, this.backgroundColor, this.borderRadio});
 
   ///图标大小
   double? iconSize;
@@ -23,17 +19,26 @@ class DSPopupTheme {
   double? borderRadio;
 
   /// 复制
-  DSPopupTheme copyWith({
-    double? iconSize,
-  }) {
+  DSPopupTheme copyWith(
+      {double? iconSize,
+      Color? iconColor,
+      Color? backgroundColor,
+      double? borderRadio}) {
     return DSPopupTheme(
-        iconSize: iconSize ?? this.iconSize,);
+        iconSize: iconSize ?? this.iconSize,
+        iconColor: iconColor ?? this.iconColor,
+        backgroundColor: backgroundColor ?? this.backgroundColor,
+        borderRadio: borderRadio ?? this.borderRadio);
   }
 
   /// 合并
   DSPopupTheme merge(DSPopupTheme? other) {
     return copyWith(
-        iconSize: other?.iconSize,);
+      iconColor: other?.iconColor,
+      backgroundColor: other?.backgroundColor,
+      borderRadio: other?.borderRadio,
+      iconSize: other?.iconSize,
+    );
   }
 
   /// 属性值
@@ -47,6 +52,9 @@ class DSPopupTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "iconSize": iconSize,
-  };
+        "iconSize": iconSize,
+        "iconColor": iconColor,
+        "backgroundColor": backgroundColor,
+        "borderRadio": borderRadio
+      };
 }

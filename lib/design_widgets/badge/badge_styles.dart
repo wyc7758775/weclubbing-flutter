@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
+
+/// 徽标样式
+class DSBadgeStyles extends ExtendTheme<DSBadgeTheme> {
+  /// 构造
+  DSBadgeStyles({
+    this.theme,
+    this.containerStyles,
+    this.contentStyles,
+    this.textStyles,
+  });
+
+  /// 自定义主题
+  DSBadgeTheme? theme;
+
+  /// 外层样式
+  final DSViewStyles? containerStyles;
+
+  /// 内层样式
+  final DSViewStyles? contentStyles;
+
+  /// 标题样式
+  final DSTextViewStyles? textStyles;
+
+  /// 当前组件主题(Null safety)
+  DSBadgeTheme get activeTheme => componentTheme!.merge(theme);
+
+  /// 外层样式
+  DSViewStyles getContainerStyles({
+    bool hasChild = false,
+  }) =>
+      DSViewStyles(
+        display:
+            hasChild ? DSViewStylesDisplay.stack : DSViewStylesDisplay.flex,
+        stackAlignment: DSViewStylesStackAlignment.topEnd,
+      ).merge(containerStyles);
+
+  /// 红点样式
+  DSViewStyles getDotStyles({
+    bool hasChild = false,
+    Color? color,
+  }) =>
+      DSViewStyles(
+        position: hasChild
+            ? DSViewStylesPosition.absolute
+            : DSViewStylesPosition.relative,
+        width: activeTheme.badgeDotSize,
+        height: activeTheme.badgeDotSize,
+        borderRadius: 999,
+        justifyContentSize: DSViewStylesJustifyContentSize.min,
+        backgroundColor: color ?? activeTheme.badgeDotColor,
+      ).merge(contentStyles);
+
+  /// 内容样式
+  DSViewStyles getContentStyles({
+    bool hasChild = false,
+    Color? color,
+  }) =>
+      DSViewStyles(
+        position: hasChild
+            ? DSViewStylesPosition.absolute
+            : DSViewStylesPosition.relative,
+        minWidth: activeTheme.badgeSize,
+        minHeight: activeTheme.badgeSize,
+        padding: activeTheme.badgePadding,
+        borderRadius: 999,
+        borderWidth: activeTheme.badgeBorderWidth,
+        borderColor: color ?? activeTheme.badgeBackgroundColor,
+        justifyContentSize: DSViewStylesJustifyContentSize.min,
+        backgroundColor: color ?? activeTheme.badgeBackgroundColor,
+        justifyContent: DSViewStylesJustifyContent.center,
+        alignItems: DSViewStylesAlignItems.center,
+      ).merge(contentStyles);
+
+  /// 文字样式
+  DSTextViewStyles getTextStyles() => DSTextViewStyles(
+        color: activeTheme.badgeColor,
+        fontSize: activeTheme.badgeFontSize,
+        fontWeight: DSTextViewFontWeight.bold,
+      ).merge(textStyles);
+}

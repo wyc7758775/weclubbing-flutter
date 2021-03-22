@@ -1,6 +1,7 @@
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
@@ -18,6 +19,7 @@ class ThemeComponents {
     required this.iconTheme,
     required this.imageTheme,
     required this.toastTheme,
+    required this.popupTheme,
 
     /// Form Components(表单组件)
     required this.checkboxGroupTheme,
@@ -31,6 +33,7 @@ class ThemeComponents {
     required this.loadingTheme,
 
     /// Display Components(展示组件)
+    required this.badgeTheme,
     required this.dividerTheme,
 
     /// Navigation Components(导航组件)
@@ -55,6 +58,9 @@ class ThemeComponents {
 
   /// 轻提示规范
   final DSToastTheme toastTheme;
+
+  /// popup 展示层规范
+  final DSPopupTheme popupTheme;
 
   /// Form Components(表单组件)
 
@@ -83,6 +89,9 @@ class ThemeComponents {
   /// Display Components(展示组件)
 
   /// 分割线规范
+  final DSBadgeTheme badgeTheme;
+
+  /// 分割线规范
   final DSDividerTheme dividerTheme;
 
   /// Navigation Components(导航组件)
@@ -105,6 +114,7 @@ class ThemeComponents {
         "DSIconTheme": iconTheme,
         "DSImageTheme": imageTheme,
         "DSToastTheme": toastTheme,
+        "DSPopupTheme": popupTheme,
 
         /// Form Components(表单组件)
         "DSCheckboxGroupTheme": checkboxGroupTheme,
@@ -118,6 +128,7 @@ class ThemeComponents {
         "DSLoadingTheme": loadingTheme,
 
         /// Display Components(展示组件)
+        "DSBadgeTheme": badgeTheme,
         "DSDividerTheme": dividerTheme,
 
         /// Navigation Components(导航组件)

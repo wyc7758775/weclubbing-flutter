@@ -108,44 +108,6 @@ class DSTextView extends GetView<ThemeController> {
     ));
   }
 
-  /// 换行
-  bool get wrap {
-    bool value;
-    switch (_styles.wrap) {
-      case DSTextViewWrap.wrap:
-        value = true;
-        break;
-      case DSTextViewWrap.nowrap:
-        value = false;
-        break;
-      default:
-        value = true;
-    }
-    return value;
-  }
-
-  /// 超出
-  TextOverflow get overflow {
-    TextOverflow value;
-    switch (_styles.overflow) {
-      case DSTextViewOverflow.clip:
-        value = TextOverflow.clip;
-        break;
-      case DSTextViewOverflow.fade:
-        value = TextOverflow.fade;
-        break;
-      case DSTextViewOverflow.ellipsis:
-        value = TextOverflow.ellipsis;
-        break;
-      case DSTextViewOverflow.visible:
-        value = TextOverflow.visible;
-        break;
-      default:
-        value = TextOverflow.visible;
-    }
-    return value;
-  }
-
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
@@ -160,8 +122,8 @@ class DSTextView extends GetView<ThemeController> {
         textAlign: _styles.nativeTextAlign,
         textDirection: _styles.nativeTextDirection,
         locale: locale,
-        softWrap: wrap,
-        overflow: overflow,
+        softWrap: _styles.softWrap,
+        overflow: _styles.nativeOverflow,
         textScaleFactor: _styles.scaleFactor,
         maxLines: _styles.maxLines,
         // String semanticsLabel,
@@ -175,8 +137,8 @@ class DSTextView extends GetView<ThemeController> {
       textAlign: _styles.nativeTextAlign,
       textDirection: _styles.nativeTextDirection,
       locale: locale,
-      softWrap: wrap,
-      overflow: overflow,
+      softWrap: _styles.softWrap,
+      overflow: _styles.nativeOverflow,
       textScaleFactor: _styles.scaleFactor,
       maxLines: _styles.maxLines,
       // String semanticsLabel,

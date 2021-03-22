@@ -111,7 +111,6 @@ class DSPopupView extends StatefulWidget {
   ///图标点击
   final Function? iconClick;
 
-
   DSPopupStyles get _styles => styles ?? DSPopupStyles();
 
   @override
@@ -146,8 +145,7 @@ class _DSPopupViewState extends State<DSPopupView>
 
   @override
   Widget build(BuildContext context) {
-
-    Matrix4 matrix4 = Matrix4.translationValues(
+    final Matrix4 matrix4 = Matrix4.translationValues(
       widget.position == DSPopupPosition.left
           ? (animation!.value - 1) * 100
           : widget.position == DSPopupPosition.right
@@ -188,8 +186,8 @@ class _DSPopupViewState extends State<DSPopupView>
                     children: [
                       if (widget.showIcon)
                         DSView(
-                          styles:
-                              widget._styles.getIconStyles(widget.position,widget.iconPosition,context),
+                          styles: widget._styles.getIconStyles(
+                              widget.position, widget.iconPosition, context),
                           children: [
                             InkWell(
                               onTap: () {
@@ -197,7 +195,8 @@ class _DSPopupViewState extends State<DSPopupView>
                               },
                               child: DSIcon(
                                 widget.iconData,
-                                size: 30,
+                                size: widget._styles.activeTheme.iconSize,
+                                color: widget._styles.activeTheme.iconColor,
                                 styles: DSViewStyles(
                                     marginRight: 10,
                                     display: DSViewStylesDisplay.flex,

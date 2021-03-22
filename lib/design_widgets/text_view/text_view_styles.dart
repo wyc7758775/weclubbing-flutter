@@ -8,6 +8,36 @@ import 'package:weclubbing/design_widgets/text_view/text_view_styles_types.dart'
 /// 文字视图样式
 class DSTextViewStyles with Diagnosticable {
   ///
+  DSTextViewStyles({
+    this.color,
+    this.backgroundColor,
+    this.fontFamily,
+    this.fontFamilyFallback,
+    this.fontFamilyPackage,
+    this.fontSize,
+    this.fontStyle,
+    this.fontVariant,
+    this.fontWeight,
+    this.letterSpacing = 0,
+    this.wordSpacing = 0,
+    this.baseline = DSTextViewBaseLine.alphabetic,
+    this.lineHeight,
+    this.textAlign = DSTextViewTextAlign.auto,
+    this.textDecorationLine = DSTextViewDecorationLine.none,
+    this.textDecorationStyle = DSTextViewDecorationStyle.solid,
+    this.textDecorationColor = Colors.black,
+    this.textDirection = TextViewTextDirection.auto,
+    this.textWidthBasis = DSTextViewTextWidthBasis.parent,
+    this.wrap = DSTextViewWrap.wrap,
+    this.overflow = DSTextViewOverflow.visible,
+    this.scaleFactor = 1,
+    this.maxLines,
+    this.shadow,
+    this.shadows,
+    this.strutStyle,
+  });
+
+  ///
   final Color? color;
 
   ///
@@ -84,36 +114,6 @@ class DSTextViewStyles with Diagnosticable {
 
   ///
   final StrutStyle? strutStyle;
-
-  ///
-  DSTextViewStyles({
-    this.color,
-    this.backgroundColor,
-    this.fontFamily,
-    this.fontFamilyFallback,
-    this.fontFamilyPackage,
-    this.fontSize,
-    this.fontStyle,
-    this.fontVariant,
-    this.fontWeight,
-    this.letterSpacing = 0,
-    this.wordSpacing = 0,
-    this.baseline = DSTextViewBaseLine.alphabetic,
-    this.lineHeight,
-    this.textAlign = DSTextViewTextAlign.auto,
-    this.textDecorationLine = DSTextViewDecorationLine.none,
-    this.textDecorationStyle = DSTextViewDecorationStyle.solid,
-    this.textDecorationColor = Colors.black,
-    this.textDirection = TextViewTextDirection.auto,
-    this.textWidthBasis = DSTextViewTextWidthBasis.parent,
-    this.wrap = DSTextViewWrap.wrap,
-    this.overflow = DSTextViewOverflow.visible,
-    this.scaleFactor = 1,
-    this.maxLines,
-    this.shadow,
-    this.shadows,
-    this.strutStyle,
-  });
 
   /// fontStyle
   FontStyle get nativeFontStyle {
@@ -334,6 +334,44 @@ class DSTextViewStyles with Diagnosticable {
       return [shadow!];
     }
     return null;
+  }
+
+  /// 换行
+  bool get softWrap {
+    bool value;
+    switch (wrap) {
+      case DSTextViewWrap.wrap:
+        value = true;
+        break;
+      case DSTextViewWrap.nowrap:
+        value = false;
+        break;
+      default:
+        value = true;
+    }
+    return value;
+  }
+
+  /// 超出
+  TextOverflow get nativeOverflow {
+    TextOverflow value;
+    switch (overflow) {
+      case DSTextViewOverflow.clip:
+        value = TextOverflow.clip;
+        break;
+      case DSTextViewOverflow.fade:
+        value = TextOverflow.fade;
+        break;
+      case DSTextViewOverflow.ellipsis:
+        value = TextOverflow.ellipsis;
+        break;
+      case DSTextViewOverflow.visible:
+        value = TextOverflow.visible;
+        break;
+      default:
+        value = TextOverflow.visible;
+    }
+    return value;
   }
 
   ///
