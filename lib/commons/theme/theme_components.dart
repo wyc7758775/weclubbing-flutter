@@ -31,6 +31,7 @@ class ThemeComponents {
     required this.loadingTheme,
 
     /// Display Components(展示组件)
+    required this.badgeTheme,
     required this.dividerTheme,
 
     /// Navigation Components(导航组件)
@@ -83,6 +84,9 @@ class ThemeComponents {
   /// Display Components(展示组件)
 
   /// 分割线规范
+  final DSBadgeTheme badgeTheme;
+
+  /// 分割线规范
   final DSDividerTheme dividerTheme;
 
   /// Navigation Components(导航组件)
@@ -118,6 +122,7 @@ class ThemeComponents {
         "DSLoadingTheme": loadingTheme,
 
         /// Display Components(展示组件)
+        "DSBadgeTheme": badgeTheme,
         "DSDividerTheme": dividerTheme,
 
         /// Navigation Components(导航组件)

@@ -43,6 +43,36 @@ enum DSViewStylesDisplay {
   none,
 }
 
+/// stackAlignment
+enum DSViewStylesStackAlignment {
+  ///
+  topStart,
+
+  ///
+  topCenter,
+
+  ///
+  topEnd,
+
+  ///
+  centerStart,
+
+  ///
+  center,
+
+  ///
+  centerEnd,
+
+  ///
+  bottomStart,
+
+  ///
+  bottomCenter,
+
+  ///
+  bottomEnd,
+}
+
 /// flexDirection
 enum DSViewStylesFlexDirection {
   ///

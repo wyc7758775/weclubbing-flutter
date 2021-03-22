@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 单元格组
-class CellGroup extends StatelessWidget {
+class DSCellGroup extends StatelessWidget {
   /// 构造
-  const CellGroup({
+  const DSCellGroup({
     Key? key,
     this.title,
     this.titleWidget,

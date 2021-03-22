@@ -320,6 +320,16 @@ final _themeComponents = ThemeComponents(
   ),
 
   /// Display Components(展示组件)
+  badgeTheme: DSBadgeTheme(
+    badgeSize: 24.0,
+    badgeColor: _themeColors.white,
+    badgePadding: 3.0,
+    badgeFontSize: _themeBase.fontSizeSm,
+    badgeBorderWidth: _themeBase.borderWidthHairline,
+    badgeBackgroundColor: _themeColors.red,
+    badgeDotColor: _themeColors.red,
+    badgeDotSize: 8.0,
+  ),
   dividerTheme: DSDividerTheme(
     dividerHorizontalPadding: _themeBase.spaceMd,
     dividerTextColor: _themeColors.gray_6,

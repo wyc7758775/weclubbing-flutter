@@ -36,26 +36,12 @@ const List<ExampleModel> examples = [
     'layout 布局',
     DesignWidgetExamplePageKeys.designWidgetLayoutExample,
   ),
-
-  /// Form Components(表单组件)
-
-  /// Action Components(反馈组件)
-  ExampleModel(
-    'Loading 加载',
-    DesignWidgetExamplePageKeys.designWidgetLoadingExample,
-  ),
-
-  /// Display Components(展示组件)
-  ExampleModel(
-    'Divider 分割线',
-    DesignWidgetExamplePageKeys.designWidgetDividerExample,
-  ),
-
-  /// Navigation Components(导航组件)
   ExampleModel(
     'toast(轻提示)',
     DesignWidgetExamplePageKeys.designWidgetToastExample,
   ),
+
+  /// Form Components(表单组件)
   ExampleModel(
     'checkbox复选框',
     DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
@@ -71,5 +57,23 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'slider滑块',
     DesignWidgetExamplePageKeys.designWidgetSliderExample,
-  )
+  ),
+
+  /// Action Components(反馈组件)
+  ExampleModel(
+    'Loading 加载',
+    DesignWidgetExamplePageKeys.designWidgetLoadingExample,
+  ),
+
+  /// Display Components(展示组件)
+  ExampleModel(
+    'Badge 徽标',
+    DesignWidgetExamplePageKeys.designWidgetBadgeExample,
+  ),
+  ExampleModel(
+    'Divider 分割线',
+    DesignWidgetExamplePageKeys.designWidgetDividerExample,
+  ),
+
+  /// Navigation Components(导航组件)
 ];

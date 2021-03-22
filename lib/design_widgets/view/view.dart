@@ -211,7 +211,9 @@ class DSView extends StatelessWidget {
       // 叠加布局
       else if (styles.isStack) {
         renderWidget = sortedChildren.toStack(
+          alignment: styles.nativeStackAlignment,
           textDirection: styles.nativeTextDirection,
+          clipBehavior: Clip.none,
         );
       }
     }

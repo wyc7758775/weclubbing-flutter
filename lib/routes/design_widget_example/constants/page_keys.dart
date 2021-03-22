@@ -28,27 +28,13 @@ class DesignWidgetExamplePageKeys {
   /// Image 图片
   static const String designWidgetImageExample = '/designWidgetImageExample';
 
-  /// Form Components(表单组件)
-
-  /// Action Components(反馈组件)
-
-  /// Loading 加载
-  static const String designWidgetLoadingExample =
-      '/designWidgetLoadingExample';
-
-  /// Display Components(展示组件)
-
-  /// Divider 布局
-  static const String designWidgetDividerExample =
-      '/designWidgetDividerExample';
-
-  /// Navigation Components(导航组件)
-
   /// Layout 布局
   static const String designWidgetLayoutExample = '/designWidgetLayoutExample';
 
   /// Toast布局
   static const String designWidgetToastExample = '/designWidgetToastExample';
+
+  /// Form Components(表单组件)
 
   /// CheckBox
   static const String designWidgetCheckboxExample =
@@ -60,6 +46,23 @@ class DesignWidgetExamplePageKeys {
   /// Rate
   static const String designWidgetRateExample = 'designWidgetRateExample';
 
-  /// slider滑块
+  /// Slider滑块
   static const String designWidgetSliderExample = 'designWidgetSliderExample';
+
+  /// Action Components(反馈组件)
+
+  /// Loading 加载
+  static const String designWidgetLoadingExample =
+      '/designWidgetLoadingExample';
+
+  /// Display Components(展示组件)
+
+  /// Badge 徽标
+  static const String designWidgetBadgeExample = "/designWidgetBadgeExample";
+
+  /// Divider 布局
+  static const String designWidgetDividerExample =
+      '/designWidgetDividerExample';
+
+  /// Navigation Components(导航组件)
 }

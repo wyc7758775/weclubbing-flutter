@@ -10,7 +10,7 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/popup/popup.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetPopupExample)
+// @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetPopupExample)
 
 ///popup轻提示示例
 class PopupExample extends GetView<dynamic> {
@@ -24,7 +24,7 @@ class PopupExample extends GetView<dynamic> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CellGroup(
+            DSCellGroup(
               title: '基础用法',
               styles: DSCellGroupStyles(
                   containerStyles:
@@ -45,7 +45,7 @@ class PopupExample extends GetView<dynamic> {
                 ),
               ],
             ),
-            CellGroup(
+            DSCellGroup(
               title: '弹出位置',
               styles: DSCellGroupStyles(
                   containerStyles:

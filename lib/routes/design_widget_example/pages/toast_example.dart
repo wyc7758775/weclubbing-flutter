@@ -26,7 +26,7 @@ class ToastExample extends GetView<dynamic> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CellGroup(
+            DSCellGroup(
               title: '基础用法',
               styles: DSCellGroupStyles(
                   containerStyles:
@@ -66,7 +66,7 @@ class ToastExample extends GetView<dynamic> {
                 ),
               ],
             ),
-            CellGroup(
+            DSCellGroup(
               title: '自定义图标',
               styles: DSCellGroupStyles(
                   containerStyles:
@@ -111,7 +111,7 @@ class ToastExample extends GetView<dynamic> {
                 ),
               ],
             ),
-            CellGroup(
+            DSCellGroup(
               title: '自定义位置',
               styles: DSCellGroupStyles(
                   containerStyles:

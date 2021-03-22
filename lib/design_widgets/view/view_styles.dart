@@ -15,6 +15,7 @@ class DSViewStyles with Diagnosticable {
     this.borderWidth,
     this.bottom,
     this.display = DSViewStylesDisplay.flex,
+    this.stackAlignment,
     this.flex,
     this.flexDirection,
     this.flexWrap = DSViewStylesFlexWrap.nowrap,
@@ -91,6 +92,9 @@ class DSViewStyles with Diagnosticable {
 
   ///
   final DSViewStylesDisplay display;
+
+  ///
+  final DSViewStylesStackAlignment? stackAlignment;
 
   ///
   final int? flex;
@@ -375,6 +379,44 @@ class DSViewStyles with Diagnosticable {
     return display == DSViewStylesDisplay.stack;
   }
 
+  /// 叠加布局方向
+  AlignmentGeometry get nativeStackAlignment {
+    late AlignmentGeometry value;
+    switch (stackAlignment) {
+      case DSViewStylesStackAlignment.topStart:
+        value = AlignmentDirectional.topStart;
+        break;
+      case DSViewStylesStackAlignment.topCenter:
+        value = AlignmentDirectional.topCenter;
+        break;
+      case DSViewStylesStackAlignment.topEnd:
+        value = AlignmentDirectional.topEnd;
+        break;
+      case DSViewStylesStackAlignment.centerStart:
+        value = AlignmentDirectional.centerStart;
+        break;
+      case DSViewStylesStackAlignment.center:
+        value = AlignmentDirectional.center;
+        break;
+      case DSViewStylesStackAlignment.centerEnd:
+        value = AlignmentDirectional.centerEnd;
+        break;
+      case DSViewStylesStackAlignment.bottomStart:
+        value = AlignmentDirectional.bottomStart;
+        break;
+      case DSViewStylesStackAlignment.bottomCenter:
+        value = AlignmentDirectional.bottomCenter;
+        break;
+      case DSViewStylesStackAlignment.bottomEnd:
+        value = AlignmentDirectional.bottomEnd;
+        break;
+      default:
+        value = AlignmentDirectional.topStart;
+        break;
+    }
+    return value;
+  }
+
   /// 方向
   Axis get direction {
     return flexDirection == null ||
@@ -645,6 +687,7 @@ class DSViewStyles with Diagnosticable {
     double? borderWidth,
     double? bottom,
     DSViewStylesDisplay? display,
+    DSViewStylesStackAlignment? stackAlignment,
     int? flex,
     DSViewStylesFlexDirection? flexDirection,
     DSViewStylesFlexWrap? flexWrap,
@@ -706,6 +749,7 @@ class DSViewStyles with Diagnosticable {
       borderWidth: borderWidth ?? this.borderWidth,
       bottom: bottom ?? this.bottom,
       display: display ?? this.display,
+      stackAlignment: stackAlignment ?? this.stackAlignment,
       flex: flex ?? this.flex,
       flexDirection: flexDirection ?? this.flexDirection,
       flexWrap: flexWrap ?? this.flexWrap,
@@ -773,6 +817,7 @@ class DSViewStyles with Diagnosticable {
       borderWidth: other?.borderWidth,
       bottom: other?.bottom,
       display: other?.display,
+      stackAlignment: other?.stackAlignment,
       flex: other?.flex,
       flexDirection: other?.flexDirection,
       flexWrap: other?.flexWrap,
@@ -848,6 +893,8 @@ class DSViewStyles with Diagnosticable {
     properties.add(DiagnosticsProperty<double>("bottom", bottom));
     properties
         .add(DiagnosticsProperty<DSViewStylesDisplay>("display", display));
+    properties.add(DiagnosticsProperty<DSViewStylesStackAlignment>(
+        "stackAlignment", stackAlignment));
     properties.add(DiagnosticsProperty<int>("flex", flex));
     properties.add(DiagnosticsProperty<DSViewStylesFlexDirection>(
         "flexDirection", flexDirection));

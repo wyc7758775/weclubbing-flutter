@@ -44,6 +44,8 @@ import 'package:weclubbing/routes/sign/pages/sign_in.dart' as module_20;
 import 'package:weclubbing/routes/sign/bindings/sign_binding.dart' as module_21;
 import 'package:weclubbing/routes/design_widget_example/pages/loading_example.dart'
     as module_22;
+import 'package:weclubbing/routes/design_widget_example/pages/badge_example.dart'
+    as module_23;
 
 class GetXRoutePages {
   final pages = [
@@ -271,6 +273,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: '/designWidgetLoadingExample',
       page: () => module_22.LoadingExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetBadgeExample',
+      page: () => module_23.BadgeExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,

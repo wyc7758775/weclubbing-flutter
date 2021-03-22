@@ -54,7 +54,7 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
   ///
   List<Widget> renderExample() {
     return [
-      CellGroup(
+      DSCellGroup(
         title: '基础用法',
         children: [
           DSCell(
@@ -68,7 +68,7 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
           ),
         ],
       ),
-      CellGroup(
+      DSCellGroup(
         title: '展示图标',
         children: [
           DSCell(
@@ -86,7 +86,7 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
           ),
         ],
       ),
-      CellGroup(
+      DSCellGroup(
         title: '只设置 value',
         children: [
           DSCell(
@@ -94,7 +94,7 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
           ),
         ],
       ),
-      CellGroup(
+      DSCellGroup(
         title: '展示箭头',
         children: [
           DSCell(
@@ -116,7 +116,7 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
           ),
         ],
       ),
-      CellGroup(
+      DSCellGroup(
         title: '垂直居中',
         children: [
           DSCell(
@@ -126,7 +126,7 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
           ),
         ],
       ),
-      CellGroup(
+      DSCellGroup(
         title: 'large',
         children: [
           DSCell(
