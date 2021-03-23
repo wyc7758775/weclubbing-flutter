@@ -27,6 +27,7 @@ class ThemeComponents {
     required this.radioTheme,
     required this.radioGroupTheme,
     required this.rateTheme,
+    required this.searchTheme,
     required this.sliderTheme,
 
     /// Action Components(反馈组件)
@@ -79,6 +80,9 @@ class ThemeComponents {
   /// 评分规范
   final DSRateTheme rateTheme;
 
+  /// 搜索规范
+  final DSSearchTheme searchTheme;
+
   /// 滑块规范
   final DSSliderTheme sliderTheme;
 
@@ -122,6 +126,7 @@ class ThemeComponents {
         "DSRadioGroupTheme": radioGroupTheme,
         "DSRadioTheme": radioTheme,
         "DSRateTheme": rateTheme,
+        "DSSearchTheme": searchTheme,
         "DSSliderTheme": sliderTheme,
 
         /// Action Components(反馈组件)
