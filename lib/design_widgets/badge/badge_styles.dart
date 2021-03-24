@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
 
@@ -9,6 +10,7 @@ class DSBadgeStyles extends ExtendTheme<DSBadgeTheme> {
     this.theme,
     this.containerStyles,
     this.contentStyles,
+    this.dotStyles,
     this.textStyles,
   });
 
@@ -18,8 +20,11 @@ class DSBadgeStyles extends ExtendTheme<DSBadgeTheme> {
   /// 外层样式
   final DSViewStyles? containerStyles;
 
-  /// 内层样式
+  /// 内容样式
   final DSViewStyles? contentStyles;
+
+  /// 红点样式
+  final DSViewStyles? dotStyles;
 
   /// 标题样式
   final DSTextViewStyles? textStyles;
@@ -51,7 +56,7 @@ class DSBadgeStyles extends ExtendTheme<DSBadgeTheme> {
         borderRadius: 999,
         justifyContentSize: DSViewStylesJustifyContentSize.min,
         backgroundColor: color ?? activeTheme.badgeDotColor,
-      ).merge(contentStyles);
+      ).merge(dotStyles);
 
   /// 内容样式
   DSViewStyles getContentStyles({

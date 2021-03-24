@@ -3,154 +3,193 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_controller.dart';
 
-class DSDropdownMenu extends StatefulWidget {
-  ///
-  DSDropdownMenu({
-    Key? key,
-    this.menu,
-    this.controller,
-  }) : super(key: key);
 
-  ///菜单组件
-  Widget? menu;
+class DSDropdownMenuBuilder {
+  final Widget? dropDownWidget;
+  final double? dropDownHeight;
 
-  ///控制器
-  DSDropdownMenuController? controller;
-
-  @override
-  State<StatefulWidget> createState() {
-    return _DSDropdownMenuState();
-  }
+  DSDropdownMenuBuilder({@required this.dropDownWidget, @required this.dropDownHeight});
 }
 
-class _DSDropdownMenuState extends State<DSDropdownMenu>
+typedef DropdownMenuChange = void Function(bool isShow, int index);
+
+class DSDropdownMenu extends StatefulWidget {
+
+  final DSDropdownMenuController? controller;
+  final List<DSDropdownMenuBuilder>? menus;
+  final int animationMilliseconds;
+  final Color maskColor;
+  final DropdownMenuChange? dropdownMenuChanging;
+  final DropdownMenuChange? dropdownMenuChanged;
+
+  ///
+  const DSDropdownMenu(
+      {Key? key,
+        @required this.controller,
+        @required this.menus,
+        this.animationMilliseconds = 500,
+        this.maskColor = const Color.fromRGBO(0, 0, 0, 0.5),
+        this.dropdownMenuChanging,
+        this.dropdownMenuChanged})
+      : super(key: key);
+
+  @override
+  _DSDropDownMenuState createState() => _DSDropDownMenuState();
+}
+
+class _DSDropDownMenuState extends State<DSDropdownMenu>
     with SingleTickerProviderStateMixin {
-  DSDropdownMenuController? _controller;
 
-  AnimationController? animationController;
-  Animation<double>? animation;
-  Animation<double>? curve;
+  bool _isShowDropDownItemWidget = false;
+  bool _isShowMask = false;
+  bool _isControllerDisposed = false;
+  Animation<double>? _animation;
+  AnimationController? _controller;
 
-  bool isShowMenu = false;
+  double? _maskColorOpacity;
+
+  double? _dropDownHeight;
+
+  int? _currentMenuIndex;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
-    animationController = AnimationController(
-        duration: const Duration(milliseconds: 200), vsync: this);
-
-    curve = CurvedAnimation(
-        parent: animationController!, curve: Curves.ease);
-
-//    animation = Tween(begin: 0.0, end: 1.0).animate(curve!)
-//      ..addListener(() {
-//        setState(() {});
-//      });
-
+    widget.controller!.addListener(_onController);
+    _controller = AnimationController(duration: Duration(milliseconds: widget.animationMilliseconds), vsync: this);
   }
 
-  double _dropDownHeight = 0;
+  void _onController() {
+    _showDropDownItemWidget();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+//    print('_GZXDropDownMenuState.build');
+    _controller!.duration = Duration(milliseconds: widget.animationMilliseconds);
+    return _buildDropDownWidget();
+  }
+
+  dispose() {
+    _animation?.removeListener(_animationListener);
+    _animation?.removeStatusListener(_animationStatusListener);
+    widget.controller?.removeListener(_onController);
+    _controller?.dispose();
+    _isControllerDisposed = true;
+    super.dispose();
+  }
+
   void _showDropDownItemWidget() {
+    _currentMenuIndex = widget.controller!.menuIndex;
+//    if (_currentMenuIndex ?? 0 >= widget.menus!.length || widget.menus[_currentMenuIndex] == null) {
+    if ((_currentMenuIndex??0) >= widget.menus!.length || widget.menus![_currentMenuIndex??0] == null) {
+      return;
+    }
 
-    _dropDownHeight = 300;
+    _isShowDropDownItemWidget = !_isShowDropDownItemWidget;
+    if (widget.dropdownMenuChanging != null) {
+      widget.dropdownMenuChanging!(_isShowDropDownItemWidget, _currentMenuIndex??0);
+    }
+    if (!_isShowMask) {
+      _isShowMask = true;
+    }
 
-    animation?.removeListener(_animationListener);
-    animation?.removeStatusListener(_animationStatusListener);
+    _dropDownHeight = widget.menus![_currentMenuIndex??0].dropDownHeight;
 
-    animation = Tween(begin: 0.0, end: _dropDownHeight).animate(animationController!)
+    _animation?.removeListener(_animationListener);
+    _animation?.removeStatusListener(_animationStatusListener);
+    _animation = new Tween(begin: 0.0, end: _dropDownHeight).animate(_controller!)
       ..addListener(_animationListener)
       ..addStatusListener(_animationStatusListener);
 
-    if (!isShowMenu) {
-      isShowMenu = true;
-      animationController!.forward();
+    if (_isControllerDisposed) return;
+
+//    print('${widget.controller.isShow}');
+
+    if (widget.controller!.isShow) {
+      _controller!.forward();
+    } else if (widget.controller!.isShowHideAnimation) {
+      _controller!.reverse();
     } else {
-      isShowMenu = false;
-      animationController!.reverse();
+      _controller!.value = 0;
     }
   }
 
   void _animationStatusListener(AnimationStatus status) {
     switch (status) {
       case AnimationStatus.dismissed:
-
-        if(!isShowMenu){
-          _controller!.change();
+//        print('dismissed');
+        _isShowMask = false;
+        if (widget.dropdownMenuChanged != null) {
+          widget.dropdownMenuChanged!(false, _currentMenuIndex??0);
         }
-
         break;
       case AnimationStatus.forward:
+      // TODO: Handle this case.
         break;
       case AnimationStatus.reverse:
+      // TODO: Handle this case.
         break;
       case AnimationStatus.completed:
-
+//        print('completed');
+        if (widget.dropdownMenuChanged != null) {
+          widget.dropdownMenuChanged!(true, _currentMenuIndex??0);
+        }
         break;
     }
   }
 
   void _animationListener() {
-//    var heightScale = _animation.value / _dropDownHeight;
-//    _maskColorOpacity = widget.maskColor.opacity * heightScale;
+    var heightScale = _animation!.value / _dropDownHeight!;
+    _maskColorOpacity = widget.maskColor.opacity * heightScale;
 //    print('$_maskColorOpacity');
     //这行如果不写，没有动画效果
     setState(() {});
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return GetBuilder<DSDropdownMenuController>(
-        init: DSDropdownMenuController(),
-        builder: (ctl) {
-          if (_controller == null) {
-            _controller = ctl;
-            _controller!.addListener(() {
-              if(_controller!.isShow){
-                _showDropDownItemWidget();
-              }
-            });
-          }
-
-          return Positioned(
-            left: 0,
-            right: 0,
-            top: ctl.showHeight,
-            child: ctl.isShow
-                ? Container(
-                    color: Color(0x90000000),
-                    child: Column(
-                      children: [
-                        Container(height: animation == null ? 0 : animation!.value,child: widget.menu ?? Container()),
-                        _mask(),
-                      ],
-                    ),
-                  )
-                : Container(),
-          );
-        });
-  }
-
-  dispose() {
-    animation?.removeListener(_animationListener);
-    animation?.removeStatusListener(_animationStatusListener);
-//    widget.controller?.removeListener(_onController);
-    animationController?.dispose();
-//    _isControllerDisposed = true;
-    super.dispose();
-  }
-
   Widget _mask() {
-    return GestureDetector(
-      onTap: () {
-        _showDropDownItemWidget();
-      },
-      child: Container(
+    if (_isShowMask) {
+      return GestureDetector(
+        onTap: () {
+          widget.controller!.hide();
+        },
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height,
+          color: widget.maskColor.withOpacity(_maskColorOpacity!),
+//          color: widget.maskColor,
+        ),
+      );
+    } else {
+      return Container(
+        height: 0,
+      );
+    }
+  }
+
+  Widget _buildDropDownWidget() {
+    int menuIndex = widget.controller!.menuIndex;
+
+    if (menuIndex >= widget.menus!.length) {
+      return Container();
+    }
+
+    return Positioned(
         width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height,
-        color: Color(0x10000000),
-      ),
-    );
+        top: widget.controller!.dropDownHeaderHeight,
+        left: 0,
+        child: Column(
+          children: <Widget>[
+            Container(
+              color: Colors.white,
+              width: MediaQuery.of(context).size.width,
+              height: _animation == null ? 0 : _animation!.value,
+              child: widget.menus![menuIndex].dropDownWidget,
+            ),
+            _mask()
+          ],
+        ));
   }
 }

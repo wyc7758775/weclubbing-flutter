@@ -2,39 +2,30 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+enum DropDownType { current, another }
 ///下拉菜单控制类
-class DSDropdownMenuController extends GetxController {
+class DSDropdownMenuController extends ChangeNotifier {
 
-  bool _isShow = false;
+  double? dropDownHeaderHeight;
 
-  bool get isShow => _isShow;
+  int menuIndex = 0;
 
-  double _showHeight = 0;
+  bool isShow = false;
 
+  bool isShowHideAnimation = false;
 
-  double get showHeight => _showHeight;
+  DropDownType? dropDownType;
 
-  set showHeight(double value) {
-    _showHeight = value;
+  void show(int index) {
+    isShow = true;
+    menuIndex = index;
+    notifyListeners();
   }
 
-  void change() {
-    _isShow = !_isShow;
-    update();
+  void hide({bool isShowHideAnimation = true}) {
+    this.isShowHideAnimation = isShowHideAnimation;
+    isShow = false;
+    notifyListeners();
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
 }

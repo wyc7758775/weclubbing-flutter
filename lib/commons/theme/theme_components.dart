@@ -1,6 +1,7 @@
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
@@ -28,10 +29,12 @@ class ThemeComponents {
     required this.radioTheme,
     required this.radioGroupTheme,
     required this.rateTheme,
+    required this.searchTheme,
     required this.sliderTheme,
 
     /// Action Components(反馈组件)
     required this.dropdownMenuTheme,
+    required this.dropdownHeaderTheme,
     required this.loadingTheme,
 
     /// Display Components(展示组件)
@@ -81,6 +84,9 @@ class ThemeComponents {
   /// 评分规范
   final DSRateTheme rateTheme;
 
+  /// 搜索规范
+  final DSSearchTheme searchTheme;
+
   /// 滑块规范
   final DSSliderTheme sliderTheme;
 
@@ -88,6 +94,7 @@ class ThemeComponents {
 
   /// dropdownMenu 下拉菜单
   final DSDropdownMenuTheme dropdownMenuTheme;
+  final DSDropdownHeaderTheme dropdownHeaderTheme;
 
   final DSLoadingTheme loadingTheme;
 
@@ -127,10 +134,12 @@ class ThemeComponents {
         "DSRadioGroupTheme": radioGroupTheme,
         "DSRadioTheme": radioTheme,
         "DSRateTheme": rateTheme,
+        "DSSearchTheme": searchTheme,
         "DSSliderTheme": sliderTheme,
 
         /// Action Components(反馈组件)
         "DSDropdownMenuTheme": dropdownMenuTheme,
+        "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSLoadingTheme": loadingTheme,
 
         /// Display Components(展示组件)

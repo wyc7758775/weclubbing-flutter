@@ -4,6 +4,7 @@ import 'package:weclubbing/commons/theme/theme_config.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
@@ -307,6 +308,19 @@ final _themeComponents = ThemeComponents(
     size: 20.0,
     disableColor: _themeColors.gray_3,
   ),
+  searchTheme: DSSearchTheme(
+    searchPadding: 10.0,
+    searchBackgroundColor: _themeColors.white,
+    searchContentBackgroundColor: _themeColors.gray_1,
+    searchInputHeight: 34.0,
+    searchLabelPadding: 5.0,
+    searchLabelColor: _themeBase.textColor,
+    searchLabelFontSize: _themeBase.fontSizeMd,
+    searchLeftIconColor: _themeColors.gray_6,
+    searchActionPadding: 8.0,
+    searchActionTextColor: _themeBase.textColor,
+    searchActionFontSize: _themeBase.fontSizeMd,
+  ),
   sliderTheme: DSSliderTheme(
     disableColor: _themeColors.gray_2,
     barHeight: 2.0,
@@ -319,6 +333,15 @@ final _themeComponents = ThemeComponents(
   ),
 
   /// Action Components(反馈组件)
+  dropdownHeaderTheme: DSDropdownHeaderTheme(
+    iconSize: 22.0,
+    iconSelectedColor: _themeColors.red,
+    iconColor: _themeColors.gray_5,
+    labelColor: _themeColors.black,
+    labelSize: 14.0,
+    labelSelectedColor: _themeColors.red,
+    spacing: 10.0,
+  ),
   dropdownMenuTheme: DSDropdownMenuTheme(
     iconSize: 22.0,
     iconSelectedColor: _themeColors.red,

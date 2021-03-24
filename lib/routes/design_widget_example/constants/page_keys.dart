@@ -46,6 +46,9 @@ class DesignWidgetExamplePageKeys {
   /// Rate 评分
   static const String designWidgetRateExample = 'designWidgetRateExample';
 
+  /// Search 搜索
+  static const String designWidgetSearchExample = 'designWidgetSearchExample';
+
   /// Slider 滑块
   static const String designWidgetSliderExample = 'designWidgetSliderExample';
 

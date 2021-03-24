@@ -50,6 +50,8 @@ import 'package:weclubbing/routes/design_widget_example/pages/badge_example.dart
     as module_24;
 import 'package:weclubbing/routes/design_widget_example/pages/dropdown_menu_example.dart'
     as module_25;
+import 'package:weclubbing/routes/design_widget_example/pages/search_example.dart'
+    as module_26;
 
 class GetXRoutePages {
   final pages = [
@@ -313,6 +315,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: 'designWidgetDropdownMenuExample',
       page: () => module_25.DropdownMenuExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetSearchExample',
+      page: () => module_26.CellExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,

@@ -55,6 +55,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetRateExample,
   ),
   ExampleModel(
+    'Search 搜索',
+    DesignWidgetExamplePageKeys.designWidgetSearchExample,
+  ),
+  ExampleModel(
     'Slider 滑块',
     DesignWidgetExamplePageKeys.designWidgetSliderExample,
   ),

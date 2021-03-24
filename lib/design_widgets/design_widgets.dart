@@ -70,6 +70,12 @@ export 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 export 'package:weclubbing/design_widgets/rate/rate_style.dart';
 export 'package:weclubbing/design_widgets/rate/rate.dart';
 
+/// Search 搜索
+export 'package:weclubbing/design_widgets/search/search_types.dart';
+export 'package:weclubbing/design_widgets/search/search_theme.dart';
+export 'package:weclubbing/design_widgets/search/search_styles.dart';
+export 'package:weclubbing/design_widgets/search/search.dart';
+
 /// Slider(滑块)
 export 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 export 'package:weclubbing/design_widgets/slider/slider_styles.dart';

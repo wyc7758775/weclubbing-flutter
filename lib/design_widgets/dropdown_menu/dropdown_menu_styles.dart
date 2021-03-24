@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_button.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header.dart';
 import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
 
 import 'dropdown_menu_theme.dart';
@@ -33,6 +33,7 @@ class DSDropdownMenuStyles extends ExtendTheme<DSDropdownMenuTheme> {
   /// 外层样式
   DSViewStyles getContainerStyles(DSDropdownMenuAlign align) => DSViewStyles(
     display: DSViewStylesDisplay.flex,
+    justifyContentSize: DSViewStylesJustifyContentSize.min,
     justifyContent: getJustifyContent(align),
     alignItems: DSViewStylesAlignItems.center,
     height: 45,
