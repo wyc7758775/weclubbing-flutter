@@ -4,6 +4,7 @@ import 'package:weclubbing/commons/theme/theme_config.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
@@ -318,6 +319,15 @@ final _themeComponents = ThemeComponents(
   ),
 
   /// Action Components(反馈组件)
+  dropdownMenuTheme: DSDropdownMenuTheme(
+    iconSize: 22.0,
+    iconSelectedColor: _themeColors.red,
+    iconColor: _themeColors.gray_5,
+    labelColor: _themeColors.black,
+    labelSize: 14.0,
+    labelSelectedColor: _themeColors.red,
+    spacing: 10.0,
+  ),
   loadingTheme: DSLoadingTheme(
     loadingTextColor: _themeColors.gray_4,
     loadingTextFontSize: _themeBase.fontSizeMd,

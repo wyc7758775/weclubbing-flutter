@@ -68,4 +68,8 @@ class DesignWidgetExamplePageKeys {
       '/designWidgetDividerExample';
 
   /// Navigation Components(导航组件)
+
+  /// dropdownMenu 下拉菜单
+  static const String designWidgetDropdownMenuExample = "designWidgetDropdownMenuExample";
+
 }

@@ -56,11 +56,14 @@ class DSPopup {
                 iconPosition: iconPosition,
                 styles: styles,
                 iconData: iconData,
-                open: open,
+//                open: open,
                 close: close,
                 overlayClick: overlayClick,
                 iconClick: iconClick,
                 child: child)));
+    if(open != null){
+      open();
+    }
   }
 
   static void dismiss() {}
@@ -76,7 +79,7 @@ class DSPopupView extends StatefulWidget {
       required this.iconPosition,
       required this.iconData,
       required this.styles,
-      required this.open,
+//      required this.open,
       required this.close,
       required this.iconClick,
       required this.overlayClick});
@@ -103,7 +106,7 @@ class DSPopupView extends StatefulWidget {
   final Function? close;
 
   ///打开触发
-  final Function? open;
+//  final Function? open;
 
   ///点击遮罩层触发
   final Function? overlayClick;
@@ -162,7 +165,14 @@ class _DSPopupViewState extends State<DSPopupView>
     return Container(
       child: GestureDetector(
         onTap: () {
-          Navigator.pop(context);
+          if(widget.close != null){
+            widget.close!();
+          }
+          if(widget.overlayClick != null){
+            widget.overlayClick!();
+          }else {
+            Navigator.pop(context);
+          }
         },
         child: Material(
           color: Color(0x90000000),
@@ -191,7 +201,14 @@ class _DSPopupViewState extends State<DSPopupView>
                           children: [
                             InkWell(
                               onTap: () {
-                                Navigator.pop(context);
+                                if(widget.close != null){
+                                  widget.close!();
+                                }
+                                if(widget.iconClick != null){
+                                  widget.iconClick!();
+                                }else {
+                                  Navigator.pop(context);
+                                }
                               },
                               child: DSIcon(
                                 widget.iconData,

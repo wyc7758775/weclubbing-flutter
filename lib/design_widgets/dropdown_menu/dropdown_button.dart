@@ -1,8 +1,9 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:weclubbing/commons/get_x/get_x.dart';
+import 'package:weclubbing/commons/get_x/get_x.dart' as getx;
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_controller.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_theme.dart';
 import 'package:weclubbing/design_widgets/icon/icon_data.dart';
 
 import 'dropdown_menu_styles.dart';
@@ -18,10 +19,11 @@ enum DSDropdownMenuAlign {
 }
 
 ///下拉菜单
-class DSDropdownMenu extends StatefulWidget {
+class DSDropdownButton extends StatefulWidget {
   ///下拉菜单
-  DSDropdownMenu({
-    this.key,
+  DSDropdownButton({
+    Key? key,
+    this.stackKey,
     this.styles,
     this.title,
     this.openIcon,
@@ -30,17 +32,10 @@ class DSDropdownMenu extends StatefulWidget {
     this.controller,
     this.menu,
     this.widget,
-  })  : assert(key is GlobalKey),
-        super(key: key) {
-    key ??= GlobalKey();
-
-    if (controller == null) {
-      controller = DSDropdownMenuController();
-      controller!.key = key;
-    }
+  })  : super(key: key){
   }
 
-  GlobalKey? key;
+  GlobalKey? stackKey;
 
   ///自定义主题样式
   DSDropdownMenuStyles? styles;
@@ -73,55 +68,62 @@ class DSDropdownMenu extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    return _DSDropdownMenuState();
+    return _DSDropdownButtonState();
   }
 }
 
-class _DSDropdownMenuState extends State<DSDropdownMenu> {
-  ///选中状态
-  bool show = false;
+class _DSDropdownButtonState extends State<DSDropdownButton> {
+
+  DSDropdownMenuController? _controller;
+
+  GlobalKey myKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
-
     final List<Widget> children = [];
-    if(widget.widget != null){
+    if (widget.widget != null) {
       children.add(widget.widget!);
-    }else{
+    } else {
       children.add(DSTextView(
         text: widget.title,
-        styles: widget._styles.getLabelStyles(show),
+        styles: widget._styles.getLabelStyles(widget.controller!.isShow),
       ));
       children.add(DSIcon(
-        show ? DSIcons.arrowUp : DSIcons.arrowDown,
+        widget.controller!.isShow ? DSIcons.arrowUp : DSIcons.arrowDown,
         size: widget._styles.activeTheme.iconSize,
-        color: show
+        color: widget.controller!.isShow
             ? widget._styles.activeTheme.iconSelectedColor
             : widget._styles.activeTheme.iconColor,
       ));
     }
 
-    return DSTouchable(
-      onPress: (){
-        if(show){
-          widget.controller!.dismiss();
-        }else{
-          show = !show;
-          widget.controller!.show(menu: widget.menu,callBack: (){
-            show = !show;
-            setState(() {
+    return GetBuilder<DSDropdownMenuController>(
+        init: DSDropdownMenuController(),
+        builder: (ctl) {
 
-            });
-          });
-        }
-        setState(() {
+          _controller = ctl;
 
+          return DSTouchable(
+            key: myKey,
+            onPress: () {
+
+              final RenderBox overlay = widget.stackKey!.currentContext!.findRenderObject() as RenderBox;
+
+              final RenderBox dropDownItemRenderBox = myKey.currentContext!.findRenderObject() as RenderBox;
+
+              var position = dropDownItemRenderBox.localToGlobal(Offset.zero, ancestor: overlay);
+
+              var size = dropDownItemRenderBox.size;
+
+              ctl.showHeight = size.height + position.dy;
+
+              ctl.change();
+            },
+            child: DSView(
+              styles: widget._styles.getContainerStyles(widget.align!),
+              children: children,
+            ),
+          );
         });
-      },
-      child: DSView(
-        styles: widget._styles.getContainerStyles(widget.align!),
-        children: children,
-      ),
-    );
   }
 }

@@ -64,6 +64,10 @@ const List<ExampleModel> examples = [
   ),
   /// Action Components(反馈组件)
   ExampleModel(
+    'dropdown_menu 下拉菜单',
+    DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,
+  ),
+  ExampleModel(
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
   ),
