@@ -5,7 +5,7 @@ import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_theme.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_popup_theme.dart';
 import 'package:weclubbing/design_widgets/image/image_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
@@ -334,7 +334,7 @@ final _themeComponents = ThemeComponents(
 
   /// Action Components(反馈组件)
   dropdownHeaderTheme: DSDropdownHeaderTheme(
-    iconSize: 22.0,
+    iconSize: 12.0,
     iconSelectedColor: _themeColors.red,
     iconColor: _themeColors.gray_5,
     labelColor: _themeColors.black,
@@ -342,8 +342,8 @@ final _themeComponents = ThemeComponents(
     labelSelectedColor: _themeColors.red,
     spacing: 10.0,
   ),
-  dropdownMenuTheme: DSDropdownMenuTheme(
-    iconSize: 22.0,
+  dropdownMenuPopupTheme: DSDropdownMenuPopupTheme(
+    iconSize: 12.0,
     iconSelectedColor: _themeColors.red,
     iconColor: _themeColors.gray_5,
     labelColor: _themeColors.black,

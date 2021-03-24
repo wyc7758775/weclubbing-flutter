@@ -39,19 +39,16 @@ class DSDropdownHeaderStyles extends ExtendTheme<DSDropdownHeaderTheme> {
     flexDirection: DSViewStylesFlexDirection.row,
   ).merge(containerStyles);
 
-
+  /// 获取每项样式
   DSViewStyles getItemStyles(DSDropdownMenuAlign align) => DSViewStyles(
       display: DSViewStylesDisplay.flex,
+      flex: 1,
       justifyContentSize: DSViewStylesJustifyContentSize.min,
       justifyContent: getJustifyContent(align),
       alignItems: DSViewStylesAlignItems.center,
-      height: 50,
-      borderColor: Colors.grey,
-      borderWidth: 1
   ).merge(containerStyles);
 
   /// 获取对齐方式
-  ///
   DSViewStylesJustifyContent? getJustifyContent(DSDropdownMenuAlign align){
 
     if(align == DSDropdownMenuAlign.center) {

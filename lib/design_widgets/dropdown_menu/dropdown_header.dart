@@ -7,7 +7,7 @@ import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_controller
 import 'package:weclubbing/design_widgets/icon/icon_data.dart';
 
 import 'dropdown_header_styles.dart';
-import 'dropdown_menu_styles.dart';
+import 'dropdown_menu_popup_styles.dart';
 
 ///对齐方式
 enum DSDropdownMenuAlign {
@@ -24,9 +24,9 @@ class DSDropdownHeader extends StatefulWidget {
   ///下拉菜单
   DSDropdownHeader({
     Key? key,
-    @required this.items,
-    @required this.controller,
-    @required this.stackKey,
+    required this.items,
+    required this.controller,
+    required this.stackKey,
     this.styles,
     this.align = DSDropdownMenuAlign.center,
     this.onItemTap,
@@ -35,7 +35,7 @@ class DSDropdownHeader extends StatefulWidget {
   final DSDropdownHeaderStyles? styles;
   final DSDropdownMenuController? controller;
   final Function(int)? onItemTap;
-  final List<DSDropDownItem>? items;
+  final List<DSDropDownHeaderItem>? items;
   final GlobalKey? stackKey;
   final DSDropdownMenuAlign align;
 
@@ -53,8 +53,6 @@ class _DSDropdownHeaderState extends State<DSDropdownHeader>
   double? _screenWidth;
   int? _menuCount;
   GlobalKey _keyDropDownHeader = GlobalKey();
-  TextStyle? _dropDownStyle;
-  Color? _iconDropDownColor;
 
   @override
   void initState() {
@@ -67,7 +65,6 @@ class _DSDropdownHeaderState extends State<DSDropdownHeader>
     if (mounted) {
       setState(() {});
     }
-//    print(widget.controller.menuIndex);
   }
 
   @override
@@ -77,38 +74,32 @@ class _DSDropdownHeaderState extends State<DSDropdownHeader>
     _screenWidth = mediaQuery.size.width;
     _menuCount = (widget.items!).length;
 
-    var gridView = Expanded(child: GridView.count(
-      physics: NeverScrollableScrollPhysics(),
-      crossAxisCount: _menuCount ?? 0,
-      childAspectRatio: (_screenWidth! / _menuCount!) /
-          widget._styles.getContainerStyles().height!,
+    var temp = (_screenWidth! / _menuCount!) /
+        widget._styles.getContainerStyles().height!;
+
+    final gridView = Expanded(child: GridView.count(
+      physics: const NeverScrollableScrollPhysics(),
+      crossAxisCount: _menuCount??0,
+      childAspectRatio: temp,
+      padding: EdgeInsets.all(0),
       children: widget.items!.map<Widget>((item) {
         return _menu(item);
       }).toList(),
-    ));
+    ),);
 
     return DSView(
       key: _keyDropDownHeader,
       styles: widget._styles.getContainerStyles(),
-      children: [gridView],
+      children: [gridView]
     );
 
-    return Container(
-      key: _keyDropDownHeader,
-      height: 50,
-//      padding: EdgeInsets.only(top: 1, bottom: 1),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey, width: 1),
-      ),
-      child: gridView,
-    );
   }
 
   dispose() {
     super.dispose();
   }
 
-  Widget _menu(DSDropDownItem item) {
+  Widget _menu(DSDropDownHeaderItem item) {
     int index = widget.items!.indexOf(item);
     int menuIndex = widget.controller!.menuIndex;
     _isShowDropDownItemWidget = index == menuIndex && widget.controller!.isShow;
@@ -123,11 +114,11 @@ class _DSDropdownHeaderState extends State<DSDropdownHeader>
 
         var position =
             dropDownItemRenderBox.localToGlobal(Offset.zero, ancestor: overlay);
-//        print("POSITION : $position ");
         var size = dropDownItemRenderBox.size;
-//        print("SIZE : $size");
 
         widget.controller!.dropDownHeaderHeight = size.height + position.dy;
+        widget.controller!.positionY = position.dy;
+        widget.controller!.headerHeight = overlay.localToGlobal(Offset.zero).dy;
 
         if (index == menuIndex) {
           if (widget.controller!.isShow) {
@@ -149,71 +140,49 @@ class _DSDropdownHeaderState extends State<DSDropdownHeader>
         setState(() {});
       },
       child: DSView(
-        styles: widget._styles.getItemStyles(widget.align),
+        styles: DSViewStyles(
+          alignItems: DSViewStylesAlignItems.center,
+        ),
         children: [
-          DSTextView(
-            text: item.title,
-            styles: widget._styles.getLabelStyles(_isShowDropDownItemWidget),
+          DSView(
+            styles: widget._styles.getItemStyles(widget.align),
+            children: [
+              DSTextView(
+                text: item.title,
+                styles: widget._styles.getLabelStyles(_isShowDropDownItemWidget),
+              ),
+              DSIcon(
+                _isShowDropDownItemWidget
+                    ? item.iconData ?? DSIcons.arrowUp
+                    : item.iconData ?? DSIcons.arrowDown,
+                color: _isShowDropDownItemWidget ? widget._styles.activeTheme.iconSelectedColor : widget._styles.activeTheme.iconColor,
+                size: item.iconSize ?? widget._styles.activeTheme.iconSize,
+                styles: DSViewStyles(
+                    marginLeft: widget._styles.activeTheme.spacing
+                ),
+              )
+            ],
           ),
-          DSIcon(
-            _isShowDropDownItemWidget
-                ? item.iconData ?? DSIcons.arrowDown
-                : item.iconData ?? DSIcons.arrowUp,
-            color: _isShowDropDownItemWidget ? widget._styles.activeTheme.iconSelectedColor : widget._styles.activeTheme.iconColor,
-            size: item.iconSize ?? widget._styles.activeTheme.iconSize,
-          )
+          if(index != widget.items!.length - 1)
+            DSView(
+              styles: DSViewStyles(
+                  width: 1,
+                  height: 20,
+                  backgroundColor: Colors.grey
+              ),
+            )
         ],
-//        child: Row(
-//          mainAxisAlignment: MainAxisAlignment.center,
-//          children: <Widget>[
-//            Expanded(
-//              child: Row(
-//                mainAxisAlignment: MainAxisAlignment.center,
-//                children: <Widget>[
-//                  Flexible(
-//                    child: Text(
-//                      item.title,
-//                      maxLines: 1,
-//                      overflow: TextOverflow.ellipsis,
-//                      style: _isShowDropDownItemWidget
-//                          ? _dropDownStyle
-//                          : widget.style.merge(item.style),
-//                    ),
-//                  ),
-//                  Icon(
-//                    !_isShowDropDownItemWidget
-//                        ? item.iconData ?? Icons.arrow_drop_down
-//                        : item.iconData ?? Icons.arrow_drop_up,
-//                    color: _isShowDropDownItemWidget
-//                        ? _iconDropDownColor
-//                        : item?.style?.color ?? widget.iconColor,
-//                    size: item.iconSize ?? widget.iconSize,
-//                  ),
-//                ],
-//              ),
-//            ),
-//            index == widget.items!.length - 1
-//                ? Container()
-//                : Container(
-//                    height: widget.dividerHeight,
-//                    decoration: BoxDecoration(
-//                      border: Border(
-//                        right: BorderSide(color: widget.dividerColor, width: 1),
-//                      ),
-//                    ),
-//                  )
-//          ],
-//        ),
       ),
     );
   }
 }
 
-class DSDropDownItem {
+///菜单展示项
+class DSDropDownHeaderItem {
   final String title;
   final IconData? iconData;
   final double? iconSize;
   final TextStyle? style;
 
-  DSDropDownItem(this.title, {this.iconData, this.iconSize, this.style});
+  DSDropDownHeaderItem(this.title, {this.iconData, this.iconSize, this.style});
 }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 /// 设计规范-组件规范-滑块规范
-class DSDropdownMenuTheme {
+class DSDropdownMenuPopupTheme {
   /// 构造
-  DSDropdownMenuTheme({
+  DSDropdownMenuPopupTheme({
     required this.iconSize,
     required this.iconSelectedColor,
     required this.iconColor,
@@ -35,7 +35,7 @@ class DSDropdownMenuTheme {
   double? spacing;
 
   /// 复制
-  DSDropdownMenuTheme copyWith({
+  DSDropdownMenuPopupTheme copyWith({
     double? iconSize,
     Color? iconSelectedColor,
     Color? iconColor,
@@ -44,7 +44,7 @@ class DSDropdownMenuTheme {
     Color? labelColor,
     double? spacing,
   }) {
-    return DSDropdownMenuTheme(
+    return DSDropdownMenuPopupTheme(
         iconSize: iconSize ?? this.iconSize,
         iconSelectedColor: iconSelectedColor ?? this.iconSelectedColor,
         iconColor: iconColor ?? this.iconColor,
@@ -55,7 +55,7 @@ class DSDropdownMenuTheme {
   }
 
   /// 合并
-  DSDropdownMenuTheme merge(DSDropdownMenuTheme? other) {
+  DSDropdownMenuPopupTheme merge(DSDropdownMenuPopupTheme? other) {
     return copyWith(
       iconSize: other?.iconSize,
       iconSelectedColor: other?.iconSelectedColor,

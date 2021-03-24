@@ -8,6 +8,10 @@ class DSDropdownMenuController extends ChangeNotifier {
 
   double? dropDownHeaderHeight;
 
+  double? headerHeight;
+
+  double? positionY;
+
   int menuIndex = 0;
 
   bool isShow = false;
