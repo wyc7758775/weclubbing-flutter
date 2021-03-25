@@ -5,9 +5,9 @@ com.weclubbing
 
 # 运行环境
 ```
-Flutter(1.22.6)
+Flutter(^2.0.1)
 
-Dart(2.10.5)
+Dart(^2.12.0)
 
 Editor(IntelliJ IDEA/Android Studio)
 ```
@@ -55,7 +55,7 @@ Editor(IntelliJ IDEA/Android Studio)
 │   ├── build-runner-clean-watch.sh # 代码生成清理及监听
 │   ├── build-runner-clean.sh # 代码生成清理
 │   └── build-runner-watch.sh # 代码生成监听
-├── generators # 代码生成器依赖（注解）
+├── deps # 代码生成器依赖（注解）
 ├── ios # ios
 ├── lib # 主目录
 │   ├── business_widgets # 业务组件

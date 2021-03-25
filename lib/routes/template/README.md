@@ -25,9 +25,12 @@
 │   ├── intl_en_US.dart # 国际化英语
 │   └── intl_zh_CN.dart # 国际化简体中文
 │   └── (...).dart # 其它国际化语言
-└── pages # 路由页面
-    └── template_page.dart # 路由页面
-    └── (...).dart # 其它路由页面
+├── modles # 模型
+├── pages # 路由页面
+│   ├── template_page.dart # 路由页面
+│   └── (...).dart # 其它路由页面
+└── repositories # API接口
+    └── repositories.dart # API接口
 ```
 
 # 参考
