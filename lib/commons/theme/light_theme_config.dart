@@ -5,7 +5,7 @@ import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_popup_theme.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_theme.dart';
 import 'package:weclubbing/design_widgets/image/image_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
@@ -341,16 +341,19 @@ final _themeComponents = ThemeComponents(
     labelSize: 14.0,
     labelSelectedColor: _themeColors.red,
     spacing: 10.0,
+    dividerHeight: 20.0,
+    dividerWidth: 1.0,
+    dividerColor: _themeColors.gray_5,
   ),
-  dropdownMenuPopupTheme: DSDropdownMenuPopupTheme(
-    iconSize: 12.0,
-    iconSelectedColor: _themeColors.red,
-    iconColor: _themeColors.gray_5,
-    labelColor: _themeColors.black,
-    labelSize: 14.0,
-    labelSelectedColor: _themeColors.red,
-    spacing: 10.0,
-  ),
+  dropdownMenuOptionTheme: DSDropdownMenuOptionTheme(
+      iconSize: 20.0,
+      iconColor: _themeColors.red,
+      labelSize: 14.0,
+      labelColor: _themeColors.black,
+      labelSelectedColor: _themeColors.red,
+      dividerColor: _themeColors.gray_5,
+      dividerHeight: 1,
+      backgroundColor: _themeColors.white),
   loadingTheme: DSLoadingTheme(
     loadingTextColor: _themeColors.gray_4,
     loadingTextFontSize: _themeBase.fontSizeMd,

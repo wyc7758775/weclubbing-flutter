@@ -1,11 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 enum DropDownType { current, another }
+
 ///下拉菜单控制类
 class DSDropdownMenuController extends ChangeNotifier {
-
   double? dropDownHeaderHeight;
 
   double? headerHeight;
@@ -31,5 +30,4 @@ class DSDropdownMenuController extends ChangeNotifier {
     isShow = false;
     notifyListeners();
   }
-
 }
