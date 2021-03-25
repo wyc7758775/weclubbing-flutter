@@ -13,6 +13,7 @@ class DSCol extends StatelessWidget {
     this.onPress,
     this.onLongPress,
     this.styles,
+    this.touchableStyles,
     required this.children,
   }) : super(key: key);
 
@@ -34,16 +35,25 @@ class DSCol extends StatelessWidget {
   /// 样式
   final DSViewStyles? styles;
 
+  /// 样式
+  final DSViewStyles? touchableStyles;
+
   /// 子元素
   final List<Widget> children;
 
   /// 样式
-  DSViewStyles get _containerStyles => DSViewStyles(
+  DSViewStyles get _commonStyles => DSViewStyles(
         flex: flex ?? 1,
         flexDirection: DSViewStylesFlexDirection.column,
         justifyContent: justify ?? DSViewStylesJustifyContent.flexStart,
         alignItems: align ?? DSViewStylesAlignItems.flexStart,
-      ).merge(styles);
+      );
+
+  /// 样式
+  DSViewStyles get _containerStyles => _commonStyles.merge(styles);
+
+  /// 样式
+  DSViewStyles get _touchableStyles => _commonStyles.merge(touchableStyles);
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +64,7 @@ class DSCol extends StatelessWidget {
           DSTouchable(
             onPress: onPress,
             onLongPress: onLongPress,
-            styles: _containerStyles,
+            styles: _touchableStyles,
             children: children,
           )
         ],

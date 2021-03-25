@@ -89,14 +89,24 @@ class _DSBadge extends State<DSBadge> {
     super.initState();
   }
 
+  @override
+  void didUpdateWidget(DSBadge oldWidget) {
+    _onLayoutDone(Duration.zero);
+    super.didUpdateWidget(oldWidget);
+  }
+
   void _onLayoutDone(Duration timeStamp) {
     final badge = _badgeKey.currentContext!.findRenderObject()!.paintBounds;
     final double badgeWidth = badge.size.width;
     final double badgeHeight = badge.size.height;
-    setState(() {
-      _positionTop = -(badgeHeight / 2);
-      _positionRight = -(badgeWidth / 2);
-    });
+    final positionTop = -(badgeHeight / 2);
+    final positionRight = -(badgeWidth / 2);
+    if (positionTop != _positionTop || positionRight != _positionRight) {
+      setState(() {
+        _positionTop = positionTop;
+        _positionRight = positionRight;
+      });
+    }
   }
 
   @override

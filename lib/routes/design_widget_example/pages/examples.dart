@@ -66,6 +66,7 @@ const List<ExampleModel> examples = [
     'Popup 弹出层',
     DesignWidgetExamplePageKeys.designWidgetPopupExample,
   ),
+
   /// Action Components(反馈组件)
   ExampleModel(
     'dropdown_menu 下拉菜单',
@@ -91,4 +92,8 @@ const List<ExampleModel> examples = [
   ),
 
   /// Navigation Components(导航组件)
+  ExampleModel(
+    'Grid 宫格',
+    DesignWidgetExamplePageKeys.designWidgetGridExample,
+  ),
 ];

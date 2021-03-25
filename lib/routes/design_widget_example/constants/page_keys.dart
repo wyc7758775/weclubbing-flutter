@@ -57,6 +57,14 @@ class DesignWidgetExamplePageKeys {
 
   /// Action Components(反馈组件)
 
+  /// dropdownMenu 下拉菜单
+  static const String designWidgetDropdownMenuExample =
+      "designWidgetDropdownMenuExample";
+
+  /// dropdownMenu 下拉菜单组合
+  static const String designWidgetDropdownMenuExample2 =
+      "designWidgetDropdownMenuExample2";
+
   /// Loading 加载
   static const String designWidgetLoadingExample =
       '/designWidgetLoadingExample';
@@ -73,8 +81,5 @@ class DesignWidgetExamplePageKeys {
   /// Navigation Components(导航组件)
 
   /// dropdownMenu 下拉菜单
-  static const String designWidgetDropdownMenuExample = "designWidgetDropdownMenuExample";
-  /// dropdownMenu 下拉菜单组合
-  static const String designWidgetDropdownMenuExample2 = "designWidgetDropdownMenuExample2";
-
+  static const String designWidgetGridExample = "designWidgetGridExample";
 }

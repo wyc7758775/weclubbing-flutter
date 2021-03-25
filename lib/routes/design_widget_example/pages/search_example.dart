@@ -14,25 +14,6 @@ mixin CellExampleStyles {
         width: double.infinity,
         flexDirection: DSViewStylesFlexDirection.column,
       );
-
-  ///
-  DSViewStyles get rowStyles => DSViewStyles(
-        height: 100,
-        justifyContent: DSViewStylesJustifyContent.center,
-        alignItems: DSViewStylesAlignItems.center,
-      );
-
-  ///
-  DSViewStyles get colStyles => DSViewStyles(
-        justifyContent: DSViewStylesJustifyContent.center,
-        alignItems: DSViewStylesAlignItems.center,
-      );
-
-  ///
-  DSTextViewStyles get textStyles => DSTextViewStyles(
-        color: Colors.black,
-        textAlign: DSTextViewTextAlign.center,
-      );
 }
 
 ///

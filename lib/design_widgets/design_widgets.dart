@@ -106,3 +106,11 @@ export 'package:weclubbing/design_widgets/divider/divider_types.dart';
 export 'package:weclubbing/design_widgets/divider/divider.dart';
 
 /// Navigation Components(导航组件)
+
+/// Grid 分割线
+export 'package:weclubbing/design_widgets/grid/grid_types.dart';
+export 'package:weclubbing/design_widgets/grid/grid_theme.dart';
+export 'package:weclubbing/design_widgets/grid/grid_styles.dart';
+export 'package:weclubbing/design_widgets/grid/grid.dart';
+export 'package:weclubbing/design_widgets/grid/grid_item_styles.dart';
+export 'package:weclubbing/design_widgets/grid/grid_item.dart';

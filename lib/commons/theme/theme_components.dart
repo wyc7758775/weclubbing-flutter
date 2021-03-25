@@ -42,6 +42,7 @@ class ThemeComponents {
     required this.dividerTheme,
 
     /// Navigation Components(导航组件)
+    required this.gridTheme,
   });
 
   /// Basic Components(基础组件)
@@ -110,6 +111,9 @@ class ThemeComponents {
 
   /// Navigation Components(导航组件)
 
+  /// 宫格规范
+  final DSGridTheme gridTheme;
+
   /// 属性值
   T? keyValue<T>(String key) {
     final map = toMap();
@@ -149,5 +153,6 @@ class ThemeComponents {
         "DSDividerTheme": dividerTheme,
 
         /// Navigation Components(导航组件)
+        "DSGridTheme": gridTheme,
       };
 }
