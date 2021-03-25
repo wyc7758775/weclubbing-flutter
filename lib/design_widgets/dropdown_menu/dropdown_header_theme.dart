@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 
-/// 设计规范-组件规范-滑块规范
+/// 设计规范-组件规范-下拉菜单规范
 class DSDropdownHeaderTheme {
   /// 构造
-  DSDropdownHeaderTheme({
-    this.iconSize,
-    this.iconSelectedColor,
-    this.iconColor,
-    this.labelColor,
-    this.labelSize,
-    this.labelSelectedColor,
-    this.spacing,
-  });
+  DSDropdownHeaderTheme(
+      {this.iconSize,
+      this.iconSelectedColor,
+      this.iconColor,
+      this.labelColor,
+      this.labelSize,
+      this.labelSelectedColor,
+      this.spacing,
+      this.dividerHeight,
+      this.dividerWidth,
+      this.dividerColor});
 
   /// icon
   double? iconSize;
@@ -34,16 +36,27 @@ class DSDropdownHeaderTheme {
   /// 图标文字间距
   double? spacing;
 
+  /// 分割线颜色
+  Color? dividerColor;
+
+  ///分割线宽
+  double? dividerWidth;
+
+  ///分割线高
+  double? dividerHeight;
+
   /// 复制
-  DSDropdownHeaderTheme copyWith({
-    double? iconSize,
-    Color? iconSelectedColor,
-    Color? iconColor,
-    double? labelSize,
-    Color? labelSelectedColor,
-    Color? labelColor,
-    double? spacing,
-  }) {
+  DSDropdownHeaderTheme copyWith(
+      {double? iconSize,
+      Color? iconSelectedColor,
+      Color? iconColor,
+      double? labelSize,
+      Color? labelSelectedColor,
+      Color? labelColor,
+      double? spacing,
+      Color? dividerColor,
+      double? dividerWidth,
+      double? dividerHeight}) {
     return DSDropdownHeaderTheme(
       iconSize: iconSize ?? this.iconSize,
       iconSelectedColor: iconSelectedColor ?? this.iconSelectedColor,
@@ -51,7 +64,11 @@ class DSDropdownHeaderTheme {
       labelColor: labelColor ?? this.labelColor,
       labelSize: labelSize ?? this.labelSize,
       labelSelectedColor: labelSelectedColor ?? this.labelSelectedColor,
-      spacing: spacing ?? this.spacing,);
+      spacing: spacing ?? this.spacing,
+      dividerColor: dividerColor ?? this.dividerColor,
+      dividerWidth: dividerWidth ?? this.dividerWidth,
+      dividerHeight: dividerHeight ?? this.dividerHeight,
+    );
   }
 
   /// 合并
@@ -63,7 +80,11 @@ class DSDropdownHeaderTheme {
       labelColor: other?.labelColor,
       labelSize: other?.labelSize,
       labelSelectedColor: other?.labelSelectedColor,
-      spacing: other?.spacing,);
+      spacing: other?.spacing,
+      dividerColor: other?.dividerColor,
+      dividerWidth: other?.dividerWidth,
+      dividerHeight: other?.dividerHeight,
+    );
   }
 
   /// 属性值
@@ -77,12 +98,15 @@ class DSDropdownHeaderTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "iconSize": iconSize,
-    "iconSelectedColor": iconSelectedColor,
-    "iconColor": iconColor,
-    "labelColor": labelColor,
-    "labelSize": labelSize,
-    "labelSelectedColor": labelSelectedColor,
-    "spacing": spacing,
-  };
+        "iconSize": iconSize,
+        "iconSelectedColor": iconSelectedColor,
+        "iconColor": iconColor,
+        "labelColor": labelColor,
+        "labelSize": labelSize,
+        "labelSelectedColor": labelSelectedColor,
+        "spacing": spacing,
+        "dividerColor": dividerColor,
+        "dividerWidth": dividerWidth,
+        "dividerHeight": dividerHeight,
+      };
 }

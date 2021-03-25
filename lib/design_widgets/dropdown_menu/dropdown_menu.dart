@@ -1,16 +1,15 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_styles.dart';
 
 import 'dropdown_header.dart';
+import 'dropdown_header_styles.dart';
 import 'dropdown_menu_controller.dart';
 import 'dropdown_menu_popup.dart';
 
 ///下拉菜单组合
-class DSDropdownMenu extends StatefulWidget{
-
+class DSDropdownMenu extends StatefulWidget {
   ///菜单内容列表
   List<DSDropdownMenuItem>? itemList;
 
@@ -20,32 +19,58 @@ class DSDropdownMenu extends StatefulWidget{
   ///点击选项回调
   Function(int)? optionClick;
 
+  ///控制类
+  DSDropdownMenuController? controller;
+
+  ///组合样式
+  DSDropdownHeaderStyles? headerStyles;
+
+  /// 菜单展示回调
+  final Function(bool isShow, int index)? dropdownMenuChanging;
+
+  /// 菜单展示完毕
+  final Function(bool isShow, int index)? dropdownMenuChanged;
+
+  /// 选项样式
+  DSDropdownMenuOptionStyles? optionStyles;
+
   ///构造函数
   DSDropdownMenu({
     Key? key,
     this.itemList,
     this.child,
-    this.optionClick,
-  }):super(key: key);
+    this.dropdownMenuChanged,
+    this.dropdownMenuChanging,
+    this.controller,
+    this.headerStyles,
+    this.optionStyles
+  }) : super(key: key);
+
+  DSDropdownHeaderStyles get _styles => headerStyles ?? DSDropdownHeaderStyles();
 
   @override
   State<StatefulWidget> createState() => _DSDropdownMenuState();
-
 }
 
-class _DSDropdownMenuState extends State<DSDropdownMenu>{
-
+class _DSDropdownMenuState extends State<DSDropdownMenu> {
   final GlobalKey _globalKey = GlobalKey();
 
-  final DSDropdownMenuController _dropdownMenuController = DSDropdownMenuController();
+  DSDropdownMenuController _dropdownMenuController = DSDropdownMenuController();
 
   int optionSelected = -1;
 
-  final GlobalKey _temp = GlobalKey();
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    if (widget.controller != null) {
+      _dropdownMenuController = widget.controller!;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-
     return Stack(
       key: _globalKey,
       children: [
@@ -53,79 +78,50 @@ class _DSDropdownMenuState extends State<DSDropdownMenu>{
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DSDropdownHeader(
-              items: (widget.itemList??[]).map<DSDropDownHeaderItem>((item){
+              items: (widget.itemList ?? []).map<DSDropDownHeaderItem>((item) {
                 return DSDropDownHeaderItem(item.title!);
               }).toList(),
               stackKey: _globalKey,
               controller: _dropdownMenuController,
+              styles: widget._styles,
             ),
-            widget.child ?? DSView()
+            Expanded(
+                child: SingleChildScrollView(child: widget.child ?? DSView()))
           ],
         ),
         DSDropdownMenuPopup(
-//          isShowOverlay: true,
-          controller: _dropdownMenuController,
-          animationMilliseconds: 300,
-          dropdownMenuChanging: (isShow, index) {
-          },
-          dropdownMenuChanged: (isShow, index) {
-          },
-          menus:(widget.itemList??[]).map((item){
-            return DSDropdownMenuPopupBuilder(
-                dropDownHeight: 400,
-                dropDownWidget: getMenuPopup(item));
-          }).toList()
-        )
+            useOverlay: true,
+            controller: _dropdownMenuController,
+            animationMilliseconds: 300,
+            dropdownMenuChanging: widget.dropdownMenuChanging,
+            dropdownMenuChanged: widget.dropdownMenuChanged,
+            optionStyles: widget.optionStyles,
+            menus: (widget.itemList ?? []).map((item) {
+              return DSDropdownMenuPopupBuilder(
+                  dropDownWidget: item.menu,
+                  options: item.options,
+                  optionClick: item.optionClick,);
+            }).toList())
       ],
     );
   }
-  
-  Widget getMenuPopup(DSDropdownMenuItem item){
-    
-    List<Widget> list = [];
-    
-    if(item.options != null){
-
-      for(var i=0;i<item.options!.length;i++){
-        String title = item.options![i];
-        list.add(DSDropdownMenuOption(title: title,checked: optionSelected == i,clickBack: (){
-          optionSelected = i;
-          setState(() {
-
-          });
-          if(widget.optionClick != null){
-            widget.optionClick!(i);
-          }
-        },));
-      }
-
-    }
-
-    if(item.menu != null){
-      list.add(item.menu!);
-    }
-    
-    return Column(
-      key: _temp,
-      children: list,
-    );
-  }
-
 }
 
 ///菜单内容
-class DSDropdownMenuItem{
+class DSDropdownMenuItem {
+  /// 标题
+  String title;
 
-  ///标题
-  String? title;
-  ///选项列表
+  /// 选项列表
   List<String>? options;
-  ///点击选项回调
+
+  /// 点击选项回调
   Function(int)? optionClick;
-  ///展示菜单
+
+  /// 展示菜单
   Widget? menu;
 
   ///构造
-  DSDropdownMenuItem({this.title,this.optionClick,this.options,this.menu}):assert(title != null);
-
+  DSDropdownMenuItem(
+      {required this.title, this.optionClick, this.options, this.menu});
 }

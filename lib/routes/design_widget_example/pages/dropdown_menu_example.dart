@@ -2,7 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_styles.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_popup.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_controller.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
@@ -14,6 +17,8 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 class DropdownMenuExample extends GetView<dynamic> {
   GlobalKey _globalKey = GlobalKey();
   DSDropdownMenuController _dropdownMenuController = DSDropdownMenuController();
+
+  String temp = "无敌";
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +43,16 @@ class DropdownMenuExample extends GetView<dynamic> {
                   ),
                 ),
                 DSDropdownHeader(
+                  align: DSDropdownHeaderAlign.expanded,
+                  styles: DSDropdownHeaderStyles(
+                    theme: DSDropdownHeaderTheme(
+                    ),
+                    containerStyles: DSViewStyles(
+                    )
+                  ),
                   items: [
                     DSDropDownHeaderItem('全城'),
-                    DSDropDownHeaderItem('品牌'),
+                    DSDropDownHeaderItem(temp),
                     DSDropDownHeaderItem('哈哈'),
                   ],
                   stackKey: _globalKey,
@@ -68,7 +80,7 @@ class DropdownMenuExample extends GetView<dynamic> {
             ),
           ),
           DSDropdownMenuPopup(
-//            isShowOverlay: true,
+            useOverlay: true,
             controller: _dropdownMenuController,
             animationMilliseconds: 300,
             dropdownMenuChanging: (isShow, index) {
@@ -77,21 +89,22 @@ class DropdownMenuExample extends GetView<dynamic> {
             },
             menus: [
               DSDropdownMenuPopupBuilder(
-                  dropDownHeight: 40 * 8.0,
-                  dropDownWidget: Container(
-                    height: 320,
-                    width: MediaQuery.of(context).size.width,
-                    color: Colors.red,
-                  )),
+                  options: ["a","b","c"],
+//                  dropDownWidget: Container(
+//                    height: 320,
+//                    width: MediaQuery.of(context).size.width,
+//                    color: Colors.red,
+//                  )
+              ),
               DSDropdownMenuPopupBuilder(
-                  dropDownHeight: 40 * 8.0,
+                optionClick: (index){
+                },
                   dropDownWidget: Container(
                     height: 320,
                     width: MediaQuery.of(context).size.width,
                     color: Colors.yellow,
                   )),
               DSDropdownMenuPopupBuilder(
-                  dropDownHeight: 40.0 * 90,
                   dropDownWidget: Container(
                     height: 360,
                     width: MediaQuery.of(context).size.width,
