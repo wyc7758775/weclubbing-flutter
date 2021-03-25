@@ -14,6 +14,14 @@ mixin CellExampleStyles {
         width: double.infinity,
         flexDirection: DSViewStylesFlexDirection.column,
       );
+
+  ///
+  DSImageStyles get imageStyles => DSImageStyles(
+        containerStyles: DSViewStyles(
+          width: 56,
+          height: 56,
+        ),
+      );
 }
 
 ///
@@ -111,6 +119,33 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
         ],
       ),
       const DSCellGroup(
+        title: '自定义列数',
+        children: [],
+      ),
+      DSGrid(
+        columnNum: 3,
+        children: [
+          DSGridItem(
+            child: DSImage(
+              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
+              styles: super.imageStyles,
+            ),
+          ),
+          DSGridItem(
+            child: DSImage(
+              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
+              styles: super.imageStyles,
+            ),
+          ),
+          DSGridItem(
+            child: DSImage(
+              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
+              styles: super.imageStyles,
+            ),
+          ),
+        ],
+      ),
+      const DSCellGroup(
         title: '正方形格子',
         children: [],
       ),
@@ -145,6 +180,64 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
           DSGridItem(
             text: "文字",
             dot: true,
+            icon: DSIcons.photoO,
+          ),
+        ],
+      ),
+      const DSCellGroup(
+        title: '格子间距',
+        children: [],
+      ),
+      DSGrid(
+        gutter: 10,
+        children: [
+          DSGridItem(
+            text: "文字",
+            icon: DSIcons.photoO,
+          ),
+          DSGridItem(
+            text: "文字",
+            icon: DSIcons.photoO,
+          ),
+          DSGridItem(
+            text: "文字",
+            icon: DSIcons.photoO,
+          ),
+          DSGridItem(
+            text: "文字",
+            icon: DSIcons.photoO,
+          ),
+          DSGridItem(
+            text: "文字",
+            icon: DSIcons.photoO,
+          ),
+          DSGridItem(
+            text: "文字",
+            badge: "Hot",
+            icon: DSIcons.photoO,
+          ),
+          DSGridItem(
+            text: "文字",
+            dot: true,
+            icon: DSIcons.photoO,
+          ),
+        ],
+      ),
+      const DSCellGroup(
+        title: '内容横排',
+        children: [],
+      ),
+      DSGrid(
+        columnNum: 2,
+        children: [
+          DSGridItem(
+            direction: DSGridItemDirection.horizontal,
+            text: "文字",
+            icon: DSIcons.photoO,
+          ),
+          DSGridItem(
+            direction: DSGridItemDirection.horizontal,
+            text: "文字",
             icon: DSIcons.photoO,
           ),
         ],

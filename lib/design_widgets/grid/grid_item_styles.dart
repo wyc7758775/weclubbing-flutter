@@ -36,10 +36,11 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
 
   /// 外层样式
   DSViewStyles getCommonStyles({
+    bool center = true,
+    DSGridItemDirection direction = DSGridItemDirection.vertical,
     bool touchable = false,
     bool hasBorder = false,
     double gutter = 0,
-    bool center = true,
   }) =>
       DSViewStyles(
         paddingHorizontal:
@@ -47,7 +48,9 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
         paddingVertical:
             touchable ? activeTheme.gridItemContentPaddingVertical : null,
         backgroundColor: activeTheme.gridItemContentBackgroundColor,
-        flexDirection: DSViewStylesFlexDirection.column,
+        flexDirection: direction == DSGridItemDirection.vertical
+            ? DSViewStylesFlexDirection.column
+            : DSViewStylesFlexDirection.row,
         justifyContent: center
             ? DSViewStylesJustifyContent.center
             : DSViewStylesJustifyContent.flexStart,
@@ -63,16 +66,18 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
 
   /// 外层样式
   DSViewStyles getContainerStyles({
+    bool center = true,
+    DSGridItemDirection direction = DSGridItemDirection.vertical,
     bool touchable = false,
     bool hasBorder = false,
     double gutter = 0,
-    bool center = true,
   }) =>
       getCommonStyles(
+        center: center,
+        direction: direction,
         touchable: touchable,
         hasBorder: hasBorder,
         gutter: gutter,
-        center: center,
       )
           .copyWith(
             width: double.infinity,
@@ -83,17 +88,19 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
 
   /// 外层样式
   DSViewStyles getTouchableStyles({
+    bool center = true,
+    DSGridItemDirection direction = DSGridItemDirection.vertical,
     double width = 0,
     double height = 0,
     bool hasBorder = false,
     double gutter = 0,
-    bool center = true,
   }) =>
       getCommonStyles(
+        center: center,
+        direction: direction,
         touchable: true,
         hasBorder: hasBorder,
         gutter: gutter,
-        center: center,
       )
           .copyWith(
             width: width,
@@ -107,9 +114,13 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
       ).merge(badgeContainerStyles);
 
   /// 图标外层样式
-  DSViewStyles getIconStyles() => DSViewStyles(
+  DSViewStyles getIconStyles({
+    DSGridItemDirection direction = DSGridItemDirection.vertical,
+  }) =>
+      DSViewStyles(
         flexDirection: DSViewStylesFlexDirection.column,
-        marginBottom: themeConfig.base.spaceXs,
+        marginBottom: direction == DSGridItemDirection.vertical ? themeConfig.base.spaceXs: null,
+        marginRight: direction == DSGridItemDirection.horizontal ? themeConfig.base.spaceXs: null,
       ).merge(iconStyles);
 
   /// 文字样式

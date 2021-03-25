@@ -8,6 +8,7 @@ class DSGridItem extends StatelessWidget {
   DSGridItem({
     Key? key,
     this.center = true,
+    this.direction = DSGridItemDirection.vertical,
     this.text,
     this.textWidget,
     this.icon,
@@ -25,6 +26,9 @@ class DSGridItem extends StatelessWidget {
 
   /// 是否将格子内容居中显示
   final bool center;
+
+  /// 格子内容排列的方向
+  final DSGridItemDirection direction;
 
   /// 文字
   final String? text;
@@ -81,10 +85,11 @@ class DSGridItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final touchable = onPress != null || onLongPress != null;
     final containerStyles = _styles.getContainerStyles(
+      center: center,
+      direction: direction,
       touchable: !touchable,
       hasBorder: hasBorder,
       gutter: gutter,
-      center: center,
     );
     return DSCol(
       styles: containerStyles,
@@ -93,11 +98,12 @@ class DSGridItem extends StatelessWidget {
               LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints constraints) {
                 final touchableStyles = _styles.getTouchableStyles(
+                  center: center,
+                  direction: direction,
                   width: constraints.maxWidth,
                   height: itemHeight,
                   hasBorder: hasBorder,
                   gutter: gutter,
-                  center: center,
                 );
                 return DSTouchable(
                   activeOpacity: 1,
@@ -121,14 +127,18 @@ class DSGridItem extends StatelessWidget {
             if (iconWidget != null || icon != null)
               if (iconWidget != null)
                 DSView(
-                  styles: _styles.getIconStyles(),
+                  styles: _styles.getIconStyles(
+                    direction: direction,
+                  ),
                   children: [iconWidget!],
                 )
               else
                 DSIcon(icon!,
                     color: iconColor ?? _styles.activeTheme.gridItemTextColor,
                     size: iconSize ?? _styles.activeTheme.gridItemIconSize,
-                    styles: _styles.getIconStyles()),
+                    styles: _styles.getIconStyles(
+                      direction: direction,
+                    )),
             if (textWidget != null || text != null)
               if (textWidget != null)
                 textWidget!

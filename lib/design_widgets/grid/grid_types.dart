@@ -1,5 +1,5 @@
 /// 格子内容排列的方向
-enum DSGridDirection {
+enum DSGridItemDirection {
   /// 横向
   horizontal,
 
