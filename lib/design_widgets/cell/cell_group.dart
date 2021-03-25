@@ -33,12 +33,15 @@ class DSCellGroup extends StatelessWidget {
   /// 当前组件样式(Null Safety)
   DSCellGroupStyles get _styles => styles ?? DSCellGroupStyles(theme: theme);
 
-  /// 默认插槽
+  /// 子集
   final List<Widget>? children;
+
+  /// 是否含有子集
+  bool get hasChildren => children != null && children!.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
-    if (children != null && children!.isNotEmpty) {
+    if (hasChildren) {
       final lastCellIndex = children!.lastIndexWhere((element) {
         return element.runtimeType.toString() == "DSCell";
       });
@@ -52,10 +55,20 @@ class DSCellGroup extends StatelessWidget {
       styles: _styles.getContainerStyles(),
       children: [
         if (titleWidget != null || title != null) renderTitle(),
-        if (children != null && children!.isNotEmpty)
+        if (border && hasChildren)
+          DSDivider(
+            containerHorizontalPadding: 0,
+            borderColor: _styles.activeTheme.cellGroupBorderColor,
+          ),
+        if (hasChildren)
           DSView(
-            styles: _styles.getContentStyles(border: border),
+            styles: _styles.getContentStyles(),
             children: children,
+          ),
+        if (border && hasChildren)
+          DSDivider(
+            containerHorizontalPadding: 0,
+            borderColor: _styles.activeTheme.cellGroupBorderColor,
           ),
       ],
     );

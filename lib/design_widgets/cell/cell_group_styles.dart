@@ -35,18 +35,11 @@ class DSCellGroupStyles extends ExtendTheme<DSCellGroupTheme> {
         flexDirection: DSViewStylesFlexDirection.column,
       ).merge(containerStyles);
 
-  /// 边框样式
-  DSViewStyles getBorderStyles() => DSViewStyles(
-        borderColor: activeTheme.cellGroupBorderColor,
-        borderTopWidth: themeConfig.base.borderWidthHairline,
-        borderBottomWidth: themeConfig.base.borderWidthHairline,
-      ).merge(containerStyles);
-
   /// 内层样式
-  DSViewStyles getContentStyles({bool border = true}) => DSViewStyles(
+  DSViewStyles getContentStyles() => DSViewStyles(
         flexDirection: DSViewStylesFlexDirection.column,
         backgroundColor: activeTheme.cellGroupBackgroundColor,
-      ).merge(border ? getBorderStyles() : null).merge(contentStyles);
+      ).merge(contentStyles);
 
   /// 外层标题样式
   DSViewStyles getTitleContainerStyles() => DSViewStyles(

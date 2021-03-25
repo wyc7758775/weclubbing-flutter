@@ -382,6 +382,16 @@ final _themeComponents = ThemeComponents(
   ),
 
   /// Navigation Components(导航组件)
+  gridTheme: DSGridTheme(
+    gridItemHeight: 72.0,
+    gridItemContentPaddingHorizontal: _themeBase.spaceMd,
+    gridItemContentPaddingVertical: _themeBase.spaceXs,
+    gridItemContentBackgroundColor: _themeColors.white,
+    gridItemContentActiveColor: _themeBase.activeColor,
+    gridItemIconSize: 28.0,
+    gridItemTextColor: _themeColors.gray_6,
+    gridItemTextFontSize: _themeBase.fontSizeSm,
+  ),
 );
 
 /// 暗黑主题配置

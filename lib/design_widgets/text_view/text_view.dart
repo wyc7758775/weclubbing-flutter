@@ -131,7 +131,7 @@ class DSTextView extends GetView<ThemeController> {
       );
     }
     final styledWidget = Styled.text(
-      text!,
+      text ?? "",
       style: style,
       strutStyle: _styles.strutStyle,
       textAlign: _styles.nativeTextAlign,
