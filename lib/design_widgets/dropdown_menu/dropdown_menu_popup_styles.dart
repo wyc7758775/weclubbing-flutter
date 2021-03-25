@@ -3,12 +3,12 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header.dart';
 import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
 
-import 'dropdown_menu_theme.dart';
+import 'dropdown_menu_popup_theme.dart';
 
 /// dropdownMenu样式
-class DSDropdownMenuStyles extends ExtendTheme<DSDropdownMenuTheme> {
+class DSDropdownMenuPopupStyles extends ExtendTheme<DSDropdownMenuPopupTheme> {
   /// 构造
-  DSDropdownMenuStyles({
+  DSDropdownMenuPopupStyles({
     this.theme,
     this.containerStyles,
     this.labelStyles,
@@ -16,7 +16,7 @@ class DSDropdownMenuStyles extends ExtendTheme<DSDropdownMenuTheme> {
   });
 
   /// 自定义主题
-  DSDropdownMenuTheme? theme;
+  DSDropdownMenuPopupTheme? theme;
 
   /// 外层样式
   final DSViewStyles? containerStyles;
@@ -28,7 +28,7 @@ class DSDropdownMenuStyles extends ExtendTheme<DSDropdownMenuTheme> {
   final DSViewStyles? iconStyles;
 
   /// 当前组件主题(Null safety)
-  DSDropdownMenuTheme get activeTheme => componentTheme!.merge(theme);
+  DSDropdownMenuPopupTheme get activeTheme => componentTheme!.merge(theme);
 
   /// 外层样式
   DSViewStyles getContainerStyles(DSDropdownMenuAlign align) => DSViewStyles(

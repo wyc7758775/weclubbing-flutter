@@ -73,6 +73,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,
   ),
   ExampleModel(
+    'dropdown_menu 下拉菜单组合',
+    DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample2,
+  ),
+  ExampleModel(
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
   ),

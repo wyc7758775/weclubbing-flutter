@@ -2,7 +2,7 @@ import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_theme.dart';
+import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_popup_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
@@ -33,7 +33,7 @@ class ThemeComponents {
     required this.sliderTheme,
 
     /// Action Components(反馈组件)
-    required this.dropdownMenuTheme,
+    required this.dropdownMenuPopupTheme,
     required this.dropdownHeaderTheme,
     required this.loadingTheme,
 
@@ -94,7 +94,7 @@ class ThemeComponents {
   /// Action Components(反馈组件)
 
   /// dropdownMenu 下拉菜单
-  final DSDropdownMenuTheme dropdownMenuTheme;
+  final DSDropdownMenuPopupTheme dropdownMenuPopupTheme;
   final DSDropdownHeaderTheme dropdownHeaderTheme;
 
   final DSLoadingTheme loadingTheme;
@@ -142,7 +142,7 @@ class ThemeComponents {
         "DSSliderTheme": sliderTheme,
 
         /// Action Components(反馈组件)
-        "DSDropdownMenuTheme": dropdownMenuTheme,
+        "DSDropdownMenuPopupTheme": dropdownMenuPopupTheme,
         "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSLoadingTheme": loadingTheme,
 

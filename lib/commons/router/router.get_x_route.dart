@@ -54,6 +54,8 @@ import 'package:weclubbing/routes/design_widget_example/pages/dropdown_menu_exam
     as module_26;
 import 'package:weclubbing/routes/design_widget_example/pages/grid_example.dart'
     as module_27;
+import 'package:weclubbing/routes/design_widget_example/pages/dropdown_menu_example2.dart'
+    as module_28;
 
 class GetXRoutePages {
   final pages = [
@@ -341,6 +343,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: 'designWidgetGridExample',
       page: () => module_27.CellExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetDropdownMenuExample2',
+      page: () => module_28.DropdownMenuExample2(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,

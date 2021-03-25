@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 class DSDropdownHeaderTheme {
   /// 构造
   DSDropdownHeaderTheme({
-    required this.iconSize,
-    required this.iconSelectedColor,
-    required this.iconColor,
-    required this.labelColor,
-    required this.labelSize,
-    required this.labelSelectedColor,
-    required this.spacing,
+    this.iconSize,
+    this.iconSelectedColor,
+    this.iconColor,
+    this.labelColor,
+    this.labelSize,
+    this.labelSelectedColor,
+    this.spacing,
   });
 
   /// icon
