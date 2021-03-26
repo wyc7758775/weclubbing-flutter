@@ -8,7 +8,7 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
 /// 样式
-mixin CellExampleStyles {
+mixin SearchExampleStyles {
   ///
   DSViewStyles get containerStyles => DSViewStyles(
         width: double.infinity,
@@ -18,7 +18,7 @@ mixin CellExampleStyles {
 
 ///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetSearchExample)
-class CellExample extends GetView<dynamic> with CellExampleStyles {
+class SearchExample extends GetView<dynamic> with SearchExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -43,6 +43,7 @@ class ThemeComponents {
 
     /// Navigation Components(导航组件)
     required this.gridTheme,
+    required this.navBarTheme,
   });
 
   /// Basic Components(基础组件)
@@ -114,6 +115,9 @@ class ThemeComponents {
   /// 宫格规范
   final DSGridTheme gridTheme;
 
+  /// 导航栏规范
+  final DSNavBarTheme navBarTheme;
+
   /// 属性值
   T? keyValue<T>(String key) {
     final map = toMap();
@@ -154,5 +158,6 @@ class ThemeComponents {
 
         /// Navigation Components(导航组件)
         "DSGridTheme": gridTheme,
+        "DSNavBarTheme": navBarTheme,
       };
 }

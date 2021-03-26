@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// 设计规范-组件规范-徽标规范
+/// 设计规范-组件规范-搜索规范
 class DSSearchTheme {
   /// 构造
   DSSearchTheme({

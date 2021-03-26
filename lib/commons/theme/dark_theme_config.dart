@@ -394,6 +394,15 @@ final _themeComponents = ThemeComponents(
     gridItemTextColor: _themeColors.gray_6,
     gridItemTextFontSize: _themeBase.fontSizeSm,
   ),
+  navBarTheme: DSNavBarTheme(
+    navBarHeight: 46.0,
+    navBarBackgroundColor: _themeColors.white,
+    navBarArrowSize: 16.0,
+    navBarIconColor: _themeColors.primary,
+    navBarTextColor: _themeColors.primary,
+    navBarTitleFontSize: _themeBase.fontSizeMd,
+    navBarTitleTextColor: _themeBase.textColor,
+  ),
 );
 
 /// 暗黑主题配置
