@@ -79,7 +79,7 @@ class _DSDropdownMenuState extends State<DSDropdownMenu> {
           children: [
             DSDropdownHeader(
               items: (widget.itemList ?? []).map<DSDropDownHeaderItem>((item) {
-                return DSDropDownHeaderItem(item.title!);
+                return DSDropDownHeaderItem(item.title);
               }).toList(),
               stackKey: _globalKey,
               controller: _dropdownMenuController,

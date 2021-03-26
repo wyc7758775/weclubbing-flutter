@@ -77,6 +77,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample2,
   ),
   ExampleModel(
+    'pop_over',
+    DesignWidgetExamplePageKeys.designWidgetPopupOverExample,
+  ),
+  ExampleModel(
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
   ),

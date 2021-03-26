@@ -65,6 +65,9 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDropdownMenuExample2 =
       "designWidgetDropdownMenuExample2";
 
+  static const String designWidgetPopupOverExample =
+      "designWidgetPopupOverExample";
+
   /// Loading 加载
   static const String designWidgetLoadingExample =
       '/designWidgetLoadingExample';

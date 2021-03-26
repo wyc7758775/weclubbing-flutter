@@ -92,11 +92,6 @@ class DropdownMenuExample2 extends GetView<dynamic> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              BubbleWidget(
-                  120,120,Colors.yellow,BubbleArrowDirection.top,style: PaintingStyle.stroke,
-                  arrAngle: 60,
-                  child:Container(width: 100,height: 100,color: Colors.red,child: Center(child: Text("哈哈"),),)
-              ),
               Container(
                   width: MediaQuery.of(context).size.width,height: 200,color: Colors.red
               ),

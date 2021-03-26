@@ -1,313 +1,512 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart' as getx;
 
-enum BubbleArrowDirection { top, bottom, right, left, topLeft }
+import '../design_widgets.dart';
 
-class BubbleWidget extends StatelessWidget {
-  // 尖角位置
-  BubbleArrowDirection position;
+/// 尖角位置
+enum BubbleArrowDirection {
+  /// 上左
+  topCenter,
 
-  // 尖角高度
+  /// 上中
+  topLeft,
+
+  /// 上右
+  topRight,
+
+  /// 下中
+  bottomCenter,
+
+  /// 下左
+  bottomLeft,
+
+  /// 下右
+  bottomRight,
+
+  /// 右上
+  rightTop,
+
+  /// 右中
+  rightCenter,
+
+  /// 右下
+  rightBottom,
+
+  /// 左上
+  leftTop,
+
+  /// 左中
+  leftCenter,
+
+  /// 左下
+  leftBottom,
+}
+
+class DSPopOver {
+  OverlayState? overlayState;
+  OverlayEntry? _overlayEntry;
+
+  bool _showing = false;
+
+  double? left;
+  double? top;
+  Widget? view;
+  List<String>? options;
+  bool? useOverlay;
+  BubbleArrowDirection? direction;
+
+  BuildContext? mContext;
+
+  static final DSPopOver _singleton = DSPopOver._getInstance();
+
+  ///
+  factory DSPopOver() {
+    return _singleton;
+  }
+
+  DSPopOver._getInstance() {
+    final GlobalKey<NavigatorState> key = getx.Get.key!;
+
+    final NavigatorState state = key.currentState!;
+
+    overlayState = state.overlay;
+  }
+
+  void show({
+    double? left,
+    double? top,
+    Widget? view,
+    List<String>? options,
+    bool? useOverlay,
+    BubbleArrowDirection? direction
+  }) {
+    this.left = left;
+    this.top = top;
+    this.view = view;
+    this.options = options;
+    this.useOverlay = useOverlay;
+    this.direction = direction;
+
+    if (_overlayEntry != null) {
+      update();
+    } else {
+      create();
+    }
+  }
+
+  Future<Null> dismiss() async {
+    if (_overlayEntry != null && overlayState != null) {
+      _overlayEntry!.remove();
+      _overlayEntry = null;
+      options = null;
+      mContext = null;
+      view = null;
+    }
+  }
+
+  Future<bool> _willPop() async {
+    _overlayEntry!.remove();
+    _overlayEntry = null;
+    return true;
+  }
+
+  void update() {
+    _overlayEntry!.markNeedsBuild();
+  }
+
+  void create() {
+    _showing = true;
+    _overlayEntry = OverlayEntry(builder: (BuildContext context) {
+      mContext = context;
+
+      Widget temp = getContent();
+
+      if (useOverlay ?? true) {
+        return Positioned(
+            top: top,
+            bottom: left,
+            child: WillPopScope(
+              onWillPop: _willPop,
+              child: Material(
+                color: Colors.grey,
+//                color: Colors.transparent,
+                child: DSTouchable(onPress: (){
+                  dismiss();
+                },child: temp),
+              ),
+            ));
+      } else {
+        return Positioned(
+            top: top,
+            bottom: left,
+            child: WillPopScope(
+              onWillPop: _willPop,
+              child: temp,
+            ));
+      }
+    });
+
+    overlayState!.insert(_overlayEntry!);
+  }
+
+  Widget getContent(){
+    return Container(
+        alignment: Alignment.center,
+        child: DSView(
+          children: [
+            BubbleWidget(
+              child: view,
+            )
+          ],
+        ));
+  }
+}
+
+///
+class BubbleWidget extends StatefulWidget {
+  /// 尖角位置
+  BubbleArrowDirection direction;
+
+  /// 尖角高度
   double arrHeight;
 
-  // 尖角角度
+  /// 尖角角度
   double arrAngle;
 
-  // 圆角半径
+  /// 圆角半径
   double radius;
 
-  // 宽度
-  double width;
-
-  // 高度
-  double height;
-
-  // 边距
+  /// 边距
   double length;
 
-  // 颜色
+  /// 颜色
   Color color;
 
-  // 边框颜色
+  /// 边框颜色
   Color borderColor;
 
-  // 边框宽度
+  /// 边框宽度
   double strokeWidth;
 
-  // 填充样式
+  /// 填充样式
   PaintingStyle style;
 
-  // 子 Widget
+  /// 子 Widget
   Widget? child;
 
-  // 子 Widget 与起泡间距
+  /// 子 Widget 与起泡间距
   double innerPadding;
 
-  BubbleWidget(
-      this.width,
-      this.height,
-      this.color,
-      this.position, {
-        Key? key,
-        this.length = 1,
-        this.arrHeight = 12.0,
-        this.arrAngle = 60.0,
-        this.radius = 10.0,
-        this.strokeWidth = 4.0,
-        this.style = PaintingStyle.fill,
-        this.borderColor = Colors.transparent,
-        this.child,
-        this.innerPadding = 6.0,
-      }) : super(key: key);
+  ///
+  BubbleWidget({
+    Key? key,
+    this.color = Colors.white,
+    this.direction = BubbleArrowDirection.topLeft,
+    this.length = 1,
+    this.arrHeight = 12.0,
+    this.arrAngle = 60.0,
+    this.radius = 10.0,
+    this.strokeWidth = 4.0,
+    this.style = PaintingStyle.fill,
+    this.borderColor = Colors.transparent,
+    this.child,
+    this.innerPadding = 5.0,
+  }) : super(key: key);
+
+  @override
+  State<StatefulWidget> createState() {
+    return _BubbleWidgetState();
+  }
+}
+
+class _BubbleWidgetState extends State<BubbleWidget> {
+  final GlobalKey _key = GlobalKey();
+
+  double width = 0;
+  double height = 0;
 
   @override
   Widget build(BuildContext context) {
-    if (style == PaintingStyle.stroke && borderColor == null) {
-      borderColor = color;
-    }
-    if (arrAngle < 0.0 || arrAngle >= 180.0) {
-      arrAngle = 60.0;
-    }
-    if (arrHeight < 0.0) {
-      arrHeight = 0.0;
-    }
-    if (radius < 0.0 || radius > width * 0.5 || radius > height * 0.5) {
-      radius = 0.0;
-    }
-    if (position == BubbleArrowDirection.top ||
-        position == BubbleArrowDirection.bottom) {
-      if (length < 0.0 || length >= width - 2 * radius) {
-        length = width * 0.5 - arrHeight * tan(_angle(arrAngle * 0.5)) - radius;
-      }
-    } else {
-      if (length < 0.0 || length >= height - 2 * radius) {
-        length =
-            height * 0.5 - arrHeight * tan(_angle(arrAngle * 0.5)) - radius;
-      }
-    }
-    if (innerPadding < 0.0 ||
-        innerPadding >= width * 0.5 ||
-        innerPadding >= height * 0.5) {
-      innerPadding = 2.0;
-    }
-    Widget bubbleWidget;
-    if (style == PaintingStyle.fill) {
-      bubbleWidget = Container(
-          width: width,
-          height: height,
-          child: Stack(children: <Widget>[
-            CustomPaint(
-                painter: BubbleCanvas(context, width, height, color, position,
-                    arrHeight, arrAngle, radius, strokeWidth, style, length)),
-            _paddingWidget()
-          ]));
-    } else {
-      bubbleWidget = Container(
-          width: width,
-          height: height,
-          child: Stack(children: <Widget>[
-            CustomPaint(
-                painter: BubbleCanvas(
-                    context,
-                    width,
-                    height,
-                    color,
-                    position,
-                    arrHeight,
-                    arrAngle,
-                    radius,
-                    strokeWidth,
-                    PaintingStyle.fill,
-                    length)),
-            CustomPaint(
-                painter: BubbleCanvas(
-                    context,
-                    width,
-                    height,
-                    borderColor,
-                    position,
-                    arrHeight,
-                    arrAngle,
-                    radius,
-                    strokeWidth,
-                    style,
-                    length)),
-            _paddingWidget()
-          ]));
-    }
-    return bubbleWidget;
-  }
+    if (width == 0) {
+      Future.delayed(Duration(microseconds: 1000), () {
+        final RenderBox renderBox =
+            _key.currentContext!.findRenderObject() as RenderBox;
 
-  Widget _paddingWidget() {
-    return Padding(
-        padding: EdgeInsets.only(
-            top: (position == BubbleArrowDirection.top)
-                ? arrHeight + innerPadding
-                : innerPadding,
-            right: (position == BubbleArrowDirection.right)
-                ? arrHeight + innerPadding
-                : innerPadding,
-            bottom: (position == BubbleArrowDirection.bottom)
-                ? arrHeight + innerPadding
-                : innerPadding,
-            left: (position == BubbleArrowDirection.left)
-                ? arrHeight + innerPadding
-                : innerPadding),
-        child: Center(child: this.child));
+        width = renderBox.paintBounds.width;
+
+        height = renderBox.paintBounds.height;
+
+        setState(() {});
+      });
+    }
+
+    var child = Container(
+        key: _key,child: widget.child);
+
+    double top = (widget.direction == BubbleArrowDirection.topLeft ||
+        widget.direction == BubbleArrowDirection.topCenter ||
+        widget.direction == BubbleArrowDirection.topRight)
+        ? widget.arrHeight + widget.innerPadding
+        : widget.innerPadding;
+
+    double left = (widget.direction == BubbleArrowDirection.leftCenter ||
+        widget.direction == BubbleArrowDirection.leftBottom ||
+        widget.direction == BubbleArrowDirection.leftTop)
+        ? widget.arrHeight + widget.innerPadding
+        : widget.innerPadding;
+
+    Widget bubbleWidget = Container(
+        child: Stack(children: <Widget>[
+          if (width > 0)
+            Container(
+              child: CustomPaint(
+                painter: BubbleCanvas(
+                    width: width,
+                    height: height,
+                    radius: widget.radius,
+                    direction: widget.direction,
+                    arrowSize: widget.arrHeight,
+                    padding: widget.innerPadding),
+              ),
+            ),
+          if (width > 0)
+            Container(
+              child: CustomPaint(
+                painter: AngleCanvas(
+                    width: width,
+                    height: height,
+                    direction: widget.direction,
+                arrowSize: widget.arrHeight),
+              ),
+            ),
+          Container(
+            padding: EdgeInsets.only(
+                top: top,
+                left: left,),
+            child: child,
+          ),
+        ]));
+
+    return bubbleWidget;
   }
 }
 
 class BubbleCanvas extends CustomPainter {
-
-  BuildContext context;
-  BubbleArrowDirection position;
-  double arrHeight;
-  double arrAngle;
-  double radius;
   double width;
   double height;
-  double length;
+  double radius;
+  double padding;
   Color color;
-  double strokeWidth;
-  PaintingStyle style;
+  Color? stockColor;
+  BubbleArrowDirection direction;
 
+  double arrowSize;
+
+  ///
   BubbleCanvas(
-      this.context,
-      this.width,
-      this.height,
-      this.color,
-      this.position,
-      this.arrHeight,
-      this.arrAngle,
-      this.radius,
-      this.strokeWidth,
-      this.style,
-      this.length);
-
-
+      {this.width = 0,
+      this.height = 0,
+      this.radius = 10,
+      this.color = Colors.red,
+      this.stockColor,
+      this.direction = BubbleArrowDirection.topLeft,
+      this.padding = 5,
+      this.arrowSize = 20});
 
   @override
   void paint(Canvas canvas, Size size) {
-    Path path = Path();
+    final Path path = Path();
+    final paint = Paint()
+      ..isAntiAlias = true
+      ..strokeWidth = 0.0
+      ..style = PaintingStyle.fill
+      ..color = color
+      ..invertColors = false;
+
+    width += padding;
+    height += padding;
+
+    double x = 0;
+    double y = 0;
+
+    if (direction == BubbleArrowDirection.topLeft ||
+        direction == BubbleArrowDirection.topCenter ||
+        direction == BubbleArrowDirection.topRight) {
+      y += arrowSize;
+    } else if (direction == BubbleArrowDirection.bottomLeft ||
+        direction == BubbleArrowDirection.bottomRight ||
+        direction == BubbleArrowDirection.bottomCenter) {
+    } else if (direction == BubbleArrowDirection.leftCenter ||
+        direction == BubbleArrowDirection.leftBottom ||
+        direction == BubbleArrowDirection.leftTop) {
+      x += arrowSize;
+    } else if (direction == BubbleArrowDirection.rightCenter ||
+        direction == BubbleArrowDirection.rightBottom ||
+        direction == BubbleArrowDirection.rightTop) {}
+
     path.arcTo(
-        Rect.fromCircle(
-            center: Offset(
-                (position == BubbleArrowDirection.left)
-                    ? radius + arrHeight
-                    : radius,
-                (position == BubbleArrowDirection.top)
-                    ? radius + arrHeight
-                    : radius),
-            radius: radius),
+        Rect.fromCircle(center: Offset(x + radius, y + radius), radius: radius),
         pi,
         pi * 0.5,
         false);
-    if (position == BubbleArrowDirection.top) {
-      path.lineTo(length + radius, arrHeight);
-      path.lineTo(
-          length + radius + arrHeight * tan(_angle(arrAngle * 0.5)), 0.0);
-      path.lineTo(length + radius + arrHeight * tan(_angle(arrAngle * 0.5)) * 2,
-          arrHeight);
-    }
-    path.lineTo(
-        (position == BubbleArrowDirection.right)
-            ? width - radius - arrHeight
-            : width - radius,
-        (position == BubbleArrowDirection.top) ? arrHeight : 0.0);
+
+    path.moveTo(x + radius, y);
+
+    path.lineTo(x + radius, y);
+
+    path.lineTo(x + width, y);
+
     path.arcTo(
         Rect.fromCircle(
-            center: Offset(
-                (position == BubbleArrowDirection.right)
-                    ? width - radius - arrHeight
-                    : width - radius,
-                (position == BubbleArrowDirection.top)
-                    ? radius + arrHeight
-                    : radius),
-            radius: radius),
-        -pi * 0.5,
+            center: Offset(x + width + radius, y + radius), radius: radius),
+        pi * 1.5,
         pi * 0.5,
         false);
-    if (position == BubbleArrowDirection.right) {
-      path.lineTo(width - arrHeight, length + radius);
-      path.lineTo(
-          width, length + radius + arrHeight * tan(_angle(arrAngle * 0.5)));
-      path.lineTo(width - arrHeight,
-          length + radius + arrHeight * tan(_angle(arrAngle * 0.5)) * 2);
-    }
-    path.lineTo(
-        (position == BubbleArrowDirection.right) ? width - arrHeight : width,
-        (position == BubbleArrowDirection.bottom)
-            ? height - radius - arrHeight
-            : height - radius);
+
+    path.lineTo(x + width + radius * 2, y + radius);
+
+    path.lineTo(x + width + radius * 2, y + height + radius);
+
     path.arcTo(
         Rect.fromCircle(
-            center: Offset(
-                (position == BubbleArrowDirection.right)
-                    ? width - radius - arrHeight
-                    : width - radius,
-                (position == BubbleArrowDirection.bottom)
-                    ? height - radius - arrHeight
-                    : height - radius),
+            center: Offset(x + width + radius, y + height + radius),
             radius: radius),
-        pi * 0,
+        0,
         pi * 0.5,
         false);
-    if (position == BubbleArrowDirection.bottom) {
-      path.lineTo(width - radius - length, height - arrHeight);
-      path.lineTo(
-          width - radius - length - arrHeight * tan(_angle(arrAngle * 0.5)),
-          height);
-      path.lineTo(
-          width - radius - length - arrHeight * tan(_angle(arrAngle * 0.5)) * 2,
-          height - arrHeight);
-    }
-    path.lineTo(
-        (position == BubbleArrowDirection.left) ? radius + arrHeight : radius,
-        (position == BubbleArrowDirection.bottom)
-            ? height - arrHeight
-            : height);
+
+    path.lineTo(x + width + radius, y + height + radius * 2);
+
+    path.lineTo(x + width, y + height + radius * 2);
+
     path.arcTo(
         Rect.fromCircle(
-            center: Offset(
-                (position == BubbleArrowDirection.left)
-                    ? radius + arrHeight
-                    : radius,
-                (position == BubbleArrowDirection.bottom)
-                    ? height - radius - arrHeight
-                    : height - radius),
-            radius: radius),
+            center: Offset(x + radius, y + height + radius), radius: radius),
         pi * 0.5,
         pi * 0.5,
         false);
-    if (position == BubbleArrowDirection.left) {
-      path.lineTo(arrHeight, height - radius - length);
-      path.lineTo(0.0,
-          height - radius - length - arrHeight * tan(_angle(arrAngle * 0.5)));
-      path.lineTo(
-          arrHeight,
-          height -
-              radius -
-              length -
-              arrHeight * tan(_angle(arrAngle * 0.5)) * 2);
-    }
-    path.lineTo((position == BubbleArrowDirection.left) ? arrHeight : 0.0,
-        (position == BubbleArrowDirection.top) ? radius + arrHeight : radius);
+
+    path.lineTo(x + radius, y + height + radius * 2);
+
+    path.lineTo(x, y + height + radius);
+
+    path.lineTo(x, y + radius);
+
     path.close();
-    canvas.drawPath(
-        path,
-        Paint()
-          ..color = color
-          ..style = style
-          ..strokeCap = StrokeCap.round
-          ..strokeWidth = strokeWidth);
+
+    canvas.drawPath(path, paint);
   }
 
   @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
     return true;
   }
 }
 
-double _angle(double angle) {
-  return angle * pi / 180;
+class AngleCanvas extends CustomPainter {
+  /// 位置
+  BubbleArrowDirection direction;
+
+  /// 宽
+  double width;
+
+  /// 高
+  double height;
+
+  /// 箭头大小
+  double arrowSize;
+
+  /// 颜色
+  Color color;
+
+  ///
+  AngleCanvas(
+      {this.direction = BubbleArrowDirection.topLeft,
+      this.width = 0,
+      this.height = 0,
+      this.arrowSize = 20,
+      this.color = Colors.red});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    Path path = Path();
+    var paint = Paint()
+      ..isAntiAlias = true
+      ..strokeWidth = 0.0
+      ..style = PaintingStyle.fill
+      ..color = color
+      ..invertColors = false;
+
+    Offset? start;
+    Offset? top;
+    Offset? end;
+
+    if (direction == BubbleArrowDirection.topLeft) {
+      start = Offset(arrowSize, arrowSize);
+      top = Offset(arrowSize + 0.5 * arrowSize, 0);
+      end = Offset(arrowSize * 2, arrowSize);
+    } else if (direction == BubbleArrowDirection.topCenter) {
+      start = Offset(width / 2 - arrowSize / 2, arrowSize);
+      top = Offset(width / 2, 0);
+      end = Offset(width / 2 + arrowSize / 2, arrowSize);
+    } else if (direction == BubbleArrowDirection.topRight) {
+      start = Offset(width - arrowSize, arrowSize);
+      top = Offset(width - arrowSize / 2, 0);
+      end = Offset(width, arrowSize);
+    } else if (direction == BubbleArrowDirection.bottomLeft) {
+      start = Offset(arrowSize, height + arrowSize);
+      top = Offset(arrowSize + 0.5 * arrowSize, height + arrowSize * 2);
+      end = Offset(arrowSize * 2, height + arrowSize);
+    } else if (direction == BubbleArrowDirection.bottomCenter) {
+      start = Offset(width / 2 - arrowSize / 2, height + arrowSize);
+      top = Offset(width / 2, height + arrowSize * 2);
+      end = Offset(width / 2 + arrowSize / 2, height + arrowSize);
+    } else if (direction == BubbleArrowDirection.bottomRight) {
+      start = Offset(width - arrowSize, height + arrowSize);
+      top = Offset(width - arrowSize / 2, height + arrowSize * 2);
+      end = Offset(width, height + arrowSize);
+    } else if (direction == BubbleArrowDirection.leftTop) {
+      start = Offset(arrowSize, arrowSize);
+      top = Offset(0, arrowSize + 0.5 * arrowSize);
+      end = Offset(arrowSize, arrowSize * 2);
+    } else if (direction == BubbleArrowDirection.leftCenter) {
+      start = Offset(arrowSize, height / 2 - arrowSize / 2);
+      top = Offset(0, height / 2);
+      end = Offset(arrowSize, height / 2 + arrowSize / 2);
+    } else if (direction == BubbleArrowDirection.leftBottom) {
+      start = Offset(arrowSize, height - arrowSize);
+      top = Offset(0, height - arrowSize / 2);
+      end = Offset(arrowSize, height);
+    } else if (direction == BubbleArrowDirection.rightTop) {
+      start = Offset(width + arrowSize, arrowSize);
+      top = Offset(width + arrowSize * 2, arrowSize + 0.5 * arrowSize);
+      end = Offset(width + arrowSize, arrowSize * 2);
+    } else if (direction == BubbleArrowDirection.rightCenter) {
+      start = Offset(width + arrowSize, height / 2 - arrowSize / 2);
+      top = Offset(width + arrowSize * 2, height / 2);
+      end = Offset(width + arrowSize, height / 2 + arrowSize / 2);
+    } else if (direction == BubbleArrowDirection.rightBottom) {
+      start = Offset(width + arrowSize, height - arrowSize);
+      top = Offset(width + arrowSize * 2, height - 0.5 * arrowSize);
+      end = Offset(width + arrowSize, height);
+    }
+
+    path.moveTo(start!.dx, start.dy);
+
+    path.lineTo(top!.dx, top.dy);
+
+    path.lineTo(end!.dx, end.dy);
+
+    path.lineTo(start.dx, start.dy);
+
+    path.close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return true;
+  }
 }
