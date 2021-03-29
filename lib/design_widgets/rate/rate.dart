@@ -58,6 +58,7 @@ class _DSRateState extends State<DSRate> {
   DSViewStyles get _rowStyle => DSViewStyles(
       display: DSViewStylesDisplay.flex,
       flexWrap: DSViewStylesFlexWrap.wrap,
+      justifyContentSize: DSViewStylesJustifyContentSize.min,
       flexDirection: DSViewStylesFlexDirection.row);
 
   double totalLength = 0;
@@ -140,16 +141,19 @@ class _DSRateState extends State<DSRate> {
         onTapDown: (pos) {
           changeRate(widget.rate.floor(), pos.localPosition);
         },
-        child: DSView(children: [
-          ClipRect(
-            clipper: MyRectClipper(
-                width: surplusCount * widget._styles.activeTheme.size!),
-            child: DSView(
-              styles: widget._styles.getStartStyles(),
-              children: [selectedImage],
-            ),
-          )
-        ]),
+        child: DSView(
+            styles: DSViewStyles(
+                justifyContentSize: DSViewStylesJustifyContentSize.min),
+            children: [
+              ClipRect(
+                clipper: MyRectClipper(
+                    width: surplusCount * widget._styles.activeTheme.size!),
+                child: DSView(
+                  styles: widget._styles.getStartStyles(),
+                  children: [selectedImage],
+                ),
+              )
+            ]),
       );
 
       selectedList.add(surplusStar);

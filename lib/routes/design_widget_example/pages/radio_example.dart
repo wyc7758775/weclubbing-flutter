@@ -21,7 +21,8 @@ mixin RadioExampleStyles {
   ///标题容器样式
   DSViewStyles get titleContainerStyle => DSViewStyles(
         height: 50,
-        justifyContent: DSViewStylesJustifyContent.center,
+        flexDirection: DSViewStylesFlexDirection.row,
+        alignItems: DSViewStylesAlignItems.center,
       );
 
   ///标题文字样式

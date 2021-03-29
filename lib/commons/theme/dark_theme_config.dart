@@ -6,6 +6,8 @@ import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_theme.dart';
+import 'package:weclubbing/design_widgets/pop_over/pop_over.dart';
+import 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
@@ -382,6 +384,18 @@ final _themeComponents = ThemeComponents(
     dividerContentLeftWidth: 20,
     dividerContentRightWidth: 20,
   ),
+  popOverTheme: DSPopOverTheme(
+    arrowSize: 12.0,
+    arrowAngle: 60.0,
+    radius: 10.0,
+    color: _themeColors.white,
+    borderColor: _themeColors.black,
+    borderWidth: 1.0,
+    style: PaintingStyle.fill,
+    padding: 5.0,
+    position: DSPopOverArrowPosition.topLeft,
+    colorTheme: DSPopOverColorTheme.light,
+  ),
 
   /// Navigation Components(导航组件)
   gridTheme: DSGridTheme(
@@ -393,6 +407,15 @@ final _themeComponents = ThemeComponents(
     gridItemIconSize: 28.0,
     gridItemTextColor: _themeColors.gray_6,
     gridItemTextFontSize: _themeBase.fontSizeSm,
+  ),
+  navBarTheme: DSNavBarTheme(
+    navBarHeight: 46.0,
+    navBarBackgroundColor: _themeColors.white,
+    navBarArrowSize: 16.0,
+    navBarIconColor: _themeColors.primary,
+    navBarTextColor: _themeColors.primary,
+    navBarTitleFontSize: _themeBase.fontSizeMd,
+    navBarTitleTextColor: _themeBase.textColor,
   ),
 );
 

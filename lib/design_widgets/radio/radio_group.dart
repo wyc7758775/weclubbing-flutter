@@ -99,7 +99,7 @@ class DSRadioGroupState extends State<DSRadioGroup> {
       final double marginBottom = widget._styles.activeTheme.optionSpacing!;
       list.add(DSView(
         styles:
-            DSViewStyles(marginRight: marginRight, marginBottom: marginBottom),
+            DSViewStyles(marginRight: marginRight, marginBottom: marginBottom,flexDirection: DSViewStylesFlexDirection.row,justifyContentSize: DSViewStylesJustifyContentSize.min),
         children: [
           DSRadio(
             text: item,

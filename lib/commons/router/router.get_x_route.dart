@@ -58,6 +58,8 @@ import 'package:weclubbing/routes/design_widget_example/pages/pop_over_example.d
     as module_28;
 import 'package:weclubbing/routes/design_widget_example/pages/grid_example.dart'
     as module_29;
+import 'package:weclubbing/routes/design_widget_example/pages/nav_bar_example.dart'
+    as module_30;
 
 class GetXRoutePages {
   final pages = [
@@ -80,7 +82,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetSearchExample',
-      page: () => module_3.CellExample(),
+      page: () => module_3.SearchExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
@@ -368,7 +370,19 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetGridExample',
-      page: () => module_29.CellExample(),
+      page: () => module_29.GridExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetNavBarExample',
+      page: () => module_30.NavBarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,

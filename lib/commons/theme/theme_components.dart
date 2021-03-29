@@ -3,6 +3,7 @@ import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_theme.dart';
+import 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
@@ -40,9 +41,11 @@ class ThemeComponents {
     /// Display Components(展示组件)
     required this.badgeTheme,
     required this.dividerTheme,
+    required this.popOverTheme,
 
     /// Navigation Components(导航组件)
     required this.gridTheme,
+    required this.navBarTheme,
   });
 
   /// Basic Components(基础组件)
@@ -109,10 +112,16 @@ class ThemeComponents {
   /// 分割线规范
   final DSDividerTheme dividerTheme;
 
+  /// 气泡规范
+  final DSPopOverTheme popOverTheme;
+
   /// Navigation Components(导航组件)
 
   /// 宫格规范
   final DSGridTheme gridTheme;
+
+  /// 导航栏规范
+  final DSNavBarTheme navBarTheme;
 
   /// 属性值
   T? keyValue<T>(String key) {
@@ -151,8 +160,10 @@ class ThemeComponents {
         /// Display Components(展示组件)
         "DSBadgeTheme": badgeTheme,
         "DSDividerTheme": dividerTheme,
+        "DSPopOverTheme": popOverTheme,
 
         /// Navigation Components(导航组件)
         "DSGridTheme": gridTheme,
+        "DSNavBarTheme": navBarTheme,
       };
 }

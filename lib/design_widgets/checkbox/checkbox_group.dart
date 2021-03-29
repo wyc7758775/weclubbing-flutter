@@ -100,7 +100,9 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
       item.check = (widget.checkList ?? [])[i];
 
       list.add(DSView(
-        styles: DSViewStyles(marginRight: 10),
+        styles: DSViewStyles(
+            marginRight: 10,
+            justifyContentSize: DSViewStylesJustifyContentSize.min),
         children: [
           DSCheckbox(
             styles: item.styles,
@@ -157,61 +159,6 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
           .getContainerStyles(widget.direction, widget.colNum ?? 0),
       children: widget.colNum == 1 ? list : rowList,
     );
-
-//    return DSView(
-//      styles: _styles,
-//      children: (widget.children ?? []).asMap().keys.map((index) {
-//        DSCheckbox item = (widget.children ?? [])[index];
-//        item.check = (widget.checkList??[])[index];
-//        item.iconSize = widget.iconSize ?? 20;
-//        item.checkColor = widget.checkedColor ?? Colors.black;
-////        if (((widget.checkList ?? []).length - 1) > index) {
-////          item.check = (widget.checkList ?? [])[index];
-////        }
-//        item.onChange = (check) {
-//          if (check ?? false) {
-//            if ((widget.max ?? 0) > 0) {
-//              int count = 0;
-//              (widget.checkList ?? []).map((check) {
-//                if (check ?? false) {
-//                  count++;
-//                }
-//              }).toList();
-//
-//              if (count >= (widget.max ?? 0)) {
-//                item.check = false;
-//                setState(() {});
-//              } else {
-//                (widget.checkList ?? [])[index] = check;
-//              }
-//            } else {
-//              (widget.checkList ?? [])[index] = check;
-//            }
-//          } else {
-//            (widget.checkList ?? [])[index] = check;
-//          }
-//        };
-//        return DSView(
-//          styles: DSViewStyles(marginRight: 10),
-//          children: [
-//            DSCheckbox(
-//              styles: item.styles,
-//              text: item.text,
-//              iconSize: item.iconSize,
-//              lableSize: item.lableSize,
-//              lableColor: item.lableColor,
-//              labelDisabled: item.labelDisabled,
-//              normalIcon: item.normalIcon,
-//              normalColor: item.normalColor,
-//              check: item.check,
-//              checkIcon: item.checkIcon,
-//              checkColor: item.checkColor,
-//              onChange: item.onChange,
-//            )
-//          ],
-//        );
-//      }).toList(),
-//    );
   }
 
   ///全选

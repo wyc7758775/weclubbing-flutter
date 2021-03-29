@@ -100,4 +100,8 @@ const List<ExampleModel> examples = [
     'Grid 宫格',
     DesignWidgetExamplePageKeys.designWidgetGridExample,
   ),
+  ExampleModel(
+    'NavBar 导航栏',
+    DesignWidgetExamplePageKeys.designWidgetNavBarExample,
+  ),
 ];

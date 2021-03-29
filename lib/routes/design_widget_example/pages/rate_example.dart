@@ -19,7 +19,8 @@ mixin RateExampleStyles {
   ///标题容器样式
   DSViewStyles get titleContainerStyle => DSViewStyles(
         height: 50,
-        justifyContent: DSViewStylesJustifyContent.center,
+        flexDirection: DSViewStylesFlexDirection.row,
+        alignItems: DSViewStylesAlignItems.center,
       );
 
   ///标题文字样式
@@ -51,7 +52,7 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
               ],
             ),
             DSRate(
-              rate: 3.2,
+              rate: 3.0,
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -63,7 +64,7 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
               ],
             ),
             DSRate(
-              rate: 3.2,
+              rate: 3.9,
               selectedImage: DSIcon(
                 DSIcons.share,
                 size: 25,
@@ -158,7 +159,7 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
             DSRate(
               rate: 3.2,
               onChange: (rate) {
-                print(rate);
+                DSToast.showmessage(rate.toString());
               },
             ),
           ],

@@ -48,6 +48,7 @@ class DSRadioGroupStyles extends ExtendTheme<DSRadioGroupTheme> {
   DSViewStyles getOptionStyles() => DSViewStyles(
       display: DSViewStylesDisplay.flex,
       flexDirection: DSViewStylesFlexDirection.row,
+      justifyContentSize: DSViewStylesJustifyContentSize.min,
       justifyContent: activeTheme.justify);
 
   ///icon样式

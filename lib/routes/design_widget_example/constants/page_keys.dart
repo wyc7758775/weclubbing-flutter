@@ -83,6 +83,9 @@ class DesignWidgetExamplePageKeys {
 
   /// Navigation Components(导航组件)
 
-  /// dropdownMenu 下拉菜单
+  /// Grid 宫格
   static const String designWidgetGridExample = "designWidgetGridExample";
+
+  /// NavBar 导航栏
+  static const String designWidgetNavBarExample = "designWidgetNavBarExample";
 }
