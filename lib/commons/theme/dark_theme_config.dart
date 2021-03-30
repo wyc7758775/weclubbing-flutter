@@ -13,6 +13,7 @@ import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
+import 'package:weclubbing/design_widgets/steps/steps_theme.dart';
 import 'package:weclubbing/design_widgets/toast/toast_theme.dart';
 
 final _themeColors = ThemeColors(
@@ -395,6 +396,17 @@ final _themeComponents = ThemeComponents(
     padding: 5.0,
     position: DSPopOverArrowPosition.topLeft,
     colorTheme: DSPopOverColorTheme.light,
+  ),
+  stepsTheme: DSStepsTheme(
+    finishLineColor: _themeColors.blue,
+    unFinishLineColor: _themeColors.gray_4,
+    lineWidth: 1.0,
+    finishPointColor: _themeColors.blue,
+    unFinishPointColor: _themeColors.gray_6,
+    activePointColor: _themeColors.blue,
+    pointSize: 8.0,
+    activePointSize: 20.0,
+    spacing: 10.0,
   ),
 
   /// Navigation Components(导航组件)

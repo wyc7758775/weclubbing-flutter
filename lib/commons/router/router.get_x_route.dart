@@ -60,6 +60,8 @@ import 'package:weclubbing/routes/design_widget_example/pages/grid_example.dart'
     as module_29;
 import 'package:weclubbing/routes/design_widget_example/pages/nav_bar_example.dart'
     as module_30;
+import 'package:weclubbing/routes/design_widget_example/pages/steps_example.dart'
+    as module_31;
 
 class GetXRoutePages {
   final pages = [
@@ -383,6 +385,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: 'designWidgetNavBarExample',
       page: () => module_30.NavBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetStepsExample',
+      page: () => module_31.StepsExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
