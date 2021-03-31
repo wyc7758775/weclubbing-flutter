@@ -24,9 +24,9 @@ class ThemeConfig {
   /// 基础规范
   final ThemeBase base;
 
-  // 组件规范
+  /// 组件规范
   final ThemeTextStyles textStyles;
 
-  // 组件规范
+  /// 组件规范
   final ThemeComponents components;
 }
