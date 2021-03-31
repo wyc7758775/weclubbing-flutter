@@ -9,6 +9,7 @@ import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
+import 'package:weclubbing/design_widgets/steps/steps_theme.dart';
 import 'package:weclubbing/design_widgets/toast/toast_theme.dart';
 
 /// 设计规范-组件规范
@@ -42,6 +43,7 @@ class ThemeComponents {
     required this.badgeTheme,
     required this.dividerTheme,
     required this.popOverTheme,
+    required this.stepsTheme,
 
     /// Navigation Components(导航组件)
     required this.gridTheme,
@@ -116,6 +118,9 @@ class ThemeComponents {
   /// 气泡规范
   final DSPopOverTheme popOverTheme;
 
+  /// 步骤条规范
+  final DSStepsTheme stepsTheme;
+
   /// Navigation Components(导航组件)
 
   /// 宫格规范
@@ -165,6 +170,7 @@ class ThemeComponents {
         "DSBadgeTheme": badgeTheme,
         "DSDividerTheme": dividerTheme,
         "DSPopOverTheme": popOverTheme,
+        "DSStepsTheme": stepsTheme,
 
         /// Navigation Components(导航组件)
         "DSGridTheme": gridTheme,

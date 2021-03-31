@@ -94,6 +94,10 @@ const List<ExampleModel> examples = [
     'Divider 分割线',
     DesignWidgetExamplePageKeys.designWidgetDividerExample,
   ),
+  ExampleModel(
+    'steps 步骤条',
+    DesignWidgetExamplePageKeys.designWidgetStepsExample,
+  ),
 
   /// Navigation Components(导航组件)
   ExampleModel(

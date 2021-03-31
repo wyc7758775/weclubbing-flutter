@@ -81,6 +81,9 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
 
+  /// steps 步骤条
+  static const String designWidgetStepsExample = "/designWidgetStepsExample";
+
   /// Navigation Components(导航组件)
 
   /// Grid 宫格

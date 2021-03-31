@@ -61,6 +61,7 @@ import 'package:weclubbing/routes/sign/bindings/sign_binding.dart' as module_29;
 import 'package:weclubbing/routes/design_widget_example/pages/pop_over_example.dart'
     as module_30;
 import 'package:weclubbing/routes/design_widget_example/pages/tab_bar_example.dart'
+import 'package:weclubbing/routes/design_widget_example/pages/steps_example.dart'
     as module_31;
 
 class GetXRoutePages {
@@ -397,6 +398,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: 'designWidgetTabBarExample',
       page: () => module_31.TabBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetStepsExample',
+      page: () => module_31.StepsExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
