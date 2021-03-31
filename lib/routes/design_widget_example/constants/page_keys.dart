@@ -88,4 +88,7 @@ class DesignWidgetExamplePageKeys {
 
   /// NavBar 导航栏
   static const String designWidgetNavBarExample = "designWidgetNavBarExample";
+
+  /// TabBar 标签栏
+  static const String designWidgetTabBarExample = "designWidgetTabBarExample";
 }

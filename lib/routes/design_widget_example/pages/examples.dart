@@ -104,4 +104,8 @@ const List<ExampleModel> examples = [
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
   ),
+  ExampleModel(
+    'TabBar 标签栏',
+    DesignWidgetExamplePageKeys.designWidgetTabBarExample,
+  ),
 ];

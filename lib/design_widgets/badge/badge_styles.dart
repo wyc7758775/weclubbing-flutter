@@ -32,25 +32,53 @@ class DSBadgeStyles extends ExtendTheme<DSBadgeTheme> {
   /// 当前组件主题(Null safety)
   DSBadgeTheme get activeTheme => componentTheme!.merge(theme);
 
+  DSViewStylesStackAlignment _getStackAlignment(DSBadgePosition position) {
+    DSViewStylesStackAlignment alignment;
+    switch (position) {
+      case DSBadgePosition.topLeft:
+        alignment = DSViewStylesStackAlignment.topStart;
+        break;
+      case DSBadgePosition.topRight:
+        alignment = DSViewStylesStackAlignment.topEnd;
+        break;
+      case DSBadgePosition.bottomLeft:
+        alignment = DSViewStylesStackAlignment.bottomStart;
+        break;
+      case DSBadgePosition.bottomRight:
+        alignment = DSViewStylesStackAlignment.bottomEnd;
+        break;
+    }
+    return alignment;
+  }
+
   /// 外层样式
   DSViewStyles getContainerStyles({
+    DSBadgePosition position = DSBadgePosition.topRight,
     bool hasChild = false,
   }) =>
       DSViewStyles(
         display:
             hasChild ? DSViewStylesDisplay.stack : DSViewStylesDisplay.flex,
-        stackAlignment: DSViewStylesStackAlignment.topEnd,
+        stackAlignment: _getStackAlignment(position),
       ).merge(containerStyles);
 
   /// 红点样式
   DSViewStyles getDotStyles({
     bool hasChild = false,
     Color? color,
+    double? top,
+    double? bottom,
+    double? left,
+    double? right,
   }) =>
       DSViewStyles(
         position: hasChild
             ? DSViewStylesPosition.absolute
             : DSViewStylesPosition.relative,
+        top: top,
+        bottom: bottom,
+        left: left,
+        right: right,
         width: activeTheme.badgeDotSize,
         height: activeTheme.badgeDotSize,
         borderRadius: 999,
@@ -62,11 +90,19 @@ class DSBadgeStyles extends ExtendTheme<DSBadgeTheme> {
   DSViewStyles getContentStyles({
     bool hasChild = false,
     Color? color,
+    double? top,
+    double? bottom,
+    double? left,
+    double? right,
   }) =>
       DSViewStyles(
         position: hasChild
             ? DSViewStylesPosition.absolute
             : DSViewStylesPosition.relative,
+        top: top,
+        bottom: bottom,
+        left: left,
+        right: right,
         minWidth: activeTheme.badgeSize,
         minHeight: activeTheme.badgeSize,
         padding: activeTheme.badgePadding,

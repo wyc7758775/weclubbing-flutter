@@ -417,6 +417,18 @@ final _themeComponents = ThemeComponents(
     navBarTitleFontSize: _themeBase.fontSizeMd,
     navBarTitleTextColor: _themeBase.textColor,
   ),
+  tabBarTheme: DSTabBarTheme(
+    tabBarHeight: 50.0,
+    tabBarIndicatorColor: _themeColors.primary,
+    tabBarIndicatorHeight: 2.0,
+    tabBarBackgroundColor: _themeColors.white,
+    tabBarItemFontSize: _themeBase.fontSizeSm,
+    tabBarItemTextColor: _themeColors.gray_6,
+    tabBarItemActiveColor: _themeColors.primary,
+    tabBarBubbleItemActiveColor: _themeColors.white,
+    tabBarItemIconSize: 22.0,
+    tabBarItemMarginBottom: 4.0,
+  ),
 );
 
 /// 暗黑主题配置

@@ -10,7 +10,7 @@ class DSIcon extends StatelessWidget {
     Key? key,
     this.dot = false,
     this.badge,
-    this.color = Colors.black,
+    this.color,
     this.size = 16,
     this.semanticLabel,
     this.textDirection = TextDirection.rtl,
@@ -23,7 +23,7 @@ class DSIcon extends StatelessWidget {
   final IconData icon;
 
   /// TODO 是否显示图标右上角小红点
-  final bool? dot;
+  final bool dot;
 
   /// TODO 图标右上角徽标的内容
   final String? badge;
@@ -38,7 +38,7 @@ class DSIcon extends StatelessWidget {
   final String? semanticLabel;
 
   /// 方向
-  final TextDirection? textDirection;
+  final TextDirection textDirection;
 
   /// 点击回调
   final VoidCallback? onPress;

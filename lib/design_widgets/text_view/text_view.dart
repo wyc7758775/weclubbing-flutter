@@ -16,7 +16,7 @@ class DSTextView extends GetView<ThemeController> {
   const DSTextView({
     Key? key,
     this.text,
-    this.type = DSTextViewType.t5,
+    this.type,
     this.styles,
     this.locale,
     this.children,
@@ -26,7 +26,7 @@ class DSTextView extends GetView<ThemeController> {
   final String? text;
 
   /// t10-1
-  final DSTextViewType type;
+  final DSTextViewType? type;
 
   /// 样式
   final DSTextViewStyles? styles;
@@ -79,6 +79,9 @@ class DSTextView extends GetView<ThemeController> {
       case DSTextViewType.t1:
         value = textStyles.t1;
         break;
+      default:
+        value = const TextStyle();
+        break;
     }
     return value;
   }
@@ -86,9 +89,9 @@ class DSTextView extends GetView<ThemeController> {
   /// 样式
   TextStyle get style {
     return styleFromType.merge(TextStyle(
-      color: _styles.color ?? styleFromType.color ?? Colors.black,
-      backgroundColor: _styles.backgroundColor ?? Colors.transparent,
-      fontSize: _styles.fontSize ?? styleFromType.fontSize ?? 16,
+      color: _styles.color ?? styleFromType.color,
+      backgroundColor: _styles.backgroundColor,
+      fontSize: _styles.fontSize ?? styleFromType.fontSize,
       fontWeight: _styles.nativeFontWeight,
       fontStyle: _styles.nativeFontStyle,
       letterSpacing: _styles.letterSpacing,

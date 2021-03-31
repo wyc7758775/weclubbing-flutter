@@ -95,6 +95,7 @@ export 'package:weclubbing/design_widgets/loading/loading.dart';
 /// Display Components(展示组件)
 
 /// Badge 徽标
+export 'package:weclubbing/design_widgets/badge/badge_types.dart';
 export 'package:weclubbing/design_widgets/badge/badge_theme.dart';
 export 'package:weclubbing/design_widgets/badge/badge_styles.dart';
 export 'package:weclubbing/design_widgets/badge/badge.dart';
@@ -124,3 +125,12 @@ export 'package:weclubbing/design_widgets/grid/grid_item.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_theme.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_styles.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar.dart';
+
+/// TabBar 标签栏
+export 'package:weclubbing/design_widgets/tab_bar/tab_bar_bubble_indicator.dart';
+export 'package:weclubbing/design_widgets/tab_bar/tab_bar_line_indicator.dart';
+export 'package:weclubbing/design_widgets/tab_bar/tab_bar_theme.dart';
+export 'package:weclubbing/design_widgets/tab_bar/tab_bar_styles.dart';
+export 'package:weclubbing/design_widgets/tab_bar/tab_bar.dart';
+export 'package:weclubbing/design_widgets/tab_bar/tab_bar_item_styles.dart';
+export 'package:weclubbing/design_widgets/tab_bar/tab_bar_item.dart';
