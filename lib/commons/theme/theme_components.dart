@@ -1,6 +1,7 @@
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
+import 'package:weclubbing/design_widgets/dialog/dialog_theme.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_theme.dart';
 import 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
@@ -35,6 +36,7 @@ class ThemeComponents {
     required this.sliderTheme,
 
     /// Action Components(反馈组件)
+    required this.dialogTheme,
     required this.dropdownHeaderTheme,
     required this.dropdownMenuOptionTheme,
     required this.loadingTheme,
@@ -98,6 +100,9 @@ class ThemeComponents {
 
   /// Action Components(反馈组件)
 
+  /// Dialog弹出框
+  final DSDialogTheme dialogTheme;
+
   /// dropdownMenu 下拉菜单
   final DSDropdownHeaderTheme dropdownHeaderTheme;
 
@@ -158,6 +163,7 @@ class ThemeComponents {
         "DSSliderTheme": sliderTheme,
 
         /// Action Components(反馈组件)
+        "DSDialogTheme": dialogTheme,
         "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSDropdownMenuOptionTheme": dropdownMenuOptionTheme,
         "DSLoadingTheme": loadingTheme,

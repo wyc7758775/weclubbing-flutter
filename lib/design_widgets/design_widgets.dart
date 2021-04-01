@@ -105,6 +105,11 @@ export 'package:weclubbing/design_widgets/divider/divider_styles.dart';
 export 'package:weclubbing/design_widgets/divider/divider_types.dart';
 export 'package:weclubbing/design_widgets/divider/divider.dart';
 
+/// Steps 步骤条
+export 'package:weclubbing/design_widgets/steps/steps.dart';
+export 'package:weclubbing/design_widgets/steps/steps_styles.dart';
+export 'package:weclubbing/design_widgets/steps/steps_theme.dart';
+
 /// PopOver 气泡
 export 'package:weclubbing/design_widgets/pop_over/pop_over.dart';
 export 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
