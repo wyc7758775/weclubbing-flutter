@@ -4,11 +4,11 @@ typedef GestureOnTapChangeCallback = void Function(bool tapState);
 
 extension StyledWidget on Widget {
   _StyledAnimatedModel _getAnimation(BuildContext context) {
-    _StyledAnimatedModel animation =
-        _StyledInheritedAnimation.of(context)!.animation;
+    _StyledAnimatedModel? animation =
+        _StyledInheritedAnimation.of(context)?.animation;
     assert(animation != null,
         '[styled_widget]: You can`t animate without defining the animation. Call the method animate() higher in your widget hierarchy to define an animation');
-    return animation;
+    return animation!;
   }
 
   /// animated all properties before this method
@@ -58,7 +58,7 @@ extension StyledWidget on Widget {
                     right: right ?? horizontal ?? all ?? 0.0,
                   ),
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -84,7 +84,7 @@ extension StyledWidget on Widget {
                 opacity: opacity,
                 alwaysIncludeSemantics: alwaysIncludeSemantics,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             })
           : Opacity(
@@ -114,7 +114,7 @@ extension StyledWidget on Widget {
                   child: this,
                   alignment: alignment,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -130,7 +130,7 @@ extension StyledWidget on Widget {
               child: this,
               decoration: BoxDecoration(color: color),
               duration: animation.duration,
-              curve: animation.curve!,
+              curve: animation.curve,
             );
           },
         )
@@ -147,7 +147,7 @@ extension StyledWidget on Widget {
                   child: this,
                   decoration: BoxDecoration(image: image),
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -164,7 +164,7 @@ extension StyledWidget on Widget {
                   child: this,
                   decoration: BoxDecoration(gradient: gradient),
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -186,7 +186,7 @@ extension StyledWidget on Widget {
       gradient: LinearGradient(
         begin: begin,
         end: end,
-        colors: colors!,
+        colors: colors ?? [],
         stops: stops,
         tileMode: tileMode,
         transform: transform,
@@ -199,7 +199,7 @@ extension StyledWidget on Widget {
                 child: this,
                 decoration: decoration,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -223,7 +223,7 @@ extension StyledWidget on Widget {
       gradient: RadialGradient(
         center: center,
         radius: radius,
-        colors: colors!,
+        colors: colors ?? [],
         stops: stops,
         tileMode: tileMode,
         focal: focal,
@@ -238,7 +238,7 @@ extension StyledWidget on Widget {
                 child: this,
                 decoration: decoration,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -262,7 +262,7 @@ extension StyledWidget on Widget {
         center: center,
         startAngle: startAngle,
         endAngle: endAngle,
-        colors: colors!,
+        colors: colors ?? [],
         stops: stops,
         tileMode: tileMode,
         transform: transform,
@@ -275,7 +275,7 @@ extension StyledWidget on Widget {
                 child: this,
                 decoration: decoration,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -293,7 +293,7 @@ extension StyledWidget on Widget {
                   child: this,
                   decoration: BoxDecoration(backgroundBlendMode: blendMode),
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -313,7 +313,7 @@ extension StyledWidget on Widget {
                   child: this,
                   sigma: sigma,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -348,7 +348,7 @@ extension StyledWidget on Widget {
                 child: this,
                 decoration: decoration,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -380,7 +380,7 @@ extension StyledWidget on Widget {
                   bottomLeft: bottomLeft ?? all ?? 0.0,
                   bottomRight: bottomRight ?? all ?? 0.0,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -424,16 +424,16 @@ extension StyledWidget on Widget {
       border: Border(
         left: (left ?? all) == null
             ? BorderSide.none
-            : BorderSide(color: color, width: (left ?? all)!, style: style),
+            : BorderSide(color: color, width: left ?? all ?? 0, style: style),
         right: (right ?? all) == null
             ? BorderSide.none
-            : BorderSide(color: color, width: (right ?? all)!, style: style),
+            : BorderSide(color: color, width: right ?? all ?? 0, style: style),
         top: (top ?? all) == null
             ? BorderSide.none
-            : BorderSide(color: color, width: (top ?? all)!, style: style),
+            : BorderSide(color: color, width: top ?? all ?? 0, style: style),
         bottom: (bottom ?? all) == null
             ? BorderSide.none
-            : BorderSide(color: color, width: (bottom ?? all)!, style: style),
+            : BorderSide(color: color, width: bottom ?? all ?? 0, style: style),
       ),
     );
     return animate
@@ -443,7 +443,7 @@ extension StyledWidget on Widget {
                 child: this,
                 decoration: decoration,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -483,7 +483,7 @@ extension StyledWidget on Widget {
                 decoration: decoration,
                 position: position,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -509,13 +509,13 @@ extension StyledWidget on Widget {
       );
 
   Widget neumorphism({
-    double? elevation,
+    required double elevation,
     BorderRadius borderRadius = BorderRadius.zero,
     Color backgroundColor = const Color(0xffEDF1F5),
     double curve = 0.0,
     bool animate = false,
   }) {
-    double offset = elevation! / 2;
+    double offset = elevation / 2;
     int colorOffset = (40 * curve).toInt();
     final int Function(int, int) adjustColor = (int color, int colorOffset) {
       int colorVal = color + colorOffset;
@@ -567,7 +567,7 @@ extension StyledWidget on Widget {
                 child: this,
                 decoration: decoration,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -601,7 +601,7 @@ extension StyledWidget on Widget {
                 child: this,
                 decoration: decoration,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -636,7 +636,7 @@ extension StyledWidget on Widget {
                 child: this,
                 constraints: constraints,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
               );
             },
           )
@@ -653,7 +653,7 @@ extension StyledWidget on Widget {
               child: this,
               constraints: BoxConstraints.tightFor(width: width),
               duration: animation.duration,
-              curve: animation.curve!,
+              curve: animation.curve,
             );
           },
         )
@@ -669,7 +669,7 @@ extension StyledWidget on Widget {
               child: this,
               constraints: BoxConstraints.tightFor(height: height),
               duration: animation.duration,
-              curve: animation.curve!,
+              curve: animation.curve,
             );
           },
         )
@@ -696,8 +696,8 @@ extension StyledWidget on Widget {
       Builder(
         builder: (BuildContext context) {
           // TODO: PERFORMANCE: findAncestorWidgetOfExactType vs InheritedWidget performance
-          GestureDetector gestures =
-              context.findAncestorWidgetOfExactType<GestureDetector>()!;
+          GestureDetector? gestures =
+              context.findAncestorWidgetOfExactType<GestureDetector>();
           return Material(
             color: Colors.transparent,
             child: InkWell(
@@ -713,7 +713,7 @@ extension StyledWidget on Widget {
               focusNode: focusNode,
               canRequestFocus: canRequestFocus,
               autofocus: autoFocus,
-              onTap: gestures.onTap,
+              onTap: gestures?.onTap,
               child: this,
             ),
           );
@@ -738,7 +738,7 @@ extension StyledWidget on Widget {
                   origin: origin,
                   transformHitTests: transformHitTests,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -764,17 +764,18 @@ extension StyledWidget on Widget {
               builder: (animation) {
                 return _AnimatedTransform(
                   child: this,
-                  transform:
-                      Matrix4.diagonal3Values((x ?? all)!, (y ?? all)!, 1.0),
+                  transform: Matrix4.diagonal3Values(
+                      x ?? all ?? 0, y ?? all ?? 0, 1.0),
                   alignment: alignment,
                   transformHitTests: transformHitTests,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
           : Transform(
-              transform: Matrix4.diagonal3Values((x ?? all)!, (y ?? all)!, 1.0),
+              transform:
+                  Matrix4.diagonal3Values(x ?? all ?? 0, y ?? all ?? 0, 1.0),
               alignment: alignment,
               child: this,
               origin: origin,
@@ -795,7 +796,7 @@ extension StyledWidget on Widget {
                       Matrix4.translationValues(offset.dx, offset.dy, 0.0),
                   transformHitTests: transformHitTests,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -822,7 +823,7 @@ extension StyledWidget on Widget {
                   alignment: alignment,
                   transformHitTests: transformHitTests,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -853,7 +854,7 @@ extension StyledWidget on Widget {
                   minHeight: minHeight,
                   maxHeight: maxHeight,
                   duration: animation.duration,
-                  curve: animation.curve!,
+                  curve: animation.curve,
                 );
               },
             )
@@ -916,7 +917,7 @@ extension StyledWidget on Widget {
               return AnimatedPositioned(
                 child: this,
                 duration: animation.duration,
-                curve: animation.curve!,
+                curve: animation.curve,
                 left: left,
                 top: top,
                 right: right,

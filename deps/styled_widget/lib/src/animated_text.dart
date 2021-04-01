@@ -55,7 +55,7 @@ class _StyledAnimatedTextContainer extends Text {
     return _AnimatedText(
       data,
       duration: animation.duration,
-      curve: animation.curve!,
+      curve: animation.curve,
       locale: locale,
       maxLines: maxLines,
       overflow: overflow,
@@ -94,7 +94,7 @@ class _AnimatedText extends ImplicitlyAnimatedWidget {
     VoidCallback? onEnd,
   }) : super(key: key, curve: curve, duration: duration, onEnd: onEnd);
 
-  final String? data;
+  final String data;
   final TextStyle? style;
   final StrutStyle? strutStyle;
   final TextAlign? textAlign;
@@ -118,15 +118,15 @@ class _AnimatedText extends ImplicitlyAnimatedWidget {
 }
 
 class _AnimatedTextState extends AnimatedWidgetBaseState<_AnimatedText> {
-  late Tween<double> _textScaleFactor;
-  late Tween<double> _fontSize;
-  late Tween<double> _letterSpacing;
-  late Tween<double> _wordSpacing;
-  late Tween<double> _height;
-  late Tween<double> _decorationThickness;
-  late Tween<int> _maxLines;
-  late ColorTween _color;
-  late ColorTween _decorationColor;
+  Tween<double>? _textScaleFactor;
+  Tween<double>? _fontSize;
+  Tween<double>? _letterSpacing;
+  Tween<double>? _wordSpacing;
+  Tween<double>? _height;
+  Tween<double>? _decorationThickness;
+  Tween<int>? _maxLines;
+  ColorTween? _color;
+  ColorTween? _decorationColor;
   // TODO: animate background and foreground?
 
   @override
@@ -161,15 +161,15 @@ class _AnimatedTextState extends AnimatedWidgetBaseState<_AnimatedText> {
 
   @override
   Widget build(BuildContext context) => Text(
-        widget.data!,
+        widget.data,
         style: widget.style?.copyWith(
-          fontSize: _fontSize.evaluate(animation),
-          letterSpacing: _letterSpacing.evaluate(animation),
-          wordSpacing: _wordSpacing.evaluate(animation),
-          height: _height.evaluate(animation),
-          decorationThickness: _decorationThickness.evaluate(animation),
-          color: _color.evaluate(animation),
-          decorationColor: _decorationColor.evaluate(animation),
+          fontSize: _fontSize?.evaluate(animation),
+          letterSpacing: _letterSpacing?.evaluate(animation),
+          wordSpacing: _wordSpacing?.evaluate(animation),
+          height: _height?.evaluate(animation),
+          decorationThickness: _decorationThickness?.evaluate(animation),
+          color: _color?.evaluate(animation),
+          decorationColor: _decorationColor?.evaluate(animation),
         ),
         strutStyle: widget.strutStyle,
         textAlign: widget.textAlign,
@@ -177,8 +177,8 @@ class _AnimatedTextState extends AnimatedWidgetBaseState<_AnimatedText> {
         locale: widget.locale,
         softWrap: widget.softWrap,
         overflow: widget.overflow,
-        textScaleFactor: _textScaleFactor.evaluate(animation),
-        maxLines: _maxLines.evaluate(animation),
+        textScaleFactor: _textScaleFactor?.evaluate(animation),
+        maxLines: _maxLines?.evaluate(animation),
         semanticsLabel: widget.semanticsLabel,
         textWidthBasis: widget.textWidthBasis,
       );

@@ -58,6 +58,12 @@ export 'package:weclubbing/design_widgets/checkbox/checkbox_styles.dart';
 export 'package:weclubbing/design_widgets/checkbox/checkbox.dart';
 
 /// Radio(单选)
+export 'package:weclubbing/design_widgets/picker/picker_models.dart';
+export 'package:weclubbing/design_widgets/picker/picker_theme.dart';
+export 'package:weclubbing/design_widgets/picker/picker_styles.dart';
+export 'package:weclubbing/design_widgets/picker/picker.dart';
+
+/// Radio(单选)
 export 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 export 'package:weclubbing/design_widgets/radio/radio_group_styles.dart';
 export 'package:weclubbing/design_widgets/radio/radio_group.dart';

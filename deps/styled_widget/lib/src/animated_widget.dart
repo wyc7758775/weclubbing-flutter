@@ -2,23 +2,23 @@ part of '../styled_widget.dart';
 
 class _StyledAnimatedModel {
   final Duration duration;
-  final Curve? curve;
+  final Curve curve;
   _StyledAnimatedModel({
     required this.duration,
-    this.curve,
+    this.curve = Curves.linear,
   });
 }
 
 class _StyledInheritedAnimation extends InheritedWidget {
-  final _StyledAnimatedModel animation;
+  final _StyledAnimatedModel? animation;
 
-  _StyledInheritedAnimation({required this.animation, required Widget child})
+  _StyledInheritedAnimation({this.animation, required Widget child})
       : super(child: child);
 
   @override
   bool updateShouldNotify(_StyledInheritedAnimation oldAnimation) =>
-      !(oldAnimation.animation.duration == animation.duration &&
-          oldAnimation.animation.curve == animation.curve);
+      !(oldAnimation.animation?.duration == animation?.duration &&
+          oldAnimation.animation?.curve == animation?.curve);
 
   static _StyledInheritedAnimation? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_StyledInheritedAnimation>();
@@ -31,13 +31,13 @@ class _StyledAnimatedBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    _StyledAnimatedModel animation =
-        _StyledInheritedAnimation.of(context)!.animation;
+    _StyledAnimatedModel? animation =
+        _StyledInheritedAnimation.of(context)?.animation;
     assert(
       animation != null,
       '[styled_widget]: Tried to animate a widget without an animation specified. Define your animation using .animate() as an ancestor of the widget you are trying to animate',
     );
-    return builder(animation);
+    return builder(animation!);
   }
 }
 
@@ -76,7 +76,7 @@ class _AnimatedDecorationBox extends ImplicitlyAnimatedWidget {
   /// argument.
   final Decoration? decoration;
 
-  final DecorationPosition position;
+  final DecorationPosition? position;
 
   @override
   _AnimatedDecorationBoxState createState() => _AnimatedDecorationBoxState();
@@ -92,7 +92,7 @@ class _AnimatedDecorationBox extends ImplicitlyAnimatedWidget {
 
 class _AnimatedDecorationBoxState
     extends AnimatedWidgetBaseState<_AnimatedDecorationBox> {
-  late DecorationTween _decoration;
+  DecorationTween? _decoration;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -104,9 +104,9 @@ class _AnimatedDecorationBoxState
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: _decoration.evaluate(animation),
-      position: widget.position,
       child: widget.child,
+      decoration: _decoration?.evaluate(animation) ?? BoxDecoration(),
+      position: widget.position ?? DecorationPosition.background,
     );
   }
 
@@ -167,7 +167,7 @@ class _AnimatedConstrainedBox extends ImplicitlyAnimatedWidget {
 
 class _AnimatedConstrainedBoxState
     extends AnimatedWidgetBaseState<_AnimatedConstrainedBox> {
-  late BoxConstraintsTween _constraints;
+  BoxConstraintsTween? _constraints;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -182,8 +182,8 @@ class _AnimatedConstrainedBoxState
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: _constraints.evaluate(animation),
       child: widget.child,
+      constraints: _constraints?.evaluate(animation) ?? BoxConstraints(),
     );
   }
 
@@ -229,7 +229,7 @@ class _AnimatedTransform extends ImplicitlyAnimatedWidget {
 
   final AlignmentGeometry? alignment;
 
-  final bool transformHitTests;
+  final bool? transformHitTests;
 
   /// The transformation matrix to apply before painting the container.
   final Matrix4? transform;
@@ -250,8 +250,8 @@ class _AnimatedTransform extends ImplicitlyAnimatedWidget {
 
 class _AnimatedTransformState
     extends AnimatedWidgetBaseState<_AnimatedTransform> {
-  late AlignmentGeometryTween _alignment;
-  late Matrix4Tween _transform;
+  AlignmentGeometryTween? _alignment;
+  Matrix4Tween? _transform;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -269,11 +269,11 @@ class _AnimatedTransformState
   @override
   Widget build(BuildContext context) {
     return Transform(
-      transform: _transform.evaluate(animation),
-      alignment: _alignment.evaluate(animation),
-      origin: widget.origin,
-      transformHitTests: widget.transformHitTests,
       child: widget.child,
+      transform: _transform?.evaluate(animation) ?? Matrix4.zero(),
+      alignment: _alignment?.evaluate(animation),
+      origin: widget.origin,
+      transformHitTests: widget.transformHitTests ?? true,
     );
   }
 
@@ -338,10 +338,10 @@ class _AnimatedClipRRect extends ImplicitlyAnimatedWidget {
 
 class _AnimatedClipRRectState
     extends AnimatedWidgetBaseState<_AnimatedClipRRect> {
-  late Tween<double> _topLeft;
-  late Tween<double> _topRight;
-  late Tween<double> _bottomLeft;
-  late Tween<double> _bottomRight;
+  Tween<double>? _topLeft;
+  Tween<double>? _topRight;
+  Tween<double>? _bottomLeft;
+  Tween<double>? _bottomRight;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -362,15 +362,23 @@ class _AnimatedClipRRectState
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      clipper: widget.clipper,
-      clipBehavior: widget.clipBehavior!,
-      borderRadius: BorderRadius.only(
-        topLeft: Radius.circular(_topLeft.evaluate(animation)),
-        topRight: Radius.circular(_topRight.evaluate(animation)),
-        bottomLeft: Radius.circular(_bottomLeft.evaluate(animation)),
-        bottomRight: Radius.circular(_bottomRight.evaluate(animation)),
-      ),
       child: widget.child,
+      clipper: widget.clipper,
+      clipBehavior: widget.clipBehavior ?? Clip.antiAlias,
+      borderRadius: BorderRadius.only(
+        topLeft: _topLeft != null
+            ? Radius.circular(_topLeft!.evaluate(animation))
+            : Radius.zero,
+        topRight: _topRight != null
+            ? Radius.circular(_topRight!.evaluate(animation))
+            : Radius.zero,
+        bottomLeft: _bottomLeft != null
+            ? Radius.circular(_bottomLeft!.evaluate(animation))
+            : Radius.zero,
+        bottomRight: _bottomRight != null
+            ? Radius.circular(_bottomRight!.evaluate(animation))
+            : Radius.zero,
+      ),
     );
   }
 
@@ -393,7 +401,7 @@ class _AnimatedBackgroundBlur extends ImplicitlyAnimatedWidget {
     Curve curve = Curves.linear,
     required Duration duration,
     VoidCallback? onEnd,
-  })  : assert(sigma != null && sigma >= 0.0),
+  })  : assert(sigma >= 0.0),
         super(
           key: key,
           curve: curve,
@@ -420,7 +428,7 @@ class _AnimatedBackgroundBlur extends ImplicitlyAnimatedWidget {
 
 class _AnimatedBackgroundBlurState
     extends ImplicitlyAnimatedWidgetState<_AnimatedBackgroundBlur> {
-  late Tween<double> _sigma;
+  Tween<double>? _sigma;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -433,8 +441,8 @@ class _AnimatedBackgroundBlurState
   Widget build(BuildContext context) {
     return BackdropFilter(
       filter: ImageFilter.blur(
-        sigmaX: _sigma.evaluate(animation),
-        sigmaY: _sigma.evaluate(animation),
+        sigmaX: _sigma?.evaluate(animation) ?? 0,
+        sigmaY: _sigma?.evaluate(animation) ?? 0,
       ),
       child: widget.child,
     );
@@ -486,11 +494,11 @@ class _AnimatedOverflowBox extends ImplicitlyAnimatedWidget {
 
 class _AnimatedOverflowBoxState
     extends ImplicitlyAnimatedWidgetState<_AnimatedOverflowBox> {
-  late Tween<double> _minWidth;
-  late Tween<double> _maxWidth;
-  late Tween<double> _minHeight;
-  late Tween<double> _maxHeight;
-  late AlignmentGeometryTween _alignment;
+  Tween<double>? _minWidth;
+  Tween<double>? _maxWidth;
+  Tween<double>? _minHeight;
+  Tween<double>? _maxHeight;
+  AlignmentGeometryTween? _alignment;
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
     _minWidth = visitor(_minWidth, widget.minWidth,
@@ -516,11 +524,11 @@ class _AnimatedOverflowBoxState
   @override
   Widget build(BuildContext context) {
     return OverflowBox(
-      minWidth: _minWidth.evaluate(animation),
-      maxWidth: _maxWidth.evaluate(animation),
-      minHeight: _minHeight.evaluate(animation),
-      maxHeight: _maxHeight.evaluate(animation),
-      alignment: _alignment.evaluate(animation)!,
+      minWidth: _minWidth?.evaluate(animation),
+      maxWidth: _maxWidth?.evaluate(animation),
+      minHeight: _minHeight?.evaluate(animation),
+      maxHeight: _maxHeight?.evaluate(animation),
+      alignment: _alignment?.evaluate(animation) ?? Alignment.center,
       child: widget.child,
     );
   }

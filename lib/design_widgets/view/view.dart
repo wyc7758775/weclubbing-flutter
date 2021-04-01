@@ -14,6 +14,7 @@ class DSView extends StatelessWidget {
   DSView({
     Key? key,
     DSViewStyles? styles,
+    this.child,
     this.children,
   })  : styles = styles ?? DSViewStyles(),
         super(key: key);
@@ -21,10 +22,13 @@ class DSView extends StatelessWidget {
   /// 样式
   final DSViewStyles styles;
 
-  /// 子元素
+  /// 子元素(仅display 为 block 时应用)
+  final Widget? child;
+
+  /// 子元素集
   final List<Widget>? children;
 
-  /// 排序子元素
+  /// 排序子元素集
   List<Widget> sortWidgets(List<Widget> widgets) {
     final List<Widget> sorts = [...widgets];
     sorts.sort((dynamic a, dynamic b) {
@@ -39,7 +43,7 @@ class DSView extends StatelessWidget {
     return sorts;
   }
 
-  /// 排序后的子元素
+  /// 排序后的子元素集
   List<Widget> get sortedChildren {
     final List<Widget> relatives = [];
     final List<Widget> absolutes = [];
@@ -61,6 +65,16 @@ class DSView extends StatelessWidget {
       return false;
     }
     return true;
+  }
+
+  /// 是否含有子元素
+  bool get hasChild {
+    return child != null;
+  }
+
+  /// 是否含有子元素集
+  bool get hasChildren {
+    return children != null && children!.isNotEmpty;
   }
 
   /// 父元素
@@ -166,9 +180,12 @@ class DSView extends StatelessWidget {
     Widget renderWidget = Container(width: 0, height: 0);
 
     // 有内容
-    if (children != null && children!.isNotEmpty) {
+    if (hasChild || hasChildren) {
+      if (hasChild && styles.isBlock) {
+        renderWidget = Container(child: child);
+      }
       // 流式布局
-      if (styles.isFlex) {
+      else if (styles.isFlex && hasChildren) {
         // 换行
         if (styles.isWrap) {
           renderWidget = Wrap(
@@ -209,7 +226,7 @@ class DSView extends StatelessWidget {
         }
       }
       // 叠加布局
-      else if (styles.isStack) {
+      else if (hasChildren && styles.isStack) {
         renderWidget = sortedChildren.toStack(
           alignment: styles.nativeStackAlignment,
           textDirection: styles.nativeTextDirection,

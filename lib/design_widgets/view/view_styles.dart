@@ -18,7 +18,7 @@ class DSViewStyles with Diagnosticable {
     this.stackAlignment,
     this.flex,
     this.flexDirection,
-    this.flexWrap = DSViewStylesFlexWrap.nowrap,
+    this.flexWrap,
     this.height,
     this.justifyContent,
     this.justifyContentSize,
@@ -103,7 +103,7 @@ class DSViewStyles with Diagnosticable {
   final DSViewStylesFlexDirection? flexDirection;
 
   ///
-  final DSViewStylesFlexWrap flexWrap;
+  final DSViewStylesFlexWrap? flexWrap;
 
   ///
   final double? height;
@@ -365,18 +365,27 @@ class DSViewStyles with Diagnosticable {
   }
 
   /// 隐藏
-  bool get isNone {
-    return display == DSViewStylesDisplay.none;
+  bool get isBlock {
+    return display == DSViewStylesDisplay.block;
   }
 
   /// 弹性布局
   bool get isFlex {
-    return display == DSViewStylesDisplay.flex;
+    return display == DSViewStylesDisplay.flex ||
+        justifyContent != null ||
+        alignItems != null ||
+        flexDirection != null ||
+        flexWrap != null;
   }
 
   /// 叠加布局
   bool get isStack {
     return display == DSViewStylesDisplay.stack;
+  }
+
+  /// 隐藏
+  bool get isNone {
+    return display == DSViewStylesDisplay.none;
   }
 
   /// 叠加布局方向
@@ -449,7 +458,7 @@ class DSViewStyles with Diagnosticable {
 
   /// 是否换行
   bool get isWrap {
-    return flexWrap == DSViewStylesFlexWrap.wrap;
+    return flexWrap != null && flexWrap == DSViewStylesFlexWrap.wrap;
   }
 
   /// 换行-主轴 justifyContentOfWrap
