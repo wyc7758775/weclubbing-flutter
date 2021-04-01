@@ -40,6 +40,9 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetCheckboxExample =
       'designWidgetCheckboxExample';
 
+  /// Picker 选择器
+  static const String designWidgetPickerExample = "designWidgetPickerExample";
+
   /// Radio 单选
   static const String designWidgetRadioExample = 'designWidgetRadioExample';
 
@@ -94,4 +97,7 @@ class DesignWidgetExamplePageKeys {
 
   /// NavBar 导航栏
   static const String designWidgetNavBarExample = "designWidgetNavBarExample";
+
+  /// TabBar 标签栏
+  static const String designWidgetTabBarExample = "designWidgetTabBarExample";
 }

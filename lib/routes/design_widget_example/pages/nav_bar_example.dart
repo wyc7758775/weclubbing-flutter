@@ -23,7 +23,7 @@ class NavBarExample extends GetView<dynamic> with NavBarExampleStyles {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const DSNavBar(
-        title: 'NavBar 导航栏NavBar 导航栏NavBar 导航栏NavBar 导航栏NavBar 导航栏NavBar 导航栏',
+        title: 'NavBar 导航栏NavBar',
         leftArrow: true,
         rightText: "按钮",
         safeAreaInsetTop: true,

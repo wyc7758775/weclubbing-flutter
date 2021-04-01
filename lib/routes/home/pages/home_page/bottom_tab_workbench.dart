@@ -6,6 +6,7 @@ import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/models/language_model.dart';
 import 'package:weclubbing/commons/theme/theme.dart';
+import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 import 'package:weclubbing/routes/app/controllers/app_controller.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
@@ -84,7 +85,6 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     return Scaffold(
       appBar: AppBar(
         title: Text('home'.tr),
@@ -93,41 +93,50 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            RaisedButton(
-              onPressed: navigateToDesignWidgetExample,
-              child: const Text('DesignWidgetExample'),
+            DSButton(
+              type: DSButtonType.primary,
+              text: "DesignWidgetExample",
+              onPress: navigateToDesignWidgetExample,
             ),
-            RaisedButton(
-              onPressed: navigateToSignIn,
-              child: Obx(
-                () => Text(
-                  (_signController.isSignIn &&
-                          _userController.userInfo.value!.id != null
-                      ? _userController.userInfo.value!.nickname
-                      : 'go_to_sign_in'.tr)!,
-                ),
+            Obx(
+              () => DSButton(
+                type: DSButtonType.primary,
+                text: _signController.isSignIn &&
+                        _userController.userInfo.value!.id != null
+                    ? _userController.userInfo.value!.nickname
+                    : 'go_to_sign_in'.tr,
+                onPress: navigateToSignIn,
               ),
             ),
-            RaisedButton(
-                onPressed: changeLanguage,
-                child: Obx(
-                  () => Text(
+            Obx(
+              () => DSButton(
+                type: DSButtonType.primary,
+                onPress: changeLanguage,
+                text:
                     '${'language'.tr}${'(${_l10nController.language.value!.locale})'}',
-                  ),
-                )),
-            RaisedButton(
-              onPressed: changeTheme,
-              child: Obx(() => Text(
+              ),
+            ),
+            Obx(
+              () => DSButton(
+                type: DSButtonType.primary,
+                text:
                     '${'theme'.tr}${'(${_themeController.themeModel.value!.mode == CustomThemeMode.light ? 'light' : 'dark'})'}',
-                  )),
+                onPress: changeTheme,
+              ),
             ),
-            RaisedButton(
-              onPressed: () {},
-              child: Obx(() => Text('ssdid: ${_appController.ssdid.value}')),
+            Obx(
+              () => DSButton(
+                type: DSButtonType.primary,
+                text: 'ssdid: ${_appController.ssdid.value}',
+                onPress: () {},
+              ),
             ),
-            RaisedButton(
-              onPressed: () {},
-              child: Obx(() => Text('salt16: ${_appController.salt16.value}')),
+            Obx(
+              () => DSButton(
+                type: DSButtonType.primary,
+                text: 'salt16: ${_appController.salt16.value}',
+                onPress: () {},
+              ),
             ),
           ],
         ),

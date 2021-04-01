@@ -47,6 +47,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
   ),
   ExampleModel(
+    'Picker 选择器',
+    DesignWidgetExamplePageKeys.designWidgetPickerExample,
+  ),
+  ExampleModel(
     'Radio单选框',
     DesignWidgetExamplePageKeys.designWidgetRadioExample,
   ),
@@ -112,5 +116,9 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
+  ),
+  ExampleModel(
+    'TabBar 标签栏',
+    DesignWidgetExamplePageKeys.designWidgetTabBarExample,
   ),
 ];

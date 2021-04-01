@@ -7,6 +7,8 @@ class DSBadge extends StatefulWidget {
   /// 构造
   const DSBadge({
     Key? key,
+    this.position = DSBadgePosition.topRight,
+    this.distance = DSBadgeDistance.center,
     this.count,
     this.content,
     this.contentWidget,
@@ -19,6 +21,12 @@ class DSBadge extends StatefulWidget {
   })  : assert(
             dot || contentWidget != null || content != null || count != null),
         super(key: key);
+
+  /// 位置方向
+  final DSBadgePosition position;
+
+  /// 位置间距
+  final DSBadgeDistance distance;
 
   /// 徽标数值内容
   final int? count;
@@ -75,11 +83,11 @@ class _DSBadge extends State<DSBadge> {
   /// key
   final GlobalKey _badgeKey = GlobalKey();
 
-  /// 上浮动
-  double _positionTop = 0;
+  /// 宽
+  double _badgeWidth = 0;
 
-  /// 右浮动
-  double _positionRight = 0;
+  /// 高
+  double _badgeHeight = 0;
 
   @override
   void initState() {
@@ -99,12 +107,10 @@ class _DSBadge extends State<DSBadge> {
     final badge = _badgeKey.currentContext!.findRenderObject()!.paintBounds;
     final double badgeWidth = badge.size.width;
     final double badgeHeight = badge.size.height;
-    final positionTop = -(badgeHeight / 2);
-    final positionRight = -(badgeWidth / 2);
-    if (positionTop != _positionTop || positionRight != _positionRight) {
+    if (badgeWidth != _badgeWidth || badgeHeight != _badgeHeight) {
       setState(() {
-        _positionTop = positionTop;
-        _positionRight = positionRight;
+        _badgeWidth = badgeWidth;
+        _badgeHeight = badgeHeight;
       });
     }
   }
@@ -113,6 +119,7 @@ class _DSBadge extends State<DSBadge> {
   Widget build(BuildContext context) {
     final styles = widget._styles.getContainerStyles(
       hasChild: widget.hasChild,
+      position: widget.position,
     );
     return DSView(
       styles: styles,
@@ -155,16 +162,58 @@ class _DSBadge extends State<DSBadge> {
         ? widget._styles.getDotStyles(
             hasChild: widget.hasChild,
             color: widget.color,
+            top: positionTop,
+            bottom: positionBottom,
+            left: positionLeft,
+            right: positionRight,
           )
         : widget._styles.getContentStyles(
             hasChild: widget.hasChild,
             color: widget.color,
+            top: positionTop,
+            bottom: positionBottom,
+            left: positionLeft,
+            right: positionRight,
           );
-    return widget.hasChild
-        ? styles.copyWith(
-            top: _positionTop,
-            right: _positionRight,
-          )
-        : styles;
+    return styles;
+  }
+
+  double? get positionTop {
+    if (widget.position == DSBadgePosition.topLeft ||
+        widget.position == DSBadgePosition.topRight) {
+      return -_badgeHeight / distanceFactor;
+    }
+    return null;
+  }
+
+  double? get positionBottom {
+    if (widget.position == DSBadgePosition.bottomLeft ||
+        widget.position == DSBadgePosition.bottomRight) {
+      return -_badgeHeight / distanceFactor;
+    }
+    return null;
+  }
+
+  double? get positionLeft {
+    if (widget.position == DSBadgePosition.topLeft ||
+        widget.position == DSBadgePosition.bottomLeft) {
+      return -_badgeWidth / distanceFactor;
+    }
+    return null;
+  }
+
+  double? get positionRight {
+    if (widget.position == DSBadgePosition.topRight ||
+        widget.position == DSBadgePosition.bottomRight) {
+      return -_badgeWidth / distanceFactor;
+    }
+    return null;
+  }
+
+  double get distanceFactor {
+    if (widget.distance == DSBadgeDistance.absolute) {
+      return 1;
+    }
+    return 2;
   }
 }

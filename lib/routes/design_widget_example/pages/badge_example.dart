@@ -70,6 +70,76 @@ class BadgeExample extends GetView<dynamic> with BadgeExampleStyles {
                 ]),
               ],
             ),
+            const DSCellGroup(title: '方向'),
+            DSRow(
+              styles: super.rowStyles,
+              children: [
+                DSCol(children: [
+                  DSBadge(
+                    position: DSBadgePosition.topLeft,
+                    count: 5,
+                    child: renderChild(),
+                  ),
+                ]),
+                DSCol(children: [
+                  DSBadge(
+                    count: 10,
+                    child: renderChild(),
+                  ),
+                ]),
+                DSCol(children: [
+                  DSBadge(
+                    position: DSBadgePosition.bottomLeft,
+                    content: 'Hot',
+                    child: renderChild(),
+                  ),
+                ]),
+                DSCol(children: [
+                  DSBadge(
+                    position: DSBadgePosition.bottomRight,
+                    dot: true,
+                    child: renderChild(),
+                  ),
+                ]),
+              ],
+            ),
+            const DSCellGroup(title: '方向、距离'),
+            DSRow(
+              styles: super.rowStyles,
+              children: [
+                DSCol(children: [
+                  DSBadge(
+                    position: DSBadgePosition.topLeft,
+                    distance: DSBadgeDistance.absolute,
+                    count: 5,
+                    child: renderChild(),
+                  ),
+                ]),
+                DSCol(children: [
+                  DSBadge(
+                    distance: DSBadgeDistance.absolute,
+                    count: 10,
+                    child: renderChild(),
+                  ),
+                ]),
+                DSCol(children: [
+                  DSBadge(
+                    position: DSBadgePosition.bottomLeft,
+                    distance: DSBadgeDistance.absolute,
+                    content: 'Hot',
+                    child: renderChild(),
+                  ),
+                ]),
+                DSCol(children: [
+                  DSBadge(
+                    position: DSBadgePosition.bottomRight,
+                    distance: DSBadgeDistance.absolute,
+                    dot: true,
+                    child: renderChild(),
+                  ),
+                ]),
+              ],
+            ),
             const DSCellGroup(title: '最大值'),
             DSRow(
               styles: super.rowStyles,

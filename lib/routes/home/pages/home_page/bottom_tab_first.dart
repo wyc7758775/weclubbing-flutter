@@ -28,6 +28,7 @@ class SecondaryTabView extends StatefulWidget {
 
   ///
   final ScrollPhysics physics;
+
   @override
   _SecondaryTabViewState createState() => _SecondaryTabViewState();
 }
@@ -41,7 +42,6 @@ class _SecondaryTabViewState extends State<SecondaryTabView>
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     final TabBar secondaryTabBar = TabBar(
       controller: widget.tc,
       labelColor: Colors.blue,
@@ -96,6 +96,7 @@ class TabViewItem extends StatefulWidget {
 
   ///
   final ScrollPhysics physics;
+
   @override
   _TabViewItemState createState() => _TabViewItemState();
 }
@@ -104,8 +105,6 @@ class _TabViewItemState extends State<TabViewItem>
     with AutomaticKeepAliveClientMixin {
   @override
   Widget build(BuildContext context) {
-    super.build(context);
-
     return ListView.builder(
         physics: widget.physics,
         itemBuilder: (BuildContext c, int i) {
@@ -161,6 +160,7 @@ class _HomePageBottomTabFirstState extends State<HomePageBottomTabFirst>
   }
 
   int index = 0;
+
   void tabControllerListener() {
     if (index != primaryTC.index) {
       //your code
@@ -346,6 +346,7 @@ class _HomePageBottomTabFirstState extends State<HomePageBottomTabFirst>
 class CommonSliverPersistentHeaderDelegate
     extends SliverPersistentHeaderDelegate {
   CommonSliverPersistentHeaderDelegate(this.child, this.height);
+
   final Widget child;
   final double height;
 

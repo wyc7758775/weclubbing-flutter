@@ -33,6 +33,9 @@ enum DSViewStylesBorderStyle {
 
 /// display
 enum DSViewStylesDisplay {
+  /// 块布局
+  block,
+
   /// 弹性布局
   flex,
 
