@@ -3,17 +3,18 @@ import 'package:flutter/material.dart';
 /// 设计规范-组件规范-下拉菜单规范
 class DSDropdownHeaderTheme {
   /// 构造
-  DSDropdownHeaderTheme(
-      {this.iconSize,
-      this.iconSelectedColor,
-      this.iconColor,
-      this.labelColor,
-      this.labelSize,
-      this.labelSelectedColor,
-      this.spacing,
-      this.dividerHeight,
-      this.dividerWidth,
-      this.dividerColor});
+  DSDropdownHeaderTheme({
+    required this.iconSize,
+    required this.iconSelectedColor,
+    required this.iconColor,
+    required this.labelColor,
+    required this.labelSize,
+    required this.labelSelectedColor,
+    required this.spacing,
+    required this.dividerHeight,
+    required this.dividerWidth,
+    required this.dividerColor,
+  });
 
   /// icon
   double? iconSize;

@@ -38,7 +38,12 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+//      appBar: AppBar(),
+      appBar: const DSNavBar(
+        title: 'CheckBox 复选框',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
         child: Column(
@@ -101,11 +106,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
             DSCheckbox(
               check: true,
               text: "自定义颜色",
-              styles: DSCheckboxStyles(
-                  theme: DSCheckboxTheme(
-                checkedColor: Colors.red,
-                normalColor: Colors.blue,
-              )),
+              styles: DSCheckboxStyles(),
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -119,10 +120,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
             DSCheckbox(
               check: true,
               text: "自定义大小",
-              styles: DSCheckboxStyles(
-                  theme: DSCheckboxTheme(
-                iconSize: 30,
-              )),
+              styles: DSCheckboxStyles(),
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -136,10 +134,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
             DSCheckbox(
               check: true,
               text: "自定义图标",
-              styles: DSCheckboxStyles(
-                  theme: DSCheckboxTheme(
-                iconSize: 30,
-              )),
+              styles: DSCheckboxStyles(),
               checkedIcon: DSIcon(
                 DSIcons.balancePay,
                 size: 20,
@@ -173,11 +168,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
               ],
             ),
             DSCheckboxGroup(
-              styles: DSCheckboxGroupStyles(
-                  theme: DSCheckboxGroupTheme(
-                checkedColor: Colors.red,
-                iconSize: 30,
-              )),
+              styles: DSCheckboxGroupStyles(),
               direction: DSCheckboxGroupDirection.horizontal,
               children: [
                 DSCheckbox(
@@ -217,11 +208,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
             ),
             DSCheckboxGroup(
               max: 3,
-              styles: DSCheckboxGroupStyles(
-                  theme: DSCheckboxGroupTheme(
-                checkedColor: Colors.red,
-                iconSize: 30,
-              )),
+              styles: DSCheckboxGroupStyles(),
               direction: DSCheckboxGroupDirection.vertical,
               children: [
                 DSCheckbox(
@@ -255,10 +242,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
             ),
             DSCheckboxGroup(
               key: _checkboxGroupKye,
-              styles: DSCheckboxGroupStyles(
-                  theme: DSCheckboxGroupTheme(
-                iconSize: 20,
-              )),
+              styles: DSCheckboxGroupStyles(),
               direction: DSCheckboxGroupDirection.horizontal,
               children: [
                 DSCheckbox(
@@ -339,11 +323,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
               ],
             ),
             DSCheckboxGroup(
-              styles: DSCheckboxGroupStyles(
-                  theme: DSCheckboxGroupTheme(
-                iconSize: 20,
-                justify: DSViewStylesJustifyContent.spaceAround,
-              )),
+              styles: DSCheckboxGroupStyles(),
               colNum: 3,
               direction: DSCheckboxGroupDirection.horizontal,
               children: [

@@ -10,7 +10,6 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/toast/toast.dart';
 import 'package:weclubbing/design_widgets/toast/toast_styles.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
-import 'package:get/get.dart' as getx;
 
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetToastExample)
 
@@ -19,7 +18,11 @@ class ToastExample extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: const DSNavBar(
+        title: 'toast 轻提示',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
         child: Column(

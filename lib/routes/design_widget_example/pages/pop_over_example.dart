@@ -27,7 +27,7 @@ mixin PopOverExampleStyles {
       flexDirection: DSViewStylesFlexDirection.row);
 
   ///标题样式
-  DSTextViewStyles get titleStyle => DSTextViewStyles(color: Color(0xff999999));
+  DSTextViewStyles get titleStyle => DSTextViewStyles(color: const Color(0xff999999));
 }
 
 @GetXRouteGetPage(
@@ -71,10 +71,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                         DSPopOver().show(
                             target: _key1,
                             position: DSPopOverArrowPosition.bottomLeft,
-                            styles: DSPopOverStyles(
-                                theme: DSPopOverTheme(
-//                            style: PaintingStyle.stroke,
-                                    borderColor: Colors.blue)),
+                            styles: DSPopOverStyles(),
                             options: [
                               DSPopOverOptions(title: "选项1"),
                               DSPopOverOptions(title: "选项2"),
@@ -90,10 +87,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                             target: _key2,
                             position: DSPopOverArrowPosition.bottomLeft,
                             colorTheme: DSPopOverColorTheme.dark,
-                            styles: DSPopOverStyles(
-                                theme: DSPopOverTheme(
-//                            style: PaintingStyle.stroke,
-                                    borderColor: Colors.blue)),
+                            styles: DSPopOverStyles(),
                             options: [
                               DSPopOverOptions(title: "选项1"),
                               DSPopOverOptions(title: "选项2"),
@@ -141,10 +135,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                             target: _key4,
                             useOverlay: false,
                             position: DSPopOverArrowPosition.bottomLeft,
-                            styles: DSPopOverStyles(
-                                theme: DSPopOverTheme(
-//                            style: PaintingStyle.stroke,
-                                    borderColor: Colors.blue)),
+                            styles: DSPopOverStyles(),
                             options: [
                               DSPopOverOptions(
                                   title: "选项1", icon: DSIcons.discount),
@@ -164,10 +155,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                             useOverlay: false,
                             position: DSPopOverArrowPosition.bottomLeft,
                             colorTheme: DSPopOverColorTheme.dark,
-                            styles: DSPopOverStyles(
-                                theme: DSPopOverTheme(
-//                            style: PaintingStyle.stroke,
-                                    borderColor: Colors.blue)),
+                            styles: DSPopOverStyles(),
                             options: [
                               DSPopOverOptions(
                                   title: "选项1", icon: DSIcons.discount),
@@ -201,19 +189,16 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                             target: _key6,
                             useOverlay: false,
                             position: DSPopOverArrowPosition.bottomLeft,
-                            styles: DSPopOverStyles(
-                                theme: DSPopOverTheme(
-//                            style: PaintingStyle.stroke,
-                                    borderColor: Colors.blue)),
+                            styles: DSPopOverStyles(),
                             view: Container(
                               child: Wrap(
                                 spacing: 12,
                                 runSpacing: 12,
                                 children: <Widget>[
-                                  DSIcon(DSIcons.alipay),
-                                  DSIcon(DSIcons.alipay),
-                                  DSIcon(DSIcons.alipay),
-                                  DSIcon(DSIcons.alipay),
+                                  const DSIcon(DSIcons.alipay),
+                                  const DSIcon(DSIcons.alipay),
+                                  const DSIcon(DSIcons.alipay),
+                                  const DSIcon(DSIcons.alipay),
                                 ],
                               ),
                             ));
@@ -284,13 +269,10 @@ class _BottomViewState extends State<BottomView> {
                       DSPopOver().show(
                           colorTheme: DSPopOverColorTheme.dark,
                           target: _key3,
-                          useOverlay: true,
+                          useOverlay: false,
                           position: dataList[index]["position"]
                               as DSPopOverArrowPosition,
-                          styles: DSPopOverStyles(
-                              theme: DSPopOverTheme(
-//                            style: PaintingStyle.stroke,
-                                  borderColor: Colors.blue)),
+                          styles: DSPopOverStyles(),
                           options: [
                             DSPopOverOptions(
                                 title: "选项1", icon: DSIcons.discount),

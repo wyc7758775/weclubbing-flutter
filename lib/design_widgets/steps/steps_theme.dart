@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 class DSStepsTheme {
   /// 构造
   DSStepsTheme({
-    this.finishLineColor,
-    this.unFinishLineColor,
-    this.lineWidth,
-    this.finishPointColor,
-    this.unFinishPointColor,
-    this.activePointColor,
-    this.pointSize,
-    this.activePointSize,
-    this.spacing,
+    required this.finishLineColor,
+    required this.unFinishLineColor,
+    required this.lineWidth,
+    required this.finishPointColor,
+    required this.unFinishPointColor,
+    required this.activePointColor,
+    required this.pointSize,
+    required this.activePointSize,
+    required this.spacing,
   });
 
   /// 已完成线颜色

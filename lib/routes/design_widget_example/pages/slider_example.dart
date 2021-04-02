@@ -32,10 +32,10 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: DSTextView(
-          text: "滑块",
-        ),
+      appBar: const DSNavBar(
+        title: 'slider 滑块',
+        leftArrow: true,
+        safeAreaInsetTop: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),

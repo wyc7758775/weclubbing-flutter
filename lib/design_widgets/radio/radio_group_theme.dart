@@ -4,16 +4,17 @@ import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 ///单选框组样式
 class DSRadioGroupTheme {
   ///单选框组样式
-  DSRadioGroupTheme(
-      {this.spacing,
-      this.iconSize,
-      this.checkedColor,
-      this.normalColor,
-      this.labelColor,
-      this.labelSize,
-      this.disableColor,
-      this.optionSpacing,
-      this.justify});
+  DSRadioGroupTheme({
+    required this.spacing,
+    required this.iconSize,
+    required this.checkedColor,
+    required this.normalColor,
+    required this.labelColor,
+    required this.labelSize,
+    required this.disableColor,
+    required this.optionSpacing,
+    required this.justify,
+  });
 
   ///间距
   double? spacing;

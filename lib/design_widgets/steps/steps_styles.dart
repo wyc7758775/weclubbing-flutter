@@ -109,10 +109,12 @@ class DSStepsStyles extends ExtendTheme<DSStepsTheme> {
       backgroundColor =
       (current >= index) ? finishLineStyles?.backgroundColor ?? activeTheme.finishLineColor : unFinishLineStyles?.backgroundColor ?? activeTheme.unFinishLineColor;
     }
+    double? width = direction == DSStepsDirection.vertical ? finishLineStyles?.width ?? activeTheme.lineWidth : null;
+    double? height = direction == DSStepsDirection.horizontal ? (finishLineStyles?.height ?? activeTheme.lineWidth) : null;
     return DSViewStyles(
       flex: align == DSStepsAlign.start ? null : 1,
-      width: direction == DSStepsDirection.vertical ? unFinishLineStyles?.width ?? activeTheme.lineWidth : null,
-      height: direction == DSStepsDirection.horizontal ? unFinishLineStyles?.height ?? activeTheme.lineWidth : null,
+      width: width,
+      height: height,
       backgroundColor: backgroundColor,
       marginRight: direction == DSStepsDirection.horizontal ? 10 : 0,
       marginBottom: direction == DSStepsDirection.vertical ? 10 : 0,

@@ -98,8 +98,11 @@ class DSRadioGroupState extends State<DSRadioGroup> {
       final double marginRight = widget._styles.activeTheme.optionSpacing!;
       final double marginBottom = widget._styles.activeTheme.optionSpacing!;
       list.add(DSView(
-        styles:
-            DSViewStyles(marginRight: marginRight, marginBottom: marginBottom,flexDirection: DSViewStylesFlexDirection.row,justifyContentSize: DSViewStylesJustifyContentSize.min),
+        styles: DSViewStyles(
+            marginRight: marginRight,
+            marginBottom: marginBottom,
+            flexDirection: DSViewStylesFlexDirection.row,
+            justifyContentSize: DSViewStylesJustifyContentSize.min),
         children: [
           DSRadio(
             text: item,
@@ -116,6 +119,9 @@ class DSRadioGroupState extends State<DSRadioGroup> {
               normalColor: widget._styles.activeTheme.normalColor,
               labelColor: widget._styles.activeTheme.labelColor,
               iconSize: widget._styles.activeTheme.iconSize,
+              disableColor: widget._styles.activeTheme.disableColor,
+              spacing: widget._styles.activeTheme.spacing,
+              labelSize: widget._styles.activeTheme.labelSize,
             )),
             onChange: (checked) {
               _select = i;

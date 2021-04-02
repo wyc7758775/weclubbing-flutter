@@ -116,10 +116,6 @@ class _DSDropDownMenuPopupState extends State<DSDropdownMenuPopup>
     widget.controller?.removeListener(_onController);
     _controller?.dispose();
     _isControllerDisposed = true;
-    if (_overlayEntry != null) {
-      _overlayEntry!.remove();
-      _overlayEntry = null;
-    }
     super.dispose();
   }
 
@@ -150,6 +146,10 @@ class _DSDropDownMenuPopupState extends State<DSDropdownMenuPopup>
 
     if (widget.controller!.isShow) {
       if (widget.useOverlay) {
+        if (_overlayEntry != null) {
+          _overlayEntry!.remove();
+          _overlayEntry = null;
+        }
         _overlayEntry = OverlayEntry(builder: (BuildContext context) {
           return Positioned(
             top: 0,
@@ -168,6 +168,7 @@ class _DSDropDownMenuPopupState extends State<DSDropdownMenuPopup>
                 },
                 child: Material(
                   color: Colors.transparent,
+//                  color: Colors.red,
                   child: Container(),
                 ),
               ),

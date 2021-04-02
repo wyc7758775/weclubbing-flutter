@@ -23,7 +23,11 @@ class DropdownMenuExample extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: const DSNavBar(
+        title: 'dropdown_menu 下拉框',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: Stack(
         key: _globalKey,
         children: [
@@ -45,8 +49,6 @@ class DropdownMenuExample extends GetView<dynamic> {
                 DSDropdownHeader(
                   align: DSDropdownHeaderAlign.expanded,
                   styles: DSDropdownHeaderStyles(
-                    theme: DSDropdownHeaderTheme(
-                    ),
                     containerStyles: DSViewStyles(
                     )
                   ),

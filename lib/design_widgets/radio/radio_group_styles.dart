@@ -8,17 +8,17 @@ import 'package:weclubbing/design_widgets/view/view_styles.dart';
 ///Radio样式
 class DSRadioGroupStyles extends ExtendTheme<DSRadioGroupTheme> {
   ///构造
-  DSRadioGroupStyles(
-      {this.theme, this.containerStyles, this.iconStyles, this.labelStyles});
+  DSRadioGroupStyles({
+    this.theme,
+    this.containerStyles,
+    this.labelStyles,
+  });
 
   ///自定义样式
   DSRadioGroupTheme? theme;
 
   ///外层样式
   final DSViewStyles? containerStyles;
-
-  ///Icon样式
-  final DSViewStyles? iconStyles;
 
   ///文字样式
   final DSTextViewStyles? labelStyles;
@@ -50,14 +50,6 @@ class DSRadioGroupStyles extends ExtendTheme<DSRadioGroupTheme> {
       flexDirection: DSViewStylesFlexDirection.row,
       justifyContentSize: DSViewStylesJustifyContentSize.min,
       justifyContent: activeTheme.justify);
-
-  ///icon样式
-  DSViewStyles getIconStyles(DSRadioDirection direction) => DSViewStyles(
-          marginLeft:
-              direction == DSRadioDirection.left ? 0 : activeTheme.spacing,
-          marginRight:
-              direction == DSRadioDirection.right ? 0 : activeTheme.spacing)
-      .merge(iconStyles);
 
   ///labelStyles
   DSTextViewStyles getLabelStyles(bool disable) => DSTextViewStyles(

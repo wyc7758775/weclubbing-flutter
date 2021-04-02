@@ -144,11 +144,15 @@ class DSPopOver {
     top = offset.dy;
     left = offset.dx;
 
+//    if (_overlayEntry != null) {
+//      update();
+//    } else {
+//      create();
+//    }
     if (_overlayEntry != null) {
-      update();
-    } else {
-      create();
+      _overlayEntry!.remove();
     }
+    create();
   }
 
   Future<Null> dismiss() async {
@@ -219,7 +223,8 @@ class DSPopOver {
                 top = top! + targetSize!.size.height - h;
               }
 
-              update();
+                update();
+
             },
           ),
         ),

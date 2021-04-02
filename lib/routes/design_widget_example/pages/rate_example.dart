@@ -32,10 +32,10 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: DSTextView(
-          text: "评分",
-        ),
+      appBar: const DSNavBar(
+        title: 'radio 评分',
+        leftArrow: true,
+        safeAreaInsetTop: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),

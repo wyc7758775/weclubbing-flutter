@@ -3,22 +3,23 @@ import 'package:flutter/material.dart';
 ///单选框样式
 class DSToastTheme {
   ///单选框样式
-  DSToastTheme(
-      {this.labelColor,
-      this.labelSize,
-      this.backgroundColor,
-      this.borderRadius,
-      this.borderColor,
-      this.borderWidth,
-      this.iconSize,
-      this.iconColor,
-      this.progressColor,
-      this.progressWidth,
-      this.minWidth,
-      this.minHeight,
-      this.marginHorizontal,
-      this.paddingHorizontal,
-      this.paddingVertical});
+  DSToastTheme({
+    required this.labelColor,
+    required this.labelSize,
+    required this.backgroundColor,
+    required this.borderRadius,
+    required this.borderColor,
+    required this.borderWidth,
+    required this.iconSize,
+    required this.iconColor,
+    required this.progressColor,
+    required this.progressWidth,
+    required this.minWidth,
+    required this.minHeight,
+    required this.marginHorizontal,
+    required this.paddingHorizontal,
+    required this.paddingVertical,
+  });
 
   ///label字体大小
   double? labelSize;

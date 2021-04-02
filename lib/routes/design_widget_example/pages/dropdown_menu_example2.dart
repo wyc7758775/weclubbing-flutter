@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu.dart';
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_controller.dart';
 import 'package:weclubbing/design_widgets/pop_over/pop_over.dart';
@@ -19,7 +20,11 @@ class DropdownMenuExample2 extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: const DSNavBar(
+        title: 'dropdown_menu 下拉框组合',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: DSDropdownMenu(
         controller: dsDropdownMenuController,
         itemList: [

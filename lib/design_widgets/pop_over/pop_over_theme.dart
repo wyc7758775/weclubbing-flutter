@@ -4,17 +4,18 @@ import 'pop_over.dart';
 ///气泡主题
 class DSPopOverTheme {
   ///
-  DSPopOverTheme(
-      {this.arrowSize,
-      this.arrowAngle,
-      this.radius,
-      this.color,
-      this.borderColor,
-      this.borderWidth,
-      this.style,
-      this.padding,
-      this.position,
-      this.colorTheme});
+  DSPopOverTheme({
+    required this.arrowSize,
+    required this.arrowAngle,
+    required this.radius,
+    required this.color,
+    required this.borderColor,
+    required this.borderWidth,
+    required this.style,
+    required this.padding,
+    required this.position,
+    required this.colorTheme,
+  });
 
   /// 尖角高度
   double? arrowSize;

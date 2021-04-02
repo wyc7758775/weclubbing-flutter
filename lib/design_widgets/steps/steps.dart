@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/steps/steps_styles.dart';
@@ -224,9 +226,11 @@ class _DSStepsState extends State<DSSteps> {
   }
 
   Widget getLeftLine(int index) {
+
     return DSView(
         styles: widget._styles.getFinishLineStyles(widget.direction,
             widget.align, index, widget.itemCount!, widget.active!));
+
   }
 
   Widget getRightLine(int index) {

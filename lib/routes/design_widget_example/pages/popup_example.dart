@@ -22,7 +22,11 @@ class PopupExample extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: const DSNavBar(
+        title: 'popup 弹出层',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
         child: Column(

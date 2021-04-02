@@ -33,10 +33,13 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
   Widget build(BuildContext context) {
     Row();
     return Scaffold(
-      appBar: AppBar(
-        title: const DSTextView(
-          text: "步骤条",
-        ),
+//      appBar: AppBar(
+//        title: const DSTextView(
+//          text: "步骤条",
+//        ),
+//      ),
+      appBar: const DSNavBar(
+        title: "步骤条",
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -60,11 +63,6 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
                 containerStyles: DSViewStyles(
                   height: 80,
                   backgroundColor: Colors.white
-                ),
-                theme: DSStepsTheme(
-                    finishLineColor: Colors.green,
-                    activePointColor: Colors.green,
-                  finishPointColor: Colors.green
                 ),
               ),
               itemBuilder: (context, index) {
@@ -104,13 +102,6 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
                 containerStyles: DSViewStyles(
                   height: 80,
                 ),
-                theme: DSStepsTheme(
-                    spacing: 15,
-                    lineWidth: 3,
-                    activePointColor: Colors.yellow,
-                    activePointSize: 20,
-                    unFinishLineColor: Colors.red,
-                    finishLineColor: Colors.orange),
               ),
               itemBuilder: (context, index) {
                 return DSView(
@@ -141,39 +132,38 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
                 )
               ],
             ),
-            DSSteps(
-              itemCount: 3,
-              active: 0,
-              isScrollable: false,
-              direction: DSStepsDirection.vertical,
-              align: DSStepsAlign.start,
-              styles: DSStepsStyles(
-                containerStyles: DSViewStyles(
-                  height: 180,
-                ),
-                theme: DSStepsTheme(
-                  finishLineColor: Colors.green,
-                  activePointColor: Colors.green
-                )
+            Container(
+              height: 500,
+              child: Column(
+                children: [
+                  Expanded(child:
+                  DSSteps(
+                    itemCount: 5,
+                    active: 2,
+                    isScrollable: false,
+                    direction: DSStepsDirection.vertical,
+                    align: DSStepsAlign.center,
+                    itemBuilder: (context, index) {
+                      return DSView(
+                        styles: DSViewStyles(
+                          padding: 10,
+                          flexDirection: DSViewStylesFlexDirection.column,),
+                        children: [
+                          DSTextView(
+                            styles: DSTextViewStyles(color: Colors.green),
+                            text: "【城市】物流状态1",
+                          ),
+                          DSTextView(
+                            styles: DSTextViewStyles(color: Colors.green,fontSize: 10),
+                            text: "2020-03-30 19:00",
+                          )
+                        ],
+                      );
+                    },
+                  ),)
+                ],
               ),
-              itemBuilder: (context, index) {
-                return DSView(
-                  styles: DSViewStyles(
-                    padding: 10,
-                    flexDirection: DSViewStylesFlexDirection.column,),
-                  children: [
-                    DSTextView(
-                      styles: DSTextViewStyles(color: Colors.green),
-                      text: "【城市】物流状态1",
-                    ),
-                    DSTextView(
-                      styles: DSTextViewStyles(color: Colors.green,fontSize: 10),
-                      text: "2020-03-30 19:00",
-                    )
-                  ],
-                );
-              },
-            ),
+            )
           ],
         ),
       ),

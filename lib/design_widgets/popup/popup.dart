@@ -232,32 +232,32 @@ class _DSPopupViewState extends State<DSPopupView>
             dismiss();
           }
         },
-        child: Material(
-          color: Color(0x90000000),
-          child: DSView(
-            styles: widget._styles.getBackgroundStyles(widget.position),
-            children: [
-              if (widget.position != DSPopupPosition.center)
-                AnimatedBuilder(
-                    animation: controller!,
-                    builder: (context, child) {
-                      return Transform(
-                        transform: matrix4,
-                        alignment: Alignment.center,
-                        child: child,
-                      );
-                    },
-                    child: content)
-              else
-                ScaleTransition(
-                  scale: animation!,
-                  child: AnimatedOpacity(
-                    duration: const Duration(microseconds: 200),
-                    opacity: animation!.value,
+        child: AnimatedOpacity(
+          duration: const Duration(microseconds: 200),
+          opacity: animation!.value,
+          child: Material(
+            color: Color(0x90000000),
+            child: DSView(
+              styles: widget._styles.getBackgroundStyles(widget.position),
+              children: [
+                if (widget.position != DSPopupPosition.center)
+                  AnimatedBuilder(
+                      animation: controller!,
+                      builder: (context, child) {
+                        return Transform(
+                          transform: matrix4,
+                          alignment: Alignment.center,
+                          child: child,
+                        );
+                      },
+                      child: content)
+                else
+                  ScaleTransition(
+                    scale: animation!,
                     child: content,
-                  ),
-                )
-            ],
+                  )
+              ],
+            ),
           ),
         ),
       ),
