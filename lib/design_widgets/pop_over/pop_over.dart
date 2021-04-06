@@ -74,47 +74,64 @@ class DSPopOverOptions {
 
 ///气泡
 class DSPopOver {
-  OverlayState? overlayState;
+  /// 遮罩层状态类
+  OverlayState? _overlayState;
+  /// 遮罩组件
   OverlayEntry? _overlayEntry;
 
+  /// 气泡左坐标
   double? left;
+  /// 气泡上坐标
   double? top;
+  /// 自定义展示组件
   Widget? view;
+  /// 展示内容
   List<DSPopOverOptions>? options;
+  /// 是否使用遮罩背景
   bool? useOverlay;
+  /// 箭头位置
   DSPopOverArrowPosition? position;
+  /// 画笔，实心或者边框
   PaintingStyle? paint;
+  /// 样式
   DSPopOverStyles? styles;
 
-  BuildContext? mContext;
 
-  ///
+  /// 关闭回调
   Function? onClose;
 
-  ///
+  /// 展示项点击回调
   Function? onCellClick;
 
+  /// 气泡组件大小
   double? width, height;
 
+  /// 气泡
   RenderBox? targetSize;
 
+  /// 气泡主题
   DSPopOverColorTheme? colorTheme;
+
+  /// 气泡key，用于调用关闭
+  GlobalKey<_BubbleWidgetState>? _bubbleKey;
 
   static final DSPopOver _singleton = DSPopOver._getInstance();
 
-  ///
+  /// 工厂
   factory DSPopOver() {
     return _singleton;
   }
 
+  /// 单例
   DSPopOver._getInstance() {
     final GlobalKey<NavigatorState> key = getx.Get.key!;
 
     final NavigatorState state = key.currentState!;
 
-    overlayState = state.overlay;
+    _overlayState = state.overlay;
   }
 
+  /// 展示气泡
   void show(
       {required GlobalKey target,
       Widget? view,
@@ -144,48 +161,55 @@ class DSPopOver {
     top = offset.dy;
     left = offset.dx;
 
-//    if (_overlayEntry != null) {
-//      update();
-//    } else {
-//      create();
-//    }
     if (_overlayEntry != null) {
       _overlayEntry!.remove();
     }
     create();
   }
 
+  /// 遮罩层点击调用气泡层关闭动画
+  void close() {
+    _bubbleKey!.currentState!.close();
+  }
+
+  /// 关闭气泡
   Future<Null> dismiss() async {
-    if (_overlayEntry != null && overlayState != null) {
+    if (_overlayEntry != null && _overlayState != null) {
       _overlayEntry!.remove();
       _overlayEntry = null;
       options = null;
-      mContext = null;
       view = null;
+      _bubbleKey = null;
     }
     if (onClose != null) {
       onClose!();
     }
   }
 
+  /// 更新气泡
   void update() {
     _overlayEntry!.markNeedsBuild();
   }
 
+  /// 创建气泡
   void create() {
+    _bubbleKey = GlobalKey();
     _overlayEntry = OverlayEntry(builder: (BuildContext context) {
-      mContext = context;
 
-      Widget temp = GestureDetector(
+      final Widget temp = GestureDetector(
         onTap: () {
-          dismiss();
+          close();
         },
         child: Container(
           child: BubbleWidget(
+            key: _bubbleKey,
             styles: styles,
             position: position,
             colorTheme: colorTheme,
             child: view ?? getOptionList(),
+            close: () {
+              dismiss();
+            },
             sizeBack: (w, h, arrowSize) {
               width = w;
               height = h;
@@ -223,8 +247,7 @@ class DSPopOver {
                 top = top! + targetSize!.size.height - h;
               }
 
-                update();
-
+              update();
             },
           ),
         ),
@@ -233,7 +256,7 @@ class DSPopOver {
       if (useOverlay ?? true) {
         return GestureDetector(
           onTap: () {
-            dismiss();
+            close();
           },
           child: Material(
             color: Colors.transparent,
@@ -262,25 +285,13 @@ class DSPopOver {
       }
     });
 
-    overlayState!.insert(_overlayEntry!);
+    _overlayState!.insert(_overlayEntry!);
   }
 
+  /// 创建内容项
   Widget getOptionList() {
     return Column(
       children: (options ?? []).asMap().keys.map((index) {
-//        return Container(
-//          height: 45,
-//          width: 200,
-//          child: Row(
-//            children: [
-//
-//              if(options![index].icon != null)
-//                DSIcon(options![index].icon!,size: 20,color: Colors.black,),
-//              Expanded(child: DSTextView(text: options![index].title,styles: DSTextViewStyles(textAlign: DSTextViewTextAlign.center),))
-//
-//            ],
-//          ),
-//        );
         return DSView(
           styles: DSViewStyles(
               width: 200,
@@ -314,31 +325,34 @@ class DSPopOver {
   }
 }
 
-///
+/// 气泡组件
 class BubbleWidget extends StatefulWidget {
+
+  /// 捕获大小后回调
+  Function(double, double, double)? sizeBack;
+  /// 关闭动画执行完毕后回调
+  Function? close;
+  /// 箭头位置
+  DSPopOverArrowPosition? position;
+  /// 气泡主题
+  DSPopOverColorTheme? colorTheme;
   ///展示组件
   Widget? child;
-
   ///样式
   DSPopOverStyles? styles;
 
   DSPopOverStyles get _styles => styles ?? DSPopOverStyles();
 
-  Function(double, double, double)? sizeBack;
-
-  DSPopOverArrowPosition? position;
-
-  DSPopOverColorTheme? colorTheme;
-
-  ///
-  BubbleWidget(
-      {Key? key,
-      this.child,
-      this.styles,
-      this.sizeBack,
-      this.position,
-      this.colorTheme})
-      : super(key: key);
+  /// 构造方法
+  BubbleWidget({
+    Key? key,
+    this.child,
+    this.styles,
+    this.sizeBack,
+    this.position,
+    this.colorTheme,
+    this.close,
+  }) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
@@ -346,11 +360,46 @@ class BubbleWidget extends StatefulWidget {
   }
 }
 
-class _BubbleWidgetState extends State<BubbleWidget> {
+class _BubbleWidgetState extends State<BubbleWidget>
+    with SingleTickerProviderStateMixin {
   final GlobalKey _key = GlobalKey();
 
   double width = 0;
   double height = 0;
+
+  AnimationController? controller;
+  Animation<double>? animation;
+  Animation<double>? curve;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    controller = AnimationController(
+        duration: const Duration(milliseconds: 300), vsync: this);
+
+    curve = CurvedAnimation(parent: controller!, curve: Curves.ease);
+
+    animation = Tween(begin: 0.0, end: 1.0).animate(curve!)
+      ..addListener(() {
+        setState(() {});
+      });
+
+    controller!.addStatusListener((status) {
+      if (status == AnimationStatus.dismissed) {
+        if (widget.close != null) {
+          widget.close!();
+        }
+      }
+    });
+
+    controller!.forward();
+  }
+
+  void close() {
+    controller!.reverse();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -394,80 +443,88 @@ class _BubbleWidgetState extends State<BubbleWidget> {
             ? widget._styles.activeTheme.arrowSize!
             : 0);
 
-    if ((widget.colorTheme ?? widget._styles.activeTheme.colorTheme) ==
-        DSPopOverColorTheme.light) {
-      Color t = widget._styles.activeTheme.color!;
-    } else {
-      Color t = const Color(0xff333333);
-    }
+//    if ((widget.colorTheme ?? widget._styles.activeTheme.colorTheme) ==
+//        DSPopOverColorTheme.light) {
+//      Color t = widget._styles.activeTheme.color!;
+//    } else {
+//      Color t = const Color(0xff333333);
+//    }
 
-    return Stack(
-      children: [
-        if (width > 0)
-          Container(
-            child: CustomPaint(
-              painter: BubbleCanvas(
-                  width: width,
-                  height: height,
-                  radius: widget._styles.activeTheme.radius,
-                  position:
-                      widget.position ?? widget._styles.activeTheme.position,
-                  arrowSize: widget._styles.activeTheme.arrowSize,
-                  color: (widget.colorTheme ??
-                              widget._styles.activeTheme.colorTheme) ==
-                          DSPopOverColorTheme.light
-                      ? widget._styles.activeTheme.color
-                      : const Color(0xff333333),
-                  borderColor: widget._styles.activeTheme.borderColor,
-                  style: PaintingStyle.fill,
-                  padding: widget._styles.activeTheme.padding),
-            ),
-          ),
-        if (width > 0 &&
-            widget._styles.activeTheme.style == PaintingStyle.stroke)
-          Container(
-            child: CustomPaint(
-              painter: BubbleCanvas(
-                  width: width,
-                  height: height,
-                  radius: widget._styles.activeTheme.radius,
-                  position:
-                      widget.position ?? widget._styles.activeTheme.position,
-                  arrowSize: widget._styles.activeTheme.arrowSize,
-                  color: widget._styles.activeTheme.color,
-                  borderColor: widget._styles.activeTheme.borderColor,
-                  style: PaintingStyle.stroke,
-                  padding: widget._styles.activeTheme.padding),
-            ),
-          ),
-        if (width > 0)
-          Container(
-              child: CustomPaint(
-            painter: BubbleCanvas(
-                width: width,
-                height: height,
-                radius: widget._styles.activeTheme.radius,
-                position:
-                    widget.position ?? widget._styles.activeTheme.position,
-                arrowSize: widget._styles.activeTheme.arrowSize,
-                color: widget._styles.activeTheme.color,
-                borderColor: const Color(0x50dddddd),
-                borderWidth: 3,
-                style: PaintingStyle.stroke,
-                padding: widget._styles.activeTheme.padding),
-          )),
-        Container(
-          margin: EdgeInsets.only(
-            top: top,
-            left: left,
-          ),
-          child: child,
-        )
-      ],
+    return AnimatedOpacity(
+      duration: const Duration(microseconds: 200),
+      opacity: animation!.value,
+      child: ScaleTransition(
+        scale: animation!,
+        child: Stack(
+          children: [
+            if (width > 0)
+              Container(
+                child: CustomPaint(
+                  painter: BubbleCanvas(
+                      width: width,
+                      height: height,
+                      radius: widget._styles.activeTheme.radius,
+                      position: widget.position ??
+                          widget._styles.activeTheme.position,
+                      arrowSize: widget._styles.activeTheme.arrowSize,
+                      color: (widget.colorTheme ??
+                                  widget._styles.activeTheme.colorTheme) ==
+                              DSPopOverColorTheme.light
+                          ? widget._styles.activeTheme.color
+                          : const Color(0xff333333),
+                      borderColor: widget._styles.activeTheme.borderColor,
+                      style: PaintingStyle.fill,
+                      padding: widget._styles.activeTheme.padding),
+                ),
+              ),
+            if (width > 0 &&
+                widget._styles.activeTheme.style == PaintingStyle.stroke)
+              Container(
+                child: CustomPaint(
+                  painter: BubbleCanvas(
+                      width: width,
+                      height: height,
+                      radius: widget._styles.activeTheme.radius,
+                      position: widget.position ??
+                          widget._styles.activeTheme.position,
+                      arrowSize: widget._styles.activeTheme.arrowSize,
+                      color: widget._styles.activeTheme.color,
+                      borderColor: widget._styles.activeTheme.borderColor,
+                      style: PaintingStyle.stroke,
+                      padding: widget._styles.activeTheme.padding),
+                ),
+              ),
+            if (width > 0)
+              Container(
+                  child: CustomPaint(
+                painter: BubbleCanvas(
+                    width: width,
+                    height: height,
+                    radius: widget._styles.activeTheme.radius,
+                    position:
+                        widget.position ?? widget._styles.activeTheme.position,
+                    arrowSize: widget._styles.activeTheme.arrowSize,
+                    color: widget._styles.activeTheme.color,
+                    borderColor: const Color(0x50dddddd),
+                    borderWidth: 3,
+                    style: PaintingStyle.stroke,
+                    padding: widget._styles.activeTheme.padding),
+              )),
+            Container(
+              margin: EdgeInsets.only(
+                top: top,
+                left: left,
+              ),
+              child: child,
+            )
+          ],
+        ),
+      ),
     );
   }
 }
 
+/// 气泡画布
 class BubbleCanvas extends CustomPainter {
   double? width;
   double? height;

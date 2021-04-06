@@ -8,7 +8,6 @@ import 'package:weclubbing/design_widgets/cell/cell.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/pop_over/pop_over.dart';
 import 'package:weclubbing/design_widgets/pop_over/pop_over_styles.dart';
-import 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup.dart';
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
@@ -44,7 +43,11 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(),
+        appBar: const DSNavBar(
+          title: 'popover 气泡',
+          leftArrow: true,
+          safeAreaInsetTop: true,
+        ),
         body: Container(
           padding: const EdgeInsets.all(15),
           child: Column(
