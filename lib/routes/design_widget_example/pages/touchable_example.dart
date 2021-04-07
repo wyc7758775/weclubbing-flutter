@@ -43,8 +43,12 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: SafeArea(
-      child: SingleChildScrollView(
+      appBar: const DSNavBar(
+        title: 'Touchable 触摸点击',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
+      body: SingleChildScrollView(
         child: DSView(
           styles: super.containerStyles,
           children: [
@@ -52,7 +56,7 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               underlayColor: Colors.blue,
               styles: super.touchableStyles,
               onPress: handlePress,
-              child: DSTextView(
+              child: const DSTextView(
                 text: 'Touchable press',
               ),
             ),
@@ -60,7 +64,7 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               underlayColor: Colors.blue,
               styles: super.touchableStyles,
               onLongPress: handleLongPress,
-              child: DSTextView(
+              child: const DSTextView(
                 text: 'Touchable long press',
               ),
             ),
@@ -69,13 +73,13 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               styles: super.touchableStyles,
               onPress: handlePress,
               onLongPress: handleLongPress,
-              child: DSTextView(
+              child: const DSTextView(
                 text: 'Touchable press and long press',
               ),
             )
           ],
         ),
       ),
-    ));
+    );
   }
 }

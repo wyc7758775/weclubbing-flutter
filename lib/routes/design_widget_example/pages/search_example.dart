@@ -22,7 +22,11 @@ class SearchExample extends GetView<dynamic> with SearchExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const DSTextView(text: 'Search 搜索')),
+      appBar: const DSNavBar(
+        title: 'Search 搜索',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         child: DSView(
           styles: super.containerStyles,

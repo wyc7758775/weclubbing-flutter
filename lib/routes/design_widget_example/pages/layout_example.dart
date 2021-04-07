@@ -49,22 +49,27 @@ class LayoutExample extends GetView<dynamic> with LayoutExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: const DSNavBar(
+        title: 'Layout 布局',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(20),
         child: DSView(
           styles: super.containerStyles,
           children: [
             DSTextView(text: "不可点击", styles: super.textStyles),
-            ...renderExample(false),
+            ...renderExample(),
             DSTextView(text: "可点击", styles: super.textStyles),
-            ...renderExample(true),
+            ...renderExample(touchable: true),
           ],
         ),
       ),
     );
   }
 
-  List<Widget> renderExample(bool touchable) {
+  ///
+  List<Widget> renderExample({bool touchable = false}) {
     return [
       DSTextView(text: "1层", styles: super.textStyles),
       DSRow(
