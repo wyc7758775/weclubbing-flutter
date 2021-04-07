@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 /// 设计规范-组件规范-下拉菜单选项规范
 class DSDropdownMenuOptionTheme {
   /// 构造
-  DSDropdownMenuOptionTheme(
-      {this.iconSize,
-      this.iconColor,
-      this.labelSize,
-      this.labelColor,
-      this.labelSelectedColor,
-      this.dividerColor,
-      this.dividerHeight,
-      this.backgroundColor});
+  DSDropdownMenuOptionTheme({
+    required this.iconSize,
+    required this.iconColor,
+    required this.labelSize,
+    required this.labelColor,
+    required this.labelSelectedColor,
+    required this.dividerColor,
+    required this.dividerHeight,
+    required this.backgroundColor,
+  });
 
   /// icon
   double? iconSize;

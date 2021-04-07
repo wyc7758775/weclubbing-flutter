@@ -32,10 +32,10 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: DSTextView(
-          text: "评分",
-        ),
+      appBar: const DSNavBar(
+        title: 'radio 评分',
+        leftArrow: true,
+        safeAreaInsetTop: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
@@ -65,11 +65,11 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
             ),
             DSRate(
               rate: 3.9,
-              selectedImage: DSIcon(
+              selectedImage: const DSIcon(
                 DSIcons.share,
                 size: 25,
               ),
-              unSelectedImage: DSIcon(
+              unSelectedImage: const DSIcon(
                 DSIcons.shareO,
                 size: 25,
               ),
@@ -83,17 +83,17 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
                 )
               ],
             ),
-//            DSRate(
-//              rate: 3.2,
-//              styles: DSRateStyles(
-//                theme: DSRateTheme(
-//                  size: 30,
-//                  selectedColor: Colors.blue,
-//                  unSelectedColor: Colors.green,
-//                  spacing: 15,
-//                )
-//              ),
-//            ),
+            DSRate(
+              rate: 3.2,
+              styles: DSRateStyles(
+                theme: DSRateTheme(
+                  size: 30,
+                  selectedColor: Colors.blue,
+                  unSelectedColor: Colors.green,
+                  spacing: 15,
+                )
+              ),
+            ),
             DSView(
               styles: super.titleContainerStyle,
               children: [

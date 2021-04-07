@@ -2,7 +2,7 @@ part of '../styled_widget.dart';
 
 // TODO: why extend icon
 class _StyledAnimatedIconContainer extends Icon {
-  final IconData? icon;
+  final IconData icon;
   final double? size;
   final Color? color;
   final String? semanticLabel;
@@ -24,7 +24,7 @@ class _StyledAnimatedIconContainer extends Icon {
 
   @override
   Widget build(BuildContext context) {
-    _StyledAnimatedModel? animation =
+    final _StyledAnimatedModel? animation =
         _StyledInheritedAnimation.of(context)?.animation;
     if (animation == null) {
       return super.build(context);
@@ -34,11 +34,11 @@ class _StyledAnimatedIconContainer extends Icon {
     return _AnimatedIcon(
       icon,
       duration: animation.duration,
-      curve: animation.curve,
-      color: color,
-      semanticLabel: semanticLabel,
-      size: size,
-      textDirection: textDirection,
+      curve: animation.curve!,
+      color: color!,
+      semanticLabel: semanticLabel!,
+      size: size!,
+      textDirection: textDirection!,
     );
   }
 }
@@ -79,8 +79,8 @@ class _AnimatedIcon extends ImplicitlyAnimatedWidget {
 }
 
 class _AnimatedIconState extends AnimatedWidgetBaseState<_AnimatedIcon> {
-  ColorTween? _color;
-  Tween<double>? _size;
+  late ColorTween _color;
+  late Tween<double> _size;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -97,8 +97,8 @@ class _AnimatedIconState extends AnimatedWidgetBaseState<_AnimatedIcon> {
       widget.icon,
       semanticLabel: widget.semanticLabel,
       textDirection: widget.textDirection,
-      color: _color?.evaluate(animation),
-      size: _size?.evaluate(animation),
+      color: _color.evaluate(animation),
+      size: _size.evaluate(animation),
     );
   }
 

@@ -1,15 +1,15 @@
 part of '../../styled_widget.dart';
 
-extension StyledIcon<T extends Icon> on T {
-  T copyWith({
+extension StyledIcon on Icon {
+  Icon copyWith({
     double? size,
     Color? color,
     String? semanticLabel,
     TextDirection? textDirection,
   }) =>
-      (this is _StyledAnimatedIconContainer
+      this is _StyledAnimatedIconContainer
           ? _StyledAnimatedIconContainer(
-              this.icon,
+              icon!,
               color: color ?? this.color,
               size: size ?? this.size,
               semanticLabel: semanticLabel ?? this.semanticLabel,
@@ -21,9 +21,9 @@ extension StyledIcon<T extends Icon> on T {
               size: size ?? this.size,
               semanticLabel: semanticLabel ?? this.semanticLabel,
               textDirection: textDirection ?? this.textDirection,
-            )) as T;
+            );
 
-  T iconSize(double size) => this.copyWith(size: size);
+  Icon iconSize(double size) => this.copyWith(size: size);
 
-  T iconColor(Color color) => this.copyWith(color: color);
+  Icon iconColor(Color color) => this.copyWith(color: color);
 }

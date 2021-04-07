@@ -60,6 +60,12 @@ class DesignWidgetExamplePageKeys {
 
   /// Action Components(反馈组件)
 
+  /// Slider 滑块
+  static const String designWidgetActionSheetExample = 'designWidgetActionSheetExample';
+
+  /// dialog 弹出框
+  static const String designWidgetDailogExample = 'designWidgetDailogExample';
+
   /// dropdownMenu 下拉菜单
   static const String designWidgetDropdownMenuExample =
       "designWidgetDropdownMenuExample";

@@ -61,7 +61,7 @@ class DSPopup {
                 overlayClick: overlayClick,
                 iconClick: iconClick,
                 child: child)));
-    if(open != null){
+    if (open != null) {
       open();
     }
   }
@@ -128,20 +128,33 @@ class _DSPopupViewState extends State<DSPopupView>
   Animation<double>? animation;
   Animation<double>? curve;
 
+  double size = 0;
+
+  final GlobalKey _key = GlobalKey();
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
     controller = AnimationController(
-        duration: const Duration(milliseconds: 500), vsync: this);
+        duration: const Duration(milliseconds: 300), vsync: this);
 
-    curve = CurvedAnimation(parent: controller!, curve: Curves.easeOutBack);
+    curve = CurvedAnimation(parent: controller!, curve: Curves.ease);
 
     animation = Tween(begin: 0.0, end: 1.0).animate(curve!)
       ..addListener(() {
         setState(() {});
       });
+
+    controller!.addStatusListener((status) {
+      if (status == AnimationStatus.dismissed) {
+        Navigator.pop(context);
+        if (widget.close != null) {
+          widget.close!();
+        }
+      }
+    });
 
     controller!.forward();
   }
@@ -149,90 +162,110 @@ class _DSPopupViewState extends State<DSPopupView>
   @override
   Widget build(BuildContext context) {
     final Matrix4 matrix4 = Matrix4.translationValues(
-      widget.position == DSPopupPosition.left
-          ? (animation!.value - 1) * 100
-          : widget.position == DSPopupPosition.right
-              ? (1 - animation!.value) * 100
-              : 0,
-      widget.position == DSPopupPosition.top
-          ? (animation!.value - 1) * 100
-          : widget.position == DSPopupPosition.bottom
-              ? (1 - animation!.value) * 100
-              : 0,
-      0,
+        widget.position == DSPopupPosition.left
+            ? (animation!.value - 1) * size
+            : widget.position == DSPopupPosition.right
+                ? (1 - animation!.value) * size
+                : 0,
+        widget.position == DSPopupPosition.top
+            ? (animation!.value - 1) * size
+            : widget.position == DSPopupPosition.bottom
+                ? (1 - animation!.value) * size
+                : 0,
+        0);
+
+    if (size == 0) {
+      Future.delayed(const Duration(microseconds: 50), () {
+        RenderBox renderBox =
+            _key.currentContext!.findRenderObject() as RenderBox;
+
+        size = (widget.position == DSPopupPosition.right ||
+                widget.position == DSPopupPosition.left)
+            ? renderBox.size.width
+            : renderBox.size.height;
+      });
+    }
+
+    Widget content = GestureDetector(
+      onTap: () {},
+      child: DSView(
+        key: _key,
+        styles: widget._styles
+            .getContainerStyles(widget.iconPosition, widget.position, context),
+        children: [
+          if (widget.showIcon)
+            DSView(
+              styles: widget._styles
+                  .getIconStyles(widget.position, widget.iconPosition, context),
+              children: [
+                InkWell(
+                  onTap: () {
+                    if (widget.iconClick != null) {
+                      widget.iconClick!();
+                    } else {
+                      dismiss();
+                    }
+                  },
+                  child: DSIcon(
+                    widget.iconData,
+                    size: widget._styles.activeTheme.iconSize,
+                    color: widget._styles.activeTheme.iconColor,
+                    styles: DSViewStyles(
+                        marginRight: 10,
+                        display: DSViewStylesDisplay.flex,
+                        justifyContent: DSViewStylesJustifyContent.center),
+                  ),
+                )
+              ],
+            ),
+          widget.child
+        ],
+      ),
     );
 
     return Container(
       child: GestureDetector(
         onTap: () {
-          if(widget.close != null){
-            widget.close!();
-          }
-          if(widget.overlayClick != null){
+          if (widget.overlayClick != null) {
             widget.overlayClick!();
-          }else {
-            Navigator.pop(context);
+          } else {
+            dismiss();
           }
         },
-        child: Material(
-          color: Color(0x90000000),
-          child: DSView(
-            styles: widget._styles.getBackgroundStyles(widget.position),
-            children: [
-              AnimatedBuilder(
-                animation: controller!,
-                builder: (context, child) {
-                  return Transform(
-                    transform: matrix4,
-                    alignment: Alignment.center,
-                    child: child,
-                  );
-                },
-                child: DSTouchable(
-                  onPress: () {},
-                  child: DSView(
-                    styles: widget._styles.getContainerStyles(
-                        widget.iconPosition, widget.position, context),
-                    children: [
-                      if (widget.showIcon)
-                        DSView(
-                          styles: widget._styles.getIconStyles(
-                              widget.position, widget.iconPosition, context),
-                          children: [
-                            InkWell(
-                              onTap: () {
-                                if(widget.close != null){
-                                  widget.close!();
-                                }
-                                if(widget.iconClick != null){
-                                  widget.iconClick!();
-                                }else {
-                                  Navigator.pop(context);
-                                }
-                              },
-                              child: DSIcon(
-                                widget.iconData,
-                                size: widget._styles.activeTheme.iconSize,
-                                color: widget._styles.activeTheme.iconColor,
-                                styles: DSViewStyles(
-                                    marginRight: 10,
-                                    display: DSViewStylesDisplay.flex,
-                                    justifyContent:
-                                        DSViewStylesJustifyContent.center),
-                              ),
-                            )
-                          ],
-                        ),
-                      widget.child
-                    ],
-                  ),
-                ),
-              )
-            ],
+        child: AnimatedOpacity(
+          duration: const Duration(microseconds: 200),
+          opacity: animation!.value,
+          child: Material(
+            color: Color(0x90000000),
+            child: DSView(
+              styles: widget._styles.getBackgroundStyles(widget.position),
+              children: [
+                if (widget.position != DSPopupPosition.center)
+                  AnimatedBuilder(
+                      animation: controller!,
+                      builder: (context, child) {
+                        return Transform(
+                          transform: matrix4,
+                          alignment: Alignment.center,
+                          child: child,
+                        );
+                      },
+                      child: content)
+                else
+                  ScaleTransition(
+                    scale: animation!,
+                    child: content,
+                  )
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  void dismiss() {
+    controller!.reverse();
   }
 }
 

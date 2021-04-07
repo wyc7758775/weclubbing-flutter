@@ -3,14 +3,15 @@ import 'package:flutter/cupertino.dart';
 ///单选框样式
 class DSCheckboxTheme {
   ///单选框样式
-  DSCheckboxTheme(
-      {this.spacing,
-      this.iconSize,
-      this.checkedColor,
-      this.normalColor,
-      this.labelColor,
-      this.labelSize,
-      this.disableColor});
+  DSCheckboxTheme({
+    required this.spacing,
+    required this.iconSize,
+    required this.checkedColor,
+    required this.normalColor,
+    required this.labelColor,
+    required this.labelSize,
+    required this.disableColor,
+  });
 
   ///间距
   double? spacing;

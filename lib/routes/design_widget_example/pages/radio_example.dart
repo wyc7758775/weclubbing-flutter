@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/icon/icon.dart';
 import 'package:weclubbing/design_widgets/icon/icons.dart';
 import 'package:weclubbing/design_widgets/radio/radio.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_styles.dart';
-import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
-import 'package:weclubbing/design_widgets/radio/radio_styles.dart';
-import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 import 'package:weclubbing/design_widgets/view/view.dart';
@@ -36,10 +34,10 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: DSTextView(
-          text: "单选框",
-        ),
+      appBar: const DSNavBar(
+        title: 'radio 单选框',
+        leftArrow: true,
+        safeAreaInsetTop: true,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
@@ -108,10 +106,7 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
               ],
             ),
             DSRadioGroup(
-              styles: DSRadioGroupStyles(
-                  theme: DSRadioGroupTheme(
-                checkedColor: Colors.red,
-              )),
+              styles: DSRadioGroupStyles(),
               optionList: ["单选框1", "单选框2"],
             ),
             DSView(
@@ -124,10 +119,7 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
               ],
             ),
             DSRadioGroup(
-              styles: DSRadioGroupStyles(
-                  theme: DSRadioGroupTheme(
-                iconSize: 30,
-              )),
+              styles: DSRadioGroupStyles(),
               optionList: ["单选框1", "单选框2"],
             ),
             DSView(
@@ -140,11 +132,11 @@ class RadioExample extends GetView<dynamic> with RadioExampleStyles {
               ],
             ),
             DSRadioGroup(
-              checkedIcon: DSIcon(
+              checkedIcon: const DSIcon(
                 DSIcons.smileComment,
                 size: 20,
               ),
-              normalIcon: DSIcon(
+              normalIcon: const DSIcon(
                 DSIcons.medalO,
                 size: 20,
               ),

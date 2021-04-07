@@ -8,17 +8,17 @@ import 'checkbox_theme.dart';
 ///Radio样式
 class DSCheckboxStyles extends ExtendTheme<DSCheckboxTheme> {
   ///构造
-  DSCheckboxStyles(
-      {this.theme, this.containerStyles, this.iconStyles, this.labelStyles});
+  DSCheckboxStyles({
+    this.theme,
+    this.containerStyles,
+    this.labelStyles,
+  });
 
   ///自定义样式
   DSCheckboxTheme? theme;
 
   ///外层样式
   final DSViewStyles? containerStyles;
-
-  ///Icon样式
-  final DSViewStyles? iconStyles;
 
   ///文字样式
   final DSTextViewStyles? labelStyles;
@@ -34,14 +34,6 @@ class DSCheckboxStyles extends ExtendTheme<DSCheckboxTheme> {
         justifyContent: DSViewStylesJustifyContent.flexStart,
         alignItems: DSViewStylesAlignItems.center,
       ).merge(containerStyles);
-
-  ///icon样式
-  DSViewStyles getIconStyles(DSCheckboxDirection direction) => DSViewStyles(
-          marginLeft:
-              direction == DSCheckboxDirection.left ? 0 : activeTheme.spacing,
-          marginRight:
-              direction == DSCheckboxDirection.right ? 0 : activeTheme.spacing)
-      .merge(iconStyles);
 
   ///labelStyles
   DSTextViewStyles getLabelStyles(bool disable) => DSTextViewStyles(

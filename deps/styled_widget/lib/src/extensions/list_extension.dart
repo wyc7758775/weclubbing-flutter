@@ -9,7 +9,7 @@ extension StyledList<E> on List<Widget> {
     TextDirection? textDirection,
     VerticalDirection verticalDirection = VerticalDirection.down,
     TextBaseline? textBaseline,
-    Widget? separator,
+    Widget? seperator,
   }) =>
       Column(
         key: key,
@@ -19,10 +19,9 @@ extension StyledList<E> on List<Widget> {
         textDirection: textDirection,
         verticalDirection: verticalDirection,
         textBaseline: textBaseline,
-        children: separator != null && this.length > 0
-            ? (this.expand((child) => [child, separator]).toList()
-              ..removeLast())
-            : this,
+        children: (seperator != null && isNotEmpty
+            ? this.expand((child) => [child, seperator]).toList().removeLast()
+            : this) as List<Widget>,
       );
 
   Widget toRow({
@@ -33,7 +32,7 @@ extension StyledList<E> on List<Widget> {
     TextDirection? textDirection,
     VerticalDirection verticalDirection = VerticalDirection.down,
     TextBaseline? textBaseline,
-    Widget? separator,
+    Widget? seperator,
   }) =>
       Row(
         key: key,
@@ -43,10 +42,9 @@ extension StyledList<E> on List<Widget> {
         textDirection: textDirection,
         verticalDirection: verticalDirection,
         textBaseline: textBaseline,
-        children: separator != null && this.length > 0
-            ? (this.expand((child) => [child, separator]).toList()
-              ..removeLast())
-            : this,
+        children: (seperator != null && isNotEmpty
+            ? this.expand((child) => [child, seperator]).toList().removeLast()
+            : this) as List<Widget>,
       );
 
   Widget toStack({

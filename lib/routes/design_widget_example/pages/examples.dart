@@ -73,6 +73,14 @@ const List<ExampleModel> examples = [
 
   /// Action Components(反馈组件)
   ExampleModel(
+    'ActionSheet 动作面板',
+    DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
+  ),
+  ExampleModel(
+    'dialog 弹出框',
+    DesignWidgetExamplePageKeys.designWidgetDailogExample,
+  ),
+  ExampleModel(
     'dropdown_menu 下拉菜单',
     DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,
   ),

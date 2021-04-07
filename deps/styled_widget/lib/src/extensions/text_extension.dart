@@ -1,7 +1,7 @@
 part of '../../styled_widget.dart';
 
-extension StyledText<T extends Text> on T {
-  T copyWith({
+extension StyledText on Text {
+  Text copyWith({
     String? data,
     TextStyle? style,
     StrutStyle? strutStyle,
@@ -15,9 +15,9 @@ extension StyledText<T extends Text> on T {
     String? semanticsLabel,
     TextWidthBasis? textWidthBasis,
   }) =>
-      (this is _StyledAnimatedTextContainer
+      this is _StyledAnimatedTextContainer
           ? _StyledAnimatedTextContainer(
-              data ?? this.data ?? "",
+              (data ?? this.data)!,
               style: style ?? this.style,
               strutStyle: strutStyle ?? this.strutStyle,
               textAlign: textAlign ?? this.textAlign,
@@ -31,7 +31,7 @@ extension StyledText<T extends Text> on T {
               textWidthBasis: textWidthBasis ?? this.textWidthBasis,
             )
           : Text(
-              data ?? this.data ?? "",
+              (data ?? this.data)!,
               style: style ?? this.style,
               strutStyle: strutStyle ?? this.strutStyle,
               textAlign: textAlign ?? this.textAlign,
@@ -43,81 +43,81 @@ extension StyledText<T extends Text> on T {
               textDirection: textDirection ?? this.textDirection,
               textScaleFactor: textScaleFactor ?? this.textScaleFactor,
               textWidthBasis: textWidthBasis ?? this.textWidthBasis,
-            )) as T;
+            );
 
-  T textStyle(TextStyle style) => this.copyWith(
+  Text textStyle(TextStyle? style) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
-          background: style.background,
-          backgroundColor: style.backgroundColor,
-          color: style.color,
-          debugLabel: style.debugLabel,
-          decoration: style.decoration,
-          decorationColor: style.decorationColor,
-          decorationStyle: style.decorationStyle,
-          decorationThickness: style.decorationThickness,
-          fontFamily: style.fontFamily,
-          fontFamilyFallback: style.fontFamilyFallback,
-          fontFeatures: style.fontFeatures,
-          fontSize: style.fontSize,
-          fontStyle: style.fontStyle,
-          fontWeight: style.fontWeight,
-          foreground: style.foreground,
-          height: style.height,
-          inherit: style.inherit,
-          letterSpacing: style.letterSpacing,
-          locale: style.locale,
-          shadows: style.shadows,
-          textBaseline: style.textBaseline,
-          wordSpacing: style.wordSpacing,
+          background: style?.background,
+          backgroundColor: style?.backgroundColor,
+          color: style?.color,
+          debugLabel: style?.debugLabel,
+          decoration: style?.decoration,
+          decorationColor: style?.decorationColor,
+          decorationStyle: style?.decorationStyle,
+          decorationThickness: style?.decorationThickness,
+          fontFamily: style?.fontFamily,
+          fontFamilyFallback: style?.fontFamilyFallback,
+          fontFeatures: style?.fontFeatures,
+          fontSize: style?.fontSize,
+          fontStyle: style?.fontStyle,
+          fontWeight: style?.fontWeight,
+          foreground: style?.foreground,
+          height: style?.height,
+          inherit: style?.inherit,
+          letterSpacing: style?.letterSpacing,
+          locale: style?.locale,
+          shadows: style?.shadows,
+          textBaseline: style?.textBaseline,
+          wordSpacing: style?.wordSpacing,
         ),
       );
 
-  T textScale(double scaleFactor) =>
+  Text textScale(double scaleFactor) =>
       this.copyWith(textScaleFactor: scaleFactor);
 
-  T bold() => this.copyWith(
+  Text bold() => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           fontWeight: FontWeight.bold,
         ),
       );
 
-  T italic() => this.copyWith(
+  Text italic() => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           fontStyle: FontStyle.italic,
         ),
       );
 
-  T fontWeight(FontWeight fontWeight) => this.copyWith(
+  Text fontWeight(FontWeight fontWeight) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           fontWeight: fontWeight,
         ),
       );
 
-  T fontSize(double size) => this.copyWith(
+  Text fontSize(double size) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           fontSize: size,
         ),
       );
 
-  T fontFamily(String font) => this.copyWith(
+  Text fontFamily(String font) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           fontFamily: font,
         ),
       );
 
-  T letterSpacing(double space) => this.copyWith(
+  Text letterSpacing(double space) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           letterSpacing: space,
         ),
       );
 
-  T wordSpacing(double space) => this.copyWith(
+  Text wordSpacing(double space) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           wordSpacing: space,
         ),
       );
 
-  T textShadow({
+  Text textShadow({
     Color color = const Color(0x33000000),
     double blurRadius = 0.0,
     Offset offset = Offset.zero,
@@ -134,7 +134,7 @@ extension StyledText<T extends Text> on T {
         ),
       );
 
-  T textElevation(
+  Text textElevation(
     double elevation, {
     double angle = 0.0,
     Color color = const Color(0x33000000),
@@ -156,23 +156,23 @@ extension StyledText<T extends Text> on T {
     );
   }
 
-  T textColor(Color color) => this.copyWith(
+  Text textColor(Color color) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           color: color,
         ),
       );
 
-  T textAlignment(TextAlign align) => this.copyWith(textAlign: align);
+  Text textAlignment(TextAlign align) => this.copyWith(textAlign: align);
 
-  T textDirection(TextDirection direction) =>
+  Text textDirection(TextDirection direction) =>
       this.copyWith(textDirection: direction);
 
-  T textBaseline(TextBaseline textBaseline) => this.copyWith(
+  Text textBaseline(TextBaseline textBaseline) => this.copyWith(
         style: (this.style ?? TextStyle()).copyWith(
           textBaseline: textBaseline,
         ),
       );
 
-  T textWidthBasis(TextWidthBasis textWidthBasis) =>
+  Text textWidthBasis(TextWidthBasis textWidthBasis) =>
       this.copyWith(textWidthBasis: textWidthBasis);
 }

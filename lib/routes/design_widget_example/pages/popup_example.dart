@@ -22,7 +22,11 @@ class PopupExample extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: const DSNavBar(
+        title: 'popup 弹出层',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
         child: Column(
@@ -39,12 +43,28 @@ class PopupExample extends GetView<dynamic> {
                   arrowDirection: CellArrowDirection.right,
                   onPress: () async {
                     DSPopup.show(
-                        showIcon: true,
+                        showIcon: false,
                         iconPosition: DSPopupIconPosition.bottomRight,
                         child: Container(
                           width: 300,
                           height: 200,
                           color: Colors.red,
+                          child: DSView(
+                            styles: DSViewStyles(
+                            width: 100,
+                            height: 100,
+                            backgroundColor: Colors.yellow,
+                              justifyContent: DSViewStylesJustifyContent.center,
+                              alignItems: DSViewStylesAlignItems.center
+                        ),
+                            children: [
+                              DSView(
+                                styles: DSViewStyles(
+                                    width: 50,height: 50,backgroundColor: Colors.green,
+                                ),
+                              )
+                            ],
+                    ),
                         ));
                   },
                 ),
@@ -124,46 +144,6 @@ class PopupExample extends GetView<dynamic> {
                         ));
                   },
                 ),
-                Center(
-                  heightFactor: 1.0,
-                  child: Container(
-                    key: _globalKey,
-                    height: 44,
-                    decoration: BoxDecoration(
-                        border:
-                            Border.all(color: Color(0xffe6e6e6), width: 1.0)),
-                    child: InkWell(
-                      onTap: () {
-                        RenderBox renderBox = _globalKey.currentContext!
-                            .findRenderObject()! as RenderBox;
-                        Rect box = renderBox.localToGlobal(Offset.zero) &
-                            renderBox.size;
-                        box = Rect.fromCenter(
-                            center: box.center,
-                            width: box.width,
-                            height: box.height);
-                        Navigator.push<dynamic>(
-                            context,
-                            _DropDownMenuRoute<dynamic>(
-                                position: box, menuHeight: 300));
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: <Widget>[
-                          Text(
-                            "空间类型",
-                            style: TextStyle(
-                                fontSize: 16, color: Color(0xff333333)),
-                          ),
-                          Icon(Icons.arrow_drop_down,
-                              size: 24, color: Color(0xffe6e6e6))
-                        ],
-                      ),
-                    ),
-                  ),
-                )
               ],
             ),
           ],

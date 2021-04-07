@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 /// 设计规范-组件规范-评分规范
 class DSPopupTheme {
   ///构造
-  DSPopupTheme(
-      {this.iconSize, this.iconColor, this.backgroundColor, this.borderRadio});
+  DSPopupTheme({
+    required this.iconSize,
+    required this.iconColor,
+    required this.backgroundColor,
+    required this.borderRadio,
+  });
 
   ///图标大小
   double? iconSize;
