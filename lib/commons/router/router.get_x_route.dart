@@ -68,6 +68,8 @@ import 'package:weclubbing/routes/design_widget_example/pages/picker_example.dar
     as module_33;
 import 'package:weclubbing/routes/design_widget_example/pages/tab_bar_example.dart'
     as module_34;
+import 'package:weclubbing/routes/design_widget_example/pages/action_sheet_example.dart'
+    as module_35;
 
 class GetXRoutePages {
   final pages = [
@@ -439,6 +441,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: 'designWidgetTabBarExample',
       page: () => module_34.TabBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetActionSheetExample',
+      page: () => module_35.ActionSheetExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,

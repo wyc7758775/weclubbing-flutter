@@ -38,7 +38,7 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles {
         safeAreaInsetTop: true,
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -67,6 +67,9 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles {
               value: 0,
               min: -50,
               max: 50,
+              dragEnd: (pro){
+                DSToast.showmessage(pro.toString());
+              },
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -129,7 +132,7 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles {
                       width: 40, height: 20, backgroundColor: Colors.yellow)),
               showLabel: true,
               change: (pro) {
-                print(pro);
+                DSToast.showmessage(pro.toString());
               },
             ),
           ],

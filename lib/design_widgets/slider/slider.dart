@@ -94,11 +94,13 @@ class _DSSliderState extends State<DSSlider> {
             widget.dragStart!(widget.value);
           }
         },
-        onTapUp: (pos) {
+        onHorizontalDragEnd: (pos){
           if (widget.dragEnd != null) {
             widget.dragEnd!(widget.value);
           }
         },
+//        onTapUp: (pos) {
+//        },
         onHorizontalDragUpdate: (pos) {
           _change(pos.localPosition);
           if (widget.drag != null) {

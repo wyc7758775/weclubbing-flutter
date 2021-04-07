@@ -43,12 +43,28 @@ class PopupExample extends GetView<dynamic> {
                   arrowDirection: CellArrowDirection.right,
                   onPress: () async {
                     DSPopup.show(
-                        showIcon: true,
+                        showIcon: false,
                         iconPosition: DSPopupIconPosition.bottomRight,
                         child: Container(
                           width: 300,
                           height: 200,
                           color: Colors.red,
+                          child: DSView(
+                            styles: DSViewStyles(
+                            width: 100,
+                            height: 100,
+                            backgroundColor: Colors.yellow,
+                              justifyContent: DSViewStylesJustifyContent.center,
+                              alignItems: DSViewStylesAlignItems.center
+                        ),
+                            children: [
+                              DSView(
+                                styles: DSViewStyles(
+                                    width: 50,height: 50,backgroundColor: Colors.green,
+                                ),
+                              )
+                            ],
+                    ),
                         ));
                   },
                 ),
