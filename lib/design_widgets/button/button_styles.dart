@@ -198,7 +198,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
       justifyContentSize: DSViewStylesJustifyContentSize.min,
       justifyContent: DSViewStylesJustifyContent.center,
       alignItems: DSViewStylesAlignItems.center,
-    ).merge(containerStyles);
+    ).merge(contentStyles);
   }
 
   /// 加载内容样式

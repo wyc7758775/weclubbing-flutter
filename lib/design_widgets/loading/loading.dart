@@ -14,6 +14,7 @@ class DSLoading extends StatelessWidget {
     this.color,
     this.circularBackgroundColor,
     this.text,
+    this.textWidget,
     this.vertical = false,
     this.theme,
     this.styles,
@@ -36,6 +37,9 @@ class DSLoading extends StatelessWidget {
 
   /// 加载描述
   final String? text;
+
+  /// 加载描述组件
+  final Widget? textWidget;
 
   /// 加载条排列方式
   final bool vertical;
@@ -69,7 +73,9 @@ class DSLoading extends StatelessWidget {
             size: loadingSize / 3,
             valueColor: loadingColor,
           ),
-        if (text != null)
+        if (textWidget != null)
+          textWidget!
+        else if (text != null)
           DSView(
             styles: _styles.getTextViewContainerStyles(),
             children: [

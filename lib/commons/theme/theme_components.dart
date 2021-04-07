@@ -28,6 +28,7 @@ class ThemeComponents {
     /// Form Components(表单组件)
     required this.checkboxGroupTheme,
     required this.checkboxTheme,
+    required this.pickerTheme,
     required this.radioTheme,
     required this.radioGroupTheme,
     required this.rateTheme,
@@ -81,6 +82,9 @@ class ThemeComponents {
 
   /// 多选框规范
   final DSCheckboxTheme checkboxTheme;
+
+  /// 选择器规范
+  final DSPickerTheme pickerTheme;
 
   /// 单选框组规范
   final DSRadioGroupTheme radioGroupTheme;
@@ -155,6 +159,7 @@ class ThemeComponents {
         /// Form Components(表单组件)
         "DSCheckboxGroupTheme": checkboxGroupTheme,
         "DSCheckboxTheme": checkboxTheme,
+        "DSPickerTheme": pickerTheme,
         "DSRadioGroupTheme": radioGroupTheme,
         "DSRadioTheme": radioTheme,
         "DSRateTheme": rateTheme,

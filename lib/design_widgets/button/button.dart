@@ -10,6 +10,7 @@ class DSButton extends StatelessWidget {
     this.type = DSButtonType.normal,
     this.size = DSButtonSize.normal,
     this.text,
+    this.textWidget,
     this.color,
     this.gradientColor,
     this.icon,
@@ -21,6 +22,7 @@ class DSButton extends StatelessWidget {
     this.hairline = false,
     this.loading = false,
     this.loadingText,
+    this.loadingTextWidget,
     this.loadingType = DSLoadingType.spinner,
     this.loadingSize,
     this.activeOpacity = 0.4,
@@ -39,6 +41,9 @@ class DSButton extends StatelessWidget {
 
   /// 按钮文字
   final String? text;
+
+  /// 按钮文字组件
+  final Widget? textWidget;
 
   /// 按钮颜色
   final Color? color;
@@ -75,6 +80,9 @@ class DSButton extends StatelessWidget {
 
   /// 加载状态提示文字
   final String? loadingText;
+
+  /// 加载状态提示文字组件
+  final Widget? loadingTextWidget;
 
   /// 加载状态图标类型
   final DSLoadingType loadingType;
@@ -129,6 +137,7 @@ class DSButton extends StatelessWidget {
           type: loadingType,
           size: _styles.getLoadingSquareSize(size, loadingSize: loadingSize),
           text: loadingText,
+          textWidget: loadingTextWidget,
           color: _styles.getFontColor(type, plain: plain, color: color),
           circularBackgroundColor:
               _styles.getBackgroundColor(type, color: color),
@@ -159,9 +168,12 @@ class DSButton extends StatelessWidget {
         styles: _styles.getContentStyles(),
         children: [
           if (loading) buildLoading(),
-          if (!loading && text != null)
-            DSTextView(
-                text: text, styles: _styles.getTextViewStyles(type, size)),
+          if (!loading && (text != null || textWidget != null))
+            if (textWidget != null)
+              textWidget!
+            else
+              DSTextView(
+                  text: text, styles: _styles.getTextViewStyles(type, size)),
         ],
       ),
     );
