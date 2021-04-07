@@ -297,13 +297,17 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
       },
     );
     return Scaffold(
-        body: SafeArea(
-      child: SingleChildScrollView(
+      appBar: const DSNavBar(
+        title: 'Icon 图标',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
+      body: SingleChildScrollView(
         child: DSView(
           styles: super.containerStyles,
           children: children,
         ),
       ),
-    ));
+    );
   }
 }

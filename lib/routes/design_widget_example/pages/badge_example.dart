@@ -35,7 +35,11 @@ class BadgeExample extends GetView<dynamic> with BadgeExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const DSTextView(text: 'Badge 徽标')),
+      appBar: const DSNavBar(
+        title: 'Badge 徽标',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         child: DSView(
           styles: super.containerStyles,

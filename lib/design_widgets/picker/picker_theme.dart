@@ -7,7 +7,6 @@ class DSPickerTheme {
     required this.pickerBackgroundColor,
     required this.pickerToolbarHeight,
     required this.pickerTitleFontSize,
-    required this.pickerTitleLineHeight,
     required this.pickerActionPadding,
     required this.pickerActionFontSize,
     required this.pickerConfirmActionColor,
@@ -27,9 +26,6 @@ class DSPickerTheme {
 
   ///
   final double pickerTitleFontSize;
-
-  ///
-  final double pickerTitleLineHeight;
 
   ///
   final double pickerActionPadding;
@@ -63,7 +59,6 @@ class DSPickerTheme {
     Color? pickerBackgroundColor,
     double? pickerToolbarHeight,
     double? pickerTitleFontSize,
-    double? pickerTitleLineHeight,
     double? pickerActionPadding,
     double? pickerActionFontSize,
     Color? pickerConfirmActionColor,
@@ -79,8 +74,6 @@ class DSPickerTheme {
           pickerBackgroundColor ?? this.pickerBackgroundColor,
       pickerToolbarHeight: pickerToolbarHeight ?? this.pickerToolbarHeight,
       pickerTitleFontSize: pickerTitleFontSize ?? this.pickerTitleFontSize,
-      pickerTitleLineHeight:
-          pickerTitleLineHeight ?? this.pickerTitleLineHeight,
       pickerActionPadding: pickerActionPadding ?? this.pickerActionPadding,
       pickerActionFontSize: pickerActionFontSize ?? this.pickerActionFontSize,
       pickerConfirmActionColor:
@@ -105,7 +98,6 @@ class DSPickerTheme {
       pickerBackgroundColor: other?.pickerBackgroundColor,
       pickerToolbarHeight: other?.pickerToolbarHeight,
       pickerTitleFontSize: other?.pickerTitleFontSize,
-      pickerTitleLineHeight: other?.pickerTitleLineHeight,
       pickerActionPadding: other?.pickerActionPadding,
       pickerActionFontSize: other?.pickerActionFontSize,
       pickerConfirmActionColor: other?.pickerConfirmActionColor,
@@ -132,7 +124,6 @@ class DSPickerTheme {
         "pickerBackgroundColor": pickerBackgroundColor,
         "pickerToolbarHeight": pickerToolbarHeight,
         "pickerTitleFontSize": pickerTitleFontSize,
-        "pickerTitleLineHeight": pickerTitleLineHeight,
         "pickerActionPadding": pickerActionPadding,
         "pickerActionFontSize": pickerActionFontSize,
         "pickerConfirmActionColor": pickerConfirmActionColor,

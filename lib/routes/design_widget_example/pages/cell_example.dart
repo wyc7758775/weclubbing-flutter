@@ -41,7 +41,11 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: DSTextView(text: 'Cell 单元格')),
+      appBar: const DSNavBar(
+        title: 'Cell 单元格',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         child: DSView(
           styles: super.containerStyles,

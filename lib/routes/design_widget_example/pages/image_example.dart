@@ -35,30 +35,33 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(title: DSTextView(text: 'Image 图片')),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            child: DSView(
-              styles: super.containerStyles,
-              children: [
-                DSImage(
-                  "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
-                  styles: super.imageStyles,
-                ),
-                DSImage(
-                  "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
-                  radius: 20,
-                  styles: super.imageStyles,
-                ),
-                DSImage(
-                  "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
-                  radius: 20,
-                  round: true,
-                  styles: super.imageStyles,
-                ),
-              ],
+      appBar: const DSNavBar(
+        title: 'Image 图片',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
+      body: SingleChildScrollView(
+        child: DSView(
+          styles: super.containerStyles,
+          children: [
+            DSImage(
+              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
+              styles: super.imageStyles,
             ),
-          ),
-        ));
+            DSImage(
+              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
+              radius: 20,
+              styles: super.imageStyles,
+            ),
+            DSImage(
+              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
+              radius: 20,
+              round: true,
+              styles: super.imageStyles,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

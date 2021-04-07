@@ -84,8 +84,12 @@ class ViewExample extends GetView<dynamic> with ViewExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: SafeArea(
-      child: SingleChildScrollView(
+      appBar: const DSNavBar(
+        title: 'View 视图',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
+      body: SingleChildScrollView(
         child: DSView(
           styles: super.stackContainerStyles,
           children: [
@@ -114,6 +118,6 @@ class ViewExample extends GetView<dynamic> with ViewExampleStyles {
           ],
         ),
       ),
-    ));
+    );
   }
 }
