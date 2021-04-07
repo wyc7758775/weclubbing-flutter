@@ -60,8 +60,9 @@ class DesignWidgetExamplePageKeys {
 
   /// Action Components(反馈组件)
 
-  /// Slider 滑块
-  static const String designWidgetActionSheetExample = 'designWidgetActionSheetExample';
+  /// actionSheet 动作面板
+  static const String designWidgetActionSheetExample =
+      'designWidgetActionSheetExample';
 
   /// dialog 弹出框
   static const String designWidgetDailogExample = 'designWidgetDailogExample';
@@ -74,12 +75,17 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDropdownMenuExample2 =
       "designWidgetDropdownMenuExample2";
 
+  /// popupOver 气泡
   static const String designWidgetPopupOverExample =
       "designWidgetPopupOverExample";
 
   /// Loading 加载
   static const String designWidgetLoadingExample =
       '/designWidgetLoadingExample';
+
+  /// shareShare 分享面板
+  static const String designWidgetShareSheetExample =
+      "designWidgetShareSheetExample";
 
   /// Display Components(展示组件)
 

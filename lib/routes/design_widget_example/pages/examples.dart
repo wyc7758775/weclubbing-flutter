@@ -96,6 +96,10 @@ const List<ExampleModel> examples = [
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
   ),
+  ExampleModel(
+    'ShareSheet 分享面板',
+    DesignWidgetExamplePageKeys.designWidgetShareSheetExample,
+  ),
 
   /// Display Components(展示组件)
   ExampleModel(

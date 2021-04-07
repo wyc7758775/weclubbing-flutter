@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:weclubbing/commons/theme/theme_config.dart';
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
@@ -13,6 +14,8 @@ import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
+import 'package:weclubbing/design_widgets/share_sheet/share_sheet_model_theme.dart';
+import 'package:weclubbing/design_widgets/share_sheet/share_sheet_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 import 'package:weclubbing/design_widgets/steps/steps_theme.dart';
 import 'package:weclubbing/design_widgets/toast/toast_theme.dart';
@@ -336,19 +339,31 @@ final _themeComponents = ThemeComponents(
   ),
 
   /// Action Components(反馈组件)
+  actionSheetTheme: DSActionSheetTheme(
+    iconColor: _themeColors.black,
+    cancelColor: _themeColors.black,
+    titleSize: 16.0,
+    cancelSize: 16.0,
+    titleColor: _themeColors.black,
+    iconSize: 22.0,
+    maxHeight: 200.0,
+    titleHeight: 50.0,
+    cancelHeight: 50.0,
+      borderRadius: 20.0,
+  ),
   dialogTheme: DSDialogTheme(
-      titleColor:_themeColors.black,
-      titleSize: 20.0,
-      messageColor: _themeColors.gray_5,
-      messageSize: 14.0,
-      cancelTitleColor:_themeColors.black,
-      cancelTitleSize:16.0,
-      confirmTitleColor:_themeColors.red,
-      confirmTitleSize:16.0,
-      backgroundColor:_themeColors.white,
-      borderRadius:20.0,
-      width: 300.0,
-      padding: 20.0,
+    titleColor: _themeColors.black,
+    titleSize: 20.0,
+    messageColor: _themeColors.gray_5,
+    messageSize: 14.0,
+    cancelTitleColor: _themeColors.black,
+    cancelTitleSize: 16.0,
+    confirmTitleColor: _themeColors.red,
+    confirmTitleSize: 16.0,
+    backgroundColor: _themeColors.white,
+    borderRadius: 20.0,
+    width: 300.0,
+    padding: 20.0,
   ),
   dropdownHeaderTheme: DSDropdownHeaderTheme(
     iconSize: 12.0,
@@ -378,6 +393,15 @@ final _themeComponents = ThemeComponents(
     loadingSize: 30,
     loadingCircularBackgroundColor: _themeColors.gray_5,
   ),
+  shareSheetTheme: DSShareSheetTheme(
+    marginLeft: 40.0,
+  ),
+  shareSheetModelTheme: DSShareSheetModelTheme(
+      spacing: 10.0,
+      marginRight: 40.0,
+      verticalPadding: 20.0,
+      iconSize: 48.0,
+      color: _themeColors.black),
 
   /// Display Components(展示组件)
   badgeTheme: DSBadgeTheme(
