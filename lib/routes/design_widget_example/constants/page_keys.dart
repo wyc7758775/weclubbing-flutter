@@ -60,7 +60,6 @@ class DesignWidgetExamplePageKeys {
 
   /// Action Components(反馈组件)
 
-  /// Slider 滑块
   /// actionSheet 动作面板
   static const String designWidgetActionSheetExample =
       'designWidgetActionSheetExample';
