@@ -17,11 +17,10 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 mixin StepsExampleStyles {
   ///标题容器样式
   DSViewStyles get titleContainerStyle => DSViewStyles(
-        height: 50,
-        flexDirection: DSViewStylesFlexDirection.row,
-        alignItems: DSViewStylesAlignItems.center,
-        marginLeft: 20
-      );
+      height: 50,
+      flexDirection: DSViewStylesFlexDirection.row,
+      alignItems: DSViewStylesAlignItems.center,
+      marginLeft: 20);
 
   ///标题文字样式
   DSTextViewStyles get titleStyle => DSTextViewStyles(color: Color(0xff999999));
@@ -60,10 +59,8 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
               isScrollable: false,
               position: DSStepsPosition.end,
               styles: DSStepsStyles(
-                containerStyles: DSViewStyles(
-                  height: 80,
-                  backgroundColor: Colors.white
-                ),
+                containerStyles:
+                    DSViewStyles(height: 80, backgroundColor: Colors.white),
               ),
               itemBuilder: (context, index) {
                 return DSView(
@@ -136,31 +133,34 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
               height: 500,
               child: Column(
                 children: [
-                  Expanded(child:
-                  DSSteps(
-                    itemCount: 5,
-                    active: 2,
-                    isScrollable: false,
-                    direction: DSStepsDirection.vertical,
-                    align: DSStepsAlign.center,
-                    itemBuilder: (context, index) {
-                      return DSView(
-                        styles: DSViewStyles(
-                          padding: 10,
-                          flexDirection: DSViewStylesFlexDirection.column,),
-                        children: [
-                          DSTextView(
-                            styles: DSTextViewStyles(color: Colors.green),
-                            text: "【城市】物流状态1",
+                  Expanded(
+                    child: DSSteps(
+                      itemCount: 5,
+                      active: 2,
+                      isScrollable: false,
+                      direction: DSStepsDirection.vertical,
+                      align: DSStepsAlign.center,
+                      itemBuilder: (context, index) {
+                        return DSView(
+                          styles: DSViewStyles(
+                            padding: 10,
+                            flexDirection: DSViewStylesFlexDirection.column,
                           ),
-                          DSTextView(
-                            styles: DSTextViewStyles(color: Colors.green,fontSize: 10),
-                            text: "2020-03-30 19:00",
-                          )
-                        ],
-                      );
-                    },
-                  ),)
+                          children: [
+                            DSTextView(
+                              styles: DSTextViewStyles(color: Colors.green),
+                              text: "【城市】物流状态1",
+                            ),
+                            DSTextView(
+                              styles: DSTextViewStyles(
+                                  color: Colors.green, fontSize: 10),
+                              text: "2020-03-30 19:00",
+                            )
+                          ],
+                        );
+                      },
+                    ),
+                  )
                 ],
               ),
             )

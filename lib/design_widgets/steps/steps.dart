@@ -106,7 +106,6 @@ class _DSStepsState extends State<DSSteps> {
   void initState() {
     // TODO: implement initState
     super.initState();
-
   }
 
   @override
@@ -226,11 +225,9 @@ class _DSStepsState extends State<DSSteps> {
   }
 
   Widget getLeftLine(int index) {
-
     return DSView(
         styles: widget._styles.getFinishLineStyles(widget.direction,
             widget.align, index, widget.itemCount!, widget.active!));
-
   }
 
   Widget getRightLine(int index) {
@@ -250,13 +247,13 @@ class _DSStepsState extends State<DSSteps> {
   }
 
   Widget getFinishPoint() {
-    return widget.finishView ?? DSView(
-      styles: widget._styles.getFinishPointStyles(),
-    );
+    return widget.finishView ??
+        DSView(
+          styles: widget._styles.getFinishPointStyles(),
+        );
   }
 
   Widget getActivePoint() {
-
     final GlobalKey _point = GlobalKey();
 
     if (iconSize == null) {
@@ -270,20 +267,21 @@ class _DSStepsState extends State<DSSteps> {
       });
     }
 
-    return widget.activeView == null ? DSView(
-      key: _point,
-      styles: widget._styles.getActivePointStyles(),
-    ): DSView(
-      key: _point,
-      children: [
-        widget.activeView!
-      ],
-    );
+    return widget.activeView == null
+        ? DSView(
+            key: _point,
+            styles: widget._styles.getActivePointStyles(),
+          )
+        : DSView(
+            key: _point,
+            children: [widget.activeView!],
+          );
   }
 
   Widget getUnfinished() {
-    return widget.unFinishView ?? DSView(
-      styles: widget._styles.getUnFinishPointStyles(),
-    );
+    return widget.unFinishView ??
+        DSView(
+          styles: widget._styles.getUnFinishPointStyles(),
+        );
   }
 }

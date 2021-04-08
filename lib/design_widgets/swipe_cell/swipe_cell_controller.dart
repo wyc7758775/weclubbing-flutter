@@ -6,7 +6,6 @@ import 'package:event_bus/event_bus.dart';
 import 'swipe_cell_events.dart';
 import 'swipe_cell_types.dart';
 
-
 /// 滑动单元格控制器
 class DSSwipeCellController {
   /// 构造

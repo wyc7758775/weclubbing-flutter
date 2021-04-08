@@ -67,7 +67,7 @@ class SliderExample extends GetView<dynamic> with SliderExampleStyles {
               value: 0,
               min: -50,
               max: 50,
-              dragEnd: (pro){
+              dragEnd: (pro) {
                 DSToast.showmessage(pro.toString());
               },
             ),

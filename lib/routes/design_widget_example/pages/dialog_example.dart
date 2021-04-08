@@ -96,9 +96,7 @@ class StepsExample extends GetView<dynamic> with DialogExampleStyles {
                           children: [
                             DSTextView(
                               text: "确认",
-                              styles: DSTextViewStyles(
-                                color: Colors.white
-                              ),
+                              styles: DSTextViewStyles(color: Colors.white),
                             )
                           ],
                         ),
@@ -125,15 +123,13 @@ class StepsExample extends GetView<dynamic> with DialogExampleStyles {
                           children: [
                             DSTextView(
                               text: "确认",
-                              styles: DSTextViewStyles(
-                                  color: Colors.white
-                              ),
+                              styles: DSTextViewStyles(color: Colors.white),
                             )
                           ],
                         ),
                         styles: DSDialogStyles(
                             confirmStyles:
-                            DSTextViewStyles(color: Colors.white)),
+                                DSTextViewStyles(color: Colors.white)),
                       );
                     },
                   ),
@@ -142,22 +138,19 @@ class StepsExample extends GetView<dynamic> with DialogExampleStyles {
               DSCellGroup(
                 title: '异步关闭',
                 styles:
-                DSCellGroupStyles(containerStyles: DSViewStyles(margin: 0)),
+                    DSCellGroupStyles(containerStyles: DSViewStyles(margin: 0)),
                 children: [
                   DSCell(
                     title: '异步关闭',
                     arrowDirection: CellArrowDirection.right,
                     onPress: () async {
                       DSDialog.showConfirm(
-                        message: "代码是写出来给人看的，附带能在机器上运行",
-                        confirm: (){
-
-                          Future.delayed(const Duration(seconds: 2),(){
-                            DSDialog.dismiss();
+                          message: "代码是写出来给人看的，附带能在机器上运行",
+                          confirm: () {
+                            Future.delayed(const Duration(seconds: 2), () {
+                              DSDialog.dismiss();
+                            });
                           });
-
-                        }
-                      );
                     },
                   ),
                 ],
@@ -165,7 +158,7 @@ class StepsExample extends GetView<dynamic> with DialogExampleStyles {
               DSCellGroup(
                 title: '组件调用',
                 styles:
-                DSCellGroupStyles(containerStyles: DSViewStyles(margin: 0)),
+                    DSCellGroupStyles(containerStyles: DSViewStyles(margin: 0)),
                 children: [
                   DSCell(
                     title: '组件调用',
@@ -174,17 +167,16 @@ class StepsExample extends GetView<dynamic> with DialogExampleStyles {
                       DSDialog.showView(
                           child: DSView(
                             styles: DSViewStyles(
-                                width: 200,height: 150,backgroundColor: Colors.red,marginTop: 20
-                            ),
+                                width: 200,
+                                height: 150,
+                                backgroundColor: Colors.red,
+                                marginTop: 20),
                           ),
-                          confirm: (){
-
-                            Future.delayed(const Duration(seconds: 2),(){
+                          confirm: () {
+                            Future.delayed(const Duration(seconds: 2), () {
                               DSDialog.dismiss();
                             });
-
-                          }
-                      );
+                          });
                     },
                   ),
                 ],

@@ -89,7 +89,7 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample2,
   ),
   ExampleModel(
-    'pop_over',
+    'pop_over 气泡',
     DesignWidgetExamplePageKeys.designWidgetPopupOverExample,
   ),
   ExampleModel(
@@ -99,6 +99,14 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'SwipeCell 滑动单元格',
     DesignWidgetExamplePageKeys.designWidgetSwipeCellExample,
+  ),
+  ExampleModel(
+    'Notify 消息通知',
+    DesignWidgetExamplePageKeys.designWidgetNotifyExample,
+  ),
+  ExampleModel(
+    'ShareSheet 分享面板',
+    DesignWidgetExamplePageKeys.designWidgetShareSheetExample,
   ),
 
   /// Display Components(展示组件)

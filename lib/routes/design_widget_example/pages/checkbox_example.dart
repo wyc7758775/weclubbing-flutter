@@ -120,8 +120,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
             DSCheckbox(
               check: true,
               text: "自定义大小",
-              styles: DSCheckboxStyles(
-              ),
+              styles: DSCheckboxStyles(),
             ),
             DSView(
               styles: super.titleContainerStyle,

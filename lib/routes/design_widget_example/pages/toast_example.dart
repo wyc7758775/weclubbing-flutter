@@ -56,8 +56,8 @@ class ToastExample extends GetView<dynamic> {
                         message: "成功文案",
                         through: false,
                         styles: DSToastStyles(
-                        labelStyles: DSTextViewStyles(
-                            fontSize: 20, color: Colors.yellow)));
+                            labelStyles: DSTextViewStyles(
+                                fontSize: 20, color: Colors.yellow)));
                   },
                 ),
                 DSCell(

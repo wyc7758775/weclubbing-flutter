@@ -119,8 +119,12 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
   }) =>
       DSViewStyles(
         flexDirection: DSViewStylesFlexDirection.column,
-        marginBottom: direction == DSGridItemDirection.vertical ? themeConfig.base.spaceXs: null,
-        marginRight: direction == DSGridItemDirection.horizontal ? themeConfig.base.spaceXs: null,
+        marginBottom: direction == DSGridItemDirection.vertical
+            ? themeConfig.base.spaceXs
+            : null,
+        marginRight: direction == DSGridItemDirection.horizontal
+            ? themeConfig.base.spaceXs
+            : null,
       ).merge(iconStyles);
 
   /// 文字样式

@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' as getx;
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_styles.dart';
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_styles.dart';
 
-import 'design_widgets.dart';
+import '../design_widgets.dart';
 
 /// 动作面板选项
 class DSActionModel {
@@ -10,27 +12,23 @@ class DSActionModel {
   String? title;
 
   /// 副标题
-  String? subTitle;
+  String? description;
 
   /// 是否禁用
   bool? disabled;
 
-  /// 外部样式
-  DSViewStyles? styles;
+  /// 样式
+  DSActionSheetModelStyles? styles;
 
-  /// 标题样式
-  DSTextViewStyles? titleStyles;
-
-  /// 副标题样式
-  DSTextViewStyles? subTitleStyles;
+  DSActionSheetModelStyles get _styles => styles ?? DSActionSheetModelStyles();
 
   /// 构造函数
-  DSActionModel(
-      {required this.title,
-      this.subTitle,
-      this.disabled = true,
-      this.titleStyles,
-      this.subTitleStyles});
+  DSActionModel({
+    required this.title,
+    this.description,
+    this.disabled = true,
+    this.styles,
+  });
 }
 
 /// 动作面板
@@ -42,13 +40,12 @@ class DSActionSheet {
     String? cancelTitle,
     bool showCancel = false,
     bool closeable = false,
-    DSTextViewStyles? titleStyles,
-    DSTextViewStyles? cancelStyles,
     Widget? closeWidget,
     Widget? child,
     bool round = true,
     bool overlay = true,
     bool closeOutSide = true,
+    DSActionSheetStyles? styles,
     Function(int)? select,
     Function? iconClick,
     Function? cancel,
@@ -56,6 +53,7 @@ class DSActionSheet {
     Function? close,
     Function? overlayClick,
   }) {
+    /*
     List<Widget> list = [];
     if (title != null || closeable) {
       list.add(DSView(
@@ -144,19 +142,10 @@ class DSActionSheet {
           styles: cancelStyles,
         ),
       ));
-    }
+    } */
 
-//    final Widget content = Container(
-//      constraints: BoxConstraints(
-//        maxHeight: MediaQuery.of(getx.Get.context!).size.height / 3,
-//      ),
-//      child: IntrinsicHeight(
-//        child: ListView(
-//          shrinkWrap: true,
-//          children: list,
-//        ),
-//      ),
-//    );
+    final DSActionSheetStyles _styles = styles ?? DSActionSheetStyles();
+
     final Widget content = DSView(
       styles: DSViewStyles(
           flexDirection: DSViewStylesFlexDirection.column,
@@ -165,23 +154,15 @@ class DSActionSheet {
       children: [
         if (title != null || closeable)
           DSView(
-            styles: DSViewStyles(
-              height: 50,
-              justifyContentSize: DSViewStylesJustifyContentSize.max,
-              alignItems: DSViewStylesAlignItems.center,
-            ),
+            styles: _styles.getTitleContainerStyles(),
             children: [
               DSView(
-                styles: DSViewStyles(
-                    paddingLeft: closeable ? 50 : 0,
-                    justifyContent: DSViewStylesJustifyContent.center,
-                    alignItems: DSViewStylesAlignItems.center,
-                    flex: 1),
+                styles: _styles.getTitleBackgroundStyles(closeable),
                 children: [
                   if (title != null)
                     DSTextView(
                       text: title,
-                      styles: titleStyles,
+                      styles: _styles.getTitleStyles(),
                     )
                 ],
               ),
@@ -197,69 +178,69 @@ class DSActionSheet {
                   child: closeWidget ??
                       DSIcon(
                         DSIcons.close,
-                        size: 20,
-                        color: Colors.black,
+                        size: _styles.activeTheme.iconSize,
+                        color: _styles.activeTheme.iconColor,
                         styles: DSViewStyles(paddingRight: 20, paddingLeft: 10),
                       ),
                 )
             ],
           ),
-          child ?? Container(
-            constraints: const BoxConstraints(
-              maxHeight: 200
-            ),
-            child: MediaQuery.removePadding(
-              context: getx.Get.context!,
-              removeTop: true,
-              removeBottom: true,
-              child: ListView.builder(
-                itemCount: (actions ?? []).length,
-                shrinkWrap:true,
-                itemBuilder: (context,index){
-                  return GestureDetector(
-                    onTap: (){
-                      if(select != null && actions![index].disabled!){
-                        select(index);
-                      }
-                    },
-                    child: DSView(
-                      styles: DSViewStyles(
-                          flexDirection: DSViewStylesFlexDirection.column,
-                          justifyContent: DSViewStylesJustifyContent.center,
-                          alignItems: DSViewStylesAlignItems.center,
-                          justifyContentSize: DSViewStylesJustifyContentSize.max,
-                          paddingVertical: 10,
-                          borderTopLeftRadius: (round && (title == null && !closeable) && index == 0) ? 20 : 0,
-                          borderTopRightRadius: (round && (title == null && !closeable) && index == 0) ? 20 : 0,
+        child ??
+            Container(
+              constraints:
+                  BoxConstraints(maxHeight: _styles.activeTheme.maxHeight!),
+              child: MediaQuery.removePadding(
+                context: getx.Get.context!,
+                removeTop: true,
+                removeBottom: true,
+                child: ListView.builder(
+                  itemCount: (actions ?? []).length,
+                  shrinkWrap: true,
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        if (select != null && actions![index].disabled!) {
+                          select(index);
+                        }
+                      },
+                      child: DSView(
+                        styles: actions![index]._styles.getContainerStyles(
+                            _styles.activeTheme.borderRadius!,
+                            index,
+                            round,
+                            actions[index].title!,
+                            closeable),
+                        children: [
+                          DSTextView(
+                              text: actions[index].title,
+                              styles: actions[index]
+                                  ._styles
+                                  .getTitleStyles(actions[index].disabled!)),
+                          if (actions[index].description != null)
+                            DSView(
+                              styles: DSViewStyles(
+                                  marginTop: actions[index]
+                                      ._styles
+                                      .activeTheme
+                                      .spacing,
+                                  justifyContentSize:
+                                      DSViewStylesJustifyContentSize.min),
+                              children: [
+                                DSTextView(
+                                    text: actions[index].description,
+                                    styles: actions[index]
+                                        ._styles
+                                        .getDescriptionStyles(
+                                            actions[index].disabled!)),
+                              ],
+                            )
+                        ],
                       ),
-                      children: [
-                        DSTextView(text: actions![index].title, styles: actions[index].disabled! ? DSTextViewStyles(
-                          fontSize: 16
-                        ).merge(actions[index].titleStyles) : DSTextViewStyles(
-                          fontSize: 16,color: Colors.grey
-                        )),
-                        if(actions[index].subTitle != null)
-                          DSView(
-                            styles: DSViewStyles(
-                                marginTop: 10,
-                                justifyContentSize: DSViewStylesJustifyContentSize.min
-                            ),
-                            children: [
-                              DSTextView(text: actions[index].subTitle, styles:actions[index].disabled! ?  DSTextViewStyles(
-                                fontSize: 12,
-                                color: Colors.grey[400]
-                              ).merge(actions[index].subTitleStyles) : DSTextViewStyles(
-                                  fontSize: 12,color: Colors.grey
-                              )),
-                            ],
-                          )
-                      ],
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
-          ),
         if (cancelTitle != null)
           DSView(
             styles: DSViewStyles(
@@ -276,15 +257,10 @@ class DSActionSheet {
                 DSPopup.dismiss();
               }
             },
-            styles: DSViewStyles(
-              justifyContent: DSViewStylesJustifyContent.center,
-              alignItems: DSViewStylesAlignItems.center,
-              justifyContentSize: DSViewStylesJustifyContentSize.max,
-              height: 45,
-            ),
+            styles: _styles.getCancelContainerStyles(),
             child: DSTextView(
               text: cancelTitle,
-              styles: cancelStyles,
+              styles: _styles.getCancelStyles(),
             ),
           )
       ],
@@ -293,7 +269,9 @@ class DSActionSheet {
     DSPopup.show(
         child: content,
         position: DSPopupPosition.bottom,
-        styles: DSPopupStyles(containerStyles: DSViewStyles(borderRadius: round ? 20 : 0)),
+        styles: DSPopupStyles(
+            containerStyles: DSViewStyles(
+                borderRadius: round ? _styles.activeTheme.borderRadius : 0)),
         open: open,
         close: close,
         overlayClick: overlayClick);

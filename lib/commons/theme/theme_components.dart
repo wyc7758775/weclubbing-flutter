@@ -1,3 +1,5 @@
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_theme.dart';
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
@@ -9,6 +11,8 @@ import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
+import 'package:weclubbing/design_widgets/share_sheet/share_sheet_model_theme.dart';
+import 'package:weclubbing/design_widgets/share_sheet/share_sheet_theme.dart';
 import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 import 'package:weclubbing/design_widgets/steps/steps_theme.dart';
 import 'package:weclubbing/design_widgets/toast/toast_theme.dart';
@@ -37,11 +41,16 @@ class ThemeComponents {
     required this.sliderTheme,
 
     /// Action Components(反馈组件)
+    required this.actionSheetTheme,
+    required this.actionSheetModelTheme,
     required this.dialogTheme,
     required this.dropdownHeaderTheme,
     required this.dropdownMenuOptionTheme,
     required this.loadingTheme,
     required this.swipeCellTheme,
+    required this.notifyTheme,
+    required this.shareSheetTheme,
+    required this.shareSheetModelTheme,
 
     /// Display Components(展示组件)
     required this.badgeTheme,
@@ -106,6 +115,10 @@ class ThemeComponents {
 
   /// Action Components(反馈组件)
 
+  /// ActionSheet 动作面板
+  final DSActionSheetTheme actionSheetTheme;
+  final DSActionSheetModelTheme actionSheetModelTheme;
+
   /// Dialog弹出框
   final DSDialogTheme dialogTheme;
 
@@ -120,6 +133,13 @@ class ThemeComponents {
 
   /// SwipeCell 滑动单元格
   final DSSwipeCellTheme swipeCellTheme;
+
+  /// Notify 消息通知
+  final DSNotifyTheme notifyTheme;
+
+  /// ShareSheet 分享面板
+  final DSShareSheetTheme shareSheetTheme;
+  final DSShareSheetModelTheme shareSheetModelTheme;
 
   /// Display Components(展示组件)
 
@@ -177,11 +197,16 @@ class ThemeComponents {
         "DSSliderTheme": sliderTheme,
 
         /// Action Components(反馈组件)
+        "DSActionSheetTheme": actionSheetTheme,
+        "DSActionSheetModelTheme": actionSheetModelTheme,
         "DSDialogTheme": dialogTheme,
         "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSDropdownMenuOptionTheme": dropdownMenuOptionTheme,
         "DSLoadingTheme": loadingTheme,
         "DSSwipeCellTheme": swipeCellTheme,
+        "DSNotifyTheme": notifyTheme,
+        "DSShareSheetModelTheme": shareSheetModelTheme,
+        "DSShareSheetTheme": shareSheetTheme,
 
         /// Display Components(展示组件)
         "DSBadgeTheme": badgeTheme,

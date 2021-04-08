@@ -49,16 +49,16 @@ class DSDropdownMenuPopup extends StatefulWidget {
   final DSDropdownMenuOptionStyles? optionStyles;
 
   ///
-  const DSDropdownMenuPopup(
-      {Key? key,
-      @required this.controller,
-      @required this.menus,
-      this.animationMilliseconds = 500,
-      this.useOverlay = false,
-      this.dropdownMenuChanging,
-      this.dropdownMenuChanged,
-      this.optionStyles,})
-      : super(key: key);
+  const DSDropdownMenuPopup({
+    Key? key,
+    @required this.controller,
+    @required this.menus,
+    this.animationMilliseconds = 500,
+    this.useOverlay = false,
+    this.dropdownMenuChanging,
+    this.dropdownMenuChanged,
+    this.optionStyles,
+  }) : super(key: key);
 
   @override
   _DSDropDownMenuPopupState createState() => _DSDropDownMenuPopupState();
