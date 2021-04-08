@@ -61,7 +61,8 @@ class DesignWidgetExamplePageKeys {
   /// Action Components(反馈组件)
 
   /// Slider 滑块
-  static const String designWidgetActionSheetExample = 'designWidgetActionSheetExample';
+  static const String designWidgetActionSheetExample =
+      'designWidgetActionSheetExample';
 
   /// dialog 弹出框
   static const String designWidgetDailogExample = 'designWidgetDailogExample';
@@ -80,6 +81,10 @@ class DesignWidgetExamplePageKeys {
   /// Loading 加载
   static const String designWidgetLoadingExample =
       '/designWidgetLoadingExample';
+
+  /// SwipeCell 滑动单元格
+  static const String designWidgetSwipeCellExample =
+      '/designWidgetSwipeCellExample';
 
   /// Display Components(展示组件)
 

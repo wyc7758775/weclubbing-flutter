@@ -41,6 +41,7 @@ class ThemeComponents {
     required this.dropdownHeaderTheme,
     required this.dropdownMenuOptionTheme,
     required this.loadingTheme,
+    required this.swipeCellTheme,
 
     /// Display Components(展示组件)
     required this.badgeTheme,
@@ -114,7 +115,11 @@ class ThemeComponents {
   /// dropdownMenuOption 下拉菜单选项
   final DSDropdownMenuOptionTheme dropdownMenuOptionTheme;
 
+  /// Loading 加载
   final DSLoadingTheme loadingTheme;
+
+  /// SwipeCell 滑动单元格
+  final DSSwipeCellTheme swipeCellTheme;
 
   /// Display Components(展示组件)
 
@@ -176,6 +181,7 @@ class ThemeComponents {
         "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSDropdownMenuOptionTheme": dropdownMenuOptionTheme,
         "DSLoadingTheme": loadingTheme,
+        "DSSwipeCellTheme": swipeCellTheme,
 
         /// Display Components(展示组件)
         "DSBadgeTheme": badgeTheme,

@@ -352,19 +352,18 @@ final _themeComponents = ThemeComponents(
 
   /// Action Components(反馈组件)
   dialogTheme: DSDialogTheme(
-      titleColor:_themeColors.black,
+      titleColor: _themeColors.black,
       titleSize: 20.0,
       messageColor: _themeColors.gray_5,
       messageSize: 14.0,
-      cancelTitleColor:_themeColors.black,
-      cancelTitleSize:16.0,
-      confirmTitleColor:_themeColors.red,
-      confirmTitleSize:16.0,
-      backgroundColor:_themeColors.white,
-      borderRadius:20.0,
+      cancelTitleColor: _themeColors.black,
+      cancelTitleSize: 16.0,
+      confirmTitleColor: _themeColors.red,
+      confirmTitleSize: 16.0,
+      backgroundColor: _themeColors.white,
+      borderRadius: 20.0,
       width: 300.0,
-      padding: 20.0
-  ),
+      padding: 20.0),
   dropdownHeaderTheme: DSDropdownHeaderTheme(
     iconSize: 12.0,
     iconSelectedColor: _themeColors.red,
@@ -392,6 +391,17 @@ final _themeComponents = ThemeComponents(
     loadingColor: _themeColors.primary,
     loadingSize: 30,
     loadingCircularBackgroundColor: _themeColors.gray_5,
+  ),
+  swipeCellTheme: DSSwipeCellTheme(
+    swipeCellBackground: _themeColors.white,
+    swipeCellEditingContentWidth: 72.0,
+    swipeCellEditingIconSize: 20.0,
+    swipeCellEditingIconColor: _themeColors.gray_5,
+    swipeCellActionBackground: _themeColors.primary,
+    swipeCellActionIconSize: 20.0,
+    swipeCellActionIconColor: _themeColors.gray_5,
+    swipeCellActionTextFontSize: 20.0,
+    swipeCellActionTextColor: _themeColors.white,
   ),
 
   /// Display Components(展示组件)

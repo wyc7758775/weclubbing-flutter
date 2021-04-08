@@ -96,6 +96,10 @@ const List<ExampleModel> examples = [
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
   ),
+  ExampleModel(
+    'SwipeCell 滑动单元格',
+    DesignWidgetExamplePageKeys.designWidgetSwipeCellExample,
+  ),
 
   /// Display Components(展示组件)
   ExampleModel(
