@@ -1,3 +1,4 @@
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_theme.dart';
 import 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
@@ -41,6 +42,7 @@ class ThemeComponents {
 
     /// Action Components(反馈组件)
     required this.actionSheetTheme,
+    required this.actionSheetModelTheme,
     required this.dialogTheme,
     required this.dropdownHeaderTheme,
     required this.dropdownMenuOptionTheme,
@@ -113,6 +115,7 @@ class ThemeComponents {
 
   /// ActionSheet 动作面板
   final DSActionSheetTheme actionSheetTheme;
+  final DSActionSheetModelTheme actionSheetModelTheme;
 
   /// Dialog弹出框
   final DSDialogTheme dialogTheme;
@@ -186,6 +189,7 @@ class ThemeComponents {
 
         /// Action Components(反馈组件)
         "DSActionSheetTheme": actionSheetTheme,
+        "DSActionSheetModelTheme": actionSheetModelTheme,
         "DSDialogTheme": dialogTheme,
         "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSDropdownMenuOptionTheme": dropdownMenuOptionTheme,

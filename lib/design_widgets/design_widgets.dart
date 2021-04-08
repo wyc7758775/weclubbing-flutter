@@ -112,6 +112,11 @@ export 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_popup.dart
 
 /// Action Components(反馈组件)
 
+/// ActionSheet 动作面板
+export 'package:weclubbing/design_widgets/action_sheet/action_sheet.dart';
+export 'package:weclubbing/design_widgets/action_sheet/action_sheet_styles.dart';
+export 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
+
 /// Loading 加载图标
 export 'package:weclubbing/design_widgets/loading/loading_theme.dart';
 export 'package:weclubbing/design_widgets/loading/loading_styles.dart';
@@ -120,6 +125,13 @@ export 'package:weclubbing/design_widgets/loading/activity_indicator.dart';
 export 'package:weclubbing/design_widgets/loading/circular.dart';
 export 'package:weclubbing/design_widgets/loading/spinner.dart';
 export 'package:weclubbing/design_widgets/loading/loading.dart';
+
+/// ShareSheet 分享面板
+export 'package:weclubbing/design_widgets/share_sheet/share_sheet.dart';
+export 'package:weclubbing/design_widgets/share_sheet/share_sheet_model_styles.dart';
+export 'package:weclubbing/design_widgets/share_sheet/share_sheet_model_theme.dart';
+export 'package:weclubbing/design_widgets/share_sheet/share_sheet_styles.dart';
+export 'package:weclubbing/design_widgets/share_sheet/share_sheet_theme.dart';
 
 /// Display Components(展示组件)
 

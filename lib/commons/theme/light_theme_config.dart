@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:weclubbing/commons/theme/theme_config.dart';
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_theme.dart';
 import 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
@@ -364,7 +365,14 @@ final _themeComponents = ThemeComponents(
     maxHeight: 200.0,
     titleHeight: 50.0,
     cancelHeight: 50.0,
-      borderRadius: 20.0,
+    borderRadius: 20.0,
+  ),
+  actionSheetModelTheme: DSActionSheetModelTheme(
+    titleSize: 16.0,
+    descriptionColor: _themeColors.gray_5,
+    descriptionSize: 12.0,
+    titleColor: _themeColors.black,
+    spacing: 10.0,
   ),
   dialogTheme: DSDialogTheme(
       titleColor: _themeColors.black,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing/design_widgets/action_sheet/action_sheet.dart';
+import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_styles.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
 import 'package:weclubbing/design_widgets/view/view_styles.dart';
@@ -123,11 +124,11 @@ class ActionSheetExample extends GetView<dynamic>
           title: "标题",
           cancelTitle: "取消",
           actions: [
-            DSActionModel(title: "选项A",subTitle: "副标题1"),
-            DSActionModel(title: "选项B",subTitle: "副标题2"),
-            DSActionModel(title: "选项C",subTitle: "副标题3"),
-            DSActionModel(title: "选项D",subTitle: "副标题4"),
-            DSActionModel(title: "选项E",subTitle: "副标题5"),
+            DSActionModel(title: "选项A",description: "副标题1"),
+            DSActionModel(title: "选项B",description: "副标题2"),
+            DSActionModel(title: "选项C",description: "副标题3"),
+            DSActionModel(title: "选项D",description: "副标题4"),
+            DSActionModel(title: "选项E",description: "副标题5"),
           ],
         );
         break;
@@ -135,20 +136,26 @@ class ActionSheetExample extends GetView<dynamic>
         DSActionSheet.show(
           title: "标题",
           cancelTitle: "取消",
-          titleStyles: DSTextViewStyles(
-            color: Colors.red
+          styles: DSActionSheetStyles(
+            titleStyles: DSTextViewStyles(
+                color: Colors.red
+            ),
           ),
           select: (index){
             DSToast.showmessage(index.toString());
           },
           actions: [
-            DSActionModel(title: "选项A",subTitle: "副标题1",titleStyles: DSTextViewStyles(
-              color: Colors.green
+            DSActionModel(title: "选项A",description: "副标题1",styles: DSActionSheetModelStyles(
+                descriptionStyles: DSTextViewStyles(
+                    color: Colors.green
+                )
             )),
-            DSActionModel(title: "选项B",subTitle: "副标题2",subTitleStyles: DSTextViewStyles(
-                color: Colors.blue
+            DSActionModel(title: "选项B",description: "副标题2",styles: DSActionSheetModelStyles(
+                descriptionStyles: DSTextViewStyles(
+                    color: Colors.blue
+                )
             )),
-            DSActionModel(title: "选项C",subTitle: "副标题3",disabled: false),
+            DSActionModel(title: "选项C",description: "副标题3",disabled: false),
           ],
         );
         break;
