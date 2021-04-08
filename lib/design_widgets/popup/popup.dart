@@ -47,6 +47,9 @@ class DSPopup {
     Function? iconClick,
     required Widget child,
   }) {
+
+    print("temp");
+
     Navigator.push<dynamic>(
         getx.Get.context!,
         PopRoute<dynamic>(
@@ -132,6 +135,8 @@ class _DSPopupViewState extends State<DSPopupView>
 
   final GlobalKey _key = GlobalKey();
 
+  bool isClose = false;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -149,6 +154,9 @@ class _DSPopupViewState extends State<DSPopupView>
 
     controller!.addStatusListener((status) {
       if (status == AnimationStatus.dismissed) {
+
+        print("dismissed");
+
         Navigator.pop(context);
         if (widget.close != null) {
           widget.close!();
@@ -229,7 +237,11 @@ class _DSPopupViewState extends State<DSPopupView>
           if (widget.overlayClick != null) {
             widget.overlayClick!();
           } else {
-            dismiss();
+            if(!isClose){
+              print("close");
+              isClose = true;
+              dismiss();
+            }
           }
         },
         child: AnimatedOpacity(
@@ -265,7 +277,7 @@ class _DSPopupViewState extends State<DSPopupView>
   }
 
   void dismiss() {
-    controller!.reverse();
+      controller!.reverse();
   }
 }
 

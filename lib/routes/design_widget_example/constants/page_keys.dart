@@ -83,6 +83,9 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetLoadingExample =
       '/designWidgetLoadingExample';
 
+  /// Notify 消息提示
+  static const String designWidgetNotifyExample = '/designWidgetNotifyExample';
+
   /// shareShare 分享面板
   static const String designWidgetShareSheetExample =
       "designWidgetShareSheetExample";

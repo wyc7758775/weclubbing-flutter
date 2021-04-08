@@ -47,6 +47,7 @@ class ThemeComponents {
     required this.dropdownHeaderTheme,
     required this.dropdownMenuOptionTheme,
     required this.loadingTheme,
+    required this.notifyTheme,
     required this.shareSheetTheme,
     required this.shareSheetModelTheme,
 
@@ -128,6 +129,9 @@ class ThemeComponents {
 
   final DSLoadingTheme loadingTheme;
 
+  /// Notify 消息通知
+  final DSNotifyTheme notifyTheme;
+
   /// ShareSheet 分享面板
   final DSShareSheetTheme shareSheetTheme;
   final DSShareSheetModelTheme shareSheetModelTheme;
@@ -194,6 +198,7 @@ class ThemeComponents {
         "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSDropdownMenuOptionTheme": dropdownMenuOptionTheme,
         "DSLoadingTheme": loadingTheme,
+        "DSNotifyTheme": notifyTheme,
         "DSShareSheetModelTheme": shareSheetModelTheme,
         "DSShareSheetTheme": shareSheetTheme,
 

@@ -74,28 +74,64 @@ class DSPopOverOptions {
 
 ///气泡
 class DSPopOver {
+  /// 展示气泡
+  static void show(
+      {required GlobalKey target,
+      Widget? view,
+      List<DSPopOverOptions>? options,
+      bool? useOverlay,
+      DSPopOverArrowPosition? position,
+      Function? onClose,
+      PaintingStyle? paint,
+      DSPopOverStyles? styles,
+      DSPopOverColorTheme? colorTheme,
+      Function? onCellClick}) {
+    DSPopOverUtil().show(
+      target: target,
+      view: view,
+      options: options,
+      useOverlay: useOverlay,
+      position: position,
+      onClose: onClose,
+      paint: paint,
+      styles: styles,
+      colorTheme: colorTheme,
+      onCellClick: onCellClick,
+    );
+  }
+}
+
+///气泡
+class DSPopOverUtil {
   /// 遮罩层状态类
   OverlayState? _overlayState;
+
   /// 遮罩组件
   OverlayEntry? _overlayEntry;
 
   /// 气泡左坐标
   double? left;
+
   /// 气泡上坐标
   double? top;
+
   /// 自定义展示组件
   Widget? view;
+
   /// 展示内容
   List<DSPopOverOptions>? options;
+
   /// 是否使用遮罩背景
   bool? useOverlay;
+
   /// 箭头位置
   DSPopOverArrowPosition? position;
+
   /// 画笔，实心或者边框
   PaintingStyle? paint;
+
   /// 样式
   DSPopOverStyles? styles;
-
 
   /// 关闭回调
   Function? onClose;
@@ -115,15 +151,15 @@ class DSPopOver {
   /// 气泡key，用于调用关闭
   GlobalKey<_BubbleWidgetState>? _bubbleKey;
 
-  static final DSPopOver _singleton = DSPopOver._getInstance();
+  static final DSPopOverUtil _singleton = DSPopOverUtil._getInstance();
 
   /// 工厂
-  factory DSPopOver() {
+  factory DSPopOverUtil() {
     return _singleton;
   }
 
   /// 单例
-  DSPopOver._getInstance() {
+  DSPopOverUtil._getInstance() {
     final GlobalKey<NavigatorState> key = getx.Get.key!;
 
     final NavigatorState state = key.currentState!;
@@ -195,7 +231,6 @@ class DSPopOver {
   void create() {
     _bubbleKey = GlobalKey();
     _overlayEntry = OverlayEntry(builder: (BuildContext context) {
-
       final Widget temp = GestureDetector(
         onTap: () {
           close();
@@ -327,17 +362,21 @@ class DSPopOver {
 
 /// 气泡组件
 class BubbleWidget extends StatefulWidget {
-
   /// 捕获大小后回调
   Function(double, double, double)? sizeBack;
+
   /// 关闭动画执行完毕后回调
   Function? close;
+
   /// 箭头位置
   DSPopOverArrowPosition? position;
+
   /// 气泡主题
   DSPopOverColorTheme? colorTheme;
+
   ///展示组件
   Widget? child;
+
   ///样式
   DSPopOverStyles? styles;
 

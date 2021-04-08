@@ -71,7 +71,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                       text: "浅色风格",
                       type: DSButtonType.success,
                       onPress: () {
-                        DSPopOver().show(
+                        DSPopOver.show(
                             target: _key1,
                             position: DSPopOverArrowPosition.bottomLeft,
                             styles: DSPopOverStyles(),
@@ -86,7 +86,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                       type: DSButtonType.success,
                       text: "深色风格",
                       onPress: () {
-                        DSPopOver().show(
+                        DSPopOver.show(
                             target: _key2,
                             position: DSPopOverArrowPosition.bottomLeft,
                             colorTheme: DSPopOverColorTheme.dark,
@@ -134,7 +134,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                       text: "展示图标",
                       type: DSButtonType.success,
                       onPress: () {
-                        DSPopOver().show(
+                        DSPopOver.show(
                             target: _key4,
                             useOverlay: false,
                             position: DSPopOverArrowPosition.bottomLeft,
@@ -153,7 +153,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                       type: DSButtonType.success,
                       text: "禁用选项",
                       onPress: () {
-                        DSPopOver().show(
+                        DSPopOver.show(
                             target: _key5,
                             useOverlay: false,
                             position: DSPopOverArrowPosition.bottomLeft,
@@ -188,7 +188,7 @@ class PopOverExample extends GetView<dynamic> with PopOverExampleStyles {
                       text: "自定义内容",
                       type: DSButtonType.success,
                       onPress: () {
-                        DSPopOver().show(
+                        DSPopOver.show(
                             target: _key6,
                             useOverlay: false,
                             position: DSPopOverArrowPosition.bottomLeft,
@@ -269,7 +269,7 @@ class _BottomViewState extends State<BottomView> {
                 itemBuilder: (context, index) {
                   return DSTouchable(
                     onPress: () {
-                      DSPopOver().show(
+                      DSPopOver.show(
                           colorTheme: DSPopOverColorTheme.dark,
                           target: _key3,
                           useOverlay: false,

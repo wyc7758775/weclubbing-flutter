@@ -116,6 +116,8 @@ export 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_popup.dart
 export 'package:weclubbing/design_widgets/action_sheet/action_sheet.dart';
 export 'package:weclubbing/design_widgets/action_sheet/action_sheet_styles.dart';
 export 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
+export 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_styles.dart';
+export 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_theme.dart';
 
 /// Loading 加载图标
 export 'package:weclubbing/design_widgets/loading/loading_theme.dart';
@@ -125,6 +127,10 @@ export 'package:weclubbing/design_widgets/loading/activity_indicator.dart';
 export 'package:weclubbing/design_widgets/loading/circular.dart';
 export 'package:weclubbing/design_widgets/loading/spinner.dart';
 export 'package:weclubbing/design_widgets/loading/loading.dart';
+
+export 'package:weclubbing/design_widgets/notify/notify.dart';
+export 'package:weclubbing/design_widgets/notify/notify_styles.dart';
+export 'package:weclubbing/design_widgets/notify/notify_theme.dart';
 
 /// ShareSheet 分享面板
 export 'package:weclubbing/design_widgets/share_sheet/share_sheet.dart';

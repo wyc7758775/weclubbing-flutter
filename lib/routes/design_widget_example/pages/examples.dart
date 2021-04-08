@@ -89,12 +89,16 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample2,
   ),
   ExampleModel(
-    'pop_over',
+    'pop_over 气泡',
     DesignWidgetExamplePageKeys.designWidgetPopupOverExample,
   ),
   ExampleModel(
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
+  ),
+  ExampleModel(
+    'Notify 消息通知',
+    DesignWidgetExamplePageKeys.designWidgetNotifyExample,
   ),
   ExampleModel(
     'ShareSheet 分享面板',

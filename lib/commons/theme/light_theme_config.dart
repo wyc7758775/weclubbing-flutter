@@ -1,26 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:weclubbing/commons/theme/theme_config.dart';
-import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_theme.dart';
-import 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
-import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
-import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
-import 'package:weclubbing/design_widgets/dialog/dialog_theme.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.dart';
-import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_theme.dart';
-import 'package:weclubbing/design_widgets/image/image_theme.dart';
-import 'package:weclubbing/design_widgets/pop_over/pop_over.dart';
-import 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
-import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
-import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
-import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
-import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
-import 'package:weclubbing/design_widgets/share_sheet/share_sheet_model_theme.dart';
-import 'package:weclubbing/design_widgets/share_sheet/share_sheet_theme.dart';
-import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
-import 'package:weclubbing/design_widgets/steps/steps_theme.dart';
-import 'package:weclubbing/design_widgets/toast/toast_theme.dart';
 
 final _themeColors = ThemeColors(
   primary: const Color(0xFF2F95FB),
@@ -414,6 +395,14 @@ final _themeComponents = ThemeComponents(
     loadingColor: _themeColors.primary,
     loadingSize: 30,
     loadingCircularBackgroundColor: _themeColors.gray_5,
+  ),
+  notifyTheme: DSNotifyTheme(
+    primaryColor: _themeColors.blue,
+    successColor: _themeColors.green,
+    dangerColor: _themeColors.red,
+    warningColor: _themeColors.orange,
+    labelSize: 16.0,
+    labelColor: _themeColors.white,
   ),
   shareSheetTheme: DSShareSheetTheme(
     marginLeft: 40.0,
