@@ -47,6 +47,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
   ),
   ExampleModel(
+    'DatetimePicker 时间选择',
+    DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  ),
+  ExampleModel(
     'Picker 选择器',
     DesignWidgetExamplePageKeys.designWidgetPickerExample,
   ),

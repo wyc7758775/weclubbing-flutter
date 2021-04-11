@@ -20,12 +20,12 @@ class Model {
 ///
 @GetXRouteGetPage(
     name: DesignWidgetExamplePageKeys.designWidgetSwipeCellExample)
-class SwipeActionPage extends StatefulWidget {
+class SwipeCellExample extends StatefulWidget {
   @override
-  _SwipeActionPageState createState() => _SwipeActionPageState();
+  _SwipeCellExampleState createState() => _SwipeCellExampleState();
 }
 
-class _SwipeActionPageState extends State<SwipeActionPage> {
+class _SwipeCellExampleState extends State<SwipeCellExample> {
   List<Model> list = List.generate(30, (index) {
     return Model()..index = index;
   });

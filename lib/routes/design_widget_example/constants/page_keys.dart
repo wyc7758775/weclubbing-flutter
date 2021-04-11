@@ -40,6 +40,10 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetCheckboxExample =
       'designWidgetCheckboxExample';
 
+  /// DatetimePicker 时间选择
+  static const String designWidgetDatetimePickerExample =
+      "designWidgetDatetimePickerExample";
+
   /// Picker 选择器
   static const String designWidgetPickerExample = "designWidgetPickerExample";
 

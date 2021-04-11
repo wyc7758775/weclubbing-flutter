@@ -76,12 +76,8 @@ import 'package:weclubbing/routes/user/pages/user_page.dart' as module_35;
 import 'package:weclubbing/routes/user/bindings/user_binding.dart' as module_36;
 import 'package:weclubbing/routes/sign/pages/sign_in.dart' as module_37;
 import 'package:weclubbing/routes/sign/bindings/sign_binding.dart' as module_38;
-import 'package:weclubbing/routes/design_widget_example/pages/action_sheet_example.dart'
-    as module_35;
-import 'package:weclubbing/routes/design_widget_example/pages/share_sheet_example.dart'
-    as module_36;
-import 'package:weclubbing/routes/design_widget_example/pages/notify_example.dart'
-    as module_37;
+import 'package:weclubbing/routes/design_widget_example/pages/datetime_picker_example.dart'
+    as module_39;
 
 class GetXRoutePages {
   final pages = [
@@ -188,7 +184,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: '/designWidgetSwipeCellExample',
-      page: () => module_10.SwipeActionPage(),
+      page: () => module_10.SwipeCellExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
@@ -511,20 +507,8 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetShareSheetExample',
-      page: () => module_36.ShareSheetExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      maintainState: true,
-      opaque: true,
-      fullscreenDialog: false,
-      binding: null,
-      bindings: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetNotifyExample',
-      page: () => module_37.NotifyExample(),
+      name: 'designWidgetDatetimePickerExample',
+      page: () => module_39.DatetimePickerExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,
