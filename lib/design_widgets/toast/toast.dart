@@ -165,14 +165,12 @@ class DSToastView {
     return _singleton;
   }
 
-  DSToastView._getInstance(){
-
+  DSToastView._getInstance() {
     final GlobalKey<NavigatorState> key = getx.Get.key!;
 
     final NavigatorState state = key.currentState!;
 
     overlayState = state.overlay;
-
   }
 
   OverlayState? overlayState;
@@ -230,7 +228,6 @@ class DSToastView {
   }
 
   void showToast() {
-
     gravity = gravity ?? DSToastAlign.center;
 
     duration = duration ?? DSToastTime.short;
@@ -257,17 +254,14 @@ class DSToastView {
             styles: styles),
       );
 
-      if(through ?? true){
-
+      if (through ?? true) {
         return DSToastWidget(
             widget: WillPopScope(
               onWillPop: _willPop,
               child: temp,
             ),
             gravity: gravity ?? DSToastAlign.center);
-
-      }else{
-
+      } else {
         return DSToastWidget(
             widget: WillPopScope(
               onWillPop: _willPop,
@@ -277,9 +271,7 @@ class DSToastView {
               ),
             ),
             gravity: gravity ?? DSToastAlign.center);
-
       }
-
     });
 
     overlayState!.insert(_overlayEntry!);
@@ -293,10 +285,10 @@ class DSToastView {
       IconData? icon,
       bool? showLoading,
       DSToastStyles? styles}) {
-
     final DSToastStyles _styles = styles ?? DSToastStyles();
 
-    final bool showIcon = icon != null || widget != null || (showLoading ?? false);
+    final bool showIcon =
+        icon != null || widget != null || (showLoading ?? false);
 
     return Container(
         alignment: Alignment.center,
@@ -314,7 +306,8 @@ class DSToastView {
             children: [
               DSView(
                 styles: DSViewStyles(
-                    marginBottom: (showIcon && (message ?? "").isNotEmpty) ? 20 : 0,
+                    marginBottom:
+                        (showIcon && (message ?? "").isNotEmpty) ? 20 : 0,
                     flexDirection: DSViewStylesFlexDirection.column,
                     justifyContentSize: DSViewStylesJustifyContentSize.min),
                 children: [

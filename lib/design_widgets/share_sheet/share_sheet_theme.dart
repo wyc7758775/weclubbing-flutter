@@ -15,13 +15,15 @@ class DSShareSheetTheme {
     double? marginLeft,
   }) {
     return DSShareSheetTheme(
-        marginLeft: marginLeft ?? this.marginLeft,);
+      marginLeft: marginLeft ?? this.marginLeft,
+    );
   }
 
   /// 合并
   DSShareSheetTheme merge(DSShareSheetTheme? other) {
     return copyWith(
-      marginLeft: other?.marginLeft,);
+      marginLeft: other?.marginLeft,
+    );
   }
 
   /// 属性值
@@ -35,6 +37,6 @@ class DSShareSheetTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "marginLeft": marginLeft,
-  };
+        "marginLeft": marginLeft,
+      };
 }

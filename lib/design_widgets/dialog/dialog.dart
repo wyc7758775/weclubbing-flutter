@@ -6,7 +6,6 @@ import '../design_widgets.dart';
 
 ///对话框
 class DSDialog {
-
   /// 弹出框
   static void showMessage({
     String? title,
@@ -95,10 +94,9 @@ class DSDialog {
         });
   }
 
-  static void dismiss(){
+  static void dismiss() {
     Navigator.pop(getx.Get.context!);
   }
-
 }
 
 /// dialog 弹出框
@@ -227,39 +225,41 @@ class _DSDialogViewState extends State<DSDialogView>
                     child: DSView(
                       styles: widget._styles.getContainerStyles(),
                       children: [
-                        widget.child ?? DSView(
-                          styles: DSViewStyles(
-                              flexDirection: DSViewStylesFlexDirection.column,
-                              padding: 20),
-                          children: [
-                            if (widget.title != null)
-                              DSView(
-                                styles: DSViewStyles(
-                                    justifyContent:
-                                        DSViewStylesJustifyContent.center,
-                                    height: 45),
-                                children: [
-                                  DSTextView(
-                                    text: widget.title,
-                                    styles: widget._styles.getTitleStyles(),
-                                  )
-                                ],
-                              ),
+                        widget.child ??
                             DSView(
                               styles: DSViewStyles(
-                                  justifyContent:
-                                      DSViewStylesJustifyContent.center,
-                                  flexWrap: DSViewStylesFlexWrap.wrap,
-                                  paddingVertical: 5),
+                                  flexDirection:
+                                      DSViewStylesFlexDirection.column,
+                                  padding: 20),
                               children: [
-                                DSTextView(
-                                  text: widget.message,
-                                  styles: widget._styles.getMessageStyles(),
-                                )
+                                if (widget.title != null)
+                                  DSView(
+                                    styles: DSViewStyles(
+                                        justifyContent:
+                                            DSViewStylesJustifyContent.center,
+                                        height: 45),
+                                    children: [
+                                      DSTextView(
+                                        text: widget.title,
+                                        styles: widget._styles.getTitleStyles(),
+                                      )
+                                    ],
+                                  ),
+                                DSView(
+                                  styles: DSViewStyles(
+                                      justifyContent:
+                                          DSViewStylesJustifyContent.center,
+                                      flexWrap: DSViewStylesFlexWrap.wrap,
+                                      paddingVertical: 5),
+                                  children: [
+                                    DSTextView(
+                                      text: widget.message,
+                                      styles: widget._styles.getMessageStyles(),
+                                    )
+                                  ],
+                                ),
                               ],
                             ),
-                          ],
-                        ),
                         if (widget.isConfirm) getConfirm() else getAction()
                       ],
                     ),
@@ -309,7 +309,7 @@ class _DSDialogViewState extends State<DSDialogView>
           DSView(
             styles: DSViewStyles(
               flex: 1,
-              borderTopWidth: widget.confirmWidget == null ? 1 : null ,
+              borderTopWidth: widget.confirmWidget == null ? 1 : null,
               borderColor: Colors.grey[200],
               height: 50,
               justifyContent: DSViewStylesJustifyContent.center,

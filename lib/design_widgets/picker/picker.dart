@@ -127,6 +127,9 @@ class _DSPicker extends State<DSPicker> {
   /// 选中的值下标数组
   List<int> _indexes = [];
 
+  /// 项是否有更改
+  bool _isItemChanged = false;
+
   /// 更新状态
   void changeState({
     bool initState = false,
@@ -349,6 +352,7 @@ class _DSPicker extends State<DSPicker> {
 
   void handleItemChanged(
       List<DSPickerDataItem> items, int itemIndex, int selectedIndex) {
+    _isItemChanged = true;
     _values[itemIndex] =
         items.length >= selectedIndex + 1 ? items[selectedIndex].value : null;
     _indexes[itemIndex] = selectedIndex;
@@ -359,8 +363,11 @@ class _DSPicker extends State<DSPicker> {
 
   void handleChanged() {
     final isScrolling = _scrollingStatuses.contains(true);
-    if (!isScrolling && widget.onChange != null) {
-      widget.onChange!(_values, _indexes);
+    if (!isScrolling && _isItemChanged) {
+      _isItemChanged = false;
+      if (widget.onChange != null) {
+        widget.onChange!(_values, _indexes);
+      }
     }
   }
 

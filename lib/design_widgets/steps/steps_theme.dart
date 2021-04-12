@@ -63,8 +63,7 @@ class DSStepsTheme {
         activePointColor: activePointColor ?? this.activePointColor,
         pointSize: pointSize ?? this.pointSize,
         activePointSize: activePointSize ?? this.activePointSize,
-        spacing: spacing ?? this.spacing
-    );
+        spacing: spacing ?? this.spacing);
   }
 
   /// 合并
@@ -78,8 +77,7 @@ class DSStepsTheme {
         activePointColor: other?.activePointColor,
         pointSize: other?.pointSize,
         activePointSize: other?.activePointSize,
-        spacing: other?.spacing
-    );
+        spacing: other?.spacing);
   }
 
   /// 属性值
@@ -93,14 +91,14 @@ class DSStepsTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "finishLineColor": finishLineColor,
-    "unFinishLineColor": unFinishLineColor,
-    "lineWidth": lineWidth,
-    "finishPointColor": finishPointColor,
-    "unFinishPointColor": unFinishPointColor,
-    "activePointColor": activePointColor,
-    "pointWidth": pointSize,
-    "activePointWidth": activePointSize,
-    "spacing": spacing
-  };
+        "finishLineColor": finishLineColor,
+        "unFinishLineColor": unFinishLineColor,
+        "lineWidth": lineWidth,
+        "finishPointColor": finishPointColor,
+        "unFinishPointColor": unFinishPointColor,
+        "activePointColor": activePointColor,
+        "pointWidth": pointSize,
+        "activePointWidth": activePointSize,
+        "spacing": spacing
+      };
 }

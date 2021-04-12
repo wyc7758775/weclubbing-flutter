@@ -37,7 +37,7 @@ class DropdownMenuExample extends GetView<dynamic> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InkWell(
-                  onTap: (){
+                  onTap: () {
                     _dropdownMenuController.hide();
                   },
                   child: Container(
@@ -48,10 +48,8 @@ class DropdownMenuExample extends GetView<dynamic> {
                 ),
                 DSDropdownHeader(
                   align: DSDropdownHeaderAlign.expanded,
-                  styles: DSDropdownHeaderStyles(
-                    containerStyles: DSViewStyles(
-                    )
-                  ),
+                  styles:
+                      DSDropdownHeaderStyles(containerStyles: DSViewStyles()),
                   items: [
                     DSDropDownHeaderItem('全城'),
                     DSDropDownHeaderItem(temp),
@@ -61,23 +59,29 @@ class DropdownMenuExample extends GetView<dynamic> {
                   controller: _dropdownMenuController,
                 ),
                 Container(
-                    width: MediaQuery.of(context).size.width,height: 200,color: Colors.yellow
-                ),
+                    width: MediaQuery.of(context).size.width,
+                    height: 200,
+                    color: Colors.yellow),
                 Container(
-                    width: MediaQuery.of(context).size.width,height: 200,color: Colors.orange
-                ),
+                    width: MediaQuery.of(context).size.width,
+                    height: 200,
+                    color: Colors.orange),
                 Container(
-                    width: MediaQuery.of(context).size.width,height: 200,color: Colors.green
-                ),
+                    width: MediaQuery.of(context).size.width,
+                    height: 200,
+                    color: Colors.green),
                 Container(
-                    width: MediaQuery.of(context).size.width,height: 200,color: Colors.grey
-                ),
+                    width: MediaQuery.of(context).size.width,
+                    height: 200,
+                    color: Colors.grey),
                 Container(
-                    width: MediaQuery.of(context).size.width,height: 200,color: Colors.blue
-                ),
+                    width: MediaQuery.of(context).size.width,
+                    height: 200,
+                    color: Colors.blue),
                 Container(
-                    width: MediaQuery.of(context).size.width,height: 200,color: Colors.black
-                ),
+                    width: MediaQuery.of(context).size.width,
+                    height: 200,
+                    color: Colors.black),
               ],
             ),
           ),
@@ -85,13 +89,11 @@ class DropdownMenuExample extends GetView<dynamic> {
             useOverlay: true,
             controller: _dropdownMenuController,
             animationMilliseconds: 300,
-            dropdownMenuChanging: (isShow, index) {
-            },
-            dropdownMenuChanged: (isShow, index) {
-            },
+            dropdownMenuChanging: (isShow, index) {},
+            dropdownMenuChanged: (isShow, index) {},
             menus: [
               DSDropdownMenuPopupBuilder(
-                  options: ["a","b","c"],
+                options: ["a", "b", "c"],
 //                  dropDownWidget: Container(
 //                    height: 320,
 //                    width: MediaQuery.of(context).size.width,
@@ -99,8 +101,7 @@ class DropdownMenuExample extends GetView<dynamic> {
 //                  )
               ),
               DSDropdownMenuPopupBuilder(
-                optionClick: (index){
-                },
+                  optionClick: (index) {},
                   dropDownWidget: Container(
                     height: 320,
                     width: MediaQuery.of(context).size.width,
@@ -108,10 +109,10 @@ class DropdownMenuExample extends GetView<dynamic> {
                   )),
               DSDropdownMenuPopupBuilder(
                   dropDownWidget: Container(
-                    height: 360,
-                    width: MediaQuery.of(context).size.width,
-                    color: Colors.blue,
-                  )),
+                height: 360,
+                width: MediaQuery.of(context).size.width,
+                color: Colors.blue,
+              )),
             ],
           )
         ],

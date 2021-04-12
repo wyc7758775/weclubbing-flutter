@@ -52,6 +52,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
   ),
   ExampleModel(
+    'DatetimePicker 时间选择',
+    DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  ),
+  ExampleModel(
     'Picker 选择器',
     DesignWidgetExamplePageKeys.designWidgetPickerExample,
   ),
@@ -100,6 +104,10 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
+  ),
+  ExampleModel(
+    'SwipeCell 滑动单元格',
+    DesignWidgetExamplePageKeys.designWidgetSwipeCellExample,
   ),
   ExampleModel(
     'Notify 消息通知',

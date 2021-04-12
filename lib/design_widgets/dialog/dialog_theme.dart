@@ -81,8 +81,7 @@ class DSDialogTheme {
         backgroundColor: backgroundColor ?? this.backgroundColor,
         borderRadius: borderRadius ?? this.borderRadius,
         width: width ?? this.width,
-        padding: padding
-    );
+        padding: padding);
   }
 
   /// 合并
@@ -99,8 +98,7 @@ class DSDialogTheme {
         backgroundColor: other?.backgroundColor,
         borderRadius: other?.borderRadius,
         width: other?.width,
-        padding: other?.padding
-    );
+        padding: other?.padding);
   }
 
   /// 属性值
@@ -114,17 +112,17 @@ class DSDialogTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "titleColor": titleColor,
-    "titleSize": titleSize,
-    "messageColor": messageColor,
-    "messageSize": messageSize,
-    "cancelTitleColor": cancelTitleColor,
-    "cancelTitleSize": cancelTitleSize,
-    "confirmTitleColor": confirmTitleColor,
-    "confirmTitleSize": confirmTitleSize,
-    "backgroundColor": backgroundColor,
-    "borderRadius": borderRadius,
-    "width": width,
-    "padding": padding
-  };
+        "titleColor": titleColor,
+        "titleSize": titleSize,
+        "messageColor": messageColor,
+        "messageSize": messageSize,
+        "cancelTitleColor": cancelTitleColor,
+        "cancelTitleSize": cancelTitleSize,
+        "confirmTitleColor": confirmTitleColor,
+        "confirmTitleSize": confirmTitleSize,
+        "backgroundColor": backgroundColor,
+        "borderRadius": borderRadius,
+        "width": width,
+        "padding": padding
+      };
 }

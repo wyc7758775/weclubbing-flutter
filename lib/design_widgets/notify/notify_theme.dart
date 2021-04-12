@@ -31,20 +31,22 @@ class DSNotifyTheme {
   });
 
   /// 复制
-  DSNotifyTheme copyWith(
-      {Color? primaryColor,
-      Color? successColor,
-      Color? dangerColor,
-      Color? warningColor,
-      Color? labelColor,
-      double? labelSize,}) {
+  DSNotifyTheme copyWith({
+    Color? primaryColor,
+    Color? successColor,
+    Color? dangerColor,
+    Color? warningColor,
+    Color? labelColor,
+    double? labelSize,
+  }) {
     return DSNotifyTheme(
-        primaryColor: primaryColor ?? this.primaryColor,
-        successColor: successColor ?? this.successColor,
-        dangerColor: dangerColor ?? this.dangerColor,
-        warningColor: warningColor ?? this.warningColor,
-        labelColor: labelColor ?? this.labelColor,
-        labelSize: labelSize ?? this.labelSize,);
+      primaryColor: primaryColor ?? this.primaryColor,
+      successColor: successColor ?? this.successColor,
+      dangerColor: dangerColor ?? this.dangerColor,
+      warningColor: warningColor ?? this.warningColor,
+      labelColor: labelColor ?? this.labelColor,
+      labelSize: labelSize ?? this.labelSize,
+    );
   }
 
   /// 合并
@@ -70,11 +72,11 @@ class DSNotifyTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "primaryColor": primaryColor,
-    "successColor": successColor,
-    "dangerColor": dangerColor,
-    "warningColor": warningColor,
-    "labelColor": labelColor,
-    "labelSize": labelSize,
-  };
+        "primaryColor": primaryColor,
+        "successColor": successColor,
+        "dangerColor": dangerColor,
+        "warningColor": warningColor,
+        "labelColor": labelColor,
+        "labelSize": labelSize,
+      };
 }

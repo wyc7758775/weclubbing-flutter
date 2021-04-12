@@ -35,18 +35,19 @@ class DSDropdownMenu extends StatefulWidget {
   DSDropdownMenuOptionStyles? optionStyles;
 
   ///构造函数
-  DSDropdownMenu({
-    Key? key,
-    this.itemList,
-    this.child,
-    this.dropdownMenuChanged,
-    this.dropdownMenuChanging,
-    this.controller,
-    this.headerStyles,
-    this.optionStyles
-  }) : super(key: key);
+  DSDropdownMenu(
+      {Key? key,
+      this.itemList,
+      this.child,
+      this.dropdownMenuChanged,
+      this.dropdownMenuChanging,
+      this.controller,
+      this.headerStyles,
+      this.optionStyles})
+      : super(key: key);
 
-  DSDropdownHeaderStyles get _styles => headerStyles ?? DSDropdownHeaderStyles();
+  DSDropdownHeaderStyles get _styles =>
+      headerStyles ?? DSDropdownHeaderStyles();
 
   @override
   State<StatefulWidget> createState() => _DSDropdownMenuState();
@@ -98,9 +99,10 @@ class _DSDropdownMenuState extends State<DSDropdownMenu> {
             optionStyles: widget.optionStyles,
             menus: (widget.itemList ?? []).map((item) {
               return DSDropdownMenuPopupBuilder(
-                  dropDownWidget: item.menu,
-                  options: item.options,
-                  optionClick: item.optionClick,);
+                dropDownWidget: item.menu,
+                options: item.options,
+                optionClick: item.optionClick,
+              );
             }).toList())
       ],
     );

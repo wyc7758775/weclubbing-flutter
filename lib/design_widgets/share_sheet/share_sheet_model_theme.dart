@@ -69,6 +69,6 @@ class DSShareSheetModelTheme {
         "verticalPadding": verticalPadding,
         "iconSize": iconSize,
         "color": color,
-        "marginRight":marginRight,
+        "marginRight": marginRight,
       };
 }

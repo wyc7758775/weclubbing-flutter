@@ -51,20 +51,22 @@ class PopupExample extends GetView<dynamic> {
                           color: Colors.red,
                           child: DSView(
                             styles: DSViewStyles(
-                            width: 100,
-                            height: 100,
-                            backgroundColor: Colors.yellow,
-                              justifyContent: DSViewStylesJustifyContent.center,
-                              alignItems: DSViewStylesAlignItems.center
-                        ),
+                                width: 100,
+                                height: 100,
+                                backgroundColor: Colors.yellow,
+                                justifyContent:
+                                    DSViewStylesJustifyContent.center,
+                                alignItems: DSViewStylesAlignItems.center),
                             children: [
                               DSView(
                                 styles: DSViewStyles(
-                                    width: 50,height: 50,backgroundColor: Colors.green,
+                                  width: 50,
+                                  height: 50,
+                                  backgroundColor: Colors.green,
                                 ),
                               )
                             ],
-                    ),
+                          ),
                         ));
                   },
                 ),
@@ -138,10 +140,9 @@ class PopupExample extends GetView<dynamic> {
                         iconPosition: DSPopupIconPosition.bottomRight,
                         child: DSView(
                           styles: DSViewStyles(
-                            flex:1,
-                            width: 100,
-                            backgroundColor: Colors.yellow
-                          ),
+                              flex: 1,
+                              width: 100,
+                              backgroundColor: Colors.yellow),
                         ));
                   },
                 ),

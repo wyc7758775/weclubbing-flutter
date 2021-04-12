@@ -26,7 +26,8 @@ mixin PopOverExampleStyles {
       flexDirection: DSViewStylesFlexDirection.row);
 
   ///标题样式
-  DSTextViewStyles get titleStyle => DSTextViewStyles(color: const Color(0xff999999));
+  DSTextViewStyles get titleStyle =>
+      DSTextViewStyles(color: const Color(0xff999999));
 }
 
 @GetXRouteGetPage(

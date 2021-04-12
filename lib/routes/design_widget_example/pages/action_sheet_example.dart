@@ -124,11 +124,11 @@ class ActionSheetExample extends GetView<dynamic>
           title: "标题",
           cancelTitle: "取消",
           actions: [
-            DSActionModel(title: "选项A",description: "副标题1"),
-            DSActionModel(title: "选项B",description: "副标题2"),
-            DSActionModel(title: "选项C",description: "副标题3"),
-            DSActionModel(title: "选项D",description: "副标题4"),
-            DSActionModel(title: "选项E",description: "副标题5"),
+            DSActionModel(title: "选项A", description: "副标题1"),
+            DSActionModel(title: "选项B", description: "副标题2"),
+            DSActionModel(title: "选项C", description: "副标题3"),
+            DSActionModel(title: "选项D", description: "副标题4"),
+            DSActionModel(title: "选项E", description: "副标题5"),
           ],
         );
         break;
@@ -137,45 +137,39 @@ class ActionSheetExample extends GetView<dynamic>
           title: "标题",
           cancelTitle: "取消",
           styles: DSActionSheetStyles(
-            titleStyles: DSTextViewStyles(
-                color: Colors.red
-            ),
+            titleStyles: DSTextViewStyles(color: Colors.red),
           ),
-          select: (index){
+          select: (index) {
             DSToast.showmessage(index.toString());
           },
           actions: [
-            DSActionModel(title: "选项A",description: "副标题1",styles: DSActionSheetModelStyles(
-                descriptionStyles: DSTextViewStyles(
-                    color: Colors.green
-                )
-            )),
-            DSActionModel(title: "选项B",description: "副标题2",styles: DSActionSheetModelStyles(
-                descriptionStyles: DSTextViewStyles(
-                    color: Colors.blue
-                )
-            )),
-            DSActionModel(title: "选项C",description: "副标题3",disabled: false),
+            DSActionModel(
+                title: "选项A",
+                description: "副标题1",
+                styles: DSActionSheetModelStyles(
+                    descriptionStyles: DSTextViewStyles(color: Colors.green))),
+            DSActionModel(
+                title: "选项B",
+                description: "副标题2",
+                styles: DSActionSheetModelStyles(
+                    descriptionStyles: DSTextViewStyles(color: Colors.blue))),
+            DSActionModel(title: "选项C", description: "副标题3", disabled: false),
           ],
         );
         break;
       case 4:
         DSActionSheet.show(
-          title: "标题",
-          closeable: true,
-          child: DSView(
-            styles: DSViewStyles(
-              height: 300,
-              width: MediaQuery.of(Get.context!).size.width,
-              backgroundColor: Colors.red,
-              justifyContent: DSViewStylesJustifyContent.center,
-              alignItems: DSViewStylesAlignItems.center
-            ),
-            children: [
-              const DSTextView(text:"内容")
-            ],
-          )
-        );
+            title: "标题",
+            closeable: true,
+            child: DSView(
+              styles: DSViewStyles(
+                  height: 300,
+                  width: MediaQuery.of(Get.context!).size.width,
+                  backgroundColor: Colors.red,
+                  justifyContent: DSViewStylesJustifyContent.center,
+                  alignItems: DSViewStylesAlignItems.center),
+              children: [const DSTextView(text: "内容")],
+            ));
         break;
     }
   }

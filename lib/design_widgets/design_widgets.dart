@@ -60,7 +60,11 @@ export 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 export 'package:weclubbing/design_widgets/checkbox/checkbox_styles.dart';
 export 'package:weclubbing/design_widgets/checkbox/checkbox.dart';
 
-/// Radio(单选)
+/// DatetimePicker 选择器
+export 'package:weclubbing/design_widgets/datetime_picker/datetime_picker_types.dart';
+export 'package:weclubbing/design_widgets/datetime_picker/datetime_picker.dart';
+
+/// Picker 选择器
 export 'package:weclubbing/design_widgets/picker/picker_types.dart';
 export 'package:weclubbing/design_widgets/picker/picker_models.dart';
 export 'package:weclubbing/design_widgets/picker/picker_theme.dart';
@@ -131,6 +135,14 @@ export 'package:weclubbing/design_widgets/loading/circular.dart';
 export 'package:weclubbing/design_widgets/loading/spinner.dart';
 export 'package:weclubbing/design_widgets/loading/loading.dart';
 
+/// SwipeCell 滑动单元格
+export 'package:weclubbing/design_widgets/swipe_cell/swipe_cell_types.dart';
+export 'package:weclubbing/design_widgets/swipe_cell/swipe_cell_theme.dart';
+export 'package:weclubbing/design_widgets/swipe_cell/swipe_cell_styles.dart';
+export 'package:weclubbing/design_widgets/swipe_cell/swipe_cell_action.dart';
+export 'package:weclubbing/design_widgets/swipe_cell/swipe_cell_nested_action.dart';
+export 'package:weclubbing/design_widgets/swipe_cell/swipe_cell_controller.dart';
+export 'package:weclubbing/design_widgets/swipe_cell/swipe_cell.dart';
 export 'package:weclubbing/design_widgets/notify/notify.dart';
 export 'package:weclubbing/design_widgets/notify/notify_styles.dart';
 export 'package:weclubbing/design_widgets/notify/notify_theme.dart';

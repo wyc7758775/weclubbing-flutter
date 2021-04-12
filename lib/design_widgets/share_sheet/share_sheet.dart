@@ -70,7 +70,6 @@ class DSShareSheet {
     DSShareSheetStyles? styles,
   }) {
     if (options is List<DSShareModel> || options is List<List<DSShareModel>>) {
-
       DSShareSheetStyles _styles = styles ?? DSShareSheetStyles();
 
       Widget content = Container();
@@ -90,7 +89,8 @@ class DSShareSheet {
                 justifyContentSize: DSViewStylesJustifyContentSize.min,
                 flexDirection: DSViewStylesFlexDirection.column,
                 alignItems: DSViewStylesAlignItems.center,
-                marginRight: isScroll ? model._styles.activeTheme.marginRight : 0),
+                marginRight:
+                    isScroll ? model._styles.activeTheme.marginRight : 0),
             children: [
               model.shareView ??
                   model.icon ??
@@ -98,7 +98,8 @@ class DSShareSheet {
                     model.iconData!,
                     size: model.iconSize ?? model._styles.activeTheme.iconSize,
                     color: model.color ?? model._styles.activeTheme.color,
-                    styles: DSViewStyles(marginBottom: model._styles.activeTheme.spacing),
+                    styles: DSViewStyles(
+                        marginBottom: model._styles.activeTheme.spacing),
                   ),
               if (model.shareView == null)
                 DSTextView(
@@ -152,15 +153,18 @@ class DSShareSheet {
                     justifyContentSize: DSViewStylesJustifyContentSize.min,
                     flexDirection: DSViewStylesFlexDirection.column,
                     alignItems: DSViewStylesAlignItems.center,
-                    marginRight: isScroll ? model._styles.activeTheme.marginRight : 0),
+                    marginRight:
+                        isScroll ? model._styles.activeTheme.marginRight : 0),
                 children: [
                   model.shareView ??
                       model.icon ??
                       DSIcon(
                         model.iconData!,
-                        size: model.iconSize ?? model._styles.activeTheme.iconSize,
+                        size: model.iconSize ??
+                            model._styles.activeTheme.iconSize,
                         color: model.color ?? model._styles.activeTheme.color,
-                        styles: DSViewStyles(marginBottom: model._styles.activeTheme.spacing),
+                        styles: DSViewStyles(
+                            marginBottom: model._styles.activeTheme.spacing),
                       ),
                   if (model.shareView == null)
                     DSTextView(
@@ -171,7 +175,8 @@ class DSShareSheet {
               ));
             } else {
               temp.add(DSView(
-                styles: DSViewStyles(width: tempWidth, marginRight: isScroll ? spacing : 0),
+                styles: DSViewStyles(
+                    width: tempWidth, marginRight: isScroll ? spacing : 0),
               ));
             }
           }
@@ -212,8 +217,7 @@ class DSShareSheet {
             if (description != null)
               DSView(
                 styles: DSViewStyles(
-                  justifyContent:DSViewStylesJustifyContent.center
-                ),
+                    justifyContent: DSViewStylesJustifyContent.center),
                 children: [
                   DSTextView(
                     text: description,

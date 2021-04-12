@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 
 /// 动作面板选项主题
-class DSActionSheetModelTheme{
-
+class DSActionSheetModelTheme {
   /// 标题大小
   double? titleSize;
 
@@ -21,7 +19,7 @@ class DSActionSheetModelTheme{
 
   /// 构造
   DSActionSheetModelTheme({
-   required this.titleSize,
+    required this.titleSize,
     required this.descriptionColor,
     required this.descriptionSize,
     required this.titleColor,
@@ -41,7 +39,7 @@ class DSActionSheetModelTheme{
       descriptionSize: descriptionSize ?? this.descriptionSize,
       titleColor: titleColor ?? this.titleColor,
       descriptionColor: descriptionColor ?? this.descriptionColor,
-        spacing: spacing ?? this.spacing,
+      spacing: spacing ?? this.spacing,
     );
   }
 
@@ -52,7 +50,7 @@ class DSActionSheetModelTheme{
       descriptionSize: other?.descriptionSize,
       titleColor: other?.titleColor,
       descriptionColor: other?.descriptionColor,
-        spacing: other?.spacing,
+      spacing: other?.spacing,
     );
   }
 
@@ -67,10 +65,10 @@ class DSActionSheetModelTheme{
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "titleSize": titleSize,
-    "descriptionSize": descriptionSize,
-    "titleColor": titleColor,
-    "descriptionColor": descriptionColor,
-    "spacing": spacing,
-  };
+        "titleSize": titleSize,
+        "descriptionSize": descriptionSize,
+        "titleColor": titleColor,
+        "descriptionColor": descriptionColor,
+        "spacing": spacing,
+      };
 }

@@ -86,13 +86,12 @@ class RateExample extends GetView<dynamic> with RateExampleStyles {
             DSRate(
               rate: 3.2,
               styles: DSRateStyles(
-                theme: DSRateTheme(
-                  size: 30,
-                  selectedColor: Colors.blue,
-                  unSelectedColor: Colors.green,
-                  spacing: 15,
-                )
-              ),
+                  theme: DSRateTheme(
+                size: 30,
+                selectedColor: Colors.blue,
+                unSelectedColor: Colors.green,
+                spacing: 15,
+              )),
             ),
             DSView(
               styles: super.titleContainerStyle,

@@ -8,14 +8,14 @@ import 'dialog_theme.dart';
 /// slider样式
 class DSDialogStyles extends ExtendTheme<DSDialogTheme> {
   /// 构造
-  DSDialogStyles(
-      {this.theme,
-      this.containerStyles,
-      this.titleStyles,
-      this.messageStyles,
-      this.cancelStyles,
-      this.confirmStyles,
-      });
+  DSDialogStyles({
+    this.theme,
+    this.containerStyles,
+    this.titleStyles,
+    this.messageStyles,
+    this.cancelStyles,
+    this.confirmStyles,
+  });
 
   /// 自定义主题
   DSDialogTheme? theme;
@@ -40,13 +40,15 @@ class DSDialogStyles extends ExtendTheme<DSDialogTheme> {
 
   /// 外层样式
   DSViewStyles getContainerStyles() => DSViewStyles(
-    backgroundColor: containerStyles?.backgroundColor ?? activeTheme.backgroundColor,
-    borderRadius: containerStyles?.borderRadius ?? activeTheme.borderRadius,
-    flexDirection: DSViewStylesFlexDirection.column,
-    width: containerStyles?.width ?? activeTheme.width,
-    justifyContent: DSViewStylesJustifyContent.center,
-    alignItems: DSViewStylesAlignItems.center
-  ).merge(containerStyles);
+          backgroundColor:
+              containerStyles?.backgroundColor ?? activeTheme.backgroundColor,
+          borderRadius:
+              containerStyles?.borderRadius ?? activeTheme.borderRadius,
+          flexDirection: DSViewStylesFlexDirection.column,
+          width: containerStyles?.width ?? activeTheme.width,
+          justifyContent: DSViewStylesJustifyContent.center,
+          alignItems: DSViewStylesAlignItems.center)
+      .merge(containerStyles);
 
   ///获取标题样式
   DSTextViewStyles getTitleStyles() => DSTextViewStyles(
@@ -56,10 +58,10 @@ class DSDialogStyles extends ExtendTheme<DSDialogTheme> {
 
   ///获取内容样式
   DSTextViewStyles getMessageStyles() => DSTextViewStyles(
-        fontSize: activeTheme.messageSize,
-        color: activeTheme.messageColor,
-    textAlign: DSTextViewTextAlign.center
-      ).merge(messageStyles);
+          fontSize: activeTheme.messageSize,
+          color: activeTheme.messageColor,
+          textAlign: DSTextViewTextAlign.center)
+      .merge(messageStyles);
 
   ///获取取消标题样式
   DSTextViewStyles getCancelStyles() => DSTextViewStyles(
@@ -73,5 +75,4 @@ class DSDialogStyles extends ExtendTheme<DSDialogTheme> {
         color: confirmStyles?.color ?? activeTheme.confirmTitleColor,
         fontWeight: confirmStyles?.fontWeight ?? DSTextViewFontWeight.bold,
       ).merge(confirmStyles);
-
 }

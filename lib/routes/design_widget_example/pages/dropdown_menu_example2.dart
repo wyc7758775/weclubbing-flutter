@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,8 +13,8 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 
 ///dropdownMenu 下拉菜单示例
 class DropdownMenuExample2 extends GetView<dynamic> {
-
-  DSDropdownMenuController dsDropdownMenuController = DSDropdownMenuController();
+  DSDropdownMenuController dsDropdownMenuController =
+      DSDropdownMenuController();
 
   @override
   Widget build(BuildContext context) {
@@ -29,93 +28,95 @@ class DropdownMenuExample2 extends GetView<dynamic> {
         controller: dsDropdownMenuController,
         itemList: [
           DSDropdownMenuItem(
-              optionClick: (index){
-                print(index);
-                dsDropdownMenuController.hide();
-              },
-              title: "哈哈",
-              options: ["哈哈","嘻嘻","呵呵"],
-          ),
-          DSDropdownMenuItem(
-              title: "嘻嘻",
-              options: ["哈哈","嘻嘻","呵呵","嘻嘻","呵呵"],
-          ),
-          DSDropdownMenuItem(
-            optionClick: (index){
-
+            optionClick: (index) {
+              print(index);
+              dsDropdownMenuController.hide();
             },
+            title: "哈哈",
+            options: ["哈哈", "嘻嘻", "呵呵"],
+          ),
+          DSDropdownMenuItem(
+            title: "嘻嘻",
+            options: ["哈哈", "嘻嘻", "呵呵", "嘻嘻", "呵呵"],
+          ),
+          DSDropdownMenuItem(
+              optionClick: (index) {},
               title: "呵呵",
-              options: ["哈哈","嘻嘻","呵呵"],
-            menu: Container(
-              width: MediaQuery.of(context).size.width,
-              color: Colors.blue,
-              height: 165,
-              child: Column(
-                children: [
-                  Container(
-                    child: Column(
-                      children: [
-                        Container(
-                          height: 50,
-                          child:Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("aaa"),
-                              Switch(value: true, onChanged: (check){})
-                            ],
+              options: ["哈哈", "嘻嘻", "呵呵"],
+              menu: Container(
+                width: MediaQuery.of(context).size.width,
+                color: Colors.blue,
+                height: 165,
+                child: Column(
+                  children: [
+                    Container(
+                      child: Column(
+                        children: [
+                          Container(
+                            height: 50,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("aaa"),
+                                Switch(value: true, onChanged: (check) {})
+                              ],
+                            ),
                           ),
-                        ),
-                        Container(
-                          height: 50,
-                          child:Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("bbb"),
-                              Switch(value: false, onChanged: (check){})
-                            ],
+                          Container(
+                            height: 50,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text("bbb"),
+                                Switch(value: false, onChanged: (check) {})
+                              ],
+                            ),
                           ),
-                        ),
-                        Container(
-                          height: 40,
-                          margin: EdgeInsets.only(left: 20,right: 20),
-                          color: Colors.red,
-                          child:Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text("aaa"),
-                            ],
+                          Container(
+                            height: 40,
+                            margin: EdgeInsets.only(left: 20, right: 20),
+                            color: Colors.red,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("aaa"),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            )
-          )
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ))
         ],
         child: SingleChildScrollView(
           child: Column(
             children: [
               Container(
-                  width: MediaQuery.of(context).size.width,height: 200,color: Colors.red
-              ),
+                  width: MediaQuery.of(context).size.width,
+                  height: 200,
+                  color: Colors.red),
               Container(
-                  width: MediaQuery.of(context).size.width,height: 200,color: Colors.orange
-              ),
+                  width: MediaQuery.of(context).size.width,
+                  height: 200,
+                  color: Colors.orange),
               Container(
-                  width: MediaQuery.of(context).size.width,height: 200,color: Colors.green
-              ),
+                  width: MediaQuery.of(context).size.width,
+                  height: 200,
+                  color: Colors.green),
               Container(
-                  width: MediaQuery.of(context).size.width,height: 200,color: Colors.grey
-              ),
+                  width: MediaQuery.of(context).size.width,
+                  height: 200,
+                  color: Colors.grey),
               Container(
-                  width: MediaQuery.of(context).size.width,height: 200,color: Colors.blue
-              ),
+                  width: MediaQuery.of(context).size.width,
+                  height: 200,
+                  color: Colors.blue),
               Container(
-                  width: MediaQuery.of(context).size.width,height: 200,color: Colors.black
-              ),
-
+                  width: MediaQuery.of(context).size.width,
+                  height: 200,
+                  color: Colors.black),
             ],
           ),
         ),

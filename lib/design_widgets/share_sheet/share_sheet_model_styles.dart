@@ -29,11 +29,9 @@ class DSShareSheetModelStyles extends ExtendTheme<DSShareSheetModelTheme> {
   DSShareSheetModelTheme get activeTheme => componentTheme!.merge(theme);
 
   DSViewStyles getContainer(bool isScroll) => DSViewStyles(
-      justifyContentSize: DSViewStylesJustifyContentSize.min,
-      flexDirection: DSViewStylesFlexDirection.column,
-      alignItems: DSViewStylesAlignItems.center,
-      marginRight: isScroll ? 40 : 0,
-  ).merge(containerStyles);
-
-
+        justifyContentSize: DSViewStylesJustifyContentSize.min,
+        flexDirection: DSViewStylesFlexDirection.column,
+        alignItems: DSViewStylesAlignItems.center,
+        marginRight: isScroll ? 40 : 0,
+      ).merge(containerStyles);
 }

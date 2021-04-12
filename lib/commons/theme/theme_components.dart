@@ -47,6 +47,7 @@ class ThemeComponents {
     required this.dropdownHeaderTheme,
     required this.dropdownMenuOptionTheme,
     required this.loadingTheme,
+    required this.swipeCellTheme,
     required this.notifyTheme,
     required this.shareSheetTheme,
     required this.shareSheetModelTheme,
@@ -127,7 +128,11 @@ class ThemeComponents {
   /// dropdownMenuOption 下拉菜单选项
   final DSDropdownMenuOptionTheme dropdownMenuOptionTheme;
 
+  /// Loading 加载
   final DSLoadingTheme loadingTheme;
+
+  /// SwipeCell 滑动单元格
+  final DSSwipeCellTheme swipeCellTheme;
 
   /// Notify 消息通知
   final DSNotifyTheme notifyTheme;
@@ -198,6 +203,7 @@ class ThemeComponents {
         "DSDropdownHeaderTheme": dropdownHeaderTheme,
         "DSDropdownMenuOptionTheme": dropdownMenuOptionTheme,
         "DSLoadingTheme": loadingTheme,
+        "DSSwipeCellTheme": swipeCellTheme,
         "DSNotifyTheme": notifyTheme,
         "DSShareSheetModelTheme": shareSheetModelTheme,
         "DSShareSheetTheme": shareSheetTheme,

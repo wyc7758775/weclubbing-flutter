@@ -396,6 +396,17 @@ final _themeComponents = ThemeComponents(
     loadingSize: 30,
     loadingCircularBackgroundColor: _themeColors.gray_5,
   ),
+  swipeCellTheme: DSSwipeCellTheme(
+    swipeCellBackground: _themeColors.white,
+    swipeCellEditingContentWidth: 72.0,
+    swipeCellEditingIconSize: 20.0,
+    swipeCellEditingIconColor: _themeColors.gray_5,
+    swipeCellActionBackground: _themeColors.primary,
+    swipeCellActionIconSize: 20.0,
+    swipeCellActionIconColor: _themeColors.gray_5,
+    swipeCellActionTextFontSize: 20.0,
+    swipeCellActionTextColor: _themeColors.white,
+  ),
   notifyTheme: DSNotifyTheme(
     primaryColor: _themeColors.blue,
     successColor: _themeColors.green,

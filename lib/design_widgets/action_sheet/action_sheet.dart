@@ -23,11 +23,12 @@ class DSActionModel {
   DSActionSheetModelStyles get _styles => styles ?? DSActionSheetModelStyles();
 
   /// 构造函数
-  DSActionModel(
-      {required this.title,
-      this.description,
-      this.disabled = true,
-      this.styles,});
+  DSActionModel({
+    required this.title,
+    this.description,
+    this.disabled = true,
+    this.styles,
+  });
 }
 
 /// 动作面板
@@ -186,7 +187,8 @@ class DSActionSheet {
           ),
         child ??
             Container(
-              constraints: BoxConstraints(maxHeight: _styles.activeTheme.maxHeight!),
+              constraints:
+                  BoxConstraints(maxHeight: _styles.activeTheme.maxHeight!),
               child: MediaQuery.removePadding(
                 context: getx.Get.context!,
                 removeTop: true,
@@ -202,21 +204,34 @@ class DSActionSheet {
                         }
                       },
                       child: DSView(
-                        styles: actions![index]._styles.getContainerStyles(_styles.activeTheme.borderRadius!,index,round,actions[index].title!,closeable),
+                        styles: actions![index]._styles.getContainerStyles(
+                            _styles.activeTheme.borderRadius!,
+                            index,
+                            round,
+                            actions[index].title!,
+                            closeable),
                         children: [
                           DSTextView(
                               text: actions[index].title,
-                              styles: actions[index]._styles.getTitleStyles(actions[index].disabled!)),
+                              styles: actions[index]
+                                  ._styles
+                                  .getTitleStyles(actions[index].disabled!)),
                           if (actions[index].description != null)
                             DSView(
                               styles: DSViewStyles(
-                                  marginTop: actions[index]._styles.activeTheme.spacing,
+                                  marginTop: actions[index]
+                                      ._styles
+                                      .activeTheme
+                                      .spacing,
                                   justifyContentSize:
                                       DSViewStylesJustifyContentSize.min),
                               children: [
                                 DSTextView(
                                     text: actions[index].description,
-                                    styles: actions[index]._styles.getDescriptionStyles(actions[index].disabled!)),
+                                    styles: actions[index]
+                                        ._styles
+                                        .getDescriptionStyles(
+                                            actions[index].disabled!)),
                               ],
                             )
                         ],

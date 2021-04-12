@@ -40,8 +40,14 @@ class DSNotify {
     Widget? child,
     DSNotifyStyles? styles,
   }) {
-    DSNotifyUtil().show(message ?? "", type ?? DSNotifyType.danger,
-        position ?? DSNotifyPosition.top, duration ?? 2000, color,child,styles);
+    DSNotifyUtil().show(
+        message ?? "",
+        type ?? DSNotifyType.danger,
+        position ?? DSNotifyPosition.top,
+        duration ?? 2000,
+        color,
+        child,
+        styles);
   }
 }
 
@@ -60,18 +66,25 @@ class DSNotifyUtil {
 
   /// 消失倒计时
   int milliseconds = 0;
+
   /// 文字信息
   String? message;
+
   /// 通知类型
   DSNotifyType? type;
+
   /// 通知位置
   DSNotifyPosition? position;
+
   /// 展示时间
   int? duration;
+
   /// 自定义颜色
   Color? color;
+
   /// 自定义组件
   Widget? child;
+
   /// 自定义样式
   DSNotifyStyles? styles;
 
@@ -91,8 +104,7 @@ class DSNotifyUtil {
 
   /// 展示
   void show(String message, DSNotifyType type, DSNotifyPosition position,
-      int duration, Color? color,Widget? child,DSNotifyStyles? styles) {
-
+      int duration, Color? color, Widget? child, DSNotifyStyles? styles) {
     this.message = message;
     this.type = type;
     this.position = position;
@@ -116,9 +128,7 @@ class DSNotifyUtil {
 
   /// 创建
   void create() {
-
     _overlayEntry = OverlayEntry(builder: (BuildContext context) {
-
       return Positioned(
           left: 0,
           right: 0,
@@ -164,10 +174,9 @@ class DSNotifyUtil {
       message = null;
       type = null;
       position = null;
-      duration =  null;
+      duration = null;
       color = null;
       child = null;
-
     }
   }
 
@@ -283,10 +292,11 @@ class _DSNotifyViewState extends State<DSNotifyView>
               widget.type!,
               widget.color),
           children: [
-            widget.child ?? DSTextView(
-              text: widget.message,
-              styles: widget._styles.getLabelStyles(),
-            )
+            widget.child ??
+                DSTextView(
+                  text: widget.message,
+                  styles: widget._styles.getLabelStyles(),
+                )
           ],
         ),
       ),

@@ -12,10 +12,10 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 mixin ShareSheetExampleStyles {
   ///标题容器样式
   DSViewStyles get titleContainerStyle => DSViewStyles(
-    height: 50,
-    flexDirection: DSViewStylesFlexDirection.row,
-    alignItems: DSViewStylesAlignItems.center,
-  );
+        height: 50,
+        flexDirection: DSViewStylesFlexDirection.row,
+        alignItems: DSViewStylesAlignItems.center,
+      );
 
   ///标题文字样式
   DSTextViewStyles get titleStyle =>
@@ -26,8 +26,7 @@ mixin ShareSheetExampleStyles {
     name: DesignWidgetExamplePageKeys.designWidgetShareSheetExample)
 
 ///slider
-class ShareSheetExample extends GetView<dynamic>
-    with ShareSheetExampleStyles {
+class ShareSheetExample extends GetView<dynamic> with ShareSheetExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -113,11 +112,11 @@ class ShareSheetExample extends GetView<dynamic>
         DSShareSheet.show(
           isScroll: true,
           options: [
-            DSShareModel(title: "选项A",iconData: DSIcons.wechat),
-            DSShareModel(title: "选项B",iconData: DSIcons.weappNav),
-            DSShareModel(title: "选项C",iconData: DSIcons.peerPay),
-            DSShareModel(title: "选项E",iconData: DSIcons.completed),
-            DSShareModel(title: "选项F",iconData: DSIcons.pauseCircle),
+            DSShareModel(title: "选项A", iconData: DSIcons.wechat),
+            DSShareModel(title: "选项B", iconData: DSIcons.weappNav),
+            DSShareModel(title: "选项C", iconData: DSIcons.peerPay),
+            DSShareModel(title: "选项E", iconData: DSIcons.completed),
+            DSShareModel(title: "选项F", iconData: DSIcons.pauseCircle),
           ],
         );
         break;
@@ -126,21 +125,21 @@ class ShareSheetExample extends GetView<dynamic>
           isScroll: true,
           options: [
             [
-              DSShareModel(title: "选项A",iconData: DSIcons.wechat),
-              DSShareModel(title: "选项B",iconData: DSIcons.weappNav),
-              DSShareModel(title: "选项C",iconData: DSIcons.peerPay),
-              DSShareModel(title: "选项E",iconData: DSIcons.completed),
-              DSShareModel(title: "选项F",iconData: DSIcons.pauseCircle),
-              DSShareModel(title: "选项A",iconData: DSIcons.wechat),
-              DSShareModel(title: "选项B",iconData: DSIcons.weappNav),
-              DSShareModel(title: "选项C",iconData: DSIcons.peerPay),
-              DSShareModel(title: "选项E",iconData: DSIcons.completed),
-              DSShareModel(title: "选项F",iconData: DSIcons.pauseCircle),
+              DSShareModel(title: "选项A", iconData: DSIcons.wechat),
+              DSShareModel(title: "选项B", iconData: DSIcons.weappNav),
+              DSShareModel(title: "选项C", iconData: DSIcons.peerPay),
+              DSShareModel(title: "选项E", iconData: DSIcons.completed),
+              DSShareModel(title: "选项F", iconData: DSIcons.pauseCircle),
+              DSShareModel(title: "选项A", iconData: DSIcons.wechat),
+              DSShareModel(title: "选项B", iconData: DSIcons.weappNav),
+              DSShareModel(title: "选项C", iconData: DSIcons.peerPay),
+              DSShareModel(title: "选项E", iconData: DSIcons.completed),
+              DSShareModel(title: "选项F", iconData: DSIcons.pauseCircle),
             ],
             [
-              DSShareModel(title: "选项A",iconData: DSIcons.wechat),
-              DSShareModel(title: "选项B",iconData: DSIcons.weappNav),
-              DSShareModel(title: "选项C",iconData: DSIcons.peerPay),
+              DSShareModel(title: "选项A", iconData: DSIcons.wechat),
+              DSShareModel(title: "选项B", iconData: DSIcons.weappNav),
+              DSShareModel(title: "选项C", iconData: DSIcons.peerPay),
             ]
           ],
         );
@@ -149,11 +148,36 @@ class ShareSheetExample extends GetView<dynamic>
         DSShareSheet.show(
           isScroll: true,
           options: [
-            DSShareModel(title: "选项A",icon: const DSIcon(DSIcons.birthdayCakeO,size: 48,)),
-            DSShareModel(title: "选项B",icon: const DSIcon(DSIcons.music,size: 48,)),
-            DSShareModel(title: "选项C",icon: const DSIcon(DSIcons.smileComment,size: 48,)),
-            DSShareModel(title: "选项E",icon: const DSIcon(DSIcons.bell,size: 48,)),
-            DSShareModel(title: "选项F",icon: const DSIcon(DSIcons.desktopO,size: 48,)),
+            DSShareModel(
+                title: "选项A",
+                icon: const DSIcon(
+                  DSIcons.birthdayCakeO,
+                  size: 48,
+                )),
+            DSShareModel(
+                title: "选项B",
+                icon: const DSIcon(
+                  DSIcons.music,
+                  size: 48,
+                )),
+            DSShareModel(
+                title: "选项C",
+                icon: const DSIcon(
+                  DSIcons.smileComment,
+                  size: 48,
+                )),
+            DSShareModel(
+                title: "选项E",
+                icon: const DSIcon(
+                  DSIcons.bell,
+                  size: 48,
+                )),
+            DSShareModel(
+                title: "选项F",
+                icon: const DSIcon(
+                  DSIcons.desktopO,
+                  size: 48,
+                )),
           ],
         );
         break;
@@ -161,78 +185,83 @@ class ShareSheetExample extends GetView<dynamic>
         DSShareSheet.show(
           isScroll: true,
           options: [
-            DSShareModel(shareView: DSView(
+            DSShareModel(
+                shareView: DSView(
               styles: DSViewStyles(
                 justifyContent: DSViewStylesJustifyContent.center,
                 flexDirection: DSViewStylesFlexDirection.column,
               ),
               children: [
-                const DSTextView(text: "啦啦啦德玛西亚",),
+                const DSTextView(
+                  text: "啦啦啦德玛西亚",
+                ),
                 DSView(
                   styles: DSViewStyles(
-                    width: 100,height: 50,
-                    backgroundColor: Colors.red
-                  ),
+                      width: 100, height: 50, backgroundColor: Colors.red),
                 )
               ],
             )),
-            DSShareModel(shareView: DSView(
+            DSShareModel(
+                shareView: DSView(
               styles: DSViewStyles(
-                  justifyContent: DSViewStylesJustifyContent.center,
+                justifyContent: DSViewStylesJustifyContent.center,
                 flexDirection: DSViewStylesFlexDirection.column,
               ),
               children: [
-                const DSTextView(text: "啦啦啦德玛西亚",),
+                const DSTextView(
+                  text: "啦啦啦德玛西亚",
+                ),
                 DSView(
                   styles: DSViewStyles(
-                      width: 100,height: 50,
-                      backgroundColor: Colors.orange
-                  ),
+                      width: 100, height: 50, backgroundColor: Colors.orange),
                 )
               ],
             )),
-            DSShareModel(shareView: DSView(
+            DSShareModel(
+                shareView: DSView(
               styles: DSViewStyles(
-                  justifyContent: DSViewStylesJustifyContent.center,
+                justifyContent: DSViewStylesJustifyContent.center,
                 flexDirection: DSViewStylesFlexDirection.column,
               ),
               children: [
-                const DSTextView(text: "啦啦啦剑圣斯巴达",),
+                const DSTextView(
+                  text: "啦啦啦剑圣斯巴达",
+                ),
                 DSView(
                   styles: DSViewStyles(
-                      width: 100,height: 50,
-                      backgroundColor: Colors.yellow
-                  ),
+                      width: 100, height: 50, backgroundColor: Colors.yellow),
                 )
               ],
             )),
-            DSShareModel(shareView: DSView(
+            DSShareModel(
+                shareView: DSView(
               styles: DSViewStyles(
-                  justifyContent: DSViewStylesJustifyContent.center,
+                justifyContent: DSViewStylesJustifyContent.center,
                 flexDirection: DSViewStylesFlexDirection.column,
               ),
               children: [
-                const DSTextView(text: "啦啦啦蛮王空大",),
+                const DSTextView(
+                  text: "啦啦啦蛮王空大",
+                ),
                 DSView(
                   styles: DSViewStyles(
-                      width: 100,height: 50,
-                      backgroundColor: Colors.green
-                  ),
+                      width: 100, height: 50, backgroundColor: Colors.green),
                 )
               ],
             )),
-            DSShareModel(shareView: DSView(
+            DSShareModel(
+                shareView: DSView(
               styles: DSViewStyles(
-                  justifyContent: DSViewStylesJustifyContent.center,
+                justifyContent: DSViewStylesJustifyContent.center,
                 flexDirection: DSViewStylesFlexDirection.column,
               ),
               children: [
-                const DSTextView(text: "草丛才是真正的家",),
+                const DSTextView(
+                  text: "草丛才是真正的家",
+                ),
                 DSView(
                   styles: DSViewStyles(
-                      width: 100,height: 50,
-                      backgroundColor: Colors.blue
-                  ),
+                      width: 100, height: 50, backgroundColor: Colors.blue),
                 )
               ],
             )),
@@ -244,11 +273,16 @@ class ShareSheetExample extends GetView<dynamic>
           isScroll: true,
           description: "我是标题的描述",
           options: [
-            DSShareModel(title: "选项A",iconData: DSIcons.wechat,description: "我是描述"),
-            DSShareModel(title: "选项B",iconData: DSIcons.weappNav),
-            DSShareModel(title: "选项C",iconData: DSIcons.peerPay,description: "我是描述"),
-            DSShareModel(title: "选项E",iconData: DSIcons.completed),
-            DSShareModel(title: "选项F",iconData: DSIcons.pauseCircle,description: "我是描述"),
+            DSShareModel(
+                title: "选项A", iconData: DSIcons.wechat, description: "我是描述"),
+            DSShareModel(title: "选项B", iconData: DSIcons.weappNav),
+            DSShareModel(
+                title: "选项C", iconData: DSIcons.peerPay, description: "我是描述"),
+            DSShareModel(title: "选项E", iconData: DSIcons.completed),
+            DSShareModel(
+                title: "选项F",
+                iconData: DSIcons.pauseCircle,
+                description: "我是描述"),
           ],
         );
         break;

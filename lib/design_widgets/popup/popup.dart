@@ -47,7 +47,6 @@ class DSPopup {
     Function? iconClick,
     required Widget child,
   }) {
-
     print("temp");
 
     Navigator.push<dynamic>(
@@ -154,7 +153,6 @@ class _DSPopupViewState extends State<DSPopupView>
 
     controller!.addStatusListener((status) {
       if (status == AnimationStatus.dismissed) {
-
         print("dismissed");
 
         Navigator.pop(context);
@@ -237,7 +235,7 @@ class _DSPopupViewState extends State<DSPopupView>
           if (widget.overlayClick != null) {
             widget.overlayClick!();
           } else {
-            if(!isClose){
+            if (!isClose) {
               print("close");
               isClose = true;
               dismiss();
@@ -277,7 +275,7 @@ class _DSPopupViewState extends State<DSPopupView>
   }
 
   void dismiss() {
-      controller!.reverse();
+    controller!.reverse();
   }
 }
 

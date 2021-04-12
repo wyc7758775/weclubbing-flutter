@@ -14,22 +14,20 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 mixin NotifyExampleStyles {
   ///标题容器样式
   DSViewStyles get titleContainerStyle => DSViewStyles(
-    height: 50,
-    flexDirection: DSViewStylesFlexDirection.row,
-    alignItems: DSViewStylesAlignItems.center,
-  );
+        height: 50,
+        flexDirection: DSViewStylesFlexDirection.row,
+        alignItems: DSViewStylesAlignItems.center,
+      );
 
   ///标题文字样式
   DSTextViewStyles get titleStyle =>
       DSTextViewStyles(color: const Color(0xff999999));
 }
 
-@GetXRouteGetPage(
-    name: DesignWidgetExamplePageKeys.designWidgetNotifyExample)
+@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetNotifyExample)
 
 ///slider
-class NotifyExample extends GetView<dynamic>
-    with NotifyExampleStyles {
+class NotifyExample extends GetView<dynamic> with NotifyExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -131,43 +129,42 @@ class NotifyExample extends GetView<dynamic>
         DSNotify.show(message: "基础用法");
         break;
       case 1:
-        DSNotify.show(message: "主要通知",type: DSNotifyType.primary);
+        DSNotify.show(message: "主要通知", type: DSNotifyType.primary);
         break;
       case 2:
-        DSNotify.show(message: "成功通知",type: DSNotifyType.success);
+        DSNotify.show(message: "成功通知", type: DSNotifyType.success);
         break;
       case 3:
-        DSNotify.show(message: "危险通知",type: DSNotifyType.danger);
+        DSNotify.show(message: "危险通知", type: DSNotifyType.danger);
         break;
       case 4:
-        DSNotify.show(message: "警告通知",type: DSNotifyType.warning);
+        DSNotify.show(message: "警告通知", type: DSNotifyType.warning);
         break;
       case 5:
-        DSNotify.show(message: "自定义颜色",color: Colors.pink);
+        DSNotify.show(message: "自定义颜色", color: Colors.pink);
         break;
       case 6:
-        DSNotify.show(message: "自定义时长",duration: 5000);
+        DSNotify.show(message: "自定义时长", duration: 5000);
         break;
       case 7:
-        DSNotify.show(styles: DSNotifyStyles(
-          labelStyles: DSTextViewStyles(
-            color: Colors.black,
-            fontSize: 20
-          ),
-        ),
-          child: DSView(
-            styles: DSViewStyles(
-              width: 200,height: 50,
-              backgroundColor: Colors.cyanAccent,
-              justifyContent: DSViewStylesJustifyContent.center,
-              alignItems: DSViewStylesAlignItems.center
+        DSNotify.show(
+            styles: DSNotifyStyles(
+              labelStyles: DSTextViewStyles(color: Colors.black, fontSize: 20),
             ),
-            children: [
-              DSIcon(DSIcons.music),
-              DSTextView(text: "组件调用",)
-            ],
-          )
-        );
+            child: DSView(
+              styles: DSViewStyles(
+                  width: 200,
+                  height: 50,
+                  backgroundColor: Colors.cyanAccent,
+                  justifyContent: DSViewStylesJustifyContent.center,
+                  alignItems: DSViewStylesAlignItems.center),
+              children: [
+                DSIcon(DSIcons.music),
+                DSTextView(
+                  text: "组件调用",
+                )
+              ],
+            ));
         break;
     }
   }

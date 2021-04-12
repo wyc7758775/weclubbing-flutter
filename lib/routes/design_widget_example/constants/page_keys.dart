@@ -43,6 +43,10 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetCheckboxExample =
       'designWidgetCheckboxExample';
 
+  /// DatetimePicker 时间选择
+  static const String designWidgetDatetimePickerExample =
+      "designWidgetDatetimePickerExample";
+
   /// Picker 选择器
   static const String designWidgetPickerExample = "designWidgetPickerExample";
 
@@ -85,6 +89,10 @@ class DesignWidgetExamplePageKeys {
   /// Loading 加载
   static const String designWidgetLoadingExample =
       '/designWidgetLoadingExample';
+
+  /// SwipeCell 滑动单元格
+  static const String designWidgetSwipeCellExample =
+      '/designWidgetSwipeCellExample';
 
   /// Notify 消息提示
   static const String designWidgetNotifyExample = '/designWidgetNotifyExample';

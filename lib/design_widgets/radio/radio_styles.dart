@@ -8,8 +8,7 @@ import 'radio_theme.dart';
 ///Radio样式
 class DSRadioStyles extends ExtendTheme<DSRadioTheme> {
   ///构造
-  DSRadioStyles(
-      {this.theme, this.containerStyles, this.labelStyles});
+  DSRadioStyles({this.theme, this.containerStyles, this.labelStyles});
 
   ///自定义样式
   DSRadioTheme? theme;
