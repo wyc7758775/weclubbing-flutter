@@ -11,7 +11,7 @@ class DSDatetimePicker extends StatefulWidget {
   /// 构造
   const DSDatetimePicker({
     Key? key,
-    this.type = DSDatetimePickerType.datetime,
+    this.type = DSDatetimePickerType.dateTime,
     this.title,
     this.confirmText = "确认",
     this.cancelText = "取消",
@@ -273,7 +273,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
         _indexes.addAll([_date.hour, _date.minute]);
         break;
       // 年月日时分
-      case DSDatetimePickerType.datetime:
+      case DSDatetimePickerType.dateTime:
         _data.addAll([years, months, days, hours, minutes]);
         _indexes.addAll([
           _indexOf(years, _date.year.toString()),
@@ -363,7 +363,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
         minute = int.parse(values[1]!);
         break;
       // 年月日时分
-      case DSDatetimePickerType.datetime:
+      case DSDatetimePickerType.dateTime:
         year = int.parse(values[0]!);
         month = int.parse(values[1]!);
         day = int.parse(values[2]!);

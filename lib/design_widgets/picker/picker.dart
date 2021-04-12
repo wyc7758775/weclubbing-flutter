@@ -159,24 +159,21 @@ class _DSPicker extends State<DSPicker> {
       _indexes.add(initialIndex);
       if (_scrollControllers.length <= index) {
         _scrollControllers.add(
-          FixedExtentScrollController(
-            initialItem: initialIndex,
-          ),
+          FixedExtentScrollController(initialItem: initialIndex),
         );
-      } else {
-        if (_data.isNotEmpty) {
-          Future.delayed(const Duration(milliseconds: 20), () {
-            // _scrollControllers[index].jumpToItem(initialIndex);
-            _scrollControllers[index].animateToItem(
-              initialIndex,
-              duration: const Duration(milliseconds: 150),
-              curve: Curves.easeOut,
-            );
-            _scrollControllers[index].position.notifyListeners();
-          });
-        }
       }
     });
+    if (!initState) {
+      WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
+        final _dataLen = _data.length;
+        for (var index = 0; index < _dataLen; index += 1) {
+          if (_data[index].isNotEmpty) {
+            _scrollControllers[index].position.notifyListeners();
+            _scrollControllers[index].jumpToItem(_indexes[index]);
+          }
+        }
+      });
+    }
   }
 
   @override

@@ -69,10 +69,61 @@ class _DatetimePickerExampleState extends State<DatetimePickerExample>
     return [
       const DSCellGroup(
         border: false,
-        title: '基础用法',
+        title: '选择年月日',
         children: [],
       ),
       const DSDatetimePicker(
+        type: DSDatetimePickerType.date,
+        title: '选择年月日',
+        showToolbar: true,
+      ),
+      const DSCellGroup(
+        border: false,
+        title: '选择年月',
+        children: [],
+      ),
+      const DSDatetimePicker(
+        type: DSDatetimePickerType.yearMonth,
+        title: '选择年月',
+        showToolbar: true,
+      ),
+      const DSCellGroup(
+        border: false,
+        title: '选择月日',
+        children: [],
+      ),
+      const DSDatetimePicker(
+        type: DSDatetimePickerType.monthDay,
+        title: '选择月日',
+        showToolbar: true,
+      ),
+      const DSCellGroup(
+        border: false,
+        title: '选择时间',
+        children: [],
+      ),
+      const DSDatetimePicker(
+        type: DSDatetimePickerType.time,
+        title: '选择时间',
+        showToolbar: true,
+      ),
+      const DSCellGroup(
+        border: false,
+        title: '选择完整时间',
+        children: [],
+      ),
+      const DSDatetimePicker(
+        title: '选择完整时间',
+        showToolbar: true,
+      ),
+      const DSCellGroup(
+        border: false,
+        title: '选择年月日小时',
+        children: [],
+      ),
+      const DSDatetimePicker(
+        type: DSDatetimePickerType.dateHour,
+        title: '选择年月日小时',
         showToolbar: true,
       ),
     ];
