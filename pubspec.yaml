@@ -122,6 +122,9 @@ dependencies:
   # 缓存管理
   flutter_cache_manager: ^3.0.0-nullsafety.1
 
+  # 事件总线
+  event_bus: ^2.0.0
+
 # 开发环境依赖
 dev_dependencies:
   flutter_test:

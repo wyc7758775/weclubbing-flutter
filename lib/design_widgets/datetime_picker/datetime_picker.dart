@@ -101,7 +101,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
   bool get _isSameYearOfMinDate => _minDate.year == _date.year;
 
   /// 选中时间与最大时间是否处于同一年
-  bool get _isSameYearOfMaxDate => _minDate.year == _date.year;
+  bool get _isSameYearOfMaxDate => _maxDate.year == _date.year;
 
   /// 选中时间与最小时间是否处于同一月
   bool get _isSameMonthOfMinDate =>
@@ -109,7 +109,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
 
   /// 选中时间与最大时间是否处于同一月
   bool get _isSameMonthOfMaxDate =>
-      _isSameYearOfMaxDate && _minDate.month == _date.month;
+      _isSameYearOfMaxDate && _maxDate.month == _date.month;
 
   /// 选中时间与最小时间是否处于同一天
   bool get _isSameDayOfMinDate =>
@@ -117,7 +117,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
 
   /// 选中时间与最大时间是否处于同一天
   bool get _isSameDayOfMaxDate =>
-      _isSameMonthOfMaxDate && _minDate.day == _date.day;
+      _isSameMonthOfMaxDate && _maxDate.day == _date.day;
 
   /// 选中时间与最小时间是否处于同一时
   bool get _isSameHourOfMinDate =>
@@ -125,7 +125,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
 
   /// 选中时间与最大时间是否处于同一时
   bool get _isSameHourOfMaxDate =>
-      _isSameDayOfMaxDate && _minDate.hour == _date.hour;
+      _isSameDayOfMaxDate && _maxDate.hour == _date.hour;
 
   /// 年集合
   List<DSPickerDataItem> get _years {
@@ -225,8 +225,13 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
       assert(_date.isAfter(_minDate), "默认时间必须在最小时间之后");
       assert(_date.isBefore(_maxDate), "默认时间必须在最大时间之前");
       assert(_minDate.isBefore(_maxDate), "最小时间必须在最大时间之前");
-    }
-    if (!initState) {
+    } else {
+      if (_date.isBefore(_minDate)) {
+        _date = _minDate;
+      }
+      if (_date.isAfter(_maxDate)) {
+        _date = _maxDate;
+      }
       setState(() {});
     }
   }
@@ -319,7 +324,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
       defaultIndexes: _indexes,
       onConfirm: handleConfirm,
       onCancel: handleCancel,
-      onChange: handleChanged,
+      onChange: handleChange,
       theme: widget.theme,
       styles: widget.styles,
     );
@@ -336,87 +341,67 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
     return index >= 0 ? index : 0;
   }
 
-  void handleChanged(
+  void handleChange(
     List<String?> values,
     List<int> indexes,
   ) {
+    int year = _date.year;
+    int month = _date.month;
+    int day = _date.day;
+    int hour = _date.hour;
+    int minute = _date.minute;
     switch (widget.type) {
       // 年月日
       case DSDatetimePickerType.date:
-        _date = DateTime(
-          int.parse(values[0]!),
-          int.parse(values[1]!),
-          int.parse(values[2]!),
-          _date.hour,
-          _date.minute,
-          _date.millisecond,
-          _date.microsecond,
-        );
+        year = int.parse(values[0]!);
+        month = int.parse(values[1]!);
+        day = int.parse(values[2]!);
         break;
       // 时分
       case DSDatetimePickerType.time:
-        _date = DateTime(
-          _date.year,
-          _date.month,
-          _date.day,
-          int.parse(values[0]!),
-          int.parse(values[1]!),
-          _date.millisecond,
-          _date.microsecond,
-        );
+        hour = int.parse(values[0]!);
+        minute = int.parse(values[1]!);
         break;
       // 年月日时分
       case DSDatetimePickerType.datetime:
-        _date = DateTime(
-          int.parse(values[0]!),
-          int.parse(values[1]!),
-          int.parse(values[2]!),
-          int.parse(values[3]!),
-          int.parse(values[4]!),
-          _date.millisecond,
-          _date.microsecond,
-        );
+        year = int.parse(values[0]!);
+        month = int.parse(values[1]!);
+        day = int.parse(values[2]!);
+        hour = int.parse(values[3]!);
+        minute = int.parse(values[4]!);
         break;
       // 年月日时
       case DSDatetimePickerType.dateHour:
-        _date = DateTime(
-          int.parse(values[0]!),
-          int.parse(values[1]!),
-          int.parse(values[2]!),
-          int.parse(values[3]!),
-          _date.minute,
-          _date.millisecond,
-          _date.microsecond,
-        );
+        year = int.parse(values[0]!);
+        month = int.parse(values[1]!);
+        day = int.parse(values[2]!);
+        hour = int.parse(values[3]!);
         break;
       // 年月
       case DSDatetimePickerType.yearMonth:
-        _date = DateTime(
-          int.parse(values[0]!),
-          int.parse(values[1]!),
-          _date.day,
-          _date.hour,
-          _date.minute,
-          _date.millisecond,
-          _date.microsecond,
-        );
+        year = int.parse(values[0]!);
+        month = int.parse(values[1]!);
         break;
       // 月天
       case DSDatetimePickerType.monthDay:
-        _date = DateTime(
-          _date.year,
-          int.parse(values[0]!),
-          int.parse(values[1]!),
-          _date.hour,
-          _date.minute,
-          _date.millisecond,
-          _date.microsecond,
-        );
+        month = int.parse(values[0]!);
+        day = int.parse(values[1]!);
         break;
     }
-    changeState();
-    if (widget.onChange != null) {
-      widget.onChange!(_date);
+    final isChanged = _date.year != year ||
+        _date.month != month ||
+        _date.day != day ||
+        _date.hour != hour ||
+        _date.minute != minute;
+    if (isChanged) {
+      if (_daysInMonth(year, month) < day) {
+        day = _daysInMonth(year, month);
+      }
+      _date = DateTime(year, month, day, hour, minute);
+      changeState();
+      if (widget.onChange != null) {
+        widget.onChange!(_date);
+      }
     }
   }
 
