@@ -36,6 +36,9 @@ class DesignWidgetExamplePageKeys {
 
   /// Form Components(表单组件)
 
+  /// Cascaded 联级选择
+  static const String designWidgetCascadedExample = 'designWidgetCascadedExample';
+
   /// CheckBox
   static const String designWidgetCheckboxExample =
       'designWidgetCheckboxExample';

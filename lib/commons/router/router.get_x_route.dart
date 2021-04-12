@@ -74,6 +74,8 @@ import 'package:weclubbing/routes/design_widget_example/pages/share_sheet_exampl
     as module_36;
 import 'package:weclubbing/routes/design_widget_example/pages/notify_example.dart'
     as module_37;
+import 'package:weclubbing/routes/design_widget_example/pages/cascaded_example.dart'
+    as module_38;
 
 class GetXRoutePages {
   final pages = [
@@ -481,6 +483,18 @@ class GetXRoutePages {
     get_x.GetPage(
       name: '/designWidgetNotifyExample',
       page: () => module_37.NotifyExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      maintainState: true,
+      opaque: true,
+      fullscreenDialog: false,
+      binding: null,
+      bindings: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetCascadedExample',
+      page: () => module_38.CascadedExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       maintainState: true,

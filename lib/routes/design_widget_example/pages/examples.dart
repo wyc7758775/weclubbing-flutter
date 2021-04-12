@@ -42,8 +42,13 @@ const List<ExampleModel> examples = [
   ),
 
   /// Form Components(表单组件)
+
   ExampleModel(
-    'checkbox复选框',
+    'cascaded 级联选择',
+    DesignWidgetExamplePageKeys.designWidgetCascadedExample,
+  ),
+  ExampleModel(
+    'checkbox 复选框',
     DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
   ),
   ExampleModel(
