@@ -96,6 +96,11 @@ export 'package:weclubbing/design_widgets/slider/slider_theme.dart';
 export 'package:weclubbing/design_widgets/slider/slider_styles.dart';
 export 'package:weclubbing/design_widgets/slider/slider.dart';
 
+/// Switch 开关
+export 'package:weclubbing/design_widgets/switch/switch_theme.dart';
+export 'package:weclubbing/design_widgets/switch/switch_styles.dart';
+export 'package:weclubbing/design_widgets/switch/switch.dart';
+
 /// popup 弹出层
 export 'package:weclubbing/design_widgets/popup/popup.dart';
 export 'package:weclubbing/design_widgets/popup/popup_styles.dart';

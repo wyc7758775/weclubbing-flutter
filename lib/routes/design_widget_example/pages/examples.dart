@@ -76,6 +76,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetSliderExample,
   ),
   ExampleModel(
+    'Switch 开关',
+    DesignWidgetExamplePageKeys.designWidgetSwitchExample,
+  ),
+  ExampleModel(
     'Popup 弹出层',
     DesignWidgetExamplePageKeys.designWidgetPopupExample,
   ),

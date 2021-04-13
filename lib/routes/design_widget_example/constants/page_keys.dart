@@ -37,7 +37,8 @@ class DesignWidgetExamplePageKeys {
   /// Form Components(表单组件)
 
   /// Cascaded 联级选择
-  static const String designWidgetCascadedExample = 'designWidgetCascadedExample';
+  static const String designWidgetCascadedExample =
+      'designWidgetCascadedExample';
 
   /// CheckBox
   static const String designWidgetCheckboxExample =
@@ -61,6 +62,9 @@ class DesignWidgetExamplePageKeys {
 
   /// Slider 滑块
   static const String designWidgetSliderExample = 'designWidgetSliderExample';
+
+  /// Switch 开关
+  static const String designWidgetSwitchExample = 'designWidgetSwitchExample';
 
   /// Popup 弹出层
   static const String designWidgetPopupExample = 'designWidgetPopupExample';

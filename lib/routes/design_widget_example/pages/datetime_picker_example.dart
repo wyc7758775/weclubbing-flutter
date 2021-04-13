@@ -13,17 +13,6 @@ mixin DatetimePickerExampleStyles {
         width: double.infinity,
         flexDirection: DSViewStylesFlexDirection.column,
       );
-
-  ///
-  DSViewStyles get blockStyles => DSViewStyles(
-        display: DSViewStylesDisplay.block,
-        height: 250,
-      );
-
-  ///
-  DSViewStyles get rowStyles => DSViewStyles(
-        height: 250,
-      );
 }
 
 ///
@@ -36,7 +25,7 @@ class DatetimePickerExample extends StatefulWidget {
 
 ///
 class _DatetimePickerExampleState extends State<DatetimePickerExample>
-    with DatetimePickerExampleStyles, TickerProviderStateMixin {
+    with DatetimePickerExampleStyles {
   @override
   void initState() {
     super.initState();

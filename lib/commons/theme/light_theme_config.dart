@@ -334,6 +334,17 @@ final _themeComponents = ThemeComponents(
     sliderColor: _themeColors.white,
     sliderSize: 24.0,
   ),
+  switchTheme: DSSwitchTheme(
+    switchSize: 30.0,
+    switchWidth: 60.0,
+    switchHeight: 30.0,
+    switchPadding: 2.0,
+    switchActiveColor: _themeColors.blue,
+    switchInactiveColor: _themeColors.gray_1,
+    switchCircleColor: _themeColors.white,
+    switchTransitionDuration: const Duration(milliseconds: 300),
+    switchDisabledOpacity: _themeBase.disabledOpacity,
+  ),
 
   /// Action Components(反馈组件)
   actionSheetTheme: DSActionSheetTheme(

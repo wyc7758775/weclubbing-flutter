@@ -39,6 +39,7 @@ class ThemeComponents {
     required this.rateTheme,
     required this.searchTheme,
     required this.sliderTheme,
+    required this.switchTheme,
 
     /// Action Components(反馈组件)
     required this.actionSheetTheme,
@@ -112,6 +113,9 @@ class ThemeComponents {
 
   /// 滑块规范
   final DSSliderTheme sliderTheme;
+
+  /// Switch 开关规范
+  final DSSwitchTheme switchTheme;
 
   /// Action Components(反馈组件)
 
@@ -195,6 +199,7 @@ class ThemeComponents {
         "DSRateTheme": rateTheme,
         "DSSearchTheme": searchTheme,
         "DSSliderTheme": sliderTheme,
+        "DSSwitchTheme": switchTheme,
 
         /// Action Components(反馈组件)
         "DSActionSheetTheme": actionSheetTheme,
