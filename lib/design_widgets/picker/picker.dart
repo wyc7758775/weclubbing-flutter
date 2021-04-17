@@ -159,22 +159,21 @@ class _DSPicker extends State<DSPicker> {
       _indexes.add(initialIndex);
       if (_scrollControllers.length <= index) {
         _scrollControllers.add(
-          FixedExtentScrollController(
-            initialItem: initialIndex,
-          ),
+          FixedExtentScrollController(initialItem: initialIndex),
         );
-      } else {
-        if (_data.isNotEmpty) {
-          Future.delayed(const Duration(milliseconds: 50), () {
-            _scrollControllers[index].animateToItem(
-              initialIndex,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOut,
-            );
-          });
-        }
       }
     });
+    if (!initState) {
+      WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
+        final _dataLen = _data.length;
+        for (var index = 0; index < _dataLen; index += 1) {
+          if (_data[index].isNotEmpty) {
+            _scrollControllers[index].position.notifyListeners();
+            _scrollControllers[index].jumpToItem(_indexes[index]);
+          }
+        }
+      });
+    }
   }
 
   @override
@@ -288,6 +287,68 @@ class _DSPicker extends State<DSPicker> {
     );
   }
 
+  // Widget buildPicker(List<DSPickerDataItem> items, int itemIndex) {
+  //   late Widget selectionOverlay;
+  //   if (itemIndex == 0) {
+  //     selectionOverlay = _leftSelectionOverlay;
+  //   } else if (_data.length == itemIndex + 1) {
+  //     selectionOverlay = _rightSelectionOverlay;
+  //   } else {
+  //     selectionOverlay = _centerSelectionOverlay;
+  //   }
+  //   return DSCol(
+  //     children: [
+  //       Container(
+  //         width: double.infinity,
+  //         height: widget.visibleItemCount * widget.itemHeight,
+  //         child: NotificationListener<ScrollNotification>(
+  //           onNotification: (ScrollNotification notification) {
+  //             if (notification is ScrollStartNotification) {
+  //               _scrollingStatuses[itemIndex] = true;
+  //             } else if (notification is ScrollEndNotification) {
+  //               _scrollingStatuses[itemIndex] = false;
+  //               handleChanged();
+  //             }
+  //             return false;
+  //           },
+  //           child: CupertinoPicker(
+  //             scrollController: _scrollControllers[itemIndex],
+  //             itemExtent: widget.itemHeight,
+  //             diameterRatio: 1.1,
+  //             onSelectedItemChanged: (selectedIndex) =>
+  //                 handleItemChanged(items, itemIndex, selectedIndex),
+  //             selectionOverlay: selectionOverlay,
+  //             children: buildPickerItem(items),
+  //           ),
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
+  //
+  // List<Widget> buildPickerItem(List<DSPickerDataItem> items) {
+  //   final List<Widget> widgets = [];
+  //   for (int i = 0; i < items.length; i++) {
+  //     final DSPickerDataItem item = items[i];
+  //     widgets.add(
+  //       DSRow(
+  //         justify: DSViewStylesJustifyContent.center,
+  //         align: DSViewStylesAlignItems.center,
+  //         styles: widget._styles.getOptionContainerStyles(
+  //           itemHeight: widget.itemHeight,
+  //         ),
+  //         children: [
+  //           DSTextView(
+  //             text: item.name,
+  //             styles: widget._styles.getOptionTextStyles(),
+  //           ),
+  //         ],
+  //       ),
+  //     );
+  //   }
+  //   return widgets;
+  // }
+
   Widget buildPicker(List<DSPickerDataItem> items, int itemIndex) {
     late Widget selectionOverlay;
     if (itemIndex == 0) {
@@ -312,14 +373,16 @@ class _DSPicker extends State<DSPicker> {
               }
               return false;
             },
-            child: CupertinoPicker(
+            child: CupertinoPicker.builder(
               scrollController: _scrollControllers[itemIndex],
+              childCount: items.length,
+              itemBuilder: (BuildContext context, int index) =>
+                  buildPickerItem(context, items, index),
               itemExtent: widget.itemHeight,
               diameterRatio: 1.1,
+              selectionOverlay: selectionOverlay,
               onSelectedItemChanged: (selectedIndex) =>
                   handleItemChanged(items, itemIndex, selectedIndex),
-              selectionOverlay: selectionOverlay,
-              children: buildPickerItem(items),
             ),
           ),
         ),
@@ -327,27 +390,22 @@ class _DSPicker extends State<DSPicker> {
     );
   }
 
-  List<Widget> buildPickerItem(List<DSPickerDataItem> items) {
-    final List<Widget> widgets = [];
-    for (int i = 0; i < items.length; i++) {
-      final DSPickerDataItem item = items[i];
-      widgets.add(
-        DSRow(
-          justify: DSViewStylesJustifyContent.center,
-          align: DSViewStylesAlignItems.center,
-          styles: widget._styles.getOptionContainerStyles(
-            itemHeight: widget.itemHeight,
-          ),
-          children: [
-            DSTextView(
-              text: item.name,
-              styles: widget._styles.getOptionTextStyles(),
-            ),
-          ],
+  Widget buildPickerItem(
+      BuildContext context, List<DSPickerDataItem> items, int index) {
+    final item = items[index];
+    return DSRow(
+      justify: DSViewStylesJustifyContent.center,
+      align: DSViewStylesAlignItems.center,
+      styles: widget._styles.getOptionContainerStyles(
+        itemHeight: widget.itemHeight,
+      ),
+      children: [
+        DSTextView(
+          text: item.name,
+          styles: widget._styles.getOptionTextStyles(),
         ),
-      );
-    }
-    return widgets;
+      ],
+    );
   }
 
   void handleItemChanged(

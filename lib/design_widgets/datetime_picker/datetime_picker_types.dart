@@ -7,7 +7,7 @@ enum DSDatetimePickerType {
   time,
 
   /// 年月日时分
-  datetime,
+  dateTime,
 
   /// 年月日时
   dateHour,

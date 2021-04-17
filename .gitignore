@@ -43,3 +43,5 @@ app.*.map.json
 *.metadata
 *.packages
 
+# get_x_route
+lib/commons/router/router.get_x_route.dart
