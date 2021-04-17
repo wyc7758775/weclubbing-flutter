@@ -1,5 +1,6 @@
 import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_theme.dart';
 import 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
+import 'package:weclubbing/design_widgets/cascader/cascaded_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
@@ -31,6 +32,7 @@ class ThemeComponents {
     required this.popupTheme,
 
     /// Form Components(表单组件)
+    required this.cascadedTheme,
     required this.checkboxGroupTheme,
     required this.checkboxTheme,
     required this.pickerTheme,
@@ -88,6 +90,9 @@ class ThemeComponents {
   final DSPopupTheme popupTheme;
 
   /// Form Components(表单组件)
+
+  /// 级联选择规范
+  final DSCascadedTheme cascadedTheme;
 
   /// 多选框组规范
   final DSCheckboxGroupTheme checkboxGroupTheme;
@@ -187,6 +192,7 @@ class ThemeComponents {
         "DSPopupTheme": popupTheme,
 
         /// Form Components(表单组件)
+        "DSCascadedTheme": cascadedTheme,
         "DSCheckboxGroupTheme": checkboxGroupTheme,
         "DSCheckboxTheme": checkboxTheme,
         "DSPickerTheme": pickerTheme,
