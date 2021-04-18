@@ -14,14 +14,6 @@ mixin GridExampleStyles {
         width: double.infinity,
         flexDirection: DSViewStylesFlexDirection.column,
       );
-
-  ///
-  DSImageStyles get imageStyles => DSImageStyles(
-        containerStyles: DSViewStyles(
-          width: 56,
-          height: 56,
-        ),
-      );
 }
 
 ///
@@ -30,7 +22,11 @@ class GridExample extends GetView<dynamic> with GridExampleStyles {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const DSTextView(text: 'Grid 宫格')),
+      appBar: const DSNavBar(
+        title: 'Grid 宫格',
+        leftArrow: true,
+        safeAreaInsetTop: true,
+      ),
       body: SingleChildScrollView(
         child: DSView(
           styles: super.containerStyles,
@@ -123,25 +119,47 @@ class GridExample extends GetView<dynamic> with GridExampleStyles {
         children: [],
       ),
       DSGrid(
+        gutter: 10,
         columnNum: 3,
         children: [
           DSGridItem(
-            child: DSImage(
-              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
-              styles: super.imageStyles,
-            ),
+            renderChild: (double width, double height) {
+              return DSImage(
+                "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
+                styles: DSImageStyles(
+                  containerStyles: DSViewStyles(
+                    width: width,
+                    height: height,
+                  ),
+                ),
+              );
+            },
           ),
           DSGridItem(
-            child: DSImage(
-              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
-              styles: super.imageStyles,
-            ),
+            renderChild: (double width, double height) {
+              return DSImage(
+                "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
+                styles: DSImageStyles(
+                  containerStyles: DSViewStyles(
+                    width: width,
+                    height: height,
+                  ),
+                ),
+              );
+            },
           ),
           DSGridItem(
-            child: DSImage(
-              "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
-              styles: super.imageStyles,
-            ),
+            renderChild: (double width, double height) {
+              return DSImage(
+                "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
+                styles: DSImageStyles(
+                  containerStyles: DSViewStyles(
+                    width: width,
+                    height: height,
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),

@@ -69,6 +69,9 @@ class DesignWidgetExamplePageKeys {
   /// Popup 弹出层
   static const String designWidgetPopupExample = 'designWidgetPopupExample';
 
+  /// Uploader 文件上传
+  static const String designWidgetUploaderExample = "designWidgetUploaderExample";
+
   /// Action Components(反馈组件)
 
   /// actionSheet 动作面板

@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
+///
+typedef DSGridItemRenderChild = Widget Function(
+    double itemWidth, double itemHeight);
+
 /// 宫格 Item
 class DSGridItem extends StatelessWidget {
   /// 构造
@@ -22,6 +26,7 @@ class DSGridItem extends StatelessWidget {
     this.theme,
     this.styles,
     this.child,
+    this.renderChild,
   }) : super(key: key);
 
   /// 是否将格子内容居中显示
@@ -69,60 +74,60 @@ class DSGridItem extends StatelessWidget {
   /// 子项
   final Widget? child;
 
+  /// 子项
+  final DSGridItemRenderChild? renderChild;
+
   /// 当前组件样式(Null Safety)
   DSGridItemStyles get _styles => styles ?? DSGridItemStyles(theme: theme);
 
-  /// 是否显示边框
-  bool hasBorder = false;
-
-  /// 格子之间的间距
-  double itemHeight = 0;
-
-  /// 格子之间的间距
-  double gutter = 0;
+  /// 自定义子项
+  bool get shouldRenderChild => child != null || renderChild != null;
 
   @override
   Widget build(BuildContext context) {
-    final touchable = onPress != null || onLongPress != null;
-    final containerStyles = _styles.getContainerStyles(
-      center: center,
-      direction: direction,
-      touchable: !touchable,
-      hasBorder: hasBorder,
-      gutter: gutter,
-    );
-    return DSCol(
-      styles: containerStyles,
-      children: touchable
-          ? [
-              LayoutBuilder(
-                  builder: (BuildContext context, BoxConstraints constraints) {
-                final touchableStyles = _styles.getTouchableStyles(
-                  center: center,
-                  direction: direction,
-                  width: constraints.maxWidth,
-                  height: itemHeight,
-                  hasBorder: hasBorder,
-                  gutter: gutter,
-                );
-                return DSTouchable(
-                  activeOpacity: 1,
-                  underlayColor: _styles.activeTheme.gridItemContentActiveColor,
-                  onPress: onPress,
-                  onLongPress: onLongPress,
-                  styles: touchableStyles,
-                  children: renderChildren(),
-                );
-              }),
-            ]
-          : renderChildren(),
-    );
+    return LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+      final touchable = onPress != null || onLongPress != null;
+      final containerStyles = _styles.getContainerStyles(
+        center: center,
+        direction: direction,
+        width: constraints.maxWidth,
+        height: constraints.maxHeight,
+        touchable: touchable,
+        shouldRenderChild: shouldRenderChild,
+      );
+      final _child = DSView(
+        styles: containerStyles,
+        children: renderChildren(constraints),
+      );
+      if (touchable) {
+        final touchableStyles = _styles.getTouchableStyles(
+          center: center,
+          width: constraints.maxWidth,
+          height: constraints.maxHeight,
+        );
+        return DSTouchable(
+          activeOpacity: 1,
+          underlayColor: _styles.activeTheme.gridItemContentActiveColor,
+          onPress: onPress,
+          onLongPress: onLongPress,
+          styles: touchableStyles,
+          child: _child,
+        );
+      }
+      return _child;
+    });
   }
 
   /// 子集
-  List<Widget> renderChildren() {
-    final value = child != null
-        ? [child!]
+  List<Widget> renderChildren(BoxConstraints constraints) {
+    final value = shouldRenderChild
+        ? [
+            if (child != null)
+              child!
+            else
+              renderChild!(constraints.maxWidth, constraints.maxHeight)
+          ]
         : [
             if (iconWidget != null || icon != null)
               if (iconWidget != null)
@@ -133,12 +138,14 @@ class DSGridItem extends StatelessWidget {
                   children: [iconWidget!],
                 )
               else
-                DSIcon(icon!,
-                    color: iconColor ?? _styles.activeTheme.gridItemTextColor,
-                    size: iconSize ?? _styles.activeTheme.gridItemIconSize,
-                    styles: _styles.getIconStyles(
-                      direction: direction,
-                    )),
+                DSIcon(
+                  icon!,
+                  color: iconColor ?? _styles.activeTheme.gridItemTextColor,
+                  size: iconSize ?? _styles.activeTheme.gridItemIconSize,
+                  styles: _styles.getIconStyles(
+                    direction: direction,
+                  ),
+                ),
             if (textWidget != null || text != null)
               if (textWidget != null)
                 textWidget!

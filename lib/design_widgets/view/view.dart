@@ -32,7 +32,10 @@ class DSView extends StatelessWidget {
   List<Widget> sortWidgets(List<Widget> widgets) {
     final List<Widget> sorts = [...widgets];
     sorts.sort((dynamic a, dynamic b) {
-      if (a?.styles != null && b?.styles != null) {
+      if (a?.styles != null &&
+          b?.styles != null &&
+          a.styles is DSViewStyles &&
+          b.styles is DSViewStyles) {
         return (a.styles as DSViewStyles)
             .zIndex
             .compareTo((b.styles as DSViewStyles).zIndex);
@@ -49,6 +52,7 @@ class DSView extends StatelessWidget {
     final List<Widget> absolutes = [];
     for (final dynamic value in children!) {
       if (value?.styles != null &&
+          value.styles is DSViewStyles &&
           (value.styles as DSViewStyles).position ==
               DSViewStylesPosition.absolute) {
         absolutes.add(value as Widget);
@@ -226,7 +230,7 @@ class DSView extends StatelessWidget {
         }
       }
       // 叠加布局
-      else if (hasChildren && styles.isStack) {
+      else if (styles.isStack && hasChildren) {
         renderWidget = sortedChildren.toStack(
           alignment: styles.nativeStackAlignment,
           textDirection: styles.nativeTextDirection,

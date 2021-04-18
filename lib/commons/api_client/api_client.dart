@@ -50,7 +50,9 @@ class ApiClient {
               options: options,
               cancelToken: cancelToken);
         default:
-          throw ApiErrorMessageError(errorMessage: "None ApiClientMethod!");
+          throw ApiErrorMessageError(
+            errorMessage: "None ApiClientMethod!",
+          );
       }
     } on BadNetworkApiError {
       throw BadNetworkException();
@@ -61,7 +63,9 @@ class ApiClient {
     } on ApiErrorMessageError catch (e) {
       throw ApiErrorMessageException(errorMessage: e.errorMessage);
     } on DioError catch (e) {
-      throw ApiErrorMessageError(errorMessage: e.message);
+      throw ApiErrorMessageError(
+        errorMessage: e.message,
+      );
     }
   }
 

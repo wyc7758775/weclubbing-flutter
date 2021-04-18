@@ -14,7 +14,7 @@ class DSViewStyles with Diagnosticable {
     this.borderTopWidth,
     this.borderWidth,
     this.bottom,
-    this.display = DSViewStylesDisplay.flex,
+    this.display,
     this.stackAlignment,
     this.flex,
     this.flexDirection,
@@ -91,7 +91,7 @@ class DSViewStyles with Diagnosticable {
   final double? bottom;
 
   ///
-  final DSViewStylesDisplay display;
+  final DSViewStylesDisplay? display;
 
   ///
   final DSViewStylesStackAlignment? stackAlignment;
@@ -371,7 +371,8 @@ class DSViewStyles with Diagnosticable {
 
   /// 弹性布局
   bool get isFlex {
-    return display == DSViewStylesDisplay.flex ||
+    return display == null ||
+        display == DSViewStylesDisplay.flex ||
         justifyContent != null ||
         alignItems != null ||
         flexDirection != null ||

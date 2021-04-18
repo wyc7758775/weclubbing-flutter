@@ -345,6 +345,27 @@ final _themeComponents = ThemeComponents(
     switchTransitionDuration: const Duration(milliseconds: 300),
     switchDisabledOpacity: _themeBase.disabledOpacity,
   ),
+  uploaderTheme: DSUploaderTheme(
+    uploaderBackgroundColor: _themeColors.white,
+    uploaderSize: 80.0,
+    uploaderIconSize: 24.0,
+    uploaderIconColor: _themeColors.gray_4,
+    uploaderTextColor: _themeColors.gray_6,
+    uploaderTextFontSize: _themeBase.fontSizeSm,
+    uploaderUploadInactiveBackgroundColor: _themeColors.gray_1,
+    uploaderUploadActiveBackgroundColor: _themeBase.activeColor,
+    uploaderDeleteIconColor: _themeColors.white,
+    uploaderDeleteIconSize: 14.0,
+    uploaderDeleteBackgroundColor: const Color(0xB3000000),
+    uploaderMaskTextColor: _themeColors.white,
+    uploaderMaskTextFontSize: _themeBase.fontSizeSm,
+    uploaderMaskIconColor: _themeColors.white,
+    uploaderMaskIconSize: 22.0,
+    uploaderMaskBackgroundColor: const Color(0xE0323233),
+    uploaderLoadingIconSize: 22.0,
+    uploaderLoadingIconColor: _themeColors.white,
+    uploaderDisabledOpacity: _themeBase.disabledOpacity,
+  ),
 
   /// Action Components(反馈组件)
   actionSheetTheme: DSActionSheetTheme(
@@ -486,7 +507,7 @@ final _themeComponents = ThemeComponents(
   gridTheme: DSGridTheme(
     gridItemHeight: 72.0,
     gridItemContentPaddingHorizontal: _themeBase.spaceMd,
-    gridItemContentPaddingVertical: _themeBase.spaceXs,
+    gridItemContentPaddingVertical: _themeBase.spaceXs1,
     gridItemContentBackgroundColor: _themeColors.white,
     gridItemContentActiveColor: _themeBase.activeColor,
     gridItemIconSize: 28.0,

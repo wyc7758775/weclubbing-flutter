@@ -8,21 +8,16 @@ part 'api_error_message_error.g.dart';
 class ApiErrorMessageError implements DioError {
   /// 初始化
   ApiErrorMessageError({
-    this.errorMessage,
-    this.request,
     this.response,
     this.type = DioErrorType.other,
+    this.errorMessage,
     this.error,
-  });
-
-  /// 异常消息
-  @JsonKey(name: 'error_message')
-  final String? errorMessage;
+  }) : requestOptions = RequestOptions(path: 'ApiErrorMessageError');
 
   /// 请求参数
   @override
   @JsonKey(ignore: true)
-  RequestOptions? request;
+  RequestOptions requestOptions;
 
   /// 返回参数
   @override
@@ -34,10 +29,18 @@ class ApiErrorMessageError implements DioError {
   @JsonKey(ignore: true)
   DioErrorType type;
 
+  /// 异常消息
+  @JsonKey(name: 'error_message')
+  final String? errorMessage;
+
   /// 异常
   @override
   @JsonKey(ignore: true)
   dynamic error;
+
+  @override
+  @JsonKey(ignore: true)
+  StackTrace? stackTrace;
 
   /// 错误消息
   @override
