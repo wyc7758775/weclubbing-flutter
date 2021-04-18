@@ -250,6 +250,13 @@ final _themeComponents = ThemeComponents(
       borderRadio: 10.0),
 
   /// Form Components(表单组件)
+  cascadedTheme: DSCascadedTheme(
+    activeColor: _themeColors.red,
+    labelSize: 14.0,
+    titleSize: 16.0,
+    tabBackgroundColor: _themeColors.white,
+    iconSize: 20.0,
+  ),
   checkboxGroupTheme: DSCheckboxGroupTheme(
     spacing: 10.0,
     iconSize: 20.0,
