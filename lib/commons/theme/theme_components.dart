@@ -9,6 +9,8 @@ import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_header_theme.da
 import 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_theme.dart';
 import 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
 import 'package:weclubbing/design_widgets/popup/popup_theme.dart';
+import 'package:weclubbing/design_widgets/progress/progress.dart';
+import 'package:weclubbing/design_widgets/progress/progress_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_group_theme.dart';
 import 'package:weclubbing/design_widgets/radio/radio_theme.dart';
 import 'package:weclubbing/design_widgets/rate/rate_theme.dart';
@@ -57,8 +59,10 @@ class ThemeComponents {
 
     /// Display Components(展示组件)
     required this.badgeTheme,
+    required this.circleProgress,
     required this.dividerTheme,
     required this.popOverTheme,
+    required this.progressTheme,
     required this.stepsTheme,
 
     /// Navigation Components(导航组件)
@@ -155,11 +159,17 @@ class ThemeComponents {
   /// 分割线规范
   final DSBadgeTheme badgeTheme;
 
+  /// 环形进度条规范
+  final DSCircleProgressTheme circleProgress;
+
   /// 分割线规范
   final DSDividerTheme dividerTheme;
 
   /// 气泡规范
   final DSPopOverTheme popOverTheme;
+
+  /// progress 进度条
+  final DSProgressTheme progressTheme;
 
   /// 步骤条规范
   final DSStepsTheme stepsTheme;
@@ -221,8 +231,10 @@ class ThemeComponents {
 
         /// Display Components(展示组件)
         "DSBadgeTheme": badgeTheme,
+        "DSCircleProgressTheme": circleProgress,
         "DSDividerTheme": dividerTheme,
         "DSPopOverTheme": popOverTheme,
+        "DSProgressTheme": progressTheme,
         "DSStepsTheme": stepsTheme,
 
         /// Navigation Components(导航组件)

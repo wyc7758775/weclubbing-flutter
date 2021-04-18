@@ -128,8 +128,16 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetBadgeExample,
   ),
   ExampleModel(
+    'CircleProgress 环形进度条',
+    DesignWidgetExamplePageKeys.designWidgetCircleProgressExample,
+  ),
+  ExampleModel(
     'Divider 分割线',
     DesignWidgetExamplePageKeys.designWidgetDividerExample,
+  ),
+  ExampleModel(
+    'progress 进度条',
+    DesignWidgetExamplePageKeys.designWidgetProgressExample,
   ),
   ExampleModel(
     'steps 步骤条',

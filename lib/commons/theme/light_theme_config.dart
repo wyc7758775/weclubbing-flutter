@@ -454,6 +454,14 @@ final _themeComponents = ThemeComponents(
     badgeDotColor: _themeColors.red,
     badgeDotSize: 8.0,
   ),
+  circleProgress: DSCircleProgressTheme(
+    size: 100.0,
+    color: _themeColors.blue,
+    layerColor: _themeColors.blue,
+    strokeWidth: 4.0,
+    labelColor: _themeColors.black,
+    labelSize: 14.0,
+  ),
   dividerTheme: DSDividerTheme(
     dividerHorizontalPadding: _themeBase.spaceMd,
     dividerTextColor: _themeColors.gray_6,
@@ -475,6 +483,17 @@ final _themeComponents = ThemeComponents(
       padding: 5.0,
       position: DSPopOverArrowPosition.topLeft,
       colorTheme: DSPopOverColorTheme.light),
+  progressTheme: DSProgressTheme(
+    color: _themeColors.blue,
+    disableColor: _themeColors.gray_4,
+    strokeWidth: 4,
+    labelSize: 14.0,
+    labelBackgroundColor: _themeColors.blue,
+    labelColor: _themeColors.white,
+    trackColor: _themeColors.gray_3,
+    progressHeight: 30,
+    progressWidth: 50,
+  ),
   stepsTheme: DSStepsTheme(
     finishLineColor: _themeColors.blue,
     unFinishLineColor: _themeColors.gray_4,

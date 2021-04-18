@@ -169,6 +169,11 @@ export 'package:weclubbing/design_widgets/badge/badge_theme.dart';
 export 'package:weclubbing/design_widgets/badge/badge_styles.dart';
 export 'package:weclubbing/design_widgets/badge/badge.dart';
 
+/// circle_progress 环形进度条
+export 'package:weclubbing/design_widgets/circle_progress/circle_progress.dart';
+export 'package:weclubbing/design_widgets/circle_progress/circle_progress_styles.dart';
+export 'package:weclubbing/design_widgets/circle_progress/circle_progress_theme.dart';
+
 /// Divider 分割线
 export 'package:weclubbing/design_widgets/divider/divider_theme.dart';
 export 'package:weclubbing/design_widgets/divider/divider_styles.dart';
@@ -179,6 +184,11 @@ export 'package:weclubbing/design_widgets/divider/divider.dart';
 export 'package:weclubbing/design_widgets/steps/steps.dart';
 export 'package:weclubbing/design_widgets/steps/steps_styles.dart';
 export 'package:weclubbing/design_widgets/steps/steps_theme.dart';
+
+/// progress 进度条
+export 'package:weclubbing/design_widgets/progress/progress.dart';
+export 'package:weclubbing/design_widgets/progress/progress_styles.dart';
+export 'package:weclubbing/design_widgets/progress/progress_theme.dart';
 
 /// PopOver 气泡
 export 'package:weclubbing/design_widgets/pop_over/pop_over.dart';

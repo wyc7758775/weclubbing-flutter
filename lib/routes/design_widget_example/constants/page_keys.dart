@@ -110,9 +110,15 @@ class DesignWidgetExamplePageKeys {
   /// Badge 徽标
   static const String designWidgetBadgeExample = "/designWidgetBadgeExample";
 
+  /// CircleProgress 环形进度条
+  static const String designWidgetCircleProgressExample = "designWidgetCircleProgressExample";
+
   /// Divider 布局
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
+
+  /// progress 进度条
+  static const String designWidgetProgressExample = 'designWidgetProgressExample';
 
   /// steps 步骤条
   static const String designWidgetStepsExample = "/designWidgetStepsExample";
