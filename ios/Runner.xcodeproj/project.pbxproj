@@ -371,6 +371,10 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Flutter",
 				);
+<<<<<<< Updated upstream
+=======
+				PRODUCT_BUNDLE_IDENTIFIER = com.vicpalm.next;
+>>>>>>> Stashed changes
 				PRODUCT_BUNDLE_IDENTIFIER = com.weclubbing.next;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -510,6 +514,10 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Flutter",
 				);
+<<<<<<< Updated upstream
+=======
+				PRODUCT_BUNDLE_IDENTIFIER = com.vicpalm.next;
+>>>>>>> Stashed changes
 				PRODUCT_BUNDLE_IDENTIFIER = com.weclubbing.next;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -543,6 +551,10 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Flutter",
 				);
+<<<<<<< Updated upstream
+=======
+				PRODUCT_BUNDLE_IDENTIFIER = com.vicpalm.next;
+>>>>>>> Stashed changes
 				PRODUCT_BUNDLE_IDENTIFIER = com.weclubbing.next;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -579,3 +591,4 @@
 	};
 	rootObject = 97C146E61CF9000F007C117D /* Project object */;
 }
+

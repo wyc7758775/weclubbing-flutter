@@ -114,6 +114,9 @@ dependencies:
   # 缓存管理
   flutter_cache_manager: ^3.0.1
 
+  # 侧滑
+  # flutter_swipe_action_cell: ^2.0.2
+
   # 事件总线
   event_bus: ^2.0.0
 
