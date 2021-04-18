@@ -35,19 +35,26 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
   DSGridTheme get activeTheme => componentTheme!.merge(theme);
 
   /// 外层样式
-  DSViewStyles getCommonStyles({
+  DSViewStyles getContainerStyles({
     bool center = true,
     DSGridItemDirection direction = DSGridItemDirection.vertical,
+    double width = 0,
+    double height = 0,
     bool touchable = false,
-    bool hasBorder = false,
     double gutter = 0,
+    bool shouldRenderChild = false,
   }) =>
       DSViewStyles(
-        paddingHorizontal:
-            touchable ? activeTheme.gridItemContentPaddingHorizontal : null,
-        paddingVertical:
-            touchable ? activeTheme.gridItemContentPaddingVertical : null,
-        backgroundColor: activeTheme.gridItemContentBackgroundColor,
+        width: width,
+        height: height,
+        paddingHorizontal: shouldRenderChild
+            ? null
+            : activeTheme.gridItemContentPaddingHorizontal,
+        paddingVertical: shouldRenderChild
+            ? null
+            : activeTheme.gridItemContentPaddingVertical,
+        backgroundColor:
+            !touchable ? activeTheme.gridItemContentBackgroundColor : null,
         flexDirection: direction == DSGridItemDirection.vertical
             ? DSViewStylesFlexDirection.column
             : DSViewStylesFlexDirection.row,
@@ -57,56 +64,19 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
         alignItems: center
             ? DSViewStylesAlignItems.center
             : DSViewStylesAlignItems.flexStart,
-        borderWidth: touchable && hasBorder
-            ? themeConfig.base.borderWidthHairline / (gutter > 0 ? 1 : 2)
-            : null,
-        borderColor:
-            touchable && hasBorder ? themeConfig.base.borderColor : null,
       ).merge(containerStyles);
-
-  /// 外层样式
-  DSViewStyles getContainerStyles({
-    bool center = true,
-    DSGridItemDirection direction = DSGridItemDirection.vertical,
-    bool touchable = false,
-    bool hasBorder = false,
-    double gutter = 0,
-  }) =>
-      getCommonStyles(
-        center: center,
-        direction: direction,
-        touchable: touchable,
-        hasBorder: hasBorder,
-        gutter: gutter,
-      )
-          .copyWith(
-            width: double.infinity,
-            height: double.infinity,
-            marginHorizontal: gutter / 2,
-          )
-          .merge(containerStyles);
 
   /// 外层样式
   DSViewStyles getTouchableStyles({
     bool center = true,
-    DSGridItemDirection direction = DSGridItemDirection.vertical,
     double width = 0,
     double height = 0,
-    bool hasBorder = false,
-    double gutter = 0,
   }) =>
-      getCommonStyles(
-        center: center,
-        direction: direction,
-        touchable: true,
-        hasBorder: hasBorder,
-        gutter: gutter,
-      )
-          .copyWith(
-            width: width,
-            height: height,
-          )
-          .merge(touchableStyles);
+      DSViewStyles(
+        width: width,
+        height: height,
+        backgroundColor: activeTheme.gridItemContentBackgroundColor,
+      ).merge(touchableStyles);
 
   /// 徽标外层样式
   DSViewStyles getBadgeContainerStyles() => DSViewStyles(
@@ -131,5 +101,6 @@ class DSGridItemStyles extends ExtendTheme<DSGridTheme> {
   DSTextViewStyles getTextStyles() => DSTextViewStyles(
         color: activeTheme.gridItemTextColor,
         fontSize: activeTheme.gridItemTextFontSize,
+        lineHeight: 1,
       ).merge(textStyles);
 }

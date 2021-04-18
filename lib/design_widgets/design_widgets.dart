@@ -124,6 +124,12 @@ export 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_sty
 export 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_option_theme.dart';
 export 'package:weclubbing/design_widgets/dropdown_menu/dropdown_menu_popup.dart';
 
+/// Uploader 弹出框
+export 'package:weclubbing/design_widgets/uploader/uploader_types.dart';
+export 'package:weclubbing/design_widgets/uploader/uploader_theme.dart';
+export 'package:weclubbing/design_widgets/uploader/uploader_styles.dart';
+export 'package:weclubbing/design_widgets/uploader/uploader.dart';
+
 /// Action Components(反馈组件)
 
 /// ActionSheet 动作面板

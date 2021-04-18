@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+
 // import 'package:flustars/flustars.dart';
 // import 'package:hex/hex.dart';
 // import 'package:pointycastle/export.dart';
@@ -13,7 +14,10 @@ import 'package:weclubbing/routes/sign/models/sign_in_response_model.dart';
 /// 权限拦截器
 class AuthInterceptor extends Interceptor {
   @override
-  Future<RequestOptions> onRequest(RequestOptions options) async {
+  Future<RequestOptions> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     /// 登录控制器
     final _signController = Get.find<SignController>();
 

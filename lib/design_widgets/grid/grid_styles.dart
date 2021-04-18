@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
 
@@ -9,7 +7,6 @@ class DSGridStyles extends ExtendTheme<DSGridTheme> {
   DSGridStyles({
     this.theme,
     this.containerStyles,
-    this.rowContainer,
   });
 
   /// 自定义主题
@@ -17,9 +14,6 @@ class DSGridStyles extends ExtendTheme<DSGridTheme> {
 
   /// 外层样式
   final DSViewStyles? containerStyles;
-
-  /// 内层样式
-  final DSViewStyles? rowContainer;
 
   /// 当前组件主题(Null safety)
   DSGridTheme get activeTheme => componentTheme!.merge(theme);
@@ -36,12 +30,7 @@ class DSGridStyles extends ExtendTheme<DSGridTheme> {
       ).merge(containerStyles);
 
   /// 内容样式
-  DSViewStyles getRowContainerStyles({
-    double? height,
-    double gutter = 0,
-  }) =>
-      DSViewStyles(
-        height: height ?? activeTheme.gridItemHeight,
-        paddingHorizontal: gutter / 2,
-      ).merge(rowContainer);
+  DSViewStyles getRowContainerStyles() => DSViewStyles(
+        justifyContent: DSViewStylesJustifyContent.spaceAround,
+      );
 }

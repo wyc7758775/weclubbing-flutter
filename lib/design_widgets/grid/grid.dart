@@ -7,7 +7,7 @@ class DSGrid extends StatelessWidget {
   /// 构造
   const DSGrid({
     Key? key,
-    this.itemHeight = 72,
+    this.itemHeight,
     this.columnNum = 4,
     this.gutter = 0,
     this.border = true,
@@ -16,11 +16,12 @@ class DSGrid extends StatelessWidget {
     this.styles,
     required this.children,
   })   : assert(columnNum > 0),
+        assert(gutter >= 0),
         assert(children.length != 0),
         super(key: key);
 
   /// 宫格 item 高
-  final double itemHeight;
+  final double? itemHeight;
 
   /// 列数
   final int columnNum;
@@ -51,42 +52,56 @@ class DSGrid extends StatelessWidget {
     return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
       final double gridWidth = constraints.maxWidth;
-      final rows = (children.length / columnNum).ceil();
-      final rowHeight = gridWidth / columnNum;
-      final totalHeight = rowHeight * rows;
+      final rowWidth = gridWidth / columnNum - gutter;
+      final rowHeight = square
+          ? rowWidth
+          : ((itemHeight ?? _styles.activeTheme.gridItemHeight) - gutter);
 
       DSViewStyles styles = _styles.getContainerStyles(
         border: border && gutter == 0,
       );
-      if (square) {
-        styles = styles.copyWith(
-          height: totalHeight,
-          maxHeight: totalHeight,
-        );
-      }
+      styles = styles.copyWith(
+        width: gridWidth,
+      );
       return DSView(
         styles: styles,
-        children: getRows(rowHeight),
+        children: getRows(gridWidth, rowWidth, rowHeight),
       );
     });
   }
 
   /// 行列表
-  List<Widget> getRows(double rowHeight) {
-    DSViewStyles styles = _styles.getRowContainerStyles(
-      height: itemHeight,
-      gutter: gutter,
-    );
+  List<Widget> getRows(double gridWidth, double rowWidth, double rowHeight) {
+    final decoration = border
+        ? BoxDecoration(
+            border: Border.all(
+              color: _styles.themeConfig.base.borderColor,
+              width: _styles.themeConfig.base.borderWidthHairline /
+                  (gutter == 0 ? 2 : 1),
+            ),
+          )
+        : null;
+    DSViewStyles styles = _styles.getRowContainerStyles().copyWith(
+          width: gridWidth,
+          height: rowHeight,
+          paddingHorizontal: gutter / 2,
+        );
     if (square) {
-      styles = styles.copyWith(height: rowHeight - gutter);
+      styles = styles.copyWith(height: rowWidth);
     }
-    final List<DSRow> rows = [];
-    List<DSGridItem> rowItems = [];
+    final List<Widget> rows = [];
+    List<Widget> rowItems = [];
     final length = children.length;
     for (int index = 0; index < length; index++) {
-      rowItems.add(children[index]);
+      rowItems.add(
+        Container(
+          width: rowWidth,
+          height: rowHeight,
+          decoration: decoration,
+          child: children[index],
+        ),
+      );
       if (rowItems.length == columnNum) {
-        _setItemProps(rowItems, rowHeight);
         rows.add(
           DSRow(
             styles: styles,
@@ -95,12 +110,9 @@ class DSGrid extends StatelessWidget {
         );
         if (rows.length < columnNum) {
           rows.add(
-            DSRow(
-              styles: DSViewStyles(
-                width: double.infinity,
-                height: gutter,
-              ),
-              children: const [],
+            SizedBox(
+              width: gridWidth,
+              height: gutter,
             ),
           );
         }
@@ -112,11 +124,14 @@ class DSGrid extends StatelessWidget {
       rowItems.addAll(List.generate(
         leftNum,
         (index) {
-          final item = DSGridItem();
-          return item;
+          return Container(
+            width: rowWidth,
+            height: rowHeight,
+            decoration: decoration,
+            child: DSGridItem(theme: theme),
+          );
         },
       ));
-      _setItemProps(rowItems, rowHeight);
       rows.add(
         DSRow(
           styles: styles,
@@ -126,14 +141,5 @@ class DSGrid extends StatelessWidget {
       rowItems = [];
     }
     return rows;
-  }
-
-  /// 设置 item 属性
-  void _setItemProps(List<DSGridItem> rows, double rowHeight) {
-    for (final item in rows) {
-      item.itemHeight = square ? rowHeight - gutter : itemHeight;
-      item.hasBorder = border;
-      item.gutter = gutter;
-    }
   }
 }

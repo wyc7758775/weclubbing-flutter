@@ -9,7 +9,10 @@ import 'package:weclubbing/routes/app/controllers/app_controller.dart';
 /// 通用拦截器
 class CommonHeadersInterceptor extends Interceptor {
   @override
-  Future<RequestOptions> onRequest(RequestOptions options) async {
+  Future<RequestOptions> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     /// app 控制器
     final _appController = Get.find<AppController>();
 

@@ -5,7 +5,10 @@ import 'package:weclubbing/commons/api_client/api_errors/api_error_message_error
 /// api 异常拦截器
 class ApiErrorMessageInterceptor extends Interceptor {
   @override
-  Future onResponse(Response response) async {
+  Future onResponse(
+    Response response,
+    ResponseInterceptorHandler handler,
+  ) async {
     if (response.data != null) {
       final error = ApiErrorMessageError.fromJson(
         response.data as Map<String, dynamic>,

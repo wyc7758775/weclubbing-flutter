@@ -49,7 +49,7 @@ class DSSwitch extends StatefulWidget {
   final Color? inactiveColor;
 
   /// 开关状态切换时触发
-  final DSSwitchCallback? onChange;
+  final DSSwitchCallback onChange;
 
   /// 自定义主题
   final DSSwitchTheme? theme;
@@ -88,8 +88,7 @@ class _DSSwitchState extends State<DSSwitch>
   bool _needsPositionAnimation = false;
 
   /// 是否禁用
-  bool get _enabled =>
-      !widget.loading && !widget.disabled && widget.onChange != null;
+  bool get _enabled => !widget.loading && !widget.disabled;
 
   /// 动画时间
   Duration get _transitionDuration =>
@@ -257,7 +256,7 @@ class _DSSwitchState extends State<DSSwitch>
   /// 点击回调
   void _handleTap() {
     if (_enabled) {
-      widget.onChange!(value: !widget.value);
+      widget.onChange(value: !widget.value);
       _emitVibration();
     }
   }
@@ -299,7 +298,7 @@ class _DSSwitchState extends State<DSSwitch>
     });
 
     if (_positionCurved.value >= 0.5 != widget.value) {
-      widget.onChange!(value: !widget.value);
+      widget.onChange(value: !widget.value);
     }
   }
 

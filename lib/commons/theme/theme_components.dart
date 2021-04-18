@@ -44,6 +44,7 @@ class ThemeComponents {
     required this.searchTheme,
     required this.sliderTheme,
     required this.switchTheme,
+    required this.uploaderTheme,
 
     /// Action Components(反馈组件)
     required this.actionSheetTheme,
@@ -125,6 +126,9 @@ class ThemeComponents {
 
   /// Switch 开关规范
   final DSSwitchTheme switchTheme;
+
+  /// Uploader 文件上传规范
+  final DSUploaderTheme uploaderTheme;
 
   /// Action Components(反馈组件)
 
@@ -216,6 +220,7 @@ class ThemeComponents {
         "DSSearchTheme": searchTheme,
         "DSSliderTheme": sliderTheme,
         "DSSwitchTheme": switchTheme,
+        "DSUploaderTheme": uploaderTheme,
 
         /// Action Components(反馈组件)
         "DSActionSheetTheme": actionSheetTheme,
