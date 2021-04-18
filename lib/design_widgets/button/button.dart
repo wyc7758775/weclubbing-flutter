@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:weclubbing/commons/get_x/get_x.dart';
+
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 /// 按钮
@@ -157,24 +159,26 @@ class DSButton extends StatelessWidget {
   Widget build(BuildContext context) {
     // 是否可点击
     final clickable = !disabled && !loading;
-    return DSTouchable(
-      styles: _styles.getContainerStyles(type, size),
-      activeOpacity: activeOpacity,
-      underlayColor:
-          underlayColor ?? _styles.getBackgroundColor(type, color: color),
-      onPress: clickable ? handlePress : null,
-      onLongPress: clickable ? handleLongPress : null,
-      child: DSView(
-        styles: _styles.getContentStyles(),
-        children: [
-          if (loading) buildLoading(),
-          if (!loading && (text != null || textWidget != null))
-            if (textWidget != null)
-              textWidget!
-            else
-              DSTextView(
-                  text: text, styles: _styles.getTextViewStyles(type, size)),
-        ],
+    return Obx(
+      () => DSTouchable(
+        styles: _styles.getContainerStyles(type, size),
+        activeOpacity: activeOpacity,
+        underlayColor:
+            underlayColor ?? _styles.getBackgroundColor(type, color: color),
+        onPress: clickable ? handlePress : null,
+        onLongPress: clickable ? handleLongPress : null,
+        child: DSView(
+          styles: _styles.getContentStyles(),
+          children: [
+            if (loading) buildLoading(),
+            if (!loading && (text != null || textWidget != null))
+              if (textWidget != null)
+                textWidget!
+              else
+                DSTextView(
+                    text: text, styles: _styles.getTextViewStyles(type, size)),
+          ],
+        ),
       ),
     );
   }

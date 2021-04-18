@@ -21,8 +21,6 @@ class ScreenController extends GetxController {
 
   /// 初始化
   Future<void> init() async {
-    ScreenUtil().setWidth(_designSize.width);
-    ScreenUtil().setHeight(_designSize.height);
     screenSize(_designSize);
   }
 

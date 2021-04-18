@@ -29,20 +29,20 @@ class CustomTheme {
   });
 
   /// 亮色主题配置
-  static final ThemeConfig lightThemeConfig = light.lightThemeConfig;
+  ThemeConfig get lightThemeConfig => light.lightThemeConfig();
 
   /// 亮色主题数据
-  static final ThemeData lightTheme = resolveThemeData(
-    lightThemeConfig,
-  );
+  ThemeData get lightTheme => resolveThemeData(
+        lightThemeConfig,
+      );
 
   /// 暗黑主题配置
-  static final ThemeConfig darkThemeConfig = dark.darkThemeConfig;
+  ThemeConfig get darkThemeConfig => dark.darkThemeConfig();
 
   /// 暗黑主题
-  static final ThemeData darkTheme = resolveThemeData(
-    darkThemeConfig,
-  );
+  ThemeData get darkTheme => resolveThemeData(
+        darkThemeConfig,
+      );
 
   /// 默认主题模型
   ThemeMode get defaultThemeMode => ThemeMode.light;

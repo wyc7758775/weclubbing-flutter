@@ -10,10 +10,8 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     Key? key,
     this.title = "",
     this.titleWidget,
-    this.leftWidth = 100,
     this.leftText = "",
     this.leftWidget,
-    this.rightWidth = 100,
     this.rightText = "",
     this.rightWidget,
     this.leftArrow = false,
@@ -31,17 +29,11 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   /// 标题组件
   final Widget? titleWidget;
 
-  /// 左侧按钮宽度
-  final double leftWidth;
-
   /// 左侧文案
   final String leftText;
 
   /// 左侧组件
   final Widget? leftWidget;
-
-  /// 右侧按钮宽度
-  final double rightWidth;
 
   /// 右侧文案
   final String rightText;
@@ -84,19 +76,18 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () {print(_styles.activeTheme.navBarHeight);
-        return AppBar(
-          key: key,
-          leadingWidth: leftWidth,
-          leading: renderLeft(context),
-          automaticallyImplyLeading: false,
-          title: renderTitle(),
-          actions: renderRight(),
-          primary: safeAreaInsetTop,
-          elevation: 0.0,
-          backgroundColor: _styles.activeTheme.navBarBackgroundColor,
-        );
-      },
+      () => AppBar(
+        key: key,
+        toolbarHeight: _styles.activeTheme.navBarHeight,
+        leadingWidth: _styles.activeTheme.navBarLeftWidth,
+        leading: renderLeft(context),
+        automaticallyImplyLeading: false,
+        title: renderTitle(),
+        actions: renderRight(),
+        primary: safeAreaInsetTop,
+        elevation: 0.0,
+        backgroundColor: _styles.activeTheme.navBarBackgroundColor,
+      ),
     );
   }
 
@@ -154,7 +145,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     return [
       DSRow(
         styles: _styles.getRightContainerStyles(
-          width: rightWidth,
+          width: _styles.activeTheme.navBarRightWidth,
         ),
         children: [
           if (rightWidget != null || rightText != "")

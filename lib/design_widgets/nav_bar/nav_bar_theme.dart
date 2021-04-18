@@ -11,6 +11,8 @@ class DSNavBarTheme {
     required this.navBarTextColor,
     required this.navBarTitleFontSize,
     required this.navBarTitleTextColor,
+    required this.navBarLeftWidth,
+    required this.navBarRightWidth,
   });
 
   /// 高
@@ -34,6 +36,12 @@ class DSNavBarTheme {
   /// 标题字体颜色
   final Color navBarTitleTextColor;
 
+  /// 左侧宽度
+  final double navBarLeftWidth;
+
+  /// 右侧宽度
+  final double navBarRightWidth;
+
   /// 复制
   DSNavBarTheme copyWith({
     double? navBarHeight,
@@ -43,6 +51,8 @@ class DSNavBarTheme {
     Color? navBarTextColor,
     double? navBarTitleFontSize,
     Color? navBarTitleTextColor,
+    double? navBarLeftWidth,
+    double? navBarRightWidth,
   }) {
     return DSNavBarTheme(
       navBarHeight: navBarHeight ?? this.navBarHeight,
@@ -53,6 +63,8 @@ class DSNavBarTheme {
       navBarTextColor: navBarTextColor ?? this.navBarTextColor,
       navBarTitleFontSize: navBarTitleFontSize ?? this.navBarTitleFontSize,
       navBarTitleTextColor: navBarTitleTextColor ?? this.navBarTitleTextColor,
+      navBarLeftWidth: navBarLeftWidth ?? this.navBarLeftWidth,
+      navBarRightWidth: navBarRightWidth ?? this.navBarRightWidth,
     );
   }
 
@@ -66,6 +78,8 @@ class DSNavBarTheme {
       navBarTextColor: other?.navBarTextColor,
       navBarTitleFontSize: other?.navBarTitleFontSize,
       navBarTitleTextColor: other?.navBarTitleTextColor,
+      navBarLeftWidth: other?.navBarLeftWidth,
+      navBarRightWidth: other?.navBarRightWidth,
     );
   }
 
@@ -87,5 +101,7 @@ class DSNavBarTheme {
         "navBarTextColor": navBarTextColor,
         "navBarTitleFontSize": navBarTitleFontSize,
         "navBarTitleTextColor": navBarTitleTextColor,
+        "navBarLeftWidth": navBarLeftWidth,
+        "navBarRightWidth": navBarRightWidth,
       };
 }
