@@ -81,4 +81,15 @@ class ThemeController extends GetxController {
     /// 缓存
     cacheAppTheme(data);
   }
+
+  /// 刷新主题
+  Future<void> flush() async {
+    final data = ThemeModel(mode: themeModel.value!.mode);
+
+    /// 更新
+    themeModel(data);
+
+    /// 设置
+    Get.changeTheme(data.customTheme.themeData);
+  }
 }

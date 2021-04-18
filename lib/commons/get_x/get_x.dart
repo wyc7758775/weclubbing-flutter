@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart' as get_x;
 import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weclubbing/commons/api_client/api_client.dart';
 import 'package:weclubbing/commons/api_client/api_dio.dart';
 import 'package:weclubbing/commons/controllers/l10n_controller.dart';
+import 'package:weclubbing/commons/controllers/screen_controller.dart';
 import 'package:weclubbing/commons/controllers/theme_controller.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/m_logger/m_logger.dart';
@@ -37,6 +39,9 @@ class GetX {
     /// 缓存依赖
     final _sp = SP(await SharedPreferences.getInstance());
     get_x.Get.put(_sp);
+
+    /// 设计稿适配
+    get_x.Get.put(ScreenController(const Size(415, 896)));
 
     /// 国际化依赖
     get_x.Get.put(L10nController(_sp.sp));

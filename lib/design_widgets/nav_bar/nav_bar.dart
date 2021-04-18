@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weclubbing/commons/get_x/get_x.dart';
 
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
@@ -82,16 +83,20 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      key: key,
-      leadingWidth: leftWidth,
-      leading: renderLeft(context),
-      automaticallyImplyLeading: false,
-      title: renderTitle(),
-      actions: renderRight(),
-      primary: safeAreaInsetTop,
-      elevation: 0.0,
-      backgroundColor: _styles.activeTheme.navBarBackgroundColor,
+    return Obx(
+      () {print(_styles.activeTheme.navBarHeight);
+        return AppBar(
+          key: key,
+          leadingWidth: leftWidth,
+          leading: renderLeft(context),
+          automaticallyImplyLeading: false,
+          title: renderTitle(),
+          actions: renderRight(),
+          primary: safeAreaInsetTop,
+          elevation: 0.0,
+          backgroundColor: _styles.activeTheme.navBarBackgroundColor,
+        );
+      },
     );
   }
 

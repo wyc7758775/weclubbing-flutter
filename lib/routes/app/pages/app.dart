@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:weclubbing/commons/controllers/l10n_controller.dart';
+import 'package:weclubbing/commons/controllers/screen_controller.dart';
 import 'package:weclubbing/commons/controllers/theme_controller.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
@@ -11,8 +15,14 @@ import 'package:weclubbing/constants/env.dart';
 
 /// app
 class App extends StatelessWidget {
+  /// 键
+  final _key = UniqueKey();
+
   /// 路由
   final _appRouter = AppRouter();
+
+  /// 设计稿适配
+  final _screenController = Get.find<ScreenController>();
 
   /// 国际化控制器
   final _l10nController = Get.find<L10nController>();
@@ -22,27 +32,37 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      // debug
-      debugShowCheckedModeBanner: Env.data.debugShowCheckedModeBanner,
-      // debug
-      debugShowMaterialGrid: Env.data.debugShowMaterialGrid,
-      // 标题
-      title: AppConfig.appName,
-      // 初始绑定
-      // initialBinding: AppBinding(),
-      // 路由
-      getPages: _appRouter.pages,
-      // 国际化
-      translations: L10NTranslations(),
-      // 当前国际化语言
-      locale: _l10nController.language.value!.toLocale(),
-      // 后备（回退）语言
-      fallbackLocale: const Locale('zh', 'CN'),
-      // 主题模型
-      themeMode: _themeController.themeModel.value!.customTheme.themeMode,
-      // 当前主题数据
-      theme: _themeController.themeModel.value!.customTheme.themeData,
+    return ScreenUtilInit(
+      /// 设计稿尺寸
+      designSize: _screenController.screenSize.value!,
+      builder: () {
+        /// 刷新
+        _screenController.flush();
+        _themeController.flush();
+        return GetMaterialApp(
+          key: _key,
+          // debug
+          debugShowCheckedModeBanner: Env.data.debugShowCheckedModeBanner,
+          // debug
+          debugShowMaterialGrid: Env.data.debugShowMaterialGrid,
+          // 标题
+          title: AppConfig.appName,
+          // 初始绑定
+          // initialBinding: AppBinding(),
+          // 路由
+          getPages: _appRouter.pages,
+          // 国际化
+          translations: L10NTranslations(),
+          // 当前国际化语言
+          locale: _l10nController.language.value!.toLocale(),
+          // 后备（回退）语言
+          fallbackLocale: const Locale('zh', 'CN'),
+          // 主题模型
+          themeMode: _themeController.themeModel.value!.customTheme.themeMode,
+          // 当前主题数据
+          theme: _themeController.themeModel.value!.customTheme.themeData,
+        );
+      },
     );
   }
 }
