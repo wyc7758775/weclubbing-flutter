@@ -20,7 +20,9 @@ mixin CircleProgressExampleStyles {
   /// 样式定制样式
   DSViewStyles get customContainerStyle => DSViewStyles(
     display: DSViewStylesDisplay.flex,
-    justifyContent: DSViewStylesJustifyContent.spaceAround
+    justifyContent: DSViewStylesJustifyContent.spaceAround,
+    alignItems: DSViewStylesAlignItems.flexEnd,
+    marginBottom: 20,
   );
 
   ///标题文字样式
@@ -28,7 +30,14 @@ mixin CircleProgressExampleStyles {
 }
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetCircleProgressExample)
 /// progress 示例
-class CircleProgressExample extends GetView<dynamic> with CircleProgressExampleStyles {
+class CircleProgressExample extends StatefulWidget {
+  @override
+  _CircleProgressExampleState createState() => _CircleProgressExampleState();
+}
+
+class _CircleProgressExampleState extends State<CircleProgressExample> with CircleProgressExampleStyles {
+
+  double value = 0.8;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +62,7 @@ class CircleProgressExample extends GetView<dynamic> with CircleProgressExampleS
               ],
             ),
             DSCircleProgress(
-              value: 0.8,
+              value: value,
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -68,25 +77,82 @@ class CircleProgressExample extends GetView<dynamic> with CircleProgressExampleS
               styles: super.customContainerStyle,
               children: [
                 DSCircleProgress(
-                  value: 0.8,
-                  strokeWidth: 10,
+                  value: value,
+                  strokeWidth: 8,
                   text: "宽度定制",
                 ),
                 DSCircleProgress(
-                  value: 0.8,
+                  value: value,
                   color: Colors.red,
                   text: "颜色定制",
                 ),
                 DSCircleProgress(
-                  value: 0.8,
-                  colors: [Colors.blue,Colors.cyanAccent],
+                  value: value,
+                  colors: [Colors.blue,Colors.cyanAccent,Colors.blue],
                   text: "渐变色",
                 ),
               ],
-            )
+            ),
+            DSView(
+              styles: super.customContainerStyle,
+              children: [
+                DSCircleProgress(
+                  value: value,
+                  text: "逆时针",
+                  clockwise: false,
+                  color: Colors.green,
+                ),
+                DSCircleProgress(
+                  value: value,
+                  color: Colors.purple,
+                  text: "颜色定制",
+                  clockwise: false,
+                  size: 150,
+                ),
+              ],
+            ),
+            DSView(
+              styles: super.customContainerStyle,
+              children: [
+                DSTouchable(
+                  onPress: (){
+                    if(value < 1){
+                      value += 0.2;
+                      setState(() {
+
+                      });
+                    }
+                  },
+                  styles: DSViewStyles(
+                    padding: 20,
+                    backgroundColor: Colors.green,
+                    marginRight: 20
+                  ),
+                  child: const DSTextView(text: "增加"),
+                ),
+                DSTouchable(
+                  onPress: (){
+                    if(value > 0){
+                      value -= 0.2;
+                      setState(() {
+
+                      });
+                    }
+                  },
+                  styles: DSViewStyles(
+                      padding: 20,
+                      backgroundColor: Colors.red,
+                      marginRight: 20
+                  ),
+                  child: const DSTextView(text: "减少"),
+                ),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
 }
+
+

@@ -48,9 +48,41 @@ class DSCircleProgress extends StatefulWidget {
   _DSCircleProgressState createState() => _DSCircleProgressState();
 }
 
-class _DSCircleProgressState extends State<DSCircleProgress> {
+class _DSCircleProgressState extends State<DSCircleProgress> with TickerProviderStateMixin {
+
+  AnimationController? _animationController;
+
+  double value = 0;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
+    _animationController!.addStatusListener((status) {
+      if (status == AnimationStatus.completed ) {
+      } else if (status == AnimationStatus.dismissed) {
+      }
+    });
+    _animationController!.forward();
+
+  }
+
+  @override
+  void didUpdateWidget(covariant DSCircleProgress oldWidget) {
+
+    if(value != widget.value){
+      _animationController!.reset();
+      _animationController!.forward();
+    }
+
+    super.didUpdateWidget(oldWidget);
+
+  }
+
   @override
   Widget build(BuildContext context) {
+
     final double size = widget.size ?? widget._styles.activeTheme.size!;
     final double radius = size / 2;
     final double strokeWidth = widget.strokeWidth ?? widget._styles.activeTheme.strokeWidth!;
@@ -63,18 +95,30 @@ class _DSCircleProgressState extends State<DSCircleProgress> {
           Positioned(
             left: 0,
             top: 0,
-            child: CustomPaint(
-              key: ValueKey(widget.value.toString()),
-              painter: _GradientCircularProgressPainter(
-                stokeWidth: strokeWidth,
-                strokeCapRound: false,
-                backgroundColor: Colors.grey,
-                value: widget.value,
-                total: 2 * pi,
-                radius: size / 2,
-                clockwise: widget.clockwise,
-                colors: widget.colors ?? <Color>[widget.color ?? widget._styles.activeTheme.color!,widget.color ?? widget._styles.activeTheme.color!],
-              ),
+            child: AnimatedBuilder(builder: (BuildContext context, Widget? child) {
+              if(_animationController!.value == 1){
+                Future.delayed(const Duration(microseconds: 300),(){
+                  value = widget.value!;
+                });
+              }
+              return Transform.rotate(
+                angle: -pi/2,
+                origin: Offset(radius,radius),
+                child: CustomPaint(
+                  painter: _GradientCircularProgressPainter(
+                    stokeWidth: strokeWidth,
+                    strokeCapRound: false,
+                    backgroundColor: Colors.grey,
+                    value: value + (widget.value! - value) * _animationController!.value,
+                    total: 2 * pi,
+                    radius: size / 2,
+                    clockwise: widget.clockwise,
+                    colors: widget.colors ?? <Color>[widget.color ?? widget._styles.activeTheme.color!,widget.color ?? widget._styles.activeTheme.color!],
+                  ),
+                ),
+              );
+            },
+              animation: _animationController!,
             ),
           ),
           Positioned(
@@ -84,7 +128,7 @@ class _DSCircleProgressState extends State<DSCircleProgress> {
               styles: widget._styles.getLabelContainerStyles(size,radius,strokeWidth),
               children: [
                 DSTextView(
-                  text: widget.text ?? "${widget.value! * 100}%",
+                  text: widget.text ?? "${value * 100}%",
                   styles: widget._styles.getLabelStyles(),
                 )
               ],
@@ -99,7 +143,7 @@ class _DSCircleProgressState extends State<DSCircleProgress> {
 class _GradientCircularProgressPainter extends CustomPainter {
   _GradientCircularProgressPainter({
     this.stokeWidth,
-    this.strokeCapRound: false,
+    this.strokeCapRound = false,
     this.backgroundColor = const Color(0xFFEEEEEE),
     this.radius,
     this.total,
@@ -149,15 +193,14 @@ class _GradientCircularProgressPainter extends CustomPainter {
 
     if (_value > 0) {
       paint.shader = SweepGradient(
-        startAngle: -pi / 2,
-        stops: stops,
+        startAngle: 0,
         endAngle: _value,
         colors: colors!,
       ).createShader(rect);
 
       canvas.drawArc(
           rect,
-          -pi / 2,
+          0,
           (clockwise ?? true) ? _value : -_value,
           false,
           paint);
