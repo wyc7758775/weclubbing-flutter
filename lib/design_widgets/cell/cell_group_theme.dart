@@ -10,7 +10,7 @@ class DSCellGroupTheme {
     required this.cellGroupTitleVerticalPadding,
     required this.cellGroupTitleHorizontalPadding,
     required this.cellGroupTitleFontSize,
-    required this.cellGroupTitleLineHeight,
+    // required this.cellGroupTitleLineHeight,
   });
 
   /// 背景颜色
@@ -32,7 +32,7 @@ class DSCellGroupTheme {
   final double cellGroupTitleFontSize;
 
   /// 标题字体行高
-  final double cellGroupTitleLineHeight;
+  // final double cellGroupTitleLineHeight;
 
   /// 复制
   DSCellGroupTheme copyWith({
@@ -42,7 +42,7 @@ class DSCellGroupTheme {
     double? cellGroupTitleVerticalPadding,
     double? cellGroupTitleHorizontalPadding,
     double? cellGroupTitleFontSize,
-    double? cellGroupTitleLineHeight,
+    // double? cellGroupTitleLineHeight,
   }) {
     return DSCellGroupTheme(
       cellGroupBackgroundColor:
@@ -55,8 +55,8 @@ class DSCellGroupTheme {
           this.cellGroupTitleHorizontalPadding,
       cellGroupTitleFontSize:
           cellGroupTitleFontSize ?? this.cellGroupTitleFontSize,
-      cellGroupTitleLineHeight:
-          cellGroupTitleLineHeight ?? this.cellGroupTitleLineHeight,
+      // cellGroupTitleLineHeight:
+      //     cellGroupTitleLineHeight ?? this.cellGroupTitleLineHeight,
     );
   }
 
@@ -69,7 +69,7 @@ class DSCellGroupTheme {
       cellGroupTitleVerticalPadding: other?.cellGroupTitleVerticalPadding,
       cellGroupTitleHorizontalPadding: other?.cellGroupTitleHorizontalPadding,
       cellGroupTitleFontSize: other?.cellGroupTitleFontSize,
-      cellGroupTitleLineHeight: other?.cellGroupTitleLineHeight,
+      // cellGroupTitleLineHeight: other?.cellGroupTitleLineHeight,
     );
   }
 
@@ -90,6 +90,6 @@ class DSCellGroupTheme {
         "cellGroupTitleVerticalPadding": cellGroupTitleVerticalPadding,
         "cellGroupTitleHorizontalPadding": cellGroupTitleHorizontalPadding,
         "cellGroupTitleFontSize": cellGroupTitleFontSize,
-        "cellGroupTitleLineHeight": cellGroupTitleLineHeight,
+        // "cellGroupTitleLineHeight": cellGroupTitleLineHeight,
       };
 }

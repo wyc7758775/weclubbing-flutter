@@ -5,7 +5,7 @@ class DSCellTheme {
   /// 构造
   DSCellTheme({
     required this.cellFontSize,
-    required this.cellLineHeight,
+    // required this.cellLineHeight,
     required this.cellVerticalPadding,
     required this.cellHorizontalPadding,
     required this.cellTextColor,
@@ -15,7 +15,7 @@ class DSCellTheme {
     // required this.cellRequiredColor,
     required this.cellLabelColor,
     required this.cellLabelFontSize,
-    required this.cellLabelLineHeight,
+    // required this.cellLabelLineHeight,
     required this.cellLabelMarginBottom,
     required this.cellValueColor,
     required this.cellIconSize,
@@ -29,7 +29,7 @@ class DSCellTheme {
   final double cellFontSize;
 
   /// 字体行高
-  final double cellLineHeight;
+  // final double cellLineHeight;
 
   /// 纵向内边距
   final double cellVerticalPadding;
@@ -59,7 +59,7 @@ class DSCellTheme {
   final double cellLabelFontSize;
 
   /// 描述信息字体行高
-  final double cellLabelLineHeight;
+  // final double cellLabelLineHeight;
 
   /// 描述信息底部距离
   final double cellLabelMarginBottom;
@@ -85,7 +85,7 @@ class DSCellTheme {
   /// 复制
   DSCellTheme copyWith({
     double? cellFontSize,
-    double? cellLineHeight,
+    // double? cellLineHeight,
     double? cellVerticalPadding,
     double? cellHorizontalPadding,
     Color? cellTextColor,
@@ -95,7 +95,7 @@ class DSCellTheme {
     //  Color? cellRequiredColor,
     Color? cellLabelColor,
     double? cellLabelFontSize,
-    double? cellLabelLineHeight,
+    // double? cellLabelLineHeight,
     double? cellLabelMarginBottom,
     Color? cellValueColor,
     double? cellIconSize,
@@ -106,7 +106,7 @@ class DSCellTheme {
   }) {
     return DSCellTheme(
       cellFontSize: cellFontSize ?? this.cellFontSize,
-      cellLineHeight: cellLineHeight ?? this.cellLineHeight,
+      // cellLineHeight: cellLineHeight ?? this.cellLineHeight,
       cellVerticalPadding: cellVerticalPadding ?? this.cellVerticalPadding,
       cellHorizontalPadding:
           cellHorizontalPadding ?? this.cellHorizontalPadding,
@@ -117,7 +117,7 @@ class DSCellTheme {
       //  cellRequiredColor: cellRequiredColor ?? this.cellRequiredColor,
       cellLabelColor: cellLabelColor ?? this.cellLabelColor,
       cellLabelFontSize: cellLabelFontSize ?? this.cellLabelFontSize,
-      cellLabelLineHeight: cellLabelLineHeight ?? this.cellLabelLineHeight,
+      // cellLabelLineHeight: cellLabelLineHeight ?? this.cellLabelLineHeight,
       cellLabelMarginBottom:
           cellLabelMarginBottom ?? this.cellLabelMarginBottom,
       cellValueColor: cellValueColor ?? this.cellValueColor,
@@ -136,7 +136,7 @@ class DSCellTheme {
   DSCellTheme merge(DSCellTheme? other) {
     return copyWith(
       cellFontSize: other?.cellFontSize,
-      cellLineHeight: other?.cellLineHeight,
+      // cellLineHeight: other?.cellLineHeight,
       cellVerticalPadding: other?.cellVerticalPadding,
       cellHorizontalPadding: other?.cellHorizontalPadding,
       cellTextColor: other?.cellTextColor,
@@ -146,7 +146,7 @@ class DSCellTheme {
       //  cellRequiredColor: other?.cellRequiredColor,
       cellLabelColor: other?.cellLabelColor,
       cellLabelFontSize: other?.cellLabelFontSize,
-      cellLabelLineHeight: other?.cellLabelLineHeight,
+      // cellLabelLineHeight: other?.cellLabelLineHeight,
       cellLabelMarginBottom: other?.cellLabelMarginBottom,
       cellValueColor: other?.cellValueColor,
       cellIconSize: other?.cellIconSize,
@@ -169,7 +169,7 @@ class DSCellTheme {
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
         "cellFontSize": cellFontSize,
-        "cellLineHeight": cellLineHeight,
+        // "cellLineHeight": cellLineHeight,
         "cellVerticalPadding": cellVerticalPadding,
         "cellHorizontalPadding": cellHorizontalPadding,
         "cellTextColor": cellTextColor,
@@ -179,7 +179,7 @@ class DSCellTheme {
         // "cellRequiredColor": cellRequiredColor,
         "cellLabelColor": cellLabelColor,
         "cellLabelFontSize": cellLabelFontSize,
-        "cellLabelLineHeight": cellLabelLineHeight,
+        // "cellLabelLineHeight": cellLabelLineHeight,
         "cellLabelMarginTop": cellLabelMarginBottom,
         "cellValueColor": cellValueColor,
         "cellIconSize": cellIconSize,

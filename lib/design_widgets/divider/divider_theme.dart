@@ -7,7 +7,7 @@ class DSDividerTheme {
     required this.dividerHorizontalPadding,
     required this.dividerTextColor,
     required this.dividerFontSize,
-    required this.dividerLineHeight,
+    // required this.dividerLineHeight,
     required this.dividerBorderColor,
     required this.dividerContentPadding,
     required this.dividerContentLeftWidth,
@@ -24,7 +24,7 @@ class DSDividerTheme {
   double dividerFontSize;
 
   /// 字体行高
-  double dividerLineHeight;
+  // double dividerLineHeight;
 
   /// 边框颜色
   Color dividerBorderColor;
@@ -43,7 +43,7 @@ class DSDividerTheme {
     double? dividerHorizontalPadding,
     Color? dividerTextColor,
     double? dividerFontSize,
-    double? dividerLineHeight,
+    // double? dividerLineHeight,
     Color? dividerBorderColor,
     double? dividerContentPadding,
     double? dividerContentLeftWidth,
@@ -54,7 +54,7 @@ class DSDividerTheme {
           dividerHorizontalPadding ?? this.dividerHorizontalPadding,
       dividerTextColor: dividerTextColor ?? this.dividerTextColor,
       dividerFontSize: dividerFontSize ?? this.dividerFontSize,
-      dividerLineHeight: dividerLineHeight ?? this.dividerLineHeight,
+      // dividerLineHeight: dividerLineHeight ?? this.dividerLineHeight,
       dividerBorderColor: dividerBorderColor ?? this.dividerBorderColor,
       dividerContentPadding:
           dividerContentPadding ?? this.dividerContentPadding,
@@ -71,7 +71,7 @@ class DSDividerTheme {
       dividerHorizontalPadding: other?.dividerHorizontalPadding,
       dividerTextColor: other?.dividerTextColor,
       dividerFontSize: other?.dividerFontSize,
-      dividerLineHeight: other?.dividerLineHeight,
+      // dividerLineHeight: other?.dividerLineHeight,
       dividerBorderColor: other?.dividerBorderColor,
       dividerContentPadding: other?.dividerContentPadding,
       dividerContentLeftWidth: other?.dividerContentLeftWidth,
@@ -93,7 +93,7 @@ class DSDividerTheme {
         "dividerHorizontalPadding": dividerHorizontalPadding,
         "dividerTextColor": dividerTextColor,
         "dividerFontSize": dividerFontSize,
-        "dividerLineHeight": dividerLineHeight,
+        // "dividerLineHeight": dividerLineHeight,
         "dividerBorderColor": dividerBorderColor,
         "dividerContentPadding": dividerContentPadding,
         "dividerContentLeftWidth": dividerContentLeftWidth,

@@ -12,8 +12,7 @@ class DSButtonTheme {
     required this.buttonNormalSizeHeight,
     required this.buttonLargeSizeFontSize,
     required this.buttonLargeSizeHeight,
-    required this.buttonNormalTypeHeight,
-    required this.buttonNormalTypeLineHeight,
+    // required this.buttonNormalTypeLineHeight,
     required this.buttonNormalTypeFontSize,
     required this.buttonNormalTypeColor,
     required this.buttonNormalTypeBackgroundColor,
@@ -61,11 +60,8 @@ class DSButtonTheme {
   /// 大按钮字体大小
   final double buttonLargeSizeFontSize;
 
-  /// 默认按钮高度
-  final double buttonNormalTypeHeight;
-
   /// 默认按钮字体行高
-  final double buttonNormalTypeLineHeight;
+  // final double buttonNormalTypeLineHeight;
 
   /// 默认按钮字体大小
   final double buttonNormalTypeFontSize;
@@ -140,8 +136,7 @@ class DSButtonTheme {
     double? buttonNormalSizeFontSize,
     double? buttonLargeSizeHeight,
     double? buttonLargeSizeFontSize,
-    double? buttonNormalTypeHeight,
-    double? buttonNormalTypeLineHeight,
+    // double? buttonNormalTypeLineHeight,
     double? buttonNormalTypeFontSize,
     Color? buttonNormalTypeColor,
     Color? buttonNormalTypeBackgroundColor,
@@ -180,10 +175,8 @@ class DSButtonTheme {
           buttonLargeSizeHeight ?? this.buttonLargeSizeHeight,
       buttonLargeSizeFontSize:
           buttonLargeSizeFontSize ?? this.buttonLargeSizeFontSize,
-      buttonNormalTypeHeight:
-          buttonNormalTypeHeight ?? this.buttonNormalTypeHeight,
-      buttonNormalTypeLineHeight:
-          buttonNormalTypeLineHeight ?? this.buttonNormalTypeLineHeight,
+      // buttonNormalTypeLineHeight:
+      //     buttonNormalTypeLineHeight ?? this.buttonNormalTypeLineHeight,
       buttonNormalTypeFontSize:
           buttonNormalTypeFontSize ?? this.buttonNormalTypeFontSize,
       buttonNormalTypeColor:
@@ -238,8 +231,7 @@ class DSButtonTheme {
       buttonNormalSizeFontSize: other?.buttonNormalSizeFontSize,
       buttonLargeSizeHeight: other?.buttonLargeSizeHeight,
       buttonLargeSizeFontSize: other?.buttonLargeSizeFontSize,
-      buttonNormalTypeHeight: other?.buttonNormalTypeHeight,
-      buttonNormalTypeLineHeight: other?.buttonNormalTypeLineHeight,
+      // buttonNormalTypeLineHeight: other?.buttonNormalTypeLineHeight,
       buttonNormalTypeFontSize: other?.buttonNormalTypeFontSize,
       buttonNormalTypeColor: other?.buttonNormalTypeColor,
       buttonNormalTypeBackgroundColor: other?.buttonNormalTypeBackgroundColor,
@@ -283,8 +275,7 @@ class DSButtonTheme {
         "buttonNormalSizeHeight": buttonNormalSizeHeight,
         "buttonLargeSizeFontSize": buttonLargeSizeFontSize,
         "buttonLargeSizeHeight": buttonLargeSizeHeight,
-        "buttonNormalTypeHeight": buttonNormalTypeHeight,
-        "buttonNormalTypeLineHeight": buttonNormalTypeLineHeight,
+        // "buttonNormalTypeLineHeight": buttonNormalTypeLineHeight,
         "buttonNormalTypeFontSize": buttonNormalTypeFontSize,
         "buttonNormalTypeColor": buttonNormalTypeColor,
         "buttonNormalTypeBackgroundColor": buttonNormalTypeBackgroundColor,

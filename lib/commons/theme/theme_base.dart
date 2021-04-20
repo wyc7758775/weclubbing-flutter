@@ -37,12 +37,12 @@ class ThemeBase {
   final FontWeight fontWeightBold;
 
   /// 字体行高
-  final double lineHeightXs2;
-  final double lineHeightXs1;
-  final double lineHeightXs;
-  final double lineHeightSm;
-  final double lineHeightMd;
-  final double lineHeightLg;
+  // final double lineHeightXs2;
+  // final double lineHeightXs1;
+  // final double lineHeightXs;
+  // final double lineHeightSm;
+  // final double lineHeightMd;
+  // final double lineHeightLg;
 
   /// 边框
   final Color borderColor;
@@ -80,12 +80,12 @@ class ThemeBase {
     required this.fontWeightLight,
     required this.fontWeightNormal,
     required this.fontWeightBold,
-    required this.lineHeightXs2,
-    required this.lineHeightXs1,
-    required this.lineHeightXs,
-    required this.lineHeightSm,
-    required this.lineHeightMd,
-    required this.lineHeightLg,
+    // required this.lineHeightXs2,
+    // required this.lineHeightXs1,
+    // required this.lineHeightXs,
+    // required this.lineHeightSm,
+    // required this.lineHeightMd,
+    // required this.lineHeightLg,
     required this.borderColor,
     required this.borderWidthBase,
     required this.borderWidthHairline,
@@ -129,12 +129,12 @@ class ThemeBase {
         "fontWeightLight": fontWeightLight,
         "fontWeightNormal": fontWeightNormal,
         "fontWeightBold": fontWeightBold,
-        "lineHeightXs2": lineHeightXs2,
-        "lineHeightXs1": lineHeightXs1,
-        "lineHeightXs": lineHeightXs,
-        "lineHeightSm": lineHeightSm,
-        "lineHeightMd": lineHeightMd,
-        "lineHeightLg": lineHeightLg,
+        // "lineHeightXs2": lineHeightXs2,
+        // "lineHeightXs1": lineHeightXs1,
+        // "lineHeightXs": lineHeightXs,
+        // "lineHeightSm": lineHeightSm,
+        // "lineHeightMd": lineHeightMd,
+        // "lineHeightLg": lineHeightLg,
         "borderColor": borderColor,
         "borderWidthBase": borderWidthBase,
         "borderWidthHairline": borderWidthHairline,
