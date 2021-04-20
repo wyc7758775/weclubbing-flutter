@@ -155,13 +155,13 @@ ThemeComponents _themeComponents(
       /// Basic Components(基础组件)
       buttonTheme: DSButtonTheme(
         buttonMiniSizeFontSize: _themeBase.fontSizeXs,
-        buttonMiniSizeHeight: 24.0.sw.min20.max28,
+        buttonMiniSizeHeight: 24.0.sw.min16.max28,
         buttonSmallSizeFontSize: _themeBase.fontSizeSm,
-        buttonSmallSizeHeight: 32.0.sw.min28.max36,
+        buttonSmallSizeHeight: 32.0.sw.min24.max40,
         buttonNormalSizeFontSize: _themeBase.fontSizeMd,
-        buttonNormalSizeHeight: 40.0.sw.min36.max44,
+        buttonNormalSizeHeight: 40.0.sw.min32.max48,
         buttonLargeSizeFontSize: _themeBase.fontSizeLg,
-        buttonLargeSizeHeight: 48.0.sw.min44.max52,
+        buttonLargeSizeHeight: 48.0.sw.min40.max56,
         // buttonNormalTypeLineHeight: 1.2,
         buttonNormalTypeFontSize: _themeBase.fontSizeLg,
         buttonNormalTypeColor: _themeBase.textColor,
@@ -555,8 +555,8 @@ ThemeComponents _themeComponents(
         navBarTextColor: _themeColors.primary,
         navBarTitleFontSize: _themeBase.fontSizeMd,
         navBarTitleTextColor: _themeBase.textColor,
-        navBarLeftWidth: 100.0.min50.max(150),
-        navBarRightWidth: 100.0.min50.max(150),
+        navBarLeftWidth: 100.0.sw.min50.max(150),
+        navBarRightWidth: 100.0.sw.min50.max(150),
       ),
       tabBarTheme: DSTabBarTheme(
         tabBarHeight: 50.0.sw.min42.max58,
