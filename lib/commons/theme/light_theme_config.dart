@@ -501,6 +501,14 @@ ThemeComponents _themeComponents(
         dividerContentLeftWidth: 20,
         dividerContentRightWidth: 20,
       ),
+      noticeBarTheme: DSNoticeBarTheme(
+        height: 50,
+        fontSize: 14.0,
+        color: _themeColors.orange,
+        backgroundColor: _themeColors.white,
+        iconSize: 20.0,
+        spacing: 10.0,
+      ),
       popOverTheme: DSPopOverTheme(
         arrowSize: 12.0,
         arrowAngle: 60.0,

@@ -120,6 +120,9 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
 
+  /// 通知栏
+  static const String designWidgetNoticeBarExample = "designWidgetNoticeBarExample";
+
   /// progress 进度条
   static const String designWidgetProgressExample = 'designWidgetProgressExample';
 
