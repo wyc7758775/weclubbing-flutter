@@ -129,6 +129,9 @@ class DesignWidgetExamplePageKeys {
   /// steps 步骤条
   static const String designWidgetStepsExample = "/designWidgetStepsExample";
 
+  /// swipe 轮播
+  static const String designWidgetSwipeExample = "designWidgetSwipeExample";
+
   /// Navigation Components(导航组件)
 
   /// Grid 宫格

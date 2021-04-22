@@ -151,6 +151,10 @@ const List<ExampleModel> examples = [
     'steps 步骤条',
     DesignWidgetExamplePageKeys.designWidgetStepsExample,
   ),
+  ExampleModel(
+    'swipe 轮播',
+    DesignWidgetExamplePageKeys.designWidgetSwipeExample,
+  ),
 
   /// Navigation Components(导航组件)
   ExampleModel(
