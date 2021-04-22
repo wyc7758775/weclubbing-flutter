@@ -126,12 +126,18 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
 
+  /// 通知栏
+  static const String designWidgetNoticeBarExample = "designWidgetNoticeBarExample";
+
   /// progress 进度条
   static const String designWidgetProgressExample =
       'designWidgetProgressExample';
 
   /// steps 步骤条
   static const String designWidgetStepsExample = "/designWidgetStepsExample";
+
+  /// swipe 轮播
+  static const String designWidgetSwipeExample = "designWidgetSwipeExample";
 
   /// Navigation Components(导航组件)
 

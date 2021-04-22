@@ -144,12 +144,20 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetDividerExample,
   ),
   ExampleModel(
+    'NoticeBar 通知栏',
+    DesignWidgetExamplePageKeys.designWidgetNoticeBarExample,
+  ),
+  ExampleModel(
     'progress 进度条',
     DesignWidgetExamplePageKeys.designWidgetProgressExample,
   ),
   ExampleModel(
     'steps 步骤条',
     DesignWidgetExamplePageKeys.designWidgetStepsExample,
+  ),
+  ExampleModel(
+    'swipe 轮播',
+    DesignWidgetExamplePageKeys.designWidgetSwipeExample,
   ),
 
   /// Navigation Components(导航组件)

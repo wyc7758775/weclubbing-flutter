@@ -32,13 +32,8 @@ class DSView extends StatelessWidget {
   List<Widget> sortWidgets(List<Widget> widgets) {
     final List<Widget> sorts = [...widgets];
     sorts.sort((dynamic a, dynamic b) {
-      if (a?.styles != null &&
-          b?.styles != null &&
-          a.styles is DSViewStyles &&
-          b.styles is DSViewStyles) {
-        return (a.styles as DSViewStyles)
-            .zIndex
-            .compareTo((b.styles as DSViewStyles).zIndex);
+      if (a is DSView && b is DSView) {
+        return a.styles.zIndex.compareTo(b.styles.zIndex);
       } else {
         return 0;
       }
@@ -51,11 +46,10 @@ class DSView extends StatelessWidget {
     final List<Widget> relatives = [];
     final List<Widget> absolutes = [];
     for (final dynamic value in children!) {
-      if (value?.styles != null &&
+      if (value is DSView &&
           value.styles is DSViewStyles &&
-          (value.styles as DSViewStyles).position ==
-              DSViewStylesPosition.absolute) {
-        absolutes.add(value as Widget);
+          value.styles.position == DSViewStylesPosition.absolute) {
+        absolutes.add(value);
       } else {
         relatives.add(value as Widget);
       }

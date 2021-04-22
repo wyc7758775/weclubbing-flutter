@@ -62,6 +62,7 @@ class ThemeComponents {
     required this.circleProgress,
     required this.countDownTheme,
     required this.dividerTheme,
+    required this.noticeBarTheme,
     required this.popOverTheme,
     required this.progressTheme,
     required this.stepsTheme,
@@ -172,6 +173,9 @@ class ThemeComponents {
   /// 分割线规范
   final DSDividerTheme dividerTheme;
 
+  /// 通知栏规范
+  final DSNoticeBarTheme noticeBarTheme;
+
   /// 气泡规范
   final DSPopOverTheme popOverTheme;
 
@@ -242,6 +246,7 @@ class ThemeComponents {
         "DSCircleProgressTheme": circleProgress,
         "DSCountDownTheme": countDownTheme,
         "DSDividerTheme": dividerTheme,
+        "DSNoticeBarTheme": noticeBarTheme,
         "DSPopOverTheme": popOverTheme,
         "DSProgressTheme": progressTheme,
         "DSStepsTheme": stepsTheme,
