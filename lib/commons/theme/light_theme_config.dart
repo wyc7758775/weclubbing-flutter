@@ -491,6 +491,11 @@ ThemeComponents _themeComponents(
         labelColor: _themeColors.black,
         labelSize: 14.0,
       ),
+      countDownTheme: DSCountDownTheme(
+        countDownTextColor: _themeBase.textColor,
+        countDownFontSize: _themeBase.fontSizeMd,
+        // countDownLineHeight: _themeBase.lineHeightMd,
+      ),
       dividerTheme: DSDividerTheme(
         dividerHorizontalPadding: _themeBase.spaceMd,
         dividerTextColor: _themeColors.gray_6,

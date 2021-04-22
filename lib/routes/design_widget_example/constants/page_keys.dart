@@ -70,7 +70,8 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetPopupExample = 'designWidgetPopupExample';
 
   /// Uploader 文件上传
-  static const String designWidgetUploaderExample = "designWidgetUploaderExample";
+  static const String designWidgetUploaderExample =
+      "designWidgetUploaderExample";
 
   /// Action Components(反馈组件)
 
@@ -114,14 +115,20 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetBadgeExample = "/designWidgetBadgeExample";
 
   /// CircleProgress 环形进度条
-  static const String designWidgetCircleProgressExample = "designWidgetCircleProgressExample";
+  static const String designWidgetCircleProgressExample =
+      "designWidgetCircleProgressExample";
 
-  /// Divider 布局
+  /// CountDown 倒计时
+  static const String designWidgetCountDownExample =
+      '/designWidgetCountDownExample';
+
+  /// Divider 分割线
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
 
   /// progress 进度条
-  static const String designWidgetProgressExample = 'designWidgetProgressExample';
+  static const String designWidgetProgressExample =
+      'designWidgetProgressExample';
 
   /// steps 步骤条
   static const String designWidgetStepsExample = "/designWidgetStepsExample";

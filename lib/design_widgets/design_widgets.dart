@@ -180,6 +180,12 @@ export 'package:weclubbing/design_widgets/circle_progress/circle_progress.dart';
 export 'package:weclubbing/design_widgets/circle_progress/circle_progress_styles.dart';
 export 'package:weclubbing/design_widgets/circle_progress/circle_progress_theme.dart';
 
+/// CountDown 倒计时
+export 'package:weclubbing/design_widgets/count_down/count_down_controller.dart';
+export 'package:weclubbing/design_widgets/count_down/count_down_theme.dart';
+export 'package:weclubbing/design_widgets/count_down/count_down_styles.dart';
+export 'package:weclubbing/design_widgets/count_down/count_down.dart';
+
 /// Divider 分割线
 export 'package:weclubbing/design_widgets/divider/divider_theme.dart';
 export 'package:weclubbing/design_widgets/divider/divider_styles.dart';

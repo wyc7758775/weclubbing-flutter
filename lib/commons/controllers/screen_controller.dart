@@ -25,7 +25,7 @@ class ScreenController extends GetxController {
   }
 
   /// 设计稿尺寸
-  final screenSize = const Size(415, 896).obs;
+  final screenSize = const Size(375, 667).obs;// const Size(414, 896).obs;
 
   /// 刷新
   Future<void> flush() async {

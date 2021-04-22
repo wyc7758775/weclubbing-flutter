@@ -41,7 +41,7 @@ class GetX {
     get_x.Get.put(_sp);
 
     /// 设计稿适配
-    get_x.Get.put(ScreenController(const Size(415, 896)));
+    get_x.Get.put(ScreenController(const Size(375, 667)));
 
     /// 国际化依赖
     get_x.Get.put(L10nController(_sp.sp));
