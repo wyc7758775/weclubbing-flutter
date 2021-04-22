@@ -1,4 +1,6 @@
 
+import 'package:flutter/material.dart';
+import 'package:flutter/src/painting/alignment.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
 
@@ -22,10 +24,29 @@ class DSSwipeStyles extends ExtendTheme<DSSwipeTheme> {
   /// 当前组件主题(Null safety)
   DSSwipeTheme get activeTheme => componentTheme!.merge(theme);
 
+  /// 指示器样式
+  DSViewStyles getIndicatorStyles(bool show){
+    return DSViewStyles(
+      width: indicatorStyles?.width ?? activeTheme.indicatorSize,
+      height: indicatorStyles?.height ?? activeTheme.indicatorSize,
+      borderRadius: indicatorStyles?.borderRadius ?? activeTheme.indicatorSize!/2,
+      backgroundColor: getBackgroundColor(show),
+    ).merge(indicatorStyles);
+  }
 
+  Color? getBackgroundColor(bool show){
+
+    if(indicatorStyles?.backgroundColor != null){
+      return show ? indicatorStyles?.backgroundColor : indicatorStyles?.backgroundColor!.withOpacity(0.5);
+    }else{
+      return show ? activeTheme.activeColor : activeTheme.normalColor;
+    }
+
+  }
 
   /// 外层样式
-  DSViewStyles getContainerStyles() => DSViewStyles(
-    flexDirection: DSViewStylesFlexDirection.column,
+  DSViewStyles getContainerStyles([DSViewStylesStackAlignment? stackAlign]) => DSViewStyles(
+    display: DSViewStylesDisplay.stack,
+    stackAlignment: stackAlign,
   ).merge(containerStyles);
 }

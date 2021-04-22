@@ -548,6 +548,13 @@ ThemeComponents _themeComponents(
         activePointSize: 20.0,
         spacing: 10.0,
       ),
+      swipeTheme: DSSwipeTheme(
+        activeColor: _themeColors.blue,
+        normalColor: _themeColors.white,
+        indicatorSize: 10.0,
+        indicatorSpacing: 10.0,
+        indicatorMargin: 20.0,
+      ),
 
       /// Navigation Components(导航组件)
       gridTheme: DSGridTheme(
