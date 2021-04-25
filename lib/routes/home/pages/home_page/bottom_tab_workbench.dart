@@ -125,17 +125,13 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
               ),
             ),
             Obx(
-              () => DSButton(
-                type: DSButtonType.primary,
+              () => DSTextView(
                 text: 'ssdid: ${_appController.ssdid.value}',
-                onPress: () {},
               ),
             ),
             Obx(
-              () => DSButton(
-                type: DSButtonType.primary,
+              () => DSTextView(
                 text: 'salt16: ${_appController.salt16.value}',
-                onPress: () {},
               ),
             ),
           ],

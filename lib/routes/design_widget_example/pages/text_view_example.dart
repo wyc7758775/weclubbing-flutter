@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart' hide SizeExtension;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing/commons/helpers/helpers.dart';
+import 'package:weclubbing/commons/screen/screen.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
@@ -114,7 +114,7 @@ class _TextViewExampleState extends State<TextViewExample>
               const SizedBox(width: double.infinity, height: 16),
               DSTextView(
                 text:
-                    "响应式参数：\n\n设计稿尺寸宽度(width):${ScreenUtil().uiSize.width}\n\n设计稿尺寸高度(height):${ScreenUtil().uiSize.height}\n\n屏幕宽度(screenWidth):${ScreenUtil().screenWidth}\n\n屏幕高度(screenHeight):${ScreenUtil().screenHeight}\n\n像素比例(pixelRatio):${ScreenUtil().pixelRatio}\n\n系统字体缩放(textScaleFactor):${ScreenUtil().textScaleFactor}\n\n宽度缩放系数(scaleWidth = screenWidth / width):${ScreenUtil().scaleWidth}\n\n高度缩放系数(scaleHeight = screenHeight / height):${ScreenUtil().scaleHeight}\n\n字体缩放系数(scaleText = min(scaleWidth, scaleHeight)):${ScreenUtil().scaleText}",
+                    "响应式参数：\n\n设计稿宽度(width):${ScreenAdapter().screenDesignSize.width}\n\n设计稿高度(height):${ScreenAdapter().screenDesignSize.height}\n\n设计稿像素密度(pixelRatio):${ScreenAdapter().screenDesignSize.pixelRatio}\n\n设备宽度(screenWidth):${ScreenAdapter().screenWidth}\n\n设备高度(screenHeight):${ScreenAdapter().screenHeight}\n\n设备像素密度(screenPixelRatio):${ScreenAdapter().screenPixelRatio}\n\n系统字体缩放(textScaleFactor):${ScreenAdapter().textScaleFactor}\n\n宽度缩放系数(scaleWidth = screenWidth / width):${ScreenAdapter().scaleWidth}\n\n高度缩放系数(scaleHeight = screenHeight / height):${ScreenAdapter().scaleHeight}\n\n最小缩放系数(scaleMinimum = min(scaleWidth, scaleHeight)):${ScreenAdapter().scaleMinimum}",
               ),
               const SizedBox(width: double.infinity, height: 16),
               DSPicker(
@@ -158,7 +158,7 @@ class _TextViewExampleState extends State<TextViewExample>
               const SizedBox(width: double.infinity, height: 16),
               DSTextView(
                 text:
-                    'System(FW:${_fw.toString().replaceFirst('DSTextViewFontWeight.fw', '')},FS:$_fs)',
+                    '系统(FW:${_fw.toString().replaceFirst('DSTextViewFontWeight.fw', '')},FS:$_fs)',
                 styles: DSTextViewStyles(
                   fontWeight: _fw,
                   fontSize: _fs,
@@ -168,8 +168,7 @@ class _TextViewExampleState extends State<TextViewExample>
               if (_responsive) ...[
                 const SizedBox(width: double.infinity, height: 16),
                 DSTextView(
-                  text:
-                      'ScaleWidth(FS:${_fs.sw})',
+                  text: '按宽度缩放(FS:${_fs.sw})',
                   styles: DSTextViewStyles(
                     fontWeight: _fw,
                     fontSize: _fs.sw,
@@ -178,8 +177,7 @@ class _TextViewExampleState extends State<TextViewExample>
                 ),
                 const SizedBox(width: double.infinity, height: 16),
                 DSTextView(
-                  text:
-                      'ScaleHeight(FS:${_fs.sh})',
+                  text: '按高度缩放(FS:${_fs.sh})',
                   styles: DSTextViewStyles(
                     fontWeight: _fw,
                     fontSize: _fs.sh,
@@ -188,8 +186,17 @@ class _TextViewExampleState extends State<TextViewExample>
                 ),
                 const SizedBox(width: double.infinity, height: 16),
                 DSTextView(
+                  text: '按最小缩放(FS:${_fs.sm})',
+                  styles: DSTextViewStyles(
+                    fontWeight: _fw,
+                    fontSize: _fs.sm,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(width: double.infinity, height: 16),
+                DSTextView(
                   text:
-                      'ScaleText(FS:${_fs.sfs})',
+                      '字体缩放(FS:${_fs.sfs} = pt + (pt * screenPixelRatio - pt * pixelRatio) / screenPixelRatio)',
                   styles: DSTextViewStyles(
                     fontWeight: _fw,
                     fontSize: _fs.sfs,

@@ -1,3 +1,5 @@
+import 'package:weclubbing/commons/logger/logger.dart';
+
 /// 数据通道
 class DC<Error, Data> {
   ///
@@ -20,6 +22,7 @@ class DC<Error, Data> {
 
   /// 返回错误
   factory DC.error(Error error) {
+    Logger().debug('DC.error', error: error);
     return DC(
       error: error,
       data: null,

@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:weclubbing/commons/screen/screen.dart';
+
 /// 应用设置
 class AppConfig {
   AppConfig._();
@@ -18,4 +20,11 @@ class AppConfig {
 
   /// 区分行业APP标识
   static const industry = 'vicpalm';
+
+  /// 设计稿尺寸
+  static const screenDesignSize = ScreenDesignSize(
+    width: 375.0,
+    height: 667.0,
+    pixelRatio: 2.0,
+  );
 }

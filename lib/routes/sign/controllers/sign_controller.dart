@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weclubbing/commons/dc/dc.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
+import 'package:weclubbing/commons/storage/storage.dart';
 
 import 'package:weclubbing/routes/app/controllers/app_controller.dart';
 
@@ -19,17 +19,11 @@ import 'package:weclubbing/routes/user/models/user_info_request_model.dart';
 
 /// 控制器
 class SignController extends GetxController {
+  /// 构造
+  SignController();
+
   /// 请求
-  final SignRepository _signRepository;
-
-  /// 本地缓存实例
-  final SharedPreferences _sp;
-
-  /// 初始化
-  SignController(
-    this._signRepository,
-    this._sp,
-  );
+  final _signRepository = SignRepository();
 
   /// 初始化
   @override
@@ -72,8 +66,12 @@ class SignController extends GetxController {
     /// 获取RSAPublicKey实例以加密密码
     final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
 
+    if (rsaPK == null) {
+      return DC.error(Exception('rsaPK'));
+    }
+
     /// 请求参数
-    params.key = rsaPK!.encrypt(
+    params.key = rsaPK.encrypt(
       _appController.salt16.value!,
     ); // 加密16位字符串以解密salt
     params.password = rsaPK.encrypt(params.password); // rsa加密
@@ -102,7 +100,7 @@ class SignController extends GetxController {
 
       /// 用户控制器
       Get.find<UserController>().getUserInfo(
-        UserInfoRequestModel(_data.data!.id!),
+        UserInfoRequestModel(_data.data!.id),
       );
 
       /// 返回
@@ -128,7 +126,8 @@ class SignController extends GetxController {
   Future<SignInModel?> getSignInDataFromCache() async {
     try {
       /// 从缓存获取
-      final jsonString = _sp.getString(SignCacheKeys.signInCacheKey);
+      final jsonString =
+          await Storage().getString(SignCacheKeys.signInCacheKey);
       SignInResponseModel? _data;
 
       /// 序列化
@@ -158,7 +157,7 @@ class SignController extends GetxController {
   ) async {
     try {
       /// 缓存
-      return _sp.setString(
+      return Storage().setString(
         SignCacheKeys.signInCacheKey,
         json.encode(data.toJson()),
       );
@@ -175,7 +174,7 @@ class SignController extends GetxController {
 
     try {
       /// 删除缓存
-      return await _sp.remove(SignCacheKeys.signInCacheKey);
+      return await Storage().remove(SignCacheKeys.signInCacheKey);
     } on Exception {
       ///
     }

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:weclubbing/commons/controllers/l10n_controller.dart';
 import 'package:weclubbing/commons/controllers/screen_controller.dart';
 import 'package:weclubbing/commons/controllers/theme_controller.dart';
+import 'package:weclubbing/commons/screen/screen.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
@@ -51,10 +50,13 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      /// 设计稿尺寸
-      designSize: widget._screenController.screenSize.value!,
-      builder: () {
+    return ScreenAdapterWidget(
+      screenDesignSize: widget._screenController.screenSize.value!,
+      builder: (
+        BuildContext context,
+        BoxConstraints constraints,
+        Orientation orientation,
+      ) {
         /// 刷新
         widget._screenController.flush();
         widget._themeController.flush();

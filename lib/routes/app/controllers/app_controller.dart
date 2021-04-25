@@ -3,11 +3,12 @@ import 'dart:convert';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:random_string/random_string.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/helpers/util_helper.dart';
+import 'package:weclubbing/commons/logger/logger.dart';
+import 'package:weclubbing/commons/storage/storage.dart';
 
 import 'package:weclubbing/routes/app/constants/cache_keys.dart';
 import 'package:weclubbing/routes/app/models/rsa_response_model.dart';
@@ -15,17 +16,11 @@ import 'package:weclubbing/routes/app/repositories/app_repository.dart';
 
 /// 控制器
 class AppController extends GetxController {
+  /// 构造
+  AppController();
+
   /// 请求
-  final AppRepository _appRepository;
-
-  /// 本地缓存实例
-  final SharedPreferences _sp;
-
-  /// 初始化
-  AppController(
-    this._appRepository,
-    this._sp,
-  );
+  final _appRepository = AppRepository();
 
   /// 初始化
   @override
@@ -72,18 +67,18 @@ class AppController extends GetxController {
 
   /// 获取回话id
   Future<String> getAutoSSDID() async {
-    String ssdidFromCache = Uuid().v4();
+    String? ssdidFromCache;
     String nextSsdid;
     try {
       /// 从缓存获取
-      ssdidFromCache = _sp.getString(AppCacheKeys.ssdidCacheKey)!;
-    } on Exception {
-      ///
+      ssdidFromCache = await Storage().getString(AppCacheKeys.ssdidCacheKey);
+    } catch (error) {
+      Logger().debug('getAutoSSDID from cache', error: error);
     }
 
     /// 生成并缓存
-    nextSsdid = ssdidFromCache;
-    _sp.setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
+    nextSsdid = ssdidFromCache ?? const Uuid().v4();
+    Storage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
 
     /// 更新并返回
     ssdid(nextSsdid);
@@ -92,18 +87,18 @@ class AppController extends GetxController {
 
   /// 获取 16 位字符串
   Future<String> getAutoSalt16() async {
-    String saltFromCache = randomNumeric(16);
+    String? saltFromCache;
     String nextSalt16;
     try {
       /// 从缓存获取
-      saltFromCache = _sp.getString(AppCacheKeys.salt16CacheKey)!;
+      saltFromCache = await Storage().getString(AppCacheKeys.salt16CacheKey);
     } on Exception {
       ///
     }
 
     /// 生成并缓存
-    nextSalt16 = saltFromCache;
-    _sp.setString(AppCacheKeys.salt16CacheKey, nextSalt16);
+    nextSalt16 = saltFromCache ?? randomNumeric(16);
+    Storage().setString(AppCacheKeys.salt16CacheKey, nextSalt16);
 
     /// 更新并返回
     salt16(nextSalt16);
@@ -115,7 +110,8 @@ class AppController extends GetxController {
     RsaResponseModel? _cachedData;
     try {
       /// 从缓存获取
-      final _cachedRsaDataString = _sp.getString(AppCacheKeys.rsaCacheKey);
+      final _cachedRsaDataString =
+          await Storage().getString(AppCacheKeys.rsaCacheKey);
 
       /// 序列化
       if (_cachedRsaDataString != null) {
@@ -123,26 +119,26 @@ class AppController extends GetxController {
           json.decode(_cachedRsaDataString) as Map<String, dynamic>,
         );
       }
-    } on Exception {
-      ///
+    } catch (error) {
+      Logger().debug('getAutoRsa from cache', error: error);
     }
 
     /// 有效判断
     if (_cachedData?.data == null) {
       /// 从服务器获取
       try {
-        // _cachedData = await _appRepository.getRsa();
-        // if (_cachedData.data != null &&
-        //     _cachedData.data!.modulus != null &&
-        //     _cachedData.data!.exponent != null) {
-        //   /// 缓存
-        //   _sp.setString(
-        //     AppCacheKeys.rsaCacheKey,
-        //     json.encode(_cachedData.toJson()),
-        //   );
-        // }
-      } on Exception {
-        ///
+        _cachedData = await _appRepository.getRsa();
+        if (_cachedData.data != null &&
+            _cachedData.data!.modulus != null &&
+            _cachedData.data!.exponent != null) {
+          /// 缓存
+          Storage().setString(
+            AppCacheKeys.rsaCacheKey,
+            json.encode(_cachedData.toJson()),
+          );
+        }
+      } catch (error) {
+        Logger().debug('getRsa from remote', error: error);
       }
     }
 

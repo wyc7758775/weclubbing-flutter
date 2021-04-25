@@ -1,8 +1,7 @@
 // ignore_for_file: public_member_api_docs
 // ignore_for_file: unnecessary_this
 import 'package:flutter/material.dart';
-
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:weclubbing/commons/screen/screen.dart';
 
 /// 设计稿适配
 extension ScreenExtension on num {
@@ -15,8 +14,9 @@ extension ScreenExtension on num {
 
   /// 是否适配给定屏幕(dp)宽高
   bool _dpMatch(double w, double h) {
-    return (ScreenUtil().screenWidth == w && ScreenUtil().screenHeight == h) ||
-        (ScreenUtil().screenWidth == h && ScreenUtil().screenHeight == w);
+    return (ScreenAdapter().screenWidth == w &&
+            ScreenAdapter().screenHeight == h) ||
+        (ScreenAdapter().screenWidth == h && ScreenAdapter().screenHeight == w);
   }
 
   /// 是否适配给定屏幕宽(dp)范围
@@ -24,10 +24,10 @@ extension ScreenExtension on num {
     num lower,
     num upper,
   ) {
-    if ((ScreenUtil().orientation == Orientation.portrait &&
-            ScreenUtil().screenWidth._isClamp(lower, upper)) ||
-        (ScreenUtil().orientation == Orientation.landscape &&
-            ScreenUtil().screenHeight._isClamp(lower, upper))) {
+    if ((ScreenAdapter().orientation == Orientation.portrait &&
+            ScreenAdapter().screenWidth._isClamp(lower, upper)) ||
+        (ScreenAdapter().orientation == Orientation.landscape &&
+            ScreenAdapter().screenHeight._isClamp(lower, upper))) {
       return true;
     }
     return false;
@@ -35,10 +35,10 @@ extension ScreenExtension on num {
 
   /// 是否适配给定屏幕高(dp)范围
   bool _dpMatchHeightInterval(num lower, num upper) {
-    if ((ScreenUtil().orientation == Orientation.portrait &&
-            ScreenUtil().screenHeight._isClamp(lower, upper)) ||
-        (ScreenUtil().orientation == Orientation.landscape &&
-            ScreenUtil().screenWidth._isClamp(lower, upper))) {
+    if ((ScreenAdapter().orientation == Orientation.portrait &&
+            ScreenAdapter().screenHeight._isClamp(lower, upper)) ||
+        (ScreenAdapter().orientation == Orientation.landscape &&
+            ScreenAdapter().screenWidth._isClamp(lower, upper))) {
       return true;
     }
     return false;
@@ -49,28 +49,20 @@ extension ScreenExtension on num {
   /// <<<<<< 适配固定宽, 高, 字体大小 <<<<<<
 
   /// 宽度适配
-  /// [ScreenUtil.setWidth]
-  double get sw => ScreenUtil().setWidth(this);
+  /// [ScreenAdapter.scaleByWidth]
+  double get sw => ScreenAdapter().scaleByWidth(this);
 
   /// 高度适配
-  /// [ScreenUtil.setHeight]
-  double get sh => ScreenUtil().setHeight(this);
+  /// [ScreenAdapter.scaleByHeight]
+  double get sh => ScreenAdapter().scaleByHeight(this);
 
   /// 圆角适配
-  /// [ScreenUtil.radius]
-  double get sr => ScreenUtil().radius(this);
+  /// [ScreenAdapter.radius]
+  double get sm => ScreenAdapter().scaleByMinimum(this);
 
   /// 字体大小适配
-  /// [ScreenUtil.setSp]
-  double get sfs => ScreenUtil().setSp(this);
-
-  /// 屏幕宽度的倍数
-  /// [ScreenUtil.screenWidth]
-  double get smw => ScreenUtil().screenWidth * this;
-
-  /// 屏幕高度的倍数
-  /// [ScreenUtil.screenHeight]
-  double get smh => ScreenUtil().screenHeight * this;
+  /// [ScreenAdapter.setSp]
+  double get sfs => ScreenAdapter().fontSize(this);
 
   /// >>>>>> 适配固定宽, 高, 字体大小 >>>>>>
 

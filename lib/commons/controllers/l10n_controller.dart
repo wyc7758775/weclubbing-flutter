@@ -1,20 +1,16 @@
 import 'dart:convert';
 
-import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/models/language_model.dart';
+import 'package:weclubbing/commons/storage/storage.dart';
 
 import 'package:weclubbing/constants/cache_keys.dart';
 
 /// 控制器
 class L10nController extends GetxController {
-  /// 本地缓存实例
-  final SharedPreferences _sp;
-
-  /// 初始化
-  L10nController(this._sp);
+  /// 构造
+  L10nController();
 
   /// 初始化
   @override
@@ -42,7 +38,8 @@ class L10nController extends GetxController {
     LanguageModel? _data;
     try {
       /// 从缓存获取
-      final jsonString = _sp.getString(CacheKeys.appLanguageSetting);
+      final jsonString =
+          await Storage().getString(CacheKeys.appLanguageSetting);
 
       /// 序列化
       if (jsonString != null) {
@@ -70,7 +67,7 @@ class L10nController extends GetxController {
 
   /// 缓存语言设置
   void cacheAppLanguage(LanguageModel languageData) {
-    _sp.setString(
+    Storage().setString(
       CacheKeys.appLanguageSetting,
       json.encode(languageData.toJson()),
     );

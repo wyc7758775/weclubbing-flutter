@@ -1,97 +1,96 @@
 import 'package:dio/dio.dart';
+import 'package:dio/adapter.dart';
+import 'package:dio/native_imp.dart';
 
-import 'package:weclubbing/commons/api_client/api_errors/api_error_message_error.dart';
-import 'package:weclubbing/commons/api_client/api_errors/bad_network_api_error.dart';
-import 'package:weclubbing/commons/api_client/api_errors/internal_server_api_error.dart';
-import 'package:weclubbing/commons/api_client/api_errors/unauthorized_api_error.dart';
-import 'package:weclubbing/commons/api_client/interceptors/auth_interceptor.dart';
+import 'package:weclubbing/commons/api_client/errors/response_data_error.dart';
+import 'package:weclubbing/commons/api_client/errors/request_bad_network_error.dart';
+import 'package:weclubbing/commons/api_client/errors/response_internal_server_error.dart';
+import 'package:weclubbing/commons/api_client/errors/response_unauthorized_error.dart';
+import 'package:weclubbing/commons/api_client/interceptors/request_authorized_common_options_interceptor.dart';
+import 'package:weclubbing/commons/api_client/interceptors/response_data_error_interceptor.dart';
+import 'package:weclubbing/commons/api_client/interceptors/request_bad_network_error_interceptor.dart';
+import 'package:weclubbing/commons/api_client/interceptors/request_common_headers_interceptor.dart';
+import 'package:weclubbing/commons/api_client/interceptors/response_internal_server_error_interceptor.dart';
+import 'package:weclubbing/commons/api_client/interceptors/response_unauthorized_error_interceptor.dart';
+import 'package:weclubbing/commons/api_client/transformer/isolate_transformer.dart';
 import 'package:weclubbing/commons/exceptions/exceptions.dart';
-
-/// api 客户端方法
-enum ApiClientMethod {
-  /// api 客户端 get 方法
-  get,
-
-  /// api 客户端 post 方法
-  post
-}
+import 'package:weclubbing/constants/env.dart';
 
 /// api 客户端 dio
-class ApiClient {
-  /// dio 实例
-  final Dio dio;
-
-  /// 初始化
-  ApiClient(this.dio) {
-    /// 设置权限拦截器
-    dio.interceptors.add(AuthInterceptor());
+class ApiClient extends DioForNative {
+  /// 单例
+  factory ApiClient() {
+    _singleton ??= ApiClient._();
+    return _singleton!;
   }
 
-  /// 请求
-  Future<Response<T>> base<T>(
-    ApiClientMethod method,
-    String path, {
-    Map<String, dynamic>? data,
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-    CancelToken? cancelToken,
-  }) async {
-    try {
-      switch (method) {
-        case ApiClientMethod.get:
-          return dio.get<T>(path,
-              queryParameters: queryParameters,
-              options: options,
-              cancelToken: cancelToken);
-        case ApiClientMethod.post:
-          return dio.post<T>(path,
-              data: data,
-              queryParameters: queryParameters,
-              options: options,
-              cancelToken: cancelToken);
-        default:
-          throw ApiErrorMessageError(
-            errorMessage: "None ApiClientMethod!",
-          );
-      }
-    } on BadNetworkApiError {
-      throw BadNetworkException();
-    } on InternalServerApiError {
-      throw InternalServerException();
-    } on UnauthorizedApiError {
-      throw UnauthenticatedException();
-    } on ApiErrorMessageError catch (e) {
-      throw ApiErrorMessageException(errorMessage: e.errorMessage);
-    } on DioError catch (e) {
-      throw ApiErrorMessageError(
-        errorMessage: e.message,
+  /// 单例
+  static ApiClient? _singleton;
+
+  /// 构造
+  ApiClient._([BaseOptions? baseOptions]) {
+    /// 初始化参数
+    options = baseOptions ?? BaseOptions();
+
+    /// 初始化适配器
+    httpClientAdapter = DefaultHttpClientAdapter();
+
+    /// 设置适配器
+    transformer = IsolateTransformer();
+
+    /// 设置基础 url
+    options.baseUrl = Env.data.apiBaseUrl;
+
+    /// 设置连接失效时间
+    options.connectTimeout = const Duration(minutes: 3).inMilliseconds;
+
+    /// 设置返回失效时间
+    options.receiveTimeout = const Duration(minutes: 3).inMilliseconds;
+
+    /// 设置 request 拦截器(请注意顺序)
+    interceptors.add(RequestCommonHeadersInterceptor());
+    interceptors.add(RequestAuthorizedCommonOptionsInterceptor());
+    interceptors.add(RequestBadNetworkErrorInterceptor());
+
+    /// 设置 response 拦截器(请注意顺序)
+    interceptors.add(ResponseInternalServerErrorInterceptor());
+    interceptors.add(ResponseUnauthorizedErrorInterceptor());
+    interceptors.add(ResponseDataErrorInterceptor());
+
+    /// TODO 网络请求缓存
+    // interceptors.add(
+    //   DioCacheManager(
+    //     CacheConfig(baseUrl: Env.data.apiBaseUrl),
+    //   ).interceptor,
+    // );
+
+    /// 开发模式下，设置打印拦截器
+    if (Env.data.debugApiClient) {
+      interceptors.add(
+        LogInterceptor(
+          requestBody: true,
+        ),
       );
     }
   }
 
-  /// get 请求
-  Future<Response<T>> get<T>(
-    String path, {
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-    CancelToken? cancelToken,
-  }) async =>
-      base<T>(ApiClientMethod.get, path,
-          queryParameters: queryParameters,
-          options: options,
-          cancelToken: cancelToken);
-
-  /// post 请求
-  Future<Response<T>> post<T>(
-    String path, {
-    Map<String, dynamic>? data,
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-    CancelToken? cancelToken,
-  }) async =>
-      base<T>(ApiClientMethod.post, path,
-          data: data,
-          queryParameters: queryParameters,
-          options: options,
-          cancelToken: cancelToken);
+  /// 请求
+  @override
+  Future<Response<T>> fetch<T>(RequestOptions requestOptions) async {
+    try {
+      return super.fetch(requestOptions);
+    } on RequestBadNetworkError catch (e) {
+      throw RequestBadNetworkErrorException(message: e.errorMessage);
+    } on ResponseInternalServerError catch (e) {
+      throw ResponseInternalServerErrorException(message: e.errorMessage);
+    } on ResponseUnauthorizedError catch (e) {
+      throw ResponseUnauthorizedErrorException(message: e.errorMessage);
+    } on ResponseDataError catch (e) {
+      throw ResponseDataErrorException(message: e.errorMessage);
+    } on DioError catch (e) {
+      throw UnknownErrorException(message: e.message);
+    } on Exception catch (e) {
+      throw UnknownErrorException(message: e.toString());
+    }
+  }
 }

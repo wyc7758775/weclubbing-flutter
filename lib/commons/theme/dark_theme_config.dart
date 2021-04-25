@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:weclubbing/commons/theme/theme_config.dart';
 import 'package:weclubbing/design_widgets/design_widgets.dart';
 
@@ -562,15 +560,15 @@ ThemeComponents _themeComponents(
         gridItemTextFontSize: _themeBase.fontSizeSm,
       ),
       navBarTheme: DSNavBarTheme(
-        navBarHeight: 46.0.h,
+        navBarHeight: 46.0,
         navBarBackgroundColor: _themeColors.white,
-        navBarArrowSize: 16.0.w,
+        navBarArrowSize: 16.0,
         navBarIconColor: _themeColors.primary,
         navBarTextColor: _themeColors.primary,
         navBarTitleFontSize: _themeBase.fontSizeMd,
         navBarTitleTextColor: _themeBase.textColor,
-        navBarLeftWidth: 100.w,
-        navBarRightWidth: 100.w,
+        navBarLeftWidth: 100.0,
+        navBarRightWidth: 100.0,
       ),
       tabBarTheme: DSTabBarTheme(
         tabBarHeight: 50.0,

@@ -62,7 +62,7 @@ Editor(IntelliJ IDEA/Android Studio)
 │   ├── commons # 公共模块
 │   │   ├── api_client
 │   │   │   ├── api_client.dart # api客户端
-│   │   │   ├── api_dio.dart # dio客户端
+│   │   │   ├── api_client.dart # dio客户端
 │   │   │   ├── api_errors # api错误
 │   │   │   ├── interceptors # api拦截器
 │   │   │   └── transformer # api适配器

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:dio/dio.dart';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
@@ -7,12 +5,12 @@ import 'package:weclubbing/constants/app_config.dart';
 import 'package:weclubbing/routes/app/controllers/app_controller.dart';
 
 /// 通用拦截器
-class CommonHeadersInterceptor extends Interceptor {
+class RequestCommonHeadersInterceptor extends Interceptor {
   @override
-  Future<RequestOptions> onRequest(
+  void onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
-  ) async {
+  ) {
     /// app 控制器
     final _appController = Get.find<AppController>();
 
@@ -29,6 +27,6 @@ class CommonHeadersInterceptor extends Interceptor {
       "ssdid": _appController.ssdid.value ?? "",
     };
     options.queryParameters.addAll(commonQueryParameters);
-    return options;
+    handler.next(options);
   }
 }

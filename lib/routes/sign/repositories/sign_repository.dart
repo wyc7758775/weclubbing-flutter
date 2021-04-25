@@ -9,17 +9,14 @@ part 'sign_repository.g.dart';
 
 /// 请求
 class SignRepository extends _SignApis {
-  // ignore: unused_field
-  final ApiClient _apiClient;
-
-  /// 初始化
-  SignRepository(this._apiClient) : super(_apiClient.dio);
+  /// 构造
+  SignRepository() : super(ApiClient());
 }
 
 /// 请求
 @RestApi()
 abstract class SignApis {
-  /// 初始化
+  /// 构造
   factory SignApis(Dio dio) = _SignApis;
 
   /// 登录请求

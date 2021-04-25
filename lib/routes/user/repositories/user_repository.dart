@@ -9,17 +9,14 @@ part 'user_repository.g.dart';
 
 /// 请求
 class UserRepository extends _UserApis {
-  // ignore: unused_field
-  final ApiClient _apiClient;
-
-  /// 初始化
-  UserRepository(this._apiClient) : super(_apiClient.dio);
+  /// 构造
+  UserRepository() : super(ApiClient());
 }
 
 /// 请求
 @RestApi()
 abstract class UserApis {
-  /// 初始化
+  /// 构造
   factory UserApis(Dio dio) = _UserApis;
 
   /// 用户详情

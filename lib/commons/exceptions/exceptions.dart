@@ -1,22 +1,65 @@
 /// 缓存异常
-class CacheException implements Exception {}
+class CacheErrorException implements Exception {
+  /// 构造
+  CacheErrorException({
+    required this.message,
+  });
 
-/// 网络错误异常
-class BadNetworkException implements Exception {}
+  /// 错误消息
+  final String message;
+}
+
+/// 网络异常
+class RequestBadNetworkErrorException implements Exception {
+  /// 构造
+  RequestBadNetworkErrorException({
+    required this.message,
+  });
+
+  /// 错误消息
+  final String message;
+}
 
 /// 服务器异常
-class InternalServerException implements Exception {}
+class ResponseInternalServerErrorException implements Exception {
+  /// 构造
+  ResponseInternalServerErrorException({
+    required this.message,
+  });
+
+  /// 错误消息
+  final String message;
+}
 
 /// 未登录认证异常
-class UnauthenticatedException implements Exception {}
-
-/// api 异常
-class ApiErrorMessageException implements Exception {
-  /// 错误消息
-  final String? errorMessage;
-
-  /// 初始化
-  ApiErrorMessageException({
-    this.errorMessage,
+class ResponseUnauthorizedErrorException implements Exception {
+  /// 构造
+  ResponseUnauthorizedErrorException({
+    required this.message,
   });
+
+  /// 错误消息
+  final String message;
+}
+
+/// 返回数据异常
+class ResponseDataErrorException implements Exception {
+  /// 构造
+  ResponseDataErrorException({
+    required this.message,
+  });
+
+  /// 错误消息
+  final String message;
+}
+
+/// 返回数据异常
+class UnknownErrorException implements Exception {
+  /// 构造
+  UnknownErrorException({
+    required this.message,
+  });
+
+  /// 错误消息
+  final String message;
 }

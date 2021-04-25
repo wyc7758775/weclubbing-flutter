@@ -1,20 +1,16 @@
 import 'dart:convert';
 
-import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/models/theme_model.dart';
+import 'package:weclubbing/commons/storage/storage.dart';
 import 'package:weclubbing/commons/theme/theme.dart';
 
 import 'package:weclubbing/constants/cache_keys.dart';
 
 /// 控制器
 class ThemeController extends GetxController {
-  /// 本地缓存实例
-  final SharedPreferences _sp;
-
-  /// 初始化
-  ThemeController(this._sp);
+  /// 构造
+  ThemeController();
 
   /// 初始化
   @override
@@ -37,7 +33,7 @@ class ThemeController extends GetxController {
     ThemeModel? _data;
     try {
       /// 从缓存获取
-      final jsonString = _sp.getString(CacheKeys.appThemeSetting);
+      final jsonString = await Storage().getString(CacheKeys.appThemeSetting);
 
       /// 序列化
       if (jsonString != null) {
@@ -62,7 +58,7 @@ class ThemeController extends GetxController {
 
   /// 缓存主题设置
   void cacheAppTheme(ThemeModel data) {
-    _sp.setString(
+    Storage().setString(
       CacheKeys.appThemeSetting,
       json.encode(data.toJson()),
     );

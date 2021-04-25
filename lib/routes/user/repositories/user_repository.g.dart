@@ -7,9 +7,7 @@ part of 'user_repository.dart';
 // **************************************************************************
 
 class _UserApis implements UserApis {
-  _UserApis(this._dio, {this.baseUrl}) {
-    ArgumentError.checkNotNull(_dio, '_dio');
-  }
+  _UserApis(this._dio, {this.baseUrl});
 
   final Dio _dio;
 
@@ -17,17 +15,29 @@ class _UserApis implements UserApis {
 
   @override
   Future<UserInfoResponseModel> getUserInfo(userId) async {
-    ArgumentError.checkNotNull(userId, 'userId');
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'userId': userId};
     final _data = <String, dynamic>{};
-    final _result = await _dio.request<Map<String, dynamic>>(
-        '/remote/personal/info',
-        queryParameters: queryParameters,
-        options:
-            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra),
-        data: _data);
-    final value = UserInfoResponseModel.fromJson(_result.data);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<UserInfoResponseModel>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/personal/info',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = UserInfoResponseModel.fromJson(_result.data!);
     return value;
+  }
+
+  RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
+    if (T != dynamic &&
+        !(requestOptions.responseType == ResponseType.bytes ||
+            requestOptions.responseType == ResponseType.stream)) {
+      if (T == String) {
+        requestOptions.responseType = ResponseType.plain;
+      } else {
+        requestOptions.responseType = ResponseType.json;
+      }
+    }
+    return requestOptions;
   }
 }

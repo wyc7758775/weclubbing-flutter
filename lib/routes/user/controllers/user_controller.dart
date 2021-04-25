@@ -1,10 +1,8 @@
 import 'dart:convert';
 
-import 'package:shared_preferences/shared_preferences.dart';
-
 import 'package:weclubbing/commons/dc/dc.dart';
-import 'package:weclubbing/commons/exceptions/exceptions.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
+import 'package:weclubbing/commons/storage/storage.dart';
 
 import 'package:weclubbing/routes/user/constants/cache_keys.dart';
 import 'package:weclubbing/routes/user/models/user_info_request_model.dart';
@@ -13,14 +11,11 @@ import 'package:weclubbing/routes/user/repositories/user_repository.dart';
 
 /// 控制器
 class UserController extends GetxController {
+  /// 构造
+  UserController();
+
   /// 用户接口实例
-  final UserRepository _userRepository;
-
-  /// 本地缓存实例
-  final SharedPreferences _sp;
-
-  /// 初始化
-  UserController(this._userRepository, this._sp);
+  final _userRepository = UserRepository();
 
   /// 初始化
   @override
@@ -42,13 +37,19 @@ class UserController extends GetxController {
       UserInfoRequestModel params) async {
     if (params.userId == null) {
       /// 错误
-      return DC.error(Exception('userId error'));
+      return DC.error(Exception('getUserInfo userId error'));
     }
 
-    /// 请求
-    final _data = await _userRepository.getUserInfo(params.userId!);
+    late UserInfoResponseModel _data;
 
-    /// 有效判断
+    try {
+      /// 请求
+      _data = await _userRepository.getUserInfo(params.userId!);
+    } catch (e) {
+      ///
+    }
+
+    // / 有效判断
     if (_data.result! && _data.data != null) {
       /// 更新
       userInfo(_data.data);
@@ -61,13 +62,16 @@ class UserController extends GetxController {
     }
 
     /// 错误
-    return DC.error(Exception(_data.message));
+    return DC.error(Exception(
+        // _data.message
+        ));
   }
 
   /// 从缓存获取登录用户信息
-  Future<DC<Exception, UserInfoModel>> getUserInfoFromCache() async {
+  Future<void> getUserInfoFromCache() async {
     try {
-      final jsonString = _sp.getString(UserCacheKeys.userInfoCacheKey);
+      final jsonString =
+          await Storage().getString(UserCacheKeys.userInfoCacheKey);
       if (jsonString != null) {
         UserInfoResponseModel _data;
         _data = UserInfoResponseModel.fromJson(
@@ -76,19 +80,17 @@ class UserController extends GetxController {
         if (_data.data != null) {
           /// 更新
           userInfo(_data.data);
-          return DC.data(_data.data!);
         }
       }
-      return DC.error(CacheException());
     } on Exception {
-      return DC.error(CacheException());
+      ///
     }
   }
 
   /// 缓存登录用户信息
   Future<bool> cacheUserInfo(UserInfoResponseModel data) async {
     try {
-      return await _sp.setString(
+      return await Storage().setString(
         UserCacheKeys.userInfoCacheKey,
         json.encode(data.toJson()),
       );
@@ -106,7 +108,7 @@ class UserController extends GetxController {
     /// 删除
     try {
       /// 删除缓存
-      return await _sp.remove(UserCacheKeys.userInfoCacheKey);
+      return await Storage().remove(UserCacheKeys.userInfoCacheKey);
     } on Exception {
       ///
     }
