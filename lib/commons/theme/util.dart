@@ -101,7 +101,7 @@ ThemeData resolveThemeData(
     // 用于突出显示可切换窗口小部件（例如Switch，Radio和Checkbox）的活动状态的颜色
     toggleableActiveColor: theme.colors.blue,
     // 文本字体
-    // fontFamily: fontFamily,
+    fontFamily: theme.base.fontFamily,
     // 文字主题，带有与卡片和画布颜色形成对比的颜色的文本
     // textTheme: textTheme,
     // 文字主题，与原色形成对比的文本主题

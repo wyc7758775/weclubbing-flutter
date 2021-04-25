@@ -2,12 +2,13 @@ import 'dart:convert';
 
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
+import 'package:weclubbing/commons/logger/logger.dart';
 import 'package:weclubbing/commons/models/language_model.dart';
 import 'package:weclubbing/commons/storage/storage.dart';
 
 import 'package:weclubbing/constants/cache_keys.dart';
 
-/// 控制器
+/// 国际化控制器
 class L10nController extends GetxController {
   /// 构造
   L10nController();
@@ -24,7 +25,7 @@ class L10nController extends GetxController {
     getAppLanguageFromCache();
   }
 
-  /// 语言
+  /// 本地语言
   final language = const LanguageModel(
     languageCode: 'zh',
     scriptCode: 'Hans',
@@ -37,51 +38,50 @@ class L10nController extends GetxController {
     /// 初始化模型
     LanguageModel? _data;
     try {
-      /// 从缓存获取
+      // 从缓存获取
       final jsonString =
           await Storage().getString(CacheKeys.appLanguageSetting);
-
-      /// 序列化
+      // 序列化
       if (jsonString != null) {
         _data = LanguageModel.fromJson(
           json.decode(jsonString) as Map<String, dynamic>,
         );
       }
-    } on Exception {
-      ///
+    } catch (error) {
+      Logger().verbose(error.toString());
     }
-
-    /// 有效判断
+    // 有效判断
     if (_data == null ||
         _data.locale == null ||
         _data.languageCode == null ||
         _data.countryCode == null) {
-      /// 默认
+      // 默认
       _data ??= getDefaultAppLanguage();
     }
-
-    /// 更新并返回
+    // 更新并返回
     language(_data);
     return _data;
   }
 
   /// 缓存语言设置
   void cacheAppLanguage(LanguageModel languageData) {
-    Storage().setString(
-      CacheKeys.appLanguageSetting,
-      json.encode(languageData.toJson()),
-    );
+    try {
+      Storage().setString(
+        CacheKeys.appLanguageSetting,
+        json.encode(languageData.toJson()),
+      );
+    } catch (error) {
+      Logger().verbose(error.toString());
+    }
   }
 
   /// 设置语言
   Future<void> setAppLanguage(LanguageModel data) async {
-    /// 更新
+    // 更新
     language(data);
-
-    /// 设置
+    // 设置本地语言
     Get.updateLocale(data.toLocale());
-
-    /// 缓存
+    // 缓存
     cacheAppLanguage(data);
   }
 }

@@ -120,7 +120,6 @@ class ScreenAdapter {
       .._orientation = orientation
       .._screenWidth = constraints.maxWidth
       .._screenHeight = constraints.maxHeight;
-
     final window = WidgetsBinding.instance?.window ?? ui.window;
     _instance._screenPixelRatio = window.devicePixelRatio;
     _instance._statusBarHeight = window.padding.top;
@@ -167,8 +166,8 @@ class ScreenAdapter {
   /// 根据宽度、高度比例中的最小值缩放
   double scaleByMinimum(num value) => value * scaleMinimum;
 
-  /// 字体大小适配
-  double fontSize(num value) {
+  /// 字体大小按像素比例适配
+  double fontSizeByPixelRatio(num value) {
     // 设计稿像素
     final designPX = value * screenDesignSize.pixelRatio;
     // 设备像素
@@ -176,5 +175,12 @@ class ScreenAdapter {
     // pt/dp差值
     final diffPT = (screenPX - designPX) / _screenPixelRatio;
     return value + diffPT;
+  }
+
+  /// 字体大小按像素比例自定义适配
+  double customFontSize(num value) {
+    // 像素比例差值
+    final diffPixelRatio = _screenPixelRatio - screenDesignSize.pixelRatio;
+    return value + diffPixelRatio * 2;
   }
 }

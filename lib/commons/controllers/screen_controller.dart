@@ -2,9 +2,9 @@ import 'package:weclubbing/constants/app_config.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/screen/screen.dart';
 
-/// 控制器
+/// 屏幕适配控制器
 class ScreenController extends GetxController {
-  /// 初始化
+  /// 构造
   ScreenController();
 
   /// 设计稿尺寸
@@ -19,7 +19,9 @@ class ScreenController extends GetxController {
 
   /// 初始化
   Future<void> init() async {
+    // 从配置项获取设计稿尺寸
     _screenDesignSize = AppConfig.screenDesignSize;
+    // 更新
     screenSize(_screenDesignSize);
   }
 

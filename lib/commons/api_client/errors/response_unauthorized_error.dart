@@ -16,5 +16,8 @@ class ResponseUnauthorizedError extends DioError {
         );
 
   /// 错误消息
-  final String errorMessage = "response_unauthorized_error";
+  final String errorMessage = 'response_unauthorized_error';
+
+  @override
+  String toString() => errorMessage;
 }

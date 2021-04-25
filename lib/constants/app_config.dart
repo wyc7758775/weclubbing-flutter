@@ -4,6 +4,16 @@ import 'package:weclubbing/commons/screen/screen.dart';
 
 /// 应用设置
 class AppConfig {
+  /// 单例
+  factory AppConfig() {
+    _singleton ??= AppConfig._();
+    return _singleton!;
+  }
+
+  /// 单例
+  static AppConfig? _singleton;
+
+  /// 构造
   AppConfig._();
 
   /// 应用名称

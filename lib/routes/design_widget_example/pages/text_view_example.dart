@@ -196,10 +196,20 @@ class _TextViewExampleState extends State<TextViewExample>
                 const SizedBox(width: double.infinity, height: 16),
                 DSTextView(
                   text:
-                      '字体缩放(FS:${_fs.sfs} = pt + (pt * screenPixelRatio - pt * pixelRatio) / screenPixelRatio)',
+                      '按像素比例字体缩放(FS:${_fs.sfsbpr} = pt + (pt * screenPixelRatio - pt * pixelRatio) / screenPixelRatio)',
                   styles: DSTextViewStyles(
                     fontWeight: _fw,
-                    fontSize: _fs.sfs,
+                    fontSize: _fs.sfsbpr,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(width: double.infinity, height: 16),
+                DSTextView(
+                  text:
+                      '自定义字体缩放(FS:${_fs.scfs} = pt + (screenPixelRatio - pixelRatio) * 2',
+                  styles: DSTextViewStyles(
+                    fontWeight: _fw,
+                    fontSize: _fs.scfs,
                     color: Colors.black,
                   ),
                 ),

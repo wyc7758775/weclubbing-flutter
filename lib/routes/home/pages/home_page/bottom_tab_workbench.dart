@@ -95,7 +95,7 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
           children: <Widget>[
             DSButton(
               type: DSButtonType.primary,
-              text: "DesignWidgetExample",
+              text: 'design_widget_example'.tr,
               onPress: navigateToDesignWidgetExample,
             ),
             Obx(

@@ -20,13 +20,13 @@ enum CustomThemeMode {
 
 /// 自定义主题
 class CustomTheme {
-  /// 当前主题
-  final CustomThemeMode mode;
-
-  /// 初始化
+  /// 构造
   CustomTheme({
-    this.mode = CustomThemeMode.system,
+    this.mode = CustomThemeMode.light,
   });
+
+  /// 当前主题模式
+  final CustomThemeMode mode;
 
   /// 亮色主题配置
   ThemeConfig get lightThemeConfig => light.lightThemeConfig();
@@ -39,7 +39,7 @@ class CustomTheme {
   /// 暗黑主题配置
   ThemeConfig get darkThemeConfig => dark.darkThemeConfig();
 
-  /// 暗黑主题
+  /// 暗黑主题数据
   ThemeData get darkTheme => resolveThemeData(
         darkThemeConfig,
       );
@@ -66,7 +66,7 @@ class CustomTheme {
     return themeConfig;
   }
 
-  /// 当前主题模型
+  /// 当前主题模式
   ThemeMode get themeMode {
     ThemeMode themeMode;
     switch (mode) {

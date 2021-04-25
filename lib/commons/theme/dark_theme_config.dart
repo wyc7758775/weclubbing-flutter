@@ -33,6 +33,7 @@ ThemeBase _themeBase(ThemeColors _themeColors) => ThemeBase(
       spaceSm: 13.0,
       spaceMd: 16.0,
       spaceLg: 24.0,
+      fontFamily: 'PingFang SC',
       fontSizeXs2: 10.0,
       fontSizeXs1: 11.0,
       fontSizeXs: 12.0,
@@ -67,7 +68,7 @@ ThemeTextStyles _themeTextStyles(
     ThemeTextStyles(
       t10: TextStyle(
         debugLabel: '_themeTextStyles t10',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeLg,
         fontWeight: _themeBase.fontWeightBold,
@@ -75,7 +76,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t9: TextStyle(
         debugLabel: '_themeTextStyles t9',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeLg,
         fontWeight: _themeBase.fontWeightNormal,
@@ -83,7 +84,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t8: TextStyle(
         debugLabel: '_themeTextStyles t8',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeMd,
         fontWeight: _themeBase.fontWeightBold,
@@ -91,7 +92,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t7: TextStyle(
         debugLabel: '_themeTextStyles t7',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeMd,
         fontWeight: _themeBase.fontWeightNormal,
@@ -99,7 +100,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t6: TextStyle(
         debugLabel: '_themeTextStyles t6',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeSm,
         fontWeight: _themeBase.fontWeightBold,
@@ -107,7 +108,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t5: TextStyle(
         debugLabel: '_themeTextStyles t5',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeSm,
         fontWeight: _themeBase.fontWeightNormal,
@@ -115,7 +116,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t4: TextStyle(
         debugLabel: '_themeTextStyles t4',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeSm,
         fontWeight: _themeBase.fontWeightLight,
@@ -123,7 +124,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t3: TextStyle(
         debugLabel: '_themeTextStyles t3',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeXs,
         fontWeight: _themeBase.fontWeightNormal,
@@ -131,7 +132,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t2: TextStyle(
         debugLabel: '_themeTextStyles t2',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeXs1,
         fontWeight: _themeBase.fontWeightNormal,
@@ -139,7 +140,7 @@ ThemeTextStyles _themeTextStyles(
       ),
       t1: TextStyle(
         debugLabel: '_themeTextStyles t1',
-        // fontFamily: '',
+        fontFamily: _themeBase.fontFamily,
         // inherit: false,
         fontSize: _themeBase.fontSizeXs2,
         fontWeight: _themeBase.fontWeightNormal,

@@ -4,7 +4,7 @@ import 'package:weclubbing/constants/urls.dart';
 
 /// 应用环境配置类型
 class EnvData {
-  /// 初始化
+  /// 构造
   EnvData({
     required this.debug,
     required this.debugShowCheckedModeBanner,
@@ -29,12 +29,20 @@ class EnvData {
   final String apiBaseUrl;
 }
 
-// ignore: avoid_classes_with_only_static_members
 /// 应用环境类
 class Env {
-  ///
-  Env() {
-    init();
+  /// 单例
+  factory Env() {
+    _singleton ??= Env._();
+    return _singleton!;
+  }
+
+  /// 单例
+  static Env? _singleton;
+
+  /// 构造
+  Env._() {
+    _env = isRelease ? Env.prod : Env.dev;
   }
 
   /// 应用环境配置
@@ -66,9 +74,4 @@ class Env {
     debugApiClient: false,
     apiBaseUrl: Urls.releaseApiUrl,
   );
-
-  /// 初始化应用环境
-  static void init() {
-    _env = isRelease ? Env.prod : Env.dev;
-  }
 }

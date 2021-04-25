@@ -19,8 +19,8 @@ import 'package:weclubbing/constants/env.dart';
 /// api 客户端 dio
 class ApiClient extends DioForNative {
   /// 单例
-  factory ApiClient() {
-    _singleton ??= ApiClient._();
+  factory ApiClient({BaseOptions? baseOptions}) {
+    _singleton ??= ApiClient._(baseOptions: baseOptions);
     return _singleton!;
   }
 
@@ -28,7 +28,7 @@ class ApiClient extends DioForNative {
   static ApiClient? _singleton;
 
   /// 构造
-  ApiClient._([BaseOptions? baseOptions]) {
+  ApiClient._({BaseOptions? baseOptions}) {
     /// 初始化参数
     options = baseOptions ?? BaseOptions();
 
@@ -80,16 +80,22 @@ class ApiClient extends DioForNative {
     try {
       return super.fetch(requestOptions);
     } on RequestBadNetworkError catch (e) {
+      /// 网络错误
       throw RequestBadNetworkErrorException(message: e.errorMessage);
     } on ResponseInternalServerError catch (e) {
+      /// 服务器错误
       throw ResponseInternalServerErrorException(message: e.errorMessage);
     } on ResponseUnauthorizedError catch (e) {
+      /// 为登录认证错误
       throw ResponseUnauthorizedErrorException(message: e.errorMessage);
     } on ResponseDataError catch (e) {
+      /// 数据错误
       throw ResponseDataErrorException(message: e.errorMessage);
     } on DioError catch (e) {
+      /// 未知错误
       throw UnknownErrorException(message: e.message);
     } on Exception catch (e) {
+      /// 未知错误
       throw UnknownErrorException(message: e.toString());
     }
   }

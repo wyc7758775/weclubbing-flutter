@@ -26,14 +26,37 @@ class UserController extends GetxController {
 
   /// 初始化
   Future<void> init() async {
-    getUserInfoFromCache();
+    getUserInfoFromCacheAndRemote();
   }
 
   /// 登录用户详情
   final userInfo = UserInfoModel().obs;
 
+  /// 从缓存获取登录用户信息
+  Future<void> getUserInfoFromCacheAndRemote() async {
+    try {
+      final jsonString =
+          await Storage().getString(UserCacheKeys.userInfoCacheKey);
+      if (jsonString != null) {
+        UserInfoResponseModel _data;
+        _data = UserInfoResponseModel.fromJson(
+          json.decode(jsonString) as Map<String, dynamic>,
+        );
+        if (_data.data != null) {
+          /// 更新
+          userInfo(_data.data);
+
+          /// 从服务器获取最新登录用户信息
+          getUserInfoById(UserInfoRequestModel(_data.data!.id));
+        }
+      }
+    } on Exception {
+      ///
+    }
+  }
+
   /// 获取登录用户信息
-  Future<DC<Exception, UserInfoModel>> getUserInfo(
+  Future<DC<Exception, UserInfoModel>> getUserInfoById(
       UserInfoRequestModel params) async {
     if (params.userId == null) {
       /// 错误
@@ -65,26 +88,6 @@ class UserController extends GetxController {
     return DC.error(Exception(
         // _data.message
         ));
-  }
-
-  /// 从缓存获取登录用户信息
-  Future<void> getUserInfoFromCache() async {
-    try {
-      final jsonString =
-          await Storage().getString(UserCacheKeys.userInfoCacheKey);
-      if (jsonString != null) {
-        UserInfoResponseModel _data;
-        _data = UserInfoResponseModel.fromJson(
-          json.decode(jsonString) as Map<String, dynamic>,
-        );
-        if (_data.data != null) {
-          /// 更新
-          userInfo(_data.data);
-        }
-      }
-    } on Exception {
-      ///
-    }
   }
 
   /// 缓存登录用户信息

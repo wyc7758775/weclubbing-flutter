@@ -56,13 +56,17 @@ extension ScreenExtension on num {
   /// [ScreenAdapter.scaleByHeight]
   double get sh => ScreenAdapter().scaleByHeight(this);
 
-  /// 圆角适配
-  /// [ScreenAdapter.radius]
+  /// 宽高适配
+  /// [ScreenAdapter.scaleByMinimum]
   double get sm => ScreenAdapter().scaleByMinimum(this);
 
-  /// 字体大小适配
-  /// [ScreenAdapter.setSp]
-  double get sfs => ScreenAdapter().fontSize(this);
+  /// 字体大小按像素比例适配
+  /// [ScreenAdapter.fontSizeByPixelRatio]
+  double get sfsbpr => ScreenAdapter().fontSizeByPixelRatio(this);
+
+  /// 字体大小按像素比例自定义适配
+  /// [ScreenAdapter.customFontSize]
+  double get scfs => ScreenAdapter().customFontSize(this);
 
   /// >>>>>> 适配固定宽, 高, 字体大小 >>>>>>
 

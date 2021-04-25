@@ -6,19 +6,7 @@ part 'language_model.g.dart';
 /// 语言模型
 @JsonSerializable()
 class LanguageModel {
-  /// locale
-  final String? locale;
-
-  /// 语言种类
-  final String? languageCode;
-
-  ///
-  final String? scriptCode;
-
-  /// 国家代码
-  final String? countryCode;
-
-  /// 初始化
+  /// 构造
   const LanguageModel({
     this.languageCode,
     this.scriptCode,
@@ -26,7 +14,19 @@ class LanguageModel {
     this.locale,
   });
 
-  /// 转换为 Locale
+  /// 语言 locale 对象
+  final String? locale;
+
+  /// 语言种类
+  final String? languageCode;
+
+  /// 脚本代码
+  final String? scriptCode;
+
+  /// 国家代码
+  final String? countryCode;
+
+  /// 转换为 Locale 对象
   Locale toLocale() => Locale(languageCode!, countryCode);
 
   /// 序列化
@@ -35,12 +35,4 @@ class LanguageModel {
 
   /// 序列化
   Map<String, dynamic> toJson() => _$LanguageModelToJson(this);
-
-  @override
-  List<Object> get props => [
-        locale!,
-        languageCode!,
-        scriptCode!,
-        countryCode!,
-      ];
 }

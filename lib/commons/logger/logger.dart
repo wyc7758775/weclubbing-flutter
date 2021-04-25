@@ -14,15 +14,12 @@ class Logger {
   static Logger? _singleton;
 
   /// 单例
-  static log.Logger? _logger;
+  static final log.Logger _logger = log.Logger(
+    printer: log.PrettyPrinter(),
+  );
 
   /// 构造
-  Logger._() {
-    _singleton = Logger();
-    _logger = log.Logger(
-      printer: log.PrettyPrinter(),
-    );
-  }
+  Logger._();
 
   /// verbose 消息
   void verbose(
@@ -34,7 +31,7 @@ class Logger {
     if (Env.isRelease && !showInRelease) {
       return;
     }
-    _logger!.v(message, error, stackTrace);
+    _logger.v(message, error, stackTrace);
   }
 
   /// debug 消息
@@ -47,7 +44,7 @@ class Logger {
     if (Env.isRelease && !showInRelease) {
       return;
     }
-    _logger!.d(message, error, stackTrace);
+    _logger.d(message, error, stackTrace);
   }
 
   /// info 消息
@@ -60,7 +57,7 @@ class Logger {
     if (Env.isRelease && !showInRelease) {
       return;
     }
-    _logger!.i(message, error, stackTrace);
+    _logger.i(message, error, stackTrace);
   }
 
   /// warn 消息
@@ -73,7 +70,7 @@ class Logger {
     if (Env.isRelease && !showInRelease) {
       return;
     }
-    _logger!.w(message, error, stackTrace);
+    _logger.w(message, error, stackTrace);
   }
 
   /// error 消息
@@ -86,6 +83,6 @@ class Logger {
     if (Env.isRelease && !showInRelease) {
       return;
     }
-    _logger!.e(message, error, stackTrace);
+    _logger.e(message, error, stackTrace);
   }
 }

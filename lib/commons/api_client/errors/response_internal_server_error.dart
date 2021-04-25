@@ -16,5 +16,8 @@ class ResponseInternalServerError extends DioError {
         );
 
   /// 错误消息
-  final String errorMessage = "response_internal_server_error";
+  final String errorMessage = 'response_internal_server_error';
+
+  @override
+  String toString() => errorMessage;
 }

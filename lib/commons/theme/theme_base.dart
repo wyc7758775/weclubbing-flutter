@@ -23,6 +23,9 @@ class ThemeBase {
   final double spaceMd;
   final double spaceLg;
 
+  /// 字体家族
+  final String fontFamily;
+
   /// 字体大小
   final double fontSizeXs2;
   final double fontSizeXs1;
@@ -71,6 +74,7 @@ class ThemeBase {
     required this.spaceSm,
     required this.spaceMd,
     required this.spaceLg,
+    required this.fontFamily,
     required this.fontSizeXs2,
     required this.fontSizeXs1,
     required this.fontSizeXs,
@@ -120,6 +124,7 @@ class ThemeBase {
         "spaceSm": spaceSm,
         "spaceMd": spaceMd,
         "spaceLg": spaceLg,
+        "fontFamily": fontFamily,
         "fontSizeXs2": fontSizeXs2,
         "fontSizeXs1": fontSizeXs1,
         "fontSizeXs": fontSizeXs,

@@ -7,6 +7,9 @@ class CacheErrorException implements Exception {
 
   /// 错误消息
   final String message;
+
+  @override
+  String toString() => message;
 }
 
 /// 网络异常
@@ -18,6 +21,9 @@ class RequestBadNetworkErrorException implements Exception {
 
   /// 错误消息
   final String message;
+
+  @override
+  String toString() => message;
 }
 
 /// 服务器异常
@@ -29,6 +35,9 @@ class ResponseInternalServerErrorException implements Exception {
 
   /// 错误消息
   final String message;
+
+  @override
+  String toString() => message;
 }
 
 /// 未登录认证异常
@@ -40,6 +49,9 @@ class ResponseUnauthorizedErrorException implements Exception {
 
   /// 错误消息
   final String message;
+
+  @override
+  String toString() => message;
 }
 
 /// 返回数据异常
@@ -51,6 +63,9 @@ class ResponseDataErrorException implements Exception {
 
   /// 错误消息
   final String message;
+
+  @override
+  String toString() => message;
 }
 
 /// 返回数据异常
@@ -62,4 +77,7 @@ class UnknownErrorException implements Exception {
 
   /// 错误消息
   final String message;
+
+  @override
+  String toString() => message;
 }

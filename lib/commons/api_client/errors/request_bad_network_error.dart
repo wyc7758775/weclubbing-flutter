@@ -16,5 +16,8 @@ class RequestBadNetworkError extends DioError {
         );
 
   /// 错误消息
-  final String errorMessage = "request_bad_network_Error";
+  final String errorMessage = 'request_bad_network_Error';
+
+  @override
+  String toString() => errorMessage;
 }

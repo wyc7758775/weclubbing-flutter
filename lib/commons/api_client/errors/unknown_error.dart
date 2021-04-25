@@ -16,5 +16,8 @@ class UnknownError extends DioError {
         );
 
   /// 错误消息
-  final String errorMessage = "unknown_error";
+  final String errorMessage = 'unknown_error';
+
+  @override
+  String toString() => errorMessage;
 }

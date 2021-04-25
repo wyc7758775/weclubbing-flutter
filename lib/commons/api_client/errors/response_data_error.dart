@@ -16,5 +16,8 @@ class ResponseDataError extends DioError {
         );
 
   /// 错误消息
-  final String errorMessage = "response_data_error";
+  final String errorMessage = 'response_data_error';
+
+  @override
+  String toString() => errorMessage;
 }

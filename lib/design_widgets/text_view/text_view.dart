@@ -133,7 +133,7 @@ class DSTextView extends GetView<ThemeController> {
         textWidthBasis: _styles.nativeTextWidthBasis,
       );
     }
-    final styledWidget = Styled.text(
+    return Styled.text(
       text ?? "",
       style: style,
       strutStyle: _styles.strutStyle,
@@ -147,7 +147,6 @@ class DSTextView extends GetView<ThemeController> {
       // String semanticsLabel,
       textWidthBasis: _styles.nativeTextWidthBasis,
     );
-    return styledWidget;
   }
 
   @override

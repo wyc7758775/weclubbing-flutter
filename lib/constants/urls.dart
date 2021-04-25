@@ -1,7 +1,15 @@
-// 静态链接
-
 /// 静态链接类
 class Urls {
+  /// 单例
+  factory Urls() {
+    _singleton ??= Urls._();
+    return _singleton!;
+  }
+
+  /// 单例
+  static Urls? _singleton;
+
+  /// 构造
   Urls._();
 
   /// api 后缀
