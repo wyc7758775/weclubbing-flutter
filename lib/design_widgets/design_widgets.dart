@@ -180,6 +180,11 @@ export 'package:weclubbing/design_widgets/circle_progress/circle_progress.dart';
 export 'package:weclubbing/design_widgets/circle_progress/circle_progress_styles.dart';
 export 'package:weclubbing/design_widgets/circle_progress/circle_progress_theme.dart';
 
+/// collapse 折叠面板
+export 'package:weclubbing/design_widgets/collapse/collapse.dart';
+export 'package:weclubbing/design_widgets/collapse/collapse_styles.dart';
+export 'package:weclubbing/design_widgets/collapse/collapse_theme.dart';
+
 /// CountDown 倒计时
 export 'package:weclubbing/design_widgets/count_down/count_down_controller.dart';
 export 'package:weclubbing/design_widgets/count_down/count_down_theme.dart';
@@ -211,6 +216,9 @@ export 'package:weclubbing/design_widgets/progress/progress_theme.dart';
 export 'package:weclubbing/design_widgets/pop_over/pop_over.dart';
 export 'package:weclubbing/design_widgets/pop_over/pop_over_theme.dart';
 export 'package:weclubbing/design_widgets/pop_over/pop_over_styles.dart';
+
+/// Skeleton 骨架屏
+export 'package:weclubbing/design_widgets/skeleton/skeleton.dart';
 
 /// swipe 轮播
 export 'package:weclubbing/design_widgets/swipe/swipe.dart';

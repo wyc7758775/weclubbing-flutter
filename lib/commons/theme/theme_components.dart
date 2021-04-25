@@ -60,6 +60,7 @@ class ThemeComponents {
     /// Display Components(展示组件)
     required this.badgeTheme,
     required this.circleProgress,
+    required this.collapseTheme,
     required this.countDownTheme,
     required this.dividerTheme,
     required this.noticeBarTheme,
@@ -168,6 +169,9 @@ class ThemeComponents {
   /// 环形进度条规范
   final DSCircleProgressTheme circleProgress;
 
+  /// 折叠面板规范
+  final DSCollapseTheme collapseTheme;
+
   /// 倒计时规范
   final DSCountDownTheme countDownTheme;
 
@@ -248,6 +252,7 @@ class ThemeComponents {
         /// Display Components(展示组件)
         "DSBadgeTheme": badgeTheme,
         "DSCircleProgressTheme": circleProgress,
+        "DSCollapseTheme": collapseTheme,
         "DSCountDownTheme": countDownTheme,
         "DSDividerTheme": dividerTheme,
         "DSNoticeBarTheme": noticeBarTheme,
