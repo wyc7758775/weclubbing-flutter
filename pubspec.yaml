@@ -142,7 +142,8 @@ dev_dependencies:
 
 # 配置自动生成应用图标
 flutter_icons:
-  image_path: "assets/icons/ic_launcher.png"
+  image_path_ios: "assets/images/ic_launcher_ios.jpg"
+  image_path_android: "assets/images/ic_launcher_android.png"
   android: true
   ios: true
 
