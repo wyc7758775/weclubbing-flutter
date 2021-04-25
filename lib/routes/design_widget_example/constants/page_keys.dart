@@ -118,6 +118,10 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetCircleProgressExample =
       "designWidgetCircleProgressExample";
 
+  /// collapse 折叠面板
+  static const String designWidgetDSCollapseExample =
+      "designWidgetDSCollapseExample";
+
   /// CountDown 倒计时
   static const String designWidgetCountDownExample =
       '/designWidgetCountDownExample';
@@ -127,7 +131,8 @@ class DesignWidgetExamplePageKeys {
       '/designWidgetDividerExample';
 
   /// 通知栏
-  static const String designWidgetNoticeBarExample = "designWidgetNoticeBarExample";
+  static const String designWidgetNoticeBarExample =
+      "designWidgetNoticeBarExample";
 
   /// progress 进度条
   static const String designWidgetProgressExample =
@@ -135,6 +140,10 @@ class DesignWidgetExamplePageKeys {
 
   /// steps 步骤条
   static const String designWidgetStepsExample = "/designWidgetStepsExample";
+
+  /// skeleton 骨架屏
+  static const String designWidgetSkeletonExample =
+      "designWidgetSkeletonExample";
 
   /// swipe 轮播
   static const String designWidgetSwipeExample = "designWidgetSwipeExample";

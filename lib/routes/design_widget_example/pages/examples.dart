@@ -135,6 +135,8 @@ const List<ExampleModel> examples = [
     'CircleProgress 环形进度条',
     DesignWidgetExamplePageKeys.designWidgetCircleProgressExample,
   ),
+  ExampleModel('collapse 折叠面板',
+      DesignWidgetExamplePageKeys.designWidgetDSCollapseExample),
   ExampleModel(
     'CountDown 倒计时',
     DesignWidgetExamplePageKeys.designWidgetCountDownExample,
@@ -154,6 +156,10 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'steps 步骤条',
     DesignWidgetExamplePageKeys.designWidgetStepsExample,
+  ),
+  ExampleModel(
+    'skeleton 骨架屏',
+    DesignWidgetExamplePageKeys.designWidgetSkeletonExample,
   ),
   ExampleModel(
     'swipe 轮播',
