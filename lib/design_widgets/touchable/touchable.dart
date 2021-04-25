@@ -215,7 +215,7 @@ class _DSTouchableState extends State<DSTouchable>
 
   /// 动画
   void _animate() {
-    if (_animationController.isAnimating) {
+    if (!mounted || _animationController.isAnimating) {
       return;
     }
     final bool wasHeldDown = _isHeldDown;

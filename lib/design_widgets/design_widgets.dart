@@ -225,6 +225,12 @@ export 'package:weclubbing/design_widgets/swipe/swipe.dart';
 export 'package:weclubbing/design_widgets/swipe/swipe_styles.dart';
 export 'package:weclubbing/design_widgets/swipe/swipe_theme.dart';
 
+/// Tag 标签
+export 'package:weclubbing/design_widgets/tag/tag_types.dart';
+export 'package:weclubbing/design_widgets/tag/tag_theme.dart';
+export 'package:weclubbing/design_widgets/tag/tag_styles.dart';
+export 'package:weclubbing/design_widgets/tag/tag.dart';
+
 /// Navigation Components(导航组件)
 
 /// Grid 宫格

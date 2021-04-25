@@ -574,6 +574,27 @@ ThemeComponents _themeComponents(
         indicatorSpacing: 10.0,
         indicatorMargin: 20.0,
       ),
+      tagTheme: DSTagTheme(
+        tagPaddingHorizontal: _themeBase.spaceXs2,
+        tagPaddingVertical: 0.0,
+        tagTextColor: _themeColors.white,
+        tagFontSize: _themeBase.fontSizeSm,
+        tagTextLineHeight: 1.4,
+        tagBorderRadius: 2.0,
+        tagMediumPaddingHorizontal: _themeBase.spaceXs1,
+        tagMediumPaddingVertical: 0.0,
+        tagLargePaddingHorizontal: _themeBase.spaceXs,
+        tagLargePaddingVertical: 0.0,
+        tagLargeBorderRadius: 4.0,
+        tagLargeFontSize: _themeBase.fontSizeMd,
+        tagRoundBorderRadius: _themeBase.borderRadiusMax,
+        tagDangerColor: _themeColors.red,
+        tagPrimaryColor: _themeColors.primary,
+        tagSuccessColor: _themeColors.green,
+        tagWarningColor: _themeColors.orange,
+        tagNormalColor: _themeColors.gray_6,
+        tagPlainBackgroundColor: _themeColors.white,
+      ),
 
       /// Navigation Components(导航组件)
       gridTheme: DSGridTheme(

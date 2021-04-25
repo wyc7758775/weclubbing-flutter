@@ -68,6 +68,7 @@ class ThemeComponents {
     required this.progressTheme,
     required this.stepsTheme,
     required this.swipeTheme,
+    required this.tagTheme,
 
     /// Navigation Components(导航组件)
     required this.gridTheme,
@@ -193,6 +194,9 @@ class ThemeComponents {
   /// 轮播规范
   final DSSwipeTheme swipeTheme;
 
+  /// 标签规范
+  final DSTagTheme tagTheme;
+
   /// Navigation Components(导航组件)
 
   /// 宫格规范
@@ -260,6 +264,7 @@ class ThemeComponents {
         "DSProgressTheme": progressTheme,
         "DSStepsTheme": stepsTheme,
         "DSSwipeTheme": swipeTheme,
+        "DSTagTheme": tagTheme,
 
         /// Navigation Components(导航组件)
         "DSGridTheme": gridTheme,

@@ -148,6 +148,9 @@ class DesignWidgetExamplePageKeys {
   /// swipe 轮播
   static const String designWidgetSwipeExample = "designWidgetSwipeExample";
 
+  /// Tag 标签
+  static const String designWidgetTagExample = "designWidgetTagExample";
+
   /// Navigation Components(导航组件)
 
   /// Grid 宫格
