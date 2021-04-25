@@ -66,6 +66,7 @@ class ThemeComponents {
     required this.popOverTheme,
     required this.progressTheme,
     required this.stepsTheme,
+    required this.swipeTheme,
 
     /// Navigation Components(导航组件)
     required this.gridTheme,
@@ -185,6 +186,9 @@ class ThemeComponents {
   /// 步骤条规范
   final DSStepsTheme stepsTheme;
 
+  /// 轮播规范
+  final DSSwipeTheme swipeTheme;
+
   /// Navigation Components(导航组件)
 
   /// 宫格规范
@@ -250,6 +254,7 @@ class ThemeComponents {
         "DSPopOverTheme": popOverTheme,
         "DSProgressTheme": progressTheme,
         "DSStepsTheme": stepsTheme,
+        "DSSwipeTheme": swipeTheme,
 
         /// Navigation Components(导航组件)
         "DSGridTheme": gridTheme,

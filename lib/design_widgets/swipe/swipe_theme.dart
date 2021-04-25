@@ -21,11 +21,11 @@ class DSSwipeTheme{
 
   /// 构造
   DSSwipeTheme({
-    this.activeColor,
-    this.normalColor,
-    this.indicatorSize,
-    this.indicatorSpacing,
-    this.indicatorMargin,
+    required this.activeColor,
+    required this.normalColor,
+    required this.indicatorSize,
+    required this.indicatorSpacing,
+    required this.indicatorMargin,
   });
 
   /// 复制
