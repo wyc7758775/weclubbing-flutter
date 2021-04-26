@@ -42,6 +42,7 @@ class ThemeComponents {
     required this.rateTheme,
     required this.searchTheme,
     required this.sliderTheme,
+    required this.stepperTheme,
     required this.switchTheme,
     required this.uploaderTheme,
 
@@ -127,6 +128,9 @@ class ThemeComponents {
 
   /// 滑块规范
   final DSSliderTheme sliderTheme;
+
+  /// stepper 步进器
+  final DSStepperTheme stepperTheme;
 
   /// Switch 开关规范
   final DSSwitchTheme switchTheme;
@@ -238,6 +242,7 @@ class ThemeComponents {
         "DSRateTheme": rateTheme,
         "DSSearchTheme": searchTheme,
         "DSSliderTheme": sliderTheme,
+        "DSStepperTheme": stepperTheme,
         "DSSwitchTheme": switchTheme,
         "DSUploaderTheme": uploaderTheme,
 

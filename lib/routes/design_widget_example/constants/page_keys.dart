@@ -63,6 +63,9 @@ class DesignWidgetExamplePageKeys {
   /// Slider 滑块
   static const String designWidgetSliderExample = 'designWidgetSliderExample';
 
+  /// Stepper 步进器
+  static const String designWidgetStepperExample = 'designWidgetStepperExample';
+
   /// Switch 开关
   static const String designWidgetSwitchExample = 'designWidgetSwitchExample';
 
