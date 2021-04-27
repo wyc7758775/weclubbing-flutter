@@ -75,6 +75,7 @@ class ThemeComponents {
     required this.gridTheme,
     required this.navBarTheme,
     required this.tabBarTheme,
+    required this.treeSelectTheme,
   });
 
   /// Basic Components(基础组件)
@@ -212,6 +213,9 @@ class ThemeComponents {
   /// 标签栏规范
   final DSTabBarTheme tabBarTheme;
 
+  /// TreeSelect 分类选择规范
+  final DSTreeSelectTheme treeSelectTheme;
+
   /// 属性值
   T? keyValue<T>(String key) {
     final map = toMap();
@@ -275,5 +279,6 @@ class ThemeComponents {
         "DSGridTheme": gridTheme,
         "DSNavBarTheme": navBarTheme,
         "DSTabBarTheme": tabBarTheme,
+        "DSTreeSelectTheme": treeSelectTheme,
       };
 }

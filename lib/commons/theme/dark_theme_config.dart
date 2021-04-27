@@ -642,6 +642,22 @@ ThemeComponents _themeComponents(
         tabBarItemIconSize: 22.0,
         tabBarItemMarginBottom: 4.0,
       ),
+      treeSelectTheme: DSTreeSelectTheme(
+        leftLabelColor: _themeColors.black,
+        leftLabelSize: 16.0,
+        rightLabelColor: _themeColors.black,
+        rightLabelSize: 16.0,
+        activeColor: _themeColors.red,
+        activeBackgroundColor: _themeColors.white,
+        backgroundColor: _themeColors.gray_2,
+        disableColor: _themeColors.gray_4,
+        iconSize: 20.0,
+        indicatorWidth: 5.0,
+        indicatorHeight: 25.0,
+        paddingHorizontal: 15.0,
+        rightItemHeight: 60.0,
+        leftItemHeight: 60.0,
+      ),
     );
 
 /// 暗黑主题配置

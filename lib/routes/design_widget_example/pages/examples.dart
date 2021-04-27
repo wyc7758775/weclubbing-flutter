@@ -187,4 +187,8 @@ const List<ExampleModel> examples = [
     'TabBar 标签栏',
     DesignWidgetExamplePageKeys.designWidgetTabBarExample,
   ),
+  ExampleModel(
+    'TreeSelect 分类选择',
+    DesignWidgetExamplePageKeys.designWidgetTreeSelectExample,
+  ),
 ];

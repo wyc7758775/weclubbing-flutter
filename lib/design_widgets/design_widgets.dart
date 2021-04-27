@@ -259,3 +259,8 @@ export 'package:weclubbing/design_widgets/tab_bar/tab_bar_styles.dart';
 export 'package:weclubbing/design_widgets/tab_bar/tab_bar.dart';
 export 'package:weclubbing/design_widgets/tab_bar/tab_bar_item_styles.dart';
 export 'package:weclubbing/design_widgets/tab_bar/tab_bar_item.dart';
+
+/// TreeSelect 分类选择
+export 'package:weclubbing/design_widgets/tree_select/tree_select.dart';
+export 'package:weclubbing/design_widgets/tree_select/tree_select_styles.dart';
+export 'package:weclubbing/design_widgets/tree_select/tree_select_theme.dart';

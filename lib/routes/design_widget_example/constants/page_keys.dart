@@ -164,4 +164,7 @@ class DesignWidgetExamplePageKeys {
 
   /// TabBar 标签栏
   static const String designWidgetTabBarExample = "designWidgetTabBarExample";
+
+  /// TreeSelect 分类选择
+  static const String designWidgetTreeSelectExample = "designWidgetTreeSelectExample";
 }
