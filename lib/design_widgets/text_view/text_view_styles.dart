@@ -374,6 +374,31 @@ class DSTextViewStyles with Diagnosticable {
     return value;
   }
 
+  /// 样式
+  TextStyle get nativeTextStyle {
+    return TextStyle(
+      color: color,
+      backgroundColor: backgroundColor,
+      fontSize: fontSize,
+      fontWeight: nativeFontWeight,
+      fontStyle: nativeFontStyle,
+      letterSpacing: letterSpacing,
+      wordSpacing: wordSpacing,
+      textBaseline: nativeTextBaseline,
+      height: lineHeight,
+      // foreground: foreground,
+      // background: background,
+      shadows: nativeShadowList,
+      fontFeatures: nativeFontFeatureList,
+      decoration: nativeTextDecoration,
+      decorationColor: textDecorationColor,
+      decorationStyle: nativeTextDecorationStyle,
+      fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
+      package: fontFamilyPackage,
+    );
+  }
+
   ///
   DSTextViewStyles copyWith({
     Color? color,

@@ -88,27 +88,7 @@ class DSTextView extends GetView<ThemeController> {
 
   /// 样式
   TextStyle get style {
-    return styleFromType.merge(TextStyle(
-      color: _styles.color ?? styleFromType.color,
-      backgroundColor: _styles.backgroundColor,
-      fontSize: _styles.fontSize ?? styleFromType.fontSize,
-      fontWeight: _styles.nativeFontWeight,
-      fontStyle: _styles.nativeFontStyle,
-      letterSpacing: _styles.letterSpacing,
-      wordSpacing: _styles.wordSpacing,
-      textBaseline: _styles.nativeTextBaseline,
-      height: _styles.lineHeight,
-      // foreground: foreground,
-      // background: background,
-      shadows: _styles.nativeShadowList,
-      fontFeatures: _styles.nativeFontFeatureList,
-      decoration: _styles.nativeTextDecoration,
-      decorationColor: _styles.textDecorationColor,
-      decorationStyle: _styles.nativeTextDecorationStyle,
-      fontFamily: _styles.fontFamily,
-      fontFamilyFallback: _styles.fontFamilyFallback,
-      package: _styles.fontFamilyPackage,
-    ));
+    return styleFromType.merge(_styles.nativeTextStyle);
   }
 
   /// 构建渲染

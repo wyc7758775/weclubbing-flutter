@@ -56,6 +56,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
   ),
   ExampleModel(
+    'PasswordInput 密码输入框',
+    DesignWidgetExamplePageKeys.designWidgetPasswordInputExample,
+  ),
+  ExampleModel(
     'Picker 选择器',
     DesignWidgetExamplePageKeys.designWidgetPickerExample,
   ),

@@ -48,6 +48,10 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDatetimePickerExample =
       "designWidgetDatetimePickerExample";
 
+  /// PasswordInput 密码输入框
+  static const String designWidgetPasswordInputExample =
+      "designWidgetPasswordInputExample";
+
   /// Picker 选择器
   static const String designWidgetPickerExample = "designWidgetPickerExample";
 
