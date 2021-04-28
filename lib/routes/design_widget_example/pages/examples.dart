@@ -76,6 +76,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetSearchExample,
   ),
   ExampleModel(
+    'Stepper 步进器',
+    DesignWidgetExamplePageKeys.designWidgetStepperExample,
+  ),
+  ExampleModel(
     'Slider 滑块',
     DesignWidgetExamplePageKeys.designWidgetSliderExample,
   ),
@@ -186,5 +190,9 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'TabBar 标签栏',
     DesignWidgetExamplePageKeys.designWidgetTabBarExample,
+  ),
+  ExampleModel(
+    'TreeSelect 分类选择',
+    DesignWidgetExamplePageKeys.designWidgetTreeSelectExample,
   ),
 ];
