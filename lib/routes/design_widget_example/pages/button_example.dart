@@ -81,7 +81,11 @@ class ButtonExample extends GetView<dynamic> {
                 text: "危险按钮",
                 onPress: () {},
               ),
-              DSButton(type: DSButtonType.warning, text: "警告按钮", onPress: () {})
+              DSButton(
+                type: DSButtonType.warning,
+                text: "警告按钮",
+                onPress: () {},
+              ),
             ],
           ),
           title("朴素按钮"),

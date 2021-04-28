@@ -8,10 +8,10 @@ class DSButtonTheme {
     required this.buttonMiniSizeFontSize,
     required this.buttonSmallSizeHeight,
     required this.buttonSmallSizeFontSize,
-    required this.buttonNormalSizeFontSize,
     required this.buttonNormalSizeHeight,
-    required this.buttonLargeSizeFontSize,
+    required this.buttonNormalSizeFontSize,
     required this.buttonLargeSizeHeight,
+    required this.buttonLargeSizeFontSize,
     // required this.buttonNormalTypeLineHeight,
     required this.buttonNormalTypeFontSize,
     required this.buttonNormalTypeColor,
@@ -48,10 +48,10 @@ class DSButtonTheme {
   /// 小按钮字体大小
   final double buttonSmallSizeFontSize;
 
-  /// 重按钮高度
+  /// 中按钮高度
   final double buttonNormalSizeHeight;
 
-  /// 重按钮字体大小
+  /// 中按钮字体大小
   final double buttonNormalSizeFontSize;
 
   /// 大按钮高度
