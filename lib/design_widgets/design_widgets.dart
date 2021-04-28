@@ -246,6 +246,11 @@ export 'package:weclubbing/design_widgets/grid/grid.dart';
 export 'package:weclubbing/design_widgets/grid/grid_item_styles.dart';
 export 'package:weclubbing/design_widgets/grid/grid_item.dart';
 
+/// IndexBar 索引栏
+export 'package:weclubbing/design_widgets/index_bar/index_bar.dart';
+export 'package:weclubbing/design_widgets/index_bar/index_bar_styles.dart';
+export 'package:weclubbing/design_widgets/index_bar/index_bar_theme.dart';
+
 /// NavBar 导航栏
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_theme.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_styles.dart';

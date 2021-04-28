@@ -159,6 +159,10 @@ class DesignWidgetExamplePageKeys {
   /// Grid 宫格
   static const String designWidgetGridExample = "designWidgetGridExample";
 
+  /// IndexBar 索引栏
+  static const String designWidgetIndexBarExample =
+      "designWidgetIndexBarExample";
+
   /// NavBar 导航栏
   static const String designWidgetNavBarExample = "designWidgetNavBarExample";
 
@@ -166,5 +170,6 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetTabBarExample = "designWidgetTabBarExample";
 
   /// TreeSelect 分类选择
-  static const String designWidgetTreeSelectExample = "designWidgetTreeSelectExample";
+  static const String designWidgetTreeSelectExample =
+      "designWidgetTreeSelectExample";
 }
