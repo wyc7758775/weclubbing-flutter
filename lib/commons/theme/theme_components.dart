@@ -36,6 +36,7 @@ class ThemeComponents {
     required this.cascadedTheme,
     required this.checkboxGroupTheme,
     required this.checkboxTheme,
+    required this.passwordInputTheme,
     required this.pickerTheme,
     required this.radioTheme,
     required this.radioGroupTheme,
@@ -111,6 +112,9 @@ class ThemeComponents {
 
   /// 多选框规范
   final DSCheckboxTheme checkboxTheme;
+
+  /// 密码输入框规范
+  final DSPasswordInputTheme passwordInputTheme;
 
   /// 选择器规范
   final DSPickerTheme pickerTheme;
@@ -240,6 +244,7 @@ class ThemeComponents {
         "DSCascadedTheme": cascadedTheme,
         "DSCheckboxGroupTheme": checkboxGroupTheme,
         "DSCheckboxTheme": checkboxTheme,
+        "DSPasswordInputTheme": passwordInputTheme,
         "DSPickerTheme": pickerTheme,
         "DSRadioGroupTheme": radioGroupTheme,
         "DSRadioTheme": radioTheme,
