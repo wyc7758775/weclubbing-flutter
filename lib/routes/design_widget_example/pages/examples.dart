@@ -192,6 +192,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
   ),
   ExampleModel(
+    'Sidebar 侧边导航',
+    DesignWidgetExamplePageKeys.designWidgetSidebarExample,
+  ),
+  ExampleModel(
     'TabBar 标签栏',
     DesignWidgetExamplePageKeys.designWidgetTabBarExample,
   ),

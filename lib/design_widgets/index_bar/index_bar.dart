@@ -45,139 +45,145 @@ class _DSIndexBarState extends State<DSIndexBar> {
     _controller.addListener(() {
       double pos = _controller.offset;
       for (int i = 0; i < widget.items.length; i++) {
-        pos -= (widget.items[i].items??[]).length * 60;
-        if(i > 0){
-          pos -= 50;
-        }
+        pos -= (widget.items[i].items ?? []).length * 60;
+        pos -= 50;
         if (pos <= 0) {
           showIndex = i;
           break;
         }
       }
 
-      double temp = getTempHeight();
-      print(temp);
-      if(_controller.offset > temp){
-        headTop = temp - _controller.offset;
-      }
-      if(_controller.offset > 410){
-        headTop = 410 - _controller.offset;
-      }
-      if(headTop < -50){
+      pos = _controller.offset;
+      double min = getTempHeight(showIndex + 1);
+      double max = getTempHeight(showIndex + 2);
+      if (pos < 0) {
+        headTop = -pos;
+      } else if (pos > min && pos < max) {
+        headTop = min - pos;
+        if (headTop < -50) {
+          headTop = 0;
+        }
+      } else {
         headTop = 0;
       }
       setState(() {});
     });
   }
 
-  double getTempHeight(){
+  double getTempHeight(int index) {
     double res = 0;
-    for(var i=0;i <= showIndex ;i++){
-      res += (widget.items[i].items??[]).length * 60 + (i == 0 ? 0 : i) * 50;
+    for (var i = 0; i < index; i++) {
+      res += (widget.items[i].items ?? []).length * 60 + (i == 0 ? 0 : 50);
     }
     return res;
   }
 
   @override
   Widget build(BuildContext context) {
-    return DSView(
-      styles: DSViewStyles(display: DSViewStylesDisplay.stack),
-      children: [
-        ListView.builder(
-          controller: _controller,
-          itemCount: widget.items.length,
-          itemBuilder: (BuildContext context, int index) {
-            final DSIndexBarItem item = widget.items[index];
-            return DSView(
-              styles: DSViewStyles(
-                flexDirection: DSViewStylesFlexDirection.column,
-              ),
-              children: [
-                DSView(
-                  styles: DSViewStyles(
-                      height: 50,
-                      alignItems: DSViewStylesAlignItems.center,
-                      paddingHorizontal: 20),
-                  children: [
-                    DSTextView(
-                      text: item.title,
-                    )
-                  ],
+    return ClipRect(
+      child: DSView(
+        styles: DSViewStyles(display: DSViewStylesDisplay.stack),
+        children: [
+          ListView.builder(
+            controller: _controller,
+            itemCount: widget.items.length,
+            itemBuilder: (BuildContext context, int index) {
+              final DSIndexBarItem item = widget.items[index];
+              return DSView(
+                styles: DSViewStyles(
+                  flexDirection: DSViewStylesFlexDirection.column,
                 ),
-                DSView(
-                  styles: DSViewStyles(
-                    alignItems: DSViewStylesAlignItems.center,
-                    backgroundColor: Colors.white,
-                    flexDirection: DSViewStylesFlexDirection.column,
-                    paddingHorizontal: 20,
-                  ),
-                  children: item.items!.asMap().keys.map((i) {
-                    return DSView(
-                      styles: DSViewStyles(
-                        height: 60,
-                        borderBottomColor: Colors.grey[200],
-                        borderBottomWidth:
-                            (i != item.items!.length - 1) ? 1 : 0,
+                children: [
+                  DSView(
+                    styles: DSViewStyles(
+                        height: 50,
                         alignItems: DSViewStylesAlignItems.center,
-                      ),
+                        backgroundColor: Colors.grey[200],
+                        paddingHorizontal: 20),
+                    children: [
+                      DSTextView(
+                        text: item.title,
+                      )
+                    ],
+                  ),
+                  DSView(
+                    styles: DSViewStyles(
+                      alignItems: DSViewStylesAlignItems.center,
+                      backgroundColor: Colors.white,
+                      flexDirection: DSViewStylesFlexDirection.column,
+                      paddingHorizontal: 20,
+                    ),
+                    children: item.items!.asMap().keys.map((i) {
+                      return DSView(
+                        styles: DSViewStyles(
+                          height: 60,
+                          borderBottomColor: Colors.grey[200],
+                          borderBottomWidth:
+                          (i != item.items!.length - 1) ? 1 : 0,
+                          alignItems: DSViewStylesAlignItems.center,
+                        ),
+                        children: [
+                          DSTextView(
+                            text: item.items![i],
+                          )
+                        ],
+                      );
+                    }).toList(),
+                  ),
+                ],
+              );
+            },
+          ),
+          DSView(
+            styles: DSViewStyles(
+                position: DSViewStylesPosition.absolute,
+                top: headTop,
+                left: 0,
+                right: 0,
+                height: 50,
+                alignItems: DSViewStylesAlignItems.center,
+                paddingHorizontal: 20,
+                backgroundColor: Colors.grey[200]),
+            children: [
+              DSTextView(
+                text: widget.items[showIndex].title,
+              ),
+            ],
+          ),
+          Positioned(
+            right: 10,
+            top: 0,
+            bottom: 0,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: widget.items.asMap().keys.map((i) {
+                    return DSTouchable(
+                      onPress: () {
+                        final double pixels = getPositionByIndex(i);
+                        _controller.animateTo(pixels,
+                            duration: const Duration(milliseconds: 500),
+                            curve: Curves.linear);
+                      },
                       children: [
                         DSTextView(
-                          text: item.items![i],
+                          text: widget.items[i].index,
+                          styles: DSTextViewStyles(
+                            color: showIndex == i ? Colors.red : Colors.black
+                          ),
                         )
                       ],
                     );
                   }).toList(),
-                ),
+                )
               ],
-            );
-          },
-        ),
-        DSView(
-          styles: DSViewStyles(
-            position: DSViewStylesPosition.absolute,
-            top: headTop,
-            left: 0,right: 0,
-            height: 50,
-            alignItems: DSViewStylesAlignItems.center,
-            paddingHorizontal: 20,
-            backgroundColor: Colors.grey
-          ),
-          children: [
-            DSTextView(
-              text: widget.items[showIndex].title,
             ),
-          ],
-        ),
-        Positioned(
-          right: 10,
-          top: 0,
-          bottom: 0,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: widget.items.asMap().keys.map((i) {
-                  return DSTouchable(
-                    onPress: () {
-                      final double pixels = getPositionByIndex(i);
-                      _controller.animateTo(pixels,
-                          duration: const Duration(milliseconds: 500),
-                          curve: Curves.linear);
-                    },
-                    children: [
-                      DSTextView(
-                        text: widget.items[i].title,
-                      )
-                    ],
-                  );
-                }).toList(),
-              )
-            ],
-          ),
-        )
-      ],
+          )
+        ],
+      ),
     );
   }
 
@@ -194,3 +200,4 @@ class _DSIndexBarState extends State<DSIndexBar> {
     return pixels;
   }
 }
+

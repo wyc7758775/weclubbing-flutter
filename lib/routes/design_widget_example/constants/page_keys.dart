@@ -170,6 +170,9 @@ class DesignWidgetExamplePageKeys {
   /// NavBar 导航栏
   static const String designWidgetNavBarExample = "designWidgetNavBarExample";
 
+  /// Sidebar 侧边导航
+  static const String designWidgetSidebarExample = "designWidgetSidebarExample";
+
   /// TabBar 标签栏
   static const String designWidgetTabBarExample = "designWidgetTabBarExample";
 
