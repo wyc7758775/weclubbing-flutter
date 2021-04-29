@@ -163,12 +163,20 @@ class DesignWidgetExamplePageKeys {
   /// Grid 宫格
   static const String designWidgetGridExample = "designWidgetGridExample";
 
+  /// IndexBar 索引栏
+  static const String designWidgetIndexBarExample =
+      "designWidgetIndexBarExample";
+
   /// NavBar 导航栏
   static const String designWidgetNavBarExample = "designWidgetNavBarExample";
+
+  /// Sidebar 侧边导航
+  static const String designWidgetSidebarExample = "designWidgetSidebarExample";
 
   /// TabBar 标签栏
   static const String designWidgetTabBarExample = "designWidgetTabBarExample";
 
   /// TreeSelect 分类选择
-  static const String designWidgetTreeSelectExample = "designWidgetTreeSelectExample";
+  static const String designWidgetTreeSelectExample =
+      "designWidgetTreeSelectExample";
 }

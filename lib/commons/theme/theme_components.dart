@@ -75,6 +75,7 @@ class ThemeComponents {
     /// Navigation Components(导航组件)
     required this.gridTheme,
     required this.navBarTheme,
+    required this.sidebarTheme,
     required this.tabBarTheme,
     required this.treeSelectTheme,
   });
@@ -214,6 +215,9 @@ class ThemeComponents {
   /// 导航栏规范
   final DSNavBarTheme navBarTheme;
 
+  /// 侧边导航
+  final DSSidebarTheme sidebarTheme;
+
   /// 标签栏规范
   final DSTabBarTheme tabBarTheme;
 
@@ -283,6 +287,7 @@ class ThemeComponents {
         /// Navigation Components(导航组件)
         "DSGridTheme": gridTheme,
         "DSNavBarTheme": navBarTheme,
+        "DSSidebarTheme": sidebarTheme,
         "DSTabBarTheme": tabBarTheme,
         "DSTreeSelectTheme": treeSelectTheme,
       };

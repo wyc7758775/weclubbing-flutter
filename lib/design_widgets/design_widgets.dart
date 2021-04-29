@@ -255,10 +255,20 @@ export 'package:weclubbing/design_widgets/grid/grid.dart';
 export 'package:weclubbing/design_widgets/grid/grid_item_styles.dart';
 export 'package:weclubbing/design_widgets/grid/grid_item.dart';
 
+/// IndexBar 索引栏
+export 'package:weclubbing/design_widgets/index_bar/index_bar.dart';
+export 'package:weclubbing/design_widgets/index_bar/index_bar_styles.dart';
+export 'package:weclubbing/design_widgets/index_bar/index_bar_theme.dart';
+
 /// NavBar 导航栏
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_theme.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_styles.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar.dart';
+
+/// Sidebar 侧边导航
+export 'package:weclubbing/design_widgets/sidebar/sidebar.dart';
+export 'package:weclubbing/design_widgets/sidebar/sidebar_styles.dart';
+export 'package:weclubbing/design_widgets/sidebar/sidebar_theme.dart';
 
 /// TabBar 标签栏
 export 'package:weclubbing/design_widgets/tab_bar/tab_bar_bubble_indicator.dart';

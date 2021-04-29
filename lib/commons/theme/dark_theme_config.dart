@@ -647,6 +647,17 @@ ThemeComponents _themeComponents(
         navBarLeftWidth: 100.0,
         navBarRightWidth: 100.0,
       ),
+      sidebarTheme: DSSidebarTheme(
+        labelColor: _themeColors.black,
+        labelSize: 16.0,
+        activeBackgroundColor: _themeColors.white,
+        backgroundColor: _themeColors.gray_2,
+        activeColor: _themeColors.red,
+        disableColor: _themeColors.gray_4,
+        indicatorWidth: 5.0,
+        indicatorHeight: 25.0,
+        itemHeight: 60.0,
+      ),
       tabBarTheme: DSTabBarTheme(
         tabBarHeight: 50.0,
         tabBarIndicatorColor: _themeColors.primary,
