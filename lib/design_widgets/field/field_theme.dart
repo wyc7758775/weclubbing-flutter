@@ -35,19 +35,51 @@ class DSFieldTheme {
   /// 下边框颜色
   Color? borderBottomColor;
 
+  /// 错误文字大小
+  double? errorSize;
+
+  /// 错误文字颜色
+  Color? errorColor;
+
+  /// 背景颜色
+  Color? backgroundColor;
+
+  /// 高度
+  double? minHeight;
+
+  /// 水平内边距
+  double? paddingHorizontal;
+
+  /// 底边宽
+  double? borderWidth;
+
+  /// 底边颜色
+  Color? borderColor;
+
+  /// 禁用颜色
+  Color? disableColor;
+
   /// 构造
   DSFieldTheme({
-    this.labelColor,
-    this.labelSize,
-    this.placeholderColor,
-    this.placeholderSize,
-    this.textColor,
-    this.textSize,
-    this.labelWidth,
-    this.leftIconSize,
-    this.rightIconSize,
-    this.borderBottomWidth,
-    this.borderBottomColor,
+    required this.labelColor,
+    required this.labelSize,
+    required this.placeholderColor,
+    required this.placeholderSize,
+    required this.textColor,
+    required this.textSize,
+    required this.labelWidth,
+    required this.leftIconSize,
+    required this.rightIconSize,
+    required this.borderBottomWidth,
+    required this.borderBottomColor,
+    required this.errorColor,
+    required this.errorSize,
+    required this.backgroundColor,
+    required this.minHeight,
+    required this.paddingHorizontal,
+    required this.borderWidth,
+    required this.borderColor,
+    required this.disableColor,
   });
 
   /// 复制
@@ -63,6 +95,14 @@ class DSFieldTheme {
     double? rightIconSize,
     double? borderBottomWidth,
     Color? borderBottomColor,
+    double? errorSize,
+    Color? errorColor,
+    Color? backgroundColor,
+    double? minHeight,
+    double? paddingHorizontal,
+    double? borderWidth,
+    Color? borderColor,
+    Color? disableColor,
   }) {
     return DSFieldTheme(
       labelColor: labelColor ?? this.labelColor,
@@ -76,6 +116,14 @@ class DSFieldTheme {
       rightIconSize: rightIconSize ?? this.rightIconSize,
       borderBottomWidth: borderBottomWidth ?? this.borderBottomWidth,
       borderBottomColor: borderBottomColor ?? this.borderBottomColor,
+      errorSize: errorSize ?? this.errorSize,
+      errorColor: errorColor ?? this.errorColor,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      minHeight: minHeight ?? this.minHeight,
+      paddingHorizontal: paddingHorizontal ?? this.paddingHorizontal,
+      borderWidth: borderWidth ?? this.borderWidth,
+      borderColor: borderColor ?? this.borderColor,
+      disableColor: disableColor ?? this.disableColor,
     );
   }
 
@@ -93,6 +141,14 @@ class DSFieldTheme {
       rightIconSize: other?.rightIconSize,
       borderBottomWidth: other?.borderBottomWidth,
       borderBottomColor: other?.borderBottomColor,
+      errorSize: other?.errorSize,
+      errorColor: other?.errorColor,
+      backgroundColor: other?.backgroundColor,
+      minHeight: other?.minHeight,
+      paddingHorizontal: other?.paddingHorizontal,
+      borderWidth: other?.borderWidth,
+      borderColor: other?.borderColor,
+      disableColor: other?.disableColor,
     );
   }
 
@@ -118,5 +174,13 @@ class DSFieldTheme {
         "rightIconSize": rightIconSize,
         "borderBottomWidth": borderBottomWidth,
         "borderBottomColor": borderBottomColor,
+        "errorSize": errorSize,
+        "errorColor": errorColor,
+        "backgroundColor": backgroundColor,
+        "minHeight": minHeight,
+        "paddingHorizontal": paddingHorizontal,
+        "borderWidth": borderWidth,
+        "borderColor": borderColor,
+        "disableColor": disableColor,
       };
 }
