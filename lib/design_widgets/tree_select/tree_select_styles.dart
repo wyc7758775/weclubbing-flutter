@@ -64,7 +64,6 @@ class DSTreeSelectStyles extends ExtendTheme<DSTreeSelectTheme> {
   DSViewStyles getLeftContainerStyles() => DSViewStyles(
     backgroundColor: leftContainerStyles?.backgroundColor ?? activeTheme.backgroundColor
   ).merge(leftContainerStyles);
-
   /// 获取左选项样式
   DSViewStyles getLeftItemContainerStyles(bool active) => DSViewStyles(
       height: leftItemContainerStyles?.height ?? activeTheme.leftItemHeight,

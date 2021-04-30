@@ -26,8 +26,7 @@ class _TabBarExampleState extends State<TabBarExample>
     with TabBarExampleStyles, TickerProviderStateMixin {
   late TabController _tabController;
   late TabController _scrollTabController;
-
-  final _tabs = const [
+  final  _tabs = const [
     DSTabBarItem(
       icon: DSIcons.search,
       text: 'Tab0',
@@ -89,10 +88,12 @@ class _TabBarExampleState extends State<TabBarExample>
 
   @override
   void dispose() {
+    // Called when this object is removed from the tree permanently.
     _tabController.dispose();
     _scrollTabController.dispose();
     super.dispose();
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +118,10 @@ class _TabBarExampleState extends State<TabBarExample>
     );
   }
 
+  int _pessd(){
+    print('aa');
+    return 1;
+  }
   ///
   List<Widget> renderExample() {
     return [
@@ -133,6 +138,28 @@ class _TabBarExampleState extends State<TabBarExample>
       DSTabBar(
         controller: _tabController,
         indicatorSize: TabBarIndicatorSize.tab,
+        scrollspy: false,
+        onPress: (int a){
+          print("a=${a}");
+        },
+        children: _tabs,
+      ),
+      const DSCellGroup(
+        border: false,
+        title: '背景、指示器颜色',
+        children: [],
+      ),
+      DSTabBar(
+        controller: _tabController,
+        scrollspy: false,
+        activeColor: Colors.blue,
+        inactiveColor: Colors.red,
+        children: _tabs,
+      ),
+      DSTabBar(
+        controller: _tabController,
+        indicatorSize: TabBarIndicatorSize.tab,
+        backgroundColor: Colors.black12,
         scrollspy: false,
         children: _tabs,
       ),
