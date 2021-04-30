@@ -249,7 +249,6 @@ class GridExample extends GetView<dynamic> with GridExampleStyles {
         columnNum: 2,
         children: [
           DSGridItem(
-            direction: DSGridItemDirection.horizontal,
             text: "文字",
             icon: DSIcons.photoO,
           ),

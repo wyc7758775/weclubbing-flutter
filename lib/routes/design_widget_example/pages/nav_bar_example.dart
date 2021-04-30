@@ -55,7 +55,7 @@ class NavBarExample extends GetView<dynamic> with NavBarExampleStyles {
       ),
       DSCellGroup(
         border: false,
-        title: '自定义',
+        title: '自定义右侧',
         children: [
           DSNavBar(
             title: 'NavBar 导航栏',
@@ -65,6 +65,20 @@ class NavBarExample extends GetView<dynamic> with NavBarExampleStyles {
               DSIcons.search,
               color: Colors.blue,
             ),
+            onPressLeft: () {},
+          ),
+        ],
+      ),
+      DSCellGroup(
+        border: false,
+        title: '自定义左侧',
+        children: [
+          DSNavBar(
+            title: 'NavBar 导航栏',
+            leftArrow: true,
+            leftText: "返回",
+            rightText: '按钮',
+            leftWidget: const DSIcon(DSIcons.add,color: Colors.red,),
             onPressLeft: () {},
           ),
         ],
