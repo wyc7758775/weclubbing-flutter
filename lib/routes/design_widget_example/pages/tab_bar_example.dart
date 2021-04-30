@@ -163,6 +163,27 @@ class _TabBarExampleState extends State<TabBarExample>
         scrollspy: false,
         children: _tabs,
       ),
+
+    const DSCellGroup(
+        border: false,
+        title: '背景、指示器颜色',
+        children: [],
+      ),
+      DSTabBar(
+        controller: _tabController,
+        scrollspy: false,
+        activeColor: Colors.blue,
+        inactiveColor: Colors.red,
+        children: _tabs,
+      ),
+      DSTabBar(
+        controller: _tabController,
+        indicatorSize: TabBarIndicatorSize.tab,
+        backgroundColor: Colors.black12,
+        scrollspy: false,
+        children: _tabs,
+      ),
+
       const DSCellGroup(
         border: false,
         title: '气泡',
