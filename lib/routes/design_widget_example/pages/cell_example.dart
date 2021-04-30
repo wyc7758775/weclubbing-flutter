@@ -55,6 +55,16 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
     );
   }
 
+  /// 自定义左侧组件
+  Widget titleWidgetDemo() {
+    return DSTextView(
+      text: '自定义左边组件',
+      styles: DSTextViewStyles(
+        color: Colors.red,
+      ),
+    );
+  }
+
   ///
   List<Widget> renderExample() {
     return [
@@ -75,6 +85,12 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
       DSCellGroup(
         title: '展示图标',
         children: [
+          DSCell(
+            leftIcon: Icons.ac_unit,
+            title: '单元格',
+            value: '内容',
+            label: '描述信息',
+          ),
           DSCell(
             leftIcon: DSIcons.locationO,
             title: '单元格',
@@ -127,6 +143,7 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
             title: '单元格',
             value: '内容',
             label: '描述信息',
+            center: true,
           ),
         ],
       ),
@@ -141,6 +158,15 @@ class CellExample extends GetView<dynamic> with CellExampleStyles {
           ),
         ],
       ),
+      DSCellGroup(
+        title: '自定义左侧组件',
+        children: <Widget>[
+          DSCell(
+            titleWidget: titleWidgetDemo(),
+            value: '内容',
+          )
+        ],
+      )
     ];
   }
 }
