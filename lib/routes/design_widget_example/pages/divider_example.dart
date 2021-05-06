@@ -87,7 +87,9 @@ class DividerExample extends GetView<dynamic> with DividerExampleStyles {
         DSCol(
           styles: super.colStyles,
           children: const [
-            DSDivider(text: '文本'),
+            DSDivider(text: '虚线',
+                      // dashed:true ,      //等待原生支持
+            ),
           ],
         ),
       ]),
