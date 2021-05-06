@@ -15,166 +15,284 @@ import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 ### 基础用法
 
-引入包后直接使用。
-
 ```dart
-
-final children = <Widget> [
-                DSCell(
-                  title: 'primary 类型',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.primary,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: 'success 类型',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.success,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: 'danger 类型',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.danger,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: 'warning 类型',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.warning,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: 'normal 类型',
-                  rightIconWidget: const DSTag(
-                    // type: DSTagType.normal,    //默认类型为normal
-                    text: '标签',
-                  ),
-                ),
-              ];
-```
-### 样式风格
-
-通过设置 plain 属性标签为空心；round 属性标签为圆角；
-mark 属性标签为圆角；修改show、closeable属性关闭标签。
-
-
-```dart
-
-final children = <Widget> [
-                DSCell(
-                  title: '空心样式',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.primary,
-                    plain: true,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: '圆角样式',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.primary,
-                    round: true,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: '标记样式',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.primary,
-                    mark: true,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: '可关闭样式',
-                  rightIconWidget: DSTag(
-                    type: DSTagType.primary,
-                    show: !_closed,
-                    closeable: true,
-                    text: '标签',
-                    onPress: () {},
-                    onClose: () {
-                      setState(() {
-                        _closed = true;
-                      });
-                    },
-                  ),
-                ),
-              ];
-
+final children = <Widget>[
+    DSSwipe(
+        styles: DSSwipeStyles(containerStyles: DSViewStyles(height: 150)),
+        children: [
+            DSView(
+                styles: DSViewStyles(
+                    height: 150,
+                    width: MediaQuery.of(context).size.width,
+                    backgroundColor: Colors.blue[100],
+                    justifyContent: DSViewStylesJustifyContent.center,
+                    alignItems: DSViewStylesAlignItems.center),
+                    children: [DSTextView(text: "1",)],),
+            DSView(
+                    styles: DSViewStyles(
+                    height: 150,
+                    width: MediaQuery.of(context).size.width,
+                    backgroundColor: Colors.blue[200],
+                    justifyContent: DSViewStylesJustifyContent.center,
+                    alignItems: DSViewStylesAlignItems.center),
+                    children: [DSTextView(text: "2",)],),
+            DSView(
+                styles: DSViewStyles(
+                    height: 150,
+                    width: MediaQuery.of(context).size.width,
+                    backgroundColor: Colors.blue[300],
+                    justifyContent: DSViewStylesJustifyContent.center,
+                    alignItems: DSViewStylesAlignItems.center),
+                    children: [DSTextView(text: "3",)],),
+            DSView(
+                styles: DSViewStyles(
+                    height: 150,
+                    width: MediaQuery.of(context).size.width,
+                    backgroundColor: Colors.blue[400],
+                    justifyContent: DSViewStylesJustifyContent.center,
+                    alignItems: DSViewStylesAlignItems.center),
+                    children: [DSTextView(text: "4",)],),
+            DSView(
+                styles: DSViewStyles(
+                    height: 150,
+                    width: MediaQuery.of(context).size.width,
+                    backgroundColor: Colors.blue[500],
+                    justifyContent: DSViewStylesJustifyContent.center,
+                    alignItems: DSViewStylesAlignItems.center),
+                    children: [DSTextView(text: "5",)],),
+        ],
+    ),
+    DSSwipe(
+        styles: DSSwipeStyles(containerStyles: DSViewStyles(height: 300)),
+        children: [
+            Image.network(
+                "https://images.tmtpost.com/uploads/images/2019/05/20190515105802283.jpg"),
+            Image.network(
+                "https://pic.17qq.com/img_biaoqing/85444342.jpeg"),
+            Image.network(
+                "https://inews.gtimg.com/newsapp_match/0/8386734743/0.jpg"),
+            Image.network(
+                "https://s.glen.cn/Upload/r1/054101015C8C827D8B6C068C230A8725.jpg"),
+        ],
+    ),
+];
 ```
 
-### 标签大小
+### 监听change事件
 
-通过设置 size 属性改变标签大小。
+页面改变时回调onChange并返回页面地址
 
 ```dart
 
-final children = <Widget> [
-                DSCell(
-                  title: '小号标签',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.primary,
-                    size: DSTagSize.normal,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: '中号标签',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.primary,
-                    size: DSTagSize.medium,
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: '大号标签',
-                  rightIconWidget: const DSTag(
-                    type: DSTagType.primary,
-                    size: DSTagSize.large,
-                    text: '标签',
-                  ),
-                ),
-              ];
+final child = DSSwipe(
+              autoPlay: false,
+              onChange: (index){
+                DSToast.showmessage(index.toString());
+              },
+              styles: DSSwipeStyles(containerStyles: DSViewStyles(height: 150)),
+              children: [
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[100],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "1",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[200],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "2",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[300],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "3",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[400],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "4",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[500],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "5",)],),
+              ],
+            );
+```
+
+### 纵向滚动
+
+通过设置 scrollDirection 属性改轮播图滚动方向，默认为横向滚动。
+设置 indicatorPosition 属性改变指示器方向，默认为横向。
+
+```dart
+
+final child = DSSwipe(
+              scrollDirection: Axis.vertical,
+              indicatorPosition: DSViewStylesStackAlignment.centerStart,
+              styles: DSSwipeStyles(containerStyles: DSViewStyles(height: 150)),
+              children: [
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[100],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "1",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[200],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "2",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[300],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "3",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[400],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "4",)],),
+              ],
+            );
 
 ```
 
-### 自定义颜色
+### 监听点击
 
-通过设置 color 、textColor 属性改变标签颜色。
+点击轮播图触发点击事件，回调 click 返回页面地址。
 
 ```dart
 
-final children = <Widget> [
-                 DSCell(
-                  title: '背景颜色',
-                  rightIconWidget: const DSTag(
-                    color: Color(0xff7232dd),
-                    text: '标签',
-                  ),
+final child = DSSwipe(
+              click: (index){
+                DSToast.showmessage(index.toString());
+              },
+              styles: DSSwipeStyles(containerStyles: DSViewStyles(height: 150)),
+              children: [
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[100],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "1",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[200],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "2",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[300],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "3",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[400],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "4",)],),
+              ],
+            );
+
+```
+### 自定义指示器
+
+通过 indicator 属性自定义指示器。indicatorPosition 属性可设置指示器位置。
+
+```dart
+int index = 1;
+final child = DSSwipe(
+              styles: DSSwipeStyles(containerStyles: DSViewStyles(height: 150)),
+              indicator: DSView(
+                styles: DSViewStyles(
+                  padding: 5,
+                  backgroundColor: Colors.white.withOpacity(0.1),
+                  justifyContentSize: DSViewStylesJustifyContentSize.min,
+                  right: 20
                 ),
-                DSCell(
-                  title: '文字颜色',
-                  rightIconWidget: const DSTag(
-                    color: Color(0xffffe1e1),
-                    textColor: Color(0xffad0000),
-                    text: '标签',
-                  ),
-                ),
-                DSCell(
-                  title: '空心颜色',
-                  rightIconWidget: const DSTag(
-                    color: Color(0xff7232dd),
-                    plain: true,
-                    text: '标签',
-                  ),
-                ),
-              ];
+                children: [
+                  DSTextView(text: "$index/4",)
+                ],
+              ),
+              indicatorPosition: DSViewStylesStackAlignment.bottomEnd,
+              onChange: (index){
+                this.index = index;
+                setState(() {
+
+                });
+              },
+              children: [
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[100],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "1",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[200],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "2",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[300],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "3",)],),
+                DSView(
+                  styles: DSViewStyles(
+                      height: 150,
+                      width: MediaQuery.of(context).size.width,
+                      backgroundColor: Colors.blue[400],
+                      justifyContent: DSViewStylesJustifyContent.center,
+                      alignItems: DSViewStylesAlignItems.center),
+                  children: [DSTextView(text: "4",)],),
+              ],
+            );
 
 ```
 
@@ -184,26 +302,25 @@ final children = <Widget> [
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| type | 类型，可选值为 normal primary success danger warning | _DSTagType_ | - |
-| size | 大小, 可选值为 normal large medium  | _DSTagSize_ | - |
-| color | 标签颜色 | _Color_ | - |
-| show | 是否展示标签 | _bool_ | `true` |
-| plain | 是否为空心样式 | _bool_ | `false` |
-| round | 是否为圆角样式 | _bool_ | `false` |
-| mark | 是否为标记样式 | _bool_ | `false` |
-| textColor | 文本颜色 | _Color_ | - |
-| text | 文本 | _String_ | - |
-| closeable | 是否为可关闭标签 | _bool_ | `false` |
-| theme | 自定义主题 | _DSTagTheme_ | - |
-| styles | 自定义样式 | _DSTagStyles_ | - |
+| imageList | 图片列表 | _List<String>_ | - |
+| children | 子组件  | _List<Widget>_ | - |
+| indicatorPosition | 指示器位置 | _DSViewStylesStackAlignment_ | `bottomCenter` |
+| styles | 样式 | _DSTagStyles_ | - |
+| autoPlay | 自动播放 | _bool_ | `true` |
+| duration | 间隔时长 | _int_ | `3000` |
+| page | 一开始显示第几页 | _int_ | `0` |
+| touchable | 是否可以手动滑动 | _bool_ | `true` |
+| showIndicators | 是否显示指示器 | _bool_ | `true` |
+| scrollDirection | 方向 | _Axis_ | `Axis.horizontal` |
+| indicator | 自定义指示器 | _Widget_ | `` |
 
 
 ### 事件
 
 | 事件名     | 说明                                     | 回调参数            |
 | ---------- | ---------------------------------------- | ------------------- |
-| onPress      | 点击时触发 | - |
-| onClose | 关闭标签时触发 | - |
+| onChange | 页面改变回调 | _int_ |
+| click | 页面点击回调 | _int_ |
 
 ### 主题变量
 
@@ -211,26 +328,11 @@ final children = <Widget> [
 
 | 名称                             | 默认值               | 描述 |
 | -------------------------------- | -------------------- | ---- |
-| tagPaddingHorizontal | _themeBase.spaceXs2 | 横向内边距 |
-| tagPaddingVertical | 0.0 | 纵向内边距 |
-| tagTextColor |  _themeColors.white | 文字颜色 |
-| tagFontSize | _themeBase.fontSizeSm | 文字大小 |
-| tagTextLineHeight |  1.4 | 文字行高 |
-| tagBorderRadius | 2.0 | 圆角 |
-| tagMediumPaddingHorizontal | _themeBase.spaceXs1 | 中号-横向内边距 |
-| tagMediumPaddingVertical | 0.0 | 中号-纵向内边距 |
-| tagLargePaddingHorizontal | _themeBase.spaceXs | 大号-横向内边距 |
-| tagLargePaddingVertical | 0.0 | 大号-纵向内边距 |
-| tagLargeBorderRadius | 4.0 | 大号-圆角 |
-| tagLargeFontSize | _themeBase.fontSizeMd | 大号-文字大小 |
-| tagRoundBorderRadius | _themeBase.borderRadiusMax | 圆形圆角 |
-| tagDangerColor | _themeColors.red | 危险颜色 |
-| tagPrimaryColor | _themeColors.primary | 主要颜色 |
-| tagSuccessColor | _themeColors.green | 成功颜色 |
-| tagWarningColor | _themeColors.orange | 警告颜色 |
-| tagNormalColor | _themeColors.gray_6 | 默认颜色 |
-| tagPlainBackgroundColor | _themeColors.white | 空心背景 |
-
+| activeColor | _themeColors.blue | 激活颜色 |
+| normalColor | _themeColors.white | 正常颜色 |
+| indicatorSize |  10.0 | 指示器大小 |
+| indicatorSpacing | 10.0 | 指示器间距 |
+| indicatorMargin | 20.0 | 指示器离对应边距 |
 
 ### 样式变量
 
@@ -238,6 +340,7 @@ final children = <Widget> [
 
 | 名称                             | 类型               | 描述 |
 | -------------------------------- | -------------------- | ---- |
+| theme | _DSSwipeTheme_ | 自定义主题 |
 | containerStyles | _DSViewStyles_ | 外层样式 |
-| textStyles | _DSTextViewStyles_ | 文本样式 |
+| indicatorStyles | _DSViewStyles_ | 指示器样式 |
 
