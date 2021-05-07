@@ -2,6 +2,181 @@
 
 ## 代码演示
 
+### 基础用法
+```dart
+DSField(
+  label: "文本",
+  placeholder: "请输入文本",
+),
+```
+![img.png](img.png)
+
+### 自定义类型
+>文本
+```dart
+DSField(
+  label: "文本",
+  placeholder: "请输入文本",
+  border: true,
+),
+```
+
+> 手机号码
+```dart
+DSField(
+  label: "手机号",
+  placeholder: "请输入手机号",
+  border: true,
+  type: DSFieldType.tel,
+),
+```
+
+> 整数
+```dart
+DSField(
+  label: "整数",
+  placeholder: "请输入整数",
+  border: true,
+  type: DSFieldType.digit,
+),
+```
+
+> 数字
+```dart
+DSField(
+  label: "数字",
+  placeholder: "请输入数字(支持小数)",
+  border: true,
+  type: DSFieldType.number,
+),
+```
+
+> 密码
+```dart
+DSField(
+  label: "密码",
+  placeholder: "请输入密码",
+  type: DSFieldType.password,
+),
+```
+![img_1.png](img_1.png)
+
+### 禁用输入框
+```dart
+DSField(
+  label: "文本",
+  value: "输入框只读",
+  border: true,
+  readOnly: true,
+),
+DSField(
+  label: "文本",
+  value: "输入框已禁用",
+  disable: false,
+),
+```
+![img_2.png](img_2.png)
+
+### 显示图标
+
+### 错误提示
+```dart
+DSField(
+  required: true,
+  label: "用户名",
+  placeholder: "请输入用户名",
+  value: "1111111",
+  border: true,
+  error: true,
+  styles: DSFieldStyles(
+      inputStyles: DSTextViewStyles(
+    color: Colors.red,
+  )),
+),
+DSField(
+  required: true,
+  label: "手机号",
+  placeholder: "请输入手机号",
+  error: true,
+  errorMessage: "手机号格式错误",
+),
+```
+![img_3.png](img_3.png)
+
+### 插入按钮
+```dart
+DSField(
+  required: true,
+  label: "短信验证码",
+  placeholder: "请输入短信验证码",
+  clickRightIcon: () {
+    DSToast.showmessage("已发送");
+  },
+  rightIcon: DSView(
+    styles: DSViewStyles(
+      padding: 5,
+      backgroundColor: Colors.green,
+    ),
+    children: [
+      DSTextView(
+        text: "发送验证码",
+        styles: DSTextViewStyles(
+          color: Colors.white,
+        ),
+      )
+    ],
+  ),
+),
+```
+![img_4.png](img_4.png)
+
+### 格式化输入内容
+```dart
+DSField(
+  label: "文本",
+  placeholder: "在输入时执行格式化",
+  border: true,
+  input: (text) {},
+),
+DSField(
+  label: "文本",
+  placeholder: "在失焦时执行格式化",
+  blur: () {},
+),
+```
+![img_5.png](img_5.png)
+
+### 高度自适应
+```dart
+DSField(
+  label: "留言",
+  placeholder: "请输入留言",
+  input: (text) {},
+),
+```
+![img_6.png](img_6.png)
+
+### 显示字数统计
+```dart
+DSField(
+  required: true,
+  label: "留言",
+  placeholder: "请输入留言",
+  maxLength: 100,
+),
+```
+![img_7.png](img_7.png)
+
+### 输入框内容右对齐
+```dart
+DSField(
+  label: "文本",
+  placeholder: "输入框内容右对齐",
+  inputAlign: TextAlign.right,
+),
+```
+![img_8.png](img_8.png)
+
 ## API
 
 ### field基本属性
