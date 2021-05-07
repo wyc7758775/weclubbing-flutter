@@ -32,14 +32,14 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
   Widget build(BuildContext context) {
     Row();
     return Scaffold(
-//      appBar: AppBar(
-//        title: const DSTextView(
-//          text: "步骤条",
-//        ),
-//      ),
-      appBar: const DSNavBar(
-        title: "步骤条",
-      ),
+     appBar: AppBar(
+       title: const DSTextView(
+         text: "步骤条",
+       ),
+     ),
+      // appBar: const DSNavBar(
+      //   title: "步骤条",
+      // ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,7 +103,7 @@ class StepsExample extends GetView<dynamic> with StepsExampleStyles {
               itemBuilder: (context, index) {
                 return DSView(
                   styles: DSViewStyles(
-                    flex: 1,
+                    flex: 1 ,
                     flexDirection: DSViewStylesFlexDirection.column,
                     alignItems: DSViewStylesAlignItems.center,
                   ),
