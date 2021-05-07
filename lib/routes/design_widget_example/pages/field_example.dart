@@ -9,11 +9,11 @@ import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart
 mixin FieldExampleStyles {
   ///标题容器样式
   DSViewStyles get titleContainerStyle => DSViewStyles(
-    height: 50,
-    flexDirection: DSViewStylesFlexDirection.row,
-    alignItems: DSViewStylesAlignItems.center,
-    paddingHorizontal: 20,
-  );
+        height: 50,
+        flexDirection: DSViewStylesFlexDirection.row,
+        alignItems: DSViewStylesAlignItems.center,
+        paddingHorizontal: 20,
+      );
 
   ///标题文字样式
   DSTextViewStyles get titleStyle => DSTextViewStyles(color: Color(0xff999999));
@@ -146,10 +146,9 @@ class FieldExample extends GetView<dynamic> with FieldExampleStyles {
               border: true,
               error: true,
               styles: DSFieldStyles(
-                inputStyles: DSTextViewStyles(
-                  color: Colors.red,
-                )
-              ),
+                  inputStyles: DSTextViewStyles(
+                color: Colors.red,
+              )),
             ),
             DSField(
               required: true,
@@ -171,7 +170,7 @@ class FieldExample extends GetView<dynamic> with FieldExampleStyles {
               required: true,
               label: "短信验证码",
               placeholder: "请输入短信验证码",
-              clickRightIcon: (){
+              clickRightIcon: () {
                 DSToast.showmessage("已发送");
               },
               rightIcon: DSView(
@@ -202,16 +201,12 @@ class FieldExample extends GetView<dynamic> with FieldExampleStyles {
               label: "文本",
               placeholder: "在输入时执行格式化",
               border: true,
-              input: (text){
-
-              },
+              input: (text) {},
             ),
             DSField(
               label: "文本",
               placeholder: "在失焦时执行格式化",
-              blur: (){
-
-              },
+              blur: () {},
             ),
             DSView(
               styles: super.titleContainerStyle,
@@ -225,9 +220,7 @@ class FieldExample extends GetView<dynamic> with FieldExampleStyles {
             DSField(
               label: "留言",
               placeholder: "请输入留言",
-              input: (text){
-
-              },
+              input: (text) {},
             ),
             DSView(
               styles: super.titleContainerStyle,
