@@ -58,7 +58,7 @@ class TouchableExample extends GetView<dynamic> with TouchableExampleStyles {
               radius: 20,
               round: true,
               styles: super.imageStyles,
-            ),
+            )
           ],
         ),
       ),

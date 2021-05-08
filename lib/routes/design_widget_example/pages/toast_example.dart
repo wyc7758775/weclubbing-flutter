@@ -38,14 +38,14 @@ class ToastExample extends GetView<dynamic> {
                   title: '文字提示',
                   arrowDirection: CellArrowDirection.right,
                   onPress: () async {
-                    DSToast.showmessage("aa");
+                    DSToast.showmessage("这是Toast!");
                   },
                 ),
                 DSCell(
                   title: '加载提示',
                   arrowDirection: CellArrowDirection.right,
                   onPress: () {
-                    DSToast.showLoading();
+                    DSToast.showLoading(message: "请稍后...");
                   },
                 ),
                 DSCell(

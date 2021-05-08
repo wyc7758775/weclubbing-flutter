@@ -64,7 +64,7 @@ class TreeSelectExampleState extends State<TreeSelectExample> with TreeSelectExa
               height: 300,
               child: DSTreeSelect(
                 items: [
-                  DSTreeSelectItem(title: "浙江浙江浙江浙江浙江浙江浙江浙江",items: [DSTreeSelectItem(title: "杭州",),DSTreeSelectItem(title: "温州",),DSTreeSelectItem(title: "宁波",),DSTreeSelectItem(title: "义务",disable: false)]),
+                  DSTreeSelectItem(title: "浙江浙江浙",items: [DSTreeSelectItem(title: "杭州",items: [DSTreeSelectItem(title: 'aa'),]),DSTreeSelectItem(title: "温州",),DSTreeSelectItem(title: "宁波",),DSTreeSelectItem(title: "义务",disable: false,)]),
                   DSTreeSelectItem(title: "江苏",items: [DSTreeSelectItem(title: "南京",),DSTreeSelectItem(title: "无锡",),DSTreeSelectItem(title: "徐州",),DSTreeSelectItem(title: "苏州",)]),
                   DSTreeSelectItem(title: "福建",items: [],disable: false),
                 ],

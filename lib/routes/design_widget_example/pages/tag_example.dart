@@ -68,6 +68,13 @@ class _TagExampleState extends State<TagExample> with TagExampleStyles {
                     text: '标签',
                   ),
                 ),
+                DSCell(
+                  title: 'normal 类型',
+                  rightIconWidget: const DSTag(
+                    // type: DSTagType.normal,
+                    text: '标签',
+                  ),
+                ),
               ],
             ),
             DSCellGroup(
