@@ -36,6 +36,10 @@ class DesignWidgetExamplePageKeys {
 
   /// Form Components(表单组件)
 
+  /// calendar 日历
+  static const String designWidgetCalendarExample =
+      "designWidgetCalendarExample";
+
   /// Cascaded 联级选择
   static const String designWidgetCascadedExample =
       'designWidgetCascadedExample';

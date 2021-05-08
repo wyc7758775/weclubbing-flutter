@@ -256,6 +256,18 @@ ThemeComponents _themeComponents(
       ),
 
       /// Form Components(表单组件)
+      calendarTheme: DSCalendarTheme(
+        dayFontColor: _themeColors.black,
+        dayFontSize: 16.0,
+        titleFontColor: _themeColors.black,
+        titleFontSize: 18.0,
+        selectColor: _themeColors.red,
+        markFontColor: _themeColors.gray_1,
+        markFontSize: 150.0,
+        weekBarFontColor: _themeColors.black,
+        weekBarFontSize: 18.0,
+        titleHeight: 45.0,
+      ),
       cascadedTheme: DSCascadedTheme(
         activeColor: _themeColors.red,
         labelSize: 14.0,

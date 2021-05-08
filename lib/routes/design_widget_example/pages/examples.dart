@@ -44,6 +44,10 @@ const List<ExampleModel> examples = [
   /// Form Components(表单组件)
 
   ExampleModel(
+    'calendar 日历',
+    DesignWidgetExamplePageKeys.designWidgetCalendarExample,
+  ),
+  ExampleModel(
     'cascaded 级联选择',
     DesignWidgetExamplePageKeys.designWidgetCascadedExample,
   ),

@@ -49,6 +49,11 @@ export 'package:weclubbing/design_widgets/toast/toast.dart';
 
 /// Form Components(表单组件)
 
+/// calendar 日历
+export 'package:weclubbing/design_widgets/calendar/calendar.dart';
+export 'package:weclubbing/design_widgets/calendar/calendar_styles.dart';
+export 'package:weclubbing/design_widgets/calendar/calendar_theme.dart';
+
 /// cascaded 级联选择
 export 'package:weclubbing/design_widgets/cascader/cascaded.dart';
 export 'package:weclubbing/design_widgets/cascader/cascaded_styles.dart';
