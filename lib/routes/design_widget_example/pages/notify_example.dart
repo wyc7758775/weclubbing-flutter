@@ -149,9 +149,9 @@ class NotifyExample extends GetView<dynamic> with NotifyExampleStyles {
       case 7:
         DSNotify.show(
             styles: DSNotifyStyles(
-              labelStyles: DSTextViewStyles(color: Colors.black, fontSize: 20),
+              labelStyles: const DSTextViewStyles(color: Colors.black, fontSize: 20),
             ),
-            child: DSView(
+            child: const DSView(
               styles: DSViewStyles(
                   width: 200,
                   height: 50,
