@@ -115,6 +115,18 @@ dependencies:
   # 事件总线
   event_bus: ^2.0.0
 
+  moor: ^4.2.1
+
+  collection: ^1.15.0
+
+  sqlite3_flutter_libs: ^0.4.1
+
+  path_provider: ^2.0.1
+
+  path: ^1.8.0
+
+  value_layout_builder: ^0.3.1
+
 # 开发环境依赖
 dev_dependencies:
   flutter_test:
@@ -138,7 +150,8 @@ dev_dependencies:
 
   # dio 网络请求生成器
   retrofit_generator: ^2.0.0-beta3
-  # path: ./deps/retrofit.dart/generator
+
+  moor_generator: ^4.2.2
 
 # 配置自动生成应用图标
 flutter_icons:

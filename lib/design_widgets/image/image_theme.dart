@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 /// 设计规范-组件规范-图片规范
 class DSImageTheme {
   /// 构造
-  DSImageTheme({
+  const DSImageTheme({
     required this.imagePlaceholderBackgroundColor,
     required this.imageLoadingIconSize,
     required this.imageLoadingIconColor,
@@ -12,19 +12,19 @@ class DSImageTheme {
   });
 
   /// 占位背景颜色
-  Color imagePlaceholderBackgroundColor;
+  final Color imagePlaceholderBackgroundColor;
 
   /// 加载图片大小
-  double imageLoadingIconSize;
+  final double imageLoadingIconSize;
 
   /// 加载图片颜色
-  Color imageLoadingIconColor;
+  final Color imageLoadingIconColor;
 
   /// 出错图片大小
-  double imageErrorIconSize;
+  final double imageErrorIconSize;
 
   /// 加载图片颜色
-  Color imageErrorIconColor;
+  final Color imageErrorIconColor;
 
   /// 复制
   DSImageTheme copyWith({

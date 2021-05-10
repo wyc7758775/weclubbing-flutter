@@ -137,6 +137,9 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
 
+  /// List 列表
+  static const String designWidgetListExample = "designWidgetListExample";
+
   /// 通知栏
   static const String designWidgetNoticeBarExample =
       "designWidgetNoticeBarExample";
@@ -170,5 +173,6 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetTabBarExample = "designWidgetTabBarExample";
 
   /// TreeSelect 分类选择
-  static const String designWidgetTreeSelectExample = "designWidgetTreeSelectExample";
+  static const String designWidgetTreeSelectExample =
+      "designWidgetTreeSelectExample";
 }
