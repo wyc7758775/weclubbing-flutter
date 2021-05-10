@@ -60,7 +60,7 @@ class ToastExample extends GetView<dynamic> with CheckboxExampleStyles {
             ),
             DSCheckbox(
               text: "复选框",
-              checkboxDirection: DSCheckboxDirection.right,
+              checkboxDirection: DSCheckboxDirection.left,
             ),
             DSView(
               styles: super.titleContainerStyle,

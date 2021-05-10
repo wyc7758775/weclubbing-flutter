@@ -49,6 +49,11 @@ export 'package:weclubbing/design_widgets/toast/toast.dart';
 
 /// Form Components(表单组件)
 
+/// calendar 日历
+export 'package:weclubbing/design_widgets/calendar/calendar.dart';
+export 'package:weclubbing/design_widgets/calendar/calendar_styles.dart';
+export 'package:weclubbing/design_widgets/calendar/calendar_theme.dart';
+
 /// cascaded 级联选择
 export 'package:weclubbing/design_widgets/cascader/cascaded.dart';
 export 'package:weclubbing/design_widgets/cascader/cascaded_styles.dart';
@@ -61,6 +66,11 @@ export 'package:weclubbing/design_widgets/checkbox/checkbox_group.dart';
 export 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 export 'package:weclubbing/design_widgets/checkbox/checkbox_styles.dart';
 export 'package:weclubbing/design_widgets/checkbox/checkbox.dart';
+
+/// Field 输入框
+export 'package:weclubbing/design_widgets/field/field.dart';
+export 'package:weclubbing/design_widgets/field/field_styles.dart';
+export 'package:weclubbing/design_widgets/field/field_theme.dart';
 
 /// DatetimePicker 选择器
 export 'package:weclubbing/design_widgets/datetime_picker/datetime_picker_types.dart';
@@ -255,10 +265,20 @@ export 'package:weclubbing/design_widgets/grid/grid.dart';
 export 'package:weclubbing/design_widgets/grid/grid_item_styles.dart';
 export 'package:weclubbing/design_widgets/grid/grid_item.dart';
 
+/// IndexBar 索引栏
+export 'package:weclubbing/design_widgets/index_bar/index_bar.dart';
+export 'package:weclubbing/design_widgets/index_bar/index_bar_styles.dart';
+export 'package:weclubbing/design_widgets/index_bar/index_bar_theme.dart';
+
 /// NavBar 导航栏
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_theme.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar_styles.dart';
 export 'package:weclubbing/design_widgets/nav_bar/nav_bar.dart';
+
+/// Sidebar 侧边导航
+export 'package:weclubbing/design_widgets/sidebar/sidebar.dart';
+export 'package:weclubbing/design_widgets/sidebar/sidebar_styles.dart';
+export 'package:weclubbing/design_widgets/sidebar/sidebar_theme.dart';
 
 /// TabBar 标签栏
 export 'package:weclubbing/design_widgets/tab_bar/tab_bar_bubble_indicator.dart';

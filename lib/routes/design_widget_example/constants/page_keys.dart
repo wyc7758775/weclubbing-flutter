@@ -36,6 +36,10 @@ class DesignWidgetExamplePageKeys {
 
   /// Form Components(表单组件)
 
+  /// calendar 日历
+  static const String designWidgetCalendarExample =
+      "designWidgetCalendarExample";
+
   /// Cascaded 联级选择
   static const String designWidgetCascadedExample =
       'designWidgetCascadedExample';
@@ -43,6 +47,9 @@ class DesignWidgetExamplePageKeys {
   /// CheckBox
   static const String designWidgetCheckboxExample =
       'designWidgetCheckboxExample';
+
+  /// Field 输入框
+  static const String designWidgetFieldExample = "designWidgetFieldExample";
 
   /// DatetimePicker 时间选择
   static const String designWidgetDatetimePickerExample =
@@ -166,8 +173,15 @@ class DesignWidgetExamplePageKeys {
   /// Grid 宫格
   static const String designWidgetGridExample = "designWidgetGridExample";
 
+  /// IndexBar 索引栏
+  static const String designWidgetIndexBarExample =
+      "designWidgetIndexBarExample";
+
   /// NavBar 导航栏
   static const String designWidgetNavBarExample = "designWidgetNavBarExample";
+
+  /// Sidebar 侧边导航
+  static const String designWidgetSidebarExample = "designWidgetSidebarExample";
 
   /// TabBar 标签栏
   static const String designWidgetTabBarExample = "designWidgetTabBarExample";

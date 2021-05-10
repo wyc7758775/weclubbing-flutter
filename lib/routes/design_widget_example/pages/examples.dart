@@ -44,6 +44,10 @@ const List<ExampleModel> examples = [
   /// Form Components(表单组件)
 
   ExampleModel(
+    'calendar 日历',
+    DesignWidgetExamplePageKeys.designWidgetCalendarExample,
+  ),
+  ExampleModel(
     'cascaded 级联选择',
     DesignWidgetExamplePageKeys.designWidgetCascadedExample,
   ),
@@ -54,6 +58,10 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'DatetimePicker 时间选择',
     DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  ),
+  ExampleModel(
+    'Field 输入框',
+    DesignWidgetExamplePageKeys.designWidgetFieldExample,
   ),
   ExampleModel(
     'PasswordInput 密码输入框',
@@ -188,8 +196,16 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetGridExample,
   ),
   ExampleModel(
+    "IndexBar 索引栏",
+    DesignWidgetExamplePageKeys.designWidgetIndexBarExample,
+  ),
+  ExampleModel(
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
+  ),
+  ExampleModel(
+    'Sidebar 侧边导航',
+    DesignWidgetExamplePageKeys.designWidgetSidebarExample,
   ),
   ExampleModel(
     'TabBar 标签栏',

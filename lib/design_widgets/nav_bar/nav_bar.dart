@@ -77,6 +77,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => AppBar(
+        // centerTitle: true,   //标题居中
         key: key,
         toolbarHeight: _styles.activeTheme.navBarHeight,
         leadingWidth: _styles.activeTheme.navBarLeftWidth,

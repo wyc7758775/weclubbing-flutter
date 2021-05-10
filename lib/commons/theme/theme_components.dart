@@ -1,5 +1,6 @@
 import 'package:weclubbing/design_widgets/action_sheet/action_sheet_model_theme.dart';
 import 'package:weclubbing/design_widgets/action_sheet/action_sheet_theme.dart';
+import 'package:weclubbing/design_widgets/calendar/calendar_theme.dart';
 import 'package:weclubbing/design_widgets/cascader/cascaded_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_group_theme.dart';
 import 'package:weclubbing/design_widgets/checkbox/checkbox_theme.dart';
@@ -33,9 +34,11 @@ class ThemeComponents {
     required this.popupTheme,
 
     /// Form Components(表单组件)
+    required this.calendarTheme,
     required this.cascadedTheme,
     required this.checkboxGroupTheme,
     required this.checkboxTheme,
+    required this.fieldTheme,
     required this.passwordInputTheme,
     required this.pickerTheme,
     required this.radioTheme,
@@ -75,6 +78,7 @@ class ThemeComponents {
     /// Navigation Components(导航组件)
     required this.gridTheme,
     required this.navBarTheme,
+    required this.sidebarTheme,
     required this.tabBarTheme,
     required this.treeSelectTheme,
   });
@@ -104,6 +108,9 @@ class ThemeComponents {
 
   /// Form Components(表单组件)
 
+  /// 日历规范
+  final DSCalendarTheme calendarTheme;
+
   /// 级联选择规范
   final DSCascadedTheme cascadedTheme;
 
@@ -112,6 +119,9 @@ class ThemeComponents {
 
   /// 多选框规范
   final DSCheckboxTheme checkboxTheme;
+
+  /// 输入框规范
+  final DSFieldTheme fieldTheme;
 
   /// 密码输入框规范
   final DSPasswordInputTheme passwordInputTheme;
@@ -214,6 +224,9 @@ class ThemeComponents {
   /// 导航栏规范
   final DSNavBarTheme navBarTheme;
 
+  /// 侧边导航
+  final DSSidebarTheme sidebarTheme;
+
   /// 标签栏规范
   final DSTabBarTheme tabBarTheme;
 
@@ -241,9 +254,11 @@ class ThemeComponents {
         "DSPopupTheme": popupTheme,
 
         /// Form Components(表单组件)
+        "DSCalendarTheme": calendarTheme,
         "DSCascadedTheme": cascadedTheme,
         "DSCheckboxGroupTheme": checkboxGroupTheme,
         "DSCheckboxTheme": checkboxTheme,
+        "DSFieldTheme": fieldTheme,
         "DSPasswordInputTheme": passwordInputTheme,
         "DSPickerTheme": pickerTheme,
         "DSRadioGroupTheme": radioGroupTheme,
@@ -283,6 +298,7 @@ class ThemeComponents {
         /// Navigation Components(导航组件)
         "DSGridTheme": gridTheme,
         "DSNavBarTheme": navBarTheme,
+        "DSSidebarTheme": sidebarTheme,
         "DSTabBarTheme": tabBarTheme,
         "DSTreeSelectTheme": treeSelectTheme,
       };
