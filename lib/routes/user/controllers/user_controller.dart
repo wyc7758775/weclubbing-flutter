@@ -63,7 +63,7 @@ class UserController extends GetxController {
       return DC.error(Exception('getUserInfo userId error'));
     }
 
-    late UserInfoResponseModel _data;
+    UserInfoResponseModel? _data;
 
     try {
       /// 请求
@@ -73,7 +73,7 @@ class UserController extends GetxController {
     }
 
     // / 有效判断
-    if (_data.result! && _data.data != null) {
+    if (_data != null && _data.result! && _data.data != null) {
       /// 更新
       userInfo(_data.data);
 

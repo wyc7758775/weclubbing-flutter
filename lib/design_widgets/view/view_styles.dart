@@ -6,7 +6,7 @@ import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
 /// 容器视图样式
 class DSViewStyles with Diagnosticable {
   ///
-  DSViewStyles({
+  const DSViewStyles({
     this.alignItems,
     this.borderBottomWidth,
     this.borderLeftWidth,

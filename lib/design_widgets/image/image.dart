@@ -108,6 +108,8 @@ class DSImage extends StatelessWidget {
       placeholder: hasProgress || !showLoading ? null : renderLoading,
       progressIndicatorBuilder: hasProgress ? renderProgress : null,
       errorWidget: renderError,
+      fadeOutDuration: Duration.zero,
+      fadeInDuration: Duration.zero,
     );
     if (onPress != null || onLongPress != null) {
       return DSTouchable(
@@ -128,7 +130,7 @@ class DSImage extends StatelessWidget {
     String url,
     DownloadProgress progress,
   ) {
-    return DSView();
+    return const DSView();
   }
 
   /// 加载中

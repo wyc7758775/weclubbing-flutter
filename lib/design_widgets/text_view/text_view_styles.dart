@@ -8,7 +8,7 @@ import 'package:weclubbing/design_widgets/text_view/text_view_styles_types.dart'
 /// 文字视图样式
 class DSTextViewStyles with Diagnosticable {
   ///
-  DSTextViewStyles({
+  const DSTextViewStyles({
     this.color,
     this.backgroundColor,
     this.fontFamily,

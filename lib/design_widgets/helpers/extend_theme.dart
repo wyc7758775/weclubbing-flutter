@@ -5,10 +5,10 @@ import 'package:weclubbing/commons/theme/theme_config.dart';
 /// 主题继承
 abstract class ExtendTheme<T> {
   /// 构造
-  ExtendTheme();
+  const ExtendTheme();
 
   /// 主题控制器
-  final ThemeController controller = Get.find<ThemeController>();
+  ThemeController get controller => Get.find<ThemeController>();
 
   /// 主题配置
   ThemeConfig get themeConfig =>
