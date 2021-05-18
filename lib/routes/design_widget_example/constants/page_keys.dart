@@ -144,6 +144,9 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
 
+  /// ImagePreview 图片预览
+  static const String designWidgetImagePreviewExample = "designWidgetImagePreviewExample";
+
   /// 通知栏
   static const String designWidgetNoticeBarExample =
       "designWidgetNoticeBarExample";

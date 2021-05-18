@@ -162,6 +162,10 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetDividerExample,
   ),
   ExampleModel(
+    'ImagePreview 图片预览',
+    DesignWidgetExamplePageKeys.designWidgetImagePreviewExample,
+  ),
+  ExampleModel(
     'NoticeBar 通知栏',
     DesignWidgetExamplePageKeys.designWidgetNoticeBarExample,
   ),
