@@ -11,12 +11,12 @@ import 'package:weclubbing/design_widgets/view/view_styles.dart';
 /// 视图
 class DSView extends StatelessWidget {
   /// 构造
-  DSView({
+  const DSView({
     Key? key,
     DSViewStyles? styles,
     this.child,
     this.children,
-  })  : styles = styles ?? DSViewStyles(),
+  })  : styles = styles ?? const DSViewStyles(),
         super(key: key);
 
   /// 样式

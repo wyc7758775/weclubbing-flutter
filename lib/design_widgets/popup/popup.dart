@@ -136,6 +136,9 @@ class _DSPopupViewState extends State<DSPopupView>
 
   bool isClose = false;
 
+  OverlayState? overlayState;
+  OverlayEntry? overlayEntry;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -156,6 +159,7 @@ class _DSPopupViewState extends State<DSPopupView>
         print("dismissed");
 
         Navigator.pop(context);
+        hideEntry();
         if (widget.close != null) {
           widget.close!();
         }
@@ -163,6 +167,12 @@ class _DSPopupViewState extends State<DSPopupView>
     });
 
     controller!.forward();
+
+    final GlobalKey<NavigatorState> key = getx.Get.key!;
+
+    final NavigatorState state = key.currentState!;
+
+    overlayState = state.overlay;
   }
 
   @override
@@ -239,6 +249,8 @@ class _DSPopupViewState extends State<DSPopupView>
               print("close");
               isClose = true;
               dismiss();
+              showEntry();
+              // Navigator.pop(context);
             }
           }
         },
@@ -276,6 +288,25 @@ class _DSPopupViewState extends State<DSPopupView>
 
   void dismiss() {
     controller!.reverse();
+  }
+
+  void showEntry(){
+    overlayEntry = OverlayEntry(builder: (BuildContext context) {
+      return Material(
+        color: Colors.transparent,
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height,
+        ),
+      );
+    });
+
+    overlayState!.insert(overlayEntry!);
+  }
+
+  void hideEntry(){
+    overlayEntry!.remove();
+    overlayEntry = null;
   }
 }
 

@@ -36,6 +36,10 @@ class DesignWidgetExamplePageKeys {
 
   /// Form Components(表单组件)
 
+  /// calendar 日历
+  static const String designWidgetCalendarExample =
+      "designWidgetCalendarExample";
+
   /// Cascaded 联级选择
   static const String designWidgetCascadedExample =
       'designWidgetCascadedExample';
@@ -139,6 +143,12 @@ class DesignWidgetExamplePageKeys {
   /// Divider 分割线
   static const String designWidgetDividerExample =
       '/designWidgetDividerExample';
+
+  /// ImagePreview 图片预览
+  static const String designWidgetImagePreviewExample = "designWidgetImagePreviewExample";
+
+  /// List 列表
+  static const String designWidgetListExample = "designWidgetListExample";
 
   /// 通知栏
   static const String designWidgetNoticeBarExample =

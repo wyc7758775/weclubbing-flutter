@@ -49,6 +49,11 @@ export 'package:weclubbing/design_widgets/toast/toast.dart';
 
 /// Form Components(表单组件)
 
+/// calendar 日历
+export 'package:weclubbing/design_widgets/calendar/calendar.dart';
+export 'package:weclubbing/design_widgets/calendar/calendar_styles.dart';
+export 'package:weclubbing/design_widgets/calendar/calendar_theme.dart';
+
 /// cascaded 级联选择
 export 'package:weclubbing/design_widgets/cascader/cascaded.dart';
 export 'package:weclubbing/design_widgets/cascader/cascaded_styles.dart';
@@ -215,6 +220,11 @@ export 'package:weclubbing/design_widgets/divider/divider_theme.dart';
 export 'package:weclubbing/design_widgets/divider/divider_styles.dart';
 export 'package:weclubbing/design_widgets/divider/divider_types.dart';
 export 'package:weclubbing/design_widgets/divider/divider.dart';
+
+/// ImagePreview 图片预览
+export 'package:weclubbing/design_widgets/image_preview/image_preview.dart';
+//export 'package:weclubbing/design_widgets/image_preview/image_preview.dart';
+//export 'package:weclubbing/design_widgets/image_preview/image_preview.dart';
 
 /// NoticeBar 通知栏
 export 'package:weclubbing/design_widgets/notice_bar/notice_bar.dart';

@@ -4,13 +4,13 @@ import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
 /// 图片样式
 class DSImageStyles extends ExtendTheme<DSImageTheme> {
   /// 构造
-  DSImageStyles({
+  const DSImageStyles({
     this.theme,
     this.containerStyles,
   });
 
   /// 自定义主题
-  DSImageTheme? theme;
+  final DSImageTheme? theme;
 
   /// 外层样式
   final DSViewStyles? containerStyles;

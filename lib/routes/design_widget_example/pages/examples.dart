@@ -44,6 +44,10 @@ const List<ExampleModel> examples = [
   /// Form Components(表单组件)
 
   ExampleModel(
+    'calendar 日历',
+    DesignWidgetExamplePageKeys.designWidgetCalendarExample,
+  ),
+  ExampleModel(
     'cascaded 级联选择',
     DesignWidgetExamplePageKeys.designWidgetCascadedExample,
   ),
@@ -156,6 +160,14 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'Divider 分割线',
     DesignWidgetExamplePageKeys.designWidgetDividerExample,
+  ),
+  ExampleModel(
+    'ImagePreview 图片预览',
+    DesignWidgetExamplePageKeys.designWidgetImagePreviewExample,
+  ),
+  ExampleModel(
+    'List 列表',
+    DesignWidgetExamplePageKeys.designWidgetListExample,
   ),
   ExampleModel(
     'NoticeBar 通知栏',

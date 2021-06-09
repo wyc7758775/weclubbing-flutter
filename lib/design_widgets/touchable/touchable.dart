@@ -53,7 +53,7 @@ class DSTouchable extends StatefulWidget {
   /// 样式
   DSViewStyles get containerStyles {
     /// 样式
-    final defaultContainerStyles = DSViewStyles(
+    const defaultContainerStyles = DSViewStyles(
       flex: 0,
       borderWidth: 0,
       borderTopWidth: 0,

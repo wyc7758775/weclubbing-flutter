@@ -280,6 +280,9 @@ class _DSFieldState extends State<DSField> {
     }
 
     return res == null ? Container() : DSTouchable(
+      styles: DSViewStyles(
+        paddingTop: 15,
+      ),
       onPress: () {
         if (widget.clickLeftIcon != null) {
           widget.clickLeftIcon!();
