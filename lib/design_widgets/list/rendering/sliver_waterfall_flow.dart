@@ -194,7 +194,7 @@ class DSRenderSliverWaterfallFlow extends RenderSliverMultiBoxAdaptor
   DSRenderSliverWaterfallFlow({
     required RenderSliverBoxChildManager childManager,
     required DSSliverWaterfallFlowDelegate gridDelegate,
-  })   : _gridDelegate = gridDelegate,
+  })  : _gridDelegate = gridDelegate,
         super(childManager: childManager);
 
   ///
@@ -720,7 +720,8 @@ class _CrossAxisChildrenData {
         data.crossAxisOffset = 0.0;
         data.crossAxisIndex = 0;
         final double size = paintExtentOf(child);
-        if (lastChildLayoutType == DSListLastChildLayoutType.fullCrossAxisExtent ||
+        if (lastChildLayoutType ==
+                DSListLastChildLayoutType.fullCrossAxisExtent ||
             maxChildTrailingLayoutOffset! + size >
                 constraints.remainingPaintExtent ||
             gridDelegate.closeToTrailing) {

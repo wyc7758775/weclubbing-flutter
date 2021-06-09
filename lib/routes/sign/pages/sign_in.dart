@@ -60,8 +60,8 @@ class SignInPage extends GetView<SignController> {
                   () => Text(
                     // 'sign_in'.tr,
                     (_signController.isSignIn &&
-                            _userController.userInfo.value!.id != null
-                        ? _userController.userInfo.value!.nickname
+                            _userController.userInfo.value.id != null
+                        ? _userController.userInfo.value.nickname
                         : 'sign_in'.tr)!,
                   ),
                 )),

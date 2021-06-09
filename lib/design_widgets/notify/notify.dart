@@ -95,7 +95,7 @@ class DSNotifyUtil {
 
   /// 单例
   DSNotifyUtil._getInstance() {
-    final GlobalKey<NavigatorState> key = getx.Get.key!;
+    final GlobalKey<NavigatorState> key = getx.Get.key;
 
     final NavigatorState state = key.currentState!;
 

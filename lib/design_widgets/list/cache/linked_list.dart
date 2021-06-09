@@ -226,7 +226,8 @@ class DSLinkedList<E extends DSLinkedListEntry<E>> extends Iterable<E> {
   }
 }
 
-class _LinkedListIterator<E extends DSLinkedListEntry<E>> implements Iterator<E> {
+class _LinkedListIterator<E extends DSLinkedListEntry<E>>
+    implements Iterator<E> {
   final DSLinkedList<E> _list;
   final int _modificationCount;
   E? _current;

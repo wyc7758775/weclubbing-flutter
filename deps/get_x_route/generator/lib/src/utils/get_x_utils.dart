@@ -1,3 +1,4 @@
+///
 List<String> transitions = [
   'fade',
   'fadeIn',
@@ -16,4 +17,5 @@ List<String> transitions = [
   'native',
 ];
 
+///
 String defaultTransition = 'native';

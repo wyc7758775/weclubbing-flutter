@@ -79,7 +79,7 @@ class ThemeController extends GetxController {
 
   /// 刷新主题
   Future<void> flush() async {
-    final data = ThemeModel(mode: themeModel.value!.mode);
+    final data = ThemeModel(mode: themeModel.value.mode);
     // 更新
     themeModel(data);
     // 设置

@@ -45,7 +45,7 @@ class AppController extends GetxController {
   /// 根据salt16自动生成加密控制器
   encrypt.Encrypter get salt16Encryptor {
     return encrypt.Encrypter(encrypt.AES(
-      encrypt.Key.fromUtf8(salt16.value!),
+      encrypt.Key.fromUtf8(salt16.value),
       mode: encrypt.AESMode.cbc,
       // padding: 'PKCS7',
     ));
@@ -56,10 +56,10 @@ class AppController extends GetxController {
 
   /// 根据rsa自动生成公钥
   RSAPublicKey? get computedRSAPublicKey {
-    if (rsa.value!.modulus != null && rsa.value!.exponent != null) {
+    if (rsa.value.modulus != null && rsa.value.exponent != null) {
       return RSAPublicKey(
-        UtilHelper.base64ToBigInt(rsa.value!.modulus!),
-        UtilHelper.base64ToBigInt(rsa.value!.exponent!),
+        UtilHelper.base64ToBigInt(rsa.value.modulus!),
+        UtilHelper.base64ToBigInt(rsa.value.exponent!),
       );
     }
     return null;

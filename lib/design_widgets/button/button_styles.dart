@@ -11,7 +11,7 @@ import 'package:weclubbing/design_widgets/helpers/extend_theme.dart';
 /// 按钮样式
 class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
   /// 构造
-  DSButtonStyles({
+  const DSButtonStyles({
     this.theme,
     this.containerStyles,
     this.contentStyles,
@@ -19,7 +19,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
   });
 
   /// 自定义主题
-  DSButtonTheme? theme;
+  final DSButtonTheme? theme;
 
   /// 外层样式
   final DSViewStyles? containerStyles;
@@ -34,8 +34,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
   DSButtonTheme get activeTheme => componentTheme!.merge(theme);
 
   /// 背景颜色
-  Color getBackgroundColor(
-    DSButtonType type, {
+  Color getBackgroundColor(DSButtonType type, {
     bool plain = false,
     Color? color,
   }) {
@@ -52,8 +51,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
   }
 
   /// 边框颜色
-  Color? getBorderColor(
-    DSButtonType type, {
+  Color? getBorderColor(DSButtonType type, {
     Color? color,
   }) {
     final Color borderColor = activeTheme.buttonNormalTypeBorderColor;
@@ -66,8 +64,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
   }
 
   /// 字体颜色
-  Color? getFontColor(
-    DSButtonType type, {
+  Color? getFontColor(DSButtonType type, {
     bool plain = false,
     Color? color,
   }) {
@@ -154,25 +151,23 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
   }
 
   /// 加载图标大小
-  double getLoadingSquareSize(
-    DSButtonSize size, {
+  double getLoadingSquareSize(DSButtonSize size, {
     double? loadingSize,
   }) {
     return max<double>(24, loadingSize ?? getFontSize(size));
   }
 
   /// 外层样式
-  DSViewStyles getContainerStyles(
-    DSButtonType type,
-    DSButtonSize size, {
-    bool disabled = false,
-    Color? color,
-    Color? gradientColor,
-    bool hairline = false,
-    bool square = false,
-    bool round = false,
-    bool plain = false,
-  }) {
+  DSViewStyles getContainerStyles(DSButtonType type,
+      DSButtonSize size, {
+        bool disabled = false,
+        Color? color,
+        Color? gradientColor,
+        bool hairline = false,
+        bool square = false,
+        bool round = false,
+        bool plain = false,
+      }) {
     final _opacity = disabled ? activeTheme.buttonDisabledOpacity : 1.0;
     final _styles = DSViewStyles(
       flexDirection: DSViewStylesFlexDirection.row,
@@ -182,7 +177,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
       height: getHeight(size),
       paddingHorizontal: getPaddingHorizontal(size),
       borderWidth:
-          getBorderWidth(gradientColor: gradientColor, hairline: hairline),
+      getBorderWidth(gradientColor: gradientColor, hairline: hairline),
       borderColor: getBorderColor(type, color: color),
       borderRadius: getBorderRadius(square: square, round: round),
       backgroundColor: getBackgroundColor(type, plain: plain, color: color),
@@ -193,7 +188,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
 
   /// 内层样式
   DSViewStyles getContentStyles() {
-    return DSViewStyles(
+    return const DSViewStyles(
       flexDirection: DSViewStylesFlexDirection.row,
       justifyContentSize: DSViewStylesJustifyContentSize.min,
       justifyContent: DSViewStylesJustifyContent.center,
@@ -203,7 +198,7 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
 
   /// 加载内容样式
   DSViewStyles getLoadingContentStyles() {
-    return DSViewStyles(
+    return const DSViewStyles(
       flexDirection: DSViewStylesFlexDirection.row,
       justifyContentSize: DSViewStylesJustifyContentSize.min,
       justifyContent: DSViewStylesJustifyContent.center,
@@ -232,12 +227,11 @@ class DSButtonStyles extends ExtendTheme<DSButtonTheme> {
   }
 
   /// 文字样式
-  DSTextViewStyles getTextViewStyles(
-    DSButtonType type,
-    DSButtonSize size, {
-    bool plain = false,
-    Color? color,
-  }) {
+  DSTextViewStyles getTextViewStyles(DSButtonType type,
+      DSButtonSize size, {
+        bool plain = false,
+        Color? color,
+      }) {
     return DSTextViewStyles(
       color: getFontColor(type, plain: plain, color: color),
       fontSize: getFontSize(size),

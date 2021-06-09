@@ -42,10 +42,10 @@ class ApiClient extends DioForNative {
     options.baseUrl = Env.data.apiBaseUrl;
 
     /// 设置连接失效时间
-    options.connectTimeout = const Duration(minutes: 3).inMilliseconds;
+    options.connectTimeout = const Duration(seconds: 10).inMilliseconds;
 
     /// 设置返回失效时间
-    options.receiveTimeout = const Duration(minutes: 3).inMilliseconds;
+    options.receiveTimeout = const Duration(seconds: 10).inMilliseconds;
 
     /// 设置 request 拦截器(请注意顺序)
     interceptors.add(RequestCommonHeadersInterceptor());
@@ -69,6 +69,7 @@ class ApiClient extends DioForNative {
       interceptors.add(
         LogInterceptor(
           requestBody: true,
+          responseBody: true,
         ),
       );
     }

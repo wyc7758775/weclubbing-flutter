@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:connectivity/connectivity.dart';
 import 'package:event_bus/event_bus.dart';
 
@@ -7,11 +5,11 @@ import 'package:event_bus/event_bus.dart';
 class NetworkChangedEvent {
   /// 构造
   NetworkChangedEvent({
-    required this.key,
+    required this.result,
   });
 
-  /// 健
-  final Key key;
+  ///
+  final ConnectivityResult result;
 }
 
 /// 网络状态
@@ -29,13 +27,13 @@ class Network {
   Network._() {
     // 首次获取
     checkConnected().then(
-      (result) => _connected = result,
+          (result) => _connected = result,
     );
     // 监听
     Connectivity().onConnectivityChanged.listen(
-      (ConnectivityResult result) {
+          (ConnectivityResult result) {
         _connected = result;
-        eventBus.fire(result);
+        eventBus.fire(NetworkChangedEvent(result: result));
       },
     );
   }

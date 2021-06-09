@@ -123,7 +123,7 @@ class DSListView extends BoxScrollView {
     String? restorationId,
     Clip clipBehavior = Clip.hardEdge,
     required this.listDelegate,
-  })   : childrenDelegate = SliverChildListDelegate(
+  })  : childrenDelegate = SliverChildListDelegate(
           children,
           addAutomaticKeepAlives: addAutomaticKeepAlives,
           addRepaintBoundaries: addRepaintBoundaries,

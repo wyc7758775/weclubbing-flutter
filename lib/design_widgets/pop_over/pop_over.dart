@@ -160,7 +160,7 @@ class DSPopOverUtil {
 
   /// 单例
   DSPopOverUtil._getInstance() {
-    final GlobalKey<NavigatorState> key = getx.Get.key!;
+    final GlobalKey<NavigatorState> key = getx.Get.key;
 
     final NavigatorState state = key.currentState!;
 

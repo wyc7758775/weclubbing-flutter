@@ -262,6 +262,31 @@ class _DSListState extends State<DSList> {
       widget.controller.scrollController ??
       (widget.primary ? PrimaryScrollController.of(context) : null);
 
+  ///
+  int get _itemCount => widget.controller.itemCount;
+
+  ///
+  Header get _defaultHeader => ClassicalHeader(
+        refreshText: '下拉刷新',
+        refreshReadyText: '释放立即刷新',
+        refreshingText: '刷新中...',
+        refreshedText: '刷新完成',
+        refreshFailedText: '刷新失败',
+        noMoreText: '没有更多了',
+        infoText: '最近更新 %T',
+      );
+
+  ///
+  Footer get _defaultFooter => ClassicalFooter(
+        loadText: '下拉加载',
+        loadReadyText: '释放立即加载',
+        loadingText: '加载中...',
+        loadedText: '加载完成',
+        loadFailedText: '加载失败',
+        noMoreText: '没有更多了',
+        infoText: '最近更新 %T',
+      );
+
   @override
   void initState() {
     super.initState();
@@ -275,17 +300,18 @@ class _DSListState extends State<DSList> {
 
   @override
   Widget build(BuildContext context) {
+    final itemCount = _itemCount;
     // 添加刷新
     return EasyRefresh(
       controller: widget.controller.refreshController,
       scrollController: scrollController,
       taskIndependence: widget.taskIndependence,
-      header: widget.header,
+      header: widget.header ?? _defaultHeader,
       headerIndex: widget.headerIndex,
-      footer: widget.footer,
+      footer: widget.footer ?? _defaultFooter,
       firstRefresh: widget.firstRefresh,
       firstRefreshWidget: widget.firstRefreshWidget,
-      emptyWidget: widget.emptyWidget,
+      emptyWidget: itemCount > 0 ? null : widget.emptyWidget,
       topBouncing: widget.topBouncing,
       bottomBouncing: widget.bottomBouncing,
       onRefresh: () async {
@@ -303,8 +329,7 @@ class _DSListState extends State<DSList> {
 
   /// 自定义列表渲染
   Widget _listBuilder() {
-    final _itemCount = widget.controller.itemCount;
-    final itemCount = _itemCount > 0 ? _itemCount : 1;
+    final itemCount = _itemCount;
     final listDelegate = DSListDelegate(
       closeToTrailing: widget.closeToTrailing,
       lastChildLayoutTypeBuilder: widget.lastChildLayoutTypeBuilder,

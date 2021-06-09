@@ -51,7 +51,7 @@ class _AppState extends State<App> {
   @override
   Widget build(BuildContext context) {
     return ScreenAdapterWidget(
-      screenDesignSize: widget._screenController.screenSize.value!,
+      screenDesignSize: widget._screenController.screenSize.value,
       builder: (
         BuildContext context,
         BoxConstraints constraints,
@@ -75,15 +75,15 @@ class _AppState extends State<App> {
           // 国际化
           translations: L10NTranslations(),
           // 当前国际化语言
-          locale: widget._l10nController.language.value!.toLocale(),
+          locale: widget._l10nController.language.value.toLocale(),
           // 后备（回退）语言
           fallbackLocale: const Locale('zh', 'CN'),
           // 主题模型
           themeMode:
-              widget._themeController.themeModel.value!.customTheme.themeMode,
+              widget._themeController.themeModel.value.customTheme.themeMode,
           // 当前主题数据
           theme:
-              widget._themeController.themeModel.value!.customTheme.themeData,
+              widget._themeController.themeModel.value.customTheme.themeData,
         );
       },
     );

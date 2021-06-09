@@ -1,7 +1,11 @@
 import 'dart:convert';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+
+import 'package:dio/dio.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import 'package:weclubbing/commons/logger/logger.dart';
 
 /// 适配器
 class IsolateTransformer extends DefaultTransformer {
@@ -10,11 +14,11 @@ class IsolateTransformer extends DefaultTransformer {
     int minLength = 0,
     bool disableOnWeb = true,
   }) : super(
-          jsonDecodeCallback: getJsonDecodeCallback(
-            minLength: minLength,
-            disableOnWeb: disableOnWeb,
-          ),
-        );
+    jsonDecodeCallback: getJsonDecodeCallback(
+      minLength: minLength,
+      disableOnWeb: disableOnWeb,
+    ),
+  );
 }
 
 /// json 解析
@@ -32,6 +36,15 @@ JsonDecodeCallback getJsonDecodeCallback({
       return parseJson(text);
     }
 
-    return compute<String, dynamic>(parseJson, text);
+    try {
+      return compute<String, dynamic>(parseJson, text);
+    } catch (error, stackTrace) {
+      Logger().debug('IsolateTransformer error: $error}');
+      Sentry.captureException(
+        error,
+        stackTrace: stackTrace,
+      );
+      return null;
+    }
   };
 }

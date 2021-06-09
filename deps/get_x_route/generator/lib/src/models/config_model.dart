@@ -27,6 +27,9 @@ class GetXRouteConfigModel {
   //  Curve curve;
   //  Alignment alignment;
 
+  /// 全屏
+  bool fullscreenDialog;
+
   /// 保持状态
   bool maintainState;
 
@@ -38,16 +41,20 @@ class GetXRouteConfigModel {
   //  CustomTransition customTransition;
   //  Duration transitionDuration;
 
-  /// 全屏
-  bool fullscreenDialog;
-
   //  RouteSettings settings;
   //  List<GetPage> children;
   //  List<GetMiddleware> middlewares;
 
-  GetXRouteConfigBindingModel binding;
-  List<GetXRouteConfigBindingModel> bindings;
+  ///
+  GetXRouteConfigClassModel binding;
 
+  ///
+  List<GetXRouteConfigClassModel> bindings;
+
+  ///
+  List<GetXRouteConfigClassModel> middlewares;
+
+  ///
   GetXRouteConfigModel(
     this.path,
     this.name,
@@ -59,6 +66,7 @@ class GetXRouteConfigModel {
     // this.curve,
     // this.alignment,
 
+    this.fullscreenDialog = false,
     this.maintainState = true,
     this.opaque = true,
 
@@ -66,28 +74,39 @@ class GetXRouteConfigModel {
     // this.bindings,
     // this.customTransition,
     // this.transitionDuration,
-    this.fullscreenDialog = false,
     // this.settings,
     // this.children,
     // this.middlewares,
 
     this.binding,
     this.bindings,
+    this.middlewares,
   });
 
   /// 序列化
   factory GetXRouteConfigModel.fromJson(Map<String, dynamic> json) {
     final binding = json['binding'] == null
         ? null
-        : GetXRouteConfigBindingModel.fromJson(
+        : GetXRouteConfigClassModel.fromJson(
             json['binding'] as Map<String, dynamic>);
-    final bindings = <GetXRouteConfigBindingModel>[];
+    final bindings = <GetXRouteConfigClassModel>[];
     final List jsonBindings = json['bindings'] as List;
     if (jsonBindings != null && jsonBindings.isNotEmpty) {
       for (final v in jsonBindings) {
         if (v != null) {
           bindings.add(
-            GetXRouteConfigBindingModel.fromJson(v as Map<String, dynamic>),
+            GetXRouteConfigClassModel.fromJson(v as Map<String, dynamic>),
+          );
+        }
+      }
+    }
+    final middlewares = <GetXRouteConfigClassModel>[];
+    final List jsonMiddlewares = json['middlewares'] as List;
+    if (jsonMiddlewares != null && jsonMiddlewares.isNotEmpty) {
+      for (final v in jsonMiddlewares) {
+        if (v != null) {
+          middlewares.add(
+            GetXRouteConfigClassModel.fromJson(v as Map<String, dynamic>),
           );
         }
       }
@@ -103,6 +122,7 @@ class GetXRouteConfigModel {
       fullscreenDialog: json['fullscreenDialog'] as bool,
       binding: binding,
       bindings: bindings.isEmpty ? null : bindings,
+      middlewares: middlewares.isEmpty ? null : middlewares,
     );
   }
 
@@ -118,19 +138,24 @@ class GetXRouteConfigModel {
         'fullscreenDialog': fullscreenDialog,
         'binding': binding,
         'bindings': bindings,
+        'middlewares': middlewares,
       };
 }
 
-class GetXRouteConfigBindingModel {
+///
+class GetXRouteConfigClassModel {
+  ///
   String path;
 
+  ///
   String className;
 
-  GetXRouteConfigBindingModel(this.path, this.className);
+  ///
+  GetXRouteConfigClassModel(this.path, this.className);
 
   /// 序列化
-  factory GetXRouteConfigBindingModel.fromJson(Map<String, dynamic> json) {
-    return GetXRouteConfigBindingModel(
+  factory GetXRouteConfigClassModel.fromJson(Map<String, dynamic> json) {
+    return GetXRouteConfigClassModel(
       json['path'] as String,
       json['className'] as String,
     );

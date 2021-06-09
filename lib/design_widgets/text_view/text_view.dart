@@ -39,7 +39,7 @@ class DSTextView extends GetView<ThemeController> {
 
   /// 主题配置
   ThemeConfig get themeConfig =>
-      controller.themeModel.value!.customTheme.themeConfig;
+      controller.themeModel.value.customTheme.themeConfig;
 
   /// null safety
   DSTextViewStyles get _styles => styles ?? const DSTextViewStyles();

@@ -11,7 +11,7 @@ class DSRenderSliverList extends RenderSliverMultiBoxAdaptor
   DSRenderSliverList({
     required RenderSliverBoxChildManager childManager,
     required DSListDelegate listDelegate,
-  })   : _listDelegate = listDelegate,
+  })  : _listDelegate = listDelegate,
         super(childManager: childManager);
 
   /// 列表委托

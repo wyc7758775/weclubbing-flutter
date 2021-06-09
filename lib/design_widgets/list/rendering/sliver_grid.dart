@@ -13,7 +13,7 @@ class DSRenderSliverGrid extends RenderSliverMultiBoxAdaptor
     required RenderSliverBoxChildManager childManager,
     required SliverGridDelegate gridDelegate,
     required DSListDelegate listDelegate,
-  })   : _gridDelegate = gridDelegate,
+  })  : _gridDelegate = gridDelegate,
         _listDelegate = listDelegate,
         super(childManager: childManager);
 
@@ -220,7 +220,8 @@ class DSRenderSliverGrid extends RenderSliverMultiBoxAdaptor
             : layout
                 .getGeometryForChildIndex(data.index! - 1)
                 .trailingScrollOffset;
-        if (lastChildLayoutType == DSListLastChildLayoutType.fullCrossAxisExtent ||
+        if (lastChildLayoutType ==
+                DSListLastChildLayoutType.fullCrossAxisExtent ||
             trailingScrollOffset + size >= constraints.remainingPaintExtent ||
             closeToTrailing) {
           data.layoutOffset = trailingScrollOffset;

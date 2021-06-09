@@ -20,7 +20,7 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
     /// 登录控制器
     final _signController = Get.find<SignController>();
 
-    final SignInModel sign = _signController.signInData.value!;
+    final SignInModel sign = _signController.signInData.value;
 
     if (!options.path.contains('login') && sign.principal != null) {
       // 参数

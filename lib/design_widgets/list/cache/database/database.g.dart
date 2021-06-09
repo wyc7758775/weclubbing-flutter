@@ -23,13 +23,13 @@ class DSListCacheTableData extends DataClass
       Map<String, dynamic> data, GeneratedDatabase db,
       {String? prefix}) {
     final effectivePrefix = prefix ?? '';
-    final intType = db.typeSystem.forDartType<int>();
-    final stringType = db.typeSystem.forDartType<String>();
     return DSListCacheTableData(
-      index: intType.mapFromDatabaseResponse(data['${effectivePrefix}index'])!,
-      content: stringType
+      index: const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}index'])!,
+      content: const StringType()
           .mapFromDatabaseResponse(data['${effectivePrefix}content'])!,
-      type: stringType.mapFromDatabaseResponse(data['${effectivePrefix}type'])!,
+      type: const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}type'])!,
     );
   }
   @override
@@ -88,7 +88,7 @@ class DSListCacheTableData extends DataClass
   int get hashCode =>
       $mrjf($mrjc(index.hashCode, $mrjc(content.hashCode, type.hashCode)));
   @override
-  bool operator ==(dynamic other) =>
+  bool operator ==(Object other) =>
       identical(this, other) ||
       (other is DSListCacheTableData &&
           other.index == this.index &&
@@ -109,7 +109,7 @@ class DSListCacheTableCompanion extends UpdateCompanion<DSListCacheTableData> {
     this.index = const Value.absent(),
     required String content,
     required String type,
-  })   : content = Value(content),
+  })  : content = Value(content),
         type = Value(type);
   static Insertable<DSListCacheTableData> custom({
     Expression<int>? index,
@@ -233,8 +233,8 @@ class $DSListCacheTableTable extends DSListCacheTable
   Set<GeneratedColumn> get $primaryKey => {index};
   @override
   DSListCacheTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : null;
-    return DSListCacheTableData.fromData(data, _db, prefix: effectivePrefix);
+    return DSListCacheTableData.fromData(data, _db,
+        prefix: tablePrefix != null ? '$tablePrefix.' : null);
   }
 
   @override

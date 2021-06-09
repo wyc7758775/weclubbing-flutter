@@ -60,7 +60,8 @@ class DSListItemModel extends DatabaseAccessor<DSListDatabase>
   ///
   Future<int> deleteAllForType([String? type]) {
     if (type != null) {
-      return (delete(dSListCacheTable)..where((tbl) => tbl.type.equals(type))).go();
+      return (delete(dSListCacheTable)..where((tbl) => tbl.type.equals(type)))
+          .go();
     } else {
       return delete(dSListCacheTable).go();
     }

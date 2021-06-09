@@ -1,7 +1,8 @@
-import 'package:example/bindings/binding_1.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+
+import '../../bindings/binding_1.dart';
 
 @GetXRouteGetPage(name: 'page1')
 class Page1 extends StatelessWidget {

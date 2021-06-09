@@ -1,3 +1,4 @@
+///
 const String getPagesTemplate = '''
 import 'package:get/get.dart' as get_x;
 {{{imports}}}

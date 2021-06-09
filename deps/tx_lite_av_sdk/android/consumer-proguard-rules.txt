@@ -1,0 +1,3 @@
+# 腾讯云直播混淆规则
+-keep class com.tencent.** { *; }
+-keepclassmembers enum * {*;}

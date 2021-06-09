@@ -45,19 +45,19 @@ class SignController extends GetxController {
 
   /// 是否登录
   bool get isSignIn {
-    return signInData.value != null && signInData.value!.id != null;
+    return signInData.value != null && signInData.value.id != null;
   }
 
   /// 登录数据解密后得到salt
   String? get decryptedSalt {
-    if (signInData.value!.salt == null) {
+    if (signInData.value.salt == null) {
       return null;
     }
     final encryptor = _appController.salt16Encryptor;
-    final encrypted = encrypt.Encrypted.fromBase64(signInData.value!.salt!);
+    final encrypted = encrypt.Encrypted.fromBase64(signInData.value.salt!);
     return encryptor.decrypt(
       encrypted,
-      iv: encrypt.IV.fromUtf8(_appController.salt16.value!),
+      iv: encrypt.IV.fromUtf8(_appController.salt16.value),
     );
   }
 
@@ -72,7 +72,7 @@ class SignController extends GetxController {
 
     /// 请求参数
     params.key = rsaPK.encrypt(
-      _appController.salt16.value!,
+      _appController.salt16.value,
     ); // 加密16位字符串以解密salt
     params.password = rsaPK.encrypt(params.password); // rsa加密
 

@@ -25,6 +25,9 @@ class GetXRouteGetPage extends BaseGetPage {
   //  Curve curve;
   //  Alignment alignment;
 
+  /// 全屏
+  final bool fullscreenDialog;
+
   /// 保持状态
   final bool maintainState;
 
@@ -40,13 +43,13 @@ class GetXRouteGetPage extends BaseGetPage {
   //  CustomTransition customTransition;
   //  Duration transitionDuration;
 
-  /// 全屏
-  final bool fullscreenDialog;
-
   //  RouteSettings settings;
   //  List<GetPage> children;
-  //  List<GetMiddleware> middlewares;
 
+  /// 中间件
+  final List<Type>? middlewares;
+
+  ///
   const GetXRouteGetPage({
     required this.name,
     this.popGesture = true,
@@ -56,15 +59,15 @@ class GetXRouteGetPage extends BaseGetPage {
     // this.curve,
     // this.alignment,
 
+    this.fullscreenDialog = false,
     this.maintainState = true,
     this.opaque = true,
     this.binding,
     this.bindings,
     // this.customTransition,
     // this.transitionDuration,
-    this.fullscreenDialog = false,
     // this.settings,
     // this.children,
-    // this.middlewares,
+    this.middlewares,
   });
 }

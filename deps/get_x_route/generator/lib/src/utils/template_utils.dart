@@ -5,6 +5,7 @@ import 'package:get_x_route_generator/src/templates/get_page_template.dart';
 import 'package:get_x_route_generator/src/utils/import_utils.dart';
 import 'package:get_x_route_generator/src/utils/cache_utils.dart';
 
+///
 abstract class TemplateUtils {
   /// 创建模板
   static String buildGetPagesTemplate(List<String> caches) {
@@ -48,6 +49,17 @@ abstract class TemplateUtils {
             }
           }
         }
+        if (conf.middlewares != null && conf.middlewares.isNotEmpty) {
+          for (final binding in conf.middlewares) {
+            path = binding.path;
+            importItem = importHelper.addPath(path);
+            if (!imports.contains(importItem.toString())) {
+              imports.add(importItem.toString());
+              importsNames.add("module_$importCounts");
+              importCounts++;
+            }
+          }
+        }
         routes.add(buildGetPageTemplate(conf, imports, importsNames));
       }
     }
@@ -62,6 +74,7 @@ abstract class TemplateUtils {
         .replaceAll("{{{routes}}}", routes.join("\n"));
   }
 
+  ///
   static String buildGetPageTemplate(
     GetXRouteConfigModel config,
     List<String> imports,
@@ -74,7 +87,7 @@ abstract class TemplateUtils {
         ? "${importsNames[pageImportNameIndex]}.${config.page}"
         : config.page;
 
-    final bindingString = applyBindingString(
+    final bindingString = applyImportString(
           config.binding,
           imports,
           importsNames,
@@ -84,7 +97,7 @@ abstract class TemplateUtils {
     final List<String> bindings = [];
     if (config.bindings != null && config.bindings.isNotEmpty) {
       for (final binding in config.bindings) {
-        final bindingsItemString = applyBindingString(
+        final bindingsItemString = applyImportString(
           binding,
           imports,
           importsNames,
@@ -92,6 +105,21 @@ abstract class TemplateUtils {
         );
         if (bindingsItemString != null) {
           bindings.add(bindingsItemString);
+        }
+      }
+    }
+
+    final List<String> middlewares = [];
+    if (config.middlewares != null && config.middlewares.isNotEmpty) {
+      for (final binding in config.middlewares) {
+        final middlewaresItemString = applyImportString(
+          binding,
+          imports,
+          importsNames,
+          lastString: ",",
+        );
+        if (middlewaresItemString != null) {
+          middlewares.add(middlewaresItemString);
         }
       }
     }
@@ -107,11 +135,14 @@ abstract class TemplateUtils {
             "{{{fullscreenDialog}}}", config.fullscreenDialog.toString())
         .replaceAll("{{{binding}}}", bindingString)
         .replaceAll("{{{bindings}}}",
-            bindings.isNotEmpty ? "[\n${bindings.join("\n")}]" : "[]");
+            bindings.isNotEmpty ? "[\n${bindings.join("\n")}]" : "[]")
+        .replaceAll("{{{middlewares}}}",
+            middlewares.isNotEmpty ? "[\n${middlewares.join("\n")}]" : "[]");
   }
 
-  static String applyBindingString(
-    GetXRouteConfigBindingModel binding,
+  ///
+  static String applyImportString(
+    GetXRouteConfigClassModel binding,
     List<String> imports,
     List<String> importsNames, {
     String lastString,

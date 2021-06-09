@@ -51,7 +51,7 @@ class DSListController<T> extends DSListCacheController<T> {
     this.frameRendering = false,
     this.frameRenderingPlaceholderBuilder,
     required this.itemBuilder,
-  })   : assert(!cacheable || (cacheable && cacheKey != null)),
+  })  : assert(!cacheable || (cacheable && cacheKey != null)),
         super(
           cacheable: cacheable,
           cacheKey: cacheKey,
@@ -179,43 +179,38 @@ class DSListController<T> extends DSListCacheController<T> {
       refreshController.finishLoad(noMore: true);
       return;
     }
-
-    // 下拉刷新清除数据
-    if (page == 1) {
-      noMore = false;
-      refreshController.resetLoadState();
-      clear();
-    }
-
-    // 无更多
-    if (noMore) {
-      return;
-    }
     // 正在加载中
     if (isLoadingNetworkData) {
       return;
     }
-
     // 关闭网络请求
     unableNetworkLoading();
-
+    // 下拉刷新清除数据
+    if (page == 1) {
+      noMore = false;
+      refreshController.resetLoadState();
+    }
+    // 无更多
+    if (noMore) {
+      return;
+    }
     // 请求返回是否还有更多
     final result = await requestNetworkData!(page);
-
     // 是否还有更多
     noMore = result.noMore;
-
+    // 下拉刷新清除数据
+    if (page == 1) {
+      clear();
+    }
     if (result.data != null && result.data!.isNotEmpty) {
       addAll(result.data!);
     }
-
+    // 完成刷新
     if (page == 1) {
-      // 完成刷新
       refreshController.finishRefresh();
     }
-
+    // 完成加载
     if (page != 1 || noMore) {
-      // 完成加载
       refreshController.finishLoad(
         success: result.success,
         noMore: result.noMore,

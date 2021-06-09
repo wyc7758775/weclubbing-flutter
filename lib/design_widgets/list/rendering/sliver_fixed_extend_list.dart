@@ -13,7 +13,7 @@ abstract class DSRenderSliverFixedExtentBoxAdaptor
   DSRenderSliverFixedExtentBoxAdaptor({
     required RenderSliverBoxChildManager childManager,
     required DSListDelegate listDelegate,
-  })   : _listDelegate = listDelegate,
+  })  : _listDelegate = listDelegate,
         super(childManager: childManager);
 
   /// 列表委托
@@ -346,7 +346,7 @@ class DSRenderSliverFixedExtentList
     required double itemExtent,
     required RenderSliverBoxChildManager childManager,
     required DSListDelegate listDelegate,
-  })   : _itemExtent = itemExtent,
+  })  : _itemExtent = itemExtent,
         super(
           childManager: childManager,
           listDelegate: listDelegate,

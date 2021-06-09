@@ -6,6 +6,7 @@ import 'package:source_gen/source_gen.dart';
 
 import 'package:get_x_route_generator/src/utils/template_utils.dart';
 
+///
 class GetXRouteWriter extends GeneratorForAnnotation<BaseGetPages> {
   @override
   dynamic generateForAnnotatedElement(

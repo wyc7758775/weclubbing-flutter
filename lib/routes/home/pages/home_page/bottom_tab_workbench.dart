@@ -62,7 +62,7 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
   /// 改变语言
   void changeLanguage() {
     LanguageModel language;
-    if (_l10nController.language.value!.locale == 'zh_CN') {
+    if (_l10nController.language.value.locale == 'zh_CN') {
       language = _l10n.supports[1];
     } else {
       language = _l10n.supports[0];
@@ -73,7 +73,7 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
   /// 改变主题
   void changeTheme() {
     final mode =
-        _themeController.themeModel.value!.mode == CustomThemeMode.light
+        _themeController.themeModel.value.mode == CustomThemeMode.light
             ? CustomThemeMode.dart
             : CustomThemeMode.light;
     _themeController.setAppTheme(mode);
@@ -102,8 +102,8 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
               () => DSButton(
                 type: DSButtonType.primary,
                 text: _signController.isSignIn &&
-                        _userController.userInfo.value!.id != null
-                    ? _userController.userInfo.value!.nickname
+                        _userController.userInfo.value.id != null
+                    ? _userController.userInfo.value.nickname
                     : 'go_to_sign_in'.tr,
                 onPress: navigateToSignIn,
               ),
@@ -113,14 +113,14 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
                 type: DSButtonType.primary,
                 onPress: changeLanguage,
                 text:
-                    '${'language'.tr}${'(${_l10nController.language.value!.locale})'}',
+                    '${'language'.tr}${'(${_l10nController.language.value.locale})'}',
               ),
             ),
             Obx(
               () => DSButton(
                 type: DSButtonType.primary,
                 text:
-                    '${'theme'.tr}${'(${_themeController.themeModel.value!.mode == CustomThemeMode.light ? 'light' : 'dark'})'}',
+                    '${'theme'.tr}${'(${_themeController.themeModel.value.mode == CustomThemeMode.light ? 'light' : 'dark'})'}',
                 onPress: changeTheme,
               ),
             ),

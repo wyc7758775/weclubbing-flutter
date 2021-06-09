@@ -20,7 +20,7 @@ class DSListItemMount {
   DSListItemMount({
     bool enable = true,
     required ValueChanged<int> onMount,
-  })   : _onMount = onMount,
+  })  : _onMount = onMount,
         _enable = enable;
 
   /// 列表子元素挂载回调
@@ -130,7 +130,7 @@ class DSListItem<T> extends DSLinkedListEntry<DSListItem<T>> {
     T? data,
     required this.index,
     required DSListItemMount mount,
-  })   : _data = data,
+  })  : _data = data,
         _mount = mount;
 
   /// 挂载器

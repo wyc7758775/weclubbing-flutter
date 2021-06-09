@@ -1,8 +1,9 @@
-import 'package:example/bindings/binding_2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+
+import '../../bindings/binding_2.dart';
 
 class Page2Binding extends Bindings {
   @override

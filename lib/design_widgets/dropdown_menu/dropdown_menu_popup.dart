@@ -90,7 +90,7 @@ class _DSDropDownMenuPopupState extends State<DSDropdownMenuPopup>
     // TODO: implement initState
     super.initState();
 
-    _overlayState = getx.Get.key!.currentState!.overlay;
+    _overlayState = getx.Get.key.currentState!.overlay;
 
     widget.controller!.addListener(_onController);
     _controller = AnimationController(

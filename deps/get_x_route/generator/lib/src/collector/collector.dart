@@ -10,10 +10,12 @@ import 'package:get_x_route_generator/src/models/config_model.dart';
 import 'package:get_x_route_generator/src/utils/cache_utils.dart';
 import 'package:get_x_route_generator/src/utils/get_x_utils.dart';
 
+///
 const TypeChecker typeChecker = TypeChecker.fromRuntime(BaseGetPage);
 
 /// GetXRouteGetPage 注解收集器
 class GetXRouteCollector extends Generator {
+  ///
   GetXRouteCollector();
 
   @override
@@ -33,6 +35,7 @@ class GetXRouteCollector extends Generator {
     return allConfInStep.isNotEmpty ? CacheUtils.encode(allConfInStep) : null;
   }
 
+  ///
   GetXRouteConfigModel resolver(
     Element element,
     ConstantReader annotation,
@@ -88,6 +91,18 @@ class GetXRouteCollector extends Generator {
       }
     }
 
+    /// 配置中间件集合(middlewares)
+    final middlewares = annotation.peek("middlewares")?.listValue ?? [];
+    if (middlewares.isNotEmpty) {
+      for (final obj in middlewares) {
+        config.middlewares ??= [];
+        final middlewaresItem = resolveBinding(obj.toTypeValue());
+        if (middlewaresItem != null) {
+          config.middlewares.add(middlewaresItem);
+        }
+      }
+    }
+
     /// 配置全屏(fullscreenDialog)
     config.fullscreenDialog =
         annotation.peek("fullscreenDialog")?.boolValue ?? false;
@@ -95,9 +110,10 @@ class GetXRouteCollector extends Generator {
     return config;
   }
 
-  GetXRouteConfigBindingModel resolveBinding(DartType type) {
+  ///
+  GetXRouteConfigClassModel resolveBinding(DartType type) {
     if (type?.element?.name != null && type?.element?.source?.uri != null) {
-      return GetXRouteConfigBindingModel(
+      return GetXRouteConfigClassModel(
         type.element.source.uri.toString(),
         type.element.name.toString(),
       );
@@ -105,6 +121,7 @@ class GetXRouteCollector extends Generator {
     return null;
   }
 
+  ///
   Uri assetToPackageUrl(Uri url) => url.pathSegments.isNotEmpty &&
           url.pathSegments[1] == 'lib'
       ? url.replace(

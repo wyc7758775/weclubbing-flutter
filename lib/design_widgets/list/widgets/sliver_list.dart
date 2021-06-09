@@ -123,7 +123,7 @@ class DSSliverGrid extends SliverMultiBoxAdaptorWidget {
     double childAspectRatio = 1.0,
     List<Widget> children = const <Widget>[],
     required this.listDelegate,
-  })   : gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
+  })  : gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
           mainAxisSpacing: mainAxisSpacing,
           crossAxisSpacing: crossAxisSpacing,
@@ -140,7 +140,7 @@ class DSSliverGrid extends SliverMultiBoxAdaptorWidget {
     double childAspectRatio = 1.0,
     List<Widget> children = const <Widget>[],
     required this.listDelegate,
-  })   : gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
+  })  : gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: maxCrossAxisExtent,
           mainAxisSpacing: mainAxisSpacing,
           crossAxisSpacing: crossAxisSpacing,

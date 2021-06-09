@@ -142,10 +142,10 @@ class DSButton extends StatelessWidget {
           textWidget: loadingTextWidget,
           color: _styles.getFontColor(type, plain: plain, color: color),
           circularBackgroundColor:
-              _styles.getBackgroundColor(type, color: color),
+          _styles.getBackgroundColor(type, color: color),
           styles: DSLoadingStyles(
             textViewContainerStyles:
-                _styles.getLoadingTextViewContainerStyles(size),
+            _styles.getLoadingTextViewContainerStyles(size),
             textViewStyles: _styles.getTextViewStyles(type, size,
                 plain: plain, color: color),
           ),
@@ -159,27 +159,40 @@ class DSButton extends StatelessWidget {
   Widget build(BuildContext context) {
     // 是否可点击
     final clickable = !disabled && !loading;
+
+    DSViewStyles containerStyles = _styles.getContainerStyles(type, size);
+    if (block) {
+      containerStyles = containerStyles.copyWith(width: double.infinity);
+    }
+    if (round) {
+      containerStyles = containerStyles.copyWith(borderRadius: 999);
+    }
+
     return Obx(
-      () => DSTouchable(
-        styles: _styles.getContainerStyles(type, size),
-        activeOpacity: activeOpacity,
-        underlayColor:
+          () =>
+          DSTouchable(
+            styles: containerStyles,
+            activeOpacity: activeOpacity,
+            underlayColor:
             underlayColor ?? _styles.getBackgroundColor(type, color: color),
-        onPress: clickable ? handlePress : null,
-        onLongPress: clickable ? handleLongPress : null,
-        child: DSView(
-          styles: _styles.getContentStyles(),
-          children: [
-            if (loading) buildLoading(),
-            if (!loading && (text != null || textWidget != null))
-              if (textWidget != null)
-                textWidget!
-              else
-                DSTextView(
-                    text: text, styles: _styles.getTextViewStyles(type, size)),
-          ],
-        ),
-      ),
+            onPress: clickable ? handlePress : null,
+            onLongPress: clickable ? handleLongPress : null,
+            child: DSView(
+              styles: _styles.getContentStyles(),
+              children: [
+                if (loading) buildLoading(),
+                if (!loading &&
+                    (icon != null || text != null || textWidget != null))
+                  if (icon != null) icon!,
+                if (textWidget != null)
+                  textWidget!
+                else
+                  DSTextView(
+                      text: text,
+                      styles: _styles.getTextViewStyles(type, size)),
+              ],
+            ),
+          ),
     );
   }
 }
