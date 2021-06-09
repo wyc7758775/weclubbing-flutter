@@ -99,8 +99,13 @@ class SignController extends GetxController {
       /// 获取用户详情
 
       /// 用户控制器
-      Get.find<UserController>().getUserInfoById(
+      final info = await Get.find<UserController>().getUserInfoById(
         UserInfoRequestModel(_data.data!.id),
+      );
+
+      info.pick(
+        onError: (e) {},
+        onData: (d) {},
       );
 
       /// 返回

@@ -224,6 +224,11 @@ export 'package:weclubbing/design_widgets/divider/divider_styles.dart';
 export 'package:weclubbing/design_widgets/divider/divider_types.dart';
 export 'package:weclubbing/design_widgets/divider/divider.dart';
 
+/// ImagePreview 图片预览
+export 'package:weclubbing/design_widgets/image_preview/image_preview.dart';
+//export 'package:weclubbing/design_widgets/image_preview/image_preview.dart';
+//export 'package:weclubbing/design_widgets/image_preview/image_preview.dart';
+
 /// NoticeBar 通知栏
 export 'package:weclubbing/design_widgets/notice_bar/notice_bar.dart';
 export 'package:weclubbing/design_widgets/notice_bar/notice_bar_styles.dart';

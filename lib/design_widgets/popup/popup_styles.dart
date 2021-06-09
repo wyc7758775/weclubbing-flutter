@@ -37,8 +37,8 @@ class DSPopupStyles extends ExtendTheme<DSPopupTheme> {
             ? MediaQuery.of(context).size.width
             : null,
         flexDirection: getContainerDirection(iconPosition),
-        backgroundColor:
-            containerStyles?.backgroundColor ?? activeTheme.backgroundColor,
+//        backgroundColor:
+//            containerStyles?.backgroundColor ?? activeTheme.backgroundColor,
         justifyContentSize: DSViewStylesJustifyContentSize.min,
         alignItems: getIconPosition(iconPosition),
         borderRadius: containerStyles?.borderRadius ?? activeTheme.borderRadio);
