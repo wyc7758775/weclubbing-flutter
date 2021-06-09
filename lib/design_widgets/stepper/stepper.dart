@@ -17,6 +17,9 @@ class DSStepper extends StatefulWidget {
   /// 最小值
   double? min;
 
+  /// 输入框长度
+  double? inputBoxWidth;
+
   /// 占位提示文字
   String? placeholder;
 
@@ -35,7 +38,7 @@ class DSStepper extends StatefulWidget {
   /// 是否禁用输入框
   bool disableInput;
 
-  /// 是否显示鞥家按钮
+  /// 是否显示增加按钮
   bool showPlus;
 
   /// 是否显示减少按钮
@@ -43,6 +46,12 @@ class DSStepper extends StatefulWidget {
 
   /// 是否显示输入框;
   bool showInput;
+
+  ///最大值提示
+  String? maxMsg;
+
+  ///最小值提示
+  String? minMsg;
 
   /// 样式
   DSStepperStyles? styles;
@@ -74,10 +83,13 @@ class DSStepper extends StatefulWidget {
     this.showMinus = true,
     this.showInput = true,
     this.showPlus = true,
+    this.inputBoxWidth,
     this.plus,
     this.minus,
     this.change,
     this.styles,
+    this.maxMsg,
+    this.minMsg,
   }) : super(key: key) {
     if (min != null && min! == value) {
       disableMinus = false;
@@ -103,12 +115,9 @@ class DSStepperState extends State<DSStepper> {
   @override
   Widget build(BuildContext context) {
     _controller.text = widget.value.toString();
-    return DSView(
-      styles: DSViewStyles(
-          alignItems: DSViewStylesAlignItems.center,
-          display: DSViewStylesDisplay.flex,
-          justifyContentSize: DSViewStylesJustifyContentSize.min),
-      children: [
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
         if (widget.showMinus)
           DSTouchable(
             onPress: () {
@@ -129,32 +138,32 @@ class DSStepperState extends State<DSStepper> {
             ],
           ),
         if (widget.showInput)
-          DSView(
-            styles: widget._styles
-                .getContentContainerStyles(widget.disable, widget.disableInput),
-            children: [
-              Expanded(
-                child: TextField(
-                  enabled: widget.disable && widget.disableInput,
-                  textAlign: TextAlign.center,
-                  controller: _controller,
-                  decoration: const InputDecoration(
-                      isCollapsed: true,
-                      border: OutlineInputBorder(
-                        borderSide: BorderSide.none,
-                      )),
-                  onChanged: (value) {
-                    try {
-                      final num temp = num.parse(value);
-                      widget.value = temp;
-                      setValue(temp);
-                    } catch (e) {
-                      setValue(widget.value);
-                    }
-                  },
-                ),
-              ),
-            ],
+          Container(
+            color: Colors.black12,
+            // height: widget._styles.containerStyles?.height,
+            width: widget.inputBoxWidth ?? 60,
+            // padding:EdgeInsets.only(top: 3),
+            margin: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+            alignment: Alignment.center,
+            child: TextField(
+              enabled: widget.disable && widget.disableInput,
+              textAlign: TextAlign.center,
+              controller: _controller,
+              decoration: const InputDecoration(
+                  isCollapsed: true,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
+                  )),
+              onChanged: (value) {
+                try {
+                  final num temp = num.parse(value);
+                  widget.value = temp;
+                  setValue(temp);
+                } catch (e) {
+                  setValue(widget.value);
+                }
+              },
+            ),
           ),
         if (widget.showPlus)
           DSTouchable(
@@ -195,7 +204,9 @@ class DSStepperState extends State<DSStepper> {
             widget.value += widget.step;
           }
           if (widget.value >= widget.max!) {
-            widget.disablePlus = false;
+            DSToast.showmessage(widget.maxMsg ?? '当前值已经是最大值',
+                duration: DSToastTime.short);
+            // widget.disablePlus = false;
           }
         } else {
           widget.value += widget.step;
@@ -214,7 +225,9 @@ class DSStepperState extends State<DSStepper> {
             widget.value -= widget.step;
           }
           if (widget.value <= widget.min!) {
-            widget.disableMinus = false;
+            DSToast.showmessage(widget.minMsg ?? '当前值已经是最小值',
+                duration: DSToastTime.short);
+            // widget.disableMinus = false;
           }
         } else {
           widget.value -= widget.step;

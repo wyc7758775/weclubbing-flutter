@@ -55,6 +55,7 @@ class StepperExample extends GetView<dynamic> with StepperExampleStyles {
                 DSStepper(
                   min: 0,
                   max: 10,
+                  minMsg: '不能再小了',
                 )),
             getRow(
                 "限制输入整数",

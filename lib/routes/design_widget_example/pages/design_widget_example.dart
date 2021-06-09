@@ -25,9 +25,12 @@ class DesignWidgetExample extends GetView<dynamic> {
         leftArrow: true,
         safeAreaInsetTop: true,
       ),
+
+
+
       body: SafeArea(
           child: <Widget>[
-        Examples(),
+            Examples(),
       ].toColumn().parent(page)),
     );
   }
