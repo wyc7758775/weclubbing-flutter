@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+part of 'image.dart';
 
 /// 设计规范-组件规范-图片规范
 class DSImageTheme {

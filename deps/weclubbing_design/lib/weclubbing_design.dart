@@ -24,13 +24,9 @@ export 'widgets/cell/cell_styles.dart';
 export 'widgets/cell/cell.dart';
 
 /// Icon 图标
-export 'widgets/icon/icon_theme.dart';
-export 'widgets/icon/icons.dart';
 export 'widgets/icon/icon.dart';
 
 /// Image 图标
-export 'widgets/image/image_theme.dart';
-export 'widgets/image/image_styles.dart';
 export 'widgets/image/image.dart';
 
 /// Layout 图标

@@ -1,7 +1,7 @@
 part of 'text.dart';
 
 ///
-enum DSTextViewType {
+enum DSTextType {
   ///
   t10,
 

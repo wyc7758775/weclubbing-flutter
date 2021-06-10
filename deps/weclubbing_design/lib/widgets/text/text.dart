@@ -39,7 +39,7 @@ class DSText extends GetView<ThemeController> {
   final InlineSpan? textSpan;
 
   /// t10-1
-  final DSTextViewType? type;
+  final DSTextType? type;
 
   ///
   final TextStyle? style;
@@ -86,34 +86,34 @@ class DSText extends GetView<ThemeController> {
     TextStyle value;
     final textStyles = themeConfig.textStyles;
     switch (type) {
-      case DSTextViewType.t10:
+      case DSTextType.t10:
         value = textStyles.t10;
         break;
-      case DSTextViewType.t9:
+      case DSTextType.t9:
         value = textStyles.t9;
         break;
-      case DSTextViewType.t8:
+      case DSTextType.t8:
         value = textStyles.t8;
         break;
-      case DSTextViewType.t7:
+      case DSTextType.t7:
         value = textStyles.t7;
         break;
-      case DSTextViewType.t6:
+      case DSTextType.t6:
         value = textStyles.t6;
         break;
-      case DSTextViewType.t5:
+      case DSTextType.t5:
         value = textStyles.t5;
         break;
-      case DSTextViewType.t4:
+      case DSTextType.t4:
         value = textStyles.t4;
         break;
-      case DSTextViewType.t3:
+      case DSTextType.t3:
         value = textStyles.t3;
         break;
-      case DSTextViewType.t2:
+      case DSTextType.t2:
         value = textStyles.t2;
         break;
-      case DSTextViewType.t1:
+      case DSTextType.t1:
         value = textStyles.t1;
         break;
       default:

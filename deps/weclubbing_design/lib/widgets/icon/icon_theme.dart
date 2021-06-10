@@ -1,3 +1,5 @@
+part of 'icon.dart';
+
 /// 设计规范-组件规范-图标规范
 class DSIconTheme {
   /// 构造

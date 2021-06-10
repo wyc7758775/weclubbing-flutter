@@ -7,6 +7,11 @@
 import 'package:get/get.dart' as get_x;
 import 'package:weclubbing_design_example/design_widget_example.dart'
     as module_1;
+import 'package:weclubbing_design_example/pages/text_example.dart' as module_2;
+import 'package:weclubbing_design_example/pages/icon_example.dart' as module_3;
+import 'package:weclubbing_design_example/pages/image_example.dart' as module_4;
+import 'package:weclubbing_design_example/pages/touchable_example.dart'
+    as module_5;
 
 class GetXRoutePages {
   final pages = [
@@ -18,6 +23,58 @@ class GetXRoutePages {
     get_x.GetPage(
       name: '/',
       page: () => module_1.DesignWidgetExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetTextExample',
+      page: () => module_2.TextExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetIconExample',
+      page: () => module_3.TouchableExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetImageExample',
+      page: () => module_4.TouchableExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetTouchableExample',
+      page: () => module_5.TouchableExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
