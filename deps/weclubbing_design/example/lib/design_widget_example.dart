@@ -18,7 +18,6 @@ class DesignWidgetExample extends GetView<dynamic> {
         .backgroundColor(const Color(0xFFFFFFFF))
         .constrained(minHeight: MediaQuery.of(context).size.height - (2 * 30))
         .scrollable();
-
     return Scaffold(
       // appBar: const DSNavBar(
       //   title: 'DesignWidgetExample',
@@ -27,7 +26,7 @@ class DesignWidgetExample extends GetView<dynamic> {
       // ),
       body: SafeArea(
           child: <Widget>[
-        Examples(),
+            Examples(),
       ].toColumn().parent(page)),
     );
   }
