@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../view/view_styles_types.dart';
 
 ///单选框组样式
 class DSRadioGroupTheme {
@@ -13,7 +12,7 @@ class DSRadioGroupTheme {
     required this.labelSize,
     required this.disableColor,
     required this.optionSpacing,
-    required this.justify,
+    // required this.justify,
   });
 
   ///间距
@@ -41,7 +40,7 @@ class DSRadioGroupTheme {
   Color? disableColor;
 
   ///主轴对齐方式
-  DSViewStylesJustifyContent? justify;
+  // DSViewStylesJustifyContent? justify;
 
   /// 复制
   DSRadioGroupTheme copyWith({
@@ -53,7 +52,7 @@ class DSRadioGroupTheme {
     Color? labelColor,
     Color? disableColor,
     double? optionSpacing,
-    DSViewStylesJustifyContent? justify,
+    // DSViewStylesJustifyContent? justify,
   }) {
     return DSRadioGroupTheme(
       spacing: spacing ?? this.spacing,
@@ -64,21 +63,22 @@ class DSRadioGroupTheme {
       labelColor: labelColor ?? this.labelColor,
       disableColor: disableColor ?? this.disableColor,
       optionSpacing: optionSpacing ?? this.optionSpacing,
-      justify: justify ?? this.justify,
+      // justify: justify ?? this.justify,
     );
   }
 
   /// 合并
   DSRadioGroupTheme merge(DSRadioGroupTheme? other) {
     return copyWith(
-        spacing: other?.spacing,
-        iconSize: other?.iconSize,
-        labelSize: other?.labelSize,
-        checkedColor: other?.checkedColor,
-        normalColor: other?.normalColor,
-        labelColor: other?.labelColor,
-        optionSpacing: other?.optionSpacing,
-        justify: other?.justify);
+      spacing: other?.spacing,
+      iconSize: other?.iconSize,
+      labelSize: other?.labelSize,
+      checkedColor: other?.checkedColor,
+      normalColor: other?.normalColor,
+      labelColor: other?.labelColor,
+      optionSpacing: other?.optionSpacing,
+      // justify: other?.justify,
+    );
   }
 
   /// 属性值

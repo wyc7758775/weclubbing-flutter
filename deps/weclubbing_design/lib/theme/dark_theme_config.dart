@@ -288,7 +288,7 @@ ThemeComponents _themeComponents(
         labelSize: 14.0,
         disableColor: _themeColors.gray_3,
         optionSpacing: 10.0,
-        justify: DSViewStylesJustifyContent.spaceBetween,
+        // justify: DSViewStylesJustifyContent.spaceBetween,
       ),
       checkboxTheme: DSCheckboxTheme(
         spacing: 10.0,
@@ -360,7 +360,7 @@ ThemeComponents _themeComponents(
         labelSize: 14.0,
         disableColor: _themeColors.gray_3,
         optionSpacing: 10.0,
-        justify: DSViewStylesJustifyContent.spaceBetween,
+        // justify: DSViewStylesJustifyContent.spaceBetween,
       ),
       radioTheme: DSRadioTheme(
         spacing: 10.0,

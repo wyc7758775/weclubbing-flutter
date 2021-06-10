@@ -5,12 +5,9 @@ class DesignWidgetExamplePageKeys {
 
   /// Basic Components(基础组件)
 
-  /// View 视图
-  static const String designWidgetViewExample = '/designWidgetViewExample';
-
   /// TextView 文字视图
-  static const String designWidgetTextViewExample =
-      '/designWidgetTextViewExample';
+  static const String designWidgetTextExample =
+      '/designWidgetTextExample';
 
   /// Touchable 触摸点击
   static const String designWidgetTouchableExample =

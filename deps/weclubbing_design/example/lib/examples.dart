@@ -5,12 +5,8 @@ import 'models/example_model.dart';
 const List<ExampleModel> examples = [
   /// Basic Components(基础组件)
   ExampleModel(
-    'View 视图',
-    DesignWidgetExamplePageKeys.designWidgetViewExample,
-  ),
-  ExampleModel(
-    'TextView 文字视图',
-    DesignWidgetExamplePageKeys.designWidgetTextViewExample,
+    'Text 文字视图',
+    DesignWidgetExamplePageKeys.designWidgetTextExample,
   ),
   ExampleModel(
     'Touchable 触摸点击',

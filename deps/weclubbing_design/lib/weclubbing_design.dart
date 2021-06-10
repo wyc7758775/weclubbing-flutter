@@ -2,14 +2,8 @@ library weclubbing_design;
 
 /// Basic Components(基础组件)
 
-/// View 视图
-export 'widgets/view/view_styles_types.dart';
-export 'widgets/view/view_styles.dart';
-export 'widgets/view/view.dart';
-
 /// TextView 视图
-export 'widgets/text_view/text_view_types.dart';
-export 'widgets/text_view/text_view.dart';
+export 'widgets/text/text.dart';
 
 /// Touchable 触摸点击
 export 'widgets/touchable/touchable.dart';

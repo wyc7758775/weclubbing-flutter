@@ -7,12 +7,12 @@ import 'package:get/get.dart';
 import '../../controllers/theme_controller.dart';
 import '../../theme/theme_config.dart';
 
-import 'text_view_types.dart';
+part 'text_types.dart';
 
 /// 视图
-class DSTextView extends GetView<ThemeController> {
+class DSText extends GetView<ThemeController> {
   /// 构造
-  const DSTextView({
+  const DSText({
     Key? key,
     this.data,
     this.textSpan,

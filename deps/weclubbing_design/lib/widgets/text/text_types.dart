@@ -1,3 +1,5 @@
+part of 'text.dart';
+
 ///
 enum DSTextViewType {
   ///
