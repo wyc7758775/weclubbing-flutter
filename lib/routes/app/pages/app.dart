@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+// import '../../../../deps/weclubbing_design/lib/controllers/theme_controller.dart';
+
 import 'package:weclubbing/commons/controllers/l10n_controller.dart';
 import 'package:weclubbing/commons/controllers/screen_controller.dart';
-import 'package:weclubbing/commons/controllers/theme_controller.dart';
 import 'package:weclubbing/commons/screen/screen.dart';
-
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/router/router.dart';
@@ -28,7 +28,7 @@ class App extends StatefulWidget {
   final _l10nController = Get.find<L10nController>();
 
   /// 主题控制器
-  final _themeController = Get.find<ThemeController>();
+  // final _themeController = Get.find<ThemeController>();
 
   /// 创建状态
   @override
@@ -59,7 +59,7 @@ class _AppState extends State<App> {
       ) {
         /// 刷新
         widget._screenController.flush();
-        widget._themeController.flush();
+        // widget._themeController.flush();
         return GetMaterialApp(
           key: widget._key,
           // debug
@@ -78,12 +78,12 @@ class _AppState extends State<App> {
           locale: widget._l10nController.language.value.toLocale(),
           // 后备（回退）语言
           fallbackLocale: const Locale('zh', 'CN'),
-          // 主题模型
-          themeMode:
-              widget._themeController.themeModel.value.customTheme.themeMode,
-          // 当前主题数据
-          theme:
-              widget._themeController.themeModel.value.customTheme.themeData,
+          // // 主题模型
+          // themeMode:
+          //     widget._themeController.themeModel.value.customTheme.themeMode,
+          // // 当前主题数据
+          // theme:
+          //     widget._themeController.themeModel.value.customTheme.themeData,
         );
       },
     );

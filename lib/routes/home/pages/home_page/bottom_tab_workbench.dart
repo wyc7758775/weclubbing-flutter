@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:weclubbing/commons/controllers/l10n_controller.dart';
-import 'package:weclubbing/commons/controllers/theme_controller.dart';
 import 'package:weclubbing/commons/get_x/get_x.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/models/language_model.dart';
-import 'package:weclubbing/commons/theme/theme.dart';
-import 'package:weclubbing/design_widgets/design_widgets.dart';
 
 import 'package:weclubbing/routes/app/controllers/app_controller.dart';
-import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
 
 import 'package:weclubbing/routes/sign/constants/page_keys.dart';
 import 'package:weclubbing/routes/sign/controllers/sign_controller.dart';
@@ -32,7 +28,7 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
   final _l10nController = Get.find<L10nController>();
 
   /// 主题控制器
-  final _themeController = Get.find<ThemeController>();
+  // final _themeController = Get.find<ThemeController>();
 
   /// app 控制器
   final _appController = Get.find<AppController>();
@@ -48,11 +44,6 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
 
   /// 主页控制器
   final _homeController = Get.find<HomeController>();
-
-  /// 跳转到组件示例
-  void navigateToDesignWidgetExample() {
-    Get.toNamed<dynamic>(DesignWidgetExamplePageKeys.designWidgetExample);
-  }
 
   /// 跳转到登录页
   void navigateToSignIn() {
@@ -71,13 +62,12 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
   }
 
   /// 改变主题
-  void changeTheme() {
-    final mode =
-        _themeController.themeModel.value.mode == CustomThemeMode.light
-            ? CustomThemeMode.dart
-            : CustomThemeMode.light;
-    _themeController.setAppTheme(mode);
-  }
+  // void changeTheme() {
+  //   final mode = _themeController.themeModel.value.mode == CustomThemeMode.light
+  //       ? CustomThemeMode.dart
+  //       : CustomThemeMode.light;
+  //   _themeController.setAppTheme(mode);
+  // }
 
   @override
   bool get wantKeepAlive => true;
@@ -89,54 +79,54 @@ class _HomePageBottomTabWorkbenchState extends State<HomePageBottomTabWorkbench>
       appBar: AppBar(
         title: Text('home'.tr),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            DSButton(
-              type: DSButtonType.primary,
-              text: 'design_widget_example'.tr,
-              onPress: navigateToDesignWidgetExample,
-            ),
-            Obx(
-              () => DSButton(
-                type: DSButtonType.primary,
-                text: _signController.isSignIn &&
-                        _userController.userInfo.value.id != null
-                    ? _userController.userInfo.value.nickname
-                    : 'go_to_sign_in'.tr,
-                onPress: navigateToSignIn,
-              ),
-            ),
-            Obx(
-              () => DSButton(
-                type: DSButtonType.primary,
-                onPress: changeLanguage,
-                text:
-                    '${'language'.tr}${'(${_l10nController.language.value.locale})'}',
-              ),
-            ),
-            Obx(
-              () => DSButton(
-                type: DSButtonType.primary,
-                text:
-                    '${'theme'.tr}${'(${_themeController.themeModel.value.mode == CustomThemeMode.light ? 'light' : 'dark'})'}',
-                onPress: changeTheme,
-              ),
-            ),
-            Obx(
-              () => DSTextView(
-                text: 'ssdid: ${_appController.ssdid.value}',
-              ),
-            ),
-            Obx(
-              () => DSTextView(
-                text: 'salt16: ${_appController.salt16.value}',
-              ),
-            ),
-          ],
-        ),
-      ),
+      body: const Center(
+          // child: Column(
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   children: <Widget>[
+          //     DSButton(
+          //       type: DSButtonType.primary,
+          //       text: 'design_widget_example'.tr,
+          //       onPress: navigateToDesignWidgetExample,
+          //     ),
+          //     Obx(
+          //       () => DSButton(
+          //         type: DSButtonType.primary,
+          //         text: _signController.isSignIn &&
+          //                 _userController.userInfo.value.id != null
+          //             ? _userController.userInfo.value.nickname
+          //             : 'go_to_sign_in'.tr,
+          //         onPress: navigateToSignIn,
+          //       ),
+          //     ),
+          //     Obx(
+          //       () => DSButton(
+          //         type: DSButtonType.primary,
+          //         onPress: changeLanguage,
+          //         text:
+          //             '${'language'.tr}${'(${_l10nController.language.value.locale})'}',
+          //       ),
+          //     ),
+          //     Obx(
+          //       () => DSButton(
+          //         type: DSButtonType.primary,
+          //         text:
+          //             '${'theme'.tr}${'(${_themeController.themeModel.value.mode == CustomThemeMode.light ? 'light' : 'dark'})'}',
+          //         onPress: changeTheme,
+          //       ),
+          //     ),
+          //     Obx(
+          //       () => DSTextView(
+          //         text: 'ssdid: ${_appController.ssdid.value}',
+          //       ),
+          //     ),
+          //     Obx(
+          //       () => DSTextView(
+          //         text: 'salt16: ${_appController.salt16.value}',
+          //       ),
+          //     ),
+          //   ],
+          // ),
+          ),
     );
   }
 }

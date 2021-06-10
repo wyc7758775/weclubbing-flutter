@@ -1,6 +1,5 @@
 import 'package:weclubbing/design_widgets/l10n/intl_en_US.dart';
 
-import 'package:weclubbing/routes/design_widget_example/l10n/intl_en_US.dart';
 import 'package:weclubbing/routes/app/l10n/intl_en_US.dart';
 import 'package:weclubbing/routes/home/l10n/intl_en_US.dart';
 import 'package:weclubbing/routes/sign/l10n/intl_en_US.dart';
@@ -20,7 +19,6 @@ final Map<String, String> enUSLocaleMap = {
   'unknown_error': 'Unknown Error',
 
   ...designWidgetsEnUSLocaleMap,
-  ...designWidgetExampleEnUSLocaleMap,
   ...appEnUSLocaleMap,
   ...homeEnUSLocaleMap,
   ...signEnUSLocaleMap

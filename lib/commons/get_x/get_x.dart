@@ -2,7 +2,7 @@ import 'package:get/get.dart' as get_x;
 
 import 'package:weclubbing/commons/controllers/l10n_controller.dart';
 import 'package:weclubbing/commons/controllers/screen_controller.dart';
-import 'package:weclubbing/commons/controllers/theme_controller.dart';
+// import '../../../deps/weclubbing_design/lib/controllers/theme_controller.dart';
 import 'package:weclubbing/commons/l10n/l10n.dart';
 import 'package:weclubbing/commons/network/network.dart';
 
@@ -33,7 +33,7 @@ class GetX {
     get_x.Get.put(L10NTranslations());
 
     /// 主题依赖
-    get_x.Get.put(ThemeController());
+    // get_x.Get.put(ThemeController());
 
     /// app 控制器依赖
     get_x.Get.put(AppController());

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:weclubbing/widgets/bounce_nested_scroll_view/bounce_nested_scroll_view.dart';
 // import 'package:loading_more_list/loading_more_list.dart';
-
-import 'package:weclubbing/design_widgets/bounce_nested_scroll_view/bounce_nested_scroll_view.dart';
 
 ///
 Future<bool> onRefresh() {

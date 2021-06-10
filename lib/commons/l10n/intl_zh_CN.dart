@@ -1,6 +1,5 @@
 import 'package:weclubbing/design_widgets/l10n/intl_zh_CN.dart';
 
-import 'package:weclubbing/routes/design_widget_example/l10n/intl_zh_CN.dart';
 import 'package:weclubbing/routes/app/l10n/intl_zh_CN.dart';
 import 'package:weclubbing/routes/home/l10n/intl_zh_CN.dart';
 import 'package:weclubbing/routes/sign/l10n/intl_zh_CN.dart';
@@ -20,7 +19,6 @@ final Map<String, String> zhCNLocaleMap = {
   'unknown_error': '未知错误',
 
   ...designWidgetsZhCNLocaleMap,
-  ...designWidgetExampleZhCNLocaleMap,
   ...appZhCNLocaleMap,
   ...homeZhCNLocaleMap,
   ...signZhCNLocaleMap

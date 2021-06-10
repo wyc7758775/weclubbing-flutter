@@ -21,7 +21,8 @@ analyzer:
 
   # 排除项
   exclude:
-    - "deps/**"
+    # - "deps/**"
+    - "deps/get_x_route/**"
     - "android/**"
     - "ios/**"
     - "build/**"
