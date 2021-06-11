@@ -12,6 +12,8 @@ import 'package:weclubbing_design_example/pages/icon_example.dart' as module_3;
 import 'package:weclubbing_design_example/pages/image_example.dart' as module_4;
 import 'package:weclubbing_design_example/pages/touchable_example.dart'
     as module_5;
+import 'package:weclubbing_design_example/pages/count_down_example.dart'
+    as module_6;
 
 class GetXRoutePages {
   final pages = [
@@ -75,6 +77,19 @@ class GetXRoutePages {
     get_x.GetPage(
       name: '/designWidgetTouchableExample',
       page: () => module_5.TouchableExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetCountDownExample',
+      page: () => module_6.CountDownExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
