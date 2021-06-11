@@ -207,10 +207,10 @@ const List<ExampleModel> examples = [
   //   'Sidebar 侧边导航',
   //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,
   // ),
-  // ExampleModel(
-  //   'TabBar 标签栏',
-  //   DesignWidgetExamplePageKeys.designWidgetTabBarExample,
-  // ),
+  ExampleModel(
+    'TabBar 标签栏',
+    DesignWidgetExamplePageKeys.designWidgetTabBarExample,
+  ),
   // ExampleModel(
   //   'TreeSelect 分类选择',
   //   DesignWidgetExamplePageKeys.designWidgetTreeSelectExample,
