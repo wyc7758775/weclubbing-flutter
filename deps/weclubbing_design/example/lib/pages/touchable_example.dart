@@ -29,39 +29,29 @@ class TouchableExample extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Container(
-              height: 500,
+            const SizedBox(height: 200),
+            DSTouchable(
               color: Colors.red,
-              child: DSTouchable(
-                underlayColor: Colors.blue,
-                onPress: handlePress,
-                child: const DSText(
-                  data: 'Touchable press',
-                ),
-              ),
-            ),
-            Container(
-              height: 500,
-              color: Colors.blue,
-              child: DSTouchable(
-                underlayColor: Colors.blue,
-                onLongPress: handleLongPress,
-                child: const DSText(
-                  data: 'Touchable long press',
-                ),
-              ),
-            ),
-            Container(
-                height: 500,
-                color: Colors.green,
-                child: DSTouchable(
-                  underlayColor: Colors.blue,
-                  onPress: handlePress,
-                  onLongPress: handleLongPress,
-                  child: const DSText(
-                    data: 'Touchable press and long press',
+              onTap: handlePress,
+              child: Column(
+                children: [
+                  const DSText(
+                    data: 'Touchable press',
                   ),
-                )),
+                  Container(height: 100),
+                  DSTouchable(
+                    color: Colors.blue,
+                    onTap: handlePress,
+                    child: const SizedBox(
+                      height: 500,
+                      child: DSText(
+                        data: 'Touchable2 press',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

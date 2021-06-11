@@ -30,6 +30,7 @@ dependencies:
   flutter_easyrefresh: ^2.2.1
   styled_widget: ^0.3.0
   cached_network_image: ^3.0.0
+  flutter_cache_manager: ^3.0.1
 
 dev_dependencies:
   flutter_test:
