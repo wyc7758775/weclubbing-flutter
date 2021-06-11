@@ -15,6 +15,14 @@ class DSSearchTheme {
     this.iconSize,
     this.clearSize,
     this.clearColor,
+    this.clearPadding,
+    this.iconPadding,
+    this.aheadPadding,
+    this.actionPadding,
+    this.textColor,
+    this.textSize,
+    this.hintColor,
+    this.hintSize,
   });
 
   /// 内边距
@@ -44,25 +52,58 @@ class DSSearchTheme {
   /// 左侧图标大小
   final double? iconSize;
 
+  /// 左侧图标右边距
+  double? iconPadding;
+
   /// 清除按钮大小
   final double? clearSize;
 
   /// 清除按钮颜色
   final Color? clearColor;
 
+  /// 清除按钮左边距
+  final double? clearPadding;
+
+  /// 操作按钮左边距
+  final double? actionPadding;
+
+  /// 左侧组件右边距
+  final double? aheadPadding;
+
+  /// 输入框文字大小
+  final double? textSize;
+
+  /// 输入框文字颜色
+  final Color? textColor;
+
+  /// 提示文字大小
+  final double? hintSize;
+
+  /// 提示文字颜色
+  final Color? hintColor;
+
   /// 复制
-  DSSearchTheme copyWith(
-      {double? padding,
-      Color? color,
-      Color? backgroundColor,
-      double? height,
-      double? labelPadding,
-      Color? labelColor,
-      double? labelSize,
-      Color? iconColor,
-      double? iconSize,
-      double? clearSize,
-      Color? clearColor}) {
+  DSSearchTheme copyWith({
+    double? padding,
+    Color? color,
+    Color? backgroundColor,
+    double? height,
+    double? labelPadding,
+    Color? labelColor,
+    double? labelSize,
+    Color? iconColor,
+    double? iconSize,
+    double? clearSize,
+    Color? clearColor,
+    double? iconPadding,
+    double? clearPadding,
+    double? aheadPadding,
+    double? actionPadding,
+    double? textSize,
+    Color? textColor,
+    double? hintSize,
+    Color? hintColor,
+  }) {
     return DSSearchTheme(
       padding: padding ?? this.padding,
       color: color ?? this.color,
@@ -75,6 +116,14 @@ class DSSearchTheme {
       iconSize: iconSize ?? this.iconSize,
       clearSize: clearSize ?? this.clearSize,
       clearColor: clearColor ?? this.clearColor,
+      iconPadding: iconPadding ?? this.iconPadding,
+      clearPadding: clearPadding ?? this.clearPadding,
+      aheadPadding: aheadPadding ?? this.aheadPadding,
+      actionPadding: actionPadding ?? this.actionPadding,
+      textSize: textSize ?? this.textSize,
+      textColor: textColor ?? this.textColor,
+      hintColor: hintColor ?? this.hintColor,
+      hintSize: hintSize ?? this.hintSize,
     );
   }
 
@@ -82,16 +131,24 @@ class DSSearchTheme {
   DSSearchTheme merge(DSSearchTheme? other) {
     return copyWith(
       padding: other?.padding,
-      color: color ?? other?.color,
-      backgroundColor: backgroundColor ?? other?.backgroundColor,
-      height: height ?? other?.height,
-      labelPadding: labelPadding ?? other?.labelPadding,
-      labelColor: labelColor ?? other?.labelColor,
-      labelSize: labelSize ?? other?.labelSize,
-      iconColor: iconColor ?? other?.iconColor,
-      iconSize: iconSize ?? other?.iconSize,
-      clearSize: clearSize ?? other?.clearSize,
-      clearColor: clearColor ?? other?.clearColor,
+      color: other?.color,
+      backgroundColor: other?.backgroundColor,
+      height: other?.height,
+      labelPadding: other?.labelPadding,
+      labelColor: other?.labelColor,
+      labelSize: other?.labelSize,
+      iconColor: other?.iconColor,
+      iconSize: other?.iconSize,
+      clearSize: other?.clearSize,
+      clearColor: other?.clearColor,
+      iconPadding: other?.iconPadding,
+      clearPadding: other?.clearPadding,
+      aheadPadding: other?.aheadPadding,
+      actionPadding: other?.actionPadding,
+      textSize: other?.textSize,
+      textColor: other?.textColor,
+      hintColor: other?.hintColor,
+      hintSize: other?.hintSize,
     );
   }
 
@@ -117,5 +174,13 @@ class DSSearchTheme {
         "iconSize": iconSize,
         "clearSize": clearSize,
         "clearColor": clearColor,
+        "clearPadding": clearPadding,
+        "iconPadding": iconPadding,
+        "aheadPadding": aheadPadding,
+        "actionPadding": actionPadding,
+        "textSize": textSize,
+        "textColor": textColor,
+        "hintSize": hintSize,
+        "hintColor": hintColor,
       };
 }

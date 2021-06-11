@@ -1,23 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/search/search_styles.dart';
 
 /// 搜索
 class DSSearch extends StatefulWidget {
-  /// 高
-  double height;
-
-  /// 宽
-  double? width;
-
-  /// 边距
-  EdgeInsets? padding;
-
-  /// 搜索框颜色
-  Color? color;
-
-  /// 背景颜色
-  Color? backgroundColor;
-
   /// 提示文字
   String? placeholder;
 
@@ -48,15 +34,14 @@ class DSSearch extends StatefulWidget {
   /// 值回调
   Function(String)? onChange;
 
+  /// 样式
+  DSSearchStyles? styles;
+
+  DSSearchStyles get _styles => styles ?? DSSearchStyles();
+
   ///
   DSSearch({
     Key? key,
-    this.height = 44,
-    this.width,
-    this.padding =
-        const EdgeInsets.only(left: 12, right: 12, top: 6, bottom: 6),
-    this.backgroundColor = const Color(0xffF8F8F8),
-    this.color = Colors.white,
     this.placeholder,
     this.textAlign = TextAlign.start,
     this.actions,
@@ -67,6 +52,7 @@ class DSSearch extends StatefulWidget {
     this.rightIcon,
     this.value = "",
     this.onChange,
+    this.styles,
   }) : super(key: key);
 
   @override
@@ -80,61 +66,53 @@ class _DSSearchState extends State<DSSearch> {
 
   @override
   Widget build(BuildContext context) {
+    final EdgeInsets padding = widget._styles.padding!;
+    final double height = widget._styles.height!;
 
-    if(widget.value != controller.text){
+    if (widget.value != controller.text) {
       controller.text = widget.value;
     }
 
     return Container(
-      width: widget.width,
-      height: widget.height,
-      padding: widget.padding,
-      color: widget.color,
+      width: widget._styles.width,
+      height: widget._styles.height,
+      padding: padding,
+      color: widget._styles.color,
       child: Row(
         children: [
           if (widget.title != null)
             Container(
-                margin: const EdgeInsets.only(right: 17),
+                margin: EdgeInsets.only(right: widget._styles.aheadPadding!),
                 child: DSText(
                   data: widget.title,
-                  style:
-                      const TextStyle(fontSize: 15, color: Color(0xff27292B)),
+                  style: TextStyle(
+                      fontSize: widget._styles.labelSize,
+                      color: widget._styles.labelColor),
                 )),
           if (widget.ahead != null)
             Container(
-                margin: const EdgeInsets.only(right: 16),
+                margin: EdgeInsets.only(right: widget._styles.aheadPadding!),
                 child: Row(
                   children: widget.ahead!,
                 )),
           Expanded(
             child: Container(
-              padding: EdgeInsets.only(
-                  left: (widget.height -
-                          4 -
-                          (widget.padding?.top ?? 0) -
-                          (widget.padding?.bottom ?? 0)) /
-                      2,
-                  right: (widget.height -
-                          4 -
-                          (widget.padding?.top ?? 0) -
-                          (widget.padding?.bottom ?? 0)) /
-                      2),
-              height: widget.height -
-                  (widget.padding?.top ?? 0) -
-                  (widget.padding?.bottom ?? 0),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular((widget.height -
-                        (widget.padding?.top ?? 0) -
-                        (widget.padding?.bottom ?? 0)) /
-                    2)),
-                color: widget.backgroundColor,
-              ),
-              child: widget.textAlign == TextAlign.center ? getCenterView() : getOtherView()
-            ),
+                padding: EdgeInsets.only(
+                    left: (height - 4 - padding.top - padding.bottom )/ 2,
+                    right: (height - 4 - padding.top - padding.bottom) / 2),
+                height: height - padding.top - padding.bottom,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(
+                      height - padding.top - padding.bottom / 2)),
+                  color: widget._styles.backgroundColor,
+                ),
+                child: widget.textAlign == TextAlign.center
+                    ? getCenterView()
+                    : getOtherView()),
           ),
           if (widget.actions != null)
             Container(
-              margin: const EdgeInsets.only(left: 17),
+              margin: EdgeInsets.only(left: widget._styles.actionPadding!),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: widget.actions!,
@@ -146,59 +124,67 @@ class _DSSearchState extends State<DSSearch> {
   }
 
   Widget getCenterView() {
-    return LayoutBuilder(builder: (BuildContext context, BoxConstraints constraints) {
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double maxWidth = constraints.maxWidth -
+            (widget.showIcon
+                ? (widget._styles.iconSize! + widget._styles.iconPadding!)
+                : 0) -
+            (widget.showClear
+                ? (widget._styles.clearPadding! + widget._styles.clearSize!)
+                : 0);
 
-      final double maxWidth = constraints.maxWidth - (widget.showIcon ? 32:0) - (widget.showClear ? 32:0);
-
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (widget.showIcon)
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (widget.showIcon)
+              Container(
+                margin: EdgeInsets.only(right: widget._styles.iconPadding!),
+                child: Icon(
+                  Icons.search,
+                  color: widget._styles.iconColor,
+                  size: widget._styles.iconSize,
+                ),
+              ),
             Container(
-              margin: const EdgeInsets.only(right: 8),
-              child: const Icon(
-                Icons.search,
-                color: Color(0xff858C96),
+              constraints: BoxConstraints(maxWidth: maxWidth),
+              child: IntrinsicWidth(
+                child: TextField(
+                  controller: controller,
+                  decoration: InputDecoration(
+                    border:
+                        const OutlineInputBorder(borderSide: BorderSide.none),
+                    contentPadding: const EdgeInsets.all(0),
+                    hintText: widget.placeholder,
+                    hintStyle: const TextStyle(
+                      color: Color(0xffABB1B8),
+                      fontSize: 12,
+                    ),
+                  ),
+                  textAlign: widget.textAlign,
+                  onChanged: widget.onChange,
+                ),
               ),
             ),
-          Container(
-            constraints: BoxConstraints(
-              maxWidth: maxWidth
-            ),
-            child: IntrinsicWidth(
-              child: TextField(
-                controller: controller,
-                decoration: InputDecoration(
-                  border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  contentPadding: const EdgeInsets.all(0),
-                  hintText: widget.placeholder,
-                  hintStyle: const TextStyle(
-                    color: Color(0xffABB1B8),
-                    fontSize: 12,
+            if (widget.showClear)
+              InkWell(
+                onTap: () {
+                  controller.clear();
+                  setState(() {});
+                },
+                child: Container(
+                  margin: EdgeInsets.only(left: widget._styles.clearPadding!),
+                  child: Icon(
+                    Icons.cancel,
+                    color: widget._styles.clearColor,
+                    size: widget._styles.clearSize,
                   ),
                 ),
-                textAlign: widget.textAlign,
-                onChanged: widget.onChange,
-              ),
-            ),
-          ),
-          if (widget.showClear)
-            InkWell(
-              onTap: () {
-                controller.clear();
-                setState(() {});
-              },
-              child: Container(
-                margin: const EdgeInsets.only(left: 8),
-                child: const Icon(
-                  Icons.cancel,
-                  color: Colors.black,
-                ),
-              ),
-            )
-        ],
-      );
-    },);
+              )
+          ],
+        );
+      },
+    );
   }
 
   Widget getOtherView() {
@@ -207,10 +193,11 @@ class _DSSearchState extends State<DSSearch> {
       children: [
         if (widget.showIcon)
           Container(
-            margin: const EdgeInsets.only(right: 8),
-            child: const Icon(
+            margin: EdgeInsets.only(right: widget._styles.iconPadding!),
+            child: Icon(
               Icons.search,
-              color: Color(0xff858C96),
+              color: widget._styles.iconColor,
+              size: widget._styles.iconSize,
             ),
           ),
         Expanded(
@@ -235,15 +222,15 @@ class _DSSearchState extends State<DSSearch> {
               setState(() {});
             },
             child: Container(
-              margin: const EdgeInsets.only(left: 8),
-              child: const Icon(
+              margin: EdgeInsets.only(left: widget._styles.clearPadding!),
+              child: Icon(
                 Icons.cancel,
-                color: Colors.black,
+                color: widget._styles.clearColor,
+                size: widget._styles.clearSize,
               ),
             ),
           ),
-        if(widget.rightIcon != null)
-          widget.rightIcon!
+        if (widget.rightIcon != null) widget.rightIcon!
       ],
     );
   }
