@@ -27,5 +27,5 @@ class DSImageStyles extends ExtendTheme<DSImageTheme> {
   final bool round;
 
   /// 当前组件主题(Null safety)
-  DSImageTheme get activeTheme => componentTheme!.merge(theme);
+  DSImageTheme get activeTheme => componentTheme.merge(theme);
 }

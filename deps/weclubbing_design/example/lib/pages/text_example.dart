@@ -178,77 +178,63 @@ class _TextExampleState extends State<TextExample> {
               //     ),
               //   ),
 
-              /// 超大标题
-              /// Bold 17pt 26H 600
               DSText(
-                data: 't1( 超大标题 超大标题 Bold 17pt 26H 600)',
-                type: DSTextType.t10,
+                data: 'largeTitle 文字',
+                type: DSTextType.largeTitle,
+              ),
+              DSText(
+                data: 'title1 文字',
+                type: DSTextType.title1,
+              ),
+              DSText(
+                data: 'title2 文字',
+                type: DSTextType.title2,
+              ),
+              DSText(
+                data: 'title3 文字',
+                type: DSTextType.title3,
+              ),
+              DSText(
+                data: 'title4 文字',
+                type: DSTextType.title4,
+              ),
+              DSText(
+                data: 'title5 文字',
+                type: DSTextType.title5,
+              ),
+              DSText(
+                data: 'headline 文字',
+                type: DSTextType.headline,
+              ),
+              DSText(
+                data: 'body 文字',
+                type: DSTextType.body,
+              ),
+              DSText(
+                data: 'callout 文字',
+                type: DSTextType.callout,
+              ),
+              DSText(
+                data: 'callout 文字',
+                type: DSTextType.callout,
+              ),
+              DSText(
+                data: 'subheadline 文字',
+                type: DSTextType.subheadline,
+              ),
+              DSText(
+                data: 'footnote 文字',
+                type: DSTextType.footnote,
+              ),
+              DSText(
+                data: 'caption1 文字',
+                type: DSTextType.caption1,
+              ),
+              DSText(
+                data: 'caption2 文字',
+                type: DSTextType.caption2,
               ),
 
-              /// 导航栏的文字
-              /// Medium 17pt 26H 500
-              DSText(
-                data: 't9(导航栏的文字 Medium 17pt 26H 500)',
-                type: DSTextType.t9,
-              ),
-
-              /// 模块标题
-              /// Bold 16pt 24H 600
-              DSText(
-                data: 't8(模块标题 Bold 16pt 24H 600)',
-                type: DSTextType.t8,
-              ),
-
-              /// 着重强调文字+列表标题
-              /// Medium 16pt 24H 500
-              DSText(
-                data: 't7(着重强调文字+列表标题 Medium 16pt 24H 500)',
-                type: DSTextType.t7,
-              ),
-
-              /// 小模块标题+正文强调+重点阅读
-              /// Bold 14pt 22H 600
-              DSText(
-                data: 't6(小模块标题+正文强调+重点阅读 Bold 14pt 22H 600)',
-                type: DSTextType.t6,
-              ),
-
-              /// 正文1 信息较多且需要多呈现时的正文使用
-              /// Medium 14pt 22H 500
-              DSText(
-                data: 't5(正文1 信息较多且需要多呈现时的正文使用 Medium 14pt 22H 500)',
-                type: DSTextType.t5,
-              ),
-
-              /// 正文2 信息较多且需要多呈现时的正文使用
-              /// Regular 14pt 22H 400
-              DSText(
-                data: 't4(正文2 信息较多且需要多呈现时的正文使用 Regular 14pt 22H 400)',
-                type: DSTextType.t4,
-              ),
-
-              /// 辅助文字1 对主题进行释意的文字+协议条款文字等
-              /// Medium 12pt 20H 500
-              DSText(
-                data: 't3(辅助文字1 对主题进行释意的文字+协议条款文字等 Medium 12pt 20H 500)',
-                type: DSTextType.t3,
-              ),
-
-              /// 辅助文字2 日期+辅助阅读展示
-              /// Medium 11pt 17H 500
-              DSText(
-                data: 't2(辅助文字2 日期+辅助阅读展示 Medium 11pt 17H 500)',
-                type: DSTextType.t2,
-              ),
-
-              /// 辅助文字3 最小阅读文字
-              /// Medium 10pt 15H 500
-              DSText(
-                data: 't1(辅助文字3 最小阅读文字 Medium 10pt 15H 500)',
-                type: DSTextType.t1,
-              ),
-
-              /// 24pt
               DSText(data: 'TextTextTextTextTextTextTextTextTextTextTextText'),
             ],
           ),

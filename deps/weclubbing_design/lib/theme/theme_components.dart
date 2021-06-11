@@ -5,11 +5,12 @@ class ThemeComponents {
   /// 构造
   ThemeComponents({
     /// Basic Components(基础组件)
+    required this.touchableTheme,
     // required this.buttonTheme,
     // required this.cellGroupTheme,
     // required this.cellTheme,
     required this.iconTheme,
-    // required this.imageTheme,
+    required this.imageTheme,
     // required this.toastTheme,
     // required this.popupTheme,
     //
@@ -65,6 +66,8 @@ class ThemeComponents {
 
   /// Basic Components(基础组件)
 
+  final DSTouchableTheme touchableTheme;
+
   /// 按钮规范
   // final DSButtonTheme buttonTheme;
   //
@@ -78,8 +81,8 @@ class ThemeComponents {
   final DSIconTheme iconTheme;
 
   // /// 图片规范
-  // final DSImageTheme imageTheme;
-  //
+  final DSImageTheme imageTheme;
+
   // /// 轻提示规范
   // final DSToastTheme toastTheme;
   //
@@ -214,17 +217,15 @@ class ThemeComponents {
   // final DSTreeSelectTheme treeSelectTheme;
 
   /// 属性值
-  T? keyValue<T>(String key) {
+  T keyValue<T>(String key) {
     final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+    return map[key] as T;
   }
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
         /// Basic Components(基础组件)
+        "DSTouchableTheme": touchableTheme,
         // "DSButtonTheme": buttonTheme,
         // "DSCellGroupTheme": cellGroupTheme,
         // "DSCellTheme": cellTheme,

@@ -1,9 +1,12 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+
+import '../../helpers/helpers.dart';
+
+part 'touchable_theme.dart';
 
 /// 触摸点击组件
-class DSTouchable extends StatelessWidget {
+class DSTouchable extends StatelessWidget
+    with ExtendThemeMixin<DSTouchableTheme> {
   /// 构造
   const DSTouchable({
     Key? key,
@@ -43,11 +46,8 @@ class DSTouchable extends StatelessWidget {
 
     ///
     this.onPress,
-    this.activeOpacity = 0.2,
-    this.underlayColor = Colors.transparent,
-    this.border,
-  })  : assert(activeOpacity >= 0.0 && activeOpacity <= 1.0),
-        super(key: key);
+    this.theme,
+  }) : super(key: key);
 
   /// Ink
   final Color? color;
@@ -138,23 +138,19 @@ class DSTouchable extends StatelessWidget {
 
   /// custom
   /// 点击
-
   final GestureTapCallback? onPress;
 
-  /// 点击透明度
-  final double activeOpacity;
+  /// 主题
+  final DSTouchableTheme? theme;
 
-  /// 点击背景
-  final Color? underlayColor;
-
-  /// 边框
-  final BoxBorder? border;
+  /// 合并主题
+  DSTouchableTheme get _theme => componentTheme.merge(theme);
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     return Ink(
-      color: color,
+      color: color ?? _theme.color,
       padding: padding,
       decoration: decoration,
       width: width,
@@ -168,11 +164,11 @@ class DSTouchable extends StatelessWidget {
         onHighlightChanged: onHighlightChanged,
         onHover: onHover,
         mouseCursor: mouseCursor,
-        focusColor: focusColor,
-        hoverColor: hoverColor,
-        highlightColor: highlightColor,
+        focusColor: focusColor ?? _theme.focusColor,
+        hoverColor: hoverColor ?? _theme.hoverColor,
+        highlightColor: highlightColor ?? _theme.highlightColor,
         overlayColor: overlayColor,
-        splashColor: splashColor,
+        splashColor: splashColor ?? _theme.splashColor,
         splashFactory: splashFactory,
         radius: radius,
         borderRadius: borderRadius,

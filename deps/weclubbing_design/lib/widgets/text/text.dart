@@ -29,8 +29,7 @@ class DSText extends GetView<ThemeController> {
     this.semanticsLabel,
     this.textWidthBasis,
     this.textHeightBehavior,
-  })  : assert(data != null || textSpan != null),
-        super(key: key);
+  }) : super(key: key);
 
   ///
   final String? data;
@@ -86,35 +85,44 @@ class DSText extends GetView<ThemeController> {
     TextStyle value;
     final textStyles = themeConfig.textStyles;
     switch (type) {
-      case DSTextType.t10:
+      case DSTextType.largeTitle:
         value = textStyles.largeTitle;
         break;
-      case DSTextType.t9:
+      case DSTextType.title1:
         value = textStyles.title1;
         break;
-      case DSTextType.t8:
+      case DSTextType.title2:
         value = textStyles.title2;
         break;
-      case DSTextType.t7:
+      case DSTextType.title3:
         value = textStyles.title3;
         break;
-      case DSTextType.t6:
+      case DSTextType.title4:
         value = textStyles.title4;
         break;
-      case DSTextType.t5:
+      case DSTextType.title5:
         value = textStyles.title5;
         break;
-      case DSTextType.t4:
+      case DSTextType.headline:
         value = textStyles.headline;
         break;
-      case DSTextType.t3:
+      case DSTextType.body:
         value = textStyles.body;
         break;
-      case DSTextType.t2:
+      case DSTextType.callout:
         value = textStyles.callout;
         break;
-      case DSTextType.t1:
+      case DSTextType.subheadline:
         value = textStyles.subheadline;
+        break;
+      case DSTextType.footnote:
+        value = textStyles.footnote;
+        break;
+      case DSTextType.caption1:
+        value = textStyles.caption1;
+        break;
+      case DSTextType.caption2:
+        value = textStyles.caption2;
         break;
       default:
         value = const TextStyle();
@@ -145,7 +153,7 @@ class DSText extends GetView<ThemeController> {
       );
     }
     return Text(
-      data!,
+      data ?? '',
       key: key,
       style: styleFromType.merge(style),
       strutStyle: strutStyle,
