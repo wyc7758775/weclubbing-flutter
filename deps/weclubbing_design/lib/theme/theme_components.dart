@@ -80,7 +80,7 @@ class ThemeComponents {
   /// 图标规范
   final DSIconTheme iconTheme;
 
-  // /// 图片规范
+  /// 图片规范
   final DSImageTheme imageTheme;
 
   // /// 轻提示规范
@@ -230,7 +230,7 @@ class ThemeComponents {
         // "DSCellGroupTheme": cellGroupTheme,
         // "DSCellTheme": cellTheme,
         "DSIconTheme": iconTheme,
-        // "DSImageTheme": imageTheme,
+        "DSImageTheme": imageTheme,
         // "DSToastTheme": toastTheme,
         // "DSPopupTheme": popupTheme,
         //

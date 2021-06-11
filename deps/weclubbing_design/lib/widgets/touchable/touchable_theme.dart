@@ -11,19 +11,19 @@ class DSTouchableTheme {
     this.splashColor,
   });
 
-  ///
+  /// 背景颜色
   final Color? color;
 
-  ///
+  /// web 焦点颜色
   final Color? focusColor;
 
-  ///
+  /// web 悬停颜色
   final Color? hoverColor;
 
-  ///
+  /// 高亮颜色
   final Color? highlightColor;
 
-  ///
+  /// 涟漪颜色
   final Color? splashColor;
 
   /// 复制

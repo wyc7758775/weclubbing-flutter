@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../weclubbing_design.dart';
+import 'package:weclubbing_design/helpers/extend_theme.dart';
 
 part 'icon_data.dart';
 
@@ -9,7 +9,7 @@ part 'icon_theme.dart';
 part 'icons.dart';
 
 /// 图标组件
-class DSIcon extends StatelessWidget {
+class DSIcon extends StatelessWidget with ExtendThemeMixin<DSIconTheme> {
   /// 构造
   const DSIcon(
     this.icon, {
@@ -17,11 +17,9 @@ class DSIcon extends StatelessWidget {
     this.dot = false,
     this.badge,
     this.color,
-    this.size = 16,
+    this.size,
     this.semanticLabel,
     this.textDirection = TextDirection.rtl,
-    this.onPress,
-    this.onLongPress,
   }) : super(key: key);
 
   /// icon 源数据
@@ -45,29 +43,15 @@ class DSIcon extends StatelessWidget {
   /// 方向
   final TextDirection textDirection;
 
-  /// 点击回调
-  final VoidCallback? onPress;
-
-  /// 长按回调
-  final VoidCallback? onLongPress;
-
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    final iconElement = Icon(
+    return Icon(
       icon,
-      size: size,
+      size: size ?? componentTheme.iconSize16,
       color: color,
       semanticLabel: semanticLabel,
       textDirection: textDirection,
     );
-    if (onPress != null || onLongPress != null) {
-      return DSTouchable(
-        onPress: onPress,
-        onLongPress: onLongPress,
-        child: iconElement,
-      );
-    }
-    return iconElement;
   }
 }

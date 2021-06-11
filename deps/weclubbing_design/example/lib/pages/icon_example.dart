@@ -13,6 +13,7 @@ import '../constants/page_keys.dart';
 class TouchableExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final crossAxisCount = MediaQuery.of(context).size.width ~/ 80;
     final children = <Widget>[];
     icons.forEach(
       (key, value) => {
@@ -24,8 +25,6 @@ class TouchableExample extends StatelessWidget {
                 iconData,
                 color: Colors.blue,
                 size: 48,
-                onPress: () {},
-                onLongPress: () {},
               ));
             })
           }
@@ -38,7 +37,7 @@ class TouchableExample extends StatelessWidget {
       //   safeAreaInsetTop: true,
       // ),
       body: GridView.count(
-        crossAxisCount: 4,
+        crossAxisCount: crossAxisCount,
         children: children,
       ),
     );

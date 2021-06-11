@@ -31,49 +31,49 @@ class DSText extends GetView<ThemeController> {
     this.textHeightBehavior,
   }) : super(key: key);
 
-  ///
+  /// 文本
   final String? data;
 
-  ///
+  /// 文本集
   final InlineSpan? textSpan;
 
-  /// t10-1
+  /// 文本类型
   final DSTextType? type;
 
-  ///
+  /// 文本样式
   final TextStyle? style;
 
   ///
   final StrutStyle? strutStyle;
 
-  ///
+  /// 文本对齐
   final TextAlign? textAlign;
 
-  ///
+  /// 文本方向
   final TextDirection? textDirection;
 
-  ///
+  /// 语言
   final Locale? locale;
 
-  ///
+  /// 换行
   final bool? softWrap;
 
-  ///
+  /// 文本溢出
   final TextOverflow? overflow;
 
-  ///
+  /// 文本缩放
   final double? textScaleFactor;
 
-  ///
+  /// 最大行数
   final int? maxLines;
 
-  ///
+  /// 无障碍
   final String? semanticsLabel;
 
-  ///
+  /// 文本宽度基准
   final TextWidthBasis? textWidthBasis;
 
-  ///
+  /// 文本高度行为
   final ui.TextHeightBehavior? textHeightBehavior;
 
   /// 主题配置

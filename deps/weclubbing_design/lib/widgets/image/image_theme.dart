@@ -4,27 +4,27 @@ part of 'image.dart';
 class DSImageTheme {
   /// 构造
   const DSImageTheme({
-    required this.imagePlaceholderBackgroundColor,
-    required this.imageLoadingIconSize,
-    required this.imageLoadingIconColor,
-    required this.imageErrorIconSize,
-    required this.imageErrorIconColor,
+    this.imagePlaceholderBackgroundColor,
+    this.imageLoadingIconSize,
+    this.imageLoadingIconColor,
+    this.imageErrorIconSize,
+    this.imageErrorIconColor,
   });
 
   /// 占位背景颜色
-  final Color imagePlaceholderBackgroundColor;
+  final Color? imagePlaceholderBackgroundColor;
 
   /// 加载图片大小
-  final double imageLoadingIconSize;
+  final double? imageLoadingIconSize;
 
   /// 加载图片颜色
-  final Color imageLoadingIconColor;
+  final Color? imageLoadingIconColor;
 
   /// 出错图片大小
-  final double imageErrorIconSize;
+  final double? imageErrorIconSize;
 
   /// 加载图片颜色
-  final Color imageErrorIconColor;
+  final Color? imageErrorIconColor;
 
   /// 复制
   DSImageTheme copyWith({

@@ -2,7 +2,7 @@ part of 'icon.dart';
 
 /// 图标数据类
 class DSIconData extends IconData {
-  /// 初始化
+  /// 构造
   const DSIconData(
     int codePoint, {
     String? fontFamily,

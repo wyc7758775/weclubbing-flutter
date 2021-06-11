@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 
 import '../../helpers/extend_theme.dart';
 
@@ -8,17 +9,42 @@ import '../../weclubbing_design.dart';
 
 part 'image_theme.dart';
 
-part 'image_styles.dart';
-
 /// 图片
-class DSImage extends StatelessWidget {
+class DSImage extends StatelessWidget with ExtendThemeMixin<DSImageTheme> {
   /// 初始化
   const DSImage(
     this.src, {
     Key? key,
-    this.fit = BoxFit.fill,
+
+    /// CachedNetworkImage
+    this.httpHeaders,
+    this.imageBuilder,
+    this.placeholder,
+    // this.progressIndicatorBuilder,
+    this.errorWidget,
+    this.fadeOutDuration = Duration.zero,
+    this.fadeOutCurve = Curves.easeOut,
+    this.fadeInDuration = Duration.zero,
+    this.fadeInCurve = Curves.easeIn,
     this.width,
     this.height,
+    this.fit = BoxFit.fill,
+    this.alignment = Alignment.center,
+    this.repeat = ImageRepeat.noRepeat,
+    this.matchTextDirection = false,
+    this.cacheManager,
+    this.useOldImageOnUrlChange = false,
+    this.color,
+    this.filterQuality = FilterQuality.low,
+    this.colorBlendMode,
+    this.placeholderFadeInDuration,
+    this.memCacheWidth,
+    this.memCacheHeight,
+    this.cacheKey,
+    this.maxWidthDiskCache,
+    this.maxHeightDiskCache,
+
+    /// custom
     this.radius = 0,
     this.round = false,
     this.showProgress = false,
@@ -28,24 +54,91 @@ class DSImage extends StatelessWidget {
     this.errorIcon = DSIcons.photoFail,
     this.progressWidget,
     this.loadingWidget,
-    this.errorWidget,
-    this.onPress,
-    this.onLongPress,
     this.theme,
-    this.styles,
   }) : super(key: key);
 
   /// 链接
   final String src;
 
-  /// 填充模式
-  final BoxFit fit;
+  /// 缓存
+  final BaseCacheManager? cacheManager;
+
+  /// 缓存关键字
+  final String? cacheKey;
+
+  /// 自定义构建渲染
+  final ImageWidgetBuilder? imageBuilder;
+
+  /// 覆盖层
+  final PlaceholderWidgetBuilder? placeholder;
+
+  /// 下载进度构建渲染
+  // final ProgressIndicatorBuilder? progressIndicatorBuilder;
+
+  /// 错误构建渲染
+  final LoadingErrorWidgetBuilder? errorWidget;
+
+  /// 覆盖物淡入动画时间
+  final Duration? placeholderFadeInDuration;
+
+  /// 覆盖物淡出动画时间
+  final Duration? fadeOutDuration;
+
+  ///
+  final Curve fadeOutCurve;
+
+  /// 淡入动画时间
+  final Duration fadeInDuration;
+
+  ///
+  final Curve fadeInCurve;
 
   /// 宽度
   final double? width;
 
   /// 高度
   final double? height;
+
+  /// 适配
+  final BoxFit? fit;
+
+  /// 定位
+  final Alignment alignment;
+
+  /// 重复
+  final ImageRepeat repeat;
+
+  ///
+  final bool matchTextDirection;
+
+  /// 网络请求头
+  final Map<String, String>? httpHeaders;
+
+  /// 是否使用旧图片
+  final bool useOldImageOnUrlChange;
+
+  /// 颜色
+  final Color? color;
+
+  /// 颜色混合模式
+  final BlendMode? colorBlendMode;
+
+  /// 图片质量
+  final FilterQuality filterQuality;
+
+  /// 缓存宽度
+  final int? memCacheWidth;
+
+  /// 缓存高度
+  final int? memCacheHeight;
+
+  /// 缓存最大宽度
+  final int? maxWidthDiskCache;
+
+  /// 缓存最大高度
+  final int? maxHeightDiskCache;
+
+  /// custom
 
   /// 圆角大小
   final double radius;
@@ -74,23 +167,11 @@ class DSImage extends StatelessWidget {
   /// 加载时提示的组件
   final Widget? loadingWidget;
 
-  /// 失败时提示的组件
-  final Widget? errorWidget;
-
-  /// 点击回调
-  final VoidCallback? onPress;
-
-  /// 长按回调
-  final VoidCallback? onLongPress;
-
   /// 自定义主题
   final DSImageTheme? theme;
 
-  /// 自定义样式
-  final DSImageStyles? styles;
-
-  /// 当前组件样式(Null Safety)
-  DSImageStyles get _styles => styles ?? DSImageStyles(theme: theme);
+  /// 合并主题
+  DSImageTheme get _theme => componentTheme.merge(theme);
 
   /// 是否展示下载进度
   bool get hasProgress => showProgress && progressWidget != null;
@@ -98,49 +179,69 @@ class DSImage extends StatelessWidget {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    final imageElement = CachedNetworkImage(
-      fit: fit,
-      width: _styles.width ?? width,
-      height: _styles.height ?? height,
+    return CachedNetworkImage(
       imageUrl: src,
-      placeholder: hasProgress || !showLoading ? null : renderLoading,
-      progressIndicatorBuilder: hasProgress ? renderProgress : null,
+      httpHeaders: httpHeaders,
+      imageBuilder: imageBuilder,
+      placeholder: renderPlaceholder,
+      // progressIndicatorBuilder: renderProgressIndicator,
       errorWidget: renderError,
-      fadeOutDuration: Duration.zero,
-      fadeInDuration: Duration.zero,
+      fadeOutDuration: fadeOutDuration,
+      fadeOutCurve: fadeOutCurve,
+      fadeInDuration: fadeInDuration,
+      fadeInCurve: fadeInCurve,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+      matchTextDirection: matchTextDirection,
+      cacheManager: cacheManager,
+      useOldImageOnUrlChange: useOldImageOnUrlChange,
+      color: color,
+      filterQuality: filterQuality,
+      colorBlendMode: colorBlendMode,
+      placeholderFadeInDuration: placeholderFadeInDuration,
+      memCacheWidth: memCacheWidth,
+      memCacheHeight: memCacheHeight,
+      cacheKey: cacheKey,
+      maxWidthDiskCache: maxWidthDiskCache,
+      maxHeightDiskCache: maxHeightDiskCache,
     );
-    if (onPress != null || onLongPress != null) {
-      return DSTouchable(
-        onPress: onPress,
-        onLongPress: onLongPress,
-        child: imageElement,
+  }
+
+  /// 下载进度
+  // Widget renderProgressIndicator(
+  //   BuildContext context,
+  //   String url,
+  //   DownloadProgress progress,
+  // ) {
+  //   if (progressIndicatorBuilder != null) {
+  //     progressIndicatorBuilder!(context, url, progress);
+  //   }
+  //   if (hasProgress) {}
+  //   return const SizedBox();
+  // }
+
+  /// 覆盖物
+  Widget renderPlaceholder(
+    BuildContext context,
+    String url,
+  ) {
+    if (placeholder != null) {
+      return placeholder!(context, url);
+    }
+    if (hasProgress || !showLoading) {
+      if (loadingWidget != null) {
+        return loadingWidget!;
+      }
+      return DSIcon(
+        loadingIcon,
+        size: _theme.imageLoadingIconSize,
+        color: _theme.imageLoadingIconColor,
       );
     }
-    return imageElement;
-  }
-
-  /// TODO 下载进度
-  Widget renderProgress(
-    BuildContext context,
-    String url,
-    DownloadProgress progress,
-  ) {
     return const SizedBox();
-  }
-
-  /// 加载中
-  Widget renderLoading(
-    BuildContext context,
-    String url,
-  ) {
-    if (loadingWidget != null) {
-      return loadingWidget!;
-    }
-    return DSIcon(
-      loadingIcon,
-      size: _styles.activeTheme.imageLoadingIconSize,
-      color: _styles.activeTheme.imageLoadingIconColor,
-    );
   }
 
   /// 失败
@@ -150,12 +251,12 @@ class DSImage extends StatelessWidget {
     dynamic error,
   ) {
     if (errorWidget != null) {
-      return errorWidget!;
+      return errorWidget!(context, url, error);
     }
     return DSIcon(
       errorIcon,
-      size: _styles.activeTheme.imageLoadingIconSize,
-      color: _styles.activeTheme.imageLoadingIconColor,
+      size: _theme.imageLoadingIconSize,
+      color: _theme.imageLoadingIconColor,
     );
   }
 }
