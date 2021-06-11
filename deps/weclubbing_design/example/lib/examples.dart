@@ -199,10 +199,10 @@ const List<ExampleModel> examples = [
   //   "IndexBar 索引栏",
   //   DesignWidgetExamplePageKeys.designWidgetIndexBarExample,
   // ),
-  // ExampleModel(
-  //   'NavBar 导航栏',
-  //   DesignWidgetExamplePageKeys.designWidgetNavBarExample,
-  // ),
+  ExampleModel(
+    'NavBar 导航栏',
+    DesignWidgetExamplePageKeys.designWidgetNavBarExample,
+  ),
   // ExampleModel(
   //   'Sidebar 侧边导航',
   //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,

@@ -57,10 +57,7 @@ class DSTouchableTheme {
   /// 属性值
   T? keyValue<T>(String key) {
     final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+    return map[key] as T;
   }
 
   /// 序列化

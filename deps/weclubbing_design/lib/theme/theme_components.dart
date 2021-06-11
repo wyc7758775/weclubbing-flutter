@@ -58,7 +58,7 @@ class ThemeComponents {
     //
     // /// Navigation Components(导航组件)
     // required this.gridTheme,
-    // required this.navBarTheme,
+    required this.navBarTheme,
     // required this.sidebarTheme,
     // required this.tabBarTheme,
     // required this.treeSelectTheme,
@@ -203,10 +203,10 @@ class ThemeComponents {
   //
   // /// 宫格规范
   // final DSGridTheme gridTheme;
-  //
-  // /// 导航栏规范
-  // final DSNavBarTheme navBarTheme;
-  //
+
+  /// 导航栏规范
+  final DSNavBarTheme navBarTheme;
+
   // /// 侧边导航
   // final DSSidebarTheme sidebarTheme;
   //
@@ -278,7 +278,7 @@ class ThemeComponents {
         //
         // /// Navigation Components(导航组件)
         // "DSGridTheme": gridTheme,
-        // "DSNavBarTheme": navBarTheme,
+        "DSNavBarTheme": navBarTheme,
         // "DSSidebarTheme": sidebarTheme,
         // "DSTabBarTheme": tabBarTheme,
         // "DSTreeSelectTheme": treeSelectTheme,

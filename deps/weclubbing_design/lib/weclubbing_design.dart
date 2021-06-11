@@ -269,11 +269,10 @@ export 'widgets/button/button.dart';
 // export 'widgets/index_bar/index_bar.dart';
 // export 'widgets/index_bar/index_bar_styles.dart';
 // export 'widgets/index_bar/index_bar_theme.dart';
-//
-// /// NavBar 导航栏
-// export 'widgets/nav_bar/nav_bar_theme.dart';
-// export 'widgets/nav_bar/nav_bar_styles.dart';
-// export 'widgets/nav_bar/nav_bar.dart';
+
+/// NavBar 导航栏
+export 'widgets/nav_bar/nav_bar.dart';
+
 //
 // /// Sidebar 侧边导航
 // export 'widgets/sidebar/sidebar.dart';
