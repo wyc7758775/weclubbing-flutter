@@ -87,34 +87,34 @@ class DSText extends GetView<ThemeController> {
     final textStyles = themeConfig.textStyles;
     switch (type) {
       case DSTextType.t10:
-        value = textStyles.t10;
+        value = textStyles.largeTitle;
         break;
       case DSTextType.t9:
-        value = textStyles.t9;
+        value = textStyles.title1;
         break;
       case DSTextType.t8:
-        value = textStyles.t8;
+        value = textStyles.title2;
         break;
       case DSTextType.t7:
-        value = textStyles.t7;
+        value = textStyles.title3;
         break;
       case DSTextType.t6:
-        value = textStyles.t6;
+        value = textStyles.title4;
         break;
       case DSTextType.t5:
-        value = textStyles.t5;
+        value = textStyles.title5;
         break;
       case DSTextType.t4:
-        value = textStyles.t4;
+        value = textStyles.headline;
         break;
       case DSTextType.t3:
-        value = textStyles.t3;
+        value = textStyles.body;
         break;
       case DSTextType.t2:
-        value = textStyles.t2;
+        value = textStyles.callout;
         break;
       case DSTextType.t1:
-        value = textStyles.t1;
+        value = textStyles.subheadline;
         break;
       default:
         value = const TextStyle();

@@ -3,19 +3,143 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 /// 触摸点击组件
-class DSTouchable extends StatefulWidget {
+class DSTouchable extends StatelessWidget {
   /// 构造
   const DSTouchable({
     Key? key,
+
+    /// Ink
+    this.color,
+    this.padding,
+    this.decoration,
+    this.width,
+    this.height,
+
+    /// InkWell
+    this.onTap,
+    this.onDoubleTap,
+    this.onLongPress,
+    this.onTapDown,
+    this.onTapCancel,
+    this.onHighlightChanged,
+    this.onHover,
+    this.mouseCursor,
+    this.focusColor,
+    this.hoverColor,
+    this.highlightColor,
+    this.overlayColor,
+    this.splashColor,
+    this.splashFactory,
+    this.radius,
+    this.borderRadius,
+    this.customBorder,
+    this.enableFeedback = true,
+    this.excludeFromSemantics = false,
+    this.focusNode,
+    this.canRequestFocus = true,
+    this.onFocusChange,
+    this.autofocus = false,
+    required this.child,
+
+    ///
+    this.onPress,
     this.activeOpacity = 0.2,
     this.underlayColor = Colors.transparent,
     this.border,
-    this.borderRadius,
-    this.onPress,
-    this.onLongPress,
-    required this.child,
   })  : assert(activeOpacity >= 0.0 && activeOpacity <= 1.0),
         super(key: key);
+
+  /// Ink
+  final Color? color;
+
+  ///
+  final EdgeInsetsGeometry? padding;
+
+  ///
+  final Decoration? decoration;
+
+  ///
+  final double? width;
+
+  ///
+  final double? height;
+
+  /// InkWell
+  final GestureTapCallback? onTap;
+
+  ///
+  final GestureTapCallback? onDoubleTap;
+
+  ///
+  final GestureLongPressCallback? onLongPress;
+
+  ///
+  final GestureTapDownCallback? onTapDown;
+
+  ///
+  final GestureTapCancelCallback? onTapCancel;
+
+  ///
+  final ValueChanged<bool>? onHighlightChanged;
+
+  ///
+  final ValueChanged<bool>? onHover;
+
+  ///
+  final MouseCursor? mouseCursor;
+
+  ///
+  final Color? focusColor;
+
+  ///
+  final Color? hoverColor;
+
+  ///
+  final Color? highlightColor;
+
+  ///
+  final MaterialStateProperty<Color?>? overlayColor;
+
+  ///
+  final Color? splashColor;
+
+  ///
+  final InteractiveInkFeatureFactory? splashFactory;
+
+  ///
+  final double? radius;
+
+  ///
+  final BorderRadius? borderRadius;
+
+  ///
+  final ShapeBorder? customBorder;
+
+  ///
+  final bool enableFeedback;
+
+  ///
+  final bool excludeFromSemantics;
+
+  ///
+  final FocusNode? focusNode;
+
+  ///
+  final bool canRequestFocus;
+
+  ///
+  final ValueChanged<bool>? onFocusChange;
+
+  ///
+  final bool autofocus;
+
+  ///
+  final Widget child;
+
+  /// custom
+  /// 点击
+
+  final GestureTapCallback? onPress;
 
   /// 点击透明度
   final double activeOpacity;
@@ -26,197 +150,41 @@ class DSTouchable extends StatefulWidget {
   /// 边框
   final BoxBorder? border;
 
-  /// 圆角
-  final BorderRadiusGeometry? borderRadius;
-
-  /// 点击回调
-  final VoidCallback? onPress;
-
-  /// 长按回调
-  final VoidCallback? onLongPress;
-
-  /// 子元素
-  final Widget child;
-
-  /// 是否点击失效
-  bool get disabledPress => onPress == null;
-
-  /// 是否长按失效
-  bool get disabledLongPress => onLongPress == null;
-
-  /// 是否失效
-  bool get disabled => disabledPress && disabledLongPress;
-
-  /// 创建状态
-  @override
-  _DSTouchableState createState() => _DSTouchableState();
-}
-
-class _DSTouchableState extends State<DSTouchable>
-    with SingleTickerProviderStateMixin {
-  /// 动画时间设置
-  static const Duration kFadeOutDuration = Duration(milliseconds: 10);
-  static const Duration kFadeInDuration = Duration(milliseconds: 100);
-
-  /// 动画控制器
-  late AnimationController _animationController;
-
-  /// 透明插值
-  final Tween<double> _opacityTween = Tween<double>(begin: 1.0, end: 0.0);
-
-  /// 透明动画
-  late Animation<double> _opacityAnimation;
-
-  /// 颜色插值
-  final DecorationTween _backgroundColorTween = DecorationTween(
-    begin: const BoxDecoration(
-      color: Colors.transparent,
-    ),
-    end: const BoxDecoration(
-      color: Colors.transparent,
-      // No shadow.
-    ),
-  );
-
-  /// 背景颜色动画
-  late Animation<Decoration> _backgroundColorAnimation;
-
-  /// 是否按压
-  bool _isHeldDown = false;
-
-  /// 是否长按
-  bool _isLongPress = false;
-
-  /// 初始化状态
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 200),
-      value: 0.0,
-      vsync: this,
-    );
-    _opacityAnimation = _opacityTween.animate(CurvedAnimation(
-      parent: _animationController,
-      curve: const Interval(0.0, 1.0),
-    ));
-    _backgroundColorAnimation =
-        _backgroundColorTween.animate(_animationController);
-    _setTween();
-  }
-
-  /// 更新组件
-  @override
-  void didUpdateWidget(DSTouchable old) {
-    super.didUpdateWidget(old);
-    _setTween();
-  }
-
-  /// 销毁组件
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
-
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    /// 渲染
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: !widget.disabled ? _handlePressDown : null,
-      onTapUp: !widget.disabled ? _handlePressUp : null,
-      onTapCancel: !widget.disabled ? _handlePressCancel : null,
-      onLongPressStart:
-          !widget.disabledLongPress ? _handleLongPressStart : null,
-      onLongPressUp: !widget.disabledLongPress ? _handleLongPressUp : null,
-      onTap: widget.onPress,
-      onLongPress: widget.onLongPress,
-      child: Semantics(
-        button: true,
-        child: FadeTransition(
-          opacity: _opacityAnimation,
-          child: DecoratedBoxTransition(
-            decoration: _backgroundColorAnimation,
-            child: widget.child,
-          ),
-        ),
+    return Ink(
+      color: color,
+      padding: padding,
+      decoration: decoration,
+      width: width,
+      height: height,
+      child: InkWell(
+        onTap: onPress ?? onTap,
+        onDoubleTap: onDoubleTap,
+        onLongPress: onLongPress,
+        onTapDown: onTapDown,
+        onTapCancel: onTapCancel,
+        onHighlightChanged: onHighlightChanged,
+        onHover: onHover,
+        mouseCursor: mouseCursor,
+        focusColor: focusColor,
+        hoverColor: hoverColor,
+        highlightColor: highlightColor,
+        overlayColor: overlayColor,
+        splashColor: splashColor,
+        splashFactory: splashFactory,
+        radius: radius,
+        borderRadius: borderRadius,
+        customBorder: customBorder,
+        enableFeedback: enableFeedback,
+        excludeFromSemantics: excludeFromSemantics,
+        focusNode: focusNode,
+        canRequestFocus: canRequestFocus,
+        onFocusChange: onFocusChange,
+        autofocus: autofocus,
+        child: child,
       ),
     );
-  }
-
-  /// 设置插值
-  void _setTween() {
-    _opacityTween.begin = 1.0;
-    _opacityTween.end = widget.activeOpacity;
-
-    _backgroundColorTween.begin = BoxDecoration(
-      color: Colors.transparent,
-      border: widget.border,
-      borderRadius: widget.borderRadius,
-    );
-    _backgroundColorTween.end = BoxDecoration(
-      color: widget.underlayColor,
-      border: widget.border,
-      borderRadius: widget.borderRadius,
-    );
-  }
-
-  /// 点击按下回调
-  void _handlePressDown(TapDownDetails event) {
-    if (!_isHeldDown) {
-      _isHeldDown = true;
-      _animate();
-    }
-  }
-
-  /// 点击松开回调
-  void _handlePressUp(TapUpDetails event) {
-    if (_isHeldDown) {
-      _isHeldDown = false;
-      _animate();
-    }
-  }
-
-  /// 点击取消回调
-  void _handlePressCancel() {
-    // TODO 延迟回调
-    Future.delayed(const Duration(milliseconds: 10), () {
-      if (_isHeldDown && !_isLongPress) {
-        _isHeldDown = false;
-        _animate();
-      }
-    });
-  }
-
-  /// 长按开始回调
-  void _handleLongPressStart(LongPressStartDetails d) {
-    _isLongPress = true;
-  }
-
-  /// 长按松开回调
-  void _handleLongPressUp() {
-    if (_isHeldDown && _isLongPress) {
-      _isLongPress = false;
-      _isHeldDown = false;
-      _animate();
-    }
-  }
-
-  /// 动画
-  void _animate() {
-    if (!mounted || _animationController.isAnimating) {
-      return;
-    }
-    final bool wasHeldDown = _isHeldDown;
-    final TickerFuture ticker = wasHeldDown
-        ? _animationController.animateTo(1.0, duration: kFadeOutDuration)
-        : _animationController.animateTo(0.0, duration: kFadeInDuration);
-    ticker.then<void>((void value) {
-      if (mounted && wasHeldDown != _isHeldDown) {
-        _animate();
-      }
-    });
   }
 }

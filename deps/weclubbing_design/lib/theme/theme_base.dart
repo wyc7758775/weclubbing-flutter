@@ -4,101 +4,79 @@ import 'package:flutter/material.dart';
 
 /// 设计规范-视觉-基础规范
 class ThemeBase {
-  /// 渐变
-  // Gradient gradient;
-
-  /// 组件颜色
-  final Color textColor;
-  final Color activeColor;
-  final double activeOpacity;
-  final double disabledOpacity;
-  final Color backgroundColor;
-  final Color textLinkColor;
-
-  /// 间隔
-  final double spaceXs2;
-  final double spaceXs1;
-  final double spaceXs;
-  final double spaceSm;
-  final double spaceMd;
-  final double spaceLg;
+  /// 构造
+  ThemeBase({
+    required this.fontFamily,
+    required this.fontSize10,
+    required this.fontSize11,
+    required this.fontSize12,
+    required this.fontSize13,
+    required this.fontSize14,
+    required this.fontSize15,
+    required this.fontSize18,
+    required this.fontWeightMedium,
+    required this.fontWeightBold,
+    required this.lineHeight15,
+    required this.lineHeight17,
+    required this.lineHeight20,
+    required this.lineHeight22,
+    required this.lineHeight24,
+    required this.largeRadius,
+    required this.mediumRadius,
+    required this.smallRadius,
+    required this.shadow,
+    required this.space2,
+    required this.space4,
+    required this.space8,
+    required this.space12,
+    required this.space16,
+    required this.space24,
+    required this.borderWidthBase,
+    required this.borderWidthHairline,
+  });
 
   /// 字体家族
   final String fontFamily;
 
   /// 字体大小
-  final double fontSizeXs2;
-  final double fontSizeXs1;
-  final double fontSizeXs;
-  final double fontSizeSm;
-  final double fontSizeMd;
-  final double fontSizeLg;
+  final double fontSize10;
+  final double fontSize11;
+  final double fontSize12;
+  final double fontSize13;
+  final double fontSize14;
+  final double fontSize15;
+  final double fontSize18;
 
   /// 字体厚度
-  final FontWeight fontWeightLight;
-  final FontWeight fontWeightNormal;
+  final FontWeight fontWeightMedium;
   final FontWeight fontWeightBold;
 
   /// 字体行高
-  // final double lineHeightXs2;
-  // final double lineHeightXs1;
-  // final double lineHeightXs;
-  // final double lineHeightSm;
-  // final double lineHeightMd;
-  // final double lineHeightLg;
+  final double lineHeight15;
+  final double lineHeight17;
+  final double lineHeight20;
+  final double lineHeight22;
+  final double lineHeight24;
 
-  /// 边框
-  final Color borderColor;
-  final double borderWidthBase;
-  final double borderWidthHairline;
-  final double borderRadiusSm;
-  final double borderRadiusMd;
-  final double borderRadiusLg;
-  final double borderRadiusMax;
+  /// 圆角
+  final double largeRadius;
+  final double mediumRadius;
+  final double smallRadius;
 
   /// 阴影
   final Shadow shadow;
 
-  /// 初始化
-  ThemeBase({
-    // required this.gradient,
-    required this.textColor,
-    required this.activeColor,
-    required this.activeOpacity,
-    required this.disabledOpacity,
-    required this.backgroundColor,
-    required this.textLinkColor,
-    required this.spaceXs2,
-    required this.spaceXs1,
-    required this.spaceXs,
-    required this.spaceSm,
-    required this.spaceMd,
-    required this.spaceLg,
-    required this.fontFamily,
-    required this.fontSizeXs2,
-    required this.fontSizeXs1,
-    required this.fontSizeXs,
-    required this.fontSizeSm,
-    required this.fontSizeMd,
-    required this.fontSizeLg,
-    required this.fontWeightLight,
-    required this.fontWeightNormal,
-    required this.fontWeightBold,
-    // required this.lineHeightXs2,
-    // required this.lineHeightXs1,
-    // required this.lineHeightXs,
-    // required this.lineHeightSm,
-    // required this.lineHeightMd,
-    // required this.lineHeightLg,
-    required this.borderColor,
-    required this.borderWidthBase,
-    required this.borderWidthHairline,
-    required this.borderRadiusSm,
-    required this.borderRadiusMd,
-    required this.borderRadiusLg,
-    required this.borderRadiusMax,
-    required this.shadow,
-  });
+  /// 间隔
+  final double space2;
+  final double space4;
+  final double space8;
+  final double space12;
+  final double space16;
+  final double space24;
+
+  /// 边框
+  final double borderWidthBase;
+  final double borderWidthHairline;
 
   /// 属性值
   T? keyValue<T>(String key) {
@@ -111,42 +89,32 @@ class ThemeBase {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-        // "gradient":gradient,
-        "textColor": textColor,
-        "activeColor": activeColor,
-        "activeOpacity": activeOpacity,
-        "disabledOpacity": disabledOpacity,
-        "backgroundColor": backgroundColor,
-        "textLinkColor": textLinkColor,
-        "spaceXs2": spaceXs2,
-        "spaceXs1": spaceXs1,
-        "spaceXs": spaceXs,
-        "spaceSm": spaceSm,
-        "spaceMd": spaceMd,
-        "spaceLg": spaceLg,
         "fontFamily": fontFamily,
-        "fontSizeXs2": fontSizeXs2,
-        "fontSizeXs1": fontSizeXs1,
-        "fontSizeXs": fontSizeXs,
-        "fontSizeSm": fontSizeSm,
-        "fontSizeMd": fontSizeMd,
-        "fontSizeLg": fontSizeLg,
-        "fontWeightLight": fontWeightLight,
-        "fontWeightNormal": fontWeightNormal,
+        "fontSize10": fontSize10,
+        "fontSize11": fontSize11,
+        "fontSize12": fontSize12,
+        "fontSize13": fontSize13,
+        "fontSize14": fontSize14,
+        "fontSize15": fontSize15,
+        "fontSize18": fontSize18,
+        "fontWeightMedium": fontWeightMedium,
         "fontWeightBold": fontWeightBold,
-        // "lineHeightXs2": lineHeightXs2,
-        // "lineHeightXs1": lineHeightXs1,
-        // "lineHeightXs": lineHeightXs,
-        // "lineHeightSm": lineHeightSm,
-        // "lineHeightMd": lineHeightMd,
-        // "lineHeightLg": lineHeightLg,
-        "borderColor": borderColor,
+        "lineHeight15": lineHeight15,
+        "lineHeight17": lineHeight17,
+        "lineHeight20": lineHeight20,
+        "lineHeight22": lineHeight22,
+        "lineHeight24": lineHeight24,
+        "largeRadius": largeRadius,
+        "mediumRadius": mediumRadius,
+        "smallRadius": smallRadius,
+        "shadow": shadow,
+        "space2": space2,
+        "space4": space4,
+        "space8": space8,
+        "space12": space12,
+        "space16": space16,
+        "space24": space24,
         "borderWidthBase": borderWidthBase,
         "borderWidthHairline": borderWidthHairline,
-        "borderRadiusSm": borderRadiusSm,
-        "borderRadiusMd": borderRadiusMd,
-        "borderRadiusLg": borderRadiusLg,
-        "borderRadiusMax": borderRadiusMax,
-        "shadow": shadow,
       };
 }

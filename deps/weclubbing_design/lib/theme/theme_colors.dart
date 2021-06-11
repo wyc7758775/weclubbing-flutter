@@ -6,46 +6,41 @@ class ThemeColors {
   ThemeColors({
     required this.primary,
     required this.secondary,
-    required this.black,
-    required this.white,
+    required this.gray,
     required this.gray_1,
     required this.gray_2,
     required this.gray_3,
     required this.gray_4,
-    required this.gray_5,
-    required this.gray_6,
+    required this.black2,
+    required this.black,
+    required this.white,
     required this.red,
-    required this.green,
-    required this.blue,
     required this.orange,
   });
 
-  /// 主要颜色
-  /// 主要品牌色
+  /// 掌创人生默认色
   final Color primary;
 
-  /// 次要颜色
-  /// 次要品牌色
+  /// 掌创人生默认辅助色
   final Color secondary;
 
-  /// 中性颜色
   /// 背景色
-  final Color gray_1;
-
-  /// 边框、线色
-  final Color gray_2;
-
-  /// 文字色，指 disable、提示文字等
-  final Color gray_3;
-
-  /// 文字色，指辅助、说明文字
   final Color gray_4;
 
+  /// 边框、线色
+  final Color gray_3;
+
+  /// 文字色，指 disable、提示文字等
+  final Color gray_2;
+
+  /// 文字色，指辅助、说明文字
+  final Color gray_1;
+
   /// 文字色，指主文字2
-  final Color gray_5;
+  final Color gray;
 
   /// 文字色，指主文字1
-  final Color gray_6;
+  final Color black2;
 
   /// 黑色
   final Color black;
@@ -53,19 +48,11 @@ class ThemeColors {
   /// 白色
   final Color white;
 
-  /// 功能颜色
-  final Color red; // 警示色，强调色，报错颜色
-  /// 成功色
-  final Color green;
+  /// 警示色，强调色，报错颜色
+  final Color red;
 
-  /// 主要色
-  final Color blue;
-
-  /// 辅助色，价格色，玩法tag色
+  /// 辅助色，价格色，玩法tag色，品牌色
   final Color orange;
-
-  /// 透明颜色
-  Color transparent = Colors.transparent; // 透明色
 
   /// 属性值
   T? keyValue<T>(String key) {
@@ -78,18 +65,17 @@ class ThemeColors {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
+        "primary": primary,
+        "secondary": secondary,
+        "gray_4": gray_4,
+        "gray_3": gray_3,
+        "gray_2": gray_2,
+        "gray_1": gray_1,
+        "gray": gray,
+        "black2": black2,
         "black": black,
         "white": white,
-        "gray_1": gray_1,
-        "gray_2": gray_2,
-        "gray_3": gray_3,
-        "gray_4": gray_4,
-        "gray_5": gray_5,
-        "gray_6": gray_6,
         "red": red,
-        "green": green,
-        "blue": blue,
         "orange": orange,
-        "transparent": transparent,
       };
 }

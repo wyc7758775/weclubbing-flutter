@@ -4,55 +4,57 @@ import 'package:flutter/material.dart';
 class ThemeTextStyles {
   /// 构造
   ThemeTextStyles({
-    required this.t10,
-    required this.t9,
-    required this.t8,
-    required this.t7,
-    required this.t6,
-    required this.t5,
-    required this.t4,
-    required this.t3,
-    required this.t2,
-    required this.t1,
+    required this.largeTitle,
+    required this.title1,
+    required this.title2,
+    required this.title3,
+    required this.title4,
+    required this.title5,
+    required this.headline,
+    required this.body,
+    required this.callout,
+    required this.subheadline,
+    required this.footnote,
+    required this.caption1,
+    required this.caption2,
   });
 
-  /// 超大标题
-  /// Bold 17pt 26H 600
-  final TextStyle t10;
+  /// Large Title 超大标题 Bold 18pt 24H 600
+  final TextStyle largeTitle;
 
-  /// 导航栏的文字
-  /// Medium 17pt 26H 500
-  final TextStyle t9;
+  /// Title1 标题一 Medium 18pt 24H 500
+  final TextStyle title1;
 
-  /// 模块标题
-  /// Bold 16pt 24H 600
-  final TextStyle t8;
+  /// Title2 标题二 Bold 15pt 24H 600
+  final TextStyle title2;
 
-  /// 着重强调文字+列表标题
-  /// Medium 16pt 24H 500
-  final TextStyle t7;
+  /// Title3 标题三 Medium 15pt 24H 500
+  final TextStyle title3;
 
-  /// 小模块标题+正文强调+重点阅读
-  /// Bold 14pt 22H 600
-  final TextStyle t6;
+  /// Title4 标题四 Bold 14pt 24H 600
+  final TextStyle title4;
 
-  /// 正文1 信息较多且需要多呈现时的正文使用
-  /// Medium 14pt 22H 500
-  final TextStyle t5;
+  /// Title5 标题五 Medium 14pt 24H 500
+  final TextStyle title5;
 
-  /// 正文2 信息较多且需要多呈现时的正文使用
-  /// Regular 14pt 22H 400
-  final TextStyle t4;
+  /// Headline Bold 13pt 22H 600
+  final TextStyle headline;
 
-  /// 辅助文字1 对主题进行释意的文字+协议条款文字等
-  /// Medium 12pt 20H 500
-  final TextStyle t3;
+  /// Body Medium 13pt 22H 500
+  final TextStyle body;
 
-  /// 辅助文字2 日期+辅助阅读展示
-  /// Medium 11pt 17H 500
-  final TextStyle t2;
+  /// Callout Bold 12pt 20H 600
+  final TextStyle callout;
 
-  /// 辅助文字3 最小阅读文字
-  /// Medium 10pt 15H 500
-  final TextStyle t1;
+  /// Subheadline Medium 12pt 20H 500
+  final TextStyle subheadline;
+
+  /// Footnote Bold 11pt 17H 600
+  final TextStyle footnote;
+
+  /// Caption1 Medium 11pt 17H 500
+  final TextStyle caption1;
+
+  /// Caption2 Medium 10pt 15H 500
+  final TextStyle caption2;
 }
