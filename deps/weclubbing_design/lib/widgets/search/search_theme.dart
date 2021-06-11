@@ -4,98 +4,94 @@ import 'package:flutter/material.dart';
 class DSSearchTheme {
   /// 构造
   DSSearchTheme({
-    required this.searchPadding,
-    required this.searchBackgroundColor,
-    required this.searchContentBackgroundColor,
-    required this.searchInputHeight,
-    required this.searchLabelPadding,
-    required this.searchLabelColor,
-    required this.searchLabelFontSize,
-    required this.searchLeftIconColor,
-    required this.searchActionPadding,
-    required this.searchActionTextColor,
-    required this.searchActionFontSize,
+    this.padding,
+    this.color,
+    this.backgroundColor,
+    this.height,
+    this.labelPadding,
+    this.labelColor,
+    this.labelSize,
+    this.iconColor,
+    this.iconSize,
+    this.clearSize,
+    this.clearColor,
   });
 
   /// 内边距
-  final double searchPadding;
+  final double? padding;
 
   /// 背景颜色
-  final Color searchBackgroundColor;
+  final Color? color;
 
   /// 内容背景颜色
-  final Color searchContentBackgroundColor;
+  final Color? backgroundColor;
 
   /// 输入框高度
-  final double searchInputHeight;
+  final double? height;
 
   /// 左侧文本内边距
-  final double searchLabelPadding;
+  final double? labelPadding;
 
   /// 左侧文本字体颜色
-  final Color searchLabelColor;
+  final Color? labelColor;
 
   /// 左侧文本字体大小
-  final double searchLabelFontSize;
+  final double? labelSize;
 
   /// 左侧图标颜色
-  final Color searchLeftIconColor;
+  final Color? iconColor;
 
-  /// 右侧文本内边距
-  final double searchActionPadding;
+  /// 左侧图标大小
+  final double? iconSize;
 
-  /// 右侧文本字体颜色
-  final Color searchActionTextColor;
+  /// 清除按钮大小
+  final double? clearSize;
 
-  /// 右侧文本字体大小
-  final double searchActionFontSize;
+  /// 清除按钮颜色
+  final Color? clearColor;
 
   /// 复制
-  DSSearchTheme copyWith({
-    double? searchPadding,
-    Color? searchBackgroundColor,
-    Color? searchContentBackgroundColor,
-    double? searchInputHeight,
-    double? searchLabelPadding,
-    Color? searchLabelColor,
-    double? searchLabelFontSize,
-    Color? searchLeftIconColor,
-    double? searchActionPadding,
-    Color? searchActionTextColor,
-    double? searchActionFontSize,
-  }) {
+  DSSearchTheme copyWith(
+      {double? padding,
+      Color? color,
+      Color? backgroundColor,
+      double? height,
+      double? labelPadding,
+      Color? labelColor,
+      double? labelSize,
+      Color? iconColor,
+      double? iconSize,
+      double? clearSize,
+      Color? clearColor}) {
     return DSSearchTheme(
-      searchPadding: searchPadding ?? this.searchPadding,
-      searchBackgroundColor:
-          searchBackgroundColor ?? this.searchBackgroundColor,
-      searchContentBackgroundColor:
-          searchContentBackgroundColor ?? this.searchContentBackgroundColor,
-      searchInputHeight: searchInputHeight ?? this.searchInputHeight,
-      searchLabelPadding: searchLabelPadding ?? this.searchLabelPadding,
-      searchLabelColor: searchLabelColor ?? this.searchLabelColor,
-      searchLabelFontSize: searchLabelFontSize ?? this.searchLabelFontSize,
-      searchLeftIconColor: searchLeftIconColor ?? this.searchLeftIconColor,
-      searchActionPadding: searchActionPadding ?? this.searchActionPadding,
-      searchActionTextColor:
-          searchActionTextColor ?? this.searchActionTextColor,
-      searchActionFontSize: searchActionFontSize ?? this.searchActionFontSize,
+      padding: padding ?? this.padding,
+      color: color ?? this.color,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      height: height ?? this.height,
+      labelPadding: labelPadding ?? this.labelPadding,
+      labelColor: labelColor ?? this.labelColor,
+      labelSize: labelSize ?? this.labelSize,
+      iconColor: iconColor ?? this.iconColor,
+      iconSize: iconSize ?? this.iconSize,
+      clearSize: clearSize ?? this.clearSize,
+      clearColor: clearColor ?? this.clearColor,
     );
   }
 
   /// 合并
   DSSearchTheme merge(DSSearchTheme? other) {
     return copyWith(
-      searchPadding: other?.searchPadding,
-      searchBackgroundColor: other?.searchBackgroundColor,
-      searchContentBackgroundColor: other?.searchContentBackgroundColor,
-      searchInputHeight: other?.searchInputHeight,
-      searchLabelPadding: other?.searchLabelPadding,
-      searchLabelColor: other?.searchLabelColor,
-      searchLabelFontSize: other?.searchLabelFontSize,
-      searchLeftIconColor: other?.searchLeftIconColor,
-      searchActionPadding: other?.searchActionPadding,
-      searchActionTextColor: other?.searchActionTextColor,
-      searchActionFontSize: other?.searchActionFontSize,
+      padding: other?.padding,
+      color: color ?? other?.color,
+      backgroundColor: backgroundColor ?? other?.backgroundColor,
+      height: height ?? other?.height,
+      labelPadding: labelPadding ?? other?.labelPadding,
+      labelColor: labelColor ?? other?.labelColor,
+      labelSize: labelSize ?? other?.labelSize,
+      iconColor: iconColor ?? other?.iconColor,
+      iconSize: iconSize ?? other?.iconSize,
+      clearSize: clearSize ?? other?.clearSize,
+      clearColor: clearColor ?? other?.clearColor,
     );
   }
 
@@ -110,16 +106,16 @@ class DSSearchTheme {
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-        "searchPadding": searchPadding,
-        "searchBackgroundColor": searchBackgroundColor,
-        "searchContentBackgroundColor": searchContentBackgroundColor,
-        "searchInputHeight": searchInputHeight,
-        "searchLabelPadding": searchLabelPadding,
-        "searchLabelColor": searchLabelColor,
-        "searchLabelFontSize": searchLabelFontSize,
-        "searchLeftIconColor": searchLeftIconColor,
-        "searchActionPadding": searchActionPadding,
-        "searchActionTextColor": searchActionTextColor,
-        "searchActionFontSize": searchActionFontSize,
+        "padding": padding,
+        "color": color,
+        "backgroundColor": backgroundColor,
+        "height": height,
+        "labelPadding": labelPadding,
+        "labelColor": labelColor,
+        "labelSize": labelSize,
+        "iconColor": iconColor,
+        "iconSize": iconSize,
+        "clearSize": clearSize,
+        "clearColor": clearColor,
       };
 }
