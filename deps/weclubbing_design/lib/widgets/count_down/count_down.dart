@@ -1,129 +1,105 @@
-// import 'package:flutter/material.dart';
-//
-//
-//
-// import 'package:weclubbing/commons/helpers/helpers.dart';
-//
-// /// 倒计时
-// class DSCountdown extends StatefulWidget {
-//   /// 构造
-//   const DSCountdown({
-//     Key? key,
-//     required this.time,
-//     this.controller,
-//     this.format = "HH:mm:ss",
-//     this.autoStart = true,
-//     this.renderWidget,
-//     this.theme,
-//     this.styles,
-//   }) : super(key: key);
-//
-//   /// 倒计时时长
-//   final Duration time;
-//
-//   /// 控制器
-//   final DSCountdownController? controller;
-//
-//   /// 时间格式
-//   final String format;
-//
-//   /// 是否自动开始倒计时
-//   final bool autoStart;
-//
-//   /// 渲染子项
-//   final Widget Function(DateTime)? renderWidget;
-//
-//   /// 自定义主题
-//   final DSCountDownTheme? theme;
-//
-//   /// 自定义样式
-//   final DSCountDownStyles? styles;
-//
-//   /// 当前组件样式(Null Safety)
-//   DSCountDownStyles get _styles => styles ?? DSCountDownStyles(theme: theme);
-//
-//   @override
-//   _DSCountdownState createState() => _DSCountdownState();
-// }
-//
-// class _DSCountdownState extends State<DSCountdown> with WidgetsBindingObserver {
-//   late DSCountdownController _controller;
-//
-//   @override
-//   void initState() {
-//     super.initState();
-//     WidgetsBinding.instance!.addObserver(this);
-//     _initController();
-//   }
-//
-//   void _initController() {
-//     _controller = widget.controller ?? DSCountdownController();
-//     _controller.milliseconds = widget.time.inMilliseconds;
-//     _controller.addListener(() {
-//       setState(() {});
-//     });
-//     if (widget.autoStart) {
-//       _controller.isFinished = false;
-//       _controller.start();
-//     }
-//   }
-//
-//   @override
-//   void didUpdateWidget(DSCountdown oldWidget) {
-//     super.didUpdateWidget(oldWidget);
-//     if (oldWidget.controller != widget.controller ||
-//         oldWidget.time != widget.time) {
-//       if (oldWidget.controller == null) {
-//         _controller.dispose();
-//       }
-//       _initController();
-//     }
-//   }
-//
-//   /// 前后台切换
-//   @override
-//   void didChangeAppLifecycleState(AppLifecycleState state) {
-//     super.didChangeAppLifecycleState(state);
-//     switch (state) {
-//       case AppLifecycleState.inactive:
-//         // 后台
-//         _controller.pauseOnInactive();
-//         break;
-//       case AppLifecycleState.paused:
-//         // 后台
-//         _controller.pauseOnInactive();
-//         break;
-//       case AppLifecycleState.resumed:
-//         // 前台
-//         WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
-//           _controller.start();
-//         });
-//         break;
-//       case AppLifecycleState.detached:
-//         // 退出页面
-//         _controller.pause();
-//         break;
-//     }
-//   }
-//
-//   @override
-//   void dispose() {
-//     super.dispose();
-//     WidgetsBinding.instance!.removeObserver(this);
-//     if (widget.controller == null) {
-//       _controller.dispose();
-//     }
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final value = DateTime(0, 0, 0, 0, 0, 0, _controller.value);
-//     if (widget.renderWidget != null) {
-//       return widget.renderWidget!(value);
-//     }
-//     return DSTextView(
-//       text: value.format(format: widget.format),
-//       styles: widget._styles.getTextStyles(),
-//     );
-//   }
-// }
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+/// 倒计时
+class CountDown extends StatefulWidget {
+  /// 构造函数
+  const CountDown({Key? key}) : super(key: key);
+
+  @override
+  _CountDownState createState() => _CountDownState();
+}
+
+class _CountDownState extends State<CountDown> {
+  late Timer _timer;
+
+  ///
+  int currentTimer = 63;
+
+  ///
+  @override
+  void initState() {
+    super.initState();
+    startCountDown();
+  }
+
+  /// 启动倒计时
+  void startCountDown() {
+    _timer = Timer.periodic(
+      const Duration(milliseconds: 1000),
+      (timer) {
+        currentTimer--;
+        if (currentTimer == 0) {
+          _timer.cancel();
+        }
+
+        setState(() {});
+      },
+    );
+  }
+
+  ///
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: 100,
+      child: Text(
+        formatSeconds(currentTimer),
+      ),
+    );
+  }
+
+  /// 将秒数转化成时分秒
+  String formatSeconds(int value) {
+    var secondTime = value; // 秒
+    var minuteTime = 0; // 分
+    var hourTime = 0; // 小时
+    if (secondTime > 60) {
+      //如果秒数大于60，将秒数转换成整数
+      //获取分钟，除以60取整数，得到整数分钟
+      minuteTime = secondTime ~/ 60;
+      //获取秒数，秒数取佘，得到整数秒数
+      secondTime = (secondTime % 60).toInt();
+      //如果分钟大于60，将分钟转换成小时
+      if (minuteTime > 60) {
+        //获取小时，获取分钟除以60，得到整数小时
+        hourTime = minuteTime ~/ 60;
+        //获取小时后取佘的分，获取分钟除以60取佘的分
+        minuteTime = (minuteTime % 60).toInt();
+      }
+    }
+    var result = "";
+
+    if (secondTime < 10) {
+      result = "0${secondTime.toInt()}秒";
+    } else {
+      result = "${secondTime.toInt()}秒";
+    }
+
+    if (minuteTime == 0) {
+      result = "00分$result";
+    } else if (minuteTime < 10) {
+      result = "${"0${minuteTime.toInt()}分"}$result";
+    } else {
+      result = "${"${minuteTime.toInt()}分"}$result";
+    }
+
+    if (hourTime == 0) {
+      result = "00时$result";
+    } else if (hourTime < 10) {
+      result = "${"0${hourTime.toInt()}时"}$result";
+    } else {
+      result = "${"${hourTime.toInt()}时"}$result";
+    }
+
+    return result;
+  }
+}
