@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart' as material;
+part of 'icon.dart';
 
 /// 图标数据类
-class DSIconData extends material.IconData {
-  /// 初始化
+class DSIconData extends IconData {
+  /// 构造
   const DSIconData(
     int codePoint, {
     String? fontFamily,
+    String? fontPackage,
   }) : super(
           codePoint,
           fontFamily: fontFamily ?? "vantIcon",
+          fontPackage: fontPackage ?? 'weclubbing_design',
         );
 }

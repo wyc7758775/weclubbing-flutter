@@ -1,34 +1,43 @@
 part of 'text.dart';
 
 ///
-enum DSTextViewType {
+enum DSTextType {
   ///
-  t10,
+  largeTitle,
 
   ///
-  t9,
+  title1,
 
   ///
-  t8,
+  title2,
 
   ///
-  t7,
+  title3,
 
   ///
-  t6,
+  title4,
 
   ///
-  t5,
+  title5,
 
   ///
-  t4,
+  headline,
 
   ///
-  t3,
+  body,
 
   ///
-  t2,
+  callout,
 
   ///
-  t1,
+  subheadline,
+
+  ///
+  footnote,
+
+  ///
+  caption1,
+
+  ///
+  caption2,
 }

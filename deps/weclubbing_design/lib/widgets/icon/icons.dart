@@ -1,8 +1,6 @@
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
-
-import 'icon_data.dart';
+part of 'icon.dart';
 
 /// 图标集
 class DSIcons {

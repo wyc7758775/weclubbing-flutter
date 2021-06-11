@@ -1,36 +1,38 @@
+part of 'icon.dart';
+
 /// 设计规范-组件规范-图标规范
 class DSIconTheme {
   /// 构造
-  DSIconTheme({
-    required this.iconSize12,
-    required this.iconSize16,
-    required this.iconSize20,
-    required this.iconSize24,
-    required this.iconSize32,
-    required this.iconSize40,
-    required this.iconSize44,
+  const DSIconTheme({
+    this.iconSize12,
+    this.iconSize16,
+    this.iconSize20,
+    this.iconSize24,
+    this.iconSize32,
+    this.iconSize40,
+    this.iconSize44,
   });
 
   /// 12
-  final double iconSize12;
+  final double? iconSize12;
 
   /// 16
-  final double iconSize16;
+  final double? iconSize16;
 
   /// 20
-  final double iconSize20;
+  final double? iconSize20;
 
   /// 24
-  final double iconSize24;
+  final double? iconSize24;
 
   /// 32
-  final double iconSize32;
+  final double? iconSize32;
 
   /// 40
-  final double iconSize40;
+  final double? iconSize40;
 
   /// 44
-  final double iconSize44;
+  final double? iconSize44;
 
   /// 复制
   DSIconTheme copyWith({
@@ -69,10 +71,7 @@ class DSIconTheme {
   /// 属性值
   T? keyValue<T>(String key) {
     final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+    return map[key] as T;
   }
 
   /// 序列化

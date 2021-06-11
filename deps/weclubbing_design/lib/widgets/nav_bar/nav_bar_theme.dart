@@ -1,70 +1,54 @@
-import 'package:flutter/material.dart';
+part of 'nav_bar.dart';
 
 /// 设计规范-组件规范-导航栏规范
 class DSNavBarTheme {
   /// 构造
   DSNavBarTheme({
-    required this.navBarHeight,
-    required this.navBarBackgroundColor,
-    required this.navBarArrowSize,
-    required this.navBarIconColor,
-    required this.navBarTextColor,
-    required this.navBarTitleFontSize,
-    required this.navBarTitleTextColor,
-    required this.navBarLeftWidth,
-    required this.navBarRightWidth,
+    this.navBarHeight,
+    this.navBarBackgroundColor,
+    this.navBarLeadingIconSize,
+    this.navBarLeadingIconColor,
+    this.navBarTitleFontSize,
+    this.navBarTitleTextColor,
   });
 
   /// 高
-  final double navBarHeight;
+  final double? navBarHeight;
 
   /// 背景颜色
-  final Color navBarBackgroundColor;
+  final Color? navBarBackgroundColor;
 
-  /// 箭头图标大小
-  final double navBarArrowSize;
+  /// 左侧图标大小
+  final double? navBarLeadingIconSize;
 
-  /// 图标颜色
-  final Color navBarIconColor;
-
-  /// 字体颜色
-  final Color navBarTextColor;
+  /// 左侧图标颜色
+  final Color? navBarLeadingIconColor;
 
   /// 标题字体大小
-  final double navBarTitleFontSize;
+  final double? navBarTitleFontSize;
 
   /// 标题字体颜色
-  final Color navBarTitleTextColor;
-
-  /// 左侧宽度
-  final double navBarLeftWidth;
-
-  /// 右侧宽度
-  final double navBarRightWidth;
+  final Color? navBarTitleTextColor;
 
   /// 复制
   DSNavBarTheme copyWith({
     double? navBarHeight,
     Color? navBarBackgroundColor,
-    double? navBarArrowSize,
-    Color? navBarIconColor,
-    Color? navBarTextColor,
+    double? navBarLeadingIconSize,
+    Color? navBarLeadingIconColor,
     double? navBarTitleFontSize,
     Color? navBarTitleTextColor,
-    double? navBarLeftWidth,
-    double? navBarRightWidth,
   }) {
     return DSNavBarTheme(
       navBarHeight: navBarHeight ?? this.navBarHeight,
       navBarBackgroundColor:
           navBarBackgroundColor ?? this.navBarBackgroundColor,
-      navBarArrowSize: navBarArrowSize ?? this.navBarArrowSize,
-      navBarIconColor: navBarIconColor ?? this.navBarIconColor,
-      navBarTextColor: navBarTextColor ?? this.navBarTextColor,
+      navBarLeadingIconSize:
+          navBarLeadingIconSize ?? this.navBarLeadingIconSize,
+      navBarLeadingIconColor:
+          navBarLeadingIconColor ?? this.navBarLeadingIconColor,
       navBarTitleFontSize: navBarTitleFontSize ?? this.navBarTitleFontSize,
       navBarTitleTextColor: navBarTitleTextColor ?? this.navBarTitleTextColor,
-      navBarLeftWidth: navBarLeftWidth ?? this.navBarLeftWidth,
-      navBarRightWidth: navBarRightWidth ?? this.navBarRightWidth,
     );
   }
 
@@ -73,35 +57,26 @@ class DSNavBarTheme {
     return copyWith(
       navBarHeight: other?.navBarHeight,
       navBarBackgroundColor: other?.navBarBackgroundColor,
-      navBarArrowSize: other?.navBarArrowSize,
-      navBarIconColor: other?.navBarIconColor,
-      navBarTextColor: other?.navBarTextColor,
+      navBarLeadingIconSize: other?.navBarLeadingIconSize,
+      navBarLeadingIconColor: other?.navBarLeadingIconColor,
       navBarTitleFontSize: other?.navBarTitleFontSize,
       navBarTitleTextColor: other?.navBarTitleTextColor,
-      navBarLeftWidth: other?.navBarLeftWidth,
-      navBarRightWidth: other?.navBarRightWidth,
     );
   }
 
   /// 属性值
-  T? keyValue<T>(String key) {
+  T keyValue<T>(String key) {
     final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+    return map[key] as T;
   }
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
         "navBarHeight": navBarHeight,
         "navBarBackgroundColor": navBarBackgroundColor,
-        "navBarArrowSize": navBarArrowSize,
-        "navBarIconColor": navBarIconColor,
-        "navBarTextColor": navBarTextColor,
+        "navBarLeadingIconSize": navBarLeadingIconSize,
+        "navBarLeadingIconColor": navBarLeadingIconColor,
         "navBarTitleFontSize": navBarTitleFontSize,
         "navBarTitleTextColor": navBarTitleTextColor,
-        "navBarLeftWidth": navBarLeftWidth,
-        "navBarRightWidth": navBarRightWidth,
       };
 }

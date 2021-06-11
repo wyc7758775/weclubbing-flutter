@@ -29,52 +29,51 @@ class DSText extends GetView<ThemeController> {
     this.semanticsLabel,
     this.textWidthBasis,
     this.textHeightBehavior,
-  })  : assert(data != null || textSpan != null),
-        super(key: key);
+  }) : super(key: key);
 
-  ///
+  /// 文本
   final String? data;
 
-  ///
+  /// 文本集
   final InlineSpan? textSpan;
 
-  /// t10-1
-  final DSTextViewType? type;
+  /// 文本类型
+  final DSTextType? type;
 
-  ///
+  /// 文本样式
   final TextStyle? style;
 
   ///
   final StrutStyle? strutStyle;
 
-  ///
+  /// 文本对齐
   final TextAlign? textAlign;
 
-  ///
+  /// 文本方向
   final TextDirection? textDirection;
 
-  ///
+  /// 语言
   final Locale? locale;
 
-  ///
+  /// 换行
   final bool? softWrap;
 
-  ///
+  /// 文本溢出
   final TextOverflow? overflow;
 
-  ///
+  /// 文本缩放
   final double? textScaleFactor;
 
-  ///
+  /// 最大行数
   final int? maxLines;
 
-  ///
+  /// 无障碍
   final String? semanticsLabel;
 
-  ///
+  /// 文本宽度基准
   final TextWidthBasis? textWidthBasis;
 
-  ///
+  /// 文本高度行为
   final ui.TextHeightBehavior? textHeightBehavior;
 
   /// 主题配置
@@ -86,35 +85,44 @@ class DSText extends GetView<ThemeController> {
     TextStyle value;
     final textStyles = themeConfig.textStyles;
     switch (type) {
-      case DSTextViewType.t10:
-        value = textStyles.t10;
+      case DSTextType.largeTitle:
+        value = textStyles.largeTitle;
         break;
-      case DSTextViewType.t9:
-        value = textStyles.t9;
+      case DSTextType.title1:
+        value = textStyles.title1;
         break;
-      case DSTextViewType.t8:
-        value = textStyles.t8;
+      case DSTextType.title2:
+        value = textStyles.title2;
         break;
-      case DSTextViewType.t7:
-        value = textStyles.t7;
+      case DSTextType.title3:
+        value = textStyles.title3;
         break;
-      case DSTextViewType.t6:
-        value = textStyles.t6;
+      case DSTextType.title4:
+        value = textStyles.title4;
         break;
-      case DSTextViewType.t5:
-        value = textStyles.t5;
+      case DSTextType.title5:
+        value = textStyles.title5;
         break;
-      case DSTextViewType.t4:
-        value = textStyles.t4;
+      case DSTextType.headline:
+        value = textStyles.headline;
         break;
-      case DSTextViewType.t3:
-        value = textStyles.t3;
+      case DSTextType.body:
+        value = textStyles.body;
         break;
-      case DSTextViewType.t2:
-        value = textStyles.t2;
+      case DSTextType.callout:
+        value = textStyles.callout;
         break;
-      case DSTextViewType.t1:
-        value = textStyles.t1;
+      case DSTextType.subheadline:
+        value = textStyles.subheadline;
+        break;
+      case DSTextType.footnote:
+        value = textStyles.footnote;
+        break;
+      case DSTextType.caption1:
+        value = textStyles.caption1;
+        break;
+      case DSTextType.caption2:
+        value = textStyles.caption2;
         break;
       default:
         value = const TextStyle();
@@ -145,7 +153,7 @@ class DSText extends GetView<ThemeController> {
       );
     }
     return Text(
-      data!,
+      data ?? '',
       key: key,
       style: styleFromType.merge(style),
       strutStyle: strutStyle,
