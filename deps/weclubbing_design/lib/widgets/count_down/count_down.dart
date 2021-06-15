@@ -115,8 +115,6 @@ class _CountDownState extends State<CountDown> {
 
     Duration duration = Duration(seconds: currentTimer);
 
-    print(currentTimer);
-
     List<String> temp = [
       duration.inDays.toString(),
       (duration.inHours % 24).toString(),
