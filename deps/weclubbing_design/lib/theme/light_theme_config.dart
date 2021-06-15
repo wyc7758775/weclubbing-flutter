@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
 import '../weclubbing_design.dart';
 
@@ -397,19 +398,27 @@ ThemeComponents _themeComponents(
       //   size: 20.0,
       //   disableColor: _themeColors.gray_3,
       // ),
-      // searchTheme: DSSearchTheme(
-      //   searchPadding: 10.0,
-      //   searchBackgroundColor: _themeColors.white,
-      //   searchContentBackgroundColor: _themeColors.gray_1,
-      //   searchInputHeight: 34.0,
-      //   searchLabelPadding: 5.0,
-      //   searchLabelColor: _themeBase.textColor,
-      //   searchLabelFontSize: _themeBase.fontSizeMd,
-      //   searchLeftIconColor: _themeColors.gray_6,
-      //   searchActionPadding: 8.0,
-      //   searchActionTextColor: _themeBase.textColor,
-      //   searchActionFontSize: _themeBase.fontSizeMd,
-      // ),
+      searchTheme: DSSearchTheme(
+        padding:12,
+        color:_themeColors.white,
+        backgroundColor:_themeColors.gray_4,
+        height: 44,
+        labelPadding: 17,
+        labelColor: _themeColors.black,
+        labelSize: 16,
+        iconColor: _themeColors.black,
+        iconSize: 24,
+        clearSize: 24,
+        clearColor: _themeColors.black,
+        clearPadding: 8,
+        iconPadding: 8,
+        aheadPadding: 16,
+        actionPadding: 17,
+        textColor: _themeColors.black,
+        textSize: 12,
+        hintSize: 12,
+        hintColor: _themeColors.gray_3,
+      ),
       // sliderTheme: DSSliderTheme(
       //   disableColor: _themeColors.gray_2,
       //   barHeight: 2.0,

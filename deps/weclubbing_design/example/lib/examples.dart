@@ -75,10 +75,10 @@ const List<ExampleModel> examples = [
   //   'Rate评分',
   //   DesignWidgetExamplePageKeys.designWidgetRateExample,
   // ),
-  // ExampleModel(
-  //   'Search 搜索',
-  //   DesignWidgetExamplePageKeys.designWidgetSearchExample,
-  // ),
+  ExampleModel(
+    'Search 搜索',
+    DesignWidgetExamplePageKeys.designWidgetSearchExample,
+  ),
   // ExampleModel(
   //   'Stepper 步进器',
   //   DesignWidgetExamplePageKeys.designWidgetStepperExample,
@@ -207,10 +207,10 @@ const List<ExampleModel> examples = [
   //   'Sidebar 侧边导航',
   //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,
   // ),
-  // ExampleModel(
-  //   'TabBar 标签栏',
-  //   DesignWidgetExamplePageKeys.designWidgetTabBarExample,
-  // ),
+  ExampleModel(
+    'TabBar 标签栏',
+    DesignWidgetExamplePageKeys.designWidgetTabBarExample,
+  ),
   // ExampleModel(
   //   'TreeSelect 分类选择',
   //   DesignWidgetExamplePageKeys.designWidgetTreeSelectExample,

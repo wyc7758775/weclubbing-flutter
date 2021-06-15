@@ -1,122 +1,128 @@
-// import 'package:flutter/material.dart';
-// import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-//
-// import 'package:weclubbing/commons/get_x/get_x.dart';
-//
-// import '../../../../deps/weclubbing_design/lib/design_widgets.dart';
-//
-// import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
-//
-// /// 样式
-// mixin SearchExampleStyles {
-//   ///
-//   DSViewStyles get containerStyles => DSViewStyles(
-//         width: double.infinity,
-//         flexDirection: DSViewStylesFlexDirection.column,
-//       );
-// }
-//
-// ///
-// @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetSearchExample)
-// class SearchExample extends GetView<dynamic> with SearchExampleStyles {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: const DSNavBar(
-//         title: 'Search 搜索',
-//         leftArrow: true,
-//         safeAreaInsetTop: true,
-//       ),
-//       body: SingleChildScrollView(
-//         child: DSView(
-//           styles: super.containerStyles,
-//           children: renderExample(),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   ///
-//   List<Widget> renderExample() {
-//     return [
-//       const DSCellGroup(
-//         title: '基础用法',
-//         children: [
-//           DSSearch(
-//             value: "基础用法",
-//             placeholder: "请输入搜索关键字",
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '事件监听',
-//         children: [
-//           DSSearch(
-//             placeholder: "请输入搜索关键字",
-//             showAction: true,
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '搜索框内容对齐',
-//         children: [
-//           DSSearch(
-//             inputAlign: DSSearchInputAlign.center,
-//             placeholder: "请输入搜索关键字",
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '错误',
-//         children: [
-//           DSSearch(
-//             error: true,
-//             showAction: true,
-//             label: "地址",
-//             rightIcon: DSIcons.search,
-//             placeholder: "请输入搜索关键字",
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '只读搜索框',
-//         children: [
-//           DSSearch(
-//             readonly: true,
-//             placeholder: "请输入搜索关键字",
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '禁用搜索框',
-//         children: [
-//           DSSearch(
-//             disabled: true,
-//             placeholder: "请输入搜索关键字",
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '自定义背景颜色',
-//         children: [
-//           DSSearch(
-//             shape: DSSearchShape.round,
-//             background: Colors.green,
-//             placeholder: "请输入搜索关键字",
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '自定义按钮',
-//         children: [
-//           DSSearch(
-//             showAction: true,
-//             label: "地址",
-//             rightIcon: DSIcons.search,
-//             placeholder: "请输入搜索关键字",
-//           ),
-//         ],
-//       ),
-//     ];
-//   }
-// }
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/search/search.dart';
+import 'package:weclubbing_design/widgets/search/search_styles.dart';
+import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+///
+@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetSearchExample)
+class SearchExample extends GetView<dynamic>{
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("search 搜索"),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            getTitle("基础样式"),
+            DSSearch(
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+            ),
+            DSSearch(
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+              showClear: true,
+            ),
+            getTitle("居中样式"),
+            DSSearch(
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+              textAlign: TextAlign.center,
+              showClear: true,
+            ),
+            getTitle("自定义样式"),
+            DSSearch(
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+              rightIcon: const Icon(Icons.crop_free,size: 24,),
+            ),
+            DSSearch(
+              ahead: const [
+                Icon(Icons.arrow_back_ios,size: 24,color: Colors.black,)
+              ],
+              actions: const [
+                DSText(data:"搜索",style: TextStyle(fontSize: 16),)
+              ],
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+              showClear: true,
+            ),
+            DSSearch(
+              ahead: const [
+                Icon(Icons.arrow_back_ios,size: 24,color: Colors.black,)
+              ],
+              actions: const [
+                Icon(Icons.clear_all_outlined)
+              ],
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+            ),
+            DSSearch(
+              title: "页面标题",
+              actions: const [
+                Icon(Icons.cloud),
+                SizedBox(width: 5,),
+                Icon(Icons.open_in_new),
+              ],
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+            ),
+            DSSearch(
+              ahead: const [
+                Icon(Icons.clear_all_outlined)
+              ],
+              actions: [
+                Container(width: 5,height: 5,decoration: const BoxDecoration(color: Colors.black,borderRadius: BorderRadius.all(Radius.circular(2.5))),),
+                Container(margin: const EdgeInsets.only(left: 3),width: 5,height: 5,decoration: const BoxDecoration(color: Colors.black,borderRadius: BorderRadius.all(Radius.circular(2.5))),),
+                Container(margin: const EdgeInsets.only(left: 3),width: 5,height: 5,decoration: const BoxDecoration(color: Colors.black,borderRadius: BorderRadius.all(Radius.circular(2.5))),),
+              ],
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+            ),
+            DSSearch(
+              ahead: const [
+                Icon(Icons.clear_all_outlined)
+              ],
+              actions: [
+                Container(width: 5,height: 5,decoration: const BoxDecoration(color: Colors.black,borderRadius: BorderRadius.all(Radius.circular(2.5))),),
+                Container(margin: const EdgeInsets.only(left: 3),width: 5,height: 5,decoration: const BoxDecoration(color: Colors.black,borderRadius: BorderRadius.all(Radius.circular(2.5))),),
+                Container(margin: const EdgeInsets.only(left: 3),width: 5,height: 5,decoration: const BoxDecoration(color: Colors.black,borderRadius: BorderRadius.all(Radius.circular(2.5))),),
+              ],
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+            ),
+            DSSearch(
+              ahead: const [
+                DSText(data: "南宁",),
+                Icon(Icons.arrow_drop_down)
+              ],
+              actions: const [
+                Icon(Icons.clear_all_outlined)
+              ],
+              showIcon: true,
+              placeholder: "广西掌胜科技集团有限公司",
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget getTitle(String title){
+    return Container(
+        height: 45,
+        padding: const EdgeInsets.only(left: 20),
+        child: Row(
+          children: const [
+            DSText(data: "基础样式",)
+          ],
+        ),
+      );
+  }
+
+}

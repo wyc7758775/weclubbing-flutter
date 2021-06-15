@@ -1,3 +1,5 @@
+import 'package:weclubbing_design/widgets/search/search_theme.dart';
+
 import '../weclubbing_design.dart';
 
 /// 设计规范-组件规范
@@ -25,7 +27,7 @@ class ThemeComponents {
     // required this.radioTheme,
     // required this.radioGroupTheme,
     // required this.rateTheme,
-    // required this.searchTheme,
+    required this.searchTheme,
     // required this.sliderTheme,
     // required this.stepperTheme,
     // required this.switchTheme,
@@ -121,8 +123,8 @@ class ThemeComponents {
   // /// 评分规范
   // final DSRateTheme rateTheme;
   //
-  // /// 搜索规范
-  // final DSSearchTheme searchTheme;
+  /// 搜索规范
+  final DSSearchTheme searchTheme;
   //
   // /// 滑块规范
   // final DSSliderTheme sliderTheme;
@@ -245,7 +247,7 @@ class ThemeComponents {
         // "DSRadioGroupTheme": radioGroupTheme,
         // "DSRadioTheme": radioTheme,
         // "DSRateTheme": rateTheme,
-        // "DSSearchTheme": searchTheme,
+        "DSSearchTheme": searchTheme,
         // "DSSliderTheme": sliderTheme,
         // "DSStepperTheme": stepperTheme,
         // "DSSwitchTheme": switchTheme,
