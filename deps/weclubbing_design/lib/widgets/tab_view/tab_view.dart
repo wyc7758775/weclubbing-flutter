@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 ///标签页
-class DSTabView extends StatelessWidget  {
+class DSTabView extends StatelessWidget {
   /// 控制器
   final TabController? controller;
 
@@ -21,7 +23,16 @@ class DSTabView extends StatelessWidget  {
   final bool? bubble;
 
   /// 右侧组件
-  final Widget? rightWidget;
+  final Icon? rightIcon;
+
+  /// 右侧文本
+  final String? rightText;
+
+  /// 右侧文本
+  final Color? rightColor;
+
+  /// 右侧箭头
+  final bool? enableRightArrows;
 
   /// 指示器布局
   final TabBarIndicatorSize indicatorSize;
@@ -31,6 +42,9 @@ class DSTabView extends StatelessWidget  {
 
   /// 点击
   final ValueChanged<int>? onPress;
+
+  /// 点击右侧图标
+  final Function? rightOnPress;
 
   /// 子集
   final List<Widget>? children;
@@ -48,27 +62,72 @@ class DSTabView extends StatelessWidget  {
     TabBarIndicatorSize? indicatorSize,
     this.scroll = false,
     this.bubble,
-    this.rightWidget,
+    this.rightIcon,
+    this.rightText,
+    this.rightColor,
+    this.enableRightArrows = false,
+    this.rightOnPress,
   })  : indicatorSize = indicatorSize ?? TabBarIndicatorSize.label,
         super(key: key);
 
   @override
   Widget build(BuildContext context) {
-
-    if(rightWidget!=null){
-      return Column(
+    if (enableRightArrows == true) {
+      return Stack(
+        alignment: AlignmentDirectional.centerEnd,
         children: [
           TabBar(
             tabs: children!,
-            isScrollable: scroll,
+            isScrollable: true,
             indicatorSize: indicatorSize,
             controller: controller,
             onTap: onPress,
           ),
-          rightWidget!,
+          DSTouchable(
+            onTap: null,
+            child: Container(
+              height: 40,
+              width: 40,
+              color: Colors.white,
+              child: const Icon(Icons.keyboard_arrow_down),
+            ),
+          ),
         ],
       );
-    }else{
+    }
+    if (rightIcon != null || rightText != null) {
+      return Stack(
+        alignment: AlignmentDirectional.centerEnd,
+        children: [
+          TabBar(
+            tabs: children!,
+            isScrollable: true,
+            indicatorSize: indicatorSize,
+            controller: controller,
+            onTap: onPress,
+          ),
+          Container(
+            height: 40,
+            width: 70,
+            color: rightColor ?? Colors.white,
+            child: DSTouchable(
+              onTap: () {
+                print('aa');
+              },
+              child: Row(
+                children: <Widget>[
+                  rightIcon ?? const Icon(Icons.view_list),
+                  Container(
+                    width: 5,
+                  ),
+                  if (rightText == null) const Text('更多') else Text(rightText!),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    } else {
       return TabBar(
         tabs: children!,
         isScrollable: scroll,
@@ -78,5 +137,4 @@ class DSTabView extends StatelessWidget  {
       );
     }
   }
-
 }

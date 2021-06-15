@@ -29,47 +29,57 @@ class _TabBarExampleState extends State<TabBarExample>
   final _tabs = [
     const DSTabViewItem(
       text: 'aa',
-      textStyle: TextStyle(color: Colors.black, fontSize: 18),
     ),
-    const DSTabViewItem(text: 'bb'),
-    const DSTabViewItem(text: 'cc'),
+    const DSTabViewItem(
+      text: 'bb',
+    ),
+    const DSTabViewItem(
+      text: 'cc',
+    ),
+    const DSTabViewItem(
+      text: 'dd',
+    ),
+    const DSTabViewItem(
+      text: 'ee',
+    ),
+    const DSTabViewItem(
+      text: 'ff',
+    ),
   ];
 
   final _tabs1 = const [
-    // TextButton(onPressed: null, child: Text('0')),
-    // TextButton(onPressed: null, child: Text('1')),
-    // TextButton(onPressed: null, child: Text('2')),
-    // TextButton(onPressed: null, child: Text('3')),
-    // TextButton(onPressed: null, child: Text('4')),
-    // TextButton(onPressed: null, child: Text('5')),
     DSTabViewItem(
       text: 'aa',
-      textStyle: TextStyle(color: Colors.black, fontSize: 18),
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
     ),
     DSTabViewItem(
       text: 'aa',
-      textStyle: TextStyle(color: Colors.black, fontSize: 18),
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
     ),
-    // DSTabViewItem(
-    //   text: 'aa',
-    //   textStyle: TextStyle(color: Colors.black, fontSize: 18),
-    // ),
+    DSTabViewItem(
+      text: 'aa',
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
+    ),
     DSTabViewItem(
       text: 'aaaaaaaa',
-      textStyle: TextStyle(color: Colors.black, fontSize: 18),
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
     ),
-
-
-  ];
-
-  final _scrollTabs = const [
-    TextButton(onPressed: null, child: Text('0')),
-    TextButton(onPressed: null, child: Text('1')),
-    TextButton(onPressed: null, child: Text('2')),
-    TextButton(onPressed: null, child: Text('3')),
-    TextButton(onPressed: null, child: Text('4')),
-    TextButton(onPressed: null, child: Text('5')),
-    TextButton(onPressed: null, child: Text('6')),
+    DSTabViewItem(
+      text: 'aaaaaaaa',
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
+    ),
+    DSTabViewItem(
+      text: 'aaaaaaaa',
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
+    ),
+    DSTabViewItem(
+      text: 'aaaaaaaa',
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
+    ),
+    DSTabViewItem(
+      text: 'aaaaaaaa',
+      textStyle: TextStyle(color: Colors.black, fontSize: 25),
+    ),
   ];
 
   @override
@@ -98,11 +108,11 @@ class _TabBarExampleState extends State<TabBarExample>
           children: [
             const Text('基础样式固定数目'),
             DSTabView(
-              controller: _tabController,
-              onPress: (int a) {
-                _pessd(a);
+              controller: _scrollTabController,
+              onPress: (a) {
+                print(a);
               },
-              children: _tabs1,
+              children: _tabs,
             ),
             const Text('可滚动,自定义文字样式'),
             DSTabView(
@@ -112,6 +122,22 @@ class _TabBarExampleState extends State<TabBarExample>
               controller: _tabController,
               scroll: true,
               children: _tabs1,
+            ),
+            const Text('自定义右侧组件'),
+            DSTabView(
+              controller: _tabController,
+              scroll: true,
+              rightText: '更多',
+              rightColor: Colors.blue,
+              children: _tabs1,
+            ),
+            const Text('自定义右侧组件'),
+            DSTabView(
+              enableRightArrows: true,
+              controller: _tabController,
+              scroll: true,
+              children: _tabs1,
+              onPress: (a){print(a);},
             ),
           ],
         ),
