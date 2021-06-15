@@ -149,10 +149,10 @@ const List<ExampleModel> examples = [
   // ),
   // ExampleModel('collapse 折叠面板',
   //     DesignWidgetExamplePageKeys.designWidgetDSCollapseExample),
-  // ExampleModel(
-  //   'CountDown 倒计时',
-  //   DesignWidgetExamplePageKeys.designWidgetCountDownExample,
-  // ),
+  ExampleModel(
+    'CountDown 倒计时',
+    DesignWidgetExamplePageKeys.designWidgetCountDownExample,
+  ),
   // ExampleModel(
   //   'Divider 分割线',
   //   DesignWidgetExamplePageKeys.designWidgetDividerExample,

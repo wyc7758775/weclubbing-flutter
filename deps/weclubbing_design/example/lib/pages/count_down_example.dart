@@ -24,8 +24,18 @@ class _CountDownExampleState extends State<CountDownExample> {
       appBar: AppBar(
         title: const Text('CountDown 倒计时'),
       ),
-      body: const SingleChildScrollView(
-        child: CountDown(),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            CountDown(
+              time: const Duration(
+                days: 2,
+                seconds: 5,
+              ),
+              format: "dd天HH时mm分ss秒",
+            ),
+          ],
+        ),
       ),
     );
   }
