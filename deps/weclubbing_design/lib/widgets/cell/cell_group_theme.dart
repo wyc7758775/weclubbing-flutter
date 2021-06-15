@@ -1,50 +1,66 @@
-import 'package:flutter/material.dart';
+part of 'cell_group.dart';
 
-/// 设计规范-组件规范-单元格组规范
-class DSCellGroupTheme {
+/// 单元格组主题数据
+@immutable
+class DSCellGroupThemeData with Diagnosticable {
   /// 构造
-  DSCellGroupTheme({
-    required this.cellGroupBackgroundColor,
-    required this.cellGroupBorderColor,
-    required this.cellGroupTitleColor,
-    required this.cellGroupTitleVerticalPadding,
-    required this.cellGroupTitleHorizontalPadding,
-    required this.cellGroupTitleFontSize,
-    // required this.cellGroupTitleLineHeight,
+  const DSCellGroupThemeData({
+    this.cellGroupBackgroundColor,
+    this.cellGroupBorderColor,
+    this.cellGroupTitleColor,
+    this.cellGroupTitleVerticalPadding,
+    this.cellGroupTitleHorizontalPadding,
+    this.cellGroupTitleFontSize,
+  });
+
+  /// 亮色
+  const DSCellGroupThemeData.light({
+    this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
+    this.cellGroupBorderColor = const Color(0xFFF1F2F5),
+    this.cellGroupTitleColor = const Color(0xFF000000),
+    this.cellGroupTitleVerticalPadding = 12,
+    this.cellGroupTitleHorizontalPadding = 12,
+    this.cellGroupTitleFontSize = 16,
+  });
+
+  /// 暗色
+  const DSCellGroupThemeData.dark({
+    this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
+    this.cellGroupBorderColor = const Color(0xFFF1F2F5),
+    this.cellGroupTitleColor = const Color(0xFF000000),
+    this.cellGroupTitleVerticalPadding = 12,
+    this.cellGroupTitleHorizontalPadding = 12,
+    this.cellGroupTitleFontSize = 16,
   });
 
   /// 背景颜色
-  final Color cellGroupBackgroundColor;
+  final Color? cellGroupBackgroundColor;
 
   /// 边框颜色
-  final Color cellGroupBorderColor;
+  final Color? cellGroupBorderColor;
 
   /// 标题字体颜色
-  final Color cellGroupTitleColor;
+  final Color? cellGroupTitleColor;
 
   /// 标题纵向内边距
-  final double cellGroupTitleVerticalPadding;
+  final double? cellGroupTitleVerticalPadding;
 
   /// 标题横向内边距
-  final double cellGroupTitleHorizontalPadding;
+  final double? cellGroupTitleHorizontalPadding;
 
   /// 标题字体大小
-  final double cellGroupTitleFontSize;
-
-  /// 标题字体行高
-  // final double cellGroupTitleLineHeight;
+  final double? cellGroupTitleFontSize;
 
   /// 复制
-  DSCellGroupTheme copyWith({
+  DSCellGroupThemeData copyWith({
     Color? cellGroupBackgroundColor,
     Color? cellGroupBorderColor,
     Color? cellGroupTitleColor,
     double? cellGroupTitleVerticalPadding,
     double? cellGroupTitleHorizontalPadding,
     double? cellGroupTitleFontSize,
-    // double? cellGroupTitleLineHeight,
   }) {
-    return DSCellGroupTheme(
+    return DSCellGroupThemeData(
       cellGroupBackgroundColor:
           cellGroupBackgroundColor ?? this.cellGroupBackgroundColor,
       cellGroupBorderColor: cellGroupBorderColor ?? this.cellGroupBorderColor,
@@ -55,13 +71,11 @@ class DSCellGroupTheme {
           this.cellGroupTitleHorizontalPadding,
       cellGroupTitleFontSize:
           cellGroupTitleFontSize ?? this.cellGroupTitleFontSize,
-      // cellGroupTitleLineHeight:
-      //     cellGroupTitleLineHeight ?? this.cellGroupTitleLineHeight,
     );
   }
 
   /// 合并
-  DSCellGroupTheme merge(DSCellGroupTheme? other) {
+  DSCellGroupThemeData merge(DSCellGroupThemeData? other) {
     return copyWith(
       cellGroupBackgroundColor: other?.cellGroupBackgroundColor,
       cellGroupBorderColor: other?.cellGroupBorderColor,
@@ -69,27 +83,107 @@ class DSCellGroupTheme {
       cellGroupTitleVerticalPadding: other?.cellGroupTitleVerticalPadding,
       cellGroupTitleHorizontalPadding: other?.cellGroupTitleHorizontalPadding,
       cellGroupTitleFontSize: other?.cellGroupTitleFontSize,
-      // cellGroupTitleLineHeight: other?.cellGroupTitleLineHeight,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 线性插值
+  static DSCellGroupThemeData lerp(
+      DSCellGroupThemeData? a, DSCellGroupThemeData? b, double t) {
+    return DSCellGroupThemeData(
+      cellGroupBackgroundColor: Color.lerp(
+          a?.cellGroupBackgroundColor, b?.cellGroupBackgroundColor, t),
+      cellGroupBorderColor:
+          Color.lerp(a?.cellGroupBorderColor, b?.cellGroupBorderColor, t),
+      cellGroupTitleColor:
+          Color.lerp(a?.cellGroupTitleColor, b?.cellGroupTitleColor, t),
+      cellGroupTitleVerticalPadding: lerpDouble(
+          a?.cellGroupTitleVerticalPadding,
+          b?.cellGroupTitleVerticalPadding,
+          t),
+      cellGroupTitleHorizontalPadding: lerpDouble(
+          a?.cellGroupTitleHorizontalPadding,
+          b?.cellGroupTitleHorizontalPadding,
+          t),
+      cellGroupTitleFontSize:
+          lerpDouble(a?.cellGroupTitleFontSize, b?.cellGroupTitleFontSize, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "cellGroupBackgroundColor": cellGroupBackgroundColor,
-        "cellGroupBorderColor": cellGroupBorderColor,
-        "cellGroupTitleColor": cellGroupTitleColor,
-        "cellGroupTitleVerticalPadding": cellGroupTitleVerticalPadding,
-        "cellGroupTitleHorizontalPadding": cellGroupTitleHorizontalPadding,
-        "cellGroupTitleFontSize": cellGroupTitleFontSize,
-        // "cellGroupTitleLineHeight": cellGroupTitleLineHeight,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      cellGroupBackgroundColor,
+      cellGroupBorderColor,
+      cellGroupTitleColor,
+      cellGroupTitleVerticalPadding,
+      cellGroupTitleHorizontalPadding,
+      cellGroupTitleFontSize,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSCellGroupThemeData &&
+        other.cellGroupBackgroundColor == cellGroupBackgroundColor &&
+        other.cellGroupBorderColor == cellGroupBorderColor &&
+        other.cellGroupTitleColor == cellGroupTitleColor &&
+        other.cellGroupTitleVerticalPadding == cellGroupTitleVerticalPadding &&
+        other.cellGroupTitleHorizontalPadding ==
+            cellGroupTitleHorizontalPadding &&
+        other.cellGroupTitleFontSize == cellGroupTitleFontSize;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Color>(
+        'cellGroupBackgroundColor', cellGroupBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'cellGroupBorderColor', cellGroupBorderColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'cellGroupTitleColor', cellGroupTitleColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'cellGroupTitleVerticalPadding', cellGroupTitleVerticalPadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'cellGroupTitleHorizontalPadding', cellGroupTitleHorizontalPadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'cellGroupTitleFontSize', cellGroupTitleFontSize,
+        defaultValue: null));
+  }
+}
+
+/// 单元格组主题
+class DSCellGroupTheme extends InheritedTheme {
+  /// 构造
+  const DSCellGroupTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 主题数据
+  final DSCellGroupThemeData data;
+
+  /// 上下文主题数据
+  static DSCellGroupThemeData of(BuildContext context) {
+    final DSCellGroupTheme? cellGroupTheme =
+        context.dependOnInheritedWidgetOfExactType<DSCellGroupTheme>();
+    return cellGroupTheme?.data ?? DSTheme.of(context).cellGroupThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSCellGroupTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSCellGroupTheme oldWidget) => data != oldWidget.data;
 }

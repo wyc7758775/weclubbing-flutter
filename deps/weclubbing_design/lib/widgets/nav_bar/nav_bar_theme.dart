@@ -152,7 +152,7 @@ class DSNavBarThemeData with Diagnosticable {
   }
 }
 
-/// 按钮主题
+/// 导航栏主题
 class DSNavBarTheme extends InheritedTheme {
   /// 构造
   const DSNavBarTheme({

@@ -10,6 +10,8 @@ class DSThemeData with Diagnosticable {
     DSTextThemeData? textThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
+    DSCellGroupThemeData? cellGroupThemeData,
+    DSCellThemeData? cellThemeData,
     DSLoadingThemeData? loadingThemeData,
     DSNavBarThemeData? navBarData,
   }) {
@@ -20,6 +22,9 @@ class DSThemeData with Diagnosticable {
       touchableThemeData:
           touchableThemeData ?? DSThemeData.light().touchableThemeData,
       buttonThemeData: buttonThemeData ?? DSThemeData.light().buttonThemeData,
+      cellGroupThemeData:
+          cellGroupThemeData ?? DSThemeData.light().cellGroupThemeData,
+      cellThemeData: cellThemeData ?? DSThemeData.light().cellThemeData,
       loadingThemeData:
           loadingThemeData ?? DSThemeData.light().loadingThemeData,
       navBarThemeData: navBarData ?? DSThemeData.light().navBarThemeData,
@@ -33,6 +38,8 @@ class DSThemeData with Diagnosticable {
     required this.textThemeData,
     required this.touchableThemeData,
     required this.buttonThemeData,
+    required this.cellGroupThemeData,
+    required this.cellThemeData,
     required this.loadingThemeData,
     required this.navBarThemeData,
   });
@@ -52,6 +59,12 @@ class DSThemeData with Diagnosticable {
   /// 按钮主题
   final DSButtonThemeData buttonThemeData;
 
+  /// 单元格组主题
+  final DSCellGroupThemeData cellGroupThemeData;
+
+  /// 单元格主题
+  final DSCellThemeData cellThemeData;
+
   /// 加载主题
   final DSLoadingThemeData loadingThemeData;
 
@@ -65,6 +78,8 @@ class DSThemeData with Diagnosticable {
         textThemeData: const DSTextThemeData.light(),
         touchableThemeData: const DSTouchableThemeData.light(),
         buttonThemeData: const DSButtonThemeData.light(),
+        cellGroupThemeData: const DSCellGroupThemeData.light(),
+        cellThemeData: const DSCellThemeData.light(),
         loadingThemeData: const DSLoadingThemeData.light(),
         navBarData: const DSNavBarThemeData.light(),
       );
@@ -76,6 +91,8 @@ class DSThemeData with Diagnosticable {
         textThemeData: const DSTextThemeData.dark(),
         touchableThemeData: const DSTouchableThemeData.dark(),
         buttonThemeData: const DSButtonThemeData.dark(),
+        cellGroupThemeData: const DSCellGroupThemeData.dark(),
+        cellThemeData: const DSCellThemeData.dark(),
         loadingThemeData: const DSLoadingThemeData.dark(),
         navBarData: const DSNavBarThemeData.light(),
       );
@@ -91,8 +108,10 @@ class DSThemeData with Diagnosticable {
     DSTextThemeData? textThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
+    DSCellGroupThemeData? cellGroupThemeData,
+    DSCellThemeData? cellThemeData,
     DSLoadingThemeData? loadingThemeData,
-    DSNavBarThemeData? navBarData,
+    DSNavBarThemeData? navBarThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -100,8 +119,10 @@ class DSThemeData with Diagnosticable {
       textThemeData: textThemeData ?? this.textThemeData,
       touchableThemeData: touchableThemeData ?? this.touchableThemeData,
       buttonThemeData: buttonThemeData ?? this.buttonThemeData,
+      cellGroupThemeData: cellGroupThemeData ?? this.cellGroupThemeData,
+      cellThemeData: cellThemeData ?? this.cellThemeData,
       loadingThemeData: loadingThemeData ?? this.loadingThemeData,
-      navBarThemeData: navBarData ?? this.navBarThemeData,
+      navBarThemeData: navBarThemeData ?? this.navBarThemeData,
     );
   }
 
@@ -117,6 +138,9 @@ class DSThemeData with Diagnosticable {
           a.touchableThemeData, b.touchableThemeData, t),
       buttonThemeData:
           DSButtonThemeData.lerp(a.buttonThemeData, b.buttonThemeData, t),
+      cellGroupThemeData: DSCellGroupThemeData.lerp(
+          a.cellGroupThemeData, b.cellGroupThemeData, t),
+      cellThemeData: DSCellThemeData.lerp(a.cellThemeData, b.cellThemeData, t),
       loadingThemeData:
           DSLoadingThemeData.lerp(a.loadingThemeData, b.loadingThemeData, t),
       navBarThemeData:
@@ -136,6 +160,8 @@ class DSThemeData with Diagnosticable {
         other.textThemeData == textThemeData &&
         other.touchableThemeData == touchableThemeData &&
         other.buttonThemeData == buttonThemeData &&
+        other.cellGroupThemeData == cellGroupThemeData &&
+        other.cellThemeData == cellThemeData &&
         other.loadingThemeData == loadingThemeData &&
         other.navBarThemeData == navBarThemeData;
   }
@@ -149,6 +175,8 @@ class DSThemeData with Diagnosticable {
       textThemeData,
       touchableThemeData,
       buttonThemeData,
+      cellGroupThemeData,
+      cellThemeData,
       loadingThemeData,
       navBarThemeData,
     ];
@@ -177,6 +205,12 @@ class DSThemeData with Diagnosticable {
         'buttonThemeData', buttonThemeData,
         defaultValue: defaultData.buttonThemeData,
         level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSCellGroupThemeData>(
+        'cellGroupThemeData', cellGroupThemeData,
+        defaultValue: defaultData.cellGroupThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSCellThemeData>('cellThemeData', cellThemeData,
+        defaultValue: defaultData.cellThemeData, level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSLoadingThemeData>(
         'loadingThemeData', loadingThemeData,
         defaultValue: defaultData.loadingThemeData,
