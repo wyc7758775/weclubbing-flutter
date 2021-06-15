@@ -5,7 +5,7 @@ import 'models/example_model.dart';
 const List<ExampleModel> examples = [
   /// Basic Components(基础组件)
   ExampleModel(
-    'Text 文字视图',
+    'Text 文本',
     DesignWidgetExamplePageKeys.designWidgetTextExample,
   ),
   ExampleModel(
@@ -17,7 +17,7 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetImageExample,
   ),
   ExampleModel(
-    'Touchable 触摸点击',
+    'Touchable 触摸',
     DesignWidgetExamplePageKeys.designWidgetTouchableExample,
   ),
   ExampleModel(
@@ -121,10 +121,10 @@ const List<ExampleModel> examples = [
   //   'pop_over 气泡',
   //   DesignWidgetExamplePageKeys.designWidgetPopupOverExample,
   // ),
-  // ExampleModel(
-  //   'Loading 加载',
-  //   DesignWidgetExamplePageKeys.designWidgetLoadingExample,
-  // ),
+  ExampleModel(
+    'Loading 加载',
+    DesignWidgetExamplePageKeys.designWidgetLoadingExample,
+  ),
   // ExampleModel(
   //   'SwipeCell 滑动单元格',
   //   DesignWidgetExamplePageKeys.designWidgetSwipeCellExample,

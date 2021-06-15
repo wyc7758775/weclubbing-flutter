@@ -9,7 +9,7 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetTextExample =
       '/designWidgetTextExample';
 
-  /// Touchable 触摸点击
+  /// Touchable 触摸
   static const String designWidgetTouchableExample =
       '/designWidgetTouchableExample';
 

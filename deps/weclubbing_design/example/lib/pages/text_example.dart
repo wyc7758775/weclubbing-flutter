@@ -45,197 +45,204 @@ class _TextExampleState extends State<TextExample> {
   Widget build(BuildContext context) {
     return OrientationBuilder(builder: (_, __) {
       return Scaffold(
-        // appBar: const DSNavBar(
-        //   title: 'Text 文字视图',
-        //   leftArrow: true,
-        //   safeAreaInsetTop: true,
-        // ),
+        backgroundColor: Colors.white,
+        appBar: const DSNavBar(
+          titleText: 'Text 文本',
+          showLeading: false,
+        ),
         body: SingleChildScrollView(
-          child: Column(
-            children: const [
-              // const DSDivider(
-              //   text: 'Wechat Typography',
-              //   contentPosition: DSDividerContentTypes.left,
-              // ),
-              // const SizedBox(width: double.infinity, height: 16),
-              // ...renderWidgets(),
-              // const DSDivider(
-              //   text: 'Custom Wechat Typography',
-              //   contentPosition: DSDividerContentTypes.left,
-              // ),
-              // const SizedBox(width: double.infinity, height: 16),
-              // DSCell(
-              //   title: '是否响应式',
-              //   rightIconWidget: DSSwitch(
-              //     value: _responsive,
-              //     onChange: ({required bool value}) {
-              //       setState(() {
-              //         _responsive = value;
-              //       });
-              //     },
-              //   ),
-              // ),
-              // const SizedBox(width: double.infinity, height: 16),
-              // DSText(
-              //   text:
-              //       "响应式参数：\n\n设计稿宽度(width):${ScreenAdapter().screenDesignSize.width}\n\n设计稿高度(height):${ScreenAdapter().screenDesignSize.height}\n\n设计稿像素密度(pixelRatio):${ScreenAdapter().screenDesignSize.pixelRatio}\n\n设备宽度(screenWidth):${ScreenAdapter().screenWidth}\n\n设备高度(screenHeight):${ScreenAdapter().screenHeight}\n\n设备像素密度(screenPixelRatio):${ScreenAdapter().screenPixelRatio}\n\n系统字体缩放(textScaleFactor):${ScreenAdapter().textScaleFactor}\n\n宽度缩放系数(scaleWidth = screenWidth / width):${ScreenAdapter().scaleWidth}\n\n高度缩放系数(scaleHeight = screenHeight / height):${ScreenAdapter().scaleHeight}\n\n最小缩放系数(scaleMinimum = min(scaleWidth, scaleHeight)):${ScreenAdapter().scaleMinimum}",
-              // ),
-              // const SizedBox(width: double.infinity, height: 16),
-              // DSPicker(
-              //   level: 2,
-              //   data: [
-              //     List.generate(
-              //       92,
-              //       (index) {
-              //         final value = (index + 8).toString();
-              //         return DSPickerDataItem(name: value, value: value);
-              //       },
-              //     ),
-              //     List.generate(
-              //       9,
-              //       (index) {
-              //         final value = ((index + 1) * 100).toString();
-              //         return DSPickerDataItem(
-              //             name: value, value: index.toString());
-              //       },
-              //     ),
-              //   ],
-              //   title: "Custom Wechat Typography",
-              //   defaultIndexes: _indexes,
-              //   onChange: (
-              //     List<String?> values,
-              //     List<int> indexes,
-              //   ) {
-              //     setState(() {
-              //       if (values.isNotEmpty && values[0] != null) {
-              //         _fs = double.parse(values[0]!);
-              //       }
-              //       if (values.length > 1 &&
-              //           values[1] != null &&
-              //           int.parse(values[1]!) < _fws.length) {
-              //         _fw = _fws[int.parse(values[1]!)];
-              //       }
-              //       _indexes = indexes;
-              //     });
-              //   },
-              // ),
-              // const SizedBox(width: double.infinity, height: 16),
-              // DSText(
-              //   text:
-              //       '系统(FW:${_fw.toString().replaceFirst('FontWeight.w', '')},FS:$_fs)',
-              //   styles: DSTextStyles(
-              //     fontWeight: _fw,
-              //     fontSize: _fs,
-              //     color: Colors.black,
-              //   ),
-              // ),
-              // if (_responsive) ...[
-              //   const SizedBox(width: double.infinity, height: 16),
-              //   DSText(
-              //     text: '按宽度缩放(FS:${_fs.sw})',
-              //     styles: DSTextStyles(
-              //       fontWeight: _fw,
-              //       fontSize: _fs.sw,
-              //       color: Colors.black,
-              //     ),
-              //   ),
-              //   const SizedBox(width: double.infinity, height: 16),
-              //   DSText(
-              //     text: '按高度缩放(FS:${_fs.sh})',
-              //     styles: DSTextStyles(
-              //       fontWeight: _fw,
-              //       fontSize: _fs.sh,
-              //       color: Colors.black,
-              //     ),
-              //   ),
-              //   const SizedBox(width: double.infinity, height: 16),
-              //   DSText(
-              //     text: '按最小缩放(FS:${_fs.sm})',
-              //     styles: DSTextStyles(
-              //       fontWeight: _fw,
-              //       fontSize: _fs.sm,
-              //       color: Colors.black,
-              //     ),
-              //   ),
-              //   const SizedBox(width: double.infinity, height: 16),
-              //   DSText(
-              //     text:
-              //         '按像素比例字体缩放(FS:${_fs.sfsbpr} = pt + (pt * screenPixelRatio - pt * pixelRatio) / screenPixelRatio)',
-              //     styles: DSTextStyles(
-              //       fontWeight: _fw,
-              //       fontSize: _fs.sfsbpr,
-              //       color: Colors.black,
-              //     ),
-              //   ),
-              //   const SizedBox(width: double.infinity, height: 16),
-              //   DSText(
-              //     text:
-              //         '自定义字体缩放(FS:${_fs.scfs} = pt + (screenPixelRatio - pixelRatio) * 2',
-              //     styles: DSTextStyles(
-              //       fontWeight: _fw,
-              //       fontSize: _fs.scfs,
-              //       color: Colors.black,
-              //     ),
-              //   ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  // const DSDivider(
+                  //   text: 'Wechat Typography',
+                  //   contentPosition: DSDividerContentTypes.left,
+                  // ),
+                  // const SizedBox(width: double.infinity, height: 16),
+                  // ...renderWidgets(),
+                  // const DSDivider(
+                  //   text: 'Custom Wechat Typography',
+                  //   contentPosition: DSDividerContentTypes.left,
+                  // ),
+                  // const SizedBox(width: double.infinity, height: 16),
+                  // DSCell(
+                  //   title: '是否响应式',
+                  //   rightIconWidget: DSSwitch(
+                  //     value: _responsive,
+                  //     onChange: ({required bool value}) {
+                  //       setState(() {
+                  //         _responsive = value;
+                  //       });
+                  //     },
+                  //   ),
+                  // ),
+                  // const SizedBox(width: double.infinity, height: 16),
+                  // DSText(
+                  //   text:
+                  //       "响应式参数：\n\n设计稿宽度(width):${ScreenAdapter().screenDesignSize.width}\n\n设计稿高度(height):${ScreenAdapter().screenDesignSize.height}\n\n设计稿像素密度(pixelRatio):${ScreenAdapter().screenDesignSize.pixelRatio}\n\n设备宽度(screenWidth):${ScreenAdapter().screenWidth}\n\n设备高度(screenHeight):${ScreenAdapter().screenHeight}\n\n设备像素密度(screenPixelRatio):${ScreenAdapter().screenPixelRatio}\n\n系统字体缩放(textScaleFactor):${ScreenAdapter().textScaleFactor}\n\n宽度缩放系数(scaleWidth = screenWidth / width):${ScreenAdapter().scaleWidth}\n\n高度缩放系数(scaleHeight = screenHeight / height):${ScreenAdapter().scaleHeight}\n\n最小缩放系数(scaleMinimum = min(scaleWidth, scaleHeight)):${ScreenAdapter().scaleMinimum}",
+                  // ),
+                  // const SizedBox(width: double.infinity, height: 16),
+                  // DSPicker(
+                  //   level: 2,
+                  //   data: [
+                  //     List.generate(
+                  //       92,
+                  //       (index) {
+                  //         final value = (index + 8).toString();
+                  //         return DSPickerDataItem(name: value, value: value);
+                  //       },
+                  //     ),
+                  //     List.generate(
+                  //       9,
+                  //       (index) {
+                  //         final value = ((index + 1) * 100).toString();
+                  //         return DSPickerDataItem(
+                  //             name: value, value: index.toString());
+                  //       },
+                  //     ),
+                  //   ],
+                  //   title: "Custom Wechat Typography",
+                  //   defaultIndexes: _indexes,
+                  //   onChange: (
+                  //     List<String?> values,
+                  //     List<int> indexes,
+                  //   ) {
+                  //     setState(() {
+                  //       if (values.isNotEmpty && values[0] != null) {
+                  //         _fs = double.parse(values[0]!);
+                  //       }
+                  //       if (values.length > 1 &&
+                  //           values[1] != null &&
+                  //           int.parse(values[1]!) < _fws.length) {
+                  //         _fw = _fws[int.parse(values[1]!)];
+                  //       }
+                  //       _indexes = indexes;
+                  //     });
+                  //   },
+                  // ),
+                  // const SizedBox(width: double.infinity, height: 16),
+                  // DSText(
+                  //   text:
+                  //       '系统(FW:${_fw.toString().replaceFirst('FontWeight.w', '')},FS:$_fs)',
+                  //   styles: DSTextStyles(
+                  //     fontWeight: _fw,
+                  //     fontSize: _fs,
+                  //     color: Colors.black,
+                  //   ),
+                  // ),
+                  // if (_responsive) ...[
+                  //   const SizedBox(width: double.infinity, height: 16),
+                  //   DSText(
+                  //     text: '按宽度缩放(FS:${_fs.sw})',
+                  //     styles: DSTextStyles(
+                  //       fontWeight: _fw,
+                  //       fontSize: _fs.sw,
+                  //       color: Colors.black,
+                  //     ),
+                  //   ),
+                  //   const SizedBox(width: double.infinity, height: 16),
+                  //   DSText(
+                  //     text: '按高度缩放(FS:${_fs.sh})',
+                  //     styles: DSTextStyles(
+                  //       fontWeight: _fw,
+                  //       fontSize: _fs.sh,
+                  //       color: Colors.black,
+                  //     ),
+                  //   ),
+                  //   const SizedBox(width: double.infinity, height: 16),
+                  //   DSText(
+                  //     text: '按最小缩放(FS:${_fs.sm})',
+                  //     styles: DSTextStyles(
+                  //       fontWeight: _fw,
+                  //       fontSize: _fs.sm,
+                  //       color: Colors.black,
+                  //     ),
+                  //   ),
+                  //   const SizedBox(width: double.infinity, height: 16),
+                  //   DSText(
+                  //     text:
+                  //         '按像素比例字体缩放(FS:${_fs.sfsbpr} = pt + (pt * screenPixelRatio - pt * pixelRatio) / screenPixelRatio)',
+                  //     styles: DSTextStyles(
+                  //       fontWeight: _fw,
+                  //       fontSize: _fs.sfsbpr,
+                  //       color: Colors.black,
+                  //     ),
+                  //   ),
+                  //   const SizedBox(width: double.infinity, height: 16),
+                  //   DSText(
+                  //     text:
+                  //         '自定义字体缩放(FS:${_fs.scfs} = pt + (screenPixelRatio - pixelRatio) * 2',
+                  //     styles: DSTextStyles(
+                  //       fontWeight: _fw,
+                  //       fontSize: _fs.scfs,
+                  //       color: Colors.black,
+                  //     ),
+                  //   ),
 
-              DSText(
-                data: 'largeTitle 文字',
-                type: DSTextType.largeTitle,
-              ),
-              DSText(
-                data: 'title1 文字',
-                type: DSTextType.title1,
-              ),
-              DSText(
-                data: 'title2 文字',
-                type: DSTextType.title2,
-              ),
-              DSText(
-                data: 'title3 文字',
-                type: DSTextType.title3,
-              ),
-              DSText(
-                data: 'title4 文字',
-                type: DSTextType.title4,
-              ),
-              DSText(
-                data: 'title5 文字',
-                type: DSTextType.title5,
-              ),
-              DSText(
-                data: 'headline 文字',
-                type: DSTextType.headline,
-              ),
-              DSText(
-                data: 'body 文字',
-                type: DSTextType.body,
-              ),
-              DSText(
-                data: 'callout 文字',
-                type: DSTextType.callout,
-              ),
-              DSText(
-                data: 'callout 文字',
-                type: DSTextType.callout,
-              ),
-              DSText(
-                data: 'subheadline 文字',
-                type: DSTextType.subheadline,
-              ),
-              DSText(
-                data: 'footnote 文字',
-                type: DSTextType.footnote,
-              ),
-              DSText(
-                data: 'caption1 文字',
-                type: DSTextType.caption1,
-              ),
-              DSText(
-                data: 'caption2 文字',
-                type: DSTextType.caption2,
-              ),
+                  DSText(
+                    data: 'largeTitle 文本',
+                    type: DSTextType.largeTitle,
+                  ),
+                  DSText(
+                    data: 'title1 文本',
+                    type: DSTextType.title1,
+                  ),
+                  DSText(
+                    data: 'title2 文本',
+                    type: DSTextType.title2,
+                  ),
+                  DSText(
+                    data: 'title3 文本',
+                    type: DSTextType.title3,
+                  ),
+                  DSText(
+                    data: 'title4 文本',
+                    type: DSTextType.title4,
+                  ),
+                  DSText(
+                    data: 'title5 文本',
+                    type: DSTextType.title5,
+                  ),
+                  DSText(
+                    data: 'headline 文本',
+                    type: DSTextType.headline,
+                  ),
+                  DSText(
+                    data: 'body 文本',
+                    type: DSTextType.body,
+                  ),
+                  DSText(
+                    data: 'callout 文本',
+                    type: DSTextType.callout,
+                  ),
+                  DSText(
+                    data: 'callout 文本',
+                    type: DSTextType.callout,
+                  ),
+                  DSText(
+                    data: 'subheadline 文本',
+                    type: DSTextType.subheadline,
+                  ),
+                  DSText(
+                    data: 'footnote 文本',
+                    type: DSTextType.footnote,
+                  ),
+                  DSText(
+                    data: 'caption1 文本',
+                    type: DSTextType.caption1,
+                  ),
+                  DSText(
+                    data: 'caption2 文本',
+                    type: DSTextType.caption2,
+                  ),
 
-              DSText(data: 'TextTextTextTextTextTextTextTextTextTextTextText'),
+                  DSText(
+                      data: 'TextTextTextTextTextTextTextTextTextTextTextText'),
+                ],
+              ),
             ],
           ),
         ),

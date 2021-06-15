@@ -1,5 +1,10 @@
 library weclubbing_design;
 
+export 'theme/theme_2.dart';
+
+/// 色系
+export 'widgets/color_scheme/color_scheme.dart';
+
 /// Basic Components(基础组件)
 
 /// TextView 视图
@@ -11,13 +16,10 @@ export 'widgets/icon/icon.dart';
 /// Image 图标
 export 'widgets/image/image.dart';
 
-/// Touchable 触摸点击
+/// Touchable 触摸
 export 'widgets/touchable/touchable.dart';
 
 /// Button 按钮
-export 'widgets/button/button_theme.dart';
-export 'widgets/button/button_styles.dart';
-export 'widgets/button/button_types.dart';
 export 'widgets/button/button.dart';
 
 // /// Cell 单元格
@@ -156,16 +158,10 @@ export 'widgets/button/button.dart';
 // export 'widgets/action_sheet/action_sheet_theme.dart';
 // export 'widgets/action_sheet/action_sheet_model_styles.dart';
 // export 'widgets/action_sheet/action_sheet_model_theme.dart';
-//
-// /// Loading 加载图标
-// export 'widgets/loading/loading_theme.dart';
-// export 'widgets/loading/loading_styles.dart';
-// export 'widgets/loading/loading_types.dart';
-// export 'widgets/loading/activity_indicator.dart';
-// export 'widgets/loading/circular.dart';
-// export 'widgets/loading/spinner.dart';
-// export 'widgets/loading/loading.dart';
-//
+
+/// Loading 加载图标
+export 'widgets/loading/loading.dart';
+
 // /// SwipeCell 滑动单元格
 // export 'widgets/swipe_cell/swipe_cell_types.dart';
 // export 'widgets/swipe_cell/swipe_cell_theme.dart';

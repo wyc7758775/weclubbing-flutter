@@ -2,15 +2,15 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
-import '../../controllers/theme_controller.dart';
-import '../../theme/theme_config.dart';
+import '../../theme/theme_2.dart';
+
+part 'text_theme.dart';
 
 part 'text_types.dart';
 
 /// 视图
-class DSText extends GetView<ThemeController> {
+class DSText extends StatelessWidget {
   /// 构造
   const DSText({
     Key? key,
@@ -74,71 +74,67 @@ class DSText extends GetView<ThemeController> {
   final TextWidthBasis? textWidthBasis;
 
   /// 文本高度行为
-  final ui.TextHeightBehavior? textHeightBehavior;
-
-  /// 主题配置
-  ThemeConfig get themeConfig =>
-      controller.themeModel.value.customTheme.themeConfig;
+  final TextHeightBehavior? textHeightBehavior;
 
   /// 样式
-  TextStyle get styleFromType {
-    TextStyle value;
-    final textStyles = themeConfig.textStyles;
+  TextStyle getStyleWithType(BuildContext context) {
+    final textThemeData = DSTheme.of(context).textThemeData;
+    TextStyle? value;
     switch (type) {
       case DSTextType.largeTitle:
-        value = textStyles.largeTitle;
+        value = textThemeData.largeTitle;
         break;
       case DSTextType.title1:
-        value = textStyles.title1;
+        value = textThemeData.title1;
         break;
       case DSTextType.title2:
-        value = textStyles.title2;
+        value = textThemeData.title2;
         break;
       case DSTextType.title3:
-        value = textStyles.title3;
+        value = textThemeData.title3;
         break;
       case DSTextType.title4:
-        value = textStyles.title4;
+        value = textThemeData.title4;
         break;
       case DSTextType.title5:
-        value = textStyles.title5;
+        value = textThemeData.title5;
         break;
       case DSTextType.headline:
-        value = textStyles.headline;
+        value = textThemeData.headline;
         break;
       case DSTextType.body:
-        value = textStyles.body;
+        value = textThemeData.body;
         break;
       case DSTextType.callout:
-        value = textStyles.callout;
+        value = textThemeData.callout;
         break;
       case DSTextType.subheadline:
-        value = textStyles.subheadline;
+        value = textThemeData.subheadline;
         break;
       case DSTextType.footnote:
-        value = textStyles.footnote;
+        value = textThemeData.footnote;
         break;
       case DSTextType.caption1:
-        value = textStyles.caption1;
+        value = textThemeData.caption1;
         break;
       case DSTextType.caption2:
-        value = textStyles.caption2;
+        value = textThemeData.caption2;
         break;
       default:
-        value = const TextStyle();
         break;
     }
-    return value;
+    return (value ?? const TextStyle()).merge(style);
   }
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+    final styleWithType = getStyleWithType(context);
     if (textSpan != null) {
       return Text.rich(
         textSpan!,
         key: key,
-        style: styleFromType.merge(style),
+        style: styleWithType,
         strutStyle: strutStyle,
         textAlign: textAlign,
         textDirection: textDirection,
@@ -155,7 +151,7 @@ class DSText extends GetView<ThemeController> {
     return Text(
       data ?? '',
       key: key,
-      style: styleFromType.merge(style),
+      style: styleWithType,
       strutStyle: strutStyle,
       textAlign: textAlign,
       textDirection: textDirection,

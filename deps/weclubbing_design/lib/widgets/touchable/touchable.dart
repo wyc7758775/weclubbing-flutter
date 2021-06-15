@@ -1,188 +1,334 @@
+import 'dart:math';
+import 'dart:ui' show lerpDouble;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../helpers/helpers.dart';
+import '../../theme/theme_2.dart';
+
+import '../color_scheme/color_scheme.dart';
+
+part 'touchable_highlight.dart';
 
 part 'touchable_theme.dart';
 
-/// 触摸点击组件
-class DSTouchable extends StatelessWidget
-    with ExtendThemeMixin<DSTouchableTheme> {
+///
+class DSTouchable extends ButtonStyleButton {
   /// 构造
   const DSTouchable({
     Key? key,
 
-    /// Ink
-    this.color,
-    this.padding,
-    this.decoration,
-    this.width,
-    this.height,
+    /// 点击
+    required VoidCallback? onPress,
 
-    /// InkWell
-    this.onTap,
-    this.onDoubleTap,
-    this.onLongPress,
-    this.onTapDown,
-    this.onTapCancel,
-    this.onHighlightChanged,
-    this.onHover,
-    this.mouseCursor,
-    this.focusColor,
+    /// 长按
+    VoidCallback? onLongPress,
+
+    /// 样式
+    ButtonStyle? style,
+
+    /// 焦点
+    FocusNode? focusNode,
+
+    /// 自动触发焦点
+    bool autofocus = false,
+
+    /// 裁剪
+    Clip clipBehavior = Clip.none,
+    required Widget child,
+  }) : super(
+          key: key,
+          onPressed: onPress,
+          onLongPress: onLongPress,
+          style: style,
+          focusNode: focusNode,
+          autofocus: autofocus,
+          clipBehavior: clipBehavior,
+          child: child,
+        );
+
+  /// 图标
+  factory DSTouchable.icon({
+    Key? key,
+    required VoidCallback? onPress,
+    VoidCallback? onLongPress,
+    ButtonStyle? style,
+    FocusNode? focusNode,
+    bool? autofocus,
+    Clip? clipBehavior,
+    required Widget icon,
+    required Widget label,
+  }) = _DSTouchableWithIcon;
+
+  /// 拷贝样式
+  static ButtonStyle styleFrom({
+    /// 主色
+    Color? primaryColor,
+
+    /// 悬停色
+    Color? hoverColor,
+
+    /// 焦点色
+    Color? focusColor,
+
+    /// 高亮色
+    Color? highlightColor,
+
+    /// 禁用色
+    Color? disabledColor,
+
+    /// 背景色
+    Color? backgroundColor,
+
+    /// 阴影色
+    Color? shadowColor,
+
+    /// 阴影
+    double? elevation,
+
+    /// 文本样式
+    TextStyle? textStyle,
+
+    /// 内边距
+    EdgeInsetsGeometry? padding,
+
+    /// 最小尺寸
+    Size? minimumSize,
+
+    /// 固定尺寸
+    Size? fixedSize,
+
+    /// 边框
+    BorderSide? side,
+
+    /// 边框
+    OutlinedBorder? shape,
+
+    /// 是否启用鼠标光标
+    MouseCursor? enabledMouseCursor,
+
+    /// 是否禁用鼠标光标
+    MouseCursor? disabledMouseCursor,
+
+    /// 视觉密度
+    VisualDensity? visualDensity,
+
+    /// 点击目标尺寸
+    MaterialTapTargetSize? tapTargetSize,
+
+    /// 动画持续时间
+    Duration? animationDuration,
+
+    /// 启用反馈
+    bool? enableFeedback,
+
+    /// 对齐
+    AlignmentGeometry? alignment,
+
+    /// 飞溅效果
+    InteractiveInkFeatureFactory? splashFactory,
+  }) {
+    final MaterialStateProperty<Color?>? foregroundColor =
+        (disabledColor == null && primaryColor == null)
+            ? null
+            : _DSTouchableDefaultForeground(primaryColor, disabledColor);
+    final MaterialStateProperty<Color?>? overlayColor = (primaryColor == null)
+        ? null
+        : _DSTouchableDefaultOverlay(
+            primaryColor, hoverColor, focusColor, highlightColor);
+    final MaterialStateProperty<MouseCursor>? mouseCursor =
+        (enabledMouseCursor == null && disabledMouseCursor == null)
+            ? null
+            : _DSTouchableDefaultMouseCursor(
+                enabledMouseCursor!, disabledMouseCursor!);
+    return ButtonStyle(
+      textStyle: ButtonStyleButton.allOrNull<TextStyle>(textStyle),
+      backgroundColor: ButtonStyleButton.allOrNull<Color>(backgroundColor),
+      foregroundColor: foregroundColor,
+      overlayColor: overlayColor,
+      shadowColor: ButtonStyleButton.allOrNull<Color>(shadowColor),
+      elevation: ButtonStyleButton.allOrNull<double>(elevation),
+      padding: ButtonStyleButton.allOrNull<EdgeInsetsGeometry>(padding),
+      minimumSize: ButtonStyleButton.allOrNull<Size>(minimumSize),
+      fixedSize: ButtonStyleButton.allOrNull<Size>(fixedSize),
+      side: ButtonStyleButton.allOrNull<BorderSide>(side),
+      shape: ButtonStyleButton.allOrNull<OutlinedBorder>(shape),
+      mouseCursor: mouseCursor,
+      visualDensity: visualDensity,
+      tapTargetSize: tapTargetSize,
+      animationDuration: animationDuration,
+      enableFeedback: enableFeedback,
+      alignment: alignment,
+      splashFactory: splashFactory,
+    );
+  }
+
+  /// 上下文默认样式
+  @override
+  ButtonStyle defaultStyleOf(BuildContext context) {
+    final DSThemeData themeData = DSTheme.of(context);
+    final DSColorSchemeData colorSchemeData = themeData.colorSchemeData;
+    final EdgeInsetsGeometry scaledPadding = ButtonStyleButton.scaledPadding(
+      const EdgeInsets.all(0),
+      const EdgeInsets.symmetric(),
+      const EdgeInsets.symmetric(),
+      MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
+    );
+    return styleFrom(
+      primaryColor: colorSchemeData.primary,
+      disabledColor: colorSchemeData.secondary,
+      backgroundColor: Colors.transparent,
+      shadowColor: Colors.transparent,
+      elevation: 0,
+      textStyle: themeData.textThemeData.body,
+      padding: scaledPadding,
+      minimumSize: const Size(0, 0),
+      shape: const RoundedRectangleBorder(),
+      enabledMouseCursor: SystemMouseCursors.click,
+      disabledMouseCursor: SystemMouseCursors.forbidden,
+      visualDensity: VisualDensity.adaptivePlatformDensity,
+      tapTargetSize: MaterialTapTargetSize.padded,
+      animationDuration: DSThemeAnimationDuration,
+      enableFeedback: true,
+      alignment: Alignment.center,
+      splashFactory: DSTouchableHighlight.splashFactory,
+    );
+  }
+
+  /// 上下文样式
+  @override
+  ButtonStyle? themeStyleOf(BuildContext context) {
+    return DSTouchableTheme.of(context).style;
+  }
+}
+
+/// 默认前景色
+@immutable
+class _DSTouchableDefaultForeground extends MaterialStateProperty<Color?> {
+  _DSTouchableDefaultForeground(
+    this.primaryColor,
+    this.disabledColor,
+  );
+
+  final Color? primaryColor;
+  final Color? disabledColor;
+
+  @override
+  Color? resolve(Set<MaterialState> states) {
+    if (states.contains(MaterialState.disabled)) {
+      return disabledColor;
+    }
+    return primaryColor;
+  }
+
+  @override
+  String toString() {
+    return '{disabled: $disabledColor, otherwise: $primaryColor}';
+  }
+}
+
+@immutable
+class _DSTouchableDefaultOverlay extends MaterialStateProperty<Color?> {
+  _DSTouchableDefaultOverlay(
+    this.primaryColor,
     this.hoverColor,
+    this.focusColor,
     this.highlightColor,
-    this.overlayColor,
-    this.splashColor,
-    this.splashFactory,
-    this.radius,
-    this.borderRadius,
-    this.customBorder,
-    this.enableFeedback = true,
-    this.excludeFromSemantics = false,
-    this.focusNode,
-    this.canRequestFocus = true,
-    this.onFocusChange,
-    this.autofocus = false,
-    required this.child,
+  );
 
-    /// custom
-    this.onPress,
-    this.theme,
-  }) : super(key: key);
-
-  /// Ink
-  /// 背景颜色
-  final Color? color;
-
-  /// 内边距
-  final EdgeInsetsGeometry? padding;
-
-  /// 装饰
-  final Decoration? decoration;
-
-  /// 宽度
-  final double? width;
-
-  /// 高度
-  final double? height;
-
-  /// InkWell
-  /// 点击
-  final GestureTapCallback? onTap;
-
-  /// 双击
-  final GestureTapCallback? onDoubleTap;
-
-  /// 长按
-  final GestureLongPressCallback? onLongPress;
-
-  /// 点击抬起
-  final GestureTapDownCallback? onTapDown;
-
-  /// 点击取消
-  final GestureTapCancelCallback? onTapCancel;
-
-  /// 高亮回调
-  final ValueChanged<bool>? onHighlightChanged;
-
-  /// web 悬停回调
-  final ValueChanged<bool>? onHover;
-
-  /// web 鼠标
-  final MouseCursor? mouseCursor;
-
-  /// web 焦点颜色
-  final Color? focusColor;
-
-  /// web 悬停颜色
+  final Color? primaryColor;
   final Color? hoverColor;
-
-  /// 高亮颜色
+  final Color? focusColor;
   final Color? highlightColor;
 
-  /// 覆盖物颜色
-  final MaterialStateProperty<Color?>? overlayColor;
+  @override
+  Color? resolve(Set<MaterialState> states) {
+    if (states.contains(MaterialState.hovered)) {
+      return hoverColor;
+    }
+    if (states.contains(MaterialState.focused)) {
+      return focusColor;
+    }
+    if (states.contains(MaterialState.pressed)) {
+      return highlightColor;
+    }
+    return primaryColor;
+  }
 
-  /// 涟漪颜色
-  final Color? splashColor;
+  @override
+  String toString() {
+    return '{hovered: $hoverColor, focused: $focusColor, pressed: $highlightColor, otherwise: $primaryColor}';
+  }
+}
 
-  ///
-  final InteractiveInkFeatureFactory? splashFactory;
+@immutable
+class _DSTouchableDefaultMouseCursor extends MaterialStateProperty<MouseCursor>
+    with Diagnosticable {
+  _DSTouchableDefaultMouseCursor(this.enabledCursor, this.disabledCursor);
 
-  /// 圆角
-  final double? radius;
+  final MouseCursor enabledCursor;
+  final MouseCursor disabledCursor;
 
-  /// 边框圆角
-  final BorderRadius? borderRadius;
+  @override
+  MouseCursor resolve(Set<MaterialState> states) {
+    if (states.contains(MaterialState.disabled)) return disabledCursor;
+    return enabledCursor;
+  }
+}
 
-  /// 自定义边框
-  final ShapeBorder? customBorder;
+class _DSTouchableWithIcon extends DSTouchable {
+  _DSTouchableWithIcon({
+    Key? key,
+    required VoidCallback? onPress,
+    VoidCallback? onLongPress,
+    ButtonStyle? style,
+    FocusNode? focusNode,
+    bool? autofocus,
+    Clip? clipBehavior,
+    required Widget icon,
+    required Widget label,
+  }) : super(
+          key: key,
+          onPress: onPress,
+          onLongPress: onLongPress,
+          style: style,
+          focusNode: focusNode,
+          autofocus: autofocus ?? false,
+          clipBehavior: clipBehavior ?? Clip.none,
+          child: _DSTouchableWithIconChild(icon: icon, label: label),
+        );
 
-  /// 是否回退
-  final bool enableFeedback;
+  @override
+  ButtonStyle defaultStyleOf(BuildContext context) {
+    final EdgeInsetsGeometry scaledPadding = ButtonStyleButton.scaledPadding(
+      const EdgeInsets.all(8),
+      const EdgeInsets.symmetric(horizontal: 4),
+      const EdgeInsets.symmetric(horizontal: 4),
+      MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
+    );
+    return super.defaultStyleOf(context).copyWith(
+          padding: MaterialStateProperty.all<EdgeInsetsGeometry>(scaledPadding),
+        );
+  }
+}
 
-  ///
-  final bool excludeFromSemantics;
+class _DSTouchableWithIconChild extends StatelessWidget {
+  const _DSTouchableWithIconChild({
+    Key? key,
+    required this.label,
+    required this.icon,
+  }) : super(key: key);
 
-  /// 焦点节点
-  final FocusNode? focusNode;
+  final Widget label;
+  final Widget icon;
 
-  /// 是否允许请求焦点
-  final bool canRequestFocus;
-
-  /// 焦点回调
-  final ValueChanged<bool>? onFocusChange;
-
-  /// 自动焦点
-  final bool autofocus;
-
-  /// 子元素
-  final Widget child;
-
-  /// custom
-  /// 点击
-  final GestureTapCallback? onPress;
-
-  /// 自定义主题
-  final DSTouchableTheme? theme;
-
-  /// 合并主题
-  DSTouchableTheme get _theme => componentTheme.merge(theme);
-
-  /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    return Ink(
-      color: color ?? _theme.color,
-      padding: padding,
-      decoration: decoration,
-      width: width,
-      height: height,
-      child: InkWell(
-        onTap: onPress ?? onTap,
-        onDoubleTap: onDoubleTap,
-        onLongPress: onLongPress,
-        onTapDown: onTapDown,
-        onTapCancel: onTapCancel,
-        onHighlightChanged: onHighlightChanged,
-        onHover: onHover,
-        mouseCursor: mouseCursor,
-        focusColor: focusColor ?? _theme.focusColor,
-        hoverColor: hoverColor ?? _theme.hoverColor,
-        highlightColor: highlightColor ?? _theme.highlightColor,
-        overlayColor: overlayColor,
-        splashColor: splashColor ?? _theme.splashColor,
-        splashFactory: splashFactory,
-        radius: radius,
-        borderRadius: borderRadius,
-        customBorder: customBorder,
-        enableFeedback: enableFeedback,
-        excludeFromSemantics: excludeFromSemantics,
-        focusNode: focusNode,
-        canRequestFocus: canRequestFocus,
-        onFocusChange: onFocusChange,
-        autofocus: autofocus,
-        child: child,
-      ),
+    final double scale = MediaQuery.maybeOf(context)?.textScaleFactor ?? 1;
+    final double gap = scale <= 1 ? 8 : lerpDouble(8, 4, min(scale - 1, 1))!;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[icon, SizedBox(width: gap), label],
     );
   }
 }

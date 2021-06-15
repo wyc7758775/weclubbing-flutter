@@ -5,8 +5,8 @@ class ThemeComponents {
   /// 构造
   ThemeComponents({
     /// Basic Components(基础组件)
-    required this.touchableTheme,
-    // required this.buttonTheme,
+    // required this.touchableTheme,
+    required this.buttonTheme,
     // required this.cellGroupTheme,
     // required this.cellTheme,
     required this.iconTheme,
@@ -66,11 +66,11 @@ class ThemeComponents {
 
   /// Basic Components(基础组件)
 
-  final DSTouchableTheme touchableTheme;
+  // final DSTouchableTheme touchableTheme;
 
   /// 按钮规范
-  // final DSButtonTheme buttonTheme;
-  //
+  final DSButtonThemeData buttonTheme;
+
   // /// 单元格组规范
   // final DSCellGroupTheme cellGroupTheme;
   //
@@ -225,8 +225,8 @@ class ThemeComponents {
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
         /// Basic Components(基础组件)
-        "DSTouchableTheme": touchableTheme,
-        // "DSButtonTheme": buttonTheme,
+        // "DSTouchableTheme": touchableTheme,
+        "DSButtonTheme": buttonTheme,
         // "DSCellGroupTheme": cellGroupTheme,
         // "DSCellTheme": cellTheme,
         "DSIconTheme": iconTheme,
