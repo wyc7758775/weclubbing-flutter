@@ -84,7 +84,7 @@ class DSTabView extends StatelessWidget {
             onTap: onPress,
           ),
           DSTouchable(
-            onTap: null,
+            onPress: null,
             child: Container(
               height: 40,
               width: 40,
@@ -111,9 +111,7 @@ class DSTabView extends StatelessWidget {
             width: 70,
             color: rightColor ?? Colors.white,
             child: DSTouchable(
-              onTap: () {
-                print('aa');
-              },
+              onPress: () {},
               child: Row(
                 children: <Widget>[
                   rightIcon ?? const Icon(Icons.view_list),
