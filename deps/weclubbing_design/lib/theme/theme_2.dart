@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../widgets/button/button.dart';
 import '../widgets/color_scheme/color_scheme.dart';
 import '../widgets/loading/loading.dart';
+import '../widgets/nav_bar/nav_bar.dart';
 import '../widgets/text/text.dart';
 import '../widgets/touchable/touchable.dart';
 

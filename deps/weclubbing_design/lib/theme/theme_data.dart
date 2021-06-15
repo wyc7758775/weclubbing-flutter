@@ -11,6 +11,7 @@ class DSThemeData with Diagnosticable {
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
     DSLoadingThemeData? loadingThemeData,
+    DSNavBarThemeData? navBarData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -21,6 +22,7 @@ class DSThemeData with Diagnosticable {
       buttonThemeData: buttonThemeData ?? DSThemeData.light().buttonThemeData,
       loadingThemeData:
           loadingThemeData ?? DSThemeData.light().loadingThemeData,
+      navBarThemeData: navBarData ?? DSThemeData.light().navBarThemeData,
     );
   }
 
@@ -32,6 +34,7 @@ class DSThemeData with Diagnosticable {
     required this.touchableThemeData,
     required this.buttonThemeData,
     required this.loadingThemeData,
+    required this.navBarThemeData,
   });
 
   /// 系统主题
@@ -52,6 +55,9 @@ class DSThemeData with Diagnosticable {
   /// 加载主题
   final DSLoadingThemeData loadingThemeData;
 
+  /// 导航栏主题
+  final DSNavBarThemeData navBarThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
@@ -60,6 +66,7 @@ class DSThemeData with Diagnosticable {
         touchableThemeData: const DSTouchableThemeData.light(),
         buttonThemeData: const DSButtonThemeData.light(),
         loadingThemeData: const DSLoadingThemeData.light(),
+        navBarData: const DSNavBarThemeData.light(),
       );
 
   /// 暗黑
@@ -70,6 +77,7 @@ class DSThemeData with Diagnosticable {
         touchableThemeData: const DSTouchableThemeData.dark(),
         buttonThemeData: const DSButtonThemeData.dark(),
         loadingThemeData: const DSLoadingThemeData.dark(),
+        navBarData: const DSNavBarThemeData.light(),
       );
 
   /// 回退
@@ -84,6 +92,7 @@ class DSThemeData with Diagnosticable {
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
     DSLoadingThemeData? loadingThemeData,
+    DSNavBarThemeData? navBarData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -92,6 +101,7 @@ class DSThemeData with Diagnosticable {
       touchableThemeData: touchableThemeData ?? this.touchableThemeData,
       buttonThemeData: buttonThemeData ?? this.buttonThemeData,
       loadingThemeData: loadingThemeData ?? this.loadingThemeData,
+      navBarThemeData: navBarData ?? this.navBarThemeData,
     );
   }
 
@@ -109,6 +119,8 @@ class DSThemeData with Diagnosticable {
           DSButtonThemeData.lerp(a.buttonThemeData, b.buttonThemeData, t),
       loadingThemeData:
           DSLoadingThemeData.lerp(a.loadingThemeData, b.loadingThemeData, t),
+      navBarThemeData:
+          DSNavBarThemeData.lerp(a.navBarThemeData, b.navBarThemeData, t),
     );
   }
 
@@ -124,7 +136,8 @@ class DSThemeData with Diagnosticable {
         other.textThemeData == textThemeData &&
         other.touchableThemeData == touchableThemeData &&
         other.buttonThemeData == buttonThemeData &&
-        other.loadingThemeData == loadingThemeData;
+        other.loadingThemeData == loadingThemeData &&
+        other.navBarThemeData == navBarThemeData;
   }
 
   /// 哈希码
@@ -137,6 +150,7 @@ class DSThemeData with Diagnosticable {
       touchableThemeData,
       buttonThemeData,
       loadingThemeData,
+      navBarThemeData,
     ];
     return hashList(values);
   }
@@ -166,6 +180,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSLoadingThemeData>(
         'loadingThemeData', loadingThemeData,
         defaultValue: defaultData.loadingThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSNavBarThemeData>(
+        'navBarData', navBarThemeData,
+        defaultValue: defaultData.navBarThemeData,
         level: DiagnosticLevel.debug));
   }
 }

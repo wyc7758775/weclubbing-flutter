@@ -1,15 +1,36 @@
 part of 'nav_bar.dart';
 
-/// 设计规范-组件规范-导航栏规范
-class DSNavBarTheme {
+/// 导航栏主题数据
+@immutable
+class DSNavBarThemeData with Diagnosticable {
   /// 构造
-  DSNavBarTheme({
+  const DSNavBarThemeData({
     this.navBarHeight,
     this.navBarBackgroundColor,
     this.navBarLeadingIconSize,
     this.navBarLeadingIconColor,
     this.navBarTitleFontSize,
     this.navBarTitleTextColor,
+  });
+
+  /// 亮色
+  const DSNavBarThemeData.light({
+    this.navBarHeight = 44.0,
+    this.navBarBackgroundColor = const Color(0xFFFFFFFF),
+    this.navBarLeadingIconSize = 16.0,
+    this.navBarLeadingIconColor = const Color(0xFF27292B),
+    this.navBarTitleFontSize = 18,
+    this.navBarTitleTextColor = const Color(0xFF27292B),
+  });
+
+  /// 暗色
+  const DSNavBarThemeData.dark({
+    this.navBarHeight = 44.0,
+    this.navBarBackgroundColor = const Color(0xFFFFFFFF),
+    this.navBarLeadingIconSize = 16.0,
+    this.navBarLeadingIconColor = const Color(0xFF27292B),
+    this.navBarTitleFontSize = 18,
+    this.navBarTitleTextColor = const Color(0xFF27292B),
   });
 
   /// 高
@@ -31,7 +52,7 @@ class DSNavBarTheme {
   final Color? navBarTitleTextColor;
 
   /// 复制
-  DSNavBarTheme copyWith({
+  DSNavBarThemeData copyWith({
     double? navBarHeight,
     Color? navBarBackgroundColor,
     double? navBarLeadingIconSize,
@@ -39,7 +60,7 @@ class DSNavBarTheme {
     double? navBarTitleFontSize,
     Color? navBarTitleTextColor,
   }) {
-    return DSNavBarTheme(
+    return DSNavBarThemeData(
       navBarHeight: navBarHeight ?? this.navBarHeight,
       navBarBackgroundColor:
           navBarBackgroundColor ?? this.navBarBackgroundColor,
@@ -53,7 +74,7 @@ class DSNavBarTheme {
   }
 
   /// 合并
-  DSNavBarTheme merge(DSNavBarTheme? other) {
+  DSNavBarThemeData merge(DSNavBarThemeData? other) {
     return copyWith(
       navBarHeight: other?.navBarHeight,
       navBarBackgroundColor: other?.navBarBackgroundColor,
@@ -64,19 +85,97 @@ class DSNavBarTheme {
     );
   }
 
-  /// 属性值
-  T keyValue<T>(String key) {
-    final map = toMap();
-    return map[key] as T;
+  /// 线性插值
+  static DSNavBarThemeData lerp(
+      DSNavBarThemeData? a, DSNavBarThemeData? b, double t) {
+    return DSNavBarThemeData(
+      navBarHeight: lerpDouble(a?.navBarHeight, b?.navBarHeight, t),
+      navBarBackgroundColor:
+          Color.lerp(a?.navBarBackgroundColor, b?.navBarBackgroundColor, t),
+      navBarLeadingIconSize:
+          lerpDouble(a?.navBarLeadingIconSize, b?.navBarLeadingIconSize, t),
+      navBarLeadingIconColor:
+          Color.lerp(a?.navBarLeadingIconColor, b?.navBarLeadingIconColor, t),
+      navBarTitleFontSize:
+          lerpDouble(a?.navBarTitleFontSize, b?.navBarTitleFontSize, t),
+      navBarTitleTextColor:
+          Color.lerp(a?.navBarTitleTextColor, b?.navBarTitleTextColor, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "navBarHeight": navBarHeight,
-        "navBarBackgroundColor": navBarBackgroundColor,
-        "navBarLeadingIconSize": navBarLeadingIconSize,
-        "navBarLeadingIconColor": navBarLeadingIconColor,
-        "navBarTitleFontSize": navBarTitleFontSize,
-        "navBarTitleTextColor": navBarTitleTextColor,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      navBarHeight,
+      navBarBackgroundColor,
+      navBarLeadingIconSize,
+      navBarLeadingIconColor,
+      navBarTitleFontSize,
+      navBarTitleTextColor,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSNavBarThemeData &&
+        other.navBarHeight == navBarHeight &&
+        other.navBarBackgroundColor == navBarBackgroundColor &&
+        other.navBarLeadingIconSize == navBarLeadingIconSize &&
+        other.navBarLeadingIconColor == navBarLeadingIconColor &&
+        other.navBarTitleFontSize == navBarTitleFontSize &&
+        other.navBarTitleTextColor == navBarTitleTextColor;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<double>('navBarHeight', navBarHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'navBarBackgroundColor', navBarBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'navBarLeadingIconSize', navBarLeadingIconSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'navBarLeadingIconColor', navBarLeadingIconColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'navBarTitleFontSize', navBarTitleFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'navBarTitleTextColor', navBarTitleTextColor,
+        defaultValue: null));
+  }
+}
+
+/// 按钮主题
+class DSNavBarTheme extends InheritedTheme {
+  /// 构造
+  const DSNavBarTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 主题数据
+  final DSNavBarThemeData data;
+
+  /// 上下文主题数据
+  static DSNavBarThemeData of(BuildContext context) {
+    final DSNavBarTheme? navBarTheme =
+        context.dependOnInheritedWidgetOfExactType<DSNavBarTheme>();
+    return navBarTheme?.data ?? DSTheme.of(context).navBarThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSNavBarTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSNavBarTheme oldWidget) => data != oldWidget.data;
 }

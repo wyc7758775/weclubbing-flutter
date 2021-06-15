@@ -207,7 +207,7 @@ class ThemeComponents {
   // final DSGridTheme gridTheme;
 
   /// 导航栏规范
-  final DSNavBarTheme navBarTheme;
+  final DSNavBarThemeData navBarTheme;
 
   // /// 侧边导航
   // final DSSidebarTheme sidebarTheme;

@@ -41,20 +41,28 @@ class DSButton extends StatelessWidget {
     this.type = DSButtonType.normal,
     this.size = DSButtonSize.medium,
     this.text,
-    this.textWidget,
-    this.icon,
     this.plain = false,
     this.round = true,
     this.disabled = false,
     this.hairline = false,
     this.loading = false,
+    this.loadingWidget,
     this.loadingText,
     this.loadingTextWidget,
     this.loadingType = DSLoadingType.circular,
     this.loadingSize,
+    this.focusNode,
+    this.autofocus = false,
+    this.clipBehavior = Clip.none,
     this.shadowColor = Colors.transparent,
     this.elevation = 0,
     this.shape,
+    this.enabledMouseCursor = SystemMouseCursors.click,
+    this.disabledMouseCursor = SystemMouseCursors.forbidden,
+    this.visualDensity,
+    this.tapTargetSize = MaterialTapTargetSize.padded,
+    this.animationDuration = DSThemeAnimationDuration,
+    this.enableFeedback = true,
     this.splashFactory = DSTouchableHighlight.splashFactory,
     this.padding,
     this.textStyle,
@@ -68,22 +76,17 @@ class DSButton extends StatelessWidget {
     this.onLongPress,
     this.touchableThemeData,
     this.loadingThemeData,
+    this.child,
   }) : super(key: key);
 
-  /// 类型，可选值为 normal primary success warning danger
+  /// 类型
   final DSButtonType type;
 
-  /// 尺寸，可选值为 mini small normal large
+  /// 尺寸
   final DSButtonSize size;
 
   /// 按钮文字
   final String? text;
-
-  /// 按钮文字组件
-  final Widget? textWidget;
-
-  /// 左侧图标
-  final Widget? icon;
 
   /// 是否为朴素按钮
   final bool plain;
@@ -100,6 +103,9 @@ class DSButton extends StatelessWidget {
   /// 是否显示为加载状态
   final bool loading;
 
+  /// 加载组件
+  final Widget? loadingWidget;
+
   /// 加载状态提示文字
   final String? loadingText;
 
@@ -112,6 +118,15 @@ class DSButton extends StatelessWidget {
   /// 加载图标大小
   final double? loadingSize;
 
+  /// 焦点
+  final FocusNode? focusNode;
+
+  /// 自动触发焦点
+  final bool autofocus;
+
+  /// 裁剪
+  final Clip clipBehavior;
+
   /// 阴影颜色
   final Color shadowColor;
 
@@ -120,6 +135,24 @@ class DSButton extends StatelessWidget {
 
   /// 边框
   final OutlinedBorder? shape;
+
+  /// 是否启用鼠标光标
+  final MouseCursor enabledMouseCursor;
+
+  /// 是否禁用鼠标光标
+  final MouseCursor disabledMouseCursor;
+
+  /// 视觉密度
+  final VisualDensity? visualDensity;
+
+  /// 点击目标尺寸
+  final MaterialTapTargetSize tapTargetSize;
+
+  /// 动画持续时间
+  final Duration animationDuration;
+
+  /// 启用反馈
+  final bool enableFeedback;
 
   /// 飞溅效果
   final InteractiveInkFeatureFactory? splashFactory;
@@ -159,6 +192,9 @@ class DSButton extends StatelessWidget {
 
   /// 加载主题
   final DSLoadingThemeData? loadingThemeData;
+
+  /// 按钮资源色
+  final Widget? child;
 
   /// 渲染
   @override
@@ -264,12 +300,12 @@ class DSButton extends StatelessWidget {
           RoundedRectangleBorder(
               side: borderSide ?? BorderSide.none,
               borderRadius: borderRadius ?? BorderRadius.zero),
-      enabledMouseCursor: SystemMouseCursors.click,
-      disabledMouseCursor: SystemMouseCursors.forbidden,
-      visualDensity: VisualDensity.adaptivePlatformDensity,
-      tapTargetSize: MaterialTapTargetSize.padded,
-      animationDuration: DSThemeAnimationDuration,
-      enableFeedback: true,
+      enabledMouseCursor: enabledMouseCursor,
+      disabledMouseCursor: disabledMouseCursor,
+      visualDensity: visualDensity ?? VisualDensity.adaptivePlatformDensity,
+      tapTargetSize: tapTargetSize,
+      animationDuration: animationDuration,
+      enableFeedback: enableFeedback,
       alignment: Alignment.center,
       splashFactory: splashFactory,
     );
@@ -289,6 +325,9 @@ class DSButton extends StatelessWidget {
       child: DSTouchable(
         onPress: enable ? onPress : null,
         onLongPress: enable ? onLongPress : null,
+        focusNode: focusNode,
+        autofocus: autofocus,
+        clipBehavior: clipBehavior,
         child: Row(
           mainAxisAlignment: mainAxisAlignment,
           mainAxisSize: mainAxisSize,
@@ -298,13 +337,18 @@ class DSButton extends StatelessWidget {
           textBaseline: textBaseline,
           children: [
             if (loading)
-              DSLoadingTheme(
-                data: _loadingThemeData,
-                child: DSLoading(
-                    type: loadingType,
-                    text: loadingText,
-                    textWidget: loadingTextWidget),
-              )
+              if (loadingWidget != null)
+                loadingWidget!
+              else
+                DSLoadingTheme(
+                  data: _loadingThemeData,
+                  child: DSLoading(
+                      type: loadingType,
+                      text: loadingText,
+                      textWidget: loadingTextWidget),
+                )
+            else if (child != null)
+              child!
             else
               DSText(data: text, style: _textStyle),
           ],

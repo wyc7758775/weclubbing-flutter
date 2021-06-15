@@ -702,7 +702,7 @@ ThemeComponents _themeComponents(
       //   gridItemTextColor: _themeColors.gray_6,
       //   gridItemTextFontSize: _themeBase.fontSizeSm,
       // ),
-      navBarTheme: DSNavBarTheme(
+      navBarTheme: DSNavBarThemeData(
         navBarHeight: 44.0,
         navBarBackgroundColor: _themeColors.white,
         navBarLeadingIconSize: 16.0,
