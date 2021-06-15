@@ -46,10 +46,7 @@ class _TextExampleState extends State<TextExample> {
     return OrientationBuilder(builder: (_, __) {
       return Scaffold(
         backgroundColor: Colors.white,
-        appBar: const DSNavBar(
-          titleText: 'Text 文本',
-          showLeading: false,
-        ),
+        appBar: const DSNavBar(titleText: 'Text 文本'),
         body: SingleChildScrollView(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
