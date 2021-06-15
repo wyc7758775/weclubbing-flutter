@@ -1,75 +1,177 @@
-import 'package:flutter/material.dart';
+part of 'loading.dart';
 
-/// 设计规范-组件规范-加载规范
-class DSLoadingTheme {
+/// 加载主题数据
+@immutable
+class DSLoadingThemeData with Diagnosticable {
   /// 构造
-  DSLoadingTheme({
-    required this.loadingTextColor,
-    required this.loadingTextFontSize,
-    required this.loadingColor,
-    required this.loadingSize,
-    required this.loadingCircularBackgroundColor,
+  const DSLoadingThemeData({
+    this.loadingTextColor,
+    this.loadingTextFontSize,
+    this.loadingColor,
+    this.loadingSize,
+    this.loadingSpacer,
+    this.loadingCircularBackgroundColor,
+  });
+
+  /// 亮色
+  const DSLoadingThemeData.light({
+    this.loadingTextColor = const Color(0xFFF8F8F8),
+    this.loadingTextFontSize = 16,
+    this.loadingColor = const Color(0xFF2E6DFF),
+    this.loadingSize = 30,
+    this.loadingCircularBackgroundColor = const Color(0xFFF8F8F8),
+    this.loadingSpacer = 10,
+  });
+
+  /// 暗色
+  const DSLoadingThemeData.dark({
+    this.loadingTextColor = const Color(0xFFF8F8F8),
+    this.loadingTextFontSize = 16,
+    this.loadingColor = const Color(0xFF2E6DFF),
+    this.loadingSize = 30,
+    this.loadingCircularBackgroundColor = const Color(0xFFF8F8F8),
+    this.loadingSpacer = 10,
   });
 
   /// 加载文字颜色
-  final Color loadingTextColor;
+  final Color? loadingTextColor;
 
   /// 加载文字大小
-  final double loadingTextFontSize;
+  final double? loadingTextFontSize;
 
   /// 加载颜色
-  final Color loadingColor;
+  final Color? loadingColor;
 
   /// 加载大小
-  final double loadingSize;
+  final double? loadingSize;
 
   /// 转圈圈背景颜色
-  final Color loadingCircularBackgroundColor;
+  final Color? loadingCircularBackgroundColor;
+
+  /// 加载与文字的间距
+  final double? loadingSpacer;
 
   /// 复制
-  DSLoadingTheme copyWith({
+  DSLoadingThemeData copyWith({
     Color? loadingTextColor,
     double? loadingTextFontSize,
     Color? loadingColor,
     double? loadingSize,
-    Color? circularBackgroundColor,
+    Color? loadingCircularBackgroundColor,
+    double? loadingSpacer,
   }) {
-    return DSLoadingTheme(
+    return DSLoadingThemeData(
       loadingTextColor: loadingTextColor ?? this.loadingTextColor,
       loadingTextFontSize: loadingTextFontSize ?? this.loadingTextFontSize,
       loadingColor: loadingColor ?? this.loadingColor,
       loadingSize: loadingSize ?? this.loadingSize,
       loadingCircularBackgroundColor:
-          circularBackgroundColor ?? this.loadingCircularBackgroundColor,
+          loadingCircularBackgroundColor ?? this.loadingCircularBackgroundColor,
+      loadingSpacer: loadingSpacer ?? this.loadingSpacer,
     );
   }
 
   /// 合并
-  DSLoadingTheme merge(DSLoadingTheme? other) {
+  DSLoadingThemeData merge(DSLoadingThemeData? other) {
     return copyWith(
       loadingTextColor: other?.loadingTextColor,
       loadingTextFontSize: other?.loadingTextFontSize,
       loadingColor: other?.loadingColor,
       loadingSize: other?.loadingSize,
-      circularBackgroundColor: other?.loadingCircularBackgroundColor,
+      loadingCircularBackgroundColor: other?.loadingCircularBackgroundColor,
+      loadingSpacer: other?.loadingSpacer,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 线性插值
+  static DSLoadingThemeData lerp(
+      DSLoadingThemeData? a, DSLoadingThemeData? b, double t) {
+    return DSLoadingThemeData(
+      loadingTextColor: Color.lerp(a?.loadingTextColor, b?.loadingTextColor, t),
+      loadingTextFontSize:
+          lerpDouble(a?.loadingTextFontSize, b?.loadingTextFontSize, t),
+      loadingColor: Color.lerp(a?.loadingColor, b?.loadingColor, t),
+      loadingSize: lerpDouble(a?.loadingSize, b?.loadingSize, t),
+      loadingCircularBackgroundColor: Color.lerp(
+          a?.loadingCircularBackgroundColor,
+          b?.loadingCircularBackgroundColor,
+          t),
+      loadingSpacer: lerpDouble(a?.loadingSpacer, b?.loadingSpacer, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "loadingTextColor": loadingTextColor,
-        "loadingTextFontSize": loadingTextFontSize,
-        "loadingColor": loadingColor,
-        "loadingSize": loadingSize,
-        "circularBackgroundColor": loadingCircularBackgroundColor,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      loadingTextColor,
+      loadingTextFontSize,
+      loadingColor,
+      loadingSize,
+      loadingCircularBackgroundColor,
+      loadingSpacer,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSLoadingThemeData &&
+        other.loadingTextColor == loadingTextColor &&
+        other.loadingTextFontSize == loadingTextFontSize &&
+        other.loadingColor == loadingColor &&
+        other.loadingSize == loadingSize &&
+        other.loadingCircularBackgroundColor ==
+            loadingCircularBackgroundColor &&
+        other.loadingSpacer == loadingSpacer;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Color>(
+        'loadingTextColor', loadingTextColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'loadingTextFontSize', loadingTextFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('loadingColor', loadingColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('loadingSize', loadingSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'loadingCircularBackgroundColor', loadingCircularBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('loadingSpacer', loadingSpacer,
+        defaultValue: null));
+  }
+}
+
+/// 按钮主题
+class DSLoadingTheme extends InheritedTheme {
+  /// 构造
+  const DSLoadingTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 主题数据
+  final DSLoadingThemeData data;
+
+  /// 上下文主题数据
+  static DSLoadingThemeData of(BuildContext context) {
+    final DSLoadingTheme? loadingTheme =
+        context.dependOnInheritedWidgetOfExactType<DSLoadingTheme>();
+    return loadingTheme?.data ?? DSTheme.of(context).loadingThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSLoadingTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSLoadingTheme oldWidget) => data != oldWidget.data;
 }

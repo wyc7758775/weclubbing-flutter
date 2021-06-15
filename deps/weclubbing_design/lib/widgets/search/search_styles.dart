@@ -1,121 +1,115 @@
-// import 'package:flutter/material.dart';
-//
-//
-// import '../helpers/extend_theme.dart';
-//
-// /// 搜索样式
-// class DSSearchStyles extends ExtendTheme<DSSearchTheme> {
-//   /// 构造
-//   DSSearchStyles({
-//     this.theme,
-//     this.containerStyles,
-//     this.inputContainerStyles,
-//     this.labelTextStyles,
-//     this.leftIconStyles,
-//     this.inputStyles,
-//     this.clearIconStyles,
-//     this.rightIconStyles,
-//     this.actionContainerStyles,
-//     this.actionTextStyles,
-//   });
-//
-//   /// 自定义主题
-//   DSSearchTheme? theme;
-//
-//   /// 外层样式
-//   final DSViewStyles? containerStyles;
-//
-//   /// 输入外层样式
-//   final DSViewStyles? inputContainerStyles;
-//
-//   /// 标题样式
-//   final DSTextViewStyles? labelTextStyles;
-//
-//   /// 左侧图标样式
-//   final DSViewStyles? leftIconStyles;
-//
-//   /// 输入样式
-//   final DSViewStyles? inputStyles;
-//
-//   /// 清除图标样式
-//   final DSViewStyles? clearIconStyles;
-//
-//   /// 右侧图标样式
-//   final DSViewStyles? rightIconStyles;
-//
-//   /// 右侧取消按钮样式
-//   final DSViewStyles? actionContainerStyles;
-//
-//   /// 右侧取消按钮文本样式
-//   final DSTextViewStyles? actionTextStyles;
-//
-//   /// 当前组件主题(Null safety)
-//   DSSearchTheme get activeTheme => componentTheme!.merge(theme);
-//
-//   /// 外层样式
-//   DSViewStyles getContainerStyles({
-//     Color? background,
-//   }) =>
-//       DSViewStyles(
-//         justifyContent: DSViewStylesJustifyContent.center,
-//         alignItems: DSViewStylesAlignItems.center,
-//         padding: activeTheme.searchPadding,
-//         backgroundColor: background ?? activeTheme.searchBackgroundColor,
-//       ).merge(containerStyles);
-//
-//   /// 内容样式
-//   DSViewStyles getInputContainerStyles({
-//     DSSearchShape shape = DSSearchShape.square,
-//   }) =>
-//       DSViewStyles(
-//         justifyContent: DSViewStylesJustifyContent.center,
-//         alignItems: DSViewStylesAlignItems.center,
-//         padding: activeTheme.searchPadding,
-//         minHeight: activeTheme.searchInputHeight,
-//         backgroundColor: activeTheme.searchContentBackgroundColor,
-//         borderRadius: shape == DSSearchShape.round ? 999 : null,
-//       ).merge(inputContainerStyles);
-//
-//   /// 左侧文本外层样式
-//   DSViewStyles getLabelContainerStyles() => DSViewStyles(
-//         paddingRight: activeTheme.searchLabelPadding,
-//       ).merge(leftIconStyles);
-//
-//   /// 左侧文本样式
-//   DSTextViewStyles getLabelTextStyles({
-//     bool error = false,
-//   }) =>
-//       DSTextViewStyles(
-//         fontSize: activeTheme.searchLabelFontSize,
-//         color: error ? themeConfig.colors.red : activeTheme.searchLabelColor,
-//       ).merge(labelTextStyles);
-//
-//   /// 左侧图标样式
-//   DSViewStyles getLeftIconStyles() => DSViewStyles().merge(leftIconStyles);
-//
-//   /// 输入样式
-//   DSViewStyles getInputStyles() => DSViewStyles().merge(inputStyles);
-//
-//   /// 清除图标样式
-//   DSViewStyles getClearIconStyles() => DSViewStyles().merge(clearIconStyles);
-//
-//   /// 右侧图标样式
-//   DSViewStyles getRightIconStyles() => DSViewStyles(
-//         paddingLeft: activeTheme.searchActionPadding,
-//       ).merge(rightIconStyles);
-//
-//   /// 右侧取消按钮样式
-//   DSViewStyles getActionContainerStyles() => DSViewStyles(
-//         paddingLeft: activeTheme.searchActionPadding,
-//       ).merge(actionContainerStyles);
-//
-//   /// 右侧取消按钮文本样式
-//   DSTextViewStyles getActionTextStyles({
-//     bool error = false,
-//   }) =>
-//       DSTextViewStyles(
-//         fontSize: activeTheme.searchActionFontSize,
-//         color:
-//             error ? themeConfig.colors.red : activeTheme.searchActionTextColor,
-//       ).merge(actionTextStyles);
-// }
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/helpers/extend_theme.dart';
+import 'package:weclubbing_design/widgets/search/search_theme.dart';
+
+/// 搜索样式
+class DSSearchStyles extends ExtendTheme<DSSearchTheme> {
+  /// 构造
+  DSSearchStyles({
+    this.padding,
+    this.color,
+    this.backgroundColor,
+    this.width,
+    this.height,
+    this.labelPadding,
+    this.labelColor,
+    this.labelSize,
+    this.iconColor,
+    this.iconSize,
+    this.clearSize,
+    this.clearColor,
+    this.iconPadding,
+    this.clearPadding,
+    this.aheadPadding,
+    this.actionPadding,
+    this.hintSize,
+    this.hintColor,
+    this.textColor,
+    this.textSize,
+  }) {
+    padding = padding ??
+        EdgeInsets.only(
+            left: componentTheme.padding!,
+            right: componentTheme.padding!,
+            top: 6,
+            bottom: 6);
+    color = color ?? componentTheme.color;
+    backgroundColor = backgroundColor ?? componentTheme.backgroundColor;
+    height = height ?? componentTheme.height;
+    labelPadding = labelPadding ?? componentTheme.labelPadding;
+    labelColor = labelColor ?? componentTheme.labelColor;
+    labelSize = labelSize ?? componentTheme.labelSize;
+    iconColor = iconColor ?? componentTheme.iconColor;
+    iconSize = iconSize ?? componentTheme.iconSize;
+    clearColor = clearColor ?? componentTheme.clearColor;
+    clearSize = clearSize ?? componentTheme.clearSize;
+    iconPadding = iconPadding ?? componentTheme.iconPadding;
+    clearPadding = clearPadding ?? componentTheme.clearPadding;
+    aheadPadding = aheadPadding ?? componentTheme.aheadPadding;
+    actionPadding = actionPadding ?? componentTheme.actionPadding;
+    hintColor = hintColor ?? componentTheme.hintColor;
+    hintSize = hintSize ?? componentTheme.hintSize;
+    textSize = textSize ?? componentTheme.textSize;
+    textColor = textColor ?? componentTheme.textColor;
+  }
+
+  /// 内边距
+  EdgeInsets? padding;
+
+  /// 背景颜色
+  Color? color;
+
+  /// 内容背景颜色
+  Color? backgroundColor;
+
+  /// 输入框高度
+  double? height;
+
+  /// 组件宽
+  double? width;
+
+  /// 左侧文本内边距
+  double? labelPadding;
+
+  /// 左侧文本字体颜色
+  Color? labelColor;
+
+  /// 左侧文本字体大小
+  double? labelSize;
+
+  /// 左侧图标颜色
+  Color? iconColor;
+
+  /// 左侧图标大小
+  double? iconSize;
+
+  /// 左侧图标右边距
+  double? iconPadding;
+
+  /// 清除按钮大小
+  double? clearSize;
+
+  /// 清除按钮颜色
+  Color? clearColor;
+
+  /// 清除按钮左边距
+  double? clearPadding;
+
+  /// 左组件的右边距
+  double? actionPadding;
+
+  /// 操作组件的左边距
+  double? aheadPadding;
+
+  /// 输入框文字大小
+  double? textSize;
+
+  /// 输入框文字颜色
+  Color? textColor;
+
+  /// 提示文字大小
+  double? hintSize;
+
+  /// 提示文字颜色
+  Color? hintColor;
+}

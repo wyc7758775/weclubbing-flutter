@@ -1,3 +1,5 @@
+import 'package:weclubbing_design/widgets/search/search_theme.dart';
+
 import '../weclubbing_design.dart';
 
 /// 设计规范-组件规范
@@ -5,8 +7,8 @@ class ThemeComponents {
   /// 构造
   ThemeComponents({
     /// Basic Components(基础组件)
-    required this.touchableTheme,
-    // required this.buttonTheme,
+    // required this.touchableTheme,
+    required this.buttonTheme,
     // required this.cellGroupTheme,
     // required this.cellTheme,
     required this.iconTheme,
@@ -25,7 +27,7 @@ class ThemeComponents {
     // required this.radioTheme,
     // required this.radioGroupTheme,
     // required this.rateTheme,
-    // required this.searchTheme,
+    required this.searchTheme,
     // required this.sliderTheme,
     // required this.stepperTheme,
     // required this.switchTheme,
@@ -66,11 +68,11 @@ class ThemeComponents {
 
   /// Basic Components(基础组件)
 
-  final DSTouchableTheme touchableTheme;
+  // final DSTouchableTheme touchableTheme;
 
   /// 按钮规范
-  // final DSButtonTheme buttonTheme;
-  //
+  final DSButtonThemeData buttonTheme;
+
   // /// 单元格组规范
   // final DSCellGroupTheme cellGroupTheme;
   //
@@ -121,8 +123,8 @@ class ThemeComponents {
   // /// 评分规范
   // final DSRateTheme rateTheme;
   //
-  // /// 搜索规范
-  // final DSSearchTheme searchTheme;
+  /// 搜索规范
+  final DSSearchTheme searchTheme;
   //
   // /// 滑块规范
   // final DSSliderTheme sliderTheme;
@@ -225,8 +227,8 @@ class ThemeComponents {
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
         /// Basic Components(基础组件)
-        "DSTouchableTheme": touchableTheme,
-        // "DSButtonTheme": buttonTheme,
+        // "DSTouchableTheme": touchableTheme,
+        "DSButtonTheme": buttonTheme,
         // "DSCellGroupTheme": cellGroupTheme,
         // "DSCellTheme": cellTheme,
         "DSIconTheme": iconTheme,
@@ -245,7 +247,7 @@ class ThemeComponents {
         // "DSRadioGroupTheme": radioGroupTheme,
         // "DSRadioTheme": radioTheme,
         // "DSRateTheme": rateTheme,
-        // "DSSearchTheme": searchTheme,
+        "DSSearchTheme": searchTheme,
         // "DSSliderTheme": sliderTheme,
         // "DSStepperTheme": stepperTheme,
         // "DSSwitchTheme": switchTheme,

@@ -14,11 +14,9 @@ class TouchableExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: const DSNavBar(
-      //   title: 'Image 图片',
-      //   leftArrow: true,
-      //   safeAreaInsetTop: true,
-      // ),
+      appBar: const DSNavBar(
+        titleText: 'Image 图片',
+      ),
       body: Column(
         children: [
           DSImage(

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+
 import 'package:weclubbing_design/controllers/theme_controller.dart';
+
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'router.dart';
 
@@ -26,15 +29,18 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      // 路由
-      getPages: widget._appRouter.pages,
-      // // 主题模型
-      // themeMode:
-      //     widget._themeController.themeModel.value.customTheme.themeMode,
-      // // 当前主题数据
-      // theme:
-      //     widget._themeController.themeModel.value.customTheme.themeData,
+    return DSTheme(
+      data: DSThemeData.light(),
+      child: GetMaterialApp(
+        // 路由
+        getPages: widget._appRouter.pages,
+        // // 主题模型
+        // themeMode:
+        //     widget._themeController.themeModel.value.customTheme.themeMode,
+        // // 当前主题数据
+        // theme:
+        //     widget._themeController.themeModel.value.customTheme.themeData,
+      ),
     );
   }
 }
