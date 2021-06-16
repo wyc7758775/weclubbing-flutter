@@ -44,7 +44,7 @@ class DSTabView extends StatelessWidget {
   final ValueChanged<int>? onPress;
 
   /// 点击右侧图标
-  final Function? rightOnPress;
+  final VoidCallback? rightOnPress;
 
   /// 子集
   final List<Widget>? children;
@@ -73,22 +73,21 @@ class DSTabView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (enableRightArrows == true) {
-      return Stack(
-        alignment: AlignmentDirectional.centerEnd,
+      return Row(
         children: [
-          TabBar(
-            tabs: children!,
-            isScrollable: true,
-            indicatorSize: indicatorSize,
-            controller: controller,
-            onTap: onPress,
+          Expanded(
+            child: TabBar(
+              tabs: children!,
+              isScrollable: true,
+              indicatorSize: indicatorSize,
+              controller: controller,
+              onTap: onPress,
+            ),
           ),
-          DSTouchable(
-            onPress: null,
-            child: Container(
-              height: 40,
-              width: 40,
-              color: Colors.white,
+          Container(
+            color: Colors.white,
+            child: DSTouchable(
+              onPress: rightOnPress,
               child: const Icon(Icons.keyboard_arrow_down),
             ),
           ),
@@ -96,22 +95,21 @@ class DSTabView extends StatelessWidget {
       );
     }
     if (rightIcon != null || rightText != null) {
-      return Stack(
-        alignment: AlignmentDirectional.centerEnd,
+      return Row(
         children: [
-          TabBar(
-            tabs: children!,
-            isScrollable: true,
-            indicatorSize: indicatorSize,
-            controller: controller,
-            onTap: onPress,
+          Expanded(
+            child: TabBar(
+              tabs: children!,
+              isScrollable: true,
+              indicatorSize: indicatorSize,
+              controller: controller,
+              onTap: onPress,
+            ),
           ),
           Container(
-            height: 40,
-            width: 70,
             color: rightColor ?? Colors.white,
             child: DSTouchable(
-              onPress: () {},
+              onPress: rightOnPress,
               child: Row(
                 children: <Widget>[
                   rightIcon ?? const Icon(Icons.view_list),
