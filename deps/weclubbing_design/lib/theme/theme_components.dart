@@ -288,6 +288,6 @@ class ThemeComponents {
         // "DSSidebarTheme": sidebarTheme,
         // "DSTabBarTheme": tabBarTheme,
         // "DSTreeSelectTheme": treeSelectTheme,
-        "indexBarTheme": indexBarTheme,
+        "DSIndexBarTheme": indexBarTheme,
       };
 }

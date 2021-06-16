@@ -71,7 +71,7 @@ class DSIndexBar extends StatefulWidget {
         height: headHeight,
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: style!.dividerColor!)),
-          color: style!.headColor,
+          color: style.headColor,
         ),
         padding: style.padding,
         child: Row(
@@ -86,7 +86,7 @@ class DSIndexBar extends StatefulWidget {
           height: childHeight,
           decoration: BoxDecoration(
               border: Border(bottom: BorderSide(color: style!.dividerColor!)),
-              color: style!.childColor
+              color: style.childColor
           ),
           padding: style.padding,
           child: Row(
