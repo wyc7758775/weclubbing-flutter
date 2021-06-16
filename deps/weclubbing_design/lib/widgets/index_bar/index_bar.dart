@@ -51,6 +51,7 @@ class DSIndexBar extends StatefulWidget {
     required this.childHeight,
   });
 
+  /// 简易版
   DSIndexBar.simple({
     required List<DSIndexBarSimpleModel> data,
     DSIndexBarStyle? style,
@@ -103,12 +104,11 @@ class DSIndexBar extends StatefulWidget {
         padding: const EdgeInsets.all(5),
         margin: const EdgeInsets.only(bottom: 2),
         decoration: BoxDecoration(
-          // borderRadius: const BorderRadius.all(Radius.circular(10)),
           color: Colors.black.withOpacity(0.5),
           shape: BoxShape.circle,
         ),
         child: Center(
-          child: DSText(data: data[index].title,style: TextStyle(color: isCheck ? Colors.red : Colors.white),),
+          child: DSText(data: data[index].title,style: TextStyle(color: isCheck ? style!.tagCheckColor : style!.tagColor),),
         ),
       );
     };

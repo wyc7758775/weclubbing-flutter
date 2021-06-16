@@ -14,6 +14,8 @@ class DSIndexBarStyle extends ExtendTheme<DSIndexBarTheme> {
     this.dividerColor,
     this.headHeight,
     this.childHeight,
+    this.tagColor,
+    this.tagCheckColor,
   }) {
     padding ??=
         EdgeInsets.only(
@@ -29,6 +31,9 @@ class DSIndexBarStyle extends ExtendTheme<DSIndexBarTheme> {
     dividerColor ??= componentTheme.dividerColor;
     headHeight ??= componentTheme.headHeight;
     childHeight ??= componentTheme.childHeight;
+
+    tagColor ??= componentTheme.tagColor;
+    tagCheckColor ??= componentTheme.tagCheckColor;
   }
 
   /// 内边距
@@ -54,5 +59,11 @@ class DSIndexBarStyle extends ExtendTheme<DSIndexBarTheme> {
 
   /// 子高度
   double? childHeight;
+
+  /// tag选中颜色
+  Color? tagCheckColor;
+
+  /// tag未选颜色
+  Color? tagColor;
   
 }

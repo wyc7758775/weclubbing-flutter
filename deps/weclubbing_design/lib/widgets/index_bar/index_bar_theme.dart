@@ -14,6 +14,8 @@ class DSIndexBarTheme {
     this.dividerColor,
     this.headHeight,
     this.childHeight,
+    this.tagCheckColor,
+    this.tagColor,
   });
 
   /// 内边距
@@ -46,7 +48,11 @@ class DSIndexBarTheme {
   /// 子高度
   final double? childHeight;
 
-  /// tag宽
+  /// tag选中颜色
+  final Color? tagCheckColor;
+
+  /// tag未选颜色
+  final Color? tagColor;
 
   /// 复制
 DSIndexBarTheme copyWith({
@@ -60,6 +66,8 @@ DSIndexBarTheme copyWith({
   Color? dividerColor,
   double? headHeight,
   double? childHeight,
+  Color? tagCheckColor,
+  Color? tagColor,
   }) {
     return DSIndexBarTheme(
       padding: padding ?? this.padding,
@@ -72,6 +80,8 @@ DSIndexBarTheme copyWith({
       dividerColor: dividerColor ?? this.dividerColor,
       headHeight: headHeight ?? this.headHeight,
       childHeight: childHeight ?? this.headHeight,
+      tagCheckColor: tagCheckColor ?? this.tagCheckColor,
+      tagColor: tagColor ?? this.tagColor,
     );
   }
 
@@ -88,6 +98,8 @@ DSIndexBarTheme merge(DSIndexBarTheme? other) {
       dividerColor: other?.dividerColor,
       headHeight: other?.headHeight,
       childHeight: other?.childHeight,
+      tagCheckColor: other?.tagCheckColor,
+      tagColor: other?.tagColor,
     );
   }
 
@@ -112,5 +124,7 @@ DSIndexBarTheme merge(DSIndexBarTheme? other) {
     "dividerColor": dividerColor,
     "headHeight": headHeight,
     "childHeight": childHeight,
+    "tagCheckColor": tagCheckColor,
+    "tagColor": tagColor,
   };
 }

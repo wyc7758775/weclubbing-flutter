@@ -430,6 +430,8 @@ ThemeComponents _themeComponents(
         dividerColor: _themeColors.gray_4,
         headHeight: 50,
         childHeight: 60,
+        tagColor: _themeColors.white,
+        tagCheckColor: _themeColors.red,
       ),
       // sliderTheme: DSSliderTheme(
       //   disableColor: _themeColors.gray_2,
