@@ -64,6 +64,7 @@ class ThemeComponents {
     // required this.sidebarTheme,
     // required this.tabBarTheme,
     // required this.treeSelectTheme,
+    required this.indexBarTheme,
   });
 
   /// Basic Components(基础组件)
@@ -218,6 +219,9 @@ class ThemeComponents {
   // /// TreeSelect 分类选择规范
   // final DSTreeSelectTheme treeSelectTheme;
 
+  /// 索引栏
+  final DSIndexBarTheme indexBarTheme;
+
   /// 属性值
   T keyValue<T>(String key) {
     final map = toMap();
@@ -284,5 +288,6 @@ class ThemeComponents {
         // "DSSidebarTheme": sidebarTheme,
         // "DSTabBarTheme": tabBarTheme,
         // "DSTreeSelectTheme": treeSelectTheme,
+        "indexBarTheme": indexBarTheme,
       };
 }
