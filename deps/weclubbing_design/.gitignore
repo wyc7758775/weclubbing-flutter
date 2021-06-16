@@ -75,4 +75,5 @@ build/
 !**/ios/**/default.perspectivev3
 
 # get_x_route
+**/deps/**/router.get_x_route.dart
 lib/commons/router/router.get_x_route.dart

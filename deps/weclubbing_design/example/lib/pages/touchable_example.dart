@@ -21,30 +21,35 @@ class TouchableExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: const DSNavBar(
-      //   title: 'Touchable 触摸点击',
-      //   leftArrow: true,
-      //   safeAreaInsetTop: true,
-      // ),
+      appBar: const DSNavBar(
+        titleText: 'Touchable 触摸',
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 200),
             DSTouchable(
-              color: Colors.red,
-              onTap: handlePress,
+              onPress: handlePress,
+              child: const DSText(
+                data: 'Touchable press',
+              ),
+            ),
+            DSTouchable(
+              onPress: handlePress,
               child: Column(
                 children: [
-                  const DSText(
-                    data: 'Touchable press',
+                  Container(
+                    height: 100,
+                    alignment: Alignment.center,
+                    child: const DSText(
+                      data: 'Touchable press',
+                    ),
                   ),
-                  Container(height: 100),
                   DSTouchable(
-                    color: Colors.blue,
-                    onTap: handlePress,
-                    child: const SizedBox(
-                      height: 500,
-                      child: DSText(
+                    onPress: handlePress,
+                    child: Container(
+                      height: 100,
+                      alignment: Alignment.center,
+                      child: const DSText(
                         data: 'Touchable2 press',
                       ),
                     ),

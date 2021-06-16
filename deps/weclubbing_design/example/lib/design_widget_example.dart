@@ -3,7 +3,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 import 'package:get/get.dart';
-// import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'constants/page_keys.dart';
 import 'examples.dart';
@@ -19,14 +19,13 @@ class DesignWidgetExample extends GetView<dynamic> {
         .constrained(minHeight: MediaQuery.of(context).size.height - (2 * 30))
         .scrollable();
     return Scaffold(
-      // appBar: const DSNavBar(
-      //   title: 'DesignWidgetExample',
-      //   leftArrow: true,
-      //   safeAreaInsetTop: true,
-      // ),
+      appBar: const DSNavBar(
+        titleText: 'DesignWidgetExample',
+        showLeading: false,
+      ),
       body: SafeArea(
           child: <Widget>[
-            Examples(),
+        Examples(),
       ].toColumn().parent(page)),
     );
   }

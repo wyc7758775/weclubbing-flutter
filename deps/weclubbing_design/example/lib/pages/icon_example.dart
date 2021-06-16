@@ -31,11 +31,9 @@ class TouchableExample extends StatelessWidget {
       },
     );
     return Scaffold(
-      // appBar: const DSNavBar(
-      //   title: 'Icon 图标',
-      //   leftArrow: true,
-      //   safeAreaInsetTop: true,
-      // ),
+      appBar: const DSNavBar(
+        titleText: 'Icon 图标',
+      ),
       body: GridView.count(
         crossAxisCount: crossAxisCount,
         children: children,

@@ -1,196 +1,358 @@
-// import 'package:flutter/material.dart';
-//
-// import 'package:weclubbing/commons/get_x/get_x.dart';
-//
-//
-//
-// /// 按钮
-// class DSButton extends StatelessWidget {
-//   /// 构造
-//   const DSButton({
-//     Key? key,
-//     this.type = DSButtonType.normal,
-//     this.size = DSButtonSize.normal,
-//     this.text,
-//     this.textWidget,
-//     this.color,
-//     this.gradientColor,
-//     this.icon,
-//     this.block = false,
-//     this.plain = false,
-//     this.square = false,
-//     this.round = false,
-//     this.disabled = false,
-//     this.hairline = false,
-//     this.loading = false,
-//     this.loadingText,
-//     this.loadingTextWidget,
-//     this.loadingType = DSLoadingType.spinner,
-//     this.loadingSize,
-//     this.activeOpacity = 0.4,
-//     this.underlayColor,
-//     this.onPress,
-//     this.onLongPress,
-//     this.theme,
-//     this.styles,
-//   }) : super(key: key);
-//
-//   /// 类型，可选值为 normal primary success warning danger
-//   final DSButtonType type;
-//
-//   /// 尺寸，可选值为 mini small normal large
-//   final DSButtonSize size;
-//
-//   /// 按钮文字
-//   final String? text;
-//
-//   /// 按钮文字组件
-//   final Widget? textWidget;
-//
-//   /// 按钮颜色
-//   final Color? color;
-//
-//   /// 按钮渐变颜色
-//   final Gradient? gradientColor;
-//
-//   /// 左侧图标
-//   final Widget? icon;
-//
-//   /// TODO 左侧图标链接
-//   // final String? iconUrl;
-//
-//   /// 是否为块级元素
-//   final bool block;
-//
-//   /// 是否为朴素按钮
-//   final bool plain;
-//
-//   /// 是否为方形按钮
-//   final bool square;
-//
-//   /// 是否为圆形按钮
-//   final bool round;
-//
-//   /// 是否为禁用按钮
-//   final bool disabled;
-//
-//   /// 是否使用 0.5px 边框
-//   final bool hairline;
-//
-//   /// 是否显示为加载状态
-//   final bool loading;
-//
-//   /// 加载状态提示文字
-//   final String? loadingText;
-//
-//   /// 加载状态提示文字组件
-//   final Widget? loadingTextWidget;
-//
-//   /// 加载状态图标类型
-//   final DSLoadingType loadingType;
-//
-//   /// 加载图标大小
-//   final double? loadingSize;
-//
-//   /// 点击透明度
-//   final double activeOpacity;
-//
-//   /// 点击背景
-//   final Color? underlayColor;
-//
-//   /// 点击后回调
-//   final VoidCallback? onPress;
-//
-//   /// 长按后回调
-//   final VoidCallback? onLongPress;
-//
-//   /// 自定义主题
-//   final DSButtonTheme? theme;
-//
-//   /// 自定义样式
-//   final DSButtonStyles? styles;
-//
-//   /// 当前组件样式(Null Safety)
-//   DSButtonStyles get _styles => styles ?? DSButtonStyles(theme: theme);
-//
-//   /// 点击回调
-//   void handlePress() {
-//     if (!disabled && !loading && onPress != null && onPress is Function) {
-//       onPress!();
-//     }
-//   }
-//
-//   /// 长按回调
-//   void handleLongPress() {
-//     if (!disabled &&
-//         !loading &&
-//         onLongPress != null &&
-//         onLongPress is Function) {
-//       onLongPress!();
-//     }
-//   }
-//
-//   /// 加载中
-//   Widget buildLoading() {
-//     return DSView(
-//       styles: _styles.getLoadingContentStyles(),
-//       children: [
-//         DSLoading(
-//           type: loadingType,
-//           size: _styles.getLoadingSquareSize(size, loadingSize: loadingSize),
-//           text: loadingText,
-//           textWidget: loadingTextWidget,
-//           color: _styles.getFontColor(type, plain: plain, color: color),
-//           circularBackgroundColor:
-//               _styles.getBackgroundColor(type, color: color),
-//           styles: DSLoadingStyles(
-//             textViewContainerStyles:
-//                 _styles.getLoadingTextViewContainerStyles(size),
-//             textViewStyles: _styles.getTextViewStyles(type, size,
-//                 plain: plain, color: color),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-//
-//   /// 渲染
-//   @override
-//   Widget build(BuildContext context) {
-//     // 是否可点击
-//     final clickable = !disabled && !loading;
-//
-//     DSViewStyles containerStyles = _styles.getContainerStyles(type, size);
-//     if (block) {
-//       containerStyles = containerStyles.copyWith(width: double.infinity);
-//     }
-//     if (round) {
-//       containerStyles = containerStyles.copyWith(borderRadius: 999);
-//     }
-//
-//     return Obx(
-//       () => DSTouchable(
-//         styles: containerStyles,
-//         activeOpacity: activeOpacity,
-//         underlayColor:
-//             underlayColor ?? _styles.getBackgroundColor(type, color: color),
-//         onPress: clickable ? handlePress : null,
-//         onLongPress: clickable ? handleLongPress : null,
-//         child: DSView(
-//           styles: _styles.getContentStyles(),
-//           children: [
-//             if (loading) buildLoading(),
-//             if (!loading &&
-//                 (icon != null || text != null || textWidget != null))
-//               if (icon != null) icon!,
-//             if (textWidget != null)
-//               textWidget!
-//             else
-//               DSTextView(
-//                   text: text, styles: _styles.getTextViewStyles(type, size)),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
+import 'dart:ui';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../../theme/theme_2.dart';
+
+import '../loading/loading.dart';
+import '../text/text.dart';
+import '../touchable/touchable.dart';
+
+part 'button_theme.dart';
+
+/// 按钮类型
+enum DSButtonType {
+  /// 默认按钮
+  normal,
+
+  /// 主要按钮
+  primary,
+}
+
+/// 按钮尺寸
+enum DSButtonSize {
+  /// 大尺寸
+  large,
+
+  /// 中尺寸
+  medium,
+
+  /// 小尺寸
+  small,
+}
+
+/// 按钮
+class DSButton extends StatelessWidget {
+  /// 构造
+  const DSButton({
+    Key? key,
+    this.type = DSButtonType.normal,
+    this.size = DSButtonSize.medium,
+    this.text,
+    this.plain = false,
+    this.round = true,
+    this.disabled = false,
+    this.hairline = false,
+    this.loading = false,
+    this.loadingWidget,
+    this.loadingText,
+    this.loadingTextWidget,
+    this.loadingType = DSLoadingType.circular,
+    this.loadingSize,
+    this.focusNode,
+    this.autofocus = false,
+    this.clipBehavior = Clip.none,
+    this.shadowColor = Colors.transparent,
+    this.elevation = 0,
+    this.shape,
+    this.enabledMouseCursor = SystemMouseCursors.click,
+    this.disabledMouseCursor = SystemMouseCursors.forbidden,
+    this.visualDensity,
+    this.tapTargetSize = MaterialTapTargetSize.padded,
+    this.animationDuration = DSThemeAnimationDuration,
+    this.enableFeedback = true,
+    this.splashFactory = DSTouchableHighlight.splashFactory,
+    this.padding,
+    this.textStyle,
+    this.mainAxisAlignment = MainAxisAlignment.center,
+    this.mainAxisSize = MainAxisSize.min,
+    this.crossAxisAlignment = CrossAxisAlignment.center,
+    this.textDirection,
+    this.verticalDirection = VerticalDirection.down,
+    this.textBaseline,
+    this.onPress,
+    this.onLongPress,
+    this.touchableThemeData,
+    this.loadingThemeData,
+    this.child,
+  }) : super(key: key);
+
+  /// 类型
+  final DSButtonType type;
+
+  /// 尺寸
+  final DSButtonSize size;
+
+  /// 按钮文字
+  final String? text;
+
+  /// 是否为朴素按钮
+  final bool plain;
+
+  /// 是否为圆形按钮
+  final bool round;
+
+  /// 是否为禁用按钮
+  final bool disabled;
+
+  /// 细边框 0.5pt
+  final bool hairline;
+
+  /// 是否显示为加载状态
+  final bool loading;
+
+  /// 加载组件
+  final Widget? loadingWidget;
+
+  /// 加载状态提示文字
+  final String? loadingText;
+
+  /// 加载状态提示文字组件
+  final Widget? loadingTextWidget;
+
+  /// 加载状态图标类型
+  final DSLoadingType loadingType;
+
+  /// 加载图标大小
+  final double? loadingSize;
+
+  /// 焦点
+  final FocusNode? focusNode;
+
+  /// 自动触发焦点
+  final bool autofocus;
+
+  /// 裁剪
+  final Clip clipBehavior;
+
+  /// 阴影颜色
+  final Color shadowColor;
+
+  /// 阴影
+  final double elevation;
+
+  /// 边框
+  final OutlinedBorder? shape;
+
+  /// 是否启用鼠标光标
+  final MouseCursor enabledMouseCursor;
+
+  /// 是否禁用鼠标光标
+  final MouseCursor disabledMouseCursor;
+
+  /// 视觉密度
+  final VisualDensity? visualDensity;
+
+  /// 点击目标尺寸
+  final MaterialTapTargetSize tapTargetSize;
+
+  /// 动画持续时间
+  final Duration animationDuration;
+
+  /// 启用反馈
+  final bool enableFeedback;
+
+  /// 飞溅效果
+  final InteractiveInkFeatureFactory? splashFactory;
+
+  /// 内边距
+  final EdgeInsetsGeometry? padding;
+
+  /// 文本样式
+  final TextStyle? textStyle;
+
+  /// 主轴对齐
+  final MainAxisAlignment mainAxisAlignment;
+
+  /// 主轴尺寸
+  final MainAxisSize mainAxisSize;
+
+  /// 次轴对齐
+  final CrossAxisAlignment crossAxisAlignment;
+
+  /// 主轴方向
+  final TextDirection? textDirection;
+
+  /// 纵轴方向
+  final VerticalDirection verticalDirection;
+
+  /// 基线
+  final TextBaseline? textBaseline;
+
+  /// 点击后回调
+  final VoidCallback? onPress;
+
+  /// 长按后回调
+  final VoidCallback? onLongPress;
+
+  /// 触摸主题
+  final DSTouchableThemeData? touchableThemeData;
+
+  /// 加载主题
+  final DSLoadingThemeData? loadingThemeData;
+
+  /// 按钮资源色
+  final Widget? child;
+
+  /// 渲染
+  @override
+  Widget build(BuildContext context) {
+    final enable = !disabled && !loading;
+    final buttonThemeData = DSButtonTheme.of(context);
+    final themeData = DSTheme.of(context);
+
+    Color? primaryColor;
+    Color? highlightColor;
+    Color? backgroundColor;
+    Color? disabledColor = buttonThemeData.buttonDisabledColor;
+    Color? fontColor;
+    double? fontSize;
+    double? minHeight;
+    double? paddingVertical;
+    double? paddingHorizontal;
+    BorderSide? borderSide;
+    BorderRadiusGeometry? borderRadius;
+    switch (type) {
+      case DSButtonType.normal:
+        primaryColor = buttonThemeData.buttonNormalTypeColor;
+        highlightColor = buttonThemeData.buttonNormalTypeHighlightColor;
+        backgroundColor = buttonThemeData.buttonNormalTypeBackgroundColor;
+        fontColor = buttonThemeData.buttonNormalTypeColor;
+        break;
+      case DSButtonType.primary:
+        primaryColor = buttonThemeData.buttonPrimaryTypeColor;
+        highlightColor = buttonThemeData.buttonPrimaryTypeHighlightColor;
+        backgroundColor = buttonThemeData.buttonPrimaryTypeBackgroundColor;
+        fontColor = buttonThemeData.buttonPrimaryTypeColor;
+        break;
+    }
+    switch (size) {
+      case DSButtonSize.large:
+        fontSize = buttonThemeData.buttonLargeSizeFontSize;
+        minHeight = buttonThemeData.buttonLargeSizeHeight;
+        paddingVertical = buttonThemeData.buttonLargeSizePaddingVertical;
+        paddingHorizontal = buttonThemeData.buttonLargeSizePaddingHorizontal;
+        break;
+      case DSButtonSize.medium:
+        fontSize = buttonThemeData.buttonMediumSizeFontSize;
+        minHeight = buttonThemeData.buttonMediumSizeHeight;
+        paddingVertical = buttonThemeData.buttonMediumSizePaddingVertical;
+        paddingHorizontal = buttonThemeData.buttonMediumSizePaddingHorizontal;
+        break;
+      case DSButtonSize.small:
+        fontSize = buttonThemeData.buttonSmallSizeFontSize;
+        minHeight = buttonThemeData.buttonSmallSizeHeight;
+        paddingVertical = buttonThemeData.buttonSmallSizePaddingVertical;
+        paddingHorizontal = buttonThemeData.buttonSmallSizePaddingHorizontal;
+        break;
+    }
+
+    if (round) {
+      borderRadius = const BorderRadius.all(Radius.circular(999));
+    }
+
+    if (plain) {
+      borderSide = backgroundColor != null
+          ? BorderSide(
+              color: backgroundColor,
+              width: hairline ? 0.5 : 1,
+            )
+          : BorderSide.none;
+      primaryColor = buttonThemeData.buttonPlainColor;
+      fontColor = buttonThemeData.buttonPlainColor;
+      backgroundColor = buttonThemeData.buttonPlainBackgroundColor;
+    }
+
+    if (!enable) {
+      disabledColor = buttonThemeData.buttonDisabledColor;
+      fontColor = buttonThemeData.buttonDisabledColor;
+      backgroundColor = buttonThemeData.buttonDisabledBackgroundColor;
+    }
+
+    final scaledPadding = padding ??
+        ButtonStyleButton.scaledPadding(
+          EdgeInsets.symmetric(
+              vertical: paddingVertical ?? 0,
+              horizontal: paddingHorizontal ?? 0),
+          const EdgeInsets.symmetric(),
+          const EdgeInsets.symmetric(),
+          MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
+        );
+    final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
+        .copyWith(color: fontColor, fontSize: fontSize)
+        .merge(textStyle);
+    final buttonStyle = DSTouchable.styleFrom(
+      primaryColor: primaryColor,
+      hoverColor: highlightColor,
+      focusColor: highlightColor,
+      highlightColor: highlightColor,
+      disabledColor: disabledColor,
+      backgroundColor: backgroundColor,
+      shadowColor: shadowColor,
+      elevation: elevation,
+      textStyle: _textStyle,
+      padding: scaledPadding,
+      minimumSize: Size(0, minHeight ?? 0),
+      shape: shape ??
+          RoundedRectangleBorder(
+              side: borderSide ?? BorderSide.none,
+              borderRadius: borderRadius ?? BorderRadius.zero),
+      enabledMouseCursor: enabledMouseCursor,
+      disabledMouseCursor: disabledMouseCursor,
+      visualDensity: visualDensity ?? VisualDensity.adaptivePlatformDensity,
+      tapTargetSize: tapTargetSize,
+      animationDuration: animationDuration,
+      enableFeedback: enableFeedback,
+      alignment: Alignment.center,
+      splashFactory: splashFactory,
+    );
+    final _touchableThemeData =
+        DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
+    final _loadingThemeData = DSLoadingThemeData(
+      loadingTextColor: fontColor,
+      loadingTextFontSize: fontSize,
+      loadingColor: fontColor,
+      loadingSize: fontSize,
+      loadingSpacer: buttonThemeData.buttonLoadingSpacer,
+      loadingCircularBackgroundColor: backgroundColor,
+    ).merge(loadingThemeData);
+
+    return DSTouchableTheme(
+      data: _touchableThemeData,
+      child: DSTouchable(
+        onPress: enable ? onPress : null,
+        onLongPress: enable ? onLongPress : null,
+        focusNode: focusNode,
+        autofocus: autofocus,
+        clipBehavior: clipBehavior,
+        child: Row(
+          mainAxisAlignment: mainAxisAlignment,
+          mainAxisSize: mainAxisSize,
+          crossAxisAlignment: crossAxisAlignment,
+          textDirection: textDirection,
+          verticalDirection: verticalDirection,
+          textBaseline: textBaseline,
+          children: [
+            if (loading)
+              if (loadingWidget != null)
+                loadingWidget!
+              else
+                DSLoadingTheme(
+                  data: _loadingThemeData,
+                  child: DSLoading(
+                      type: loadingType,
+                      text: loadingText,
+                      textWidget: loadingTextWidget),
+                )
+            else if (child != null)
+              child!
+            else
+              DSText(data: text, style: _textStyle),
+          ],
+        ),
+      ),
+    );
+  }
+}

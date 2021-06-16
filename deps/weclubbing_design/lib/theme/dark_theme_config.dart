@@ -185,12 +185,46 @@ ThemeComponents _themeComponents(
         ThemeColors _themeColors, ThemeBase _themeBase) =>
     ThemeComponents(
       /// Basic Components(基础组件)
-      touchableTheme: DSTouchableTheme(
-        color: Colors.transparent,
-        focusColor: Colors.transparent,
-        hoverColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        splashColor: Colors.transparent,
+      iconTheme: DSIconTheme(
+        iconSize12: 12.0,
+        iconSize16: 16.0,
+        iconSize20: 20.0,
+        iconSize24: 24.0,
+        iconSize32: 32.0,
+        iconSize40: 40.0,
+        iconSize44: 44.0,
+      ),
+      imageTheme: DSImageTheme(
+        imagePlaceholderBackgroundColor: Colors.transparent,
+        imageLoadingIconSize: 32.0,
+        imageLoadingIconColor: _themeColors.gray_4,
+        imageErrorIconSize: 32.0,
+        imageErrorIconColor: _themeColors.gray_4,
+      ),
+      // touchableTheme: DSTouchableTheme(
+      //   color: Colors.transparent,
+      //   focusColor: Colors.transparent,
+      //   hoverColor: Colors.transparent,
+      //   highlightColor: Colors.transparent,
+      //   splashColor: Colors.transparent,
+      // ),
+      buttonTheme: DSButtonThemeData(
+        buttonLargeSizeHeight: 44,
+        buttonLargeSizeFontSize: 15,
+        buttonMediumSizeHeight: 28,
+        buttonMediumSizeFontSize: 12,
+        buttonSmallSizeHeight: 20,
+        buttonSmallSizeFontSize: 10,
+        buttonNormalTypeBackgroundColor: _themeColors.white,
+        buttonNormalTypeHighlightColor: _themeColors.secondary.withOpacity(0.1),
+        buttonNormalTypeColor: _themeColors.black2,
+        buttonPrimaryTypeBackgroundColor: _themeColors.primary,
+        buttonPrimaryTypeHighlightColor: _themeColors.secondary,
+        buttonPrimaryTypeColor: _themeColors.white,
+        buttonPlainBackgroundColor: _themeColors.white,
+        buttonPlainColor: _themeColors.black2,
+        buttonDisabledBackgroundColor: _themeColors.gray_4,
+        buttonDisabledColor: _themeColors.gray_1,
       ),
       // buttonTheme: DSButtonTheme(
       //   buttonMiniSizeFontSize: _themeBase.fontSizeXs,
@@ -254,22 +288,6 @@ ThemeComponents _themeComponents(
       //   cellLargeTitleFontSize: _themeBase.fontSizeLg,
       //   cellLargeLabelFontSize: _themeBase.fontSizeMd,
       // ),
-      iconTheme: DSIconTheme(
-        iconSize12: 12.0,
-        iconSize16: 16.0,
-        iconSize20: 20.0,
-        iconSize24: 24.0,
-        iconSize32: 32.0,
-        iconSize40: 40.0,
-        iconSize44: 44.0,
-      ),
-      imageTheme: DSImageTheme(
-        imagePlaceholderBackgroundColor: Colors.transparent,
-        imageLoadingIconSize: 32.0,
-        imageLoadingIconColor: _themeColors.gray_4,
-        imageErrorIconSize: 32.0,
-        imageErrorIconColor: _themeColors.gray_4,
-      ),
       // toastTheme: DSToastTheme(
       //     labelColor: _themeColors.white,
       //     labelSize: 14.0,
@@ -728,7 +746,7 @@ ThemeComponents _themeComponents(
       //   gridItemTextColor: _themeColors.gray_6,
       //   gridItemTextFontSize: _themeBase.fontSizeSm,
       // ),
-      navBarTheme: DSNavBarTheme(
+      navBarTheme: DSNavBarThemeData(
         navBarHeight: 44.0,
         navBarBackgroundColor: _themeColors.white,
         navBarLeadingIconSize: 16.0,

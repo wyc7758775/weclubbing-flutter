@@ -1,71 +1,94 @@
 part of 'touchable.dart';
 
-/// 设计规范-组件规范-触摸点击规范
-class DSTouchableTheme {
+/// 触摸点击主题数据
+@immutable
+class DSTouchableThemeData with Diagnosticable {
   /// 构造
-  DSTouchableTheme({
-    this.color,
-    this.focusColor,
-    this.hoverColor,
-    this.highlightColor,
-    this.splashColor,
+  const DSTouchableThemeData({
+    this.style,
   });
 
-  /// 背景颜色
-  final Color? color;
+  /// 亮色
+  const DSTouchableThemeData.light({
+    this.style = const ButtonStyle(),
+  });
 
-  /// web 焦点颜色
-  final Color? focusColor;
+  /// 暗色
+  const DSTouchableThemeData.dark({
+    this.style = const ButtonStyle(),
+  });
 
-  /// web 悬停颜色
-  final Color? hoverColor;
+  /// 样式
+  final ButtonStyle? style;
 
-  /// 高亮颜色
-  final Color? highlightColor;
-
-  /// 涟漪颜色
-  final Color? splashColor;
-
-  /// 复制
-  DSTouchableTheme copyWith({
-    final Color? color,
-    final Color? focusColor,
-    final Color? hoverColor,
-    final Color? highlightColor,
-    final Color? splashColor,
+  /// 拷贝
+  DSTouchableThemeData copyWith({
+    ButtonStyle? style,
   }) {
-    return DSTouchableTheme(
-      color: color ?? this.color,
-      focusColor: focusColor ?? this.focusColor,
-      hoverColor: hoverColor ?? this.hoverColor,
-      highlightColor: highlightColor ?? this.highlightColor,
-      splashColor: splashColor ?? this.splashColor,
+    return DSTouchableThemeData(
+      style: style ?? this.style,
     );
   }
 
   /// 合并
-  DSTouchableTheme merge(DSTouchableTheme? other) {
+  DSTouchableThemeData merge(DSTouchableThemeData? other) {
     return copyWith(
-      color: other?.color,
-      focusColor: other?.focusColor,
-      hoverColor: other?.hoverColor,
-      highlightColor: other?.highlightColor,
-      splashColor: other?.splashColor,
+      style: other?.style,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    return map[key] as T;
+  /// 线性插值
+  static DSTouchableThemeData lerp(
+      DSTouchableThemeData? a, DSTouchableThemeData? b, double t) {
+    return DSTouchableThemeData(
+      style: ButtonStyle.lerp(a?.style, b?.style, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "color": color,
-        "focusColor": focusColor,
-        "hoverColor": hoverColor,
-        "highlightColor": highlightColor,
-        "splashColor": splashColor,
-      };
+  @override
+  int get hashCode {
+    return style.hashCode;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSTouchableThemeData && other.style == style;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(
+        DiagnosticsProperty<ButtonStyle>('style', style, defaultValue: null));
+  }
+}
+
+/// 触摸点击主题
+class DSTouchableTheme extends InheritedTheme {
+  /// 构造
+  const DSTouchableTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 主题数据
+  final DSTouchableThemeData data;
+
+  /// 上下文主题数据
+  static DSTouchableThemeData of(BuildContext context) {
+    final DSTouchableTheme? touchableTheme =
+        context.dependOnInheritedWidgetOfExactType<DSTouchableTheme>();
+    return touchableTheme?.data ?? DSTheme.of(context).touchableThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSTouchableTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSTouchableTheme oldWidget) => data != oldWidget.data;
 }

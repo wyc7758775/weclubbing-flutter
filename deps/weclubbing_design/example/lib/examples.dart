@@ -5,7 +5,7 @@ import 'models/example_model.dart';
 const List<ExampleModel> examples = [
   /// Basic Components(基础组件)
   ExampleModel(
-    'Text 文字视图',
+    'Text 文本',
     DesignWidgetExamplePageKeys.designWidgetTextExample,
   ),
   ExampleModel(
@@ -17,21 +17,17 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetImageExample,
   ),
   ExampleModel(
-    'Touchable 触摸点击',
+    'Touchable 触摸',
     DesignWidgetExamplePageKeys.designWidgetTouchableExample,
   ),
   ExampleModel(
     'Button 按钮',
     DesignWidgetExamplePageKeys.designWidgetButtonExample,
   ),
-  // ExampleModel(
-  //   'Cell 单元格',
-  //   DesignWidgetExamplePageKeys.designWidgetCellExample,
-  // ),
-  // ExampleModel(
-  //   'layout 布局',
-  //   DesignWidgetExamplePageKeys.designWidgetLayoutExample,
-  // ),
+  ExampleModel(
+    'Cell 单元格',
+    DesignWidgetExamplePageKeys.designWidgetCellExample,
+  ),
   // ExampleModel(
   //   'toast(轻提示)',
   //   DesignWidgetExamplePageKeys.designWidgetToastExample,
@@ -121,10 +117,10 @@ const List<ExampleModel> examples = [
   //   'pop_over 气泡',
   //   DesignWidgetExamplePageKeys.designWidgetPopupOverExample,
   // ),
-  // ExampleModel(
-  //   'Loading 加载',
-  //   DesignWidgetExamplePageKeys.designWidgetLoadingExample,
-  // ),
+  ExampleModel(
+    'Loading 加载',
+    DesignWidgetExamplePageKeys.designWidgetLoadingExample,
+  ),
   // ExampleModel(
   //   'SwipeCell 滑动单元格',
   //   DesignWidgetExamplePageKeys.designWidgetSwipeCellExample,
@@ -149,10 +145,10 @@ const List<ExampleModel> examples = [
   // ),
   // ExampleModel('collapse 折叠面板',
   //     DesignWidgetExamplePageKeys.designWidgetDSCollapseExample),
-  // ExampleModel(
-  //   'CountDown 倒计时',
-  //   DesignWidgetExamplePageKeys.designWidgetCountDownExample,
-  // ),
+  ExampleModel(
+    'CountDown 倒计时',
+    DesignWidgetExamplePageKeys.designWidgetCountDownExample,
+  ),
   // ExampleModel(
   //   'Divider 分割线',
   //   DesignWidgetExamplePageKeys.designWidgetDividerExample,
@@ -207,10 +203,10 @@ const List<ExampleModel> examples = [
   //   'Sidebar 侧边导航',
   //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,
   // ),
-  // ExampleModel(
-  //   'TabBar 标签栏',
-  //   DesignWidgetExamplePageKeys.designWidgetTabBarExample,
-  // ),
+  ExampleModel(
+    'TabBar 标签栏',
+    DesignWidgetExamplePageKeys.designWidgetTabBarExample,
+  ),
   // ExampleModel(
   //   'TreeSelect 分类选择',
   //   DesignWidgetExamplePageKeys.designWidgetTreeSelectExample,
