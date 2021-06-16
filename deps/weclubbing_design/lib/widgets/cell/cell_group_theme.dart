@@ -17,7 +17,7 @@ class DSCellGroupThemeData with Diagnosticable {
   const DSCellGroupThemeData.light({
     this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
     this.cellGroupBorderColor = const Color(0xFFF1F2F5),
-    this.cellGroupTitleColor = const Color(0xFF000000),
+    this.cellGroupTitleColor = const Color(0xFF27292b),
     this.cellGroupTitleVerticalPadding = 12,
     this.cellGroupTitleHorizontalPadding = 12,
     this.cellGroupTitleFontSize = 16,
@@ -27,7 +27,7 @@ class DSCellGroupThemeData with Diagnosticable {
   const DSCellGroupThemeData.dark({
     this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
     this.cellGroupBorderColor = const Color(0xFFF1F2F5),
-    this.cellGroupTitleColor = const Color(0xFF000000),
+    this.cellGroupTitleColor = const Color(0xFF27292b),
     this.cellGroupTitleVerticalPadding = 12,
     this.cellGroupTitleHorizontalPadding = 12,
     this.cellGroupTitleFontSize = 16,

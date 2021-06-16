@@ -18,6 +18,7 @@ class DSCellGroup extends StatelessWidget {
     this.border = true,
     this.title,
     this.titleWidget,
+    this.padding,
     this.titleTextStyle,
     this.children,
   }) : super(key: key);
@@ -30,6 +31,9 @@ class DSCellGroup extends StatelessWidget {
 
   /// 分组标题组件
   final Widget? titleWidget;
+
+  /// 内边距
+  final EdgeInsetsGeometry? padding;
 
   /// 标题文本样式
   final TextStyle? titleTextStyle;
@@ -89,10 +93,13 @@ class DSCellGroup extends StatelessWidget {
     return Row(
       children: [
         Padding(
-            padding: EdgeInsets.symmetric(
-                vertical: cellGroupThemeData.cellGroupTitleVerticalPadding ?? 0,
-                horizontal:
-                    cellGroupThemeData.cellGroupTitleHorizontalPadding ?? 0),
+            padding: padding ??
+                EdgeInsets.symmetric(
+                    vertical:
+                        cellGroupThemeData.cellGroupTitleVerticalPadding ?? 0,
+                    horizontal:
+                        cellGroupThemeData.cellGroupTitleHorizontalPadding ??
+                            0),
             child: child)
       ],
     );

@@ -34,10 +34,46 @@ class CellExample extends StatelessWidget {
             value: '内容',
           ),
           DSCell(
+            title: '单元格',
+            value: '内容',
+            label: '描述信息',
+          ),
+          DSCell(
+            border: false,
+            title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
+            value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+            label: '描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息',
+          ),
+        ],
+      ),
+      const DSCellGroup(
+        title: '小单元格',
+        children: [
+          DSCell(
+            small: true,
             border: false,
             title: '单元格',
             value: '内容',
             label: '描述信息',
+          ),
+        ],
+      ),
+      const DSCellGroup(
+        title: '多行',
+        children: [
+          DSCell(
+            multiLine: true,
+            title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
+            value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+            label: '描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息',
+          ),
+          DSCell(
+            border: false,
+            multiLine: true,
+            maxLines: 3,
+            title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
+            value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+            label: '描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息',
           ),
         ],
       ),
@@ -57,11 +93,18 @@ class CellExample extends StatelessWidget {
             label: '描述信息',
           ),
           DSCell(
-            border: false,
             leftIcon: DSIcons.locationO,
             title: '单元格',
             value: '内容',
             label: '描述信息',
+            rightIcon: DSIcons.locationO,
+          ),
+          DSCell(
+            border: false,
+            leftIcon: DSIcons.locationO,
+            title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
+            value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+            label: '描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息',
             rightIcon: DSIcons.locationO,
           ),
         ],
@@ -70,8 +113,29 @@ class CellExample extends StatelessWidget {
         title: '只设置内容',
         children: [
           DSCell(
-            border: false,
+            leftIcon: DSIcons.locationO,
             value: '内容',
+            rightIcon: DSIcons.locationO,
+          ),
+          DSCell(
+            leftIcon: DSIcons.locationO,
+            value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+            rightIcon: DSIcons.locationO,
+          ),
+        ],
+      ),
+      const DSCellGroup(
+        title: '只设置标题',
+        children: [
+          DSCell(
+            leftIcon: DSIcons.locationO,
+            title: '单元格',
+            rightIcon: DSIcons.locationO,
+          ),
+          DSCell(
+            leftIcon: DSIcons.locationO,
+            title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
+            rightIcon: DSIcons.locationO,
           ),
         ],
       ),
@@ -102,36 +166,23 @@ class CellExample extends StatelessWidget {
         title: '垂直居中',
         children: [
           DSCell(
-            border: false,
-            title: '单元格',
-            value: '内容',
-            label: '描述信息',
             center: true,
-          ),
-        ],
-      ),
-      const DSCellGroup(
-        title: '大单元格',
-        children: [
-          DSCell(
-            border: false,
-            size: CellSize.large,
+            leftIcon: DSIcons.locationO,
             title: '单元格',
             value: '内容',
             label: '描述信息',
+            rightIcon: DSIcons.locationO,
+          ),
+          DSCell(
+            center: true,
+            leftIcon: DSIcons.locationO,
+            title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
+            value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
+            label: '描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息',
+            rightIcon: DSIcons.locationO,
           ),
         ],
       ),
-      const DSCellGroup(
-        title: '自定义左侧组件',
-        children: <Widget>[
-          DSCell(
-            border: false,
-            titleWidget: DSText(data: '自定义左边组件'),
-            value: '内容',
-          )
-        ],
-      )
     ];
   }
 
