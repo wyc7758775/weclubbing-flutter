@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view_item.dart';
+// import 'package:weclubbing_design_example/';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 /// 样式
@@ -128,17 +129,25 @@ class _TabBarExampleState extends State<TabBarExample>
               controller: _tabController,
               scroll: true,
               rightText: '更多',
-              rightColor: Colors.blue,
+              rightOnPress: () {
+                print('右侧被点击');
+              },
               children: _tabs1,
             ),
-            const Text('自定义右侧组件'),
+            const Text('右侧组件可点击'),
             DSTabView(
               enableRightArrows: true,
               controller: _tabController,
               scroll: true,
+              onPress: (a) {
+                print(a);
+              },
+              rightOnPress: () {
+                print('箭头被点击');
+              },
               children: _tabs1,
-              onPress: (a){print(a);},
             ),
+            // DStt('aaa'),
           ],
         ),
       ),

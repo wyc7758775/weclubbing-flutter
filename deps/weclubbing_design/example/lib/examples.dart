@@ -191,10 +191,10 @@ const List<ExampleModel> examples = [
   //   'Grid 宫格',
   //   DesignWidgetExamplePageKeys.designWidgetGridExample,
   // ),
-  // ExampleModel(
-  //   "IndexBar 索引栏",
-  //   DesignWidgetExamplePageKeys.designWidgetIndexBarExample,
-  // ),
+  ExampleModel(
+    "IndexBar 索引栏",
+    DesignWidgetExamplePageKeys.designWidgetIndexBarExample,
+  ),
   ExampleModel(
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
