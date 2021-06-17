@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 倒计时
 class CountDown extends StatefulWidget {
@@ -12,6 +11,11 @@ class CountDown extends StatefulWidget {
     this.endTime,
     this.format = "HH:mm:ss",
     this.autoStart = true,
+    this.fontSize = 11,
+    this.isDarkColor = true,
+    // this.onStart,
+    // this.onPause,
+    // this.onReset,
     this.onFinish,
     this.onChange,
     Key? key,
@@ -40,6 +44,21 @@ class CountDown extends StatefulWidget {
   /// 是否自动开始倒计时
   final bool? autoStart;
 
+  /// 字体大小
+  double? fontSize;
+
+  /// 是否是深色模式
+  bool? isDarkColor;
+
+  // /// 开始倒计时
+  // Function()? onStart;
+  //
+  // /// 暂停倒计时
+  // Function()? onPause;
+  //
+  // /// 重设倒计时
+  // Function()? onReset;
+
   /// 倒计时结束时触发
   Function()? onFinish;
 
@@ -47,26 +66,29 @@ class CountDown extends StatefulWidget {
   Function()? onChange;
 
   @override
-  _CountDownState createState() => _CountDownState();
+  CountDownState createState() => CountDownState();
 }
 
-class _CountDownState extends State<CountDown> {
+class CountDownState extends State<CountDown> {
   late Timer _timer;
 
+  /// 默认格式化模板
   String full = 'dd日HH时mm分ss秒';
 
   ///
   int currentTimer = 0;
 
-  ///
+  /// 开始时间
   DateTime? startTime;
 
-  ///
+  /// 结束时间
   DateTime? endTime;
 
   /// 处理开始事件
   void handleStart() {
-    startCountDown();
+    if (!_timer.isActive) {
+      startCountDown();
+    }
   }
 
   /// 处理暂停事件
@@ -74,30 +96,46 @@ class _CountDownState extends State<CountDown> {
     _timer.cancel();
   }
 
+  /// 处理重置事件
+  void handleReset() {
+    currentTimer =
+        widget.time?.inSeconds ?? endTime!.difference(startTime!).inSeconds;
+    setState(() {});
+  }
+
   ///
   @override
   void initState() {
     super.initState();
+
     startCountDown();
   }
 
   /// 启动倒计时
   void startCountDown() {
-    _timer = Timer.periodic(
-      const Duration(milliseconds: 1000),
-      (timer) {
-        currentTimer--;
-        if (currentTimer == 0) {
-          handleStop();
-          widget.onFinish!();
-        }
+    if (widget.autoStart!) {
+      _timer = Timer.periodic(
+        const Duration(milliseconds: 1000),
+        (timer) {
+          currentTimer--;
+          if (widget.onChange != null) {
+            widget.onChange!();
+          }
 
-        setState(() {});
-      },
-    );
+          if (currentTimer == 0) {
+            handleStop();
+            if (widget.onFinish != null) {
+              widget.onFinish!();
+            }
+          }
+
+          setState(() {});
+        },
+      );
+    }
   }
 
-  ///
+  /// 销毁
   @override
   void dispose() {
     handleStop();
@@ -113,59 +151,21 @@ class _CountDownState extends State<CountDown> {
           widget.time?.inSeconds ?? endTime!.difference(startTime!).inSeconds;
     }
 
-    Duration duration = Duration(seconds: currentTimer);
-
-    List<String> temp = [
-      duration.inDays.toString(),
-      (duration.inHours % 24).toString(),
-      (duration.inMinutes % 60).toString(),
-      (duration.inSeconds % 60).toString()
-    ];
-
-    List<String> tag = [];
-
-    for (String str in temp) {
-      var array = str.split("");
-      if (array.length == 1) {
-        tag.add("0");
-        tag.add(array[0]);
-      } else {
-        tag.add(array[0]);
-        tag.add(array[1]);
-      }
-    }
-
-    List<Widget> list = tag.asMap().keys.map((index) {
-      return Container(
-        margin: EdgeInsets.only(right: 5),
-        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 5),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(5)),
-          color: Colors.black,
-        ),
-        child: Center(
-          child: DSText(
-            data: tag[index].toString(),
-            style: TextStyle(color: Colors.white),
-          ),
-        ),
-      );
-    }).toList();
-
-    return Container(
-      child: Text(
-        formatSeconds(currentTimer, format: widget.format),
+    return Row(
+      children: formatTime(
+        currentTimer,
+        format: widget.format,
       ),
-      // child: Row(
-      //   children: list,
-      // ),
     );
   }
 
   /// 将秒数转化成时分秒
-  String formatSeconds(int value, {String? format}) {
+  List<Widget> formatTime(int value, {String? format}) {
     /// 格式化模板
     format = format ?? full;
+
+    /// 检索模板
+    final searchFormat = format;
 
     var secondTime = value; // 秒
     var minuteTime = 0; // 分
@@ -197,20 +197,71 @@ class _CountDownState extends State<CountDown> {
     format = _comFormat(dayTime, format, 'd', 'dd');
     format = _comFormat(hourTime, format, 'H', 'HH');
     format = _comFormat(minuteTime, format, 'm', 'mm');
+    // ignore: parameter_assignments
     format = _comFormat(secondTime, format, 's', 'ss');
 
-    return format;
+    /// 视图列表
+    final List<Widget> viewList = [];
+
+    for (final String str in format.split("")) {
+      if (searchFormat.indexOf(str).toString() == '-1') {
+        viewList.add(
+          Container(
+            // width: 13,
+            // height: 16,
+            margin:
+                widget.isDarkColor! ? const EdgeInsets.only(right: 2) : null,
+            padding: widget.isDarkColor!
+                ? const EdgeInsets.symmetric(horizontal: 3, vertical: 3)
+                : null,
+            decoration: BoxDecoration(
+              color: widget.isDarkColor! ? Colors.black : null,
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Center(
+              child: Text(
+                str,
+                style: TextStyle(
+                  color: widget.isDarkColor! ? Colors.white : null,
+                  fontSize: widget.fontSize,
+                ),
+              ),
+            ),
+          ),
+        );
+      } else {
+        viewList.add(
+          Container(
+            // width: 20,
+            // height: 30,
+            margin: const EdgeInsets.only(right: 2),
+            child: Center(
+              child: Text(
+                str,
+                style: TextStyle(
+                  fontSize: widget.fontSize,
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
+
+    return viewList;
   }
 
   /// com format.
   String _comFormat(int value, String format, String single, String full) {
     if (format.contains(single)) {
       if (format.contains(full)) {
+        // ignore: parameter_assignments
         format = format.replaceAll(
           full,
           value < 10 ? '0$value' : value.toString(),
         );
       } else {
+        // ignore: parameter_assignments
         format = format.replaceAll(
           single,
           value.toString(),

@@ -42,10 +42,10 @@ class DSTabViewItem extends Tab {
     } else if (iconWidget != null) {
       return iconWidget!;
     } else {
-      return  Text(
-          text!,
-          style: textStyle ?? const TextStyle(color: Colors.black, fontSize: 18),
-          textAlign: TextAlign.center,
+      return Text(
+        text!,
+        style: textStyle ?? const TextStyle(color: Colors.black, fontSize: 18),
+        textAlign: TextAlign.center,
       );
     }
   }

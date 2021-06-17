@@ -204,6 +204,10 @@ const List<ExampleModel> examples = [
   //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,
   // ),
   ExampleModel(
+    'TabView 标签页',
+    DesignWidgetExamplePageKeys.designWidgetTabViewExample,
+  ),
+  ExampleModel(
     'TabBar 标签栏',
     DesignWidgetExamplePageKeys.designWidgetTabBarExample,
   ),
