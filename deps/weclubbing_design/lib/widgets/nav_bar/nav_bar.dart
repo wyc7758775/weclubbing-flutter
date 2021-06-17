@@ -1,15 +1,16 @@
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../helpers/helpers.dart';
+import '../../theme/theme_2.dart';
 
+import '../button/button.dart';
 import '../icon/icon.dart';
 import '../text/text.dart';
-import '../touchable/touchable.dart';
 
 part 'nav_bar_theme.dart';
-
-part 'nav_bar_styles.dart';
 
 /// 导航栏
 class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
@@ -27,7 +28,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.elevation = 0.0,
     this.shadowColor,
     this.shape,
-    this.backgroundColor,
     this.foregroundColor,
     this.brightness,
     this.iconTheme,
@@ -39,7 +39,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.titleSpacing,
     this.toolbarOpacity = 1.0,
     this.bottomOpacity = 1.0,
-    this.toolbarHeight,
     this.leadingWidth,
     this.backwardsCompatibility,
     this.toolbarTextStyle,
@@ -50,8 +49,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.showLeading = true,
     this.onLeadingPress,
     this.titleText = "",
-    this.theme,
-    this.styles,
+    this.leadingButtonThemeData,
   }) : super(key: key);
 
   /// 左侧组件
@@ -80,9 +78,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   /// 边框
   final ShapeBorder? shape;
-
-  /// 背景颜色
-  final Color? backgroundColor;
 
   /// 前景颜色
   final Color? foregroundColor;
@@ -119,12 +114,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   ///
   @override
-  Size get preferredSize => Size.fromHeight(
-        _styles.activeTheme.navBarHeight ?? 0,
-      );
-
-  /// 高
-  final double? toolbarHeight;
+  Size get preferredSize => const Size.fromHeight(44);
 
   /// 左侧组件宽度
   final double? leadingWidth;
@@ -151,36 +141,30 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   /// 标题
   final String? titleText;
 
-  /// 自定义主题
-  final DSNavBarTheme? theme;
-
-  /// 自定义样式
-  final DSNavBarStyles? styles;
-
-  /// 当前组件样式(Null Safety)
-  DSNavBarStyles get _styles =>
-      styles ??
-      DSNavBarStyles(
-        theme: theme,
-        titleTextStyle: titleTextStyle,
-      );
-
-  TextStyle get _titleTextStyle => _styles.getTitleTextStyle();
+  /// 左侧按钮主题
+  final DSButtonThemeData? leadingButtonThemeData;
 
   @override
   Widget build(BuildContext context) {
+    final navBarThemeData = DSNavBarTheme.of(context);
+    final themeData = DSTheme.of(context);
+    final _titleTextStyle =
+        (themeData.textThemeData.title1 ?? const TextStyle())
+            .copyWith(
+                fontSize: navBarThemeData.navBarTitleFontSize,
+                color: navBarThemeData.navBarTitleTextColor)
+            .merge(titleTextStyle);
     return AppBar(
-      leading: renderLeading(context),
+      leading: renderLeading(context, navBarThemeData),
       automaticallyImplyLeading: automaticallyImplyLeading,
-      title: renderTitle(),
+      title: renderTitle(_titleTextStyle),
       actions: actions,
       flexibleSpace: flexibleSpace,
       bottom: bottom,
       elevation: elevation,
       shadowColor: shadowColor,
       shape: shape,
-      backgroundColor:
-          backgroundColor ?? _styles.activeTheme.navBarBackgroundColor,
+      backgroundColor: navBarThemeData.navBarBackgroundColor,
       foregroundColor: foregroundColor,
       brightness: brightness,
       iconTheme: iconTheme,
@@ -192,7 +176,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing: titleSpacing,
       toolbarOpacity: toolbarOpacity,
       bottomOpacity: bottomOpacity,
-      toolbarHeight: toolbarHeight ?? _styles.activeTheme.navBarHeight,
+      toolbarHeight: navBarThemeData.navBarHeight,
       leadingWidth: leadingWidth,
       backwardsCompatibility: backwardsCompatibility,
       toolbarTextStyle: _titleTextStyle,
@@ -215,33 +199,42 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   /// 左侧按钮
-  Widget? renderLeading(BuildContext context) {
+  Widget? renderLeading(
+      BuildContext context, DSNavBarThemeData navBarThemeData) {
     if (!showLeading) {
       return null;
     }
     if (leading != null) {
       return leading;
     }
-    return DSTouchable(
-      onPress: () => handleLeadingPress(context),
-      child: DSIcon(
-        DSIcons.arrowLeft,
-        size: _styles.activeTheme.navBarLeadingIconSize,
-        color: _styles.activeTheme.navBarLeadingIconColor,
+    final buttonThemeData = DSButtonThemeData(
+      buttonNormalTypeBackgroundColor: Colors.transparent,
+      buttonNormalTypeHighlightColor: Colors.transparent,
+      buttonNormalTypeColor: Colors.transparent,
+      buttonSmallSizePaddingHorizontal: 0,
+      buttonSmallSizePaddingVertical: 0,
+    ).merge(leadingButtonThemeData);
+    return DSButtonTheme(
+      data: buttonThemeData,
+      child: DSButton(
+        size: DSButtonSize.small,
+        onPress: () => handleLeadingPress(context),
+        child: DSIcon(
+          DSIcons.arrowLeft,
+          size: navBarThemeData.navBarLeadingIconSize,
+          color: navBarThemeData.navBarLeadingIconColor,
+        ),
       ),
     );
   }
 
   /// 标题
-  Widget? renderTitle() {
+  Widget? renderTitle(TextStyle style) {
     if (title != null) {
       return title;
     }
     if (titleText != null) {
-      return DSText(
-        data: titleText,
-        style: _titleTextStyle,
-      );
+      return DSText(data: titleText, style: style);
     }
   }
 }

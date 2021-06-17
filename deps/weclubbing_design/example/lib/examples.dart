@@ -24,14 +24,10 @@ const List<ExampleModel> examples = [
     'Button 按钮',
     DesignWidgetExamplePageKeys.designWidgetButtonExample,
   ),
-  // ExampleModel(
-  //   'Cell 单元格',
-  //   DesignWidgetExamplePageKeys.designWidgetCellExample,
-  // ),
-  // ExampleModel(
-  //   'layout 布局',
-  //   DesignWidgetExamplePageKeys.designWidgetLayoutExample,
-  // ),
+  ExampleModel(
+    'Cell 单元格',
+    DesignWidgetExamplePageKeys.designWidgetCellExample,
+  ),
   // ExampleModel(
   //   'toast(轻提示)',
   //   DesignWidgetExamplePageKeys.designWidgetToastExample,
@@ -195,10 +191,10 @@ const List<ExampleModel> examples = [
   //   'Grid 宫格',
   //   DesignWidgetExamplePageKeys.designWidgetGridExample,
   // ),
-  // ExampleModel(
-  //   "IndexBar 索引栏",
-  //   DesignWidgetExamplePageKeys.designWidgetIndexBarExample,
-  // ),
+  ExampleModel(
+    "IndexBar 索引栏",
+    DesignWidgetExamplePageKeys.designWidgetIndexBarExample,
+  ),
   ExampleModel(
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,

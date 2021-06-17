@@ -399,9 +399,9 @@ ThemeComponents _themeComponents(
       //   disableColor: _themeColors.gray_3,
       // ),
       searchTheme: DSSearchTheme(
-        padding:12,
-        color:_themeColors.white,
-        backgroundColor:_themeColors.gray_4,
+        padding: 12,
+        color: _themeColors.white,
+        backgroundColor: _themeColors.gray_4,
         height: 44,
         labelPadding: 17,
         labelColor: _themeColors.black,
@@ -418,6 +418,20 @@ ThemeComponents _themeComponents(
         textSize: 12,
         hintSize: 12,
         hintColor: _themeColors.gray_3,
+      ),
+      indexBarTheme: DSIndexBarTheme(
+        padding: 20,
+        headColor: _themeColors.gray_3,
+        childColor: _themeColors.white,
+        headSize: 16.0,
+        headTextColor: _themeColors.black,
+        childSize: 14.0,
+        childTextColor: _themeColors.black,
+        dividerColor: _themeColors.gray_4,
+        headHeight: 50,
+        childHeight: 60,
+        tagColor: _themeColors.white,
+        tagCheckColor: _themeColors.red,
       ),
       // sliderTheme: DSSliderTheme(
       //   disableColor: _themeColors.gray_2,
@@ -702,7 +716,7 @@ ThemeComponents _themeComponents(
       //   gridItemTextColor: _themeColors.gray_6,
       //   gridItemTextFontSize: _themeBase.fontSizeSm,
       // ),
-      navBarTheme: DSNavBarTheme(
+      navBarTheme: DSNavBarThemeData(
         navBarHeight: 44.0,
         navBarBackgroundColor: _themeColors.white,
         navBarLeadingIconSize: 16.0,

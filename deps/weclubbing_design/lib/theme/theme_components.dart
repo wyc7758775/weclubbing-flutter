@@ -64,6 +64,7 @@ class ThemeComponents {
     // required this.sidebarTheme,
     // required this.tabBarTheme,
     // required this.treeSelectTheme,
+    required this.indexBarTheme,
   });
 
   /// Basic Components(基础组件)
@@ -207,7 +208,7 @@ class ThemeComponents {
   // final DSGridTheme gridTheme;
 
   /// 导航栏规范
-  final DSNavBarTheme navBarTheme;
+  final DSNavBarThemeData navBarTheme;
 
   // /// 侧边导航
   // final DSSidebarTheme sidebarTheme;
@@ -217,6 +218,9 @@ class ThemeComponents {
   //
   // /// TreeSelect 分类选择规范
   // final DSTreeSelectTheme treeSelectTheme;
+
+  /// 索引栏
+  final DSIndexBarTheme indexBarTheme;
 
   /// 属性值
   T keyValue<T>(String key) {
@@ -284,5 +288,6 @@ class ThemeComponents {
         // "DSSidebarTheme": sidebarTheme,
         // "DSTabBarTheme": tabBarTheme,
         // "DSTreeSelectTheme": treeSelectTheme,
+        "DSIndexBarTheme": indexBarTheme,
       };
 }
