@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/tab_view/tab_bar_bubble_indicator.dart';
+import 'package:weclubbing_design/widgets/tab_view/tab_bar_line_indicator.dart';
 
 ///标签页
-class DSTabView extends StatelessWidget {
+class DSTabView extends StatefulWidget {
   /// 控制器
   final TabController? controller;
 
@@ -49,6 +51,12 @@ class DSTabView extends StatelessWidget {
   /// 子集
   final List<Widget>? children;
 
+  /// 更多列表
+  final List<String>? moreList;
+
+  ///内容
+  final List<Widget>? content;
+
   ///构造
   const DSTabView({
     Key? key,
@@ -61,76 +69,173 @@ class DSTabView extends StatelessWidget {
     required this.children,
     TabBarIndicatorSize? indicatorSize,
     this.scroll = false,
-    this.bubble,
+    this.bubble = false,
     this.rightIcon,
     this.rightText,
     this.rightColor,
     this.enableRightArrows = false,
     this.rightOnPress,
+    this.moreList,
+    this.content,
   })  : indicatorSize = indicatorSize ?? TabBarIndicatorSize.label,
         super(key: key);
 
   @override
+  _DSTabView createState() => _DSTabView();
+}
+
+var _tabs = const [
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '坤'),
+  DSButton(text: '徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '蔡徐坤'),
+  DSButton(text: '徐坤'),
+  DSButton(text: '蔡徐坤'),
+];
+
+class _DSTabView extends State<DSTabView> {
+  double containerWidth = 0;
+
+  @override
   Widget build(BuildContext context) {
-    if (enableRightArrows == true) {
-      return Row(
+    if (widget.content != null) {
+      // assert(widget.content?.length == widget.children?.length);
+      return Column(
         children: [
-          Expanded(
-            child: TabBar(
-              tabs: children!,
-              isScrollable: true,
-              indicatorSize: indicatorSize,
-              controller: controller,
-              onTap: onPress,
-            ),
+          TabBar(
+            tabs: widget.children!,
+            isScrollable: true,
+            indicatorSize: widget.indicatorSize,
+            controller: widget.controller,
+            onTap: widget.onPress,
           ),
+          // ignore: sized_box_for_whitespace
           Container(
-            color: Colors.white,
-            child: DSTouchable(
-              onPress: rightOnPress,
-              child: const Icon(Icons.keyboard_arrow_down),
-            ),
-          ),
-        ],
-      );
-    }
-    if (rightIcon != null || rightText != null) {
-      return Row(
-        children: [
-          Expanded(
-            child: TabBar(
-              tabs: children!,
-              isScrollable: true,
-              indicatorSize: indicatorSize,
-              controller: controller,
-              onTap: onPress,
-            ),
-          ),
-          Container(
-            color: rightColor ?? Colors.white,
-            child: DSTouchable(
-              onPress: rightOnPress,
-              child: Row(
-                children: <Widget>[
-                  rightIcon ?? const Icon(Icons.view_list),
-                  Container(
-                    width: 5,
-                  ),
-                  if (rightText == null) const Text('更多') else Text(rightText!),
-                ],
-              ),
+            height: 200,
+            child: TabBarView(
+              controller: widget.controller,
+              children: widget.content!,
             ),
           ),
         ],
       );
     } else {
-      return TabBar(
-        tabs: children!,
-        isScrollable: scroll,
-        indicatorSize: indicatorSize,
-        controller: controller,
-        onTap: onPress,
-      );
+      if (widget.bubble!) {
+        return TabBar(
+          tabs: widget.children!,
+          controller: widget.controller,
+          indicator: _indicator,
+        );
+      }
+      if (widget.enableRightArrows!) {
+        return Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: TabBar(
+                    tabs: widget.children!,
+                    isScrollable: true,
+                    indicatorSize: widget.indicatorSize,
+                    controller: widget.controller,
+                    onTap: widget.onPress,
+                  ),
+                ),
+                Container(
+                  color: Colors.white,
+                  child: DSTouchable(
+                    onPress: () {
+                      setState(() {
+                        containerWidth == 0
+                            ? containerWidth = 200
+                            : containerWidth = 0;
+                      });
+                    },
+                    child: const Icon(Icons.keyboard_arrow_down),
+                  ),
+                ),
+              ],
+            ),
+            Container(
+              color: Colors.white54,
+              width: MediaQuery.of(context).size.width,
+              height: containerWidth,
+              child: Wrap(
+                spacing: 10,
+                children: containerWidth == 200 ? _tabs : [],
+              ),
+            ),
+          ],
+        );
+      }
+      if (widget.rightIcon != null || widget.rightText != null) {
+        return Row(
+          children: [
+            Expanded(
+              child: TabBar(
+                tabs: widget.children!,
+                isScrollable: true,
+                indicatorSize: widget.indicatorSize,
+                controller: widget.controller,
+                onTap: widget.onPress,
+              ),
+            ),
+            Container(
+              color: widget.rightColor ?? Colors.white,
+              child: DSTouchable(
+                onPress: widget.rightOnPress,
+                child: Row(
+                  children: <Widget>[
+                    widget.rightIcon ?? const Icon(Icons.view_list),
+                    Container(
+                      width: 5,
+                    ),
+                    if (widget.rightText == null)
+                      const Text('更多')
+                    else
+                      Text(widget.rightText!),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      } else {
+        return TabBar(
+          tabs: widget.children!,
+          isScrollable: widget.scroll,
+          indicatorSize: widget.indicatorSize,
+          controller: widget.controller,
+          onTap: widget.onPress,
+        );
+      }
     }
   }
+
+  Decoration? get _indicator => widget.bubble!
+      ? DSTabBarBubbleTabIndicator(
+          indicatorWidth: widget.indicatorWidth,
+          indicatorHeight: widget.indicatorHeight ?? 50,
+          indicatorColor:
+              widget.indicatorColor ?? Theme.of(context).accentColor,
+          indicatorRadius: widget.indicatorBubbleRadius ?? 25,
+        )
+      : DSTabBarLineIndicator(
+          indicatorWidth: widget.indicatorWidth,
+          indicatorHeight: widget.indicatorHeight ?? 50,
+          indicatorColor:
+              widget.indicatorColor ?? Theme.of(context).accentColor,
+        );
 }
