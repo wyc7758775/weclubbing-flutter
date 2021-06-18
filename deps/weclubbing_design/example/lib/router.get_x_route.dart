@@ -22,14 +22,16 @@ import 'package:weclubbing_design_example/pages/touchable_example.dart'
     as module_10;
 import 'package:weclubbing_design_example/pages/loading_example.dart'
     as module_11;
-import 'package:weclubbing_design_example/pages/count_down_example.dart'
+import 'package:weclubbing_design_example/pages/picker_example.dart'
     as module_12;
-import 'package:weclubbing_design_example/pages/nav_bar_example.dart'
+import 'package:weclubbing_design_example/pages/count_down_example.dart'
     as module_13;
-import 'package:weclubbing_design_example/pages/tab_bar_example.dart'
+import 'package:weclubbing_design_example/pages/nav_bar_example.dart'
     as module_14;
-import 'package:weclubbing_design_example/pages/tab_view_example.dart'
+import 'package:weclubbing_design_example/pages/tab_bar_example.dart'
     as module_15;
+import 'package:weclubbing_design_example/pages/tab_view_example.dart'
+    as module_16;
 
 class GetXRoutePages {
   final pages = [
@@ -182,8 +184,21 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
+      name: 'designWidgetPickerExample',
+      page: () => module_12.PickerExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
       name: '/designWidgetCountDownExample',
-      page: () => module_12.CountDownExample(),
+      page: () => module_13.CountDownExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -196,7 +211,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetNavBarExample',
-      page: () => module_13.NavBarExample(),
+      page: () => module_14.NavBarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -209,7 +224,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetTabBarExample',
-      page: () => module_14.TabBarExample(),
+      page: () => module_15.TabBarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -222,7 +237,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetTabViewExample',
-      page: () => module_15.TabViewExample(),
+      page: () => module_16.TabViewExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,

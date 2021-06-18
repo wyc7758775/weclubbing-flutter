@@ -67,15 +67,10 @@ export 'widgets/toast/toast.dart';
 // export 'widgets/password_input/password_input_theme.dart';
 // export 'widgets/password_input/password_input_styles.dart';
 // export 'widgets/password_input/password_input.dart';
-//
-// /// Picker 选择器
-// export 'widgets/picker/picker_types.dart';
-// export 'widgets/picker/picker_models.dart';
-// export 'widgets/picker/picker_theme.dart';
-// export 'widgets/picker/picker_styles.dart';
-// export 'widgets/picker/picker.dart';
-// export 'widgets/picker/picker_cascade.dart';
-//
+
+/// Picker 选择器
+export 'widgets/picker/picker.dart';
+
 // /// Radio(单选)
 // export 'widgets/radio/radio_group_theme.dart';
 // export 'widgets/radio/radio_group_styles.dart';

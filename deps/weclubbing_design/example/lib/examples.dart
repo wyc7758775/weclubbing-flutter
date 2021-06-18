@@ -59,10 +59,10 @@ const List<ExampleModel> examples = [
   //   'PasswordInput 密码输入框',
   //   DesignWidgetExamplePageKeys.designWidgetPasswordInputExample,
   // ),
-  // ExampleModel(
-  //   'Picker 选择器',
-  //   DesignWidgetExamplePageKeys.designWidgetPickerExample,
-  // ),
+  ExampleModel(
+    'Picker 选择器',
+    DesignWidgetExamplePageKeys.designWidgetPickerExample,
+  ),
   // ExampleModel(
   //   'Radio单选框',
   //   DesignWidgetExamplePageKeys.designWidgetRadioExample,

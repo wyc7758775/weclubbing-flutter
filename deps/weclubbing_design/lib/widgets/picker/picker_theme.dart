@@ -1,61 +1,94 @@
-import 'package:flutter/material.dart';
+part of 'picker.dart';
 
-/// 设计规范-组件规范-选择器规范
-class DSPickerTheme {
+/// 选择器主题数据
+@immutable
+class DSPickerThemeData with Diagnosticable {
   /// 构造
-  DSPickerTheme({
-    required this.pickerBackgroundColor,
-    required this.pickerToolbarHeight,
-    required this.pickerTitleFontSize,
-    required this.pickerActionPadding,
-    required this.pickerActionFontSize,
-    required this.pickerConfirmActionColor,
-    required this.pickerCancelActionColor,
-    required this.pickerOptionFontSize,
-    required this.pickerOptionTextColor,
-    required this.pickerOptionDisabledOpacity,
-    required this.pickerLoadingIconColor,
-    required this.pickerLoadingMaskColor,
+  DSPickerThemeData({
+    this.pickerBackgroundColor,
+    this.pickerToolbarHeight,
+    this.pickerTitleFontSize,
+    this.pickerActionPadding,
+    this.pickerActionFontSize,
+    this.pickerConfirmActionColor,
+    this.pickerCancelActionColor,
+    this.pickerOptionFontSize,
+    this.pickerOptionTextColor,
+    this.pickerOptionDisabledOpacity,
+    this.pickerLoadingIconColor,
+    this.pickerLoadingMaskColor,
+  });
+
+  /// 亮色
+  const DSPickerThemeData.light({
+    this.pickerBackgroundColor = const Color(0xFFFFFFFF),
+    this.pickerToolbarHeight = 44.0,
+    this.pickerTitleFontSize = 18,
+    this.pickerActionPadding = 12,
+    this.pickerActionFontSize = 14,
+    this.pickerConfirmActionColor = const Color(0xFF2E6DFF),
+    this.pickerCancelActionColor = const Color(0xFFABB1B8),
+    this.pickerOptionFontSize = 18,
+    this.pickerOptionTextColor = const Color(0xFF27292B),
+    this.pickerOptionDisabledOpacity = 0.3,
+    this.pickerLoadingIconColor = const Color(0xFF2E6DFF),
+    this.pickerLoadingMaskColor = const Color(0xB3FFFFFF),
+  });
+
+  /// 暗色
+  const DSPickerThemeData.dark({
+    this.pickerBackgroundColor = const Color(0xFFFFFFFF),
+    this.pickerToolbarHeight = 44.0,
+    this.pickerTitleFontSize = 18,
+    this.pickerActionPadding = 12,
+    this.pickerActionFontSize = 14,
+    this.pickerConfirmActionColor = const Color(0xFF2E6DFF),
+    this.pickerCancelActionColor = const Color(0xFFABB1B8),
+    this.pickerOptionFontSize = 18,
+    this.pickerOptionTextColor = const Color(0xFF27292B),
+    this.pickerOptionDisabledOpacity = 0.3,
+    this.pickerLoadingIconColor = const Color(0xFF2E6DFF),
+    this.pickerLoadingMaskColor = const Color(0xB3FFFFFF),
   });
 
   ///
-  final Color pickerBackgroundColor;
+  final Color? pickerBackgroundColor;
 
   ///
-  final double pickerToolbarHeight;
+  final double? pickerToolbarHeight;
 
   ///
-  final double pickerTitleFontSize;
+  final double? pickerTitleFontSize;
 
   ///
-  final double pickerActionPadding;
+  final double? pickerActionPadding;
 
   ///
-  final double pickerActionFontSize;
+  final double? pickerActionFontSize;
 
   ///
-  final Color pickerConfirmActionColor;
+  final Color? pickerConfirmActionColor;
 
   ///
-  final Color pickerCancelActionColor;
+  final Color? pickerCancelActionColor;
 
   ///
-  final double pickerOptionFontSize;
+  final double? pickerOptionFontSize;
 
   ///
-  final Color pickerOptionTextColor;
+  final Color? pickerOptionTextColor;
 
   ///
-  final double pickerOptionDisabledOpacity;
+  final double? pickerOptionDisabledOpacity;
 
   ///
-  final Color pickerLoadingIconColor;
+  final Color? pickerLoadingIconColor;
 
   ///
-  final Color pickerLoadingMaskColor;
+  final Color? pickerLoadingMaskColor;
 
   /// 复制
-  DSPickerTheme copyWith({
+  DSPickerThemeData copyWith({
     Color? pickerBackgroundColor,
     double? pickerToolbarHeight,
     double? pickerTitleFontSize,
@@ -69,7 +102,7 @@ class DSPickerTheme {
     Color? pickerLoadingIconColor,
     Color? pickerLoadingMaskColor,
   }) {
-    return DSPickerTheme(
+    return DSPickerThemeData(
       pickerBackgroundColor:
           pickerBackgroundColor ?? this.pickerBackgroundColor,
       pickerToolbarHeight: pickerToolbarHeight ?? this.pickerToolbarHeight,
@@ -93,7 +126,7 @@ class DSPickerTheme {
   }
 
   /// 合并
-  DSPickerTheme merge(DSPickerTheme? other) {
+  DSPickerThemeData merge(DSPickerThemeData? other) {
     return copyWith(
       pickerBackgroundColor: other?.pickerBackgroundColor,
       pickerToolbarHeight: other?.pickerToolbarHeight,
@@ -110,28 +143,141 @@ class DSPickerTheme {
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 线性插值
+  static DSPickerThemeData lerp(
+      DSPickerThemeData? a, DSPickerThemeData? b, double t) {
+    return DSPickerThemeData(
+      pickerBackgroundColor:
+          Color.lerp(a?.pickerBackgroundColor, b?.pickerBackgroundColor, t),
+      pickerToolbarHeight:
+          lerpDouble(a?.pickerToolbarHeight, b?.pickerToolbarHeight, t),
+      pickerTitleFontSize:
+          lerpDouble(a?.pickerTitleFontSize, b?.pickerTitleFontSize, t),
+      pickerActionPadding:
+          lerpDouble(a?.pickerActionPadding, b?.pickerActionPadding, t),
+      pickerActionFontSize:
+          lerpDouble(a?.pickerActionFontSize, b?.pickerActionFontSize, t),
+      pickerConfirmActionColor: Color.lerp(
+          a?.pickerConfirmActionColor, b?.pickerConfirmActionColor, t),
+      pickerCancelActionColor:
+          Color.lerp(a?.pickerCancelActionColor, b?.pickerCancelActionColor, t),
+      pickerOptionFontSize:
+          lerpDouble(a?.pickerOptionFontSize, b?.pickerOptionFontSize, t),
+      pickerOptionTextColor:
+          Color.lerp(a?.pickerOptionTextColor, b?.pickerOptionTextColor, t),
+      pickerOptionDisabledOpacity: lerpDouble(
+          a?.pickerOptionDisabledOpacity, b?.pickerOptionDisabledOpacity, t),
+      pickerLoadingIconColor:
+          Color.lerp(a?.pickerLoadingIconColor, b?.pickerLoadingIconColor, t),
+      pickerLoadingMaskColor:
+          Color.lerp(a?.pickerLoadingMaskColor, b?.pickerLoadingMaskColor, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "pickerBackgroundColor": pickerBackgroundColor,
-        "pickerToolbarHeight": pickerToolbarHeight,
-        "pickerTitleFontSize": pickerTitleFontSize,
-        "pickerActionPadding": pickerActionPadding,
-        "pickerActionFontSize": pickerActionFontSize,
-        "pickerConfirmActionColor": pickerConfirmActionColor,
-        "pickerCancelActionColor": pickerCancelActionColor,
-        "pickerOptionFontSize": pickerOptionFontSize,
-        "pickerOptionTextColor": pickerOptionTextColor,
-        "pickerOptionDisabledOpacity": pickerOptionDisabledOpacity,
-        "pickerLoadingIconColor": pickerLoadingIconColor,
-        "pickerLoadingMaskColor": pickerLoadingMaskColor,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      pickerBackgroundColor,
+      pickerToolbarHeight,
+      pickerTitleFontSize,
+      pickerActionPadding,
+      pickerActionFontSize,
+      pickerConfirmActionColor,
+      pickerCancelActionColor,
+      pickerOptionFontSize,
+      pickerOptionTextColor,
+      pickerOptionDisabledOpacity,
+      pickerLoadingIconColor,
+      pickerLoadingMaskColor,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSPickerThemeData &&
+        other.pickerBackgroundColor == pickerBackgroundColor &&
+        other.pickerToolbarHeight == pickerToolbarHeight &&
+        other.pickerTitleFontSize == pickerTitleFontSize &&
+        other.pickerActionPadding == pickerActionPadding &&
+        other.pickerActionFontSize == pickerActionFontSize &&
+        other.pickerConfirmActionColor == pickerConfirmActionColor &&
+        other.pickerCancelActionColor == pickerCancelActionColor &&
+        other.pickerOptionFontSize == pickerOptionFontSize &&
+        other.pickerOptionTextColor == pickerOptionTextColor &&
+        other.pickerOptionDisabledOpacity == pickerOptionDisabledOpacity &&
+        other.pickerLoadingIconColor == pickerLoadingIconColor &&
+        other.pickerLoadingMaskColor == pickerLoadingMaskColor;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Color>(
+        'pickerBackgroundColor', pickerBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'pickerToolbarHeight', pickerToolbarHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'pickerTitleFontSize', pickerTitleFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'pickerActionPadding', pickerActionPadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'pickerActionFontSize', pickerActionFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'pickerConfirmActionColor', pickerConfirmActionColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'pickerCancelActionColor', pickerCancelActionColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'pickerOptionFontSize', pickerOptionFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'pickerOptionTextColor', pickerOptionTextColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'pickerOptionDisabledOpacity', pickerOptionDisabledOpacity,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'pickerLoadingIconColor', pickerLoadingIconColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'pickerLoadingMaskColor', pickerLoadingMaskColor,
+        defaultValue: null));
+  }
+}
+
+/// 导航栏主题
+class DSPickerTheme extends InheritedTheme {
+  /// 构造
+  const DSPickerTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 主题数据
+  final DSPickerThemeData data;
+
+  /// 上下文主题数据
+  static DSPickerThemeData of(BuildContext context) {
+    final DSPickerTheme? pickerTheme =
+        context.dependOnInheritedWidgetOfExactType<DSPickerTheme>();
+    return pickerTheme?.data ?? DSTheme.of(context).pickerThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSPickerTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSPickerTheme oldWidget) => data != oldWidget.data;
 }

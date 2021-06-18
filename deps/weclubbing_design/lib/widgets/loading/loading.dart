@@ -92,7 +92,7 @@ class DSLoading extends StatelessWidget {
     final themeData = DSTheme.of(context);
     final _loadingThemeData =
         DSLoadingTheme.of(context).merge(loadingThemeData);
-    final loadingSize = _loadingThemeData.loadingSize ?? 0;
+    final loadingSize = _loadingThemeData.loadingSize ?? 10;
     final loadingColor = _loadingThemeData.loadingColor;
     final loadingCircularBackgroundColor =
         _loadingThemeData.loadingCircularBackgroundColor;

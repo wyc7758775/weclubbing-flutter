@@ -10,6 +10,7 @@ import '../widgets/color_scheme/color_scheme.dart';
 import '../widgets/loading/loading.dart';
 import '../widgets/nav_bar/nav_bar.dart';
 import '../widgets/overlay/overlay.dart';
+import '../widgets/picker/picker.dart';
 import '../widgets/text/text.dart';
 import '../widgets/toast/toast.dart';
 import '../widgets/touchable/touchable.dart';
