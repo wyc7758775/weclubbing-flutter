@@ -31,16 +31,23 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return DSTheme(
       data: DSThemeData.light(),
-      child: GetMaterialApp(
-        // 路由
-        getPages: widget._appRouter.pages,
-        // // 主题模型
-        // themeMode:
-        //     widget._themeController.themeModel.value.customTheme.themeMode,
-        // // 当前主题数据
-        // theme:
-        //     widget._themeController.themeModel.value.customTheme.themeData,
-      ),
+      builder: (context, transitionBuilder) {
+        return GetMaterialApp(
+          // 路由
+          getPages: widget._appRouter.pages,
+          // // 主题模型
+          // themeMode:
+          //     widget._themeController.themeModel.value.customTheme.themeMode,
+          // // 当前主题数据
+          // theme:
+          //     widget._themeController.themeModel.value.customTheme.themeData,
+          // 路由构建
+          builder: (BuildContext context, Widget? child) {
+            final Widget _child = transitionBuilder(context, child);
+            return _child;
+          },
+        );
+      },
     );
   }
 }

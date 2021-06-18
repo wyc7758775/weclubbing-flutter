@@ -26,10 +26,9 @@ export 'widgets/button/button.dart';
 export 'widgets/cell/cell_group.dart';
 export 'widgets/cell/cell.dart';
 
-// /// Toast
-// export 'widgets/toast/toast_theme.dart';
-// export 'widgets/toast/toast_styles.dart';
-// export 'widgets/toast/toast.dart';
+/// Toast
+export 'widgets/toast/toast.dart';
+
 //
 // /// Form Components(表单组件)
 //

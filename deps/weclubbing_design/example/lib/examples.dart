@@ -28,11 +28,11 @@ const List<ExampleModel> examples = [
     'Cell 单元格',
     DesignWidgetExamplePageKeys.designWidgetCellExample,
   ),
-  // ExampleModel(
-  //   'toast(轻提示)',
-  //   DesignWidgetExamplePageKeys.designWidgetToastExample,
-  // ),
-  //
+  ExampleModel(
+    'Toast 轻提示',
+    DesignWidgetExamplePageKeys.designWidgetToastExample,
+  ),
+
   // /// Form Components(表单组件)
   //
   // ExampleModel(

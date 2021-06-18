@@ -13,7 +13,8 @@ class DSThemeData with Diagnosticable {
     DSCellGroupThemeData? cellGroupThemeData,
     DSCellThemeData? cellThemeData,
     DSLoadingThemeData? loadingThemeData,
-    DSNavBarThemeData? navBarData,
+    DSNavBarThemeData? navBarThemeData,
+    DSToastThemeData? toastThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -27,7 +28,8 @@ class DSThemeData with Diagnosticable {
       cellThemeData: cellThemeData ?? DSThemeData.light().cellThemeData,
       loadingThemeData:
           loadingThemeData ?? DSThemeData.light().loadingThemeData,
-      navBarThemeData: navBarData ?? DSThemeData.light().navBarThemeData,
+      navBarThemeData: navBarThemeData ?? DSThemeData.light().navBarThemeData,
+      toastThemeData: toastThemeData ?? DSThemeData.light().toastThemeData,
     );
   }
 
@@ -42,6 +44,7 @@ class DSThemeData with Diagnosticable {
     required this.cellThemeData,
     required this.loadingThemeData,
     required this.navBarThemeData,
+    required this.toastThemeData,
   });
 
   /// 系统主题
@@ -71,6 +74,9 @@ class DSThemeData with Diagnosticable {
   /// 导航栏主题
   final DSNavBarThemeData navBarThemeData;
 
+  /// 轻提示主题
+  final DSToastThemeData toastThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
@@ -81,7 +87,8 @@ class DSThemeData with Diagnosticable {
         cellGroupThemeData: const DSCellGroupThemeData.light(),
         cellThemeData: const DSCellThemeData.light(),
         loadingThemeData: const DSLoadingThemeData.light(),
-        navBarData: const DSNavBarThemeData.light(),
+        navBarThemeData: const DSNavBarThemeData.light(),
+        toastThemeData: const DSToastThemeData.light(),
       );
 
   /// 暗黑
@@ -94,7 +101,8 @@ class DSThemeData with Diagnosticable {
         cellGroupThemeData: const DSCellGroupThemeData.dark(),
         cellThemeData: const DSCellThemeData.dark(),
         loadingThemeData: const DSLoadingThemeData.dark(),
-        navBarData: const DSNavBarThemeData.light(),
+        navBarThemeData: const DSNavBarThemeData.light(),
+        toastThemeData: const DSToastThemeData.dark(),
       );
 
   /// 回退
@@ -112,6 +120,7 @@ class DSThemeData with Diagnosticable {
     DSCellThemeData? cellThemeData,
     DSLoadingThemeData? loadingThemeData,
     DSNavBarThemeData? navBarThemeData,
+    DSToastThemeData? toastThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -123,6 +132,7 @@ class DSThemeData with Diagnosticable {
       cellThemeData: cellThemeData ?? this.cellThemeData,
       loadingThemeData: loadingThemeData ?? this.loadingThemeData,
       navBarThemeData: navBarThemeData ?? this.navBarThemeData,
+      toastThemeData: toastThemeData ?? this.toastThemeData,
     );
   }
 
@@ -145,6 +155,8 @@ class DSThemeData with Diagnosticable {
           DSLoadingThemeData.lerp(a.loadingThemeData, b.loadingThemeData, t),
       navBarThemeData:
           DSNavBarThemeData.lerp(a.navBarThemeData, b.navBarThemeData, t),
+      toastThemeData:
+          DSToastThemeData.lerp(a.toastThemeData, b.toastThemeData, t),
     );
   }
 
@@ -163,7 +175,8 @@ class DSThemeData with Diagnosticable {
         other.cellGroupThemeData == cellGroupThemeData &&
         other.cellThemeData == cellThemeData &&
         other.loadingThemeData == loadingThemeData &&
-        other.navBarThemeData == navBarThemeData;
+        other.navBarThemeData == navBarThemeData &&
+        other.toastThemeData == toastThemeData;
   }
 
   /// 哈希码
@@ -179,6 +192,7 @@ class DSThemeData with Diagnosticable {
       cellThemeData,
       loadingThemeData,
       navBarThemeData,
+      toastThemeData,
     ];
     return hashList(values);
   }
@@ -216,8 +230,11 @@ class DSThemeData with Diagnosticable {
         defaultValue: defaultData.loadingThemeData,
         level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSNavBarThemeData>(
-        'navBarData', navBarThemeData,
+        'navBarThemeData', navBarThemeData,
         defaultValue: defaultData.navBarThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSToastThemeData>('toastThemeData', toastThemeData,
+        defaultValue: defaultData.toastThemeData,
         level: DiagnosticLevel.debug));
   }
 }

@@ -1,7 +1,5 @@
-import 'dart:math';
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +7,7 @@ import '../../theme/theme_2.dart';
 
 import '../text/text.dart';
 
-part 'activity_indicator.dart';
+import 'activity_indicator.dart';
 
 part 'circular.dart';
 
@@ -44,6 +42,7 @@ class DSLoading extends StatelessWidget {
     this.textDirection,
     this.verticalDirection = VerticalDirection.down,
     this.textBaseline,
+    this.loadingThemeData,
   }) : super(key: key);
 
   /// 加载图标类型
@@ -85,36 +84,47 @@ class DSLoading extends StatelessWidget {
   /// 基线
   final TextBaseline? textBaseline;
 
+  /// 主题
+  final DSLoadingThemeData? loadingThemeData;
+
   @override
   Widget build(BuildContext context) {
     final themeData = DSTheme.of(context);
-    final loadingThemeData = DSLoadingTheme.of(context);
-    final loadingSize = loadingThemeData.loadingSize ?? 0;
-    final loadingColor = loadingThemeData.loadingColor;
+    final _loadingThemeData =
+        DSLoadingTheme.of(context).merge(loadingThemeData);
+    final loadingSize = _loadingThemeData.loadingSize ?? 0;
+    final loadingColor = _loadingThemeData.loadingColor;
     final loadingCircularBackgroundColor =
-        loadingThemeData.loadingCircularBackgroundColor;
+        _loadingThemeData.loadingCircularBackgroundColor;
     final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
         .copyWith(
-            color: loadingThemeData.loadingTextColor,
-            fontSize: loadingThemeData.loadingTextFontSize)
+            color: _loadingThemeData.loadingTextColor,
+            fontSize: _loadingThemeData.loadingTextFontSize)
         .merge(textStyle);
-    final children = [
-      if (type == DSLoadingType.circular)
+    final List<Widget> children = [];
+    if (type == DSLoadingType.circular) {
+      children.add(
         DSLoadingCircular(
             size: loadingSize,
             valueColor: loadingColor,
-            backgroundColor: loadingCircularBackgroundColor)
-      else
+            backgroundColor: loadingCircularBackgroundColor),
+      );
+    } else {
+      children.add(
         DSLoadingSpinner(size: loadingSize / 2, valueColor: loadingColor),
-      if (textWidget != null)
-        textWidget!
-      else if (text != null)
+      );
+    }
+    if (textWidget != null) {
+      children.add(textWidget!);
+    } else if (text != null) {
+      children.add(
         Padding(
           padding: padding ??
-              EdgeInsets.only(left: loadingThemeData.loadingSpacer ?? 0),
+              EdgeInsets.only(left: _loadingThemeData.loadingSpacer ?? 0),
           child: DSText(data: text, style: _textStyle),
         ),
-    ];
+      );
+    }
     if (vertical) {
       return Column(
         mainAxisAlignment: mainAxisAlignment,

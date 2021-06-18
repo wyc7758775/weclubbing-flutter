@@ -10,7 +10,7 @@ import '../constants/page_keys.dart';
 @GetXRouteGetPage(
   name: DesignWidgetExamplePageKeys.designWidgetImageExample,
 )
-class TouchableExample extends StatelessWidget {
+class ImageExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
