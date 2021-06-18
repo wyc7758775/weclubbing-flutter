@@ -1,6 +1,8 @@
 // import 'package:flutter/material.dart';
+// import 'package:weclubbing_design/helpers/extend_theme.dart';
+// import 'package:weclubbing_design/widgets/sidebar/sidebar_theme.dart';
 //
-// import '../helpers/extend_theme.dart';
+//
 //
 // /// slider样式
 // class DSSidebarStyles extends ExtendTheme<DSSidebarTheme> {
