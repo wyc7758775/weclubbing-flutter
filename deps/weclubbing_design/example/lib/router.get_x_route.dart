@@ -28,6 +28,8 @@ import 'package:weclubbing_design_example/pages/nav_bar_example.dart'
     as module_13;
 import 'package:weclubbing_design_example/pages/tab_bar_example.dart'
     as module_14;
+import 'package:weclubbing_design_example/pages/tab_view_example.dart'
+    as module_15;
 
 class GetXRoutePages {
   final pages = [
@@ -208,6 +210,19 @@ class GetXRoutePages {
     get_x.GetPage(
       name: 'designWidgetTabBarExample',
       page: () => module_14.TabBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetTabViewExample',
+      page: () => module_15.TabViewExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,

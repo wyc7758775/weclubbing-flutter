@@ -6,8 +6,7 @@ class DesignWidgetExamplePageKeys {
   /// Basic Components(基础组件)
 
   /// TextView 文字视图
-  static const String designWidgetTextExample =
-      '/designWidgetTextExample';
+  static const String designWidgetTextExample = '/designWidgetTextExample';
 
   /// Touchable 触摸
   static const String designWidgetTouchableExample =
@@ -184,7 +183,10 @@ class DesignWidgetExamplePageKeys {
   /// Sidebar 侧边导航
   static const String designWidgetSidebarExample = "designWidgetSidebarExample";
 
-  /// TabBar 标签栏
+  /// TabView 标签页
+  static const String designWidgetTabViewExample = "designWidgetTabViewExample";
+
+  /// TabView 标签栏
   static const String designWidgetTabBarExample = "designWidgetTabBarExample";
 
   /// TreeSelect 分类选择
