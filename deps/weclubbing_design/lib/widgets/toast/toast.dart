@@ -67,10 +67,10 @@ class DSToast {
     DSToastThemeData? toastThemeData,
 
     /// [DSOverlay.showAnimationWidget]
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation,
+    DSOverlayAnimation? maskAnimation,
+    DSOverlayAnimation? contentAnimation,
     AlignmentGeometry? align,
-    Color backgroundColor = Colors.transparent,
+    Color maskColor = Colors.transparent,
     Duration? duration,
     Duration animationDuration = const Duration(milliseconds: 250),
     Duration animationReverseDuration = const Duration(milliseconds: 250),
@@ -100,20 +100,20 @@ class DSToast {
         ? DSOverlayBackButtonBehavior.ignore
         : DSOverlayBackButtonBehavior.close;
     // 动画
-    DSOverlayWrapAnimation? _wrapAnimation = wrapAnimation;
+    DSOverlayAnimation? _maskAnimation = maskAnimation;
     // 位置
     AlignmentGeometry? _align = align;
     switch (_position) {
       case DSToastPosition.top:
-        _wrapAnimation ??= DSOverlaySlideDownUpAnimation;
+        _maskAnimation ??= DSOverlaySlideDownUpAnimation;
         _align ??= const Alignment(0, -0.8);
         break;
       case DSToastPosition.center:
-        _wrapAnimation ??= DSOverlayFadeAnimation;
+        _maskAnimation ??= DSOverlayFadeAnimation;
         _align ??= const Alignment(0, 0);
         break;
       case DSToastPosition.bottom:
-        _wrapAnimation ??= DSOverlaySlideUpDownAnimation;
+        _maskAnimation ??= DSOverlaySlideUpDownAnimation;
         _align ??= const Alignment(0, 0.8);
         break;
     }
@@ -130,14 +130,14 @@ class DSToast {
       );
     }
 
-    Widget _wrapOverlayAnimation(
+    Widget _contentAnimation(
       AnimationController controller,
       DSOverlayFutureFunc cancelFunc,
       Widget child,
     ) {
       Widget _child = child;
-      if (wrapOverlayAnimation != null) {
-        _child = wrapOverlayAnimation(controller, cancelFunc, _child);
+      if (contentAnimation != null) {
+        _child = contentAnimation(controller, cancelFunc, _child);
       }
       if (_align != null) {
         _child = Align(alignment: _align, child: _child);
@@ -148,9 +148,9 @@ class DSToast {
     return DSOverlay.showAnimationWidget(
       builder: _builder,
       groupKey: toastKey,
-      wrapAnimation: _wrapAnimation,
-      wrapOverlayAnimation: _wrapOverlayAnimation,
-      backgroundColor: backgroundColor,
+      maskAnimation: _maskAnimation,
+      contentAnimation: _contentAnimation,
+      maskColor: maskColor,
       backButtonBehavior: _backButtonBehavior,
       duration: _duration,
       animationDuration: animationDuration,

@@ -35,7 +35,7 @@ Widget DSOverlaySlideUpDownAnimation(
       child: child,
     );
 
-///
+/// 滑动动画
 class _DSOverlaySlideAnimation extends StatefulWidget {
   /// 子部件
   final Widget child;
@@ -59,7 +59,7 @@ class _DSOverlaySlideAnimation extends StatefulWidget {
       _DSOverlaySlideAnimationState();
 }
 
-///
+/// 滑动动画
 class _DSOverlaySlideAnimationState extends State<_DSOverlaySlideAnimation>
     with SingleTickerProviderStateMixin {
   ///
@@ -133,7 +133,7 @@ class _DSOverlayFadeAnimation extends StatefulWidget {
   _DSOverlayFadeAnimationState createState() => _DSOverlayFadeAnimationState();
 }
 
-///
+/// 淡出淡入动画
 class _DSOverlayFadeAnimationState extends State<_DSOverlayFadeAnimation>
     with SingleTickerProviderStateMixin {
   ///

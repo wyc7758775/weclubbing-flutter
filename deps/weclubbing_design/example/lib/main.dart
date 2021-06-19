@@ -31,7 +31,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return DSTheme(
       data: DSThemeData.light(),
-      builder: (context, transitionBuilder) {
+      builder: (context, transitionBuilder, navigatorObservers) {
         return GetMaterialApp(
           // 路由
           getPages: widget._appRouter.pages,
@@ -42,6 +42,9 @@ class _MyAppState extends State<MyApp> {
           // theme:
           //     widget._themeController.themeModel.value.customTheme.themeData,
           // 路由构建
+          navigatorObservers: [
+            ...navigatorObservers,
+          ],
           builder: (BuildContext context, Widget? child) {
             final Widget _child = transitionBuilder(context, child);
             return _child;

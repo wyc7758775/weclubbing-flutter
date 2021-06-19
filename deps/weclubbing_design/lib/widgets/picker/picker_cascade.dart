@@ -2,6 +2,130 @@ part of 'picker.dart';
 
 /// 选择器
 class DSPickerCascade extends StatefulWidget {
+  /// 弹框键
+  static const String _pickerCascadeKey = '_pickerCascadeKey';
+
+  /// 弹框
+  static DSOverlayFutureFunc show({
+    required List<DSPickerCascadeDataItem> data,
+    int level = 1,
+    String? title,
+    String confirmText = "确认",
+    String cancelText = "取消",
+    bool showToolbar = false,
+    DSPickerToolbarPosition toolbarPosition = DSPickerToolbarPosition.top,
+    bool loading = false,
+    double itemHeight = 48.0,
+    int visibleItemCount = 5,
+    List<int>? defaultIndexes,
+    DSPickerCallback? onCancel,
+    DSPickerCallback? onConfirm,
+    DSPickerCallback? onChange,
+    TextStyle? textStyle,
+    TextStyle? titleTextStyle,
+    TextStyle? cancelTextStyle,
+    TextStyle? confirmTextStyle,
+    DSButtonThemeData? buttonThemeData,
+    DSLoadingThemeData? loadingThemeData,
+    DSPickerThemeData? pickerThemeData,
+
+    /// [DSOverlay.showAnimationWidget]
+    DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
+    DSOverlayAnimation? contentAnimation = DSOverlaySlideUpDownAnimation,
+    AlignmentGeometry? align,
+    Color maskColor = const Color(0xB3000000),
+    Duration? duration,
+    Duration animationDuration = const Duration(milliseconds: 250),
+    Duration animationReverseDuration = const Duration(milliseconds: 250),
+    DSOverlayBackButtonBehavior backButtonBehavior =
+        DSOverlayBackButtonBehavior.ignore,
+    bool enableKeyboardSafeArea = false,
+    bool crossPage = false,
+    bool clickClose = true,
+    bool allowClick = false,
+    bool ignoreContentClick = false,
+    bool onlyOne = true,
+    DSOverlayFutureFunc? onCloseStart,
+    DSOverlayFutureFunc? onClose,
+    DSOverlayFutureFunc? onCloseEnd,
+  }) {
+    late DSPickerCallback _onCancel;
+    late DSPickerCallback _onConfirm;
+
+    Widget _builder(DSOverlayFutureFunc cancel) {
+      return DSPickerCascade(
+        data: data,
+        level: level,
+        title: title,
+        confirmText: confirmText,
+        cancelText: cancelText,
+        showToolbar: showToolbar,
+        toolbarPosition: toolbarPosition,
+        loading: loading,
+        itemHeight: itemHeight,
+        visibleItemCount: visibleItemCount,
+        defaultIndexes: defaultIndexes,
+        onCancel: _onCancel,
+        onConfirm: _onConfirm,
+        onChange: onChange,
+        textStyle: textStyle,
+        titleTextStyle: titleTextStyle,
+        cancelTextStyle: cancelTextStyle,
+        confirmTextStyle: confirmTextStyle,
+        buttonThemeData: buttonThemeData,
+        loadingThemeData: loadingThemeData,
+        pickerThemeData: pickerThemeData,
+      );
+    }
+
+    Widget _contentAnimation(
+      AnimationController controller,
+      DSOverlayFutureFunc cancelFunc,
+      Widget child,
+    ) {
+      Widget _child = child;
+      if (contentAnimation != null) {
+        _child = contentAnimation(controller, cancelFunc, _child);
+      }
+      _child = Align(alignment: Alignment.bottomCenter, child: _child);
+      return SafeArea(child: _child);
+    }
+
+    final cancel = DSOverlay.showAnimationWidget(
+      builder: _builder,
+      groupKey: _pickerCascadeKey,
+      maskAnimation: maskAnimation,
+      contentAnimation: _contentAnimation,
+      maskColor: maskColor,
+      backButtonBehavior: backButtonBehavior,
+      duration: duration,
+      animationDuration: animationDuration,
+      animationReverseDuration: animationReverseDuration,
+      enableKeyboardSafeArea: enableKeyboardSafeArea,
+      crossPage: crossPage,
+      clickClose: clickClose,
+      allowClick: allowClick,
+      ignoreContentClick: ignoreContentClick,
+      onlyOne: onlyOne,
+      onCloseStart: onCloseStart,
+      onClose: onClose,
+      onCloseEnd: onCloseEnd,
+    );
+    _onCancel = (v, i) async {
+      await cancel();
+      if (onCancel != null) {
+        onCancel(v, i);
+      }
+    };
+    _onConfirm = (v, i) async {
+      await cancel();
+      if (onConfirm != null) {
+        onConfirm(v, i);
+      }
+    };
+    return cancel;
+  }
+
   /// 构造
   const DSPickerCascade({
     Key? key,
@@ -13,12 +137,18 @@ class DSPickerCascade extends StatefulWidget {
     this.showToolbar = false,
     this.toolbarPosition = DSPickerToolbarPosition.top,
     this.loading = false,
-    this.itemHeight = 44.0,
+    this.itemHeight = 48.0,
     this.visibleItemCount = 5,
     this.defaultIndexes,
     this.onConfirm,
     this.onCancel,
     this.onChange,
+    this.textStyle,
+    this.titleTextStyle,
+    this.cancelTextStyle,
+    this.confirmTextStyle,
+    this.buttonThemeData,
+    this.loadingThemeData,
     this.pickerThemeData,
   })  : assert(level >= 1),
         assert(data.length >= level),
@@ -67,6 +197,24 @@ class DSPickerCascade extends StatefulWidget {
 
   /// 选项改变时触发
   final DSPickerCallback? onChange;
+
+  /// 选项文本样式
+  final TextStyle? textStyle;
+
+  /// 标题文本样式
+  final TextStyle? titleTextStyle;
+
+  /// 取消按钮文本样式
+  final TextStyle? cancelTextStyle;
+
+  /// 确认按钮文本样式
+  final TextStyle? confirmTextStyle;
+
+  /// 按钮主题
+  final DSButtonThemeData? buttonThemeData;
+
+  /// 加载主题
+  final DSLoadingThemeData? loadingThemeData;
 
   /// 自定义主题
   final DSPickerThemeData? pickerThemeData;

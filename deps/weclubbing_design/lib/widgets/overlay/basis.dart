@@ -10,11 +10,11 @@ typedef DSOverlayPopTestFunc = bool Function();
 typedef DSOverlayBuilder = Widget Function(DSOverlayFutureFunc onCancel);
 
 ///
-typedef DSOverlayWrapWidget = Widget Function(
+typedef DSOverlayWidgetBuilder = Widget Function(
     DSOverlayFutureFunc onCancel, Widget widget);
 
 ///
-typedef DSOverlayWrapAnimation = Widget Function(AnimationController controller,
+typedef DSOverlayAnimation = Widget Function(AnimationController controller,
     DSOverlayFutureFunc onCancel, Widget widget);
 
 ///

@@ -144,20 +144,20 @@ class CellExample extends StatelessWidget {
         children: [
           DSCell(
             title: '单元格',
-            arrowDirection: CellArrowDirection.right,
+            arrowDirection: DSCellArrowDirection.right,
             onPress: handlePress,
           ),
           DSCell(
             title: '单元格',
             value: '内容',
-            arrowDirection: CellArrowDirection.right,
+            arrowDirection: DSCellArrowDirection.right,
             onPress: handlePress,
           ),
           DSCell(
             border: false,
             title: '单元格',
             value: '内容',
-            arrowDirection: CellArrowDirection.down,
+            arrowDirection: DSCellArrowDirection.down,
             onPress: handlePress,
           ),
         ],

@@ -22,7 +22,10 @@ const Duration DSThemeAnimationDuration = Duration(milliseconds: 200);
 
 /// 自定义主题构建
 typedef DSThemeBuilder = Widget Function(
-    BuildContext context, TransitionBuilder transitionBuilder);
+  BuildContext context,
+  TransitionBuilder transitionBuilder,
+  List<NavigatorObserver> navigatorObservers,
+);
 
 /// 自定义主题
 class DSTheme extends StatelessWidget {
@@ -55,7 +58,13 @@ class DSTheme extends StatelessWidget {
     final transitionBuilder = DSOverlayInit();
     return _InheritedTheme(
       theme: this,
-      child: builder(context, transitionBuilder),
+      child: builder(
+        context,
+        transitionBuilder,
+        [
+          DSOverlayNavigatorObserver(),
+        ],
+      ),
     );
   }
 
@@ -78,7 +87,7 @@ class _InheritedTheme extends InheritedTheme {
 
   @override
   Widget wrap(BuildContext context, Widget child) {
-    return DSTheme(data: theme.data, builder: (_, __) => child);
+    return DSTheme(data: theme.data, builder: (_, __, ___) => child);
   }
 
   @override
