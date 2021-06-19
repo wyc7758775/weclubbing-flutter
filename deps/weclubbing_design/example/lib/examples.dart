@@ -47,10 +47,10 @@ const List<ExampleModel> examples = [
   //   'checkbox 复选框',
   //   DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
   // ),
-  // ExampleModel(
-  //   'DatetimePicker 时间选择',
-  //   DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
-  // ),
+  ExampleModel(
+    'DatetimePicker 时间选择器',
+    DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  ),
   // ExampleModel(
   //   'Field 输入框',
   //   DesignWidgetExamplePageKeys.designWidgetFieldExample,

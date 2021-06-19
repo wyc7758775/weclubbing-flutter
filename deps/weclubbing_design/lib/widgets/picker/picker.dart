@@ -60,7 +60,7 @@ class DSPicker extends StatefulWidget {
     String? title,
     String confirmText = "确认",
     String cancelText = "取消",
-    bool showToolbar = false,
+    bool showToolbar = true,
     DSPickerToolbarPosition toolbarPosition = DSPickerToolbarPosition.top,
     bool loading = false,
     double itemHeight = 48.0,

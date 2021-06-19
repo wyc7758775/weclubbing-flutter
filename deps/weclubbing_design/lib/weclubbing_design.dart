@@ -54,11 +54,10 @@ export 'widgets/toast/toast.dart';
 // export 'widgets/field/field.dart';
 // export 'widgets/field/field_styles.dart';
 // export 'widgets/field/field_theme.dart';
-//
-// /// DatetimePicker 选择器
-// export 'widgets/datetime_picker/datetime_picker_types.dart';
-// export 'widgets/datetime_picker/datetime_picker.dart';
-//
+
+/// DatetimePicker 时间选择器
+export 'widgets/datetime_picker/datetime_picker.dart';
+
 // /// DatetimePicker 选择器
 // export 'widgets/password_input/password_input_builder.dart';
 // export 'widgets/password_input/password_input_cursor.dart';

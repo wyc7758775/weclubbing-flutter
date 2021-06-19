@@ -157,6 +157,38 @@ class _PickerExampleState extends State<PickerExample>
       ),
     ];
     return [
+      DSCellGroup(
+        border: false,
+        title: '弹框',
+        children: [
+          DSCell(
+            title: '基础用法',
+            arrowDirection: DSCellArrowDirection.right,
+            onPress: () {
+              DSPicker.show(
+                level: 2,
+                data: data,
+                title: "标题",
+                // loading: true,
+                defaultIndexes: const [1, 1],
+              );
+            },
+          ),
+          DSCell(
+            title: '级联用法',
+            arrowDirection: DSCellArrowDirection.right,
+            onPress: () {
+              DSPickerCascade.show(
+                level: 2,
+                data: cascadeData,
+                title: "标题",
+                // loading: true,
+                defaultIndexes: const [1, 1],
+              );
+            },
+          ),
+        ],
+      ),
       const DSCellGroup(
         border: false,
         title: '基础用法',
@@ -181,40 +213,6 @@ class _PickerExampleState extends State<PickerExample>
         title: "标题",
         showToolbar: true,
         defaultIndexes: const [1, 1, 1],
-      ),
-      DSCellGroup(
-        border: false,
-        title: '弹框',
-        children: [
-          DSCell(
-            title: '基础用法',
-            arrowDirection: DSCellArrowDirection.right,
-            onPress: () {
-              DSPicker.show(
-                level: 2,
-                data: data,
-                title: "标题",
-                // loading: true,
-                showToolbar: true,
-                defaultIndexes: const [1, 1],
-              );
-            },
-          ),
-          DSCell(
-            title: '级联用法',
-            arrowDirection: DSCellArrowDirection.right,
-            onPress: () {
-              DSPickerCascade.show(
-                level: 2,
-                data: cascadeData,
-                title: "标题",
-                // loading: true,
-                showToolbar: true,
-                defaultIndexes: const [1, 1],
-              );
-            },
-          ),
-        ],
       ),
     ];
   }
