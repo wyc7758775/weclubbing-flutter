@@ -199,10 +199,10 @@ const List<ExampleModel> examples = [
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
   ),
-  // ExampleModel(
-  //   'Sidebar 侧边导航',
-  //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,
-  // ),
+  ExampleModel(
+    'Sidebar 侧边导航',
+    DesignWidgetExamplePageKeys.designWidgetSidebarExample,
+  ),
   ExampleModel(
     'TabView 标签页',
     DesignWidgetExamplePageKeys.designWidgetTabViewExample,
