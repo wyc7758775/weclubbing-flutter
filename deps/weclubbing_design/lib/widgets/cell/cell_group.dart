@@ -43,9 +43,6 @@ class DSCellGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (children == null || children!.isEmpty) {
-      return const SizedBox();
-    }
     final cellGroupThemeData = DSCellGroupTheme.of(context);
     final themeData = DSTheme.of(context);
     return Column(
@@ -67,10 +64,12 @@ class DSCellGroup extends StatelessWidget {
                   ),
                 )
               : null,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: children!,
-          ),
+          child: children == null || children!.isEmpty
+              ? const SizedBox()
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: children!,
+                ),
         ),
       ],
     );

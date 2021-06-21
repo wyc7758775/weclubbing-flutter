@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -7,14 +9,23 @@ import '../widgets/cell/cell_group.dart';
 import '../widgets/color_scheme/color_scheme.dart';
 import '../widgets/loading/loading.dart';
 import '../widgets/nav_bar/nav_bar.dart';
+import '../widgets/overlay/overlay.dart';
+import '../widgets/picker/picker.dart';
 import '../widgets/text/text.dart';
+import '../widgets/toast/toast.dart';
 import '../widgets/touchable/touchable.dart';
 
 part 'theme_data.dart';
 
 /// 默认动画时间
-// ignore: constant_identifier_names
 const Duration DSThemeAnimationDuration = Duration(milliseconds: 200);
+
+/// 自定义主题构建
+typedef DSThemeBuilder = Widget Function(
+  BuildContext context,
+  TransitionBuilder transitionBuilder,
+  List<NavigatorObserver> navigatorObservers,
+);
 
 /// 自定义主题
 class DSTheme extends StatelessWidget {
@@ -22,14 +33,14 @@ class DSTheme extends StatelessWidget {
   const DSTheme({
     Key? key,
     required this.data,
-    required this.child,
+    required this.builder,
   }) : super(key: key);
 
   /// 自定义主题数据
   final DSThemeData data;
 
-  /// 子元素
-  final Widget child;
+  /// 构建
+  final DSThemeBuilder builder;
 
   /// 回退主题数据
   static final DSThemeData _kFallbackTheme = DSThemeData.fallback();
@@ -43,9 +54,17 @@ class DSTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    /// 初始化遮罩
+    final transitionBuilder = DSOverlayInit();
     return _InheritedTheme(
       theme: this,
-      child: child,
+      child: builder(
+        context,
+        transitionBuilder,
+        [
+          DSOverlayNavigatorObserver(),
+        ],
+      ),
     );
   }
 
@@ -68,7 +87,7 @@ class _InheritedTheme extends InheritedTheme {
 
   @override
   Widget wrap(BuildContext context, Widget child) {
-    return DSTheme(data: theme.data, child: child);
+    return DSTheme(data: theme.data, builder: (_, __, ___) => child);
   }
 
   @override

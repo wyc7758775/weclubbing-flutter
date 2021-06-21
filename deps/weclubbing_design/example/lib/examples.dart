@@ -28,11 +28,11 @@ const List<ExampleModel> examples = [
     'Cell 单元格',
     DesignWidgetExamplePageKeys.designWidgetCellExample,
   ),
-  // ExampleModel(
-  //   'toast(轻提示)',
-  //   DesignWidgetExamplePageKeys.designWidgetToastExample,
-  // ),
-  //
+  ExampleModel(
+    'Toast 轻提示',
+    DesignWidgetExamplePageKeys.designWidgetToastExample,
+  ),
+
   // /// Form Components(表单组件)
   //
   // ExampleModel(
@@ -47,6 +47,14 @@ const List<ExampleModel> examples = [
   //   'checkbox 复选框',
   //   DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
   // ),
+  ExampleModel(
+    'DatetimePicker 时间选择器',
+    DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  ),
+  // ExampleModel(
+  //   'Field 输入框',
+  //   DesignWidgetExamplePageKeys.designWidgetFieldExample,
+  // ),
   // ExampleModel(
   //   'DatetimePicker 时间选择',
   //   DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
@@ -59,10 +67,10 @@ const List<ExampleModel> examples = [
   //   'PasswordInput 密码输入框',
   //   DesignWidgetExamplePageKeys.designWidgetPasswordInputExample,
   // ),
-  // ExampleModel(
-  //   'Picker 选择器',
-  //   DesignWidgetExamplePageKeys.designWidgetPickerExample,
-  // ),
+  ExampleModel(
+    'Picker 选择器',
+    DesignWidgetExamplePageKeys.designWidgetPickerExample,
+  ),
   // ExampleModel(
   //   'Radio单选框',
   //   DesignWidgetExamplePageKeys.designWidgetRadioExample,
@@ -199,10 +207,10 @@ const List<ExampleModel> examples = [
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
   ),
-  // ExampleModel(
-  //   'Sidebar 侧边导航',
-  //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,
-  // ),
+  ExampleModel(
+    'Sidebar 侧边导航',
+    DesignWidgetExamplePageKeys.designWidgetSidebarExample,
+  ),
   ExampleModel(
     'TabView 标签页',
     DesignWidgetExamplePageKeys.designWidgetTabViewExample,

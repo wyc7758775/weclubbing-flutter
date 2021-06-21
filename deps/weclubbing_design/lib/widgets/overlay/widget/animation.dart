@@ -1,64 +1,42 @@
 // ignore_for_file: non_constant_identifier_names
 part of 'widget.dart';
 
-/// 警告对话框动画
-Widget DSOverlayDialogAnimation(
+/// 淡入淡出动画
+Widget DSOverlayFadeAnimation(
   AnimationController controller,
   DSOverlayFutureFunc cancelFunc,
   Widget child,
 ) =>
-    DSOverlayFadeAnimation(
+    _DSOverlayFadeAnimation(
       controller: controller,
       child: child,
     );
 
-/// 通知动画
-Widget DSOverlayNotificationAnimation(
+/// 向下滑入向上滑出动画
+Widget DSOverlaySlideDownUpAnimation(
   AnimationController controller,
   DSOverlayFutureFunc cancelFunc,
   Widget child,
 ) =>
-    DSOverlayNormalAnimation(
+    _DSOverlaySlideAnimation(
       controller: controller,
       reverse: true,
       child: child,
     );
 
-/// 文字动画
-Widget DSOverlayTextAnimation(
+/// 向上滑入向下滑出动画
+Widget DSOverlaySlideUpDownAnimation(
   AnimationController controller,
   DSOverlayFutureFunc cancelFunc,
   Widget child,
 ) =>
-    DSOverlayNormalAnimation(
+    _DSOverlaySlideAnimation(
       controller: controller,
       child: child,
     );
 
-/// 加载动画
-Widget DSOverlayLoadingAnimation(
-  AnimationController controller,
-  DSOverlayFutureFunc cancelFunc,
-  Widget child,
-) =>
-    DSOverlayFadeAnimation(
-      controller: controller,
-      child: child,
-    );
-
-///
-Widget DSOverlayAttachedAnimation(
-  AnimationController controller,
-  DSOverlayFutureFunc cancelFunc,
-  Widget child,
-) =>
-    DSOverlayFadeAnimation(
-      controller: controller,
-      child: child,
-    );
-
-///
-class DSOverlayNormalAnimation extends StatefulWidget {
+/// 滑动动画
+class _DSOverlaySlideAnimation extends StatefulWidget {
   /// 子部件
   final Widget child;
 
@@ -69,7 +47,7 @@ class DSOverlayNormalAnimation extends StatefulWidget {
   final AnimationController controller;
 
   /// 构造
-  const DSOverlayNormalAnimation({
+  const _DSOverlaySlideAnimation({
     Key? key,
     required this.controller,
     this.reverse = false,
@@ -77,12 +55,12 @@ class DSOverlayNormalAnimation extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _DSOverlayNormalAnimationState createState() =>
-      _DSOverlayNormalAnimationState();
+  _DSOverlaySlideAnimationState createState() =>
+      _DSOverlaySlideAnimationState();
 }
 
-///
-class _DSOverlayNormalAnimationState extends State<DSOverlayNormalAnimation>
+/// 滑动动画
+class _DSOverlaySlideAnimationState extends State<_DSOverlaySlideAnimation>
     with SingleTickerProviderStateMixin {
   ///
   static final Tween<Offset> reverseTweenOffset = Tween<Offset>(
@@ -137,7 +115,7 @@ class _DSOverlayNormalAnimationState extends State<DSOverlayNormalAnimation>
 }
 
 /// 淡出淡入动画
-class DSOverlayFadeAnimation extends StatefulWidget {
+class _DSOverlayFadeAnimation extends StatefulWidget {
   ///
   final Widget? child;
 
@@ -145,7 +123,7 @@ class DSOverlayFadeAnimation extends StatefulWidget {
   final AnimationController controller;
 
   ///
-  const DSOverlayFadeAnimation({
+  const _DSOverlayFadeAnimation({
     Key? key,
     required this.controller,
     this.child,
@@ -155,8 +133,8 @@ class DSOverlayFadeAnimation extends StatefulWidget {
   _DSOverlayFadeAnimationState createState() => _DSOverlayFadeAnimationState();
 }
 
-///
-class _DSOverlayFadeAnimationState extends State<DSOverlayFadeAnimation>
+/// 淡出淡入动画
+class _DSOverlayFadeAnimationState extends State<_DSOverlayFadeAnimation>
     with SingleTickerProviderStateMixin {
   ///
   static final Tween<double> tweenOpacity = Tween<double>(begin: 0, end: 1);

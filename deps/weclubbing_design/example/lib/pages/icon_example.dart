@@ -10,7 +10,7 @@ import '../constants/page_keys.dart';
 @GetXRouteGetPage(
   name: DesignWidgetExamplePageKeys.designWidgetIconExample,
 )
-class TouchableExample extends StatelessWidget {
+class IconExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final crossAxisCount = MediaQuery.of(context).size.width ~/ 80;

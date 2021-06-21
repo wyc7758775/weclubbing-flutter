@@ -1,3 +1,5 @@
+part of 'picker.dart';
+
 /// 多列 item
 class DSPickerDataItem {
   /// 构造

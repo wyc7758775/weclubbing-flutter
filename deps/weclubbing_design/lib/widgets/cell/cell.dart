@@ -13,7 +13,7 @@ import '../touchable/touchable.dart';
 part 'cell_theme.dart';
 
 /// 单元格大小属性
-enum CellArrowDirection {
+enum DSCellArrowDirection {
   ///
   left,
 
@@ -115,7 +115,7 @@ class DSCell extends StatelessWidget {
   final int maxLines;
 
   /// 箭头方向，可选值为 left right up down
-  final CellArrowDirection? arrowDirection;
+  final DSCellArrowDirection? arrowDirection;
 
   /// 焦点
   final FocusNode? focusNode;
@@ -295,13 +295,13 @@ class DSCell extends StatelessWidget {
   /// 右侧方向图标
   IconData get arrowIconData {
     switch (arrowDirection!) {
-      case CellArrowDirection.left:
+      case DSCellArrowDirection.left:
         return DSIcons.arrowLeft;
-      case CellArrowDirection.right:
+      case DSCellArrowDirection.right:
         return DSIcons.arrow;
-      case CellArrowDirection.up:
+      case DSCellArrowDirection.up:
         return DSIcons.arrowUp;
-      case CellArrowDirection.down:
+      case DSCellArrowDirection.down:
         return DSIcons.arrowDown;
     }
   }

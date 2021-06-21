@@ -50,6 +50,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.onLeadingPress,
     this.titleText = "",
     this.leadingButtonThemeData,
+    this.navBarThemeData,
   }) : super(key: key);
 
   /// 左侧组件
@@ -144,18 +145,21 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   /// 左侧按钮主题
   final DSButtonThemeData? leadingButtonThemeData;
 
+  /// 主题
+  final DSNavBarThemeData? navBarThemeData;
+
   @override
   Widget build(BuildContext context) {
-    final navBarThemeData = DSNavBarTheme.of(context);
+    final _navBarThemeData = DSNavBarTheme.of(context).merge(navBarThemeData);
     final themeData = DSTheme.of(context);
     final _titleTextStyle =
         (themeData.textThemeData.title1 ?? const TextStyle())
             .copyWith(
-                fontSize: navBarThemeData.navBarTitleFontSize,
-                color: navBarThemeData.navBarTitleTextColor)
+                fontSize: _navBarThemeData.navBarTitleFontSize,
+                color: _navBarThemeData.navBarTitleTextColor)
             .merge(titleTextStyle);
     return AppBar(
-      leading: renderLeading(context, navBarThemeData),
+      leading: renderLeading(context, _navBarThemeData),
       automaticallyImplyLeading: automaticallyImplyLeading,
       title: renderTitle(_titleTextStyle),
       actions: actions,
@@ -164,7 +168,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: elevation,
       shadowColor: shadowColor,
       shape: shape,
-      backgroundColor: navBarThemeData.navBarBackgroundColor,
+      backgroundColor: _navBarThemeData.navBarBackgroundColor,
       foregroundColor: foregroundColor,
       brightness: brightness,
       iconTheme: iconTheme,
@@ -176,7 +180,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing: titleSpacing,
       toolbarOpacity: toolbarOpacity,
       bottomOpacity: bottomOpacity,
-      toolbarHeight: navBarThemeData.navBarHeight,
+      toolbarHeight: _navBarThemeData.navBarHeight,
       leadingWidth: leadingWidth,
       backwardsCompatibility: backwardsCompatibility,
       toolbarTextStyle: _titleTextStyle,
