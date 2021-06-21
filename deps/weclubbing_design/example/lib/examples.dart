@@ -177,10 +177,10 @@ const List<ExampleModel> examples = [
   //   'skeleton 骨架屏',
   //   DesignWidgetExamplePageKeys.designWidgetSkeletonExample,
   // ),
-  // ExampleModel(
-  //   'swipe 轮播',
-  //   DesignWidgetExamplePageKeys.designWidgetSwipeExample,
-  // ),
+  ExampleModel(
+    'swipe 轮播',
+    DesignWidgetExamplePageKeys.designWidgetSwipeExample,
+  ),
   // ExampleModel(
   //   'Tag 标签',
   //   DesignWidgetExamplePageKeys.designWidgetTagExample,
