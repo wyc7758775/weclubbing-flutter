@@ -20,8 +20,17 @@ class FieldExample extends GetView<dynamic> {
         child: Column(
           children: [
             DSFieldBase(
-              hint: "我是标题",
-            )
+              hint: "我是标题我是标题",
+              value: "11111111111",
+              title: "我是标题我是标题",
+              isRequired: true,
+            ),
+            DSFieldBase(
+              hint: "我是标题我是标题",
+              value: "11111111111",
+              title: "我是标题我是标题",
+              isRequired: true,
+            ),
           ],
         ),
       ),
