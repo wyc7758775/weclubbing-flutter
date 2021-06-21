@@ -97,10 +97,16 @@ class _DSOverlayZoomAnimationState extends State<_DSOverlayZoomAnimation>
   );
 
   ///
+  static final Tween<double> tweenOpacity = Tween<double>(begin: 0, end: 1);
+
+  ///
   late final Animation<double> animation;
 
   ///
   late final Animation<double> animationScale;
+
+  ///
+  late final Animation<double> animationOpacity;
 
   @override
   void initState() {
@@ -108,6 +114,7 @@ class _DSOverlayZoomAnimationState extends State<_DSOverlayZoomAnimation>
         CurvedAnimation(parent: widget.controller, curve: Curves.decelerate);
     animationScale =
         (widget.reverse ? reverseTweenScale : tweenScale).animate(animation);
+    animationOpacity = tweenOpacity.animate(animation);
     super.initState();
   }
 
@@ -118,7 +125,10 @@ class _DSOverlayZoomAnimationState extends State<_DSOverlayZoomAnimation>
       builder: (_, child) {
         return Transform.scale(
           scale: animationScale.value,
-          child: child,
+          child: Opacity(
+            opacity: animationOpacity.value,
+            child: child,
+          ),
         );
       },
       child: widget.child,

@@ -79,7 +79,7 @@ class DSDialogThemeData with Diagnosticable {
     this.titleHeight = 64,
     this.buttonHeight = 44,
     this.buttonActiveColor = const Color(0xFFF1F2F5),
-    this.borderWidth = 1,
+    this.borderWidth = 0.5,
     this.borderColor = const Color(0xFFF1F2F5),
     this.buttonSplitHeight = 20,
     this.buttonSplitColor = const Color(0xFFF1F2F5),
