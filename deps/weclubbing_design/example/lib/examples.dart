@@ -75,10 +75,10 @@ const List<ExampleModel> examples = [
     'Search 搜索',
     DesignWidgetExamplePageKeys.designWidgetSearchExample,
   ),
-  // ExampleModel(
-  //   'Stepper 步进器',
-  //   DesignWidgetExamplePageKeys.designWidgetStepperExample,
-  // ),
+  ExampleModel(
+    'Stepper 步进器',
+    DesignWidgetExamplePageKeys.designWidgetStepperExample,
+  ),
   // ExampleModel(
   //   'Slider 滑块',
   //   DesignWidgetExamplePageKeys.designWidgetSliderExample,
