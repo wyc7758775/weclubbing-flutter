@@ -6,6 +6,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../theme/theme_2.dart';
+
 import 'widget/widget.dart';
 
 export 'widget/widget.dart';
@@ -33,18 +35,12 @@ part 'overlay_navigator_observer.dart';
 |_________________________________|
  */
 
-///[DSOverlayBuilder]方法生成widget时,请确保生成的Widget背景不会吸收点击事件
+/// [DSOverlayBuilder]方法生成widget时,请确保生成的Widget背景不会吸收点击事件
 ///例如[Scaffold],[Material]都会默认占满整个父空间,
 ///并且会吸收事件(就算透明也是这种情况),具体例子可看[material.dart->_RenderInkFeatures class->hitTestSelf method]
 ///如果真的要生成,可以考虑使用[IgnorePointer].
 ///如果没有遵守规则,将会时某些功能失效例如[allowClick]功能就会失效
 class DSOverlay {
-  ///
-  static const String diakogKey = '_diakogKey';
-
-  ///
-  static const String textKey = '_textKey';
-
   ///
   static const String notificationKey = '_notificationKey';
 
@@ -59,9 +55,7 @@ class DSOverlay {
 
   ///
   static final Map<String, List<DSOverlayFutureFunc>> cacheFutureFunc = {
-    diakogKey: [],
     notificationKey: [],
-    textKey: [],
     loadKey: [],
     attachedKey: [],
     defaultKey: [],
@@ -70,653 +64,296 @@ class DSOverlay {
   ///
   static int get getOverlayCount => dsOverlayManager.overlayCount;
 
-  /// 显示一个标准对话框Overlay
-  static DSOverlayFutureFunc showDialog({
-    String? title,
-    String? content,
-    List<DSOverlayDialogAction>? actions,
-    DSOverlayWrapAnimation? wrapAnimation = DSOverlayDialogAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation,
-    Alignment align = Alignment.center,
-    DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.close,
-    bool crossPage = true,
-    bool clickClose = true,
-    bool allowClick = false,
-    bool enableKeyboardSafeArea = true,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    Duration? duration,
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    Color backgroundColor = Colors.black45,
-  }) {
-    return showCustomDialog(
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: wrapOverlayAnimation,
-      align: align,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      backButtonBehavior: backButtonBehavior,
-      builder: (cancel) => DSOverlayDialog(
-        title: title,
-        content: content,
-        actions: actions,
-        cancel: cancel,
-      ),
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      allowClick: allowClick,
-      crossPage: crossPage,
-      duration: duration,
-      animationDuration: animationDuration,
-      animationReverseDuration: animationReverseDuration,
-      backgroundColor: backgroundColor,
-    );
-  }
+  // ///显示简单的通知Overlay
+  // ///
+  // /// [title] 标题
+  // /// [subTitle] 副标题
+  // /// [closeIcon] 关闭按钮的图标
+  // /// [enableSlideOff] 是否能滑动删除
+  // /// [hideCloseButton] 是否隐藏关闭按钮
+  // /// [align] OverlayContent区域在MainContent区域的对齐
+  // /// [dismissDirections] 能进行滑动关闭的方向
+  // /// [onTap] 点击通知Overlay的回调
+  // /// [onLongPress] 长按通知Overlay的回调
+  // /// [maskAnimation] 请看[showAnimationWidget.maskAnimation],默认值为null
+  // /// [contentAnimation] 请看[showAnimationWidget.contentAnimation],默认值为[DSOverlayNotificationAnimation]
+  // /// [animationDuration] 请看[showAnimationWidget.animationDuration]
+  // /// [animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
+  // /// [duration] 请看[showEnhancedWidget.duration]
+  // /// [crossPage] 请看[showEnhancedWidget.crossPage]
+  // /// [onlyOne] 请看[showEnhancedWidget.onlyOne]
+  // /// [onClose] 请看[showEnhancedWidget.onClose]
+  // /// [backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
+  // /// [backgroundColor] defaults to Theme.of(context).cardColor
+  // /// [borderRadius] defaults to ThemeData.cardTheme.shape
+  // /// [enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
+  // static DSOverlayFutureFunc showSimpleNotification({
+  //   required String title,
+  //   String? subTitle,
+  //   TextStyle? titleStyle,
+  //   TextStyle? subTitleStyle,
+  //   DSOverlayWrapAnimation? maskAnimation,
+  //   DSOverlayWrapAnimation? contentAnimation =
+  //       DSOverlayNotificationAnimation,
+  //   GestureTapCallback? onTap,
+  //   GestureLongPressCallback? onLongPress,
+  //   Color? backgroundColor,
+  //   double? borderRadius,
+  //   Alignment? align = const Alignment(0, -0.99),
+  //   List<DismissDirection> dismissDirections = const [
+  //     DismissDirection.horizontal,
+  //     DismissDirection.up
+  //   ],
+  //   Icon? closeIcon,
+  //   Duration? duration = const Duration(seconds: 2),
+  //   Duration? animationDuration,
+  //   Duration? animationReverseDuration,
+  //   DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.close,
+  //   DSOverlayFutureFunc? onCloseStart,
+  //   DSOverlayFutureFunc? onClose,
+  //   DSOverlayFutureFunc? onCloseEnd,
+  //   bool enableKeyboardSafeArea = true,
+  //   bool enableSlideOff = true,
+  //   bool hideCloseButton = false,
+  //   bool crossPage = true,
+  //   bool onlyOne = true,
+  // }) {
+  //   return showNotification(
+  //     maskAnimation: maskAnimation,
+  //     contentAnimation: contentAnimation,
+  //     align: align,
+  //     dismissDirections: dismissDirections,
+  //     duration: duration,
+  //     enableKeyboardSafeArea: enableKeyboardSafeArea,
+  //     backgroundColor: backgroundColor,
+  //     borderRadius: borderRadius,
+  //     animationDuration: animationDuration,
+  //     backButtonBehavior: backButtonBehavior,
+  //     animationReverseDuration: animationReverseDuration,
+  //     enableSlideOff: enableSlideOff,
+  //     onTap: onTap,
+  //     onLongPress: onLongPress,
+  //     onCloseStart: onCloseStart,
+  //     onClose: onClose,
+  //     onCloseEnd: onCloseEnd,
+  //     onlyOne: onlyOne,
+  //     crossPage: crossPage,
+  //     title: (_) => Text(title, style: titleStyle),
+  //     subtitle:
+  //         subTitle == null ? null : (_) => Text(subTitle, style: subTitleStyle),
+  //     trailing: hideCloseButton
+  //         ? null
+  //         : (cancel) => IconButton(
+  //               icon: closeIcon ?? const Icon(Icons.cancel),
+  //               onPressed: cancel,
+  //             ),
+  //   );
+  // }
+  //
+  // ///显示一个标准的通知Overlay
+  // ///
+  // /// [leading]_[title]_[subtitle]_[trailing]_[contentPadding] 请看[ListTile]
+  // /// [enableSlideOff] 是否能滑动删除
+  // /// [align] OverlayContent区域在MainContent区域的对齐
+  // /// [dismissDirections] 能进行滑动关闭的方向
+  // /// [onTap] 点击通知Overlay的回调
+  // /// [onLongPress] 长按通知Overlay的回调
+  // /// [maskAnimation] 请看[showAnimationWidget.maskAnimation],默认值为null
+  // /// [contentAnimation] 请看[showAnimationWidget.contentAnimation],默认值为[DSOverlayNotificationAnimation]
+  // /// [animationDuration] 请看[showAnimationWidget.animationDuration]
+  // /// [animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
+  // /// [duration] 请看[showEnhancedWidget.duration]
+  // /// [onlyOne] 请看[showEnhancedWidget.onlyOne]
+  // /// [crossPage] 请看[showEnhancedWidget.crossPage]
+  // /// [onClose] 请看[showEnhancedWidget.onClose]
+  // /// [backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
+  // /// [backgroundColor] defaults to Theme.of(context).cardColor
+  // /// [borderRadius] defaults to ThemeData.cardTheme.shape
+  // /// [enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
+  // static DSOverlayFutureFunc showNotification({
+  //   DSOverlayBuilder? leading,
+  //   DSOverlayBuilder? title,
+  //   DSOverlayBuilder? subtitle,
+  //   DSOverlayBuilder? trailing,
+  //   DSOverlayWrapAnimation? maskAnimation,
+  //   DSOverlayWrapAnimation? contentAnimation =
+  //       DSOverlayNotificationAnimation,
+  //   GestureTapCallback? onTap,
+  //   Color? backgroundColor,
+  //   double? borderRadius,
+  //   GestureLongPressCallback? onLongPress,
+  //   Alignment? align = const Alignment(0, -0.99),
+  //   List<DismissDirection> dismissDirections = const [
+  //     DismissDirection.horizontal,
+  //     DismissDirection.up
+  //   ],
+  //   DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.close,
+  //   Duration? duration = const Duration(seconds: 2),
+  //   Duration? animationDuration,
+  //   Duration? animationReverseDuration,
+  //   EdgeInsetsGeometry? contentPadding,
+  //   DSOverlayFutureFunc? onCloseStart,
+  //   DSOverlayFutureFunc? onClose,
+  //   DSOverlayFutureFunc? onCloseEnd,
+  //   bool enableKeyboardSafeArea = true,
+  //   bool enableSlideOff = true,
+  //   bool crossPage = true,
+  //   bool onlyOne = true,
+  // }) {
+  //   return showCustomNotification(
+  //     maskAnimation: maskAnimation,
+  //     contentAnimation: contentAnimation,
+  //     align: align,
+  //     dismissDirections: dismissDirections,
+  //     enableSlideOff: enableSlideOff,
+  //     enableKeyboardSafeArea: enableKeyboardSafeArea,
+  //     onlyOne: onlyOne,
+  //     backButtonBehavior: backButtonBehavior,
+  //     crossPage: crossPage,
+  //     onCloseStart: onCloseStart,
+  //     onClose: onClose,
+  //     onCloseEnd: onCloseEnd,
+  //     duration: duration,
+  //     animationDuration: animationDuration,
+  //     animationReverseDuration: animationReverseDuration,
+  //     builder: (cancel) {
+  //       return Card(
+  //         color: backgroundColor,
+  //         shape: borderRadius == null
+  //             ? null
+  //             : RoundedRectangleBorder(
+  //                 borderRadius: BorderRadius.circular(borderRadius),
+  //               ),
+  //         child: ListTile(
+  //           onTap: onTap,
+  //           onLongPress: onLongPress,
+  //           contentPadding: contentPadding,
+  //           leading: leading?.call(cancel),
+  //           title: title?.call(cancel),
+  //           subtitle: subtitle?.call(cancel),
+  //           trailing: trailing?.call(cancel),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
+  //
+  // ///显示一个自定义的通知Overlay
+  // ///
+  // /// [builder] 生成需要显示的Widget的builder函数
+  // /// [enableSlideOff] 是否能滑动删除
+  // /// [align] OverlayContent区域在MainContent区域的对齐
+  // /// [dismissDirections] 能进行滑动关闭的方向
+  // /// [maskAnimation] 请看[showAnimationWidget.maskAnimation],默认值为null
+  // /// [contentAnimation] 请看[showAnimationWidget.contentAnimation],默认值为[DSOverlayNotificationAnimation]
+  // /// [animationDuration] 请看[showAnimationWidget.animationDuration]
+  // /// [animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
+  // /// [duration] 请看[showEnhancedWidget.duration]
+  // /// [onlyOne] 请看[showEnhancedWidget.onlyOne]
+  // /// [crossPage] 请看[showEnhancedWidget.crossPage]
+  // /// [onClose] 请看[showEnhancedWidget.onClose]
+  // /// [backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
+  // /// [enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
+  // static DSOverlayFutureFunc showCustomNotification({
+  //   required DSOverlayBuilder builder,
+  //   DSOverlayWrapAnimation? maskAnimation,
+  //   DSOverlayWrapAnimation? contentAnimation =
+  //       DSOverlayNotificationAnimation,
+  //   Alignment? align = const Alignment(0, -0.99),
+  //   List<DismissDirection> dismissDirections = const [
+  //     DismissDirection.horizontal,
+  //     DismissDirection.up
+  //   ],
+  //   Duration? duration = const Duration(seconds: 2),
+  //   Duration? animationDuration,
+  //   Duration? animationReverseDuration,
+  //   DSOverlayFutureFunc? onCloseStart,
+  //   DSOverlayFutureFunc? onClose,
+  //   DSOverlayFutureFunc? onCloseEnd,
+  //   DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.close,
+  //   bool enableKeyboardSafeArea = true,
+  //   bool enableSlideOff = true,
+  //   bool crossPage = true,
+  //   bool onlyOne = true,
+  //   bool clickClose = false,
+  //   bool allowClick = true,
+  //   Color backgroundColor = Colors.transparent,
+  // }) {
+  //   return showAnimationWidget(
+  //     backgroundColor: backgroundColor,
+  //     allowClick: allowClick,
+  //     clickClose: clickClose,
+  //     crossPage: crossPage,
+  //     enableKeyboardSafeArea: enableKeyboardSafeArea,
+  //     onlyOne: onlyOne,
+  //     onCloseStart: onCloseStart,
+  //     onClose: onClose,
+  //     onCloseEnd: onCloseEnd,
+  //     duration: duration,
+  //     backButtonBehavior: backButtonBehavior,
+  //     animationDuration: animationDuration ?? const Duration(milliseconds: 250),
+  //     animationReverseDuration: animationReverseDuration,
+  //     maskAnimation: maskAnimation,
+  //     contentAnimation: (controller, cancel, child) {
+  //       if (contentAnimation != null) {
+  //         child = contentAnimation(controller, cancel, child);
+  //       }
+  //       if (align != null) {
+  //         child = Align(alignment: align, child: child);
+  //       }
+  //       return SafeArea(child: child);
+  //     },
+  //     builder: (cancel) => DSOverlayNotification(
+  //       dismissDirections: dismissDirections,
+  //       slideOffFunc: enableSlideOff ? cancel : null,
+  //       child: builder(cancel),
+  //     ),
+  //     groupKey: notificationKey,
+  //   );
+  // }
 
-  /// 显示一个自定义的对话框Overlay
-  static DSOverlayFutureFunc showCustomDialog({
-    required DSOverlayBuilder builder,
-    DSOverlayWrapAnimation? wrapAnimation = DSOverlayLoadingAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation,
-    Alignment? align = Alignment.center,
-    DSOverlayBackButtonBehavior? backButtonBehavior,
-    bool clickClose = true,
-    bool allowClick = false,
-    bool crossPage = false,
-    bool enableKeyboardSafeArea = true,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    Duration? duration,
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    Color backgroundColor = Colors.black45,
-  }) {
-    return showAnimationWidget(
-      groupKey: diakogKey,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      builder: builder,
-      backButtonBehavior: backButtonBehavior,
-      animationDuration: animationDuration ?? const Duration(milliseconds: 250),
-      animationReverseDuration:
-          animationReverseDuration ?? const Duration(milliseconds: 250),
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: (controller, cancel, child) {
-        if (wrapOverlayAnimation != null) {
-          child = wrapOverlayAnimation(controller, cancel, child);
-        }
-        if (align != null) {
-          child = Align(alignment: align, child: child);
-        }
-        return SafeArea(child: child);
-      },
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      clickClose: clickClose,
-      allowClick: allowClick,
-      crossPage: crossPage,
-      duration: duration,
-      backgroundColor: backgroundColor,
-    );
-  }
-
-  ///显示简单的通知Overlay
+  /// 显示定位遮罩
+  /// 该方法可以在某个Widget(一般是Button)或者给定一个offset周围显示
   ///
-  ///[title] 标题
-  ///[subTitle] 副标题
-  ///[closeIcon] 关闭按钮的图标
-  ///[enableSlideOff] 是否能滑动删除
-  ///[hideCloseButton] 是否隐藏关闭按钮
-  ///[align] OverlayContent区域在MainContent区域的对齐
-  ///[dismissDirections] 能进行滑动关闭的方向
-  ///[onTap] 点击通知Overlay的回调
-  ///[onLongPress] 长按通知Overlay的回调
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为null
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为[DSOverlayNotificationAnimation]
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[onlyOne] 请看[showEnhancedWidget.onlyOne]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[backgroundColor] defaults to Theme.of(context).cardColor
-  ///[borderRadius] defaults to ThemeData.cardTheme.shape
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
-  static DSOverlayFutureFunc showSimpleNotification({
-    required String title,
-    String? subTitle,
-    TextStyle? titleStyle,
-    TextStyle? subTitleStyle,
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation =
-        DSOverlayNotificationAnimation,
-    GestureTapCallback? onTap,
-    GestureLongPressCallback? onLongPress,
-    Color? backgroundColor,
-    double? borderRadius,
-    Alignment? align = const Alignment(0, -0.99),
-    List<DismissDirection> dismissDirections = const [
-      DismissDirection.horizontal,
-      DismissDirection.up
-    ],
-    Icon? closeIcon,
-    Duration? duration = const Duration(seconds: 2),
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.close,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    bool enableKeyboardSafeArea = true,
-    bool enableSlideOff = true,
-    bool hideCloseButton = false,
-    bool crossPage = true,
-    bool onlyOne = true,
-  }) {
-    return showNotification(
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: wrapOverlayAnimation,
-      align: align,
-      dismissDirections: dismissDirections,
-      duration: duration,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      backgroundColor: backgroundColor,
-      borderRadius: borderRadius,
-      animationDuration: animationDuration,
-      backButtonBehavior: backButtonBehavior,
-      animationReverseDuration: animationReverseDuration,
-      enableSlideOff: enableSlideOff,
-      onTap: onTap,
-      onLongPress: onLongPress,
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      onlyOne: onlyOne,
-      crossPage: crossPage,
-      title: (_) => Text(title, style: titleStyle),
-      subtitle:
-          subTitle == null ? null : (_) => Text(subTitle, style: subTitleStyle),
-      trailing: hideCloseButton
-          ? null
-          : (cancel) => IconButton(
-                icon: closeIcon ?? const Icon(Icons.cancel),
-                onPressed: cancel,
-              ),
-    );
-  }
-
-  ///显示一个标准的通知Overlay
+  /// [attachedBuilder] 生成需要显示的Widget的builder函数
   ///
-  ///[leading]_[title]_[subtitle]_[trailing]_[contentPadding] 请看[ListTile]
-  ///[enableSlideOff] 是否能滑动删除
-  ///[align] OverlayContent区域在MainContent区域的对齐
-  ///[dismissDirections] 能进行滑动关闭的方向
-  ///[onTap] 点击通知Overlay的回调
-  ///[onLongPress] 长按通知Overlay的回调
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为null
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为[DSOverlayNotificationAnimation]
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[onlyOne] 请看[showEnhancedWidget.onlyOne]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[backgroundColor] defaults to Theme.of(context).cardColor
-  ///[borderRadius] defaults to ThemeData.cardTheme.shape
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
-  static DSOverlayFutureFunc showNotification({
-    DSOverlayBuilder? leading,
-    DSOverlayBuilder? title,
-    DSOverlayBuilder? subtitle,
-    DSOverlayBuilder? trailing,
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation =
-        DSOverlayNotificationAnimation,
-    GestureTapCallback? onTap,
-    Color? backgroundColor,
-    double? borderRadius,
-    GestureLongPressCallback? onLongPress,
-    Alignment? align = const Alignment(0, -0.99),
-    List<DismissDirection> dismissDirections = const [
-      DismissDirection.horizontal,
-      DismissDirection.up
-    ],
-    DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.close,
-    Duration? duration = const Duration(seconds: 2),
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    EdgeInsetsGeometry? contentPadding,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    bool enableKeyboardSafeArea = true,
-    bool enableSlideOff = true,
-    bool crossPage = true,
-    bool onlyOne = true,
-  }) {
-    return showCustomNotification(
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: wrapOverlayAnimation,
-      align: align,
-      dismissDirections: dismissDirections,
-      enableSlideOff: enableSlideOff,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      onlyOne: onlyOne,
-      backButtonBehavior: backButtonBehavior,
-      crossPage: crossPage,
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      duration: duration,
-      animationDuration: animationDuration,
-      animationReverseDuration: animationReverseDuration,
-      builder: (cancel) {
-        return Card(
-          color: backgroundColor,
-          shape: borderRadius == null
-              ? null
-              : RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(borderRadius),
-                ),
-          child: ListTile(
-            onTap: onTap,
-            onLongPress: onLongPress,
-            contentPadding: contentPadding,
-            leading: leading?.call(cancel),
-            title: title?.call(cancel),
-            subtitle: subtitle?.call(cancel),
-            trailing: trailing?.call(cancel),
-          ),
-        );
-      },
-    );
-  }
-
-  ///显示一个自定义的通知Overlay
+  /// [targetContext] 目标Widget(一般是一个按钮)，使用上一般会使用[Builder]包裹，来获取到BuildContext
   ///
-  ///[builder] 生成需要显示的Widget的builder函数
-  ///[enableSlideOff] 是否能滑动删除
-  ///[align] OverlayContent区域在MainContent区域的对齐
-  ///[dismissDirections] 能进行滑动关闭的方向
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为null
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为[DSOverlayNotificationAnimation]
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[onlyOne] 请看[showEnhancedWidget.onlyOne]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
-  static DSOverlayFutureFunc showCustomNotification({
-    required DSOverlayBuilder builder,
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation =
-        DSOverlayNotificationAnimation,
-    Alignment? align = const Alignment(0, -0.99),
-    List<DismissDirection> dismissDirections = const [
-      DismissDirection.horizontal,
-      DismissDirection.up
-    ],
-    Duration? duration = const Duration(seconds: 2),
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.close,
-    bool enableKeyboardSafeArea = true,
-    bool enableSlideOff = true,
-    bool crossPage = true,
-    bool onlyOne = true,
-    bool clickClose = false,
-    bool allowClick = true,
-    Color backgroundColor = Colors.transparent,
-  }) {
-    return showAnimationWidget(
-      backgroundColor: backgroundColor,
-      allowClick: allowClick,
-      clickClose: clickClose,
-      crossPage: crossPage,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      onlyOne: onlyOne,
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      duration: duration,
-      backButtonBehavior: backButtonBehavior,
-      animationDuration: animationDuration ?? const Duration(milliseconds: 250),
-      animationReverseDuration: animationReverseDuration,
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: (controller, cancel, child) {
-        if (wrapOverlayAnimation != null) {
-          child = wrapOverlayAnimation(controller, cancel, child);
-        }
-        if (align != null) {
-          child = Align(alignment: align, child: child);
-        }
-        return SafeArea(child: child);
-      },
-      builder: (cancel) => DSOverlayNotification(
-        dismissDirections: dismissDirections,
-        slideOffFunc: enableSlideOff ? cancel : null,
-        child: builder(cancel),
-      ),
-      groupKey: notificationKey,
-    );
-  }
-
-  ///显示一个标准文本Overlay
+  /// [target]，该偏移是以屏幕左上角为原点来计算的
   ///
-  ///[text] 需要显示的文本
-  ///[contentColor] OverlayContent区域背景颜色
-  ///[borderRadius] OverlayContent区域圆角
-  ///[textStyle] 字体样式
-  ///[contentPadding] OverlayContent区域的内补
-  ///[align] OverlayContent区域在MainContent区域的对齐
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为null
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为[DSOverlayTextAnimation]
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[backgroundColor] 请看[showEnhancedWidget.backgroundColor]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[onlyOne] 请看[showEnhancedWidget.onlyOne]
-  ///[clickClose] 请看[showEnhancedWidget.clickClose]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
-  static DSOverlayFutureFunc showText({
-    required String text,
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation = DSOverlayTextAnimation,
-    Color backgroundColor = Colors.transparent,
-    Color contentColor = Colors.black45,
-    BorderRadiusGeometry borderRadius =
-        const BorderRadius.all(Radius.circular(8)),
-    TextStyle textStyle = const TextStyle(fontSize: 17, color: Colors.white),
-    AlignmentGeometry? align = const Alignment(0, 0.8),
-    EdgeInsetsGeometry contentPadding =
-        const EdgeInsets.only(left: 14, right: 14, top: 5, bottom: 7),
-    Duration? duration = const Duration(seconds: 2),
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    DSOverlayBackButtonBehavior? backButtonBehavior,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    bool enableKeyboardSafeArea = true,
-    bool clickClose = false,
-    bool crossPage = true,
-    bool onlyOne = true,
-  }) {
-    return showCustomText(
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: wrapOverlayAnimation,
-      duration: duration,
-      animationDuration: animationDuration,
-      animationReverseDuration: animationReverseDuration,
-      crossPage: crossPage,
-      backgroundColor: backgroundColor,
-      clickClose: clickClose,
-      backButtonBehavior: backButtonBehavior,
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      ignoreContentClick: true,
-      onlyOne: onlyOne,
-      align: align,
-      builder: (_) => DSOverlayText(
-        contentPadding: contentPadding,
-        contentColor: contentColor,
-        borderRadius: borderRadius,
-        textStyle: textStyle,
-        text: text,
-      ),
-    );
-  }
-
-  ///显示一个自定义的文本Overlay
+  /// [target]和[targetContext] 只能二选一
   ///
-  ///[builder] 生成需要显示的Widget的builder函数
-  ///[align] OverlayContent区域在MainContent区域的对齐
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为null
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为[DSOverlayTextAnimation]
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[ignoreContentClick] 请看[showEnhancedWidget.ignoreContentClick]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[onlyOne] 请看[showEnhancedWidget.onlyOne]
-  ///[clickClose] 请看[showEnhancedWidget.clickClose]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[backgroundColor] 请看[showEnhancedWidget.backgroundColor]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
-  static DSOverlayFutureFunc showCustomText({
-    required DSOverlayBuilder builder,
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation = DSOverlayTextAnimation,
-    AlignmentGeometry? align = const Alignment(0, 0.8),
-    Color backgroundColor = Colors.transparent,
-    Duration? duration = const Duration(seconds: 2),
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    DSOverlayBackButtonBehavior? backButtonBehavior,
-    bool enableKeyboardSafeArea = true,
-    bool crossPage = true,
-    bool clickClose = false,
-    bool ignoreContentClick = false,
-    bool onlyOne = false,
-  }) {
-    return showAnimationWidget(
-      groupKey: textKey,
-      clickClose: clickClose,
-      // allowClick: true,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      onlyOne: onlyOne,
-      crossPage: crossPage,
-      ignoreContentClick: ignoreContentClick,
-      backgroundColor: backgroundColor,
-      backButtonBehavior: backButtonBehavior,
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      duration: duration,
-      animationDuration: animationDuration ?? const Duration(milliseconds: 250),
-      animationReverseDuration:
-          animationReverseDuration ?? const Duration(milliseconds: 250),
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: (controller, cancel, child) {
-        if (wrapOverlayAnimation != null) {
-          child = wrapOverlayAnimation(controller, cancel, child);
-        }
-        if (align != null) {
-          child = Align(alignment: align, child: child);
-        }
-        return SafeArea(child: child);
-      },
-      builder: builder,
-    );
-  }
-
-  ///显示一个标准的加载Overlay
+  /// [verticalOffset] 垂直偏移跟[preferDirection]有关，根据不同的方向会作用在不用的方向上
   ///
-  ///[align] OverlayContent区域在MainContent区域的对齐
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为[DSOverlayLoadingAnimation]
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为null
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[allowClick] 请看[showEnhancedWidget.allowClick]
-  ///[clickClose] 请看[showEnhancedWidget.clickClose]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[backgroundColor] 请看[showEnhancedWidget.backgroundColor]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
-  static DSOverlayFutureFunc showLoading({
-    DSOverlayWrapAnimation? wrapAnimation = DSOverlayLoadingAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation,
-    Alignment align = Alignment.center,
-    DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.ignore,
-    bool crossPage = true,
-    bool clickClose = false,
-    bool allowClick = false,
-    bool enableKeyboardSafeArea = true,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    Duration? duration,
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    Color backgroundColor = Colors.transparent,
-  }) {
-    return showCustomLoading(
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: wrapOverlayAnimation,
-      align: align,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      backButtonBehavior: backButtonBehavior,
-      builder: (_) => const DSOverlayLoadingWidget(),
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      allowClick: allowClick,
-      crossPage: crossPage,
-      ignoreContentClick: true,
-      duration: duration,
-      animationDuration: animationDuration,
-      animationReverseDuration: animationReverseDuration,
-      backgroundColor: backgroundColor,
-    );
-  }
-
-  ///显示一个自定义的加载Overlay
+  /// [horizontalOffset] 水平偏移跟[preferDirection]有关，根据不同的方向会作用在不用的方向上
   ///
-  ///[builder] 生成需要显示的Widget的builder函数
-  ///[align] OverlayContent区域在MainContent区域的对齐
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为[DSOverlayLoadingAnimation]
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为null
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[ignoreContentClick] 请看[showEnhancedWidget.ignoreContentClick]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[allowClick] 请看[showEnhancedWidget.allowClick]
-  ///[clickClose] 请看[showEnhancedWidget.clickClose]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[backgroundColor] 请看[showEnhancedWidget.backgroundColor]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
-  static DSOverlayFutureFunc showCustomLoading({
-    required DSOverlayBuilder builder,
-    DSOverlayWrapAnimation? wrapAnimation = DSOverlayLoadingAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation,
-    Alignment? align = Alignment.center,
-    DSOverlayBackButtonBehavior backButtonBehavior = DSOverlayBackButtonBehavior.ignore,
-    bool clickClose = false,
-    bool allowClick = false,
-    bool ignoreContentClick = false,
-    bool crossPage = false,
-    bool enableKeyboardSafeArea = true,
-    DSOverlayFutureFunc? onCloseStart,
-    DSOverlayFutureFunc? onClose,
-    DSOverlayFutureFunc? onCloseEnd,
-    Duration? duration,
-    Duration? animationDuration,
-    Duration? animationReverseDuration,
-    Color backgroundColor = Colors.transparent,
-  }) {
-    return showAnimationWidget(
-      groupKey: loadKey,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      builder: builder,
-      backButtonBehavior: backButtonBehavior,
-      animationDuration: animationDuration ?? const Duration(milliseconds: 250),
-      animationReverseDuration:
-          animationReverseDuration ?? const Duration(milliseconds: 250),
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: (controller, cancel, child) {
-        if (wrapOverlayAnimation != null) {
-          child = wrapOverlayAnimation(controller, cancel, child);
-        }
-        if (align != null) {
-          child = Align(alignment: align, child: child);
-        }
-        return SafeArea(child: child);
-      },
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
-      clickClose: clickClose,
-      allowClick: allowClick,
-      crossPage: crossPage,
-      ignoreContentClick: ignoreContentClick,
-      // onlyOne: false,
-      duration: duration,
-      backgroundColor: backgroundColor,
-    );
-  }
-
-  ///此方法一般使用在dispose里面,防止因为开发人员没有主动去关闭,或者是请求api时的出现异常
-  ///导致FutureFunc方法没有执行到等等,导致用户点击不了app
-  static void closeAllLoading() {
-    //以此方式移除将不会触发关闭动画
-    removeAll(loadKey);
-  }
-
-  ///显示一个定位Overlay
-  ///该方法可以在某个Widget(一般是Button)或者给定一个offset周围显示
+  /// [preferDirection] 偏好方向,如果在空间允许的情况下，会偏向显示在那边
   ///
-  ///[attachedBuilder] 生成需要显示的Widget的builder函数
-  ///[targetContext] 目标Widget(一般是一个按钮),使用上一般会使用[Builder]包裹,来获取到BuildContext
-  ///[target] 目标[Offset],该偏移是以屏幕左上角为原点来计算的
-  ///[target]和[targetContext] 只能二选一
-  ///[verticalOffset]  垂直偏移跟[preferDirection]有关,根据不同的方向会作用在不用的方向上
-  ///[horizontalOffset]  水平偏移跟[preferDirection]有关,根据不同的方向会作用在不用的方向上
-  ///[preferDirection] 偏好方向,如果在空间允许的情况下,会偏向显示在那边
-  ///[enableSafeArea] 如果为true则Overlay确保不会显示在app状态栏上面(意味着是安全的),false则反之
-  ///[wrapAnimation] 请看[showAnimationWidget.wrapAnimation],默认值为null
-  ///[wrapOverlayAnimation] 请看[showAnimationWidget.wrapOverlayAnimation],默认值为[DSOverlayAttachedAnimation]
-  ///[animationDuration] 请看[showAnimationWidget.animationDuration]
-  ///[animationReverseDuration] 请看[showAnimationWidget.animationReverseDuration]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[ignoreContentClick] 请看[showEnhancedWidget.ignoreContentClick]
-  ///[onlyOne] 请看[showEnhancedWidget.onlyOne]
-  ///[allowClick] 请看[showEnhancedWidget.allowClick]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
+  /// [enableSafeArea] 如果为true，则Overlay确保不会显示在app状态栏上面(意味着是安全的)，false则反之
+  ///
   static DSOverlayFutureFunc showAttachedWidget({
     required DSOverlayBuilder attachedBuilder,
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation = DSOverlayAttachedAnimation,
     BuildContext? targetContext,
     Offset? target,
-    Color backgroundColor = Colors.transparent,
     double verticalOffset = 0.0,
     double horizontalOffset = 0.0,
+    DSOverlayPreferDirection? preferDirection,
+    bool enableSafeArea = true,
+
+    /// 请看[showAnimationWidget]
+    DSOverlayAnimation? maskAnimation,
+    DSOverlayAnimation? contentAnimation,
+    Color maskColor = const Color(0xB3000000),
     Duration? duration,
     Duration? animationDuration,
     Duration? animationReverseDuration,
-    DSOverlayPreferDirection? preferDirection,
+    bool allowClick = true,
+    bool enableKeyboardSafeArea = true,
+    bool ignoreContentClick = false,
+    bool onlyOne = false,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
-    bool ignoreContentClick = false,
-    bool onlyOne = false,
-    bool allowClick = true,
-    bool enableKeyboardSafeArea = true,
-    bool enableSafeArea = true,
   }) {
     assert(verticalOffset >= 0.0, 'must be a positive number');
     assert(horizontalOffset >= 0.0, 'must be a positive number');
@@ -749,13 +386,13 @@ class DSOverlay {
       onClose: onClose,
       onCloseEnd: onCloseEnd,
       enableKeyboardSafeArea: enableKeyboardSafeArea,
-      backgroundColor: backgroundColor,
+      maskColor: maskColor,
       ignoreContentClick: ignoreContentClick,
       animationDuration: animationDuration ?? const Duration(milliseconds: 150),
       animationReverseDuration: animationReverseDuration,
       duration: duration,
-      wrapAnimation: wrapAnimation,
-      wrapOverlayAnimation: (controller, cancel, child) =>
+      maskAnimation: maskAnimation,
+      contentAnimation: (controller, cancel, child) =>
           DSOverlayKeyboardVisibility(
         onKeyboardVisibilityChanged: (open) {
           if (open) {
@@ -770,8 +407,8 @@ class DSOverlay {
             enableSafeArea: enableSafeArea,
             preferDirection: preferDirection,
           ),
-          child: wrapOverlayAnimation != null
-              ? wrapOverlayAnimation(controller, cancel, child)
+          child: contentAnimation != null
+              ? contentAnimation(controller, cancel, child)
               : child,
         ),
       ),
@@ -779,52 +416,39 @@ class DSOverlay {
     );
   }
 
-  ///显示使用了Animation的Overlay
-  ///使用请看:
-  ///[DSOverlay.showCustomNotification]
-  ///[DSOverlay.showCustomText]
-  ///[DSOverlay.showCustomLoading]
-  ///[DSOverlay.showAttachedWidget]
+  /// 显示动画遮罩
   ///
-  ///[builder] 生成需要显示的Widget的builder函数
-  ///[animationDuration] 正向动画的持续时间,其含义等同于[AnimationController.duration],值得注意的是建议不要超过[duration]
-  ///[animationReverseDuration] 反向动画的持续时间,其含义等同于[AnimationController.reverseDuration]
+  /// [builder] 生成需要显示的Widget的builder函数
   ///
-  ///[wrapAnimation] 包装MainContent区域的动画,可用于自定义动画,如果为null则表示不需要动画,
-  ///使用这个函数不意味着一定要使用动画,可以额外做一些包装widget的处理
+  /// [animationDuration] 正向动画的持续时间，其含义等同于[AnimationController.duration]，值得注意的是建议不要超过[duration]
   ///
-  ///[wrapOverlayAnimation] 包装OverlayContent区域的动画,可用于自定义动画,如果为null则表示不需要动画,
-  ///使用这个函数不意味着一定要使用动画,可以额外做一些包装widget的处理
+  /// [animationReverseDuration] 反向动画的持续时间，其含义等同于[AnimationController.reverseDuration]
   ///
-  ///[key] 请看[showEnhancedWidget.key]
-  ///[groupKey] 请看[showEnhancedWidget.groupKey]
-  ///[crossPage] 请看[showEnhancedWidget.crossPage]
-  ///[allowClick] 请看[showEnhancedWidget.allowClick]
-  ///[clickClose] 请看[showEnhancedWidget.clickClose]
-  ///[ignoreContentClick] 请看[showEnhancedWidget.ignoreContentClick]
-  ///[onlyOne] 请看[showEnhancedWidget.onlyOne]
-  ///[backgroundColor] 请看[showEnhancedWidget.backgroundColor]
-  ///[duration] 请看[showEnhancedWidget.duration]
-  ///[onClose] 请看[showEnhancedWidget.onClose]
-  ///[backButtonBehavior] 请看[showEnhancedWidget.backButtonBehavior]
-  ///[enableKeyboardSafeArea] 请看[showEnhancedWidget.enableKeyboardSafeArea]
+  /// [maskAnimation] 包装MainContent区域的动画，可用于自定义动画，如果为null则表示不需要动画
+  /// 使用这个函数不意味着一定要使用动画，可以额外做一些包装widget的处理
+  ///
+  /// [contentAnimation] 包装OverlayContent区域的动画，可用于自定义动画，如果为null则表示不需要动画
+  /// 使用这个函数不意味着一定要使用动画，可以额外做一些包装widget的处理
+  ///
   static DSOverlayFutureFunc showAnimationWidget({
     required DSOverlayBuilder builder,
     required Duration animationDuration,
     Duration? animationReverseDuration,
-    DSOverlayWrapAnimation? wrapAnimation,
-    DSOverlayWrapAnimation? wrapOverlayAnimation,
+    DSOverlayAnimation? maskAnimation,
+    DSOverlayAnimation? contentAnimation,
+
+    /// 请看[showEnhancedWidget]
     DSOverlayBackButtonBehavior? backButtonBehavior,
     UniqueKey? key,
     String? groupKey,
-    bool crossPage = true,
+    Duration? duration,
+    Color maskColor = const Color(0xB3000000),
     bool allowClick = true,
     bool clickClose = false,
+    bool crossPage = true,
+    bool enableKeyboardSafeArea = true,
     bool ignoreContentClick = false,
     bool onlyOne = false,
-    bool enableKeyboardSafeArea = true,
-    Color backgroundColor = Colors.transparent,
-    Duration? duration,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
@@ -843,7 +467,7 @@ class DSOverlay {
       onlyOne: onlyOne,
       enableKeyboardSafeArea: enableKeyboardSafeArea,
       backButtonBehavior: backButtonBehavior,
-      backgroundColor: backgroundColor,
+      maskColor: maskColor,
       ignoreContentClick: ignoreContentClick,
       onCloseStart: () async {
         onCloseStart?.call();
@@ -852,7 +476,7 @@ class DSOverlay {
       onClose: onClose,
       onCloseEnd: onCloseEnd,
       duration: duration,
-      warpWidget: (cancel, child) => DSOverlayProxyInitState(
+      wrapBuilder: (cancel, child) => DSOverlayProxyInitState(
         initStateCallback: () {
           assert(!controller!.isAnimating);
           controller!.forward();
@@ -862,22 +486,23 @@ class DSOverlay {
             controller!.dispose();
             controller = null;
           },
-          child: wrapAnimation != null
-              ? wrapAnimation(
-                  controller!,
-                  cancel,
-                  child,
-                )
-              : child,
+          child: child,
         ),
       ),
-      builder: (cancel) => wrapOverlayAnimation != null
-          ? wrapOverlayAnimation(
+      builder: (cancel) => contentAnimation != null
+          ? contentAnimation(
               controller!,
               cancel,
               builder(cancel),
             )
           : builder(cancel),
+      maskBuilder: (cancel, child) => maskAnimation != null
+          ? maskAnimation(
+              controller!,
+              cancel,
+              child,
+            )
+          : child,
     );
   }
 
@@ -895,71 +520,70 @@ class DSOverlay {
    |_________________________________|
    */
 
-  ///显示一个增强Overlay,该方法可以让Overlay自带很多特性,例如定时关闭,点击屏幕自动关闭,离开当前Route关闭等等
-  ///核心方法,详情使用请看:
-  ///[DSOverlay.showAnimationWidget]
+  /// 显示一个增强Overlay，该方法可以让Overlay自带很多特性
+  /// 例如定时关闭，点击屏幕自动关闭，离开当前Route关闭等等
+  /// 请看[DSOverlay.showAnimationWidget]
   ///
-  ///[builder] 生成需要显示的Widget的builder函数
+  /// [wrapBuilder] 一个wrap函数，可以用来修改MainContent区域
   ///
-  ///[key] 代表此Overlay的一个凭证,凭此key可以删除当前key所定义的Widget,[remove]
+  /// [builder] 生成需要显示内容的builder函数
   ///
-  ///[groupKey] 代表分组的key,主要用于[removeAll]和[remove]
+  /// [maskBuilder] 生成需要显示的mask的builder函数
   ///
-  ///[crossPage] 跨页面显示,如果为true,则该Overlay会跨越多个Route显示,
-  ///如果为false则在当前Route发生变化时,会自动关闭该Overlay,例如[Navigator.push]-[Navigator.pop]
+  /// [key] 代表此Overlay的一个凭证，凭此key可以删除当前key所定义的Widget
   ///
-  ///[allowClick] 是否在该Overlay显示时,能否正常点击触发事件
+  /// [groupKey] 代表分组的key，主要用于[removeAll]和[remove]
   ///
-  ///[clickClose] 是否在点击屏幕触发事件时自动关闭该Overlay
+  /// [backButtonBehavior] 点击物理返回键的行为(在android上等同于物理的返回键)，注意不是导航条上的返回按钮
   ///
-  ///[ignoreContentClick] 是否忽视OverlayContext区域
-  ///这个参数如果为true时,用户点击该OverlayContext区域时,用户可以的点击事件可以正常到达到Page上
-  ///换一句话说就是透明的(即便是Overlay背景颜色不是透明),如果为false,则情况反之
+  /// [duration] 持续时间，如果为null则不会去定时关闭，如果不为null则在到达指定时间时自动关闭
   ///
-  ///[onlyOne] 表示是否该分组内是否在同一时间里只存在一个Overlay,区分是哪一个组是按照[groupKey]来区分的
+  /// [maskColor]  MainContent区域的背景颜色
   ///
-  ///[backgroundColor]  MainContent区域的背景颜色
+  /// [allowClick] 是否在该Overlay显示时,能否正常点击触发事件
   ///
-  ///[warpWidget] 一个wrap函数,可以用来warp MainContent区域,例如[showCustomLoading]就包裹了一个动画
-  ///让MainContent区域也具有动画
+  /// [clickClose] 是否在点击屏幕触发事件时自动关闭该Overlay
   ///
-  ///[duration] 持续时间,如果为null则不会去定时关闭,如果不为null则在到达指定时间时自动关闭
+  /// [crossPage] 跨页面显示，如果为true，则该Overlay会跨越多个Route显示,
+  /// 如果为false则在当前Route发生变化时，会自动关闭该Overlay，例如[Navigator.push]-[Navigator.pop]
   ///
-  ///[onCloseStart] Overlay关闭前调用
+  /// [enableKeyboardSafeArea] 是否启用键盘安全区，防止键盘挡住Overlay
   ///
-  ///[onClose] Overlay关闭时调用
+  /// [ignoreContentClick] 是否忽视OverlayContext区域
+  /// 这个参数如果为true时，用户点击该OverlayContext区域时，用户可以的点击事件可以正常到达到Page上
+  /// 换一句话说就是透明的(即便是Overlay背景颜色不是透明)，如果为false，则情况反之
   ///
-  ///[onCloseEnd] Overlay关闭后调用
+  /// [onlyOne] 表示是否该分组内是否在同一时间里只存在一个Overlay，区分是哪一个组是按照[groupKey]来区分的
   ///
-  ///[enableKeyboardSafeArea] 是否启用键盘安全区,防止键盘挡住Overlay
+  /// [onCloseStart] Overlay关闭前调用
   ///
-  ///[backButtonBehavior] 点击物理返回键的行为(在android上等同于物理的返回键),注意不是导航条上的返回按钮
-  ///如果为[ignore]则拦截返回事件,
-  ///如果为[close]则关闭该Overlay,并且拦截事件停止冒泡
-  ///如果为null or [none]则不拦截事件
+  /// [onClose] Overlay关闭时调用
+  ///
+  /// [onCloseEnd] Overlay关闭后调用
   ///
   static DSOverlayFutureFunc showEnhancedWidget({
+    DSOverlayWidgetBuilder? wrapBuilder,
     required DSOverlayBuilder builder,
+    DSOverlayWidgetBuilder? maskBuilder,
     UniqueKey? key,
     String? groupKey,
-    bool crossPage = true,
+    DSOverlayBackButtonBehavior? backButtonBehavior,
+    Duration? duration,
+    Color maskColor = const Color(0xB3000000),
     bool allowClick = true,
     bool clickClose = false,
+    bool crossPage = true,
+    bool enableKeyboardSafeArea = true,
     bool ignoreContentClick = false,
     bool onlyOne = false,
-    bool enableKeyboardSafeArea = true,
-    DSOverlayBackButtonBehavior? backButtonBehavior,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
-    Color backgroundColor = Colors.transparent,
-    DSOverlayWrapWidget? warpWidget,
-    Duration? duration,
   }) {
     // ignore: unnecessary_null_comparison
     assert(enableKeyboardSafeArea != null);
 
-    //由于cancel一开始是为空的,所以在赋值之前需要在闭包里使用
+    // 由于cancel一开始是为空的,所以在赋值之前需要在闭包里使用
     late final DSOverlayFutureFunc cancel;
     // ignore: prefer_function_declarations_over_variables
     final DSOverlayFutureFunc dismissFunc = () async {
@@ -968,7 +592,7 @@ class DSOverlay {
       onCloseEnd?.call();
     };
 
-    //onlyOne 功能
+    // onlyOne 功能
     final List<DSOverlayFutureFunc> cache =
         cacheFutureFunc[groupKey ?? defaultKey] ??= [];
     if (onlyOne) {
@@ -981,7 +605,7 @@ class DSOverlay {
     }
     cache.add(dismissFunc);
 
-    //定时功能
+    // 定时功能
     Timer? timer;
     if (duration != null) {
       timer = Timer(duration, () {
@@ -990,14 +614,14 @@ class DSOverlay {
       });
     }
 
-    //跨页自动关闭
+    // 跨页自动关闭
     DSOverlayNavigatorObserverProxy? observerProxy;
     if (!crossPage) {
       observerProxy = DSOverlayNavigatorObserverProxy.all(dismissFunc);
       DSOverlayNavigatorObserver.register(observerProxy);
     }
 
-    //拦截点击返回事件
+    // 拦截点击返回事件
     VoidCallback? unRegisterFunc;
     if (backButtonBehavior == DSOverlayBackButtonBehavior.ignore) {
       unRegisterFunc =
@@ -1033,8 +657,8 @@ class DSOverlay {
             child: Builder(
               builder: (BuildContext context) {
                 final TextStyle textStyle =
-                    Theme.of(context).textTheme.bodyText2!;
-                final Widget child = DefaultTextStyle(
+                    DSTheme.of(context).textThemeData.body ?? const TextStyle();
+                final child = DefaultTextStyle(
                   style: textStyle,
                   child: Stack(
                     children: <Widget>[
@@ -1046,7 +670,10 @@ class DSOverlay {
                         child: const SizedBox.expand(),
                       ),
                       IgnorePointer(
-                        child: Container(color: backgroundColor),
+                        child: maskBuilder != null
+                            ? maskBuilder(
+                                dismissFunc, Container(color: maskColor))
+                            : Container(color: maskColor),
                       ),
                       IgnorePointer(
                         ignoring: ignoreContentClick,
@@ -1055,8 +682,8 @@ class DSOverlay {
                     ],
                   ),
                 );
-                return warpWidget != null
-                    ? warpWidget(dismissFunc, child)
+                return wrapBuilder != null
+                    ? wrapBuilder(dismissFunc, child)
                     : child;
               },
             ),
@@ -1068,13 +695,16 @@ class DSOverlay {
     return dismissFunc;
   }
 
-  ///显示一个Widget在屏幕上,该Widget可以跨多个页面存在
+  /// 显示一个Widget在屏幕上，该Widget可以跨多个页面存在
   ///
-  ///[builder] 生成需要显示的Widget的builder函数
-  ///[key] 代表此Overlay的一个凭证,凭此key可以删除当前key所定义的Widget,[remove]
-  ///[groupKey] 代表分组的key,主要用于[removeAll]和[remove]
-  ///[DSOverlayFutureFunc] 关闭函数,主动调用将会关闭此Overlay
-  ///这是个核心方法
+  /// [key] 代表此Overlay的一个凭证，凭此key可以删除当前key所定义的Widget
+  ///
+  /// [groupKey] 代表分组的key，主要用于[removeAll]和[remove]
+  ///
+  /// [builder] 生成需要显示的Widget的builder函数
+  ///
+  /// [DSOverlayFutureFunc] 关闭函数，主动调用将会关闭此Overlay
+  ///
   static DSOverlayFutureFunc showWidget({
     UniqueKey? key,
     String? groupKey,
@@ -1091,17 +721,17 @@ class DSOverlay {
     return cancel;
   }
 
-  ///
+  /// 移除
   static Future<void> remove(UniqueKey key, [String? groupKey]) async {
     dsOverlayManager.remove(groupKey ?? defaultKey, key);
   }
 
-  ///
+  /// 移除所有
   static void removeAll([String? groupKey]) {
     dsOverlayManager.removeAll(groupKey ?? defaultKey);
   }
 
-  ///
+  /// 清除所有
   static void cleanAll() {
     dsOverlayManager.cleanAll();
   }

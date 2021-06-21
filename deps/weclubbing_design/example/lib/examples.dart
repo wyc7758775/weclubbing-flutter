@@ -28,11 +28,11 @@ const List<ExampleModel> examples = [
     'Cell 单元格',
     DesignWidgetExamplePageKeys.designWidgetCellExample,
   ),
-  // ExampleModel(
-  //   'toast(轻提示)',
-  //   DesignWidgetExamplePageKeys.designWidgetToastExample,
-  // ),
-  //
+  ExampleModel(
+    'Toast 轻提示',
+    DesignWidgetExamplePageKeys.designWidgetToastExample,
+  ),
+
   // /// Form Components(表单组件)
   //
   // ExampleModel(
@@ -47,10 +47,10 @@ const List<ExampleModel> examples = [
   //   'checkbox 复选框',
   //   DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
   // ),
-  // ExampleModel(
-  //   'DatetimePicker 时间选择',
-  //   DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
-  // ),
+  ExampleModel(
+    'DatetimePicker 时间选择器',
+    DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  ),
   // ExampleModel(
   //   'Field 输入框',
   //   DesignWidgetExamplePageKeys.designWidgetFieldExample,
@@ -59,10 +59,10 @@ const List<ExampleModel> examples = [
   //   'PasswordInput 密码输入框',
   //   DesignWidgetExamplePageKeys.designWidgetPasswordInputExample,
   // ),
-  // ExampleModel(
-  //   'Picker 选择器',
-  //   DesignWidgetExamplePageKeys.designWidgetPickerExample,
-  // ),
+  ExampleModel(
+    'Picker 选择器',
+    DesignWidgetExamplePageKeys.designWidgetPickerExample,
+  ),
   // ExampleModel(
   //   'Radio单选框',
   //   DesignWidgetExamplePageKeys.designWidgetRadioExample,
@@ -75,10 +75,10 @@ const List<ExampleModel> examples = [
     'Search 搜索',
     DesignWidgetExamplePageKeys.designWidgetSearchExample,
   ),
-  // ExampleModel(
-  //   'Stepper 步进器',
-  //   DesignWidgetExamplePageKeys.designWidgetStepperExample,
-  // ),
+  ExampleModel(
+    'Stepper 步进器',
+    DesignWidgetExamplePageKeys.designWidgetStepperExample,
+  ),
   // ExampleModel(
   //   'Slider 滑块',
   //   DesignWidgetExamplePageKeys.designWidgetSliderExample,
@@ -101,10 +101,10 @@ const List<ExampleModel> examples = [
   //   'ActionSheet 动作面板',
   //   DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
   // ),
-  // ExampleModel(
-  //   'dialog 弹出框',
-  //   DesignWidgetExamplePageKeys.designWidgetDailogExample,
-  // ),
+  ExampleModel(
+    'Dialog 弹出框',
+    DesignWidgetExamplePageKeys.designWidgetDialogExample,
+  ),
   // ExampleModel(
   //   'dropdown_menu 下拉菜单',
   //   DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,
@@ -199,10 +199,10 @@ const List<ExampleModel> examples = [
     'NavBar 导航栏',
     DesignWidgetExamplePageKeys.designWidgetNavBarExample,
   ),
-  // ExampleModel(
-  //   'Sidebar 侧边导航',
-  //   DesignWidgetExamplePageKeys.designWidgetSidebarExample,
-  // ),
+  ExampleModel(
+    'Sidebar 侧边导航',
+    DesignWidgetExamplePageKeys.designWidgetSidebarExample,
+  ),
   ExampleModel(
     'TabView 标签页',
     DesignWidgetExamplePageKeys.designWidgetTabViewExample,

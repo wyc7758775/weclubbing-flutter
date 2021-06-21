@@ -355,7 +355,7 @@ class DSButtonThemeData with Diagnosticable {
       buttonPlainColor,
       buttonDisabledBackgroundColor,
       buttonDisabledColor,
-      buttonLoadingSpacer
+      buttonLoadingSpacer,
     ];
     return hashList(values);
   }

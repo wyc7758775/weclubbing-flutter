@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names
+
 part of 'overlay.dart';
 
 final GlobalKey<DSOverlayManagerState> _key =
@@ -11,19 +13,22 @@ DSOverlayManagerState get dsOverlayManager {
 
 ///
 class DSOverlayWidgetsBindingObserver with WidgetsBindingObserver {
+  /// 监听
   DSOverlayWidgetsBindingObserver._() : _listener = <DSOverlayPopTestFunc>[] {
     WidgetsBinding.instance!.addObserver(this);
   }
 
+  /// 监听
   final List<DSOverlayPopTestFunc> _listener;
 
+  /// 工厂
   static final DSOverlayWidgetsBindingObserver _singleton =
       DSOverlayWidgetsBindingObserver._();
 
-  ///
+  /// 工厂
   static DSOverlayWidgetsBindingObserver get singleton => _singleton;
 
-  ///
+  /// 路由出栈监听
   VoidCallback registerPopListener(DSOverlayPopTestFunc popTestFunc) {
     _listener.add(popTestFunc);
     return () {
@@ -31,22 +36,23 @@ class DSOverlayWidgetsBindingObserver with WidgetsBindingObserver {
     };
   }
 
+  /// 路由出栈
   @override
   Future<bool> didPopRoute() async {
     if (_listener.isNotEmpty) {
       final clone = _listener.reversed.toList(growable: false);
       for (final DSOverlayPopTestFunc popTest in clone) {
-        if (popTest()) return true;
+        if (popTest()) {
+          return true;
+        }
       }
     }
     return super.didPopRoute();
   }
 }
 
-/// ignore: non_constant_identifier_names
+/// 确保提前初始化，保证 [WidgetsBinding.instance.addObserver] 的顺序
 TransitionBuilder DSOverlayInit() {
-  // 确保提前初始化,保证WidgetsBinding.instance.addObserver(this);的顺序
-
   // ignore: unnecessary_statements
   DSOverlayWidgetsBindingObserver._singleton;
   return (_, Widget? child) {

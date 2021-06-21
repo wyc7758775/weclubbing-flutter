@@ -1,4 +1,6 @@
-part of 'loading.dart';
+import 'dart:math';
+
+import 'package:flutter/cupertino.dart';
 
 const double _kDefaultIndicatorRadius = 10.0;
 

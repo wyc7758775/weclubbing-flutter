@@ -35,7 +35,7 @@ class DSList extends StatefulWidget {
   /// [ScrollView.primary]
   final bool primary;
 
-  /// [ScrollView.padding]
+  /// [ScrollView.contentPadding]
   final EdgeInsetsGeometry? padding;
 
   /// 列表项固定高度

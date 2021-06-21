@@ -1,383 +1,328 @@
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart' as getx;
-// import 'dialog_styles.dart';
-//
-//
-//
-// ///对话框
-// class DSDialog {
-//   /// 弹出框
-//   static void showMessage({
-//     String? title,
-//     required String? message,
-//     String? cancelTitle,
-//     String? confirmTitle,
-//     DSDialogStyles? styles,
-//     Function? onCancel,
-//     Function? confirm,
-//     Widget? confirmWidget,
-//   }) {
-//     showDialog<dynamic>(
-//         context: getx.Get.context!,
-//         builder: (context) {
-//           return DSDialogView(
-//               title: title,
-//               message: message,
-//               cancelTitle: cancelTitle,
-//               confirmTitle: confirmTitle,
-//               styles: styles,
-//               onCancel: onCancel,
-//               confirm: confirm,
-//               confirmWidget: confirmWidget);
-//         });
-//   }
-//
-//   /// 弹出确认框
-//   static void showConfirm({
-//     String? title,
-//     required String? message,
-//     String? cancelTitle,
-//     String? confirmTitle,
-//     DSDialogStyles? styles,
-//     Function? onCancel,
-//     Function? confirm,
-//     Function? cancel,
-//     Widget? confirmWidget,
-//     Widget? cancelWidget,
-//   }) {
-//     showDialog<dynamic>(
-//         context: getx.Get.context!,
-//         builder: (context) {
-//           return DSDialogView(
-//             title: title,
-//             message: message,
-//             cancelTitle: cancelTitle,
-//             confirmTitle: confirmTitle,
-//             styles: styles,
-//             onCancel: onCancel,
-//             confirm: confirm,
-//             cancel: cancel,
-//             isConfirm: true,
-//             confirmWidget: confirmWidget,
-//             cancelWidget: cancelWidget,
-//           );
-//         });
-//   }
-//
-//   /// 弹出确认框
-//   static void showView({
-//     String? cancelTitle,
-//     String? confirmTitle,
-//     DSDialogStyles? styles,
-//     Function? onCancel,
-//     Function? confirm,
-//     Function? cancel,
-//     Widget? confirmWidget,
-//     Widget? cancelWidget,
-//     Widget? child,
-//   }) {
-//     showDialog<dynamic>(
-//         context: getx.Get.context!,
-//         builder: (context) {
-//           return DSDialogView(
-//             cancelTitle: cancelTitle,
-//             confirmTitle: confirmTitle,
-//             styles: styles,
-//             onCancel: onCancel,
-//             confirm: confirm,
-//             cancel: cancel,
-//             isConfirm: true,
-//             confirmWidget: confirmWidget,
-//             cancelWidget: cancelWidget,
-//             child: child,
-//           );
-//         });
-//   }
-//
-//   static void dismiss() {
-//     Navigator.pop(getx.Get.context!);
-//   }
-// }
-//
-// /// dialog 弹出框
-// class DSDialogView extends StatefulWidget {
-//   /// 子组件
-//   Widget? child;
-//
-//   /// 内容文字
-//   String? message;
-//
-//   /// 标题
-//   String? title;
-//
-//   /// 点遮罩层点击取消
-//   bool cancelOutsize;
-//
-//   /// 点击左按钮
-//   Function? cancel;
-//
-//   /// 点击右按钮
-//   Function? confirm;
-//
-//   /// 关闭时回调
-//   Function? onCancel;
-//
-//   /// 左按钮文字
-//   String? cancelTitle;
-//
-//   /// 右按钮文字
-//   String? confirmTitle;
-//
-//   /// 弹出窗样式
-//   DSDialogStyles? styles;
-//
-//   /// 是否确认对话框
-//   bool isConfirm;
-//
-//   ///自定义确认按钮
-//   Widget? confirmWidget;
-//
-//   ///自定义取消按钮
-//   Widget? cancelWidget;
-//
-//   DSDialogStyles get _styles => styles ?? DSDialogStyles();
-//
-//   /// 弹出框UI
-//   DSDialogView(
-//       {Key? key,
-//       this.child,
-//       this.message,
-//       this.title,
-//       this.cancelOutsize = true,
-//       this.confirm,
-//       this.cancel,
-//       this.onCancel,
-//       this.styles,
-//       this.isConfirm = false,
-//       this.cancelTitle,
-//       this.confirmTitle,
-//       this.confirmWidget,
-//       this.cancelWidget})
-//       : super(key: key);
-//
-//   @override
-//   _DSDialogViewState createState() => _DSDialogViewState();
-// }
-//
-// class _DSDialogViewState extends State<DSDialogView>
-//     with SingleTickerProviderStateMixin {
-//   AnimationController? controller;
-//   Animation<double>? animation;
-//   Animation<double>? curve;
-//
-//   @override
-//   void initState() {
-//     // TODO: implement initState
-//     super.initState();
-//
-//     controller = AnimationController(
-//         duration: const Duration(milliseconds: 200), vsync: this);
-//
-//     curve = CurvedAnimation(parent: controller!, curve: Curves.ease);
-//
-//     animation = Tween(begin: 0.0, end: 1.0).animate(curve!)
-//       ..addListener(() {
-//         setState(() {});
-//       });
-//
-//     controller!.addStatusListener((status) {
-//       if (status == AnimationStatus.dismissed) {
-//         close();
-//       }
-//     });
-//
-//     controller!.forward();
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return WillPopScope(
-//       onWillPop: _willPop,
-//       child: Material(
-//         //创建透明层
-//         type: MaterialType.transparency, //透明类型
-//         child: GestureDetector(
-//           onTap: () {
-//             if (widget.cancelOutsize) {
-//               dismiss();
-//             }
-//           },
-//           child: DSView(
-//             styles: DSViewStyles(
-//                 flexDirection: DSViewStylesFlexDirection.column,
-//                 justifyContent: DSViewStylesJustifyContent.center,
-//                 alignItems: DSViewStylesAlignItems.center,
-//                 backgroundColor: const Color(0x50000000)),
-//             children: [
-//               GestureDetector(
-//                 onTap: () {},
-//                 child: ScaleTransition(
-//                   scale: animation!,
-//                   alignment: Alignment.center,
-//                   child: AnimatedOpacity(
-//                     duration: const Duration(microseconds: 200),
-//                     opacity: animation!.value,
-//                     child: DSView(
-//                       styles: widget._styles.getContainerStyles(),
-//                       children: [
-//                         widget.child ??
-//                             DSView(
-//                               styles: DSViewStyles(
-//                                   flexDirection:
-//                                       DSViewStylesFlexDirection.column,
-//                                   padding: 20),
-//                               children: [
-//                                 if (widget.title != null)
-//                                   DSView(
-//                                     styles: DSViewStyles(
-//                                         justifyContent:
-//                                             DSViewStylesJustifyContent.center,
-//                                         height: 45),
-//                                     children: [
-//                                       DSTextView(
-//                                         text: widget.title,
-//                                         styles: widget._styles.getTitleStyles(),
-//                                       )
-//                                     ],
-//                                   ),
-//                                 DSView(
-//                                   styles: DSViewStyles(
-//                                       justifyContent:
-//                                           DSViewStylesJustifyContent.center,
-//                                       flexWrap: DSViewStylesFlexWrap.wrap,
-//                                       paddingVertical: 5),
-//                                   children: [
-//                                     DSTextView(
-//                                       text: widget.message,
-//                                       styles: widget._styles.getMessageStyles(),
-//                                     )
-//                                   ],
-//                                 ),
-//                               ],
-//                             ),
-//                         if (widget.isConfirm) getConfirm() else getAction()
-//                       ],
-//                     ),
-//                   ),
-//                 ),
-//               )
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   Future<bool> _willPop() async {
-//     dismiss();
-//     return true;
-//   }
-//
-//   void dismiss() {
-//     controller!.reverse();
-//   }
-//
-//   void close() {
-//     Navigator.pop(context);
-//     if (widget.onCancel != null) {
-//       widget.onCancel!();
-//     }
-//   }
-//
-//   Widget getAction() {
-//     return DSTouchable(
-//       onPress: () {
-//         if (widget.confirm != null) {
-//           widget.confirm!();
-//         } else {
-//           dismiss();
-//         }
-//       },
-//       child: DSView(
-//         styles: DSViewStyles(
-//             height: 50,
-//             justifyContent: DSViewStylesJustifyContent.center,
-//             alignItems: DSViewStylesAlignItems.center,
-//             justifyContentSize: DSViewStylesJustifyContentSize.max,
-//             flex: 1),
-//         children: [
-//           DSView(
-//             styles: DSViewStyles(
-//               flex: 1,
-//               borderTopWidth: widget.confirmWidget == null ? 1 : null,
-//               borderColor: Colors.grey[200],
-//               height: 50,
-//               justifyContent: DSViewStylesJustifyContent.center,
-//               alignItems: DSViewStylesAlignItems.center,
-//               justifyContentSize: DSViewStylesJustifyContentSize.max,
-//             ),
-//             children: [
-//               widget.confirmWidget ??
-//                   DSTextView(
-//                     text: widget.confirmTitle ?? "确认",
-//                     styles: widget._styles.getConfirmStyles(),
-//                   )
-//             ],
-//           )
-//         ],
-//       ),
-//     );
-//   }
-//
-//   Widget getConfirm() {
-//     return DSView(
-//       styles: DSViewStyles(
-//           height: 50,
-//           borderColor: Colors.grey[200],
-//           borderTopWidth: 1,
-//           alignItems: DSViewStylesAlignItems.center),
-//       children: [
-//         Expanded(
-//           child: DSTouchable(
-//             styles:
-//                 DSViewStyles(justifyContent: DSViewStylesJustifyContent.center),
-//             onPress: () {
-//               if (widget.cancel != null) {
-//                 widget.cancel!();
-//               } else {
-//                 dismiss();
-//               }
-//             },
-//             child: widget.cancelWidget ??
-//                 DSTextView(
-//                   text: widget.cancelTitle ?? "取消",
-//                   styles: widget._styles.getCancelStyles(),
-//                 ),
-//           ),
-//         ),
-//         DSView(
-//           styles: DSViewStyles(
-//               width: 1, backgroundColor: Colors.grey[200], height: 50),
-//         ),
-//         Expanded(
-//           child: DSTouchable(
-//             styles:
-//                 DSViewStyles(justifyContent: DSViewStylesJustifyContent.center),
-//             onPress: () {
-//               if (widget.confirm != null) {
-//                 widget.confirm!();
-//               } else {
-//                 dismiss();
-//               }
-//             },
-//             child: widget.confirmWidget ??
-//                 DSTextView(
-//                   text: widget.confirmTitle ?? "确认",
-//                   styles: widget._styles.getConfirmStyles(),
-//                 ),
-//           ),
-//         )
-//       ],
-//     );
-//   }
-// }
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../../theme/theme_2.dart';
+
+import '../button/button.dart';
+import '../overlay/overlay.dart';
+import '../text/text.dart';
+
+part 'dialog_theme.dart';
+
+/// 弹出框
+class DSDialog extends StatelessWidget {
+  /// 弹框键
+  static const String _dialogKey = '_dialogKey';
+
+  /// 弹框
+  static DSOverlayFutureFunc show({
+    String? titleText,
+    String? messageText,
+    String? labelText,
+    String cancelText = '取消',
+    String confirmText = '确定',
+    VoidCallback? onCancel,
+    VoidCallback? onConfirm,
+    TextStyle? titleTextStyle,
+    TextStyle? messageTextStyle,
+    TextStyle? labelTextStyle,
+    TextStyle? cancelTextStyle,
+    TextStyle? confirmTextStyle,
+    DSButtonThemeData? buttonThemeData,
+
+    /// [DSOverlay.showAnimationWidget]
+    DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
+    DSOverlayAnimation? contentAnimation = DSOverlayZoomInOutAnimation,
+    Color maskColor = const Color(0xB3000000),
+    Duration? duration,
+    Duration animationDuration = const Duration(milliseconds: 250),
+    Duration animationReverseDuration = const Duration(milliseconds: 250),
+    DSOverlayBackButtonBehavior backButtonBehavior =
+        DSOverlayBackButtonBehavior.ignore,
+    bool enableKeyboardSafeArea = false,
+    bool crossPage = false,
+    bool clickClose = true,
+    bool allowClick = false,
+    bool ignoreContentClick = false,
+    bool onlyOne = true,
+    DSOverlayFutureFunc? onCloseStart,
+    DSOverlayFutureFunc? onClose,
+    DSOverlayFutureFunc? onCloseEnd,
+  }) {
+    late VoidCallback _onCancel;
+    late VoidCallback _onConfirm;
+
+    Widget _builder(DSOverlayFutureFunc cancel) {
+      return DSDialog(
+        titleText: titleText,
+        messageText: messageText,
+        labelText: labelText,
+        cancelText: cancelText,
+        confirmText: confirmText,
+        onCancel: _onCancel,
+        onConfirm: _onConfirm,
+        titleTextStyle: titleTextStyle,
+        messageTextStyle: messageTextStyle,
+        labelTextStyle: labelTextStyle,
+        cancelTextStyle: cancelTextStyle,
+        confirmTextStyle: confirmTextStyle,
+        buttonThemeData: buttonThemeData,
+      );
+    }
+
+    Widget _contentAnimation(
+      AnimationController controller,
+      DSOverlayFutureFunc cancelFunc,
+      Widget child,
+    ) {
+      Widget _child = child;
+      if (contentAnimation != null) {
+        _child = contentAnimation(controller, cancelFunc, _child);
+      }
+      _child = Align(child: _child);
+      return SafeArea(child: _child);
+    }
+
+    final cancel = DSOverlay.showAnimationWidget(
+      builder: _builder,
+      groupKey: _dialogKey,
+      maskAnimation: maskAnimation,
+      contentAnimation: _contentAnimation,
+      maskColor: maskColor,
+      backButtonBehavior: backButtonBehavior,
+      duration: duration,
+      animationDuration: animationDuration,
+      animationReverseDuration: animationReverseDuration,
+      enableKeyboardSafeArea: enableKeyboardSafeArea,
+      crossPage: crossPage,
+      clickClose: clickClose,
+      allowClick: allowClick,
+      ignoreContentClick: ignoreContentClick,
+      onlyOne: onlyOne,
+      onCloseStart: onCloseStart,
+      onClose: onClose,
+      onCloseEnd: onCloseEnd,
+    );
+    _onCancel = () async {
+      await cancel();
+      if (onCancel != null) {
+        onCancel();
+      }
+    };
+    _onConfirm = () async {
+      await cancel();
+      if (onConfirm != null) {
+        onConfirm();
+      }
+    };
+    return cancel;
+  }
+
+  /// 构造
+  const DSDialog({
+    Key? key,
+    this.titleText,
+    this.messageText,
+    this.labelText,
+    this.cancelText = '取消',
+    this.confirmText = '确定',
+    this.onCancel,
+    this.onConfirm,
+    this.titleTextStyle,
+    this.messageTextStyle,
+    this.labelTextStyle,
+    this.cancelTextStyle,
+    this.confirmTextStyle,
+    this.buttonThemeData,
+  }) : super(key: key);
+
+  /// 标题文本
+  final String? titleText;
+
+  /// 内容文本
+  final String? messageText;
+
+  /// 说明文本文本
+  final String? labelText;
+
+  /// 取消按钮文本
+  final String cancelText;
+
+  /// 确认按钮文本
+  final String confirmText;
+
+  /// 点击取消按钮
+  final VoidCallback? onCancel;
+
+  /// 点击确认按钮
+  final VoidCallback? onConfirm;
+
+  /// 标题文本样式
+  final TextStyle? titleTextStyle;
+
+  /// 内容文本样式
+  final TextStyle? messageTextStyle;
+
+  /// 说明文本文本样式
+  final TextStyle? labelTextStyle;
+
+  /// 取消按钮文本文本样式
+  final TextStyle? cancelTextStyle;
+
+  /// 确认按钮文本文本样式
+  final TextStyle? confirmTextStyle;
+
+  /// 按钮主题
+  final DSButtonThemeData? buttonThemeData;
+
+  /// 是否含有内容
+  bool get hasContent => messageText != null || labelText != null;
+
+  @override
+  Widget build(BuildContext context) {
+    final _themeData = DSTheme.of(context);
+    final _dialogThemeData = DSDialogTheme.of(context);
+    final _buttonThemeData = DSButtonTheme.of(context)
+        .copyWith(
+          buttonMediumSizeHeight: _dialogThemeData.buttonHeight,
+          buttonNormalTypeBackgroundColor: _dialogThemeData.backgroundColor,
+          buttonNormalTypeHighlightColor: _dialogThemeData.buttonActiveColor,
+        )
+        .merge(buttonThemeData);
+    final _titleTextStyle = (_themeData.textThemeData.body ?? const TextStyle())
+        .copyWith(
+          color: _dialogThemeData.titleColor,
+          fontSize: _dialogThemeData.titleFontSize,
+        )
+        .merge(titleTextStyle);
+    final _messageTextStyle =
+        (_themeData.textThemeData.body ?? const TextStyle())
+            .copyWith(
+              color: _dialogThemeData.messageColor,
+              fontSize: _dialogThemeData.messageFontSize,
+            )
+            .merge(messageTextStyle);
+    final _labelTextStyle = (_themeData.textThemeData.body ?? const TextStyle())
+        .copyWith(
+          color: _dialogThemeData.labelColor,
+          fontSize: _dialogThemeData.labelFontSize,
+        )
+        .merge(labelTextStyle);
+    final _cancelTextStyle =
+        (_themeData.textThemeData.body ?? const TextStyle())
+            .copyWith(
+              color: _dialogThemeData.cancelButtonColor,
+              fontSize: _dialogThemeData.cancelButtonFontSize,
+            )
+            .merge(cancelTextStyle);
+    final _confirmTextStyle =
+        (_themeData.textThemeData.body ?? const TextStyle())
+            .copyWith(
+              color: _dialogThemeData.confirmButtonColor,
+              fontSize: _dialogThemeData.confirmButtonFontSize,
+            )
+            .merge(confirmTextStyle);
+    return Container(
+      width: _dialogThemeData.width,
+      decoration: BoxDecoration(
+        color: _dialogThemeData.backgroundColor,
+        borderRadius: BorderRadius.circular(_dialogThemeData.borderRadius ?? 0),
+      ),
+      constraints: hasContent
+          ? BoxConstraints(
+              minHeight: _dialogThemeData.minHeight ?? 0,
+            )
+          : null,
+      clipBehavior: Clip.hardEdge,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (titleText != null)
+            Container(
+              width: _dialogThemeData.width,
+              height: _dialogThemeData.titleHeight,
+              padding: _dialogThemeData.titlePadding,
+              alignment: Alignment.center,
+              child: DSText(
+                data: titleText,
+                maxLines: 1,
+                style: _titleTextStyle,
+              ),
+            ),
+          if (hasContent)
+            Container(
+              width: _dialogThemeData.width,
+              constraints: BoxConstraints(
+                minHeight: (_dialogThemeData.minHeight ?? 0) -
+                    (_dialogThemeData.titleHeight ?? 0) -
+                    (_dialogThemeData.buttonHeight ?? 0),
+              ),
+              padding: _dialogThemeData.contentPadding,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (messageText != null)
+                    DSText(
+                      data: messageText,
+                      style: _messageTextStyle,
+                    ),
+                  if (labelText != null)
+                    Padding(
+                      padding: _dialogThemeData.labelPadding ?? EdgeInsets.zero,
+                      child: DSText(
+                        data: labelText,
+                        style: _labelTextStyle,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          Container(
+            width: (_dialogThemeData.width ?? 0) -
+                (_dialogThemeData.contentPadding?.horizontal ?? 0),
+            height: _dialogThemeData.borderWidth,
+            color: _dialogThemeData.borderColor,
+          ),
+          DSButtonTheme(
+            data: _buttonThemeData,
+            child: SizedBox(
+              width: _dialogThemeData.width,
+              height: _dialogThemeData.buttonHeight,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: DSButton(
+                      round: false,
+                      text: cancelText,
+                      mainAxisSize: MainAxisSize.max,
+                      onPress: onCancel,
+                      textStyle: _cancelTextStyle,
+                    ),
+                  ),
+                  Container(
+                    color: _dialogThemeData.buttonSplitColor,
+                    width: _dialogThemeData.borderWidth,
+                    height: _dialogThemeData.buttonSplitHeight,
+                  ),
+                  Expanded(
+                    child: DSButton(
+                      round: false,
+                      text: confirmText,
+                      mainAxisSize: MainAxisSize.max,
+                      onPress: onConfirm,
+                      textStyle: _confirmTextStyle,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
