@@ -64,7 +64,6 @@ class DSDatetimePicker extends StatefulWidget {
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
     DSOverlayAnimation? contentAnimation = DSOverlaySlideUpDownAnimation,
-    AlignmentGeometry? align,
     Color maskColor = const Color(0xB3000000),
     Duration? duration,
     Duration animationDuration = const Duration(milliseconds: 250),

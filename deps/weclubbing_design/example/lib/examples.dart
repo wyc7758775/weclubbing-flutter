@@ -101,10 +101,10 @@ const List<ExampleModel> examples = [
   //   'ActionSheet 动作面板',
   //   DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
   // ),
-  // ExampleModel(
-  //   'dialog 弹出框',
-  //   DesignWidgetExamplePageKeys.designWidgetDailogExample,
-  // ),
+  ExampleModel(
+    'Dialog 弹出框',
+    DesignWidgetExamplePageKeys.designWidgetDialogExample,
+  ),
   // ExampleModel(
   //   'dropdown_menu 下拉菜单',
   //   DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,

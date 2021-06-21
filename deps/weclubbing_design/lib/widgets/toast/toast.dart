@@ -67,7 +67,7 @@ class DSToast {
     DSToastThemeData? toastThemeData,
 
     /// [DSOverlay.showAnimationWidget]
-    DSOverlayAnimation? maskAnimation,
+    DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
     DSOverlayAnimation? contentAnimation,
     AlignmentGeometry? align,
     Color maskColor = Colors.transparent,
@@ -100,20 +100,20 @@ class DSToast {
         ? DSOverlayBackButtonBehavior.ignore
         : DSOverlayBackButtonBehavior.close;
     // 动画
-    DSOverlayAnimation? _maskAnimation = maskAnimation;
+    DSOverlayAnimation? __contentAnimation = contentAnimation;
     // 位置
     AlignmentGeometry? _align = align;
     switch (_position) {
       case DSToastPosition.top:
-        _maskAnimation ??= DSOverlaySlideDownUpAnimation;
+        __contentAnimation ??= DSOverlaySlideDownUpAnimation;
         _align ??= const Alignment(0, -0.8);
         break;
       case DSToastPosition.center:
-        _maskAnimation ??= DSOverlayFadeAnimation;
+        __contentAnimation ??= DSOverlayFadeAnimation;
         _align ??= const Alignment(0, 0);
         break;
       case DSToastPosition.bottom:
-        _maskAnimation ??= DSOverlaySlideUpDownAnimation;
+        __contentAnimation ??= DSOverlaySlideUpDownAnimation;
         _align ??= const Alignment(0, 0.8);
         break;
     }
@@ -136,8 +136,8 @@ class DSToast {
       Widget child,
     ) {
       Widget _child = child;
-      if (contentAnimation != null) {
-        _child = contentAnimation(controller, cancelFunc, _child);
+      if (__contentAnimation != null) {
+        _child = __contentAnimation(controller, cancelFunc, _child);
       }
       if (_align != null) {
         _child = Align(alignment: _align, child: _child);
@@ -148,7 +148,7 @@ class DSToast {
     return DSOverlay.showAnimationWidget(
       builder: _builder,
       groupKey: toastKey,
-      maskAnimation: _maskAnimation,
+      maskAnimation: maskAnimation,
       contentAnimation: _contentAnimation,
       maskColor: maskColor,
       backButtonBehavior: _backButtonBehavior,

@@ -35,6 +35,97 @@ Widget DSOverlaySlideUpDownAnimation(
       child: child,
     );
 
+/// 缩放动画
+Widget DSOverlayZoomInOutAnimation(
+  AnimationController controller,
+  DSOverlayFutureFunc cancelFunc,
+  Widget child,
+) =>
+    _DSOverlayZoomAnimation(
+      controller: controller,
+      child: child,
+    );
+
+/// 反向缩放动画
+Widget DSOverlayZoomOutInAnimation(
+  AnimationController controller,
+  DSOverlayFutureFunc cancelFunc,
+  Widget child,
+) =>
+    _DSOverlayZoomAnimation(
+      controller: controller,
+      reverse: true,
+      child: child,
+    );
+
+/// 缩放动画
+class _DSOverlayZoomAnimation extends StatefulWidget {
+  /// 子部件
+  final Widget child;
+
+  /// 反转
+  final bool reverse;
+
+  /// 动画控制器
+  final AnimationController controller;
+
+  /// 构造
+  const _DSOverlayZoomAnimation({
+    Key? key,
+    required this.controller,
+    this.reverse = false,
+    required this.child,
+  }) : super(key: key);
+
+  @override
+  _DSOverlayZoomAnimationState createState() => _DSOverlayZoomAnimationState();
+}
+
+/// 缩放动画
+class _DSOverlayZoomAnimationState extends State<_DSOverlayZoomAnimation>
+    with SingleTickerProviderStateMixin {
+  ///
+  static final Tween<double> reverseTweenScale = Tween<double>(
+    begin: 2,
+    end: 1,
+  );
+
+  ///
+  static final Tween<double> tweenScale = Tween<double>(
+    begin: 0,
+    end: 1,
+  );
+
+  ///
+  late final Animation<double> animation;
+
+  ///
+  late final Animation<double> animationScale;
+
+  @override
+  void initState() {
+    animation =
+        CurvedAnimation(parent: widget.controller, curve: Curves.decelerate);
+    animationScale =
+        (widget.reverse ? reverseTweenScale : tweenScale).animate(animation);
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: widget.controller,
+      builder: (_, child) {
+        return Transform.scale(
+          scale: animationScale.value,
+          child: child,
+        );
+      },
+      child: widget.child,
+    );
+  }
+}
+
 /// 滑动动画
 class _DSOverlaySlideAnimation extends StatefulWidget {
   /// 子部件
