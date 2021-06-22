@@ -18,6 +18,7 @@ class DSThemeData with Diagnosticable {
     DSPickerThemeData? pickerThemeData,
     DSDialogThemeData? dialogThemeData,
     DSActionSheetThemeData? actionSheetThemeData,
+    DSSwitchThemeData? switchThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -37,6 +38,7 @@ class DSThemeData with Diagnosticable {
       dialogThemeData: dialogThemeData ?? DSThemeData.light().dialogThemeData,
       actionSheetThemeData:
           actionSheetThemeData ?? DSThemeData.light().actionSheetThemeData,
+      switchThemeData: switchThemeData ?? DSThemeData.light().switchThemeData,
     );
   }
 
@@ -55,12 +57,13 @@ class DSThemeData with Diagnosticable {
     required this.pickerThemeData,
     required this.dialogThemeData,
     required this.actionSheetThemeData,
+    required this.switchThemeData,
   });
 
   /// 系统主题
   final ThemeData systemThemeData;
 
-  /// 色系
+  /// 色系主题
   final DSColorSchemeData colorSchemeData;
 
   /// 文本主题
@@ -90,11 +93,14 @@ class DSThemeData with Diagnosticable {
   /// 选择器主题
   final DSPickerThemeData pickerThemeData;
 
-  /// 对话框
+  /// 对话框主题
   final DSDialogThemeData dialogThemeData;
 
-  /// 动作面板
+  /// 动作面板主题
   final DSActionSheetThemeData actionSheetThemeData;
+
+  /// 开关主题
+  final DSSwitchThemeData switchThemeData;
 
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
@@ -111,6 +117,7 @@ class DSThemeData with Diagnosticable {
         pickerThemeData: const DSPickerThemeData.light(),
         dialogThemeData: const DSDialogThemeData.light(),
         actionSheetThemeData: const DSActionSheetThemeData.light(),
+        switchThemeData: const DSSwitchThemeData.light(),
       );
 
   /// 暗黑
@@ -128,6 +135,7 @@ class DSThemeData with Diagnosticable {
         pickerThemeData: const DSPickerThemeData.dark(),
         dialogThemeData: const DSDialogThemeData.dark(),
         actionSheetThemeData: const DSActionSheetThemeData.dark(),
+        switchThemeData: const DSSwitchThemeData.dark(),
       );
 
   /// 回退
@@ -149,6 +157,7 @@ class DSThemeData with Diagnosticable {
     DSPickerThemeData? pickerThemeData,
     DSDialogThemeData? dialogThemeData,
     DSActionSheetThemeData? actionSheetThemeData,
+    DSSwitchThemeData? switchThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -164,6 +173,7 @@ class DSThemeData with Diagnosticable {
       pickerThemeData: pickerThemeData ?? this.pickerThemeData,
       dialogThemeData: dialogThemeData ?? this.dialogThemeData,
       actionSheetThemeData: actionSheetThemeData ?? this.actionSheetThemeData,
+      switchThemeData: switchThemeData ?? this.switchThemeData,
     );
   }
 
@@ -194,6 +204,8 @@ class DSThemeData with Diagnosticable {
           DSDialogThemeData.lerp(a.dialogThemeData, b.dialogThemeData, t),
       actionSheetThemeData: DSActionSheetThemeData.lerp(
           a.actionSheetThemeData, b.actionSheetThemeData, t),
+      switchThemeData:
+          DSSwitchThemeData.lerp(a.switchThemeData, b.switchThemeData, t),
     );
   }
 
@@ -216,7 +228,8 @@ class DSThemeData with Diagnosticable {
         other.toastThemeData == toastThemeData &&
         other.pickerThemeData == pickerThemeData &&
         other.dialogThemeData == dialogThemeData &&
-        other.actionSheetThemeData == actionSheetThemeData;
+        other.actionSheetThemeData == actionSheetThemeData &&
+        other.switchThemeData == switchThemeData;
   }
 
   /// 哈希码

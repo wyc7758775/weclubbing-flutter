@@ -13,6 +13,7 @@ import '../widgets/loading/loading.dart';
 import '../widgets/nav_bar/nav_bar.dart';
 import '../widgets/overlay/overlay.dart';
 import '../widgets/picker/picker.dart';
+import '../widgets/switch/switch.dart';
 import '../widgets/text/text.dart';
 import '../widgets/toast/toast.dart';
 import '../widgets/touchable/touchable.dart';

@@ -61,7 +61,6 @@ class DSToast extends StatelessWidget {
     DSOverlayBuilder? loadingBuilder,
     EdgeInsetsGeometry? padding,
     TextStyle? textStyle,
-    DSToastThemeData? toastThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -123,7 +122,6 @@ class DSToast extends StatelessWidget {
         loadingBuilder: loadingBuilder,
         padding: padding,
         textStyle: textStyle,
-        toastThemeData: toastThemeData,
       );
     }
 
@@ -174,7 +172,6 @@ class DSToast extends StatelessWidget {
     this.loadingBuilder,
     this.padding,
     this.textStyle,
-    this.toastThemeData,
   }) : super(key: key);
 
   /// 取消
@@ -198,15 +195,12 @@ class DSToast extends StatelessWidget {
   /// 文本样式
   final TextStyle? textStyle;
 
-  /// 主题
-  final DSToastThemeData? toastThemeData;
-
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final _themeData = DSTheme.of(context);
-        final _toastThemeData = DSToastTheme.of(context).merge(toastThemeData);
+        final _toastThemeData = DSToastTheme.of(context);
         final _textStyle = (_themeData.textThemeData.body ?? const TextStyle())
             .copyWith(
                 fontSize: _toastThemeData.textFontSize,

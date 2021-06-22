@@ -59,7 +59,6 @@ class DSDatetimePicker extends StatefulWidget {
     TextStyle? confirmTextStyle,
     DSButtonThemeData? buttonThemeData,
     DSLoadingThemeData? loadingThemeData,
-    DSPickerThemeData? pickerThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -106,7 +105,6 @@ class DSDatetimePicker extends StatefulWidget {
         confirmTextStyle: confirmTextStyle,
         buttonThemeData: buttonThemeData,
         loadingThemeData: loadingThemeData,
-        pickerThemeData: pickerThemeData,
       );
     }
 
@@ -501,7 +499,6 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
       confirmTextStyle: widget.confirmTextStyle,
       buttonThemeData: widget.buttonThemeData,
       loadingThemeData: widget.loadingThemeData,
-      pickerThemeData: widget.pickerThemeData,
     );
   }
 

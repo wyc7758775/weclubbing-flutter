@@ -27,7 +27,6 @@ class DSPickerCascade extends StatefulWidget {
     TextStyle? confirmTextStyle,
     DSButtonThemeData? buttonThemeData,
     DSLoadingThemeData? loadingThemeData,
-    DSPickerThemeData? pickerThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -74,7 +73,6 @@ class DSPickerCascade extends StatefulWidget {
         confirmTextStyle: confirmTextStyle,
         buttonThemeData: buttonThemeData,
         loadingThemeData: loadingThemeData,
-        pickerThemeData: pickerThemeData,
       );
     }
 
@@ -149,7 +147,6 @@ class DSPickerCascade extends StatefulWidget {
     this.confirmTextStyle,
     this.buttonThemeData,
     this.loadingThemeData,
-    this.pickerThemeData,
   })  : assert(level >= 1),
         assert(data.length >= level),
         assert(itemHeight > 0),
@@ -215,9 +212,6 @@ class DSPickerCascade extends StatefulWidget {
 
   /// 加载主题
   final DSLoadingThemeData? loadingThemeData;
-
-  /// 自定义主题
-  final DSPickerThemeData? pickerThemeData;
 
   @override
   _DSPickerCascade createState() => _DSPickerCascade();
@@ -292,7 +286,6 @@ class _DSPickerCascade extends State<DSPickerCascade> {
       onConfirm: widget.onConfirm,
       onCancel: widget.onCancel,
       onChange: handleChanged,
-      pickerThemeData: widget.pickerThemeData,
     );
   }
 

@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 
 import '../../theme/theme_2.dart';
 
-import '../text/text.dart';
 import '../button/button.dart';
 import '../overlay/overlay.dart';
+import '../text/text.dart';
 
 part 'action_sheet_item.dart';
 
@@ -29,12 +29,11 @@ class DSActionSheet extends StatelessWidget {
     String? cancelText,
     bool fullWidth = false,
     VoidCallback? onCancel,
-    Function(DSActionSheetItem actionSheetItem, int index)? onSelect,
+    DSActionSheetCallback? onSelect,
     TextStyle? textStyle,
     TextStyle? titleTextStyle,
     TextStyle? cancelTextStyle,
     DSButtonThemeData? buttonThemeData,
-    DSActionSheetThemeData? actionSheetThemeData,
     Widget? child,
 
     /// [DSOverlay.showAnimationWidget]
@@ -56,8 +55,8 @@ class DSActionSheet extends StatelessWidget {
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
   }) {
-    // late DSPickerCallback _onCancel;
-    // late DSPickerCallback _onConfirm;
+    late VoidCallback _onCancel;
+    late DSActionSheetCallback _onSelect;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
       return DSActionSheet(
@@ -65,13 +64,12 @@ class DSActionSheet extends StatelessWidget {
         titleText: titleText,
         cancelText: cancelText,
         fullWidth: fullWidth,
-        onCancel: onCancel,
-        onSelect: onSelect,
+        onCancel: _onCancel,
+        onSelect: _onSelect,
         textStyle: textStyle,
         titleTextStyle: titleTextStyle,
         cancelTextStyle: cancelTextStyle,
         buttonThemeData: buttonThemeData,
-        actionSheetThemeData: actionSheetThemeData,
         child: child,
       );
     }
@@ -109,18 +107,18 @@ class DSActionSheet extends StatelessWidget {
       onClose: onClose,
       onCloseEnd: onCloseEnd,
     );
-    // _onCancel = (v, i) async {
-    //   await cancel();
-    //   if (onCancel != null) {
-    //     onCancel(v, i);
-    //   }
-    // };
-    // _onConfirm = (v, i) async {
-    //   await cancel();
-    //   if (onConfirm != null) {
-    //     onConfirm(v, i);
-    //   }
-    // };
+    _onCancel = () async {
+      await cancel();
+      if (onCancel != null) {
+        onCancel();
+      }
+    };
+    _onSelect = (v, i) async {
+      await cancel();
+      if (onSelect != null) {
+        onSelect(v, i);
+      }
+    };
     return cancel;
   }
 
@@ -137,7 +135,6 @@ class DSActionSheet extends StatelessWidget {
     this.titleTextStyle,
     this.cancelTextStyle,
     this.buttonThemeData,
-    this.actionSheetThemeData,
     this.child,
   }) : super(key: key);
 
@@ -157,7 +154,7 @@ class DSActionSheet extends StatelessWidget {
   final VoidCallback? onCancel;
 
   /// 选中选项回调
-  final Function(DSActionSheetItem actionSheetItem, int index)? onSelect;
+  final DSActionSheetCallback? onSelect;
 
   /// 选项文本样式
   final TextStyle? textStyle;
@@ -170,9 +167,6 @@ class DSActionSheet extends StatelessWidget {
 
   /// 按钮主题
   final DSButtonThemeData? buttonThemeData;
-
-  /// 自定义主题
-  final DSActionSheetThemeData? actionSheetThemeData;
 
   /// 自定义内容
   final Widget? child;

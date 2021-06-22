@@ -200,8 +200,8 @@ class DSButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enable = !disabled && !loading;
-    final buttonThemeData = DSButtonTheme.of(context);
     final themeData = DSTheme.of(context);
+    final buttonThemeData = DSButtonTheme.of(context);
 
     Color? primaryColor;
     Color? highlightColor;

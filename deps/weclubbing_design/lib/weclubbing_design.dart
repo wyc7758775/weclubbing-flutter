@@ -98,12 +98,10 @@ export 'widgets/picker/picker.dart';
 // export 'widgets/stepper/stepper.dart';
 // export 'widgets/stepper/stepper_styles.dart';
 // export 'widgets/stepper/stepper_theme.dart';
-//
-// /// Switch 开关
-// export 'widgets/switch/switch_theme.dart';
-// export 'widgets/switch/switch_styles.dart';
-// export 'widgets/switch/switch.dart';
-//
+
+/// Switch 开关
+export 'widgets/switch/switch.dart';
+
 // /// Overlay 弹出层
 // export 'widgets/overlay/overlay.dart';
 //

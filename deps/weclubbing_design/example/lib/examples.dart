@@ -83,10 +83,10 @@ const List<ExampleModel> examples = [
   //   'Slider 滑块',
   //   DesignWidgetExamplePageKeys.designWidgetSliderExample,
   // ),
-  // ExampleModel(
-  //   'Switch 开关',
-  //   DesignWidgetExamplePageKeys.designWidgetSwitchExample,
-  // ),
+  ExampleModel(
+    'Switch 开关',
+    DesignWidgetExamplePageKeys.designWidgetSwitchExample,
+  ),
   // ExampleModel(
   //   'Popup 弹出层',
   //   DesignWidgetExamplePageKeys.designWidgetPopupExample,
