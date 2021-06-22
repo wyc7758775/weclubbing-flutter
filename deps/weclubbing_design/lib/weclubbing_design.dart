@@ -131,15 +131,11 @@ export 'widgets/dialog/dialog.dart';
 // export 'widgets/uploader/uploader_theme.dart';
 // export 'widgets/uploader/uploader_styles.dart';
 // export 'widgets/uploader/uploader.dart';
-//
-// /// Action Components(反馈组件)
-//
-// /// ActionSheet 动作面板
-// export 'widgets/action_sheet/action_sheet.dart';
-// export 'widgets/action_sheet/action_sheet_styles.dart';
-// export 'widgets/action_sheet/action_sheet_theme.dart';
-// export 'widgets/action_sheet/action_sheet_model_styles.dart';
-// export 'widgets/action_sheet/action_sheet_model_theme.dart';
+
+/// Action Components(反馈组件)
+
+/// ActionSheet 动作面板
+export 'widgets/action_sheet/action_sheet.dart';
 
 /// Loading 加载图标
 export 'widgets/loading/loading.dart';

@@ -76,7 +76,7 @@ class DSButton extends StatelessWidget {
     this.onLongPress,
     this.touchableThemeData,
     this.loadingThemeData,
-    this.child,
+    this.children,
   }) : super(key: key);
 
   /// 类型
@@ -193,8 +193,8 @@ class DSButton extends StatelessWidget {
   /// 加载主题
   final DSLoadingThemeData? loadingThemeData;
 
-  /// 按钮资源色
-  final Widget? child;
+  /// 按钮子元素
+  final List<Widget>? children;
 
   /// 渲染
   @override
@@ -346,8 +346,8 @@ class DSButton extends StatelessWidget {
                       text: loadingText,
                       textWidget: loadingTextWidget),
                 )
-            else if (child != null)
-              child!
+            else if (children != null && children!.isNotEmpty)
+              ...children!
             else
               DSText(data: text, style: _textStyle),
           ],

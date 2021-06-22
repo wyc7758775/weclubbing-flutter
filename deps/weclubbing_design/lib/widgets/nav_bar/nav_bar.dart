@@ -223,11 +223,13 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       child: DSButton(
         size: DSButtonSize.small,
         onPress: () => handleLeadingPress(context),
-        child: DSIcon(
-          DSIcons.arrowLeft,
-          size: navBarThemeData.navBarLeadingIconSize,
-          color: navBarThemeData.navBarLeadingIconColor,
-        ),
+        children: [
+          DSIcon(
+            DSIcons.arrowLeft,
+            size: navBarThemeData.navBarLeadingIconSize,
+            color: navBarThemeData.navBarLeadingIconColor,
+          ),
+        ],
       ),
     );
   }

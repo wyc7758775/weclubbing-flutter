@@ -17,6 +17,7 @@ class DSThemeData with Diagnosticable {
     DSToastThemeData? toastThemeData,
     DSPickerThemeData? pickerThemeData,
     DSDialogThemeData? dialogThemeData,
+    DSActionSheetThemeData? actionSheetThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -34,10 +35,12 @@ class DSThemeData with Diagnosticable {
       toastThemeData: toastThemeData ?? DSThemeData.light().toastThemeData,
       pickerThemeData: pickerThemeData ?? DSThemeData.light().pickerThemeData,
       dialogThemeData: dialogThemeData ?? DSThemeData.light().dialogThemeData,
+      actionSheetThemeData:
+          actionSheetThemeData ?? DSThemeData.light().actionSheetThemeData,
     );
   }
 
-  ///
+  /// 主题数据
   const DSThemeData.raw({
     required this.systemThemeData,
     required this.colorSchemeData,
@@ -51,6 +54,7 @@ class DSThemeData with Diagnosticable {
     required this.toastThemeData,
     required this.pickerThemeData,
     required this.dialogThemeData,
+    required this.actionSheetThemeData,
   });
 
   /// 系统主题
@@ -89,6 +93,9 @@ class DSThemeData with Diagnosticable {
   /// 对话框
   final DSDialogThemeData dialogThemeData;
 
+  /// 动作面板
+  final DSActionSheetThemeData actionSheetThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
@@ -103,6 +110,7 @@ class DSThemeData with Diagnosticable {
         toastThemeData: const DSToastThemeData.light(),
         pickerThemeData: const DSPickerThemeData.light(),
         dialogThemeData: const DSDialogThemeData.light(),
+        actionSheetThemeData: const DSActionSheetThemeData.light(),
       );
 
   /// 暗黑
@@ -115,10 +123,11 @@ class DSThemeData with Diagnosticable {
         cellGroupThemeData: const DSCellGroupThemeData.dark(),
         cellThemeData: const DSCellThemeData.dark(),
         loadingThemeData: const DSLoadingThemeData.dark(),
-        navBarThemeData: const DSNavBarThemeData.light(),
+        navBarThemeData: const DSNavBarThemeData.dark(),
         toastThemeData: const DSToastThemeData.dark(),
         pickerThemeData: const DSPickerThemeData.dark(),
         dialogThemeData: const DSDialogThemeData.dark(),
+        actionSheetThemeData: const DSActionSheetThemeData.dark(),
       );
 
   /// 回退
@@ -139,6 +148,7 @@ class DSThemeData with Diagnosticable {
     DSToastThemeData? toastThemeData,
     DSPickerThemeData? pickerThemeData,
     DSDialogThemeData? dialogThemeData,
+    DSActionSheetThemeData? actionSheetThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -153,6 +163,7 @@ class DSThemeData with Diagnosticable {
       toastThemeData: toastThemeData ?? this.toastThemeData,
       pickerThemeData: pickerThemeData ?? this.pickerThemeData,
       dialogThemeData: dialogThemeData ?? this.dialogThemeData,
+      actionSheetThemeData: actionSheetThemeData ?? this.actionSheetThemeData,
     );
   }
 
@@ -181,6 +192,8 @@ class DSThemeData with Diagnosticable {
           DSPickerThemeData.lerp(a.pickerThemeData, b.pickerThemeData, t),
       dialogThemeData:
           DSDialogThemeData.lerp(a.dialogThemeData, b.dialogThemeData, t),
+      actionSheetThemeData: DSActionSheetThemeData.lerp(
+          a.actionSheetThemeData, b.actionSheetThemeData, t),
     );
   }
 
@@ -202,7 +215,8 @@ class DSThemeData with Diagnosticable {
         other.navBarThemeData == navBarThemeData &&
         other.toastThemeData == toastThemeData &&
         other.pickerThemeData == pickerThemeData &&
-        other.dialogThemeData == dialogThemeData;
+        other.dialogThemeData == dialogThemeData &&
+        other.actionSheetThemeData == actionSheetThemeData;
   }
 
   /// 哈希码
@@ -221,6 +235,7 @@ class DSThemeData with Diagnosticable {
       toastThemeData,
       pickerThemeData,
       dialogThemeData,
+      actionSheetThemeData,
     ];
     return hashList(values);
   }
@@ -272,6 +287,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSDialogThemeData>(
         'dialogThemeData', dialogThemeData,
         defaultValue: defaultData.dialogThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSActionSheetThemeData>(
+        'actionSheetThemeData', actionSheetThemeData,
+        defaultValue: defaultData.actionSheetThemeData,
         level: DiagnosticLevel.debug));
   }
 }

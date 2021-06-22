@@ -96,11 +96,11 @@ const List<ExampleModel> examples = [
   //   DesignWidgetExamplePageKeys.designWidgetUploaderExample,
   // ),
   //
-  // /// Action Components(反馈组件)
-  // ExampleModel(
-  //   'ActionSheet 动作面板',
-  //   DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
-  // ),
+  /// Action Components(反馈组件)
+  ExampleModel(
+    'ActionSheet 动作面板',
+    DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
+  ),
   ExampleModel(
     'Dialog 弹出框',
     DesignWidgetExamplePageKeys.designWidgetDialogExample,
