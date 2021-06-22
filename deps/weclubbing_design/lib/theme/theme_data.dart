@@ -16,6 +16,7 @@ class DSThemeData with Diagnosticable {
     DSNavBarThemeData? navBarThemeData,
     DSToastThemeData? toastThemeData,
     DSPickerThemeData? pickerThemeData,
+    DSFieldThemeData? fieldThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -32,6 +33,7 @@ class DSThemeData with Diagnosticable {
       navBarThemeData: navBarThemeData ?? DSThemeData.light().navBarThemeData,
       toastThemeData: toastThemeData ?? DSThemeData.light().toastThemeData,
       pickerThemeData: pickerThemeData ?? DSThemeData.light().pickerThemeData,
+      fieldThemeData: fieldThemeData ?? DSThemeData.light().fieldThemeData,
     );
   }
 
@@ -48,6 +50,7 @@ class DSThemeData with Diagnosticable {
     required this.navBarThemeData,
     required this.toastThemeData,
     required this.pickerThemeData,
+    required this.fieldThemeData,
   });
 
   /// 系统主题
@@ -83,6 +86,9 @@ class DSThemeData with Diagnosticable {
   /// 选择器主题
   final DSPickerThemeData pickerThemeData;
 
+  /// 输入框主题
+  final DSFieldThemeData fieldThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
@@ -96,6 +102,7 @@ class DSThemeData with Diagnosticable {
         navBarThemeData: const DSNavBarThemeData.light(),
         toastThemeData: const DSToastThemeData.light(),
         pickerThemeData: const DSPickerThemeData.light(),
+        fieldThemeData: const DSFieldThemeData.light(),
       );
 
   /// 暗黑
@@ -111,6 +118,7 @@ class DSThemeData with Diagnosticable {
         navBarThemeData: const DSNavBarThemeData.light(),
         toastThemeData: const DSToastThemeData.dark(),
         pickerThemeData: const DSPickerThemeData.dark(),
+        fieldThemeData: const DSFieldThemeData.dark(),
       );
 
   /// 回退
@@ -130,6 +138,7 @@ class DSThemeData with Diagnosticable {
     DSNavBarThemeData? navBarThemeData,
     DSToastThemeData? toastThemeData,
     DSPickerThemeData? pickerThemeData,
+    DSFieldThemeData? fieldThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -143,6 +152,7 @@ class DSThemeData with Diagnosticable {
       navBarThemeData: navBarThemeData ?? this.navBarThemeData,
       toastThemeData: toastThemeData ?? this.toastThemeData,
       pickerThemeData: pickerThemeData ?? this.pickerThemeData,
+      fieldThemeData: fieldThemeData ?? this.fieldThemeData,
     );
   }
 
@@ -169,6 +179,7 @@ class DSThemeData with Diagnosticable {
           DSToastThemeData.lerp(a.toastThemeData, b.toastThemeData, t),
       pickerThemeData:
           DSPickerThemeData.lerp(a.pickerThemeData, b.pickerThemeData, t),
+      fieldThemeData: DSFieldThemeData.lerp(a.fieldThemeData, b.fieldThemeData, t),
     );
   }
 
@@ -189,7 +200,8 @@ class DSThemeData with Diagnosticable {
         other.loadingThemeData == loadingThemeData &&
         other.navBarThemeData == navBarThemeData &&
         other.toastThemeData == toastThemeData &&
-        other.pickerThemeData == pickerThemeData;
+        other.pickerThemeData == pickerThemeData&&
+        other.fieldThemeData == fieldThemeData;
   }
 
   /// 哈希码
@@ -207,6 +219,7 @@ class DSThemeData with Diagnosticable {
       navBarThemeData,
       toastThemeData,
       pickerThemeData,
+      fieldThemeData,
     ];
     return hashList(values);
   }
@@ -254,6 +267,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSPickerThemeData>(
         'pickerThemeData', pickerThemeData,
         defaultValue: defaultData.pickerThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSFieldThemeData>(
+        'fieldThemeData', fieldThemeData,
+        defaultValue: defaultData.fieldThemeData,
         level: DiagnosticLevel.debug));
   }
 }

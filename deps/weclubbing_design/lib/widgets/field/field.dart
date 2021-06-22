@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'dart:math' as math;
+
+import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
 /// 输入框
 class DSFieldBase extends StatefulWidget {
@@ -12,11 +15,50 @@ class DSFieldBase extends StatefulWidget {
     this.hint,
     this.maxLine,
     this.keyName,
-    this.maxLength,
+    this.maxLength = 500,
     this.focusNode,
     this.showError = false,
     this.isRequired = false,
-  }) : super(key: key);
+    this.change,
+    this.showMax = false,
+  }) : super(key: key) {
+    focusNode ??= FocusNode();
+  }
+
+  DSFieldBase.simple({
+    Key? key,
+    this.title = "",
+    this.value,
+    this.hint,
+    this.keyName,
+    this.maxLength = 500,
+    this.focusNode,
+    this.showError = false,
+    this.isRequired = false,
+    this.showMax = false,
+    this.change,
+    this.blur,
+    this.focus,
+  }) {
+    maxLine = 1;
+  }
+
+  DSFieldBase.area({
+    Key? key,
+    this.title = "",
+    this.value,
+    this.hint,
+    this.maxLine,
+    this.keyName,
+    this.maxLength = 500,
+    this.focusNode,
+    this.showError = false,
+    this.isRequired = false,
+    this.change,
+    this.showMax = false,
+    this.blur,
+    this.focus,
+  }) {}
 
   /// 标题
   String title;
@@ -36,6 +78,9 @@ class DSFieldBase extends StatefulWidget {
   /// 最大输入
   int? maxLength;
 
+  /// 是否展示最大输入
+  bool showMax;
+
   /// 是否显示错误信息
   bool showError;
 
@@ -51,6 +96,9 @@ class DSFieldBase extends StatefulWidget {
   /// 失去焦点
   Function? blur;
 
+  /// 文字改变
+  Function(String text)? change;
+
   @override
   _DSFieldBaseState createState() => _DSFieldBaseState();
 }
@@ -62,54 +110,48 @@ class _DSFieldBaseState extends State<DSFieldBase> {
   double titleHeight = 14;
   double fieldHeight = 0;
 
+  /// 是否输入
+  bool entered = false;
+
   String? title;
-  
+
   TextEditingController controller = TextEditingController();
 
   FocusNode focusNode = FocusNode();
-
-  bool showError = false;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
-    showError = widget.showError;
-
-    Future.delayed(Duration.zero,(){
-      fieldHeight = (fieldKey.currentContext!.findRenderObject() as RenderBox).size.height;
-      setState(() {
-
-      });
+    Future.delayed(Duration.zero, () {
+      fieldHeight = (fieldKey.currentContext!.findRenderObject() as RenderBox)
+          .size
+          .height;
+      setState(() {});
     });
 
-    if (widget.focusNode != null) {
-      focusNode = widget.focusNode!;
-    }
-    focusNode.addListener(() {
-      if (focusNode.hasFocus && widget.focus != null) {
-        widget.focus!();
+    widget.focusNode!.addListener(() {
+      if (widget.focusNode!.hasFocus) {
+        if (widget.focus != null) {
+          widget.focus!();
+        }
+        setState(() {});
       } else {
         if (widget.blur != null) {
           widget.blur!();
         }
-        if(getErrorStr().isNotEmpty){
-          showError = true;
-          setState(() {
-
-          });
-        }
+        entered = true;
+        setState(() {});
       }
     });
-
   }
 
-  void setValue(){
-    if(fieldHeight != 0){
-      controller.text = widget.value??"";
-    }else{
-      Future.delayed(Duration(microseconds: 50),(){
+  void setValue() {
+    if (fieldHeight != 0) {
+      controller.text = widget.value ?? "";
+    } else {
+      Future.delayed(const Duration(microseconds: 100), () {
         setValue();
       });
     }
@@ -117,38 +159,43 @@ class _DSFieldBaseState extends State<DSFieldBase> {
 
   @override
   Widget build(BuildContext context) {
-    
-    if (title != widget.title) {
+    final fieldThemeData = DSFieldTheme.of(context);
+
+    if (title != widget.title && widget.title.isNotEmpty) {
       title = widget.title;
-      Future.delayed(const Duration(microseconds: 50), () {
+      Future.delayed(const Duration(microseconds: 100), () {
         titleHeight = (titleKey.currentContext!.findRenderObject() as RenderBox)
             .size
             .height;
         setState(() {});
       });
     }
-    if(widget.value != controller.text){
+    if (widget.value != controller.text) {
       setValue();
     }
 
     return Container(
       color: Colors.white,
-      padding: EdgeInsets.symmetric(vertical: 7.5),
+      padding: EdgeInsets.symmetric(
+          vertical: fieldThemeData.paddingVertical!,
+          horizontal: fieldThemeData.paddingHorizontal!),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if(widget.title.isNotEmpty)
+          if (widget.title.isNotEmpty)
             Container(
               key: titleKey,
-              constraints: BoxConstraints(
-                minHeight: math.max(titleHeight, fieldHeight)
-              ),
-              width: 60,
+              constraints:
+                  BoxConstraints(minHeight: math.max(titleHeight, fieldHeight)),
+              width: fieldThemeData.titleWidth,
               child: Center(
                 child: Wrap(
                   children: [
                     DSText(
                       data: widget.title,
+                      style: TextStyle(
+                          fontSize: fieldThemeData.titleSize,
+                          color: fieldThemeData.titleColor),
                     )
                   ],
                 ),
@@ -156,10 +203,12 @@ class _DSFieldBaseState extends State<DSFieldBase> {
             ),
           Expanded(
             child: Container(
-              margin: EdgeInsets.only(left: widget.title.isNotEmpty ? 20 : 0),
-              constraints: BoxConstraints(
-                minHeight: titleHeight
-              ),
+              margin: EdgeInsets.only(
+                  left: widget.title.isNotEmpty
+                      ? fieldThemeData.paddingContent!
+                      : 0),
+              constraints: BoxConstraints(minHeight: titleHeight),
+              decoration: BoxDecoration(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -167,27 +216,39 @@ class _DSFieldBaseState extends State<DSFieldBase> {
                     children: [
                       Expanded(
                         child: TextField(
-                          focusNode: focusNode,
+                          focusNode: widget.focusNode,
                           controller: controller,
                           key: fieldKey,
                           maxLines: null,
+                          style: TextStyle(
+                              color: fieldThemeData.inputColor,
+                              fontSize: fieldThemeData.inputSize),
                           decoration: InputDecoration(
-                            isDense: true,
+                              isDense: true,
                               border: InputBorder.none,
                               hintText: widget.hint,
-                            contentPadding: EdgeInsets.zero
-                          ),
+                              hintStyle: TextStyle(
+                                  color: fieldThemeData.hintColor,
+                                  fontSize: fieldThemeData.hintSize),
+                              contentPadding: EdgeInsets.zero),
+                          onChanged: (details) {
+                            widget.value = details;
+                            if (widget.change != null) {
+                              widget.change!(details);
+                            }
+                            setState(() {});
+                          },
                         ),
                       ),
                     ],
                   ),
-                  if(showError)
-                    Container(
-                      child: DSText(
-                        data: getErrorStr(),
-                        style: TextStyle(color: Color(0xffFF3B30),fontSize: 12),
-                      ),
-                    )
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      showError(fieldThemeData),
+                      showMax(fieldThemeData)
+                    ],
+                  )
                 ],
               ),
             ),
@@ -197,13 +258,66 @@ class _DSFieldBaseState extends State<DSFieldBase> {
     );
   }
 
-  String getErrorStr(){
-    String msg = "";
-    if(controller.text.isEmpty && widget.isRequired){
-      msg = "必填项不得为空";
-    }else if(widget.maxLength !=  null && controller.text.length > widget.maxLength!){
-      msg = "${widget.keyName ?? ""}${"最多可输入${widget.maxLength!}字"}";
+  Widget showError(DSFieldThemeData fieldThemeData) {
+    String error = "";
+    String max = "";
+    if (controller.text.isEmpty &&
+        widget.isRequired &&
+        widget.showError &&
+        entered) {
+      error = "必填项不得为空";
     }
-    return msg;
+    if (controller.text.length > widget.maxLength! && widget.showError) {
+      max = "${widget.keyName ?? ""}${"最多可输入${widget.maxLength!}字"}";
+    }
+
+    Widget res = Container();
+    if (error.isNotEmpty) {
+      res = Container(
+        child: DSText(
+          data: error,
+          style: TextStyle(
+              color: fieldThemeData.errorColor,
+              fontSize: fieldThemeData.errorSize),
+        ),
+      );
+    } else if (max.isNotEmpty) {
+      res = Container(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.error_outline,
+              color: fieldThemeData.errorColor,
+              size: 12,
+            ),
+            const SizedBox(
+              width: 4,
+            ),
+            DSText(
+              data: max,
+              style: TextStyle(
+                color: fieldThemeData.errorColor,
+                fontSize: fieldThemeData.errorSize,
+              ),
+            )
+          ],
+        ),
+      );
+    }
+    return res;
+  }
+
+  Widget showMax(DSFieldThemeData fieldThemeData) {
+    return widget.showMax
+        ? DSText(
+            data: "${controller.text.length}/${widget.maxLength}",
+            style: TextStyle(
+                color: (controller.text.length > widget.maxLength!)
+                    ? fieldThemeData.lengthErrorColor
+                    : fieldThemeData.lengthColor,
+                fontSize: fieldThemeData.lengthSize),
+          )
+        : Container();
   }
 }

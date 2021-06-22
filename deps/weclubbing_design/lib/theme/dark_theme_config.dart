@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
 import '../weclubbing_design.dart';
@@ -352,25 +353,17 @@ ThemeComponents _themeComponents(
       //   disableColor: _themeColors.gray_3,
       // ),
       // fieldTheme: DSFieldTheme(
-      //   labelColor: _themeColors.black,
-      //   labelSize: 14.0,
-      //   placeholderColor: _themeColors.gray_3,
-      //   placeholderSize: 14.0,
-      //   textColor: _themeColors.black,
-      //   textSize: 14.0,
-      //   labelWidth: 100.0,
-      //   leftIconSize: 20.0,
-      //   rightIconSize: 20.0,
-      //   borderBottomWidth: 1.0,
-      //   borderBottomColor: _themeColors.gray_3,
-      //   errorColor: _themeColors.red,
-      //   errorSize: 14.0,
+      //   paddingHorizontal: 12,
+      //   paddingVertical: 10,
+      //   titleColor: _themeColors.black,
+      //   titleSize: 14,
+      //   inputColor: _themeColors.black,
+      //   inputSize: 14,
+      //   hintColor: _themeColors.gray_3,
+      //   hintSize: 14,
+      //   titleWidth: 60.0,
       //   backgroundColor: _themeColors.white,
-      //   minHeight: 50.0,
-      //   paddingHorizontal: 20.0,
-      //   borderWidth: 1,
-      //   borderColor: _themeColors.gray_2,
-      //   disableColor: _themeColors.gray_3,
+      //   disableColor: _themeColors.gray_2,
       // ),
       // passwordInputTheme: DSPasswordInputTheme(
       //   passwordInputHeight: 50.0,
