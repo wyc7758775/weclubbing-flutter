@@ -128,15 +128,13 @@ class _DSSidebarState extends State<DSSidebar> {
             ),
           ),
           Expanded(
-            child: Container(
-              child: Center(
-                child: widget.content?[_selectedIdx] ??
-                    Text(
-                      widget.items![_selectedIdx],
-                    ),
-              ),
+            child: Center(
+              child: widget.content?[_selectedIdx] ??
+                  Text(
+                    widget.items![_selectedIdx],
+                  ),
             ),
-          )
+          ),
         ],
       ),
     );

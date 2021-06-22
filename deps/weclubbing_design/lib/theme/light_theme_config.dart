@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_design/widgets/swipe/swipe_theme.dart';
 
 import '../weclubbing_design.dart';
 
@@ -676,13 +677,13 @@ ThemeComponents _themeComponents(
       //   activePointSize: 20.0,
       //   spacing: 10.0,
       // ),
-      // swipeTheme: DSSwipeTheme(
-      //   activeColor: _themeColors.blue,
-      //   normalColor: _themeColors.white,
-      //   indicatorSize: 10.0,
-      //   indicatorSpacing: 10.0,
-      //   indicatorMargin: 20.0,
-      // ),
+      swipeTheme: DSSwipeTheme(
+        activeColor: _themeColors.red,
+        normalColor: _themeColors.white,
+        indicatorSize: 10.0,
+        indicatorSpacing: 10.0,
+        indicatorMargin: 20.0,
+      ),
       // tagTheme: DSTagTheme(
       //   tagPaddingHorizontal: _themeBase.spaceXs2,
       //   tagPaddingVertical: 0.0,

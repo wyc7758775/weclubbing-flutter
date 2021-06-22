@@ -13,11 +13,34 @@ class CountDownExample extends StatefulWidget {
 
 ///
 class _CountDownExampleState extends State<CountDownExample> {
-  GlobalKey<CountDownState> globalKey = GlobalKey();
+  GlobalKey<DSCountDownState> globalKey = GlobalKey();
 
   @override
   void dispose() {
     super.dispose();
+  }
+
+  Widget listView({String? text}) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      padding: const EdgeInsets.symmetric(
+        vertical: 5,
+      ),
+      margin: const EdgeInsets.symmetric(
+        vertical: 5,
+      ),
+      decoration: const BoxDecoration(
+        border: Border(
+          bottom: BorderSide(),
+        ),
+      ),
+      child: Text(
+        text ?? '',
+        style: const TextStyle(
+            // color: Colors.white,
+            ),
+      ),
+    );
   }
 
   @override
@@ -28,26 +51,96 @@ class _CountDownExampleState extends State<CountDownExample> {
       ),
       body: SingleChildScrollView(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CountDown(
-              key: globalKey,
+            listView(text: '默认样式'),
+            DSCountDown(),
+            listView(text: '设置time'),
+            DSCountDown(
               time: const Duration(
                 days: 2,
                 seconds: 3,
               ),
-              // startTime: DateTime.now(),
-              // endTime: DateTime(
-              //   2021,
-              //   6,
-              //   17,
-              //   20,
-              //   10,
+            ),
+            listView(text: '设置开始和结束时间'),
+            DSCountDown(
+              // time: const Duration(
+              //   days: 2,
+              //   seconds: 3,
               // ),
-              fontSize: 13,
-              // format: "dd:HH:mm:ss",
+              startTime: DateTime.now(),
+              endTime: DateTime(
+                2022,
+              ),
+              // fontSize: 13,
+              format: "dd:HH:mm:ss",
+              // autoStart: false,
+              // format: "dd天HH时mm分ss秒",
+              // isDarkColor: false,
+            ),
+            listView(text: '设置浅色模式'),
+            DSCountDown(
+              // time: const Duration(
+              //   days: 2,
+              //   seconds: 3,
+              // ),
+              startTime: DateTime.now(),
+              endTime: DateTime(
+                2022,
+              ),
+              // fontSize: 13,
+              format: "dd:HH:mm:ss",
               // autoStart: false,
               // format: "dd天HH时mm分ss秒",
               isDarkColor: false,
+            ),
+            listView(text: '设置格式'),
+            DSCountDown(
+              // time: const Duration(
+              //   days: 2,
+              //   seconds: 3,
+              // ),
+              startTime: DateTime.now(),
+              endTime: DateTime(
+                2022,
+              ),
+              // fontSize: 13,
+              // autoStart: false,
+              format: "dd天HH时mm分ss秒",
+              isDarkColor: false,
+            ),
+            listView(text: '设置字号'),
+            Row(
+              children: [
+                const Text(
+                  "倒计时",
+                  style: TextStyle(
+                      // fontSize: 11,
+                      ),
+                ),
+                DSCountDown(
+                  // time: const Duration(
+                  //   days: 2,
+                  //   seconds: 3,
+                  // ),
+                  startTime: DateTime.now(),
+                  endTime: DateTime(
+                    2022,
+                  ),
+                  // fontSize: 11,
+                  // autoStart: false,
+                  format: "dd天HH时mm分ss秒",
+                  // format: "dd:HH:mm:ss",
+                  isDarkColor: false,
+                ),
+                const Text(
+                  "活动结束",
+                  style: TextStyle(
+                      // fontSize: 11,
+                      ),
+                ),
+              ],
             ),
           ],
         ),

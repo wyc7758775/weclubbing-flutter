@@ -1,4 +1,5 @@
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_design/widgets/swipe/swipe_theme.dart';
 
 import '../weclubbing_design.dart';
 
@@ -55,7 +56,7 @@ class ThemeComponents {
     // required this.popOverTheme,
     // required this.progressTheme,
     // required this.stepsTheme,
-    // required this.swipeTheme,
+    required this.swipeTheme,
     // required this.tagTheme,
     //
     // /// Navigation Components(导航组件)
@@ -196,8 +197,8 @@ class ThemeComponents {
   // /// 步骤条规范
   // final DSStepsTheme stepsTheme;
   //
-  // /// 轮播规范
-  // final DSSwipeTheme swipeTheme;
+  /// 轮播规范
+  final DSSwipeTheme swipeTheme;
   //
   // /// 标签规范
   // final DSTagTheme tagTheme;
@@ -279,7 +280,7 @@ class ThemeComponents {
         // "DSPopOverTheme": popOverTheme,
         // "DSProgressTheme": progressTheme,
         // "DSStepsTheme": stepsTheme,
-        // "DSSwipeTheme": swipeTheme,
+        "DSSwipeTheme": swipeTheme,
         // "DSTagTheme": tagTheme,
         //
         // /// Navigation Components(导航组件)
