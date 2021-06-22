@@ -90,7 +90,7 @@ class DesignWidgetExamplePageKeys {
       'designWidgetActionSheetExample';
 
   /// dialog 弹出框
-  static const String designWidgetDailogExample = 'designWidgetDailogExample';
+  static const String designWidgetDialogExample = 'designWidgetDialogExample';
 
   /// dropdownMenu 下拉菜单
   static const String designWidgetDropdownMenuExample =

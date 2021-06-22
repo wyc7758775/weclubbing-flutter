@@ -83,10 +83,10 @@ const List<ExampleModel> examples = [
     'Search 搜索',
     DesignWidgetExamplePageKeys.designWidgetSearchExample,
   ),
-  // ExampleModel(
-  //   'Stepper 步进器',
-  //   DesignWidgetExamplePageKeys.designWidgetStepperExample,
-  // ),
+  ExampleModel(
+    'Stepper 步进器',
+    DesignWidgetExamplePageKeys.designWidgetStepperExample,
+  ),
   // ExampleModel(
   //   'Slider 滑块',
   //   DesignWidgetExamplePageKeys.designWidgetSliderExample,
@@ -109,10 +109,10 @@ const List<ExampleModel> examples = [
   //   'ActionSheet 动作面板',
   //   DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
   // ),
-  // ExampleModel(
-  //   'dialog 弹出框',
-  //   DesignWidgetExamplePageKeys.designWidgetDailogExample,
-  // ),
+  ExampleModel(
+    'Dialog 弹出框',
+    DesignWidgetExamplePageKeys.designWidgetDialogExample,
+  ),
   // ExampleModel(
   //   'dropdown_menu 下拉菜单',
   //   DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,
@@ -185,10 +185,10 @@ const List<ExampleModel> examples = [
   //   'skeleton 骨架屏',
   //   DesignWidgetExamplePageKeys.designWidgetSkeletonExample,
   // ),
-  // ExampleModel(
-  //   'swipe 轮播',
-  //   DesignWidgetExamplePageKeys.designWidgetSwipeExample,
-  // ),
+  ExampleModel(
+    'swipe 轮播',
+    DesignWidgetExamplePageKeys.designWidgetSwipeExample,
+  ),
   // ExampleModel(
   //   'Tag 标签',
   //   DesignWidgetExamplePageKeys.designWidgetTagExample,

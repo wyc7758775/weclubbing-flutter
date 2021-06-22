@@ -110,7 +110,7 @@ class SidebarExampleState extends State<SidebarExample> {
               // menuHeight: 100,
               content: _content,
               change: (a) {
-                print(a);
+                print('a=$a');
               },
             ),
           ),

@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 /// 倒计时
-class CountDown extends StatefulWidget {
+class DSCountDown extends StatefulWidget {
   /// 构造函数
-  CountDown({
+  DSCountDown({
     this.time,
     this.startTime,
     this.endTime,
     this.format = "HH:mm:ss",
     this.autoStart = true,
-    this.fontSize = 11,
+    this.fontSize,
     this.isDarkColor = true,
     // this.onStart,
     // this.onPause,
@@ -66,10 +66,10 @@ class CountDown extends StatefulWidget {
   Function()? onChange;
 
   @override
-  CountDownState createState() => CountDownState();
+  DSCountDownState createState() => DSCountDownState();
 }
 
-class CountDownState extends State<CountDown> {
+class DSCountDownState extends State<DSCountDown> {
   late Timer _timer;
 
   /// 默认格式化模板
@@ -223,7 +223,7 @@ class CountDownState extends State<CountDown> {
                 str,
                 style: TextStyle(
                   color: widget.isDarkColor! ? Colors.white : null,
-                  fontSize: widget.fontSize,
+                  fontSize: widget.fontSize != null ? widget.fontSize : null,
                 ),
               ),
             ),
@@ -234,12 +234,12 @@ class CountDownState extends State<CountDown> {
           Container(
             // width: 20,
             // height: 30,
-            margin: const EdgeInsets.only(right: 2),
+            // margin: const EdgeInsets.only(right: 2),
             child: Center(
               child: Text(
                 str,
                 style: TextStyle(
-                  fontSize: widget.fontSize,
+                  fontSize: widget.fontSize != null ? widget.fontSize : null,
                 ),
               ),
             ),

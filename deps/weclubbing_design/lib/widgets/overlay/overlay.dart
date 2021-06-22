@@ -6,6 +6,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../theme/theme_2.dart';
+
 import 'widget/widget.dart';
 
 export 'widget/widget.dart';
@@ -341,7 +343,7 @@ class DSOverlay {
     /// 请看[showAnimationWidget]
     DSOverlayAnimation? maskAnimation,
     DSOverlayAnimation? contentAnimation,
-    Color maskColor = Colors.transparent,
+    Color maskColor = const Color(0xB3000000),
     Duration? duration,
     Duration? animationDuration,
     Duration? animationReverseDuration,
@@ -440,7 +442,7 @@ class DSOverlay {
     UniqueKey? key,
     String? groupKey,
     Duration? duration,
-    Color maskColor = Colors.transparent,
+    Color maskColor = const Color(0xB3000000),
     bool allowClick = true,
     bool clickClose = false,
     bool crossPage = true,
@@ -474,7 +476,7 @@ class DSOverlay {
       onClose: onClose,
       onCloseEnd: onCloseEnd,
       duration: duration,
-      maskWidget: (cancel, child) => DSOverlayProxyInitState(
+      wrapBuilder: (cancel, child) => DSOverlayProxyInitState(
         initStateCallback: () {
           assert(!controller!.isAnimating);
           controller!.forward();
@@ -484,13 +486,7 @@ class DSOverlay {
             controller!.dispose();
             controller = null;
           },
-          child: maskAnimation != null
-              ? maskAnimation(
-                  controller!,
-                  cancel,
-                  child,
-                )
-              : child,
+          child: child,
         ),
       ),
       builder: (cancel) => contentAnimation != null
@@ -500,6 +496,13 @@ class DSOverlay {
               builder(cancel),
             )
           : builder(cancel),
+      maskBuilder: (cancel, child) => maskAnimation != null
+          ? maskAnimation(
+              controller!,
+              cancel,
+              child,
+            )
+          : child,
     );
   }
 
@@ -521,7 +524,11 @@ class DSOverlay {
   /// 例如定时关闭，点击屏幕自动关闭，离开当前Route关闭等等
   /// 请看[DSOverlay.showAnimationWidget]
   ///
-  /// [builder] 生成需要显示的Widget的builder函数
+  /// [wrapBuilder] 一个wrap函数，可以用来修改MainContent区域
+  ///
+  /// [builder] 生成需要显示内容的builder函数
+  ///
+  /// [maskBuilder] 生成需要显示的mask的builder函数
   ///
   /// [key] 代表此Overlay的一个凭证，凭此key可以删除当前key所定义的Widget
   ///
@@ -532,8 +539,6 @@ class DSOverlay {
   /// [duration] 持续时间，如果为null则不会去定时关闭，如果不为null则在到达指定时间时自动关闭
   ///
   /// [maskColor]  MainContent区域的背景颜色
-  ///
-  /// [maskWidget] 一个wrap函数，可以用来修改MainContent区域
   ///
   /// [allowClick] 是否在该Overlay显示时,能否正常点击触发事件
   ///
@@ -557,13 +562,14 @@ class DSOverlay {
   /// [onCloseEnd] Overlay关闭后调用
   ///
   static DSOverlayFutureFunc showEnhancedWidget({
+    DSOverlayWidgetBuilder? wrapBuilder,
     required DSOverlayBuilder builder,
+    DSOverlayWidgetBuilder? maskBuilder,
     UniqueKey? key,
     String? groupKey,
     DSOverlayBackButtonBehavior? backButtonBehavior,
     Duration? duration,
-    Color maskColor = Colors.transparent,
-    DSOverlayWidgetBuilder? maskWidget,
+    Color maskColor = const Color(0xB3000000),
     bool allowClick = true,
     bool clickClose = false,
     bool crossPage = true,
@@ -651,8 +657,8 @@ class DSOverlay {
             child: Builder(
               builder: (BuildContext context) {
                 final TextStyle textStyle =
-                    Theme.of(context).textTheme.bodyText2!;
-                final Widget child = DefaultTextStyle(
+                    DSTheme.of(context).textThemeData.body ?? const TextStyle();
+                final child = DefaultTextStyle(
                   style: textStyle,
                   child: Stack(
                     children: <Widget>[
@@ -664,7 +670,10 @@ class DSOverlay {
                         child: const SizedBox.expand(),
                       ),
                       IgnorePointer(
-                        child: Container(color: maskColor),
+                        child: maskBuilder != null
+                            ? maskBuilder(
+                                dismissFunc, Container(color: maskColor))
+                            : Container(color: maskColor),
                       ),
                       IgnorePointer(
                         ignoring: ignoreContentClick,
@@ -673,8 +682,8 @@ class DSOverlay {
                     ],
                   ),
                 );
-                return maskWidget != null
-                    ? maskWidget(dismissFunc, child)
+                return wrapBuilder != null
+                    ? wrapBuilder(dismissFunc, child)
                     : child;
               },
             ),

@@ -111,12 +111,10 @@ export 'widgets/picker/picker.dart';
 // export 'widgets/popup/popup.dart';
 // export 'widgets/popup/popup_styles.dart';
 // export 'widgets/popup/popup_theme.dart';
-//
-// /// dialog 弹出框
-// export 'widgets/dialog/dialog.dart';
-// export 'widgets/dialog/dialog_styles.dart';
-// export 'widgets/dialog/dialog_theme.dart';
-//
+
+/// dialog 弹出框
+export 'widgets/dialog/dialog.dart';
+
 // /// dropdown_menu 下拉菜单
 // export 'widgets/dropdown_menu/dropdown_header.dart';
 // export 'widgets/dropdown_menu/dropdown_header_styles.dart';

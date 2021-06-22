@@ -60,7 +60,7 @@ class DSButton extends StatelessWidget {
     this.enabledMouseCursor = SystemMouseCursors.click,
     this.disabledMouseCursor = SystemMouseCursors.forbidden,
     this.visualDensity,
-    this.tapTargetSize = MaterialTapTargetSize.padded,
+    this.tapTargetSize = MaterialTapTargetSize.shrinkWrap,
     this.animationDuration = DSThemeAnimationDuration,
     this.enableFeedback = true,
     this.splashFactory = DSTouchableHighlight.splashFactory,
