@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
-import 'package:weclubbing_design/widgets/search/search_styles.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 ///

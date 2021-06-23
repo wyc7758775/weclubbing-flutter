@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/widgets/field/field_theme.dart';
-import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_theme.dart';
 
 import '../weclubbing_design.dart';
