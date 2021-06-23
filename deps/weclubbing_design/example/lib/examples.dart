@@ -56,6 +56,14 @@ const List<ExampleModel> examples = [
   //   DesignWidgetExamplePageKeys.designWidgetFieldExample,
   // ),
   // ExampleModel(
+  //   'DatetimePicker 时间选择',
+  //   DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  // ),
+  ExampleModel(
+    'Field 输入框',
+    DesignWidgetExamplePageKeys.designWidgetFieldExample,
+  ),
+  // ExampleModel(
   //   'PasswordInput 密码输入框',
   //   DesignWidgetExamplePageKeys.designWidgetPasswordInputExample,
   // ),

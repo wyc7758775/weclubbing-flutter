@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/search/search_styles.dart';
+import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
 /// 搜索
 class DSSearch extends StatefulWidget {
@@ -34,11 +34,6 @@ class DSSearch extends StatefulWidget {
   /// 值回调
   Function(String)? onChange;
 
-  /// 样式
-  DSSearchStyles? styles;
-
-  DSSearchStyles get _styles => styles ?? DSSearchStyles();
-
   ///
   DSSearch({
     Key? key,
@@ -52,7 +47,6 @@ class DSSearch extends StatefulWidget {
     this.rightIcon,
     this.value = "",
     this.onChange,
-    this.styles,
   }) : super(key: key);
 
   @override
@@ -66,53 +60,58 @@ class _DSSearchState extends State<DSSearch> {
 
   @override
   Widget build(BuildContext context) {
-    final EdgeInsets padding = widget._styles.padding!;
-    final double height = widget._styles.height!;
+    final seachThemeData = DSSearchTheme.of(context);
+
+    final EdgeInsets padding = EdgeInsets.only(
+        left: seachThemeData.padding!,
+        right: seachThemeData.padding!,
+        top: 6,
+        bottom: 6);
+    final double height = seachThemeData.height!;
 
     if (widget.value != controller.text) {
       controller.text = widget.value;
     }
 
     return Container(
-      width: widget._styles.width,
-      height: widget._styles.height,
+      height: seachThemeData.height,
       padding: padding,
-      color: widget._styles.color,
+      color: seachThemeData.color,
       child: Row(
         children: [
           if (widget.title != null)
             Container(
-                margin: EdgeInsets.only(right: widget._styles.aheadPadding!),
+                margin: EdgeInsets.only(right: seachThemeData.aheadPadding!),
                 child: DSText(
                   data: widget.title,
                   style: TextStyle(
-                      fontSize: widget._styles.labelSize,
-                      color: widget._styles.labelColor),
+                      fontSize: seachThemeData.labelSize,
+                      color: seachThemeData.labelColor),
                 )),
           if (widget.ahead != null)
             Container(
-                margin: EdgeInsets.only(right: widget._styles.aheadPadding!),
+                margin: EdgeInsets.only(right: seachThemeData.aheadPadding!),
                 child: Row(
                   children: widget.ahead!,
                 )),
           Expanded(
             child: Container(
                 padding: EdgeInsets.only(
-                    left: (height - 4 - padding.top - padding.bottom )/ 2,
+                    left: (height - 4 - padding.top - padding.bottom) / 2,
                     right: (height - 4 - padding.top - padding.bottom) / 2),
                 height: height - padding.top - padding.bottom,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.all(Radius.circular(
                       height - padding.top - padding.bottom / 2)),
-                  color: widget._styles.backgroundColor,
+                  color: seachThemeData.backgroundColor,
                 ),
                 child: widget.textAlign == TextAlign.center
-                    ? getCenterView()
-                    : getOtherView()),
+                    ? getCenterView(seachThemeData)
+                    : getOtherView(seachThemeData)),
           ),
           if (widget.actions != null)
             Container(
-              margin: EdgeInsets.only(left: widget._styles.actionPadding!),
+              margin: EdgeInsets.only(left: seachThemeData.actionPadding!),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: widget.actions!,
@@ -123,15 +122,15 @@ class _DSSearchState extends State<DSSearch> {
     );
   }
 
-  Widget getCenterView() {
+  Widget getCenterView(DSSearchThemeData seachThemeData) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final double maxWidth = constraints.maxWidth -
             (widget.showIcon
-                ? (widget._styles.iconSize! + widget._styles.iconPadding!)
+                ? (seachThemeData.iconSize! + seachThemeData.iconPadding!)
                 : 0) -
             (widget.showClear
-                ? (widget._styles.clearPadding! + widget._styles.clearSize!)
+                ? (seachThemeData.clearPadding! + seachThemeData.clearSize!)
                 : 0);
 
         return Row(
@@ -139,11 +138,11 @@ class _DSSearchState extends State<DSSearch> {
           children: [
             if (widget.showIcon)
               Container(
-                margin: EdgeInsets.only(right: widget._styles.iconPadding!),
+                margin: EdgeInsets.only(right: seachThemeData.iconPadding!),
                 child: Icon(
                   Icons.search,
-                  color: widget._styles.iconColor,
-                  size: widget._styles.iconSize,
+                  color: seachThemeData.iconColor,
+                  size: seachThemeData.iconSize,
                 ),
               ),
             Container(
@@ -173,11 +172,11 @@ class _DSSearchState extends State<DSSearch> {
                   setState(() {});
                 },
                 child: Container(
-                  margin: EdgeInsets.only(left: widget._styles.clearPadding!),
+                  margin: EdgeInsets.only(left: seachThemeData.clearPadding!),
                   child: Icon(
                     Icons.cancel,
-                    color: widget._styles.clearColor,
-                    size: widget._styles.clearSize,
+                    color: seachThemeData.clearColor,
+                    size: seachThemeData.clearSize,
                   ),
                 ),
               )
@@ -187,17 +186,17 @@ class _DSSearchState extends State<DSSearch> {
     );
   }
 
-  Widget getOtherView() {
+  Widget getOtherView(DSSearchThemeData seachThemeData) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (widget.showIcon)
           Container(
-            margin: EdgeInsets.only(right: widget._styles.iconPadding!),
+            margin: EdgeInsets.only(right: seachThemeData.iconPadding!),
             child: Icon(
               Icons.search,
-              color: widget._styles.iconColor,
-              size: widget._styles.iconSize,
+              color: seachThemeData.iconColor,
+              size: seachThemeData.iconSize,
             ),
           ),
         Expanded(
@@ -222,11 +221,11 @@ class _DSSearchState extends State<DSSearch> {
               setState(() {});
             },
             child: Container(
-              margin: EdgeInsets.only(left: widget._styles.clearPadding!),
+              margin: EdgeInsets.only(left: seachThemeData.clearPadding!),
               child: Icon(
                 Icons.cancel,
-                color: widget._styles.clearColor,
-                size: widget._styles.clearSize,
+                color: seachThemeData.clearColor,
+                size: seachThemeData.clearSize,
               ),
             ),
           ),
