@@ -5,11 +5,30 @@ import 'dart:math' as math;
 
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
+/// 输入框类型
+enum DSFieldType {
+  /// 输入框
+  input,
+
+  /// 文本域  若输入框外没有可滚动组件，则需添加maxLine，默认为4
+  area,
+
+  /// 密码圆框
+  passwordRect,
+
+  /// 密码下边
+  passwordBorder,
+
+  /// 验证码
+  code,
+}
+
 /// 输入框
-class DSFieldBase extends StatefulWidget {
+class DSField extends StatefulWidget {
   ///
-  DSFieldBase({
+  DSField({
     Key? key,
+    this.type = DSFieldType.input,
     this.title = "",
     this.value,
     this.hint,
@@ -19,36 +38,38 @@ class DSFieldBase extends StatefulWidget {
     this.focusNode,
     this.showError = false,
     this.isRequired = false,
+    this.leftWidget,
+    this.rightWidget,
     this.change,
     this.showMax = false,
+    this.codeClick,
   }) : super(key: key) {
     focusNode ??= FocusNode();
   }
 
-  DSFieldBase.simple({
-    Key? key,
-    this.title = "",
+  DSField.input({
+    this.title,
     this.value,
     this.hint,
+    this.maxLine = 4,
     this.keyName,
     this.maxLength = 500,
     this.focusNode,
     this.showError = false,
     this.isRequired = false,
-    this.showMax = false,
     this.change,
-    this.blur,
-    this.focus,
+    this.showMax = false,
   }) {
-    maxLine = 1;
+    focusNode ??= FocusNode();
+    type = DSFieldType.input;
   }
 
-  DSFieldBase.area({
-    Key? key,
-    this.title = "",
+  /// 文本域
+  DSField.area({
+    this.title,
     this.value,
     this.hint,
-    this.maxLine,
+    this.maxLine = 4,
     this.keyName,
     this.maxLength = 500,
     this.focusNode,
@@ -56,12 +77,42 @@ class DSFieldBase extends StatefulWidget {
     this.isRequired = false,
     this.change,
     this.showMax = false,
-    this.blur,
-    this.focus,
-  }) {}
+  }) {
+    focusNode ??= FocusNode();
+    type = DSFieldType.area;
+  }
+
+  /// 验证码
+  DSField.code(
+      {this.hint, this.title, this.value, this.codeClick, this.change}) {
+    type = DSFieldType.code;
+    title ??= "";
+    focusNode ??= FocusNode();
+  }
+
+  /// 密码
+  DSField.password({
+    this.maxLength,
+    this.change,
+    this.value,
+    bool isBorder = false,
+    bool showPassword = true,
+  }) {
+    if (isBorder) {
+      type = DSFieldType.passwordBorder;
+    } else {
+      type = DSFieldType.passwordRect;
+    }
+    isRequired ??= showPassword;
+    maxLength ??= 6;
+    focusNode ??= FocusNode();
+  }
+
+  /// 文本框类型
+  DSFieldType? type;
 
   /// 标题
-  String title;
+  String? title;
 
   /// 值
   String? value;
@@ -79,13 +130,19 @@ class DSFieldBase extends StatefulWidget {
   int? maxLength;
 
   /// 是否展示最大输入
-  bool showMax;
+  bool? showMax;
 
   /// 是否显示错误信息
-  bool showError;
+  bool? showError;
 
   /// 是否必填
-  bool isRequired;
+  bool? isRequired;
+
+  /// 左边组件
+  Widget? leftWidget;
+
+  /// 右边组件
+  Widget? rightWidget;
 
   /// 焦点控制器
   FocusNode? focusNode;
@@ -99,11 +156,14 @@ class DSFieldBase extends StatefulWidget {
   /// 文字改变
   Function(String text)? change;
 
+  /// 验证码点击按钮回调
+  Function? codeClick;
+
   @override
-  _DSFieldBaseState createState() => _DSFieldBaseState();
+  _DSFieldState createState() => _DSFieldState();
 }
 
-class _DSFieldBaseState extends State<DSFieldBase> {
+class _DSFieldState extends State<DSField> {
   GlobalKey titleKey = GlobalKey();
   GlobalKey fieldKey = GlobalKey();
 
@@ -119,32 +179,47 @@ class _DSFieldBaseState extends State<DSFieldBase> {
 
   FocusNode focusNode = FocusNode();
 
+  /// 验证码倒计时60秒
+  int count = 0;
+
+  List<TextEditingController> controllerList = [];
+
+  List<FocusNode> focusList = [];
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
-    Future.delayed(Duration.zero, () {
-      fieldHeight = (fieldKey.currentContext!.findRenderObject() as RenderBox)
-          .size
-          .height;
-      setState(() {});
-    });
-
-    widget.focusNode!.addListener(() {
-      if (widget.focusNode!.hasFocus) {
-        if (widget.focus != null) {
-          widget.focus!();
-        }
-        setState(() {});
-      } else {
-        if (widget.blur != null) {
-          widget.blur!();
-        }
-        entered = true;
-        setState(() {});
+    if (widget.type == DSFieldType.passwordRect ||
+        widget.type == DSFieldType.passwordBorder) {
+      for (int i = 0; i < widget.maxLength!; i++) {
+        controllerList.add(TextEditingController());
+        focusList.add(FocusNode());
       }
-    });
+    } else if (widget.type != DSFieldType.code) {
+      Future.delayed(Duration.zero, () {
+        fieldHeight = (fieldKey.currentContext!.findRenderObject() as RenderBox)
+            .size
+            .height;
+        setState(() {});
+      });
+
+      widget.focusNode!.addListener(() {
+        if (widget.focusNode!.hasFocus) {
+          if (widget.focus != null) {
+            widget.focus!();
+          }
+          setState(() {});
+        } else {
+          if (widget.blur != null) {
+            widget.blur!();
+          }
+          entered = true;
+          setState(() {});
+        }
+      });
+    }
   }
 
   void setValue() {
@@ -161,7 +236,14 @@ class _DSFieldBaseState extends State<DSFieldBase> {
   Widget build(BuildContext context) {
     final fieldThemeData = DSFieldTheme.of(context);
 
-    if (title != widget.title && widget.title.isNotEmpty) {
+    if (widget.type == DSFieldType.code) {
+      return getCode(fieldThemeData);
+    } else if (widget.type == DSFieldType.passwordRect ||
+        widget.type == DSFieldType.passwordBorder) {
+      return getPassword(fieldThemeData);
+    }
+
+    if (title != widget.title && widget.title!.isNotEmpty) {
       title = widget.title;
       Future.delayed(const Duration(microseconds: 100), () {
         titleHeight = (titleKey.currentContext!.findRenderObject() as RenderBox)
@@ -175,42 +257,57 @@ class _DSFieldBaseState extends State<DSFieldBase> {
     }
 
     return Container(
-      color: Colors.white,
       padding: EdgeInsets.symmetric(
           vertical: fieldThemeData.paddingVertical!,
           horizontal: fieldThemeData.paddingHorizontal!),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (widget.title.isNotEmpty)
+          if (widget.leftWidget != null)
+            widget.leftWidget!
+          else if (widget.title!.isNotEmpty)
             Container(
               key: titleKey,
-              constraints:
-                  BoxConstraints(minHeight: math.max(titleHeight, fieldHeight)),
+              margin: EdgeInsets.only(
+                  top: widget.type == DSFieldType.area
+                      ? fieldThemeData.areaPadding!
+                      : 0),
+              constraints: BoxConstraints(
+                  minHeight: widget.type == DSFieldType.area
+                      ? 0
+                      : math.max(titleHeight, fieldHeight)),
               width: fieldThemeData.titleWidth,
-              child: Center(
-                child: Wrap(
-                  children: [
-                    DSText(
-                      data: widget.title,
-                      style: TextStyle(
-                          fontSize: fieldThemeData.titleSize,
-                          color: fieldThemeData.titleColor),
-                    )
-                  ],
-                ),
+              child: Wrap(
+                children: [
+                  DSText(
+                    data: widget.title,
+                    style: TextStyle(
+                        fontSize: fieldThemeData.titleSize,
+                        color: fieldThemeData.titleColor),
+                  )
+                ],
               ),
             ),
           Expanded(
             child: Container(
               margin: EdgeInsets.only(
-                  left: widget.title.isNotEmpty
+                  left: widget.title!.isNotEmpty
                       ? fieldThemeData.paddingContent!
                       : 0),
+              padding: EdgeInsets.all(widget.type == DSFieldType.area
+                  ? fieldThemeData.areaPadding!
+                  : 0),
               constraints: BoxConstraints(minHeight: titleHeight),
-              decoration: BoxDecoration(),
+              decoration: widget.type == DSFieldType.area
+                  ? BoxDecoration(
+                      color: fieldThemeData.areaColor,
+                      borderRadius: BorderRadius.all(
+                          Radius.circular(fieldThemeData.areaRadius ?? 0)),
+                    )
+                  : null,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Row(
                     children: [
@@ -219,7 +316,9 @@ class _DSFieldBaseState extends State<DSFieldBase> {
                           focusNode: widget.focusNode,
                           controller: controller,
                           key: fieldKey,
-                          maxLines: null,
+                          maxLines: widget.type == DSFieldType.area
+                              ? (widget.maxLine ?? 4)
+                              : widget.maxLine,
                           style: TextStyle(
                               color: fieldThemeData.inputColor,
                               fontSize: fieldThemeData.inputSize),
@@ -253,6 +352,7 @@ class _DSFieldBaseState extends State<DSFieldBase> {
               ),
             ),
           ),
+          if (widget.rightWidget != null) widget.rightWidget!
         ],
       ),
     );
@@ -262,12 +362,12 @@ class _DSFieldBaseState extends State<DSFieldBase> {
     String error = "";
     String max = "";
     if (controller.text.isEmpty &&
-        widget.isRequired &&
-        widget.showError &&
+        widget.isRequired! &&
+        widget.showError! &&
         entered) {
       error = "必填项不得为空";
     }
-    if (controller.text.length > widget.maxLength! && widget.showError) {
+    if (controller.text.length > widget.maxLength! && widget.showError!) {
       max = "${widget.keyName ?? ""}${"最多可输入${widget.maxLength!}字"}";
     }
 
@@ -286,14 +386,16 @@ class _DSFieldBaseState extends State<DSFieldBase> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.error_outline,
-              color: fieldThemeData.errorColor,
-              size: 12,
-            ),
-            const SizedBox(
-              width: 4,
-            ),
+            if (widget.title!.isEmpty && widget.showMax!)
+              Icon(
+                Icons.error_outline,
+                color: fieldThemeData.errorColor,
+                size: 12,
+              ),
+            if (widget.title!.isEmpty && widget.showMax!)
+              const SizedBox(
+                width: 4,
+              ),
             DSText(
               data: max,
               style: TextStyle(
@@ -309,7 +411,7 @@ class _DSFieldBaseState extends State<DSFieldBase> {
   }
 
   Widget showMax(DSFieldThemeData fieldThemeData) {
-    return widget.showMax
+    return widget.showMax!
         ? DSText(
             data: "${controller.text.length}/${widget.maxLength}",
             style: TextStyle(
@@ -319,5 +421,167 @@ class _DSFieldBaseState extends State<DSFieldBase> {
                 fontSize: fieldThemeData.lengthSize),
           )
         : Container();
+  }
+
+  Widget getCode(DSFieldThemeData fieldThemeData) {
+    controller.text = widget.value ?? "";
+    return Container(
+      padding: EdgeInsets.symmetric(
+          vertical: fieldThemeData.paddingVertical!,
+          horizontal: fieldThemeData.paddingHorizontal!),
+      child: Row(
+        children: [
+          if (widget.title!.isNotEmpty)
+            Container(
+              width: fieldThemeData.titleWidth,
+              margin: EdgeInsets.only(
+                  right: widget.title!.isNotEmpty
+                      ? fieldThemeData.paddingContent!
+                      : 0),
+              child: Wrap(
+                children: [
+                  DSText(
+                    data: widget.title,
+                    style: TextStyle(
+                        fontSize: fieldThemeData.titleSize,
+                        color: fieldThemeData.titleColor),
+                  )
+                ],
+              ),
+            ),
+          Expanded(
+            child: TextField(
+              focusNode: widget.focusNode,
+              controller: controller,
+              key: fieldKey,
+              maxLines: widget.type == DSFieldType.area
+                  ? (widget.maxLine ?? 4)
+                  : widget.maxLine,
+              style: TextStyle(
+                  color: fieldThemeData.inputColor,
+                  fontSize: fieldThemeData.inputSize),
+              decoration: InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  hintText: widget.hint,
+                  hintStyle: TextStyle(
+                      color: fieldThemeData.hintColor,
+                      fontSize: fieldThemeData.hintSize),
+                  contentPadding: EdgeInsets.zero),
+              onChanged: (details) {
+                widget.value = details;
+                if (widget.change != null) {
+                  widget.change!(details);
+                }
+              },
+            ),
+          ),
+          DSTouchable(
+            onPress: () {
+              if (count == 0) {
+                count = 60;
+                countDown();
+                if (widget.codeClick != null) {
+                  widget.codeClick!();
+                }
+              }
+            },
+            child: DSText(
+              data: count > 0 ? ("($count" + "s)后重新发送") : "获取验证码",
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget getPassword(DSFieldThemeData fieldThemeData) {
+    List<Widget> inputList = [];
+    List<String> value = (widget.value ?? "").split("");
+    for (int i = 0; i < widget.maxLength!; i++) {
+      controllerList[i].text = i < value.length ? value[i] : "";
+      inputList.add(Container(
+        width: fieldThemeData.passwordSize,
+        height: fieldThemeData.passwordSize,
+        margin: EdgeInsets.only(right: i == (widget.maxLength! - 1) ? 0 : 10),
+        decoration: BoxDecoration(
+            borderRadius: widget.type == DSFieldType.passwordRect
+                ? BorderRadius.all(
+                    Radius.circular(fieldThemeData.passwordRadius!))
+                : null,
+            color: widget.type == DSFieldType.passwordRect
+                ? fieldThemeData.passwordColor
+                : null,
+            border: widget.type == DSFieldType.passwordRect
+                ? null
+                : Border(
+                    bottom: BorderSide(
+                        color: fieldThemeData.passwordBorderColor!,
+                        width: fieldThemeData.passwordBorder!))),
+        child: Center(
+          child: TextField(
+            focusNode: focusList[i],
+            controller: controllerList[i],
+            obscureText: !widget.isRequired!,
+            style: TextStyle(
+                color: fieldThemeData.inputColor,
+                fontSize: fieldThemeData.inputSize),
+            textAlign: TextAlign.center,
+            decoration: const InputDecoration(
+                isDense: true,
+                border: InputBorder.none,
+                contentPadding: EdgeInsets.zero),
+            onChanged: (details) {
+              if (details.length > 1) {
+                List<String> tempList = details.split("");
+                if (tempList == widget.maxLength) {
+                  for (int j = 0;
+                      j < math.min(tempList.length, controllerList.length);
+                      j++) {
+                    controllerList[j].text = tempList[j];
+                  }
+                } else {
+                  for (int j = i;
+                      j < math.min(tempList.length + i, widget.maxLength!);
+                      j++) {
+                    controllerList[j].text = tempList[j - i];
+                  }
+                  FocusScope.of(context).requestFocus(focusList[
+                      math.min(i + tempList.length - 1, widget.maxLength!)]);
+                }
+              } else if (details.length == 1 && i != (widget.maxLength! - 1)) {
+                FocusScope.of(context).requestFocus(focusList[i + 1]);
+              } else if (details.isEmpty && i != 0) {
+                FocusScope.of(context).requestFocus(focusList[i - 1]);
+              }
+              String res = "";
+              for (final TextEditingController controller in controllerList) {
+                res += controller.text;
+              }
+              if (widget.change != null) {
+                widget.change!(res);
+              }
+            },
+          ),
+        ),
+      ));
+    }
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: fieldThemeData.paddingVertical!),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: inputList,
+      ),
+    );
+  }
+
+  void countDown() {
+    Future.delayed(const Duration(seconds: 1), () {
+      count--;
+      setState(() {});
+      if (count != 0) {
+        countDown();
+      }
+    });
   }
 }

@@ -67,6 +67,9 @@ class DSFieldThemeData with Diagnosticable {
   /// 文本域圆角
   final double? areaRadius;
 
+  /// 文本域内间距
+  final double? areaPadding;
+
   /// 密码框大小
   final double? passwordSize;
 
@@ -107,6 +110,7 @@ class DSFieldThemeData with Diagnosticable {
     this.areaHeight,
     this.areaColor,
     this.areaRadius,
+    this.areaPadding,
     this.passwordSize,
     this.passwordRadius,
     this.passwordColor,
@@ -137,6 +141,7 @@ class DSFieldThemeData with Diagnosticable {
     this.areaHeight = 88.0,
     this.areaColor = const Color(0xffF8F8F8),
     this.areaRadius = 12.0,
+    this.areaPadding = 5.0,
     this.passwordSize = 44.0,
     this.passwordRadius = 8.0,
     this.passwordColor = const Color(0xffF1F2F5),
@@ -167,6 +172,7 @@ class DSFieldThemeData with Diagnosticable {
     this.areaHeight = 88.0,
     this.areaColor = const Color(0xffF8F8F8),
     this.areaRadius = 12.0,
+    this.areaPadding = 5.0,
     this.passwordSize = 44.0,
     this.passwordRadius = 8.0,
     this.passwordColor = const Color(0xffF1F2F5),
@@ -197,6 +203,7 @@ class DSFieldThemeData with Diagnosticable {
     double? areaHeight,
     Color? areaColor,
     double? areaRadius,
+    double? areaPadding,
     double? passwordSize,
     double? passwordRadius,
     Color? passwordColor,
@@ -225,6 +232,7 @@ class DSFieldThemeData with Diagnosticable {
       areaHeight: areaHeight ?? this.areaHeight,
       areaColor: areaColor ?? this.areaColor,
       areaRadius: areaRadius ?? this.areaRadius,
+      areaPadding: areaPadding ?? this.areaPadding,
       passwordSize: passwordSize ?? this.passwordSize,
       passwordRadius: passwordRadius ?? this.passwordRadius,
       passwordColor: passwordColor ?? this.passwordColor,
@@ -257,6 +265,7 @@ class DSFieldThemeData with Diagnosticable {
       areaHeight: other?.areaHeight,
       areaColor: other?.areaColor,
       areaRadius: other?.areaRadius,
+      areaPadding: other?.areaPadding,
       passwordSize: other?.passwordSize,
       passwordRadius: other?.passwordRadius,
       passwordColor: other?.passwordColor,
@@ -289,11 +298,13 @@ class DSFieldThemeData with Diagnosticable {
       areaHeight: lerpDouble(a?.areaHeight, b?.areaHeight, t),
       areaColor: Color.lerp(a?.areaColor, b?.areaColor, t),
       areaRadius: lerpDouble(a?.areaRadius, b?.areaRadius, t),
+      areaPadding: lerpDouble(a?.areaPadding, b?.areaPadding, t),
       passwordSize: lerpDouble(a?.passwordSize, b?.passwordSize, t),
       passwordRadius: lerpDouble(a?.passwordRadius, b?.passwordRadius, t),
       passwordColor: Color.lerp(a?.passwordColor, b?.passwordColor, t),
       passwordPadding: lerpDouble(a?.passwordPadding, b?.passwordPadding, t),
-      passwordBorderColor: Color.lerp(a?.passwordBorderColor, b?.passwordBorderColor, t),
+      passwordBorderColor:
+          Color.lerp(a?.passwordBorderColor, b?.passwordBorderColor, t),
       passwordBorder: lerpDouble(a?.passwordBorder, b?.passwordBorder, t),
     );
   }
@@ -321,6 +332,7 @@ class DSFieldThemeData with Diagnosticable {
       areaColor,
       areaHeight,
       areaRadius,
+      areaPadding,
       passwordRadius,
       passwordBorder,
       passwordRadius,
@@ -353,15 +365,16 @@ class DSFieldThemeData with Diagnosticable {
         other.lengthColor == lengthColor &&
         other.lengthSize == lengthSize &&
         other.lengthErrorColor == lengthErrorColor &&
-    other.areaRadius == areaRadius &&
-    other.areaHeight == areaHeight &&
-    other.areaColor == areaColor &&
-    other.passwordSize == passwordSize &&
-    other.passwordPadding == passwordPadding &&
-    other.passwordBorderColor == passwordBorderColor &&
-    other.passwordRadius == passwordRadius &&
-    other.passwordBorder == passwordBorder &&
-    other.passwordColor == passwordColor;
+        other.areaRadius == areaRadius &&
+        other.areaHeight == areaHeight &&
+        other.areaColor == areaColor &&
+        other.areaPadding == areaPadding &&
+        other.passwordSize == passwordSize &&
+        other.passwordPadding == passwordPadding &&
+        other.passwordBorderColor == passwordBorderColor &&
+        other.passwordRadius == passwordRadius &&
+        other.passwordBorder == passwordBorder &&
+        other.passwordColor == passwordColor;
   }
 
   @override
@@ -402,29 +415,24 @@ class DSFieldThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<Color>(
         'lengthErrorColor', lengthErrorColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'areaHeight', areaHeight,
+    properties.add(DiagnosticsProperty<double>('areaHeight', areaHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'areaRadius', areaRadius,
+    properties.add(DiagnosticsProperty<double>('areaRadius', areaRadius,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'areaColor', areaColor,
+    properties.add(
+        DiagnosticsProperty<Color>('areaColor', areaColor, defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('areaPadding', areaPadding,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'passwordSize', passwordSize,
+    properties.add(DiagnosticsProperty<double>('passwordSize', passwordSize,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'passwordRadius', passwordRadius,
+    properties.add(DiagnosticsProperty<double>('passwordRadius', passwordRadius,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'passwordBorder', passwordBorder,
+    properties.add(DiagnosticsProperty<double>('passwordBorder', passwordBorder,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
         'passwordPadding', passwordPadding,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'passwordColor', passwordColor,
+    properties.add(DiagnosticsProperty<Color>('passwordColor', passwordColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'passwordBorderColor', passwordBorderColor,
@@ -448,7 +456,8 @@ class DSFieldTheme extends InheritedTheme {
   static DSFieldThemeData of(BuildContext context) {
     final DSFieldTheme? fieldTheme =
         context.dependOnInheritedWidgetOfExactType<DSFieldTheme>();
-    return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
+    // return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
+    return DSTheme.of(context).fieldThemeData.merge(fieldTheme?.data);
   }
 
   @override
