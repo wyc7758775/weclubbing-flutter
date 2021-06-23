@@ -101,29 +101,31 @@ class DSPicker extends StatefulWidget {
     late DSPickerCallback _onConfirm;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSPicker(
-        data: data,
-        level: level,
-        title: title,
-        confirmText: confirmText,
-        cancelText: cancelText,
-        showToolbar: showToolbar,
-        toolbarPosition: toolbarPosition,
-        loading: loading,
-        itemHeight: itemHeight,
-        visibleItemCount: visibleItemCount,
-        defaultIndexes: defaultIndexes,
-        onCancel: _onCancel,
-        onConfirm: _onConfirm,
-        onItemChange: onItemChange,
-        onChange: onChange,
-        textStyle: textStyle,
-        titleTextStyle: titleTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        confirmTextStyle: confirmTextStyle,
-        buttonThemeData: buttonThemeData,
-        loadingThemeData: loadingThemeData,
-        pickerThemeData: pickerThemeData,
+      return DSPickerTheme.merge(
+        data: pickerThemeData,
+        child: DSPicker(
+          data: data,
+          level: level,
+          title: title,
+          confirmText: confirmText,
+          cancelText: cancelText,
+          showToolbar: showToolbar,
+          toolbarPosition: toolbarPosition,
+          loading: loading,
+          itemHeight: itemHeight,
+          visibleItemCount: visibleItemCount,
+          defaultIndexes: defaultIndexes,
+          onCancel: _onCancel,
+          onConfirm: _onConfirm,
+          onItemChange: onItemChange,
+          onChange: onChange,
+          textStyle: textStyle,
+          titleTextStyle: titleTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          confirmTextStyle: confirmTextStyle,
+          buttonThemeData: buttonThemeData,
+          loadingThemeData: loadingThemeData,
+        ),
       );
     }
 
@@ -199,7 +201,6 @@ class DSPicker extends StatefulWidget {
     this.confirmTextStyle,
     this.buttonThemeData,
     this.loadingThemeData,
-    this.pickerThemeData,
   })  : assert(level >= 1),
         assert(data.length >= level),
         assert(itemHeight > 0),
@@ -268,9 +269,6 @@ class DSPicker extends StatefulWidget {
 
   /// 加载主题
   final DSLoadingThemeData? loadingThemeData;
-
-  /// 自定义主题
-  final DSPickerThemeData? pickerThemeData;
 
   @override
   _DSPicker createState() => _DSPicker();
@@ -371,8 +369,7 @@ class _DSPicker extends State<DSPicker> {
   @override
   Widget build(BuildContext context) {
     final _themeData = DSTheme.of(context);
-    final _pickerThemeData =
-        DSPickerTheme.of(context).merge(widget.pickerThemeData);
+    final _pickerThemeData = DSPickerTheme.of(context);
     return Stack(
       alignment: AlignmentDirectional.center,
       children: [

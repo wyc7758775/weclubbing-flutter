@@ -84,29 +84,31 @@ class DSDatetimePicker extends StatefulWidget {
     late DSDatetimePickerCallback _onConfirm;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSDatetimePicker(
-        type: type,
-        title: title,
-        confirmText: confirmText,
-        cancelText: cancelText,
-        showToolbar: showToolbar,
-        toolbarPosition: toolbarPosition,
-        loading: loading,
-        itemHeight: itemHeight,
-        visibleItemCount: visibleItemCount,
-        defaultDate: defaultDate,
-        minDate: minDate,
-        maxDate: maxDate,
-        onCancel: _onCancel,
-        onConfirm: _onConfirm,
-        onChange: onChange,
-        textStyle: textStyle,
-        titleTextStyle: titleTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        confirmTextStyle: confirmTextStyle,
-        buttonThemeData: buttonThemeData,
-        loadingThemeData: loadingThemeData,
-        pickerThemeData: pickerThemeData,
+      return DSPickerTheme.merge(
+        data: pickerThemeData,
+        child: DSDatetimePicker(
+          type: type,
+          title: title,
+          confirmText: confirmText,
+          cancelText: cancelText,
+          showToolbar: showToolbar,
+          toolbarPosition: toolbarPosition,
+          loading: loading,
+          itemHeight: itemHeight,
+          visibleItemCount: visibleItemCount,
+          defaultDate: defaultDate,
+          minDate: minDate,
+          maxDate: maxDate,
+          onCancel: _onCancel,
+          onConfirm: _onConfirm,
+          onChange: onChange,
+          textStyle: textStyle,
+          titleTextStyle: titleTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          confirmTextStyle: confirmTextStyle,
+          buttonThemeData: buttonThemeData,
+          loadingThemeData: loadingThemeData,
+        ),
       );
     }
 
@@ -501,7 +503,6 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
       confirmTextStyle: widget.confirmTextStyle,
       buttonThemeData: widget.buttonThemeData,
       loadingThemeData: widget.loadingThemeData,
-      pickerThemeData: widget.pickerThemeData,
     );
   }
 

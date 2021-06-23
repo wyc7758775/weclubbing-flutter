@@ -4,7 +4,7 @@ part of 'dialog.dart';
 @immutable
 class DSDialogThemeData with Diagnosticable {
   /// 构造
-  DSDialogThemeData({
+  const DSDialogThemeData({
     this.backgroundColor,
     this.borderRadius,
     this.width,
@@ -423,6 +423,20 @@ class DSDialogTheme extends InheritedTheme {
     required this.data,
     required Widget child,
   }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSDialogThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSDialogTheme.of(context).merge(data);
+        return DSDialogTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
 
   /// 主题数据
   final DSDialogThemeData data;

@@ -83,10 +83,10 @@ class ThemeComponents {
   // final DSCellTheme cellTheme;
 
   /// 图标规范
-  final DSIconTheme iconTheme;
+  final DSIconThemeData iconTheme;
 
   /// 图片规范
-  final DSImageTheme imageTheme;
+  final DSImageThemeData imageTheme;
 
   // /// 轻提示规范
   // final DSToastTheme toastTheme;

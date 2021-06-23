@@ -1,114 +1,410 @@
-import 'package:flutter/material.dart';
+part of 'action_sheet.dart';
 
-/// 动作面板主题
-class DSActionSheetTheme {
-  /// 标题文字大小
-  double? titleSize;
-
-  /// 取消文字大小
-  double? cancelSize;
-
-  /// 标题文字颜色
-  Color? titleColor;
-
-  /// 取消文字颜色
-  Color? cancelColor;
-
-  /// 关闭图标大小
-  double? iconSize;
-
-  /// 关闭图标颜色
-  Color? iconColor;
-
-  /// 最大高
-  double? maxHeight;
-
-  /// 标题栏高
-  double? titleHeight;
-
-  /// 取消栏高
-  double? cancelHeight;
-
-  /// 圆角
-  double? borderRadius;
-
+/// 动作面板主题数据
+@immutable
+class DSActionSheetThemeData with Diagnosticable {
   /// 构造
-  DSActionSheetTheme({
-    required this.titleColor,
-    required this.titleSize,
-    required this.cancelColor,
-    required this.cancelSize,
-    required this.iconSize,
-    required this.iconColor,
-    required this.maxHeight,
-    required this.titleHeight,
-    required this.cancelHeight,
-    required this.borderRadius,
+  const DSActionSheetThemeData({
+    this.actionSheetMaxWidth,
+    this.actionSheetMaxHeightRatio,
+    this.actionSheetBorderRadius,
+    this.actionSheetMargin,
+    this.actionSheetBackgroundColor,
+    this.actionSheetTitleHeight,
+    this.actionSheetTitlePadding,
+    this.actionSheetTitleColor,
+    this.actionSheetTitleFontSize,
+    this.actionSheetItemHeight,
+    this.actionSheetItemPadding,
+    this.actionSheetItemBackgroundColor,
+    this.actionSheetItemHighlightColor,
+    this.actionSheetItemColor,
+    this.actionSheetItemFontSize,
+    this.actionSheetItemDisabledColor,
+    this.actionSheetItemCancelColor,
+    this.actionSheetItemBorderColor,
   });
 
+  /// 亮色
+  const DSActionSheetThemeData.light({
+    this.actionSheetMaxWidth = 351,
+    this.actionSheetMaxHeightRatio = 0.5,
+    this.actionSheetBorderRadius = 12,
+    this.actionSheetMargin =
+        const EdgeInsets.only(left: 12, right: 12, bottom: 12),
+    this.actionSheetBackgroundColor = const Color(0xFFFFFFFF),
+    this.actionSheetTitleHeight = 46,
+    this.actionSheetTitlePadding =
+        const EdgeInsets.only(left: 20, right: 20, bottom: 8, top: 16),
+    this.actionSheetTitleColor = const Color(0xFF858C96),
+    this.actionSheetTitleFontSize = 13,
+    this.actionSheetItemHeight = 48,
+    this.actionSheetItemPadding =
+        const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+    this.actionSheetItemBackgroundColor = const Color(0xFFFFFFFF),
+    this.actionSheetItemHighlightColor = const Color(0xFFF1F2F5),
+    this.actionSheetItemColor = const Color(0xFF27292B),
+    this.actionSheetItemFontSize = 15,
+    this.actionSheetItemDisabledColor = const Color(0xFF858C96),
+    this.actionSheetItemCancelColor = const Color(0xFF858C96),
+    this.actionSheetItemBorderColor = const Color(0xFFF1F2F5),
+  });
+
+  /// 暗色
+  const DSActionSheetThemeData.dark({
+    this.actionSheetMaxWidth = 351,
+    this.actionSheetMaxHeightRatio = 0.5,
+    this.actionSheetBorderRadius = 12,
+    this.actionSheetMargin =
+        const EdgeInsets.only(left: 12, right: 12, bottom: 12),
+    this.actionSheetBackgroundColor = const Color(0xFFFFFFFF),
+    this.actionSheetTitleHeight = 46,
+    this.actionSheetTitlePadding =
+        const EdgeInsets.only(left: 20, right: 20, bottom: 8, top: 16),
+    this.actionSheetTitleColor = const Color(0xFF858C96),
+    this.actionSheetTitleFontSize = 13,
+    this.actionSheetItemHeight = 48,
+    this.actionSheetItemPadding =
+        const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+    this.actionSheetItemBackgroundColor = const Color(0xFFFFFFFF),
+    this.actionSheetItemHighlightColor = const Color(0xFFF1F2F5),
+    this.actionSheetItemColor = const Color(0xFF27292B),
+    this.actionSheetItemFontSize = 15,
+    this.actionSheetItemDisabledColor = const Color(0xFF858C96),
+    this.actionSheetItemCancelColor = const Color(0xFF858C96),
+    this.actionSheetItemBorderColor = const Color(0xFFF1F2F5),
+  });
+
+  /// 最大宽度
+  final double? actionSheetMaxWidth;
+
+  /// 最大高度系数
+  final double? actionSheetMaxHeightRatio;
+
+  /// 圆角
+  final double? actionSheetBorderRadius;
+
+  /// 内边距
+  final EdgeInsets? actionSheetMargin;
+
+  /// 背景颜色
+  final Color? actionSheetBackgroundColor;
+
+  /// 头部高度
+  final double? actionSheetTitleHeight;
+
+  /// 头部内边距
+  final EdgeInsets? actionSheetTitlePadding;
+
+  /// 头部文本颜色
+  final Color? actionSheetTitleColor;
+
+  /// 头部文本大小
+  final double? actionSheetTitleFontSize;
+
+  /// 选项高度
+  final double? actionSheetItemHeight;
+
+  /// 选项内边距
+  final EdgeInsets? actionSheetItemPadding;
+
+  /// 选项背景颜色
+  final Color? actionSheetItemBackgroundColor;
+
+  /// 选项高亮颜色
+  final Color? actionSheetItemHighlightColor;
+
+  /// 选项文本颜色
+  final Color? actionSheetItemColor;
+
+  /// 选项文本大小
+  final double? actionSheetItemFontSize;
+
+  /// 选项禁用文本颜色
+  final Color? actionSheetItemDisabledColor;
+
+  /// 选项取消文本颜色
+  final Color? actionSheetItemCancelColor;
+
+  /// 选项分割线颜色
+  final Color? actionSheetItemBorderColor;
+
   /// 复制
-  DSActionSheetTheme copyWith({
-    double? titleSize,
-    double? cancelSize,
-    Color? titleColor,
-    Color? cancelColor,
-    double? iconSize,
-    Color? iconColor,
-    double? maxHeight,
-    double? titleHeight,
-    double? cancelHeight,
-    double? borderRadius,
+  DSActionSheetThemeData copyWith({
+    double? actionSheetMaxWidth,
+    double? actionSheetMaxHeightRatio,
+    double? actionSheetBorderRadius,
+    EdgeInsets? actionSheetMargin,
+    Color? actionSheetBackgroundColor,
+    double? actionSheetTitleHeight,
+    EdgeInsets? actionSheetTitlePadding,
+    Color? actionSheetTitleColor,
+    double? actionSheetTitleFontSize,
+    double? actionSheetItemHeight,
+    EdgeInsets? actionSheetItemPadding,
+    Color? actionSheetItemBackgroundColor,
+    Color? actionSheetItemHighlightColor,
+    Color? actionSheetItemColor,
+    double? actionSheetItemFontSize,
+    Color? actionSheetItemDisabledColor,
+    Color? actionSheetItemCancelColor,
+    Color? actionSheetItemSplitColor,
   }) {
-    return DSActionSheetTheme(
-      titleSize: titleSize ?? this.titleSize,
-      cancelSize: cancelSize ?? this.cancelSize,
-      titleColor: titleColor ?? this.titleColor,
-      cancelColor: cancelColor ?? this.cancelColor,
-      iconSize: iconSize ?? this.iconSize,
-      iconColor: iconColor ?? this.iconColor,
-      maxHeight: maxHeight ?? this.maxHeight,
-      titleHeight: titleHeight ?? this.titleHeight,
-      cancelHeight: cancelHeight ?? this.cancelHeight,
-      borderRadius: borderRadius ?? this.borderRadius,
+    return DSActionSheetThemeData(
+      actionSheetMaxWidth: actionSheetMaxWidth ?? this.actionSheetMaxWidth,
+      actionSheetMaxHeightRatio:
+          actionSheetMaxHeightRatio ?? this.actionSheetMaxHeightRatio,
+      actionSheetBorderRadius:
+          actionSheetBorderRadius ?? this.actionSheetBorderRadius,
+      actionSheetMargin: actionSheetMargin ?? this.actionSheetMargin,
+      actionSheetBackgroundColor:
+          actionSheetBackgroundColor ?? this.actionSheetBackgroundColor,
+      actionSheetTitleHeight:
+          actionSheetTitleHeight ?? this.actionSheetTitleHeight,
+      actionSheetTitlePadding:
+          actionSheetTitlePadding ?? this.actionSheetTitlePadding,
+      actionSheetTitleColor:
+          actionSheetTitleColor ?? this.actionSheetTitleColor,
+      actionSheetTitleFontSize:
+          actionSheetTitleFontSize ?? this.actionSheetTitleFontSize,
+      actionSheetItemHeight:
+          actionSheetItemHeight ?? this.actionSheetItemHeight,
+      actionSheetItemPadding:
+          actionSheetItemPadding ?? this.actionSheetItemPadding,
+      actionSheetItemBackgroundColor:
+          actionSheetItemBackgroundColor ?? this.actionSheetItemBackgroundColor,
+      actionSheetItemHighlightColor:
+          actionSheetItemHighlightColor ?? this.actionSheetItemHighlightColor,
+      actionSheetItemColor: actionSheetItemColor ?? this.actionSheetItemColor,
+      actionSheetItemFontSize:
+          actionSheetItemFontSize ?? this.actionSheetItemFontSize,
+      actionSheetItemDisabledColor:
+          actionSheetItemDisabledColor ?? this.actionSheetItemDisabledColor,
+      actionSheetItemCancelColor:
+          actionSheetItemCancelColor ?? this.actionSheetItemCancelColor,
+      actionSheetItemBorderColor:
+          actionSheetItemSplitColor ?? this.actionSheetItemBorderColor,
     );
   }
 
   /// 合并
-  DSActionSheetTheme merge(DSActionSheetTheme? other) {
+  DSActionSheetThemeData merge(DSActionSheetThemeData? other) {
     return copyWith(
-      titleSize: other?.titleSize,
-      cancelSize: other?.cancelSize,
-      titleColor: other?.titleColor,
-      cancelColor: other?.cancelColor,
-      iconSize: other?.iconSize,
-      iconColor: other?.iconColor,
-      maxHeight: other?.maxHeight,
-      titleHeight: other?.titleHeight,
-      cancelHeight: other?.cancelHeight,
-      borderRadius: other?.borderRadius,
+      actionSheetMaxWidth: other?.actionSheetMaxWidth,
+      actionSheetMaxHeightRatio: other?.actionSheetMaxHeightRatio,
+      actionSheetBorderRadius: other?.actionSheetBorderRadius,
+      actionSheetMargin: other?.actionSheetMargin,
+      actionSheetBackgroundColor: other?.actionSheetBackgroundColor,
+      actionSheetTitleHeight: other?.actionSheetTitleHeight,
+      actionSheetTitlePadding: other?.actionSheetTitlePadding,
+      actionSheetTitleColor: other?.actionSheetTitleColor,
+      actionSheetTitleFontSize: other?.actionSheetTitleFontSize,
+      actionSheetItemHeight: other?.actionSheetItemHeight,
+      actionSheetItemPadding: other?.actionSheetItemPadding,
+      actionSheetItemBackgroundColor: other?.actionSheetItemBackgroundColor,
+      actionSheetItemHighlightColor: other?.actionSheetItemHighlightColor,
+      actionSheetItemColor: other?.actionSheetItemColor,
+      actionSheetItemFontSize: other?.actionSheetItemFontSize,
+      actionSheetItemDisabledColor: other?.actionSheetItemDisabledColor,
+      actionSheetItemCancelColor: other?.actionSheetItemCancelColor,
+      actionSheetItemSplitColor: other?.actionSheetItemBorderColor,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 线性插值
+  static DSActionSheetThemeData lerp(
+      DSActionSheetThemeData? a, DSActionSheetThemeData? b, double t) {
+    return DSActionSheetThemeData(
+      actionSheetMaxWidth:
+          lerpDouble(a?.actionSheetMaxWidth, b?.actionSheetMaxWidth, t),
+      actionSheetMaxHeightRatio: lerpDouble(
+          a?.actionSheetMaxHeightRatio, b?.actionSheetMaxHeightRatio, t),
+      actionSheetBorderRadius:
+          lerpDouble(a?.actionSheetBorderRadius, b?.actionSheetBorderRadius, t),
+      actionSheetMargin:
+          EdgeInsets.lerp(a?.actionSheetMargin, b?.actionSheetMargin, t),
+      actionSheetBackgroundColor: Color.lerp(
+          a?.actionSheetBackgroundColor, b?.actionSheetBackgroundColor, t),
+      actionSheetTitleHeight:
+          lerpDouble(a?.actionSheetTitleHeight, b?.actionSheetTitleHeight, t),
+      actionSheetTitlePadding: EdgeInsets.lerp(
+          a?.actionSheetTitlePadding, b?.actionSheetTitlePadding, t),
+      actionSheetTitleColor:
+          Color.lerp(a?.actionSheetTitleColor, b?.actionSheetTitleColor, t),
+      actionSheetTitleFontSize: lerpDouble(
+          a?.actionSheetTitleFontSize, b?.actionSheetTitleFontSize, t),
+      actionSheetItemHeight:
+          lerpDouble(a?.actionSheetItemHeight, b?.actionSheetItemHeight, t),
+      actionSheetItemPadding: EdgeInsets.lerp(
+          a?.actionSheetItemPadding, b?.actionSheetItemPadding, t),
+      actionSheetItemBackgroundColor: Color.lerp(
+          a?.actionSheetItemBackgroundColor,
+          b?.actionSheetItemBackgroundColor,
+          t),
+      actionSheetItemHighlightColor: Color.lerp(
+          a?.actionSheetItemHighlightColor,
+          b?.actionSheetItemHighlightColor,
+          t),
+      actionSheetItemColor:
+          Color.lerp(a?.actionSheetItemColor, b?.actionSheetItemColor, t),
+      actionSheetItemFontSize:
+          lerpDouble(a?.actionSheetItemFontSize, b?.actionSheetItemFontSize, t),
+      actionSheetItemDisabledColor: Color.lerp(
+          a?.actionSheetItemDisabledColor, b?.actionSheetItemDisabledColor, t),
+      actionSheetItemCancelColor: Color.lerp(
+          a?.actionSheetItemCancelColor, b?.actionSheetItemCancelColor, t),
+      actionSheetItemBorderColor: Color.lerp(
+          a?.actionSheetItemBorderColor, b?.actionSheetItemBorderColor, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "titleSize": titleSize,
-        "cancelSize": cancelSize,
-        "titleColor": titleColor,
-        "cancelColor": cancelColor,
-        "iconSize": iconSize,
-        "iconColor": iconColor,
-        "maxHeight": maxHeight,
-        "titleHeight": titleHeight,
-        "cancelHeight": cancelHeight,
-        "borderRadius": borderRadius,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      actionSheetMaxWidth,
+      actionSheetMaxHeightRatio,
+      actionSheetBorderRadius,
+      actionSheetMargin,
+      actionSheetBackgroundColor,
+      actionSheetTitleHeight,
+      actionSheetTitlePadding,
+      actionSheetTitleColor,
+      actionSheetTitleFontSize,
+      actionSheetItemHeight,
+      actionSheetItemPadding,
+      actionSheetItemBackgroundColor,
+      actionSheetItemHighlightColor,
+      actionSheetItemColor,
+      actionSheetItemFontSize,
+      actionSheetItemDisabledColor,
+      actionSheetItemCancelColor,
+      actionSheetItemBorderColor,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSActionSheetThemeData &&
+        other.actionSheetMaxWidth == actionSheetMaxWidth &&
+        other.actionSheetMaxHeightRatio == actionSheetMaxHeightRatio &&
+        other.actionSheetBorderRadius == actionSheetBorderRadius &&
+        other.actionSheetMargin == actionSheetMargin &&
+        other.actionSheetBackgroundColor == actionSheetBackgroundColor &&
+        other.actionSheetTitleHeight == actionSheetTitleHeight &&
+        other.actionSheetTitlePadding == actionSheetTitlePadding &&
+        other.actionSheetTitleColor == actionSheetTitleColor &&
+        other.actionSheetTitleFontSize == actionSheetTitleFontSize &&
+        other.actionSheetItemHeight == actionSheetItemHeight &&
+        other.actionSheetItemPadding == actionSheetItemPadding &&
+        other.actionSheetItemBackgroundColor ==
+            actionSheetItemBackgroundColor &&
+        other.actionSheetItemHighlightColor == actionSheetItemHighlightColor &&
+        other.actionSheetItemColor == actionSheetItemColor &&
+        other.actionSheetItemFontSize == actionSheetItemFontSize &&
+        other.actionSheetItemDisabledColor == actionSheetItemDisabledColor &&
+        other.actionSheetItemCancelColor == actionSheetItemCancelColor &&
+        other.actionSheetItemBorderColor == actionSheetItemBorderColor;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetMaxWidth', actionSheetMaxWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetMaxHeightRatio', actionSheetMaxHeightRatio,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetBorderRadius', actionSheetBorderRadius,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'actionSheetMargin', actionSheetMargin,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'actionSheetBackgroundColor', actionSheetBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetTitleHeight', actionSheetTitleHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'actionSheetTitlePadding', actionSheetTitlePadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'actionSheetTitleColor', actionSheetTitleColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetTitleFontSize', actionSheetTitleFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetItemHeight', actionSheetItemHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'actionSheetItemPadding', actionSheetItemPadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'actionSheetItemBackgroundColor', actionSheetItemBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'actionSheetItemHighlightColor', actionSheetItemHighlightColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'actionSheetItemColor', actionSheetItemColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetItemFontSize', actionSheetItemFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'actionSheetItemDisabledColor', actionSheetItemDisabledColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'actionSheetItemCancelColor', actionSheetItemCancelColor,
+        defaultValue: null));
+  }
+}
+
+/// 按钮主题
+class DSActionSheetTheme extends InheritedTheme {
+  /// 构造
+  const DSActionSheetTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSActionSheetThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSActionSheetTheme.of(context).merge(data);
+        return DSActionSheetTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
+  /// 主题数据
+  final DSActionSheetThemeData data;
+
+  /// 上下文主题数据
+  static DSActionSheetThemeData of(BuildContext context) {
+    final DSActionSheetTheme? actionSheetTheme =
+        context.dependOnInheritedWidgetOfExactType<DSActionSheetTheme>();
+    return actionSheetTheme?.data ?? DSTheme.of(context).actionSheetThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSActionSheetTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSActionSheetTheme oldWidget) =>
+      data != oldWidget.data;
 }

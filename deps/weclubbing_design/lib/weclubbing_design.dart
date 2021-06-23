@@ -98,12 +98,10 @@ export 'widgets/picker/picker.dart';
 // export 'widgets/stepper/stepper.dart';
 // export 'widgets/stepper/stepper_styles.dart';
 // export 'widgets/stepper/stepper_theme.dart';
-//
-// /// Switch 开关
-// export 'widgets/switch/switch_theme.dart';
-// export 'widgets/switch/switch_styles.dart';
-// export 'widgets/switch/switch.dart';
-//
+
+/// Switch 开关
+export 'widgets/switch/switch.dart';
+
 // /// Overlay 弹出层
 // export 'widgets/overlay/overlay.dart';
 //
@@ -131,15 +129,11 @@ export 'widgets/dialog/dialog.dart';
 // export 'widgets/uploader/uploader_theme.dart';
 // export 'widgets/uploader/uploader_styles.dart';
 // export 'widgets/uploader/uploader.dart';
-//
-// /// Action Components(反馈组件)
-//
-// /// ActionSheet 动作面板
-// export 'widgets/action_sheet/action_sheet.dart';
-// export 'widgets/action_sheet/action_sheet_styles.dart';
-// export 'widgets/action_sheet/action_sheet_theme.dart';
-// export 'widgets/action_sheet/action_sheet_model_styles.dart';
-// export 'widgets/action_sheet/action_sheet_model_theme.dart';
+
+/// Action Components(反馈组件)
+
+/// ActionSheet 动作面板
+export 'widgets/action_sheet/action_sheet.dart';
 
 /// Loading 加载图标
 export 'widgets/loading/loading.dart';
@@ -186,13 +180,10 @@ export 'widgets/loading/loading.dart';
 // export 'widgets/count_down/count_down_theme.dart';
 // export 'widgets/count_down/count_down_styles.dart';
 // export 'widgets/count_down/count_down.dart';
-//
-// /// Divider 分割线
-// export 'widgets/divider/divider_theme.dart';
-// export 'widgets/divider/divider_styles.dart';
-// export 'widgets/divider/divider_types.dart';
-// export 'widgets/divider/divider.dart';
-//
+
+/// Divider 分割线
+export 'widgets/divider/divider.dart';
+
 // /// ImagePreview 图片预览
 // export 'widgets/image_preview/image_preview.dart';
 //

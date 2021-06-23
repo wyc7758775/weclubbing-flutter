@@ -78,7 +78,7 @@ class DSText extends StatelessWidget {
 
   /// 样式
   TextStyle getStyleWithType(BuildContext context) {
-    final textThemeData = DSTheme.of(context).textThemeData;
+    final textThemeData = DSTextTheme.of(context);
     TextStyle? value;
     switch (type) {
       case DSTextType.largeTitle:

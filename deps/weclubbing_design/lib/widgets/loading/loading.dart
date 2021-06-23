@@ -42,7 +42,6 @@ class DSLoading extends StatelessWidget {
     this.textDirection,
     this.verticalDirection = VerticalDirection.down,
     this.textBaseline,
-    this.loadingThemeData,
   }) : super(key: key);
 
   /// 加载图标类型
@@ -84,14 +83,10 @@ class DSLoading extends StatelessWidget {
   /// 基线
   final TextBaseline? textBaseline;
 
-  /// 主题
-  final DSLoadingThemeData? loadingThemeData;
-
   @override
   Widget build(BuildContext context) {
     final themeData = DSTheme.of(context);
-    final _loadingThemeData =
-        DSLoadingTheme.of(context).merge(loadingThemeData);
+    final _loadingThemeData = DSLoadingTheme.of(context);
     final loadingSize = _loadingThemeData.loadingSize ?? 10;
     final loadingColor = _loadingThemeData.loadingColor;
     final loadingCircularBackgroundColor =

@@ -1,102 +1,211 @@
-import 'package:flutter/material.dart';
+part of 'divider.dart';
 
-/// 设计规范-组件规范-分割线规范
-class DSDividerTheme {
+/// 分割线主题数据
+@immutable
+class DSDividerThemeData with Diagnosticable {
   /// 构造
-  DSDividerTheme({
-    required this.dividerHorizontalPadding,
-    required this.dividerTextColor,
-    required this.dividerFontSize,
-    // required this.dividerLineHeight,
-    required this.dividerBorderColor,
-    required this.dividerContentPadding,
-    required this.dividerContentLeftWidth,
-    required this.dividerContentRightWidth,
+  const DSDividerThemeData({
+    this.margin,
+    this.textColor,
+    this.fontSize,
+    this.borderColor,
+    this.contentPadding,
+    this.contentLeftWidthRatio,
+    this.contentRightWidthRatio,
   });
 
-  /// 横向内边距
-  double dividerHorizontalPadding;
+  /// 亮色
+  const DSDividerThemeData.light({
+    this.margin = EdgeInsets.zero,
+    this.textColor = const Color(0xFFABB1B8),
+    this.fontSize = 14,
+    this.borderColor = const Color(0xFFF1F2F5),
+    this.contentPadding = 16,
+    this.contentLeftWidthRatio = 0.1,
+    this.contentRightWidthRatio = 0.1,
+  });
 
-  /// 字体颜色
-  Color dividerTextColor;
+  /// 暗色
+  const DSDividerThemeData.dark({
+    this.margin = EdgeInsets.zero,
+    this.textColor = const Color(0xFFABB1B8),
+    this.fontSize = 14,
+    this.borderColor = const Color(0xFFF1F2F5),
+    this.contentPadding = 16,
+    this.contentLeftWidthRatio = 0.1,
+    this.contentRightWidthRatio = 0.1,
+  });
 
-  /// 字体大小
-  double dividerFontSize;
+  /// 外边距
+  final EdgeInsetsGeometry? margin;
 
-  /// 字体行高
-  // double dividerLineHeight;
+  /// 文本颜色
+  final Color? textColor;
+
+  /// 文本大小
+  final double? fontSize;
 
   /// 边框颜色
-  Color dividerBorderColor;
+  final Color? borderColor;
 
-  /// 内容内边距
-  double dividerContentPadding;
+  /// 文本内容内边距
+  final double? contentPadding;
 
-  /// 左侧内容宽度
-  double dividerContentLeftWidth;
+  /// 左分割线长度系数
+  final double? contentLeftWidthRatio;
 
-  /// 右侧内容宽度
-  double dividerContentRightWidth;
+  /// 右分割线长度系数
+  final double? contentRightWidthRatio;
 
-  /// 复制
-  DSDividerTheme copyWith({
-    double? dividerHorizontalPadding,
-    Color? dividerTextColor,
-    double? dividerFontSize,
-    // double? dividerLineHeight,
-    Color? dividerBorderColor,
-    double? dividerContentPadding,
-    double? dividerContentLeftWidth,
-    double? dividerContentRightWidth,
+  /// 拷贝
+  DSDividerThemeData copyWith({
+    EdgeInsetsGeometry? margin,
+    Color? textColor,
+    double? fontSize,
+    double? lineHeight,
+    Color? borderColor,
+    double? contentPadding,
+    double? contentLeftWidthRatio,
+    double? contentRightWidthRatio,
   }) {
-    return DSDividerTheme(
-      dividerHorizontalPadding:
-          dividerHorizontalPadding ?? this.dividerHorizontalPadding,
-      dividerTextColor: dividerTextColor ?? this.dividerTextColor,
-      dividerFontSize: dividerFontSize ?? this.dividerFontSize,
-      // dividerLineHeight: dividerLineHeight ?? this.dividerLineHeight,
-      dividerBorderColor: dividerBorderColor ?? this.dividerBorderColor,
-      dividerContentPadding:
-          dividerContentPadding ?? this.dividerContentPadding,
-      dividerContentLeftWidth:
-          dividerContentLeftWidth ?? this.dividerContentLeftWidth,
-      dividerContentRightWidth:
-          dividerContentRightWidth ?? this.dividerContentRightWidth,
+    return DSDividerThemeData(
+      margin: margin ?? this.margin,
+      textColor: textColor ?? this.textColor,
+      fontSize: fontSize ?? this.fontSize,
+      borderColor: borderColor ?? this.borderColor,
+      contentPadding: contentPadding ?? this.contentPadding,
+      contentLeftWidthRatio:
+          contentLeftWidthRatio ?? this.contentLeftWidthRatio,
+      contentRightWidthRatio:
+          contentRightWidthRatio ?? this.contentRightWidthRatio,
     );
   }
 
   /// 合并
-  DSDividerTheme merge(DSDividerTheme? other) {
+  DSDividerThemeData merge(DSDividerThemeData? other) {
     return copyWith(
-      dividerHorizontalPadding: other?.dividerHorizontalPadding,
-      dividerTextColor: other?.dividerTextColor,
-      dividerFontSize: other?.dividerFontSize,
-      // dividerLineHeight: other?.dividerLineHeight,
-      dividerBorderColor: other?.dividerBorderColor,
-      dividerContentPadding: other?.dividerContentPadding,
-      dividerContentLeftWidth: other?.dividerContentLeftWidth,
-      dividerContentRightWidth: other?.dividerContentRightWidth,
+      margin: other?.margin,
+      textColor: other?.textColor,
+      fontSize: other?.fontSize,
+      borderColor: other?.borderColor,
+      contentPadding: other?.contentPadding,
+      contentLeftWidthRatio: other?.contentLeftWidthRatio,
+      contentRightWidthRatio: other?.contentRightWidthRatio,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
+  static DSDividerThemeData lerp(
+      DSDividerThemeData? a, DSDividerThemeData? b, double t) {
+    return DSDividerThemeData(
+      margin: EdgeInsetsGeometry.lerp(a?.margin, b?.margin, t),
+      textColor: Color.lerp(a?.textColor, b?.textColor, t),
+      fontSize: lerpDouble(a?.fontSize, b?.fontSize, t),
+      borderColor: Color.lerp(a?.borderColor, b?.borderColor, t),
+      contentPadding: lerpDouble(a?.contentPadding, b?.contentPadding, t),
+      contentLeftWidthRatio:
+          lerpDouble(a?.contentLeftWidthRatio, b?.contentLeftWidthRatio, t),
+      contentRightWidthRatio:
+          lerpDouble(a?.contentRightWidthRatio, b?.contentRightWidthRatio, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "dividerHorizontalPadding": dividerHorizontalPadding,
-        "dividerTextColor": dividerTextColor,
-        "dividerFontSize": dividerFontSize,
-        // "dividerLineHeight": dividerLineHeight,
-        "dividerBorderColor": dividerBorderColor,
-        "dividerContentPadding": dividerContentPadding,
-        "dividerContentLeftWidth": dividerContentLeftWidth,
-        "dividerContentRightWidth": dividerContentRightWidth,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      margin,
+      textColor,
+      fontSize,
+      borderColor,
+      contentPadding,
+      contentLeftWidthRatio,
+      contentRightWidthRatio,
+    ];
+
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSDividerThemeData &&
+        other.margin == margin &&
+        other.textColor == textColor &&
+        other.fontSize == fontSize &&
+        other.borderColor == borderColor &&
+        other.contentPadding == contentPadding &&
+        other.contentLeftWidthRatio == contentLeftWidthRatio &&
+        other.contentRightWidthRatio == contentRightWidthRatio;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('margin', margin,
+        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<Color>('textColor', textColor, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('fontSize', fontSize, defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('borderColor', borderColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('contentPadding', contentPadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'contentLeftWidthRatio', contentLeftWidthRatio,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'contentRightWidthRatio', contentRightWidthRatio,
+        defaultValue: null));
+    super.debugFillProperties(properties);
+  }
+}
+
+/// 分割线主题
+class DSDividerTheme extends InheritedTheme {
+  /// 构造
+  const DSDividerTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSDividerThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSDividerTheme.of(context).merge(data);
+        return DSDividerTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
+  /// 主题
+  final DSDividerThemeData data;
+
+  /// 上下文搜索
+  static DSDividerThemeData of(BuildContext context) {
+    final DSDividerTheme? dividerTheme =
+        context.dependOnInheritedWidgetOfExactType<DSDividerTheme>();
+    return dividerTheme?.data ?? DSTheme.of(context).dividerThemeData;
+  }
+
+  @override
+  bool updateShouldNotify(DSDividerTheme oldWidget) => data != oldWidget.data;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSDividerTheme(data: data, child: child);
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    data.debugFillProperties(properties);
+  }
 }

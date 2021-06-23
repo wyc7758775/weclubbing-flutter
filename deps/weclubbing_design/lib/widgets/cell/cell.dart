@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/theme_2.dart';
 
+import '../divider/divider.dart';
 import '../icon/icon.dart';
 import '../text/text.dart';
 import '../touchable/touchable.dart';
@@ -67,6 +68,7 @@ class DSCell extends StatelessWidget {
     this.valueTextStyle,
     this.labelTextStyle,
     this.touchableThemeData,
+    this.dividerThemeData,
   }) : super(key: key);
 
   /// 左侧标题
@@ -174,6 +176,9 @@ class DSCell extends StatelessWidget {
   /// 触摸主题
   final DSTouchableThemeData? touchableThemeData;
 
+  /// 分割线主题
+  final DSDividerThemeData? dividerThemeData;
+
   /// 是否可点击
   bool get clickable => onPress != null || onLongPress != null;
 
@@ -218,6 +223,9 @@ class DSCell extends StatelessWidget {
       alignment: Alignment.center,
       splashFactory: splashFactory,
     );
+    final _dividerThemeData = DSDividerThemeData(
+      borderColor: cellThemeData.cellBorderColor,
+    ).merge(dividerThemeData);
     final _touchableThemeData =
         DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
     final _verticalPadding = (small
@@ -227,43 +235,44 @@ class DSCell extends StatelessWidget {
     final _horizontalPadding = cellThemeData.cellHorizontalPadding ?? 0;
     return DSTouchableTheme(
       data: _touchableThemeData,
-      child: DSTouchable(
-        onPress: onPress,
-        onLongPress: onLongPress,
-        focusNode: focusNode,
-        autofocus: autofocus,
-        clipBehavior: clipBehavior,
-        child: Padding(
-          padding: EdgeInsets.only(left: _horizontalPadding),
-          child: Container(
-            padding: padding ??
-                EdgeInsets.only(
-                    top: _verticalPadding,
-                    bottom: _verticalPadding,
-                    right: _horizontalPadding),
-            decoration: border
-                ? ShapeDecoration(
-                    shape: Border(
-                      bottom: BorderSide(
-                          color: cellThemeData.cellBorderColor ??
-                              Colors.transparent),
-                    ),
-                  )
-                : null,
+      child: DSDividerTheme.merge(
+        data: _dividerThemeData,
+        child: DSTouchable(
+          onPress: onPress,
+          onLongPress: onLongPress,
+          focusNode: focusNode,
+          autofocus: autofocus,
+          clipBehavior: clipBehavior,
+          child: Padding(
+            padding: EdgeInsets.only(left: _horizontalPadding),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  children: [
-                    renderLeftIcon(cellThemeData),
-                    renderTitle(themeData, cellThemeData),
-                    if (hasTitle && hasValue)
-                      SizedBox(width: cellThemeData.cellTitleValueTextSpacer),
-                    renderValue(themeData, cellThemeData),
-                    renderRightIcon(cellThemeData),
-                  ],
+                Padding(
+                  padding: padding ??
+                      EdgeInsets.only(
+                        top: _verticalPadding,
+                        bottom: _verticalPadding,
+                        right: _horizontalPadding,
+                      ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          renderLeftIcon(cellThemeData),
+                          renderTitle(themeData, cellThemeData),
+                          if (hasTitle && hasValue)
+                            SizedBox(
+                                width: cellThemeData.cellTitleValueTextSpacer),
+                          renderValue(themeData, cellThemeData),
+                          renderRightIcon(cellThemeData),
+                        ],
+                      ),
+                      if (!center) renderLabel(themeData, cellThemeData),
+                    ],
+                  ),
                 ),
-                if (!center) renderLabel(themeData, cellThemeData),
+                if (border) const DSDivider(),
               ],
             ),
           ),
