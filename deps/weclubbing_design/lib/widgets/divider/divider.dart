@@ -9,6 +9,15 @@ import '../text/text.dart';
 
 part 'divider_theme.dart';
 
+/// 分割线方向
+enum DSDividerDirection {
+  ///
+  horizontal,
+
+  ///
+  vertical,
+}
+
 /// 分割线内容位置
 enum DSDividerContentPosition {
   ///
@@ -28,9 +37,10 @@ class DSDivider extends StatelessWidget {
     Key? key,
     this.text,
     this.dashed = false,
-    this.hairline = true,
+    this.dashWidth = 2,
+    this.dashSpace = 2,
+    this.direction = DSDividerDirection.horizontal,
     this.contentPosition = DSDividerContentPosition.center,
-    this.padding,
     this.textStyle,
     this.child,
   }) : super(key: key);
@@ -41,20 +51,29 @@ class DSDivider extends StatelessWidget {
   /// 是否使用虚线
   final bool dashed;
 
-  /// 是否使用 0.5px 线
-  final bool hairline;
+  /// 虚线宽度
+  final double dashWidth;
+
+  /// 虚线间隔
+  final double dashSpace;
+
+  /// 方向
+  final DSDividerDirection direction;
 
   /// 内容位置
   final DSDividerContentPosition contentPosition;
-
-  /// 内边距
-  final EdgeInsetsGeometry? padding;
 
   /// 文字样式
   final TextStyle? textStyle;
 
   /// 内容
   final Widget? child;
+
+  /// 是否横向
+  bool get isHorizontal => direction == DSDividerDirection.horizontal;
+
+  /// 是否含有内容
+  bool get hasContent => text != null || child != null;
 
   @override
   Widget build(BuildContext context) {
@@ -68,52 +87,66 @@ class DSDivider extends StatelessWidget {
         .merge(textStyle);
     return Container(
       margin: dividerThemeData.margin,
-      padding: padding ?? EdgeInsets.zero,
+      padding: dividerThemeData.padding,
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          return Row(
-            children: <Widget>[
+          List<Widget> children = [];
+          if (hasContent) {
+            children = <Widget>[
               _buildLine(
                 dividerThemeData,
                 constraints,
-                position: DSDividerContentPosition.left,
+                DSDividerContentPosition.left,
               ),
-              _buildContentSpace(dividerThemeData),
-              if (text != null)
-                DSText(data: text, style: _textStyle)
-              else
-                child ?? const SizedBox.shrink(),
-              _buildContentSpace(dividerThemeData),
+              if (hasContent)
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: dividerThemeData.contentPadding ?? 0),
+                  child: text != null
+                      ? DSText(data: text, style: _textStyle)
+                      : (child ?? const SizedBox.shrink()),
+                ),
               _buildLine(
                 dividerThemeData,
                 constraints,
-                position: DSDividerContentPosition.right,
+                DSDividerContentPosition.right,
               ),
-            ],
-          );
+            ];
+          } else {
+            children = <Widget>[
+              _buildLine(
+                dividerThemeData,
+                constraints,
+                DSDividerContentPosition.left,
+                full: true,
+              ),
+            ];
+          }
+
+          if (isHorizontal) {
+            return Row(children: children);
+          }
+          return Column(children: children);
         },
       ),
-    );
-  }
-
-  /// 构建空白区域
-  Widget _buildContentSpace(DSDividerThemeData themeData) {
-    return SizedBox(
-      width: text != null || child != null ? themeData.contentPadding : 0.0,
     );
   }
 
   /// 构建线条
   Widget _buildLine(
     DSDividerThemeData themeData,
-    BoxConstraints constraints, {
-    required DSDividerContentPosition position,
+    BoxConstraints constraints,
+    DSDividerContentPosition position, {
+    bool full = false,
   }) {
     final CustomPaint line = CustomPaint(
       painter: _DividerPainter(
+        isHorizontal: isHorizontal,
         dashed: dashed,
+        dashWidth: dashWidth,
+        dashSpace: dashSpace,
         color: themeData.borderColor ?? Colors.transparent,
-        strokeWidth: hairline ? 0.5 : 1.0,
+        strokeWidth: themeData.borderWidth ?? 0,
       ),
     );
 
@@ -121,12 +154,15 @@ class DSDivider extends StatelessWidget {
       return Expanded(child: line);
     }
 
+    final ratio = full
+        ? 1
+        : ((position == DSDividerContentPosition.left
+                ? themeData.contentLeftWidthRatio
+                : themeData.contentRightWidthRatio) ??
+            0);
     return SizedBox(
-      width: constraints.maxWidth *
-          ((position == DSDividerContentPosition.left
-                  ? themeData.contentLeftWidthRatio
-                  : themeData.contentRightWidthRatio) ??
-              0),
+      width: isHorizontal ? constraints.maxWidth * ratio : null,
+      height: isHorizontal ? constraints.maxHeight * ratio : null,
       child: line,
     );
   }
@@ -135,12 +171,9 @@ class DSDivider extends StatelessWidget {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties
         .add(DiagnosticsProperty<bool>('dashed', dashed, defaultValue: false));
-    properties.add(
-        DiagnosticsProperty<bool>('hairline', hairline, defaultValue: true));
     properties.add(DiagnosticsProperty<DSDividerContentPosition>(
         'contentPosition', contentPosition,
         defaultValue: DSDividerContentPosition.center));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('padding', padding));
     super.debugFillProperties(properties);
   }
 }
@@ -148,13 +181,19 @@ class DSDivider extends StatelessWidget {
 /// 分割线绘制工具类
 class _DividerPainter extends CustomPainter {
   _DividerPainter({
+    this.isHorizontal = true,
     this.dashed = false,
     required this.color,
     this.strokeWidth = 1.0,
+    this.dashWidth = 2.0,
+    this.dashSpace = 2.0,
   })  : _paint = Paint()
           ..color = color
           ..strokeWidth = strokeWidth,
         super();
+
+  /// 虚线方向
+  final bool isHorizontal;
 
   /// 虚线样式
   final bool dashed;
@@ -165,30 +204,53 @@ class _DividerPainter extends CustomPainter {
   /// 线条宽度
   final double strokeWidth;
 
+  /// 虚线宽度
+  final double dashWidth;
+
+  /// 虚线间隔
+  final double dashSpace;
+
   /// 分割线的画笔
   final Paint _paint;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double y = size.height * 0.5;
+    final p0 = (isHorizontal ? size.height : size.width) * 0.5;
+    final p1 = isHorizontal ? Offset(0.0, p0) : Offset(p0, 0.0);
+    final p2 = isHorizontal ? Offset(size.width, p0) : Offset(p0, size.height);
     if (!dashed) {
-      canvas.drawLine(Offset(0.0, y), Offset(size.width, y), _paint);
+      canvas.drawLine(p1, p2, _paint);
       return;
     }
-
-    const double dashWith = 3.0;
+    const dashWidth = 20.0;
+    double countOffset = 0;
+    final fillSize = isHorizontal ? size.width : size.height;
+    final fill = (fillSize / (dashWidth + dashSpace)).ceil() * 2;
     final List<Offset> list =
-        List<Offset>.filled((size.width / dashWith).floor(), Offset.zero)
-            .asMap()
-            .keys
-            .map((int i) => Offset(i * dashWith, y))
-            .toList();
+        List<Offset>.filled(fill, Offset.zero).asMap().keys.map((int i) {
+      double offset = 0.0;
+      if (i % 2 == 0) {
+        offset = countOffset;
+      } else {
+        countOffset += dashWidth;
+        offset = countOffset;
+        countOffset += dashSpace;
+      }
+      if (countOffset > fillSize) {
+        countOffset = fillSize;
+        offset = fillSize;
+      }
+      return isHorizontal ? Offset(offset, p0) : Offset(p0, offset);
+    }).toList();
     canvas.drawPoints(PointMode.lines, list, _paint);
   }
 
   @override
   bool shouldRepaint(_DividerPainter oldDelegate) =>
+      isHorizontal != oldDelegate.isHorizontal ||
       dashed != oldDelegate.dashed ||
       color != oldDelegate.color ||
-      strokeWidth != oldDelegate.strokeWidth;
+      strokeWidth != oldDelegate.strokeWidth ||
+      dashWidth != oldDelegate.dashWidth ||
+      dashSpace != oldDelegate.dashSpace;
 }

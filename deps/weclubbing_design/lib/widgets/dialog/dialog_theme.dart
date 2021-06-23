@@ -153,13 +153,13 @@ class DSDialogThemeData with Diagnosticable {
   final Color? buttonSplitColor;
 
   /// 标题文本内间距
-  final EdgeInsetsGeometry? titlePadding;
+  final EdgeInsets? titlePadding;
 
   /// 消息与说明文本内间距
-  final EdgeInsetsGeometry? contentPadding;
+  final EdgeInsets? contentPadding;
 
   /// 说明文本内间距
-  final EdgeInsetsGeometry? labelPadding;
+  final EdgeInsets? labelPadding;
 
   /// 复制
   DSDialogThemeData copyWith({
@@ -184,9 +184,9 @@ class DSDialogThemeData with Diagnosticable {
     Color? borderColor,
     double? buttonSplitHeight,
     Color? buttonSplitColor,
-    EdgeInsetsGeometry? titlePadding,
-    EdgeInsetsGeometry? contentPadding,
-    EdgeInsetsGeometry? labelPadding,
+    EdgeInsets? titlePadding,
+    EdgeInsets? contentPadding,
+    EdgeInsets? labelPadding,
   }) {
     return DSDialogThemeData(
       backgroundColor: backgroundColor ?? this.backgroundColor,
@@ -278,12 +278,9 @@ class DSDialogThemeData with Diagnosticable {
       buttonSplitHeight:
           lerpDouble(a?.buttonSplitHeight, b?.buttonSplitHeight, t),
       buttonSplitColor: Color.lerp(a?.buttonSplitColor, b?.buttonSplitColor, t),
-      titlePadding:
-          EdgeInsetsGeometry.lerp(a?.titlePadding, b?.titlePadding, t),
-      contentPadding:
-          EdgeInsetsGeometry.lerp(a?.contentPadding, b?.contentPadding, t),
-      labelPadding:
-          EdgeInsetsGeometry.lerp(a?.labelPadding, b?.labelPadding, t),
+      titlePadding: EdgeInsets.lerp(a?.titlePadding, b?.titlePadding, t),
+      contentPadding: EdgeInsets.lerp(a?.contentPadding, b?.contentPadding, t),
+      labelPadding: EdgeInsets.lerp(a?.labelPadding, b?.labelPadding, t),
     );
   }
 
@@ -403,14 +400,12 @@ class DSDialogThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<Color>(
         'buttonSplitColor', buttonSplitColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>(
-        'titlePadding', titlePadding,
+    properties.add(DiagnosticsProperty<EdgeInsets>('titlePadding', titlePadding,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>(
+    properties.add(DiagnosticsProperty<EdgeInsets>(
         'contentPadding', contentPadding,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>(
-        'labelPadding', labelPadding,
+    properties.add(DiagnosticsProperty<EdgeInsets>('labelPadding', labelPadding,
         defaultValue: null));
   }
 }
