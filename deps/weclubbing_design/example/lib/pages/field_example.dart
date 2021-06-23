@@ -1,259 +1,377 @@
-// import 'package:flutter/material.dart';
-// import '../../../../deps/weclubbing_design/lib/design_widgets.dart';
-// import 'package:get/get.dart';
-// import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-// import 'package:weclubbing/design_widgets/icon/icon_data.dart';
-// import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
-//
-// ///Field示例样式
-// mixin FieldExampleStyles {
-//   ///标题容器样式
-//   DSViewStyles get titleContainerStyle => DSViewStyles(
-//         height: 50,
-//         flexDirection: DSViewStylesFlexDirection.row,
-//         alignItems: DSViewStylesAlignItems.center,
-//         paddingHorizontal: 20,
-//       );
-//
-//   ///标题文字样式
-//   DSTextViewStyles get titleStyle => DSTextViewStyles(color: Color(0xff999999));
-// }
-//
-// @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetFieldExample)
-//
-// ///Field
-// class FieldExample extends GetView<dynamic> with FieldExampleStyles {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: const DSNavBar(
-//         title: 'Field 输入框',
-//         leftArrow: true,
-//         safeAreaInsetTop: true,
-//       ),
-//       body: SingleChildScrollView(
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "基础用法",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               label: "文本",
-//               placeholder: "请输入文本",
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "自定义类型",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               label: "文本",
-//               placeholder: "请输入文本",
-//               border: true,
-//             ),
-//             DSField(
-//               label: "手机号",
-//               placeholder: "请输入手机号",
-//               border: true,
-//               type: DSFieldType.tel,
-//             ),
-//             DSField(
-//               label: "整数",
-//               placeholder: "请输入整数",
-//               border: true,
-//               type: DSFieldType.digit,
-//             ),
-//             DSField(
-//               label: "数字",
-//               placeholder: "请输入数字(支持小数)",
-//               border: true,
-//               type: DSFieldType.number,
-//             ),
-//             DSField(
-//               label: "密码",
-//               placeholder: "请输入密码",
-//               type: DSFieldType.password,
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "禁用输入框",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               label: "文本",
-//               value: "输入框只读",
-//               border: true,
-//               readOnly: true,
-//             ),
-//             DSField(
-//               label: "文本",
-//               value: "输入框已禁用",
-//               disable: false,
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "显示图标",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               leftIconData: Icons.emoji_emotions,
-//               rightIconData: Icons.error_outline,
-//               label: "文本",
-//               placeholder: "显示图标",
-//               border: true,
-//               disable: false,
-//             ),
-//             DSField(
-//               leftIconData: Icons.music_note_outlined,
-//               label: "文本",
-//               placeholder: "显示图标",
-//               value: "123",
-//               disable: false,
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "错误提示",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               required: true,
-//               label: "用户名",
-//               placeholder: "请输入用户名",
-//               value: "1111111",
-//               border: true,
-//               error: true,
-//               styles: DSFieldStyles(
-//                   inputStyles: DSTextViewStyles(
-//                 color: Colors.red,
-//               )),
-//             ),
-//             DSField(
-//               required: true,
-//               label: "手机号",
-//               placeholder: "请输入手机号",
-//               error: true,
-//               errorMessage: "手机号格式错误",
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "插入按钮",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               required: true,
-//               label: "短信验证码",
-//               placeholder: "请输入短信验证码",
-//               clickRightIcon: () {
-//                 DSToast.showmessage("已发送");
-//               },
-//               rightIcon: DSView(
-//                 styles: DSViewStyles(
-//                   padding: 5,
-//                   backgroundColor: Colors.green,
-//                 ),
-//                 children: [
-//                   DSTextView(
-//                     text: "发送验证码",
-//                     styles: DSTextViewStyles(
-//                       color: Colors.white,
-//                     ),
-//                   )
-//                 ],
-//               ),
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "格式化输入内容",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               label: "文本",
-//               placeholder: "在输入时执行格式化",
-//               border: true,
-//               input: (text) {},
-//             ),
-//             DSField(
-//               label: "文本",
-//               placeholder: "在失焦时执行格式化",
-//               blur: () {},
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "高度自适应",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               label: "留言",
-//               placeholder: "请输入留言",
-//               input: (text) {},
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "显示字数统计",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               required: true,
-//               label: "留言",
-//               placeholder: "请输入留言",
-//               maxLength: 100,
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "输入框内容右对齐",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSField(
-//               label: "文本",
-//               placeholder: "输入框内容右对齐",
-//               inputAlign: TextAlign.right,
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/field/field.dart';
+import 'package:weclubbing_design/widgets/field/field_theme.dart';
+import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetFieldExample)
+
+///Field
+class FieldExample extends GetView<dynamic> {
+  String value =
+      "12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890";
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const DSText(
+          data: 'Field 输入框',
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: DSFieldTheme(
+          data: DSFieldThemeData(),
+          child: Column(
+            children: [
+              getTemple1(),
+              getTemple2(),
+              getTemple3(),
+              getTemple4(),
+              getTemple5(),
+              getTemple6(),
+              getTemple7(),
+              getTemple8(),
+              getTemple9(),
+              getTemple10(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget getTemple1() {
+    return Column(
+      children: [
+        DSField(
+          hint: "预设内容(必填)",
+          title: "标题文本",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(选填)",
+          title: "标题文本",
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(选填)",
+          title: "标题文本",
+          value: "已输入内容",
+          change: (text) {},
+        ),
+      ],
+    );
+  }
+
+  Widget getTemple2() {
+    return DSFieldTheme(
+      data: DSFieldThemeData(titleWidth: 70, paddingContent: 10),
+      child: Column(
+        children: [
+          DSField(
+            hint: "预设内容(必填)",
+            title: "标题",
+            isRequired: true,
+            showError: true,
+            change: (text) {},
+          ),
+          DSField(
+            hint: "预设内容(必填)",
+            title: "标题",
+            isRequired: true,
+            showError: true,
+            change: (text) {},
+          ),
+          DSField(
+            hint: "预设内容(必填)",
+            title: "标题文",
+            isRequired: true,
+            showError: true,
+            change: (text) {},
+          ),
+          DSField(
+            hint: "预设内容(必填)",
+            title: "标题文本",
+            isRequired: true,
+            showError: true,
+            change: (text) {},
+          ),
+          DSField(
+            hint: "预设内容(必填)",
+            title: "标题文本字",
+            isRequired: true,
+            showError: true,
+            change: (text) {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget getTemple3() {
+    return Column(
+      children: [
+        DSField(
+          hint: "预设内容",
+          title: "标题文本标题文本",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容",
+          title: "标题文本标题文本",
+          value: "已输入内容",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容",
+          title: "标题文本标题文本",
+          value:
+              "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+      ],
+    );
+  }
+
+  Widget getTemple4() {
+    return Column(
+      children: [
+        DSField(
+          hint: "预设内容(必填)",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(选填)",
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(选填)",
+          value: "已输入内容",
+          change: (text) {},
+        ),
+      ],
+    );
+  }
+
+  Widget getTemple5() {
+    return Column(
+      children: [
+        DSFieldTheme(
+          data: DSFieldThemeData(
+            areaColor: Colors.white,
+            areaPadding: 0,
+          ),
+          child: DSField(
+            hint: "预设内容",
+            type: DSFieldType.area,
+            maxLength: 100,
+            showMax: true,
+          ),
+        ),
+        DSFieldTheme(
+          data: DSFieldThemeData(
+              areaColor: Colors.white, areaPadding: 0, areaHeight: 40),
+          child: DSField(
+            hint: "预设内容",
+            type: DSFieldType.area,
+            maxLength: 100,
+            maxLine: 3,
+            showMax: true,
+            value: "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
+          ),
+        ),
+        DSFieldTheme(
+          data: DSFieldThemeData(
+            areaPadding: 10,
+          ),
+          child: DSField(
+            hint: "预设内容",
+            type: DSFieldType.area,
+            maxLength: 100,
+            showMax: true,
+          ),
+        ),
+        DSFieldTheme(
+          data: DSFieldThemeData(areaPadding: 10, areaHeight: 40),
+          child: DSField(
+            hint: "预设内容",
+            type: DSFieldType.area,
+            maxLength: 100,
+            maxLine: 3,
+            showMax: true,
+            value: "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget getTemple6() {
+    return Column(
+      children: [
+        DSField(
+          hint: "预设内容(必填)",
+          title: "标题文本",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(选填)",
+          title: "标题文本",
+          value: "我这里最大长度为10个字",
+          maxLength: 10,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(必填)",
+          title: "标题文本标题文本",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(必填)",
+          title: "标题文本标题文本",
+          value: "很多很多字的，超过两行了的很多很多字的，超过两行了的很多很多字的，超过两行了的很多很多字的，超过两行了的",
+          isRequired: true,
+          showError: true,
+          maxLength: 20,
+          change: (text) {},
+        ),
+      ],
+    );
+  }
+
+  Widget getTemple7(){
+    return Column(
+      children: [
+        DSField(
+          hint: "预设内容(必填)",
+          isRequired: true,
+          showError: true,
+          change: (text) {},
+        ),
+        DSField(
+          hint: "预设内容(选填)",
+          value: "我这里最大长度为10个字",
+          maxLength: 10,
+          showError: true,
+          change: (text) {},
+        ),
+        DSFieldTheme(
+          data: DSFieldThemeData(
+            areaColor: Colors.white,
+            areaPadding: 0,
+          ),
+          child: DSField(
+            hint: "预设内容(必填)",
+            value: "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
+            isRequired: true,
+            showError: true,
+            showMax: true,
+            maxLength: 100,
+            type: DSFieldType.area,
+            change: (text) {},
+          ),
+        ),
+        DSField(
+          hint: "预设内容(必填)",
+          value: "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
+          isRequired: true,
+          showError: true,
+          showMax: true,
+          maxLength: 100,
+          type: DSFieldType.area,
+          change: (text) {},
+        )
+      ],
+    );
+  }
+
+  Widget getTemple8(){
+    return Column(
+      children: [
+        DSField.password(
+          maxLength: 6,
+          value: "123456",
+        ),
+        DSField.password(
+          maxLength: 6,
+          value: "123456",
+          showPassword: false,
+        ),
+        DSField.password(
+          maxLength: 6,
+          isBorder: true,
+          value: "123",
+        ),
+        DSField.password(
+          maxLength: 6,
+          isBorder: true,
+          showPassword: false,
+          value: "123",
+        ),
+      ],
+    );
+  }
+
+  Widget getTemple9(){
+    return Column(
+      children: [
+        DSField.code(
+          hint: "请输入验证码",
+          value: "",
+        ),
+        DSField.code(
+          hint: "请输入验证码",
+          title: "验证码",
+        ),
+      ],
+    );
+  }
+
+  Widget getTemple10(){
+    return Column(
+      children: [
+        DSField(
+          hint: "预设内容(必填)",
+          value: "",
+          leftWidget: Row(
+            children: [
+              Icon(Icons.directions_car),
+              DSText(data: "标题文本",),
+            ],
+          ),
+        ),
+        DSField(
+          hint: "预设内容(必填)",
+          value: "",
+          leftWidget: Row(
+            children: [
+              DSText(data: "标题文本",),
+              Icon(Icons.directions_car),
+            ],
+          ),
+          rightWidget: Container(width: 50,height: 30,color: Colors.blue,child: Center(child: DSText(data:"按钮"),),),
+        ),
+      ],
+    );
+  }
+
+}
+

@@ -8,6 +8,8 @@ class DSThemeData with Diagnosticable {
     ThemeData? systemThemeData,
     DSColorSchemeData? colorSchemeData,
     DSTextThemeData? textThemeData,
+    DSIconThemeData? iconThemeData,
+    DSImageThemeData? imageThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
     DSCellGroupThemeData? cellGroupThemeData,
@@ -16,12 +18,20 @@ class DSThemeData with Diagnosticable {
     DSNavBarThemeData? navBarThemeData,
     DSToastThemeData? toastThemeData,
     DSPickerThemeData? pickerThemeData,
+    DSFieldThemeData? fieldThemeData,
     DSDialogThemeData? dialogThemeData,
+    DSActionSheetThemeData? actionSheetThemeData,
+    DSSwitchThemeData? switchThemeData,
+    DSDividerThemeData? dividerThemeData,
+    DSIndexBarThemeData? indexBarThemeData,
+    DSSearchThemeData? searchThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
       colorSchemeData: colorSchemeData ?? DSThemeData.light().colorSchemeData,
       textThemeData: textThemeData ?? DSThemeData.light().textThemeData,
+      iconThemeData: iconThemeData ?? DSThemeData.light().iconThemeData,
+      imageThemeData: imageThemeData ?? DSThemeData.light().imageThemeData,
       touchableThemeData:
           touchableThemeData ?? DSThemeData.light().touchableThemeData,
       buttonThemeData: buttonThemeData ?? DSThemeData.light().buttonThemeData,
@@ -33,15 +43,26 @@ class DSThemeData with Diagnosticable {
       navBarThemeData: navBarThemeData ?? DSThemeData.light().navBarThemeData,
       toastThemeData: toastThemeData ?? DSThemeData.light().toastThemeData,
       pickerThemeData: pickerThemeData ?? DSThemeData.light().pickerThemeData,
+      fieldThemeData: fieldThemeData ?? DSThemeData.light().fieldThemeData,
       dialogThemeData: dialogThemeData ?? DSThemeData.light().dialogThemeData,
+      actionSheetThemeData:
+          actionSheetThemeData ?? DSThemeData.light().actionSheetThemeData,
+      switchThemeData: switchThemeData ?? DSThemeData.light().switchThemeData,
+      dividerThemeData:
+          dividerThemeData ?? DSThemeData.light().dividerThemeData,
+      indexBarThemeData:
+          indexBarThemeData ?? DSThemeData.light().indexBarThemeData,
+      searchThemeData: searchThemeData ?? DSThemeData.light().searchThemeData,
     );
   }
 
-  ///
+  /// 主题数据
   const DSThemeData.raw({
     required this.systemThemeData,
     required this.colorSchemeData,
     required this.textThemeData,
+    required this.iconThemeData,
+    required this.imageThemeData,
     required this.touchableThemeData,
     required this.buttonThemeData,
     required this.cellGroupThemeData,
@@ -50,17 +71,29 @@ class DSThemeData with Diagnosticable {
     required this.navBarThemeData,
     required this.toastThemeData,
     required this.pickerThemeData,
+    required this.fieldThemeData,
     required this.dialogThemeData,
+    required this.actionSheetThemeData,
+    required this.switchThemeData,
+    required this.dividerThemeData,
+    required this.indexBarThemeData,
+    required this.searchThemeData,
   });
 
   /// 系统主题
   final ThemeData systemThemeData;
 
-  /// 色系
+  /// 色系主题
   final DSColorSchemeData colorSchemeData;
 
   /// 文本主题
   final DSTextThemeData textThemeData;
+
+  /// 图标主题
+  final DSIconThemeData iconThemeData;
+
+  /// 图片主题
+  final DSImageThemeData imageThemeData;
 
   /// 触摸点击主题
   final DSTouchableThemeData touchableThemeData;
@@ -86,40 +119,73 @@ class DSThemeData with Diagnosticable {
   /// 选择器主题
   final DSPickerThemeData pickerThemeData;
 
+  /// 输入框主题
+  final DSFieldThemeData fieldThemeData;
+
+  /// 搜索框主题
+  final DSSearchThemeData searchThemeData;
+
+  /// 索引栏主题
+  final DSIndexBarThemeData indexBarThemeData;
+
   /// 对话框
+  /// 对话框主题
   final DSDialogThemeData dialogThemeData;
+
+  /// 动作面板主题
+  final DSActionSheetThemeData actionSheetThemeData;
+
+  /// 开关主题
+  final DSSwitchThemeData switchThemeData;
+
+  /// 分割线
+  final DSDividerThemeData dividerThemeData;
 
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
-        systemThemeData: ThemeData.light(),
-        colorSchemeData: const DSColorSchemeData.light(),
-        textThemeData: const DSTextThemeData.light(),
-        touchableThemeData: const DSTouchableThemeData.light(),
-        buttonThemeData: const DSButtonThemeData.light(),
-        cellGroupThemeData: const DSCellGroupThemeData.light(),
-        cellThemeData: const DSCellThemeData.light(),
-        loadingThemeData: const DSLoadingThemeData.light(),
-        navBarThemeData: const DSNavBarThemeData.light(),
-        toastThemeData: const DSToastThemeData.light(),
-        pickerThemeData: const DSPickerThemeData.light(),
-        dialogThemeData: const DSDialogThemeData.light(),
-      );
+      systemThemeData: ThemeData.light(),
+      colorSchemeData: const DSColorSchemeData.light(),
+      textThemeData: const DSTextThemeData.light(),
+      iconThemeData: const DSIconThemeData.light(),
+      imageThemeData: const DSImageThemeData.light(),
+      touchableThemeData: const DSTouchableThemeData.light(),
+      buttonThemeData: const DSButtonThemeData.light(),
+      cellGroupThemeData: const DSCellGroupThemeData.light(),
+      cellThemeData: const DSCellThemeData.light(),
+      loadingThemeData: const DSLoadingThemeData.light(),
+      navBarThemeData: const DSNavBarThemeData.light(),
+      toastThemeData: const DSToastThemeData.light(),
+      pickerThemeData: const DSPickerThemeData.light(),
+      fieldThemeData: const DSFieldThemeData.light(),
+      dialogThemeData: const DSDialogThemeData.light(),
+      actionSheetThemeData: const DSActionSheetThemeData.light(),
+      switchThemeData: const DSSwitchThemeData.light(),
+      dividerThemeData: const DSDividerThemeData.light(),
+      indexBarThemeData: const DSIndexBarThemeData.light(),
+      searchThemeData: const DSSearchThemeData.light());
 
   /// 暗黑
   factory DSThemeData.dark() => DSThemeData(
-        systemThemeData: ThemeData.dark(),
-        colorSchemeData: const DSColorSchemeData.dark(),
-        textThemeData: const DSTextThemeData.dark(),
-        touchableThemeData: const DSTouchableThemeData.dark(),
-        buttonThemeData: const DSButtonThemeData.dark(),
-        cellGroupThemeData: const DSCellGroupThemeData.dark(),
-        cellThemeData: const DSCellThemeData.dark(),
-        loadingThemeData: const DSLoadingThemeData.dark(),
-        navBarThemeData: const DSNavBarThemeData.light(),
-        toastThemeData: const DSToastThemeData.dark(),
-        pickerThemeData: const DSPickerThemeData.dark(),
-        dialogThemeData: const DSDialogThemeData.dark(),
-      );
+      systemThemeData: ThemeData.dark(),
+      colorSchemeData: const DSColorSchemeData.dark(),
+      textThemeData: const DSTextThemeData.dark(),
+      iconThemeData: const DSIconThemeData.dark(),
+      imageThemeData: const DSImageThemeData.dark(),
+      touchableThemeData: const DSTouchableThemeData.dark(),
+      buttonThemeData: const DSButtonThemeData.dark(),
+      cellGroupThemeData: const DSCellGroupThemeData.dark(),
+      cellThemeData: const DSCellThemeData.dark(),
+      loadingThemeData: const DSLoadingThemeData.dark(),
+      navBarThemeData: const DSNavBarThemeData.dark(),
+      toastThemeData: const DSToastThemeData.dark(),
+      pickerThemeData: const DSPickerThemeData.dark(),
+      fieldThemeData: const DSFieldThemeData.dark(),
+      dialogThemeData: const DSDialogThemeData.dark(),
+      actionSheetThemeData: const DSActionSheetThemeData.dark(),
+      switchThemeData: const DSSwitchThemeData.dark(),
+      dividerThemeData: const DSDividerThemeData.dark(),
+      indexBarThemeData: const DSIndexBarThemeData.dark(),
+      searchThemeData: const DSSearchThemeData.dark());
 
   /// 回退
   factory DSThemeData.fallback() => DSThemeData.light();
@@ -130,6 +196,8 @@ class DSThemeData with Diagnosticable {
     ThemeData? systemThemeData,
     DSColorSchemeData? colorSchemeData,
     DSTextThemeData? textThemeData,
+    DSIconThemeData? iconThemeData,
+    DSImageThemeData? imageThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
     DSCellGroupThemeData? cellGroupThemeData,
@@ -138,12 +206,20 @@ class DSThemeData with Diagnosticable {
     DSNavBarThemeData? navBarThemeData,
     DSToastThemeData? toastThemeData,
     DSPickerThemeData? pickerThemeData,
+    DSFieldThemeData? fieldThemeData,
     DSDialogThemeData? dialogThemeData,
+    DSActionSheetThemeData? actionSheetThemeData,
+    DSSwitchThemeData? switchThemeData,
+    DSDividerThemeData? dividerThemeData,
+    DSIndexBarThemeData? indexBarThemeData,
+    DSSearchThemeData? searchThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
       colorSchemeData: colorSchemeData ?? this.colorSchemeData,
       textThemeData: textThemeData ?? this.textThemeData,
+      iconThemeData: iconThemeData ?? this.iconThemeData,
+      imageThemeData: imageThemeData ?? this.imageThemeData,
       touchableThemeData: touchableThemeData ?? this.touchableThemeData,
       buttonThemeData: buttonThemeData ?? this.buttonThemeData,
       cellGroupThemeData: cellGroupThemeData ?? this.cellGroupThemeData,
@@ -152,7 +228,13 @@ class DSThemeData with Diagnosticable {
       navBarThemeData: navBarThemeData ?? this.navBarThemeData,
       toastThemeData: toastThemeData ?? this.toastThemeData,
       pickerThemeData: pickerThemeData ?? this.pickerThemeData,
+      fieldThemeData: fieldThemeData ?? this.fieldThemeData,
       dialogThemeData: dialogThemeData ?? this.dialogThemeData,
+      actionSheetThemeData: actionSheetThemeData ?? this.actionSheetThemeData,
+      switchThemeData: switchThemeData ?? this.switchThemeData,
+      dividerThemeData: dividerThemeData ?? this.dividerThemeData,
+      indexBarThemeData: indexBarThemeData ?? this.indexBarThemeData,
+      searchThemeData: searchThemeData ?? this.searchThemeData,
     );
   }
 
@@ -164,6 +246,9 @@ class DSThemeData with Diagnosticable {
       colorSchemeData:
           DSColorSchemeData.lerp(a.colorSchemeData, b.colorSchemeData, t),
       textThemeData: DSTextThemeData.lerp(a.textThemeData, b.textThemeData, t),
+      iconThemeData: DSIconThemeData.lerp(a.iconThemeData, b.iconThemeData, t),
+      imageThemeData:
+          DSImageThemeData.lerp(a.imageThemeData, b.imageThemeData, t),
       touchableThemeData: DSTouchableThemeData.lerp(
           a.touchableThemeData, b.touchableThemeData, t),
       buttonThemeData:
@@ -179,8 +264,20 @@ class DSThemeData with Diagnosticable {
           DSToastThemeData.lerp(a.toastThemeData, b.toastThemeData, t),
       pickerThemeData:
           DSPickerThemeData.lerp(a.pickerThemeData, b.pickerThemeData, t),
+      fieldThemeData:
+          DSFieldThemeData.lerp(a.fieldThemeData, b.fieldThemeData, t),
       dialogThemeData:
           DSDialogThemeData.lerp(a.dialogThemeData, b.dialogThemeData, t),
+      actionSheetThemeData: DSActionSheetThemeData.lerp(
+          a.actionSheetThemeData, b.actionSheetThemeData, t),
+      switchThemeData:
+          DSSwitchThemeData.lerp(a.switchThemeData, b.switchThemeData, t),
+      dividerThemeData:
+          DSDividerThemeData.lerp(a.dividerThemeData, b.dividerThemeData, t),
+      indexBarThemeData:
+          DSIndexBarThemeData.lerp(a.indexBarThemeData, b.indexBarThemeData, t),
+      searchThemeData:
+          DSSearchThemeData.lerp(a.searchThemeData, b.searchThemeData, t),
     );
   }
 
@@ -194,6 +291,8 @@ class DSThemeData with Diagnosticable {
         other.systemThemeData == systemThemeData &&
         other.colorSchemeData == colorSchemeData &&
         other.textThemeData == textThemeData &&
+        other.iconThemeData == iconThemeData &&
+        other.imageThemeData == imageThemeData &&
         other.touchableThemeData == touchableThemeData &&
         other.buttonThemeData == buttonThemeData &&
         other.cellGroupThemeData == cellGroupThemeData &&
@@ -202,7 +301,13 @@ class DSThemeData with Diagnosticable {
         other.navBarThemeData == navBarThemeData &&
         other.toastThemeData == toastThemeData &&
         other.pickerThemeData == pickerThemeData &&
-        other.dialogThemeData == dialogThemeData;
+        other.fieldThemeData == fieldThemeData &&
+        other.dialogThemeData == dialogThemeData &&
+        other.actionSheetThemeData == actionSheetThemeData &&
+        other.switchThemeData == switchThemeData &&
+        other.dividerThemeData == dividerThemeData &&
+        other.indexBarThemeData == indexBarThemeData &&
+        other.searchThemeData == searchThemeData;
   }
 
   /// 哈希码
@@ -212,6 +317,8 @@ class DSThemeData with Diagnosticable {
       systemThemeData,
       colorSchemeData,
       textThemeData,
+      iconThemeData,
+      imageThemeData,
       touchableThemeData,
       buttonThemeData,
       cellGroupThemeData,
@@ -220,7 +327,12 @@ class DSThemeData with Diagnosticable {
       navBarThemeData,
       toastThemeData,
       pickerThemeData,
+      fieldThemeData,
       dialogThemeData,
+      actionSheetThemeData,
+      dividerThemeData,
+      indexBarThemeData,
+      searchThemeData,
     ];
     return hashList(values);
   }
@@ -239,6 +351,12 @@ class DSThemeData with Diagnosticable {
         level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSTextThemeData>('textThemeData', textThemeData,
         defaultValue: defaultData.textThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSIconThemeData>('textThemeData', iconThemeData,
+        defaultValue: defaultData.iconThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSImageThemeData>(
+        'imageThemeData', imageThemeData,
+        defaultValue: defaultData.imageThemeData,
+        level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSTouchableThemeData>(
         'touchableThemeData', touchableThemeData,
         defaultValue: defaultData.touchableThemeData,
@@ -269,9 +387,29 @@ class DSThemeData with Diagnosticable {
         'pickerThemeData', pickerThemeData,
         defaultValue: defaultData.pickerThemeData,
         level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSFieldThemeData>(
+        'fieldThemeData', fieldThemeData,
+        defaultValue: defaultData.fieldThemeData,
+        level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSDialogThemeData>(
         'dialogThemeData', dialogThemeData,
         defaultValue: defaultData.dialogThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSActionSheetThemeData>(
+        'actionSheetThemeData', actionSheetThemeData,
+        defaultValue: defaultData.actionSheetThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSDividerThemeData>(
+        'dividerThemeData', dividerThemeData,
+        defaultValue: defaultData.dividerThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSIndexBarThemeData>(
+        'indexBarThemeData', indexBarThemeData,
+        defaultValue: defaultData.indexBarThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSSearchThemeData>(
+        'searchThemeData', searchThemeData,
+        defaultValue: defaultData.searchThemeData,
         level: DiagnosticLevel.debug));
   }
 }

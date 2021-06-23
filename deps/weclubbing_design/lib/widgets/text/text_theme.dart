@@ -1,6 +1,6 @@
 part of 'text.dart';
 
-/// 文本主题
+/// 文本主题数据
 @immutable
 class DSTextThemeData with Diagnosticable {
   /// 构造
@@ -20,46 +20,7 @@ class DSTextThemeData with Diagnosticable {
     this.caption2,
   });
 
-  /// Large Title 超大标题 Bold 18pt 24H 600
-  final TextStyle? largeTitle;
-
-  /// Title1 标题一 Medium 18pt 24H 500
-  final TextStyle? title1;
-
-  /// Title2 标题二 Bold 15pt 24H 600
-  final TextStyle? title2;
-
-  /// Title3 标题三 Medium 15pt 24H 500
-  final TextStyle? title3;
-
-  /// Title4 标题四 Bold 14pt 24H 600
-  final TextStyle? title4;
-
-  /// Title5 标题五 Medium 14pt 24H 500
-  final TextStyle? title5;
-
-  /// Headline Bold 13pt 22H 600
-  final TextStyle? headline;
-
-  /// Body Medium 13pt 22H 500
-  final TextStyle? body;
-
-  /// Callout Bold 12pt 20H 600
-  final TextStyle? callout;
-
-  /// Subheadline Medium 12pt 20H 500
-  final TextStyle? subheadline;
-
-  /// Footnote Bold 11pt 17H 600
-  final TextStyle? footnote;
-
-  /// Caption1 Medium 11pt 17H 500
-  final TextStyle? caption1;
-
-  /// Caption2 Medium 10pt 15H 500
-  final TextStyle? caption2;
-
-  ///
+  /// 亮色
   const DSTextThemeData.light({
     this.largeTitle = const TextStyle(
       debugLabel: 'largeTitle',
@@ -141,7 +102,7 @@ class DSTextThemeData with Diagnosticable {
     ),
   });
 
-  ///
+  /// 暗色
   const DSTextThemeData.dark({
     this.largeTitle = const TextStyle(
       debugLabel: 'largeTitle',
@@ -223,6 +184,45 @@ class DSTextThemeData with Diagnosticable {
     ),
   });
 
+  /// Large Title 超大标题 Bold 18pt 24H 600
+  final TextStyle? largeTitle;
+
+  /// Title1 标题一 Medium 18pt 24H 500
+  final TextStyle? title1;
+
+  /// Title2 标题二 Bold 15pt 24H 600
+  final TextStyle? title2;
+
+  /// Title3 标题三 Medium 15pt 24H 500
+  final TextStyle? title3;
+
+  /// Title4 标题四 Bold 14pt 24H 600
+  final TextStyle? title4;
+
+  /// Title5 标题五 Medium 14pt 24H 500
+  final TextStyle? title5;
+
+  /// Headline Bold 13pt 22H 600
+  final TextStyle? headline;
+
+  /// Body Medium 13pt 22H 500
+  final TextStyle? body;
+
+  /// Callout Bold 12pt 20H 600
+  final TextStyle? callout;
+
+  /// Subheadline Medium 12pt 20H 500
+  final TextStyle? subheadline;
+
+  /// Footnote Bold 11pt 17H 600
+  final TextStyle? footnote;
+
+  /// Caption1 Medium 11pt 17H 500
+  final TextStyle? caption1;
+
+  /// Caption2 Medium 10pt 15H 500
+  final TextStyle? caption2;
+
   /// 拷贝
   DSTextThemeData copyWith({
     TextStyle? largeTitle,
@@ -258,23 +258,20 @@ class DSTextThemeData with Diagnosticable {
 
   /// 合并
   DSTextThemeData merge(DSTextThemeData? other) {
-    if (other == null) {
-      return this;
-    }
     return copyWith(
-      largeTitle: other.largeTitle,
-      title1: other.title1,
-      title2: other.title2,
-      title3: other.title3,
-      title4: other.title4,
-      title5: other.title5,
-      headline: other.headline,
-      body: other.body,
-      callout: other.callout,
-      subheadline: other.subheadline,
-      footnote: other.footnote,
-      caption1: other.caption1,
-      caption2: other.caption2,
+      largeTitle: other?.largeTitle,
+      title1: other?.title1,
+      title2: other?.title2,
+      title3: other?.title3,
+      title4: other?.title4,
+      title5: other?.title5,
+      headline: other?.headline,
+      body: other?.body,
+      callout: other?.callout,
+      subheadline: other?.subheadline,
+      footnote: other?.footnote,
+      caption1: other?.caption1,
+      caption2: other?.caption2,
     );
   }
 
@@ -502,5 +499,53 @@ class DSTextThemeData with Diagnosticable {
         defaultValue: defaultTheme.caption1));
     properties.add(DiagnosticsProperty<TextStyle>('caption2', caption2,
         defaultValue: defaultTheme.caption2));
+  }
+}
+
+/// 文本主题
+class DSTextTheme extends InheritedTheme {
+  /// 构造
+  const DSTextTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSTextThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSTextTheme.of(context).merge(data);
+        return DSTextTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
+  /// 主题
+  final DSTextThemeData data;
+
+  /// 上下文搜索
+  static DSTextThemeData of(BuildContext context) {
+    final DSTextTheme? textTheme =
+        context.dependOnInheritedWidgetOfExactType<DSTextTheme>();
+    return textTheme?.data ?? DSTheme.of(context).textThemeData;
+  }
+
+  @override
+  bool updateShouldNotify(DSTextTheme oldWidget) => data != oldWidget.data;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSTextTheme(data: data, child: child);
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    data.debugFillProperties(properties);
   }
 }

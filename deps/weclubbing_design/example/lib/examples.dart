@@ -56,6 +56,14 @@ const List<ExampleModel> examples = [
   //   DesignWidgetExamplePageKeys.designWidgetFieldExample,
   // ),
   // ExampleModel(
+  //   'DatetimePicker 时间选择',
+  //   DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
+  // ),
+  ExampleModel(
+    'Field 输入框',
+    DesignWidgetExamplePageKeys.designWidgetFieldExample,
+  ),
+  // ExampleModel(
   //   'PasswordInput 密码输入框',
   //   DesignWidgetExamplePageKeys.designWidgetPasswordInputExample,
   // ),
@@ -83,10 +91,10 @@ const List<ExampleModel> examples = [
   //   'Slider 滑块',
   //   DesignWidgetExamplePageKeys.designWidgetSliderExample,
   // ),
-  // ExampleModel(
-  //   'Switch 开关',
-  //   DesignWidgetExamplePageKeys.designWidgetSwitchExample,
-  // ),
+  ExampleModel(
+    'Switch 开关',
+    DesignWidgetExamplePageKeys.designWidgetSwitchExample,
+  ),
   // ExampleModel(
   //   'Popup 弹出层',
   //   DesignWidgetExamplePageKeys.designWidgetPopupExample,
@@ -96,11 +104,11 @@ const List<ExampleModel> examples = [
   //   DesignWidgetExamplePageKeys.designWidgetUploaderExample,
   // ),
   //
-  // /// Action Components(反馈组件)
-  // ExampleModel(
-  //   'ActionSheet 动作面板',
-  //   DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
-  // ),
+  /// Action Components(反馈组件)
+  ExampleModel(
+    'ActionSheet 动作面板',
+    DesignWidgetExamplePageKeys.designWidgetActionSheetExample,
+  ),
   ExampleModel(
     'Dialog 弹出框',
     DesignWidgetExamplePageKeys.designWidgetDialogExample,
@@ -149,10 +157,10 @@ const List<ExampleModel> examples = [
     'CountDown 倒计时',
     DesignWidgetExamplePageKeys.designWidgetCountDownExample,
   ),
-  // ExampleModel(
-  //   'Divider 分割线',
-  //   DesignWidgetExamplePageKeys.designWidgetDividerExample,
-  // ),
+  ExampleModel(
+    'Divider 分割线',
+    DesignWidgetExamplePageKeys.designWidgetDividerExample,
+  ),
   // ExampleModel(
   //   'ImagePreview 图片预览',
   //   DesignWidgetExamplePageKeys.designWidgetImagePreviewExample,

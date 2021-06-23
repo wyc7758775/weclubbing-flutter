@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/theme_2.dart';
 
+import '../divider/divider.dart';
 import '../text/text.dart';
 
 part 'cell_group_theme.dart';
@@ -20,6 +21,7 @@ class DSCellGroup extends StatelessWidget {
     this.titleWidget,
     this.padding,
     this.titleTextStyle,
+    this.dividerThemeData,
     this.children,
   }) : super(key: key);
 
@@ -38,40 +40,43 @@ class DSCellGroup extends StatelessWidget {
   /// 标题文本样式
   final TextStyle? titleTextStyle;
 
+  /// 分割线主题
+  final DSDividerThemeData? dividerThemeData;
+
   /// 子集
   final List<Widget>? children;
+
+  bool get _hasChildren => children != null && children!.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
     final cellGroupThemeData = DSCellGroupTheme.of(context);
     final themeData = DSTheme.of(context);
-    return Column(
-      children: [
-        if (titleWidget != null || title != null)
-          renderTitle(themeData, cellGroupThemeData),
-        Container(
-          color: border ? null : cellGroupThemeData.cellGroupBackgroundColor,
-          decoration: border
-              ? ShapeDecoration(
-                  color: cellGroupThemeData.cellGroupBackgroundColor,
-                  shape: Border(
-                    top: BorderSide(
-                        color: cellGroupThemeData.cellGroupBorderColor ??
-                            Colors.transparent),
-                    bottom: BorderSide(
-                        color: cellGroupThemeData.cellGroupBorderColor ??
-                            Colors.transparent),
-                  ),
-                )
-              : null,
-          child: children == null || children!.isEmpty
-              ? const SizedBox()
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: children!,
-                ),
-        ),
-      ],
+    final _dividerThemeData = DSDividerThemeData(
+      borderColor: cellGroupThemeData.cellGroupBorderColor,
+    ).merge(dividerThemeData);
+    return DSDividerTheme.merge(
+      data: _dividerThemeData,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (titleWidget != null || title != null)
+            renderTitle(themeData, cellGroupThemeData),
+          if (border) const DSDivider(),
+          Container(
+            color: cellGroupThemeData.cellGroupBackgroundColor,
+            child: _hasChildren
+                ? Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: children!,
+                  )
+                : const SizedBox(),
+          ),
+          if (border) const DSDivider(),
+        ],
+      ),
     );
   }
 
@@ -89,18 +94,14 @@ class DSCellGroup extends StatelessWidget {
     } else {
       child = DSText(data: title, style: _titleTextStyle);
     }
-    return Row(
-      children: [
-        Padding(
-            padding: padding ??
-                EdgeInsets.symmetric(
-                    vertical:
-                        cellGroupThemeData.cellGroupTitleVerticalPadding ?? 0,
-                    horizontal:
-                        cellGroupThemeData.cellGroupTitleHorizontalPadding ??
-                            0),
-            child: child)
-      ],
+    return Container(
+      padding: padding ??
+          EdgeInsets.symmetric(
+            vertical: cellGroupThemeData.cellGroupTitleVerticalPadding ?? 0,
+            horizontal: cellGroupThemeData.cellGroupTitleHorizontalPadding ?? 0,
+          ),
+      alignment: Alignment.centerLeft,
+      child: child,
     );
   }
 }

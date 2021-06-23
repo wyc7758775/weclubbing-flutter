@@ -50,7 +50,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.onLeadingPress,
     this.titleText = "",
     this.leadingButtonThemeData,
-    this.navBarThemeData,
   }) : super(key: key);
 
   /// 左侧组件
@@ -145,12 +144,9 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   /// 左侧按钮主题
   final DSButtonThemeData? leadingButtonThemeData;
 
-  /// 主题
-  final DSNavBarThemeData? navBarThemeData;
-
   @override
   Widget build(BuildContext context) {
-    final _navBarThemeData = DSNavBarTheme.of(context).merge(navBarThemeData);
+    final _navBarThemeData = DSNavBarTheme.of(context);
     final themeData = DSTheme.of(context);
     final _titleTextStyle =
         (themeData.textThemeData.title1 ?? const TextStyle())
@@ -223,11 +219,13 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       child: DSButton(
         size: DSButtonSize.small,
         onPress: () => handleLeadingPress(context),
-        child: DSIcon(
-          DSIcons.arrowLeft,
-          size: navBarThemeData.navBarLeadingIconSize,
-          color: navBarThemeData.navBarLeadingIconColor,
-        ),
+        children: [
+          DSIcon(
+            DSIcons.arrowLeft,
+            size: navBarThemeData.navBarLeadingIconSize,
+            color: navBarThemeData.navBarLeadingIconColor,
+          ),
+        ],
       ),
     );
   }

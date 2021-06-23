@@ -4,7 +4,7 @@ part of 'button.dart';
 @immutable
 class DSButtonThemeData with Diagnosticable {
   /// 构造
-  DSButtonThemeData({
+  const DSButtonThemeData({
     this.buttonLargeSizeHeight,
     this.buttonLargeSizeFontSize,
     this.buttonLargeSizePaddingVertical,
@@ -257,6 +257,7 @@ class DSButtonThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSButtonThemeData lerp(
       DSButtonThemeData? a, DSButtonThemeData? b, double t) {
     return DSButtonThemeData(
@@ -483,6 +484,20 @@ class DSButtonTheme extends InheritedTheme {
     required this.data,
     required Widget child,
   }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSButtonThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSButtonTheme.of(context).merge(data);
+        return DSButtonTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
 
   /// 主题数据
   final DSButtonThemeData data;

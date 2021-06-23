@@ -4,7 +4,7 @@ part of 'picker.dart';
 @immutable
 class DSPickerThemeData with Diagnosticable {
   /// 构造
-  DSPickerThemeData({
+  const DSPickerThemeData({
     this.pickerBackgroundColor,
     this.pickerToolbarHeight,
     this.pickerTitleFontSize,
@@ -262,6 +262,20 @@ class DSPickerTheme extends InheritedTheme {
     required this.data,
     required Widget child,
   }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSPickerThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSPickerTheme.of(context).merge(data);
+        return DSPickerTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
 
   /// 主题数据
   final DSPickerThemeData data;

@@ -1,16 +1,19 @@
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 
-import '../../helpers/helpers.dart';
+import '../../theme/theme_2.dart';
 
-import '../../weclubbing_design.dart';
+import '../icon/icon.dart';
 
 part 'image_theme.dart';
 
 /// 图片
-class DSImage extends StatelessWidget with ExtendThemeMixin<DSImageTheme> {
+class DSImage extends StatelessWidget {
   /// 初始化
   const DSImage(
     this.src, {
@@ -54,7 +57,6 @@ class DSImage extends StatelessWidget with ExtendThemeMixin<DSImageTheme> {
     this.errorIcon = DSIcons.photoFail,
     this.progressWidget,
     this.loadingWidget,
-    this.theme,
   }) : super(key: key);
 
   /// 链接
@@ -167,12 +169,6 @@ class DSImage extends StatelessWidget with ExtendThemeMixin<DSImageTheme> {
   /// 加载时提示的组件
   final Widget? loadingWidget;
 
-  /// 自定义主题
-  final DSImageTheme? theme;
-
-  /// 合并主题
-  DSImageTheme get _theme => componentTheme.merge(theme);
-
   /// 是否展示下载进度
   bool get hasProgress => showProgress && progressWidget != null;
 
@@ -228,6 +224,7 @@ class DSImage extends StatelessWidget with ExtendThemeMixin<DSImageTheme> {
     BuildContext context,
     String url,
   ) {
+    final imageThemeData = DSImageTheme.of(context);
     if (placeholder != null) {
       return placeholder!(context, url);
     }
@@ -237,8 +234,8 @@ class DSImage extends StatelessWidget with ExtendThemeMixin<DSImageTheme> {
       }
       return DSIcon(
         loadingIcon,
-        size: _theme.imageLoadingIconSize,
-        color: _theme.imageLoadingIconColor,
+        size: imageThemeData.imageLoadingIconSize,
+        color: imageThemeData.imageLoadingIconColor,
       );
     }
     return const SizedBox();
@@ -250,13 +247,14 @@ class DSImage extends StatelessWidget with ExtendThemeMixin<DSImageTheme> {
     String url,
     dynamic error,
   ) {
+    final imageThemeData = DSImageTheme.of(context);
     if (errorWidget != null) {
       return errorWidget!(context, url, error);
     }
     return DSIcon(
       errorIcon,
-      size: _theme.imageLoadingIconSize,
-      color: _theme.imageLoadingIconColor,
+      size: imageThemeData.imageLoadingIconSize,
+      color: imageThemeData.imageLoadingIconColor,
     );
   }
 }

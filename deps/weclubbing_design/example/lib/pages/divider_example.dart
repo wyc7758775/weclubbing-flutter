@@ -1,112 +1,88 @@
-// import 'package:flutter/material.dart';
-// import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-//
-// import 'package:weclubbing/commons/get_x/get_x.dart';
-//
-// import '../../../../deps/weclubbing_design/lib/design_widgets.dart';
-//
-// import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
-//
-// /// 样式
-// mixin DividerExampleStyles {
-//   ///
-//   DSViewStyles get containerStyles => DSViewStyles(
-//         width: double.infinity,
-//         flexDirection: DSViewStylesFlexDirection.column,
-//       );
-//
-//   ///
-//   DSViewStyles get rowStyles => DSViewStyles(
-//         height: 100,
-//         justifyContent: DSViewStylesJustifyContent.center,
-//         alignItems: DSViewStylesAlignItems.center,
-//       );
-//
-//   ///
-//   DSViewStyles get colStyles => DSViewStyles(
-//         justifyContent: DSViewStylesJustifyContent.center,
-//         alignItems: DSViewStylesAlignItems.center,
-//       );
-//
-//   ///
-//   DSTextViewStyles get textStyles => DSTextViewStyles(
-//         color: Colors.black,
-//         textAlign: DSTextViewTextAlign.center,
-//       );
-// }
-//
-// ///
-// @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetDividerExample)
-// class DividerExample extends GetView<dynamic> with DividerExampleStyles {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: SingleChildScrollView(
-//         padding: const EdgeInsets.all(20),
-//         child: DSView(
-//           styles: super.containerStyles,
-//           children: renderExample(),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   ///
-//   List<Widget> renderExample() {
-//     return [
-//       DSTextView(text: "基础用法", styles: super.textStyles),
-//       DSRow(styles: super.rowStyles, children: [
-//         DSCol(
-//           styles: super.colStyles,
-//           children: const [
-//             DSDivider(),
-//           ],
-//         ),
-//       ]),
-//       DSTextView(text: "展示文本", styles: super.textStyles),
-//       DSRow(styles: super.rowStyles, children: [
-//         DSCol(
-//           styles: super.colStyles,
-//           children: const [
-//             DSDivider(text: '文本'),
-//           ],
-//         ),
-//       ]),
-//       DSTextView(text: "内容位置", styles: super.textStyles),
-//       DSRow(styles: super.rowStyles, children: [
-//         DSCol(
-//           styles: super.colStyles,
-//           children: const [
-//             DSDivider(text: '文本', contentPosition: DSDividerContentTypes.left),
-//             DSDivider(text: '文本', contentPosition: DSDividerContentTypes.right),
-//           ],
-//         ),
-//       ]),
-//       DSTextView(text: "虚线", styles: super.textStyles),
-//       DSRow(styles: super.rowStyles, children: [
-//         DSCol(
-//           styles: super.colStyles,
-//           children: const [
-//             DSDivider(
-//               text: '虚线',
-//               // dashed:true ,      //等待原生支持
-//             ),
-//           ],
-//         ),
-//       ]),
-//       DSTextView(text: "自定义样式", styles: super.textStyles),
-//       DSRow(styles: super.rowStyles, children: [
-//         DSCol(
-//           styles: super.colStyles,
-//           children: const [
-//             DSDivider(
-//               text: '文本',
-//               borderColor: Colors.blue,
-//               textColor: Colors.blue,
-//             ),
-//           ],
-//         ),
-//       ]),
-//     ];
-//   }
-// }
+import 'package:flutter/material.dart';
+
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+import '../constants/page_keys.dart';
+
+///
+@GetXRouteGetPage(
+  name: DesignWidgetExamplePageKeys.designWidgetDividerExample,
+)
+class DividerExample extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: const DSNavBar(titleText: 'DSDivider 分割线'),
+      body: SingleChildScrollView(
+        child: Column(children: renderExample(context)),
+      ),
+    );
+  }
+
+  ///
+  List<Widget> renderExample(BuildContext context) {
+    return [
+      const DSCellGroup(title: '基础用法（实线）', border: false),
+      const DSDivider(),
+      const DSCellGroup(title: '基础用法（虚线）', border: false),
+      const DSDivider(dashed: true),
+
+      ///
+      const DSCellGroup(title: '纵向', border: false),
+      SizedBox(
+        height: 100,
+        child: Row(
+          children: const [
+            SizedBox(width: 20, height: 20),
+            DSDivider(direction: DSDividerDirection.vertical),
+            SizedBox(width: 20, height: 20),
+            DSDivider(direction: DSDividerDirection.vertical, dashed: true),
+          ],
+        ),
+      ),
+
+      ///
+      const DSCellGroup(title: '1px', border: false),
+      DSDividerTheme.merge(
+        data: DSDividerTheme.of(context).copyWith(
+          borderWidth: 1,
+        ),
+        child: const DSDivider(),
+      ),
+
+      ///
+      const DSCellGroup(title: '展示文本', border: false),
+      const DSDivider(text: '文本'),
+
+      ///
+      const DSCellGroup(title: '内容位置', border: false),
+      const DSDivider(
+          text: '文本', contentPosition: DSDividerContentPosition.left),
+      const DSDivider(
+          text: '文本', contentPosition: DSDividerContentPosition.right),
+
+      ///
+      const DSCellGroup(title: '虚线', border: false),
+      const DSDivider(text: '虚线', dashed: true),
+
+      ///
+      const DSCellGroup(title: '自定义样式', border: false),
+      DSDividerTheme(
+        data: DSDividerTheme.of(context).copyWith(
+          borderColor: Colors.blue,
+          borderWidth: 1,
+        ),
+        child: const DSDivider(text: '文本'),
+      ),
+      DSDividerTheme.merge(
+        data: DSDividerTheme.of(context).copyWith(
+          borderColor: Colors.blue,
+          borderWidth: 1,
+        ),
+        child: const DSDivider(text: '文本', dashed: true),
+      ),
+    ];
+  }
+}

@@ -363,6 +363,20 @@ class DSCellTheme extends InheritedTheme {
     required Widget child,
   }) : super(key: key, child: child);
 
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSCellThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSCellTheme.of(context).merge(data);
+        return DSCellTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
   /// 主题数据
   final DSCellThemeData data;
 

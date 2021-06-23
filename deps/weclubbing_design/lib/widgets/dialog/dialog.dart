@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../theme/theme_2.dart';
 
 import '../button/button.dart';
+import '../divider/divider.dart';
 import '../overlay/overlay.dart';
 import '../text/text.dart';
 
@@ -31,6 +32,7 @@ class DSDialog extends StatelessWidget {
     TextStyle? cancelTextStyle,
     TextStyle? confirmTextStyle,
     DSButtonThemeData? buttonThemeData,
+    DSDialogThemeData? dialogThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -55,20 +57,23 @@ class DSDialog extends StatelessWidget {
     late VoidCallback _onConfirm;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSDialog(
-        titleText: titleText,
-        messageText: messageText,
-        labelText: labelText,
-        cancelText: cancelText,
-        confirmText: confirmText,
-        onCancel: _onCancel,
-        onConfirm: _onConfirm,
-        titleTextStyle: titleTextStyle,
-        messageTextStyle: messageTextStyle,
-        labelTextStyle: labelTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        confirmTextStyle: confirmTextStyle,
-        buttonThemeData: buttonThemeData,
+      return DSDialogTheme.merge(
+        data: dialogThemeData,
+        child: DSDialog(
+          titleText: titleText,
+          messageText: messageText,
+          labelText: labelText,
+          cancelText: cancelText,
+          confirmText: confirmText,
+          onCancel: _onCancel,
+          onConfirm: _onConfirm,
+          titleTextStyle: titleTextStyle,
+          messageTextStyle: messageTextStyle,
+          labelTextStyle: labelTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          confirmTextStyle: confirmTextStyle,
+          buttonThemeData: buttonThemeData,
+        ),
       );
     }
 
@@ -136,6 +141,7 @@ class DSDialog extends StatelessWidget {
     this.cancelTextStyle,
     this.confirmTextStyle,
     this.buttonThemeData,
+    this.dividerThemeData,
   }) : super(key: key);
 
   /// 标题文本
@@ -177,6 +183,9 @@ class DSDialog extends StatelessWidget {
   /// 按钮主题
   final DSButtonThemeData? buttonThemeData;
 
+  /// 分割线主题
+  final DSDividerThemeData? dividerThemeData;
+
   /// 是否含有内容
   bool get hasContent => messageText != null || labelText != null;
 
@@ -184,13 +193,15 @@ class DSDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final _themeData = DSTheme.of(context);
     final _dialogThemeData = DSDialogTheme.of(context);
-    final _buttonThemeData = DSButtonTheme.of(context)
-        .copyWith(
-          buttonMediumSizeHeight: _dialogThemeData.buttonHeight,
-          buttonNormalTypeBackgroundColor: _dialogThemeData.backgroundColor,
-          buttonNormalTypeHighlightColor: _dialogThemeData.buttonActiveColor,
-        )
-        .merge(buttonThemeData);
+    final _buttonThemeData = DSButtonThemeData(
+      buttonMediumSizeHeight: _dialogThemeData.buttonHeight,
+      buttonNormalTypeBackgroundColor: _dialogThemeData.backgroundColor,
+      buttonNormalTypeHighlightColor: _dialogThemeData.buttonActiveColor,
+    ).merge(buttonThemeData);
+    final _dividerThemeData = DSDividerThemeData(
+      borderColor: _dialogThemeData.borderColor,
+      borderWidth: _dialogThemeData.borderWidth,
+    ).merge(dividerThemeData);
     final _titleTextStyle = (_themeData.textThemeData.body ?? const TextStyle())
         .copyWith(
           color: _dialogThemeData.titleColor,
@@ -224,104 +235,116 @@ class DSDialog extends StatelessWidget {
               fontSize: _dialogThemeData.confirmButtonFontSize,
             )
             .merge(confirmTextStyle);
-    return Container(
-      width: _dialogThemeData.width,
-      decoration: BoxDecoration(
-        color: _dialogThemeData.backgroundColor,
-        borderRadius: BorderRadius.circular(_dialogThemeData.borderRadius ?? 0),
-      ),
-      constraints: hasContent
-          ? BoxConstraints(
-              minHeight: _dialogThemeData.minHeight ?? 0,
-            )
-          : null,
-      clipBehavior: Clip.hardEdge,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (titleText != null)
-            Container(
-              width: _dialogThemeData.width,
-              height: _dialogThemeData.titleHeight,
-              padding: _dialogThemeData.titlePadding,
-              alignment: Alignment.center,
-              child: DSText(
-                data: titleText,
-                maxLines: 1,
-                style: _titleTextStyle,
+    return DSButtonTheme.merge(
+      data: _buttonThemeData,
+      child: DSDividerTheme.merge(
+        data: _dividerThemeData,
+        child: Container(
+          width: _dialogThemeData.width,
+          decoration: BoxDecoration(
+            color: _dialogThemeData.backgroundColor,
+            borderRadius:
+                BorderRadius.circular(_dialogThemeData.borderRadius ?? 0),
+          ),
+          constraints: hasContent
+              ? BoxConstraints(
+                  minHeight: _dialogThemeData.minHeight ?? 0,
+                )
+              : null,
+          clipBehavior: Clip.hardEdge,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (titleText != null)
+                Container(
+                  width: _dialogThemeData.width,
+                  height: _dialogThemeData.titleHeight,
+                  padding: _dialogThemeData.titlePadding,
+                  alignment: Alignment.center,
+                  child: DSText(
+                    data: titleText,
+                    maxLines: 1,
+                    style: _titleTextStyle,
+                  ),
+                ),
+              if (hasContent)
+                Container(
+                  width: _dialogThemeData.width,
+                  constraints: BoxConstraints(
+                    minHeight: (_dialogThemeData.minHeight ?? 0) -
+                        (_dialogThemeData.titleHeight ?? 0) -
+                        (_dialogThemeData.buttonHeight ?? 0),
+                  ),
+                  padding: _dialogThemeData.contentPadding,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      if (messageText != null)
+                        DSText(
+                          data: messageText,
+                          style: _messageTextStyle,
+                        ),
+                      if (labelText != null)
+                        Padding(
+                          padding:
+                              _dialogThemeData.labelPadding ?? EdgeInsets.zero,
+                          child: DSText(
+                            data: labelText,
+                            style: _labelTextStyle,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              Padding(
+                padding: EdgeInsets.only(
+                  left: _dialogThemeData.contentPadding?.left ?? 0,
+                  right: _dialogThemeData.contentPadding?.right ?? 0,
+                ),
+                child: const DSDivider(),
               ),
-            ),
-          if (hasContent)
-            Container(
-              width: _dialogThemeData.width,
-              constraints: BoxConstraints(
-                minHeight: (_dialogThemeData.minHeight ?? 0) -
-                    (_dialogThemeData.titleHeight ?? 0) -
-                    (_dialogThemeData.buttonHeight ?? 0),
-              ),
-              padding: _dialogThemeData.contentPadding,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  if (messageText != null)
-                    DSText(
-                      data: messageText,
-                      style: _messageTextStyle,
-                    ),
-                  if (labelText != null)
-                    Padding(
-                      padding: _dialogThemeData.labelPadding ?? EdgeInsets.zero,
-                      child: DSText(
-                        data: labelText,
-                        style: _labelTextStyle,
+              SizedBox(
+                width: _dialogThemeData.width,
+                height: _dialogThemeData.buttonHeight,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: DSButton(
+                        round: false,
+                        text: cancelText,
+                        mainAxisSize: MainAxisSize.max,
+                        onPress: onCancel,
+                        textStyle: _cancelTextStyle,
                       ),
                     ),
-                ],
-              ),
-            ),
-          Container(
-            width: (_dialogThemeData.width ?? 0) -
-                (_dialogThemeData.contentPadding?.horizontal ?? 0),
-            height: _dialogThemeData.borderWidth,
-            color: _dialogThemeData.borderColor,
-          ),
-          DSButtonTheme(
-            data: _buttonThemeData,
-            child: SizedBox(
-              width: _dialogThemeData.width,
-              height: _dialogThemeData.buttonHeight,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: DSButton(
-                      round: false,
-                      text: cancelText,
-                      mainAxisSize: MainAxisSize.max,
-                      onPress: onCancel,
-                      textStyle: _cancelTextStyle,
+                    SizedBox(
+                      height: _dialogThemeData.buttonSplitHeight,
+                      child: const DSDivider(
+                        direction: DSDividerDirection.vertical,
+                      ),
                     ),
-                  ),
-                  Container(
-                    color: _dialogThemeData.buttonSplitColor,
-                    width: _dialogThemeData.borderWidth,
-                    height: _dialogThemeData.buttonSplitHeight,
-                  ),
-                  Expanded(
-                    child: DSButton(
-                      round: false,
-                      text: confirmText,
-                      mainAxisSize: MainAxisSize.max,
-                      onPress: onConfirm,
-                      textStyle: _confirmTextStyle,
+                    Container(
+                      color: _dialogThemeData.buttonSplitColor,
+                      width: _dialogThemeData.borderWidth,
+                      height: _dialogThemeData.buttonSplitHeight,
                     ),
-                  ),
-                ],
+                    Expanded(
+                      child: DSButton(
+                        round: false,
+                        text: confirmText,
+                        mainAxisSize: MainAxisSize.max,
+                        onPress: onConfirm,
+                        textStyle: _confirmTextStyle,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

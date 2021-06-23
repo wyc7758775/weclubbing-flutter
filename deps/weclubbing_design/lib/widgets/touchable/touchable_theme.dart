@@ -38,6 +38,7 @@ class DSTouchableThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSTouchableThemeData lerp(
       DSTouchableThemeData? a, DSTouchableThemeData? b, double t) {
     return DSTouchableThemeData(
@@ -73,6 +74,20 @@ class DSTouchableTheme extends InheritedTheme {
     required this.data,
     required Widget child,
   }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSTouchableThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSTouchableTheme.of(context).merge(data);
+        return DSTouchableTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
 
   /// 主题数据
   final DSTouchableThemeData data;
