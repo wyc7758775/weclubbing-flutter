@@ -23,6 +23,7 @@ class DSThemeData with Diagnosticable {
     DSActionSheetThemeData? actionSheetThemeData,
     DSSwitchThemeData? switchThemeData,
     DSDividerThemeData? dividerThemeData,
+    DSIndexBarThemeData? indexBarThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -48,6 +49,7 @@ class DSThemeData with Diagnosticable {
       switchThemeData: switchThemeData ?? DSThemeData.light().switchThemeData,
       dividerThemeData:
           dividerThemeData ?? DSThemeData.light().dividerThemeData,
+        indexBarThemeData: indexBarThemeData ?? DSThemeData.light().indexBarThemeData,
     );
   }
 
@@ -71,6 +73,7 @@ class DSThemeData with Diagnosticable {
     required this.actionSheetThemeData,
     required this.switchThemeData,
     required this.dividerThemeData,
+    required this.indexBarThemeData,
   });
 
   /// 系统主题
@@ -115,6 +118,9 @@ class DSThemeData with Diagnosticable {
   /// 输入框主题
   final DSFieldThemeData fieldThemeData;
 
+  /// 索引栏主题
+  final DSIndexBarThemeData indexBarThemeData;
+
   /// 对话框
   /// 对话框主题
   final DSDialogThemeData dialogThemeData;
@@ -148,6 +154,7 @@ class DSThemeData with Diagnosticable {
         actionSheetThemeData: const DSActionSheetThemeData.light(),
         switchThemeData: const DSSwitchThemeData.light(),
         dividerThemeData: const DSDividerThemeData.light(),
+        indexBarThemeData: const DSIndexBarThemeData.light(),
       );
 
   /// 暗黑
@@ -170,6 +177,7 @@ class DSThemeData with Diagnosticable {
         actionSheetThemeData: const DSActionSheetThemeData.dark(),
         switchThemeData: const DSSwitchThemeData.dark(),
         dividerThemeData: const DSDividerThemeData.dark(),
+    indexBarThemeData: const DSIndexBarThemeData.dark(),
       );
 
   /// 回退
@@ -196,6 +204,7 @@ class DSThemeData with Diagnosticable {
     DSActionSheetThemeData? actionSheetThemeData,
     DSSwitchThemeData? switchThemeData,
     DSDividerThemeData? dividerThemeData,
+    DSIndexBarThemeData? indexBarThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -216,6 +225,7 @@ class DSThemeData with Diagnosticable {
       actionSheetThemeData: actionSheetThemeData ?? this.actionSheetThemeData,
       switchThemeData: switchThemeData ?? this.switchThemeData,
       dividerThemeData: dividerThemeData ?? this.dividerThemeData,
+      indexBarThemeData: indexBarThemeData ?? this.indexBarThemeData,
     );
   }
 
@@ -254,6 +264,7 @@ class DSThemeData with Diagnosticable {
           DSSwitchThemeData.lerp(a.switchThemeData, b.switchThemeData, t),
       dividerThemeData:
           DSDividerThemeData.lerp(a.dividerThemeData, b.dividerThemeData, t),
+      indexBarThemeData: DSIndexBarThemeData.lerp(a.indexBarThemeData, b.indexBarThemeData, t),
     );
   }
 
@@ -281,7 +292,8 @@ class DSThemeData with Diagnosticable {
         other.dialogThemeData == dialogThemeData &&
         other.actionSheetThemeData == actionSheetThemeData &&
         other.switchThemeData == switchThemeData &&
-        other.dividerThemeData == dividerThemeData;
+        other.dividerThemeData == dividerThemeData &&
+    other.indexBarThemeData == indexBarThemeData;
   }
 
   /// 哈希码
@@ -305,6 +317,7 @@ class DSThemeData with Diagnosticable {
       dialogThemeData,
       actionSheetThemeData,
       dividerThemeData,
+      indexBarThemeData,
     ];
     return hashList(values);
   }
@@ -374,6 +387,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSDividerThemeData>(
         'dividerThemeData', dividerThemeData,
         defaultValue: defaultData.dividerThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSIndexBarThemeData>(
+        'indexBarThemeData', indexBarThemeData,
+        defaultValue: defaultData.indexBarThemeData,
         level: DiagnosticLevel.debug));
   }
 }

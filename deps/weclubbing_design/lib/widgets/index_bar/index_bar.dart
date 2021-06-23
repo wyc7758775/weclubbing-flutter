@@ -1,6 +1,9 @@
+
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+
+import 'index_bar_theme.dart';
 
 /// 简单的模型
 class DSIndexBarSimpleModel{
@@ -39,6 +42,9 @@ class DSIndexBar extends StatefulWidget {
 
   /// 子行高
   double? childHeight;
+  
+  /// 数据列表
+  List<DSIndexBarSimpleModel>? data;
 
   ///
   DSIndexBar({
@@ -53,67 +59,8 @@ class DSIndexBar extends StatefulWidget {
 
   /// 简易版
   DSIndexBar.simple({
-    required List<DSIndexBarSimpleModel> data,
-    DSIndexBarStyle? style,
-  }){
-
-    style ??= DSIndexBarStyle();
-
-    headHeight ??= style.headHeight;
-    childHeight ??= style.childHeight;
-
-    count = data.length;
-    childCount = data.map((item){
-      return item.child?.length ?? 0;
-    }).toList();
-
-    headBuilder = (BuildContext context,int index){
-      return Container(
-        height: headHeight,
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: style!.dividerColor!)),
-          color: style.headColor,
-        ),
-        padding: style.padding,
-        child: Row(
-          children: [DSText(data: data[index].title,style: style.headTextStyles,)],
-        ),
-      );
-    };
-
-    childBuilder = (BuildContext context,int section,int index){
-      if(data[section].child != null){
-        return Container(
-          height: childHeight,
-          decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: style!.dividerColor!)),
-              color: style.childColor
-          ),
-          padding: style.padding,
-          child: Row(
-            children: [DSText(data: data[section].child![index],style: style.childTextStyles,)],
-          ),
-        );
-      }else{
-        return Container();
-      }
-    };
-
-    tagBuilder = (BuildContext context,int index,bool isCheck){
-      return Container(
-        padding: const EdgeInsets.all(5),
-        margin: const EdgeInsets.only(bottom: 2),
-        decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.5),
-          shape: BoxShape.circle,
-        ),
-        child: Center(
-          child: DSText(data: data[index].title,style: TextStyle(color: isCheck ? style!.tagCheckColor : style!.tagColor),),
-        ),
-      );
-    };
-
-  }
+    required this.data,
+  });
 
   @override
   _DSIndexBarState createState() => _DSIndexBarState();
@@ -125,6 +72,10 @@ class _DSIndexBarState extends State<DSIndexBar> {
   int showIndex = 0;
 
   double headTop = 0;
+
+  double tagHeight = 0;
+
+  GlobalKey tagKey = GlobalKey();
 
   @override
   void initState() {
@@ -158,31 +109,107 @@ class _DSIndexBarState extends State<DSIndexBar> {
       } else {
         headTop = 0;
       }
+
       setState(() {});
+    });
+
+    Future.delayed(Duration(microseconds: 50),(){
+      tagHeight = (tagKey.currentContext!.findRenderObject() as RenderBox).size.height;
+    });
+  }
+  
+  void initData(DSIndexBarThemeData indexBarThemeData){
+
+    widget.headHeight ??= indexBarThemeData.headHeight;
+    widget.childHeight ??= indexBarThemeData.childHeight;
+
+    widget.count = widget.data!.length;
+    widget.childCount = widget.data!.map((item){
+      return item.child?.length ?? 0;
+    }).toList();
+
+    widget.headBuilder = (BuildContext context,int index){
+      return Container(
+        height: widget.headHeight,
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: indexBarThemeData.dividerColor!)),
+          color: indexBarThemeData.headColor,
+        ),
+        padding: EdgeInsets.symmetric(horizontal:indexBarThemeData.padding!),
+        child: Row(
+          children: [DSText(data: widget.data![index].title,style: TextStyle(color: indexBarThemeData.headColor,fontSize: indexBarThemeData.headSize),)],
+        ),
+      );
+    };
+
+    widget.childBuilder = (BuildContext context,int section,int index){
+      if(widget.data![section].child != null){
+        return Container(
+          height: widget.childHeight,
+          decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: indexBarThemeData.dividerColor!)),
+              color: indexBarThemeData.childColor
+          ),
+          padding: EdgeInsets.symmetric(horizontal: indexBarThemeData.padding!),
+          child: Row(
+            children: [DSText(data: widget.data![section].child![index],style: TextStyle(color: indexBarThemeData.childTextColor,fontSize: indexBarThemeData.childSize),)],
+          ),
+        );
+      }else{
+        return Container();
+      }
+    };
+
+    widget.tagBuilder = (BuildContext context,int index,bool isCheck){
+      return Container(
+        padding: const EdgeInsets.all(5),
+        margin: const EdgeInsets.only(bottom: 2),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(0.5),
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: DSText(data: widget.data![index].title,style: TextStyle(color: isCheck ? indexBarThemeData.tagCheckColor : indexBarThemeData.tagColor),),
+        ),
+      );
+    };
+
+    setState(() {
+
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return ClipRect(
+
+    DSIndexBarThemeData indexBarTheme = DSIndexBarTheme.of(context);
+
+    if(widget.headBuilder == null){
+      initData(indexBarTheme);
+    }
+
+    return widget.headBuilder == null ? Container() : ClipRect(
       child: Container(
         child: Stack(
           children: [
-            ListView.builder(
-              controller: _controller,
-              itemCount: widget.count!,
-              itemBuilder: (BuildContext context, int index) {
-                return Column(
-                  children: [
-                    widget.headBuilder!(context,index),
-                    Column(
-                      children: List.filled(widget.childCount![index], null, growable: false).asMap().keys.map((i) {
-                        return widget.childBuilder!(context,index,i);
-                      }).toList(),
-                    )
-                  ],
-                );
-              },
+            ScrollConfiguration(
+              behavior: _OverScrollBehavior(),
+              child: ListView.builder(
+                controller: _controller,
+                itemCount: widget.count,
+                itemBuilder: (BuildContext context, int index) {
+                  return Column(
+                    children: [
+                      widget.headBuilder!(context,index),
+                      Column(
+                        children: List.filled(widget.childCount![index], null, growable: false).asMap().keys.map((i) {
+                          return widget.childBuilder!(context,index,i);
+                        }).toList(),
+                      )
+                    ],
+                  );
+                },
+              ),
             ),
             Positioned(
                 top: headTop,
@@ -197,20 +224,30 @@ class _DSIndexBarState extends State<DSIndexBar> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.filled(widget.count!, null, growable: false).asMap().keys.map((i) {
-                      return InkWell(
-                        onTap: () {
-                          final double pixels = getPositionByIndex(i) + 1;
-                          _controller.animateTo(pixels,
-                              duration: const Duration(milliseconds: 500),
-                              curve: Curves.linear);
-                        },
-                        child: widget.tagBuilder!(context,i,i == showIndex),
-                      );
-                    }).toList(),
+                  GestureDetector(
+                    onVerticalDragUpdate: (DragUpdateDetails details){
+                      num temp = widget.count! * (details.localPosition.dy/tagHeight);
+                      final double pixels = getPositionByIndex(temp.toInt()) + 1;
+                      _controller.jumpTo(pixels,);
+                    },
+                    child: Column(
+                      key: tagKey,
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.filled(widget.count!, null, growable: false).asMap().keys.map((i) {
+                        return InkWell(
+                          onTap: () {
+                            print("onTap");
+                            final double pixels = getPositionByIndex(i) + 1;
+                            _controller.jumpTo(pixels,);
+                            // _controller.animateTo(pixels,
+                            //     duration: const Duration(milliseconds: 500),
+                            //     curve: Curves.linear);
+                          },
+                          child: widget.tagBuilder!(context,i,i == showIndex),
+                        );
+                      }).toList(),
+                    ),
                   )
                 ],
               ),
@@ -231,5 +268,22 @@ class _DSIndexBarState extends State<DSIndexBar> {
       pixels += widget.childCount![m] * widget.childHeight!;
     }
     return pixels;
+  }
+}
+
+class _OverScrollBehavior extends ScrollBehavior {
+  @override
+  Widget buildViewportChrome(BuildContext context, Widget child, AxisDirection axisDirection) {
+    if (getPlatform(context) == TargetPlatform.android || getPlatform(context) == TargetPlatform.fuchsia) {
+      return GlowingOverscrollIndicator(
+        child: child,
+        showLeading: false,
+        showTrailing: false,
+        axisDirection: axisDirection,
+        color: Theme.of(context).accentColor,
+      );
+    } else {
+      return child;
+    }
   }
 }

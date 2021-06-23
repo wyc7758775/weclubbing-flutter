@@ -1,5 +1,4 @@
-import 'package:weclubbing_design/widgets/field/field_theme.dart';
-import 'package:weclubbing_design/widgets/search/search_theme.dart';
+
 import 'package:weclubbing_design/widgets/swipe/swipe_theme.dart';
 
 import '../weclubbing_design.dart';
@@ -29,7 +28,7 @@ class ThemeComponents {
     // required this.radioTheme,
     // required this.radioGroupTheme,
     // required this.rateTheme,
-    required this.searchTheme,
+    // required this.searchTheme,
     // required this.sliderTheme,
     // required this.stepperTheme,
     // required this.switchTheme,
@@ -66,7 +65,7 @@ class ThemeComponents {
     // required this.sidebarTheme,
     // required this.tabBarTheme,
     // required this.treeSelectTheme,
-    required this.indexBarTheme,
+    // required this.indexBarTheme,
   });
 
   /// Basic Components(基础组件)
@@ -126,8 +125,8 @@ class ThemeComponents {
   // /// 评分规范
   // final DSRateTheme rateTheme;
   //
-  /// 搜索规范
-  final DSSearchTheme searchTheme;
+  // /// 搜索规范
+  // final DSSearchTheme searchTheme;
   //
   // /// 滑块规范
   // final DSSliderTheme sliderTheme;
@@ -221,8 +220,8 @@ class ThemeComponents {
   // /// TreeSelect 分类选择规范
   // final DSTreeSelectTheme treeSelectTheme;
 
-  /// 索引栏
-  final DSIndexBarTheme indexBarTheme;
+  // /// 索引栏
+  // final DSIndexBarTheme indexBarTheme;
 
   /// 属性值
   T keyValue<T>(String key) {
@@ -253,7 +252,7 @@ class ThemeComponents {
         // "DSRadioGroupTheme": radioGroupTheme,
         // "DSRadioTheme": radioTheme,
         // "DSRateTheme": rateTheme,
-        "DSSearchTheme": searchTheme,
+        // "DSSearchTheme": searchTheme,
         // "DSSliderTheme": sliderTheme,
         // "DSStepperTheme": stepperTheme,
         // "DSSwitchTheme": switchTheme,
@@ -290,6 +289,6 @@ class ThemeComponents {
         // "DSSidebarTheme": sidebarTheme,
         // "DSTabBarTheme": tabBarTheme,
         // "DSTreeSelectTheme": treeSelectTheme,
-        "DSIndexBarTheme": indexBarTheme,
+        // "DSIndexBarTheme": indexBarTheme,
       };
 }

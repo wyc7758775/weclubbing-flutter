@@ -262,7 +262,6 @@ export 'widgets/nav_bar/nav_bar.dart';
 // export 'widgets/tree_select/tree_select_styles.dart';
 // export 'widgets/tree_select/tree_select_theme.dart';
 
-/// IndexBar 索引栏
-export "widgets/index_bar/index_bar.dart";
-export "widgets/index_bar/index_bar_theme.dart";
-export "widgets/index_bar/index_bar_styles.dart";
+// /// IndexBar 索引栏
+// export "widgets/index_bar/index_bar.dart";
+// export "widgets/index_bar/index_bar_theme.dart";
