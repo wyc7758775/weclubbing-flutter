@@ -389,6 +389,20 @@ class DSActionSheetTheme extends InheritedTheme {
     required Widget child,
   }) : super(key: key, child: child);
 
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSActionSheetThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSActionSheetTheme.of(context).merge(data);
+        return DSActionSheetTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
   /// 主题数据
   final DSActionSheetThemeData data;
 

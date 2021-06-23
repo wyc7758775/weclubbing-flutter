@@ -180,13 +180,10 @@ export 'widgets/loading/loading.dart';
 // export 'widgets/count_down/count_down_theme.dart';
 // export 'widgets/count_down/count_down_styles.dart';
 // export 'widgets/count_down/count_down.dart';
-//
-// /// Divider 分割线
-// export 'widgets/divider/divider_theme.dart';
-// export 'widgets/divider/divider_styles.dart';
-// export 'widgets/divider/divider_types.dart';
-// export 'widgets/divider/divider.dart';
-//
+
+/// Divider 分割线
+export 'widgets/divider/divider.dart';
+
 // /// ImagePreview 图片预览
 // export 'widgets/image_preview/image_preview.dart';
 //

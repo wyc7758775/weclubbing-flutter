@@ -27,6 +27,7 @@ class DSPickerCascade extends StatefulWidget {
     TextStyle? confirmTextStyle,
     DSButtonThemeData? buttonThemeData,
     DSLoadingThemeData? loadingThemeData,
+    DSPickerThemeData? pickerThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -52,27 +53,30 @@ class DSPickerCascade extends StatefulWidget {
     late DSPickerCallback _onConfirm;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSPickerCascade(
-        data: data,
-        level: level,
-        title: title,
-        confirmText: confirmText,
-        cancelText: cancelText,
-        showToolbar: showToolbar,
-        toolbarPosition: toolbarPosition,
-        loading: loading,
-        itemHeight: itemHeight,
-        visibleItemCount: visibleItemCount,
-        defaultIndexes: defaultIndexes,
-        onCancel: _onCancel,
-        onConfirm: _onConfirm,
-        onChange: onChange,
-        textStyle: textStyle,
-        titleTextStyle: titleTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        confirmTextStyle: confirmTextStyle,
-        buttonThemeData: buttonThemeData,
-        loadingThemeData: loadingThemeData,
+      return DSPickerTheme.merge(
+        data: pickerThemeData,
+        child: DSPickerCascade(
+          data: data,
+          level: level,
+          title: title,
+          confirmText: confirmText,
+          cancelText: cancelText,
+          showToolbar: showToolbar,
+          toolbarPosition: toolbarPosition,
+          loading: loading,
+          itemHeight: itemHeight,
+          visibleItemCount: visibleItemCount,
+          defaultIndexes: defaultIndexes,
+          onCancel: _onCancel,
+          onConfirm: _onConfirm,
+          onChange: onChange,
+          textStyle: textStyle,
+          titleTextStyle: titleTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          confirmTextStyle: confirmTextStyle,
+          buttonThemeData: buttonThemeData,
+          loadingThemeData: loadingThemeData,
+        ),
       );
     }
 

@@ -31,6 +31,7 @@ class DSDialog extends StatelessWidget {
     TextStyle? cancelTextStyle,
     TextStyle? confirmTextStyle,
     DSButtonThemeData? buttonThemeData,
+    DSDialogThemeData? dialogThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -55,20 +56,23 @@ class DSDialog extends StatelessWidget {
     late VoidCallback _onConfirm;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSDialog(
-        titleText: titleText,
-        messageText: messageText,
-        labelText: labelText,
-        cancelText: cancelText,
-        confirmText: confirmText,
-        onCancel: _onCancel,
-        onConfirm: _onConfirm,
-        titleTextStyle: titleTextStyle,
-        messageTextStyle: messageTextStyle,
-        labelTextStyle: labelTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        confirmTextStyle: confirmTextStyle,
-        buttonThemeData: buttonThemeData,
+      return DSDialogTheme.merge(
+        data: dialogThemeData,
+        child: DSDialog(
+          titleText: titleText,
+          messageText: messageText,
+          labelText: labelText,
+          cancelText: cancelText,
+          confirmText: confirmText,
+          onCancel: _onCancel,
+          onConfirm: _onConfirm,
+          titleTextStyle: titleTextStyle,
+          messageTextStyle: messageTextStyle,
+          labelTextStyle: labelTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          confirmTextStyle: confirmTextStyle,
+          buttonThemeData: buttonThemeData,
+        ),
       );
     }
 

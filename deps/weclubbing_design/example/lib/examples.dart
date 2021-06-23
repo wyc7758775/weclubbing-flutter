@@ -149,10 +149,10 @@ const List<ExampleModel> examples = [
     'CountDown 倒计时',
     DesignWidgetExamplePageKeys.designWidgetCountDownExample,
   ),
-  // ExampleModel(
-  //   'Divider 分割线',
-  //   DesignWidgetExamplePageKeys.designWidgetDividerExample,
-  // ),
+  ExampleModel(
+    'Divider 分割线',
+    DesignWidgetExamplePageKeys.designWidgetDividerExample,
+  ),
   // ExampleModel(
   //   'ImagePreview 图片预览',
   //   DesignWidgetExamplePageKeys.designWidgetImagePreviewExample,

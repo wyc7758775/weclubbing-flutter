@@ -34,6 +34,7 @@ class DSActionSheet extends StatelessWidget {
     TextStyle? titleTextStyle,
     TextStyle? cancelTextStyle,
     DSButtonThemeData? buttonThemeData,
+    DSActionSheetThemeData? actionSheetThemeData,
     Widget? child,
 
     /// [DSOverlay.showAnimationWidget]
@@ -59,18 +60,21 @@ class DSActionSheet extends StatelessWidget {
     late DSActionSheetCallback _onSelect;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSActionSheet(
-        actions: actions,
-        titleText: titleText,
-        cancelText: cancelText,
-        fullWidth: fullWidth,
-        onCancel: _onCancel,
-        onSelect: _onSelect,
-        textStyle: textStyle,
-        titleTextStyle: titleTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        buttonThemeData: buttonThemeData,
-        child: child,
+      return DSActionSheetTheme.merge(
+        data: actionSheetThemeData,
+        child: DSActionSheet(
+          actions: actions,
+          titleText: titleText,
+          cancelText: cancelText,
+          fullWidth: fullWidth,
+          onCancel: _onCancel,
+          onSelect: _onSelect,
+          textStyle: textStyle,
+          titleTextStyle: titleTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          buttonThemeData: buttonThemeData,
+          child: child,
+        ),
       );
     }
 

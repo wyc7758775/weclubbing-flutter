@@ -186,7 +186,7 @@ ThemeComponents _themeComponents(
         ThemeColors _themeColors, ThemeBase _themeBase) =>
     ThemeComponents(
       /// Basic Components(基础组件)
-      iconTheme: DSIconTheme(
+      iconTheme: DSIconThemeData(
         iconSize12: 12.0,
         iconSize16: 16.0,
         iconSize20: 20.0,
@@ -195,7 +195,7 @@ ThemeComponents _themeComponents(
         iconSize40: 40.0,
         iconSize44: 44.0,
       ),
-      imageTheme: DSImageTheme(
+      imageTheme: DSImageThemeData(
         imagePlaceholderBackgroundColor: Colors.transparent,
         imageLoadingIconSize: 32.0,
         imageLoadingIconColor: _themeColors.gray_4,

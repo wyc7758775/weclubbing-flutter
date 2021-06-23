@@ -76,6 +76,7 @@ class DSPicker extends StatefulWidget {
     TextStyle? confirmTextStyle,
     DSButtonThemeData? buttonThemeData,
     DSLoadingThemeData? loadingThemeData,
+    DSPickerThemeData? pickerThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -100,28 +101,31 @@ class DSPicker extends StatefulWidget {
     late DSPickerCallback _onConfirm;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSPicker(
-        data: data,
-        level: level,
-        title: title,
-        confirmText: confirmText,
-        cancelText: cancelText,
-        showToolbar: showToolbar,
-        toolbarPosition: toolbarPosition,
-        loading: loading,
-        itemHeight: itemHeight,
-        visibleItemCount: visibleItemCount,
-        defaultIndexes: defaultIndexes,
-        onCancel: _onCancel,
-        onConfirm: _onConfirm,
-        onItemChange: onItemChange,
-        onChange: onChange,
-        textStyle: textStyle,
-        titleTextStyle: titleTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        confirmTextStyle: confirmTextStyle,
-        buttonThemeData: buttonThemeData,
-        loadingThemeData: loadingThemeData,
+      return DSPickerTheme.merge(
+        data: pickerThemeData,
+        child: DSPicker(
+          data: data,
+          level: level,
+          title: title,
+          confirmText: confirmText,
+          cancelText: cancelText,
+          showToolbar: showToolbar,
+          toolbarPosition: toolbarPosition,
+          loading: loading,
+          itemHeight: itemHeight,
+          visibleItemCount: visibleItemCount,
+          defaultIndexes: defaultIndexes,
+          onCancel: _onCancel,
+          onConfirm: _onConfirm,
+          onItemChange: onItemChange,
+          onChange: onChange,
+          textStyle: textStyle,
+          titleTextStyle: titleTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          confirmTextStyle: confirmTextStyle,
+          buttonThemeData: buttonThemeData,
+          loadingThemeData: loadingThemeData,
+        ),
       );
     }
 

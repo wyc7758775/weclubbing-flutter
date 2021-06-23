@@ -59,6 +59,7 @@ class DSDatetimePicker extends StatefulWidget {
     TextStyle? confirmTextStyle,
     DSButtonThemeData? buttonThemeData,
     DSLoadingThemeData? loadingThemeData,
+    DSPickerThemeData? pickerThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -83,28 +84,31 @@ class DSDatetimePicker extends StatefulWidget {
     late DSDatetimePickerCallback _onConfirm;
 
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSDatetimePicker(
-        type: type,
-        title: title,
-        confirmText: confirmText,
-        cancelText: cancelText,
-        showToolbar: showToolbar,
-        toolbarPosition: toolbarPosition,
-        loading: loading,
-        itemHeight: itemHeight,
-        visibleItemCount: visibleItemCount,
-        defaultDate: defaultDate,
-        minDate: minDate,
-        maxDate: maxDate,
-        onCancel: _onCancel,
-        onConfirm: _onConfirm,
-        onChange: onChange,
-        textStyle: textStyle,
-        titleTextStyle: titleTextStyle,
-        cancelTextStyle: cancelTextStyle,
-        confirmTextStyle: confirmTextStyle,
-        buttonThemeData: buttonThemeData,
-        loadingThemeData: loadingThemeData,
+      return DSPickerTheme.merge(
+        data: pickerThemeData,
+        child: DSDatetimePicker(
+          type: type,
+          title: title,
+          confirmText: confirmText,
+          cancelText: cancelText,
+          showToolbar: showToolbar,
+          toolbarPosition: toolbarPosition,
+          loading: loading,
+          itemHeight: itemHeight,
+          visibleItemCount: visibleItemCount,
+          defaultDate: defaultDate,
+          minDate: minDate,
+          maxDate: maxDate,
+          onCancel: _onCancel,
+          onConfirm: _onConfirm,
+          onChange: onChange,
+          textStyle: textStyle,
+          titleTextStyle: titleTextStyle,
+          cancelTextStyle: cancelTextStyle,
+          confirmTextStyle: confirmTextStyle,
+          buttonThemeData: buttonThemeData,
+          loadingThemeData: loadingThemeData,
+        ),
       );
     }
 

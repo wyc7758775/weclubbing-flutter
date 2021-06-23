@@ -61,6 +61,7 @@ class DSToast extends StatelessWidget {
     DSOverlayBuilder? loadingBuilder,
     EdgeInsetsGeometry? padding,
     TextStyle? textStyle,
+    DSToastThemeData? toastThemeData,
 
     /// [DSOverlay.showAnimationWidget]
     DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
@@ -114,14 +115,17 @@ class DSToast extends StatelessWidget {
         break;
     }
     Widget _builder(DSOverlayFutureFunc cancel) {
-      return DSToast(
-        cancel: cancel,
-        type: type,
-        text: text,
-        icon: icon,
-        loadingBuilder: loadingBuilder,
-        padding: padding,
-        textStyle: textStyle,
+      return DSToastTheme.merge(
+        data: toastThemeData,
+        child: DSToast(
+          cancel: cancel,
+          type: type,
+          text: text,
+          icon: icon,
+          loadingBuilder: loadingBuilder,
+          padding: padding,
+          textStyle: textStyle,
+        ),
       );
     }
 

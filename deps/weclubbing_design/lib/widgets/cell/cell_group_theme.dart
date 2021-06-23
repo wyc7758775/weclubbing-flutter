@@ -169,6 +169,20 @@ class DSCellGroupTheme extends InheritedTheme {
     required Widget child,
   }) : super(key: key, child: child);
 
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSCellGroupThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSCellGroupTheme.of(context).merge(data);
+        return DSCellGroupTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
   /// 主题数据
   final DSCellGroupThemeData data;
 

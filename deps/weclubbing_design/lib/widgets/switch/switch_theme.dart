@@ -4,7 +4,7 @@ part of 'switch.dart';
 @immutable
 class DSSwitchThemeData with Diagnosticable {
   /// 构造
-  DSSwitchThemeData({
+  const DSSwitchThemeData({
     this.switchSize,
     this.switchWidth,
     this.switchHeight,
@@ -111,6 +111,7 @@ class DSSwitchThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSSwitchThemeData lerp(
       DSSwitchThemeData? a, DSSwitchThemeData? b, double t) {
     return DSSwitchThemeData(
@@ -199,6 +200,20 @@ class DSSwitchTheme extends InheritedTheme {
     required this.data,
     required Widget child,
   }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSSwitchThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSSwitchTheme.of(context).merge(data);
+        return DSSwitchTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
 
   /// 主题数据
   final DSSwitchThemeData data;
