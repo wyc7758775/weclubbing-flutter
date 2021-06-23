@@ -278,8 +278,6 @@ class DSThemeData with Diagnosticable {
         other.toastThemeData == toastThemeData &&
         other.pickerThemeData == pickerThemeData&&
         other.fieldThemeData == fieldThemeData &&
-        other.dialogThemeData == dialogThemeData;
-        other.pickerThemeData == pickerThemeData &&
         other.dialogThemeData == dialogThemeData &&
         other.actionSheetThemeData == actionSheetThemeData &&
         other.switchThemeData == switchThemeData &&
