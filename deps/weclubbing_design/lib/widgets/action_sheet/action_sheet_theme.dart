@@ -22,8 +22,7 @@ class DSActionSheetThemeData with Diagnosticable {
     this.actionSheetItemFontSize,
     this.actionSheetItemDisabledColor,
     this.actionSheetItemCancelColor,
-    this.actionSheetItemSplitHeight,
-    this.actionSheetItemSplitColor,
+    this.actionSheetItemBorderColor,
   });
 
   /// 亮色
@@ -48,8 +47,7 @@ class DSActionSheetThemeData with Diagnosticable {
     this.actionSheetItemFontSize = 15,
     this.actionSheetItemDisabledColor = const Color(0xFF858C96),
     this.actionSheetItemCancelColor = const Color(0xFF858C96),
-    this.actionSheetItemSplitHeight = 0.5,
-    this.actionSheetItemSplitColor = const Color(0xFFF1F2F5),
+    this.actionSheetItemBorderColor = const Color(0xFFF1F2F5),
   });
 
   /// 暗色
@@ -74,8 +72,7 @@ class DSActionSheetThemeData with Diagnosticable {
     this.actionSheetItemFontSize = 15,
     this.actionSheetItemDisabledColor = const Color(0xFF858C96),
     this.actionSheetItemCancelColor = const Color(0xFF858C96),
-    this.actionSheetItemSplitHeight = 0.5,
-    this.actionSheetItemSplitColor = const Color(0xFFF1F2F5),
+    this.actionSheetItemBorderColor = const Color(0xFFF1F2F5),
   });
 
   /// 最大宽度
@@ -88,7 +85,7 @@ class DSActionSheetThemeData with Diagnosticable {
   final double? actionSheetBorderRadius;
 
   /// 内边距
-  final EdgeInsetsGeometry? actionSheetMargin;
+  final EdgeInsets? actionSheetMargin;
 
   /// 背景颜色
   final Color? actionSheetBackgroundColor;
@@ -97,7 +94,7 @@ class DSActionSheetThemeData with Diagnosticable {
   final double? actionSheetTitleHeight;
 
   /// 头部内边距
-  final EdgeInsetsGeometry? actionSheetTitlePadding;
+  final EdgeInsets? actionSheetTitlePadding;
 
   /// 头部文本颜色
   final Color? actionSheetTitleColor;
@@ -109,7 +106,7 @@ class DSActionSheetThemeData with Diagnosticable {
   final double? actionSheetItemHeight;
 
   /// 选项内边距
-  final EdgeInsetsGeometry? actionSheetItemPadding;
+  final EdgeInsets? actionSheetItemPadding;
 
   /// 选项背景颜色
   final Color? actionSheetItemBackgroundColor;
@@ -129,32 +126,28 @@ class DSActionSheetThemeData with Diagnosticable {
   /// 选项取消文本颜色
   final Color? actionSheetItemCancelColor;
 
-  /// 选项分割线高度
-  final double? actionSheetItemSplitHeight;
-
   /// 选项分割线颜色
-  final Color? actionSheetItemSplitColor;
+  final Color? actionSheetItemBorderColor;
 
   /// 复制
   DSActionSheetThemeData copyWith({
     double? actionSheetMaxWidth,
     double? actionSheetMaxHeightRatio,
     double? actionSheetBorderRadius,
-    EdgeInsetsGeometry? actionSheetMargin,
+    EdgeInsets? actionSheetMargin,
     Color? actionSheetBackgroundColor,
     double? actionSheetTitleHeight,
-    EdgeInsetsGeometry? actionSheetTitlePadding,
+    EdgeInsets? actionSheetTitlePadding,
     Color? actionSheetTitleColor,
     double? actionSheetTitleFontSize,
     double? actionSheetItemHeight,
-    EdgeInsetsGeometry? actionSheetItemPadding,
+    EdgeInsets? actionSheetItemPadding,
     Color? actionSheetItemBackgroundColor,
     Color? actionSheetItemHighlightColor,
     Color? actionSheetItemColor,
     double? actionSheetItemFontSize,
     Color? actionSheetItemDisabledColor,
     Color? actionSheetItemCancelColor,
-    double? actionSheetItemSplitHeight,
     Color? actionSheetItemSplitColor,
   }) {
     return DSActionSheetThemeData(
@@ -189,10 +182,8 @@ class DSActionSheetThemeData with Diagnosticable {
           actionSheetItemDisabledColor ?? this.actionSheetItemDisabledColor,
       actionSheetItemCancelColor:
           actionSheetItemCancelColor ?? this.actionSheetItemCancelColor,
-      actionSheetItemSplitHeight:
-          actionSheetItemSplitHeight ?? this.actionSheetItemSplitHeight,
-      actionSheetItemSplitColor:
-          actionSheetItemSplitColor ?? this.actionSheetItemSplitColor,
+      actionSheetItemBorderColor:
+          actionSheetItemSplitColor ?? this.actionSheetItemBorderColor,
     );
   }
 
@@ -216,8 +207,7 @@ class DSActionSheetThemeData with Diagnosticable {
       actionSheetItemFontSize: other?.actionSheetItemFontSize,
       actionSheetItemDisabledColor: other?.actionSheetItemDisabledColor,
       actionSheetItemCancelColor: other?.actionSheetItemCancelColor,
-      actionSheetItemSplitHeight: other?.actionSheetItemSplitHeight,
-      actionSheetItemSplitColor: other?.actionSheetItemSplitColor,
+      actionSheetItemSplitColor: other?.actionSheetItemBorderColor,
     );
   }
 
@@ -231,13 +221,13 @@ class DSActionSheetThemeData with Diagnosticable {
           a?.actionSheetMaxHeightRatio, b?.actionSheetMaxHeightRatio, t),
       actionSheetBorderRadius:
           lerpDouble(a?.actionSheetBorderRadius, b?.actionSheetBorderRadius, t),
-      actionSheetMargin: EdgeInsetsGeometry.lerp(
-          a?.actionSheetMargin, b?.actionSheetMargin, t),
+      actionSheetMargin:
+          EdgeInsets.lerp(a?.actionSheetMargin, b?.actionSheetMargin, t),
       actionSheetBackgroundColor: Color.lerp(
           a?.actionSheetBackgroundColor, b?.actionSheetBackgroundColor, t),
       actionSheetTitleHeight:
           lerpDouble(a?.actionSheetTitleHeight, b?.actionSheetTitleHeight, t),
-      actionSheetTitlePadding: EdgeInsetsGeometry.lerp(
+      actionSheetTitlePadding: EdgeInsets.lerp(
           a?.actionSheetTitlePadding, b?.actionSheetTitlePadding, t),
       actionSheetTitleColor:
           Color.lerp(a?.actionSheetTitleColor, b?.actionSheetTitleColor, t),
@@ -245,7 +235,7 @@ class DSActionSheetThemeData with Diagnosticable {
           a?.actionSheetTitleFontSize, b?.actionSheetTitleFontSize, t),
       actionSheetItemHeight:
           lerpDouble(a?.actionSheetItemHeight, b?.actionSheetItemHeight, t),
-      actionSheetItemPadding: EdgeInsetsGeometry.lerp(
+      actionSheetItemPadding: EdgeInsets.lerp(
           a?.actionSheetItemPadding, b?.actionSheetItemPadding, t),
       actionSheetItemBackgroundColor: Color.lerp(
           a?.actionSheetItemBackgroundColor,
@@ -263,10 +253,8 @@ class DSActionSheetThemeData with Diagnosticable {
           a?.actionSheetItemDisabledColor, b?.actionSheetItemDisabledColor, t),
       actionSheetItemCancelColor: Color.lerp(
           a?.actionSheetItemCancelColor, b?.actionSheetItemCancelColor, t),
-      actionSheetItemSplitHeight: lerpDouble(
-          a?.actionSheetItemSplitHeight, b?.actionSheetItemSplitHeight, t),
-      actionSheetItemSplitColor: Color.lerp(
-          a?.actionSheetItemSplitColor, b?.actionSheetItemSplitColor, t),
+      actionSheetItemBorderColor: Color.lerp(
+          a?.actionSheetItemBorderColor, b?.actionSheetItemBorderColor, t),
     );
   }
 
@@ -290,8 +278,7 @@ class DSActionSheetThemeData with Diagnosticable {
       actionSheetItemFontSize,
       actionSheetItemDisabledColor,
       actionSheetItemCancelColor,
-      actionSheetItemSplitHeight,
-      actionSheetItemSplitColor,
+      actionSheetItemBorderColor,
     ];
     return hashList(values);
   }
@@ -319,8 +306,7 @@ class DSActionSheetThemeData with Diagnosticable {
         other.actionSheetItemFontSize == actionSheetItemFontSize &&
         other.actionSheetItemDisabledColor == actionSheetItemDisabledColor &&
         other.actionSheetItemCancelColor == actionSheetItemCancelColor &&
-        other.actionSheetItemSplitHeight == actionSheetItemSplitHeight &&
-        other.actionSheetItemSplitColor == actionSheetItemSplitColor;
+        other.actionSheetItemBorderColor == actionSheetItemBorderColor;
   }
 
   @override
@@ -335,7 +321,7 @@ class DSActionSheetThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<double>(
         'actionSheetBorderRadius', actionSheetBorderRadius,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>(
+    properties.add(DiagnosticsProperty<EdgeInsets>(
         'actionSheetMargin', actionSheetMargin,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
@@ -344,7 +330,7 @@ class DSActionSheetThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<double>(
         'actionSheetTitleHeight', actionSheetTitleHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>(
+    properties.add(DiagnosticsProperty<EdgeInsets>(
         'actionSheetTitlePadding', actionSheetTitlePadding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
@@ -356,7 +342,7 @@ class DSActionSheetThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<double>(
         'actionSheetItemHeight', actionSheetItemHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>(
+    properties.add(DiagnosticsProperty<EdgeInsets>(
         'actionSheetItemPadding', actionSheetItemPadding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(

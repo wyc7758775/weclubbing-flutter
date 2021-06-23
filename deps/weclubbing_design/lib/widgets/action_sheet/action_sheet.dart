@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../theme/theme_2.dart';
 
 import '../button/button.dart';
+import '../divider/divider.dart';
 import '../overlay/overlay.dart';
 import '../text/text.dart';
 
@@ -20,7 +21,7 @@ typedef DSActionSheetCallback = void Function(
 /// 动作面板
 class DSActionSheet extends StatelessWidget {
   /// 弹框键
-  static const String _pickerKey = '_pickerKey';
+  static const String _actionSheetKey = '_actionSheetKey';
 
   /// 弹框
   static DSOverlayFutureFunc show({
@@ -34,6 +35,7 @@ class DSActionSheet extends StatelessWidget {
     TextStyle? titleTextStyle,
     TextStyle? cancelTextStyle,
     DSButtonThemeData? buttonThemeData,
+    DSDividerThemeData? dividerThemeData,
     DSActionSheetThemeData? actionSheetThemeData,
     Widget? child,
 
@@ -73,6 +75,7 @@ class DSActionSheet extends StatelessWidget {
           titleTextStyle: titleTextStyle,
           cancelTextStyle: cancelTextStyle,
           buttonThemeData: buttonThemeData,
+          dividerThemeData: dividerThemeData,
           child: child,
         ),
       );
@@ -93,7 +96,7 @@ class DSActionSheet extends StatelessWidget {
 
     final cancel = DSOverlay.showAnimationWidget(
       builder: _builder,
-      groupKey: _pickerKey,
+      groupKey: _actionSheetKey,
       maskAnimation: maskAnimation,
       contentAnimation: _contentAnimation,
       maskColor: maskColor,
@@ -139,6 +142,7 @@ class DSActionSheet extends StatelessWidget {
     this.titleTextStyle,
     this.cancelTextStyle,
     this.buttonThemeData,
+    this.dividerThemeData,
     this.child,
   }) : super(key: key);
 
@@ -172,6 +176,9 @@ class DSActionSheet extends StatelessWidget {
   /// 按钮主题
   final DSButtonThemeData? buttonThemeData;
 
+  /// 分割线主题
+  final DSDividerThemeData? dividerThemeData;
+
   /// 自定义内容
   final Widget? child;
 
@@ -182,6 +189,9 @@ class DSActionSheet extends StatelessWidget {
     }
     final _themeData = DSTheme.of(context);
     final _actionSheetThemeData = DSActionSheetTheme.of(context);
+    final _dividerThemeData = DSDividerThemeData(
+      borderColor: _actionSheetThemeData.actionSheetItemBorderColor,
+    ).merge(dividerThemeData);
     final _buttonThemeData = DSButtonTheme.of(context)
         .copyWith(
           buttonMediumSizeHeight: _actionSheetThemeData.actionSheetItemHeight,
@@ -204,43 +214,43 @@ class DSActionSheet extends StatelessWidget {
     bool isOverflow = false;
     if (child == null) {
       double totalHeight =
-          actions!.length * (_actionSheetThemeData.actionSheetItemHeight ?? 0) +
-              (actions!.length - 1) *
-                  (_actionSheetThemeData.actionSheetItemSplitHeight ?? 0);
+          actions!.length * (_actionSheetThemeData.actionSheetItemHeight ?? 0);
       if (titleText != null) {
         totalHeight += _actionSheetThemeData.actionSheetTitleHeight ?? 0;
       }
       if (cancelText != null) {
-        totalHeight += (_actionSheetThemeData.actionSheetItemHeight ?? 0) +
-            (_actionSheetThemeData.actionSheetItemSplitHeight ?? 0);
+        totalHeight += _actionSheetThemeData.actionSheetItemHeight ?? 0;
       }
       isOverflow = totalHeight > constraints.maxHeight;
     }
     return DSButtonTheme(
       data: _buttonThemeData,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(
-              _actionSheetThemeData.actionSheetBorderRadius ?? 0),
-          color: _actionSheetThemeData.actionSheetBackgroundColor,
-        ),
-        constraints: constraints,
-        margin: _actionSheetThemeData.actionSheetMargin,
-        clipBehavior: Clip.hardEdge,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            buildTitle(_themeData, _actionSheetThemeData),
-            if (isOverflow)
-              Expanded(
-                child: ListView(
-                  children: buildActions(_themeData, _actionSheetThemeData),
-                ),
-              )
-            else
-              ...buildActions(_themeData, _actionSheetThemeData),
-            ...buildCancel(_themeData, _actionSheetThemeData)
-          ],
+      child: DSDividerTheme.merge(
+        data: _dividerThemeData,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(
+                _actionSheetThemeData.actionSheetBorderRadius ?? 0),
+            color: _actionSheetThemeData.actionSheetBackgroundColor,
+          ),
+          constraints: constraints,
+          margin: _actionSheetThemeData.actionSheetMargin,
+          clipBehavior: Clip.hardEdge,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              buildTitle(_themeData, _actionSheetThemeData),
+              if (isOverflow)
+                Expanded(
+                  child: ListView(
+                    children: buildActions(_themeData, _actionSheetThemeData),
+                  ),
+                )
+              else
+                ...buildActions(_themeData, _actionSheetThemeData),
+              ...buildCancel(_themeData, _actionSheetThemeData)
+            ],
+          ),
         ),
       ),
     );
@@ -304,7 +314,7 @@ class DSActionSheet extends StatelessWidget {
         ),
       );
       if (i < _length - 1) {
-        widgets.add(buildSplit(actionSheetThemeData));
+        widgets.add(buildBorder(actionSheetThemeData));
       }
     }
     return widgets;
@@ -323,7 +333,7 @@ class DSActionSheet extends StatelessWidget {
         )
         .merge(textStyle);
     return [
-      buildSplit(actionSheetThemeData),
+      buildBorder(actionSheetThemeData),
       DSButton(
         padding: actionSheetThemeData.actionSheetItemPadding,
         round: false,
@@ -340,14 +350,19 @@ class DSActionSheet extends StatelessWidget {
   }
 
   ///
-  Widget buildSplit(DSActionSheetThemeData actionSheetThemeData) {
-    return Container(
-      constraints: BoxConstraints(
-        maxWidth: (actionSheetThemeData.actionSheetMaxWidth ?? 0) -
-            (actionSheetThemeData.actionSheetItemPadding?.horizontal ?? 0),
-      ),
-      height: actionSheetThemeData.actionSheetItemSplitHeight,
-      color: actionSheetThemeData.actionSheetItemSplitColor,
+  Widget buildBorder(DSActionSheetThemeData actionSheetThemeData) {
+    return Row(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: actionSheetThemeData.actionSheetItemPadding?.left ?? 0,
+              right: actionSheetThemeData.actionSheetItemPadding?.right ?? 0,
+            ),
+            child: const DSDivider(),
+          ),
+        ),
+      ],
     );
   }
 }
