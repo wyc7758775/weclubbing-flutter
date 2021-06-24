@@ -26,6 +26,7 @@ class DSThemeData with Diagnosticable {
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
     DSTagThemeData? tagThemeData,
+    DSBadgeThemeData? badgeThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -54,6 +55,7 @@ class DSThemeData with Diagnosticable {
       indexBarThemeData:
           indexBarThemeData ?? DSThemeData.light().indexBarThemeData,
       searchThemeData: searchThemeData ?? DSThemeData.light().searchThemeData,
+      badgeThemeData: badgeThemeData ?? DSThemeData.light().badgeThemeData,
       tagThemeData: tagThemeData ?? DSThemeData.light().tagThemeData,
     );
   }
@@ -80,6 +82,7 @@ class DSThemeData with Diagnosticable {
     required this.dividerThemeData,
     required this.indexBarThemeData,
     required this.searchThemeData,
+    required this.badgeThemeData,
     required this.tagThemeData,
   });
 
@@ -144,6 +147,9 @@ class DSThemeData with Diagnosticable {
   /// 分割线
   final DSDividerThemeData dividerThemeData;
 
+  /// 徽标主题
+  final DSBadgeThemeData badgeThemeData;
+
   /// 标签主题
   final DSTagThemeData tagThemeData;
 
@@ -169,11 +175,55 @@ class DSThemeData with Diagnosticable {
         dividerThemeData: const DSDividerThemeData.light(),
         indexBarThemeData: const DSIndexBarThemeData.light(),
         searchThemeData: const DSSearchThemeData.light(),
+        badgeThemeData: const DSBadgeThemeData.light(),
+      );
+        systemThemeData: ThemeData.light(),
+        colorSchemeData: const DSColorSchemeData.light(),
+        textThemeData: const DSTextThemeData.light(),
+        iconThemeData: const DSIconThemeData.light(),
+        imageThemeData: const DSImageThemeData.light(),
+        touchableThemeData: const DSTouchableThemeData.light(),
+        buttonThemeData: const DSButtonThemeData.light(),
+        cellGroupThemeData: const DSCellGroupThemeData.light(),
+        cellThemeData: const DSCellThemeData.light(),
+        loadingThemeData: const DSLoadingThemeData.light(),
+        navBarThemeData: const DSNavBarThemeData.light(),
+        toastThemeData: const DSToastThemeData.light(),
+        pickerThemeData: const DSPickerThemeData.light(),
+        fieldThemeData: const DSFieldThemeData.light(),
+        dialogThemeData: const DSDialogThemeData.light(),
+        actionSheetThemeData: const DSActionSheetThemeData.light(),
+        switchThemeData: const DSSwitchThemeData.light(),
+        dividerThemeData: const DSDividerThemeData.light(),
+        indexBarThemeData: const DSIndexBarThemeData.light(),
+        searchThemeData: const DSSearchThemeData.light(),
         tagThemeData: const DSTagThemeData.light(),
       );
 
   /// 暗黑
   factory DSThemeData.dark() => DSThemeData(
+        systemThemeData: ThemeData.dark(),
+        colorSchemeData: const DSColorSchemeData.dark(),
+        textThemeData: const DSTextThemeData.dark(),
+        iconThemeData: const DSIconThemeData.dark(),
+        imageThemeData: const DSImageThemeData.dark(),
+        touchableThemeData: const DSTouchableThemeData.dark(),
+        buttonThemeData: const DSButtonThemeData.dark(),
+        cellGroupThemeData: const DSCellGroupThemeData.dark(),
+        cellThemeData: const DSCellThemeData.dark(),
+        loadingThemeData: const DSLoadingThemeData.dark(),
+        navBarThemeData: const DSNavBarThemeData.dark(),
+        toastThemeData: const DSToastThemeData.dark(),
+        pickerThemeData: const DSPickerThemeData.dark(),
+        fieldThemeData: const DSFieldThemeData.dark(),
+        dialogThemeData: const DSDialogThemeData.dark(),
+        actionSheetThemeData: const DSActionSheetThemeData.dark(),
+        switchThemeData: const DSSwitchThemeData.dark(),
+        dividerThemeData: const DSDividerThemeData.dark(),
+        indexBarThemeData: const DSIndexBarThemeData.dark(),
+        searchThemeData: const DSSearchThemeData.dark(),
+        badgeThemeData: const DSBadgeThemeData.dark(),
+      );
         systemThemeData: ThemeData.dark(),
         colorSchemeData: const DSColorSchemeData.dark(),
         textThemeData: const DSTextThemeData.dark(),
@@ -224,6 +274,7 @@ class DSThemeData with Diagnosticable {
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
     DSTagThemeData? tagThemeData,
+    DSBadgeThemeData? badgeThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -247,6 +298,7 @@ class DSThemeData with Diagnosticable {
       indexBarThemeData: indexBarThemeData ?? this.indexBarThemeData,
       searchThemeData: searchThemeData ?? this.searchThemeData,
       tagThemeData: tagThemeData ?? this.tagThemeData,
+      badgeThemeData: badgeThemeData ?? this.badgeThemeData,
     );
   }
 
@@ -291,6 +343,8 @@ class DSThemeData with Diagnosticable {
       searchThemeData:
           DSSearchThemeData.lerp(a.searchThemeData, b.searchThemeData, t),
       tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
+      badgeThemeData:
+          DSBadgeThemeData.lerp(a.badgeThemeData, b.badgeThemeData, t),
     );
   }
 
@@ -321,6 +375,8 @@ class DSThemeData with Diagnosticable {
         other.dividerThemeData == dividerThemeData &&
         other.indexBarThemeData == indexBarThemeData &&
         other.searchThemeData == searchThemeData &&
+        other.badgeThemeData == badgeThemeData;
+        other.searchThemeData == searchThemeData &&
         other.tagThemeData == tagThemeData;
   }
 
@@ -347,6 +403,7 @@ class DSThemeData with Diagnosticable {
       dividerThemeData,
       indexBarThemeData,
       searchThemeData,
+      badgeThemeData,
       tagThemeData,
     ];
     return hashList(values);
@@ -425,6 +482,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSSearchThemeData>(
         'searchThemeData', searchThemeData,
         defaultValue: defaultData.searchThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSBadgeThemeData>(
+        'badgeThemeData', badgeThemeData,
+        defaultValue: defaultData.badgeThemeData,
         level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSTagThemeData>('tagThemeData', tagThemeData,
         defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));

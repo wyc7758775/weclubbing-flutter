@@ -58,6 +58,7 @@ class DSCellGroup extends StatelessWidget {
     return DSDividerTheme.merge(
       data: _dividerThemeData,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (titleWidget != null || title != null)
@@ -67,6 +68,7 @@ class DSCellGroup extends StatelessWidget {
             color: cellGroupThemeData.cellGroupBackgroundColor,
             child: _hasChildren
                 ? Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
                     children: children!,
                   )
@@ -92,18 +94,14 @@ class DSCellGroup extends StatelessWidget {
     } else {
       child = DSText(data: title, style: _titleTextStyle);
     }
-    return Row(
-      children: [
-        Padding(
-          padding: padding ??
-              EdgeInsets.symmetric(
-                  vertical:
-                      cellGroupThemeData.cellGroupTitleVerticalPadding ?? 0,
-                  horizontal:
-                      cellGroupThemeData.cellGroupTitleHorizontalPadding ?? 0),
-          child: child,
-        ),
-      ],
+    return Container(
+      padding: padding ??
+          EdgeInsets.symmetric(
+            vertical: cellGroupThemeData.cellGroupTitleVerticalPadding ?? 0,
+            horizontal: cellGroupThemeData.cellGroupTitleHorizontalPadding ?? 0,
+          ),
+      alignment: Alignment.centerLeft,
+      child: child,
     );
   }
 }

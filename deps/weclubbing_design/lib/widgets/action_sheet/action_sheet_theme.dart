@@ -148,7 +148,7 @@ class DSActionSheetThemeData with Diagnosticable {
     double? actionSheetItemFontSize,
     Color? actionSheetItemDisabledColor,
     Color? actionSheetItemCancelColor,
-    Color? actionSheetItemSplitColor,
+    Color? actionSheetItemBorderColor,
   }) {
     return DSActionSheetThemeData(
       actionSheetMaxWidth: actionSheetMaxWidth ?? this.actionSheetMaxWidth,
@@ -183,7 +183,7 @@ class DSActionSheetThemeData with Diagnosticable {
       actionSheetItemCancelColor:
           actionSheetItemCancelColor ?? this.actionSheetItemCancelColor,
       actionSheetItemBorderColor:
-          actionSheetItemSplitColor ?? this.actionSheetItemBorderColor,
+          actionSheetItemBorderColor ?? this.actionSheetItemBorderColor,
     );
   }
 
@@ -207,11 +207,12 @@ class DSActionSheetThemeData with Diagnosticable {
       actionSheetItemFontSize: other?.actionSheetItemFontSize,
       actionSheetItemDisabledColor: other?.actionSheetItemDisabledColor,
       actionSheetItemCancelColor: other?.actionSheetItemCancelColor,
-      actionSheetItemSplitColor: other?.actionSheetItemBorderColor,
+      actionSheetItemBorderColor: other?.actionSheetItemBorderColor,
     );
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSActionSheetThemeData lerp(
       DSActionSheetThemeData? a, DSActionSheetThemeData? b, double t) {
     return DSActionSheetThemeData(

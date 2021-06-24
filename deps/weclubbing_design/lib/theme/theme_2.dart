@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/index_bar/index_bar_theme.dart';
-import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import '../widgets/action_sheet/action_sheet.dart';
+import '../widgets/badge/badge.dart';
 import '../widgets/button/button.dart';
 import '../widgets/cell/cell.dart';
 import '../widgets/cell/cell_group.dart';

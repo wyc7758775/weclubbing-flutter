@@ -333,7 +333,7 @@ class DSActionSheet extends StatelessWidget {
         )
         .merge(textStyle);
     return [
-      buildBorder(actionSheetThemeData),
+      buildBorder(actionSheetThemeData, padding: EdgeInsets.zero),
       DSButton(
         padding: actionSheetThemeData.actionSheetItemPadding,
         round: false,
@@ -350,15 +350,20 @@ class DSActionSheet extends StatelessWidget {
   }
 
   ///
-  Widget buildBorder(DSActionSheetThemeData actionSheetThemeData) {
+  Widget buildBorder(
+    DSActionSheetThemeData actionSheetThemeData, {
+    EdgeInsetsGeometry? padding,
+  }) {
     return Row(
       children: [
         Expanded(
           child: Padding(
-            padding: EdgeInsets.only(
-              left: actionSheetThemeData.actionSheetItemPadding?.left ?? 0,
-              right: actionSheetThemeData.actionSheetItemPadding?.right ?? 0,
-            ),
+            padding: padding ??
+                EdgeInsets.only(
+                  left: actionSheetThemeData.actionSheetItemPadding?.left ?? 0,
+                  right:
+                      actionSheetThemeData.actionSheetItemPadding?.right ?? 0,
+                ),
             child: const DSDivider(),
           ),
         ),

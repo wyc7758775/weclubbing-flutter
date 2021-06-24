@@ -157,14 +157,11 @@ export 'widgets/loading/loading.dart';
 // export 'widgets/share_sheet/share_sheet_styles.dart';
 // export 'widgets/share_sheet/share_sheet_theme.dart';
 //
-// /// Display Components(展示组件)
-//
-// /// Badge 徽标
-// export 'widgets/badge/badge_types.dart';
-// export 'widgets/badge/badge_theme.dart';
-// export 'widgets/badge/badge_styles.dart';
-// export 'widgets/badge/badge.dart';
-//
+/// Display Components(展示组件)
+
+/// Badge 徽标
+export 'widgets/badge/badge.dart';
+
 // /// circle_progress 环形进度条
 // export 'widgets/circle_progress/circle_progress.dart';
 // export 'widgets/circle_progress/circle_progress_styles.dart';

@@ -1,25 +1,12 @@
 name: weclubbing_design
 description: A new Flutter package project.
 version: 0.0.1
-#homepage:
-
-environment:
-  sdk: ">=2.12.0 <3.0.0"
-  flutter: ">=1.17.0"
-
+environment: {sdk: '>=2.12.0 <3.0.0', flutter: '>=1.17.0'}
 dependencies:
-  flutter:
-    sdk: flutter
-
+  flutter: {sdk: flutter}
   get: ^4.1.4
-
-  # 缓存
   shared_preferences: ^2.0.5
-
-  # Json 注解
   json_annotation: ^4.0.1
-
-  # 数据库驱动
   moor: ^4.2.1
   sqlite3_flutter_libs: ^0.4.3
   collection: ^1.15.0
@@ -32,25 +19,12 @@ dependencies:
   cached_network_image: ^3.0.0
   flutter_cache_manager: ^3.0.1
   flustars: ^2.0.1
-
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-
-  # Json 序列化
+  flutter_test: {sdk: flutter}
   json_serializable: ^4.0.2
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter.
 flutter:
-
   fonts:
-    - family: vantIcon
-      fonts:
-        - asset: assets/fonts/vant-icon.ttf
-
-  assets:
-    - assets/fonts/
-#    - assets/images/
+  - family: vantIcon
+    fonts:
+    - {asset: assets/fonts/vant-icon.ttf}
+  assets: [assets/fonts/]

@@ -6,8 +6,10 @@ class DSDividerThemeData with Diagnosticable {
   /// 构造
   const DSDividerThemeData({
     this.margin,
+    this.padding,
     this.textColor,
     this.fontSize,
+    this.borderWidth,
     this.borderColor,
     this.contentPadding,
     this.contentLeftWidthRatio,
@@ -17,8 +19,10 @@ class DSDividerThemeData with Diagnosticable {
   /// 亮色
   const DSDividerThemeData.light({
     this.margin = EdgeInsets.zero,
+    this.padding = EdgeInsets.zero,
     this.textColor = const Color(0xFFABB1B8),
     this.fontSize = 14,
+    this.borderWidth = 0.5,
     this.borderColor = const Color(0xFFF1F2F5),
     this.contentPadding = 16,
     this.contentLeftWidthRatio = 0.1,
@@ -28,8 +32,10 @@ class DSDividerThemeData with Diagnosticable {
   /// 暗色
   const DSDividerThemeData.dark({
     this.margin = EdgeInsets.zero,
+    this.padding = EdgeInsets.zero,
     this.textColor = const Color(0xFFABB1B8),
     this.fontSize = 14,
+    this.borderWidth = 0.5,
     this.borderColor = const Color(0xFFF1F2F5),
     this.contentPadding = 16,
     this.contentLeftWidthRatio = 0.1,
@@ -39,11 +45,17 @@ class DSDividerThemeData with Diagnosticable {
   /// 外边距
   final EdgeInsetsGeometry? margin;
 
+  /// 内边距
+  final EdgeInsetsGeometry? padding;
+
   /// 文本颜色
   final Color? textColor;
 
   /// 文本大小
   final double? fontSize;
+
+  /// 边框宽度
+  final double? borderWidth;
 
   /// 边框颜色
   final Color? borderColor;
@@ -60,9 +72,10 @@ class DSDividerThemeData with Diagnosticable {
   /// 拷贝
   DSDividerThemeData copyWith({
     EdgeInsetsGeometry? margin,
+    EdgeInsetsGeometry? padding,
     Color? textColor,
     double? fontSize,
-    double? lineHeight,
+    double? borderWidth,
     Color? borderColor,
     double? contentPadding,
     double? contentLeftWidthRatio,
@@ -70,8 +83,10 @@ class DSDividerThemeData with Diagnosticable {
   }) {
     return DSDividerThemeData(
       margin: margin ?? this.margin,
+      padding: padding ?? this.padding,
       textColor: textColor ?? this.textColor,
       fontSize: fontSize ?? this.fontSize,
+      borderWidth: borderWidth ?? this.borderWidth,
       borderColor: borderColor ?? this.borderColor,
       contentPadding: contentPadding ?? this.contentPadding,
       contentLeftWidthRatio:
@@ -85,8 +100,10 @@ class DSDividerThemeData with Diagnosticable {
   DSDividerThemeData merge(DSDividerThemeData? other) {
     return copyWith(
       margin: other?.margin,
+      padding: other?.padding,
       textColor: other?.textColor,
       fontSize: other?.fontSize,
+      borderWidth: other?.borderWidth,
       borderColor: other?.borderColor,
       contentPadding: other?.contentPadding,
       contentLeftWidthRatio: other?.contentLeftWidthRatio,
@@ -100,8 +117,10 @@ class DSDividerThemeData with Diagnosticable {
       DSDividerThemeData? a, DSDividerThemeData? b, double t) {
     return DSDividerThemeData(
       margin: EdgeInsetsGeometry.lerp(a?.margin, b?.margin, t),
+      padding: EdgeInsetsGeometry.lerp(a?.padding, b?.padding, t),
       textColor: Color.lerp(a?.textColor, b?.textColor, t),
       fontSize: lerpDouble(a?.fontSize, b?.fontSize, t),
+      borderWidth: lerpDouble(a?.borderWidth, b?.borderWidth, t),
       borderColor: Color.lerp(a?.borderColor, b?.borderColor, t),
       contentPadding: lerpDouble(a?.contentPadding, b?.contentPadding, t),
       contentLeftWidthRatio:
@@ -115,8 +134,10 @@ class DSDividerThemeData with Diagnosticable {
   int get hashCode {
     final List<Object?> values = <Object?>[
       margin,
+      padding,
       textColor,
       fontSize,
+      borderWidth,
       borderColor,
       contentPadding,
       contentLeftWidthRatio,
@@ -132,8 +153,10 @@ class DSDividerThemeData with Diagnosticable {
     if (other.runtimeType != runtimeType) return false;
     return other is DSDividerThemeData &&
         other.margin == margin &&
+        other.padding == padding &&
         other.textColor == textColor &&
         other.fontSize == fontSize &&
+        other.borderWidth == borderWidth &&
         other.borderColor == borderColor &&
         other.contentPadding == contentPadding &&
         other.contentLeftWidthRatio == contentLeftWidthRatio &&
@@ -144,10 +167,14 @@ class DSDividerThemeData with Diagnosticable {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('margin', margin,
         defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('padding', padding,
+        defaultValue: null));
     properties.add(
         DiagnosticsProperty<Color>('textColor', textColor, defaultValue: null));
     properties.add(
         DiagnosticsProperty<double>('fontSize', fontSize, defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('borderWidth', borderWidth,
+        defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('borderColor', borderColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('contentPadding', contentPadding,

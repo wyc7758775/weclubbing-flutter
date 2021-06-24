@@ -142,11 +142,11 @@ const List<ExampleModel> examples = [
   //   DesignWidgetExamplePageKeys.designWidgetShareSheetExample,
   // ),
   //
-  // /// Display Components(展示组件)
-  // ExampleModel(
-  //   'Badge 徽标',
-  //   DesignWidgetExamplePageKeys.designWidgetBadgeExample,
-  // ),
+  /// Display Components(展示组件)
+  ExampleModel(
+    'Badge 徽标',
+    DesignWidgetExamplePageKeys.designWidgetBadgeExample,
+  ),
   // ExampleModel(
   //   'CircleProgress 环形进度条',
   //   DesignWidgetExamplePageKeys.designWidgetCircleProgressExample,
@@ -177,10 +177,10 @@ const List<ExampleModel> examples = [
   //   'progress 进度条',
   //   DesignWidgetExamplePageKeys.designWidgetProgressExample,
   // ),
-  // ExampleModel(
-  //   'steps 步骤条',
-  //   DesignWidgetExamplePageKeys.designWidgetStepsExample,
-  // ),
+  ExampleModel(
+    'steps 步骤条',
+    DesignWidgetExamplePageKeys.designWidgetStepsExample,
+  ),
   // ExampleModel(
   //   'skeleton 骨架屏',
   //   DesignWidgetExamplePageKeys.designWidgetSkeletonExample,
