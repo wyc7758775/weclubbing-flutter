@@ -189,10 +189,10 @@ const List<ExampleModel> examples = [
     'swipe 轮播',
     DesignWidgetExamplePageKeys.designWidgetSwipeExample,
   ),
-  // ExampleModel(
-  //   'Tag 标签',
-  //   DesignWidgetExamplePageKeys.designWidgetTagExample,
-  // ),
+  ExampleModel(
+    'Tag 标签',
+    DesignWidgetExamplePageKeys.designWidgetTagExample,
+  ),
   //
   // /// Navigation Components(导航组件)
   // ExampleModel(
