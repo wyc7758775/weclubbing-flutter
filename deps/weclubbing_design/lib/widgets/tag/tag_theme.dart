@@ -1,191 +1,201 @@
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/theme/theme_2.dart';
 
 /// 设计规范-组件规范-标签规范
-class DSTagTheme {
+class DSTagThemeData with Diagnosticable {
   /// 构造
-  DSTagTheme({
-    required this.tagPaddingHorizontal,
-    required this.tagPaddingVertical,
-    required this.tagTextColor,
-    required this.tagFontSize,
-    required this.tagTextLineHeight,
-    required this.tagBorderRadius,
-    required this.tagMediumPaddingHorizontal,
-    required this.tagMediumPaddingVertical,
-    required this.tagLargePaddingHorizontal,
-    required this.tagLargePaddingVertical,
-    required this.tagLargeBorderRadius,
-    required this.tagLargeFontSize,
-    required this.tagRoundBorderRadius,
-    required this.tagDangerColor,
-    required this.tagPrimaryColor,
-    required this.tagSuccessColor,
-    required this.tagWarningColor,
-    required this.tagNormalColor,
-    required this.tagPlainBackgroundColor,
+  DSTagThemeData({
+    this.padding,
+    this.titleStyle,
+    this.borderColor,
+    this.borderRadius,
+    this.borderWidth,
+    this.delColor,
+    this.color,
+    this.disableColor,
   });
 
-  /// 横向内边距
-  final double tagPaddingHorizontal;
+  /// 内边距
+  final EdgeInsets? padding;
 
-  /// 纵向内边距
-  final double tagPaddingVertical;
-
-  /// 文字颜色
-  final Color tagTextColor;
-
-  /// 文字大小
-  final double tagFontSize;
-
-  /// 文字行高
-  final double tagTextLineHeight;
+  /// 标题样式
+  final TextStyle? titleStyle;
 
   /// 圆角
-  final double tagBorderRadius;
+  final double? borderRadius;
 
-  /// 中号-横向内边距
-  final double tagMediumPaddingHorizontal;
+  /// 边框
+  final double? borderWidth;
 
-  /// 中号-纵向内边距
-  final double tagMediumPaddingVertical;
+  /// 边框颜色
+  final Color? borderColor;
 
-  /// 大号-横向内边距
-  final double tagLargePaddingHorizontal;
+  /// 删除按钮颜色
+  final Color? delColor;
 
-  /// 大号-纵向内边距
-  final double tagLargePaddingVertical;
+  /// 颜色
+  final Color? color;
 
-  /// 大号-圆角
-  final double tagLargeBorderRadius;
-
-  /// 大号-文字大小
-  final double tagLargeFontSize;
-
-  /// 圆形圆角
-  final double tagRoundBorderRadius;
-
-  /// 危险颜色
-  final Color tagDangerColor;
-
-  /// 主要颜色
-  final Color tagPrimaryColor;
-
-  /// 成功颜色
-  final Color tagSuccessColor;
-
-  /// 警告颜色
-  final Color tagWarningColor;
-
-  /// 默认颜色
-  final Color tagNormalColor;
-
-  /// 空心背景
-  final Color tagPlainBackgroundColor;
+  /// 不可点击颜色
+  final Color? disableColor;
 
   /// 复制
-  DSTagTheme copyWith({
-    double? tagPaddingHorizontal,
-    double? tagPaddingVertical,
-    Color? tagTextColor,
-    double? tagFontSize,
-    double? tagTextLineHeight,
-    double? tagBorderRadius,
-    double? tagMediumPaddingHorizontal,
-    double? tagMediumPaddingVertical,
-    double? tagLargePaddingHorizontal,
-    double? tagLargePaddingVertical,
-    double? tagLargeBorderRadius,
-    double? tagLargeFontSize,
-    double? tagRoundBorderRadius,
-    Color? tagDangerColor,
-    Color? tagPrimaryColor,
-    Color? tagSuccessColor,
-    Color? tagWarningColor,
-    Color? tagNormalColor,
-    Color? tagPlainBackgroundColor,
+  DSTagThemeData copyWith({
+    EdgeInsets? padding,
+    TextStyle? titleStyle,
+    double? borderRadius,
+    double? borderWidth,
+    Color? borderColor,
+    Color? delColor,
+    Color? color,
+    Color? disableColor,
   }) {
-    return DSTagTheme(
-      tagPaddingHorizontal: tagPaddingHorizontal ?? this.tagPaddingHorizontal,
-      tagPaddingVertical: tagPaddingVertical ?? this.tagPaddingVertical,
-      tagTextColor: tagTextColor ?? this.tagTextColor,
-      tagFontSize: tagFontSize ?? this.tagFontSize,
-      tagTextLineHeight: tagTextLineHeight ?? this.tagTextLineHeight,
-      tagBorderRadius: tagBorderRadius ?? this.tagBorderRadius,
-      tagMediumPaddingHorizontal:
-          tagMediumPaddingHorizontal ?? this.tagMediumPaddingHorizontal,
-      tagMediumPaddingVertical:
-          tagMediumPaddingVertical ?? this.tagMediumPaddingVertical,
-      tagLargePaddingHorizontal:
-          tagLargePaddingHorizontal ?? this.tagLargePaddingHorizontal,
-      tagLargePaddingVertical:
-          tagLargePaddingVertical ?? this.tagLargePaddingVertical,
-      tagLargeBorderRadius: tagLargeBorderRadius ?? this.tagLargeBorderRadius,
-      tagLargeFontSize: tagLargeFontSize ?? this.tagLargeFontSize,
-      tagRoundBorderRadius: tagRoundBorderRadius ?? this.tagRoundBorderRadius,
-      tagDangerColor: tagDangerColor ?? this.tagDangerColor,
-      tagPrimaryColor: tagPrimaryColor ?? this.tagPrimaryColor,
-      tagSuccessColor: tagSuccessColor ?? this.tagSuccessColor,
-      tagWarningColor: tagWarningColor ?? this.tagWarningColor,
-      tagNormalColor: tagNormalColor ?? this.tagNormalColor,
-      tagPlainBackgroundColor:
-          tagPlainBackgroundColor ?? this.tagPlainBackgroundColor,
+    return DSTagThemeData(
+      padding: padding ?? this.padding,
+      titleStyle: titleStyle ?? this.titleStyle,
+      borderRadius: borderRadius ?? this.borderRadius,
+      borderWidth: borderWidth ?? this.borderWidth,
+      borderColor: borderColor ?? this.borderColor,
+      delColor: delColor ?? this.delColor,
+      color: color ?? this.color,
+      disableColor: disableColor ?? this.disableColor,
     );
   }
 
   /// 合并
-  DSTagTheme merge(DSTagTheme? other) {
+  DSTagThemeData merge(DSTagThemeData? other) {
     return copyWith(
-      tagPaddingHorizontal: other?.tagPaddingHorizontal,
-      tagPaddingVertical: other?.tagPaddingVertical,
-      tagTextColor: other?.tagTextColor,
-      tagFontSize: other?.tagFontSize,
-      tagTextLineHeight: other?.tagTextLineHeight,
-      tagBorderRadius: other?.tagBorderRadius,
-      tagMediumPaddingHorizontal: other?.tagMediumPaddingHorizontal,
-      tagMediumPaddingVertical: other?.tagMediumPaddingVertical,
-      tagLargePaddingHorizontal: other?.tagLargePaddingHorizontal,
-      tagLargePaddingVertical: other?.tagLargePaddingVertical,
-      tagLargeBorderRadius: other?.tagLargeBorderRadius,
-      tagLargeFontSize: other?.tagLargeFontSize,
-      tagRoundBorderRadius: other?.tagRoundBorderRadius,
-      tagDangerColor: other?.tagDangerColor,
-      tagPrimaryColor: other?.tagPrimaryColor,
-      tagSuccessColor: other?.tagSuccessColor,
-      tagWarningColor: other?.tagWarningColor,
-      tagNormalColor: other?.tagNormalColor,
-      tagPlainBackgroundColor: other?.tagPlainBackgroundColor,
+      padding: other?.padding,
+      titleStyle: titleStyle!.merge(other?.titleStyle),
+      borderRadius: other?.borderRadius,
+      borderWidth: other?.borderWidth,
+      borderColor: other?.borderColor,
+      delColor: other?.delColor,
+      color: other?.color,
+      disableColor: other?.disableColor,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 亮色
+  const DSTagThemeData.light({
+    this.padding = const EdgeInsets.symmetric(vertical: 6.0, horizontal: 12.0),
+    this.delColor = Colors.black,
+    this.borderWidth = 0.0,
+    this.borderRadius = 40,
+    this.borderColor = const Color(0xffF8F8F8),
+    this.titleStyle = const TextStyle(
+        fontSize: 14, color: Color(0xff858C96), fontWeight: FontWeight.normal),
+    this.color = Colors.white,
+    this.disableColor = const Color(0xffF8F8F8),
+  });
+
+  /// 暗色
+  const DSTagThemeData.dark({
+    this.padding = const EdgeInsets.symmetric(vertical: 6.0, horizontal: 12.0),
+    this.delColor = Colors.black,
+    this.borderWidth = 0.0,
+    this.borderRadius = 40,
+    this.borderColor = const Color(0xffF8F8F8),
+    this.titleStyle = const TextStyle(
+        fontSize: 14, color: Colors.black, fontWeight: FontWeight.normal),
+    this.color = Colors.white,
+    this.disableColor = const Color(0xffF8F8F8),
+  });
+
+  /// 线性插值
+  static DSTagThemeData lerp(DSTagThemeData? a, DSTagThemeData? b, double t) {
+    return DSTagThemeData(
+      padding: EdgeInsets.lerp(a?.padding, b?.padding, t),
+      delColor: Color.lerp(a?.delColor, b?.delColor, t),
+      color: Color.lerp(a?.color, b?.color, t),
+      borderWidth: lerpDouble(a?.borderWidth, b?.borderWidth, t),
+      borderColor: Color.lerp(a?.borderColor, b?.borderColor, t),
+      borderRadius: lerpDouble(a?.borderRadius, b?.borderRadius, t),
+      titleStyle: TextStyle.lerp(a?.titleStyle, b?.titleStyle, t),
+      disableColor: Color.lerp(a?.disableColor, b?.disableColor, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        'tagPaddingHorizontal': tagPaddingHorizontal,
-        'tagPaddingVertical': tagPaddingVertical,
-        'tagTextColor': tagTextColor,
-        'tagFontSize': tagFontSize,
-        'tagTextLineHeight': tagTextLineHeight,
-        'tagBorderRadius': tagBorderRadius,
-        'tagMediumPaddingHorizontal': tagMediumPaddingHorizontal,
-        'tagMediumPaddingVertical': tagMediumPaddingVertical,
-        'tagLargePaddingHorizontal': tagLargePaddingHorizontal,
-        'tagLargePaddingVertical': tagLargePaddingVertical,
-        'tagLargeBorderRadius': tagLargeBorderRadius,
-        'tagLargeFontSize': tagLargeFontSize,
-        'tagRoundBorderRadius': tagRoundBorderRadius,
-        'tagDangerColor': tagDangerColor,
-        'tagPrimaryColor': tagPrimaryColor,
-        'tagSuccessColor': tagSuccessColor,
-        'tagWarningColor': tagWarningColor,
-        'tagNormalColor': tagNormalColor,
-        'tagPlainBackgroundColor': tagPlainBackgroundColor,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      delColor,
+      color,
+      padding,
+      borderWidth,
+      borderColor,
+      borderRadius,
+      titleStyle,
+      disableColor,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSTagThemeData &&
+        other.padding == padding &&
+        other.color == color &&
+        other.delColor == delColor &&
+        other.borderWidth == borderWidth &&
+        other.borderColor == borderColor &&
+        other.borderRadius == borderRadius &&
+        other.titleStyle == titleStyle &&
+        other.disableColor == disableColor;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<EdgeInsets>('padding', padding,
+        defaultValue: null));
+    properties
+        .add(DiagnosticsProperty<Color>('color', color, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<Color>('delColor', delColor, defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('borderColor', borderColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('borderRadius', borderRadius,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('borderWidth', borderWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>('titleStyle', titleStyle,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('disableColor', disableColor,
+        defaultValue: null));
+  }
+}
+
+/// 标签主题
+class DSTagTheme extends InheritedTheme {
+  /// 构造
+  const DSTagTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 主题数据
+  final DSTagThemeData data;
+
+  /// 上下文主题数据
+  static DSTagThemeData of(BuildContext context) {
+    final DSTagTheme? fieldTheme =
+        context.dependOnInheritedWidgetOfExactType<DSTagTheme>();
+    // return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
+    return DSTheme.of(context).tagThemeData.merge(fieldTheme?.data);
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSTagTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSTagTheme oldWidget) => data != oldWidget.data;
 }
