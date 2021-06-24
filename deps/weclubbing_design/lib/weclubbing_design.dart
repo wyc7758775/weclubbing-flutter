@@ -222,15 +222,10 @@ export 'widgets/divider/divider.dart';
 // export 'widgets/tag/tag.dart';
 //
 // /// Navigation Components(导航组件)
-//
-// /// Grid 宫格
-// export 'widgets/grid/grid_types.dart';
-// export 'widgets/grid/grid_theme.dart';
-// export 'widgets/grid/grid_styles.dart';
-// export 'widgets/grid/grid.dart';
-// export 'widgets/grid/grid_item_styles.dart';
-// export 'widgets/grid/grid_item.dart';
-//
+
+/// Grid 宫格
+export 'widgets/grid/grid.dart';
+
 // /// IndexBar 索引栏
 // export 'widgets/index_bar/index_bar.dart';
 // export 'widgets/index_bar/index_bar_styles.dart';

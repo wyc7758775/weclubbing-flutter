@@ -22,7 +22,7 @@ class IconExample extends StatelessWidget {
             // ignore: avoid_function_literals_in_foreach_calls
             value.forEach((iconData) {
               children.add(DSIcon(
-                iconData,
+                icon: iconData,
                 color: Colors.blue,
                 size: 48,
               ));

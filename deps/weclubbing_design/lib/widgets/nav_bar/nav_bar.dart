@@ -207,7 +207,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     if (leading != null) {
       return leading;
     }
-    final buttonThemeData = DSButtonThemeData(
+    final buttonThemeData = const DSButtonThemeData(
       buttonNormalTypeBackgroundColor: Colors.transparent,
       buttonNormalTypeHighlightColor: Colors.transparent,
       buttonNormalTypeColor: Colors.transparent,
@@ -221,7 +221,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
         onPress: () => handleLeadingPress(context),
         children: [
           DSIcon(
-            DSIcons.arrowLeft,
+            icon: DSIcons.arrowLeft,
             size: navBarThemeData.navBarLeadingIconSize,
             color: navBarThemeData.navBarLeadingIconColor,
           ),

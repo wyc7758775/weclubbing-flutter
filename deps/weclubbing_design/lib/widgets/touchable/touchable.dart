@@ -19,7 +19,7 @@ class DSTouchable extends ButtonStyleButton {
     Key? key,
 
     /// 点击
-    required VoidCallback? onPress,
+    VoidCallback? onPress,
 
     /// 长按
     VoidCallback? onLongPress,
@@ -178,6 +178,7 @@ class DSTouchable extends ButtonStyleButton {
       primaryColor: colorSchemeData.primary,
       disabledColor: colorSchemeData.secondary,
       backgroundColor: Colors.transparent,
+      // highlightColor: Colors.transparent,
       shadowColor: Colors.transparent,
       elevation: 0,
       textStyle: themeData.textThemeData.body,

@@ -233,7 +233,7 @@ class DSImage extends StatelessWidget {
         return loadingWidget!;
       }
       return DSIcon(
-        loadingIcon,
+        icon: loadingIcon,
         size: imageThemeData.imageLoadingIconSize,
         color: imageThemeData.imageLoadingIconColor,
       );
@@ -252,7 +252,7 @@ class DSImage extends StatelessWidget {
       return errorWidget!(context, url, error);
     }
     return DSIcon(
-      errorIcon,
+      icon: errorIcon,
       size: imageThemeData.imageLoadingIconSize,
       color: imageThemeData.imageLoadingIconColor,
     );

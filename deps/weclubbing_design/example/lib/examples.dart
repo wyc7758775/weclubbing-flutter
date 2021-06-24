@@ -193,12 +193,12 @@ const List<ExampleModel> examples = [
   //   'Tag 标签',
   //   DesignWidgetExamplePageKeys.designWidgetTagExample,
   // ),
-  //
-  // /// Navigation Components(导航组件)
-  // ExampleModel(
-  //   'Grid 宫格',
-  //   DesignWidgetExamplePageKeys.designWidgetGridExample,
-  // ),
+
+  /// Navigation Components(导航组件)
+  ExampleModel(
+    'Grid 宫格',
+    DesignWidgetExamplePageKeys.designWidgetGridExample,
+  ),
   ExampleModel(
     "IndexBar 索引栏",
     DesignWidgetExamplePageKeys.designWidgetIndexBarExample,

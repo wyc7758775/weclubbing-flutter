@@ -246,7 +246,7 @@ class DSToast extends StatelessWidget {
         }
         if (_icon != null) {
           _iconWidget = DSIcon(
-            _icon,
+            icon: _icon,
             size: _toastThemeData.iconSize,
             color: _toastThemeData.iconColor,
           );

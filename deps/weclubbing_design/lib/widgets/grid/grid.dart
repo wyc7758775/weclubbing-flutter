@@ -1,10 +1,21 @@
+import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../theme/theme_2.dart';
+
+import '../badge/badge.dart';
+import '../button/button.dart';
+import '../icon/icon.dart';
+import '../text/text.dart';
+
 part 'grid_item.dart';
 
+part 'grid_theme.dart';
+
 /// 宫格
-class DSGrid extends StatelessWidget {
+class DSGrid extends StatefulWidget {
   /// 构造
   const DSGrid({
     Key? key,
@@ -15,9 +26,13 @@ class DSGrid extends StatelessWidget {
     this.center = true,
     this.square = false,
     this.clickable = false,
-    this.direction = Axis.vertical,
+    this.scrollable = false,
+    this.scrollableLineNum = 8,
+    this.contentDirection = Axis.vertical,
     this.children = const <DSGridItem>[],
-  }) : super(key: key);
+  })  : assert(columnNum > 0),
+        assert(gutter >= 0),
+        super(key: key);
 
   /// 列数
   final int columnNum;
@@ -40,50 +55,126 @@ class DSGrid extends StatelessWidget {
   /// 是否开启格子点击反馈
   final bool clickable;
 
+  /// 滚动
+  final bool scrollable;
+
+  /// 滚动时一行个数
+  final int scrollableLineNum;
+
   /// 格子内容排列的方向，可选值为 `horizontal` `vertical`
-  final Axis direction;
+  final Axis contentDirection;
 
   /// 内容
   final List<DSGridItem> children;
 
   @override
+  _DSGridState createState() => _DSGridState();
+}
+
+class _DSGridState extends State<DSGrid> {
+  /// 滚动条偏移
+  final _alignmentY = ValueNotifier<double>(-1.0);
+
+  @override
   Widget build(BuildContext context) {
+    if (widget.children.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final _children = [...widget.children];
+    final leftNum =
+        widget.scrollable ? widget.scrollableLineNum : widget.columnNum;
+    final left = _children.length % leftNum;
+    final leftLength = left > 0 ? leftNum - left : 0;
+    if (leftLength > 0) {
+      for (var i = 0; i < leftLength; i++) {
+        _children.add(const DSGridItem());
+      }
+    }
+    final gridThemeData = DSGridTheme.of(context);
+    final borderColor = gridThemeData.borderColor ?? Colors.transparent;
+    final borderWidth = gridThemeData.borderWidth ?? 0;
+    final borderSide = BorderSide(color: borderColor, width: borderWidth);
     return Container(
-      // decoration: BoxDecoration(
-      //   border: Border(
-      //     top: border && gutter == 0.0 ? const DSHairLine() : BorderSide.none,
-      //   ),
-      // ),
-      padding: EdgeInsets.only(left: gutter),
-      child: DSGridScope(
-        parent: this,
-        child: Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: children,
+      decoration: BoxDecoration(
+        border: Border(
+          top: widget.border && widget.gutter == 0.0
+              ? borderSide
+              : BorderSide.none,
         ),
+      ),
+      padding: EdgeInsets.only(left: widget.gutter),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          return DSGridScope(
+            parent: widget,
+            constraints: constraints,
+            child: widget.scrollable
+                ? NotificationListener<ScrollNotification>(
+                    onNotification: _handleScrollNotification,
+                    child: Stack(
+                      alignment: Alignment.bottomCenter,
+                      children: [
+                        ScrollConfiguration(
+                          behavior: _DSGridScrollBehavior(),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Container(
+                              constraints: BoxConstraints(
+                                  maxWidth: widget.scrollableLineNum *
+                                      constraints.maxWidth /
+                                      widget.columnNum),
+                              child: Wrap(
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: _children,
+                              ),
+                            ),
+                          ),
+                        ),
+                        ValueListenableBuilder<double>(
+                          valueListenable: _alignmentY,
+                          builder: (context, value, child) {
+                            return Container(
+                              alignment: Alignment(value, 0.5),
+                              width: gridThemeData.scrollBarWidth,
+                              height: gridThemeData.scrollBarHeight,
+                              padding: gridThemeData.scrollBarPadding,
+                              margin: gridThemeData.scrollBarMargin,
+                              decoration: BoxDecoration(
+                                color: gridThemeData.scrollBarColor,
+                                borderRadius: BorderRadius.circular(
+                                    gridThemeData.scrollBarRadius ?? 0),
+                              ),
+                              child: child,
+                            );
+                          },
+                          child: Container(
+                            width: gridThemeData.scrollBarIndicatorWidth,
+                            height: gridThemeData.scrollBarIndicatorHeight,
+                            decoration: BoxDecoration(
+                              color: gridThemeData.scrollBarIndicatorColor,
+                              borderRadius: BorderRadius.circular(
+                                  gridThemeData.scrollBarRadius ?? 0),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: _children,
+                  ),
+          );
+        },
       ),
     );
   }
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-        .add(DiagnosticsProperty<int>('columnNum', columnNum, defaultValue: 4));
-    properties.add(
-        DiagnosticsProperty<double>('iconSize', iconSize, defaultValue: 28.0));
-    properties
-        .add(DiagnosticsProperty<double>('gutter', gutter, defaultValue: 0.0));
-    properties
-        .add(DiagnosticsProperty<bool>('border', border, defaultValue: true));
-    properties
-        .add(DiagnosticsProperty<bool>('center', center, defaultValue: true));
-    properties
-        .add(DiagnosticsProperty<bool>('square', square, defaultValue: false));
-    properties.add(
-        DiagnosticsProperty<bool>('clickable', clickable, defaultValue: false));
-    properties.add(DiagnosticsProperty<Axis>('direction', direction,
-        defaultValue: Axis.vertical));
-    super.debugFillProperties(properties);
+  /// 滚动监听
+  bool _handleScrollNotification(ScrollNotification notification) {
+    final ScrollMetrics metrics = notification.metrics;
+    _alignmentY.value = -1 + (metrics.pixels / metrics.maxScrollExtent) * 2;
+    return true;
   }
 }
 
@@ -93,19 +184,46 @@ class DSGridScope extends InheritedWidget {
   const DSGridScope({
     Key? key,
     required this.parent,
+    required this.constraints,
     required Widget child,
   }) : super(key: key, child: child);
 
   /// 父节点
   final DSGrid parent;
 
+  /// 布局约束
+  final BoxConstraints constraints;
+
   /// 上下文
-  static DSGridScope? of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<DSGridScope>();
+  static DSGridScope of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<DSGridScope>();
+    if (scope == null) {
+      throw 'GridItem must be a child widget of Grid';
+    }
+    return scope;
   }
 
   @override
   bool updateShouldNotify(DSGridScope oldWidget) {
-    return parent != oldWidget.parent;
+    return parent != oldWidget.parent || constraints != oldWidget.constraints;
+  }
+}
+
+class _DSGridScrollBehavior extends ScrollBehavior {
+  @override
+  Widget buildViewportChrome(
+      BuildContext context, Widget child, AxisDirection axisDirection) {
+    return GlowingOverscrollIndicator(
+      showLeading: false,
+      showTrailing: false,
+      axisDirection: axisDirection,
+      color: Colors.transparent,
+      child: child,
+    );
+  }
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const ClampingScrollPhysics();
   }
 }

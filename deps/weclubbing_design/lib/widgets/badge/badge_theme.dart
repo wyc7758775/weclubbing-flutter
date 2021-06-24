@@ -218,7 +218,7 @@ class DSBadgeTheme extends InheritedTheme {
   /// 合并构建
   static Widget merge({
     Key? key,
-    required DSBadgeThemeData data,
+    DSBadgeThemeData? data,
     required Widget child,
   }) {
     return Builder(

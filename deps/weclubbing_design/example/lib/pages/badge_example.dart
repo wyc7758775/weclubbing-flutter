@@ -164,7 +164,7 @@ class BadgeExample extends StatelessWidget {
                 const SizedBox(width: 20),
                 DSBadge(
                   contentWidget: const DSIcon(
-                    DSIcons.success,
+                    icon: DSIcons.success,
                     size: 10,
                     color: Colors.white,
                   ),
@@ -173,7 +173,7 @@ class BadgeExample extends StatelessWidget {
                 const SizedBox(width: 20),
                 DSBadge(
                   contentWidget: const DSIcon(
-                    DSIcons.cross,
+                    icon: DSIcons.cross,
                     size: 10,
                     color: Colors.white,
                   ),
@@ -182,7 +182,7 @@ class BadgeExample extends StatelessWidget {
                 const SizedBox(width: 20),
                 DSBadge(
                   contentWidget: const DSIcon(
-                    DSIcons.down,
+                    icon: DSIcons.down,
                     size: 10,
                     color: Colors.white,
                   ),
