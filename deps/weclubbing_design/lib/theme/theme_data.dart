@@ -176,27 +176,6 @@ class DSThemeData with Diagnosticable {
         indexBarThemeData: const DSIndexBarThemeData.light(),
         searchThemeData: const DSSearchThemeData.light(),
         badgeThemeData: const DSBadgeThemeData.light(),
-      );
-        systemThemeData: ThemeData.light(),
-        colorSchemeData: const DSColorSchemeData.light(),
-        textThemeData: const DSTextThemeData.light(),
-        iconThemeData: const DSIconThemeData.light(),
-        imageThemeData: const DSImageThemeData.light(),
-        touchableThemeData: const DSTouchableThemeData.light(),
-        buttonThemeData: const DSButtonThemeData.light(),
-        cellGroupThemeData: const DSCellGroupThemeData.light(),
-        cellThemeData: const DSCellThemeData.light(),
-        loadingThemeData: const DSLoadingThemeData.light(),
-        navBarThemeData: const DSNavBarThemeData.light(),
-        toastThemeData: const DSToastThemeData.light(),
-        pickerThemeData: const DSPickerThemeData.light(),
-        fieldThemeData: const DSFieldThemeData.light(),
-        dialogThemeData: const DSDialogThemeData.light(),
-        actionSheetThemeData: const DSActionSheetThemeData.light(),
-        switchThemeData: const DSSwitchThemeData.light(),
-        dividerThemeData: const DSDividerThemeData.light(),
-        indexBarThemeData: const DSIndexBarThemeData.light(),
-        searchThemeData: const DSSearchThemeData.light(),
         tagThemeData: const DSTagThemeData.light(),
       );
 
@@ -223,27 +202,6 @@ class DSThemeData with Diagnosticable {
         indexBarThemeData: const DSIndexBarThemeData.dark(),
         searchThemeData: const DSSearchThemeData.dark(),
         badgeThemeData: const DSBadgeThemeData.dark(),
-      );
-        systemThemeData: ThemeData.dark(),
-        colorSchemeData: const DSColorSchemeData.dark(),
-        textThemeData: const DSTextThemeData.dark(),
-        iconThemeData: const DSIconThemeData.dark(),
-        imageThemeData: const DSImageThemeData.dark(),
-        touchableThemeData: const DSTouchableThemeData.dark(),
-        buttonThemeData: const DSButtonThemeData.dark(),
-        cellGroupThemeData: const DSCellGroupThemeData.dark(),
-        cellThemeData: const DSCellThemeData.dark(),
-        loadingThemeData: const DSLoadingThemeData.dark(),
-        navBarThemeData: const DSNavBarThemeData.dark(),
-        toastThemeData: const DSToastThemeData.dark(),
-        pickerThemeData: const DSPickerThemeData.dark(),
-        fieldThemeData: const DSFieldThemeData.dark(),
-        dialogThemeData: const DSDialogThemeData.dark(),
-        actionSheetThemeData: const DSActionSheetThemeData.dark(),
-        switchThemeData: const DSSwitchThemeData.dark(),
-        dividerThemeData: const DSDividerThemeData.dark(),
-        indexBarThemeData: const DSIndexBarThemeData.dark(),
-        searchThemeData: const DSSearchThemeData.dark(),
         tagThemeData: const DSTagThemeData.dark(),
       );
 
@@ -375,7 +333,7 @@ class DSThemeData with Diagnosticable {
         other.dividerThemeData == dividerThemeData &&
         other.indexBarThemeData == indexBarThemeData &&
         other.searchThemeData == searchThemeData &&
-        other.badgeThemeData == badgeThemeData;
+        other.badgeThemeData == badgeThemeData &&
         other.searchThemeData == searchThemeData &&
         other.tagThemeData == tagThemeData;
   }
