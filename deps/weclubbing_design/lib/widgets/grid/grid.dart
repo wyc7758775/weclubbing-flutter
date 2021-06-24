@@ -27,6 +27,7 @@ class DSGrid extends StatefulWidget {
     this.square = false,
     this.clickable = false,
     this.scrollable = false,
+    this.showScrollBar = true,
     this.scrollableLineNum = 8,
     this.contentDirection = Axis.vertical,
     this.children = const <DSGridItem>[],
@@ -57,6 +58,9 @@ class DSGrid extends StatefulWidget {
 
   /// 滚动
   final bool scrollable;
+
+  /// 是否显示滚动条
+  final bool showScrollBar;
 
   /// 滚动时一行个数
   final int scrollableLineNum;
@@ -104,69 +108,94 @@ class _DSGridState extends State<DSGrid> {
       ),
       padding: EdgeInsets.only(left: widget.gutter),
       child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          return DSGridScope(
-            parent: widget,
-            constraints: constraints,
-            child: widget.scrollable
-                ? NotificationListener<ScrollNotification>(
-                    onNotification: _handleScrollNotification,
-                    child: Stack(
-                      alignment: Alignment.bottomCenter,
-                      children: [
-                        ScrollConfiguration(
-                          behavior: _DSGridScrollBehavior(),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Container(
-                              constraints: BoxConstraints(
-                                  maxWidth: widget.scrollableLineNum *
-                                      constraints.maxWidth /
-                                      widget.columnNum),
-                              child: Wrap(
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: _children,
-                              ),
-                            ),
-                          ),
-                        ),
-                        ValueListenableBuilder<double>(
-                          valueListenable: _alignmentY,
-                          builder: (context, value, child) {
-                            return Container(
-                              alignment: Alignment(value, 0.5),
-                              width: gridThemeData.scrollBarWidth,
-                              height: gridThemeData.scrollBarHeight,
-                              padding: gridThemeData.scrollBarPadding,
-                              margin: gridThemeData.scrollBarMargin,
-                              decoration: BoxDecoration(
-                                color: gridThemeData.scrollBarColor,
-                                borderRadius: BorderRadius.circular(
-                                    gridThemeData.scrollBarRadius ?? 0),
-                              ),
-                              child: child,
-                            );
-                          },
-                          child: Container(
-                            width: gridThemeData.scrollBarIndicatorWidth,
-                            height: gridThemeData.scrollBarIndicatorHeight,
-                            decoration: BoxDecoration(
-                              color: gridThemeData.scrollBarIndicatorColor,
-                              borderRadius: BorderRadius.circular(
-                                  gridThemeData.scrollBarRadius ?? 0),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: _children,
-                  ),
-          );
-        },
+        builder: (BuildContext context, BoxConstraints constraints) =>
+            DSGridScope(
+          parent: widget,
+          constraints: constraints,
+          child: widget.scrollable
+              ? buildScrollable(context, constraints)
+              : buildContent(context),
+        ),
       ),
+    );
+  }
+
+  Widget buildScrollable(BuildContext context, BoxConstraints constraints) {
+    final gridThemeData = DSGridTheme.of(context);
+    final scrollableContent = buildScrollableContent(context, constraints);
+    if (!widget.showScrollBar) {
+      return scrollableContent;
+    }
+    return NotificationListener<ScrollNotification>(
+      onNotification: _handleScrollNotification,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          scrollableContent,
+          ValueListenableBuilder<double>(
+            valueListenable: _alignmentY,
+            builder: (context, value, child) {
+              return Container(
+                alignment: Alignment(value, 0.5),
+                width: gridThemeData.scrollBarWidth,
+                height: gridThemeData.scrollBarHeight,
+                padding: gridThemeData.scrollBarPadding,
+                margin: gridThemeData.scrollBarMargin,
+                decoration: BoxDecoration(
+                  color: gridThemeData.scrollBarColor,
+                  borderRadius:
+                      BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
+                ),
+                child: child,
+              );
+            },
+            child: Container(
+              width: gridThemeData.scrollBarIndicatorWidth,
+              height: gridThemeData.scrollBarIndicatorHeight,
+              decoration: BoxDecoration(
+                color: gridThemeData.scrollBarIndicatorColor,
+                borderRadius:
+                    BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildScrollableContent(
+      BuildContext context, BoxConstraints constraints) {
+    final scrollableWidth =
+        widget.scrollableLineNum * constraints.maxWidth / widget.columnNum;
+    return ScrollConfiguration(
+      behavior: _DSGridScrollBehavior(),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Container(
+          constraints: BoxConstraints(
+            maxWidth: scrollableWidth,
+          ),
+          child: buildContent(context),
+        ),
+      ),
+    );
+  }
+
+  Widget buildContent(BuildContext context) {
+    final _children = [...widget.children];
+    final leftNum =
+        widget.scrollable ? widget.scrollableLineNum : widget.columnNum;
+    final left = _children.length % leftNum;
+    final leftLength = left > 0 ? leftNum - left : 0;
+    if (leftLength > 0) {
+      for (var i = 0; i < leftLength; i++) {
+        _children.add(const DSGridItem());
+      }
+    }
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: _children,
     );
   }
 
