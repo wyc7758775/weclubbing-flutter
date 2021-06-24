@@ -177,10 +177,10 @@ const List<ExampleModel> examples = [
   //   'progress 进度条',
   //   DesignWidgetExamplePageKeys.designWidgetProgressExample,
   // ),
-  // ExampleModel(
-  //   'steps 步骤条',
-  //   DesignWidgetExamplePageKeys.designWidgetStepsExample,
-  // ),
+  ExampleModel(
+    'steps 步骤条',
+    DesignWidgetExamplePageKeys.designWidgetStepsExample,
+  ),
   // ExampleModel(
   //   'skeleton 骨架屏',
   //   DesignWidgetExamplePageKeys.designWidgetSkeletonExample,
