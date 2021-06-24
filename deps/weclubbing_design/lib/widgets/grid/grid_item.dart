@@ -1,173 +1,150 @@
-// import 'package:flutter/material.dart';
-//
-//
-//
-// ///
-// typedef DSGridItemRenderChild = Widget Function(
-//     double itemWidth, double itemHeight);
-//
-// /// 宫格 Item
-// class DSGridItem extends StatelessWidget {
-//   /// 构造
-//   DSGridItem({
-//     Key? key,
-//     this.center = true,
-//     this.direction = DSGridItemDirection.vertical,
-//     this.text,
-//     this.textWidget,
-//     this.icon,
-//     this.iconSize,
-//     this.iconColor,
-//     this.iconWidget,
-//     this.dot = false,
-//     this.badge,
-//     this.onPress,
-//     this.onLongPress,
-//     this.theme,
-//     this.styles,
-//     this.child,
-//     this.renderChild,
-//   }) : super(key: key);
-//
-//   /// 是否将格子内容居中显示
-//   final bool center;
-//
-//   /// 格子内容排列的方向
-//   final DSGridItemDirection direction;
-//
-//   /// 文字
-//   final String? text;
-//
-//   /// 文字组件
-//   final Widget? textWidget;
-//
-//   /// 图标
-//   final IconData? icon;
-//
-//   /// 图标大小
-//   final double? iconSize;
-//
-//   /// 图标颜色
-//   final Color? iconColor;
-//
-//   /// 图标组件
-//   final Widget? iconWidget;
-//
-//   /// 是否显示图标右上角小红点
-//   final bool dot;
-//
-//   /// 图标右上角徽标的内容
-//   final String? badge;
-//
-//   /// 点击后回调
-//   final VoidCallback? onPress;
-//
-//   /// 长按后回调
-//   final VoidCallback? onLongPress;
-//
-//   /// 自定义主题
-//   final DSGridTheme? theme;
-//
-//   /// 自定义样式
-//   final DSGridItemStyles? styles;
-//
-//   /// 子项
-//   final Widget? child;
-//
-//   /// 子项
-//   final DSGridItemRenderChild? renderChild;
-//
-//   /// 当前组件样式(Null Safety)
-//   DSGridItemStyles get _styles => styles ?? DSGridItemStyles(theme: theme);
-//
-//   /// 自定义子项
-//   bool get shouldRenderChild => child != null || renderChild != null;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return LayoutBuilder(
-//         builder: (BuildContext context, BoxConstraints constraints) {
-//       final touchable = onPress != null || onLongPress != null;
-//       final containerStyles = _styles.getContainerStyles(
-//         center: center,
-//         direction: direction,
-//         width: constraints.maxWidth,
-//         height: constraints.maxHeight,
-//         touchable: touchable,
-//         shouldRenderChild: shouldRenderChild,
-//       );
-//       final _child = DSView(
-//         styles: containerStyles,
-//         children: renderChildren(constraints),
-//       );
-//       if (touchable) {
-//         final touchableStyles = _styles.getTouchableStyles(
-//           center: center,
-//           width: constraints.maxWidth,
-//           height: constraints.maxHeight,
-//         );
-//         return DSTouchable(
-//           activeOpacity: 1,
-//           underlayColor: _styles.activeTheme.gridItemContentActiveColor,
-//           onPress: onPress,
-//           onLongPress: onLongPress,
-//           styles: touchableStyles,
-//           child: _child,
-//         );
-//       }
-//       return _child;
-//     });
-//   }
-//
-//   /// 子集
-//   List<Widget> renderChildren(BoxConstraints constraints) {
-//     final value = shouldRenderChild
-//         ? [
-//             if (child != null)
-//               child!
-//             else
-//               renderChild!(constraints.maxWidth, constraints.maxHeight)
-//           ]
-//         : [
-//             if (iconWidget != null || icon != null)
-//               if (iconWidget != null)
-//                 DSView(
-//                   styles: _styles.getIconStyles(
-//                     direction: direction,
-//                   ),
-//                   children: [iconWidget!],
-//                 )
-//               else
-//                 DSIcon(
-//                   icon!,
-//                   color: iconColor ?? _styles.activeTheme.gridItemTextColor,
-//                   size: iconSize ?? _styles.activeTheme.gridItemIconSize,
-//                   styles: _styles.getIconStyles(
-//                     direction: direction,
-//                   ),
-//                 ),
-//             if (textWidget != null || text != null)
-//               if (textWidget != null)
-//                 textWidget!
-//               else
-//                 DSTextView(
-//                   text: text,
-//                   styles: _styles.getTextStyles(),
-//                 ),
-//           ];
-//
-//     if (badge != null || dot) {
-//       return [
-//         DSBadge(
-//           dot: dot,
-//           content: badge,
-//           child: DSView(
-//             styles: _styles.getBadgeContainerStyles(),
-//             children: value,
-//           ),
-//         ),
-//       ];
-//     }
-//     return value;
-//   }
-// }
+part of 'grid.dart';
+
+/// 宫格项
+class DSGridItem extends StatelessWidget {
+  /// 构造
+  const DSGridItem({
+    Key? key,
+    this.text,
+    this.iconName,
+    this.iconUrl,
+    this.dot = false,
+    this.badge = '',
+    this.onClick,
+    this.child,
+    this.iconSlot,
+    this.textSlot,
+  }) : super(key: key);
+
+  /// 列元素偏移距离
+  final String? text;
+
+  /// 列元素宽度
+  final IconData? iconName;
+
+  final String? iconUrl;
+
+  final bool dot;
+
+  final String badge;
+
+  /// 	点击格子时触发
+  final VoidCallback? onClick;
+
+  /// 自定义宫格的所有内容
+  final Widget? child;
+
+  /// 自定义图标
+  final Widget? iconSlot;
+
+  /// 自定义文字
+  final Widget? textSlot;
+
+  @override
+  Widget build(BuildContext context) {
+    final DSGrid? parent = DSGridScope.of(context)?.parent;
+    if (parent == null) {
+      throw 'GridItem must be a child widget of Grid';
+    }
+
+    final int index = parent.children.indexOf(this);
+
+    // final bool surround = parent.border && parent.gutter > 0.0;
+    // final Border? border = parent.border
+    //     ? Border(
+    //         right: const DSHairLine(),
+    //         bottom: const DSHairLine(),
+    //         left: surround ? const DSHairLine() : BorderSide.none,
+    //         top: surround ? const DSHairLine() : BorderSide.none,
+    //       )
+    //     : null;
+
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double size = 1 / parent.columnNum * constraints.maxWidth;
+        return Container(
+          width: size,
+          height: parent.square ? size : null,
+          padding: EdgeInsets.only(right: parent.gutter),
+          margin: EdgeInsets.only(
+            top: index >= parent.columnNum ? parent.gutter : 0,
+          ),
+          child: Container(
+            // padding: ThemeVars.gridItemContentPadding,
+            // decoration: BoxDecoration(border: border),
+            child: Flex(
+              mainAxisAlignment: parent.center
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.start,
+              crossAxisAlignment: parent.center
+                  ? CrossAxisAlignment.center
+                  : CrossAxisAlignment.start,
+              direction: parent.direction,
+              children: _buildContext(context),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildIcon(BuildContext context) {
+    final DSGrid? parent = DSGridScope.of(context)?.parent;
+
+    // if (iconSlot != null) {
+    //   return DSBadge(dot: dot, content: badge, child: iconSlot);
+    // }
+    //
+    // if (iconName != null || iconUrl != null) {
+    //   return DSIcon(
+    //     dot: dot,
+    //     iconName: iconName,
+    //     iconUrl: iconUrl,
+    //     size: parent!.iconSize ?? ThemeVars.gridItemIconSize,
+    //     badge: badge,
+    //   );
+    // }
+    return const SizedBox.shrink();
+  }
+
+  Widget _buildText(BuildContext context) {
+    if (textSlot != null) {
+      return textSlot!;
+    }
+
+    if (text != null) {
+      return Text(text!);
+    }
+
+    return const SizedBox.shrink();
+  }
+
+  List<Widget> _buildContext(BuildContext context) {
+    if (child != null) {
+      return <Widget>[child!];
+    }
+
+    return <Widget>[
+      _buildIcon(context),
+      // const SizedBox(width: ThemeVars.paddingXs, height: ThemeVars.paddingXs),
+      DefaultTextStyle(
+        style: const TextStyle(
+          // color: ThemeVars.gridItemTextColor,
+          // fontSize: ThemeVars.gridItemTextFontSize,
+          height: 1.5,
+        ),
+        child: _buildText(context),
+      ),
+    ];
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties.add(DiagnosticsProperty<String>('text', text));
+    properties.add(DiagnosticsProperty<IconData>('iconName', iconName));
+    properties.add(DiagnosticsProperty<String>('iconUrl', iconUrl));
+    properties.add(DiagnosticsProperty<bool>('dot', dot, defaultValue: false));
+    properties.add(DiagnosticsProperty<String>('badge', badge));
+    super.debugFillProperties(properties);
+  }
+}

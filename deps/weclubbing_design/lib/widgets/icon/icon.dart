@@ -46,7 +46,7 @@ class DSIcon extends StatelessWidget {
     this.sizeType = DSIconSizeTypes.size16,
     this.semanticLabel,
     this.textDirection,
-  })  : assert(size != null && size > 0),
+  })  : assert(size == null || size > 0),
         super(key: key);
 
   /// icon 源数据
