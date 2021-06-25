@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 
 /// 步进器
-class DSStepperTheme{
-
+class DSStepperTheme {
   /// 按钮及文字背景颜色
   Color? color;
 
@@ -52,6 +50,21 @@ class DSStepperTheme{
     required this.labelColor,
   });
 
+  /// 默认的
+  DSStepperTheme.defaults({
+    this.color = Colors.blue,
+    this.fontSize = 20.0,
+    this.buttonWidth = 50,
+    this.buttonHeight = 50,
+    this.borderRadius = 5,
+    this.spacing = 10.0,
+    this.labelColor = Colors.red,
+    this.disableColor = Colors.black26,
+    this.disableLabelColor = Colors.black26,
+    this.contentHeight = 50,
+    this.contentWidth = 50,
+  });
+
   /// 复制
   DSStepperTheme copyWith({
     Color? color,
@@ -67,17 +80,18 @@ class DSStepperTheme{
     Color? labelColor,
   }) {
     return DSStepperTheme(
-        color: color ?? this.color,
-        fontSize: fontSize ?? this.fontSize,
-        buttonWidth: buttonWidth ?? this.buttonWidth,
-        buttonHeight: buttonHeight ?? this.buttonHeight,
-        contentWidth: contentWidth ?? this.contentWidth,
-        contentHeight: contentHeight ?? this.contentHeight,
-        spacing: spacing ?? this.spacing,
-        borderRadius: borderRadius ?? this.borderRadius,
-        disableColor: disableColor ?? this.disableColor,
+      color: color ?? this.color,
+      fontSize: fontSize ?? this.fontSize,
+      buttonWidth: buttonWidth ?? this.buttonWidth,
+      buttonHeight: buttonHeight ?? this.buttonHeight,
+      contentWidth: contentWidth ?? this.contentWidth,
+      contentHeight: contentHeight ?? this.contentHeight,
+      spacing: spacing ?? this.spacing,
+      borderRadius: borderRadius ?? this.borderRadius,
+      disableColor: disableColor ?? this.disableColor,
       disableLabelColor: disableLabelColor ?? this.disableLabelColor,
-      labelColor: labelColor ?? this.labelColor,);
+      labelColor: labelColor ?? this.labelColor,
+    );
   }
 
   /// 合并
@@ -93,7 +107,8 @@ class DSStepperTheme{
       borderRadius: other?.borderRadius,
       disableColor: other?.disableColor,
       disableLabelColor: other?.disableLabelColor,
-      labelColor: other?.labelColor,);
+      labelColor: other?.labelColor,
+    );
   }
 
   /// 属性值
@@ -107,16 +122,16 @@ class DSStepperTheme{
 
   /// 序列化
   Map<String, dynamic> toMap() => <String, dynamic>{
-    "color": color,
-    "fontSize": fontSize,
-    "buttonSize": buttonWidth,
-    "buttonHeight": buttonHeight,
-    "contentWidth": contentWidth,
-    "contentHeight": contentHeight,
-    "spacing": spacing,
-    "borderRadius": borderRadius,
-    "disableColor": disableColor,
-    "disableLabelColor": disableLabelColor,
-    "labelColor": labelColor,
-  };
+        "color": color,
+        "fontSize": fontSize,
+        "buttonSize": buttonWidth,
+        "buttonHeight": buttonHeight,
+        "contentWidth": contentWidth,
+        "contentHeight": contentHeight,
+        "spacing": spacing,
+        "borderRadius": borderRadius,
+        "disableColor": disableColor,
+        "disableLabelColor": disableLabelColor,
+        "labelColor": labelColor,
+      };
 }
