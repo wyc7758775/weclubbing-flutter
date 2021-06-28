@@ -29,7 +29,6 @@ class DSCollapseExample extends GetView<dynamic> {
             ),
             DSCollapse(
               count: 5,
-              childCount: [2,3,4,3,2],
               statueList: [true,true,true,false,false],
               headBuilder: (context,index,isCheck){
                 return Container(
@@ -37,7 +36,7 @@ class DSCollapseExample extends GetView<dynamic> {
                   color: Colors.grey[200],
                   child: Row(
                     children: [
-                      DSText(data: "标题{$index}",)
+                      DSText(data: "标题{$index}",style: TextStyle(fontSize: 16),)
                     ],
                   ),
                 );
@@ -61,7 +60,6 @@ class DSCollapseExample extends GetView<dynamic> {
             DSCollapse(
               count: 5,
               accordion: true,
-              childCount: [2,3,4,3],
               statueList: [true,true,true,false],
               headBuilder: (context,index,isCheck){
                 return Container(

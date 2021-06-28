@@ -22,9 +22,6 @@ class DSCollapse extends StatefulWidget {
   /// 头总数
   int? count;
 
-  /// 子数组
-  List<int>? childCount;
-
   /// 是否开启手风琴模式(同时只有一项展开)
   bool accordion;
 
@@ -36,12 +33,10 @@ class DSCollapse extends StatefulWidget {
 
   /// 构造
   DSCollapse({
-    // this.items,
     this.accordion = false,
     this.headBuilder,
     this.childBuilder,
     this.statueList,
-    this.childCount,
     this.count,
     this.disableList,
     this.iconWidget,
