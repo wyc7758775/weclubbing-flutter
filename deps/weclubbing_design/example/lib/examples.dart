@@ -43,10 +43,10 @@ const List<ExampleModel> examples = [
   //   'cascaded 级联选择',
   //   DesignWidgetExamplePageKeys.designWidgetCascadedExample,
   // ),
-  // ExampleModel(
-  //   'checkbox 复选框',
-  //   DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
-  // ),
+  ExampleModel(
+    'checkbox 复选框',
+    DesignWidgetExamplePageKeys.designWidgetCheckboxExample,
+  ),
   ExampleModel(
     'DatetimePicker 时间选择器',
     DesignWidgetExamplePageKeys.designWidgetDatetimePickerExample,
@@ -71,10 +71,10 @@ const List<ExampleModel> examples = [
     'Picker 选择器',
     DesignWidgetExamplePageKeys.designWidgetPickerExample,
   ),
-  // ExampleModel(
-  //   'Radio单选框',
-  //   DesignWidgetExamplePageKeys.designWidgetRadioExample,
-  // ),
+  ExampleModel(
+    'Radio单选框',
+    DesignWidgetExamplePageKeys.designWidgetRadioExample,
+  ),
   // ExampleModel(
   //   'Rate评分',
   //   DesignWidgetExamplePageKeys.designWidgetRateExample,
