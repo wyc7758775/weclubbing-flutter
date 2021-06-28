@@ -155,7 +155,6 @@ class _DSCollapseState extends State<DSCollapse> with TickerProviderStateMixin {
         ),
       ));
     }
-
     return items;
   }
 
