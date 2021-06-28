@@ -26,6 +26,7 @@ class DSThemeData with Diagnosticable {
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
     DSBadgeThemeData? badgeThemeData,
+    DSBubbleThemeData? bubbleThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
     DSCollapseThemeData? collapseThemeData,
@@ -58,6 +59,7 @@ class DSThemeData with Diagnosticable {
           indexBarThemeData ?? DSThemeData.light().indexBarThemeData,
       searchThemeData: searchThemeData ?? DSThemeData.light().searchThemeData,
       badgeThemeData: badgeThemeData ?? DSThemeData.light().badgeThemeData,
+      bubbleThemeData: bubbleThemeData ?? DSThemeData.light().bubbleThemeData,
       gridThemeData: gridThemeData ?? DSThemeData.light().gridThemeData,
       tagThemeData: tagThemeData ?? DSThemeData.light().tagThemeData,
       collapseThemeData:
@@ -88,6 +90,7 @@ class DSThemeData with Diagnosticable {
     required this.indexBarThemeData,
     required this.searchThemeData,
     required this.badgeThemeData,
+    required this.bubbleThemeData,
     required this.gridThemeData,
     required this.tagThemeData,
     required this.collapseThemeData,
@@ -157,6 +160,9 @@ class DSThemeData with Diagnosticable {
   /// 徽标主题
   final DSBadgeThemeData badgeThemeData;
 
+  /// 气泡框主题
+  final DSBubbleThemeData bubbleThemeData;
+
   /// 宫格主题
   final DSGridThemeData gridThemeData;
 
@@ -189,6 +195,7 @@ class DSThemeData with Diagnosticable {
         indexBarThemeData: const DSIndexBarThemeData.light(),
         searchThemeData: const DSSearchThemeData.light(),
         badgeThemeData: const DSBadgeThemeData.light(),
+        bubbleThemeData: const DSBubbleThemeData.light(),
         gridThemeData: const DSGridThemeData.light(),
         tagThemeData: const DSTagThemeData.light(),
         collapseThemeData: const DSCollapseThemeData.light(),
@@ -217,6 +224,7 @@ class DSThemeData with Diagnosticable {
         indexBarThemeData: const DSIndexBarThemeData.dark(),
         searchThemeData: const DSSearchThemeData.dark(),
         badgeThemeData: const DSBadgeThemeData.dark(),
+        bubbleThemeData: const DSBubbleThemeData.dark(),
         gridThemeData: const DSGridThemeData.dark(),
         tagThemeData: const DSTagThemeData.dark(),
         collapseThemeData: const DSCollapseThemeData.dark(),
@@ -249,6 +257,7 @@ class DSThemeData with Diagnosticable {
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
     DSBadgeThemeData? badgeThemeData,
+    DSBubbleThemeData? bubbleThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
     DSCollapseThemeData? collapseThemeData,
@@ -275,6 +284,7 @@ class DSThemeData with Diagnosticable {
       indexBarThemeData: indexBarThemeData ?? this.indexBarThemeData,
       searchThemeData: searchThemeData ?? this.searchThemeData,
       badgeThemeData: badgeThemeData ?? this.badgeThemeData,
+      bubbleThemeData: bubbleThemeData ?? this.bubbleThemeData,
       gridThemeData: gridThemeData ?? this.gridThemeData,
       tagThemeData: tagThemeData ?? this.tagThemeData,
       collapseThemeData: collapseThemeData ?? this.collapseThemeData,
@@ -323,6 +333,8 @@ class DSThemeData with Diagnosticable {
           DSSearchThemeData.lerp(a.searchThemeData, b.searchThemeData, t),
       badgeThemeData:
           DSBadgeThemeData.lerp(a.badgeThemeData, b.badgeThemeData, t),
+      bubbleThemeData:
+          DSBubbleThemeData.lerp(a.bubbleThemeData, b.bubbleThemeData, t),
       gridThemeData: DSGridThemeData.lerp(a.gridThemeData, b.gridThemeData, t),
       tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
       collapseThemeData:
@@ -358,6 +370,7 @@ class DSThemeData with Diagnosticable {
         other.indexBarThemeData == indexBarThemeData &&
         other.searchThemeData == searchThemeData &&
         other.badgeThemeData == badgeThemeData &&
+        other.bubbleThemeData == bubbleThemeData &&
         other.gridThemeData == gridThemeData &&
         other.tagThemeData == tagThemeData &&
         other.collapseThemeData == collapseThemeData;
@@ -387,6 +400,7 @@ class DSThemeData with Diagnosticable {
       indexBarThemeData,
       searchThemeData,
       badgeThemeData,
+      bubbleThemeData,
       gridThemeData,
       tagThemeData,
       collapseThemeData,
@@ -471,6 +485,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSBadgeThemeData>(
         'badgeThemeData', badgeThemeData,
         defaultValue: defaultData.badgeThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSBubbleThemeData>(
+        'bubbleThemeData', bubbleThemeData,
+        defaultValue: defaultData.bubbleThemeData,
         level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSGridThemeData>('gridThemeData', gridThemeData,
         defaultValue: defaultData.gridThemeData, level: DiagnosticLevel.debug));

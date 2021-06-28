@@ -100,9 +100,8 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDropdownMenuExample2 =
       "designWidgetDropdownMenuExample2";
 
-  /// popupOver 气泡
-  static const String designWidgetPopupOverExample =
-      "designWidgetPopupOverExample";
+  /// Popover 气泡框
+  static const String designWidgetPopoverExample = "designWidgetPopoverExample";
 
   /// Loading 加载
   static const String designWidgetLoadingExample =
@@ -123,6 +122,9 @@ class DesignWidgetExamplePageKeys {
 
   /// Badge 徽标
   static const String designWidgetBadgeExample = "/designWidgetBadgeExample";
+
+  /// Bubble 气泡框
+  static const String designWidgetBubbleExample = "/designWidgetBubbleExample";
 
   /// CircleProgress 环形进度条
   static const String designWidgetCircleProgressExample =

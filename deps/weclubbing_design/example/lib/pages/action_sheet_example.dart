@@ -101,13 +101,83 @@ class ActionSheetExample extends StatelessWidget {
               title: '自定义面板',
               children: [
                 DSCell(
-                  border: false,
                   title: '自定义面板',
                   arrowDirection: DSCellArrowDirection.right,
                   onPress: () {
-                    DSActionSheet.show(
-                      child: const Expanded(
-                        child: DSText(data: '自定义面板'),
+                    late DSOverlayFutureFunc cancel;
+                    cancel = DSActionSheet.show(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const DSText(data: '自定义面板'),
+                          DSGrid(
+                            scrollable: true,
+                            scrollableLineNum: 10,
+                            children: List<DSGridItem>.filled(
+                              20,
+                              DSGridItem(
+                                text: "文字",
+                                icon: DSIcons.photoO,
+                                onPress: () {
+                                  cancel();
+                                },
+                                onLongPress: () {
+                                  cancel();
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      titleText: '提示文本、解释文本、警示文本',
+                      cancelText: '取消',
+                    );
+                  },
+                ),
+                DSCell(
+                  border: false,
+                  title: '分享面板',
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {
+                    late DSOverlayFutureFunc cancel;
+                    cancel = DSActionSheet.show(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          DSGrid(
+                            scrollable: true,
+                            showScrollBar: false,
+                            scrollableLineNum: 10,
+                            children: List<DSGridItem>.filled(
+                              10,
+                              DSGridItem(
+                                text: "文字",
+                                icon: DSIcons.photoO,
+                                onPress: () {
+                                  cancel();
+                                },
+                                onLongPress: () {
+                                  cancel();
+                                },
+                              ),
+                            ),
+                          ),
+                          const DSDivider(),
+                          DSGrid(
+                            scrollable: true,
+                            showScrollBar: false,
+                            scrollableLineNum: 10,
+                            children: List<DSGridItem>.filled(
+                              10,
+                              DSGridItem(
+                                text: "文字",
+                                icon: DSIcons.photoO,
+                                onPress: () {},
+                                onLongPress: () {},
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       titleText: '提示文本、解释文本、警示文本',
                       cancelText: '取消',

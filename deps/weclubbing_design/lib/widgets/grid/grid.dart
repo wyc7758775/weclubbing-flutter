@@ -22,7 +22,7 @@ class DSGrid extends StatefulWidget {
     this.columnNum = 4,
     this.iconSize,
     this.gutter = 0.0,
-    this.border = true,
+    this.border = false,
     this.center = true,
     this.square = false,
     this.clickable = false,
@@ -98,14 +98,11 @@ class _DSGridState extends State<DSGrid> {
     final borderColor = gridThemeData.borderColor ?? Colors.transparent;
     final borderWidth = gridThemeData.borderWidth ?? 0;
     final borderSide = BorderSide(color: borderColor, width: borderWidth);
+    final decoration = widget.border && widget.gutter == 0.0
+        ? BoxDecoration(border: Border(top: borderSide))
+        : null;
     return Container(
-      decoration: BoxDecoration(
-        border: Border(
-          top: widget.border && widget.gutter == 0.0
-              ? borderSide
-              : BorderSide.none,
-        ),
-      ),
+      decoration: decoration,
       padding: EdgeInsets.only(left: widget.gutter),
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) =>

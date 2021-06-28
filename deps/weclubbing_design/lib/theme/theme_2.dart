@@ -13,6 +13,7 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import '../widgets/action_sheet/action_sheet.dart';
 import '../widgets/badge/badge.dart';
+import '../widgets/bubble/bubble.dart';
 import '../widgets/button/button.dart';
 import '../widgets/cell/cell.dart';
 import '../widgets/cell/cell_group.dart';
