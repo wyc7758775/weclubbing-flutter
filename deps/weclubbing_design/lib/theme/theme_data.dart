@@ -28,6 +28,7 @@ class DSThemeData with Diagnosticable {
     DSBadgeThemeData? badgeThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
+    DSCollapseThemeData? collapseThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -59,6 +60,8 @@ class DSThemeData with Diagnosticable {
       badgeThemeData: badgeThemeData ?? DSThemeData.light().badgeThemeData,
       gridThemeData: gridThemeData ?? DSThemeData.light().gridThemeData,
       tagThemeData: tagThemeData ?? DSThemeData.light().tagThemeData,
+      collapseThemeData:
+          collapseThemeData ?? DSThemeData.light().collapseThemeData,
     );
   }
 
@@ -87,6 +90,7 @@ class DSThemeData with Diagnosticable {
     required this.badgeThemeData,
     required this.gridThemeData,
     required this.tagThemeData,
+    required this.collapseThemeData,
   });
 
   /// 系统主题
@@ -159,6 +163,9 @@ class DSThemeData with Diagnosticable {
   /// 标签主题
   final DSTagThemeData tagThemeData;
 
+  /// 折叠面板主题
+  final DSCollapseThemeData collapseThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
@@ -184,6 +191,7 @@ class DSThemeData with Diagnosticable {
         badgeThemeData: const DSBadgeThemeData.light(),
         gridThemeData: const DSGridThemeData.light(),
         tagThemeData: const DSTagThemeData.light(),
+        collapseThemeData: const DSCollapseThemeData.light(),
       );
 
   /// 暗黑
@@ -211,6 +219,7 @@ class DSThemeData with Diagnosticable {
         badgeThemeData: const DSBadgeThemeData.dark(),
         gridThemeData: const DSGridThemeData.dark(),
         tagThemeData: const DSTagThemeData.dark(),
+        collapseThemeData: const DSCollapseThemeData.dark(),
       );
 
   /// 回退
@@ -242,6 +251,7 @@ class DSThemeData with Diagnosticable {
     DSBadgeThemeData? badgeThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
+    DSCollapseThemeData? collapseThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -267,6 +277,7 @@ class DSThemeData with Diagnosticable {
       badgeThemeData: badgeThemeData ?? this.badgeThemeData,
       gridThemeData: gridThemeData ?? this.gridThemeData,
       tagThemeData: tagThemeData ?? this.tagThemeData,
+      collapseThemeData: collapseThemeData ?? this.collapseThemeData,
     );
   }
 
@@ -314,6 +325,8 @@ class DSThemeData with Diagnosticable {
           DSBadgeThemeData.lerp(a.badgeThemeData, b.badgeThemeData, t),
       gridThemeData: DSGridThemeData.lerp(a.gridThemeData, b.gridThemeData, t),
       tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
+      collapseThemeData:
+          DSCollapseThemeData.lerp(a.collapseThemeData, b.collapseThemeData, t),
     );
   }
 
@@ -346,7 +359,8 @@ class DSThemeData with Diagnosticable {
         other.searchThemeData == searchThemeData &&
         other.badgeThemeData == badgeThemeData &&
         other.gridThemeData == gridThemeData &&
-        other.tagThemeData == tagThemeData;
+        other.tagThemeData == tagThemeData &&
+        other.collapseThemeData == collapseThemeData;
   }
 
   /// 哈希码
@@ -375,6 +389,7 @@ class DSThemeData with Diagnosticable {
       badgeThemeData,
       gridThemeData,
       tagThemeData,
+      collapseThemeData,
     ];
     return hashList(values);
   }
@@ -460,6 +475,9 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSGridThemeData>('gridThemeData', gridThemeData,
         defaultValue: defaultData.gridThemeData, level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSTagThemeData>('tagThemeData', tagThemeData,
+        defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSCollapseThemeData>(
+        'collapseThemeData', collapseThemeData,
         defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
   }
 }
