@@ -121,10 +121,10 @@ const List<ExampleModel> examples = [
   //   'dropdown_menu 下拉菜单组合',
   //   DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample2,
   // ),
-  // ExampleModel(
-  //   'pop_over 气泡',
-  //   DesignWidgetExamplePageKeys.designWidgetPopupOverExample,
-  // ),
+  ExampleModel(
+    'Popover 气泡弹出框',
+    DesignWidgetExamplePageKeys.designWidgetPopoverExample,
+  ),
   ExampleModel(
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
@@ -146,6 +146,10 @@ const List<ExampleModel> examples = [
   ExampleModel(
     'Badge 徽标',
     DesignWidgetExamplePageKeys.designWidgetBadgeExample,
+  ),
+  ExampleModel(
+    'Bubble 气泡框',
+    DesignWidgetExamplePageKeys.designWidgetBubbleExample,
   ),
   // ExampleModel(
   //   'CircleProgress 环形进度条',

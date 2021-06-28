@@ -71,12 +71,14 @@ class DSGridItem extends StatelessWidget {
     final borderColor = gridThemeData.borderColor ?? Colors.transparent;
     final borderWidth = gridThemeData.borderWidth ?? 0;
     final borderSide = BorderSide(color: borderColor, width: borderWidth);
-    final border = parent.border
-        ? Border(
-            right: borderSide,
-            bottom: borderSide,
-            left: surround ? borderSide : BorderSide.none,
-            top: surround ? borderSide : BorderSide.none,
+    final decoration = parent.border
+        ? BoxDecoration(
+            border: Border(
+              right: borderSide,
+              bottom: borderSide,
+              left: surround ? borderSide : BorderSide.none,
+              top: surround ? borderSide : BorderSide.none,
+            ),
           )
         : null;
 
@@ -97,7 +99,7 @@ class DSGridItem extends StatelessWidget {
           top: index >= parent.columnNum ? parent.gutter : 0,
         ),
         child: Container(
-          decoration: BoxDecoration(border: border),
+          decoration: decoration,
           child: DSButton(
             round: false,
             padding: gridThemeData.itemContentPadding,

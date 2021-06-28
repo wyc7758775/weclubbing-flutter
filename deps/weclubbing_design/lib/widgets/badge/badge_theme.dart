@@ -1,6 +1,7 @@
 part of 'badge.dart';
 
 /// 徽标主题数据
+@immutable
 class DSBadgeThemeData with Diagnosticable {
   /// 构造
   const DSBadgeThemeData({
@@ -151,7 +152,6 @@ class DSBadgeThemeData with Diagnosticable {
       badgeDotColor,
       badgeDotSize,
     ];
-
     return hashList(values);
   }
 

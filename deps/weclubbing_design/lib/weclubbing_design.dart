@@ -102,9 +102,9 @@ export 'widgets/picker/picker.dart';
 /// Switch 开关
 export 'widgets/switch/switch.dart';
 
-// /// Overlay 弹出层
-// export 'widgets/overlay/overlay.dart';
-//
+/// Overlay 弹出层
+export 'widgets/overlay/overlay.dart';
+
 // /// popup 弹出层
 // export 'widgets/popup/popup.dart';
 // export 'widgets/popup/popup_styles.dart';
@@ -149,18 +149,14 @@ export 'widgets/loading/loading.dart';
 // export 'widgets/notify/notify.dart';
 // export 'widgets/notify/notify_styles.dart';
 // export 'widgets/notify/notify_theme.dart';
-//
-// /// ShareSheet 分享面板
-// export 'widgets/share_sheet/share_sheet.dart';
-// export 'widgets/share_sheet/share_sheet_model_styles.dart';
-// export 'widgets/share_sheet/share_sheet_model_theme.dart';
-// export 'widgets/share_sheet/share_sheet_styles.dart';
-// export 'widgets/share_sheet/share_sheet_theme.dart';
-//
+
 /// Display Components(展示组件)
 
 /// Badge 徽标
 export 'widgets/badge/badge.dart';
+
+/// Bubble 气泡框
+export 'widgets/bubble/bubble.dart';
 
 // /// circle_progress 环形进度条
 // export 'widgets/circle_progress/circle_progress.dart';
@@ -201,12 +197,10 @@ export 'widgets/divider/divider.dart';
 // export 'widgets/progress/progress.dart';
 // export 'widgets/progress/progress_styles.dart';
 // export 'widgets/progress/progress_theme.dart';
-//
-// /// PopOver 气泡
-// export 'widgets/pop_over/pop_over.dart';
-// export 'widgets/pop_over/pop_over_theme.dart';
-// export 'widgets/pop_over/pop_over_styles.dart';
-//
+
+/// PopOver 气泡
+export 'widgets/popover/popover_button.dart';
+
 // /// Skeleton 骨架屏
 // export 'widgets/skeleton/skeleton.dart';
 //

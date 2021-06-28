@@ -19,6 +19,7 @@ dependencies:
     path: ../
 
   cupertino_icons: ^1.0.2
+  wrapper: ^1.0.2
 
 dev_dependencies:
   flutter_test:
