@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
+import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 ///Radio示例样式
@@ -16,6 +17,7 @@ class StepperExample extends GetView<dynamic> with StepperExampleStyles {
   Widget build(BuildContext context) {
     Row();
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text('stepper 步进器'),
@@ -74,9 +76,9 @@ class StepperExample extends GetView<dynamic> with StepperExampleStyles {
                 showDialog<Null>(
                     context: context,
                     builder: (BuildContext context) {
-                      return DSLoading();
+                      return const DSLoading();
                     });
-                Future.delayed(Duration(seconds: 2), () {
+                Future.delayed(const Duration(seconds: 2), () {
                   Navigator.pop(context);
                   _globalKey.currentState!.minus();
                 });
@@ -86,13 +88,17 @@ class StepperExample extends GetView<dynamic> with StepperExampleStyles {
                 showDialog<Null>(
                     context: context,
                     builder: (BuildContext context) {
-                      return DSLoading();
+                      return const DSLoading();
                     });
-                Future.delayed(Duration(seconds: 2), () {
+                Future.delayed(const Duration(seconds: 2), () {
                   Navigator.pop(context);
                   _globalKey.currentState!.plus();
                 });
               },
+            ),
+            const DSText(data: '主题测试', textScaleFactor: 1.5),
+            DSStepper(
+              theme: DSStepperTheme.defaults(),
             ),
           ],
         ),

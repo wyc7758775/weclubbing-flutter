@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'dart:math' as math;
 
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
 /// 输入框类型
@@ -235,7 +234,6 @@ class _DSFieldState extends State<DSField> {
   @override
   Widget build(BuildContext context) {
     final fieldThemeData = DSFieldTheme.of(context);
-
     if (widget.type == DSFieldType.code) {
       return getCode(fieldThemeData);
     } else if (widget.type == DSFieldType.passwordRect ||
