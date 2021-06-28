@@ -294,7 +294,7 @@ class DSCell extends StatelessWidget {
       child: leftIconWidget != null
           ? leftIconWidget!
           : DSIcon(
-              leftIcon!,
+              icon: leftIcon,
               size: _size,
               color: cellThemeData.cellTextColor,
             ),
@@ -326,11 +326,17 @@ class DSCell extends StatelessWidget {
     if (rightIconWidget != null) {
       _rightIcon = rightIconWidget!;
     } else if (rightIcon != null) {
-      _rightIcon = DSIcon(rightIcon!,
-          size: _size, color: cellThemeData.cellRightIconColor);
+      _rightIcon = DSIcon(
+        icon: rightIcon,
+        size: _size,
+        color: cellThemeData.cellRightIconColor,
+      );
     } else if (arrowDirection != null) {
-      _rightIcon = DSIcon(arrowIconData,
-          size: _size, color: cellThemeData.cellRightIconColor);
+      _rightIcon = DSIcon(
+        icon: arrowIconData,
+        size: _size,
+        color: cellThemeData.cellRightIconColor,
+      );
     }
     return Padding(
       padding:

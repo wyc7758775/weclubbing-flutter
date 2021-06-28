@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 
 import '../../theme/theme_2.dart';
 
+import '../badge/badge.dart';
+import '../image/image.dart';
+import '../touchable/touchable.dart';
+
 part 'icon_data.dart';
 
 part 'icon_theme.dart';
@@ -38,19 +42,30 @@ enum DSIconSizeTypes {
 /// 图标组件
 class DSIcon extends StatelessWidget {
   /// 构造
-  const DSIcon(
-    this.icon, {
+  const DSIcon({
     Key? key,
+    this.icon,
+    this.iconUrl,
     this.color,
     this.size,
     this.sizeType = DSIconSizeTypes.size16,
     this.semanticLabel,
     this.textDirection,
-  })  : assert(size != null && size > 0),
+    this.dot = false,
+    this.badge,
+    this.imageThemeData,
+    this.badgeThemeData,
+    this.touchableThemeData,
+    this.onPress,
+    this.onLongPress,
+  })  : assert(size == null || size > 0),
         super(key: key);
 
   /// icon 源数据
-  final IconData icon;
+  final IconData? icon;
+
+  /// icon 源数据
+  final String? iconUrl;
 
   /// 图标颜色
   final Color? color;
@@ -66,6 +81,27 @@ class DSIcon extends StatelessWidget {
 
   /// 方向
   final TextDirection? textDirection;
+
+  /// 红点
+  final bool dot;
+
+  /// 徽标内容
+  final String? badge;
+
+  /// 图片主题
+  final DSImageThemeData? imageThemeData;
+
+  /// 徽标主题
+  final DSBadgeThemeData? badgeThemeData;
+
+  /// 徽标主题
+  final DSTouchableThemeData? touchableThemeData;
+
+  /// 点击
+  final VoidCallback? onPress;
+
+  /// 长按
+  final VoidCallback? onLongPress;
 
   double _getSize(BuildContext context) {
     if (size != null) {
@@ -102,12 +138,79 @@ class DSIcon extends StatelessWidget {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    return Icon(
-      icon,
-      size: _getSize(context),
-      color: color,
-      semanticLabel: semanticLabel,
-      textDirection: textDirection,
-    );
+    Widget _icon = const SizedBox.shrink();
+
+    if (icon == null && iconUrl == null) {
+      return _icon;
+    }
+
+    final _size = _getSize(context);
+
+    if (icon != null) {
+      _icon = Icon(
+        icon,
+        size: _size,
+        color: color,
+        semanticLabel: semanticLabel,
+        textDirection: textDirection,
+      );
+    }
+    if (iconUrl != null) {
+      _icon = DSImageTheme.merge(
+        data: imageThemeData,
+        child: DSImage(
+          iconUrl!,
+          width: _size,
+          height: _size,
+          color: color,
+          fit: BoxFit.scaleDown,
+        ),
+      );
+    }
+    if (dot || badge != null) {
+      _icon = DSBadgeTheme.merge(
+        data: badgeThemeData,
+        child: DSBadge(
+          dot: dot,
+          content: badge ?? '',
+          child: _icon,
+        ),
+      );
+    }
+    if (onPress != null || onLongPress != null) {
+      _icon = DSTouchableTheme.merge(
+        data: touchableThemeData,
+        child: DSTouchable(
+          onPress: onPress,
+          onLongPress: onLongPress,
+          child: _icon,
+        ),
+      );
+    }
+    return _icon;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties.add(DiagnosticsProperty<IconData>('icon', icon));
+    properties.add(DiagnosticsProperty<String>('iconUrl', iconUrl));
+    properties.add(DiagnosticsProperty<Color>('color', color));
+    properties.add(DiagnosticsProperty<double>('size', size));
+    properties.add(DiagnosticsProperty<DSIconSizeTypes>('sizeType', sizeType));
+    properties.add(DiagnosticsProperty<String>('semanticLabel', semanticLabel));
+    properties.add(
+        DiagnosticsProperty<TextDirection>('textDirection', textDirection));
+    properties.add(DiagnosticsProperty<bool>('dot', dot));
+    properties.add(DiagnosticsProperty<String>('badge', badge));
+    properties.add(DiagnosticsProperty<DSImageThemeData>(
+        'imageThemeData', imageThemeData));
+    properties.add(DiagnosticsProperty<DSBadgeThemeData>(
+        'badgeThemeData', badgeThemeData));
+    properties.add(DiagnosticsProperty<DSTouchableThemeData>(
+        'touchableThemeData', touchableThemeData));
+    properties.add(DiagnosticsProperty<VoidCallback>('onPress', onPress));
+    properties
+        .add(DiagnosticsProperty<VoidCallback>('onLongPress', onLongPress));
+    super.debugFillProperties(properties);
   }
 }

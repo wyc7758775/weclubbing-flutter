@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 /// stepper 步进器
@@ -73,6 +74,9 @@ class DSStepper extends StatefulWidget {
   /// +-号禁用颜色
   Color? unLabelColor;
 
+  ///样式
+  DSStepperTheme? theme;
+
   /// 步进器
   DSStepper({
     Key? key,
@@ -99,6 +103,7 @@ class DSStepper extends StatefulWidget {
     this.labelSize = 23,
     this.labelColor = Colors.blue,
     this.unLabelColor = Colors.black26,
+    this.theme,
   }) : super(key: key) {
     if (min != null && min! == value) {
       disableMinus = false;
@@ -120,13 +125,21 @@ class DSStepperState extends State<DSStepper> {
 
   @override
   void initState() {
-    // TODO: implement initState
+    // 自定义主题
+    if (widget.theme != null) {
+      widget.labelColor = widget.theme!.labelColor;
+      widget.unLabelColor = widget.theme!.disableLabelColor;
+      widget.labelSize = widget.theme!.fontSize;
+      widget.height = widget.theme!.buttonHeight;
+      widget.width = widget.theme!.buttonWidth;
+    }
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     _controller.text = widget.value.toString();
+    // final stepperTheme = DSStepperTheme.of(context);
     return Container(
       height: widget.height,
       width: widget.width,
@@ -146,20 +159,15 @@ class DSStepperState extends State<DSStepper> {
                       bottomLeft: Radius.circular(widget.height! / 5)),
                   color: Colors.white),
               child: DSTouchable(
-                onPress: () {
-                  if (widget.minus != null) {
-                    widget.minus!();
-                  } else {
-                    minus();
-                  }
-                },
+                onPress: () => widget.minus != null ? widget.minus!() : minus(),
                 child: Text(
                   ' — ',
                   style: TextStyle(
                       fontSize: widget.labelSize! - 5,
                       color: widget.disableMinus
-                          ? widget.labelColor
-                          : widget.unLabelColor),
+                          ? widget.labelColor ?? widget.theme?.labelColor
+                          : widget.unLabelColor ??
+                              widget.theme?.disableLabelColor),
                 ),
               ),
             ),
@@ -195,20 +203,15 @@ class DSStepperState extends State<DSStepper> {
                       bottomRight: Radius.circular(widget.height! / 5)),
                   color: Colors.white),
               child: DSTouchable(
-                onPress: () {
-                  if (widget.plus != null) {
-                    widget.plus!();
-                  } else {
-                    plus();
-                  }
-                },
+                onPress: () => widget.plus != null ? widget.plus!() : plus(),
                 child: Text(
                   ' + ',
                   style: TextStyle(
-                      fontSize: widget.labelSize,
-                      color: widget.disablePlus
-                          ? widget.labelColor
-                          : widget.unLabelColor),
+                    fontSize: widget.labelSize,
+                    color: widget.disablePlus
+                        ? widget.labelColor
+                        : widget.unLabelColor,
+                  ),
                 ),
               ),
             ),

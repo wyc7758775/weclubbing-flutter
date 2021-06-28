@@ -76,6 +76,7 @@ class DSButton extends StatelessWidget {
     this.onLongPress,
     this.touchableThemeData,
     this.loadingThemeData,
+    this.child,
     this.children,
   }) : super(key: key);
 
@@ -192,6 +193,9 @@ class DSButton extends StatelessWidget {
 
   /// 加载主题
   final DSLoadingThemeData? loadingThemeData;
+
+  /// 子元素
+  final Widget? child;
 
   /// 按钮子元素
   final List<Widget>? children;
@@ -327,31 +331,33 @@ class DSButton extends StatelessWidget {
         focusNode: focusNode,
         autofocus: autofocus,
         clipBehavior: clipBehavior,
-        child: Row(
-          mainAxisAlignment: mainAxisAlignment,
-          mainAxisSize: mainAxisSize,
-          crossAxisAlignment: crossAxisAlignment,
-          textDirection: textDirection,
-          verticalDirection: verticalDirection,
-          textBaseline: textBaseline,
-          children: [
-            if (loading)
-              if (loadingWidget != null)
-                loadingWidget!
-              else
-                DSLoadingTheme(
-                  data: _loadingThemeData,
-                  child: DSLoading(
-                      type: loadingType,
-                      text: loadingText,
-                      textWidget: loadingTextWidget),
-                )
-            else if (children != null && children!.isNotEmpty)
-              ...children!
-            else
-              DSText(data: text, style: _textStyle),
-          ],
-        ),
+        child: child != null
+            ? child!
+            : Row(
+                mainAxisAlignment: mainAxisAlignment,
+                mainAxisSize: mainAxisSize,
+                crossAxisAlignment: crossAxisAlignment,
+                textDirection: textDirection,
+                verticalDirection: verticalDirection,
+                textBaseline: textBaseline,
+                children: [
+                  if (loading)
+                    if (loadingWidget != null)
+                      loadingWidget!
+                    else
+                      DSLoadingTheme(
+                        data: _loadingThemeData,
+                        child: DSLoading(
+                            type: loadingType,
+                            text: loadingText,
+                            textWidget: loadingTextWidget),
+                      )
+                  else if (children != null && children!.isNotEmpty)
+                    ...children!
+                  else
+                    DSText(data: text, style: _textStyle),
+                ],
+              ),
       ),
     );
   }

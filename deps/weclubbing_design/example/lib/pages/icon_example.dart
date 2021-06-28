@@ -13,21 +13,31 @@ import '../constants/page_keys.dart';
 class IconExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final crossAxisCount = MediaQuery.of(context).size.width ~/ 80;
+    const size = 80.0;
+    final crossAxisCount = (MediaQuery.of(context).size.width ~/ size).floor();
     final children = <Widget>[];
     icons.forEach(
-      (key, value) => {
-        if (value.isNotEmpty)
-          {
-            // ignore: avoid_function_literals_in_foreach_calls
-            value.forEach((iconData) {
-              children.add(DSIcon(
-                iconData,
-                color: Colors.blue,
-                size: 48,
-              ));
-            })
+      (key, value) {
+        if (value.isNotEmpty) {
+          for (var i = 0; i < value.length; i++) {
+            children.add(
+              Container(
+                width: size,
+                height: size,
+                padding: const EdgeInsets.all(20),
+                child: DSIcon(
+                  icon: value[i],
+                  color: Colors.blue,
+                  size: 40,
+                  dot: (i + 1) % 3 == 0,
+                  badge: (i + 1) % 5 == 0 ? (i + 1).toString() : null,
+                  onPress: (i + 1) % 2 == 0 ? () {} : null,
+                  onLongPress: (i + 1) % 2 == 0 ? () {} : null,
+                ),
+              ),
+            );
           }
+        }
       },
     );
     return Scaffold(

@@ -86,13 +86,13 @@ class _DSOverlayZoomAnimationState extends State<_DSOverlayZoomAnimation>
     with SingleTickerProviderStateMixin {
   ///
   static final Tween<double> reverseTweenScale = Tween<double>(
-    begin: 2,
+    begin: 1.2,
     end: 1,
   );
 
   ///
   static final Tween<double> tweenScale = Tween<double>(
-    begin: 0,
+    begin: 0.8,
     end: 1,
   );
 

@@ -1,60 +1,101 @@
-import 'package:flutter/material.dart';
+part of 'badge.dart';
 
-/// 设计规范-组件规范-徽标规范
-class DSBadgeTheme {
+/// 徽标主题数据
+@immutable
+class DSBadgeThemeData with Diagnosticable {
   /// 构造
-  DSBadgeTheme({
-    required this.badgeSize,
-    required this.badgeColor,
-    required this.badgePadding,
-    required this.badgeFontSize,
-    required this.badgeBorderWidth,
-    required this.badgeBackgroundColor,
-    required this.badgeDotColor,
-    required this.badgeDotSize,
+  const DSBadgeThemeData({
+    this.badgeSize,
+    this.badgeColor,
+    this.badgePadding,
+    this.badgeFontSize,
+    this.badgeBorderRadius,
+    this.badgeBorderWidth,
+    this.badgeBorderColor,
+    this.badgeBackgroundColor,
+    this.badgeDotColor,
+    this.badgeDotSize,
   });
 
-  /// 徽标大小
-  final double badgeSize;
+  /// 亮色
+  const DSBadgeThemeData.light({
+    this.badgeSize = 16,
+    this.badgeColor = const Color(0xFFFFFFFF),
+    this.badgePadding = const EdgeInsets.symmetric(horizontal: 2),
+    this.badgeFontSize = 11,
+    this.badgeBorderRadius = 999,
+    this.badgeBorderWidth = 0,
+    this.badgeBorderColor = Colors.transparent,
+    this.badgeBackgroundColor = const Color(0xFFFA4646),
+    this.badgeDotColor = const Color(0xFFFA4646),
+    this.badgeDotSize = 6,
+  });
 
-  /// 徽标颜色
-  final Color badgeColor;
+  /// 暗色
+  const DSBadgeThemeData.dark({
+    this.badgeSize = 16,
+    this.badgeColor = const Color(0xFFFFFFFF),
+    this.badgePadding = const EdgeInsets.symmetric(horizontal: 2),
+    this.badgeFontSize = 11,
+    this.badgeBorderRadius = 999,
+    this.badgeBorderWidth = 0,
+    this.badgeBorderColor = Colors.transparent,
+    this.badgeBackgroundColor = const Color(0xFFFA4646),
+    this.badgeDotColor = const Color(0xFFFA4646),
+    this.badgeDotSize = 6,
+  });
 
-  /// 徽标内边距
-  final double badgePadding;
+  /// 尺寸
+  final double? badgeSize;
 
-  /// 徽标字体大小
-  final double badgeFontSize;
+  /// 颜色
+  final Color? badgeColor;
 
-  /// 徽标边框宽度
-  final double badgeBorderWidth;
+  /// 内边距
+  final EdgeInsets? badgePadding;
 
-  /// 徽标背景颜色
-  final Color badgeBackgroundColor;
+  /// 字体大小
+  final double? badgeFontSize;
 
-  /// 徽标小红点颜色
-  final Color badgeDotColor;
+  /// 边框圆角
+  final double? badgeBorderRadius;
 
-  /// 徽标小红点大小
-  final double badgeDotSize;
+  /// 边框宽度
+  final double? badgeBorderWidth;
 
-  /// 复制
-  DSBadgeTheme copyWith({
+  /// 边框颜色
+  final Color? badgeBorderColor;
+
+  /// 背景颜色
+  final Color? badgeBackgroundColor;
+
+  /// 点颜色
+  final Color? badgeDotColor;
+
+  /// 点尺寸
+  final double? badgeDotSize;
+
+  /// 拷贝
+  DSBadgeThemeData copyWith({
     double? badgeSize,
     Color? badgeColor,
-    double? badgePadding,
+    EdgeInsets? badgePadding,
     double? badgeFontSize,
+    double? badgeBorderRadius,
     double? badgeBorderWidth,
+    Color? badgeBorderColor,
     Color? badgeBackgroundColor,
     Color? badgeDotColor,
     double? badgeDotSize,
   }) {
-    return DSBadgeTheme(
+    return DSBadgeThemeData(
       badgeSize: badgeSize ?? this.badgeSize,
       badgeColor: badgeColor ?? this.badgeColor,
       badgePadding: badgePadding ?? this.badgePadding,
       badgeFontSize: badgeFontSize ?? this.badgeFontSize,
+      badgeBorderRadius: badgeBorderRadius ?? this.badgeBorderRadius,
       badgeBorderWidth: badgeBorderWidth ?? this.badgeBorderWidth,
+      badgeBorderColor: badgeBorderColor ?? this.badgeBorderColor,
       badgeBackgroundColor: badgeBackgroundColor ?? this.badgeBackgroundColor,
       badgeDotColor: badgeDotColor ?? this.badgeDotColor,
       badgeDotSize: badgeDotSize ?? this.badgeDotSize,
@@ -62,37 +103,156 @@ class DSBadgeTheme {
   }
 
   /// 合并
-  DSBadgeTheme merge(DSBadgeTheme? other) {
+  DSBadgeThemeData merge(DSBadgeThemeData? other) {
     return copyWith(
       badgeSize: other?.badgeSize,
       badgeColor: other?.badgeColor,
       badgePadding: other?.badgePadding,
       badgeFontSize: other?.badgeFontSize,
+      badgeBorderRadius: other?.badgeBorderRadius,
       badgeBorderWidth: other?.badgeBorderWidth,
+      badgeBorderColor: other?.badgeBorderColor,
       badgeBackgroundColor: other?.badgeBackgroundColor,
       badgeDotColor: other?.badgeDotColor,
       badgeDotSize: other?.badgeDotSize,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 线性插值
+// ignore: prefer_constructors_over_static_methods
+  static DSBadgeThemeData lerp(
+      DSBadgeThemeData? a, DSBadgeThemeData? b, double t) {
+    return DSBadgeThemeData(
+      badgeSize: lerpDouble(a?.badgeSize, b?.badgeSize, t),
+      badgeColor: Color.lerp(a?.badgeColor, b?.badgeColor, t),
+      badgePadding: EdgeInsets.lerp(a?.badgePadding, b?.badgePadding, t),
+      badgeFontSize: lerpDouble(a?.badgeFontSize, b?.badgeFontSize, t),
+      badgeBorderRadius:
+          lerpDouble(a?.badgeBorderRadius, b?.badgeBorderRadius, t),
+      badgeBorderWidth: lerpDouble(a?.badgeBorderWidth, b?.badgeBorderWidth, t),
+      badgeBorderColor: Color.lerp(a?.badgeBorderColor, b?.badgeBorderColor, t),
+      badgeBackgroundColor:
+          Color.lerp(a?.badgeBackgroundColor, b?.badgeBackgroundColor, t),
+      badgeDotColor: Color.lerp(a?.badgeDotColor, b?.badgeDotColor, t),
+      badgeDotSize: lerpDouble(a?.badgeDotSize, b?.badgeDotSize, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "badgeSize": badgeSize,
-        "badgeColor": badgeColor,
-        "badgePadding": badgePadding,
-        "badgeFontSize": badgeFontSize,
-        "badgeBorderWidth": badgeBorderWidth,
-        "badgeBackgroundColor": badgeBackgroundColor,
-        "badgeDotColor": badgeDotColor,
-        "badgeDotSize": badgeDotSize,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      badgeSize,
+      badgeColor,
+      badgePadding,
+      badgeFontSize,
+      badgeBorderRadius,
+      badgeBorderWidth,
+      badgeBorderColor,
+      badgeBackgroundColor,
+      badgeDotColor,
+      badgeDotSize,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other.runtimeType != runtimeType) {
+      return false;
+    }
+    return other is DSBadgeThemeData &&
+        other.badgeSize == badgeSize &&
+        other.badgeColor == badgeColor &&
+        other.badgePadding == badgePadding &&
+        other.badgeFontSize == badgeFontSize &&
+        other.badgeBorderRadius == badgeBorderRadius &&
+        other.badgeBorderWidth == badgeBorderWidth &&
+        other.badgeBorderColor == badgeBorderColor &&
+        other.badgeBackgroundColor == badgeBackgroundColor &&
+        other.badgeDotColor == badgeDotColor &&
+        other.badgeDotSize == badgeDotSize;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties.add(DiagnosticsProperty<double>('badgeSize', badgeSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('badgeColor', badgeColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>('badgePadding', badgePadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('badgeFontSize', badgeFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'badgeBorderRadius', badgeBorderRadius,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'badgeBorderWidth', badgeBorderWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'badgeBorderColor', badgeBorderColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'badgeBackgroundColor', badgeBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('badgeDotColor', badgeDotColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('badgeDotSize', badgeDotSize,
+        defaultValue: null));
+    super.debugFillProperties(properties);
+  }
+}
+
+/// 徽标主题
+class DSBadgeTheme extends InheritedTheme {
+  /// 构造
+  const DSBadgeTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSBadgeThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        return DSBadgeTheme(
+          key: key,
+          data: DSBadgeTheme.of(context).merge(data),
+          child: child,
+        );
+      },
+    );
+  }
+
+  /// 主题数据
+  final DSBadgeThemeData data;
+
+  /// 上下文搜索
+  static DSBadgeThemeData of(BuildContext context) {
+    final DSBadgeTheme? badgeTheme =
+        context.dependOnInheritedWidgetOfExactType<DSBadgeTheme>();
+    return badgeTheme?.data ?? DSTheme.of(context).badgeThemeData;
+  }
+
+  @override
+  bool updateShouldNotify(DSBadgeTheme oldWidget) => data != oldWidget.data;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSBadgeTheme(data: data, child: child);
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    data.debugFillProperties(properties);
+  }
 }

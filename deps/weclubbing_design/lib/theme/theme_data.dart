@@ -25,6 +25,11 @@ class DSThemeData with Diagnosticable {
     DSDividerThemeData? dividerThemeData,
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
+    DSBadgeThemeData? badgeThemeData,
+    DSBubbleThemeData? bubbleThemeData,
+    DSGridThemeData? gridThemeData,
+    DSTagThemeData? tagThemeData,
+    DSCollapseThemeData? collapseThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
@@ -53,6 +58,12 @@ class DSThemeData with Diagnosticable {
       indexBarThemeData:
           indexBarThemeData ?? DSThemeData.light().indexBarThemeData,
       searchThemeData: searchThemeData ?? DSThemeData.light().searchThemeData,
+      badgeThemeData: badgeThemeData ?? DSThemeData.light().badgeThemeData,
+      bubbleThemeData: bubbleThemeData ?? DSThemeData.light().bubbleThemeData,
+      gridThemeData: gridThemeData ?? DSThemeData.light().gridThemeData,
+      tagThemeData: tagThemeData ?? DSThemeData.light().tagThemeData,
+      collapseThemeData:
+          collapseThemeData ?? DSThemeData.light().collapseThemeData,
     );
   }
 
@@ -78,6 +89,11 @@ class DSThemeData with Diagnosticable {
     required this.dividerThemeData,
     required this.indexBarThemeData,
     required this.searchThemeData,
+    required this.badgeThemeData,
+    required this.bubbleThemeData,
+    required this.gridThemeData,
+    required this.tagThemeData,
+    required this.collapseThemeData,
   });
 
   /// 系统主题
@@ -141,51 +157,78 @@ class DSThemeData with Diagnosticable {
   /// 分割线
   final DSDividerThemeData dividerThemeData;
 
+  /// 徽标主题
+  final DSBadgeThemeData badgeThemeData;
+
+  /// 气泡框主题
+  final DSBubbleThemeData bubbleThemeData;
+
+  /// 宫格主题
+  final DSGridThemeData gridThemeData;
+
+  /// 标签主题
+  final DSTagThemeData tagThemeData;
+
+  /// 折叠面板主题
+  final DSCollapseThemeData collapseThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
-      systemThemeData: ThemeData.light(),
-      colorSchemeData: const DSColorSchemeData.light(),
-      textThemeData: const DSTextThemeData.light(),
-      iconThemeData: const DSIconThemeData.light(),
-      imageThemeData: const DSImageThemeData.light(),
-      touchableThemeData: const DSTouchableThemeData.light(),
-      buttonThemeData: const DSButtonThemeData.light(),
-      cellGroupThemeData: const DSCellGroupThemeData.light(),
-      cellThemeData: const DSCellThemeData.light(),
-      loadingThemeData: const DSLoadingThemeData.light(),
-      navBarThemeData: const DSNavBarThemeData.light(),
-      toastThemeData: const DSToastThemeData.light(),
-      pickerThemeData: const DSPickerThemeData.light(),
-      fieldThemeData: const DSFieldThemeData.light(),
-      dialogThemeData: const DSDialogThemeData.light(),
-      actionSheetThemeData: const DSActionSheetThemeData.light(),
-      switchThemeData: const DSSwitchThemeData.light(),
-      dividerThemeData: const DSDividerThemeData.light(),
-      indexBarThemeData: const DSIndexBarThemeData.light(),
-      searchThemeData: const DSSearchThemeData.light());
+        systemThemeData: ThemeData.light(),
+        colorSchemeData: const DSColorSchemeData.light(),
+        textThemeData: const DSTextThemeData.light(),
+        iconThemeData: const DSIconThemeData.light(),
+        imageThemeData: const DSImageThemeData.light(),
+        touchableThemeData: const DSTouchableThemeData.light(),
+        buttonThemeData: const DSButtonThemeData.light(),
+        cellGroupThemeData: const DSCellGroupThemeData.light(),
+        cellThemeData: const DSCellThemeData.light(),
+        loadingThemeData: const DSLoadingThemeData.light(),
+        navBarThemeData: const DSNavBarThemeData.light(),
+        toastThemeData: const DSToastThemeData.light(),
+        pickerThemeData: const DSPickerThemeData.light(),
+        fieldThemeData: const DSFieldThemeData.light(),
+        dialogThemeData: const DSDialogThemeData.light(),
+        actionSheetThemeData: const DSActionSheetThemeData.light(),
+        switchThemeData: const DSSwitchThemeData.light(),
+        dividerThemeData: const DSDividerThemeData.light(),
+        indexBarThemeData: const DSIndexBarThemeData.light(),
+        searchThemeData: const DSSearchThemeData.light(),
+        badgeThemeData: const DSBadgeThemeData.light(),
+        bubbleThemeData: const DSBubbleThemeData.light(),
+        gridThemeData: const DSGridThemeData.light(),
+        tagThemeData: const DSTagThemeData.light(),
+        collapseThemeData: const DSCollapseThemeData.light(),
+      );
 
   /// 暗黑
   factory DSThemeData.dark() => DSThemeData(
-      systemThemeData: ThemeData.dark(),
-      colorSchemeData: const DSColorSchemeData.dark(),
-      textThemeData: const DSTextThemeData.dark(),
-      iconThemeData: const DSIconThemeData.dark(),
-      imageThemeData: const DSImageThemeData.dark(),
-      touchableThemeData: const DSTouchableThemeData.dark(),
-      buttonThemeData: const DSButtonThemeData.dark(),
-      cellGroupThemeData: const DSCellGroupThemeData.dark(),
-      cellThemeData: const DSCellThemeData.dark(),
-      loadingThemeData: const DSLoadingThemeData.dark(),
-      navBarThemeData: const DSNavBarThemeData.dark(),
-      toastThemeData: const DSToastThemeData.dark(),
-      pickerThemeData: const DSPickerThemeData.dark(),
-      fieldThemeData: const DSFieldThemeData.dark(),
-      dialogThemeData: const DSDialogThemeData.dark(),
-      actionSheetThemeData: const DSActionSheetThemeData.dark(),
-      switchThemeData: const DSSwitchThemeData.dark(),
-      dividerThemeData: const DSDividerThemeData.dark(),
-      indexBarThemeData: const DSIndexBarThemeData.dark(),
-      searchThemeData: const DSSearchThemeData.dark());
+        systemThemeData: ThemeData.dark(),
+        colorSchemeData: const DSColorSchemeData.dark(),
+        textThemeData: const DSTextThemeData.dark(),
+        iconThemeData: const DSIconThemeData.dark(),
+        imageThemeData: const DSImageThemeData.dark(),
+        touchableThemeData: const DSTouchableThemeData.dark(),
+        buttonThemeData: const DSButtonThemeData.dark(),
+        cellGroupThemeData: const DSCellGroupThemeData.dark(),
+        cellThemeData: const DSCellThemeData.dark(),
+        loadingThemeData: const DSLoadingThemeData.dark(),
+        navBarThemeData: const DSNavBarThemeData.dark(),
+        toastThemeData: const DSToastThemeData.dark(),
+        pickerThemeData: const DSPickerThemeData.dark(),
+        fieldThemeData: const DSFieldThemeData.dark(),
+        dialogThemeData: const DSDialogThemeData.dark(),
+        actionSheetThemeData: const DSActionSheetThemeData.dark(),
+        switchThemeData: const DSSwitchThemeData.dark(),
+        dividerThemeData: const DSDividerThemeData.dark(),
+        indexBarThemeData: const DSIndexBarThemeData.dark(),
+        searchThemeData: const DSSearchThemeData.dark(),
+        badgeThemeData: const DSBadgeThemeData.dark(),
+        bubbleThemeData: const DSBubbleThemeData.dark(),
+        gridThemeData: const DSGridThemeData.dark(),
+        tagThemeData: const DSTagThemeData.dark(),
+        collapseThemeData: const DSCollapseThemeData.dark(),
+      );
 
   /// 回退
   factory DSThemeData.fallback() => DSThemeData.light();
@@ -213,6 +256,11 @@ class DSThemeData with Diagnosticable {
     DSDividerThemeData? dividerThemeData,
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
+    DSBadgeThemeData? badgeThemeData,
+    DSBubbleThemeData? bubbleThemeData,
+    DSGridThemeData? gridThemeData,
+    DSTagThemeData? tagThemeData,
+    DSCollapseThemeData? collapseThemeData,
   }) {
     return DSThemeData.raw(
       systemThemeData: systemThemeData ?? this.systemThemeData,
@@ -235,6 +283,11 @@ class DSThemeData with Diagnosticable {
       dividerThemeData: dividerThemeData ?? this.dividerThemeData,
       indexBarThemeData: indexBarThemeData ?? this.indexBarThemeData,
       searchThemeData: searchThemeData ?? this.searchThemeData,
+      badgeThemeData: badgeThemeData ?? this.badgeThemeData,
+      bubbleThemeData: bubbleThemeData ?? this.bubbleThemeData,
+      gridThemeData: gridThemeData ?? this.gridThemeData,
+      tagThemeData: tagThemeData ?? this.tagThemeData,
+      collapseThemeData: collapseThemeData ?? this.collapseThemeData,
     );
   }
 
@@ -278,6 +331,14 @@ class DSThemeData with Diagnosticable {
           DSIndexBarThemeData.lerp(a.indexBarThemeData, b.indexBarThemeData, t),
       searchThemeData:
           DSSearchThemeData.lerp(a.searchThemeData, b.searchThemeData, t),
+      badgeThemeData:
+          DSBadgeThemeData.lerp(a.badgeThemeData, b.badgeThemeData, t),
+      bubbleThemeData:
+          DSBubbleThemeData.lerp(a.bubbleThemeData, b.bubbleThemeData, t),
+      gridThemeData: DSGridThemeData.lerp(a.gridThemeData, b.gridThemeData, t),
+      tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
+      collapseThemeData:
+          DSCollapseThemeData.lerp(a.collapseThemeData, b.collapseThemeData, t),
     );
   }
 
@@ -307,7 +368,12 @@ class DSThemeData with Diagnosticable {
         other.switchThemeData == switchThemeData &&
         other.dividerThemeData == dividerThemeData &&
         other.indexBarThemeData == indexBarThemeData &&
-        other.searchThemeData == searchThemeData;
+        other.searchThemeData == searchThemeData &&
+        other.badgeThemeData == badgeThemeData &&
+        other.bubbleThemeData == bubbleThemeData &&
+        other.gridThemeData == gridThemeData &&
+        other.tagThemeData == tagThemeData &&
+        other.collapseThemeData == collapseThemeData;
   }
 
   /// 哈希码
@@ -333,6 +399,11 @@ class DSThemeData with Diagnosticable {
       dividerThemeData,
       indexBarThemeData,
       searchThemeData,
+      badgeThemeData,
+      bubbleThemeData,
+      gridThemeData,
+      tagThemeData,
+      collapseThemeData,
     ];
     return hashList(values);
   }
@@ -411,5 +482,20 @@ class DSThemeData with Diagnosticable {
         'searchThemeData', searchThemeData,
         defaultValue: defaultData.searchThemeData,
         level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSBadgeThemeData>(
+        'badgeThemeData', badgeThemeData,
+        defaultValue: defaultData.badgeThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSBubbleThemeData>(
+        'bubbleThemeData', bubbleThemeData,
+        defaultValue: defaultData.bubbleThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSGridThemeData>('gridThemeData', gridThemeData,
+        defaultValue: defaultData.gridThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSTagThemeData>('tagThemeData', tagThemeData,
+        defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSCollapseThemeData>(
+        'collapseThemeData', collapseThemeData,
+        defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
   }
 }

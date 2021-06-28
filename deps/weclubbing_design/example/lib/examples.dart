@@ -121,10 +121,10 @@ const List<ExampleModel> examples = [
   //   'dropdown_menu 下拉菜单组合',
   //   DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample2,
   // ),
-  // ExampleModel(
-  //   'pop_over 气泡',
-  //   DesignWidgetExamplePageKeys.designWidgetPopupOverExample,
-  // ),
+  ExampleModel(
+    'Popover 气泡弹出框',
+    DesignWidgetExamplePageKeys.designWidgetPopoverExample,
+  ),
   ExampleModel(
     'Loading 加载',
     DesignWidgetExamplePageKeys.designWidgetLoadingExample,
@@ -142,17 +142,21 @@ const List<ExampleModel> examples = [
   //   DesignWidgetExamplePageKeys.designWidgetShareSheetExample,
   // ),
   //
-  // /// Display Components(展示组件)
-  // ExampleModel(
-  //   'Badge 徽标',
-  //   DesignWidgetExamplePageKeys.designWidgetBadgeExample,
-  // ),
+  /// Display Components(展示组件)
+  ExampleModel(
+    'Badge 徽标',
+    DesignWidgetExamplePageKeys.designWidgetBadgeExample,
+  ),
+  ExampleModel(
+    'Bubble 气泡框',
+    DesignWidgetExamplePageKeys.designWidgetBubbleExample,
+  ),
   // ExampleModel(
   //   'CircleProgress 环形进度条',
   //   DesignWidgetExamplePageKeys.designWidgetCircleProgressExample,
   // ),
-  // ExampleModel('collapse 折叠面板',
-  //     DesignWidgetExamplePageKeys.designWidgetDSCollapseExample),
+  ExampleModel('collapse 折叠面板',
+      DesignWidgetExamplePageKeys.designWidgetDSCollapseExample),
   ExampleModel(
     'CountDown 倒计时',
     DesignWidgetExamplePageKeys.designWidgetCountDownExample,
@@ -189,16 +193,16 @@ const List<ExampleModel> examples = [
     'swipe 轮播',
     DesignWidgetExamplePageKeys.designWidgetSwipeExample,
   ),
-  // ExampleModel(
-  //   'Tag 标签',
-  //   DesignWidgetExamplePageKeys.designWidgetTagExample,
-  // ),
-  //
-  // /// Navigation Components(导航组件)
-  // ExampleModel(
-  //   'Grid 宫格',
-  //   DesignWidgetExamplePageKeys.designWidgetGridExample,
-  // ),
+  ExampleModel(
+    'Tag 标签',
+    DesignWidgetExamplePageKeys.designWidgetTagExample,
+  ),
+
+  /// Navigation Components(导航组件)
+  ExampleModel(
+    'Grid 宫格',
+    DesignWidgetExamplePageKeys.designWidgetGridExample,
+  ),
   ExampleModel(
     "IndexBar 索引栏",
     DesignWidgetExamplePageKeys.designWidgetIndexBarExample,
