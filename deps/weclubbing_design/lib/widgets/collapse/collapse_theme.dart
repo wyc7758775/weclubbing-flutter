@@ -1,162 +1,147 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/src/foundation/diagnostics.dart';
+import 'package:weclubbing_design/theme/theme_2.dart';
 
-/// 折叠面板主题
-class DSCollapseTheme {
-  /// 标题文字大小
-  double? titleSize;
-
-  /// 标题颜色
-  Color? titleColor;
-
-  /// value文字大小
-  double? valueSize;
-
-  /// value颜色
-  Color? valueColor;
-
-  /// 副标题颜色
-  double? subTitleSize;
-
-  /// 副标题文字大小
-  Color? subTitleColor;
-
-  /// 描述文字大小
-  double? valueDescribeSize;
-
-  /// 描述颜色
-  Color? valueDescribeColor;
-
-  /// 折叠板最小高
-  double? minHeight;
-
-  /// 图标大小
-  double? iconSize;
-
-  /// 图标颜色
-  Color? iconColor;
-
-  /// 背景颜色
-  Color? backgroundColor;
-
-  /// 禁用颜色
-  Color? disableColor;
-
-  /// 横向边距
-  double? paddingHorizontal;
-
-  /// 底部边框大小
-  double? bottomBorderSize;
-
-  /// 底部边框颜色
-  Color? bottomBorderColor;
-
-  /// 主题
-  DSCollapseTheme({
-    required this.titleSize,
-    required this.titleColor,
-    required this.valueColor,
-    required this.subTitleColor,
-    required this.subTitleSize,
-    required this.valueDescribeColor,
-    required this.valueDescribeSize,
-    required this.valueSize,
-    required this.minHeight,
-    required this.backgroundColor,
-    required this.iconSize,
-    required this.iconColor,
-    required this.disableColor,
-    required this.paddingHorizontal,
-    required this.bottomBorderColor,
-    required this.bottomBorderSize,
+/// 设计规范-组件规范-搜索规范
+class DSCollapseThemeData with Diagnosticable {
+  /// 构造
+  DSCollapseThemeData({
+    this.padding,
+    this.headColor,
+    this.iconColor,
+    this.iconSize,
   });
 
+  /// 内边距
+  final EdgeInsets? padding;
+
+  /// 背景颜色
+  final Color? headColor;
+
+  /// 右侧图标颜色
+  final Color? iconColor;
+
+  /// 左侧图标大小
+  final double? iconSize;
+
   /// 复制
-  DSCollapseTheme copyWith({
-    double? titleSize,
-    Color? titleColor,
-    double? valueSize,
-    Color? valueColor,
-    double? subTitleSize,
-    Color? subTitleColor,
-    double? valueDescribeSize,
-    Color? valueDescribeColor,
-    double? minHeight,
-    double? iconSize,
+  DSCollapseThemeData copyWith({
+    EdgeInsets? padding,
+    EdgeInsets? contentPadding,
+    Color? headColor,
+    Color? contentColor,
     Color? iconColor,
-    Color? backgroundColor,
-    Color? disableColor,
-    double? paddingHorizontal,
-    double? bottomBorderSize,
-    Color? bottomBorderColor,
+    double? iconSize,
   }) {
-    return DSCollapseTheme(
-      titleSize: titleSize ?? this.titleSize,
-      titleColor: titleColor ?? this.titleColor,
-      valueSize: valueSize ?? this.valueSize,
-      valueColor: valueColor ?? this.valueColor,
-      subTitleSize: subTitleSize ?? this.subTitleSize,
-      subTitleColor: subTitleColor ?? this.subTitleColor,
-      valueDescribeSize: valueDescribeSize ?? this.valueDescribeSize,
-      valueDescribeColor: valueDescribeColor ?? this.valueDescribeColor,
-      minHeight: minHeight ?? this.minHeight,
-      iconSize: iconSize ?? this.iconSize,
+    return DSCollapseThemeData(
+      padding: padding ?? this.padding,
+      headColor: headColor ?? this.headColor,
       iconColor: iconColor ?? this.iconColor,
-      backgroundColor: backgroundColor ?? this.backgroundColor,
-      disableColor: disableColor ?? this.disableColor,
-      paddingHorizontal: paddingHorizontal ?? this.paddingHorizontal,
-      bottomBorderSize: bottomBorderSize ?? this.bottomBorderSize,
-      bottomBorderColor: bottomBorderColor ?? this.bottomBorderColor,
+      iconSize: iconSize ?? this.iconSize,
     );
   }
 
   /// 合并
-  DSCollapseTheme merge(DSCollapseTheme? other) {
+  DSCollapseThemeData merge(DSCollapseThemeData? other) {
     return copyWith(
-      titleSize: other?.titleSize,
-      titleColor: other?.titleColor,
-      valueSize: other?.valueSize,
-      valueColor: other?.valueColor,
-      subTitleSize: other?.subTitleSize,
-      subTitleColor: other?.subTitleColor,
-      valueDescribeSize: other?.valueDescribeSize,
-      valueDescribeColor: other?.valueDescribeColor,
-      minHeight: other?.minHeight,
-      iconSize: other?.iconSize,
+      padding: other?.padding,
+      headColor: other?.headColor,
       iconColor: other?.iconColor,
-      backgroundColor: other?.backgroundColor,
-      disableColor: other?.disableColor,
-      paddingHorizontal: other?.paddingHorizontal,
-      bottomBorderSize: other?.bottomBorderSize,
-      bottomBorderColor: other?.bottomBorderColor,
+      iconSize: other?.iconSize,
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 亮色
+  const DSCollapseThemeData.light({
+    this.padding = const EdgeInsets.symmetric(horizontal: 12,),
+    this.headColor = Colors.white,
+    this.iconColor = Colors.black,
+    this.iconSize = 20,
+  });
+
+  /// 暗色
+  const DSCollapseThemeData.dark({
+    this.padding = const EdgeInsets.symmetric(horizontal: 12,),
+    this.headColor = Colors.white,
+    this.iconColor = Colors.black,
+    this.iconSize = 20,
+  });
+
+  /// 线性插值
+  static DSCollapseThemeData lerp(
+      DSCollapseThemeData? a, DSCollapseThemeData? b, double t) {
+    return DSCollapseThemeData(
+      padding: EdgeInsets.lerp(a?.padding, b?.padding, t),
+      headColor: Color.lerp(a?.headColor, b?.headColor, t),
+      iconSize: lerpDouble(a?.iconSize, b?.iconSize, t),
+      iconColor: Color.lerp(a?.iconColor, b?.iconColor, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "titleSize": titleSize,
-        "titleColor": titleColor,
-        "valueSize": valueSize,
-        "valueColor": valueColor,
-        "subTitleSize": subTitleSize,
-        "subTitleColor": subTitleColor,
-        "valueDescribeSize": valueDescribeSize,
-        "valueDescribeColor": valueDescribeColor,
-        "minHeight": minHeight,
-        "iconSize": iconSize,
-        "iconColor": iconColor,
-        "backgroundColor": backgroundColor,
-        "disableColor": disableColor,
-        "paddingHorizontal": paddingHorizontal,
-        "bottomBorderSize": bottomBorderSize,
-        "bottomBorderColor": bottomBorderColor,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      padding,
+      headColor,
+      iconSize,
+      iconColor,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSCollapseThemeData &&
+        other.padding == padding &&
+        other.headColor == headColor &&
+        other.iconColor == iconColor;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'padding', padding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('headColor', headColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('iconColor', iconColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('iconSize', iconSize,
+        defaultValue: null));
+  }
+
+}
+
+/// 输入框主题
+class DSCollapseTheme extends InheritedTheme {
+  /// 构造
+  const DSCollapseTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 主题数据
+  final DSCollapseThemeData data;
+
+  /// 上下文主题数据
+  static DSCollapseThemeData of(BuildContext context) {
+    final DSCollapseTheme? fieldTheme =
+    context.dependOnInheritedWidgetOfExactType<DSCollapseTheme>();
+    // return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
+    return DSTheme.of(context).collapseThemeData.merge(fieldTheme?.data);
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSCollapseTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSCollapseTheme oldWidget) => data != oldWidget.data;
 }
