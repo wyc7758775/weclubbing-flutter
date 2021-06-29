@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../../theme/theme_2.dart';
 
@@ -644,30 +645,39 @@ class DSOverlay {
       groupKey: groupKey,
       key: key,
       builder: (_) {
-        final maskContainer = Container(
-          width: double.infinity,
-          height: double.infinity,
-          color: maskColor,
-        );
-        final child = Stack(
-          children: <Widget>[
-            Listener(
-              onPointerDown: clickClose ? (_) => dismissFunc() : null,
-              behavior: allowClick
-                  ? HitTestBehavior.translucent
-                  : HitTestBehavior.opaque,
-              child: const SizedBox.expand(),
-            ),
-            IgnorePointer(
-              child: maskBuilder != null
-                  ? maskBuilder(dismissFunc, maskContainer)
-                  : maskContainer,
-            ),
-            IgnorePointer(
-              ignoring: ignoreContentClick,
-              child: builder(dismissFunc),
-            ),
-          ],
+        final child = Builder(
+          builder: (context) {
+            final mediaQuery = MediaQuery.of(context);
+            final themeData = DSTheme.of(context);
+            final maskContainer = Container(
+              width: mediaQuery.size.width,
+              height: mediaQuery.size.height,
+              color: maskColor,
+            );
+            return DefaultTextStyle(
+              style: themeData.textThemeData.body ?? const TextStyle(),
+              child: Stack(
+                children: <Widget>[
+                  Listener(
+                    onPointerDown: clickClose ? (_) => dismissFunc() : null,
+                    behavior: allowClick
+                        ? HitTestBehavior.translucent
+                        : HitTestBehavior.opaque,
+                    child: const SizedBox.expand(),
+                  ),
+                  IgnorePointer(
+                    child: maskBuilder != null
+                        ? maskBuilder(dismissFunc, maskContainer)
+                        : maskContainer,
+                  ),
+                  IgnorePointer(
+                    ignoring: ignoreContentClick,
+                    child: builder(dismissFunc),
+                  ),
+                ],
+              ),
+            );
+          },
         );
         return DSOverlayKeyboardSafeArea(
           enable: enableKeyboardSafeArea,

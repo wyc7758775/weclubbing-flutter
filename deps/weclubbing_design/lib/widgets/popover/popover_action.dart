@@ -1,97 +1,128 @@
 part of 'popover.dart';
 
-class DSPopoverMenuList extends StatelessWidget {
-  final List<Widget> children;
+/// 气泡弹出框选项集合
+class DSPopoverActions extends StatelessWidget {
+  /// 构造
+  const DSPopoverActions({this.children = const []});
 
-  const DSPopoverMenuList({this.children = const []});
+  /// 子元素集合
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: children.length * 2 - 1,
-      shrinkWrap: true,
-      itemBuilder: (context, int i) {
-        if (i.isOdd) {
+    final _popoverThemeData = DSPopoverTheme.of(context);
+    return DSDividerTheme.merge(
+      data: DSDividerThemeData(
+        padding: EdgeInsets.only(
+          left: _popoverThemeData.popoverActionPadding?.left ?? 0,
+          right: _popoverThemeData.popoverActionPadding?.right ?? 0,
+        ),
+        borderWidth: _popoverThemeData.popoverBorderWidth,
+        borderColor: _popoverThemeData.popoverBorderColor,
+      ),
+      child: ListView.builder(
+        physics: const ClampingScrollPhysics(),
+        padding: EdgeInsets.zero,
+        itemCount: children.length * 2 - 1,
+        shrinkWrap: true,
+        itemBuilder: (context, int i) {
           // 在每一列之前，添加一个1像素高的分隔线widget
-          return const Divider(
-            height: 1.0,
-          );
-        }
-        final int index = i ~/ 2;
-        return children[index];
-      },
-      padding: EdgeInsets.all(0.0),
+          if (i.isOdd) {
+            return const DSDivider();
+          }
+          final int index = i ~/ 2;
+          return children[index];
+        },
+      ),
     );
   }
 }
 
-class DSPopoverMenuItem extends StatefulWidget {
-  final Widget? leading;
-  final Widget child;
-  final bool isTapClosePopover;
-  final Color activeBackground;
-  final Color background;
+/// 气泡弹出框选项
+class DSPopoverAction extends StatelessWidget {
+  /// 构造
+  const DSPopoverAction({
+    this.icon,
+    this.text,
+    this.onPress,
+    this.onLongPress,
+    this.textStyle,
+    this.buttonThemeData,
+    this.child,
+  });
 
-  const DSPopoverMenuItem(
-      {this.leading,
-      required this.child,
-      this.background = Colors.white,
-      this.activeBackground = const Color(0xFFd9d9d9),
-      this.isTapClosePopover = true});
+  /// 图标
+  final IconData? icon;
 
-  @override
-  State<StatefulWidget> createState() => DSPopoverMenuItemState();
-}
+  /// 文本
+  final String? text;
 
-class DSPopoverMenuItemState extends State<DSPopoverMenuItem> {
-  bool isDown = false;
+  /// 点击
+  final VoidCallback? onPress;
+
+  /// 长按
+  final VoidCallback? onLongPress;
+
+  /// 文本样式
+  final TextStyle? textStyle;
+
+  /// 按钮主题
+  final DSButtonThemeData? buttonThemeData;
+
+  /// 子元素
+  final Widget? child;
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> widgets = [];
-    if (widget.leading != null) {
-      widgets.add(Container(
-        padding: EdgeInsets.only(left: 5.0, right: 5.0),
-        width: 35.0,
-        height: 35.0,
-        child: IconTheme(
-            data: IconThemeData(color: Color(0xff007aff), size: 20.0),
-            child: widget.leading!),
-      ));
-    }
-    widgets.add(Expanded(
-        child: DefaultTextStyle(
-            style: TextStyle(color: Color(0xff007aff), fontSize: 17.0),
-            child: widget.child)));
-    return GestureDetector(
-      onTapDown: (detail) {
-        setState(() {
-          isDown = true;
-        });
-      },
-      onTapUp: (detail) {
-        if (isDown) {
-          setState(() {
-            isDown = false;
-          });
-          if (widget.isTapClosePopover) {
-            Navigator.of(context).pop();
+    final _scope = DSPopoverScope.of(context);
+    final _themeData = DSTheme.of(context);
+    final _popoverThemeData = DSPopoverTheme.of(context);
+    final _buttonThemeData = DSButtonThemeData(
+      buttonNormalTypeColor: _popoverThemeData.popoverActionTextColor,
+      buttonNormalTypeBackgroundColor: _popoverThemeData.popoverBackgroundColor,
+      buttonMediumSizeHeight: _popoverThemeData.popoverActionHeight,
+      buttonNormalTypeHighlightColor:
+          _popoverThemeData.popoverActionActiveColor,
+    ).merge(buttonThemeData);
+    final _textStyle = (_themeData.textThemeData.body ?? const TextStyle())
+        .copyWith(
+          fontSize: _popoverThemeData.popoverActionFontSize,
+          color: _popoverThemeData.popoverActionTextColor,
+        )
+        .merge(textStyle);
+    final hasIcon = icon != null;
+    return DSButtonTheme.merge(
+      data: _buttonThemeData,
+      child: DSButton(
+        mainAxisAlignment:
+            hasIcon ? MainAxisAlignment.start : MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.max,
+        round: false,
+        padding: _popoverThemeData.popoverActionPadding,
+        onPress: () async {
+          await _scope.cancel();
+          if (onPress != null) {
+            onPress!();
           }
-        }
-      },
-      onTapCancel: () {
-        if (isDown) {
-          setState(() {
-            isDown = false;
-          });
-        }
-      },
-      child: Container(
-        color: isDown ? widget.activeBackground : widget.background,
-        child: Padding(
-          padding: EdgeInsets.only(top: 2.5, bottom: 2.5),
-          child: Row(children: widgets),
-        ),
+        },
+        onLongPress: () async {
+          await _scope.cancel();
+          if (onLongPress != null) {
+            onLongPress!();
+          }
+        },
+        children: [
+          if (hasIcon)
+            Padding(
+              padding: _popoverThemeData.popoverActionMargin ?? EdgeInsets.zero,
+              child: DSIcon(
+                icon: icon,
+                size: _popoverThemeData.popoverActionIconSize,
+                color: _popoverThemeData.popoverActionIconColor,
+              ),
+            ),
+          DSText(data: text, style: _textStyle),
+        ],
       ),
     );
   }

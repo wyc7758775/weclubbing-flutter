@@ -5,9 +5,10 @@ part of 'popover.dart';
 class DSPopoverThemeData with Diagnosticable {
   ///
   DSPopoverThemeData({
+    this.popoverMaxWidth,
+    this.popoverMaxHeight,
     this.popoverArrowWidth,
     this.popoverArrowHeight,
-    this.popoverArrowRadius,
     this.popoverBorderRadius,
     this.popoverBorderColor,
     this.popoverBorderWidth,
@@ -15,6 +16,7 @@ class DSPopoverThemeData with Diagnosticable {
     this.popoverActionWidth,
     this.popoverActionHeight,
     this.popoverActionPadding,
+    this.popoverActionMargin,
     this.popoverActionIconSize,
     this.popoverActionIconColor,
     this.popoverActionFontSize,
@@ -24,18 +26,21 @@ class DSPopoverThemeData with Diagnosticable {
 
   /// 亮色
   const DSPopoverThemeData.light({
+    this.popoverMaxWidth = 164,
+    this.popoverMaxHeight = 248,
     this.popoverArrowWidth = 12,
     this.popoverArrowHeight = 6,
-    this.popoverArrowRadius = 0,
     this.popoverBorderRadius = 12,
     this.popoverBorderColor = const Color(0xFFF1F2F5),
     this.popoverBorderWidth = 0.5,
     this.popoverBackgroundColor = const Color(0xFFFFFFFF),
     this.popoverActionWidth = 164,
     this.popoverActionHeight = 48,
-    this.popoverActionPadding = const EdgeInsets.all(14),
+    this.popoverActionPadding =
+        const EdgeInsets.symmetric(vertical: 14, horizontal: 36),
     this.popoverActionIconSize = 20,
     this.popoverActionIconColor = const Color(0xFF27292B),
+    this.popoverActionMargin = const EdgeInsets.only(right: 16),
     this.popoverActionFontSize = 14,
     this.popoverActionTextColor = const Color(0xFF27292B),
     this.popoverActionActiveColor = const Color(0xFFF7F8FA),
@@ -43,16 +48,19 @@ class DSPopoverThemeData with Diagnosticable {
 
   /// 暗色
   const DSPopoverThemeData.dark({
+    this.popoverMaxWidth = 164,
+    this.popoverMaxHeight = 248,
     this.popoverArrowWidth = 12,
     this.popoverArrowHeight = 6,
-    this.popoverArrowRadius = 0,
     this.popoverBorderRadius = 12,
     this.popoverBorderColor = const Color(0xFFF1F2F5),
     this.popoverBorderWidth = 0.5,
     this.popoverBackgroundColor = const Color(0xFFFFFFFF),
     this.popoverActionWidth = 164,
     this.popoverActionHeight = 48,
-    this.popoverActionPadding = const EdgeInsets.all(14),
+    this.popoverActionPadding =
+        const EdgeInsets.symmetric(vertical: 14, horizontal: 36),
+    this.popoverActionMargin = const EdgeInsets.only(right: 16),
     this.popoverActionIconSize = 20,
     this.popoverActionIconColor = const Color(0xFF27292B),
     this.popoverActionFontSize = 14,
@@ -60,14 +68,17 @@ class DSPopoverThemeData with Diagnosticable {
     this.popoverActionActiveColor = const Color(0xFFF7F8FA),
   });
 
+  /// 最大宽度
+  final double? popoverMaxWidth;
+
+  /// 最大高度
+  final double? popoverMaxHeight;
+
   /// 箭头宽度
   final double? popoverArrowWidth;
 
   /// 箭头高度
   final double? popoverArrowHeight;
-
-  /// 箭头圆角
-  final double? popoverArrowRadius;
 
   /// 圆角
   final double? popoverBorderRadius;
@@ -90,6 +101,9 @@ class DSPopoverThemeData with Diagnosticable {
   /// 选项内边距
   final EdgeInsets? popoverActionPadding;
 
+  /// 选项图标外边距
+  final EdgeInsets? popoverActionMargin;
+
   /// 选项图标大小
   final double? popoverActionIconSize;
 
@@ -107,9 +121,10 @@ class DSPopoverThemeData with Diagnosticable {
 
   /// 复制
   DSPopoverThemeData copyWith({
+    double? popoverMaxWidth,
+    double? popoverMaxHeight,
     double? popoverArrowWidth,
     double? popoverArrowHeight,
-    double? popoverArrowRadius,
     double? popoverBorderRadius,
     Color? popoverBorderColor,
     double? popoverBorderWidth,
@@ -117,6 +132,7 @@ class DSPopoverThemeData with Diagnosticable {
     double? popoverActionWidth,
     double? popoverActionHeight,
     EdgeInsets? popoverActionPadding,
+    EdgeInsets? popoverActionMargin,
     double? popoverActionIconSize,
     Color? popoverActionIconColor,
     double? popoverActionFontSize,
@@ -124,9 +140,10 @@ class DSPopoverThemeData with Diagnosticable {
     Color? popoverActionActiveColor,
   }) {
     return DSPopoverThemeData(
+      popoverMaxWidth: popoverMaxWidth ?? this.popoverMaxWidth,
+      popoverMaxHeight: popoverMaxHeight ?? this.popoverMaxHeight,
       popoverArrowWidth: popoverArrowWidth ?? this.popoverArrowWidth,
       popoverArrowHeight: popoverArrowHeight ?? this.popoverArrowHeight,
-      popoverArrowRadius: popoverArrowRadius ?? this.popoverArrowRadius,
       popoverBorderRadius: popoverBorderRadius ?? this.popoverBorderRadius,
       popoverBorderColor: popoverBorderColor ?? this.popoverBorderColor,
       popoverBorderWidth: popoverBorderWidth ?? this.popoverBorderWidth,
@@ -135,6 +152,7 @@ class DSPopoverThemeData with Diagnosticable {
       popoverActionWidth: popoverActionWidth ?? this.popoverActionWidth,
       popoverActionHeight: popoverActionHeight ?? this.popoverActionHeight,
       popoverActionPadding: popoverActionPadding ?? this.popoverActionPadding,
+      popoverActionMargin: popoverActionMargin ?? this.popoverActionMargin,
       popoverActionIconSize:
           popoverActionIconSize ?? this.popoverActionIconSize,
       popoverActionIconColor:
@@ -151,9 +169,10 @@ class DSPopoverThemeData with Diagnosticable {
   /// 合并
   DSPopoverThemeData merge(DSPopoverThemeData? other) {
     return copyWith(
+      popoverMaxWidth: other?.popoverMaxWidth,
+      popoverMaxHeight: other?.popoverMaxHeight,
       popoverArrowWidth: other?.popoverArrowWidth,
       popoverArrowHeight: other?.popoverArrowHeight,
-      popoverArrowRadius: other?.popoverArrowRadius,
       popoverBorderRadius: other?.popoverBorderRadius,
       popoverBorderColor: other?.popoverBorderColor,
       popoverBorderWidth: other?.popoverBorderWidth,
@@ -161,6 +180,7 @@ class DSPopoverThemeData with Diagnosticable {
       popoverActionWidth: other?.popoverActionWidth,
       popoverActionHeight: other?.popoverActionHeight,
       popoverActionPadding: other?.popoverActionPadding,
+      popoverActionMargin: other?.popoverActionMargin,
       popoverActionIconSize: other?.popoverActionIconSize,
       popoverActionIconColor: other?.popoverActionIconColor,
       popoverActionFontSize: other?.popoverActionFontSize,
@@ -174,12 +194,12 @@ class DSPopoverThemeData with Diagnosticable {
   static DSPopoverThemeData lerp(
       DSPopoverThemeData? a, DSPopoverThemeData? b, double t) {
     return DSPopoverThemeData(
+      popoverMaxWidth: lerpDouble(a?.popoverMaxWidth, b?.popoverMaxWidth, t),
+      popoverMaxHeight: lerpDouble(a?.popoverMaxHeight, b?.popoverMaxHeight, t),
       popoverArrowWidth:
           lerpDouble(a?.popoverArrowWidth, b?.popoverArrowWidth, t),
       popoverArrowHeight:
           lerpDouble(a?.popoverArrowHeight, b?.popoverArrowHeight, t),
-      popoverArrowRadius:
-          lerpDouble(a?.popoverArrowRadius, b?.popoverArrowRadius, t),
       popoverBorderRadius:
           lerpDouble(a?.popoverBorderRadius, b?.popoverBorderRadius, t),
       popoverBorderColor:
@@ -194,6 +214,8 @@ class DSPopoverThemeData with Diagnosticable {
           lerpDouble(a?.popoverActionHeight, b?.popoverActionHeight, t),
       popoverActionPadding:
           EdgeInsets.lerp(a?.popoverActionPadding, b?.popoverActionPadding, t),
+      popoverActionMargin:
+          EdgeInsets.lerp(a?.popoverActionMargin, b?.popoverActionMargin, t),
       popoverActionIconSize:
           lerpDouble(a?.popoverActionIconSize, b?.popoverActionIconSize, t),
       popoverActionIconColor:
@@ -210,9 +232,10 @@ class DSPopoverThemeData with Diagnosticable {
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
+      popoverMaxWidth,
+      popoverMaxHeight,
       popoverArrowWidth,
       popoverArrowHeight,
-      popoverArrowRadius,
       popoverBorderRadius,
       popoverBorderColor,
       popoverBorderWidth,
@@ -220,6 +243,7 @@ class DSPopoverThemeData with Diagnosticable {
       popoverActionWidth,
       popoverActionHeight,
       popoverActionPadding,
+      popoverActionMargin,
       popoverActionIconSize,
       popoverActionIconColor,
       popoverActionFontSize,
@@ -234,9 +258,10 @@ class DSPopoverThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSPopoverThemeData &&
+        other.popoverMaxWidth == popoverMaxWidth &&
+        other.popoverMaxHeight == popoverMaxHeight &&
         other.popoverArrowWidth == popoverArrowWidth &&
         other.popoverArrowHeight == popoverArrowHeight &&
-        other.popoverArrowRadius == popoverArrowRadius &&
         other.popoverBorderRadius == popoverBorderRadius &&
         other.popoverBorderColor == popoverBorderColor &&
         other.popoverBorderWidth == popoverBorderWidth &&
@@ -244,6 +269,7 @@ class DSPopoverThemeData with Diagnosticable {
         other.popoverActionWidth == popoverActionWidth &&
         other.popoverActionHeight == popoverActionHeight &&
         other.popoverActionPadding == popoverActionPadding &&
+        other.popoverActionMargin == popoverActionMargin &&
         other.popoverActionIconSize == popoverActionIconSize &&
         other.popoverActionIconColor == popoverActionIconColor &&
         other.popoverActionFontSize == popoverActionFontSize &&
@@ -255,13 +281,16 @@ class DSPopoverThemeData with Diagnosticable {
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<double>(
+        'popoverMaxWidth', popoverMaxWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'popoverMaxHeight', popoverMaxHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
         'popoverArrowWidth', popoverArrowWidth,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
         'popoverArrowHeight', popoverArrowHeight,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverArrowRadius', popoverArrowRadius,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
         'popoverBorderRadius', popoverBorderRadius,
@@ -283,6 +312,9 @@ class DSPopoverThemeData with Diagnosticable {
         defaultValue: null));
     properties.add(DiagnosticsProperty<EdgeInsets>(
         'popoverActionPadding', popoverActionPadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'popoverActionMargin', popoverActionMargin,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
         'popoverActionIconSize', popoverActionIconSize,

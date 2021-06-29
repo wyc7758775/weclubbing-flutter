@@ -204,7 +204,7 @@ class _DSGridState extends State<DSGrid> {
   }
 }
 
-/// 作用于
+/// 作用域
 class DSGridScope extends InheritedWidget {
   /// 构造
   const DSGridScope({
