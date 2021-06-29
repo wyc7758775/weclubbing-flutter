@@ -1,9 +1,9 @@
-part  of 'popover_button.dart';
+part of 'popover.dart';
 
-class CupertinoPopoverMenuList extends StatelessWidget {
+class DSPopoverMenuList extends StatelessWidget {
   final List<Widget> children;
 
-  const CupertinoPopoverMenuList({this.children = const []});
+  const DSPopoverMenuList({this.children = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -25,27 +25,25 @@ class CupertinoPopoverMenuList extends StatelessWidget {
   }
 }
 
-class CupertinoPopoverMenuItem extends StatefulWidget {
+class DSPopoverMenuItem extends StatefulWidget {
   final Widget? leading;
   final Widget child;
-  final BoolCallback? onTap;
   final bool isTapClosePopover;
   final Color activeBackground;
   final Color background;
 
-  const CupertinoPopoverMenuItem(
+  const DSPopoverMenuItem(
       {this.leading,
       required this.child,
-      this.onTap,
       this.background = Colors.white,
       this.activeBackground = const Color(0xFFd9d9d9),
       this.isTapClosePopover = true});
 
   @override
-  State<StatefulWidget> createState() => CupertinoPopoverMenuItemState();
+  State<StatefulWidget> createState() => DSPopoverMenuItemState();
 }
 
-class CupertinoPopoverMenuItemState extends State<CupertinoPopoverMenuItem> {
+class DSPopoverMenuItemState extends State<DSPopoverMenuItem> {
   bool isDown = false;
 
   @override
@@ -76,9 +74,6 @@ class CupertinoPopoverMenuItemState extends State<CupertinoPopoverMenuItem> {
           setState(() {
             isDown = false;
           });
-          if (widget.onTap != null && widget.onTap!()) {
-            return;
-          }
           if (widget.isTapClosePopover) {
             Navigator.of(context).pop();
           }

@@ -37,9 +37,9 @@ enum DSOverlayBackButtonBehavior {
   close
 }
 
-/// 请不要调整顺序!!
-/// 前面是主方向,后面是对齐比如
-/// topLeft,就是希望在上面,并且左对齐目标
+/// 期望方向
+/// 前面是主方向，后面是对齐比如
+/// topLeft，就是希望在上面,并且左对齐目标
 enum DSOverlayPreferDirection {
   ///
   topLeft,

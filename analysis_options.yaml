@@ -30,7 +30,7 @@ analyzer:
     - "resources/**"
     - "**/*.g.dart"
     - "**/*.gr.dart"
-    - "**/intl_*.dart"
+    # - "**/intl_*.dart"
     - "**/*.get_x_route.dart"
     -
       # Rules are in the same order (alphabetically) as documented at http://dart-lang.github.io/linter/lints

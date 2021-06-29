@@ -21,7 +21,7 @@ class DSOverlayManager extends StatefulWidget {
   const DSOverlayManager({Key? key, required this.child}) : super(key: key);
 
   @override
-  DSOverlayManagerState createState() => DSOverlayManagerState();
+  _DSOverlayManagerState createState() => _DSOverlayManagerState();
 }
 
 class _IndexWidget extends StatelessWidget {
@@ -39,7 +39,7 @@ class _IndexWidget extends StatelessWidget {
 }
 
 ///
-class DSOverlayManagerState extends State<DSOverlayManager> {
+class _DSOverlayManagerState extends State<DSOverlayManager> {
   final Map<String, Map<UniqueKey, _IndexWidget>> _map =
       <String, Map<UniqueKey, _IndexWidget>>{};
 
@@ -75,16 +75,19 @@ class DSOverlayManagerState extends State<DSOverlayManager> {
         initStateCallback: () {
           _pending.remove(key);
         },
-        child: widget,
-      );
-
-      // ignore: parameter_assignments
-      widget = ProxyDispose(
         disposeCallback: () {
           _map[groupKey]?.remove(key);
         },
         child: widget,
       );
+
+      // ignore: parameter_assignments
+      // widget = DSOverlayProxyDispose(
+      //   disposeCallback: () {
+      //     _map[groupKey]?.remove(key);
+      //   },
+      //   child: widget,
+      // );
       _map[groupKey]![key] = _IndexWidget(
         key: uniqueKey,
         index: ++_nextAddIndex,

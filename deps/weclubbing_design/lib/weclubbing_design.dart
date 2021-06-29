@@ -199,7 +199,7 @@ export 'widgets/divider/divider.dart';
 // export 'widgets/progress/progress_theme.dart';
 
 /// PopOver 气泡
-export 'widgets/popover/popover_button.dart';
+export 'widgets/popover/popover.dart';
 
 // /// Skeleton 骨架屏
 // export 'widgets/skeleton/skeleton.dart';

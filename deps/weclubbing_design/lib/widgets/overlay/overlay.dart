@@ -319,13 +319,13 @@ class DSOverlay {
   ///
   /// [targetContext] 目标Widget(一般是一个按钮)，使用上一般会使用[Builder]包裹，来获取到BuildContext
   ///
-  /// [target]，该偏移是以屏幕左上角为原点来计算的
+  /// [target] 该偏移是以屏幕左上角为原点来计算的
   ///
-  /// [target]和[targetContext] 只能二选一
+  /// [target] 和 [targetContext] 只能二选一
   ///
-  /// [verticalOffset] 垂直偏移跟[preferDirection]有关，根据不同的方向会作用在不用的方向上
+  /// [verticalOffset] 垂直偏移跟 [preferDirection] 有关，根据不同的方向会作用在不用的方向上
   ///
-  /// [horizontalOffset] 水平偏移跟[preferDirection]有关，根据不同的方向会作用在不用的方向上
+  /// [horizontalOffset] 水平偏移跟 [preferDirection] 有关，根据不同的方向会作用在不用的方向上
   ///
   /// [preferDirection] 偏好方向,如果在空间允许的情况下，会偏向显示在那边
   ///
@@ -453,7 +453,7 @@ class DSOverlay {
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
   }) {
-    AnimationController? controller = _createAnimationController(
+    final controller = _createAnimationController(
       animationDuration,
       reverseDuration: animationReverseDuration,
     );
@@ -471,34 +471,36 @@ class DSOverlay {
       ignoreContentClick: ignoreContentClick,
       onCloseStart: () async {
         onCloseStart?.call();
-        await controller?.reverse();
+        await controller.reverse();
       },
       onClose: onClose,
       onCloseEnd: onCloseEnd,
       duration: duration,
       wrapBuilder: (cancel, child) => DSOverlayProxyInitState(
         initStateCallback: () {
-          assert(!controller!.isAnimating);
-          controller!.forward();
+          controller.forward();
         },
-        child: ProxyDispose(
-          disposeCallback: () {
-            controller!.dispose();
-            controller = null;
-          },
-          child: child,
-        ),
+        disposeCallback: () {
+          controller.dispose();
+        },
+        child: child,
+        // DSOverlayProxyDispose(
+        //   disposeCallback: () {
+        //     controller.dispose();
+        //   },
+        //   child: child,
+        // ),
       ),
       builder: (cancel) => contentAnimation != null
           ? contentAnimation(
-              controller!,
+              controller,
               cancel,
               builder(cancel),
             )
           : builder(cancel),
       maskBuilder: (cancel, child) => maskAnimation != null
           ? maskAnimation(
-              controller!,
+              controller,
               cancel,
               child,
             )
@@ -642,9 +644,35 @@ class DSOverlay {
       groupKey: groupKey,
       key: key,
       builder: (_) {
+        final maskContainer = Container(
+          width: double.infinity,
+          height: double.infinity,
+          color: maskColor,
+        );
+        final child = Stack(
+          children: <Widget>[
+            Listener(
+              onPointerDown: clickClose ? (_) => dismissFunc() : null,
+              behavior: allowClick
+                  ? HitTestBehavior.translucent
+                  : HitTestBehavior.opaque,
+              child: const SizedBox.expand(),
+            ),
+            IgnorePointer(
+              child: maskBuilder != null
+                  ? maskBuilder(dismissFunc, maskContainer)
+                  : maskContainer,
+            ),
+            IgnorePointer(
+              ignoring: ignoreContentClick,
+              child: builder(dismissFunc),
+            ),
+          ],
+        );
         return DSOverlayKeyboardSafeArea(
           enable: enableKeyboardSafeArea,
-          child: ProxyDispose(
+          child: DSOverlayProxyInitState(
+            initStateCallback: () {},
             disposeCallback: () {
               cache.remove(dismissFunc);
               if (observerProxy != null) {
@@ -654,39 +682,8 @@ class DSOverlay {
               onClose?.call();
               unRegisterFunc?.call();
             },
-            child: Builder(
-              builder: (BuildContext context) {
-                final TextStyle textStyle =
-                    DSTheme.of(context).textThemeData.body ?? const TextStyle();
-                final child = DefaultTextStyle(
-                  style: textStyle,
-                  child: Stack(
-                    children: <Widget>[
-                      Listener(
-                        onPointerDown: clickClose ? (_) => dismissFunc() : null,
-                        behavior: allowClick
-                            ? HitTestBehavior.translucent
-                            : HitTestBehavior.opaque,
-                        child: const SizedBox.expand(),
-                      ),
-                      IgnorePointer(
-                        child: maskBuilder != null
-                            ? maskBuilder(
-                                dismissFunc, Container(color: maskColor))
-                            : Container(color: maskColor),
-                      ),
-                      IgnorePointer(
-                        ignoring: ignoreContentClick,
-                        child: builder(dismissFunc),
-                      ),
-                    ],
-                  ),
-                );
-                return wrapBuilder != null
-                    ? wrapBuilder(dismissFunc, child)
-                    : child;
-              },
-            ),
+            child:
+                wrapBuilder != null ? wrapBuilder(dismissFunc, child) : child,
           ),
         );
       },
