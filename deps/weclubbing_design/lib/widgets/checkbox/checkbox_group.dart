@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-// import '../view/view_styles_types.dart';
 
 import 'checkbox.dart';
 import 'checkbox_group_styles.dart';
@@ -20,7 +19,7 @@ class DSCheckboxGroup extends StatefulWidget {
   })  : assert(children != null),
         assert((checkList ?? []).length == 0 ||
             ((children ?? []).length == (checkList ?? []).length)),
-        assert(children is List<DSCheckBox>),
+        assert(children is List<DSCheckbox>),
         super(key: key);
 
   ///最大可选 默认为0，不限制
@@ -33,7 +32,7 @@ class DSCheckboxGroup extends StatefulWidget {
   List<bool>? checkList;
 
   ///子组件
-  List<DSCheckBox>? children;
+  List<DSCheckbox>? children;
 
   ///复选框方向
   Axis direction;
@@ -67,7 +66,7 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
   Widget build(BuildContext context) {
     if (widget.checkList == null) {
       widget.checkList = [];
-      for (final DSCheckBox checkbox in widget.children ?? []) {
+      for (final DSCheckbox checkbox in widget.children ?? []) {
         widget.checkList?.add(checkbox.value);
       }
     }
@@ -75,47 +74,49 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
     final List<Widget> list = [];
 
     for (var i = 0; i < (widget.children ?? []).length; i++) {
-      final DSCheckBox item = (widget.children ?? [])[i];
+      final DSCheckbox item = (widget.children ?? [])[i];
 
       item.value = (widget.checkList ?? [])[i];
 
       list.add(
-        DSCheckBox(
+        DSCheckbox(
           title: item.title,
           direction: item.direction,
-          // labelDisabled: item.labelDisabled,
-          // normalIcon: item.normalIcon,
+          padding: item.padding,
           value: item.value,
-          // isDisable: true,
-          // checkedIcon: item.checkedIcon,
+          mainAxisSize: item.mainAxisSize,
+          isDisable: item.isDisable,
+          activeView: item.activeView,
+          unActiveView: item.unActiveView,
+          disableView: item.disableView,
           onChanged: (value) {
-            // if (value ?? false) {
-            //   if ((widget.max ?? 0) > 0) {
-            //     int count = 0;
-            //     (widget.checkList ?? []).map((check) {
-            //       if (check ?? false) {
-            //         count++;
-            //       }
-            //     }).toList();
-            //
-            //     if (count >= (widget.max ?? 0)) {
-            //       item.value = false;
-            //       setState(() {});
-            //     } else {
-            //       (widget.checkList ?? [])[i] = value;
-            //     }
-            //   } else {
-            //     (widget.checkList ?? [])[i] = value;
-            //   }
-            // } else {
-            //
-            // }
-            (widget.checkList ?? [])[i] = value!;
+            if (value ?? false) {
+              if ((widget.max ?? 0) > 0) {
+                int count = 0;
+                (widget.checkList ?? []).map((check) {
+                  if (check) {
+                    count++;
+                  }
+                }).toList();
 
+                if (count >= (widget.max ?? 0)) {
+                  item.value = false;
+                  setState(() {});
+                } else {
+                  (widget.checkList ?? [])[i] = value!;
+                }
+              } else {
+                (widget.checkList ?? [])[i] = value!;
+              }
+            } else {
+              (widget.checkList ?? [])[i] = value!;
+            }
+            // (widget.checkList ?? [])[i] = value!;
+            //
             widget.onChanged != null
                 ? widget.onChanged!(widget.checkList)
                 : null;
-            setState(() {});
+            // setState(() {});
           },
         ),
       );

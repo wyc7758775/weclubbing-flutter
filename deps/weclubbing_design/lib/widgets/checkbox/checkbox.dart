@@ -9,12 +9,11 @@ enum CheckBoxDirection {
   right,
 }
 
-class DSCheckBox extends StatefulWidget {
+class DSCheckbox extends StatefulWidget {
   ///
-  DSCheckBox({
+  DSCheckbox({
     Key? key,
     this.title,
-    this.subTitle,
     this.direction = CheckBoxDirection.left,
     this.padding,
     this.value = false,
@@ -28,9 +27,6 @@ class DSCheckBox extends StatefulWidget {
 
   /// 标题
   Widget? title;
-
-  /// 副标题
-  String? subTitle;
 
   /// 图标方向
   CheckBoxDirection? direction;
@@ -60,10 +56,10 @@ class DSCheckBox extends StatefulWidget {
   Widget? disableView;
 
   @override
-  _DSCheckBoxState createState() => _DSCheckBoxState();
+  _DSCheckboxState createState() => _DSCheckboxState();
 }
 
-class _DSCheckBoxState extends State<DSCheckBox> {
+class _DSCheckboxState extends State<DSCheckbox> {
   ///
   Widget point() {
     if (widget.isDisable!) {
