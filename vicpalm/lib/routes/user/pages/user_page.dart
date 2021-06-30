@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
@@ -41,8 +42,8 @@ class UserPage extends GetView<UserController> {
                     : '...',
               ),
             ),
-            RaisedButton(
-              onPressed: back,
+            DSButton(
+              onPress: back,
               child: Text('back'.tr),
             ),
           ],

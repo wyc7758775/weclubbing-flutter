@@ -1,3 +1,5 @@
+// ignore_for_file: file_names
+
 // import 'package:com_weclubbing_vicpalm/design_widgets/l10n/intl_zh_CN.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/l10n/intl_zh_CN.dart';

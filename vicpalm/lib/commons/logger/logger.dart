@@ -24,7 +24,7 @@ class Logger {
   /// verbose 消息
   void verbose(
     dynamic message, {
-    dynamic? error,
+    dynamic error,
     StackTrace? stackTrace,
     bool showInRelease = false,
   }) {
@@ -37,7 +37,7 @@ class Logger {
   /// debug 消息
   void debug(
     dynamic message, {
-    dynamic? error,
+    dynamic error,
     StackTrace? stackTrace,
     bool showInRelease = false,
   }) {
@@ -50,7 +50,7 @@ class Logger {
   /// info 消息
   void info(
     dynamic message, {
-    dynamic? error,
+    dynamic error,
     StackTrace? stackTrace,
     bool showInRelease = false,
   }) {
@@ -63,7 +63,7 @@ class Logger {
   /// warn 消息
   void warn(
     dynamic message, {
-    dynamic? error,
+    dynamic error,
     StackTrace? stackTrace,
     bool showInRelease = false,
   }) {
@@ -76,7 +76,7 @@ class Logger {
   /// error 消息
   void error(
     dynamic message, {
-    dynamic? error,
+    dynamic error,
     StackTrace? stackTrace,
     bool showInRelease = false,
   }) {

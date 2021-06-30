@@ -147,7 +147,7 @@ class UserInfoModel {
   num? score;
 
   ///
-  dynamic? commentTags;
+  dynamic commentTags;
 
   ///
   String? unionid;
@@ -162,13 +162,13 @@ class UserInfoModel {
   String? jsapiOpenId;
 
   ///
-  dynamic? merchantCode;
+  dynamic merchantCode;
 
   ///
-  dynamic? merchantTagCode;
+  dynamic merchantTagCode;
 
   ///
-  dynamic? merchantTagName;
+  dynamic merchantTagName;
 
   ///
   num? smsRemind;
@@ -177,7 +177,7 @@ class UserInfoModel {
   num? promoter;
 
   ///
-  dynamic? promoterCode;
+  dynamic promoterCode;
 
   ///
   num? merchantPermissions;
@@ -186,19 +186,19 @@ class UserInfoModel {
   num? offlinePayment;
 
   ///
-  dynamic? stepInfo;
+  dynamic stepInfo;
 
   ///
-  dynamic? merchantType;
+  dynamic merchantType;
 
   ///
   num? merchantTypeStatus;
 
   ///
-  dynamic? merchantTypeAudit;
+  dynamic merchantTypeAudit;
 
   ///
-  dynamic? mainStoreCode;
+  dynamic mainStoreCode;
 
   ///
   num? merchant;
@@ -307,7 +307,7 @@ class UserInfoModel {
   });
 
   ///
-  factory UserInfoModel.fromJson(Map<String, dynamic> json) =>
+  factory UserInfoModel.fromJson(Map<String, dynamic>? json) =>
       json != null ? _$UserInfoModelFromJson(json) : UserInfoModel();
 
   ///
@@ -336,52 +336,52 @@ class CertListDataModel {
   String? type;
 
   ///
-  dynamic? name;
+  dynamic name;
 
   ///
-  dynamic? urls;
+  dynamic urls;
 
   ///
   String? url;
 
   ///
-  dynamic? memo;
+  dynamic memo;
 
   ///
-  dynamic? operatorId;
+  dynamic operatorId;
 
   ///
-  dynamic? operatorTime;
+  dynamic operatorTime;
 
   ///
   num? audit;
 
   ///
-  dynamic? validST;
+  dynamic validST;
 
   ///
-  dynamic? validET;
+  dynamic validET;
 
   ///
-  dynamic? batchCode;
+  dynamic batchCode;
 
   ///
-  dynamic? bankCardData;
+  dynamic bankCardData;
 
   ///
-  dynamic? corpName;
+  dynamic corpName;
 
   ///
-  dynamic? corpIdCard;
+  dynamic corpIdCard;
 
   ///
-  dynamic? corpIdCardPic;
+  dynamic corpIdCardPic;
 
   ///
-  dynamic? corpValidST;
+  dynamic corpValidST;
 
   ///
-  dynamic? corpValidET;
+  dynamic corpValidET;
 
   ///
   CertListDataModel({

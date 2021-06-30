@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -54,8 +56,8 @@ class SignInPage extends GetView<SignController> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            RaisedButton(
-                onPressed: signIn,
+            DSButton(
+                onPress: signIn,
                 child: Obx(
                   () => Text(
                     // 'sign_in'.tr,
@@ -65,12 +67,12 @@ class SignInPage extends GetView<SignController> {
                         : 'sign_in'.tr)!,
                   ),
                 )),
-            RaisedButton(
-              onPressed: signOut,
+            DSButton(
+              onPress: signOut,
               child: Text('sign_out'.tr),
             ),
-            RaisedButton(
-              onPressed: back,
+            DSButton(
+              onPress: back,
               child: Text('back'.tr),
             ),
           ],

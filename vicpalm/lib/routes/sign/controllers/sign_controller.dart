@@ -45,7 +45,7 @@ class SignController extends GetxController {
 
   /// 是否登录
   bool get isSignIn {
-    return signInData.value != null && signInData.value.id != null;
+    return signInData.value.id != null;
   }
 
   /// 登录数据解密后得到salt

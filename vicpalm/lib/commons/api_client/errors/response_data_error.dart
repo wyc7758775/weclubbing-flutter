@@ -7,7 +7,7 @@ class ResponseDataError extends DioError {
     required RequestOptions requestOptions,
     Response? response,
     DioErrorType type = DioErrorType.other,
-    dynamic? error,
+    dynamic error,
   }) : super(
           requestOptions: requestOptions,
           response: response,

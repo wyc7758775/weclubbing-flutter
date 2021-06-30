@@ -33,8 +33,8 @@ class AppConfig {
 
   /// 设计稿尺寸
   static const screenDesignSize = ScreenDesignSize(
-    width: 375.0,
-    height: 667.0,
-    pixelRatio: 2.0,
-  );
+      // width: 375.0,
+      // height: 667.0,
+      // pixelRatio: 2.0,
+      );
 }

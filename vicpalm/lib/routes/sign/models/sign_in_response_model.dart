@@ -63,7 +63,7 @@ class SignInModel {
   String? headimg;
 
   ///
-  dynamic? email;
+  dynamic email;
 
   ///
   num? birthday;
@@ -75,7 +75,7 @@ class SignInModel {
   String? credentials;
 
   ///
-  dynamic? creatorId;
+  dynamic creatorId;
 
   ///
   String? sno;
@@ -87,10 +87,10 @@ class SignInModel {
   String? salt;
 
   ///
-  dynamic? token;
+  dynamic token;
 
   ///
-  dynamic? refreshToken;
+  dynamic refreshToken;
 
   ///
   bool? enable;
