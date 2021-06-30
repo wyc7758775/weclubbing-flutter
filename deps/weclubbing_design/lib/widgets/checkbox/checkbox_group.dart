@@ -81,7 +81,7 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
       list.add(
         DSCheckbox(
           title: item.title,
-          direction: item.direction,
+          labelDirection: item.labelDirection,
           padding: item.padding,
           value: item.value,
           mainAxisSize: item.mainAxisSize,
@@ -124,13 +124,11 @@ class DSCheckboxGroupState extends State<DSCheckboxGroup> {
 
     if (widget.direction == Axis.horizontal) {
       return Wrap(
-        // children: widget.children ?? [],
         children: list,
       );
     } else {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        // children: widget.children ?? [],
         children: list,
       );
     }

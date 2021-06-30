@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
+import 'package:weclubbing_design/widgets/radio/radio.dart';
 import 'package:weclubbing_design/widgets/radio/radio_group.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
@@ -8,6 +10,10 @@ import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 ///单选框示例
 class RadioExample extends GetView<dynamic> {
+  bool checkBoxValueA = true;
+
+  final List<String> temp = ["1", "2", "3", "4", "5"];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,10 +28,39 @@ class RadioExample extends GetView<dynamic> {
             const Text(
               "水平排列",
             ),
-            // DSRadioGroup(
-            //   direction: DSRadioGroupDirection.horizontal,
-            //   optionList: ["单选框1", "单选框2"],
-            // ),
+            DSRadio(
+              value: checkBoxValueA,
+              onChanged: (value) {
+                checkBoxValueA = value!;
+              },
+              title: const Text(
+                "icon",
+                overflow: TextOverflow.ellipsis,
+              ),
+              // isDisable: true,
+              // direction: CheckBoxDirection.right,
+            ),
+            DSRadio(
+              value: checkBoxValueA,
+              onChanged: (value) {
+                checkBoxValueA = value!;
+              },
+              title: const Icon(Icons.home),
+              // isDisable: true,
+              // direction: CheckBoxDirection.right,
+            ),
+            Text(
+              "单选框组",
+            ),
+            DSRadioGroup(
+              direction: Axis.horizontal,
+              onChange: (value) {
+                print('print 17:40: ${temp[value!]}');
+              },
+              labelDirection: CheckerLabelDirection.left,
+              optionList: temp,
+              // isDisable: true,
+            ),
             // const Text(
             //   "禁用状态",
             // ),

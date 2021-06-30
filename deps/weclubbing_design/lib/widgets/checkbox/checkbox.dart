@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// 方向
-enum CheckBoxDirection {
+enum CheckerLabelDirection {
   /// 左边
   left,
 
@@ -14,7 +14,7 @@ class DSCheckbox extends StatefulWidget {
   DSCheckbox({
     Key? key,
     this.title,
-    this.direction = CheckBoxDirection.left,
+    this.labelDirection = CheckerLabelDirection.left,
     this.padding,
     this.value = false,
     this.onChanged,
@@ -29,7 +29,7 @@ class DSCheckbox extends StatefulWidget {
   Widget? title;
 
   /// 图标方向
-  CheckBoxDirection? direction;
+  CheckerLabelDirection? labelDirection;
 
   /// 边距
   EdgeInsetsGeometry? padding;
@@ -108,7 +108,7 @@ class _DSCheckboxState extends State<DSCheckbox> {
             ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          textDirection: widget.direction == CheckBoxDirection.left
+          textDirection: widget.labelDirection == CheckerLabelDirection.left
               ? TextDirection.ltr
               : TextDirection.rtl,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,8 +118,12 @@ class _DSCheckboxState extends State<DSCheckbox> {
               Flexible(
                 child: Padding(
                   padding: EdgeInsets.only(
-                    left: widget.direction == CheckBoxDirection.left ? 8 : 0,
-                    right: widget.direction == CheckBoxDirection.right ? 8 : 0,
+                    left: widget.labelDirection == CheckerLabelDirection.left
+                        ? 8
+                        : 0,
+                    right: widget.labelDirection == CheckerLabelDirection.right
+                        ? 8
+                        : 0,
                   ),
                   child: widget.title,
                 ),
@@ -128,8 +132,12 @@ class _DSCheckboxState extends State<DSCheckbox> {
               Expanded(
                 child: Padding(
                   padding: EdgeInsets.only(
-                    left: widget.direction == CheckBoxDirection.left ? 8 : 0,
-                    right: widget.direction == CheckBoxDirection.right ? 8 : 0,
+                    left: widget.labelDirection == CheckerLabelDirection.left
+                        ? 8
+                        : 0,
+                    right: widget.labelDirection == CheckerLabelDirection.right
+                        ? 8
+                        : 0,
                   ),
                   child: widget.title,
                 ),
