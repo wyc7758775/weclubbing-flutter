@@ -1,0 +1,40 @@
+import 'dart:io';
+
+import 'package:com_weclubbing_vicpalm/commons/screen/screen.dart';
+
+/// 应用设置
+class AppConfig {
+  /// 单例
+  factory AppConfig() {
+    _singleton ??= AppConfig._();
+    return _singleton!;
+  }
+
+  /// 单例
+  static AppConfig? _singleton;
+
+  /// 构造
+  AppConfig._();
+
+  /// 应用名称
+  static const String appName = 'weclubbing';
+
+  /// 应用描述
+  static const String appDescription = 'weclubbing';
+
+  /// 区分app和小程序标识
+  static const client = 'js.rn';
+
+  /// 区分平台标识
+  static String platform = Platform.operatingSystem;
+
+  /// 区分行业APP标识
+  static const industry = 'vicpalm';
+
+  /// 设计稿尺寸
+  static const screenDesignSize = ScreenDesignSize(
+    width: 375.0,
+    height: 667.0,
+    pixelRatio: 2.0,
+  );
+}
