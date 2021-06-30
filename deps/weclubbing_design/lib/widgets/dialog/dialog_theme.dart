@@ -248,6 +248,7 @@ class DSDialogThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSDialogThemeData lerp(
       DSDialogThemeData? a, DSDialogThemeData? b, double t) {
     return DSDialogThemeData(

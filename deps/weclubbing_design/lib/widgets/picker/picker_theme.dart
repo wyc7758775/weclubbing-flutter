@@ -144,6 +144,7 @@ class DSPickerThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSPickerThemeData lerp(
       DSPickerThemeData? a, DSPickerThemeData? b, double t) {
     return DSPickerThemeData(

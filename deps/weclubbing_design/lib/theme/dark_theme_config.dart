@@ -185,7 +185,7 @@ ThemeComponents _themeComponents(
         ThemeColors _themeColors, ThemeBase _themeBase) =>
     ThemeComponents(
       /// Basic Components(基础组件)
-      iconTheme: DSIconThemeData(
+      iconTheme: const DSIconThemeData(
         iconSize12: 12.0,
         iconSize16: 16.0,
         iconSize20: 20.0,

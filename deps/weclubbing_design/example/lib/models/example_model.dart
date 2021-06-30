@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'example_model.g.dart';
 
 /// 登模型
-@JsonSerializable(nullable: false)
+@JsonSerializable()
 class ExampleModel {
   /// 名称
   final String name;

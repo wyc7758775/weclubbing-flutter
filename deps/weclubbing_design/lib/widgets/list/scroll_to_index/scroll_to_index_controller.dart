@@ -104,8 +104,8 @@ class ScrollToIndexController {
     Duration duration = defaultScrollAnimationDuration,
     ScrollToIndexPreferPosition? preferPosition,
   }) async {
-    print(
-        '_shouldAutoScroll:$_enableAutoScroll,scrollController.hasClients:${scrollController.hasClients}');
+    // print(
+    //     '_shouldAutoScroll:$_enableAutoScroll,scrollController.hasClients:${scrollController.hasClients}');
     if (!_enableAutoScroll || !scrollController.hasClients) {
       return null;
     }
@@ -160,7 +160,7 @@ class ScrollToIndexController {
           nearest,
           usedSuggestedRowHeightIfAny,
         );
-        print('nearest:$nearest,moveOffset:$moveOffset');
+        // print('nearest:$nearest,moveOffset:$moveOffset');
         if (moveOffset < 0) {
           return null;
         }
@@ -183,15 +183,15 @@ class ScrollToIndexController {
         );
         scrollController.position.notifyListeners();
         await _waitForWidgetStateBuild();
-        print(
-            'scrollController.hasClients:${scrollController.hasClients},scrollController.offset:${scrollController.offset},offset:$offset');
+        // print(
+        //     'scrollController.hasClients:${scrollController.hasClients},scrollController.offset:${scrollController.offset},offset:$offset');
         // 若自动滚动完成
         if (!scrollController.hasClients || scrollController.offset == offset) {
           contains = _isShowAtIndex(index);
           break;
         }
       }
-      print('contains:$contains');
+      // print('contains:$contains');
 
       _isAutoScrolling = false;
 
@@ -312,7 +312,7 @@ class ScrollToIndexController {
   // 获取距离指定项最近的项
   int _getNearestIndexAtIndex(int index) {
     final list = _items.keys;
-    print(list);
+    // print(list);
     if (list.isEmpty) {
       return 0;
     }

@@ -1,9 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-
 import 'package:flutter_easyrefresh/easy_refresh.dart';
-import 'widgets/waterfall_flow_view.dart';
 
 import 'list/list_library.dart';
 import 'list/list_types.dart';
@@ -11,6 +9,7 @@ import 'list_controller.dart';
 import 'rendering/sliver_waterfall_flow.dart';
 import 'widgets/grid_view.dart';
 import 'widgets/list_view.dart';
+import 'widgets/waterfall_flow_view.dart';
 
 /// 列表类型
 enum DSListType {

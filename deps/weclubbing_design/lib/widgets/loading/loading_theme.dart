@@ -84,6 +84,7 @@ class DSLoadingThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSLoadingThemeData lerp(
       DSLoadingThemeData? a, DSLoadingThemeData? b, double t) {
     return DSLoadingThemeData(

@@ -139,7 +139,7 @@ class DSCellThemeData with Diagnosticable {
     Color? cellTextColor,
     Color? cellBackgroundColor,
     Color? cellBorderColor,
-    Color? cellActiveColor,
+    Color? cellHighlightColor,
     Color? cellLabelColor,
     double? cellLabelFontSize,
     double? cellLabelMarginBottom,
@@ -162,7 +162,7 @@ class DSCellThemeData with Diagnosticable {
       cellTextColor: cellTextColor ?? this.cellTextColor,
       cellBackgroundColor: cellBackgroundColor ?? this.cellBackgroundColor,
       cellBorderColor: cellBorderColor ?? this.cellBorderColor,
-      cellHighlightColor: cellActiveColor ?? this.cellHighlightColor,
+      cellHighlightColor: cellHighlightColor ?? this.cellHighlightColor,
       cellLabelColor: cellLabelColor ?? this.cellLabelColor,
       cellLabelFontSize: cellLabelFontSize ?? this.cellLabelFontSize,
       cellLabelMarginBottom:
@@ -191,7 +191,7 @@ class DSCellThemeData with Diagnosticable {
       cellTextColor: other?.cellTextColor,
       cellBackgroundColor: other?.cellBackgroundColor,
       cellBorderColor: other?.cellBorderColor,
-      cellActiveColor: other?.cellHighlightColor,
+      cellHighlightColor: other?.cellHighlightColor,
       cellLabelColor: other?.cellLabelColor,
       cellLabelFontSize: other?.cellLabelFontSize,
       cellLabelMarginBottom: other?.cellLabelMarginBottom,
@@ -206,6 +206,7 @@ class DSCellThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSCellThemeData lerp(
       DSCellThemeData? a, DSCellThemeData? b, double t) {
     return DSCellThemeData(
@@ -322,7 +323,7 @@ class DSCellThemeData with Diagnosticable {
         'cellBorderColor', cellBorderColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'cellActiveColor', cellHighlightColor,
+        'cellHighlightColor', cellHighlightColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('cellLabelColor', cellLabelColor,
         defaultValue: null));

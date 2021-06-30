@@ -173,6 +173,7 @@ mixin DSListRenderObjectMixin on RenderSliverMultiBoxAdaptor {
   }
 
   /// handle closeToTrailing at begin
+  // ignore: avoid_positional_boolean_parameters
   void handleCloseToTrailingBegin(bool closeToTrailing) {
     _closeToTrailingDistance = null;
     // if (closeToTrailing) {
@@ -192,6 +193,7 @@ mixin DSListRenderObjectMixin on RenderSliverMultiBoxAdaptor {
 
   /// handle closeToTrailing at end
   double handleCloseToTrailingEnd(
+      // ignore: avoid_positional_boolean_parameters
       bool closeToTrailing, double endScrollOffset) {
     if (closeToTrailing && endScrollOffset < constraints.remainingPaintExtent) {
       // RenderBox child = firstChild;
