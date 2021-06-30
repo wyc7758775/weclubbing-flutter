@@ -1,37 +1,23 @@
-include: package:lint/analysis_options.yaml
-
+---
 analyzer:
-  strong-mode:
-    # Will become the default once non-nullable types land
-    # https://github.com/dart-lang/sdk/issues/31410#issuecomment-510683629
-    implicit-casts: false
-    # 不允许隐式 dynamic
-    implicit-dynamic: false
-
   errors:
-    # treat missing required parameters as a warning (not a hint)
     missing_required_param: warning
-    # treat missing returns as a warning (not a hint)
     missing_return: warning
-    # allow having TODOs in the code
     todo: ignore
-
-  # 排除项
   exclude:
-    - "android/**"
-    - "ios/**"
-    - "build/**"
-    - "vendors/**"
-    - "resources/**"
-    - "**/*.g.dart"
-    - "**/*.gr.dart"
-    - "**/*.get_x_route.dart"
-
-# 代码规范
+    - android/**
+    - ios/**
+    - build/**
+    - vendors/**
+    - resources/**
+    - '**/*.g.dart'
+    - '**/*.gr.dart'
+    - '**/*.get_x_route.dart'
+  strong-mode:
+    implicit-casts: false
+    implicit-dynamic: false
+include: package:lint/analysis_options.yaml
 linter:
   rules:
-    # 自定义规范
-    # 包 API 注释
     - package_api_docs
-    # 公共 API 注释
     - public_member_api_docs
