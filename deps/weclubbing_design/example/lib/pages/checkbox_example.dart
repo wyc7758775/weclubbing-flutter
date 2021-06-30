@@ -17,6 +17,16 @@ class _CheckBoxExampleState extends State<CheckBoxExample> {
   bool checkBoxValueB = false;
   bool checkBoxValueC = true;
 
+  List<bool> temp = [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,7 +41,7 @@ class _CheckBoxExampleState extends State<CheckBoxExample> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DSCheckBox(
+                  DSCheckbox(
                     value: checkBoxValueA,
                     padding:
                         const EdgeInsets.symmetric(vertical: 2, horizontal: 12),
@@ -60,7 +70,7 @@ class _CheckBoxExampleState extends State<CheckBoxExample> {
                       Icons.close,
                     ),
                   ),
-                  DSCheckBox(
+                  DSCheckbox(
                     value: checkBoxValueA,
                     onChanged: (value) {
                       checkBoxValueA = value!;
@@ -72,38 +82,47 @@ class _CheckBoxExampleState extends State<CheckBoxExample> {
                     direction: CheckBoxDirection.right,
                   ),
                   Text("多选框组"),
+                  ListView(),
                   DSCheckboxGroup(
-                    direction: Axis.horizontal,
+                    // direction: Axis.horizontal,
                     onChanged: (value) {
                       print('print 16:54: ${value}');
                     },
+                    checkList: temp,
                     max: 3,
                     children: [
-                      DSCheckBox(
+                      DSCheckbox(
                         // mainAxisSize: MainAxisSize.min,
                         title: Text("复选框复选框"),
-                      ),
-                      DSCheckBox(
+                        direction: CheckBoxDirection.right,
                         mainAxisSize: MainAxisSize.min,
-                        title: Text("复选框"),
+                        // activeView: const Icon(
+                        //   Icons.center_focus_strong,
+                        //   color: Colors.red,
+                        // ),
+                        // isDisable: true,
                       ),
-                      DSCheckBox(
+                      DSCheckbox(
+                        mainAxisSize: MainAxisSize.min,
+                        title: Text("复选框啦啦啦啦"),
+                      ),
+                      DSCheckbox(
                         mainAxisSize: MainAxisSize.min,
                         title: Text("复选框复选框"),
                       ),
-                      DSCheckBox(
+                      DSCheckbox(
                         mainAxisSize: MainAxisSize.min,
                         title: Text("复选框"),
                       ),
-                      DSCheckBox(
-                        mainAxisSize: MainAxisSize.min,
+                      DSCheckbox(
+                        mainAxisSize: MainAxisSize.max,
                         title: Text("复选框"),
                       ),
-                      DSCheckBox(
+                      DSCheckbox(
                         // mainAxisSize: MainAxisSize.min,
                         title: Text("复选框"),
                       ),
-                      DSCheckBox(
+                      DSCheckbox(
                         // mainAxisSize: MainAxisSize.min,
                         title: Text("复选框"),
                       ),
