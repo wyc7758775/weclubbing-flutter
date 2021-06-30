@@ -407,6 +407,7 @@ class DSTextThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSTextThemeData lerp(
       DSTextThemeData? a, DSTextThemeData? b, double t) {
     return DSTextThemeData(

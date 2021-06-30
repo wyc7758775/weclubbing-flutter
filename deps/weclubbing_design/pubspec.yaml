@@ -1,30 +1,37 @@
-name: weclubbing_design
-description: A new Flutter package project.
-version: 0.0.1
-environment: {sdk: '>=2.12.0 <3.0.0', flutter: '>=1.17.0'}
+---
 dependencies:
-  flutter: {sdk: flutter}
+  cached_network_image: ^3.0.0
+  collection: ^1.15.0
+  flustars: ^2.0.1
+  flutter:
+    sdk: flutter
+  flutter_cache_manager: ^3.0.1
+  flutter_easyrefresh: ^2.2.1
   get: ^4.1.4
-  shared_preferences: ^2.0.5
+  http: ^0.13.3
   json_annotation: ^4.0.1
   moor: ^4.2.1
-  sqlite3_flutter_libs: ^0.4.3
-  collection: ^1.15.0
-  path_provider: ^2.0.2
-  http: ^0.13.3
   path: ^1.8.0
-  value_layout_builder: ^0.3.1
-  flutter_easyrefresh: ^2.2.1
+  path_provider: ^2.0.2
+  shared_preferences: ^2.0.5
+  sqlite3_flutter_libs: ^0.4.3
   styled_widget: ^0.3.0
-  cached_network_image: ^3.0.0
-  flutter_cache_manager: ^3.0.1
-  flustars: ^2.0.1
+  value_layout_builder: ^0.3.1
+description: A new Flutter package project.
 dev_dependencies:
-  flutter_test: {sdk: flutter}
+  flutter_test:
+    sdk: flutter
   json_serializable: ^4.0.2
+  lint: ^1.5.3
+environment:
+  flutter: '>=1.17.0'
+  sdk: '>=2.12.0 <3.0.0'
 flutter:
+  assets:
+    - assets/fonts/
   fonts:
-  - family: vantIcon
-    fonts:
-    - {asset: assets/fonts/vant-icon.ttf}
-  assets: [assets/fonts/]
+    - family: vantIcon
+      fonts:
+        - asset: assets/fonts/vant-icon.ttf
+name: weclubbing_design
+version: 0.0.1

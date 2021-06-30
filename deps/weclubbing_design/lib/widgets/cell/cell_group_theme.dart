@@ -87,6 +87,7 @@ class DSCellGroupThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSCellGroupThemeData lerp(
       DSCellGroupThemeData? a, DSCellGroupThemeData? b, double t) {
     return DSCellGroupThemeData(

@@ -86,6 +86,7 @@ class DSNavBarThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSNavBarThemeData lerp(
       DSNavBarThemeData? a, DSNavBarThemeData? b, double t) {
     return DSNavBarThemeData(

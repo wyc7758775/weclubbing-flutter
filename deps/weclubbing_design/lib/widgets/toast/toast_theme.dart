@@ -160,6 +160,7 @@ class DSToastThemeData with Diagnosticable {
   }
 
   /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
   static DSToastThemeData lerp(
       DSToastThemeData? a, DSToastThemeData? b, double t) {
     return DSToastThemeData(

@@ -1,0 +1,23 @@
+---
+analyzer:
+  errors:
+    missing_required_param: warning
+    missing_return: warning
+    todo: ignore
+  exclude:
+    - android/**
+    - ios/**
+    - build/**
+    - vendors/**
+    - resources/**
+    - '**/*.g.dart'
+    - '**/*.gr.dart'
+    - '**/*.get_x_route.dart'
+  strong-mode:
+    implicit-casts: false
+    implicit-dynamic: false
+include: package:lint/analysis_options.yaml
+linter:
+  rules:
+    - package_api_docs
+    - public_member_api_docs

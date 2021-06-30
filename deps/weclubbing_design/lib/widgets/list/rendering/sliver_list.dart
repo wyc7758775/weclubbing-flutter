@@ -278,7 +278,7 @@ class DSRenderSliverList extends RenderSliverMultiBoxAdaptor
             childScrollOffset(lastChild!)! + paintExtentOf(lastChild!);
         geometry = SliverGeometry(
           scrollExtent: extent,
-          paintExtent: 0.0,
+          // paintExtent: 0.0,
           maxPaintExtent: extent,
         );
         return;
