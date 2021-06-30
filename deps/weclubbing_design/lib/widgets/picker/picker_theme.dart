@@ -254,7 +254,7 @@ class DSPickerThemeData with Diagnosticable {
   }
 }
 
-/// 导航栏主题
+/// 选择器主题
 class DSPickerTheme extends InheritedTheme {
   /// 构造
   const DSPickerTheme({

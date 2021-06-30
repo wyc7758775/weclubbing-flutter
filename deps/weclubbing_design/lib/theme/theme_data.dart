@@ -29,6 +29,7 @@ class DSThemeData with Diagnosticable {
     DSBubbleThemeData? bubbleThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
+    DSPopoverThemeData? popoverThemeData,
     DSCollapseThemeData? collapseThemeData,
   }) {
     return DSThemeData.raw(
@@ -62,6 +63,8 @@ class DSThemeData with Diagnosticable {
       bubbleThemeData: bubbleThemeData ?? DSThemeData.light().bubbleThemeData,
       gridThemeData: gridThemeData ?? DSThemeData.light().gridThemeData,
       tagThemeData: tagThemeData ?? DSThemeData.light().tagThemeData,
+      popoverThemeData:
+          popoverThemeData ?? DSThemeData.light().popoverThemeData,
       collapseThemeData:
           collapseThemeData ?? DSThemeData.light().collapseThemeData,
     );
@@ -93,6 +96,7 @@ class DSThemeData with Diagnosticable {
     required this.bubbleThemeData,
     required this.gridThemeData,
     required this.tagThemeData,
+    required this.popoverThemeData,
     required this.collapseThemeData,
   });
 
@@ -169,6 +173,9 @@ class DSThemeData with Diagnosticable {
   /// 标签主题
   final DSTagThemeData tagThemeData;
 
+  /// 气泡弹框主题
+  final DSPopoverThemeData popoverThemeData;
+
   /// 折叠面板主题
   final DSCollapseThemeData collapseThemeData;
 
@@ -198,6 +205,7 @@ class DSThemeData with Diagnosticable {
         bubbleThemeData: const DSBubbleThemeData.light(),
         gridThemeData: const DSGridThemeData.light(),
         tagThemeData: const DSTagThemeData.light(),
+        popoverThemeData: const DSPopoverThemeData.light(),
         collapseThemeData: const DSCollapseThemeData.light(),
       );
 
@@ -227,6 +235,7 @@ class DSThemeData with Diagnosticable {
         bubbleThemeData: const DSBubbleThemeData.dark(),
         gridThemeData: const DSGridThemeData.dark(),
         tagThemeData: const DSTagThemeData.dark(),
+        popoverThemeData: const DSPopoverThemeData.dark(),
         collapseThemeData: const DSCollapseThemeData.dark(),
       );
 
@@ -260,6 +269,7 @@ class DSThemeData with Diagnosticable {
     DSBubbleThemeData? bubbleThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
+    DSPopoverThemeData? popoverThemeData,
     DSCollapseThemeData? collapseThemeData,
   }) {
     return DSThemeData.raw(
@@ -287,6 +297,7 @@ class DSThemeData with Diagnosticable {
       bubbleThemeData: bubbleThemeData ?? this.bubbleThemeData,
       gridThemeData: gridThemeData ?? this.gridThemeData,
       tagThemeData: tagThemeData ?? this.tagThemeData,
+      popoverThemeData: popoverThemeData ?? this.popoverThemeData,
       collapseThemeData: collapseThemeData ?? this.collapseThemeData,
     );
   }
@@ -337,6 +348,8 @@ class DSThemeData with Diagnosticable {
           DSBubbleThemeData.lerp(a.bubbleThemeData, b.bubbleThemeData, t),
       gridThemeData: DSGridThemeData.lerp(a.gridThemeData, b.gridThemeData, t),
       tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
+      popoverThemeData:
+          DSPopoverThemeData.lerp(a.popoverThemeData, b.popoverThemeData, t),
       collapseThemeData:
           DSCollapseThemeData.lerp(a.collapseThemeData, b.collapseThemeData, t),
     );
@@ -373,6 +386,7 @@ class DSThemeData with Diagnosticable {
         other.bubbleThemeData == bubbleThemeData &&
         other.gridThemeData == gridThemeData &&
         other.tagThemeData == tagThemeData &&
+        other.popoverThemeData == popoverThemeData &&
         other.collapseThemeData == collapseThemeData;
   }
 
@@ -403,6 +417,7 @@ class DSThemeData with Diagnosticable {
       bubbleThemeData,
       gridThemeData,
       tagThemeData,
+      popoverThemeData,
       collapseThemeData,
     ];
     return hashList(values);
@@ -494,6 +509,10 @@ class DSThemeData with Diagnosticable {
         defaultValue: defaultData.gridThemeData, level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSTagThemeData>('tagThemeData', tagThemeData,
         defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSPopoverThemeData>(
+        'popoverThemeData', popoverThemeData,
+        defaultValue: defaultData.popoverThemeData,
+        level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSCollapseThemeData>(
         'collapseThemeData', collapseThemeData,
         defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));

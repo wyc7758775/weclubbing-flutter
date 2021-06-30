@@ -68,7 +68,7 @@ Offset DSOverlayPositionBox({
 }) {
   assert(verticalOffset >= 0, 'verticalOffset must be a positive number');
   assert(horizontalOffset >= 0, 'horizontalOffset must be a positive number');
-  //裁剪
+  // 裁剪
   if (containerRect.overlaps(targetRect)) {
     targetRect = targetRect.intersect(containerRect);
   } else {
@@ -97,24 +97,24 @@ Offset DSOverlayPositionBox({
   }
 
   String direction;
-  //判断主方向,index由小到大
-  if (preferDirection.index <= DSOverlayPreferDirection.topRight.index) {
+
+  // 判断主方向，index由小到大
+  if (preferDirection.toString().contains('.top')) {
     direction = canPlaceTop() ? "top" : "bottom";
-  } else if (preferDirection.index <=
-      DSOverlayPreferDirection.bottomRight.index) {
+  } else if (preferDirection.toString().contains('.bottom')) {
     direction = canPlaceBottom() ? "bottom" : "top";
-  } else if (preferDirection.index <=
-      DSOverlayPreferDirection.leftBottom.index) {
+  } else if (preferDirection.toString().contains('.left')) {
     direction = canPlaceLeft() ? "left" : "right";
   } else {
     direction = canPlaceRight() ? "right" : "left";
   }
 
-  //判断对齐方向
-  if (preferDirection.index <= DSOverlayPreferDirection.bottomRight.index) {
-    switch (_getDirection(preferDirection)
-        .replaceAll("top", "")
-        .replaceAll("bottom", "")) {
+  // 判断对齐方向
+  String _direction = preferDirection.toString().split('.').last;
+  if (preferDirection.toString().contains('.top') ||
+      preferDirection.toString().contains('.bottom')) {
+    _direction = _direction.replaceAll("top", "").replaceAll("bottom", "");
+    switch (_direction) {
       case "Left":
         direction += canPlaceRight(extraSpace: targetRect.width)
             ? "Left"
@@ -134,9 +134,8 @@ Offset DSOverlayPositionBox({
         break;
     }
   } else {
-    switch (_getDirection(preferDirection)
-        .replaceAll("left", "")
-        .replaceAll("right", "")) {
+    _direction = _direction.replaceAll("left", "").replaceAll("right", "");
+    switch (_direction) {
       case "Top":
         direction += canPlaceBottom(extraSpace: targetRect.height)
             ? "Top"
@@ -157,6 +156,7 @@ Offset DSOverlayPositionBox({
     }
   }
 
+  /// 计算偏移
   Offset resultOffset = Offset.zero;
   switch (direction) {
     case "topLeft":
@@ -276,10 +276,5 @@ Offset DSOverlayPositionBox({
           Offset(horizontalOffset, -verticalOffset);
       break;
   }
-
   return resultOffset;
-}
-
-String _getDirection(DSOverlayPreferDirection preferDirection) {
-  return preferDirection.toString().replaceFirst("PreferDirection.", "");
 }

@@ -1,4 +1,4 @@
-import 'package:weclubbing/design_widgets/l10n/intl_zh_CN.dart';
+// import 'package:weclubbing/design_widgets/l10n/intl_zh_CN.dart';
 
 import 'package:weclubbing/routes/app/l10n/intl_zh_CN.dart';
 import 'package:weclubbing/routes/home/l10n/intl_zh_CN.dart';
@@ -18,7 +18,7 @@ final Map<String, String> zhCNLocaleMap = {
   'response_unauthorized_error': '未登录认证错误',
   'unknown_error': '未知错误',
 
-  ...designWidgetsZhCNLocaleMap,
+  // ...designWidgetsZhCNLocaleMap,
   ...appZhCNLocaleMap,
   ...homeZhCNLocaleMap,
   ...signZhCNLocaleMap

@@ -61,7 +61,6 @@ class DSBubble extends StatelessWidget {
   const DSBubble({
     Key? key,
     this.arrow = DSBubbleArrow.none,
-    this.stick = false,
     this.isBorderOnTop = true,
     this.alignment,
     this.child,
@@ -69,9 +68,6 @@ class DSBubble extends StatelessWidget {
 
   /// 箭头方向
   final DSBubbleArrow arrow;
-
-  ///
-  final bool stick;
 
   /// 边框是否显示在顶层
   final bool isBorderOnTop;
@@ -110,52 +106,8 @@ class DSBubble extends StatelessWidget {
       elevation: _elevation,
       shadowColor: _shadowColor,
     );
-    Alignment? _alignment = alignment;
-    if (_alignment == null) {
-      switch (arrow) {
-        case DSBubbleArrow.none:
-          _alignment = Alignment.centerLeft;
-          break;
-        case DSBubbleArrow.leftTop:
-          _alignment = Alignment.topLeft;
-          break;
-        case DSBubbleArrow.leftCenter:
-          _alignment = Alignment.centerLeft;
-          break;
-        case DSBubbleArrow.leftBottom:
-          _alignment = Alignment.bottomLeft;
-          break;
-        case DSBubbleArrow.rightTop:
-          _alignment = Alignment.topRight;
-          break;
-        case DSBubbleArrow.rightCenter:
-          _alignment = Alignment.centerRight;
-          break;
-        case DSBubbleArrow.rightBottom:
-          _alignment = Alignment.bottomRight;
-          break;
-        case DSBubbleArrow.topLeft:
-          _alignment = Alignment.topLeft;
-          break;
-        case DSBubbleArrow.topCenter:
-          _alignment = Alignment.topCenter;
-          break;
-        case DSBubbleArrow.topRight:
-          _alignment = Alignment.topRight;
-          break;
-        case DSBubbleArrow.bottomLeft:
-          _alignment = Alignment.bottomLeft;
-          break;
-        case DSBubbleArrow.bottomCenter:
-          _alignment = Alignment.bottomCenter;
-          break;
-        case DSBubbleArrow.bottomRight:
-          _alignment = Alignment.bottomRight;
-          break;
-      }
-    }
     return Container(
-      alignment: _alignment,
+      alignment: alignment,
       margin: _margin,
       padding: EdgeInsets.all(_borderWidth / 2),
       child: CustomPaint(
@@ -170,16 +122,6 @@ class DSBubble extends StatelessWidget {
           ),
         ),
       ),
-      // ClipPath(
-      //   // clipBehavior: Clip.hardEdge,
-      //   child: CustomPaint(
-      //     painter: _painter,
-      //     child: Container(
-      //       padding: _bubbleClipper.edgeInsets,
-      //       child: child,
-      //     ),
-      //   ),
-      // ),
     );
   }
 }

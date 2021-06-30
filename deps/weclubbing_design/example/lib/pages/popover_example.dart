@@ -14,13 +14,91 @@ class PopoverExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
-      appBar: const DSNavBar(titleText: 'Popover 气泡框'),
-      body: SingleChildScrollView(
+      appBar: const DSNavBar(titleText: 'Popover 气泡弹出框'),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
-          children: const <Widget>[],
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                _buildPopoverButton("右", "右", DSPopoverDirection.right),
+                _buildPopoverButton("上", "上", DSPopoverDirection.top),
+                _buildPopoverButton("下", "下", DSPopoverDirection.bottom),
+                _buildPopoverButton("左", "左", DSPopoverDirection.left),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                _buildPopoverButton("右", "右", DSPopoverDirection.right),
+                _buildPopoverButton("上", "上", DSPopoverDirection.top),
+                _buildPopoverButton("下", "下", DSPopoverDirection.bottom),
+                _buildPopoverButton("左", "左", DSPopoverDirection.left),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                _buildPopoverButton("右", "右", DSPopoverDirection.right),
+                _buildPopoverButton("上", "上", DSPopoverDirection.top),
+                _buildPopoverButton("下", "下", DSPopoverDirection.bottom),
+                _buildPopoverButton("左", "左", DSPopoverDirection.left),
+              ],
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildPopoverButton(
+    String btnTitle,
+    String bodyMessage,
+    DSPopoverDirection direction,
+  ) {
+    return DSPopoverButton(
+      direction: direction,
+      popoverBuilder: (context) {
+        void onPress() {}
+
+        return DSPopoverActions(
+          children: <Widget>[
+            DSPopoverAction(
+              icon: Icons.add,
+              text: '新增',
+              onPress: onPress,
+            ),
+            DSPopoverAction(
+              icon: Icons.edit,
+              text: '修改',
+              onPress: onPress,
+            ),
+            DSPopoverAction(
+              icon: Icons.delete,
+              text: '删除',
+              onPress: onPress,
+            ),
+            DSPopoverAction(
+              icon: Icons.add,
+              text: '新增',
+              onPress: onPress,
+            ),
+            DSPopoverAction(
+              icon: Icons.edit,
+              text: '修改',
+              onPress: onPress,
+            ),
+            DSPopoverAction(
+              icon: Icons.delete,
+              text: '删除',
+              onPress: onPress,
+            ),
+          ],
+        );
+      },
+      child: DSText(data: btnTitle),
     );
   }
 }

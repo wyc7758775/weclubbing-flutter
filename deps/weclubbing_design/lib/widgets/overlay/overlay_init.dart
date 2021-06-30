@@ -2,11 +2,11 @@
 
 part of 'overlay.dart';
 
-final GlobalKey<DSOverlayManagerState> _key =
-    GlobalKey<DSOverlayManagerState>();
+final GlobalKey<_DSOverlayManagerState> _key =
+    GlobalKey<_DSOverlayManagerState>();
 
 ///
-DSOverlayManagerState get dsOverlayManager {
+_DSOverlayManagerState get dsOverlayManager {
   assert(_key.currentState != null);
   return _key.currentState!;
 }

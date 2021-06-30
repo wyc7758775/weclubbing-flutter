@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../overlay.dart';
 
@@ -26,9 +27,13 @@ class DSOverlayProxyInitState extends StatefulWidget {
   final VoidCallback initStateCallback;
 
   ///
+  final VoidCallback disposeCallback;
+
+  ///
   const DSOverlayProxyInitState({
     Key? key,
     required this.initStateCallback,
+    required this.disposeCallback,
     required this.child,
   }) : super(key: key);
 
@@ -45,39 +50,45 @@ class _DSOverlayProxyInitStateState extends State<DSOverlayProxyInitState> {
   }
 
   @override
+  void dispose() {
+    widget.disposeCallback();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return widget.child;
   }
 }
 
 ///
-class ProxyDispose extends StatefulWidget {
-  ///
-  final Widget child;
-
-  ///
-  final VoidCallback disposeCallback;
-
-  ///
-  const ProxyDispose({
-    Key? key,
-    required this.disposeCallback,
-    required this.child,
-  }) : super(key: key);
-
-  @override
-  _ProxyDisposeState createState() => _ProxyDisposeState();
-}
-
-class _ProxyDisposeState extends State<ProxyDispose> {
-  @override
-  Widget build(BuildContext context) {
-    return widget.child;
-  }
-
-  @override
-  void dispose() {
-    widget.disposeCallback();
-    super.dispose();
-  }
-}
+// class DSOverlayProxyDispose extends StatefulWidget {
+//   ///
+//   final Widget child;
+//
+//   ///
+//   final VoidCallback disposeCallback;
+//
+//   ///
+//   const DSOverlayProxyDispose({
+//     Key? key,
+//     required this.disposeCallback,
+//     required this.child,
+//   }) : super(key: key);
+//
+//   @override
+//   _DSOverlayProxyDisposeState createState() => _DSOverlayProxyDisposeState();
+// }
+//
+// class _DSOverlayProxyDisposeState extends State<DSOverlayProxyDispose> {
+//   @override
+//   Widget build(BuildContext context) {
+//     return widget.child;
+//   }
+//
+//   @override
+//   void dispose() {
+//     widget.disposeCallback();
+//     super.dispose();
+//   }
+// }
