@@ -54,15 +54,15 @@ class DSStepperTheme {
   DSStepperTheme.defaults({
     this.color = Colors.blue,
     this.fontSize = 20.0,
-    this.buttonWidth = 50,
-    this.buttonHeight = 50,
-    this.borderRadius = 5,
+    this.buttonWidth = 50.0,
+    this.buttonHeight = 50.0,
+    this.borderRadius = 5.0,
     this.spacing = 10.0,
     this.labelColor = Colors.red,
     this.disableColor = Colors.black26,
     this.disableLabelColor = Colors.black26,
-    this.contentHeight = 50,
-    this.contentWidth = 50,
+    this.contentHeight = 50.0,
+    this.contentWidth = 50.0,
   });
 
   /// 复制

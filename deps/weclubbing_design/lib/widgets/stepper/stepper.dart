@@ -131,7 +131,8 @@ class DSStepperState extends State<DSStepper> {
       widget.unLabelColor = widget.theme!.disableLabelColor;
       widget.labelSize = widget.theme!.fontSize;
       widget.height = widget.theme!.buttonHeight;
-      widget.width = widget.theme!.buttonWidth;
+      widget.width = 150.0;
+          // (widget.theme!.buttonWidth)! * 2 + widget.theme!.contentWidth;
     }
     super.initState();
   }
