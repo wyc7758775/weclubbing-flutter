@@ -1,72 +1,61 @@
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/theme/theme_2.dart';
 
-/// 步进器
-class DSStepperTheme {
-  /// 按钮及文字背景颜色
-  Color? color;
+/// 设计规范-组件规范-步进器
+class DSStepperThemeData with Diagnosticable {
+  /// 文字背景颜色
+  final Color? color;
 
-  /// 文字大小
-  double? fontSize;
+  /// 按钮文字大小
+  final double? fontSize;
 
   /// 按钮宽
-  double? buttonWidth;
+  final double? buttonWidth;
 
   /// 按钮高
-  double? buttonHeight;
+  final double? buttonHeight;
 
   /// 文字宽
-  double? contentWidth;
+  final double? contentWidth;
 
   /// 文字高
-  double? contentHeight;
+  final double? contentHeight;
 
   /// 边距
-  double? spacing;
+  final double? spacing;
 
   /// 圆角
-  double? borderRadius;
+  final double? borderRadius;
 
   /// 禁用颜色
-  Color? disableColor;
+  final Color? disableColor;
 
   /// 禁用文字颜色
-  Color? disableLabelColor;
+  final Color? disableLabelColor;
 
   /// 按钮文字颜色
-  Color? labelColor;
+  final Color? labelColor;
 
   /// 构造
-  DSStepperTheme({
-    required this.color,
-    required this.fontSize,
-    required this.buttonWidth,
-    required this.buttonHeight,
-    required this.contentWidth,
-    required this.contentHeight,
-    required this.spacing,
-    required this.borderRadius,
-    required this.disableColor,
-    required this.disableLabelColor,
-    required this.labelColor,
-  });
-
-  /// 默认的
-  DSStepperTheme.defaults({
-    this.color = Colors.blue,
-    this.fontSize = 20.0,
-    this.buttonWidth = 50.0,
-    this.buttonHeight = 50.0,
-    this.borderRadius = 5.0,
-    this.spacing = 10.0,
-    this.labelColor = Colors.red,
-    this.disableColor = Colors.black26,
-    this.disableLabelColor = Colors.black26,
-    this.contentHeight = 50.0,
-    this.contentWidth = 50.0,
+  DSStepperThemeData({
+    this.color,
+    this.fontSize,
+    this.buttonWidth,
+    this.buttonHeight,
+    this.contentWidth,
+    this.contentHeight,
+    this.spacing,
+    this.borderRadius,
+    this.disableColor,
+    this.disableLabelColor,
+    this.labelColor,
   });
 
   /// 复制
-  DSStepperTheme copyWith({
+  DSStepperThemeData copyWith({
     Color? color,
     double? fontSize,
     double? buttonWidth,
@@ -79,7 +68,7 @@ class DSStepperTheme {
     Color? disableLabelColor,
     Color? labelColor,
   }) {
-    return DSStepperTheme(
+    return DSStepperThemeData(
       color: color ?? this.color,
       fontSize: fontSize ?? this.fontSize,
       buttonWidth: buttonWidth ?? this.buttonWidth,
@@ -95,7 +84,7 @@ class DSStepperTheme {
   }
 
   /// 合并
-  DSStepperTheme merge(DSStepperTheme? other) {
+  DSStepperThemeData merge(DSStepperThemeData? other) {
     return copyWith(
       color: other?.color,
       fontSize: other?.fontSize,
@@ -111,27 +100,169 @@ class DSStepperTheme {
     );
   }
 
-  /// 属性值
-  T? keyValue<T>(String key) {
-    final map = toMap();
-    if (map.containsKey(key) && map[key] is T) {
-      return map[key] as T;
-    }
-    return null;
+  /// 亮色
+  const DSStepperThemeData.light({
+    this.color = Colors.blue,
+    this.fontSize = 20.0,
+    this.buttonWidth = 50.0,
+    this.buttonHeight = 50.0,
+    this.borderRadius = 5.0,
+    this.spacing = 10.0,
+    this.labelColor = Colors.blue,
+    this.disableColor = Colors.black26,
+    this.disableLabelColor = Colors.black26,
+    this.contentHeight = 50.0,
+    this.contentWidth = 70.0,
+  });
+
+  /// 暗色
+  const DSStepperThemeData.dark({
+    this.color = Colors.blue,
+    this.fontSize = 20.0,
+    this.buttonWidth = 50.0,
+    this.buttonHeight = 50.0,
+    this.borderRadius = 5.0,
+    this.spacing = 10.0,
+    this.labelColor = Colors.blue,
+    this.disableColor = Colors.black26,
+    this.disableLabelColor = Colors.black26,
+    this.contentHeight = 50.0,
+    this.contentWidth = 70.0,
+  });
+
+  ///线性插值
+  static DSStepperThemeData lerp(
+      DSStepperThemeData? a, DSStepperThemeData? b, double t) {
+    return DSStepperThemeData(
+      color: Color.lerp(a?.color, b?.color, t),
+      fontSize: lerpDouble(a?.fontSize, b?.fontSize, t),
+      buttonWidth: lerpDouble(a?.buttonWidth, b?.buttonWidth, t),
+      buttonHeight: lerpDouble(a?.buttonHeight, b?.buttonHeight, t),
+      borderRadius: lerpDouble(a?.borderRadius, b?.borderRadius, t),
+      spacing: lerpDouble(a?.spacing, b?.spacing, t),
+      labelColor: Color.lerp(a?.labelColor, b?.labelColor, t),
+      disableColor: Color.lerp(a?.disableColor, b?.disableColor, t),
+      disableLabelColor:
+          Color.lerp(a?.disableLabelColor, b?.disableLabelColor, t),
+      contentHeight: lerpDouble(a?.contentHeight, b?.contentHeight, t),
+      contentWidth: lerpDouble(a?.contentWidth, b?.contentWidth, t),
+    );
   }
 
-  /// 序列化
-  Map<String, dynamic> toMap() => <String, dynamic>{
-        "color": color,
-        "fontSize": fontSize,
-        "buttonSize": buttonWidth,
-        "buttonHeight": buttonHeight,
-        "contentWidth": contentWidth,
-        "contentHeight": contentHeight,
-        "spacing": spacing,
-        "borderRadius": borderRadius,
-        "disableColor": disableColor,
-        "disableLabelColor": disableLabelColor,
-        "labelColor": labelColor,
-      };
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      color,
+      fontSize,
+      buttonWidth,
+      buttonHeight,
+      contentWidth,
+      contentHeight,
+      spacing,
+      borderRadius,
+      disableColor,
+      disableLabelColor,
+      labelColor,
+    ];
+    return hashList(values);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other.runtimeType != runtimeType) return false;
+    return other is DSStepperThemeData &&
+        other.color == color &&
+        other.fontSize == fontSize &&
+        other.buttonWidth == buttonWidth &&
+        other.buttonHeight == buttonHeight &&
+        other.contentWidth == contentWidth &&
+        other.contentHeight == contentHeight &&
+        other.spacing == spacing &&
+        other.borderRadius == borderRadius &&
+        other.disableColor == disableColor &&
+        other.labelColor == labelColor &&
+        other.disableLabelColor == disableLabelColor;
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+        .add(DiagnosticsProperty<Color>('color', color, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('fontSize', fontSize, defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('buttonWidth', buttonWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('buttonHeight', buttonHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('contentWidth', contentWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('contentHeight', contentHeight,
+        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('spacing', spacing, defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('borderRadius', borderRadius,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('disableColor', disableColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('labelColor', labelColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'disableLabelColor', disableLabelColor,
+        defaultValue: null));
+  }
+}
+
+///步进器主题
+class DSStepperTheme extends InheritedTheme {
+  /// 主题数据
+  final DSStepperThemeData data;
+
+  ///构造
+  const DSStepperTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  ///合并构造
+  static Widget merge({
+    Key? key,
+    DSStepperThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        return DSStepperTheme(
+          key: key,
+          data: DSStepperTheme.of(context).merge(data),
+          child: child,
+        );
+      },
+    );
+  }
+
+  ///上下文搜索
+  static DSStepperThemeData of(BuildContext context) {
+    final DSStepperTheme? stepperTheme =
+        context.dependOnInheritedWidgetOfExactType<DSStepperTheme>();
+    return DSTheme.of(context).stepperThemeData.merge(stepperTheme?.data);
+  }
+
+  @override
+  bool updateShouldNotify(DSStepperTheme oldWidget) {
+    return data != oldWidget.data;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSStepperTheme(data: data, child: child);
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    data.debugFillProperties(properties);
+  }
 }

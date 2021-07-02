@@ -32,8 +32,11 @@ class DSThemeData with Diagnosticable {
     DSPopoverThemeData? popoverThemeData,
     DSCollapseThemeData? collapseThemeData,
     DSNoticeBarThemeData? noticeBarThemeData,
+    DSStepperThemeData? stepperThemeData,
   }) {
     return DSThemeData.raw(
+      stepperThemeData:
+          stepperThemeData ?? DSThemeData.light().stepperThemeData,
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
       colorSchemeData: colorSchemeData ?? DSThemeData.light().colorSchemeData,
       textThemeData: textThemeData ?? DSThemeData.light().textThemeData,
@@ -75,6 +78,7 @@ class DSThemeData with Diagnosticable {
 
   /// 主题数据
   const DSThemeData.raw({
+    required this.stepperThemeData,
     required this.systemThemeData,
     required this.colorSchemeData,
     required this.textThemeData,
@@ -168,6 +172,9 @@ class DSThemeData with Diagnosticable {
   /// 徽标主题
   final DSBadgeThemeData badgeThemeData;
 
+  /// 步进器
+  final DSStepperThemeData stepperThemeData;
+
   /// 气泡框主题
   final DSBubbleThemeData bubbleThemeData;
 
@@ -215,6 +222,7 @@ class DSThemeData with Diagnosticable {
         popoverThemeData: const DSPopoverThemeData.light(),
         collapseThemeData: const DSCollapseThemeData.light(),
         noticeBarThemeData: const DSNoticeBarThemeData.light(),
+        stepperThemeData: const DSStepperThemeData.light(),
       );
 
   /// 暗黑
@@ -246,6 +254,7 @@ class DSThemeData with Diagnosticable {
         popoverThemeData: const DSPopoverThemeData.dark(),
         collapseThemeData: const DSCollapseThemeData.dark(),
         noticeBarThemeData: const DSNoticeBarThemeData.dark(),
+        stepperThemeData: const DSStepperThemeData.dark(),
       );
 
   /// 回退
@@ -281,8 +290,10 @@ class DSThemeData with Diagnosticable {
     DSPopoverThemeData? popoverThemeData,
     DSCollapseThemeData? collapseThemeData,
     DSNoticeBarThemeData? noticeBarThemeData,
+    DSStepperThemeData? stepperThemeData,
   }) {
     return DSThemeData.raw(
+      stepperThemeData: stepperThemeData ?? this.stepperThemeData,
       systemThemeData: systemThemeData ?? this.systemThemeData,
       colorSchemeData: colorSchemeData ?? this.colorSchemeData,
       textThemeData: textThemeData ?? this.textThemeData,
@@ -365,6 +376,8 @@ class DSThemeData with Diagnosticable {
           DSCollapseThemeData.lerp(a.collapseThemeData, b.collapseThemeData, t),
       noticeBarThemeData: DSNoticeBarThemeData.lerp(
           a.noticeBarThemeData, b.noticeBarThemeData, t),
+      stepperThemeData:
+          DSStepperThemeData.lerp(a.stepperThemeData, b.stepperThemeData, t),
     );
   }
 
@@ -401,7 +414,9 @@ class DSThemeData with Diagnosticable {
         other.tagThemeData == tagThemeData &&
         other.popoverThemeData == popoverThemeData &&
         other.collapseThemeData == collapseThemeData &&
-        other.noticeBarThemeData == noticeBarThemeData;
+        other.noticeBarThemeData == noticeBarThemeData &&
+        other.collapseThemeData == collapseThemeData &&
+        other.stepperThemeData == stepperThemeData;
   }
 
   /// 哈希码
@@ -434,6 +449,7 @@ class DSThemeData with Diagnosticable {
       popoverThemeData,
       collapseThemeData,
       noticeBarThemeData,
+      stepperThemeData,
     ];
     return hashList(values);
   }
@@ -536,6 +552,11 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSNoticeBarThemeData>(
         'noticeBarThemeData', noticeBarThemeData,
         defaultValue: defaultData.noticeBarThemeData,
+        level: DiagnosticLevel.debug));
+        defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSStepperThemeData>(
+        'stepperThemeData', stepperThemeData,
+        defaultValue: defaultData.stepperThemeData,
         level: DiagnosticLevel.debug));
   }
 }

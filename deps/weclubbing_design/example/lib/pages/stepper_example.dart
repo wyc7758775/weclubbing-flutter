@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
-import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 ///Radio示例样式
@@ -56,6 +55,8 @@ class StepperExample extends GetView<dynamic> with StepperExampleStyles {
               max: 3,
               min: -3,
               maxMsg: '最大值',
+              labelColor: Colors.red,
+              unLabelColor: Colors.green,
             ),
             const DSText(data: '自定义初始值', textScaleFactor: 1.5),
             DSStepper(
@@ -98,8 +99,8 @@ class StepperExample extends GetView<dynamic> with StepperExampleStyles {
             ),
             const DSText(data: '主题测试', textScaleFactor: 1.5),
             DSStepper(
-              theme: DSStepperTheme.defaults(),
-            ),
+                // theme: DSStepperTheme.defaults(),
+                ),
           ],
         ),
       ),
