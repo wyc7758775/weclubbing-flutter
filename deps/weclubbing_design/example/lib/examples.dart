@@ -173,10 +173,10 @@ const List<ExampleModel> examples = [
   //   'List 列表',
   //   DesignWidgetExamplePageKeys.designWidgetListExample,
   // ),
-  // ExampleModel(
-  //   'NoticeBar 通知栏',
-  //   DesignWidgetExamplePageKeys.designWidgetNoticeBarExample,
-  // ),
+  ExampleModel(
+    'NoticeBar 通知栏',
+    DesignWidgetExamplePageKeys.designWidgetNoticeBarExample,
+  ),
   // ExampleModel(
   //   'progress 进度条',
   //   DesignWidgetExamplePageKeys.designWidgetProgressExample,
