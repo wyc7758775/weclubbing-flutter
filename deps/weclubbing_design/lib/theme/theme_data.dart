@@ -553,7 +553,7 @@ class DSThemeData with Diagnosticable {
         'noticeBarThemeData', noticeBarThemeData,
         defaultValue: defaultData.noticeBarThemeData,
         level: DiagnosticLevel.debug));
-        defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+
     properties.add(EnumProperty<DSStepperThemeData>(
         'stepperThemeData', stepperThemeData,
         defaultValue: defaultData.stepperThemeData,
