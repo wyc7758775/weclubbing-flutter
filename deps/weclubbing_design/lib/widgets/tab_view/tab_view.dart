@@ -58,8 +58,8 @@ class DSTabView extends StatefulWidget {
   ///内容
   final List<Widget>? content;
 
-  ///主题
-  final DSTabViewTheme? theme;
+  // ///主题
+  // final DSTabViewTheme? theme;
 
   ///构造
   DSTabView({
@@ -81,7 +81,7 @@ class DSTabView extends StatefulWidget {
     this.rightOnPress,
     this.moreList,
     this.content,
-    this.theme,
+    // this.theme,
   })  : indicatorSize = indicatorSize ?? TabBarIndicatorSize.label,
         super(key: key);
 
@@ -114,20 +114,8 @@ class _DSTabView extends State<DSTabView> {
   double containerWidth = 0;
 
   @override
-  void initState() {
-    // TODO: implement initState
-    if (widget.theme != null) {
-      final theme = widget.theme;
-      widget.indicatorColor = theme?.indicatorColor;
-      widget.indicatorWidth = theme?.indicatorWidth;
-      widget.indicatorHeight = theme?.indicatorHeight;
-      widget.rightText = theme?.rightText;
-    }
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final tabViewTheme = DSTabViewTheme.of(context);
     if (widget.content != null) {
       // assert(widget.content?.length == widget.children?.length);
       return Column(
