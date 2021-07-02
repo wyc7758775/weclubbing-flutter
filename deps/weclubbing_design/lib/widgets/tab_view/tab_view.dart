@@ -3,20 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_bar_bubble_indicator.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_bar_line_indicator.dart';
+import 'package:weclubbing_design/widgets/tab_view/tab_view_theme.dart';
 
 ///标签页
 class DSTabView extends StatefulWidget {
   /// 控制器
-  final TabController? controller;
+  TabController? controller;
 
   /// 指示器颜色
-  final Color? indicatorColor;
+  Color? indicatorColor;
 
   /// 指示器宽度
-  final double? indicatorWidth;
+  double? indicatorWidth;
 
   /// 指示器高度
-  final double? indicatorHeight;
+  double? indicatorHeight;
 
   /// 是否允许滚动
   final bool scroll;
@@ -28,7 +29,7 @@ class DSTabView extends StatefulWidget {
   final Icon? rightIcon;
 
   /// 右侧文本
-  final String? rightText;
+  String? rightText;
 
   /// 右侧文本
   final Color? rightColor;
@@ -57,8 +58,11 @@ class DSTabView extends StatefulWidget {
   ///内容
   final List<Widget>? content;
 
+  ///主题
+  final DSTabViewTheme? theme;
+
   ///构造
-  const DSTabView({
+  DSTabView({
     Key? key,
     this.controller,
     this.indicatorColor,
@@ -77,6 +81,7 @@ class DSTabView extends StatefulWidget {
     this.rightOnPress,
     this.moreList,
     this.content,
+    this.theme,
   })  : indicatorSize = indicatorSize ?? TabBarIndicatorSize.label,
         super(key: key);
 
@@ -107,6 +112,19 @@ var _tabs = const [
 
 class _DSTabView extends State<DSTabView> {
   double containerWidth = 0;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    if (widget.theme != null) {
+      final theme = widget.theme;
+      widget.indicatorColor = theme?.indicatorColor;
+      widget.indicatorWidth = theme?.indicatorWidth;
+      widget.indicatorHeight = theme?.indicatorHeight;
+      widget.rightText = theme?.rightText;
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

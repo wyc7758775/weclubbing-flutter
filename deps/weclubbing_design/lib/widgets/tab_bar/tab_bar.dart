@@ -64,7 +64,7 @@ class DSTabBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> myChildren = [];
+    final List<Widget> myChildren = [];
     if (badge) {
       for (int i = 0; i < children.length; i++) {
         final Widget value = DSBadge(

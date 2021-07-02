@@ -74,9 +74,6 @@ class DSStepper extends StatefulWidget {
   /// +-号禁用颜色
   Color? unLabelColor;
 
-  ///样式
-  DSStepperTheme? theme;
-
   /// 步进器
   DSStepper({
     Key? key,
@@ -93,17 +90,16 @@ class DSStepper extends StatefulWidget {
     this.showMinus = true,
     this.showInput = true,
     this.showPlus = true,
-    this.height = 50,
-    this.width = 150,
+    this.height,
+    this.width,
     this.maxMsg = '已经到达最大值',
     this.minMsg = '已经到达最小值',
     this.plus,
     this.minus,
     this.change,
-    this.labelSize = 23,
-    this.labelColor = Colors.blue,
-    this.unLabelColor = Colors.black26,
-    this.theme,
+    this.labelSize,
+    this.labelColor,
+    this.unLabelColor,
   }) : super(key: key) {
     if (min != null && min! == value) {
       disableMinus = false;
@@ -124,51 +120,38 @@ class DSStepperState extends State<DSStepper> {
   final TextEditingController _controller = TextEditingController();
 
   @override
-  void initState() {
-    // 自定义主题
-    if (widget.theme != null) {
-      widget.labelColor = widget.theme!.labelColor;
-      widget.unLabelColor = widget.theme!.disableLabelColor;
-      widget.labelSize = widget.theme!.fontSize;
-      widget.height = widget.theme!.buttonHeight;
-      widget.width = 150.0;
-          // (widget.theme!.buttonWidth)! * 2 + widget.theme!.contentWidth;
-    }
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     _controller.text = widget.value.toString();
-    // final stepperTheme = DSStepperTheme.of(context);
+    final stepperTheme = DSStepperTheme.of(context);
+
     return Container(
-      height: widget.height,
-      width: widget.width,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(widget.height! / 5)),
-        color: const Color.fromARGB(255, 248, 248, 248),
+      height: widget.height ?? stepperTheme.contentHeight,
+      width: widget.width ??
+          (stepperTheme.contentWidth! + stepperTheme.buttonWidth! * 2),
+      decoration: const BoxDecoration(
+        borderRadius: BorderRadius.all(Radius.circular(5)),
+        color: Color.fromARGB(255, 248, 248, 248),
       ),
       child: Row(
         children: [
           if (widget.showMinus)
             Container(
-              width: widget.height,
-              height: widget.height,
+              width: widget.height ?? stepperTheme.buttonWidth,
+              height: widget.height ?? stepperTheme.buttonHeight,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(widget.height! / 5),
-                      bottomLeft: Radius.circular(widget.height! / 5)),
+                      topLeft: Radius.circular(stepperTheme.borderRadius!),
+                      bottomLeft: Radius.circular(stepperTheme.borderRadius!)),
                   color: Colors.white),
               child: DSTouchable(
                 onPress: () => widget.minus != null ? widget.minus!() : minus(),
                 child: Text(
                   ' — ',
                   style: TextStyle(
-                      fontSize: widget.labelSize! - 5,
+                      fontSize: widget.labelSize ?? stepperTheme.fontSize,
                       color: widget.disableMinus
-                          ? widget.labelColor ?? widget.theme?.labelColor
-                          : widget.unLabelColor ??
-                              widget.theme?.disableLabelColor),
+                          ? widget.labelColor ?? stepperTheme.labelColor
+                          : widget.unLabelColor ?? stepperTheme.disableColor),
                 ),
               ),
             ),
@@ -196,22 +179,22 @@ class DSStepperState extends State<DSStepper> {
             ),
           if (widget.showPlus)
             Container(
-              width: widget.height,
-              height: widget.height,
+              width: widget.height ?? stepperTheme.buttonWidth,
+              height: widget.height ?? stepperTheme.buttonHeight,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(widget.height! / 5),
-                      bottomRight: Radius.circular(widget.height! / 5)),
+                      topRight: Radius.circular(stepperTheme.borderRadius!),
+                      bottomRight: Radius.circular(stepperTheme.borderRadius!)),
                   color: Colors.white),
               child: DSTouchable(
                 onPress: () => widget.plus != null ? widget.plus!() : plus(),
                 child: Text(
                   ' + ',
                   style: TextStyle(
-                    fontSize: widget.labelSize,
+                    fontSize: widget.labelSize ?? stepperTheme.fontSize,
                     color: widget.disablePlus
-                        ? widget.labelColor
-                        : widget.unLabelColor,
+                        ? widget.labelColor ?? stepperTheme.labelColor
+                        : widget.unLabelColor ?? stepperTheme.disableColor,
                   ),
                 ),
               ),

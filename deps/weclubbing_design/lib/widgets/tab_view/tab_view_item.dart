@@ -44,7 +44,7 @@ class DSTabViewItem extends Tab {
     } else {
       return Text(
         text!,
-        style: textStyle ?? const TextStyle(color: Colors.black, fontSize: 18),
+        style: textStyle ?? TextStyle(color: Colors.black, fontSize: 18),
         textAlign: TextAlign.center,
       );
     }
