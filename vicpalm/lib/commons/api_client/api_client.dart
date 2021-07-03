@@ -19,13 +19,13 @@ import 'package:com_weclubbing_vicpalm/constants/env.dart';
 /// api 客户端 dio
 class ApiClient extends DioForNative {
   /// 单例
+  static ApiClient? _singleton;
+
+  /// 单例
   factory ApiClient({BaseOptions? baseOptions}) {
     _singleton ??= ApiClient._(baseOptions: baseOptions);
     return _singleton!;
   }
-
-  /// 单例
-  static ApiClient? _singleton;
 
   /// 构造
   ApiClient._({BaseOptions? baseOptions}) {
