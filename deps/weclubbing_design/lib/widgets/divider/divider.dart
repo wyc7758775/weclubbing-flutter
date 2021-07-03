@@ -162,7 +162,7 @@ class DSDivider extends StatelessWidget {
             0);
     return SizedBox(
       width: isHorizontal ? constraints.maxWidth * ratio : null,
-      height: isHorizontal ? constraints.maxHeight * ratio : null,
+      height: !isHorizontal ? constraints.maxHeight * ratio : null,
       child: line,
     );
   }

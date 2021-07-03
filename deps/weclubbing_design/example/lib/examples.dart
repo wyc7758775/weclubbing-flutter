@@ -169,10 +169,10 @@ const List<ExampleModel> examples = [
   //   'ImagePreview 图片预览',
   //   DesignWidgetExamplePageKeys.designWidgetImagePreviewExample,
   // ),
-  // ExampleModel(
-  //   'List 列表',
-  //   DesignWidgetExamplePageKeys.designWidgetListExample,
-  // ),
+  ExampleModel(
+    'List 列表',
+    DesignWidgetExamplePageKeys.designWidgetListExample,
+  ),
   // ExampleModel(
   //   'NoticeBar 通知栏',
   //   DesignWidgetExamplePageKeys.designWidgetNoticeBarExample,

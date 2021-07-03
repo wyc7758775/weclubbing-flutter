@@ -9,6 +9,7 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/index_bar/index_bar_theme.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import '../widgets/action_sheet/action_sheet.dart';
 import '../widgets/badge/badge.dart';
@@ -71,6 +72,9 @@ class DSTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    /// 初始化本地缓存
+    MMKVStorage();
+
     /// 初始化遮罩
     final transitionBuilder = DSOverlayInit();
     return _InheritedTheme(

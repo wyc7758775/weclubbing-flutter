@@ -1,0 +1,16 @@
+---
+dependencies:
+  flutter:
+    sdk: flutter
+  mmkv: '>=1.2.10'
+  shared_preferences: ^2.0.5
+description: A new Flutter package project.
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+environment:
+  flutter: '>=1.17.0'
+  sdk: '>=2.12.0 <3.0.0'
+name: weclubbing_storage
+publish_to: none
+version: 0.0.1

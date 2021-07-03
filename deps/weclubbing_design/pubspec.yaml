@@ -8,15 +8,11 @@ dependencies:
   flutter_cache_manager: ^3.0.1
   flutter_easyrefresh: ^2.2.1
   get: ^4.1.4
-  http: ^0.13.3
   json_annotation: ^4.0.1
-  moor: ^4.2.1
-  path: ^1.8.0
-  path_provider: ^2.0.2
-  shared_preferences: ^2.0.5
-  sqlite3_flutter_libs: ^0.4.3
-  styled_widget: ^0.3.0
+  keframe: ^2.0.1
   value_layout_builder: ^0.3.1
+  weclubbing_storage:
+    path: ../weclubbing_storage
 description: A new Flutter package project.
 dev_dependencies:
   flutter_test:
@@ -34,4 +30,5 @@ flutter:
       fonts:
         - asset: assets/fonts/vant-icon.ttf
 name: weclubbing_design
+publish_to: none
 version: 0.0.1

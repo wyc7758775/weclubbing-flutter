@@ -292,7 +292,7 @@ class DSOverlay {
   //     onCloseEnd: onCloseEnd,
   //     duration: duration,
   //     backButtonBehavior: backButtonBehavior,
-  //     animationDuration: animationDuration ?? const Duration(milliseconds: 250),
+  //     animationDuration: animationDuration ?? DSThemeAnimationDuration,
   //     animationReverseDuration: animationReverseDuration,
   //     maskAnimation: maskAnimation,
   //     contentAnimation: (controller, cancel, child) {
