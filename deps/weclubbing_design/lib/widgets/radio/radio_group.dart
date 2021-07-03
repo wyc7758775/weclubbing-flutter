@@ -1,189 +1,119 @@
-// // 🐦 Flutter imports:
-// import 'package:flutter/foundation.dart';
-// import 'package:flutter/material.dart';
-//
-// @optionalTypeArgs
-// class FlanRadioGroup<T extends dynamic> extends StatelessWidget {
-//   const FlanRadioGroup({
-//     Key? key,
-//     this.max = 5,
-//     this.disabled = false,
-//     this.direction = Axis.vertical,
-//     this.iconSize,
-//     this.checkedColor,
-//     required this.value,
-//     this.onChange,
-//     required this.children,
-//   }) : super(key: key);
-//
-//   // ****************** Props ******************
-//   /// 是否选中
-//   final int max;
-//
-//   /// 是否禁用所有单选框
-//   final bool disabled;
-//
-//   /// 排列方向，可选值为 `horizontal` `vertical`
-//   final Axis direction;
-//
-//   /// 所有单选框的图标大小
-//   final double? iconSize;
-//
-//   /// 所有单选框的选中状态颜色
-//   final Color? checkedColor;
-//
-//   /// 当前选中项的标识符
-//   final T value;
-//
-//   // ****************** Events ******************
-//   /// 选中变化时触发
-//   final ValueChanged<T>? onChange;
-//
-//   // ****************** Slots ******************
-//   /// 自定义内容
-//   final List<Widget> children;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Semantics(
-//       label: 'radiogroup',
-//       child: FlanRadioScope(
-//         parent: this,
-//         child: Flex(
-//           direction: direction,
-//           children: children,
-//         ),
-//       ),
-//     );
-//   }
-//
-//   void updateValue(T value) {
-//     onChange?.call(value);
-//   }
-//
-//   @override
-//   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-//     properties.add(DiagnosticsProperty<int>('max', max, defaultValue: 5))// // 🐦 Flutter imports:
-// // import 'package:flutter/foundation.dart';
-// // import 'package:flutter/material.dart';
-// //
-// // @optionalTypeArgs
-// // class FlanRadioGroup<T extends dynamic> extends StatelessWidget {
-// //   const FlanRadioGroup({
-// //     Key? key,
-// //     this.max = 5,
-// //     this.disabled = false,
-// //     this.direction = Axis.vertical,
-// //     this.iconSize,
-// //     this.checkedColor,
-// //     required this.value,
-// //     this.onChange,
-// //     required this.children,
-// //   }) : super(key: key);
-// //
-// //   // ****************** Props ******************
-// //   /// 是否选中
-// //   final int max;
-// //
-// //   /// 是否禁用所有单选框
-// //   final bool disabled;
-// //
-// //   /// 排列方向，可选值为 `horizontal` `vertical`
-// //   final Axis direction;
-// //
-// //   /// 所有单选框的图标大小
-// //   final double? iconSize;
-// //
-// //   /// 所有单选框的选中状态颜色
-// //   final Color? checkedColor;
-// //
-// //   /// 当前选中项的标识符
-// //   final T value;
-// //
-// //   // ****************** Events ******************
-// //   /// 选中变化时触发
-// //   final ValueChanged<T>? onChange;
-// //
-// //   // ****************** Slots ******************
-// //   /// 自定义内容
-// //   final List<Widget> children;
-// //
-// //   @override
-// //   Widget build(BuildContext context) {
-// //     return Semantics(
-// //       label: 'radiogroup',
-// //       child: FlanRadioScope(
-// //         parent: this,
-// //         child: Flex(
-// //           direction: direction,
-// //           children: children,
-// //         ),
-// //       ),
-// //     );
-// //   }
-// //
-// //   void updateValue(T value) {
-// //     onChange?.call(value);
-// //   }
-// //
-// //   @override
-// //   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-// //     properties.add(DiagnosticsProperty<int>('max', max, defaultValue: 5));
-// //     properties.add(
-// //         DiagnosticsProperty<bool>('disabled', disabled, defaultValue: false));
-// //     properties.add(DiagnosticsProperty<Axis>('direction', direction,
-// //         defaultValue: Axis.vertical));
-// //     properties.add(DiagnosticsProperty<double>('iconSize', iconSize));
-// //     properties.add(DiagnosticsProperty<T>('value', value));
-// //
-// //     super.debugFillProperties(properties);
-// //   }
-// // }
-// //
-// // class FlanRadioScope extends InheritedWidget {
-// //   const FlanRadioScope({
-// //     Key? key,
-// //     required this.parent,
-// //     required Widget child,
-// //   }) : super(key: key, child: child);
-// //
-// //   final FlanRadioGroup parent;
-// //
-// //   static FlanRadioScope? of(BuildContext context) {
-// //     return context.dependOnInheritedWidgetOfExactType<FlanRadioScope>();
-// //   }
-// //
-// //   @override
-// //   bool updateShouldNotify(FlanRadioScope oldWidget) {
-// //     return parent != oldWidget.parent;
-// //   }
-// // };
-//     properties.add(
-//         DiagnosticsProperty<bool>('disabled', disabled, defaultValue: false));
-//     properties.add(DiagnosticsProperty<Axis>('direction', direction,
-//         defaultValue: Axis.vertical));
-//     properties.add(DiagnosticsProperty<double>('iconSize', iconSize));
-//     properties.add(DiagnosticsProperty<T>('value', value));
-//
-//     super.debugFillProperties(properties);
-//   }
-// }
-//
-// class FlanRadioScope extends InheritedWidget {
-//   const FlanRadioScope({
-//     Key? key,
-//     required this.parent,
-//     required Widget child,
-//   }) : super(key: key, child: child);
-//
-//   final FlanRadioGroup parent;
-//
-//   static FlanRadioScope? of(BuildContext context) {
-//     return context.dependOnInheritedWidgetOfExactType<FlanRadioScope>();
-//   }
-//
-//   @override
-//   bool updateShouldNotify(FlanRadioScope oldWidget) {
-//     return parent != oldWidget.parent;
-//   }
-// }
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
+
+import 'radio.dart';
+
+///复选框组
+class DSRadioGroup extends StatefulWidget {
+  ///复选框组
+  DSRadioGroup({
+    Key? key,
+    this.direction = Axis.vertical,
+    this.labelDirection = CheckerLabelDirection.left,
+    this.padding,
+    this.value = false,
+    this.onChanged,
+    this.mainAxisSize = MainAxisSize.max,
+    this.isDisable = false,
+    this.activeView,
+    this.disableView,
+    this.unActiveView,
+    this.optionList,
+    this.onChange,
+  })  : assert(optionList != null),
+        assert(optionList is List<String>),
+        assert((optionList ?? []).length > 0),
+        super(key: key);
+
+  ///主轴方向
+  Axis direction;
+
+  /// 图标方向
+  CheckerLabelDirection? labelDirection;
+
+  /// 边距
+  EdgeInsetsGeometry? padding;
+
+  /// 值
+  bool value;
+
+  /// 点击事件
+  Function(bool?)? onChanged;
+
+  /// 主轴应占用多少空间
+  MainAxisSize? mainAxisSize;
+
+  /// 是否禁用
+  bool? isDisable;
+
+  /// 启用icon
+  Widget? activeView;
+
+  /// 未启用icon
+  Widget? unActiveView;
+
+  /// 禁用icon
+  Widget? disableView;
+
+  ///列表
+  List<String>? optionList;
+
+  ///复选框选中状态改变回调
+  Function(int?)? onChange;
+
+  @override
+  State<StatefulWidget> createState() {
+    return DSRadioGroupState();
+  }
+}
+
+///复选框组State
+class DSRadioGroupState extends State<DSRadioGroup> {
+  ///选中索引
+  int _select = -1;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Widget> list = [];
+    for (var i = 0; i < (widget.optionList ?? []).length; i++) {
+      final String item = (widget.optionList ?? [])[i];
+      list.add(
+        DSRadio(
+          title: Text(item),
+          labelDirection: widget.labelDirection,
+          padding: widget.padding,
+          value: i == _select,
+          mainAxisSize: widget.mainAxisSize,
+          isDisable: widget.isDisable,
+          activeView: widget.activeView,
+          unActiveView: widget.unActiveView,
+          disableView: widget.disableView,
+          onChanged: (checked) {
+            _select = i;
+            if (widget.onChange != null) {
+              widget.onChange!(i);
+            }
+            setState(() {});
+          },
+        ),
+      );
+    }
+
+    if (widget.direction == Axis.horizontal) {
+      return Wrap(
+        children: list,
+      );
+    } else {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: list,
+      );
+    }
+  }
+}

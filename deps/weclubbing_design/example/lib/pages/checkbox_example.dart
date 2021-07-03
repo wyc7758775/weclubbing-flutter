@@ -79,10 +79,9 @@ class _CheckBoxExampleState extends State<CheckBoxExample> {
                       "icon在左边icon在左边icon在左边icon在左边icon在左边",
                       overflow: TextOverflow.ellipsis,
                     ),
-                    direction: CheckBoxDirection.right,
+                    labelDirection: CheckerLabelDirection.right,
                   ),
                   Text("多选框组"),
-                  ListView(),
                   DSCheckboxGroup(
                     // direction: Axis.horizontal,
                     onChanged: (value) {
@@ -94,7 +93,7 @@ class _CheckBoxExampleState extends State<CheckBoxExample> {
                       DSCheckbox(
                         // mainAxisSize: MainAxisSize.min,
                         title: Text("复选框复选框"),
-                        direction: CheckBoxDirection.right,
+                        labelDirection: CheckerLabelDirection.right,
                         mainAxisSize: MainAxisSize.min,
                         // activeView: const Icon(
                         //   Icons.center_focus_strong,

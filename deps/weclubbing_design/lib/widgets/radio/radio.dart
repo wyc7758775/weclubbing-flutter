@@ -1,133 +1,120 @@
-// // 🐦 Flutter imports:
-// import 'package:flutter/foundation.dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter/rendering.dart';
-// import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
-//
-// // 🌎 Project imports:
-// // import 'package:flant/components/radio_group.dart';
-// import 'package:weclubbing_design/widgets/radio/radio_group.dart';
-// // import 'checkbox.dart';
-//
-// /// ### Radio 单选框
-// /// 用于在多个选项中选择单个结果。
-// @optionalTypeArgs
-// class FlanRadio<T extends dynamic> extends StatelessWidget {
-//   const FlanRadio({
-//     Key? key,
-//     this.name,
-//     this.disabled = false,
-//     this.iconSize,
-//     this.value = false,
-//     this.checkedColor,
-//     this.labelPosition = FlanCheckerLabelPosition.right,
-//     this.labelDisabled = false,
-//     this.shape = FlanCheckerShape.round,
-//     this.onChange,
-//     this.onClick,
-//     this.iconBuilder,
-//     this.child,
-//   }) : super(key: key);
-//
-//   // ****************** Props ******************
-//   /// 标识符
-//   final T? name;
-//
-//   /// 是否为禁用状态
-//   final bool disabled;
-//
-//   /// 图标大小
-//   final double? iconSize;
-//
-//   /// 是否选中
-//   final bool value;
-//
-//   /// 选中状态颜色
-//   final Color? checkedColor;
-//
-//   /// 标识符
-//   final FlanCheckerLabelPosition labelPosition;
-//
-//   /// 文本位置，可选值为 `left` `right`
-//   final bool labelDisabled;
-//
-//   /// 形状，可选值为 `square` `round`
-//   final FlanCheckerShape shape;
-//
-//   // ****************** Events ******************
-//   /// 选中变化时触发
-//   final ValueChanged<bool>? onChange;
-//
-//   /// 点击单选框时触发
-//   final VoidCallback? onClick;
-//
-//   // ****************** Slots ******************
-//   /// 自定义图标
-//   final Widget Function(bool checked)? iconBuilder;
-//
-//   /// 自定义内容
-//   final Widget? child;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final FlanRadioGroup<T>? parent =
-//         FlanRadioScope.of(context)?.parent as FlanRadioGroup<T>?;
-//     if (parent != null && name == null) {
-//       throw 'use FlanRadio in the FlanRadioGroup,please set the name of FlanRadio';
-//     }
-//
-//     final bool checked = (parent != null ? parent.value : value) == name;
-//
-//     void toggle({bool? newValue}) {
-//       newValue ??= !checked;
-//       if (parent != null) {
-//         parent.updateValue(name!);
-//       } else {
-//         onChange?.call(newValue);
-//       }
-//     }
-//
-//     return FlanChecker<T>(
-//       iconBuilder: iconBuilder,
-//       child: child,
-//       role: 'radio',
-//       value: value,
-//       checked: checked,
-//       parent: FlanCheckerParentProps(
-//         checkedColor: parent?.checkedColor,
-//         direction: parent?.direction,
-//         disabled: parent?.disabled,
-//         iconSize: parent?.iconSize,
-//       ),
-//       onToggle: toggle,
-//       onClick: onClick,
-//       disabled: disabled,
-//       iconSize: iconSize,
-//       checkedColor: checkedColor,
-//       name: name,
-//       labelPosition: labelPosition,
-//       labelDisabled: labelDisabled,
-//       shape: shape,
-//     );
-//   }
-//
-//   @override
-//   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-//     properties.add(DiagnosticsProperty<T>('name', name));
-//     properties.add(
-//         DiagnosticsProperty<bool>('disabled', disabled, defaultValue: false));
-//     properties.add(DiagnosticsProperty<double>('iconSize', iconSize));
-//     properties
-//         .add(DiagnosticsProperty<bool>('value', value, defaultValue: false));
-//     properties.add(DiagnosticsProperty<Color>('checkedColor', checkedColor));
-//     properties.add(DiagnosticsProperty<FlanCheckerLabelPosition>(
-//         'labelPosition', labelPosition,
-//         defaultValue: FlanCheckerLabelPosition.right));
-//     properties.add(DiagnosticsProperty<bool>('labelDisabled', labelDisabled,
-//         defaultValue: false));
-//     properties.add(DiagnosticsProperty<FlanCheckerShape>('shape', shape,
-//         defaultValue: FlanCheckerShape.round));
-//
-//     super.debugFillProperties(properties);
-//   }
-// }
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
+
+///复选框形状
+enum DSRadioShape {
+  ///圆形
+  circle,
+
+  ///方形
+  square,
+}
+
+///复选框方向
+enum DSRadioDirection {
+  /// 文字在左
+  left,
+
+  /// 文字在右
+  right,
+}
+
+///单选框
+class DSRadio extends StatefulWidget {
+  ///单选框
+  ///
+  DSRadio({
+    Key? key,
+    this.title,
+    this.labelDirection = CheckerLabelDirection.left,
+    this.padding,
+    this.value = false,
+    this.onChanged,
+    this.mainAxisSize = MainAxisSize.max,
+    this.isDisable = false,
+    this.activeView,
+    this.disableView,
+    this.unActiveView,
+  }) : super(key: key);
+
+  /// 标题
+  Widget? title;
+
+  /// 图标方向
+  CheckerLabelDirection? labelDirection;
+
+  /// 边距
+  EdgeInsetsGeometry? padding;
+
+  /// 值
+  bool value;
+
+  /// 点击事件
+  Function(bool?)? onChanged;
+
+  /// 主轴应占用多少空间
+  MainAxisSize? mainAxisSize;
+
+  /// 是否禁用
+  bool? isDisable;
+
+  /// 启用icon
+  Widget? activeView;
+
+  /// 未启用icon
+  Widget? unActiveView;
+
+  /// 禁用icon
+  Widget? disableView;
+
+  @override
+  State<StatefulWidget> createState() {
+    return DSRadioState();
+  }
+}
+
+///单选框state
+class DSRadioState extends State<DSRadio> {
+  /// 启用视图
+  Widget _activeView() {
+    return widget.activeView ??
+        const Icon(
+          Icons.radio_button_checked,
+          color: Color(0xFF2E6DFF),
+        );
+  }
+
+  /// 未启用视图
+  Widget _unActiveView() {
+    return widget.unActiveView ??
+        const Icon(
+          Icons.radio_button_unchecked,
+          color: Color(0xFFABB1B8),
+        );
+  }
+
+  /// 禁用视图
+  Widget _disableView() {
+    return widget.disableView ??
+        const Icon(
+          Icons.radio_button_unchecked,
+          color: Color(0xFFDADEE2),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DSCheckbox(
+      title: widget.title,
+      labelDirection: widget.labelDirection,
+      padding: widget.padding,
+      value: widget.value,
+      onChanged: widget.onChanged,
+      mainAxisSize: widget.mainAxisSize,
+      isDisable: widget.isDisable,
+      activeView: _activeView(),
+      unActiveView: _unActiveView(),
+      disableView: _disableView(),
+    );
+  }
+}
