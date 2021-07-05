@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:com_weclubbing_vicpalm/commons/screen/screen.dart';
+import 'package:screen_adapter/screen_adapter.dart';
 
 /// 应用设置
 class AppConfig {
@@ -23,7 +23,7 @@ class AppConfig {
   static const String appDescription = 'weclubbing';
 
   /// 区分app和小程序标识
-  static const client = 'js.rn';
+  static const client = 'dart';
 
   /// 区分平台标识
   static String platform = Platform.operatingSystem;
@@ -32,7 +32,7 @@ class AppConfig {
   static const industry = 'vicpalm';
 
   /// 设计稿尺寸
-  static const screenDesignSize = ScreenDesignSize(
+  static const screenAdapterDesignSize = ScreenAdapterDesignSize(
       // width: 375.0,
       // height: 667.0,
       // pixelRatio: 2.0,

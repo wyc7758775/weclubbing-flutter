@@ -1,8 +1,9 @@
 import 'dart:convert';
 
+import 'package:weclubbing_storage/weclubbing_storage.dart';
+
 import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/storage/storage.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_request_model.dart';
@@ -36,7 +37,7 @@ class UserController extends GetxController {
   Future<void> getUserInfoFromCacheAndRemote() async {
     try {
       final jsonString =
-          await Storage().getString(UserCacheKeys.userInfoCacheKey);
+          MMKVStorage().getString(UserCacheKeys.userInfoCacheKey);
       if (jsonString != null) {
         UserInfoResponseModel _data;
         _data = UserInfoResponseModel.fromJson(
@@ -93,7 +94,7 @@ class UserController extends GetxController {
   /// 缓存登录用户信息
   Future<bool> cacheUserInfo(UserInfoResponseModel data) async {
     try {
-      return await Storage().setString(
+      return MMKVStorage().setString(
         UserCacheKeys.userInfoCacheKey,
         json.encode(data.toJson()),
       );
@@ -111,7 +112,8 @@ class UserController extends GetxController {
     /// 删除
     try {
       /// 删除缓存
-      return await Storage().remove(UserCacheKeys.userInfoCacheKey);
+      MMKVStorage().removeValue(UserCacheKeys.userInfoCacheKey);
+      return true;
     } on Exception {
       ///
     }

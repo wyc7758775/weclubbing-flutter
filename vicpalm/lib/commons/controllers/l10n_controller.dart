@@ -1,10 +1,11 @@
 import 'dart:convert';
 
+import 'package:weclubbing_storage/weclubbing_storage.dart';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/l10n/l10n.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/language_model.dart';
-import 'package:com_weclubbing_vicpalm/commons/storage/storage.dart';
 
 import 'package:com_weclubbing_vicpalm/constants/cache_keys.dart';
 
@@ -34,13 +35,12 @@ class L10nController extends GetxController {
   ).obs;
 
   /// 获取缓存的语言设置
-  Future<LanguageModel> getAppLanguageFromCache() async {
+  LanguageModel getAppLanguageFromCache() {
     /// 初始化模型
     LanguageModel? _data;
     try {
       // 从缓存获取
-      final jsonString =
-          await Storage().getString(CacheKeys.appLanguageSetting);
+      final jsonString = MMKVStorage().getString(CacheKeys.appLanguageSetting);
       // 序列化
       if (jsonString != null) {
         _data = LanguageModel.fromJson(
@@ -66,7 +66,7 @@ class L10nController extends GetxController {
   /// 缓存语言设置
   void cacheAppLanguage(LanguageModel languageData) {
     try {
-      Storage().setString(
+      MMKVStorage().setString(
         CacheKeys.appLanguageSetting,
         json.encode(languageData.toJson()),
       );

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 // import 'package:fl_umeng/fl_umeng.dart';
 // import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
@@ -27,6 +28,8 @@ Future<void> main() async {
     //   channel: 'main',
     // );
   }
+
+  await MMKVStorage().initInstance();
 
   /// 初始化GetX依赖
   await GetX.init();

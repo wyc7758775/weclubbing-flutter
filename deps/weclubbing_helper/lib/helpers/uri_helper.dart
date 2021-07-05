@@ -1,3 +1,5 @@
+part of '../weclubbing_helper.dart';
+
 /// https://github.com/Workiva/fluri
 class UriHelper extends UriHelperMixin {
   ///

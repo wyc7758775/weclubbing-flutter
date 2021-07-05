@@ -4,11 +4,11 @@ import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:random_string/random_string.dart';
 import 'package:uuid/uuid.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/util_helper.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/commons/storage/storage.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_model.dart';
@@ -31,8 +31,8 @@ class AppController extends GetxController {
 
   /// 初始化
   Future<void> init() async {
-    await getAutoSSDID();
-    await getAutoSalt16();
+    getAutoSSDID();
+    getAutoSalt16();
     getAutoRsa();
   }
 
@@ -66,19 +66,19 @@ class AppController extends GetxController {
   }
 
   /// 获取回话id
-  Future<String> getAutoSSDID() async {
+  String getAutoSSDID() {
     String? ssdidFromCache;
     String nextSsdid;
     try {
       /// 从缓存获取
-      ssdidFromCache = await Storage().getString(AppCacheKeys.ssdidCacheKey);
+      ssdidFromCache = MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
     } catch (error) {
       Logger().debug('getAutoSSDID from cache', error: error);
     }
 
     /// 生成并缓存
     nextSsdid = ssdidFromCache ?? const Uuid().v4();
-    Storage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
+    MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
 
     /// 更新并返回
     ssdid(nextSsdid);
@@ -86,19 +86,19 @@ class AppController extends GetxController {
   }
 
   /// 获取 16 位字符串
-  Future<String> getAutoSalt16() async {
+  String getAutoSalt16() {
     String? saltFromCache;
     String nextSalt16;
     try {
       /// 从缓存获取
-      saltFromCache = await Storage().getString(AppCacheKeys.salt16CacheKey);
+      saltFromCache = MMKVStorage().getString(AppCacheKeys.salt16CacheKey);
     } on Exception {
       ///
     }
 
     /// 生成并缓存
     nextSalt16 = saltFromCache ?? randomNumeric(16);
-    Storage().setString(AppCacheKeys.salt16CacheKey, nextSalt16);
+    MMKVStorage().setString(AppCacheKeys.salt16CacheKey, nextSalt16);
 
     /// 更新并返回
     salt16(nextSalt16);
@@ -111,7 +111,7 @@ class AppController extends GetxController {
     try {
       /// 从缓存获取
       final _cachedRsaDataString =
-          await Storage().getString(AppCacheKeys.rsaCacheKey);
+          MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
 
       /// 序列化
       if (_cachedRsaDataString != null) {
@@ -132,7 +132,7 @@ class AppController extends GetxController {
             _cachedData.data!.modulus != null &&
             _cachedData.data!.exponent != null) {
           /// 缓存
-          Storage().setString(
+          MMKVStorage().setString(
             AppCacheKeys.rsaCacheKey,
             json.encode(_cachedData.toJson()),
           );
