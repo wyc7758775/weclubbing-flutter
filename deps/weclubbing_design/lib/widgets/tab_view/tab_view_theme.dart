@@ -45,7 +45,7 @@ class DSTabViewThemeData with Diagnosticable {
     this.indicatorHeight = 50.0,
     this.rightColor = Colors.blue,
     this.textFontSize = 16.0,
-    this.itemSize = 16.0,
+    this.itemSize = 22.0,
     this.itemColor = Colors.black,
   });
 
@@ -56,7 +56,7 @@ class DSTabViewThemeData with Diagnosticable {
     this.indicatorHeight = 50.0,
     this.rightColor = Colors.blue,
     this.textFontSize = 16.0,
-    this.itemSize = 16.0,
+    this.itemSize = 18.0,
     this.itemColor = Colors.black,
   });
 

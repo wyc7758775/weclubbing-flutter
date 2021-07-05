@@ -7,66 +7,68 @@
 import 'package:get/get.dart' as get_x;
 import 'package:weclubbing_design_example/design_widget_example.dart'
     as module_1;
-import 'package:weclubbing_design_example/pages/search_example.dart'
-    as module_2;
-import 'package:weclubbing_design_example/pages/button_example.dart'
-    as module_3;
-import 'package:weclubbing_design_example/pages/popover_example.dart'
-    as module_4;
-import 'package:weclubbing_design_example/pages/badge_example.dart' as module_5;
-import 'package:weclubbing_design_example/pages/index_bar_example.dart'
-    as module_6;
-import 'package:weclubbing_design_example/pages/radio_example.dart' as module_7;
-import 'package:weclubbing_design_example/pages/checkbox_example.dart'
-    as module_8;
-import 'package:weclubbing_design_example/pages/steps_example.dart' as module_9;
-import 'package:weclubbing_design_example/pages/sidebar_example.dart'
-    as module_10;
-import 'package:weclubbing_design_example/pages/bubble_example.dart'
-    as module_11;
-import 'package:weclubbing_design_example/pages/notice_bar_example.dart'
-    as module_12;
-import 'package:weclubbing_design_example/pages/swipe_example.dart'
-    as module_13;
-import 'package:weclubbing_design_example/pages/tab_view_example.dart'
-    as module_14;
-import 'package:weclubbing_design_example/pages/divider_example.dart'
-    as module_15;
-import 'package:weclubbing_design_example/pages/field_example.dart'
-    as module_16;
-import 'package:weclubbing_design_example/pages/list_example.dart' as module_17;
-import 'package:weclubbing_design_example/pages/datetime_picker_example.dart'
-    as module_18;
 import 'package:weclubbing_design_example/pages/action_sheet_example.dart'
-    as module_19;
-import 'package:weclubbing_design_example/pages/text_example.dart' as module_20;
-import 'package:weclubbing_design_example/pages/icon_example.dart' as module_21;
-import 'package:weclubbing_design_example/pages/switch_example.dart'
-    as module_22;
-import 'package:weclubbing_design_example/pages/stepper_example.dart'
-    as module_23;
-import 'package:weclubbing_design_example/pages/cell_example.dart' as module_24;
-import 'package:weclubbing_design_example/pages/dialog_example.dart'
-    as module_25;
-import 'package:weclubbing_design_example/pages/toast_example.dart'
-    as module_26;
-import 'package:weclubbing_design_example/pages/image_example.dart'
-    as module_27;
-import 'package:weclubbing_design_example/pages/touchable_example.dart'
-    as module_28;
-import 'package:weclubbing_design_example/pages/loading_example.dart'
-    as module_29;
+    as module_2;
+import 'package:weclubbing_design_example/pages/badge_example.dart' as module_3;
+import 'package:weclubbing_design_example/pages/bubble_example.dart'
+    as module_4;
+import 'package:weclubbing_design_example/pages/button_example.dart'
+    as module_5;
+import 'package:weclubbing_design_example/pages/cell_example.dart' as module_6;
+import 'package:weclubbing_design_example/pages/checkbox_example.dart'
+    as module_7;
 import 'package:weclubbing_design_example/pages/collapse_example.dart'
-    as module_30;
-import 'package:weclubbing_design_example/pages/picker_example.dart'
-    as module_31;
+    as module_8;
 import 'package:weclubbing_design_example/pages/count_down_example.dart'
-    as module_32;
-import 'package:weclubbing_design_example/pages/grid_example.dart' as module_33;
-import 'package:weclubbing_design_example/pages/tag_example.dart' as module_34;
+    as module_9;
+import 'package:weclubbing_design_example/pages/datetime_picker_example.dart'
+    as module_10;
+import 'package:weclubbing_design_example/pages/dialog_example.dart'
+    as module_11;
+import 'package:weclubbing_design_example/pages/divider_example.dart'
+    as module_12;
+import 'package:weclubbing_design_example/pages/field_example.dart'
+    as module_13;
+import 'package:weclubbing_design_example/pages/grid_example.dart' as module_14;
+import 'package:weclubbing_design_example/pages/icon_example.dart' as module_15;
+import 'package:weclubbing_design_example/pages/image_example.dart'
+    as module_16;
+import 'package:weclubbing_design_example/pages/index_bar_example.dart'
+    as module_17;
+import 'package:weclubbing_design_example/pages/list_example.dart' as module_18;
+import 'package:weclubbing_design_example/pages/loading_example.dart'
+    as module_19;
 import 'package:weclubbing_design_example/pages/nav_bar_example.dart'
-    as module_35;
+    as module_20;
+import 'package:weclubbing_design_example/pages/notice_bar_example.dart'
+    as module_21;
+import 'package:weclubbing_design_example/pages/picker_example.dart'
+    as module_22;
+import 'package:weclubbing_design_example/pages/popover_example.dart'
+    as module_23;
+import 'package:weclubbing_design_example/pages/radio_example.dart'
+    as module_24;
+import 'package:weclubbing_design_example/pages/search_example.dart'
+    as module_25;
+import 'package:weclubbing_design_example/pages/sidebar_example.dart'
+    as module_26;
+import 'package:weclubbing_design_example/pages/stepper_example.dart'
+    as module_27;
+import 'package:weclubbing_design_example/pages/steps_example.dart'
+    as module_28;
+import 'package:weclubbing_design_example/pages/swipe_example.dart'
+    as module_29;
+import 'package:weclubbing_design_example/pages/switch_example.dart'
+    as module_30;
 import 'package:weclubbing_design_example/pages/tab_bar_example.dart'
+    as module_31;
+import 'package:weclubbing_design_example/pages/tab_view_example.dart'
+    as module_32;
+import 'package:weclubbing_design_example/pages/tag_example.dart' as module_33;
+import 'package:weclubbing_design_example/pages/text_example.dart' as module_34;
+import 'package:weclubbing_design_example/pages/toast_example.dart'
+    as module_35;
+import 'package:weclubbing_design_example/pages/touchable_example.dart'
     as module_36;
 
 class GetXRoutePages {
@@ -90,34 +92,8 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetSearchExample',
-      page: () => module_2.SearchExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetButtonExample',
-      page: () => module_3.ButtonExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetPopoverExample',
-      page: () => module_4.PopoverExample(),
+      name: 'designWidgetActionSheetExample',
+      page: () => module_2.ActionSheetExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -130,72 +106,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: '/designWidgetBadgeExample',
-      page: () => module_5.BadgeExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetIndexBarExample',
-      page: () => module_6.IndexBarExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetRadioExample',
-      page: () => module_7.RadioExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetCheckboxExample',
-      page: () => module_8.CheckBoxExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetStepsExample',
-      page: () => module_9.StepsExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetSidebarExample',
-      page: () => module_10.SidebarExample(),
+      page: () => module_3.BadgeExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -208,7 +119,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: '/designWidgetBubbleExample',
-      page: () => module_11.PopoverExample(),
+      page: () => module_4.PopoverExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -220,151 +131,8 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetNoticeBarExample',
-      page: () => module_12.NoticeBarExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetSwipeExample',
-      page: () => module_13.SwipeExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetTabViewExample',
-      page: () => module_14.TabViewExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetDividerExample',
-      page: () => module_15.DividerExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetFieldExample',
-      page: () => module_16.FieldExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetListExample',
-      page: () => module_17.ListExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetDatetimePickerExample',
-      page: () => module_18.DatetimePickerExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetActionSheetExample',
-      page: () => module_19.ActionSheetExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetTextExample',
-      page: () => module_20.TextExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetIconExample',
-      page: () => module_21.IconExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetSwitchExample',
-      page: () => module_22.SwitchExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetStepperExample',
-      page: () => module_23.StepperExample(),
+      name: '/designWidgetButtonExample',
+      page: () => module_5.ButtonExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -377,7 +145,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: '/designWidgetCellExample',
-      page: () => module_24.CellExample(),
+      page: () => module_6.CellExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -389,60 +157,8 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetDialogExample',
-      page: () => module_25.StepsExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetToastExample',
-      page: () => module_26.ToastExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetImageExample',
-      page: () => module_27.ImageExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetTouchableExample',
-      page: () => module_28.TouchableExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: '/designWidgetLoadingExample',
-      page: () => module_29.LoadingExample(),
+      name: 'designWidgetCheckboxExample',
+      page: () => module_7.CheckBoxExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -455,20 +171,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetDSCollapseExample',
-      page: () => module_30.DSCollapseExample(),
-      popGesture: true,
-      transition: get_x.Transition.cupertino,
-      fullscreenDialog: false,
-      maintainState: true,
-      opaque: true,
-      binding: null,
-      bindings: [],
-      middlewares: [],
-    ),
-
-    get_x.GetPage(
-      name: 'designWidgetPickerExample',
-      page: () => module_31.PickerExample(),
+      page: () => module_8.DSCollapseExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -481,7 +184,59 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: '/designWidgetCountDownExample',
-      page: () => module_32.CountDownExample(),
+      page: () => module_9.CountDownExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetDatetimePickerExample',
+      page: () => module_10.DatetimePickerExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetDialogExample',
+      page: () => module_11.StepsExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetDividerExample',
+      page: () => module_12.DividerExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetFieldExample',
+      page: () => module_13.FieldExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -494,7 +249,7 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetGridExample',
-      page: () => module_33.GridExample(),
+      page: () => module_14.GridExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -506,8 +261,60 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetTagExample',
-      page: () => module_34.TagExample(),
+      name: '/designWidgetIconExample',
+      page: () => module_15.IconExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetImageExample',
+      page: () => module_16.ImageExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetIndexBarExample',
+      page: () => module_17.IndexBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetListExample',
+      page: () => module_18.ListExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetLoadingExample',
+      page: () => module_19.LoadingExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -520,7 +327,137 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetNavBarExample',
-      page: () => module_35.NavBarExample(),
+      page: () => module_20.NavBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetNoticeBarExample',
+      page: () => module_21.NoticeBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetPickerExample',
+      page: () => module_22.PickerExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetPopoverExample',
+      page: () => module_23.PopoverExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetRadioExample',
+      page: () => module_24.RadioExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetSearchExample',
+      page: () => module_25.SearchExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetSidebarExample',
+      page: () => module_26.SidebarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetStepperExample',
+      page: () => module_27.StepperExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetStepsExample',
+      page: () => module_28.StepsExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetSwipeExample',
+      page: () => module_29.SwipeExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetSwitchExample',
+      page: () => module_30.SwitchExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
@@ -533,7 +470,72 @@ class GetXRoutePages {
 
     get_x.GetPage(
       name: 'designWidgetTabBarExample',
-      page: () => module_36.TabBarExample(),
+      page: () => module_31.TabBarExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetTabViewExample',
+      page: () => module_32.TabViewExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: 'designWidgetTagExample',
+      page: () => module_33.TagExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetTextExample',
+      page: () => module_34.TextExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetToastExample',
+      page: () => module_35.ToastExample(),
+      popGesture: true,
+      transition: get_x.Transition.cupertino,
+      fullscreenDialog: false,
+      maintainState: true,
+      opaque: true,
+      binding: null,
+      bindings: [],
+      middlewares: [],
+    ),
+
+    get_x.GetPage(
+      name: '/designWidgetTouchableExample',
+      page: () => module_36.TouchableExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
       fullscreenDialog: false,
