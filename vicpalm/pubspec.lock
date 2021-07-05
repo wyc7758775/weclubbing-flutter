@@ -589,7 +589,7 @@ packages:
       name: keframe
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "2.0.0"
+    version: "2.0.1"
   lint:
     dependency: "direct dev"
     description:
@@ -632,6 +632,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.0"
+  mmkv:
+    dependency: transitive
+    description:
+      name: mmkv
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.2.11"
   moor:
     dependency: "direct main"
     description:
@@ -1299,6 +1306,13 @@ packages:
     dependency: "direct main"
     description:
       path: "../deps/weclubbing_design"
+      relative: true
+    source: path
+    version: "0.0.1"
+  weclubbing_storage:
+    dependency: transitive
+    description:
+      path: "../deps/weclubbing_storage"
       relative: true
     source: path
     version: "0.0.1"
