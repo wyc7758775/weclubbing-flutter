@@ -1,168 +1,347 @@
-import 'package:flutter/material.dart';
+part of '../list.dart';
 
-import 'linked_list.dart';
-
-/// 分页，一页的数量
-const int extraExtent = 10;
-
-///
-enum DSListItemIndexDirection {
-  /// 获取旧数据，下标减小
-  smaller,
-
-  /// 获取更多数据，下标增长
-  bigger,
-}
-
-/// 列表子元素挂载器
-class DSListItemMount {
+/// 列表缓存器
+class DSListCacheController<ItemType> {
   /// 构造
-  DSListItemMount({
-    bool enable = true,
-    required ValueChanged<int> onMount,
-  })  : _onMount = onMount,
-        _enable = enable;
+  DSListCacheController({
+    this.cacheable = true,
+    this.cacheKey,
+    this.loadCacheExtent = 50,
+    required this.dataFromJson,
+    required this.dataToJson,
+  }) {
+    _dataEndIndex = loadCacheExtent;
+  }
 
-  /// 列表子元素挂载回调
-  final ValueChanged<int> _onMount;
+  /// 是否缓存
+  final bool cacheable;
 
-  /// 是否开启
-  bool _enable;
+  /// 缓存字段
+  final String? cacheKey;
 
-  /// 挂载
-  void callMount(int index) {
-    if (_enable) {
-      _onMount(index);
+  /// 缓存加载阈值
+  final int loadCacheExtent;
+
+  /// 序列化
+  final DSListItemDataFromJson<ItemType> dataFromJson;
+
+  /// 序列化
+  final DSListItemDataToJson<ItemType> dataToJson;
+
+  /// 本地缓存实例
+  final _storage = MMKVStorage();
+
+  /// 禁止缓存时存储的数组
+  final _list = <ItemType>[];
+
+  /// 开启缓存时存储的集合
+  final _map = <int, ItemType?>{};
+
+  /// 上一个加载的item下标
+  int _callMountPrevIndex = 0;
+
+  /// 上一个清除的item下标
+  int _callUnMountPrevIndex = 0;
+
+  int _dataStartIndex = 0;
+
+  int _dataEndIndex = 0;
+
+  /// 页数
+  int _pageCount = 1;
+
+  /// 页数
+  int get pageCount => _pageCount;
+
+  /// 当前缓存，内存或者数据库存在的数据总数，相当于 list.length
+  int _itemCount = 0;
+
+  /// 当前缓存，内存或者数据库存在的数据总数，相当于 list.length
+  int get itemCount => _itemCount;
+
+  /// 是否正在加载网络数据
+  bool _isLoadingMoreNetworkData = false;
+
+  /// 是否正在加载网络数据
+  bool get isLoadingNetworkData => _isLoadingMoreNetworkData;
+
+  /// 开启网络加载
+  void enableNetworkLoading() {
+    _isLoadingMoreNetworkData = false;
+  }
+
+  /// 关闭网络加载
+  void unableNetworkLoading() {
+    _isLoadingMoreNetworkData = true;
+  }
+
+  /// 缓存字段前缀
+  String get cacheKeyPattern => cacheKey ?? hashCode.toString();
+
+  /// 缓存字段
+  String getCacheKeyAtIndex(int index) => '${cacheKeyPattern}_$index';
+
+  /// 组件挂载
+  void callMount(ItemType? item, int index) {
+    final _ti = _callMountPrevIndex;
+    _callMountPrevIndex = index;
+    if (index > _ti) {
+      // 滑动向上
+      // 期望的下一页，当前页加1
+      final _preferDataPage = (index / loadCacheExtent).floor() + 1;
+      // 期望的下一页结束下标
+      final _preferDataEndIndex =
+          min(itemCount, _preferDataPage * loadCacheExtent);
+      // 期望的下一页结束下标大于当前数据结束下标，加载本地缓存
+      if (_preferDataEndIndex > _dataEndIndex) {
+        final _temp = _dataEndIndex;
+        _dataEndIndex = _preferDataEndIndex;
+        loadCacheRange(_temp, _dataEndIndex);
+      }
+    } else {
+      // 滑动向下
+      // 期望的上一页，当前页减2
+      final _preferDataPage = (index / loadCacheExtent).floor() - 1;
+      // 期望的上一页开始下标
+      final _preferDataStartIndex = max(0, _preferDataPage * loadCacheExtent);
+      // 期望的上一页开始下标小于当前数据开始下标，加载本地缓存
+      if (_preferDataStartIndex < _dataStartIndex) {
+        final _temp = _dataStartIndex;
+        _dataStartIndex = _preferDataStartIndex;
+        loadCacheRange(_dataStartIndex, _temp);
+      }
     }
   }
 
-  /// 关闭回调
-  void close() {
-    _enable = false;
+  /// 组件卸载
+  void callUnMount(ItemType? item, int index) {
+    final _ti = _callUnMountPrevIndex;
+    _callUnMountPrevIndex = index;
+    if (index < _ti) {
+      // 滑动向上
+      // 期望清除的上一页，当前页减2
+      final _preferClearPage = (index / loadCacheExtent).floor() - 2;
+      // 期望清除的上一页开始下标
+      final _preferClearStartIndex = max(0, _preferClearPage * loadCacheExtent);
+      // 期望清除的上一页开始下标大于当前数据开始下标，清除内存缓存
+      if (_preferClearStartIndex > _dataStartIndex) {
+        final _temp = _dataStartIndex;
+        _dataStartIndex = _preferClearStartIndex;
+        clearMemoryRange(_temp, _dataStartIndex);
+      }
+    } else {
+      // 滑动向下
+      // 期望清除的下一页，当前页加2
+      final _preferClearPage = (index / loadCacheExtent).floor() + 2;
+      // 期望清除的下一页结束下标
+      final _preferClearEndIndex =
+          min(itemCount, _preferClearPage * loadCacheExtent);
+      // 期望清除的下一页结束下标 当前数据结束下标，清除内存缓存
+      if (_preferClearEndIndex < _dataEndIndex) {
+        final _temp = _dataEndIndex;
+        _dataEndIndex = _preferClearEndIndex;
+        clearMemoryRange(_dataEndIndex, _temp);
+      }
+    }
+  }
+
+  /// 加载本地缓存
+  void clearMemoryRange(int startIndex, int endIndex) {
+    if (startIndex < 0 ||
+        endIndex < 0 ||
+        startIndex >= itemCount ||
+        endIndex >= itemCount ||
+        startIndex >= endIndex) {
+      return;
+    }
+    debugPrint('clearMemoryRange: $startIndex -> $endIndex');
+    final len = endIndex - startIndex;
+    for (var i = 0; i < len; i++) {
+      final index = startIndex + i;
+      if (_map[index] == null) {
+        continue;
+      }
+      _map[index] = null;
+    }
+  }
+
+  /// 加载本地缓存
+  void loadCacheRange(int startIndex, int endIndex) {
+    if (startIndex < 0 ||
+        endIndex < 0 ||
+        startIndex >= itemCount ||
+        endIndex >= itemCount ||
+        startIndex >= endIndex) {
+      return;
+    }
+    debugPrint('loadCacheRange: $startIndex -> $endIndex');
+    final len = endIndex - startIndex;
+    for (var i = 0; i < len; i++) {
+      final index = startIndex + i;
+      if (_map[index] != null) {
+        continue;
+      }
+      final data = _storage.getString(getCacheKeyAtIndex(index));
+      _map[index] = data != null
+          ? dataFromJson(jsonDecode(data) as Map<String, dynamic>)
+          : null;
+    }
+  }
+
+  /// 添加数据
+  void addAll(List<ItemType>? list) {
+    if (list == null || list.isEmpty) {
+      return;
+    }
+    int _count = itemCount;
+    _itemCount += list.length;
+    _pageCount += 1;
+    _dataEndIndex = _itemCount;
+    if (!cacheable) {
+      _list.addAll(list);
+    } else {
+      ItemType item;
+      final len = list.length;
+      for (var i = 0; i < len; i++) {
+        item = list[i];
+        _map[_count] = item;
+        _storage.setString(
+          getCacheKeyAtIndex(_count),
+          jsonEncode(dataToJson(item)),
+        );
+        _count += 1;
+      }
+    }
+  }
+
+  /// 根据下标获取数据
+  ItemType? dataAtIndex(int index) {
+    if (index > (itemCount - 1) || index < 0) {
+      return null;
+    }
+    if (!cacheable) {
+      return _list[index];
+    } else {
+      final item = _map[index];
+      if (item == null) {
+        debugPrint('dataAtIndex from storage $index');
+        final data = _storage.getString(getCacheKeyAtIndex(index));
+        return data != null
+            ? dataFromJson(jsonDecode(data) as Map<String, dynamic>)
+            : null;
+      }
+      // debugPrint('dataAtIndex from map $index');
+      return item;
+    }
+  }
+
+  /// 清空数据
+  void clear() {
+    _pageCount = 1;
+    _itemCount = 0;
+    _dataStartIndex = 0;
+    _dataEndIndex = 0;
+    if (!cacheable) {
+      _list.clear();
+    } else {
+      _map.clear();
+      final _keyList = <String>[];
+      final _allKeys = _storage.getAllKeys();
+      for (final key in _allKeys) {
+        if (key.contains(cacheKeyPattern)) {
+          _keyList.add(key);
+        }
+      }
+      _storage.removeValues(_keyList);
+      debugPrint('clear ${_keyList.length}');
+    }
   }
 }
 
 /// 列表子元素渲染器
-class DSListItemCacheBuilder<T> extends StatefulWidget {
+class DSListItemCacheBuilder<ItemType> extends StatefulWidget {
   /// 构造
   const DSListItemCacheBuilder({
     Key? key,
+    required this.index,
     required this.item,
+    required this.onMount,
+    required this.onUnMount,
     required this.builder,
   }) : super(key: key);
 
-  /// 列表子元素缓存
-  final DSListItem<T> item;
+  /// 列表子元素下标
+  final int index;
+
+  /// 列表子元素
+  final ItemType? item;
+
+  /// 挂载回调
+  final DSListItemMount<ItemType> onMount;
+
+  /// 卸载回调
+  final DSListItemMount<ItemType> onUnMount;
 
   /// 渲染列表子元素
-  final Widget Function(DSListItem<T> item) builder;
+  final DSListItemBuilder<ItemType> builder;
 
   /// 列表子元素节点
   @override
-  StatefulElement createElement() => DSListCacheElement(this);
+  StatefulElement createElement() => _DSListCacheElement<ItemType>(
+        index: index,
+        item: item,
+        onMount: onMount,
+        onUnMount: onUnMount,
+        child: this,
+      );
 
   /// 列表子元素状态
   @override
-  _DSListItemCacheBuilderState<T> createState() =>
-      _DSListItemCacheBuilderState<T>();
+  _DSListItemCacheBuilderState<ItemType> createState() =>
+      _DSListItemCacheBuilderState<ItemType>();
 }
 
-/// 列表子元素节点
-class DSListCacheElement extends StatefulElement {
+class _DSListCacheElement<ItemType> extends StatefulElement {
   /// 构造
-  DSListCacheElement(DSListItemCacheBuilder widget) : super(widget);
+  _DSListCacheElement({
+    required this.index,
+    required this.item,
+    required this.onMount,
+    required this.onUnMount,
+    required DSListItemCacheBuilder child,
+  }) : super(child);
+
+  /// 列表子元素下标
+  final int index;
+
+  /// 列表子元素
+  final ItemType? item;
+
+  /// 挂载回调
+  final DSListItemMount<ItemType> onMount;
+
+  /// 卸载回调
+  final DSListItemMount<ItemType> onUnMount;
 
   /// 挂载
   @override
-  void mount(Element? parent, dynamic newSlot) {
+  void mount(Element? parent, Object? newSlot) {
+    onMount(item, index);
     super.mount(parent, newSlot);
-    (widget as DSListItemCacheBuilder).item.isShow = true;
-    (widget as DSListItemCacheBuilder).item.mount();
   }
 
   /// 卸载
   @override
   void unmount() {
+    onUnMount(item, index);
     super.unmount();
-    (widget as DSListItemCacheBuilder).item.isShow = false;
-    (widget as DSListItemCacheBuilder).item.refresh = null;
   }
 }
 
-/// 列表子元素状态
-class _DSListItemCacheBuilderState<T> extends State<DSListItemCacheBuilder<T>> {
-  /// 初始化状态
-  @override
-  void initState() {
-    super.initState();
-    widget.item.isShow = true;
-    setupRefresh();
-  }
-
-  /// 刷新
-  void setupRefresh() {
-    widget.item.refresh = (data) {
-      setState(() {});
-    };
-  }
-
-  /// 组件更新
-  @override
-  void didUpdateWidget(DSListItemCacheBuilder<T> oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    widget.item.isShow = true;
-    setupRefresh();
-  }
-
-  /// 渲染
+class _DSListItemCacheBuilderState<ItemType>
+    extends State<DSListItemCacheBuilder<ItemType>> {
   @override
   Widget build(BuildContext context) {
-    return widget.builder(
-      widget.item,
-    );
-  }
-}
-
-/// 列表子元素模型
-class DSListItem<T> extends DSLinkedListEntry<DSListItem<T>> {
-  /// 构造
-  DSListItem({
-    T? data,
-    required this.index,
-    required DSListItemMount mount,
-  })  : _data = data,
-        _mount = mount;
-
-  /// 挂载器
-  final DSListItemMount _mount;
-
-  /// 源数据
-  T? _data;
-
-  /// 下标
-  int index;
-
-  /// 获取源数据
-  T? get data => _data;
-
-  /// 设置源数据
-  set data(T? t) {
-    if (_data != t) {
-      _data = t;
-      if (refresh != null && isShow) {
-        refresh!(_data);
-      }
-    }
-  }
-
-  /// 是否正在视图中
-  bool isShow = false;
-
-  /// 刷新
-  ValueChanged<T?>? refresh;
-
-  /// 挂载
-  void mount() {
-    _mount.callMount(index);
+    return widget.builder(widget.item, widget.index);
   }
 }

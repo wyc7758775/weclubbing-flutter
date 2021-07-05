@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:styled_widget/styled_widget.dart';
 
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -9,42 +8,36 @@ import 'constants/page_keys.dart';
 import 'examples.dart';
 
 ///
-@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetExample)
-class DesignWidgetExample extends GetView<dynamic> {
+@GetXRouteGetPage(
+  name: DesignWidgetExamplePageKeys.designWidgetExample,
+)
+class DesignWidgetExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    Widget page({required Widget child}) => Styled.widget(child: child)
-        .padding(vertical: 30, horizontal: 20)
-        .backgroundColor(const Color(0xFFFFFFFF))
-        .constrained(minHeight: MediaQuery.of(context).size.height - (2 * 30))
-        .scrollable();
+    final children = examples
+        .map((example) => Example(
+              example.name,
+              example.routeName,
+            ))
+        .toList();
     return Scaffold(
       appBar: const DSNavBar(
         titleText: 'DesignWidgetExample',
         showLeading: false,
       ),
       body: SafeArea(
-          child: <Widget>[
-        Examples(),
-      ].toColumn().parent(page)),
+        child: SingleChildScrollView(
+          child: Column(
+            children: children,
+          ),
+        ),
+      ),
     );
   }
 }
 
 ///
-class Examples extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) => examples
-      .map((example) => Example(
-            example.name,
-            example.routeName,
-          ))
-      .toList()
-      .toColumn();
-}
-
-///
-class Example extends GetView<dynamic> {
+class Example extends StatelessWidget {
   ///
   final String name;
 
@@ -61,27 +54,16 @@ class Example extends GetView<dynamic> {
 
   @override
   Widget build(BuildContext context) {
-    Widget settingsItem({required Widget child}) => Styled.widget(child: child);
+    final Widget nameText = DSText(data: name);
 
-    final Widget nameText = Text(
-      name,
-      style: const TextStyle(
-        fontWeight: FontWeight.bold,
-        fontSize: 16,
-      ),
-    ).padding(bottom: 5);
-
-    return settingsItem(
-      child: <Widget>[
+    return Column(
+      children: <Widget>[
         ListTile(
           title: nameText,
           onTap: gotoRoute,
         ),
-        const Divider(
-          height: 1.0,
-          color: Color(0xFF888888),
-        ),
-      ].toColumn(),
+        const DSDivider(),
+      ],
     );
   }
 }

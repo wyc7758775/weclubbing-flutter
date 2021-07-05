@@ -352,13 +352,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "4.0.1"
-  lint:
+  keframe:
     dependency: transitive
     description:
-      name: lint
+      name: keframe
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.5.3"
+    version: "2.0.1"
   logging:
     dependency: transitive
     description:
@@ -387,13 +387,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.0"
-  moor:
+  mmkv:
     dependency: transitive
     description:
-      name: moor
+      name: mmkv
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.3.2"
+    version: "1.2.11"
   octo_image:
     dependency: transitive
     description:
@@ -616,20 +616,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.0+2"
-  sqlite3:
-    dependency: transitive
-    description:
-      name: sqlite3
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "1.1.2"
-  sqlite3_flutter_libs:
-    dependency: transitive
-    description:
-      name: sqlite3_flutter_libs
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.4.3"
   stack_trace:
     dependency: transitive
     description:
@@ -658,13 +644,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.1.0"
-  styled_widget:
-    dependency: transitive
-    description:
-      name: styled_widget
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.3.1"
   synchronized:
     dependency: transitive
     description:
@@ -742,6 +721,13 @@ packages:
       relative: true
     source: path
     version: "0.0.1"
+  weclubbing_storage:
+    dependency: transitive
+    description:
+      path: "../../weclubbing_storage"
+      relative: true
+    source: path
+    version: "0.0.1"
   win32:
     dependency: transitive
     description:
@@ -779,4 +765,4 @@ packages:
     version: "3.1.0"
 sdks:
   dart: ">=2.13.0 <3.0.0"
-  flutter: ">=1.24.0"
+  flutter: ">=2.0.0"

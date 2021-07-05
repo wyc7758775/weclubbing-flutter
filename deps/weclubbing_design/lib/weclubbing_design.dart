@@ -14,6 +14,7 @@ export 'widgets/divider/divider.dart';
 export 'widgets/grid/grid.dart';
 export 'widgets/icon/icon.dart';
 export 'widgets/image/image.dart';
+export 'widgets/list/list.dart';
 export 'widgets/loading/loading.dart';
 export 'widgets/nav_bar/nav_bar.dart';
 export 'widgets/overlay/overlay.dart';

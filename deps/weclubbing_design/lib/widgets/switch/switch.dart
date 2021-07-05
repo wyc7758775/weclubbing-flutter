@@ -181,43 +181,43 @@ class _DSSwitchState extends State<DSSwitch>
       onHorizontalDragUpdate: _handleDragUpdate,
       onHorizontalDragEnd: _handleDragEnd,
       child: Semantics(
-          button: true,
-          child: Opacity(
-            opacity:
-                (_enabled ? 1 : _switchThemeData.switchDisabledOpacity) ?? 1,
-            child: DecoratedBoxTransition(
-              decoration: _backgroundColorAnimation,
-              child: Container(
-                width: _switchThemeData.switchWidth,
-                height: _switchThemeData.switchHeight,
-                padding: EdgeInsets.all(_switchThemeData.switchPadding ?? 0),
-                alignment: Alignment.centerLeft,
-                child: Transform.translate(
-                  offset: Offset(_positionAnimation.value, 0),
-                  child: Container(
-                    width: _switchThemeData.switchSize,
-                    height: _switchThemeData.switchSize,
-                    decoration: BoxDecoration(
-                      color: _switchThemeData.switchCircleColor,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    alignment: Alignment.center,
-                    child: widget.loading
-                        ? (widget.loadingWidget != null
-                            ? widget.loadingWidget!
-                            : DSLoadingTheme(
-                                data: DSLoadingThemeData(
-                                  loadingSize:
-                                      (_switchThemeData.switchSize ?? 0) / 2,
-                                ),
-                                child: const DSLoading(),
-                              ))
-                        : null,
+        button: true,
+        child: Opacity(
+          opacity: (_enabled ? 1 : _switchThemeData.switchDisabledOpacity) ?? 1,
+          child: DecoratedBoxTransition(
+            decoration: _backgroundColorAnimation,
+            child: Container(
+              width: _switchThemeData.switchWidth,
+              height: _switchThemeData.switchHeight,
+              padding: EdgeInsets.all(_switchThemeData.switchPadding ?? 0),
+              alignment: Alignment.centerLeft,
+              child: Transform.translate(
+                offset: Offset(_positionAnimation.value, 0),
+                child: Container(
+                  width: _switchThemeData.switchSize,
+                  height: _switchThemeData.switchSize,
+                  decoration: BoxDecoration(
+                    color: _switchThemeData.switchCircleColor,
+                    borderRadius: BorderRadius.circular(999),
                   ),
+                  alignment: Alignment.center,
+                  child: widget.loading
+                      ? (widget.loadingWidget != null
+                          ? widget.loadingWidget!
+                          : DSLoadingTheme(
+                              data: DSLoadingThemeData(
+                                loadingSize:
+                                    (_switchThemeData.switchSize ?? 0) / 2,
+                              ),
+                              child: const DSLoading(),
+                            ))
+                      : null,
                 ),
               ),
             ),
-          )),
+          ),
+        ),
+      ),
     );
   }
 

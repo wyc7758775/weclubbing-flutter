@@ -56,4 +56,12 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+
+    implementation('com.tencent:mmkv:1.2.8')
+
+    modules {
+        module("com.tencent:mmkv") {
+            replacedBy("com.tencent:mmkv-static", "Using mmkv-static for flutter")
+        }
+    }
 }

@@ -5,10 +5,10 @@ import 'package:pointycastle/export.dart';
 import 'package:random_string/random_string.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/util_helper.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_model.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 权限拦截器
 class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {

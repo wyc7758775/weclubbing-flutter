@@ -3,15 +3,17 @@ import 'package:flutter/services.dart';
 
 // import '../../../../deps/weclubbing_design/lib/controllers/theme_controller.dart';
 
+import 'package:screen_adapter/screen_adapter.dart';
+
 import 'package:com_weclubbing_vicpalm/commons/controllers/l10n_controller.dart';
 import 'package:com_weclubbing_vicpalm/commons/controllers/screen_controller.dart';
-import 'package:com_weclubbing_vicpalm/commons/screen/screen.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/l10n/l10n.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/router.dart';
 
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// app
 class App extends StatefulWidget {
@@ -51,7 +53,8 @@ class _AppState extends State<App> {
   @override
   Widget build(BuildContext context) {
     return ScreenAdapterWidget(
-      screenDesignSize: widget._screenController.screenSize.value,
+      screenAdapterDesignSize:
+          widget._screenController.screenAdapterDesignSize.value,
       builder: (
         BuildContext context,
         BoxConstraints constraints,
@@ -60,30 +63,42 @@ class _AppState extends State<App> {
         /// 刷新
         widget._screenController.flush();
         // widget._themeController.flush();
-        return GetMaterialApp(
-          key: widget._key,
-          // debug
-          debugShowCheckedModeBanner: Env.data.debugShowCheckedModeBanner,
-          // debug
-          debugShowMaterialGrid: Env.data.debugShowMaterialGrid,
-          // 标题
-          title: AppConfig.appName,
-          // 初始绑定
-          // initialBinding: AppBinding(),
-          // 路由
-          getPages: widget._appRouter.pages,
-          // 国际化
-          translations: L10NTranslations(),
-          // 当前国际化语言
-          locale: widget._l10nController.language.value.toLocale(),
-          // 后备（回退）语言
-          fallbackLocale: const Locale('zh', 'CN'),
-          // // 主题模型
-          // themeMode:
-          //     widget._themeController.themeModel.value.customTheme.themeMode,
-          // // 当前主题数据
-          // theme:
-          //     widget._themeController.themeModel.value.customTheme.themeData,
+        return DSTheme(
+          data: DSThemeData.light(),
+          builder: (context, transitionBuilder, navigatorObservers) {
+            return GetMaterialApp(
+              key: widget._key,
+              // debug
+              debugShowCheckedModeBanner: Env.data.debugShowCheckedModeBanner,
+              // debug
+              debugShowMaterialGrid: Env.data.debugShowMaterialGrid,
+              // 标题
+              title: AppConfig.appName,
+              // 初始绑定
+              // initialBinding: AppBinding(),
+              // 路由
+              getPages: widget._appRouter.pages,
+              // 国际化
+              translations: L10NTranslations(),
+              // 当前国际化语言
+              locale: widget._l10nController.language.value.toLocale(),
+              // 后备（回退）语言
+              fallbackLocale: const Locale('zh', 'CN'),
+              // // 主题模型
+              // themeMode:
+              //     widget._themeController.themeModel.value.customTheme.themeMode,
+              // // 当前主题数据
+              // theme:
+              //     widget._themeController.themeModel.value.customTheme.themeData,
+              navigatorObservers: [
+                ...navigatorObservers,
+              ],
+              builder: (BuildContext context, Widget? child) {
+                final Widget _child = transitionBuilder(context, child);
+                return _child;
+              },
+            );
+          },
         );
       },
     );

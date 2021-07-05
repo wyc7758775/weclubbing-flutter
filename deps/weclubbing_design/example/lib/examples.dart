@@ -169,14 +169,14 @@ const List<ExampleModel> examples = [
   //   'ImagePreview 图片预览',
   //   DesignWidgetExamplePageKeys.designWidgetImagePreviewExample,
   // ),
-  // ExampleModel(
-  //   'List 列表',
-  //   DesignWidgetExamplePageKeys.designWidgetListExample,
-  // ),
-  // ExampleModel(
-  //   'NoticeBar 通知栏',
-  //   DesignWidgetExamplePageKeys.designWidgetNoticeBarExample,
-  // ),
+  ExampleModel(
+    'List 列表',
+    DesignWidgetExamplePageKeys.designWidgetListExample,
+  ),
+  ExampleModel(
+    'NoticeBar 通知栏',
+    DesignWidgetExamplePageKeys.designWidgetNoticeBarExample,
+  ),
   // ExampleModel(
   //   'progress 进度条',
   //   DesignWidgetExamplePageKeys.designWidgetProgressExample,

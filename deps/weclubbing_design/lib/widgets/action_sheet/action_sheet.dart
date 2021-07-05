@@ -44,10 +44,10 @@ class DSActionSheet extends StatelessWidget {
     DSOverlayAnimation? contentAnimation = DSOverlaySlideUpDownAnimation,
     Color maskColor = const Color(0xB3000000),
     Duration? duration,
-    Duration animationDuration = const Duration(milliseconds: 250),
-    Duration animationReverseDuration = const Duration(milliseconds: 250),
+    Duration animationDuration = DSThemeAnimationDuration,
+    Duration animationReverseDuration = DSThemeAnimationDuration,
     DSOverlayBackButtonBehavior backButtonBehavior =
-        DSOverlayBackButtonBehavior.ignore,
+        DSOverlayBackButtonBehavior.close,
     bool enableKeyboardSafeArea = false,
     bool crossPage = false,
     bool clickClose = true,

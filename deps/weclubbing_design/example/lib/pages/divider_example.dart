@@ -39,6 +39,21 @@ class DividerExample extends StatelessWidget {
             DSDivider(direction: DSDividerDirection.vertical),
             SizedBox(width: 20, height: 20),
             DSDivider(direction: DSDividerDirection.vertical, dashed: true),
+            SizedBox(width: 20, height: 20),
+            DSDivider(
+                text: '文本',
+                direction: DSDividerDirection.vertical,
+                dashed: true),
+            SizedBox(width: 20, height: 20),
+            DSDivider(
+                text: '文本',
+                direction: DSDividerDirection.vertical,
+                contentPosition: DSDividerContentPosition.left),
+            SizedBox(width: 20, height: 20),
+            DSDivider(
+                text: '文本',
+                direction: DSDividerDirection.vertical,
+                contentPosition: DSDividerContentPosition.right),
           ],
         ),
       ),

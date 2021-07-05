@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/storage/storage.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 
@@ -128,11 +128,10 @@ class SignController extends GetxController {
   }
 
   /// 获取缓存的登录信息
-  Future<SignInModel?> getSignInDataFromCache() async {
+  SignInModel? getSignInDataFromCache() {
     try {
       /// 从缓存获取
-      final jsonString =
-          await Storage().getString(SignCacheKeys.signInCacheKey);
+      final jsonString = MMKVStorage().getString(SignCacheKeys.signInCacheKey);
       SignInResponseModel? _data;
 
       /// 序列化
@@ -162,7 +161,7 @@ class SignController extends GetxController {
   ) async {
     try {
       /// 缓存
-      return Storage().setString(
+      return MMKVStorage().setString(
         SignCacheKeys.signInCacheKey,
         json.encode(data.toJson()),
       );
@@ -173,13 +172,14 @@ class SignController extends GetxController {
   }
 
   /// 删除缓存登录信息
-  Future<bool> deleteSignInData() async {
+  bool deleteSignInData() {
     /// 更新
     signInData(SignInModel());
 
     try {
       /// 删除缓存
-      return await Storage().remove(SignCacheKeys.signInCacheKey);
+      MMKVStorage().removeValue(SignCacheKeys.signInCacheKey);
+      return true;
     } on Exception {
       ///
     }

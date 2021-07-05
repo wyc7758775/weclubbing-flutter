@@ -26,8 +26,8 @@ class ThemeController extends GetxController {
 
   /// 初始化
   Future<void> init() async {
-    _sp = await SharedPreferences.getInstance();
-    getAppThemeFromCache();
+    // _sp = await SharedPreferences.getInstance();
+    // getAppThemeFromCache();
   }
 
   /// 本地主题

@@ -583,6 +583,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "4.1.3"
+  keframe:
+    dependency: transitive
+    description:
+      name: keframe
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.0.1"
   lint:
     dependency: "direct dev"
     description:
@@ -625,6 +632,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.0"
+  mmkv:
+    dependency: transitive
+    description:
+      name: mmkv
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.2.11"
   moor:
     dependency: "direct main"
     description:
@@ -905,6 +919,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.27.1"
+  screen_adapter:
+    dependency: "direct main"
+    description:
+      path: "../deps/screen_adapter"
+      relative: true
+    source: path
+    version: "0.0.1"
   sentry:
     dependency: transitive
     description:
@@ -1292,6 +1313,20 @@ packages:
     dependency: "direct main"
     description:
       path: "../deps/weclubbing_design"
+      relative: true
+    source: path
+    version: "0.0.1"
+  weclubbing_helper:
+    dependency: "direct main"
+    description:
+      path: "../deps/weclubbing_helper"
+      relative: true
+    source: path
+    version: "0.0.1"
+  weclubbing_storage:
+    dependency: "direct main"
+    description:
+      path: "../deps/weclubbing_storage"
       relative: true
     source: path
     version: "0.0.1"

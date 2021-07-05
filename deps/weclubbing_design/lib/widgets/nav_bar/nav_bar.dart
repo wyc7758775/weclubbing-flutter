@@ -154,11 +154,22 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
                 fontSize: _navBarThemeData.navBarTitleFontSize,
                 color: _navBarThemeData.navBarTitleTextColor)
             .merge(titleTextStyle);
+
+    final _actions = actions != null && actions!.isNotEmpty
+        ? [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: actions!,
+            ),
+          ]
+        : null;
+
     return AppBar(
       leading: renderLeading(context, _navBarThemeData),
       automaticallyImplyLeading: automaticallyImplyLeading,
       title: renderTitle(_titleTextStyle),
-      actions: actions,
+      actions: _actions,
       flexibleSpace: flexibleSpace,
       bottom: bottom,
       elevation: elevation,

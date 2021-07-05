@@ -5,21 +5,35 @@ com.weclubbing
 
 # 运行环境
 ```
-Flutter(1.22.6)
-
-Dart(2.10.5)
+Flutter&Dart(latest stable)，最新稳定版
 
 Editor(IntelliJ IDEA/Android Studio)
 ```
 
-# 编辑器(IntelliJ IDEA/Android Studio)
+# 编辑器(IntelliJ IDEA/Android Studio)插件
 
+- Flutter
+- dart
 - [Json2json_serializable](https://github.com/liujingtech/IntelliJ-Json2json_serializable)
 
 # 环境搭建
 [中文文档](https://flutterchina.club/get-started/install)
 
 [英文文档](https://flutter.dev/docs/get-started/install)
+
+# 开发提示
+
+- 开发前请先搭建好相关环境
+- 开发时请先在命令行运行"bin"目录下"xxx-clean-watch.sh"或者"xxx-watch.sh"文件，以自动生成路由，模型等相关代码
+- 编码时请打开 "Dart Analysis" 以检测是否符合代码规范
+- IOS 编译请确保每次编译前，因使用 mmkv/weclubbing_storage，需要改动下 ios/PodFile 文件，然后 pod install
+```
+// pub get、Android编译切换IOS编译、出现以下错误
+fatal error: module 'mmkv' not found
+@import mmkv;
+     ~~~~~~~^~~~
+    1 error generated.
+```
 
 # 注意
 - 禁止使用FlatButton、RaisedButton、OutlineButton，[迁移参考](https://flutter.dev/go/material-button-migration-guide)
@@ -96,9 +110,3 @@ Editor(IntelliJ IDEA/Android Studio)
 ├── pubspec.yaml # 依赖
 └── test # 测试
 ```
-
-# 开发提示
-
-- 开发前请先搭建好相关环境
-- 开发时请先在命令行运行"bin"目录下"xxx-clean-watch.sh"或者"xxx-watch.sh"文件，以自动生成路由，模型等相关代码
-- 编码时请打开 "Dart Analysis" 以检测是否符合代码规范

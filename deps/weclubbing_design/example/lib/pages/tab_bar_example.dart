@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_bar/tab_bar.dart';
 import 'package:weclubbing_design/widgets/tab_bar/tab_bar_item.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
@@ -31,7 +32,9 @@ class _TabBarExampleState extends State<TabBarExample>
         iconWidget: Container(
           height: 50,
           width: 50,
-          color: i == index ? Colors.blue : Colors.black,
+          decoration: BoxDecoration(
+              color: i == index ? Colors.blue : Colors.black,
+              borderRadius: const BorderRadius.all(Radius.circular(5.0))),
         ),
         text: titles[i],
       ));
@@ -66,8 +69,6 @@ class _TabBarExampleState extends State<TabBarExample>
         ),
         DSTabBar(
           controller: _tabController,
-          activeColor: Colors.blue,
-          inactiveColor: Colors.black,
           onPress: (i) {
             index = i;
             setState(() {});
@@ -93,10 +94,25 @@ class _TabBarExampleState extends State<TabBarExample>
           children: getTabs(),
         ),
         const Center(
-          child: Text(
-            '徽标',
+          child: DSText(
+            data: '徽标  设置badge为true，并添加徽标子集map<int,string> int下标  String徽标内容',
             style: TextStyle(fontSize: 18),
           ),
+        ),
+        Container(
+          height: 20,
+        ),
+        DSTabBar(
+          controller: _tabController,
+          activeColor: Colors.blue,
+          inactiveColor: Colors.black,
+          badge: true,
+          map: const {0: '8', 1: '68', 2: '99+'},
+          onPress: (i) {
+            index = i;
+            setState(() {});
+          },
+          children: getTabs(),
         ),
       ],
     );

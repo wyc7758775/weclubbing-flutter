@@ -3,20 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_bar_bubble_indicator.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_bar_line_indicator.dart';
+import 'package:weclubbing_design/widgets/tab_view/tab_view_theme.dart';
 
 ///标签页
 class DSTabView extends StatefulWidget {
   /// 控制器
-  final TabController? controller;
+  TabController? controller;
 
   /// 指示器颜色
-  final Color? indicatorColor;
+  Color? indicatorColor;
 
   /// 指示器宽度
-  final double? indicatorWidth;
+  double? indicatorWidth;
 
   /// 指示器高度
-  final double? indicatorHeight;
+  double? indicatorHeight;
 
   /// 是否允许滚动
   final bool scroll;
@@ -28,7 +29,7 @@ class DSTabView extends StatefulWidget {
   final Icon? rightIcon;
 
   /// 右侧文本
-  final String? rightText;
+  String? rightText;
 
   /// 右侧文本
   final Color? rightColor;
@@ -57,8 +58,11 @@ class DSTabView extends StatefulWidget {
   ///内容
   final List<Widget>? content;
 
+  // ///主题
+  // final DSTabViewTheme? theme;
+
   ///构造
-  const DSTabView({
+  DSTabView({
     Key? key,
     this.controller,
     this.indicatorColor,
@@ -77,6 +81,7 @@ class DSTabView extends StatefulWidget {
     this.rightOnPress,
     this.moreList,
     this.content,
+    // this.theme,
   })  : indicatorSize = indicatorSize ?? TabBarIndicatorSize.label,
         super(key: key);
 
@@ -110,6 +115,7 @@ class _DSTabView extends State<DSTabView> {
 
   @override
   Widget build(BuildContext context) {
+    final tabViewTheme = DSTabViewTheme.of(context);
     if (widget.content != null) {
       // assert(widget.content?.length == widget.children?.length);
       return Column(
@@ -118,6 +124,8 @@ class _DSTabView extends State<DSTabView> {
             tabs: widget.children!,
             isScrollable: true,
             indicatorSize: widget.indicatorSize,
+            indicatorColor:
+                widget.indicatorColor ?? tabViewTheme.indicatorColor,
             controller: widget.controller,
             onTap: widget.onPress,
           ),
@@ -136,7 +144,7 @@ class _DSTabView extends State<DSTabView> {
         return TabBar(
           tabs: widget.children!,
           controller: widget.controller,
-          indicator: _indicator,
+          indicator: getIndicator(context),
         );
       }
       if (widget.enableRightArrows!) {
@@ -149,6 +157,8 @@ class _DSTabView extends State<DSTabView> {
                     tabs: widget.children!,
                     isScrollable: true,
                     indicatorSize: widget.indicatorSize,
+                    indicatorColor:
+                        widget.indicatorColor ?? tabViewTheme.indicatorColor,
                     controller: widget.controller,
                     onTap: widget.onPress,
                   ),
@@ -163,7 +173,11 @@ class _DSTabView extends State<DSTabView> {
                             : containerWidth = 0;
                       });
                     },
-                    child: const Icon(Icons.keyboard_arrow_down),
+                    child: Icon(
+                      Icons.keyboard_arrow_down,
+                      size: tabViewTheme.itemSize,
+                      color: tabViewTheme.itemColor,
+                    ),
                   ),
                 ),
               ],
@@ -188,6 +202,8 @@ class _DSTabView extends State<DSTabView> {
                 tabs: widget.children!,
                 isScrollable: true,
                 indicatorSize: widget.indicatorSize,
+                indicatorColor:
+                    widget.indicatorColor ?? tabViewTheme.indicatorColor,
                 controller: widget.controller,
                 onTap: widget.onPress,
               ),
@@ -198,14 +214,29 @@ class _DSTabView extends State<DSTabView> {
                 onPress: widget.rightOnPress,
                 child: Row(
                   children: <Widget>[
-                    widget.rightIcon ?? const Icon(Icons.view_list),
+                    widget.rightIcon ??
+                        Icon(
+                          Icons.view_list,
+                          size: tabViewTheme.textFontSize,
+                          color: tabViewTheme.rightColor,
+                        ),
                     Container(
                       width: 5,
                     ),
                     if (widget.rightText == null)
-                      const Text('更多')
+                      Text(
+                        '更多',
+                        style: TextStyle(
+                            color: tabViewTheme.rightColor,
+                            fontSize: tabViewTheme.textFontSize),
+                      )
                     else
-                      Text(widget.rightText!),
+                      Text(
+                        widget.rightText!,
+                        style: TextStyle(
+                            color: tabViewTheme.rightColor,
+                            fontSize: tabViewTheme.textFontSize),
+                      ),
                   ],
                 ),
               ),
@@ -217,6 +248,7 @@ class _DSTabView extends State<DSTabView> {
           tabs: widget.children!,
           isScrollable: widget.scroll,
           indicatorSize: widget.indicatorSize,
+          indicatorColor: widget.indicatorColor ?? tabViewTheme.indicatorColor,
           controller: widget.controller,
           onTap: widget.onPress,
         );
@@ -224,18 +256,38 @@ class _DSTabView extends State<DSTabView> {
     }
   }
 
-  Decoration? get _indicator => widget.bubble!
-      ? DSTabBarBubbleTabIndicator(
-          indicatorWidth: widget.indicatorWidth,
-          indicatorHeight: widget.indicatorHeight ?? 50,
-          indicatorColor:
-              widget.indicatorColor ?? Theme.of(context).accentColor,
-          indicatorRadius: widget.indicatorBubbleRadius ?? 25,
-        )
-      : DSTabBarLineIndicator(
-          indicatorWidth: widget.indicatorWidth,
-          indicatorHeight: widget.indicatorHeight ?? 50,
-          indicatorColor:
-              widget.indicatorColor ?? Theme.of(context).accentColor,
-        );
+  Decoration getIndicator(BuildContext context) {
+    final tabViewTheme = DSTabViewTheme.of(context);
+    if (widget.bubble!) {
+      return DSTabBarBubbleTabIndicator(
+        indicatorWidth: widget.indicatorWidth,
+        indicatorHeight: widget.indicatorHeight ?? tabViewTheme.indicatorHeight,
+        indicatorColor: widget.indicatorColor ?? tabViewTheme.indicatorColor,
+        indicatorRadius:
+            widget.indicatorBubbleRadius ?? tabViewTheme.indicatorHeight! / 2,
+      );
+    } else {
+      return DSTabBarLineIndicator(
+        indicatorWidth: widget.indicatorWidth,
+        indicatorHeight:
+            widget.indicatorHeight ?? tabViewTheme.indicatorHeight!,
+        indicatorColor: widget.indicatorColor ?? tabViewTheme.indicatorColor!,
+      );
+    }
+  }
+
+  // Decoration? get _indicator => widget.bubble!
+  //     ? DSTabBarBubbleTabIndicator(
+  //         indicatorWidth: widget.indicatorWidth,
+  //         indicatorHeight: widget.indicatorHeight ?? 50,
+  //         indicatorColor:
+  //             widget.indicatorColor ?? Theme.of(context).accentColor,
+  //         indicatorRadius: widget.indicatorBubbleRadius ?? 25,
+  //       )
+  //     : DSTabBarLineIndicator(
+  //         indicatorWidth: widget.indicatorWidth,
+  //         indicatorHeight: widget.indicatorHeight ?? 50,
+  //         indicatorColor:
+  //             widget.indicatorColor ?? Theme.of(context).accentColor,
+  //       );
 }
