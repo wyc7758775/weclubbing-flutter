@@ -299,6 +299,8 @@ class DSThemeData with Diagnosticable {
     DSPopoverThemeData? popoverThemeData,
     DSCollapseThemeData? collapseThemeData,
     DSStepperThemeData? stepperThemeData,
+    DSNoticeBarThemeData? noticeBarThemeData,
+    DSTabViewThemeData? tabViewThemeData,
   }) {
     return DSThemeData.raw(
       stepperThemeData: stepperThemeData ?? this.stepperThemeData,
@@ -560,6 +562,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSStepperThemeData>(
         'stepperThemeData', stepperThemeData,
         defaultValue: defaultData.stepperThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSTabViewThemeData>(
+        'tabViewThemeData', tabViewThemeData,
+        defaultValue: defaultData.tabViewThemeData,
         level: DiagnosticLevel.debug));
   }
 }

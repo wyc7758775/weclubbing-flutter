@@ -250,6 +250,7 @@ class _TabViewExampleState extends State<TabViewExample>
             const Text('錨点tab，选中标题可定点对应内容区域'),
             DSTabView(
               controller: _scrollTabController,
+              indicatorColor: Colors.red,
               content: _tabsView,
               children: _tabs,
             ),
