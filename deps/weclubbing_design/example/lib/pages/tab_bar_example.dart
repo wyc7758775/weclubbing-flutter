@@ -69,8 +69,6 @@ class _TabBarExampleState extends State<TabBarExample>
         ),
         DSTabBar(
           controller: _tabController,
-          activeColor: Colors.blue,
-          inactiveColor: Colors.black,
           onPress: (i) {
             index = i;
             setState(() {});

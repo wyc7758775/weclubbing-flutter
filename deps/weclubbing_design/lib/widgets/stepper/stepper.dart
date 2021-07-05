@@ -116,6 +116,7 @@ class DSStepper extends StatefulWidget {
   DSStepperState createState() => DSStepperState();
 }
 
+///
 class DSStepperState extends State<DSStepper> {
   final TextEditingController _controller = TextEditingController();
 
@@ -204,6 +205,7 @@ class DSStepperState extends State<DSStepper> {
     );
   }
 
+  ///设置值
   void setValue(num value) {
     String res = widget.integer
         ? widget.value.toInt().toString()
@@ -212,6 +214,7 @@ class DSStepperState extends State<DSStepper> {
     _controller.text = res;
   }
 
+  ///+
   void plus() {
     if (widget.disable) {
       if (widget.disablePlus) {
@@ -233,6 +236,7 @@ class DSStepperState extends State<DSStepper> {
     }
   }
 
+  ///-
   void minus() {
     if (widget.disable) {
       if (widget.disableMinus) {
