@@ -919,6 +919,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.27.1"
+  screen_adapter:
+    dependency: "direct main"
+    description:
+      path: "../deps/screen_adapter"
+      relative: true
+    source: path
+    version: "0.0.1"
   sentry:
     dependency: transitive
     description:
@@ -1309,8 +1316,15 @@ packages:
       relative: true
     source: path
     version: "0.0.1"
+  weclubbing_helper:
+    dependency: "direct main"
+    description:
+      path: "../deps/weclubbing_helper"
+      relative: true
+    source: path
+    version: "0.0.1"
   weclubbing_storage:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "../deps/weclubbing_storage"
       relative: true
