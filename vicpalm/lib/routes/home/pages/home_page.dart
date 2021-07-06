@@ -39,13 +39,15 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(
-        () => TabBarView(
-          controller: _tabController,
-          physics: const NeverScrollableScrollPhysics(),
-          children: _homeController.tabBarViewList,
-        ),
+      body:
+          // Obx(
+          //   () =>
+          TabBarView(
+        controller: _tabController,
+        physics: const NeverScrollableScrollPhysics(),
+        children: _homeController.tabBarViewList,
       ),
+      // ),
       bottomNavigationBar: Obx(
         () => BottomNavigationBar(
           currentIndex: _homeController.currentIndex,

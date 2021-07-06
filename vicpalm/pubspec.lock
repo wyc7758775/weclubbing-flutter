@@ -654,12 +654,12 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.0"
-  mmkv:
+  mmkv_plugin:
     dependency: transitive
     description:
-      name: mmkv
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "../deps/mmkv_plugin"
+      relative: true
+    source: path
     version: "1.2.11"
   moor:
     dependency: "direct main"
