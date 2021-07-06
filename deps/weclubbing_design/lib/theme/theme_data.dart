@@ -34,6 +34,8 @@ class DSThemeData with Diagnosticable {
     DSNoticeBarThemeData? noticeBarThemeData,
     DSStepperThemeData? stepperThemeData,
     DSTabViewThemeData? tabViewThemeData,
+    DSTabBarThemeData? tabBarThemeData,
+    DSSidebarThemeData? sidebarThemeData,
   }) {
     return DSThemeData.raw(
       stepperThemeData:
@@ -76,6 +78,9 @@ class DSThemeData with Diagnosticable {
           tabViewThemeData ?? DSThemeData.light().tabViewThemeData,
       noticeBarThemeData:
           noticeBarThemeData ?? DSThemeData.light().noticeBarThemeData,
+      tabBarThemeData: tabBarThemeData ?? DSThemeData.light().tabBarThemeData,
+      sidebarThemeData:
+          sidebarThemeData ?? DSThemeData.light().sidebarThemeData,
     );
   }
 
@@ -110,6 +115,8 @@ class DSThemeData with Diagnosticable {
     required this.collapseThemeData,
     required this.noticeBarThemeData,
     required this.tabViewThemeData,
+    required this.tabBarThemeData,
+    required this.sidebarThemeData,
   });
 
   /// 系统主题
@@ -200,6 +207,12 @@ class DSThemeData with Diagnosticable {
   /// 通知栏主题
   final DSNoticeBarThemeData noticeBarThemeData;
 
+  ///标签栏主题
+  final DSTabBarThemeData tabBarThemeData;
+
+  ///侧边导航主题
+  final DSSidebarThemeData sidebarThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
@@ -231,6 +244,8 @@ class DSThemeData with Diagnosticable {
         noticeBarThemeData: const DSNoticeBarThemeData.light(),
         stepperThemeData: const DSStepperThemeData.light(),
         tabViewThemeData: const DSTabViewThemeData.light(),
+        tabBarThemeData: const DSTabBarThemeData.light(),
+        sidebarThemeData: const DSSidebarThemeData.light(),
       );
 
   /// 暗黑
@@ -264,6 +279,8 @@ class DSThemeData with Diagnosticable {
         noticeBarThemeData: const DSNoticeBarThemeData.dark(),
         stepperThemeData: const DSStepperThemeData.dark(),
         tabViewThemeData: const DSTabViewThemeData.dark(),
+        tabBarThemeData: const DSTabBarThemeData.dark(),
+        sidebarThemeData: const DSSidebarThemeData.dark(),
       );
 
   /// 回退
@@ -301,6 +318,8 @@ class DSThemeData with Diagnosticable {
     DSStepperThemeData? stepperThemeData,
     DSNoticeBarThemeData? noticeBarThemeData,
     DSTabViewThemeData? tabViewThemeData,
+    DSTabBarThemeData? tabBarThemeData,
+    DSSidebarThemeData? sidebarThemeData,
   }) {
     return DSThemeData.raw(
       stepperThemeData: stepperThemeData ?? this.stepperThemeData,
@@ -332,6 +351,8 @@ class DSThemeData with Diagnosticable {
       collapseThemeData: collapseThemeData ?? this.collapseThemeData,
       noticeBarThemeData: noticeBarThemeData ?? this.noticeBarThemeData,
       tabViewThemeData: tabViewThemeData ?? this.tabViewThemeData,
+      tabBarThemeData: tabBarThemeData ?? this.tabBarThemeData,
+      sidebarThemeData: sidebarThemeData ?? this.sidebarThemeData,
     );
   }
 
@@ -391,6 +412,10 @@ class DSThemeData with Diagnosticable {
           DSTabViewThemeData.lerp(a.tabViewThemeData, b.tabViewThemeData, t),
       noticeBarThemeData: DSNoticeBarThemeData.lerp(
           a.noticeBarThemeData, b.noticeBarThemeData, t),
+      tabBarThemeData:
+          DSTabBarThemeData.lerp(a.tabBarThemeData, b.tabBarThemeData, t),
+      sidebarThemeData:
+          DSSidebarThemeData.lerp(a.sidebarThemeData, b.sidebarThemeData, t),
     );
   }
 
@@ -427,7 +452,9 @@ class DSThemeData with Diagnosticable {
         other.tagThemeData == tagThemeData &&
         other.popoverThemeData == popoverThemeData &&
         other.collapseThemeData == collapseThemeData &&
-        other.stepperThemeData == stepperThemeData;
+        other.stepperThemeData == stepperThemeData &&
+        other.tabBarThemeData == tabBarThemeData &&
+        other.sidebarThemeData == sidebarThemeData;
   }
 
   /// 哈希码
@@ -462,6 +489,8 @@ class DSThemeData with Diagnosticable {
       noticeBarThemeData,
       stepperThemeData,
       tabViewThemeData,
+      tabBarThemeData,
+      sidebarThemeData,
     ];
     return hashList(values);
   }
@@ -566,6 +595,14 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSTabViewThemeData>(
         'tabViewThemeData', tabViewThemeData,
         defaultValue: defaultData.tabViewThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSTabBarThemeData>(
+        'tabBarThemeData', tabBarThemeData,
+        defaultValue: defaultData.tabBarThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSSidebarThemeData>(
+        'sidebarThemeData', sidebarThemeData,
+        defaultValue: defaultData.sidebarThemeData,
         level: DiagnosticLevel.debug));
   }
 }

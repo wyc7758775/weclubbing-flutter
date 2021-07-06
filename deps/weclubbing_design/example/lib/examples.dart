@@ -99,11 +99,11 @@ const List<ExampleModel> examples = [
   //   'Popup 弹出层',
   //   DesignWidgetExamplePageKeys.designWidgetPopupExample,
   // ),
-  // ExampleModel(
-  //   'Uploader 文件上传',
-  //   DesignWidgetExamplePageKeys.designWidgetUploaderExample,
-  // ),
-  //
+  ExampleModel(
+    'Uploader 文件上传',
+    DesignWidgetExamplePageKeys.designWidgetUploaderExample,
+  ),
+
   /// Action Components(反馈组件)
   ExampleModel(
     'ActionSheet 动作面板',

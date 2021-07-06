@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/tab_bar/tab_bar_theme.dart';
 
 ///
 class DSTabBarItem extends Tab {
@@ -10,8 +10,6 @@ class DSTabBarItem extends Tab {
     this.textStyle,
     IconData? icon,
     this.iconWidget,
-    this.badge,
-    this.dot = false,
     Widget? child,
   })  : _text = text,
         _child = child,
@@ -31,62 +29,24 @@ class DSTabBarItem extends Tab {
   /// 图标组件
   final Widget? iconWidget;
 
-  /// 徽标内容
-  final String? badge;
-
-  /// 徽标红点
-  final bool dot;
-
   /// 自定义
   final Widget? _child;
 
   @override
   Widget build(BuildContext context) {
+    final tabBarTheme = DSTabBarTheme.of(context);
     if (_child != null) return _child!;
-    if (dot || badge != null) {
-      return const DSButton(
-        text: '目前没徽标',
-      );
-    } else {
-      return Container(
-        width: 100,
-        child: Column(
-          children: [
-            iconWidget ?? Container(),
-            Text(
-              _text ?? '',
-              style: textStyle ?? TextStyle(fontSize: 15),
-            ),
-          ],
-        ),
-      );
-    }
+    return SizedBox(
+      width: 100,
+      child: Column(
+        children: [
+          iconWidget ?? Container(),
+          Text(
+            _text ?? '',
+            style: textStyle ?? TextStyle(fontSize: tabBarTheme.textSize),
+          ),
+        ],
+      ),
+    );
   }
-
-  // /// 内容
-  // List<Widget> renderContent() {
-  //   if (_child != null) {
-  //     return [_child!];
-  //   }
-  //   return [
-  //     if (iconWidget != null)
-  //       DSView(
-  //         styles: _styles.getIconContainerStyles(),
-  //         children: [iconWidget!],
-  //       )
-  //     else if (_icon != null)
-  //       DSIcon(
-  //         _icon!,
-  //         size: _styles.activeTheme.tabBarItemIconSize,
-  //         styles: _styles.getIconContainerStyles(),
-  //       ),
-  //     if (textWidget != null)
-  //       textWidget!
-  //     else if (_text != null)
-  //       DSTextView(
-  //         text: _text,
-  //         styles: _styles.getTextStyles(),
-  //       ),
-  //   ];
-  // }
 }

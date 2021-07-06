@@ -1,97 +1,88 @@
-// import 'package:flutter/material.dart';
-// import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-//
-// import 'package:weclubbing/commons/get_x/get_x.dart';
-//
-// import '../../../../deps/weclubbing_design/lib/design_widgets.dart';
-//
-// import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
-//
-// /// 样式
-// mixin GridExampleStyles {
-//   ///
-//   DSViewStyles get containerStyles => DSViewStyles(
-//         width: double.infinity,
-//         flexDirection: DSViewStylesFlexDirection.column,
-//       );
-// }
-//
-// ///
-// @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetUploaderExample)
-// class GridExample extends GetView<dynamic> with GridExampleStyles {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: const DSNavBar(
-//         title: 'Uploader 文件上传',
-//         leftArrow: true,
-//         safeAreaInsetTop: true,
-//       ),
-//       body: SingleChildScrollView(
-//         child: DSView(
-//           styles: super.containerStyles,
-//           children: renderExample(),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   ///
-//   List<Widget> renderExample() {
-//     return [
-//       const DSCellGroup(
-//         title: '基础用法',
-//         children: [],
-//       ),
-//       const DSUploader(
-//         value: [],
-//       ),
-//       const DSCellGroup(
-//         title: '文件预览',
-//         children: [],
-//       ),
-//       DSUploader(
-//         value: [
-//           DSUploaderItem(
-//             url: 'https://img.yzcdn.cn/vant/leaf.jpg',
-//           ),
-//           DSUploaderItem(
-//             url: 'https://img.yzcdn.cn/vant/leaf.jpg',
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '上传状态',
-//         children: [],
-//       ),
-//       DSUploader(
-//         value: [
-//           DSUploaderItem(
-//             url: 'https://img.yzcdn.cn/vant/leaf.jpg',
-//             status: DSUploaderStatus.uploading,
-//             message: "上传中...",
-//           ),
-//           DSUploaderItem(
-//             url: 'https://img.yzcdn.cn/vant/leaf.jpg',
-//             status: DSUploaderStatus.failed,
-//             message: "上传失败",
-//           ),
-//         ],
-//       ),
-//       const DSCellGroup(
-//         title: '禁用文件上传',
-//         children: [],
-//       ),
-//       const DSUploader(
-//         disabled: true,
-//         value: [],
-//       ),
-//     ];
-//   }
-//
-//   /// 点击
-//   void handlePress() {}
-//
-//   /// 长按
-//   void handleLongPress() {}
-// }
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/uploader/uploader.dart';
+import 'package:weclubbing_design/widgets/uploader/uploader_group.dart';
+
+import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+///
+@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetUploaderExample)
+class GridExample extends StatefulWidget {
+  const GridExample({Key? key}) : super(key: key);
+
+  @override
+  _GridExampleState createState() => _GridExampleState();
+}
+
+class _GridExampleState extends State<GridExample> {
+  double progress = 0;
+
+  String bgImage = 'http://pic1.win4000.com/pic/c/cf/cdc983699c.jpg';
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    List<DSUploader> list = [
+      DSUploader(
+        bgImage: bgImage,
+        type: DSUploaderType.uploading,
+        schedule: "90%",
+      ),
+      DSUploader(
+        bgImage: bgImage,
+        type: DSUploaderType.failed,
+      ),
+      DSUploader(
+        bgImage: bgImage,
+        type: DSUploaderType.image,
+      ),
+      DSUploader(
+        bgImage: bgImage,
+        type: DSUploaderType.video,
+      ),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Uploader 文件上传'),
+      ),
+      body: SingleChildScrollView(
+        child: Container(
+          width: MediaQuery.of(context).size.width - 100,
+          // color: Colors.orange,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DSUploader(
+                bgImage: bgImage,
+                type: DSUploaderType.uploading,
+                schedule: "90%",
+                size: 68,
+              ),
+              UploaderGroup(
+                direction: Axis.horizontal,
+                // max: 6,
+                onTap: (index) {
+                  print('print 16:29: ${list[index].bgImage}');
+                },
+                uploaderList: list,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+}
