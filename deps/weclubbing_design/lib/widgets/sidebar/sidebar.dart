@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/sidebar/sidebar_theme.dart';
 
 ///侧边导航
+// ignore: must_be_immutable
 class DSSidebar extends StatefulWidget {
   /// 切换导航项时触发
   Function(int)? change;
@@ -36,11 +38,11 @@ class DSSidebar extends StatefulWidget {
     required this.items,
     this.content,
     this.change,
-    this.menuHeight = 50.0,
-    this.menuWidth = 100.0,
+    this.menuHeight,
+    this.menuWidth,
     this.active = 0,
-    this.selectedColor = Colors.blue,
-    this.unSelectColor = const Color.fromARGB(255, 248, 248, 248),
+    this.selectedColor,
+    this.unSelectColor,
     this.border = false,
   }) : super(key: key);
 
@@ -50,8 +52,6 @@ class DSSidebar extends StatefulWidget {
 
 class _DSSidebarState extends State<DSSidebar> {
   int _selectedIdx = 0;
-  double _menuHeight = 0;
-  double _menuWidth = 0;
 
   @override
   void initState() {
@@ -59,21 +59,20 @@ class _DSSidebarState extends State<DSSidebar> {
       assert(widget.content!.length == widget.items!.length);
     }
     _selectedIdx = widget.active;
-    _menuHeight = widget.menuHeight!;
-    _menuWidth = widget.menuWidth!;
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    final sidebarTheme = DSSidebarTheme.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: Row(
         children: <Widget>[
           Container(
-            width: _menuWidth,
+            width: widget.menuWidth ?? sidebarTheme.listWidth,
             height: MediaQuery.of(context).size.height,
-            color: widget.unSelectColor,
+            color: sidebarTheme.backgroundColor,
             child: ListView.builder(
               itemCount: widget.items?.length,
               itemBuilder: (context, index) {
@@ -89,38 +88,39 @@ class _DSSidebarState extends State<DSSidebar> {
                   child: Column(
                     children: <Widget>[
                       Container(
-                        height: _menuHeight,
+                        height: widget.menuHeight ?? sidebarTheme.itemHeight,
                         color: (_selectedIdx == index)
-                            ? Colors.white
+                            ? sidebarTheme.activeBackgroundColor
                             : const Color.fromARGB(0, 0, 0, 0),
                         child: Row(
                           children: <Widget>[
                             Container(
-                              width: 3,
-                              height: _menuHeight * 2 / 3,
+                              width: sidebarTheme.indicatorWidth,
+                              height: sidebarTheme.indicatorHeight,
                               color: (_selectedIdx == index)
-                                  ? widget.selectedColor
+                                  ? sidebarTheme.activeColor
                                   : null,
                             ),
                             Expanded(
                               child: Center(
-                                child: Text(
-                                  widget.items![index],
+                                child: DSText(
+                                  data: widget.items![index],
                                   style: TextStyle(
                                     color: (_selectedIdx == index)
-                                        ? widget.selectedColor
+                                        ? Colors.blue
                                         : Colors.black,
+                                    fontSize: sidebarTheme.labelSize,
                                   ),
                                 ),
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
                       Container(
                         height: widget.border! ? 1 : 0,
                         color: Colors.black,
-                      )
+                      ),
                     ],
                   ),
                 );
