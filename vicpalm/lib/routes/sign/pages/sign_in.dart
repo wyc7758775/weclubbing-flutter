@@ -25,7 +25,7 @@ class SignInPage extends GetView<SignController> {
   /// 登录
   void signIn() {
     if (!_signController.isSignIn) {
-      _signController.signIn(
+      _signController.signInWithUsernameAndPassword(
         SignInRequestModel(
           username: '18074927355',
           password: 'lifehale1993',

@@ -39,7 +39,7 @@ class ApiClient extends DioForNative {
     transformer = IsolateTransformer();
 
     /// 设置基础 url
-    options.baseUrl = Env.data.apiBaseUrl;
+    options.baseUrl = Env().data.apiBaseUrl;
 
     /// 设置连接失效时间
     options.connectTimeout = const Duration(seconds: 10).inMilliseconds;
@@ -65,7 +65,7 @@ class ApiClient extends DioForNative {
     // );
 
     /// 开发模式下，设置打印拦截器
-    if (Env.data.debugApiClient) {
+    if (Env().data.debugApiClient) {
       interceptors.add(
         LogInterceptor(
           requestBody: true,

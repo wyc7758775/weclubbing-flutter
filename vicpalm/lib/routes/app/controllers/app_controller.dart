@@ -23,18 +23,24 @@ class AppController extends GetxController {
   final _appRepository = AppRepository();
 
   /// 初始化
+  void init() {
+    getAutoSSDID();
+    getAutoSalt16();
+    getAutoRsa();
+  }
+
+  /// 初始化
   @override
   void onInit() {
     super.onInit();
     init();
   }
 
-  /// 初始化
-  Future<void> init() async {
-    getAutoSSDID();
-    getAutoSalt16();
-    getAutoRsa();
-  }
+  /// 业务逻辑 start ------------------------------------------------------------
+
+  /// 业务逻辑 end --------------------------------------------------------------
+
+  /// 以下为数据层驱动，请勿修改 ----------------------------------------------------
 
   /// 回话id
   final ssdid = ''.obs;
@@ -67,83 +73,71 @@ class AppController extends GetxController {
 
   /// 获取回话id
   String getAutoSSDID() {
-    String? ssdidFromCache;
-    String nextSsdid;
-    try {
-      /// 从缓存获取
-      ssdidFromCache = MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
-    } catch (error) {
-      Logger().debug('getAutoSSDID from cache', error: error);
-    }
-
-    /// 生成并缓存
-    nextSsdid = ssdidFromCache ?? const Uuid().v4();
+    // 从缓存获取
+    final ssdidFromCache = MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
+    // 生成并缓存
+    final nextSsdid = ssdidFromCache ?? const Uuid().v4();
     MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
-
-    /// 更新并返回
     ssdid(nextSsdid);
     return nextSsdid;
   }
 
   /// 获取 16 位字符串
   String getAutoSalt16() {
-    String? saltFromCache;
-    String nextSalt16;
-    try {
-      /// 从缓存获取
-      saltFromCache = MMKVStorage().getString(AppCacheKeys.salt16CacheKey);
-    } on Exception {
-      ///
-    }
-
-    /// 生成并缓存
-    nextSalt16 = saltFromCache ?? randomNumeric(16);
+    // 从缓存获取
+    final saltFromCache = MMKVStorage().getString(AppCacheKeys.salt16CacheKey);
+    // 生成并缓存
+    final nextSalt16 = saltFromCache ?? randomNumeric(16);
     MMKVStorage().setString(AppCacheKeys.salt16CacheKey, nextSalt16);
-
-    /// 更新并返回
     salt16(nextSalt16);
     return nextSalt16;
   }
 
   /// 获取 rsa
   Future<RsaModel?> getAutoRsa() async {
+    // 从缓存获取
+    final _cachedRsaDataString =
+        MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
     RsaResponseModel? _cachedData;
     try {
-      /// 从缓存获取
-      final _cachedRsaDataString =
-          MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
-
-      /// 序列化
+      // 序列化
       if (_cachedRsaDataString != null) {
         _cachedData = RsaResponseModel.fromJson(
           json.decode(_cachedRsaDataString) as Map<String, dynamic>,
         );
       }
-    } catch (error) {
-      Logger().debug('getAutoRsa from cache', error: error);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAutoRsa from cache',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
-    /// 有效判断
+    // 有效判断
     if (_cachedData?.data == null) {
-      /// 从服务器获取
+      // 从服务器获取
       try {
         _cachedData = await _appRepository.getRsa();
         if (_cachedData.data != null &&
             _cachedData.data!.modulus != null &&
             _cachedData.data!.exponent != null) {
-          /// 缓存
+          // 缓存
           MMKVStorage().setString(
             AppCacheKeys.rsaCacheKey,
             json.encode(_cachedData.toJson()),
           );
         }
-      } catch (error) {
-        Logger().debug('getRsa from remote', error: error);
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'getRsa from remote',
+          error: error,
+          stackTrace: stackTrace,
+        );
       }
     }
 
-    /// 更新并返回
-    rsa(_cachedData!.data);
-    return _cachedData.data;
+    rsa(_cachedData?.data);
+    return _cachedData?.data;
   }
 }

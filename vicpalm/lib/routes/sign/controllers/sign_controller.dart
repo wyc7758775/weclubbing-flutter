@@ -4,8 +4,8 @@ import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
-import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 
@@ -15,15 +15,22 @@ import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_model
 import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_request_model.dart';
 
 /// 控制器
 class SignController extends GetxController {
   /// 构造
   SignController();
 
+  /// app控制器
+  final _appController = Get.find<AppController>();
+
   /// 请求
   final _signRepository = SignRepository();
+
+  /// 初始化
+  void init() {
+    getSignInDataFromCache();
+  }
 
   /// 初始化
   @override
@@ -32,13 +39,23 @@ class SignController extends GetxController {
     init();
   }
 
-  /// 初始化
-  Future<void> init() async {
-    getSignInDataFromCache();
+  /// 业务逻辑 start ------------------------------------------------------------
+
+  /// 登录逻辑
+  Future<void> signIn() async {}
+
+  /// 退出登录逻辑
+  Future<void> signOut() async {
+    /// 删除
+    deleteSignInData();
+
+    /// 删除缓存的用户详情
+    Get.find<UserController>().deleteCachedUserInfo();
   }
 
-  /// app控制器
-  final _appController = Get.find<AppController>();
+  /// 业务逻辑 end --------------------------------------------------------------
+
+  /// 以下为数据层驱动，请勿修改 ----------------------------------------------------
 
   /// 登录数据
   final signInData = SignInModel().obs;
@@ -61,128 +78,93 @@ class SignController extends GetxController {
     );
   }
 
-  /// 登录
-  Future<DC<Exception, SignInModel>> signIn(SignInRequestModel params) async {
-    /// 获取RSAPublicKey实例以加密密码
+  /// 使用账号密码登录
+  Future<bool> signInWithUsernameAndPassword(SignInRequestModel params) async {
+    // 获取RSAPublicKey实例以加密密码
     final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
-
     if (rsaPK == null) {
-      return DC.error(Exception('rsaPK'));
+      return false;
     }
-
-    /// 请求参数
+    // 加密16位字符串以解密salt
     params.key = rsaPK.encrypt(
       _appController.salt16.value,
-    ); // 加密16位字符串以解密salt
-    params.password = rsaPK.encrypt(params.password); // rsa加密
-
-    /// 登录
-    final _data = await _signRepository.signIn(
-      params.username,
-      params.password,
-      params.loginType,
-      params.key,
     );
-
-    /// 有效判断
-    if (_data.result &&
-        _data.data != null &&
-        _data.data!.id != null &&
-        _data.data!.salt != null &&
-        _data.data!.principal != null) {
-      /// 更新
-      signInData(_data.data);
-
-      /// 缓存
-      cacheSignInData(_data);
-
-      /// 获取用户详情
-
-      /// 用户控制器
-      final info = await Get.find<UserController>().getUserInfoById(
-        UserInfoRequestModel(_data.data!.id),
+    // rsa加密
+    params.password = rsaPK.encrypt(params.password);
+    try {
+      // 登录请求
+      final _data = await _signRepository.signIn(
+        params.username,
+        params.password,
+        params.loginType,
+        params.key,
       );
-
-      info.pick(
-        onError: (e) {},
-        onData: (d) {},
+      // 有效判断
+      if (_data.result &&
+          _data.data != null &&
+          _data.data!.id != null &&
+          _data.data!.salt != null &&
+          _data.data!.principal != null) {
+        // 缓存
+        cacheSignInData(_data);
+        // 更新
+        signInData(_data.data);
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'signInWithUsernameAndPassword',
+        error: error,
+        stackTrace: stackTrace,
       );
-
-      /// 返回
-      return DC.data(_data.data!);
     }
-
-    /// TODO 出错提示
-
-    /// 返回错误
-    return DC.error(Exception('_data.message'));
-  }
-
-  /// 注销
-  Future<void> signOut() async {
-    /// 删除
-    deleteSignInData();
-
-    /// 删除缓存的用户详情
-    Get.find<UserController>().deleteCachedUserInfo();
+    return false;
   }
 
   /// 获取缓存的登录信息
   SignInModel? getSignInDataFromCache() {
     try {
-      /// 从缓存获取
+      // 从缓存获取
       final jsonString = MMKVStorage().getString(SignCacheKeys.signInCacheKey);
       SignInResponseModel? _data;
-
-      /// 序列化
+      // 序列化
       if (jsonString != null) {
         _data = SignInResponseModel.fromJson(
           json.decode(jsonString) as Map<String, dynamic>,
         );
       }
-
-      /// 有效判断
+      // 有效判断
       if (_data != null && _data.data != null) {
-        /// 更新
+        // 更新
         signInData(_data.data);
-
-        /// 返回
         return _data.data;
       }
-    } on Exception {
-      ///
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getSignInDataFromCache',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
     return null;
   }
 
   /// 缓存登录信息
-  Future<bool> cacheSignInData(
+  bool cacheSignInData(
     SignInResponseModel data,
-  ) async {
-    try {
-      /// 缓存
-      return MMKVStorage().setString(
-        SignCacheKeys.signInCacheKey,
-        json.encode(data.toJson()),
-      );
-    } on Exception {
-      ///
-    }
-    return false;
+  ) {
+    return MMKVStorage().setString(
+      SignCacheKeys.signInCacheKey,
+      json.encode(data.toJson()),
+    );
   }
 
   /// 删除缓存登录信息
   bool deleteSignInData() {
-    /// 更新
+    // 更新
     signInData(SignInModel());
-
-    try {
-      /// 删除缓存
-      MMKVStorage().removeValue(SignCacheKeys.signInCacheKey);
-      return true;
-    } on Exception {
-      ///
-    }
-    return false;
+    // 删除缓存
+    MMKVStorage().removeValue(SignCacheKeys.signInCacheKey);
+    return true;
   }
 }

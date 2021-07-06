@@ -14,7 +14,7 @@ UserInfoResponseModel _$UserInfoResponseModelFromJson(
     message: json['message'] as String?,
     data: json['data'] == null
         ? null
-        : UserInfoModel.fromJson(json['data'] as Map<String, dynamic>),
+        : UserInfoModel.fromJson(json['data'] as Map<String, dynamic>?),
   );
 }
 

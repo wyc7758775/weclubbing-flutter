@@ -69,9 +69,9 @@ class _AppState extends State<App> {
             return GetMaterialApp(
               key: widget._key,
               // debug
-              debugShowCheckedModeBanner: Env.data.debugShowCheckedModeBanner,
+              debugShowCheckedModeBanner: Env().data.debugShowCheckedModeBanner,
               // debug
-              debugShowMaterialGrid: Env.data.debugShowMaterialGrid,
+              debugShowMaterialGrid: Env().data.debugShowMaterialGrid,
               // 标题
               title: AppConfig.appName,
               // 初始绑定
