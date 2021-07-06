@@ -66,7 +66,7 @@ class _DSSidebarState extends State<DSSidebar> {
   Widget build(BuildContext context) {
     final sidebarTheme = DSSidebarTheme.of(context);
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: sidebarTheme.activeBackgroundColor,
       body: Row(
         children: <Widget>[
           Container(
@@ -107,8 +107,8 @@ class _DSSidebarState extends State<DSSidebar> {
                                   data: widget.items![index],
                                   style: TextStyle(
                                     color: (_selectedIdx == index)
-                                        ? Colors.blue
-                                        : Colors.black,
+                                        ? sidebarTheme.activeColor
+                                        : sidebarTheme.disableColor,
                                     fontSize: sidebarTheme.labelSize,
                                   ),
                                 ),

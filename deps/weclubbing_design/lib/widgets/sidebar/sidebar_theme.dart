@@ -12,10 +12,10 @@ class DSSidebarThemeData with Diagnosticable {
   /// 字体颜色
   final Color? labelColor;
 
-  /// 激活背景颜色
+  /// 右侧主体背景颜色
   final Color? activeBackgroundColor;
 
-  /// 背景颜色
+  /// 左侧列表背景颜色
   final Color? backgroundColor;
 
   /// 选中颜色
