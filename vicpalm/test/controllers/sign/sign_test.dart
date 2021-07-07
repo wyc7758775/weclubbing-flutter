@@ -9,7 +9,7 @@ import '../utils/utils.dart';
 import 'sign_util.dart';
 
 void main() {
-  setUpAllGlobal();
+  setGlobal();
 
   group('Sign controller test', () {
     signControllerConformanceTest();

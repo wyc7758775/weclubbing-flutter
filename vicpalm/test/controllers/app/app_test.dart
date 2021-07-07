@@ -9,7 +9,8 @@ import '../utils/utils.dart';
 import 'app_util.dart';
 
 void main() {
-  setUpAllGlobal();
+  setGlobal();
+
   group('App controller test', () {
     appControllerConformanceTest();
 

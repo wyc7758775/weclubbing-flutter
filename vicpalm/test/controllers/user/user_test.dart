@@ -9,7 +9,7 @@ import '../utils/utils.dart';
 import 'user_util.dart';
 
 void main() {
-  setUpAllGlobal();
+  setGlobal();
 
   group('User controller test', () {
     userControllerConformanceTest();
