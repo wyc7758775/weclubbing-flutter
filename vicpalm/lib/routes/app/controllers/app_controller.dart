@@ -43,29 +43,32 @@ class AppController extends GetxController {
   /// 以下为数据层驱动，请勿修改 ----------------------------------------------------
 
   /// 回话id
-  final ssdid = ''.obs;
+  String get ssdid => _ssdid.value;
+  final _ssdid = ''.obs;
 
   /// 随机16位salt字符串
-  final salt16 = ''.obs;
+  String get salt16 => _salt16.value;
+  final _salt16 = ''.obs;
 
   /// 根据salt16自动生成加密控制器
   encrypt.Encrypter get salt16Encryptor {
     return encrypt.Encrypter(encrypt.AES(
-      encrypt.Key.fromUtf8(salt16.value),
+      encrypt.Key.fromUtf8(_salt16.value),
       mode: encrypt.AESMode.cbc,
       // padding: 'PKCS7',
     ));
   }
 
   /// 公钥 modulus exponent
-  final rsa = RsaModel().obs;
+  RsaModel get rsa => _rsa.value;
+  final _rsa = RsaModel().obs;
 
   /// 根据rsa自动生成公钥
   RSAPublicKey? get computedRSAPublicKey {
-    if (rsa.value.modulus != null && rsa.value.exponent != null) {
+    if (rsa.modulus != null && rsa.exponent != null) {
       return RSAPublicKey(
-        UtilHelper.base64ToBigInt(rsa.value.modulus!),
-        UtilHelper.base64ToBigInt(rsa.value.exponent!),
+        UtilHelper.base64ToBigInt(rsa.modulus!),
+        UtilHelper.base64ToBigInt(rsa.exponent!),
       );
     }
     return null;
@@ -78,7 +81,7 @@ class AppController extends GetxController {
     // 生成并缓存
     final nextSsdid = ssdidFromCache ?? const Uuid().v4();
     MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
-    ssdid(nextSsdid);
+    _ssdid(nextSsdid);
     return nextSsdid;
   }
 
@@ -89,12 +92,12 @@ class AppController extends GetxController {
     // 生成并缓存
     final nextSalt16 = saltFromCache ?? randomNumeric(16);
     MMKVStorage().setString(AppCacheKeys.salt16CacheKey, nextSalt16);
-    salt16(nextSalt16);
+    _salt16(nextSalt16);
     return nextSalt16;
   }
 
   /// 获取 rsa
-  Future<RsaModel?> getAutoRsa() async {
+  Future<bool> getAutoRsa() async {
     // 从缓存获取
     final _cachedRsaDataString =
         MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
@@ -137,7 +140,7 @@ class AppController extends GetxController {
       }
     }
 
-    rsa(_cachedData?.data);
-    return _cachedData?.data;
+    _rsa(_cachedData?.data);
+    return _cachedData?.data != null;
   }
 }

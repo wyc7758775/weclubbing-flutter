@@ -28,9 +28,8 @@ class HomeTabPage extends GetView<UserController> {
               children: [
                 Obx(
                   () => Text(
-                    _signController.isSignIn &&
-                            controller.userInfo.value.id != null
-                        ? '${controller.userInfo.value.nickname ?? '未知'}, 退出登录'
+                    _signController.isSignIn && controller.userInfo.id != null
+                        ? '${controller.userInfo.nickname ?? '未知'}, 退出登录'
                         : '登录',
                   ),
                 ),

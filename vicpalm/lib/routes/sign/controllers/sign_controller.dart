@@ -15,6 +15,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_model
 import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_request_model.dart';
 
 /// 控制器
 class SignController extends GetxController {
@@ -23,6 +24,9 @@ class SignController extends GetxController {
 
   /// app控制器
   final _appController = Get.find<AppController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
   /// 请求
   final _signRepository = SignRepository();
@@ -74,7 +78,7 @@ class SignController extends GetxController {
     final encrypted = encrypt.Encrypted.fromBase64(signInData.value.salt!);
     return encryptor.decrypt(
       encrypted,
-      iv: encrypt.IV.fromUtf8(_appController.salt16.value),
+      iv: encrypt.IV.fromUtf8(_appController.salt16),
     );
   }
 
@@ -86,9 +90,7 @@ class SignController extends GetxController {
       return false;
     }
     // 加密16位字符串以解密salt
-    params.key = rsaPK.encrypt(
-      _appController.salt16.value,
-    );
+    params.key = rsaPK.encrypt(_appController.salt16);
     // rsa加密
     params.password = rsaPK.encrypt(params.password);
     try {
@@ -105,10 +107,17 @@ class SignController extends GetxController {
           _data.data!.id != null &&
           _data.data!.salt != null &&
           _data.data!.principal != null) {
-        // 缓存
-        cacheSignInData(_data);
+        // 获取用户详情
+        final _result = await _userController
+            .getUserInfoById(UserInfoRequestModel(_data.data!.id));
+        // 获取详情失败，登录失败
+        if (_result == null) {
+          return false;
+        }
         // 更新
         signInData(_data.data);
+        // 缓存
+        cacheSignInData(_data);
         return true;
       }
     } catch (error, stackTrace) {
