@@ -14,7 +14,8 @@ class _SignApis implements SignApis {
   String? baseUrl;
 
   @override
-  Future<SignInResponseModel> signIn(username, password, loginType, key) async {
+  Future<ApiClientResult<SignInResponseData>> signIn(
+      username, password, loginType, key) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'username': username,
@@ -24,12 +25,12 @@ class _SignApis implements SignApis {
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<SignInResponseModel>(
+        _setStreamType<ApiClientResult<SignInResponseData>>(
             Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/remote/login/client',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = SignInResponseModel.fromJson(_result.data!);
+    final value = ApiClientResult<SignInResponseData>.fromJson(_result.data!);
     return value;
   }
 
