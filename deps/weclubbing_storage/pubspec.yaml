@@ -2,8 +2,8 @@
 dependencies:
   flutter:
     sdk: flutter
-  mmkv: '>=1.2.10'
-  shared_preferences: ^2.0.5
+  mmkv_plugin:
+    path: ../mmkv_plugin
 description: A new Flutter package project.
 dev_dependencies:
   flutter_test:

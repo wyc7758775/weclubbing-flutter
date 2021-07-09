@@ -24,7 +24,7 @@ class RequestCommonHeadersInterceptor extends Interceptor {
       "_app": AppConfig.industry,
       "_client": AppConfig.client,
       "_platform": AppConfig.platform,
-      "ssdid": _appController.ssdid.value,
+      "ssdid": _appController.ssdid,
     };
     options.queryParameters.addAll(commonQueryParameters);
     handler.next(options);

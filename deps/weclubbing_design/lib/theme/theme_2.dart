@@ -8,6 +8,7 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/index_bar/index_bar_theme.dart';
 import 'package:weclubbing_design/widgets/notice_bar/notice_bar_theme.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_design/widgets/sidebar/sidebar_theme.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/tab_bar/tab_bar_theme.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view_theme.dart';

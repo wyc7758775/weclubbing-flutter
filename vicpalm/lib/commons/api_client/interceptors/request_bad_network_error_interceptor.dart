@@ -6,16 +6,13 @@ import 'package:com_weclubbing_vicpalm/commons/network/network.dart';
 
 /// 网络异常拦截器
 class RequestBadNetworkErrorInterceptor extends Interceptor {
-  /// 网络详情实例
-  final Network _networkInfo = Get.find<Network>();
-
   /// 异常调用
   @override
-  void onError(
+  Future<void> onError(
     DioError error,
     ErrorInterceptorHandler handler,
-  ) {
-    final isConnected = _networkInfo.isConnected;
+  ) async {
+    final isConnected = await Network().checkIsConnected();
     if (!isConnected) {
       handler.reject(
         RequestBadNetworkError(

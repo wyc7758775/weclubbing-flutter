@@ -35,6 +35,7 @@ class DSThemeData with Diagnosticable {
     DSStepperThemeData? stepperThemeData,
     DSTabViewThemeData? tabViewThemeData,
     DSTabBarThemeData? tabBarThemeData,
+    DSSidebarThemeData? sidebarThemeData,
   }) {
     return DSThemeData.raw(
       stepperThemeData:
@@ -78,6 +79,8 @@ class DSThemeData with Diagnosticable {
       noticeBarThemeData:
           noticeBarThemeData ?? DSThemeData.light().noticeBarThemeData,
       tabBarThemeData: tabBarThemeData ?? DSThemeData.light().tabBarThemeData,
+      sidebarThemeData:
+          sidebarThemeData ?? DSThemeData.light().sidebarThemeData,
     );
   }
 
@@ -113,6 +116,7 @@ class DSThemeData with Diagnosticable {
     required this.noticeBarThemeData,
     required this.tabViewThemeData,
     required this.tabBarThemeData,
+    required this.sidebarThemeData,
   });
 
   /// 系统主题
@@ -206,6 +210,9 @@ class DSThemeData with Diagnosticable {
   ///标签栏主题
   final DSTabBarThemeData tabBarThemeData;
 
+  ///侧边导航主题
+  final DSSidebarThemeData sidebarThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
@@ -238,6 +245,7 @@ class DSThemeData with Diagnosticable {
         stepperThemeData: const DSStepperThemeData.light(),
         tabViewThemeData: const DSTabViewThemeData.light(),
         tabBarThemeData: const DSTabBarThemeData.light(),
+        sidebarThemeData: const DSSidebarThemeData.light(),
       );
 
   /// 暗黑
@@ -272,6 +280,7 @@ class DSThemeData with Diagnosticable {
         stepperThemeData: const DSStepperThemeData.dark(),
         tabViewThemeData: const DSTabViewThemeData.dark(),
         tabBarThemeData: const DSTabBarThemeData.dark(),
+        sidebarThemeData: const DSSidebarThemeData.dark(),
       );
 
   /// 回退
@@ -310,6 +319,7 @@ class DSThemeData with Diagnosticable {
     DSNoticeBarThemeData? noticeBarThemeData,
     DSTabViewThemeData? tabViewThemeData,
     DSTabBarThemeData? tabBarThemeData,
+    DSSidebarThemeData? sidebarThemeData,
   }) {
     return DSThemeData.raw(
       stepperThemeData: stepperThemeData ?? this.stepperThemeData,
@@ -342,6 +352,7 @@ class DSThemeData with Diagnosticable {
       noticeBarThemeData: noticeBarThemeData ?? this.noticeBarThemeData,
       tabViewThemeData: tabViewThemeData ?? this.tabViewThemeData,
       tabBarThemeData: tabBarThemeData ?? this.tabBarThemeData,
+      sidebarThemeData: sidebarThemeData ?? this.sidebarThemeData,
     );
   }
 
@@ -349,61 +360,63 @@ class DSThemeData with Diagnosticable {
   // ignore: prefer_constructors_over_static_methods
   static DSThemeData lerp(DSThemeData a, DSThemeData b, double t) {
     return DSThemeData.raw(
-        systemThemeData:
-            ThemeData.lerp(a.systemThemeData, b.systemThemeData, t),
-        colorSchemeData:
-            DSColorSchemeData.lerp(a.colorSchemeData, b.colorSchemeData, t),
-        textThemeData:
-            DSTextThemeData.lerp(a.textThemeData, b.textThemeData, t),
-        iconThemeData:
-            DSIconThemeData.lerp(a.iconThemeData, b.iconThemeData, t),
-        imageThemeData:
-            DSImageThemeData.lerp(a.imageThemeData, b.imageThemeData, t),
-        touchableThemeData: DSTouchableThemeData.lerp(
-            a.touchableThemeData, b.touchableThemeData, t),
-        buttonThemeData:
-            DSButtonThemeData.lerp(a.buttonThemeData, b.buttonThemeData, t),
-        cellGroupThemeData: DSCellGroupThemeData.lerp(
-            a.cellGroupThemeData, b.cellGroupThemeData, t),
-        cellThemeData:
-            DSCellThemeData.lerp(a.cellThemeData, b.cellThemeData, t),
-        loadingThemeData:
-            DSLoadingThemeData.lerp(a.loadingThemeData, b.loadingThemeData, t),
-        navBarThemeData:
-            DSNavBarThemeData.lerp(a.navBarThemeData, b.navBarThemeData, t),
-        toastThemeData:
-            DSToastThemeData.lerp(a.toastThemeData, b.toastThemeData, t),
-        pickerThemeData:
-            DSPickerThemeData.lerp(a.pickerThemeData, b.pickerThemeData, t),
-        fieldThemeData:
-            DSFieldThemeData.lerp(a.fieldThemeData, b.fieldThemeData, t),
-        dialogThemeData:
-            DSDialogThemeData.lerp(a.dialogThemeData, b.dialogThemeData, t),
-        actionSheetThemeData: DSActionSheetThemeData.lerp(
-            a.actionSheetThemeData, b.actionSheetThemeData, t),
-        switchThemeData:
-            DSSwitchThemeData.lerp(a.switchThemeData, b.switchThemeData, t),
-        dividerThemeData:
-            DSDividerThemeData.lerp(a.dividerThemeData, b.dividerThemeData, t),
-        indexBarThemeData: DSIndexBarThemeData.lerp(
-            a.indexBarThemeData, b.indexBarThemeData, t),
-        searchThemeData:
-            DSSearchThemeData.lerp(a.searchThemeData, b.searchThemeData, t),
-        badgeThemeData:
-            DSBadgeThemeData.lerp(a.badgeThemeData, b.badgeThemeData, t),
-        bubbleThemeData:
-            DSBubbleThemeData.lerp(a.bubbleThemeData, b.bubbleThemeData, t),
-        gridThemeData:
-            DSGridThemeData.lerp(a.gridThemeData, b.gridThemeData, t),
-        tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
-        popoverThemeData:
-            DSPopoverThemeData.lerp(a.popoverThemeData, b.popoverThemeData, t),
-        collapseThemeData: DSCollapseThemeData.lerp(
-            a.collapseThemeData, b.collapseThemeData, t),
-        stepperThemeData: DSStepperThemeData.lerp(a.stepperThemeData, b.stepperThemeData, t),
-        tabViewThemeData: DSTabViewThemeData.lerp(a.tabViewThemeData, b.tabViewThemeData, t),
-        noticeBarThemeData: DSNoticeBarThemeData.lerp(a.noticeBarThemeData, b.noticeBarThemeData, t),
-        tabBarThemeData: DSTabBarThemeData.lerp(a.tabBarThemeData, b.tabBarThemeData, t));
+      systemThemeData: ThemeData.lerp(a.systemThemeData, b.systemThemeData, t),
+      colorSchemeData:
+          DSColorSchemeData.lerp(a.colorSchemeData, b.colorSchemeData, t),
+      textThemeData: DSTextThemeData.lerp(a.textThemeData, b.textThemeData, t),
+      iconThemeData: DSIconThemeData.lerp(a.iconThemeData, b.iconThemeData, t),
+      imageThemeData:
+          DSImageThemeData.lerp(a.imageThemeData, b.imageThemeData, t),
+      touchableThemeData: DSTouchableThemeData.lerp(
+          a.touchableThemeData, b.touchableThemeData, t),
+      buttonThemeData:
+          DSButtonThemeData.lerp(a.buttonThemeData, b.buttonThemeData, t),
+      cellGroupThemeData: DSCellGroupThemeData.lerp(
+          a.cellGroupThemeData, b.cellGroupThemeData, t),
+      cellThemeData: DSCellThemeData.lerp(a.cellThemeData, b.cellThemeData, t),
+      loadingThemeData:
+          DSLoadingThemeData.lerp(a.loadingThemeData, b.loadingThemeData, t),
+      navBarThemeData:
+          DSNavBarThemeData.lerp(a.navBarThemeData, b.navBarThemeData, t),
+      toastThemeData:
+          DSToastThemeData.lerp(a.toastThemeData, b.toastThemeData, t),
+      pickerThemeData:
+          DSPickerThemeData.lerp(a.pickerThemeData, b.pickerThemeData, t),
+      fieldThemeData:
+          DSFieldThemeData.lerp(a.fieldThemeData, b.fieldThemeData, t),
+      dialogThemeData:
+          DSDialogThemeData.lerp(a.dialogThemeData, b.dialogThemeData, t),
+      actionSheetThemeData: DSActionSheetThemeData.lerp(
+          a.actionSheetThemeData, b.actionSheetThemeData, t),
+      switchThemeData:
+          DSSwitchThemeData.lerp(a.switchThemeData, b.switchThemeData, t),
+      dividerThemeData:
+          DSDividerThemeData.lerp(a.dividerThemeData, b.dividerThemeData, t),
+      indexBarThemeData:
+          DSIndexBarThemeData.lerp(a.indexBarThemeData, b.indexBarThemeData, t),
+      searchThemeData:
+          DSSearchThemeData.lerp(a.searchThemeData, b.searchThemeData, t),
+      badgeThemeData:
+          DSBadgeThemeData.lerp(a.badgeThemeData, b.badgeThemeData, t),
+      bubbleThemeData:
+          DSBubbleThemeData.lerp(a.bubbleThemeData, b.bubbleThemeData, t),
+      gridThemeData: DSGridThemeData.lerp(a.gridThemeData, b.gridThemeData, t),
+      tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
+      popoverThemeData:
+          DSPopoverThemeData.lerp(a.popoverThemeData, b.popoverThemeData, t),
+      collapseThemeData:
+          DSCollapseThemeData.lerp(a.collapseThemeData, b.collapseThemeData, t),
+      stepperThemeData:
+          DSStepperThemeData.lerp(a.stepperThemeData, b.stepperThemeData, t),
+      tabViewThemeData:
+          DSTabViewThemeData.lerp(a.tabViewThemeData, b.tabViewThemeData, t),
+      noticeBarThemeData: DSNoticeBarThemeData.lerp(
+          a.noticeBarThemeData, b.noticeBarThemeData, t),
+      tabBarThemeData:
+          DSTabBarThemeData.lerp(a.tabBarThemeData, b.tabBarThemeData, t),
+      sidebarThemeData:
+          DSSidebarThemeData.lerp(a.sidebarThemeData, b.sidebarThemeData, t),
+    );
   }
 
   /// 相等判断
@@ -440,7 +453,8 @@ class DSThemeData with Diagnosticable {
         other.popoverThemeData == popoverThemeData &&
         other.collapseThemeData == collapseThemeData &&
         other.stepperThemeData == stepperThemeData &&
-        other.tabBarThemeData == tabBarThemeData;
+        other.tabBarThemeData == tabBarThemeData &&
+        other.sidebarThemeData == sidebarThemeData;
   }
 
   /// 哈希码
@@ -476,6 +490,7 @@ class DSThemeData with Diagnosticable {
       stepperThemeData,
       tabViewThemeData,
       tabBarThemeData,
+      sidebarThemeData,
     ];
     return hashList(values);
   }
@@ -584,6 +599,10 @@ class DSThemeData with Diagnosticable {
     properties.add(EnumProperty<DSTabBarThemeData>(
         'tabBarThemeData', tabBarThemeData,
         defaultValue: defaultData.tabBarThemeData,
+        level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSSidebarThemeData>(
+        'sidebarThemeData', sidebarThemeData,
+        defaultValue: defaultData.sidebarThemeData,
         level: DiagnosticLevel.debug));
   }
 }

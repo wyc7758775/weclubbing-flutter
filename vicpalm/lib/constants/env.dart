@@ -48,9 +48,6 @@ class Env {
   /// 应用环境配置
   static late EnvData _env;
 
-  /// 获取应用环境配置
-  static EnvData get data => _env;
-
   /// 是否发布
   static final bool isRelease = kReleaseMode;
 
@@ -74,4 +71,7 @@ class Env {
     debugApiClient: false,
     apiBaseUrl: Urls.releaseApiUrl,
   );
+
+  /// 获取应用环境配置
+  EnvData get data => _env;
 }

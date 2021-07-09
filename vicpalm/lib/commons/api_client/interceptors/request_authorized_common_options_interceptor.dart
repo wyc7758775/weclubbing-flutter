@@ -17,15 +17,20 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) {
-    /// 登录控制器
-    final _signController = Get.find<SignController>();
+    final _isSignRegistered = Get.isRegistered<SignController>();
+    SignController? _signController;
+    SignInModel? _sign;
+    if (_isSignRegistered) {
+      _signController = Get.find<SignController>();
+      _sign = _signController.signInData.value;
+    }
 
-    final SignInModel sign = _signController.signInData.value;
-
-    if (!options.path.contains('login') && sign.principal != null) {
+    if (!options.path.contains('login') &&
+        _sign != null &&
+        _sign.principal != null) {
       // 参数
       options.queryParameters["nonce"] = randomNumeric(32);
-      options.queryParameters["principal"] = sign.principal;
+      options.queryParameters["principal"] = _sign.principal;
       options.queryParameters["timestamp"] =
           DateTime.now().millisecondsSinceEpoch.toString();
 
@@ -41,21 +46,19 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
         }
       }
       options.queryParameters = finalQueryParameters;
-      // 摘要
-      final hmac =
-          HMac(SHA256Digest(), 64) // for HMAC SHA-256, block length must be 64
-            ..init(
-              KeyParameter(
-                UtilHelper.stringToBytes(_signController.decryptedSalt!),
-              ),
-            );
-      options.queryParameters["digest"] = HEX.encode(
-        hmac.process(
-          UtilHelper.stringToBytes(
-            digestString,
-          ),
-        ),
-      );
+      if (_signController!.decryptedSalt != null) {
+        // 摘要
+        final hmac = HMac(
+            SHA256Digest(), 64) // for HMAC SHA-256, block length must be 64
+          ..init(
+            KeyParameter(
+              UtilHelper.stringToBytes(_signController.decryptedSalt!),
+            ),
+          );
+        options.queryParameters["digest"] = HEX.encode(
+          hmac.process(UtilHelper.stringToBytes(digestString)),
+        );
+      }
     }
 
     handler.next(options);

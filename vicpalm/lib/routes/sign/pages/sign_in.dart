@@ -25,7 +25,7 @@ class SignInPage extends GetView<SignController> {
   /// 登录
   void signIn() {
     if (!_signController.isSignIn) {
-      _signController.signIn(
+      _signController.signInWithUsernameAndPassword(
         SignInRequestModel(
           username: '18074927355',
           password: 'lifehale1993',
@@ -62,8 +62,8 @@ class SignInPage extends GetView<SignController> {
                   () => Text(
                     // 'sign_in'.tr,
                     (_signController.isSignIn &&
-                            _userController.userInfo.value.id != null
-                        ? _userController.userInfo.value.nickname
+                            _userController.userInfo.id != null
+                        ? _userController.userInfo.nickname
                         : 'sign_in'.tr)!,
                   ),
                 )),

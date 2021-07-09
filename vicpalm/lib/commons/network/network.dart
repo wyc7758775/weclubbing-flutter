@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:connectivity/connectivity.dart';
 import 'package:event_bus/event_bus.dart';
 
@@ -25,6 +27,10 @@ class Network {
 
   /// 构造
   Network._() {
+    if (_isTest) {
+      _connected = ConnectivityResult.mobile;
+      return;
+    }
     // 首次获取
     checkConnected().then(
       (result) => _connected = result,
@@ -48,6 +54,20 @@ class Network {
   bool get isConnected => _connected != ConnectivityResult.none;
 
   /// 检查网络状态
-  Future<ConnectivityResult> checkConnected() =>
-      Connectivity().checkConnectivity();
+  Future<ConnectivityResult> checkConnected() async {
+    if (_isTest) {
+      return ConnectivityResult.mobile;
+    }
+    return Connectivity().checkConnectivity();
+  }
+
+  /// 检查网络状态
+  Future<bool> checkIsConnected() async {
+    return (await checkConnected()) != ConnectivityResult.none;
+  }
+
+  /// 是否测试环境
+  bool get _isTest {
+    return Platform.environment.containsKey('FLUTTER_TEST');
+  }
 }

@@ -36,9 +36,8 @@ class UserPage extends GetView<UserController> {
             Obx(
               () => Text(
                 // 'sign_in'.tr,
-                _signController.isSignIn &&
-                        _userController.userInfo.value.id != null
-                    ? _userController.userInfo.value.nickname!
+                _signController.isSignIn && _userController.userInfo.id != null
+                    ? _userController.userInfo.nickname!
                     : '...',
               ),
             ),

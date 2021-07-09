@@ -21,12 +21,14 @@ PODS:
   - HydraAsync (2.0.6)
   - image_picker (0.0.1):
     - Flutter
+  - integration_test (0.0.1):
+    - Flutter
   - MMKV (1.2.10):
     - MMKVCore (~> 1.2.10)
-  - MMKVCore (1.2.10)
-  - mmkvflutter (1.2.11):
+  - mmkv_plugin (1.2.11):
     - Flutter
     - MMKV (>= 1.2.10)
+  - MMKVCore (1.2.10)
   - package_info (0.0.1):
     - Flutter
   - package_info_plus (0.4.5):
@@ -101,7 +103,8 @@ DEPENDENCIES:
   - Flutter (from `Flutter`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
-  - mmkvflutter (from `.symlinks/plugins/mmkvflutter/ios`)
+  - integration_test (from `.symlinks/plugins/integration_test/ios`)
+  - mmkv_plugin (from `.symlinks/plugins/mmkv_plugin/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
@@ -150,8 +153,10 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/gallery_saver/ios"
   image_picker:
     :path: ".symlinks/plugins/image_picker/ios"
-  mmkvflutter:
-    :path: ".symlinks/plugins/mmkvflutter/ios"
+  integration_test:
+    :path: ".symlinks/plugins/integration_test/ios"
+  mmkv_plugin:
+    :path: ".symlinks/plugins/mmkv_plugin/ios"
   package_info:
     :path: ".symlinks/plugins/package_info/ios"
   package_info_plus:
@@ -194,9 +199,10 @@ SPEC CHECKSUMS:
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
   HydraAsync: 8d589bd725b0224f899afafc9a396327405f8063
   image_picker: e06f7a68f000bd36f552c1847e33cda96ed31f1f
+  integration_test: 6eb66a19f7104200dcfdd62bc0077e1b09686e4f
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
+  mmkv_plugin: de9757d8ff4e0bb20b75e2d8e956d3332f06eb3a
   MMKVCore: b00e7a09ec77a1b916aef336eedd3b99ec249978
-  mmkvflutter: bd370d138f3673b864572ba7f51ef4c6b4cc03d1
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   package_info_plus: 6c92f08e1f853dc01228d6f553146438dafcd14e
   path_provider: abfe2b5c733d04e238b0d8691db0cfd63a27a93c
@@ -221,6 +227,6 @@ SPEC CHECKSUMS:
   wakelock: d0fc7c864128eac40eba1617cb5264d9c940b46f
   webview_flutter: 3603125dfd3bcbc9d8d418c3f80aeecf331c068b
 
-PODFILE CHECKSUM: bf4333b807e070616469905a744ad1726adc9765
+PODFILE CHECKSUM: aafe91acc616949ddb318b77800a7f51bffa2a4c
 
 COCOAPODS: 1.10.1
