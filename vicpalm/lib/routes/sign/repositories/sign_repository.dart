@@ -1,9 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 
 part 'sign_repository.g.dart';
 
@@ -21,7 +22,8 @@ abstract class SignApis {
 
   /// 登录请求
   @POST("/remote/login/client")
-  Future<SignInResponseModel> signIn(
+  // Future<SignInResponseModel> signIn(
+  Future<ApiClientResult<SignInResponseData>> signIn(
     /// 用户名
     @Query("username") String username,
 
