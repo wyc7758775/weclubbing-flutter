@@ -153,7 +153,7 @@ class _DSNoticeBarState extends State<DSNoticeBar>
             child: DSText(
           data: widget.text[index],
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: Colors.black,fontSize: 14),
+          style: DSNoticeBarTheme.of(context).textStyle,
         ))
       ],
     );
