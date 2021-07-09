@@ -1,9 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_entity.dart';
 
 part 'app_repository.g.dart';
 
@@ -21,5 +22,5 @@ abstract class AppApis {
 
   /// 登录请求
   @GET("/remote/rsa")
-  Future<RsaResponseModel> getRsa();
+  Future<ApiClientResult<RsaResponseData>> getRsa();
 }

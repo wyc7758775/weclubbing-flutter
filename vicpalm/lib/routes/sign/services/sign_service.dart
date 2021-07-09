@@ -10,12 +10,10 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/cache_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_request_model.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_request_model.dart';
 
 /// 数据层服务
 mixin SignService {
@@ -59,40 +57,48 @@ mixin SignService {
   }
 
   /// 使用账号密码登录
-  Future<bool> signInWithUsernameAndPassword(SignInRequestModel params) async {
+  Future<bool> signInWithUsernameAndPassword(
+      // 用户名
+      String username,
+      // 密码
+      String password,
+      // 登录方式(mobile)
+      {String loginType = 'mobile'}) async {
     // 获取RSAPublicKey实例以加密密码
     final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
     if (rsaPK == null) {
+      Logger().debug('signInWithUsernameAndPassword no rsaPK');
       return false;
     }
     // 加密16位字符串以解密salt
-    params.key = rsaPK.encrypt(_appController.salt16);
+    final _key = rsaPK.encrypt(_appController.salt16);
     // rsa加密
-    params.password = rsaPK.encrypt(params.password);
+    final _password = rsaPK.encrypt(password);
     try {
       // 登录请求
       final _data = await _signRepository.signIn(
-        params.username,
-        params.password,
-        params.loginType,
-        params.key,
+        username,
+        _password,
+        loginType,
+        _key,
       );
       // 有效判断
       if (_data.isDataValid &&
           _data.data!.id != null &&
           _data.data!.salt != null &&
           _data.data!.principal != null) {
-        // 获取用户详情
-        final _result = await _userController
-            .getUserInfoById(UserInfoRequestModel(_data.data!.id));
-        // 获取详情失败，登录失败
-        if (_result == null) {
-          return false;
-        }
         // 更新
         signInData(_data.data);
+        // 获取用户详情
+        final _result = await _userController.getUserInfoById(_data.data!.id!);
+        // 获取详情失败，登录失败
+        if (_result == null) {
+          /// 重置
+          signInData(SignInResponseData());
+          return false;
+        }
         // 缓存
-        // cacheSignInData(_data);
+        cacheSignInData(_data.data!);
         return true;
       }
     } catch (error, stackTrace) {

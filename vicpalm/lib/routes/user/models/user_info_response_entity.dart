@@ -1,0 +1,140 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+
+class UserInfoResponseData with JsonConvert<UserInfoResponseData> {
+  int? merchantPermissions;
+  int? modifiedTime;
+  String? headimg;
+  String? lvS;
+  int? official;
+  int? cityId;
+  double? dis;
+  String? password;
+  bool? myOrder;
+  bool? myAssist;
+  String? intro;
+  int? merchantTypeStatus;
+  int? createdTime;
+  int? promoter;
+  List<UserInfoResponseDataCertList>? certList;
+  String? id;
+  String? vip;
+  double? lat;
+  UserInfoResponseDataMySolution? mySolution;
+  String? merchantCode;
+  String? creditD;
+  double? lng;
+  UserInfoResponseDataMySquare? mySquare;
+  int? sort;
+  String? phone;
+  String? creditS;
+  String? name;
+
+  // dynamic? stepInfo;
+  String? locationAddr;
+  String? merchantTagCode;
+  int? status;
+  String? code;
+  String? credentials;
+  UserInfoResponseDataMyHelp? myHelp;
+  UserInfoResponseDataMyMerchant? myMerchant;
+  bool? myCommunity;
+  String? cityName;
+  String? nickname;
+  String? merchantTagName;
+  String? merchantType;
+  bool? myPromoter;
+  String? merchantTagCodeBig;
+  String? salt;
+  String? locationName;
+  String? sex;
+  bool? myBranchStore;
+  String? sno;
+  bool? myIncome;
+  int? offlinePayment;
+  String? lvD;
+  List<UserInfoResponseDataMerchants>? merchants;
+  String? username;
+  int? ratio;
+  String? promoterCode;
+}
+
+class UserInfoResponseDataCertList
+    with JsonConvert<UserInfoResponseDataCertList> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? userId;
+  String? type;
+  String? name;
+
+  // dynamic? urls;
+  String? url;
+
+  // dynamic? memo;
+  // dynamic? operatorId;
+  // dynamic? operatorTime;
+  int? audit;
+// dynamic? validST;
+// dynamic? validET;
+// dynamic? batchCode;
+// dynamic? bankCardData;
+// dynamic? corpName;
+// dynamic? corpIdCard;
+// dynamic? corpIdCardPic;
+// dynamic? corpValidST;
+// dynamic? corpValidET;
+// dynamic? authorizationDate;
+}
+
+class UserInfoResponseDataMySolution
+    with JsonConvert<UserInfoResponseDataMySolution> {
+  bool? benchmarking;
+  bool? learn;
+}
+
+class UserInfoResponseDataMySquare
+    with JsonConvert<UserInfoResponseDataMySquare> {
+  bool? product;
+  bool? staffing;
+}
+
+class UserInfoResponseDataMyHelp with JsonConvert<UserInfoResponseDataMyHelp> {
+  bool? search;
+  bool? service;
+  bool? renew;
+  bool? protocal;
+}
+
+class UserInfoResponseDataMyMerchant
+    with JsonConvert<UserInfoResponseDataMyMerchant> {
+  bool? news;
+  bool? clerk;
+  bool? template;
+  bool? product;
+  bool? agent;
+  bool? file;
+  bool? goods;
+  bool? live;
+  bool? info;
+  bool? order;
+}
+
+class UserInfoResponseDataMerchants
+    with JsonConvert<UserInfoResponseDataMerchants> {
+  int? checkInET;
+  int? canUpdate;
+  String? code;
+  String? role;
+  String? headimg;
+  int? clerkId;
+  int? official;
+  int? permission;
+  String? tagName;
+  int? userId;
+  String? tagCodeBig;
+  int? checkInST;
+  String? name;
+  String? merchantType;
+  int? status;
+}
