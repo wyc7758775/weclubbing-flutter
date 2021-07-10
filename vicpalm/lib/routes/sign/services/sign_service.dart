@@ -49,10 +49,9 @@ mixin SignService {
 
   /// 退出登录
   Future<void> signOut() async {
-    /// 删除
+    // 删除登录数据
     deleteSignInData();
-
-    /// 删除缓存的用户详情
+    // 删除缓存的用户详情
     Get.find<UserController>().deleteCachedUserInfo();
   }
 
@@ -143,18 +142,36 @@ mixin SignService {
   bool cacheSignInData(
     SignInResponseData data,
   ) {
-    return MMKVStorage().setString(
-      SignCacheKeys.signInCacheKey,
-      json.encode(data.toJson()),
-    );
+    try {
+      return MMKVStorage().setString(
+        SignCacheKeys.signInCacheKey,
+        json.encode(data.toJson()),
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cacheSignInData',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 
   /// 删除缓存登录信息
   bool deleteSignInData() {
-    // 更新
-    signInData(SignInResponseData());
-    // 删除缓存
-    MMKVStorage().removeValue(SignCacheKeys.signInCacheKey);
-    return true;
+    try {
+      // 更新
+      signInData(SignInResponseData());
+      // 删除缓存
+      MMKVStorage().removeValue(SignCacheKeys.signInCacheKey);
+      return true;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'deleteSignInData',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 }

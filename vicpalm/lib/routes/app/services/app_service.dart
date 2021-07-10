@@ -19,12 +19,6 @@ mixin AppService {
   /// 请求
   final _appRepository = AppRepository();
 
-  /// 业务逻辑 start ------------------------------------------------------------
-
-  /// 业务逻辑 end --------------------------------------------------------------
-
-  /// 以下为数据层驱动，请勿修改 ----------------------------------------------------
-
   /// 回话id
   String get ssdid => _ssdid.value;
   final _ssdid = ''.obs;
@@ -59,13 +53,25 @@ mixin AppService {
 
   /// 获取回话id
   String getAutoSSDID() {
-    // 从缓存获取
-    final ssdidFromCache = MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
-    // 生成并缓存
-    final nextSsdid = ssdidFromCache ?? const Uuid().v4();
-    MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
+    String? nextSsdid;
+    try {
+      // 从缓存获取
+      final ssdidFromCache =
+          MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
+      // 生成并缓存
+      nextSsdid = ssdidFromCache ?? const Uuid().v4();
+      if (nextSsdid != ssdidFromCache) {
+        MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAutoSSDID',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
     _ssdid(nextSsdid);
-    return nextSsdid;
+    return nextSsdid!;
   }
 
   /// 获取 16 位字符串
@@ -81,11 +87,11 @@ mixin AppService {
 
   /// 获取 rsa
   Future<bool> getAutoRsa() async {
-    // 从缓存获取
-    final _cachedRsaDataString =
-        MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
     RsaResponseData? _data;
     try {
+      // 从缓存获取
+      final _cachedRsaDataString =
+          MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
       // 序列化
       if (_cachedRsaDataString != null) {
         _data = RsaResponseData().fromJson(
@@ -99,7 +105,6 @@ mixin AppService {
         stackTrace: stackTrace,
       );
     }
-
     try {
       // 有效判断
       if (_data == null || _data.exponent == null || _data.modulus == null) {

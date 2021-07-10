@@ -25,18 +25,27 @@ mixin UserService {
 
   /// 从缓存获取登录用户信息
   Future<void> getUserInfoFromCacheAndRemote() async {
-    final jsonString = MMKVStorage().getString(UserCacheKeys.userInfoCacheKey);
-    if (jsonString != null) {
-      UserInfoResponseData _data;
-      _data = UserInfoResponseData().fromJson(
-        json.decode(jsonString) as Map<String, dynamic>,
-      );
-      // 更新
-      _userInfo(_data);
-      if (_data.id != null) {
-        // 从服务器获取最新登录用户信息
-        getUserInfoById(_data.id!);
+    try {
+      final jsonString =
+          MMKVStorage().getString(UserCacheKeys.userInfoCacheKey);
+      if (jsonString != null) {
+        UserInfoResponseData _data;
+        _data = UserInfoResponseData().fromJson(
+          json.decode(jsonString) as Map<String, dynamic>,
+        );
+        // 更新
+        _userInfo(_data);
+        if (_data.id != null) {
+          // 从服务器获取最新登录用户信息
+          getUserInfoById(_data.id!);
+        }
       }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserInfoFromCacheAndRemote',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -67,21 +76,40 @@ mixin UserService {
 
   /// 缓存登录用户信息
   bool cacheUserInfo(UserInfoResponseData data) {
-    return MMKVStorage().setString(
-      UserCacheKeys.userInfoCacheKey,
-      json.encode(data.toJson()),
-    );
+    try {
+      return MMKVStorage().setString(
+        UserCacheKeys.userInfoCacheKey,
+        json.encode(data.toJson()),
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cacheUserInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 
   /// 删除缓存登录用户信息
   bool deleteCachedUserInfo() {
-    _userInfo(UserInfoResponseData());
-    MMKVStorage().removeValue(UserCacheKeys.userInfoCacheKey);
-    return true;
+    try {
+      _userInfo(UserInfoResponseData());
+      MMKVStorage().removeValue(UserCacheKeys.userInfoCacheKey);
+      return true;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'deleteCachedUserInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 
   /// 获取登录用户企业信息
   Future<bool> getMerchantInfo() async {
+    // 请求企业信息
     try {
       // 请求
       final _data = await _userRepository.getMerchantInfo();
@@ -100,23 +128,41 @@ mixin UserService {
         stackTrace: stackTrace,
       );
     }
-    // 更新
+    // 删除当前缓存的企业信息
     deleteCachedMerchantInfo();
     return false;
   }
 
   /// 缓存登录用户信息
   bool cacheMerchantInfo(MerchantInfoResponseData data) {
-    return MMKVStorage().setString(
-      UserCacheKeys.merchantInfoCacheKey,
-      json.encode(data.toJson()),
-    );
+    try {
+      return MMKVStorage().setString(
+        UserCacheKeys.merchantInfoCacheKey,
+        json.encode(data.toJson()),
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cacheMerchantInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 
   /// 删除缓存登录用户信息
   bool deleteCachedMerchantInfo() {
-    _merchantInfo(MerchantInfoResponseData());
-    MMKVStorage().removeValue(UserCacheKeys.merchantInfoCacheKey);
-    return true;
+    try {
+      _merchantInfo(MerchantInfoResponseData());
+      MMKVStorage().removeValue(UserCacheKeys.merchantInfoCacheKey);
+      return true;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'deleteCachedMerchantInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 }
