@@ -7,10 +7,7 @@ class HomeTabFirstController extends GetxController {
   /// 构造
   HomeTabFirstController();
 
-  ///
-  ScrollController? scrollController;
-
-  final _tagY = 0.0.obs;
+  TabController? tabController;
 
   /// 标签活动下标
   final _currentIndex = 0.obs;
@@ -33,30 +30,6 @@ class HomeTabFirstController extends GetxController {
   void onInit() {
     super.onInit();
     init();
-    initController();
-  }
-
-  void initController(){
-    scrollController = ScrollController();
-    scrollController!.addListener(() {
-
-      if(scrollController!.position.pixels <= 0){
-        tagY = 0;
-      }else{
-        tagY = scrollController!.position.pixels * -1;
-      }
-
-      if(scrollController!.position.pixels >= 446){
-        showTab = true;
-      }else{
-        if(showTab){
-          showTab = false;
-        }
-      }
-
-      print(scrollController!.position.pixels);
-
-    });
   }
 
   /// 初始化
@@ -80,12 +53,6 @@ class HomeTabFirstController extends GetxController {
 
   set showTab(bool value) {
     _showTab(value);
-  }
-
-  double get tagY => _tagY.value;
-
-  set tagY(double value) {
-    _tagY(value);
   }
 
 }

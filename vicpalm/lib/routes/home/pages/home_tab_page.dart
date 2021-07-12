@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -23,41 +24,58 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
-/// 主页标签页
-class HomeTabPage extends GetView<UserController> {
-  /// 登录控制器
-  final _signController = Get.find<SignController>();
+///
+class HomeTabPage extends StatefulWidget {
+
+  ///
+  HomeTabPage({Key? key}) : super(key: key);
+
+  @override
+  _HomeTabPageState createState() => _HomeTabPageState();
+}
+
+class _HomeTabPageState extends State<HomeTabPage>
+    with SingleTickerProviderStateMixin {
+
+  late TabController tabController;
+
+  ScrollController scrollController = ScrollController();
 
   final _homeController = Get.put(HomeTabFirstController());
 
-  ScrollController? _scrollController;
-
-  /// 构建渲染
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: getContent(context),
-    );
-  }
+  void initState() {
+    // TODO: implement initState
+    super.initState();
 
-  void _sign() {
-    DebounceHelper.debounce('text_sign', () {
-      if (!_signController.isSignIn) {
-        _signController.signInWithUsernameAndPassword(
-          '18933333333',
-          '123456',
-        );
-      } else {
-        _signController.signOut();
+    tabController = TabController(length: 2, vsync: this);
+
+    tabController.addListener(() {
+      if(tabController.index == 0){
+        _homeController.currentIndex = 0;
+      }else{
+        _homeController.currentIndex = 1;
       }
     });
   }
 
   Future<bool> _onRefresh() async {
-    await Future.delayed(Duration(seconds: 2), () {
+    await Future.delayed(const Duration(seconds: 2), () {
       return true;
     });
     return true;
+  }
+
+  Widget getHead() {
+    return Container(
+      height: 450,
+      child: Column(
+        children: [
+          getSwiper(),
+          getActionView(),
+        ],
+      ),
+    );
   }
 
   Widget getContent(BuildContext context) {
@@ -65,57 +83,83 @@ class HomeTabPage extends GetView<UserController> {
       children: [
         getAppBar(),
         Expanded(
-          child: Stack(
-            children: [
-              Obx((){
-                return Positioned(
-                  left: 0,
-                  right: 0,
-                  top: _homeController.tagY,
-                  height: 30,
-                  child: Container(
-                    color: DSColors.primaryColor,
+            child: NestedScrollView(
+          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+            return <Widget>[
+              SliverToBoxAdapter(
+                child: getHead(),
+              ),
+              SliverPersistentHeader(
+                delegate: _SliverAppBarDelegate(getTabBar()),
+                pinned: true,
+              ),
+            ];
+          },
+          body: getGoods(context),
+        ))
+      ],
+    );
+  }
+
+  Widget getGoods(BuildContext context){
+
+    return Column(
+      children: [
+        getClassBar(),
+        Expanded(
+          child: TabBarView(controller: tabController,children: [
+            Container(
+              margin: const EdgeInsets.only(top: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                removeBottom: true,
+                child: DSWaterfallFlow.builder(
+                  itemCount: 30,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate:
+                  const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
                   ),
-                );
-              }),
-              Container(
-                child: RefreshIndicator(
-                  onRefresh: _onRefresh,
-                  child: SingleChildScrollView(
-                    controller: _homeController.scrollController,
-                    child: Column(
-                      children: [
-                        getSwiper(),
-                        getActionView(),
-                        getTabBar(),
-                        getClassBar(),
-                        MediaQuery.removePadding(
-                            context: context,
-                            removeTop: true,
-                            removeBottom: true,
-                            child: getGoods()),
-                      ],
-                    ),
+                  itemBuilder: (BuildContext context, int index) {
+                    return const GoodsVideoView();
+                    // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
+                  },
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                removeBottom: true,
+                child: GridView.builder(
+                  controller: scrollController,
+                  itemCount: 20,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    return const GoodsLineView();
+                  },
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    childAspectRatio: 0.66,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 6,
                   ),
                 ),
               ),
-              Obx(() {
-                if (_homeController.showTab) {
-                  return Positioned(child: getTabBar(),left: 0,right: 0,height: 53,);
-                } else {
-                  return Positioned(
-                    child: Container(),
-                    height: 0,
-                    left: 0,
-                    right: 0,
-                  );
-                }
-              })
-            ],
-          ),
-        ),
+            )
+          ]),
+        )
       ],
     );
+
   }
 
   /// 搜索
@@ -123,23 +167,29 @@ class HomeTabPage extends GetView<UserController> {
     return AppBar(
       backgroundColor: DSColors.primaryColor,
       titleSpacing: 0,
-      title: Container(
-          height: 44,
-          child: DSSearchTheme(
-            data: DSSearchThemeData(
-                color: DSColors.primaryColor,
-                padding: 16,
-                backgroundColor: Colors.white,
-                iconColor: DSColors.primaryColor),
-            child: DSSearch(
-              placeholder: "搜索商品",
-              showIcon: true,
-              rightIcon: Icon(
-                Icons.crop_free,
-                color: DSColors.color_858C96,
+      title: DSTouchable(
+        onPress: () {
+          Get.to<dynamic>(Search());
+        },
+        child: Container(
+            height: 44,
+            child: DSSearchTheme(
+              data: DSSearchThemeData(
+                  color: DSColors.primaryColor,
+                  padding: 16,
+                  backgroundColor: Colors.white,
+                  iconColor: DSColors.primaryColor),
+              child: DSSearch(
+                enable: false,
+                placeholder: "搜索商品",
+                showIcon: true,
+                rightIcon: Icon(
+                  Icons.crop_free,
+                  color: DSColors.color_858C96,
+                ),
               ),
-            ),
-          )),
+            )),
+      ),
     );
   }
 
@@ -153,6 +203,15 @@ class HomeTabPage extends GetView<UserController> {
       height: 152,
       child: Stack(
         children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: 30,
+            child: Container(
+              color: DSColors.primaryColor,
+            ),
+          ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: ClipRRect(
@@ -326,18 +385,31 @@ class HomeTabPage extends GetView<UserController> {
     );
   }
 
+  PreferredSize getTabBar() {
+    return PreferredSize(
+        preferredSize: const Size.fromHeight(50),
+        child: getTabBars());
+  }
+
   /// tabBar
-  Widget getTabBar() {
+  Widget getTabBars() {
     return Obx(() {
-      return Container(
-        padding: const EdgeInsets.only(left: 20, bottom: 6,top: 16),
-        color: DSColors.color_F8,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              onTap: () {
-                _homeController.currentIndex = 0;
+
+      List<String> titles = ["商品列表","直播间"];
+
+      List<Widget> list = [];
+
+      for(int i=0;i<titles.length;i++){
+        list.add(
+            DSTouchable(
+              onPress: () {
+                _homeController.currentIndex = i;
+                tabController.index = i;
+                if(i == 1){
+                  Future.delayed(Duration(milliseconds: 500),(){
+                    scrollController.position.animateTo(0, duration: Duration(milliseconds: 50), curve: Curves.ease);
+                  });
+                }
               },
               child: Column(
                 children: [
@@ -345,12 +417,12 @@ class HomeTabPage extends GetView<UserController> {
                     data: "商品列表",
                     style: TextStyle(
                         fontSize: 18,
-                        color: _homeController.currentIndex == 0
+                        color: _homeController.currentIndex == i
                             ? DSColors.color_27292B
                             : DSColors.color_858C96,
                         fontWeight: FontWeight.bold),
                   ),
-                  if (_homeController.currentIndex == 0)
+                  if (_homeController.currentIndex == i)
                     Container(
                       height: 4,
                       width: 24,
@@ -358,44 +430,26 @@ class HomeTabPage extends GetView<UserController> {
                       decoration: BoxDecoration(
                         color: DSColors.primaryColor,
                         borderRadius:
-                            const BorderRadius.all(Radius.circular(2)),
+                        const BorderRadius.all(Radius.circular(2)),
                       ),
                     )
                 ],
               ),
-            ),
+            )
+        );
+      }
+
+      return Container(
+        padding: const EdgeInsets.only(left: 20, bottom: 6, top: 16),
+        color: DSColors.color_F8,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            list[0],
             const SizedBox(
               width: 24,
             ),
-            InkWell(
-              onTap: () {
-                _homeController.currentIndex = 1;
-              },
-              child: Column(
-                children: [
-                  DSText(
-                    data: "直播间",
-                    style: TextStyle(
-                        fontSize: 18,
-                        color: _homeController.currentIndex == 1
-                            ? DSColors.color_27292B
-                            : DSColors.color_858C96,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  if (_homeController.currentIndex == 1)
-                    Container(
-                      height: 4,
-                      width: 24,
-                      margin: const EdgeInsets.only(top: 2),
-                      decoration: BoxDecoration(
-                        color: DSColors.primaryColor,
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(2)),
-                      ),
-                    )
-                ],
-              ),
-            ),
+            list[1],
           ],
         ),
       );
@@ -440,61 +494,20 @@ class HomeTabPage extends GetView<UserController> {
     });
   }
 
-  ///
-  Widget getGoods() {
-    return Obx(() {
-      return Container(
-        margin: const EdgeInsets.only(top: 16),
-        child: IndexedStack(
-          index: _homeController.currentIndex,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: DSWaterfallFlow.builder(
-                itemCount: 30,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate:
-                    const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                ),
-                itemBuilder: (BuildContext context, int index) {
-                  return const GoodsVideoView();
-                  // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
-                },
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: GridView.builder(
-                itemCount: 20,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (BuildContext context, int index) {
-                  return const GoodsLineView();
-                },
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.66,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 6,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    });
-  }
-
   Future<RequestNetworkResult<String>> getData() async {
     await Future<void>.delayed(const Duration(seconds: 1));
     for (int i = 0; i < 15; i++) {
       _homeController.addGoods(_homeController.goodsList.length.toString());
     }
     return RequestNetworkResult<String>(data: _homeController.goodsList);
+  }
+
+  /// 构建渲染
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: getContent(context),
+    );
   }
 }
 
@@ -615,6 +628,7 @@ class GoodsVideoView extends StatelessWidget {
   }
 }
 
+///
 class GoodsLineView extends StatelessWidget {
   ///
   const GoodsLineView({Key? key}) : super(key: key);
@@ -747,5 +761,28 @@ class GoodsLineView extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
+  _SliverAppBarDelegate(this._tabBar);
+
+  final Widget _tabBar;
+
+  @override
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return _tabBar;
+  }
+
+  @override
+  double get maxExtent => 55;
+
+  @override
+  double get minExtent => 55;
+
+  @override
+  bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) {
+    return true;
   }
 }
