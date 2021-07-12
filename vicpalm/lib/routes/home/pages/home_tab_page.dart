@@ -67,7 +67,7 @@ class HomeTabPage extends GetView<UserController> {
         Expanded(
           child: Stack(
             children: [
-              Obx((){
+              Obx(() {
                 return Positioned(
                   left: 0,
                   right: 0,
@@ -101,7 +101,12 @@ class HomeTabPage extends GetView<UserController> {
               ),
               Obx(() {
                 if (_homeController.showTab) {
-                  return Positioned(child: getTabBar(),left: 0,right: 0,height: 53,);
+                  return Positioned(
+                    child: getTabBar(),
+                    left: 0,
+                    right: 0,
+                    height: 53,
+                  );
                 } else {
                   return Positioned(
                     child: Container(),
@@ -330,7 +335,7 @@ class HomeTabPage extends GetView<UserController> {
   Widget getTabBar() {
     return Obx(() {
       return Container(
-        padding: const EdgeInsets.only(left: 20, bottom: 6,top: 16),
+        padding: const EdgeInsets.only(left: 20, bottom: 6, top: 16),
         color: DSColors.color_F8,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
