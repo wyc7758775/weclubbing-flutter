@@ -133,13 +133,13 @@ class _HomeTabPageState extends State<HomeTabPage>
               ),
             ),
             Container(
+              margin: const EdgeInsets.only(top: 16),
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: MediaQuery.removePadding(
                 context: context,
                 removeTop: true,
                 removeBottom: true,
                 child: GridView.builder(
-                  controller: scrollController,
                   itemCount: 20,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -414,7 +414,7 @@ class _HomeTabPageState extends State<HomeTabPage>
               child: Column(
                 children: [
                   DSText(
-                    data: "商品列表",
+                    data: titles[i],
                     style: TextStyle(
                         fontSize: 18,
                         color: _homeController.currentIndex == i
