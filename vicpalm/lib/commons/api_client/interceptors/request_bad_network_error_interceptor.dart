@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/errors/request_bad_network_error.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/network/network.dart';
 
 /// 网络异常拦截器

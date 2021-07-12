@@ -11,19 +11,13 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/constants/cache_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/repositories/app_repository.dart';
 
 /// 数据层服务
 mixin AppService {
   /// 请求
   final _appRepository = AppRepository();
-
-  /// 业务逻辑 start ------------------------------------------------------------
-
-  /// 业务逻辑 end --------------------------------------------------------------
-
-  /// 以下为数据层驱动，请勿修改 ----------------------------------------------------
 
   /// 回话id
   String get ssdid => _ssdid.value;
@@ -43,8 +37,8 @@ mixin AppService {
   }
 
   /// 公钥 modulus exponent
-  RsaModel get rsa => _rsa.value;
-  final _rsa = RsaModel().obs;
+  RsaResponseData get rsa => _rsa.value;
+  final _rsa = RsaResponseData().obs;
 
   /// 根据rsa自动生成公钥
   RSAPublicKey? get computedRSAPublicKey {
@@ -59,13 +53,25 @@ mixin AppService {
 
   /// 获取回话id
   String getAutoSSDID() {
-    // 从缓存获取
-    final ssdidFromCache = MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
-    // 生成并缓存
-    final nextSsdid = ssdidFromCache ?? const Uuid().v4();
-    MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
+    String? nextSsdid;
+    try {
+      // 从缓存获取
+      final ssdidFromCache =
+          MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
+      // 生成并缓存
+      nextSsdid = ssdidFromCache ?? const Uuid().v4();
+      if (nextSsdid != ssdidFromCache) {
+        MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAutoSSDID',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
     _ssdid(nextSsdid);
-    return nextSsdid;
+    return nextSsdid!;
   }
 
   /// 获取 16 位字符串
@@ -81,14 +87,14 @@ mixin AppService {
 
   /// 获取 rsa
   Future<bool> getAutoRsa() async {
-    // 从缓存获取
-    final _cachedRsaDataString =
-        MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
-    RsaResponseModel? _cachedData;
+    RsaResponseData? _data;
     try {
+      // 从缓存获取
+      final _cachedRsaDataString =
+          MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
       // 序列化
       if (_cachedRsaDataString != null) {
-        _cachedData = RsaResponseModel.fromJson(
+        _data = RsaResponseData().fromJson(
           json.decode(_cachedRsaDataString) as Map<String, dynamic>,
         );
       }
@@ -99,31 +105,30 @@ mixin AppService {
         stackTrace: stackTrace,
       );
     }
-
-    // 有效判断
-    if (_cachedData?.data == null) {
-      // 从服务器获取
-      try {
-        _cachedData = await _appRepository.getRsa();
-        if (_cachedData.data != null &&
-            _cachedData.data!.modulus != null &&
-            _cachedData.data!.exponent != null) {
-          // 缓存
-          MMKVStorage().setString(
-            AppCacheKeys.rsaCacheKey,
-            json.encode(_cachedData.toJson()),
-          );
-        }
-      } catch (error, stackTrace) {
-        Logger().debug(
-          'getRsa from remote',
-          error: error,
-          stackTrace: stackTrace,
-        );
+    try {
+      // 有效判断
+      if (_data == null || _data.exponent == null || _data.modulus == null) {
+        // 从服务器获取
+        final _result = await _appRepository.getRsa();
+        _data = _result.data;
       }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAutoRsa',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
-
-    _rsa(_cachedData?.data);
-    return _cachedData?.data != null;
+    final _valid =
+        _data != null && _data.modulus != null && _data.exponent != null;
+    if (_valid) {
+      _rsa(_data);
+      // 缓存
+      MMKVStorage().setString(
+        AppCacheKeys.rsaCacheKey,
+        json.encode(_data!.toJson()),
+      );
+    }
+    return _valid;
   }
 }

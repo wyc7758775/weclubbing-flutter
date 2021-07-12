@@ -30,7 +30,9 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
         _sign.principal != null) {
       // 参数
       options.queryParameters["nonce"] = randomNumeric(32);
+      options.queryParameters["principalId"] = _sign.principalId;
       options.queryParameters["principal"] = _sign.principal;
+      options.queryParameters["safety"] = _sign.safety ?? 'safety';
       options.queryParameters["timestamp"] =
           DateTime.now().millisecondsSinceEpoch.toString();
 

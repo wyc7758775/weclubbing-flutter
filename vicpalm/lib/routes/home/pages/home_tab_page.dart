@@ -20,7 +20,6 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_request_model.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
@@ -45,10 +44,8 @@ class HomeTabPage extends GetView<UserController> {
     DebounceHelper.debounce('text_sign', () {
       if (!_signController.isSignIn) {
         _signController.signInWithUsernameAndPassword(
-          SignInRequestModel(
-            username: '18074927355',
-            password: 'lifehale1993',
-          ),
+          '18933333333',
+          '123456',
         );
       } else {
         _signController.signOut();

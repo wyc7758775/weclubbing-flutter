@@ -15,7 +15,6 @@ final Map<String, String> enUSLocaleMap = {
 
   /// api 错误消息
   'request_bad_network_Error': 'Bad Network Error',
-  'response_data_error': 'Data Error',
   'response_internal_server_error': 'Internal Server Error',
   'response_unauthorized_error': 'Unauthorized Error',
   'unknown_error': 'Unknown Error',

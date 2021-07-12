@@ -2,12 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:dio/adapter.dart';
 import 'package:dio/native_imp.dart';
 
-import 'package:com_weclubbing_vicpalm/commons/api_client/errors/response_data_error.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/errors/request_bad_network_error.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/errors/response_internal_server_error.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/errors/response_unauthorized_error.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_authorized_common_options_interceptor.dart';
-import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_data_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_bad_network_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_common_headers_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_internal_server_error_interceptor.dart';
@@ -55,7 +53,6 @@ class ApiClient extends DioForNative {
     /// 设置 response 拦截器(请注意顺序)
     interceptors.add(ResponseInternalServerErrorInterceptor());
     interceptors.add(ResponseUnauthorizedErrorInterceptor());
-    interceptors.add(ResponseDataErrorInterceptor());
 
     /// TODO 网络请求缓存
     // interceptors.add(
@@ -89,9 +86,6 @@ class ApiClient extends DioForNative {
     } on ResponseUnauthorizedError catch (e) {
       /// 为登录认证错误
       throw ResponseUnauthorizedErrorException(message: e.errorMessage);
-    } on ResponseDataError catch (e) {
-      /// 数据错误
-      throw ResponseDataErrorException(message: e.errorMessage);
     } on DioError catch (e) {
       /// 未知错误
       throw UnknownErrorException(message: e.message);

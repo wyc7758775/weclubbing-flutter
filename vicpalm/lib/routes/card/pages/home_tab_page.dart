@@ -22,8 +22,8 @@ class CardHomeTabPage extends GetView<UserController> {
             Obx(
               () => Text(
                 // 'sign_in'.tr,
-                _signController.isSignIn && controller.userInfo.id != null
-                    ? controller.userInfo.nickname!
+                _signController.isSignIn
+                    ? (controller.userInfo.nickname ?? '未知')
                     : '...',
               ),
             ),

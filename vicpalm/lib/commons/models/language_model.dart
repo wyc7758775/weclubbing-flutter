@@ -1,10 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:json_annotation/json_annotation.dart';
-
-part 'language_model.g.dart';
 
 /// 语言模型
-@JsonSerializable()
 class LanguageModel {
   /// 构造
   const LanguageModel({
@@ -30,9 +26,20 @@ class LanguageModel {
   Locale toLocale() => Locale(languageCode!, countryCode);
 
   /// 序列化
-  factory LanguageModel.fromJson(Map<String, dynamic> json) =>
-      _$LanguageModelFromJson(json);
+  factory LanguageModel.fromJson(Map<String, dynamic> json) {
+    return LanguageModel(
+      languageCode: json['languageCode'] as String?,
+      scriptCode: json['scriptCode'] as String?,
+      countryCode: json['countryCode'] as String?,
+      locale: json['locale'] as String?,
+    );
+  }
 
   /// 序列化
-  Map<String, dynamic> toJson() => _$LanguageModelToJson(this);
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'locale': locale,
+        'languageCode': languageCode,
+        'scriptCode': scriptCode,
+        'countryCode': countryCode,
+      };
 }
