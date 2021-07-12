@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,6 @@ import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
-import 'package:weclubbing_design/widgets/tab_bar/tab_bar.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -31,29 +31,12 @@ class HomeTabPage extends GetView<UserController> {
 
   final _homeController = Get.put(HomeTabFirstController());
 
+  ScrollController? _scrollController;
+
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // body: Center(
-      //   child: Column(
-      //     mainAxisAlignment: MainAxisAlignment.center,
-      //     children: <Widget>[
-      //       DSButton(
-      //         onPress: _sign,
-      //         children: [
-      //           Obx(
-      //             () => Text(
-      //               _signController.isSignIn && controller.userInfo.id != null
-      //                   ? '${controller.userInfo.nickname ?? '未知'}, 退出登录'
-      //                   : '登录',
-      //             ),
-      //           ),
-      //         ],
-      //       ),
-      //     ],
-      //   ),
-      // ),
       body: getContent(context),
     );
   }
@@ -73,26 +56,67 @@ class HomeTabPage extends GetView<UserController> {
     });
   }
 
+  Future<bool> _onRefresh() async {
+    await Future.delayed(Duration(seconds: 2), () {
+      return true;
+    });
+    return true;
+  }
+
   Widget getContent(BuildContext context) {
     return Column(
       children: [
         getAppBar(),
         Expanded(
-            child: SingleChildScrollView(
-          child: Column(
+          child: Stack(
             children: [
-              getSwiper(),
-              getActionView(),
-              getTabBar(),
-              getClassBar(),
-              MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  removeBottom: true,
-                  child: getGoods()),
+              Obx((){
+                return Positioned(
+                  left: 0,
+                  right: 0,
+                  top: _homeController.tagY,
+                  height: 30,
+                  child: Container(
+                    color: DSColors.primaryColor,
+                  ),
+                );
+              }),
+              Container(
+                child: RefreshIndicator(
+                  onRefresh: _onRefresh,
+                  child: SingleChildScrollView(
+                    controller: _homeController.scrollController,
+                    child: Column(
+                      children: [
+                        getSwiper(),
+                        getActionView(),
+                        getTabBar(),
+                        getClassBar(),
+                        MediaQuery.removePadding(
+                            context: context,
+                            removeTop: true,
+                            removeBottom: true,
+                            child: getGoods()),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Obx(() {
+                if (_homeController.showTab) {
+                  return Positioned(child: getTabBar(),left: 0,right: 0,height: 53,);
+                } else {
+                  return Positioned(
+                    child: Container(),
+                    height: 0,
+                    left: 0,
+                    right: 0,
+                  );
+                }
+              })
             ],
           ),
-        ))
+        ),
       ],
     );
   }
@@ -100,22 +124,22 @@ class HomeTabPage extends GetView<UserController> {
   /// 搜索
   Widget getAppBar() {
     return AppBar(
-      backgroundColor: Colors.blue,
+      backgroundColor: DSColors.primaryColor,
       titleSpacing: 0,
       title: Container(
           height: 44,
           child: DSSearchTheme(
             data: DSSearchThemeData(
-                color: Colors.blue,
+                color: DSColors.primaryColor,
                 padding: 16,
                 backgroundColor: Colors.white,
-                iconColor: Color(0xff2E6DFF)),
+                iconColor: DSColors.primaryColor),
             child: DSSearch(
               placeholder: "搜索商品",
               showIcon: true,
-              rightIcon: const Icon(
+              rightIcon: Icon(
                 Icons.crop_free,
-                color: Color(0xff858C96),
+                color: DSColors.color_858C96,
               ),
             ),
           )),
@@ -132,14 +156,6 @@ class HomeTabPage extends GetView<UserController> {
       height: 152,
       child: Stack(
         children: [
-          Positioned(
-              left: 0,
-              right: 0,
-              top: 0,
-              height: 30,
-              child: Container(
-                color: Colors.blue,
-              )),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: ClipRRect(
@@ -176,9 +192,9 @@ class HomeTabPage extends GetView<UserController> {
       "http://img3.100bt.com/upload/ttq/20131130/1385814977414_middle.jpg"
     ];
     final List<Color> colors = [
-      const Color(0xff7EA4FC),
-      const Color(0xff5ABDFF),
-      const Color(0xffFFC637)
+      DSColors.color_7EA4FC,
+      DSColors.color_5ABDFF,
+      DSColors.color_FFC637
     ];
     final List<String> titles = ["掌创推荐", "企业招聘", "企业排名"];
     final List<String> subTitles = ["精选推荐", "招兵买马", "TOP展示"];
@@ -239,7 +255,7 @@ class HomeTabPage extends GetView<UserController> {
 
     return Container(
       height: 270,
-      margin: const EdgeInsets.only(top: 24, bottom: 16, left: 16, right: 16),
+      margin: const EdgeInsets.only(top: 24, left: 16, right: 16),
       child: Column(
         children: [
           Container(
@@ -249,15 +265,33 @@ class HomeTabPage extends GetView<UserController> {
                 Expanded(
                   child: ClipRRect(
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
-                    child: DSSwipe(
-                      styles: DSSwipeStyles(
-                          containerStyles: DSSwipeContainerStyles(height: 80),
-                          indicatorStyles:
-                              DSSwipeIndicatorStyles(width: 4, height: 4)),
-                      children: images.asMap().keys.map((index) {
-                        return Image.network(images[index],
-                            height: 80, fit: BoxFit.cover);
-                      }).toList(),
+                    child: Stack(
+                      children: [
+                        DSSwipe(
+                          styles: DSSwipeStyles(
+                              containerStyles:
+                                  DSSwipeContainerStyles(height: 80),
+                              indicatorStyles:
+                                  DSSwipeIndicatorStyles(width: 4, height: 4)),
+                          children: images.asMap().keys.map((index) {
+                            return Image.network(images[index],
+                                height: 80, fit: BoxFit.cover);
+                          }).toList(),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 1, horizontal: 4),
+                          decoration: const BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(8),
+                                  bottomRight: Radius.circular(8))),
+                          child: DSText(
+                            data: "标杆企业",
+                            style:
+                                TextStyle(fontSize: 10, color: DSColors.white),
+                          ),
+                        )
+                      ],
                     ),
                   ),
                 ),
@@ -299,7 +333,8 @@ class HomeTabPage extends GetView<UserController> {
   Widget getTabBar() {
     return Obx(() {
       return Container(
-        margin: const EdgeInsets.only(left: 20, bottom: 6),
+        padding: const EdgeInsets.only(left: 20, bottom: 6,top: 16),
+        color: DSColors.color_F8,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -307,31 +342,29 @@ class HomeTabPage extends GetView<UserController> {
               onTap: () {
                 _homeController.currentIndex = 0;
               },
-              child: Container(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    DSText(
-                      data: "商品列表",
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: _homeController.currentIndex == 0
-                              ? const Color(0xff27292B)
-                              : const Color(0xff858C96),
-                          fontWeight: FontWeight.bold),
-                    ),
-                    if (_homeController.currentIndex == 0)
-                      Container(
-                        height: 4,
-                        width: 24,
-                        margin: const EdgeInsets.only(top: 2),
-                        decoration: const BoxDecoration(
-                          color: Color(0xff2E6DFF),
-                          borderRadius: BorderRadius.all(Radius.circular(2)),
-                        ),
-                      )
-                  ],
-                ),
+              child: Column(
+                children: [
+                  DSText(
+                    data: "商品列表",
+                    style: TextStyle(
+                        fontSize: 18,
+                        color: _homeController.currentIndex == 0
+                            ? DSColors.color_27292B
+                            : DSColors.color_858C96,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  if (_homeController.currentIndex == 0)
+                    Container(
+                      height: 4,
+                      width: 24,
+                      margin: const EdgeInsets.only(top: 2),
+                      decoration: BoxDecoration(
+                        color: DSColors.primaryColor,
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(2)),
+                      ),
+                    )
+                ],
               ),
             ),
             const SizedBox(
@@ -341,31 +374,29 @@ class HomeTabPage extends GetView<UserController> {
               onTap: () {
                 _homeController.currentIndex = 1;
               },
-              child: Container(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    DSText(
-                      data: "直播间",
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: _homeController.currentIndex == 1
-                              ? const Color(0xff27292B)
-                              : const Color(0xff858C96),
-                          fontWeight: FontWeight.bold),
-                    ),
-                    if (_homeController.currentIndex == 1)
-                      Container(
-                        height: 4,
-                        width: 24,
-                        margin: const EdgeInsets.only(top: 2),
-                        decoration: const BoxDecoration(
-                          color: Color(0xff2E6DFF),
-                          borderRadius: BorderRadius.all(Radius.circular(2)),
-                        ),
-                      )
-                  ],
-                ),
+              child: Column(
+                children: [
+                  DSText(
+                    data: "直播间",
+                    style: TextStyle(
+                        fontSize: 18,
+                        color: _homeController.currentIndex == 1
+                            ? DSColors.color_27292B
+                            : DSColors.color_858C96,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  if (_homeController.currentIndex == 1)
+                    Container(
+                      height: 4,
+                      width: 24,
+                      margin: const EdgeInsets.only(top: 2),
+                      decoration: BoxDecoration(
+                        color: DSColors.primaryColor,
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(2)),
+                      ),
+                    )
+                ],
               ),
             ),
           ],
@@ -384,15 +415,15 @@ class HomeTabPage extends GetView<UserController> {
           child: Row(
             children: title.asMap().keys.map((i) {
               return Container(
-                padding: EdgeInsets.only(right: 16),
+                padding: const EdgeInsets.only(right: 16),
                 child: DSTagTheme(
                   data: DSTagThemeData(
                     titleStyle: TextStyle(
                         fontSize: 12,
                         color: i == _homeController.classIndex
-                            ? const Color(0xff333333)
-                            : const Color(0xff999999)),
-                    color: Color(0xfff5f5f5),
+                            ? DSColors.black3
+                            : DSColors.black9),
+                    color: DSColors.color_F5,
                     borderRadius: 5,
                   ),
                   child: DSTag(
@@ -412,15 +443,16 @@ class HomeTabPage extends GetView<UserController> {
     });
   }
 
+  ///
   Widget getGoods() {
     return Obx(() {
       return Container(
-        margin: EdgeInsets.only(top: 16),
+        margin: const EdgeInsets.only(top: 16),
         child: IndexedStack(
           index: _homeController.currentIndex,
           children: [
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: DSWaterfallFlow.builder(
                 itemCount: 30,
                 shrinkWrap: true,
@@ -432,24 +464,26 @@ class HomeTabPage extends GetView<UserController> {
                   crossAxisSpacing: 10,
                 ),
                 itemBuilder: (BuildContext context, int index) {
-                  return GoodsVideoView();
+                  return const GoodsVideoView();
                   // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                 },
               ),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: ListView.builder(
+              child: GridView.builder(
                 itemCount: 20,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (BuildContext context, int index) {
-                  return Container(
-                    height: 100,
-                    color: Colors.blue,
-                    margin: EdgeInsets.only(bottom: 10),
-                  );
+                  return const GoodsLineView();
                 },
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 0.66,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 6,
+                ),
               ),
             ),
           ],
@@ -469,6 +503,7 @@ class HomeTabPage extends GetView<UserController> {
 
 ///
 class GoodsVideoView extends StatelessWidget {
+  ///
   const GoodsVideoView({Key? key}) : super(key: key);
 
   @override
@@ -476,9 +511,9 @@ class GoodsVideoView extends StatelessWidget {
     String url =
         "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
     return Container(
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-        color: Colors.white,
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        color: DSColors.white,
       ),
       child: Column(
         children: [
@@ -492,7 +527,7 @@ class GoodsVideoView extends StatelessWidget {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Column(
               children: [
                 Row(
@@ -500,7 +535,8 @@ class GoodsVideoView extends StatelessWidget {
                     Expanded(
                         child: DSText(
                       data: "Dior迪奥桀骜男士淡香氛",
-                      style: TextStyle(fontSize: 14, color: Color(0xff27292B)),
+                      style:
+                          TextStyle(fontSize: 14, color: DSColors.color_27292B),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ))
@@ -511,37 +547,43 @@ class GoodsVideoView extends StatelessWidget {
                   children: [
                     DSText(
                       data: "￥",
-                      style: TextStyle(color: Color(0xffFF6300), fontSize: 14),
+                      style:
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
                     ),
                     DSText(
                       data: "945.00",
-                      style: TextStyle(color: Color(0xffFF6300), fontSize: 14),
+                      style:
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
                     ),
                   ],
                 ),
                 Row(
                   children: [
                     Container(
-                      padding: EdgeInsets.symmetric(vertical: 2, horizontal: 5),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 5),
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(20)),
-                          color: Color(0xff2F95FB).withOpacity(0.05)),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          color: DSColors.color_2F95FB.withOpacity(0.05)),
                       child: DSText(
                         data: "到店自提",
-                        style:
-                            TextStyle(color: Color(0xff2F95FB), fontSize: 10),
+                        style: TextStyle(
+                            color: DSColors.color_2F95FB, fontSize: 10),
                       ),
                     ),
                     Container(
-                      padding: EdgeInsets.symmetric(vertical: 2, horizontal: 5),
-                      margin: EdgeInsets.only(left: 5),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 5),
+                      margin: const EdgeInsets.only(left: 5),
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(20)),
-                          color: Color(0xffFF6F00).withOpacity(0.05)),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          color: DSColors.color_FF6300.withOpacity(0.05)),
                       child: DSText(
                         data: "全民赚佣",
-                        style:
-                            TextStyle(color: Color(0xffFF6300), fontSize: 10),
+                        style: TextStyle(
+                            color: DSColors.color_FF6300, fontSize: 10),
                       ),
                     ),
                   ],
@@ -549,10 +591,10 @@ class GoodsVideoView extends StatelessWidget {
                 Row(
                   children: [
                     Container(
-                      margin: EdgeInsets.only(right: 6),
+                      margin: const EdgeInsets.only(right: 6),
                       width: 18,
                       height: 18,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                           borderRadius: BorderRadius.all(Radius.circular(9)),
                           color: Colors.black),
                     ),
@@ -561,6 +603,8 @@ class GoodsVideoView extends StatelessWidget {
                         data: "Dior迪奥官方旗舰店",
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
+                        style: TextStyle(
+                            fontSize: 12, color: DSColors.color_858C96),
                       ),
                     ),
                   ],
@@ -575,10 +619,136 @@ class GoodsVideoView extends StatelessWidget {
 }
 
 class GoodsLineView extends StatelessWidget {
+  ///
   const GoodsLineView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    String url =
+        "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+
+    return ClipRRect(
+      borderRadius: const BorderRadius.all(Radius.circular(8)),
+      child: Container(
+        child: Stack(
+          children: [
+            Container(
+              color: Colors.blue,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Image.network(
+                      url,
+                      fit: BoxFit.fitHeight,
+                    ),
+                  )
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.only(left: 6, bottom: 6, top: 8),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                            color: DSColors.black6),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 2, horizontal: 5),
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                                color: DSColors.red,
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.camera),
+                                  DSText(
+                                    data: "直播中",
+                                    style: TextStyle(
+                                        color: DSColors.white, fontSize: 10),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 2, horizontal: 5),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.fire_extinguisher,
+                                  ),
+                                  DSText(
+                                    data: "61",
+                                    style: TextStyle(
+                                        color: DSColors.white, fontSize: 10),
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      Container()
+                    ],
+                  ),
+                  Expanded(child: Container()),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                            child: DSText(
+                          data: "掌创人生App演练",
+                          style: TextStyle(fontSize: 12, color: DSColors.white),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        )),
+                        Icon(Icons.whatshot),
+                      ],
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Container(
+                        width: 20,
+                        height: 20,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          border: Border.all(width: 1, color: DSColors.white),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                          child: Image.network(
+                            url,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                          child: DSText(
+                        data: "掌胜科技商学院",
+                        style: TextStyle(fontSize: 12, color: DSColors.white),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      )),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
   }
 }

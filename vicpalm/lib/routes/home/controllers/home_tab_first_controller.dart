@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/message/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/home_tab_page.dart';
-
 /// 控制器
 class HomeTabFirstController extends GetxController {
   /// 构造
   HomeTabFirstController();
+
+  ///
+  ScrollController? scrollController;
+
+  final _tagY = 0.0.obs;
 
   /// 标签活动下标
   final _currentIndex = 0.obs;
@@ -19,6 +19,8 @@ class HomeTabFirstController extends GetxController {
   final _classIndex = 0.obs;
 
   final _goodsList = <String>[].obs;
+
+  final _showTab = false.obs;
 
   List<String> get goodsList => _goodsList;
 
@@ -31,6 +33,30 @@ class HomeTabFirstController extends GetxController {
   void onInit() {
     super.onInit();
     init();
+    initController();
+  }
+
+  void initController(){
+    scrollController = ScrollController();
+    scrollController!.addListener(() {
+
+      if(scrollController!.position.pixels <= 0){
+        tagY = 0;
+      }else{
+        tagY = scrollController!.position.pixels * -1;
+      }
+
+      if(scrollController!.position.pixels >= 446){
+        showTab = true;
+      }else{
+        if(showTab){
+          showTab = false;
+        }
+      }
+
+      print(scrollController!.position.pixels);
+
+    });
   }
 
   /// 初始化
@@ -48,6 +74,18 @@ class HomeTabFirstController extends GetxController {
 
   set classIndex(int value) {
     _classIndex(value);
+  }
+
+  bool get showTab => _showTab.value;
+
+  set showTab(bool value) {
+    _showTab(value);
+  }
+
+  double get tagY => _tagY.value;
+
+  set tagY(double value) {
+    _tagY(value);
   }
 
 }
