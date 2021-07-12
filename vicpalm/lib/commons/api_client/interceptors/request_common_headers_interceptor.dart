@@ -11,8 +11,11 @@ class RequestCommonHeadersInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) {
-    /// app 控制器
-    final _appController = Get.find<AppController>();
+    final _isAppRegistered = Get.isRegistered<AppController>();
+    AppController? _appController;
+    if (_isAppRegistered) {
+      _appController = Get.find<AppController>();
+    }
 
     /// post 默认使用 application/x-www-form-urlencoded
     if (options.method.toLowerCase() == 'post') {
@@ -24,7 +27,7 @@ class RequestCommonHeadersInterceptor extends Interceptor {
       "_app": AppConfig.industry,
       "_client": AppConfig.client,
       "_platform": AppConfig.platform,
-      "ssdid": _appController.ssdid,
+      "ssdid": _appController?.ssdid ?? '',
     };
     options.queryParameters.addAll(commonQueryParameters);
     handler.next(options);

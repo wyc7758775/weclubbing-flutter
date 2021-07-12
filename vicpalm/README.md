@@ -14,7 +14,8 @@ Editor(IntelliJ IDEA/Android Studio)
 
 - Flutter
 - dart
-- [Json2json_serializable](https://github.com/liujingtech/IntelliJ-Json2json_serializable)
+- [GetX](https://github.com/CNAD666/getx_template)
+- [FlutterJsonBeanFactory](https://github.com/zhangruiyu/FlutterJsonBeanFactory)
 
 # 环境搭建
 [中文文档](https://flutterchina.club/get-started/install)
@@ -24,7 +25,7 @@ Editor(IntelliJ IDEA/Android Studio)
 # 开发提示
 
 - 开发前请先搭建好相关环境
-- 开发时请先在命令行运行"bin"目录下"xxx-clean-watch.sh"或者"xxx-watch.sh"文件，以自动生成路由，模型等相关代码
+- 开发时请先在命令行运行"bin"目录下"xxx-clean-watch.sh"或者"xxx-watch.sh"文件，以自动生成路由，接口等相关代码
 - 编码时请打开 "Dart Analysis" 以检测是否符合代码规范
 
 # 注意

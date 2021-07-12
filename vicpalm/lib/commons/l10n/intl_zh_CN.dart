@@ -15,7 +15,6 @@ final Map<String, String> zhCNLocaleMap = {
 
   /// api 错误消息
   'request_bad_network_Error': '网络错误',
-  'response_data_error': '数据错误',
   'response_internal_server_error': '服务器错误',
   'response_unauthorized_error': '未登录认证错误',
   'unknown_error': '未知错误',

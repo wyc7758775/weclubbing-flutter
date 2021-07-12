@@ -13,6 +13,8 @@ analyzer:
     - '**/*.g.dart'
     - '**/*.gr.dart'
     - '**/*.get_x_route.dart'
+    - '**/generated/**'
+    - '**/*_entity.*'
   strong-mode:
     implicit-casts: false
     implicit-dynamic: false

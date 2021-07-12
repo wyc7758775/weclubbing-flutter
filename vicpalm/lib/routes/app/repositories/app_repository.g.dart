@@ -14,17 +14,17 @@ class _AppApis implements AppApis {
   String? baseUrl;
 
   @override
-  Future<RsaResponseModel> getRsa() async {
+  Future<ApiClientResult<RsaResponseData>> getRsa() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<RsaResponseModel>(
+        _setStreamType<ApiClientResult<RsaResponseData>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/remote/rsa',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = RsaResponseModel.fromJson(_result.data!);
+    final value = ApiClientResult<RsaResponseData>.fromJson(_result.data!);
     return value;
   }
 

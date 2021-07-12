@@ -2,8 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 
 part 'user_repository.g.dart';
 
@@ -20,9 +22,13 @@ abstract class UserApis {
   factory UserApis(Dio dio) = _UserApis;
 
   /// 用户详情
-  @GET("/remote/personal/info")
-  Future<UserInfoResponseModel> getUserInfo(
+  @GET("/remote/personal/info/detail")
+  Future<ApiClientResult<UserInfoResponseData>> getUserInfo(
     /// 用户 id
     @Query("userId") String userId,
   );
+
+  /// 用户详情
+  @GET("/remote/merchant/info/audit")
+  Future<ApiClientResult<MerchantInfoResponseData>> getMerchantInfo();
 }
