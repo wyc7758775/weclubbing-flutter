@@ -2,4 +2,7 @@
 class HomePageKeys {
   /// 主页
   static const String home = '/';
+
+  /// 主页
+  static const String shoppingCart = '/shoppingcart';
 }
