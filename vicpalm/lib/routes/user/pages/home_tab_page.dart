@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/shopping_cart/pages/shopping_cart.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:path/path.dart';
 
@@ -44,6 +44,18 @@ class UserHomeTabPage extends GetView<UserController> {
                   color: DSColors.primaryColor,
                   borderRadius:
                       BorderRadius.vertical(bottom: Radius.circular(16)),
+                ),
+              ),
+            ),
+
+            ///debug  入口 可删
+            DSTouchable(
+              onPress: () {
+                Get.to<ShoppingCart>(ShoppingCart());
+              },
+              child: const Center(
+                child: DSText(
+                  data: '点我进购物车页面',
                 ),
               ),
             ),
