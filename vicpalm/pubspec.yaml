@@ -91,10 +91,12 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/
+    - assets/icons/
   fonts:
-    - family: vantIcon
+    - family: Iconfont
       fonts:
-        - asset: assets/fonts/vant-icon.ttf
+        - asset: assets/fonts/iconfont.ttf
   uses-material-design: true
 flutter_icons:
   android: true
