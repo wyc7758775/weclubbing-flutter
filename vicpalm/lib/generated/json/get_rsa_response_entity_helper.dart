@@ -1,6 +1,6 @@
-import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
 
-rsaResponseDataFromJson(RsaResponseData data, Map<String, dynamic> json) {
+getRsaResponseDataFromJson(GetRsaResponseData data, Map<String, dynamic> json) {
 	if (json['modulus'] != null) {
 		data.modulus = json['modulus'].toString();
 	}
@@ -10,7 +10,7 @@ rsaResponseDataFromJson(RsaResponseData data, Map<String, dynamic> json) {
 	return data;
 }
 
-Map<String, dynamic> rsaResponseDataToJson(RsaResponseData entity) {
+Map<String, dynamic> getRsaResponseDataToJson(GetRsaResponseData entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['modulus'] = entity.modulus;
 	data['exponent'] = entity.exponent;
