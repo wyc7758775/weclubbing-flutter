@@ -29,6 +29,10 @@ dependencies:
     path: ../deps/get_x_route/annotation
   hex: ^0.2.0
   http: ^0.13.3
+  im_flutter_sdk:
+    git:
+      ref: flutter2_dev
+      url: https://github.com/easemob/im_flutter_sdk.git
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
   logger: ^1.0.0
