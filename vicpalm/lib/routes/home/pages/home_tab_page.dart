@@ -177,7 +177,7 @@ class _HomeTabPageState extends State<HomeTabPage>
               data: DSSearchThemeData(
                   color: DSColors.primaryColor,
                   padding: 16,
-                  backgroundColor: Colors.white,
+                  backgroundColor: DSColors.white,
                   iconColor: DSColors.primaryColor),
               child: DSSearch(
                 enable: false,
