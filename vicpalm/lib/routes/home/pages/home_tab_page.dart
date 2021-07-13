@@ -26,7 +26,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 
 ///
 class HomeTabPage extends StatefulWidget {
-
   ///
   HomeTabPage({Key? key}) : super(key: key);
 
@@ -36,7 +35,6 @@ class HomeTabPage extends StatefulWidget {
 
 class _HomeTabPageState extends State<HomeTabPage>
     with SingleTickerProviderStateMixin {
-
   late TabController tabController;
 
   ScrollController scrollController = ScrollController();
@@ -51,9 +49,9 @@ class _HomeTabPageState extends State<HomeTabPage>
     tabController = TabController(length: 2, vsync: this);
 
     tabController.addListener(() {
-      if(tabController.index == 0){
+      if (tabController.index == 0) {
         _homeController.currentIndex = 0;
-      }else{
+      } else {
         _homeController.currentIndex = 1;
       }
     });
@@ -101,13 +99,12 @@ class _HomeTabPageState extends State<HomeTabPage>
     );
   }
 
-  Widget getGoods(BuildContext context){
-
+  Widget getGoods(BuildContext context) {
     return Column(
       children: [
         getClassBar(),
         Expanded(
-          child: TabBarView(controller: tabController,children: [
+          child: TabBarView(controller: tabController, children: [
             Container(
               margin: const EdgeInsets.only(top: 16),
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -120,7 +117,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate:
-                  const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
@@ -159,7 +156,6 @@ class _HomeTabPageState extends State<HomeTabPage>
         )
       ],
     );
-
   }
 
   /// 搜索
@@ -387,56 +383,46 @@ class _HomeTabPageState extends State<HomeTabPage>
 
   PreferredSize getTabBar() {
     return PreferredSize(
-        preferredSize: const Size.fromHeight(50),
-        child: getTabBars());
+        preferredSize: const Size.fromHeight(50), child: getTabBars());
   }
 
   /// tabBar
   Widget getTabBars() {
     return Obx(() {
-
-      List<String> titles = ["商品列表","直播间"];
+      List<String> titles = ["商品列表", "直播间"];
 
       List<Widget> list = [];
 
-      for(int i=0;i<titles.length;i++){
-        list.add(
-            DSTouchable(
-              onPress: () {
-                _homeController.currentIndex = i;
-                tabController.index = i;
-                if(i == 1){
-                  Future.delayed(Duration(milliseconds: 500),(){
-                    scrollController.position.animateTo(0, duration: Duration(milliseconds: 50), curve: Curves.ease);
-                  });
-                }
-              },
-              child: Column(
-                children: [
-                  DSText(
-                    data: titles[i],
-                    style: TextStyle(
-                        fontSize: 18,
-                        color: _homeController.currentIndex == i
-                            ? DSColors.color_27292B
-                            : DSColors.color_858C96,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  if (_homeController.currentIndex == i)
-                    Container(
-                      height: 4,
-                      width: 24,
-                      margin: const EdgeInsets.only(top: 2),
-                      decoration: BoxDecoration(
-                        color: DSColors.primaryColor,
-                        borderRadius:
-                        const BorderRadius.all(Radius.circular(2)),
-                      ),
-                    )
-                ],
+      for (int i = 0; i < titles.length; i++) {
+        list.add(DSTouchable(
+          onPress: () {
+            _homeController.currentIndex = i;
+            tabController.index = i;
+          },
+          child: Column(
+            children: [
+              DSText(
+                data: titles[i],
+                style: TextStyle(
+                    fontSize: 18,
+                    color: _homeController.currentIndex == i
+                        ? DSColors.color_27292B
+                        : DSColors.color_858C96,
+                    fontWeight: FontWeight.bold),
               ),
-            )
-        );
+              if (_homeController.currentIndex == i)
+                Container(
+                  height: 4,
+                  width: 24,
+                  margin: const EdgeInsets.only(top: 2),
+                  decoration: BoxDecoration(
+                    color: DSColors.primaryColor,
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
+                  ),
+                )
+            ],
+          ),
+        ));
       }
 
       return Container(

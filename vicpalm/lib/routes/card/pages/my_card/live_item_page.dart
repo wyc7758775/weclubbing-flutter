@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
 
 /// 我的名片-直播item
-class LiveItemPage extends StatelessWidget {
+class LiveItemPage extends StatefulWidget {
   /// 构造函数
   const LiveItemPage({Key? key}) : super(key: key);
+
+  @override
+  _LiveItemPageState createState() => _LiveItemPageState();
+}
+
+class _LiveItemPageState extends State<LiveItemPage> {
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

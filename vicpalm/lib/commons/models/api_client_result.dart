@@ -47,36 +47,49 @@ class ApiClientResult<DataType> {
 
   /// 序列化
   factory ApiClientResult.fromJson(Map<String, dynamic>? json) {
-    ApiClientResult<DataType> result = ApiClientResult<DataType>();
+    ApiClientResult<DataType> _result = ApiClientResult<DataType>();
     if (json != null) {
       if (json['result'] != null) {
-        result = result.copyWith(result: json['result'] as bool);
+        _result = _result.copyWith(result: json['result'] as bool);
       }
       if (json['resultCode'] != null) {
-        result = result.copyWith(resultCode: json['resultCode'] as String?);
+        _result = _result.copyWith(resultCode: json['resultCode'] as String?);
       }
       if (json['message'] != null) {
-        result = result.copyWith(message: json['message'] as String?);
+        _result = _result.copyWith(message: json['message'] as String?);
       }
       if (json['data'] != null) {
-        result = result.copyWith(
+        _result = _result.copyWith(
             data: JsonConvert.fromJsonAsT<DataType>(json['data']));
       }
     }
-    return result;
+    return _result;
   }
 
   /// 序列化
   Map<String, dynamic> toJson() {
-    final result = <String, dynamic>{};
-    result['result'] = result;
-    result['resultCode'] = resultCode;
-    result['message'] = message;
+    final _result = <String, dynamic>{};
+    _result['result'] = result;
+    _result['resultCode'] = resultCode;
+    _result['message'] = message;
     if (data != null) {
-      result['data'] = JsonConvert<DataType>().toJson();
+      if (_isBaseType(data)) {
+        _result['data'] = data;
+      } else if (data is List && (data! as List).isNotEmpty) {
+        _result['data'] = (data! as List)
+            .map<Map<String, dynamic>>(
+                (dynamic e) => e.toJson() as Map<String, dynamic>)
+            .toList();
+      } else {
+        _result['data'] = (data as dynamic).toJson();
+      }
     } else {
-      result['data'] = null;
+      _result['data'] = null;
     }
-    return result;
+    return _result;
+  }
+
+  static bool _isBaseType(dynamic type) {
+    return type is num || type is String || type is bool || type is Map;
   }
 }
