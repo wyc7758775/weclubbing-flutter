@@ -2,7 +2,9 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/staggered_item_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
@@ -22,13 +24,21 @@ class MyCartPage extends GetView<MyCardController> {
   Widget _getLiveBroadcastList() {
     return Container(
       height: 105,
+      margin: const EdgeInsets.symmetric(
+        vertical: 12,
+        horizontal: 16,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: ListView.builder(
         itemCount: 20,
         scrollDirection: Axis.horizontal,
         itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: const LiveItemPage(),
+          return const Padding(
+            padding: EdgeInsets.all(8.0),
+            child: LiveItemPage(),
           );
         },
       ),
@@ -38,9 +48,11 @@ class MyCartPage extends GetView<MyCardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF6F6F6),
       body: Column(
-        children: [
-          _getLiveBroadcastList(),
+        children: const [
+          // _getLiveBroadcastList(),
+          CardItemPage(),
         ],
       ),
     );

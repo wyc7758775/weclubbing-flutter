@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 
 /// 页面组件
@@ -71,13 +72,14 @@ class PageWidget extends StatelessWidget {
     return WillPopScope(
       onWillPop: willPop,
       child: Scaffold(
-          backgroundColor: backgroundColor ?? Colors.white,
+          backgroundColor: backgroundColor ?? DSColors.color_F8,
           resizeToAvoidBottomInset: resizeToAvoidBottomInset ?? false,
           appBar: (showAppBar ?? true) ? AppBar(
               elevation: 0,
               automaticallyImplyLeading: false,
               backgroundColor: appBarColor ??
-                  Theme.of(context).appBarTheme.backgroundColor,
+                  DSColors.primaryColor,
+                  // Theme.of(context).appBarTheme.backgroundColor,
               brightness: brightness ??
                   ((Theme.of(context).brightness != Brightness.dark)
                       ? Brightness.light
