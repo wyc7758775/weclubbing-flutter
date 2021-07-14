@@ -50,7 +50,8 @@ class HomeTabIconfontPage extends StatelessWidget {
     }
     return Scaffold(
       appBar: const DSNavBar(
-        titleText: 'Icon 图标',
+        titleText: '图标集',
+        showLeading: false,
       ),
       body: GridView.count(
         crossAxisCount: crossAxisCount,
