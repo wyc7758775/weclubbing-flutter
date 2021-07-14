@@ -19,13 +19,11 @@ class ShoppingCartController extends GetxController {
   ///赋值
   set map(Map<int, bool> map) {
     _map(map);
-    // print('diaoyongle');
   }
 
   ///初始化
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
     init();
   }
