@@ -7,7 +7,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 /// 企业和用户头像
 class ProfileImage extends StatelessWidget {
   /// 初始化
-  const ProfileImage(this.src, {this.width, this.height, Key? key})
+  const ProfileImage(this.src, {this.width = 56, this.height = 56, Key? key})
       : super(key: key);
 
   /// headimg头像地址
@@ -28,8 +28,8 @@ class ProfileImage extends StatelessWidget {
         style: TextButton.styleFrom(primary: Colors.green),
         clipBehavior: Clip.hardEdge,
         child: Container(
-            width: 56,
-            height: 56,
+            width: width,
+            height: height,
             decoration: ShapeDecoration(
                 color: Colors.grey,
                 shape: RoundedRectangleBorder(

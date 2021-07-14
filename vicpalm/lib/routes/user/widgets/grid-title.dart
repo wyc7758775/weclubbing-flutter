@@ -4,6 +4,23 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 
 /// 工作台方块的样式
 class GridHasTitle extends StatelessWidget {
+  /// 构造
+  const GridHasTitle(
+      {Key? key,
+      this.title = '标题',
+      this.subName,
+      this.girdChildrens = const <DSGridItem>[]})
+      : super(key: key);
+
+  /// grid item的数据
+  final List<DSGridItem>? girdChildrens;
+
+  /// 标题
+  final String? title;
+
+  /// 副标题
+  final String? subName;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,15 +44,15 @@ class GridHasTitle extends StatelessWidget {
       padding: EdgeInsets.all(DSCommonStyles.spacingMd),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [title(context), navSubName(context)],
+        children: [titleWidget(context), navSubName(context)],
       ),
     );
   }
 
   /// grid标题
-  Widget title(BuildContext context) {
+  Widget titleWidget(BuildContext context) {
     return DSText(
-      data: '我的店铺',
+      data: title,
       style: TextStyle(
           fontWeight: FontWeight.w500, fontSize: DSCommonStyles.fontSizeTabs),
     );
@@ -46,73 +63,81 @@ class GridHasTitle extends StatelessWidget {
     return DSTouchable(
         onPress: handlePress,
         child: Row(
-          children: const [
+          children: [
             DSText(
-              data: '进入主页',
-              style: TextStyle(color: Color(0x858C96ff)),
+              data: subName ?? '副标题',
+              style: const TextStyle(color: Color(0x858C96ff)),
             ),
-            Icon(Icons.arrow_forward_ios, size: 14, color: Color(0x858C96ff)),
+            const Icon(Icons.arrow_forward_ios,
+                size: 14, color: Color(0x858C96ff)),
           ],
         ));
+  }
+
+  ///
+  List<DSGridItem> renderMyStore() {
+    return [
+      DSGridItem(
+        text: "文字",
+        icon: DSIcons.photoO,
+        onPress: () {
+          handlePress('沙雕');
+        },
+        onLongPress: handleLongPress,
+      ),
+      DSGridItem(
+        text: "文字",
+        icon: DSIcons.photoO,
+        onPress: handlePress,
+        onLongPress: handleLongPress,
+      ),
+      DSGridItem(
+        text: "文字",
+        icon: DSIcons.photoO,
+        onPress: handlePress,
+        onLongPress: handleLongPress,
+      ),
+      DSGridItem(
+        text: "文字",
+        icon: DSIcons.photoO,
+        onPress: handlePress,
+        onLongPress: handleLongPress,
+      ),
+      DSGridItem(
+        text: "文字",
+        icon: DSIcons.photoO,
+        onPress: handlePress,
+        onLongPress: handleLongPress,
+      ),
+      DSGridItem(
+        text: "文字",
+        badge: "Hot",
+        icon: DSIcons.photoO,
+        onPress: handlePress,
+        onLongPress: handleLongPress,
+      ),
+      DSGridItem(
+        text: "文字",
+        dot: true,
+        icon: DSIcons.photoO,
+        onPress: handlePress,
+        onLongPress: handleLongPress,
+      ),
+    ];
   }
 
   /// Grid宫格
   Widget gridView(BuildContext context) {
     return DSGrid(
       square: true,
-      children: [
-        DSGridItem(
-          text: "文字",
-          icon: DSIcons.photoO,
-          onPress: handlePress,
-          onLongPress: handleLongPress,
-        ),
-        DSGridItem(
-          text: "文字",
-          icon: DSIcons.photoO,
-          onPress: handlePress,
-          onLongPress: handleLongPress,
-        ),
-        DSGridItem(
-          text: "文字",
-          icon: DSIcons.photoO,
-          onPress: handlePress,
-          onLongPress: handleLongPress,
-        ),
-        DSGridItem(
-          text: "文字",
-          icon: DSIcons.photoO,
-          onPress: handlePress,
-          onLongPress: handleLongPress,
-        ),
-        DSGridItem(
-          text: "文字",
-          icon: DSIcons.photoO,
-          onPress: handlePress,
-          onLongPress: handleLongPress,
-        ),
-        DSGridItem(
-          text: "文字",
-          badge: "Hot",
-          icon: DSIcons.photoO,
-          onPress: handlePress,
-          onLongPress: handleLongPress,
-        ),
-        DSGridItem(
-          text: "文字",
-          dot: true,
-          icon: DSIcons.photoO,
-          onPress: handlePress,
-          onLongPress: handleLongPress,
-        ),
-      ],
+      children: renderMyStore(),
     );
   }
 
   /// 点击
-  void handlePress() {
+  void handlePress([String e = '']) {
     // ignore: avoid_print
-    print('press');
+    print(e);
   }
 
   /// 长按
