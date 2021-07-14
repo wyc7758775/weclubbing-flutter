@@ -24,7 +24,7 @@ class _ExchangeBusinessCardsPageState extends State<ExchangeBusinessCardsPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "名片交换记录",
-      // appBarColor: DSColors.white,
+      appBarColor: DSColors.white,
       titleStyle: TextStyle(
         color: DSColors.black,
       ),

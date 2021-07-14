@@ -8,3 +8,4 @@
 | side_navigation_page.dart | 侧边导航界面 |
 | exchange_business_cards_page.dart | 交换名片记录 |
 | exchange_business_cards_item_page.dart | 交换名片记录-item |
+| browsing_records_page.dart | 浏览记录 |
