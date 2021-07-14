@@ -17,6 +17,8 @@ import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entit
 import 'package:com_weclubbing_vicpalm/generated/json/sign_in_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_request_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/city_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_product_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_request_entity.dart';
@@ -40,7 +42,7 @@ class JsonConvert<T> {
   }
 
   static _getFromJson<T>(Type type, data, json) {
-		switch (type) {
+    switch (type) {
 			case UserInfoResponseData:
 				return userInfoResponseDataFromJson(data as UserInfoResponseData, json) as T;
 			case UserInfoResponseDataCertList:
@@ -77,6 +79,8 @@ class JsonConvert<T> {
 				return signInResponseDataFromJson(data as SignInResponseData, json) as T;
 			case GetRecommendMerchantListRequestEntity:
 				return getRecommendMerchantListRequestEntityFromJson(data as GetRecommendMerchantListRequestEntity, json) as T;
+			case CityEntity:
+				return cityEntityFromJson(data as CityEntity, json) as T;
 			case GetProductListResponseData:
 				return getProductListResponseDataFromJson(data as GetProductListResponseData, json) as T;
 			case GetProductListResponseDataList:
@@ -95,8 +99,8 @@ class JsonConvert<T> {
 				return getRecommendMerchantListResponseDataFromJson(data as GetRecommendMerchantListResponseData, json) as T;
 			case GetProductListRequestEntity:
 				return getProductListRequestEntityFromJson(data as GetProductListRequestEntity, json) as T;    }
-		return data as T;
-	}
+    return data as T;
+  }
 
   static _getToJson<T>(Type type, data) {
 		switch (type) {
@@ -136,6 +140,8 @@ class JsonConvert<T> {
 				return signInResponseDataToJson(data as SignInResponseData);
 			case GetRecommendMerchantListRequestEntity:
 				return getRecommendMerchantListRequestEntityToJson(data as GetRecommendMerchantListRequestEntity);
+			case CityEntity:
+				return cityEntityToJson(data as CityEntity);
 			case GetProductListResponseData:
 				return getProductListResponseDataToJson(data as GetProductListResponseData);
 			case GetProductListResponseDataList:
@@ -162,86 +168,61 @@ class JsonConvert<T> {
 		String type = M.toString();
 		if(type == (UserInfoResponseData).toString()){
 			return UserInfoResponseData().fromJson(json);
-		}
-		if(type == (UserInfoResponseDataCertList).toString()){
+		}	else if(type == (UserInfoResponseDataCertList).toString()){
 			return UserInfoResponseDataCertList().fromJson(json);
-		}
-		if(type == (UserInfoResponseDataMySolution).toString()){
+		}	else if(type == (UserInfoResponseDataMySolution).toString()){
 			return UserInfoResponseDataMySolution().fromJson(json);
-		}
-		if(type == (UserInfoResponseDataMySquare).toString()){
+		}	else if(type == (UserInfoResponseDataMySquare).toString()){
 			return UserInfoResponseDataMySquare().fromJson(json);
-		}
-		if(type == (UserInfoResponseDataMyHelp).toString()){
+		}	else if(type == (UserInfoResponseDataMyHelp).toString()){
 			return UserInfoResponseDataMyHelp().fromJson(json);
-		}
-		if(type == (UserInfoResponseDataMyMerchant).toString()){
+		}	else if(type == (UserInfoResponseDataMyMerchant).toString()){
 			return UserInfoResponseDataMyMerchant().fromJson(json);
-		}
-		if(type == (UserInfoResponseDataMerchants).toString()){
+		}	else if(type == (UserInfoResponseDataMerchants).toString()){
 			return UserInfoResponseDataMerchants().fromJson(json);
-		}
-		if(type == (GetChatroomListResponseData).toString()){
+		}	else if(type == (GetChatroomListResponseData).toString()){
 			return GetChatroomListResponseData().fromJson(json);
-		}
-		if(type == (MerchantInfoResponseData).toString()){
+		}	else if(type == (MerchantInfoResponseData).toString()){
 			return MerchantInfoResponseData().fromJson(json);
-		}
-		if(type == (MerchantInfoResponseDataMerchantCity).toString()){
+		}	else if(type == (MerchantInfoResponseDataMerchantCity).toString()){
 			return MerchantInfoResponseDataMerchantCity().fromJson(json);
-		}
-		if(type == (MerchantInfoResponseDataTemplates).toString()){
+		}	else if(type == (MerchantInfoResponseDataTemplates).toString()){
 			return MerchantInfoResponseDataTemplates().fromJson(json);
-		}
-		if(type == (MerchantInfoResponseDataServices).toString()){
+		}	else if(type == (MerchantInfoResponseDataServices).toString()){
 			return MerchantInfoResponseDataServices().fromJson(json);
-		}
-		if(type == (MerchantInfoResponseDataCheckProducts).toString()){
+		}	else if(type == (MerchantInfoResponseDataCheckProducts).toString()){
 			return MerchantInfoResponseDataCheckProducts().fromJson(json);
-		}
-		if(type == (MerchantInfoResponseDataProducts).toString()){
+		}	else if(type == (MerchantInfoResponseDataProducts).toString()){
 			return MerchantInfoResponseDataProducts().fromJson(json);
-		}
-		if(type == (GetAdvertListResponseData).toString()){
+		}	else if(type == (GetAdvertListResponseData).toString()){
 			return GetAdvertListResponseData().fromJson(json);
-		}
-		if(type == (GetConfigResponseData).toString()){
+		}	else if(type == (GetConfigResponseData).toString()){
 			return GetConfigResponseData().fromJson(json);
-		}
-		if(type == (SignInResponseData).toString()){
+		}	else if(type == (SignInResponseData).toString()){
 			return SignInResponseData().fromJson(json);
-		}
-		if(type == (GetRecommendMerchantListRequestEntity).toString()){
+		}	else if(type == (GetRecommendMerchantListRequestEntity).toString()){
 			return GetRecommendMerchantListRequestEntity().fromJson(json);
-		}
-		if(type == (GetProductListResponseData).toString()){
+		}	else if(type == (CityEntity).toString()){
+			return CityEntity().fromJson(json);
+		}	else if(type == (GetProductListResponseData).toString()){
 			return GetProductListResponseData().fromJson(json);
-		}
-		if(type == (GetProductListResponseDataList).toString()){
+		}	else if(type == (GetProductListResponseDataList).toString()){
 			return GetProductListResponseDataList().fromJson(json);
-		}
-		if(type == (GetProductListResponseDataListProduct).toString()){
+		}	else if(type == (GetProductListResponseDataListProduct).toString()){
 			return GetProductListResponseDataListProduct().fromJson(json);
-		}
-		if(type == (GetProductListResponseDataListMerchant).toString()){
+		}	else if(type == (GetProductListResponseDataListMerchant).toString()){
 			return GetProductListResponseDataListMerchant().fromJson(json);
-		}
-		if(type == (GetAdvertListRequestEntity).toString()){
+		}	else if(type == (GetAdvertListRequestEntity).toString()){
 			return GetAdvertListRequestEntity().fromJson(json);
-		}
-		if(type == (GetChatroomListRequestEntity).toString()){
+		}	else if(type == (GetChatroomListRequestEntity).toString()){
 			return GetChatroomListRequestEntity().fromJson(json);
-		}
-		if(type == (GetRsaResponseData).toString()){
+		}	else if(type == (GetRsaResponseData).toString()){
 			return GetRsaResponseData().fromJson(json);
-		}
-		if(type == (GetRecommendMerchantListResponseData).toString()){
+		}	else if(type == (GetRecommendMerchantListResponseData).toString()){
 			return GetRecommendMerchantListResponseData().fromJson(json);
-		}
-		if(type == (GetProductListRequestEntity).toString()){
+		}	else if(type == (GetProductListRequestEntity).toString()){
 			return GetProductListRequestEntity().fromJson(json);
-		}
-
+		}	
 		return null;
 	}
 
@@ -249,94 +230,69 @@ class JsonConvert<T> {
 	static M _getListChildType<M>(List data) {
 		if(<UserInfoResponseData>[] is M){
 			return data.map<UserInfoResponseData>((e) => UserInfoResponseData().fromJson(e)).toList() as M;
-		}
-		if(<UserInfoResponseDataCertList>[] is M){
+		}	else if(<UserInfoResponseDataCertList>[] is M){
 			return data.map<UserInfoResponseDataCertList>((e) => UserInfoResponseDataCertList().fromJson(e)).toList() as M;
-		}
-		if(<UserInfoResponseDataMySolution>[] is M){
+		}	else if(<UserInfoResponseDataMySolution>[] is M){
 			return data.map<UserInfoResponseDataMySolution>((e) => UserInfoResponseDataMySolution().fromJson(e)).toList() as M;
-		}
-		if(<UserInfoResponseDataMySquare>[] is M){
+		}	else if(<UserInfoResponseDataMySquare>[] is M){
 			return data.map<UserInfoResponseDataMySquare>((e) => UserInfoResponseDataMySquare().fromJson(e)).toList() as M;
-		}
-		if(<UserInfoResponseDataMyHelp>[] is M){
+		}	else if(<UserInfoResponseDataMyHelp>[] is M){
 			return data.map<UserInfoResponseDataMyHelp>((e) => UserInfoResponseDataMyHelp().fromJson(e)).toList() as M;
-		}
-		if(<UserInfoResponseDataMyMerchant>[] is M){
+		}	else if(<UserInfoResponseDataMyMerchant>[] is M){
 			return data.map<UserInfoResponseDataMyMerchant>((e) => UserInfoResponseDataMyMerchant().fromJson(e)).toList() as M;
-		}
-		if(<UserInfoResponseDataMerchants>[] is M){
+		}	else if(<UserInfoResponseDataMerchants>[] is M){
 			return data.map<UserInfoResponseDataMerchants>((e) => UserInfoResponseDataMerchants().fromJson(e)).toList() as M;
-		}
-		if(<GetChatroomListResponseData>[] is M){
+		}	else if(<GetChatroomListResponseData>[] is M){
 			return data.map<GetChatroomListResponseData>((e) => GetChatroomListResponseData().fromJson(e)).toList() as M;
-		}
-		if(<MerchantInfoResponseData>[] is M){
+		}	else if(<MerchantInfoResponseData>[] is M){
 			return data.map<MerchantInfoResponseData>((e) => MerchantInfoResponseData().fromJson(e)).toList() as M;
-		}
-		if(<MerchantInfoResponseDataMerchantCity>[] is M){
+		}	else if(<MerchantInfoResponseDataMerchantCity>[] is M){
 			return data.map<MerchantInfoResponseDataMerchantCity>((e) => MerchantInfoResponseDataMerchantCity().fromJson(e)).toList() as M;
-		}
-		if(<MerchantInfoResponseDataTemplates>[] is M){
+		}	else if(<MerchantInfoResponseDataTemplates>[] is M){
 			return data.map<MerchantInfoResponseDataTemplates>((e) => MerchantInfoResponseDataTemplates().fromJson(e)).toList() as M;
-		}
-		if(<MerchantInfoResponseDataServices>[] is M){
+		}	else if(<MerchantInfoResponseDataServices>[] is M){
 			return data.map<MerchantInfoResponseDataServices>((e) => MerchantInfoResponseDataServices().fromJson(e)).toList() as M;
-		}
-		if(<MerchantInfoResponseDataCheckProducts>[] is M){
+		}	else if(<MerchantInfoResponseDataCheckProducts>[] is M){
 			return data.map<MerchantInfoResponseDataCheckProducts>((e) => MerchantInfoResponseDataCheckProducts().fromJson(e)).toList() as M;
-		}
-		if(<MerchantInfoResponseDataProducts>[] is M){
+		}	else if(<MerchantInfoResponseDataProducts>[] is M){
 			return data.map<MerchantInfoResponseDataProducts>((e) => MerchantInfoResponseDataProducts().fromJson(e)).toList() as M;
-		}
-		if(<GetAdvertListResponseData>[] is M){
+		}	else if(<GetAdvertListResponseData>[] is M){
 			return data.map<GetAdvertListResponseData>((e) => GetAdvertListResponseData().fromJson(e)).toList() as M;
-		}
-		if(<GetConfigResponseData>[] is M){
+		}	else if(<GetConfigResponseData>[] is M){
 			return data.map<GetConfigResponseData>((e) => GetConfigResponseData().fromJson(e)).toList() as M;
-		}
-		if(<SignInResponseData>[] is M){
+		}	else if(<SignInResponseData>[] is M){
 			return data.map<SignInResponseData>((e) => SignInResponseData().fromJson(e)).toList() as M;
-		}
-		if(<GetRecommendMerchantListRequestEntity>[] is M){
+		}	else if(<GetRecommendMerchantListRequestEntity>[] is M){
 			return data.map<GetRecommendMerchantListRequestEntity>((e) => GetRecommendMerchantListRequestEntity().fromJson(e)).toList() as M;
-		}
-		if(<GetProductListResponseData>[] is M){
+		}	else if(<CityEntity>[] is M){
+			return data.map<CityEntity>((e) => CityEntity().fromJson(e)).toList() as M;
+		}	else if(<GetProductListResponseData>[] is M){
 			return data.map<GetProductListResponseData>((e) => GetProductListResponseData().fromJson(e)).toList() as M;
-		}
-		if(<GetProductListResponseDataList>[] is M){
+		}	else if(<GetProductListResponseDataList>[] is M){
 			return data.map<GetProductListResponseDataList>((e) => GetProductListResponseDataList().fromJson(e)).toList() as M;
-		}
-		if(<GetProductListResponseDataListProduct>[] is M){
+		}	else if(<GetProductListResponseDataListProduct>[] is M){
 			return data.map<GetProductListResponseDataListProduct>((e) => GetProductListResponseDataListProduct().fromJson(e)).toList() as M;
-		}
-		if(<GetProductListResponseDataListMerchant>[] is M){
+		}	else if(<GetProductListResponseDataListMerchant>[] is M){
 			return data.map<GetProductListResponseDataListMerchant>((e) => GetProductListResponseDataListMerchant().fromJson(e)).toList() as M;
-		}
-		if(<GetAdvertListRequestEntity>[] is M){
+		}	else if(<GetAdvertListRequestEntity>[] is M){
 			return data.map<GetAdvertListRequestEntity>((e) => GetAdvertListRequestEntity().fromJson(e)).toList() as M;
-		}
-		if(<GetChatroomListRequestEntity>[] is M){
+		}	else if(<GetChatroomListRequestEntity>[] is M){
 			return data.map<GetChatroomListRequestEntity>((e) => GetChatroomListRequestEntity().fromJson(e)).toList() as M;
-		}
-		if(<GetRsaResponseData>[] is M){
+		}	else if(<GetRsaResponseData>[] is M){
 			return data.map<GetRsaResponseData>((e) => GetRsaResponseData().fromJson(e)).toList() as M;
-		}
-		if(<GetRecommendMerchantListResponseData>[] is M){
+		}	else if(<GetRecommendMerchantListResponseData>[] is M){
 			return data.map<GetRecommendMerchantListResponseData>((e) => GetRecommendMerchantListResponseData().fromJson(e)).toList() as M;
-		}
-		if(<GetProductListRequestEntity>[] is M){
+		}	else if(<GetProductListRequestEntity>[] is M){
 			return data.map<GetProductListRequestEntity>((e) => GetProductListRequestEntity().fromJson(e)).toList() as M;
 		}
-
-		throw Exception("not found");
+		throw Exception("not fond");
 	}
 
   static M fromJsonAsT<M>(json) {
-		if (json is List) {
-			return _getListChildType<M>(json);
-		} else {
-			return _fromJsonSingle<M>(json) as M;
-		}
-	}
+    if (json is List) {
+      return _getListChildType<M>(json);
+    } else {
+      return _fromJsonSingle<M>(json) as M;
+    }
+  }
 }

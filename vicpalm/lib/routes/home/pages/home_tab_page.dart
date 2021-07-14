@@ -234,10 +234,6 @@ class _HomeTabPageState extends State<HomeTabPage>
 
   /// 金刚区
   Widget getActionView() {
-    final List<String> images = [
-      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-      "http://img3.100bt.com/upload/ttq/20131130/1385814977414_middle.jpg"
-    ];
     final List<Color> colors = [
       DSColors.color_7EA4FC,
       DSColors.color_5ABDFF,
@@ -312,17 +308,19 @@ class _HomeTabPageState extends State<HomeTabPage>
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     child: Stack(
                       children: [
-                        DSSwipe(
-                          styles: DSSwipeStyles(
-                              containerStyles:
-                                  DSSwipeContainerStyles(height: 80),
-                              indicatorStyles:
-                                  DSSwipeIndicatorStyles(width: 4, height: 4)),
-                          children: images.asMap().keys.map((index) {
-                            return Image.network(images[index],
-                                height: 80, fit: BoxFit.cover);
-                          }).toList(),
-                        ),
+                        Obx((){
+                          return DSSwipe(
+                            styles: DSSwipeStyles(
+                                containerStyles:
+                                DSSwipeContainerStyles(height: 80),
+                                indicatorStyles:
+                                DSSwipeIndicatorStyles(width: 4, height: 4)),
+                            children: _homeController.recommendMerchantList.asMap().keys.map((index) {
+                              return Image.network(_homeController.recommendMerchantList[index].url ?? "",
+                                  height: 80, fit: BoxFit.cover);
+                            }).toList(),
+                          );
+                        }),
                         Container(
                           padding: const EdgeInsets.symmetric(
                               vertical: 1, horizontal: 4),
