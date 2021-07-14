@@ -1,9 +1,10 @@
+import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 /// 控制器
-class HomeTabFirstController extends GetxController {
+class HomeTabFirstController extends GetxController with HomeService {
   /// 构造
   HomeTabFirstController();
 
@@ -27,9 +28,16 @@ class HomeTabFirstController extends GetxController {
 
   /// 初始化
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
     init();
+
+    getCachedAdvertList();
+    getCachedRecommendMerchantList();
+    await Future.wait([
+      getAdvertList(),
+      getRecommendMerchantList(),
+    ]);
   }
 
   /// 初始化

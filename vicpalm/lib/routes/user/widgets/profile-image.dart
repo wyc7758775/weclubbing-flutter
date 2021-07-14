@@ -1,4 +1,4 @@
-import 'package:com_weclubbing_vicpalm/routes/shopping_cart/pages/shopping_cart.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';

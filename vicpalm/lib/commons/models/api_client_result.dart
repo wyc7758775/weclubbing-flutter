@@ -59,8 +59,13 @@ class ApiClientResult<DataType> {
         _result = _result.copyWith(message: json['message'] as String?);
       }
       if (json['data'] != null) {
-        _result = _result.copyWith(
-            data: JsonConvert.fromJsonAsT<DataType>(json['data']));
+        if (_isBaseType(json['data'])) {
+          _result = _result.copyWith(data: json['data'] as DataType);
+        } else {
+          _result = _result.copyWith(
+            data: JsonConvert.fromJsonAsT<DataType>(json['data']),
+          );
+        }
       }
     }
     return _result;
@@ -73,7 +78,7 @@ class ApiClientResult<DataType> {
     _result['resultCode'] = resultCode;
     _result['message'] = message;
     if (data != null) {
-      if (_isBaseType(data)) {
+      if (_isBaseType(data) || data is Map) {
         _result['data'] = data;
       } else if (data is List && (data! as List).isNotEmpty) {
         _result['data'] = (data! as List)
@@ -90,6 +95,6 @@ class ApiClientResult<DataType> {
   }
 
   static bool _isBaseType(dynamic type) {
-    return type is num || type is String || type is bool || type is Map;
+    return type is num || type is String || type is bool;
   }
 }

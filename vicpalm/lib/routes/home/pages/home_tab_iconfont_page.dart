@@ -1,16 +1,25 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 
 import '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: HomePageKeys.homeIconfont)
 class HomeTabIconfontPage extends StatelessWidget {
+  /// 登录控制器
+  final _signController = Get.find<SignController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
+
   @override
   Widget build(BuildContext context) {
     const size = 120.0;
@@ -49,9 +58,23 @@ class HomeTabIconfontPage extends StatelessWidget {
       );
     }
     return Scaffold(
-      appBar: const DSNavBar(
+      appBar: DSNavBar(
         titleText: '图标集',
         showLeading: false,
+        actions: [
+          Obx(
+            () => Container(
+              padding: const EdgeInsets.only(right: 16),
+              child: DSButton(
+                text: _signController.isSignIn
+                    ? _userController.userInfo.nickname
+                    : '登录',
+                type: DSButtonType.primary,
+                onPress: toggleSign,
+              ),
+            ),
+          ),
+        ],
       ),
       body: GridView.count(
         crossAxisCount: crossAxisCount,
@@ -59,107 +82,109 @@ class HomeTabIconfontPage extends StatelessWidget {
       ),
     );
   }
+
+  /// 登录
+  void toggleSign() {
+    if (_signController.isSignIn) {
+      _signController.signOut();
+    } else {
+      _signController.signInWithUsernameAndPassword(
+        '18933333333',
+        '123456',
+      );
+    }
+  }
 }
 
 /// 所有图标
 final _iconfontIcons = <String, IconData>{
-  'iconspread': Iconfont.iconspread,
-  'iconPhysicalgoods20px': Iconfont.iconPhysicalgoods20px,
-  'icon3D': Iconfont.icon3D,
-  'iconupdate': Iconfont.iconupdate,
-  'iconpicture': Iconfont.iconpicture,
-  'iconvirtualgoods20px': Iconfont.iconvirtualgoods20px,
-  'iconposition': Iconfont.iconposition,
-  'liuliang': Iconfont.liuliang,
-  'icondaifukuan': Iconfont.icondaifukuan,
-  'icondaifahuo': Iconfont.icondaifahuo,
-  'icondaihexiao': Iconfont.icondaihexiao,
-  'icondaishouhuo': Iconfont.icondaishouhuo,
-  'iconmenugoodsgray22px': Iconfont.iconmenugoodsgray22px,
-  'iconmaterialwarehouse': Iconfont.iconmaterialwarehouse,
-  'iconhot': Iconfont.iconhot,
-  'iconziyuanguangchang': Iconfont.iconziyuanguangchang,
-  'iconlearninggarden': Iconfont.iconlearninggarden,
-  'iconenterpriserecruitment': Iconfont.iconenterpriserecruitment,
-  'iconaftersales': Iconfont.iconaftersales,
-  'iconposition12': Iconfont.iconposition12,
-  'yinhang': Iconfont.yinhang,
-  'pufayinhang': Iconfont.pufayinhang,
-  'xingyeyinhang': Iconfont.xingyeyinhang,
-  'minshengyinhang': Iconfont.minshengyinhang,
-  'iconbankcard': Iconfont.iconbankcard,
-  'iconbusiness': Iconfont.iconbusiness,
-  'icondingdan': Iconfont.icondingdan,
-  'iconfabu': Iconfont.iconfabu,
-  'iconfiles': Iconfont.iconfiles,
-  'iconbusinessteam': Iconfont.iconbusinessteam,
-  'iconcompany': Iconfont.iconcompany,
-  'iconenterpriseinformation': Iconfont.iconenterpriseinformation,
-  'icontuiguangguanli': Iconfont.icontuiguangguanli,
-  'iconvideo1': Iconfont.iconvideo1,
-  'iconvideotuiguangshouyi': Iconfont.iconvideotuiguangshouyi,
-  'jiansheyinhang': Iconfont.jiansheyinhang,
-  'iconfreighttemplate': Iconfont.iconfreighttemplate,
-  'jiaotongyinhang': Iconfont.jiaotongyinhang,
-  'huaxiayinhang': Iconfont.huaxiayinhang,
-  'iconQR': Iconfont.iconQR,
-  'hongbao': Iconfont.hongbao,
-  'nongyeyinhang': Iconfont.nongyeyinhang,
-  'qiyeguanli': Iconfont.qiyeguanli,
-  'zhongguoyinhang': Iconfont.zhongguoyinhang,
-  'zhaoshangyinhang': Iconfont.zhaoshangyinhang,
-  'zhongxinyinhang': Iconfont.zhongxinyinhang,
-  'qianbaotixian': Iconfont.qianbaotixian,
-  'iconsetting': Iconfont.iconsetting,
-  'iconlianxi': Iconfont.iconlianxi,
-  'iconEnter20px': Iconfont.iconEnter20px,
-  'iconzhengzhi': Iconfont.iconzhengzhi,
-  'iconsaoyisao': Iconfont.iconsaoyisao,
-  'app': Iconfont.app,
-  'iconhistory': Iconfont.iconhistory,
-  'tixianjilu': Iconfont.tixianjilu,
-  'tuiguangzhuanqian': Iconfont.tuiguangzhuanqian,
-  'iconqiyebiaogan': Iconfont.iconqiyebiaogan,
-  'iconmessege': Iconfont.iconmessege,
-  'iconwork': Iconfont.iconwork,
-  'icongou': Iconfont.icongou,
-  'icon1': Iconfont.icon1,
-  'xiaoshouzonge': Iconfont.xiaoshouzonge,
-  'fenxiangmingpian': Iconfont.fenxiangmingpian,
-  'trianglepulldown': Iconfont.trianglepulldown,
-  'iconadd': Iconfont.iconadd,
-  'shezhi': Iconfont.shezhi,
-  'iconcall': Iconfont.iconcall,
-  'qixiajingying': Iconfont.qixiajingying,
-  'lianxidianhua': Iconfont.lianxidianhua,
-  'shouzhi': Iconfont.shouzhi,
-  'iconshangjiazhuye': Iconfont.iconshangjiazhuye,
-  'appiconbusinesscardsharing': Iconfont.appiconbusinesscardsharing,
-  'iconxuexiyuandi': Iconfont.iconxuexiyuandi,
-  'iconxiaochengxu': Iconfont.iconxiaochengxu,
-  'iconshoppingcartback': Iconfont.iconshoppingcartback,
-  'iconcompany1': Iconfont.iconcompany1,
-  'iconcircleadd': Iconfont.iconcircleadd,
-  'icon': Iconfont.icon,
-  'xiaoshouzongliang': Iconfont.xiaoshouzongliang,
-  'home': Iconfont.home,
-  'mine': Iconfont.mine,
-  'iconenterprisesearch': Iconfont.iconenterprisesearch,
-  'mingpianjiaohuan': Iconfont.mingpianjiaohuan,
-  'icontuiguangguanli2': Iconfont.icontuiguangguanli2,
-  'iconqiyepaiming': Iconfont.iconqiyepaiming,
-  'iconsearch': Iconfont.iconsearch,
-  'iconmanagerfull': Iconfont.iconmanagerfull,
-  'shenfen': Iconfont.shenfen,
-  'iconzan': Iconfont.iconzan,
-  'iconshareback': Iconfont.iconshareback,
-  'iconcollect': Iconfont.iconcollect,
-  'iconhuoyuan': Iconfont.iconhuoyuan,
-  'iconmore': Iconfont.iconmore,
-  'qiyequnliao': Iconfont.qiyequnliao,
-  'iconsousuo': Iconfont.iconsousuo,
-  'iDcard': Iconfont.iDcard,
-  'icongengduo': Iconfont.icongengduo,
-  'iconcirclequestion': Iconfont.iconcirclequestion,
-  'iconsearch3': Iconfont.iconsearch3,
+  'iconSubtract': Iconfont.iconSubtract,
+  'iconStudy': Iconfont.iconStudy,
+  'iconTeam': Iconfont.iconTeam,
+  'iconTobeDelivered': Iconfont.iconTobeDelivered,
+  'iconTick': Iconfont.iconTick,
+  'iconTobePay': Iconfont.iconTobePay,
+  'iconWallet': Iconfont.iconWallet,
+  'iconVirtual': Iconfont.iconVirtual,
+  'iconUnresceive': Iconfont.iconUnresceive,
+  'iconTobeUsed': Iconfont.iconTobeUsed,
+  'iconWarehouse': Iconfont.iconWarehouse,
+  'iconUpdate': Iconfont.iconUpdate,
+  'iconWorkbench': Iconfont.iconWorkbench,
+  'iconZXbank': Iconfont.iconZXbank,
+  'iconXYbank': Iconfont.iconXYbank,
+  'iconZGbank': Iconfont.iconZGbank,
+  'iconAdd': Iconfont.iconAdd,
+  'iconWriteOff': Iconfont.iconWriteOff,
+  'iconAdd1': Iconfont.iconAdd1,
+  'icon3Dpic': Iconfont.icon3Dpic,
+  'iconZSbank': Iconfont.iconZSbank,
+  'iconVideo': Iconfont.iconVideo,
+  'iconApplets': Iconfont.iconApplets,
+  'iconBusinesscardShare': Iconfont.iconBusinesscardShare,
+  'iconBenchmarking': Iconfont.iconBenchmarking,
+  'iconAftersales': Iconfont.iconAftersales,
+  'iconBancard': Iconfont.iconBancard,
+  'iconBusiness': Iconfont.iconBusiness,
+  'iconCall': Iconfont.iconCall,
+  'iconApp': Iconfont.iconApp,
+  'iconCashoutRecord': Iconfont.iconCashoutRecord,
+  'iconCompanyPage': Iconfont.iconCompanyPage,
+  'iconContact': Iconfont.iconContact,
+  'iconCompany': Iconfont.iconCompany,
+  'iconCompanyRank': Iconfont.iconCompanyRank,
+  'iconEarnMoney': Iconfont.iconEarnMoney,
+  'iconDataAnalysis': Iconfont.iconDataAnalysis,
+  'iconElite': Iconfont.iconElite,
+  'iconCompanyManage': Iconfont.iconCompanyManage,
+  'iconCollect': Iconfont.iconCollect,
+  'iconEnter': Iconfont.iconEnter,
+  'iconFiles': Iconfont.iconFiles,
+  'iconEnterpriseSearch': Iconfont.iconEnterpriseSearch,
+  'iconEnterpriseInformation': Iconfont.iconEnterpriseInformation,
+  'iconFlow': Iconfont.iconFlow,
+  'iconGroupChat': Iconfont.iconGroupChat,
+  'iconHistory': Iconfont.iconHistory,
+  'iconFreighttemplate': Iconfont.iconFreighttemplate,
+  'iconID': Iconfont.iconID,
+  'iconHXbank': Iconfont.iconHXbank,
+  'iconHot': Iconfont.iconHot,
+  'iconHome': Iconfont.iconHome,
+  'iconIncome': Iconfont.iconIncome,
+  'iconIDcar': Iconfont.iconIDcar,
+  'iconIncrease': Iconfont.iconIncrease,
+  'iconJSbank': Iconfont.iconJSbank,
+  'iconJTbank': Iconfont.iconJTbank,
+  'iconMessage': Iconfont.iconMessage,
+  'iconMore': Iconfont.iconMore,
+  'iconMore2': Iconfont.iconMore2,
+  'iconLearninggarden': Iconfont.iconLearninggarden,
+  'iconManager': Iconfont.iconManager,
+  'iconPFbank': Iconfont.iconPFbank,
+  'iconPhysical': Iconfont.iconPhysical,
+  'iconPicture': Iconfont.iconPicture,
+  'iconOder': Iconfont.iconOder,
+  'iconPlus': Iconfont.iconPlus,
+  'iconPublish': Iconfont.iconPublish,
+  'iconQuestion': Iconfont.iconQuestion,
+  'iconPulldown': Iconfont.iconPulldown,
+  'iconRecommend': Iconfont.iconRecommend,
+  'iconRedEnvelopes': Iconfont.iconRedEnvelopes,
+  'iconPromotion': Iconfont.iconPromotion,
+  'iconSaleEarning': Iconfont.iconSaleEarning,
+  'iconSearch': Iconfont.iconSearch,
+  'iconShareBack': Iconfont.iconShareBack,
+  'iconResources': Iconfont.iconResources,
+  'iconSetting': Iconfont.iconSetting,
+  'iconSharingCard': Iconfont.iconSharingCard,
+  'iconScan': Iconfont.iconScan,
+  'iconSaleValume': Iconfont.iconSaleValume,
+  'iconShoppingCart': Iconfont.iconShoppingCart,
+  'iconSourseOfGoods': Iconfont.iconSourseOfGoods,
+  'iconProfit': Iconfont.iconProfit,
+  'iconMSbank': Iconfont.iconMSbank,
+  'iconSpread': Iconfont.iconSpread,
+  'iconMine': Iconfont.iconMine,
+  'iconNYbank': Iconfont.iconNYbank,
+  'iconPosition': Iconfont.iconPosition,
 };
