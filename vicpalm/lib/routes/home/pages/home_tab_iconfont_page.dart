@@ -1,3 +1,6 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -11,6 +14,12 @@ import '../constants/page_keys.dart';
 ///
 @GetXRouteGetPage(name: HomePageKeys.homeIconfont)
 class HomeTabIconfontPage extends StatelessWidget {
+  /// 登录控制器
+  final _signController = Get.find<SignController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
+
   @override
   Widget build(BuildContext context) {
     const size = 120.0;
@@ -49,15 +58,41 @@ class HomeTabIconfontPage extends StatelessWidget {
       );
     }
     return Scaffold(
-      appBar: const DSNavBar(
+      appBar: DSNavBar(
         titleText: '图标集',
         showLeading: false,
+        actions: [
+          Obx(
+            () => Container(
+              padding: const EdgeInsets.only(right: 16),
+              child: DSButton(
+                text: _signController.isSignIn
+                    ? _userController.userInfo.nickname
+                    : '登录',
+                type: DSButtonType.primary,
+                onPress: toggleSign,
+              ),
+            ),
+          ),
+        ],
       ),
       body: GridView.count(
         crossAxisCount: crossAxisCount,
         children: children,
       ),
     );
+  }
+
+  /// 登录
+  void toggleSign() {
+    if (_signController.isSignIn) {
+      _signController.signOut();
+    } else {
+      _signController.signInWithUsernameAndPassword(
+        '18933333333',
+        '123456',
+      );
+    }
   }
 }
 

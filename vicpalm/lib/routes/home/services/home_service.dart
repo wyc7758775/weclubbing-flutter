@@ -205,7 +205,7 @@ mixin HomeService {
   }
 
   /// 获取首页商品列表
-  Future<ApiClientResult<List<GetProductListResponseData>>> getProductList(
+  Future<ApiClientResult<GetProductListResponseData>> getProductList(
       {GetProductListRequestEntity? request}) async {
     final _getProductListRequest = GetProductListRequestEntity().merge(request);
     return _homeRepository.getProductList(
