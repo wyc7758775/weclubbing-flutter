@@ -5,6 +5,17 @@ class MyCardController extends GetxController {
   /// 初始化
   MyCardController();
 
+  /// 是否显示遮罩
+  final _isMask = false.obs;
+
+  ///
+  bool get isMask => _isMask.value;
+
+  ///
+  set isMask(bool value) {
+    _isMask(!isMask);
+  }
+
   /// 初始化
   @override
   void onInit() {
