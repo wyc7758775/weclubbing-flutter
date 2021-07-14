@@ -12,6 +12,7 @@ class AppController extends GetxController with AppService {
     getAutoSSDID();
     getAutoSalt16();
     getAutoRsa();
+    getConfig();
   }
 
   /// 初始化

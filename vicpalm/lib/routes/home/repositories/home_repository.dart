@@ -66,7 +66,7 @@ abstract class HomeApis {
   // hidden：（更新苹果市场时为了应付审核传）1，否则传0
   // locationCityId：定位城市id
   @GET("/order/fastevent/homePage")
-  Future<ApiClientResult<List<GetProductListResponseData>>> getProductList(
+  Future<ApiClientResult<GetProductListResponseData>> getProductList(
     @Query("pageIndex") int? pageIndex,
     @Query("pageLimit") int? pageLimit,
     @Query("productTypeCode") String? productTypeCode,

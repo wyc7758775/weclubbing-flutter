@@ -104,10 +104,10 @@ class PageWidget extends StatelessWidget {
                   ),
                   if (title == null) Expanded(
                           child: Text(titleLabel ?? "",
-                              style: Theme.of(context)
+                              style: titleStyle ?? Theme.of(context)
                                   .appBarTheme
                                   .titleTextStyle
-                                  ?.merge(titleStyle),
+                                  ?.copyWith(fontSize: 18),
                               textAlign: TextAlign.center)) else Expanded(child: title!),
                   Row(
                     children: action ??

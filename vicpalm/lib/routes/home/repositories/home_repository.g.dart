@@ -59,7 +59,7 @@ class _HomeApis implements HomeApis {
   }
 
   @override
-  Future<ApiClientResult<List<GetProductListResponseData>>> getProductList(
+  Future<ApiClientResult<GetProductListResponseData>> getProductList(
       pageIndex,
       pageLimit,
       productTypeCode,
@@ -92,13 +92,13 @@ class _HomeApis implements HomeApis {
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<List<GetProductListResponseData>>>(
+        _setStreamType<ApiClientResult<GetProductListResponseData>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/order/fastevent/homePage',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<List<GetProductListResponseData>>.fromJson(
-        _result.data!);
+    final value =
+        ApiClientResult<GetProductListResponseData>.fromJson(_result.data!);
     return value;
   }
 
