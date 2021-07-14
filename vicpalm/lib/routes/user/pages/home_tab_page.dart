@@ -1,12 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/shopping_cart/pages/shopping_cart.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+
 import '../widgets/profile-image.dart';
 
 /// 主页用户标签页

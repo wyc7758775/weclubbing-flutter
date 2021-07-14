@@ -6,5 +6,5 @@
 class FontFamily {
   FontFamily._();
 
-  static const String iconfont = 'iconfont';
+  static const String iconfont = 'Iconfont';
 }
