@@ -11,7 +11,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/constants/cache_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/repositories/app_repository.dart';
 
 /// 数据层服务
@@ -37,8 +38,8 @@ mixin AppService {
   }
 
   /// 公钥 modulus exponent
-  RsaResponseData get rsa => _rsa.value;
-  final _rsa = RsaResponseData().obs;
+  GetRsaResponseData get rsa => _rsa.value;
+  final _rsa = GetRsaResponseData().obs;
 
   /// 根据rsa自动生成公钥
   RSAPublicKey? get computedRSAPublicKey {
@@ -50,6 +51,10 @@ mixin AppService {
     }
     return null;
   }
+
+  /// 配置
+  GetConfigResponseData get config => _config.value;
+  final _config = GetConfigResponseData().obs;
 
   /// 获取回话id
   String getAutoSSDID() {
@@ -87,14 +92,14 @@ mixin AppService {
 
   /// 获取 rsa
   Future<bool> getAutoRsa() async {
-    RsaResponseData? _data;
+    GetRsaResponseData? _data;
     try {
       // 从缓存获取
       final _cachedRsaDataString =
           MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
       // 序列化
       if (_cachedRsaDataString != null) {
-        _data = RsaResponseData().fromJson(
+        _data = GetRsaResponseData().fromJson(
           json.decode(_cachedRsaDataString) as Map<String, dynamic>,
         );
       }
@@ -130,5 +135,15 @@ mixin AppService {
       );
     }
     return _valid;
+  }
+
+  /// 请求配置
+  Future<GetConfigResponseData> getConfig() async {
+    // 从服务器获取
+    final _result = await _appRepository.getConfig();
+    if (_result.isDataValid) {
+      return _result.data!;
+    }
+    return GetConfigResponseData();
   }
 }

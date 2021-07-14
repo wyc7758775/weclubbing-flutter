@@ -11,18 +11,20 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_config_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/sign_in_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_product_list_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/models/rsa_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/rsa_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_chatroom_list_request_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_rsa_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_request_entity.dart';
@@ -69,6 +71,8 @@ class JsonConvert<T> {
 				return merchantInfoResponseDataProductsFromJson(data as MerchantInfoResponseDataProducts, json) as T;
 			case GetAdvertListResponseData:
 				return getAdvertListResponseDataFromJson(data as GetAdvertListResponseData, json) as T;
+			case GetConfigResponseData:
+				return getConfigResponseDataFromJson(data as GetConfigResponseData, json) as T;
 			case SignInResponseData:
 				return signInResponseDataFromJson(data as SignInResponseData, json) as T;
 			case GetRecommendMerchantListRequestEntity:
@@ -81,12 +85,12 @@ class JsonConvert<T> {
 				return getProductListResponseDataListProductFromJson(data as GetProductListResponseDataListProduct, json) as T;
 			case GetProductListResponseDataListMerchant:
 				return getProductListResponseDataListMerchantFromJson(data as GetProductListResponseDataListMerchant, json) as T;
-			case RsaResponseData:
-				return rsaResponseDataFromJson(data as RsaResponseData, json) as T;
 			case GetAdvertListRequestEntity:
 				return getAdvertListRequestEntityFromJson(data as GetAdvertListRequestEntity, json) as T;
 			case GetChatroomListRequestEntity:
 				return getChatroomListRequestEntityFromJson(data as GetChatroomListRequestEntity, json) as T;
+			case GetRsaResponseData:
+				return getRsaResponseDataFromJson(data as GetRsaResponseData, json) as T;
 			case GetRecommendMerchantListResponseData:
 				return getRecommendMerchantListResponseDataFromJson(data as GetRecommendMerchantListResponseData, json) as T;
 			case GetProductListRequestEntity:
@@ -126,6 +130,8 @@ class JsonConvert<T> {
 				return merchantInfoResponseDataProductsToJson(data as MerchantInfoResponseDataProducts);
 			case GetAdvertListResponseData:
 				return getAdvertListResponseDataToJson(data as GetAdvertListResponseData);
+			case GetConfigResponseData:
+				return getConfigResponseDataToJson(data as GetConfigResponseData);
 			case SignInResponseData:
 				return signInResponseDataToJson(data as SignInResponseData);
 			case GetRecommendMerchantListRequestEntity:
@@ -138,12 +144,12 @@ class JsonConvert<T> {
 				return getProductListResponseDataListProductToJson(data as GetProductListResponseDataListProduct);
 			case GetProductListResponseDataListMerchant:
 				return getProductListResponseDataListMerchantToJson(data as GetProductListResponseDataListMerchant);
-			case RsaResponseData:
-				return rsaResponseDataToJson(data as RsaResponseData);
 			case GetAdvertListRequestEntity:
 				return getAdvertListRequestEntityToJson(data as GetAdvertListRequestEntity);
 			case GetChatroomListRequestEntity:
 				return getChatroomListRequestEntityToJson(data as GetChatroomListRequestEntity);
+			case GetRsaResponseData:
+				return getRsaResponseDataToJson(data as GetRsaResponseData);
 			case GetRecommendMerchantListResponseData:
 				return getRecommendMerchantListResponseDataToJson(data as GetRecommendMerchantListResponseData);
 			case GetProductListRequestEntity:
@@ -199,6 +205,9 @@ class JsonConvert<T> {
 		if(type == (GetAdvertListResponseData).toString()){
 			return GetAdvertListResponseData().fromJson(json);
 		}
+		if(type == (GetConfigResponseData).toString()){
+			return GetConfigResponseData().fromJson(json);
+		}
 		if(type == (SignInResponseData).toString()){
 			return SignInResponseData().fromJson(json);
 		}
@@ -217,14 +226,14 @@ class JsonConvert<T> {
 		if(type == (GetProductListResponseDataListMerchant).toString()){
 			return GetProductListResponseDataListMerchant().fromJson(json);
 		}
-		if(type == (RsaResponseData).toString()){
-			return RsaResponseData().fromJson(json);
-		}
 		if(type == (GetAdvertListRequestEntity).toString()){
 			return GetAdvertListRequestEntity().fromJson(json);
 		}
 		if(type == (GetChatroomListRequestEntity).toString()){
 			return GetChatroomListRequestEntity().fromJson(json);
+		}
+		if(type == (GetRsaResponseData).toString()){
+			return GetRsaResponseData().fromJson(json);
 		}
 		if(type == (GetRecommendMerchantListResponseData).toString()){
 			return GetRecommendMerchantListResponseData().fromJson(json);
@@ -283,6 +292,9 @@ class JsonConvert<T> {
 		if(<GetAdvertListResponseData>[] is M){
 			return data.map<GetAdvertListResponseData>((e) => GetAdvertListResponseData().fromJson(e)).toList() as M;
 		}
+		if(<GetConfigResponseData>[] is M){
+			return data.map<GetConfigResponseData>((e) => GetConfigResponseData().fromJson(e)).toList() as M;
+		}
 		if(<SignInResponseData>[] is M){
 			return data.map<SignInResponseData>((e) => SignInResponseData().fromJson(e)).toList() as M;
 		}
@@ -301,14 +313,14 @@ class JsonConvert<T> {
 		if(<GetProductListResponseDataListMerchant>[] is M){
 			return data.map<GetProductListResponseDataListMerchant>((e) => GetProductListResponseDataListMerchant().fromJson(e)).toList() as M;
 		}
-		if(<RsaResponseData>[] is M){
-			return data.map<RsaResponseData>((e) => RsaResponseData().fromJson(e)).toList() as M;
-		}
 		if(<GetAdvertListRequestEntity>[] is M){
 			return data.map<GetAdvertListRequestEntity>((e) => GetAdvertListRequestEntity().fromJson(e)).toList() as M;
 		}
 		if(<GetChatroomListRequestEntity>[] is M){
 			return data.map<GetChatroomListRequestEntity>((e) => GetChatroomListRequestEntity().fromJson(e)).toList() as M;
+		}
+		if(<GetRsaResponseData>[] is M){
+			return data.map<GetRsaResponseData>((e) => GetRsaResponseData().fromJson(e)).toList() as M;
 		}
 		if(<GetRecommendMerchantListResponseData>[] is M){
 			return data.map<GetRecommendMerchantListResponseData>((e) => GetRecommendMerchantListResponseData().fromJson(e)).toList() as M;
