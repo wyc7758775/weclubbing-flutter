@@ -18,10 +18,6 @@ PODS:
   - FMDB/standard (2.7.5)
   - gallery_saver (0.0.1):
     - Flutter
-  - HyphenateChat (3.8.1)
-  - im_flutter_sdk (0.0.1):
-    - Flutter
-    - HyphenateChat (= 3.8.1)
   - image_picker (0.0.1):
     - Flutter
   - integration_test (0.0.1):
@@ -96,7 +92,6 @@ DEPENDENCIES:
   - fl_umeng (from `.symlinks/plugins/fl_umeng/ios`)
   - Flutter (from `Flutter`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
-  - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
   - mmkv_plugin (from `.symlinks/plugins/mmkv_plugin/ios`)
@@ -117,7 +112,6 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - FMDB
-    - HyphenateChat
     - MMKV
     - MMKVCore
     - Reachability
@@ -142,8 +136,6 @@ EXTERNAL SOURCES:
     :path: Flutter
   gallery_saver:
     :path: ".symlinks/plugins/gallery_saver/ios"
-  im_flutter_sdk:
-    :path: ".symlinks/plugins/im_flutter_sdk/ios"
   image_picker:
     :path: ".symlinks/plugins/image_picker/ios"
   integration_test:
@@ -186,8 +178,6 @@ SPEC CHECKSUMS:
   Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
-  HyphenateChat: 1d9c9e08b6ad9a0c695efc45b6f24a7fd134c600
-  im_flutter_sdk: ce2e15dea5c0acea7f9e559e92106ab6c4b30cd4
   image_picker: e06f7a68f000bd36f552c1847e33cda96ed31f1f
   integration_test: 6eb66a19f7104200dcfdd62bc0077e1b09686e4f
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140

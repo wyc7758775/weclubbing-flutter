@@ -17,6 +17,8 @@ class DSColors{
 
   DSColors._getInstance();
 
+  static DSColors get singleton => _singleton;
+
   /// 主题操作相关颜色
   static late Color _primaryColor;
   ///
@@ -55,81 +57,6 @@ class DSColors{
   static late Color _color_EE;
   ///
   static late Color _color_CC;
-
-
-  static DSColors get singleton => _singleton;
-
-  Color getBlack(){
-    return isDark() ? const Color(0xff000000) : const Color(0xffffffff);
-  }
-
-  Color getBlack3(){
-    return isDark() ? const Color(0xff333333) : const Color(0xffdddddd);
-  }
-
-  Color getBlack6(){
-    return isDark() ? const Color(0xff666666) : const Color(0xffbbbbbb);
-  }
-
-  Color getBlack9(){
-    return isDark() ? const Color(0xff999999) : const Color(0xff888888);
-  }
-
-  Color getColor27292B(){
-    return isDark() ? const Color(0xff27292B) : const Color(0xffdddddd);
-  }
-
-  Color getColorFF6300(){
-    return isDark() ? const Color(0xffFF6300) : const Color(0xffFF6300);
-  }
-
-  Color getColor858C96(){
-    return isDark() ? const Color(0xff858C96) : const Color(0xff858C96);
-  }
-
-  Color getWhite(){
-    return isDark() ? const Color(0xffffffff) : const Color(0xff000000);
-  }
-
-  Color getColor7EA4FC(){
-    return isDark() ? const Color(0xff7EA4FC) : const Color(0xff7EA4FC);
-  }
-
-  Color getColor5ABDFF(){
-    return isDark() ? const Color(0xff5ABDFF) : const Color(0xff5ABDFF);
-  }
-
-  Color getColorFFC637(){
-    return isDark() ? const Color(0xffFFC637) : const Color(0xffFFC637);
-  }
-
-  Color getColorF5(){
-    return isDark() ? const Color(0xffF5F5F5) : const Color(0xffF5F5F5);
-  }
-
-  Color getColor2F95FB(){
-    return isDark() ? const Color(0xff2F95FB) : const Color(0xff2F95FB);
-  }
-
-  Color getRed(){
-    return isDark() ? Colors.red : Colors.red;
-  }
-
-  Color getColorE5(){
-    return isDark() ? Color(0xffe5e5e5) : Color(0xffe5e5e5);
-  }
-
-  Color getColorEE(){
-    return isDark() ? Color(0xffeeeeee) : Color(0xffeeeeee);
-  }
-
-  Color getColorCC(){
-    return isDark() ? Color(0xffcccccc) : Color(0xffcccccc);
-  }
-
-  Color getColorF8(){
-    return isDark() ? Color(0xffF8F8F8) : Color(0xffF8F8F8);
-  }
 
   static bool isDark() {
     return Theme.of(getX.Get.context!).brightness == Brightness.dark;
