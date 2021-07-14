@@ -7,18 +7,38 @@ class ShoppingCartController extends GetxController {
   ///构造
   ShoppingCartController();
 
-  ///全选控制titleMap
-  final _map = {0: false}.obs;
+  ///购物车状态
+  final _status = "编辑".obs;
 
+  ///取值
+  String get status => _status.value;
+
+  ///赋值
+  set status(String value) {
+    _status(value);
+  }
+
+  ///总价格
+  final _price = 10.00.obs;
+
+  /// 取值
+  double get price => _price.value;
+
+  ///赋值
+  set price(double value) {
+    _price(value);
+  }
+
+  ///商品列表
   final _dataList = <Map<String, Object>>[].obs;
 
   ///取值
   // ignore: invalid_use_of_protected_member
-  Map<int, bool> get map => _map.value;
+  List<Map<String, Object>> get dataList => _dataList.value;
 
   ///赋值
-  set map(Map<int, bool> map) {
-    _map(map);
+  set dataList(List<Map<String, Object>> value) {
+    _dataList(value);
   }
 
   ///初始化
@@ -32,7 +52,6 @@ class ShoppingCartController extends GetxController {
   Future<void> init() async {
     ///初始化map
     for (int i = 0; i < 5; i++) {
-      map[i] = false;
       final List<bool> list = [];
       for (int j = 0; j < Random().nextInt(4); j++) {
         list.add(false);
@@ -42,13 +61,16 @@ class ShoppingCartController extends GetxController {
     }
   }
 
-  ///取值
-  // ignore: invalid_use_of_protected_member
-  List<Map<String, Object>> get dataList => _dataList.value;
+  ///移除购物车  商品
+  void removeCommodity() {
+    // print(dataList);
+    // print('移除购物车');
+  }
 
-  ///赋值
-  set dataList(List<Map<String, Object>> value) {
-    _dataList(value);
+  ///立即结算
+  void pay() {
+    // print(dataList);
+    // print('立即结算');
   }
 
   ///全选，反选
@@ -62,10 +84,9 @@ class ShoppingCartController extends GetxController {
         list[j] = value;
       }
       temp["list"] = list;
-
       _dataList[i] = temp;
     }
-    // _dataList(temp);
+    _price(100.24);
   }
 
   ///获取全部状态
