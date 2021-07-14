@@ -71,25 +71,27 @@ class MyCartPage extends GetView<MyCardController> {
               ],
             ),
           ),
-          SideNavigationItemPage(),
           // _getLiveBroadcastList(),
-          // ListView.builder(
-          //   shrinkWrap: true,
-          //   itemBuilder: (BuildContext context, int index) {
-          //     return Obx(
-          //       () => CardItemPage(
-          //         shareList: [],
-          //         onOpenMask: () {
-          //           _myCardController.isMask = false;
-          //         },
-          //         isMask: _myCardController.isMask,
-          //         onCloseMask: () {
-          //           _myCardController.isMask = false;
-          //         },
-          //       ),
-          //     );
-          //   },
-          // ),
+          Expanded(
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemBuilder: (BuildContext context, int index) {
+                if (index == 0) return _getLiveBroadcastList();
+                return Obx(
+                  () => CardItemPage(
+                    shareList: [],
+                    onOpenMask: () {
+                      _myCardController.isMask = false;
+                    },
+                    isMask: _myCardController.isMask,
+                    onCloseMask: () {
+                      _myCardController.isMask = false;
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
         ],
       ),
     );

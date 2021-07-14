@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 主页名片标签页
 @GetXRouteGetPage(name: CardPageKeys.card, binding: HomeTabBinding)
@@ -47,9 +48,14 @@ class CardHomeTabPage extends GetView<UserController> {
                 children: [
                   Expanded(
                     flex: 0,
-                    child: Icon(
-                      Icons.access_time,
-                      color: DSColors.black,
+                    child: DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(CardPageKeys.browsingRecords);
+                      },
+                      child: Icon(
+                        Icons.access_time,
+                        color: DSColors.black,
+                      ),
                     ),
                   ),
                   Expanded(

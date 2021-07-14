@@ -45,7 +45,7 @@ class _SideNavigationPageState extends State<SideNavigationPage> {
 
     return DSSidebar(
       items: List<String>.generate(5, (i) => 'menu $i'),
-      active: 1,
+      // active: 1,
       // selectedColor: Colors.black,
       // unSelectColor: Colors.grey,
       // menuHeight: 100,
