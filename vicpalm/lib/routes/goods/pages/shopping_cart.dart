@@ -1,8 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/shopping_cart/bindings/shopping_cart_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/shopping_cart/controllers/shopping_cart_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/shopping_cart/pages/commodity_item.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -10,7 +9,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 
 ///购物车
-@GetXRouteGetPage(name: HomePageKeys.shoppingCart, binding: ShoppingCartBinding)
+@GetXRouteGetPage(name: HomePageKeys.shoppingCart, binding: TemplateBinding)
 class ShoppingCart extends StatefulWidget {
   @override
   _ShoppingCartState createState() => _ShoppingCartState();
@@ -20,19 +19,6 @@ class _ShoppingCartState extends State<ShoppingCart> {
   final ShoppingCartController _shoppingCartController =
       Get.put(ShoppingCartController());
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    print(_shoppingCartController.map);
-  }
-
-  var map1 = <int, bool>{
-    0: false,
-    1: false,
-    2: false,
-    3: false,
-  };
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -57,14 +43,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
           ),
         ],
       ),
-      body: ListView(
-        children: [
-          _merchant(2, 0),
-          _merchant(3, 1),
-          _merchant(1, 2),
-          _merchant(4, 3),
-        ],
-      ),
+      body: getContent(),
       bottomNavigationBar: Container(
         height: 50,
         color: Colors.white,
@@ -74,14 +53,9 @@ class _ShoppingCartState extends State<ShoppingCart> {
               width: 50,
               child: Obx(
                 () => DSCheckbox(
-                  value: _shoppingCartController.map[0]!,
+                  value: _shoppingCartController.getAllState(),
                   onChanged: (a) {
-                    _shoppingCartController.map.forEach((key, value) {
-                      _shoppingCartController.map[key] = a!;
-                    });
-                    print('点击全选');
-                    print(_shoppingCartController.map);
-                    setState(() {});
+                    _shoppingCartController.changeAll(a!);
                   },
                 ),
               ),
@@ -104,6 +78,75 @@ class _ShoppingCartState extends State<ShoppingCart> {
     );
   }
 
+  Widget getContent() {
+    return ListView.builder(
+      itemCount: _shoppingCartController.dataList.length,
+      itemBuilder: (BuildContext context, int index) {
+        return Obx(() {
+          final List list =
+              _shoppingCartController.dataList[index]["list"]! as List;
+          return Column(
+            children: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 50,
+                    child: DSCheckbox(
+                      value: _shoppingCartController.dataList[index]["tag"]!
+                          as bool,
+                      onChanged: (val) {
+                        _shoppingCartController.titleSelect(val!, index);
+                      },
+                    ),
+                  ),
+                  DSText(
+                    data: "标题    " +
+                        index.toString() +
+                        "    " +
+                        _shoppingCartController.dataList[index].toString(),
+                  )
+                ],
+              ),
+              MediaQuery.removePadding(
+                  context: context,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: list.length,
+                    itemBuilder: (BuildContext context, int i) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          SizedBox(
+                            width: 50,
+                            child: DSCheckbox(
+                              value: (_shoppingCartController.dataList[index]
+                                  ["list"]! as List)[i] as bool,
+                              onChanged: (val) {
+                                print('val row i  $val $index $i');
+                                _shoppingCartController.selectOne(
+                                    val!, index, i);
+                              },
+                            ),
+                          ),
+                          DSText(
+                            data: "子组件    " +
+                                index.toString() +
+                                "    " +
+                                _shoppingCartController.dataList[index]
+                                    .toString(),
+                          )
+                        ],
+                      );
+                    },
+                  )),
+            ],
+          );
+        });
+      },
+    );
+  }
+
   Widget _merchant(int count, int itemId) {
     return Container(
       margin: const EdgeInsets.fromLTRB(10, 7, 10, 7),
@@ -115,22 +158,19 @@ class _ShoppingCartState extends State<ShoppingCart> {
         children: [
           Row(
             children: [
-              Obx(
-                () => SizedBox(
+              Obx(() {
+                return SizedBox(
                   width: 50,
                   child: DSCheckbox(
                     value: _shoppingCartController.map[itemId]!,
                     onChanged: (val) {
-                      _shoppingCartController.map[itemId] = val!;
-                      print('_shoppingCartControllermap');
-                      print(_shoppingCartController.map);
-                      setState(() {});
+                      final temp = _shoppingCartController.map;
+                      temp[itemId] = val!;
+                      _shoppingCartController.map = temp;
                     },
-                    // isDisable: true,
-                    // disableView: Container(),
                   ),
-                ),
-              ),
+                );
+              }),
               Container(
                 width: 20,
                 height: 20,
@@ -148,24 +188,6 @@ class _ShoppingCartState extends State<ShoppingCart> {
               ),
               const DSText(data: 'title'),
             ],
-          ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-            child: CommodityItem(
-              isSelect: _shoppingCartController.map[itemId],
-              itemId: itemId,
-              count: count,
-              select: (map) {
-                // map1[itemId] = false;
-                map?.forEach((key, value) {
-                  int id = key;
-                  var newmap = map[id];
-                  print('return ');
-                  print(newmap);
-                });
-                // setState(() {});
-              },
-            ),
           ),
         ],
       ),

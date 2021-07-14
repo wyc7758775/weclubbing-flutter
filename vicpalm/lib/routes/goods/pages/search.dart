@@ -1,8 +1,8 @@
-import 'package:com_weclubbing_vicpalm/commons/controllers/screen_controller.dart';
 import 'package:com_weclubbing_vicpalm/commons/controllers/theme_controller.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/search_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +19,9 @@ class Search extends GetView<dynamic> {
     return PageWidget(
       appBarColor: DSColors.white,
       showAppBar: false,
-      backgroundColor: Theme.of(context).brightness == Brightness.light ? Colors.white : Colors.black,
+      backgroundColor: Theme.of(context).brightness == Brightness.light
+          ? Colors.white
+          : Colors.black,
       // backgroundColor: Theme.of(context).brightness == Brightness.light ? Colors.green : Colors.red,
       body: SafeArea(
         child: Container(
@@ -33,7 +35,9 @@ class Search extends GetView<dynamic> {
                   placeholder: "请输入搜索关键字...",
                   ahead: [
                     DSTouchable(
-                      onPress: () {},
+                      onPress: () {
+                        Get.to<ShoppingCart>(ShoppingCart());
+                      },
                       child: Obx(() {
                         return Container(
                           width: 60,
@@ -96,17 +100,19 @@ class Search extends GetView<dynamic> {
         children: [
           ListTile(
             title: Text("暗黑模式"),
-            leading: Theme.of(Get.context!).brightness == Brightness.light ? Icon(Icons.access_alarms_sharp) : Icon(Icons.airplanemode_active),
-            trailing: Obx((){
+            leading: Theme.of(Get.context!).brightness == Brightness.light
+                ? Icon(Icons.access_alarms_sharp)
+                : Icon(Icons.airplanemode_active),
+            trailing: Obx(() {
               return CupertinoSwitch(
                 activeColor: DSColors.primaryColor,
-                value: themeController.isDark, onChanged: (bool value) {
-                themeController.switchTheme(isDark: value);
-              },
+                value: themeController.isDark,
+                onChanged: (bool value) {
+                  themeController.switchTheme(isDark: value);
+                },
               );
             }),
           ),
-
         ],
       ),
     );
@@ -117,11 +123,13 @@ class Search extends GetView<dynamic> {
       child: Column(
         children: [
           InkWell(
-            onTap: (){
+            onTap: () {
               themeController.primaryColor = Colors.red;
             },
             child: Container(
-              width: 100,height: 100,color: DSColors.primaryColor,
+              width: 100,
+              height: 100,
+              color: DSColors.primaryColor,
             ),
           )
         ],
@@ -129,4 +137,3 @@ class Search extends GetView<dynamic> {
     );
   }
 }
-
