@@ -8,4 +8,10 @@ class CardPageKeys {
 
   /// 通讯录
   static const String addressBook = '/addressBook';
+
+  /// 交换名片
+  static const String exchangeBusinessCards = '/exchangeBusinessCards';
+
+  /// 浏览记录
+  static const String browsingRecords = '/browsingRecords';
 }

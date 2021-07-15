@@ -2,11 +2,12 @@ import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 
 /// 企业和用户头像
 class ProfileImage extends StatelessWidget {
   /// 初始化
-  const ProfileImage(this.src, {this.width, this.height, Key? key})
+  const ProfileImage(this.src, {this.width = 56, this.height = 56, Key? key})
       : super(key: key);
 
   /// headimg头像地址
@@ -24,13 +25,16 @@ class ProfileImage extends StatelessWidget {
         onPress: () {
           Get.to<ShoppingCart>(ShoppingCart());
         },
+        style: TextButton.styleFrom(primary: Colors.green),
+        clipBehavior: Clip.hardEdge,
         child: Container(
-            width: 56,
-            height: 56,
+            width: width,
+            height: height,
             decoration: ShapeDecoration(
                 color: Colors.grey,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16)),
+                    borderRadius:
+                        BorderRadius.circular(DSCommonStyles.spacingMd)),
                 image: DecorationImage(
                     fit: BoxFit.cover, image: NetworkImage(src)))));
   }

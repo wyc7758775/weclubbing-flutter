@@ -92,7 +92,7 @@ flutter:
     - assets/fonts/
     - assets/images/
     - assets/
-    - assets/icons/
+#    - assets/icons/
   fonts:
     - family: Iconfont
       fonts:
