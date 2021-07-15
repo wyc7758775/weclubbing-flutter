@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 主页消息标签页
 class MessageHomeTabPage extends GetView<UserController> {
@@ -27,6 +26,13 @@ class MessageHomeTabPage extends GetView<UserController> {
                     : '...',
               ),
             ),
+            DSTouchable(
+                onPress: () {
+                  Get.to<ShoppingCart>(ShoppingCart());
+                },
+                child: const DSText(
+                  data: '点我进购物车',
+                )),
           ],
         ),
       ),

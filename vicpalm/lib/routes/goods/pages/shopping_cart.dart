@@ -18,8 +18,8 @@ class ShoppingCart extends StatefulWidget {
 }
 
 class _ShoppingCartState extends State<ShoppingCart> {
-  final ShoppingCartController _shoppingCartController =
-      Get.put(ShoppingCartController());
+  ///控制器
+  final _shoppingCartController = Get.put(ShoppingCartController());
 
   @override
   Widget build(BuildContext context) {

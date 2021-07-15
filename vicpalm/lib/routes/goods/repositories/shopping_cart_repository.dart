@@ -1,0 +1,26 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
+
+part 'shopping_cart_repository.g.dart';
+
+///请求
+class ShoppingCartRepository extends _ShoppingCartApis {
+  ///构造
+  ShoppingCartRepository() : super(ApiClient());
+}
+
+///购物车相关接口
+@RestApi()
+abstract class ShoppingCartApis {
+  ///构造
+  factory ShoppingCartApis(Dio dio) = _ShoppingCartApis;
+
+  /// 获取购物车
+  @GET("/order/cart/list")
+  Future<ShoppingCartResponse> getCartList(
+    /// 用户_spp
+    @Query("_spp") String _spp,
+  );
+}
