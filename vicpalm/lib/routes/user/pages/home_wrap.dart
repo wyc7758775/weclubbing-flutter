@@ -5,32 +5,32 @@ import '../widgets/grid-title.dart';
 
 /// 我的UI组件骨架
 class UserWrap extends StatelessWidget {
-  ///
-  List<Widget> renderContainer(BuildContext context) {
-    return [
-      userInfo(context),
-      myStore(context),
-      myIncome(context),
-      myIncome(context),
-      myIncome(context),
-      myIncome(context)
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        topBackgroundImage(context),
+        buildTopBackgroundImage(context),
         Column(
-          children: renderContainer(context),
+          children: buildContainer(context),
         ),
       ],
     );
   }
 
+  ///
+  List<Widget> buildContainer(BuildContext context) {
+    return [
+      buildUserInfo(context),
+      buildMyStore(context),
+      buildMyIncome(context),
+      buildMyIncome(context),
+      buildMyIncome(context),
+      buildMyIncome(context)
+    ];
+  }
+
   /// 头顶的背景图
-  Widget topBackgroundImage(BuildContext context) {
+  Widget buildTopBackgroundImage(BuildContext context) {
     return Container(
         // margin: const EdgeInsets.only(top: 60),
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -46,7 +46,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 用户/企业信息
-  Widget userInfo(BuildContext context) {
+  Widget buildUserInfo(BuildContext context) {
     return Container(
         margin: const EdgeInsets.only(top: 60),
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -117,16 +117,16 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 我的店铺
-  Widget myStore(BuildContext context) {
+  Widget buildMyStore(BuildContext context) {
     return GridHasTitle(
       title: '我的店铺',
       subName: '进入主页',
-      girdChildrens: renderMyStore(),
+      children: renderMyStore(),
     );
   }
 
   /// 我的收益
-  Widget myIncome(BuildContext context) {
+  Widget buildMyIncome(BuildContext context) {
     return GridHasTitle();
   }
 
