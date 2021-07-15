@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/goods_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
@@ -122,7 +123,9 @@ class _HomeTabPageState extends State<HomeTabPage>
                     crossAxisSpacing: 10,
                   ),
                   itemBuilder: (BuildContext context, int index) {
-                    return GoodsVideoView(goods : _homeController.productList[index]);
+                    return DSTouchable(onPress: (){
+                      Get.to<dynamic>(const GoodsDetails(goodsId: 99));
+                    },child: GoodsVideoView(goods : _homeController.productList[index]));
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                   },
                 ),
