@@ -1,4 +1,6 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -9,21 +11,24 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
   const ExchangeBusinessCardsItemPage({Key? key}) : super(key: key);
 
   /// 按钮
-  Container buttonView() {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 2,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.blue,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: DSText(
-        data: "同意",
-        style: TextStyle(
-          fontSize: 12,
-          color: DSColors.white,
+  Widget buttonView() {
+    return DSTouchable(
+      onPress: () {},
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 15,
+          vertical: 2,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.blue,
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: DSText(
+          data: "同意",
+          style: TextStyle(
+            fontSize: 12,
+            color: DSColors.white,
+          ),
         ),
       ),
     );
