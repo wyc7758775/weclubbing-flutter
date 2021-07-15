@@ -76,7 +76,7 @@ class MyCartPage extends GetView<MyCardController> {
             child: ListView.builder(
               shrinkWrap: true,
               itemBuilder: (BuildContext context, int index) {
-                if (index == 0) return _getLiveBroadcastList();
+                // if (index == 0) return _getLiveBroadcastList();
                 return Obx(
                   () => CardItemPage(
                     shareList: [],
