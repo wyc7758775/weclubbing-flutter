@@ -1,0 +1,214 @@
+import 'package:com_weclubbing_vicpalm/routes/setting/pages/psw_change_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/pages/user_info_page.dart';
+// import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:flutter/material.dart';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/setting_controller.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+class SettingPage extends GetView<dynamic> {
+  /// 设置控制器
+  final _settingController = Get.put(SettingController());
+
+  // final _login = Get.put(SignController);
+
+  var list = ['基本信息', '密码修改', '支付密码','认证中心','使用手册','隐私政策','清除缓存','版本说明','退出登录'];
+
+
+  void _getMoreData(int index) {
+  //   Future.delayed(Duration(milliseconds: 300)).then((e) {
+  //     setState(() {
+  //       /*往集合里添加10条数据*/
+  //       indexs.addAll(List.generate(10, (i) {
+  //         return index + i;
+  //       }));
+  //     });
+  //   });
+  // }
+}
+
+
+  void tapAction(int index,BuildContext context) {
+    _settingController.age(_settingController.age.value == 2?1:2);
+    print(index);
+
+    if (index==0){
+      Navigator.push<dynamic>(
+        context,
+        MaterialPageRoute<dynamic>(
+          settings: const RouteSettings(name: "UserInfoPageName"),
+          builder: (v){
+            return UserInfoPage();
+          },
+        ),
+      );
+      // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => UserInfoPage()));
+    }else if (index==1){
+      Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => PswChangePage()));
+    }
+
+    }
+
+  /// 构建渲染
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color(0xffF5F5F5),
+      appBar: AppBar(
+        title: Text("设置",style: TextStyle(
+          color: Colors.black,//设置字体颜色
+          fontSize: 20,//设置字体大小
+        )),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
+          onPressed:() => Navigator.pop(context, "我是返回值"),
+        ),
+        backgroundColor: Colors.white,
+        centerTitle: true,
+      ),
+
+      body:
+      // Center(
+      //   child:
+        Column(
+
+          children: [
+            Expanded(
+              // padding:EdgeInsets.only(top: 0) ,
+              // width: MediaQuery.of(context).size.width,
+              // height: 46*10,
+              child:
+              ListView.separated(
+                  padding: EdgeInsets.only(top: 10),
+                  itemCount: list.length,
+                  separatorBuilder: (context, index) {
+                    return Container(
+                      color: Color(0xfff5f5f5),
+                      height: index==0||index==1||index==3||index==5?10:index==7?40:0.5,
+                    );
+                  },
+                  itemBuilder: (context, index) {
+                    /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                    if (index == list.length - 1 && list.length < 100) {
+                      _getMoreData(index);
+                    }
+
+                    return index == 8
+                        ? Padding(
+                            padding: EdgeInsets.only(left: 12.0, right: 12.0),
+                            child: Container(
+                              // margin: EdgeInsets.only(top: 50),
+                              // width: MediaQuery.of(context).size.width - 100,
+                              height: 40,
+                              child: ElevatedButton(
+                                // color: Colors.blue,
+                                  onPressed: () =>
+                                      Navigator.pop(context, "我是返回值"),
+                                  child: Text(list[index],
+                                      style: const TextStyle(
+                                          color: Colors.white, fontSize: 14.0)),
+                                  // shape: const RoundedRectangleBorder(
+                                  //     side: BorderSide.none,
+                                  //     borderRadius:
+                                  //     BorderRadius.all(Radius.circular(20))),
+                                  style: ButtonStyle(
+                                    backgroundColor: MaterialStateProperty.all(Colors.blue),                //背景颜色
+                                    foregroundColor: MaterialStateProperty.all(Colors.black),                //字体颜色
+                                    overlayColor: MaterialStateProperty.all(Color(0xffffffff)),                   // 高亮色
+                                    shadowColor: MaterialStateProperty.all( Color(0xffffffff)),                  //阴影颜色
+                                    elevation: MaterialStateProperty.all(0),                                     //阴影值
+                                    textStyle: MaterialStateProperty.all(TextStyle(fontSize: 12)),                //字体
+                                    side: MaterialStateProperty.all(BorderSide(width: 1,color: Color(0xffCAD0DB))),//边框
+                                    shape: MaterialStateProperty.all(
+                                        const StadiumBorder(
+                                            side: BorderSide(
+                                              //设置 界面效果
+                                              style: BorderStyle.solid,
+                                              color: Color(0xffFF7F24),
+                                            )
+                                        )
+                                    ),//圆角弧度
+                                  )
+                              ),
+                            ),
+                        )
+                        : InkWell(
+                            onTap:()=> tapAction(index,context),
+
+                     // (){
+                     //    _settingController.age(_settingController.age.value == 2?1:2);
+                     //  },
+                      child: Container(
+                        color: Colors.white,
+                        height: 46,
+                        child:
+                          Padding(padding: const EdgeInsets.only(left: 12,right: 12),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(list[index].toString(),
+                                    style: const TextStyle(
+                                      color: Colors.black,//设置字体颜色
+                                      fontSize: 14,//设置字体大小
+                                    )),
+
+                                const Icon(
+
+                                  Icons.arrow_forward_ios,
+                                  color: Colors.black,
+                                  size: 12.0,
+                                  semanticLabel: 'Text to announce in accessibility modes',
+                                ),
+                              ],
+                            ),
+                          ),
+
+
+
+                      ),
+                    );
+                      //Text("${index}");
+                  })
+
+            ),
+            // Container(
+            //   margin: EdgeInsets.only(top: 50),
+            //   width: MediaQuery.of(context).size.width-24,
+            //   height: 40,
+            //   child: RaisedButton(
+            //     color: Colors.blue,
+            //     onPressed: () => Navigator.pop(context, "我是返回值"),
+            //     child: Text("退出登录",style:TextStyle(color: Colors.white,fontSize: 14.0)),
+            //     shape: RoundedRectangleBorder(
+            //           side: BorderSide.none,
+            //           borderRadius: BorderRadius.all(Radius.circular(20))
+            //       ),
+            //
+            //   ),
+            // ),
+            // InkWell(
+            //
+            //   onTap: (){
+            //     _settingController.age(_settingController.age.value == 2?1:2);
+            //   },
+            //   child: Text("change color"),
+            // ),
+            // RaisedButton(
+            //   onPressed: () => Navigator.pop(context, "我是返回值"),
+            //   child: Text("返回"),
+            // ),
+            // Obx((){
+            //   return
+            //     Container(
+            //       width: 100,height: 100,color: _settingController.age.value == 2 ? Colors.yellow : Colors.blue,
+            //     );
+            // })
+          ],
+        ),
+      // ),
+    );
+  }
+
+}

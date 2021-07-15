@@ -10,6 +10,8 @@ import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_request_model.
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
+import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
+
 /// 主页标签页
 class HomeTabPage extends GetView<UserController> {
   /// 登录控制器
@@ -34,6 +36,18 @@ class HomeTabPage extends GetView<UserController> {
                         : '登录',
                   ),
                 ),
+                FlatButton(
+                  textColor: Colors.blue,
+                  onPressed: () {
+                    //导航到新路由
+                    Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => SettingPage()));
+                    // Navigator.push<dynamic>( context,
+                    //     MaterialPageRoute<dynamic>(builder: (context) {
+                    //       return SettingPage();
+                    //     }));
+                  },
+                  child: const Text("open new route"),
+                )
               ],
             ),
           ],
