@@ -188,7 +188,7 @@ class DSTouchable extends ButtonStyleButton {
       enabledMouseCursor: SystemMouseCursors.click,
       disabledMouseCursor: SystemMouseCursors.forbidden,
       visualDensity: VisualDensity.adaptivePlatformDensity,
-      tapTargetSize: MaterialTapTargetSize.padded,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       animationDuration: DSThemeAnimationDuration,
       enableFeedback: true,
       alignment: Alignment.center,

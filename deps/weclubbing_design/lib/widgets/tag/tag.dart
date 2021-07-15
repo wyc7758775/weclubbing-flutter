@@ -77,8 +77,8 @@ class DSTag extends StatelessWidget {
         return Stack(
           overflow: Overflow.visible,
           children: <Widget>[
-            GestureDetector(
-              onTap: () {
+            DSTouchable(
+              onPress: () {
                 if (click != null && disable) {
                   click!();
                 }

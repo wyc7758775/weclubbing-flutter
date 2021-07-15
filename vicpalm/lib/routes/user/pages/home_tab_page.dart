@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
+import './home_wrap.dart';
 
 /// 主页用户标签页
 class UserHomeTabPage extends GetView<UserController> {
@@ -15,21 +13,29 @@ class UserHomeTabPage extends GetView<UserController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Obx(
-              () => Text(
-                // 'sign_in'.tr,
-                _signController.isSignIn && controller.userInfo.value.id != null
-                    ? controller.userInfo.value.nickname!
-                    : '...',
-              ),
-            ),
-          ],
-        ),
-      ),
+      backgroundColor: const Color(0xFFF6F6F6),
+      body: mainView(context),
+    );
+  }
+
+  Future<bool> _onRefresh() async {
+    await Future.delayed(const Duration(seconds: 2), () {
+      return true;
+    });
+    return true;
+  }
+
+  /// 页面架构
+  Widget mainView(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: _onRefresh,
+            child: SingleChildScrollView(child: UserWrap()),
+          ),
+        )
+      ],
     );
   }
 }

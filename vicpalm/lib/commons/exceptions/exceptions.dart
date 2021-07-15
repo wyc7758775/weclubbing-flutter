@@ -54,21 +54,7 @@ class ResponseUnauthorizedErrorException implements Exception {
   String toString() => message;
 }
 
-/// 返回数据异常
-class ResponseDataErrorException implements Exception {
-  /// 构造
-  ResponseDataErrorException({
-    required this.message,
-  });
-
-  /// 错误消息
-  final String message;
-
-  @override
-  String toString() => message;
-}
-
-/// 返回数据异常
+/// 未知异常
 class UnknownErrorException implements Exception {
   /// 构造
   UnknownErrorException({

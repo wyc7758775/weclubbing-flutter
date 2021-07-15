@@ -14,17 +14,33 @@ class _UserApis implements UserApis {
   String? baseUrl;
 
   @override
-  Future<UserInfoResponseModel> getUserInfo(userId) async {
+  Future<ApiClientResult<UserInfoResponseData>> getUserInfo(userId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'userId': userId};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<UserInfoResponseModel>(
+        _setStreamType<ApiClientResult<UserInfoResponseData>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/remote/personal/info',
+                .compose(_dio.options, '/remote/personal/info/detail',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = UserInfoResponseModel.fromJson(_result.data!);
+    final value = ApiClientResult<UserInfoResponseData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<MerchantInfoResponseData>> getMerchantInfo() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<MerchantInfoResponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/merchant/info/audit',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<MerchantInfoResponseData>.fromJson(_result.data!);
     return value;
   }
 

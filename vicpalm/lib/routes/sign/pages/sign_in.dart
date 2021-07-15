@@ -11,7 +11,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_request_model.dart';
 
 /// 登录界面
 @GetXRouteGetPage(name: SignPageKeys.signIn, binding: SignBinding)
@@ -26,10 +25,8 @@ class SignInPage extends GetView<SignController> {
   void signIn() {
     if (!_signController.isSignIn) {
       _signController.signInWithUsernameAndPassword(
-        SignInRequestModel(
-          username: '18074927355',
-          password: 'lifehale1993',
-        ),
+        '18933333333',
+        '123456',
       );
     } else {
       Get.toNamed<dynamic>(UserPageKeys.user);
@@ -62,8 +59,8 @@ class SignInPage extends GetView<SignController> {
                   () => Text(
                     // 'sign_in'.tr,
                     (_signController.isSignIn &&
-                            _userController.userInfo.value.id != null
-                        ? _userController.userInfo.value.nickname
+                            _userController.userInfo.id != null
+                        ? _userController.userInfo.nickname
                         : 'sign_in'.tr)!,
                   ),
                 )),

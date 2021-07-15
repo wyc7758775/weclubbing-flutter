@@ -12,7 +12,10 @@ analyzer:
     - resources/**
     - '**/*.g.dart'
     - '**/*.gr.dart'
-    - '**/*.get_x_route.dart'
+    - '**/*.get_x_route.*'
+    - '**/gen/**'
+    - '**/generated/**'
+    - '**/iconfont.dart'
   strong-mode:
     implicit-casts: false
     implicit-dynamic: false

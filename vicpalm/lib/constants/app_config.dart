@@ -23,7 +23,7 @@ class AppConfig {
   static const String appDescription = 'weclubbing';
 
   /// 区分app和小程序标识
-  static const client = 'dart';
+  static const client = 'dart.flutter';
 
   /// 区分平台标识
   static String platform = Platform.operatingSystem;

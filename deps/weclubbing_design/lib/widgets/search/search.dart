@@ -34,6 +34,9 @@ class DSSearch extends StatefulWidget {
   /// 值回调
   Function(String)? onChange;
 
+  /// 文本框是否可用
+  bool enable;
+
   ///
   DSSearch({
     Key? key,
@@ -47,6 +50,7 @@ class DSSearch extends StatefulWidget {
     this.rightIcon,
     this.value = "",
     this.onChange,
+    this.enable = true,
   }) : super(key: key);
 
   @override
@@ -149,6 +153,7 @@ class _DSSearchState extends State<DSSearch> {
               constraints: BoxConstraints(maxWidth: maxWidth),
               child: IntrinsicWidth(
                 child: TextField(
+                  enabled: widget.enable,
                   controller: controller,
                   decoration: InputDecoration(
                     border:
@@ -169,6 +174,9 @@ class _DSSearchState extends State<DSSearch> {
               InkWell(
                 onTap: () {
                   controller.clear();
+                  if(widget.onChange != null){
+                    widget.onChange!(controller.text);
+                  }
                   setState(() {});
                 },
                 child: Container(
@@ -201,6 +209,7 @@ class _DSSearchState extends State<DSSearch> {
           ),
         Expanded(
           child: TextField(
+            enabled: widget.enable,
             controller: controller,
             decoration: InputDecoration(
               border: const OutlineInputBorder(borderSide: BorderSide.none),

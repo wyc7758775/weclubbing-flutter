@@ -7,7 +7,7 @@ import 'package:random_string/random_string.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 权限拦截器
@@ -19,7 +19,7 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
   ) {
     final _isSignRegistered = Get.isRegistered<SignController>();
     SignController? _signController;
-    SignInModel? _sign;
+    SignInResponseData? _sign;
     if (_isSignRegistered) {
       _signController = Get.find<SignController>();
       _sign = _signController.signInData.value;
@@ -30,7 +30,9 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
         _sign.principal != null) {
       // 参数
       options.queryParameters["nonce"] = randomNumeric(32);
+      options.queryParameters["principalId"] = _sign.principalId;
       options.queryParameters["principal"] = _sign.principal;
+      options.queryParameters["safety"] = _sign.safety ?? 'safety';
       options.queryParameters["timestamp"] =
           DateTime.now().millisecondsSinceEpoch.toString();
 
