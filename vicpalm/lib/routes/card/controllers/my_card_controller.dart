@@ -5,6 +5,20 @@ class MyCardController extends GetxController {
   /// 初始化
   MyCardController();
 
+  ///
+  double? dropDownMenuTop;
+
+  ///
+  final _isShow = false.obs;
+
+  ///
+  bool get isShow => _isShow.value;
+
+  ///
+  set isShow(bool value) {
+    _isShow(value);
+  }
+
   /// 是否显示遮罩
   final _isMask = false.obs;
 
