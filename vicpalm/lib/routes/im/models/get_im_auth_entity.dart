@@ -21,7 +21,7 @@ class GetImAuthData with JsonConvert<GetImAuthData> {
   String? userId;
 
   ///
-  // dynamic? password;
+  String? password;
 
   ///
   String? nickname;

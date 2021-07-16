@@ -9,6 +9,9 @@ getImAuthDataFromJson(GetImAuthData data, Map<String, dynamic> json) {
 	if (json['userId'] != null) {
 		data.userId = json['userId'].toString();
 	}
+	if (json['password'] != null) {
+		data.password = json['password'].toString();
+	}
 	if (json['nickname'] != null) {
 		data.nickname = json['nickname'].toString();
 	}
@@ -34,6 +37,7 @@ Map<String, dynamic> getImAuthDataToJson(GetImAuthData entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['status'] = entity.status;
 	data['userId'] = entity.userId;
+	data['password'] = entity.password;
 	data['nickname'] = entity.nickname;
 	data['phone'] = entity.phone;
 	data['headimg'] = entity.headimg;
