@@ -94,9 +94,7 @@ class CardHomeTabPage extends GetView<HomeTabController> {
                     flex: 0,
                     child: DSTouchable(
 
-                      onPress: () {
-                        Get.toNamed<dynamic>(CardPageKeys.browsingRecords);
-                      },
+
                       onLongPress: (){
                         Get.toNamed<dynamic>(SettingPageKeys.setting);
                       },
