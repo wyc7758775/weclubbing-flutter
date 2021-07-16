@@ -80,7 +80,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ///移除购物车  商品
   Future<bool> removeCommodity() async {
     await getShoppingCartList();
-    print(_dataList);
+    // print(_dataList);
     return true;
   }
 
