@@ -1,17 +1,20 @@
 
 
 
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/retrieve_psw_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/psw_change_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/retrieve_psw_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-
+@GetXRouteGetPage(name: SettingPageKeys.pswRetrieve,binding: RetrievePswPageBinding)
 class RetrievePswPage extends GetView<dynamic> {
   // const ({Key? key}) : super(key: key);
-  final _retrievePswController = Get.put(RetrievePswController());
+  final _retrievePswController =  Get.find<RetrievePswController>();
   static const list = ['认证手机','请输入验证码','请输入登录密码','请输入确认密码','重置密码'];
 
 
@@ -33,7 +36,10 @@ class RetrievePswPage extends GetView<dynamic> {
               // Navigator.pushAndRemoveUntil<dynamic>(context, MaterialPageRoute<dynamic>(builder: (context) => UserInfoPage()), (route) => route == null),
               // Navigator.pop(context, "我是返回值"),
             // Navigator.popUntil(context,  ModalRoute.withName('/settingPage')),
-Get.back<dynamic>(id: 2),
+// Get.back<dynamic>(id: 2),
+//             Navigator.popUntil(context, ModalRoute.withName("PswChangePageName")),
+//             Navigator.pushAndRemoveUntil(newRoute, ModalRoute.withName("PswChangePageName")),
+          Get.back<dynamic>(),
           // Navigator.of(context)..pop()..pop();
         ),
         shadowColor: Colors.white,
@@ -84,7 +90,11 @@ Get.back<dynamic>(id: 2),
                         child: ElevatedButton(
                           // color: Colors.blue,
                           onPressed: () =>
-                              Navigator.pop(context, "我是返回值"),
+                              // Navigator.pop(context, "我是返回值"),
+
+                            // Get.offAndToNamed<dynamic>(SettingPageKeys.setting),
+                            // Navigator.popUntil(context,  ModalRoute.withName(SettingPageKeys.setting)),
+                            Get.offAndToNamed<dynamic>(SettingPageKeys.setting),
                           child: Text(list[index],
                               style: const TextStyle(
                                   color: Colors.white, fontSize: 14.0)),

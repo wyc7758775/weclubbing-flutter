@@ -1,3 +1,5 @@
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/user_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/nick_change_page.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,15 +13,13 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
+@GetXRouteGetPage(name: SettingPageKeys.info,binding: UserInfoPageBinding)
 class UserInfoPage extends GetView<dynamic> {
   // const UserInfoPage({Key? key}) : super(key: key);
   /// 基本信息控制器
-  final _userInfoController = Get.put(UserInfoController());
-
+  // final _userInfoController = Get.put(UserInfoController());
+  final _userInfoController = Get.find<UserInfoController>();
   static const list = ['头像', '昵称', '性别', '生日', '简介', '', '保存'];
-
-
-  // var age = "";
 
   @override
   Widget build(BuildContext context) {
@@ -377,12 +377,15 @@ class UserInfoPage extends GetView<dynamic> {
       //   ),
       // );
 
-      String? result = await Navigator.push(
-        context, new MaterialPageRoute<String>(builder: (context) {
-        return NickChangePage(name: "name");
-      }, maintainState: false),);
+      // String? result = await Navigator.push(
+      //   context, new MaterialPageRoute<String>(builder: (context) {
+      //   return NickChangePage(name: "name");
+      // }, maintainState: false),);
+      //
+      // print(result);
 
-      print(result);
+      Get.toNamed<dynamic>(SettingPageKeys.nickName,parameters:{"name":"nickName"});
+
     } else if (index == 2) {
       DSActionSheet.show(
           actions: [

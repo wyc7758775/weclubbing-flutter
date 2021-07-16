@@ -1,10 +1,15 @@
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
-
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+@GetXRouteGetPage(name: SettingPageKeys.nickName)
 class NickChangePage extends GetView<dynamic> {
 
-  const NickChangePage({Key? key,required this.name}) : super(key: key);
-  final String name;
+  // NickChangePage({Key? key,required this.dic}) : super(key: key);
+  // final Map<String, String> dic ;
+
+  Map<String, dynamic> dic = Get.parameters;
   static const list = ['','确认'];
  static final GlobalKey tfKey = GlobalKey();
 
@@ -111,7 +116,7 @@ class NickChangePage extends GetView<dynamic> {
                                     // key: tfKey ,
                                     maxLength:12,
                                     decoration: InputDecoration(
-                                      hintText: this.name,
+                                      hintText: this.dic["name"] as String,
                                       border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(5.0),
                                           borderSide: BorderSide()),

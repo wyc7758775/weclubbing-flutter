@@ -22,6 +22,7 @@ class PageWidget extends StatelessWidget {
     this.drawer,
     this.resizeToAvoidBottomInset,
     this.onWillPop,
+    this.bottomNavigationBar,
   }) : super(key: key);
 
   BuildContext? mContext;
@@ -64,6 +65,9 @@ class PageWidget extends StatelessWidget {
 
   /// 返回触发
   Function? onWillPop;
+
+  /// 导航栏
+  Widget? bottomNavigationBar;
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +130,9 @@ class PageWidget extends StatelessWidget {
             child: SafeArea(
               child: body,
             ),
-          )),
+          ),
+        bottomNavigationBar: bottomNavigationBar,
+      ),
     );
   }
 

@@ -1,3 +1,5 @@
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/psw_change_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/psw_change_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/retrieve_psw_page.dart';
 import 'package:flutter/material.dart';
@@ -6,11 +8,12 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-
+@GetXRouteGetPage(name: SettingPageKeys.pswChange,binding: PswChangePageBinding)
 class PswChangePage extends GetView<dynamic> {
   // const PswChangePage({Key? key}) : super(key: key);
-  final _pswChangeController = Get.put(PswChangeController());
+  final _pswChangeController = Get.find<PswChangeController>();
   static const list = ['原登录密码','新登录密码','确认密码','修改密码'];
   @override
   Widget build(BuildContext context) {
@@ -34,8 +37,8 @@ class PswChangePage extends GetView<dynamic> {
               crossAxisAlignment:CrossAxisAlignment.center,
               children: [InkWell(
             onTap: (){
-              Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => RetrievePswPage()));
-
+              // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => RetrievePswPage()));
+              Get.toNamed<dynamic>(SettingPageKeys.pswRetrieve);
             },
             child:const Text("找回密码",style: TextStyle(
               color: Colors.black,//设置字体颜色

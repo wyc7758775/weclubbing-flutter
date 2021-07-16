@@ -1,6 +1,7 @@
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/psw_change_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/user_info_page.dart';
-// import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -8,9 +9,11 @@ import 'package:com_weclubbing_vicpalm/routes/setting/setting_controller.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+
+@GetXRouteGetPage(name: SettingPageKeys.setting,binding: SettingPageBinding)
 class SettingPage extends GetView<dynamic> {
   /// 设置控制器
-  final _settingController = Get.put(SettingController());
+  final _settingController = Get.find<SettingController>();
 
   // final _login = Get.put(SignController);
 
@@ -35,18 +38,29 @@ class SettingPage extends GetView<dynamic> {
     print(index);
 
     if (index==0){
-      Navigator.push<dynamic>(
-        context,
-        MaterialPageRoute<dynamic>(
-          settings: const RouteSettings(name: "UserInfoPageName"),
-          builder: (v){
-            return UserInfoPage();
-          },
-        ),
-      );
+      // Navigator.push<dynamic>(
+      //   context,
+      //   MaterialPageRoute<dynamic>(
+      //     settings: const RouteSettings(name: "UserInfoPageName"),
+      //     builder: (v){
+      //       return UserInfoPage();
+      //     },
+      //   ),
+      // );
+      Get.toNamed<dynamic>(SettingPageKeys.info);
       // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => UserInfoPage()));
     }else if (index==1){
-      Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => PswChangePage()));
+      // Navigator.push<dynamic>(
+      //   context,
+      //   MaterialPageRoute<dynamic>(
+      //     settings: const RouteSettings(name: "PswChangePageName"),
+      //     builder: (v){
+      //       return PswChangePage();
+      //     },
+      //   ),
+      // );
+      // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => PswChangePage()));
+      Get.toNamed<dynamic>(SettingPageKeys.pswChange);
     }
 
     }
