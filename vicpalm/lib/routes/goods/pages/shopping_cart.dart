@@ -18,8 +18,8 @@ class ShoppingCart extends StatefulWidget {
 }
 
 class _ShoppingCartState extends State<ShoppingCart> {
-  final ShoppingCartController _shoppingCartController =
-      Get.put(ShoppingCartController());
+  ///控制器
+  final _shoppingCartController = Get.put(ShoppingCartController());
 
   @override
   Widget build(BuildContext context) {
@@ -112,75 +112,93 @@ class _ShoppingCartState extends State<ShoppingCart> {
         return Obx(() {
           final List list =
               _shoppingCartController.dataList[index]["list"]! as List;
-          return Container(
-            margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
-            decoration: BoxDecoration(
-                color: DSColors.white,
-                borderRadius: BorderRadius.circular(20.0)),
-            child: Column(
-              children: [
-                Row(
+          return Column(
+            children: [
+              Container(
+                margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
+                decoration: BoxDecoration(
+                    color: DSColors.white,
+                    borderRadius: BorderRadius.circular(20.0)),
+                child: Column(
                   children: [
-                    SizedBox(
-                      width: 50,
-                      child: DSCheckbox(
-                        value: _shoppingCartController.dataList[index]["tag"]!
-                            as bool,
-                        onChanged: (val) {
-                          _shoppingCartController.titleSelect(val!, index);
-                        },
-                      ),
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 50,
+                          child: DSCheckbox(
+                            value: _shoppingCartController.dataList[index]
+                                ["tag"]! as bool,
+                            onChanged: (val) {
+                              _shoppingCartController.titleSelect(val!, index);
+                            },
+                          ),
+                        ),
+                        Container(
+                          width: 20,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            borderRadius:
+                                BorderRadius.circular(5), //实现圆形图片的方式一：   有些麻烦
+                            image: const DecorationImage(
+                                image: NetworkImage(
+                                    "https://www.itying.com/images/flutter/2.png"),
+                                fit: BoxFit.cover //铺满全屏
+                                ),
+                          ),
+                        ),
+                        DSText(
+                          data: _shoppingCartController.dataList[index]
+                              .toString(),
+                        )
+                      ],
                     ),
-                    Container(
-                      width: 20,
-                      height: 20,
-                      decoration: BoxDecoration(
-                        borderRadius:
-                            BorderRadius.circular(5), //实现圆形图片的方式一：   有些麻烦
-                        image: const DecorationImage(
-                            image: NetworkImage(
-                                "https://www.itying.com/images/flutter/2.png"),
-                            fit: BoxFit.cover //铺满全屏
-                            ),
-                      ),
-                    ),
-                    DSText(
-                      data: _shoppingCartController.dataList[index].toString(),
-                    )
+                    MediaQuery.removePadding(
+                        context: context,
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: list.length,
+                          padding: const EdgeInsets.only(top: 10, bottom: 10),
+                          itemBuilder: (BuildContext context, int i) {
+                            return Row(
+                              children: [
+                                SizedBox(
+                                  width: 50,
+                                  child: DSCheckbox(
+                                    value:
+                                        (_shoppingCartController.dataList[index]
+                                            ["list"]! as List)[i] as bool,
+                                    onChanged: (val) {
+                                      _shoppingCartController.selectOne(
+                                          val!, index, i);
+                                    },
+                                  ),
+                                ),
+                                _merchant(),
+                              ],
+                            );
+                          },
+                        )),
                   ],
                 ),
-                MediaQuery.removePadding(
-                    context: context,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: list.length,
-                      padding: const EdgeInsets.only(top: 10, bottom: 10),
-                      itemBuilder: (BuildContext context, int i) {
-                        return Row(
-                          children: [
-                            SizedBox(
-                              width: 50,
-                              child: DSCheckbox(
-                                value: (_shoppingCartController.dataList[index]
-                                    ["list"]! as List)[i] as bool,
-                                onChanged: (val) {
-                                  _shoppingCartController.selectOne(
-                                      val!, index, i);
-                                },
-                              ),
-                            ),
-                            _merchant(),
-                          ],
-                        );
-                      },
-                    )),
-              ],
-            ),
+              ),
+              getFit(index),
+            ],
           );
         });
       },
     );
+  }
+
+  ///底部空间，listview滑到底后显示
+  Widget getFit(int index) {
+    if (_shoppingCartController.dataList.length - 1 == index) {
+      return Container(
+        height: 20,
+      );
+    } else {
+      return Container();
+    }
   }
 
   ///右下角结算模块

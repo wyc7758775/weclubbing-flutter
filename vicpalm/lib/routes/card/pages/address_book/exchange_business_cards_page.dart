@@ -24,11 +24,12 @@ class _ExchangeBusinessCardsPageState extends State<ExchangeBusinessCardsPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "名片交换记录",
-      leading: const Icon(
-        Icons.arrow_back_ios,
-        color: Colors.black,
-        size: 18,
-      ),
+      // leading: const Icon(
+      //   Icons.arrow_back_ios,
+      //   color: Colors.black,
+      //   size: 18,
+      // ),
+      leadingColor: Colors.black,
       appBarColor: DSColors.white,
       titleStyle: TextStyle(
         color: DSColors.black,
