@@ -11,5 +11,13 @@ class SettingPageKeys {
   static const String pswRetrieve = '/PswRetrieve';
   ///昵称页面
   static const String nickName = '/NickName';
+  ///设置支付密码页面
+  static const String payPswSet = '/PayPswSet';
+  ///重置支付密码页面
+  static const String payPswRetrieve = '/PayPswRetrieve';
+  ///认证中心页面
+  static const String authenticationCenter = '/AuthenticationCenter';
+  ///使用手册页面
+  static const String instructionManual = '/InstructionManual';
 
 }

@@ -2,16 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_iconfont_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/message/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/home_tab_page.dart';
 
 /// 控制器
-class HomeController extends GetxController with HomeService {
+class HomeController extends GetxController {
   /// 构造
   HomeController();
 
@@ -22,7 +20,7 @@ class HomeController extends GetxController with HomeService {
   final List<Widget> tabBarViewList = [
     HomeTabPage(),
     CardHomeTabPage(),
-    MessageHomeTabPage(),
+    IMHomeTabPage(),
     UserHomeTabPage(),
     HomeTabIconfontPage(),
   ].obs;
@@ -37,14 +35,7 @@ class HomeController extends GetxController with HomeService {
   ].obs;
 
   /// 初始化
-  Future<void> init() async {
-    getCachedAdvertList();
-    getCachedRecommendMerchantList();
-    await Future.wait([
-      getAdvertList(),
-      getRecommendMerchantList(),
-    ]);
-  }
+  Future<void> init() async {}
 
   /// 初始化
   @override

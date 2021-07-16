@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:random_string/random_string.dart';
@@ -22,11 +21,13 @@ mixin AppService {
 
   /// 回话id
   String get ssdid => _ssdid.value;
-  final _ssdid = ''.obs;
+  final _ssdid =
+      (AppCacheKeys.ssdidCacheKey.cacheKeyFromCache ?? const Uuid().v4()).obs;
 
   /// 随机16位salt字符串
   String get salt16 => _salt16.value;
-  final _salt16 = ''.obs;
+  final _salt16 =
+      (AppCacheKeys.salt16CacheKey.cacheKeyFromCache ?? randomNumeric(16)).obs;
 
   /// 根据salt16自动生成加密控制器
   encrypt.Encrypter get salt16Encryptor {
@@ -39,7 +40,10 @@ mixin AppService {
 
   /// 公钥 modulus exponent
   GetRsaResponseData get rsa => _rsa.value;
-  final _rsa = GetRsaResponseData().obs;
+  final _rsa = (const ApiClientResult<GetRsaResponseData>()
+              .dataFromCache(cacheKey: AppCacheKeys.rsaCacheKey) ??
+          GetRsaResponseData())
+      .obs;
 
   /// 根据rsa自动生成公钥
   RSAPublicKey? get computedRSAPublicKey {
@@ -54,96 +58,60 @@ mixin AppService {
 
   /// 配置
   GetConfigResponseData get config => _config.value;
-  final _config = GetConfigResponseData().obs;
-
-  /// 获取回话id
-  String getAutoSSDID() {
-    String? nextSsdid;
-    try {
-      // 从缓存获取
-      final ssdidFromCache =
-          MMKVStorage().getString(AppCacheKeys.ssdidCacheKey);
-      // 生成并缓存
-      nextSsdid = ssdidFromCache ?? const Uuid().v4();
-      if (nextSsdid != ssdidFromCache) {
-        MMKVStorage().setString(AppCacheKeys.ssdidCacheKey, nextSsdid);
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getAutoSSDID',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    _ssdid(nextSsdid);
-    return nextSsdid!;
-  }
-
-  /// 获取 16 位字符串
-  String getAutoSalt16() {
-    // 从缓存获取
-    final saltFromCache = MMKVStorage().getString(AppCacheKeys.salt16CacheKey);
-    // 生成并缓存
-    final nextSalt16 = saltFromCache ?? randomNumeric(16);
-    MMKVStorage().setString(AppCacheKeys.salt16CacheKey, nextSalt16);
-    _salt16(nextSalt16);
-    return nextSalt16;
-  }
+  final _config = (const ApiClientResult<GetConfigResponseData>()
+              .dataFromCache(cacheKey: AppCacheKeys.configCacheKey) ??
+          GetConfigResponseData())
+      .obs;
 
   /// 获取 rsa
   Future<bool> getAutoRsa() async {
-    GetRsaResponseData? _data;
-    try {
-      // 从缓存获取
-      final _cachedRsaDataString =
-          MMKVStorage().getString(AppCacheKeys.rsaCacheKey);
-      // 序列化
-      if (_cachedRsaDataString != null) {
-        _data = GetRsaResponseData().fromJson(
-          json.decode(_cachedRsaDataString) as Map<String, dynamic>,
-        );
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getAutoRsa from cache',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    try {
-      // 有效判断
-      if (_data == null || _data.exponent == null || _data.modulus == null) {
+    GetRsaResponseData? _data = rsa;
+    bool _valid = false;
+    // 有效判断
+    if (_data.exponent == null || _data.modulus == null) {
+      try {
         // 从服务器获取
         final _result = await _appRepository.getRsa();
         _data = _result.data;
+        _valid =
+            _data != null && _data.modulus != null && _data.exponent != null;
+        if (_valid) {
+          // 更新
+          _rsa(_data);
+          // 缓存
+          _result.toCache(cacheKey: AppCacheKeys.rsaCacheKey);
+        }
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'getAutoRsa',
+          error: error,
+          stackTrace: stackTrace,
+        );
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// 请求配置
+  Future<bool> getConfig() async {
+    try {
+      // 从服务器获取
+      final _result = await _appRepository.getConfig();
+      if (_result.isDataValid) {
+        // 更新
+        _config(_result.data);
+        // 缓存
+        _result.toCache(cacheKey: AppCacheKeys.configCacheKey);
+        return true;
       }
     } catch (error, stackTrace) {
       Logger().debug(
-        'getAutoRsa',
+        'getConfig',
         error: error,
         stackTrace: stackTrace,
       );
     }
-    final _valid =
-        _data != null && _data.modulus != null && _data.exponent != null;
-    if (_valid) {
-      _rsa(_data);
-      // 缓存
-      MMKVStorage().setString(
-        AppCacheKeys.rsaCacheKey,
-        json.encode(_data!.toJson()),
-      );
-    }
-    return _valid;
-  }
-
-  /// 请求配置
-  Future<GetConfigResponseData> getConfig() async {
-    // 从服务器获取
-    final _result = await _appRepository.getConfig();
-    if (_result.isDataValid) {
-      return _result.data!;
-    }
-    return GetConfigResponseData();
+    return false;
   }
 }

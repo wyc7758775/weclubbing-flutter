@@ -1,0 +1,101 @@
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:get/get_state_manager/src/simple/get_view.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/field/field.dart';
+
+@GetXRouteGetPage(name: SettingPageKeys.payPswSet)
+class PayPswSettingPage  extends GetView<dynamic> {
+  const PayPswSettingPage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: Text("设置/重置支付密码",style: TextStyle(
+          color: Colors.black,//设置字体颜色
+          fontSize: 20,//设置字体大小
+        )),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
+          onPressed:() => Navigator.pop(context, "我是返回值"),
+        ),
+        backgroundColor: Colors.white,
+        centerTitle: true,
+      ),
+      body:Column(
+          // crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(height: 88),
+            Text("设置支付密码",
+                style:
+                    const TextStyle(color: Color(0xff37424D), fontSize: 20.0),
+                maxLines: 1,
+                textAlign: TextAlign.center),
+            SizedBox(height: 12),
+            Text("请输入6位数字密码",
+                style:
+                    const TextStyle(color: Color(0xffA0A0A0), fontSize: 14.0),
+                maxLines: 1,
+                textAlign: TextAlign.center),
+            SizedBox(height: 24),
+            Container(
+              margin:EdgeInsets.only(left: 40),
+              color: Colors.white,
+              width: MediaQuery.of(context).size.width-24-24,
+              child: Row(children: [
+            DSField.password(
+              maxLength: 6,
+              value: "",
+            ),
+        ]),
+          ),
+
+            ElevatedButton(
+              // color: Colors.blue,
+                onPressed: (){Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);},
+                // () =>
+                // Navigator.pop(context, "我是返回值"),
+                child: Text("忘记密码",
+                    style: const TextStyle(
+                        color: Color(0xffA0A0A0), fontSize: 12.0),maxLines: 1,textAlign:TextAlign.left ),
+
+                style: ButtonStyle(
+                  backgroundColor:
+                  MaterialStateProperty.all(Colors.white),
+                  //背景颜色
+                  foregroundColor:
+                  MaterialStateProperty.all(Color(0xff2F95FB)),
+                  //字体颜色
+
+                  elevation: MaterialStateProperty.all(0),
+                  //阴影值
+                  textStyle: MaterialStateProperty.all(
+                      TextStyle(fontSize: 8)),
+                  //字体
+                  side: MaterialStateProperty.all(BorderSide(
+                      width: 1, color: Colors.white)),
+                  //边框
+                  shape: MaterialStateProperty.all(
+                      const StadiumBorder(
+                          side: BorderSide(
+                            //设置 界面效果
+                            style: BorderStyle.solid,
+                            color: Color(0xff2F95FB),
+                          ))), //圆角弧度
+                ))
+      ]),
+    );
+  }
+
+
+  void tapAction(int index,BuildContext context) {
+
+    print(index);
+
+  }
+
+
+}

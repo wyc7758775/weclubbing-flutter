@@ -1,8 +1,6 @@
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
-import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
@@ -30,13 +28,7 @@ class HomeTabFirstController extends GetxController with HomeService {
   List<GetProductListResponseDataList> get productList => _productList;
 
   /// 初始化
-  @override
-  void onInit() async {
-    super.onInit();
-    init();
-
-    getCachedAdvertList();
-    getCachedRecommendMerchantList();
+  Future<void> init() async {
     await Future.wait([
       getAdvertList(),
       getRecommendMerchantList(),
@@ -45,7 +37,11 @@ class HomeTabFirstController extends GetxController with HomeService {
   }
 
   /// 初始化
-  Future<void> init() async {}
+  @override
+  Future<void> onInit() async {
+    super.onInit();
+    init();
+  }
 
   /// 设置活动下标
   set currentIndex(int newValue) {
@@ -64,13 +60,11 @@ class HomeTabFirstController extends GetxController with HomeService {
   }
 
   /// 获取商品列表
-  Future<void> getProductListByPage() async{
+  Future<void> getProductListByPage() async {
+    final result = await getProductList(
+        request: GetProductListRequestEntity(pageIndex: productPage.value));
 
-    final result = await getProductList(request: GetProductListRequestEntity(pageIndex: productPage.value));
-
-    GetProductListResponseData? data = result.data;
+    final GetProductListResponseData? data = result.data;
     _productList.assignAll(data!.xList!);
-
   }
-
 }

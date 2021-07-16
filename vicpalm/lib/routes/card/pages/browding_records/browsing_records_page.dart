@@ -29,7 +29,7 @@ class _BrowsingRecordsPageState extends State<BrowsingRecordsPage> {
         appBar: AppBar(
           elevation: 0,
           // backgroundColor: DSColors.white,
-          title: DSText(data: "浏览记录"),
+          title: const DSText(data: "浏览记录"),
           bottom: const TabBar(
             // labelColor: DSColors.color_5ABDFF,
             // indicatorColor: DSColors.color_5ABDFF,

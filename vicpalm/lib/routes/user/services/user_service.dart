@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -17,35 +16,23 @@ mixin UserService {
 
   /// 登录用户详情
   UserInfoResponseData get userInfo => _userInfo.value;
-  final _userInfo = UserInfoResponseData().obs;
+  final _userInfo = (const ApiClientResult<UserInfoResponseData>()
+              .dataFromCache(cacheKey: UserCacheKeys.userInfoCacheKey) ??
+          UserInfoResponseData())
+      .obs;
 
   /// 登录用户企业详情
   MerchantInfoResponseData get merchantInfo => _merchantInfo.value;
-  final _merchantInfo = MerchantInfoResponseData().obs;
+  final _merchantInfo = (const ApiClientResult<MerchantInfoResponseData>()
+              .dataFromCache(cacheKey: UserCacheKeys.userInfoCacheKey) ??
+          MerchantInfoResponseData())
+      .obs;
 
-  /// 从缓存获取登录用户信息
-  Future<void> getUserInfoFromCacheAndRemote() async {
-    try {
-      final jsonString =
-          MMKVStorage().getString(UserCacheKeys.userInfoCacheKey);
-      if (jsonString != null) {
-        UserInfoResponseData _data;
-        _data = UserInfoResponseData().fromJson(
-          json.decode(jsonString) as Map<String, dynamic>,
-        );
-        // 更新
-        _userInfo(_data);
-        if (_data.id != null) {
-          // 从服务器获取最新登录用户信息
-          getUserInfoById(_data.id!);
-        }
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getUserInfoFromCacheAndRemote',
-        error: error,
-        stackTrace: stackTrace,
-      );
+  /// 获取登录用户信息
+  Future<void> getUserInfo() async {
+    if (userInfo.id != null) {
+      // 从服务器获取最新登录用户信息
+      getUserInfoById(userInfo.id!);
     }
   }
 
@@ -59,7 +46,7 @@ mixin UserService {
         // 更新
         _userInfo(_data.data);
         // 缓存
-        cacheUserInfo(_data.data!);
+        _data.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
         // 获取企业数据
         getMerchantInfo();
         return _data.data!;
@@ -74,37 +61,10 @@ mixin UserService {
     return null;
   }
 
-  /// 缓存登录用户信息
-  bool cacheUserInfo(UserInfoResponseData data) {
-    try {
-      return MMKVStorage().setString(
-        UserCacheKeys.userInfoCacheKey,
-        json.encode(data.toJson()),
-      );
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'cacheUserInfo',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
-  }
-
   /// 删除缓存登录用户信息
-  bool deleteCachedUserInfo() {
-    try {
-      _userInfo(UserInfoResponseData());
-      MMKVStorage().removeValue(UserCacheKeys.userInfoCacheKey);
-      return true;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'deleteCachedUserInfo',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
+  void deleteCachedUserInfo() {
+    _userInfo(UserInfoResponseData());
+    UserCacheKeys.userInfoCacheKey.cacheKeyRemoveCache;
   }
 
   /// 获取登录用户企业信息
@@ -118,7 +78,7 @@ mixin UserService {
         // 更新
         _merchantInfo(_data.data);
         // 缓存
-        cacheMerchantInfo(_data.data!);
+        _data.toCache(cacheKey: UserCacheKeys.merchantInfoCacheKey);
         return true;
       }
     } catch (error, stackTrace) {
@@ -133,36 +93,9 @@ mixin UserService {
     return false;
   }
 
-  /// 缓存登录用户信息
-  bool cacheMerchantInfo(MerchantInfoResponseData data) {
-    try {
-      return MMKVStorage().setString(
-        UserCacheKeys.merchantInfoCacheKey,
-        json.encode(data.toJson()),
-      );
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'cacheMerchantInfo',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
-  }
-
   /// 删除缓存登录用户信息
-  bool deleteCachedMerchantInfo() {
-    try {
-      _merchantInfo(MerchantInfoResponseData());
-      MMKVStorage().removeValue(UserCacheKeys.merchantInfoCacheKey);
-      return true;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'deleteCachedMerchantInfo',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
+  void deleteCachedMerchantInfo() {
+    _merchantInfo(MerchantInfoResponseData());
+    UserCacheKeys.merchantInfoCacheKey.cacheKeyRemoveCache;
   }
 }

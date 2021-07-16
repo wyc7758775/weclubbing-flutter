@@ -190,8 +190,7 @@ class UserInfoPage extends GetView<dynamic> {
                                               .substring(
                                               0, 10),
                                           style: TextStyle(
-                                            color: Colors
-                                                .black, //设置字体颜色
+                                            color: Color(0xffA0A0A0), //设置字体颜色
                                             fontSize:
                                             14, //设置字体大小
                                           ));
@@ -204,8 +203,7 @@ class UserInfoPage extends GetView<dynamic> {
                                               .value,
                                           style:
                                           TextStyle(
-                                            color: Colors
-                                                .black, //设置字体颜色
+                                            color: Color(0xffA0A0A0), //设置字体颜色
                                             fontSize:
                                             14, //设置字体大小
                                           ));
@@ -221,8 +219,7 @@ class UserInfoPage extends GetView<dynamic> {
                                             : list[index]
                                             .toString(),
                                         style: TextStyle(
-                                          color: Colors
-                                              .black, //设置字体颜色
+                                          color: Color(0xffA0A0A0), //设置字体颜色
                                           fontSize:
                                           14, //设置字体大小
                                         ))),
@@ -236,7 +233,7 @@ class UserInfoPage extends GetView<dynamic> {
                                           : 1.0,
                                       child: const Icon(
                                         Icons.arrow_forward_ios,
-                                        color: Colors.black,
+                                        color: Color(0xffcdcdcd),
                                         size: 12.0,
                                         semanticLabel:
                                         'Text to announce in accessibility modes',
