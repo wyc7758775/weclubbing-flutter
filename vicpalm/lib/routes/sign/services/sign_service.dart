@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:weclubbing_storage/weclubbing_storage.dart';
@@ -27,20 +26,24 @@ mixin SignService {
   final _signRepository = SignRepository();
 
   /// 登录数据
-  final signInData = SignInResponseData().obs;
+  SignInResponseData get signInData => _signInData.value;
+  final _signInData = (const ApiClientResult<SignInResponseData>()
+              .dataFromCache(cacheKey: SignCacheKeys.signInCacheKey) ??
+          SignInResponseData())
+      .obs;
 
   /// 是否登录
   bool get isSignIn {
-    return signInData.value.id != null;
+    return signInData.id != null;
   }
 
   /// 登录数据解密后得到salt
   String? get decryptedSalt {
-    if (signInData.value.salt == null) {
+    if (signInData.salt == null) {
       return null;
     }
     final encryptor = _appController.salt16Encryptor;
-    final encrypted = encrypt.Encrypted.fromBase64(signInData.value.salt!);
+    final encrypted = encrypt.Encrypted.fromBase64(signInData.salt!);
     return encryptor.decrypt(
       encrypted,
       iv: encrypt.IV.fromUtf8(_appController.salt16),
@@ -87,17 +90,17 @@ mixin SignService {
           _data.data!.salt != null &&
           _data.data!.principal != null) {
         // 更新
-        signInData(_data.data);
+        _signInData(_data.data);
         // 获取用户详情
         final _result = await _userController.getUserInfoById(_data.data!.id!);
         // 获取详情失败，登录失败
         if (_result == null) {
           /// 重置
-          signInData(SignInResponseData());
+          _signInData(SignInResponseData());
           return false;
         }
         // 缓存
-        cacheSignInData(_data.data!);
+        _data.toCache(cacheKey: SignCacheKeys.signInCacheKey);
         return true;
       }
     } catch (error, stackTrace) {
@@ -110,68 +113,11 @@ mixin SignService {
     return false;
   }
 
-  /// 获取缓存的登录信息
-  SignInResponseData? getSignInDataFromCache() {
-    try {
-      // 从缓存获取
-      final jsonString = MMKVStorage().getString(SignCacheKeys.signInCacheKey);
-      SignInResponseData? _data;
-      // 序列化
-      if (jsonString != null) {
-        _data = SignInResponseData().fromJson(
-          json.decode(jsonString) as Map<String, dynamic>,
-        );
-      }
-      // 有效判断
-      if (_data != null && _data.id != null) {
-        // 更新
-        signInData(_data);
-        return _data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getSignInDataFromCache',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return null;
-  }
-
-  /// 缓存登录信息
-  bool cacheSignInData(
-    SignInResponseData data,
-  ) {
-    try {
-      return MMKVStorage().setString(
-        SignCacheKeys.signInCacheKey,
-        json.encode(data.toJson()),
-      );
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'cacheSignInData',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
-  }
-
   /// 删除缓存登录信息
-  bool deleteSignInData() {
-    try {
-      // 更新
-      signInData(SignInResponseData());
-      // 删除缓存
-      MMKVStorage().removeValue(SignCacheKeys.signInCacheKey);
-      return true;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'deleteSignInData',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
+  void deleteSignInData() {
+    // 更新
+    _signInData(SignInResponseData());
+    // 删除缓存
+    SignCacheKeys.signInCacheKey.cacheKeyRemoveCache;
   }
 }

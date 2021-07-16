@@ -1,10 +1,15 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import '../widgets/profile-image.dart';
 import '../widgets/grid-title.dart';
+import '../controllers/user_grid_controller.dart';
 
-/// 我的UI组件骨架
-class UserWrap extends StatelessWidget {
+/// 工作台骨架
+class UserWrap extends GetView<UserWrapController> {
+  /// 控制器
+  final _userWrapController = Get.put(UserWrapController());
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -23,9 +28,10 @@ class UserWrap extends StatelessWidget {
       buildUserInfo(context),
       buildMyStore(context),
       buildMyIncome(context),
-      buildMyIncome(context),
-      buildMyIncome(context),
-      buildMyIncome(context)
+      buildSprese(context),
+      buildHelp(context),
+      buildMarket(context),
+      buildSolution(context)
     ];
   }
 
@@ -103,7 +109,7 @@ class UserWrap extends StatelessWidget {
       ),
       DSGridItem(
         text: "文字",
-        badge: "Hot",
+        badge: "",
         icon: DSIcons.photoO,
         onPress: handlePress,
       ),
@@ -121,30 +127,50 @@ class UserWrap extends StatelessWidget {
     return GridHasTitle(
       title: '我的店铺',
       subName: '进入主页',
-      children: renderMyStore(),
+      children: _userWrapController.iconInMyStore(),
     );
   }
 
-  /// 我的收益
+  /// 我的订单
   Widget buildMyIncome(BuildContext context) {
-    return GridHasTitle();
+    return GridHasTitle(
+      title: '我的订单',
+      subName: '全部订单',
+      columnNum: 5,
+      children: _userWrapController.iconInOrder(),
+    );
   }
 
-  /// 我的订单
-
   /// 我的推广
-
-  /// 分店管理
-
-  /// 企业切换
-
-  /// 客户数据 By 企业角色
-
-  /// 人员管理 By 企业角色
+  Widget buildSprese(BuildContext context) {
+    return GridHasTitle(
+      title: '我的推广',
+      columnNum: 2,
+      children: _userWrapController.iconInSprese(),
+    );
+  }
 
   /// 帮助中心
+  Widget buildHelp(BuildContext context) {
+    return GridHasTitle(
+      title: '帮助中心',
+      children: _userWrapController.iconInHelp(),
+    );
+  }
 
-  /// 资询广场
+  /// 资讯广场
+  Widget buildMarket(BuildContext context) {
+    return GridHasTitle(
+      title: '我的推广',
+      children: _userWrapController.iconInMarket(),
+    );
+  }
 
   /// 解决方案
+  Widget buildSolution(BuildContext context) {
+    return GridHasTitle(
+      title: '我的推广',
+      children: _userWrapController.iconInSolution(),
+    );
+  }
 }

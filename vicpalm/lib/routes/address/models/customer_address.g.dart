@@ -1,33 +1,31 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'customer_address_response.dart';
+part of 'customer_address.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-CustomerAddressResponse _$CustomerAddressResponseFromJson(
-    Map<String, dynamic> json) {
-  return CustomerAddressResponse(
-    json['id'] as String,
-    json['status'] as int,
-    json['userCode'] as String,
-    json['address'] as String,
-    json['provinceName'] as String,
-    json['provinceCode'] as String,
-    json['cityName'] as String,
-    json['cityCode'] as String,
-    json['areaName'] as String,
-    json['areaCode'] as String,
-    json['phone'] as String,
-    json['linkman'] as String,
-    json['isDefault'] as int,
-    json['isDefaultEnum'] as String,
+CustomerAddress _$CustomerAddressFromJson(Map<String, dynamic> json) {
+  return CustomerAddress(
+    json['id'] as String?,
+    json['status'] as int?,
+    json['userCode'] as String?,
+    json['address'] as String?,
+    json['provinceName'] as String?,
+    json['provinceCode'] as String?,
+    json['cityName'] as String?,
+    json['cityCode'] as String?,
+    json['areaName'] as String?,
+    json['areaCode'] as String?,
+    json['phone'] as String?,
+    json['linkman'] as String?,
+    json['isDefault'] as int?,
+    json['isDefaultEnum'] as String?,
   );
 }
 
-Map<String, dynamic> _$CustomerAddressResponseToJson(
-        CustomerAddressResponse instance) =>
+Map<String, dynamic> _$CustomerAddressToJson(CustomerAddress instance) =>
     <String, dynamic>{
       'id': instance.id,
       'status': instance.status,
