@@ -9,6 +9,7 @@ class GridHasTitle extends StatefulWidget {
     Key? key,
     this.title = '标题',
     this.subName,
+    this.columnNum = 4,
     this.children = const <DSGridItem>[],
   }) : super(key: key);
 
@@ -20,6 +21,10 @@ class GridHasTitle extends StatefulWidget {
 
   /// 副标题
   final String? subName;
+
+  /// 几列表
+  final int columnNum;
+
   @override
   _GridHasTitleState createState() => _GridHasTitleState();
 }
@@ -64,12 +69,15 @@ class _GridHasTitleState extends State<GridHasTitle> {
 
   /// grid标题导航
   Widget subNameWidget(BuildContext context) {
+    if (widget.subName == null) {
+      return Container();
+    }
     return DSTouchable(
         onPress: handlePress,
         child: Row(
           children: [
             DSText(
-              data: widget.subName ?? '副标题',
+              data: widget.subName,
               style: const TextStyle(color: Color(0x858C96ff)),
             ),
             const Icon(Icons.arrow_forward_ios,
@@ -86,7 +94,8 @@ class _GridHasTitleState extends State<GridHasTitle> {
     final _children = [...widget.children];
     // final _children = renderMyStore();
     return DSGrid(
-      square: true,
+      // square: true,
+      columnNum: widget.columnNum,
       children: _children,
     );
   }
