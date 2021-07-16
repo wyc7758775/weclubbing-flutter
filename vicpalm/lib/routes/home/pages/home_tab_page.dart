@@ -113,7 +113,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                 removeTop: true,
                 removeBottom: true,
                 child: DSWaterfallFlow.builder(
-                  itemCount: _homeController.productList.length,
+                  itemCount: 20,//_homeController.productList.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate:
@@ -125,7 +125,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                   itemBuilder: (BuildContext context, int index) {
                     return DSTouchable(onPress: (){
                       Get.to<dynamic>(const GoodsDetails(goodsId: 99));
-                    },child: GoodsVideoView(goods : _homeController.productList[index]));
+                    },child: GoodsVideoView());
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                   },
                 ),
@@ -511,9 +511,9 @@ class _HomeTabPageState extends State<HomeTabPage>
 class GoodsVideoView extends StatelessWidget {
 
   ///
-  GoodsVideoView({Key? key,required this.goods }) : super(key: key);
+  GoodsVideoView({Key? key }) : super(key: key);
 
-  late GetProductListResponseDataList goods;
+  // late GetProductListResponseDataList goods;
 
   @override
   Widget build(BuildContext context) {
