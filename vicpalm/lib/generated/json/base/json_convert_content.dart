@@ -19,8 +19,12 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_goods_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/city_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_product_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_im_auth_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_request_entity.dart';
@@ -33,6 +37,8 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_reque
 import 'package:com_weclubbing_vicpalm/generated/json/get_product_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_goods_spec_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
 
 class JsonConvert<T> {
 	T fromJson(Map<String, dynamic> json) {
@@ -109,6 +115,8 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantCityFromJson(data as GetGoodsInfoResponseDataProductStoreMerchantCity, json) as T;
 			case GetGoodsInfoResponseDataProductStoreMerchantProvince:
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceFromJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince, json) as T;
+			case CityEntity:
+				return cityEntityFromJson(data as CityEntity, json) as T;
 			case GetProductListResponseData:
 				return getProductListResponseDataFromJson(data as GetProductListResponseData, json) as T;
 			case GetProductListResponseDataList:
@@ -117,6 +125,8 @@ class JsonConvert<T> {
 				return getProductListResponseDataListProductFromJson(data as GetProductListResponseDataListProduct, json) as T;
 			case GetProductListResponseDataListMerchant:
 				return getProductListResponseDataListMerchantFromJson(data as GetProductListResponseDataListMerchant, json) as T;
+			case GetImAuthData:
+				return getImAuthDataFromJson(data as GetImAuthData, json) as T;
 			case GetAdvertListRequestEntity:
 				return getAdvertListRequestEntityFromJson(data as GetAdvertListRequestEntity, json) as T;
 			case GetChatroomListRequestEntity:
@@ -130,7 +140,9 @@ class JsonConvert<T> {
 			case GetGoodsSpecListResponseData:
 				return getGoodsSpecListResponseDataFromJson(data as GetGoodsSpecListResponseData, json) as T;
 			case GetGoodsSpecListResponseDataProductSpecs:
-				return getGoodsSpecListResponseDataProductSpecsFromJson(data as GetGoodsSpecListResponseDataProductSpecs, json) as T;    }
+				return getGoodsSpecListResponseDataProductSpecsFromJson(data as GetGoodsSpecListResponseDataProductSpecs, json) as T;
+			case GetSelfImInfoData:
+				return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;    }
 		return data as T;
 	}
 
@@ -200,6 +212,8 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantCityToJson(data as GetGoodsInfoResponseDataProductStoreMerchantCity);
 			case GetGoodsInfoResponseDataProductStoreMerchantProvince:
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceToJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince);
+			case CityEntity:
+				return cityEntityToJson(data as CityEntity);
 			case GetProductListResponseData:
 				return getProductListResponseDataToJson(data as GetProductListResponseData);
 			case GetProductListResponseDataList:
@@ -208,6 +222,8 @@ class JsonConvert<T> {
 				return getProductListResponseDataListProductToJson(data as GetProductListResponseDataListProduct);
 			case GetProductListResponseDataListMerchant:
 				return getProductListResponseDataListMerchantToJson(data as GetProductListResponseDataListMerchant);
+			case GetImAuthData:
+				return getImAuthDataToJson(data as GetImAuthData);
 			case GetAdvertListRequestEntity:
 				return getAdvertListRequestEntityToJson(data as GetAdvertListRequestEntity);
 			case GetChatroomListRequestEntity:
@@ -222,6 +238,8 @@ class JsonConvert<T> {
 				return getGoodsSpecListResponseDataToJson(data as GetGoodsSpecListResponseData);
 			case GetGoodsSpecListResponseDataProductSpecs:
 				return getGoodsSpecListResponseDataProductSpecsToJson(data as GetGoodsSpecListResponseDataProductSpecs);
+			case GetSelfImInfoData:
+				return getSelfImInfoDataToJson(data as GetSelfImInfoData);
 			}
 			return data as T;
 		}
@@ -324,6 +342,9 @@ class JsonConvert<T> {
 		if(type == (GetGoodsInfoResponseDataProductStoreMerchantProvince).toString()){
 			return GetGoodsInfoResponseDataProductStoreMerchantProvince().fromJson(json);
 		}
+		if(type == (CityEntity).toString()){
+			return CityEntity().fromJson(json);
+		}
 		if(type == (GetProductListResponseData).toString()){
 			return GetProductListResponseData().fromJson(json);
 		}
@@ -335,6 +356,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetProductListResponseDataListMerchant).toString()){
 			return GetProductListResponseDataListMerchant().fromJson(json);
+		}
+		if(type == (GetImAuthData).toString()){
+			return GetImAuthData().fromJson(json);
 		}
 		if(type == (GetAdvertListRequestEntity).toString()){
 			return GetAdvertListRequestEntity().fromJson(json);
@@ -356,6 +380,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetGoodsSpecListResponseDataProductSpecs).toString()){
 			return GetGoodsSpecListResponseDataProductSpecs().fromJson(json);
+		}
+		if(type == (GetSelfImInfoData).toString()){
+			return GetSelfImInfoData().fromJson(json);
 		}
 
 		return null;
@@ -459,6 +486,9 @@ class JsonConvert<T> {
 		if(<GetGoodsInfoResponseDataProductStoreMerchantProvince>[] is M){
 			return data.map<GetGoodsInfoResponseDataProductStoreMerchantProvince>((e) => GetGoodsInfoResponseDataProductStoreMerchantProvince().fromJson(e)).toList() as M;
 		}
+		if(<CityEntity>[] is M){
+			return data.map<CityEntity>((e) => CityEntity().fromJson(e)).toList() as M;
+		}
 		if(<GetProductListResponseData>[] is M){
 			return data.map<GetProductListResponseData>((e) => GetProductListResponseData().fromJson(e)).toList() as M;
 		}
@@ -470,6 +500,9 @@ class JsonConvert<T> {
 		}
 		if(<GetProductListResponseDataListMerchant>[] is M){
 			return data.map<GetProductListResponseDataListMerchant>((e) => GetProductListResponseDataListMerchant().fromJson(e)).toList() as M;
+		}
+		if(<GetImAuthData>[] is M){
+			return data.map<GetImAuthData>((e) => GetImAuthData().fromJson(e)).toList() as M;
 		}
 		if(<GetAdvertListRequestEntity>[] is M){
 			return data.map<GetAdvertListRequestEntity>((e) => GetAdvertListRequestEntity().fromJson(e)).toList() as M;
@@ -491,6 +524,9 @@ class JsonConvert<T> {
 		}
 		if(<GetGoodsSpecListResponseDataProductSpecs>[] is M){
 			return data.map<GetGoodsSpecListResponseDataProductSpecs>((e) => GetGoodsSpecListResponseDataProductSpecs().fromJson(e)).toList() as M;
+		}
+		if(<GetSelfImInfoData>[] is M){
+			return data.map<GetSelfImInfoData>((e) => GetSelfImInfoData().fromJson(e)).toList() as M;
 		}
 
 		throw Exception("not found");

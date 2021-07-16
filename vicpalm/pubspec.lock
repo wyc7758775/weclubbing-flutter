@@ -455,6 +455,13 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  fluwx:
+    dependency: "direct main"
+    description:
+      name: fluwx
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "3.5.0"
   fuchsia_remote_debug_protocol:
     dependency: transitive
     description: flutter
@@ -559,7 +566,7 @@ packages:
       name: image_picker
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.8.1+4"
+    version: "0.8.2"
   image_picker_for_web:
     dependency: transitive
     description:
@@ -921,7 +928,7 @@ packages:
       name: random_string
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "2.2.0-nullsafety"
+    version: "2.3.1"
   rational:
     dependency: transitive
     description:
@@ -1048,6 +1055,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.1"
+  sign_in_with_apple:
+    dependency: "direct main"
+    description:
+      name: sign_in_with_apple
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "3.0.0"
   sky_engine:
     dependency: transitive
     description: flutter

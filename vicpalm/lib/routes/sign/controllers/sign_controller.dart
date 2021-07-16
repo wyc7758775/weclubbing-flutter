@@ -8,9 +8,7 @@ class SignController extends GetxController with SignService {
   SignController();
 
   /// 初始化
-  void init() {
-    getSignInDataFromCache();
-  }
+  void init() {}
 
   /// 初始化
   @override
