@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/address_book_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/exchange_business_cards_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
@@ -56,7 +55,7 @@ class AddressBookPage extends GetView<AddressBookController> {
               ],
             ),
             Container(
-              padding: EdgeInsets.all(6),
+              padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: DSColors.red,
@@ -103,8 +102,16 @@ class AddressBookPage extends GetView<AddressBookController> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          DSText(data: text),
-          Icon(Icons.arrow_drop_down),
+          DSText(
+            data: text,
+            style: TextStyle(
+              color: DSColors.color_858C96,
+            ),
+          ),
+          const Icon(
+            Icons.unfold_more_outlined,
+            size: 14,
+          ),
         ],
       ),
     );
@@ -116,7 +123,7 @@ class AddressBookPage extends GetView<AddressBookController> {
       backgroundColor: DSColors.color_F8,
       body: Column(
         children: [
-          SizedBox(
+          const SizedBox(
             height: 3,
           ),
           exchangeCartView(),

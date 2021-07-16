@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 class shareListType {
-  late final String icon;
+  final Widget icon;
 
-  late final String text;
+  final String text;
+
+  shareListType({required this.icon, required this.text});
 }
 
 /// 名片-item
@@ -322,39 +324,20 @@ class CardItemPage extends StatelessWidget {
                         childAspectRatio: 1.5,
                       ),
                       itemBuilder: (BuildContext context, int index) {
-                        return index.isEven
-                            ? Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: const [
-                                  Icon(
-                                    Icons.add_circle_outline,
-                                    color: Colors.white,
-                                  ),
-                                  Text(
-                                    '名片商城',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: const [
-                                  Icon(
-                                    Icons.add_circle_outline,
-                                    color: Colors.white,
-                                  ),
-                                  Text(
-                                    '名片',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              );
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            shareList![index].icon,
+                            Text(
+                              shareList![index].text,
+                              style: const TextStyle(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        );
                       },
-                      itemCount: 4,
+                      itemCount: shareList!.length,
                     ),
                   ),
                 ),
