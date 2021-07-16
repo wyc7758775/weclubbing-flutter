@@ -5,13 +5,17 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 /// 有标题的再简单封装Grid
 class GridHasTitle extends StatefulWidget {
   /// 构造
-  const GridHasTitle({
-    Key? key,
-    this.title = '标题',
-    this.subName,
-    this.columnNum = 4,
-    this.children = const <DSGridItem>[],
-  }) : super(key: key);
+  const GridHasTitle(
+      {Key? key,
+      this.title,
+      this.subName,
+      this.columnNum = 4,
+      this.children = const <DSGridItem>[],
+      this.customChildren,
+      this.isShowMarginTop = true,
+      this.isShowBottomBorder = true,
+      this.isShowTopBorder = true})
+      : super(key: key);
 
   /// grid 列表数据
   final List<DSGridItem> children;
@@ -25,6 +29,18 @@ class GridHasTitle extends StatefulWidget {
   /// 几列表
   final int columnNum;
 
+  /// 自定义下半部分的icon
+  final Widget? customChildren;
+
+  /// 是否展示上边距
+  final bool? isShowMarginTop;
+
+  /// 是否显示下边距圆角
+  final bool? isShowBottomBorder;
+
+  /// 是否显示上边框圆角
+  final bool? isShowTopBorder;
+
   @override
   _GridHasTitleState createState() => _GridHasTitleState();
 }
@@ -33,11 +49,20 @@ class _GridHasTitleState extends State<GridHasTitle> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(top: DSCommonStyles.spcingLg),
+      margin: widget.isShowMarginTop!
+          ? EdgeInsets.only(top: DSCommonStyles.spcingLg)
+          : const EdgeInsets.only(),
       padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
       child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(DSCommonStyles.borderMd),
+            borderRadius: widget.isShowBottomBorder! && widget.isShowTopBorder!
+                ? BorderRadius.circular(DSCommonStyles.borderMd)
+                : widget.isShowTopBorder!
+                    ? const BorderRadius.vertical(top: Radius.circular(16))
+                    : widget.isShowBottomBorder!
+                        ? const BorderRadius.vertical(
+                            bottom: Radius.circular(16))
+                        : const BorderRadius.vertical(),
           ),
           clipBehavior: Clip.hardEdge,
           child: Column(
@@ -48,6 +73,9 @@ class _GridHasTitleState extends State<GridHasTitle> {
 
   /// 标题栏和标题导航栏
   Widget buildTitle(BuildContext context) {
+    if (widget.title == null) {
+      return const SizedBox.shrink();
+    }
     return Container(
       color: Colors.white,
       padding: EdgeInsets.all(DSCommonStyles.spacingMd),
@@ -78,10 +106,10 @@ class _GridHasTitleState extends State<GridHasTitle> {
           children: [
             DSText(
               data: widget.subName,
-              style: const TextStyle(color: Color(0x858C96ff)),
+              style: const TextStyle(color: Color(0xff858C96)),
             ),
             const Icon(Icons.arrow_forward_ios,
-                size: 14, color: Color(0x858C96ff)),
+                size: 14, color: Color(0xff858C96)),
           ],
         ));
   }
@@ -89,7 +117,15 @@ class _GridHasTitleState extends State<GridHasTitle> {
   /// Grid宫格
   Widget buildGrid(BuildContext context) {
     if (widget.children.isEmpty) {
-      return const SizedBox.shrink();
+      if (widget.customChildren == null) {
+        return const SizedBox.shrink();
+      } else {
+        return Container(
+          color: Colors.white,
+          padding: EdgeInsets.only(bottom: DSCommonStyles.spacingMd),
+          child: widget.customChildren,
+        );
+      }
     }
     final _children = [...widget.children];
     // final _children = renderMyStore();

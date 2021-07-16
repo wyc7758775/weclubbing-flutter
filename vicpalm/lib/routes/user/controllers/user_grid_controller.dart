@@ -100,7 +100,7 @@ class UserWrapController extends GetxController {
         onPress: handlePress,
       ),
       DSGridItem(
-        text: "订单核销码",
+        text: "订单核销",
         icon: DSIcons.photoO,
         onPress: handlePress,
       ),
