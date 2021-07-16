@@ -1,4 +1,10 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 公共请求结果
 class ApiClientResult<DataType> {
@@ -96,5 +102,45 @@ class ApiClientResult<DataType> {
 
   static bool _isBaseType(dynamic type) {
     return type is num || type is String || type is bool;
+  }
+
+  /// 获取缓存 data
+  DataType? dataFromCache({String? cacheKey}) {
+    return fromCache(cacheKey: cacheKey).data;
+  }
+
+  /// 获取缓存, 失败则返回原值
+  ApiClientResult<DataType> fromCache({String? cacheKey}) {
+    final _cacheKey = cacheKey ?? toString();
+    try {
+      // 从缓存获取
+      final jsonString = _cacheKey.cacheKeyFromCache;
+      // 序列化
+      if (jsonString != null && jsonString != '') {
+        return ApiClientResult<DataType>.fromJson(
+          json.decode(jsonString) as Map<String, dynamic>,
+        );
+      }
+    } catch (error) {
+      debugPrint('$_cacheKey fromCache error: ${error.toString()}');
+    }
+    return this;
+  }
+
+  /// 缓存本地, 返回是否成功
+  bool toCache({String? cacheKey}) {
+    final _cacheKey = cacheKey ?? toString();
+    try {
+      return _cacheKey.cacheKeyToCache(json.encode(toJson()));
+    } catch (error) {
+      debugPrint('$_cacheKey fromCache error: ${error.toString()}');
+    }
+    return false;
+  }
+
+  /// 删除本地缓存, 返回是否成功
+  bool removeCache({String? cacheKey}) {
+    final _cacheKey = cacheKey ?? toString();
+    return _cacheKey.cacheKeyRemoveCache;
   }
 }

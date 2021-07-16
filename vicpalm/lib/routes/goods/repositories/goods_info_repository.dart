@@ -13,6 +13,11 @@ part 'goods_info_repository.g.dart';
 class GoodsInfoRepository extends _GoodsInfoApis {
   /// 构造
   GoodsInfoRepository() : super(ApiClient());
+
+
+  void get(){
+
+  }
 }
 
 /// 用户模块相关接口

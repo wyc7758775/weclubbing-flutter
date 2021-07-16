@@ -3,17 +3,33 @@ import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
-/// 主页消息标签页
-class MessageHomeTabPage extends GetView<UserController> {
+/// 主页聊天标签页
+class IMHomeTabPage extends StatefulWidget {
+  ///
+  const IMHomeTabPage({Key? key}) : super(key: key);
+
+  @override
+  _IMHomeTabPageState createState() => _IMHomeTabPageState();
+}
+
+class _IMHomeTabPageState extends State<IMHomeTabPage>
+    with AutomaticKeepAliveClientMixin {
   /// 登录控制器
   final _signController = Get.find<SignController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
+
+  /// 聊天控制器
+  final _controller = Get.find<IMController>();
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       body: Center(
         child: Column(
@@ -22,8 +38,8 @@ class MessageHomeTabPage extends GetView<UserController> {
             Obx(
               () => Text(
                 // 'sign_in'.tr,
-                _signController.isSignIn && controller.userInfo.id != null
-                    ? controller.userInfo.nickname!
+                _signController.isSignIn && _userController.userInfo.id != null
+                    ? _userController.userInfo.nickname!
                     : '...',
               ),
             ),
@@ -32,4 +48,7 @@ class MessageHomeTabPage extends GetView<UserController> {
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

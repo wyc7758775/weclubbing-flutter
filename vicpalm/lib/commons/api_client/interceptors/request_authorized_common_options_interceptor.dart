@@ -22,7 +22,7 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
     SignInResponseData? _sign;
     if (_isSignRegistered) {
       _signController = Get.find<SignController>();
-      _sign = _signController.signInData.value;
+      _sign = _signController.signInData;
     }
 
     if (!options.path.contains('login') &&
