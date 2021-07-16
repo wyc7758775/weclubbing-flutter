@@ -22,7 +22,7 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
 ///
 class HomeTabPage extends StatefulWidget {
   ///
@@ -32,6 +32,14 @@ class HomeTabPage extends StatefulWidget {
   _HomeTabPageState createState() => _HomeTabPageState();
 }
 
+
+
+
+// /// 主页标签页
+// class HomeTabPage extends GetView<UserController> {
+//   /// 登录控制器
+//   final _signController = Get.find<SignController>();
+
 class _HomeTabPageState extends State<HomeTabPage>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
@@ -39,6 +47,7 @@ class _HomeTabPageState extends State<HomeTabPage>
   ScrollController scrollController = ScrollController();
 
   final _homeController = Get.put(HomeTabFirstController());
+
 
   @override
   void initState() {
@@ -357,6 +366,18 @@ class _HomeTabPageState extends State<HomeTabPage>
                     ),
                   ),
                 ),
+                // FlatButton(
+                //   textColor: Colors.blue,
+                //   onPressed: () {
+                //     //导航到新路由
+                //     Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => SettingPage()));
+                //     // Navigator.push<dynamic>( context,
+                //     //     MaterialPageRoute<dynamic>(builder: (context) {
+                //     //       return SettingPage();
+                //     //     }));
+                //   },
+                //   child: const Text("open new route"),
+                // ),
                 const SizedBox(
                   width: 10,
                 ),
