@@ -5,16 +5,16 @@ part 'shopping_cart_response.g.dart';
 ///商品列表返回值
 @JsonSerializable()
 class ShoppingCartResponse extends Object {
-  ///
+  ///返回结果
   bool? result;
 
-  ///
+  ///返回code
   String? resultCode;
 
-  ///
+  ///返回信息
   String? message;
 
-  ///
+  ///返回数据
   List<dynamic>? data;
 
   ///构造
