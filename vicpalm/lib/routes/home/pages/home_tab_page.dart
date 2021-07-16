@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/goods_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -18,7 +22,7 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
 ///
 class HomeTabPage extends StatefulWidget {
   ///
@@ -28,6 +32,14 @@ class HomeTabPage extends StatefulWidget {
   _HomeTabPageState createState() => _HomeTabPageState();
 }
 
+
+
+
+// /// 主页标签页
+// class HomeTabPage extends GetView<UserController> {
+//   /// 登录控制器
+//   final _signController = Get.find<SignController>();
+
 class _HomeTabPageState extends State<HomeTabPage>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
@@ -35,6 +47,7 @@ class _HomeTabPageState extends State<HomeTabPage>
   ScrollController scrollController = ScrollController();
 
   final _homeController = Get.put(HomeTabFirstController());
+
 
   @override
   void initState() {
@@ -109,20 +122,35 @@ class _HomeTabPageState extends State<HomeTabPage>
                 removeTop: true,
                 removeBottom: true,
                 child: DSWaterfallFlow.builder(
-                  itemCount: 30,
+                  itemCount: 20,//_homeController.productList.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate:
-                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                  const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
                   ),
                   itemBuilder: (BuildContext context, int index) {
-                    return const GoodsVideoView();
+                    return DSTouchable(onPress: (){
+                      Get.to<dynamic>(const GoodsDetails(goodsId: 99));
+                    },child: GoodsVideoView());
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                   },
                 ),
+                // child: DSList.waterfallFlow(
+                //
+                //   dataToJson: (item) {
+                //
+                // }, itemBuilder: (Object? item, int index) {
+                //
+                // }, dataFromJson: (Map<String, dynamic> ) {
+                //
+                // }, requestNetworkData: (int pageIndex) {
+                //
+                // },
+                //
+                // ),
               ),
             ),
             Container(
@@ -338,6 +366,18 @@ class _HomeTabPageState extends State<HomeTabPage>
                     ),
                   ),
                 ),
+                // FlatButton(
+                //   textColor: Colors.blue,
+                //   onPressed: () {
+                //     //导航到新路由
+                //     Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => SettingPage()));
+                //     // Navigator.push<dynamic>( context,
+                //     //     MaterialPageRoute<dynamic>(builder: (context) {
+                //     //       return SettingPage();
+                //     //     }));
+                //   },
+                //   child: const Text("open new route"),
+                // ),
                 const SizedBox(
                   width: 10,
                 ),
@@ -471,13 +511,13 @@ class _HomeTabPageState extends State<HomeTabPage>
     });
   }
 
-  Future<RequestNetworkResult<String>> getData() async {
-    await Future<void>.delayed(const Duration(seconds: 1));
-    for (int i = 0; i < 15; i++) {
-      _homeController.addGoods(_homeController.goodsList.length.toString());
-    }
-    return RequestNetworkResult<String>(data: _homeController.goodsList);
-  }
+  // Future<RequestNetworkResult<String>> getData() async {
+  //   await Future<void>.delayed(const Duration(seconds: 1));
+  //   for (int i = 0; i < 15; i++) {
+  //     _homeController.addGoods(_homeController.goodsList.length.toString());
+  //   }
+  //   return RequestNetworkResult<String>(data: _homeController.goodsList);
+  // }
 
   /// 构建渲染
   @override
@@ -490,13 +530,19 @@ class _HomeTabPageState extends State<HomeTabPage>
 
 ///
 class GoodsVideoView extends StatelessWidget {
+
   ///
-  const GoodsVideoView({Key? key}) : super(key: key);
+  GoodsVideoView({Key? key }) : super(key: key);
+
+  // late GetProductListResponseDataList goods;
 
   @override
   Widget build(BuildContext context) {
-    const String url =
-        "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+    // Map<String,dynamic> map = json.decode(goods.fileJson!) as Map<String,dynamic>;
+    //
+    const String url = "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+    const String name = "dio什么的香水棒棒哒";
+    const String price = "888.00";
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -521,7 +567,7 @@ class GoodsVideoView extends StatelessWidget {
                   children: [
                     Expanded(
                         child: DSText(
-                      data: "Dior迪奥桀骜男士淡香氛",
+                      data: name,
                       style:
                           TextStyle(fontSize: 14, color: DSColors.color_27292B),
                       maxLines: 2,
@@ -538,7 +584,7 @@ class GoodsVideoView extends StatelessWidget {
                           TextStyle(color: DSColors.color_FF6300, fontSize: 14),
                     ),
                     DSText(
-                      data: "945.00",
+                      data: price,
                       style:
                           TextStyle(color: DSColors.color_FF6300, fontSize: 14),
                     ),

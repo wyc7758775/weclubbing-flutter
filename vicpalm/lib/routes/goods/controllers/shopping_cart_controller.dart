@@ -1,11 +1,24 @@
 import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 
 ///购物车控制器
-class ShoppingCartController extends GetxController {
+class ShoppingCartController extends GetxController with ShoppingCartService {
   ///构造
   ShoppingCartController();
+
+  ///购物车信息
+  final _cartList = ShoppingCartResponse(true, '', '', <dynamic>[]).obs;
+
+  ///取值
+  ShoppingCartResponse get cartList => _cartList.value;
+
+  ///赋值
+  set cartList(ShoppingCartResponse shoppingCartResponse) {
+    _cartList(shoppingCartResponse);
+  }
 
   ///购物车状态
   final _status = "编辑".obs;
@@ -56,19 +69,24 @@ class ShoppingCartController extends GetxController {
       for (int j = 0; j < Random().nextInt(4); j++) {
         list.add(false);
       }
-      final Map<String, Object> temp = {"tag": false, "list": list};
+      final Map<String, Object> temp = {
+        "tag": false,
+        "list": list,
+      };
       _dataList.add(temp);
     }
   }
 
   ///移除购物车  商品
-  void removeCommodity() {
-    // print(dataList);
-    // print('移除购物车');
+  Future<bool> removeCommodity() async {
+    await getShoppingCartList();
+    print(_dataList);
+    return true;
   }
 
   ///立即结算
   void pay() {
+    // getCartList('13687877147');
     // print(dataList);
     // print('立即结算');
   }
