@@ -4,7 +4,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/pages/city_choose.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 
@@ -51,7 +51,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
             ),
             DSTouchable(
                 onPress: () {
-                  Get.to<ShoppingCart>(ShoppingCart());
+                  Get.to<CityChoosePage>(CityChoosePage());
                 },
                 child: const DSText(
                   data: '点我进购物车',
