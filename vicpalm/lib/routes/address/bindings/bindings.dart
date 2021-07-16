@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/template/controllers/controller.da
 
 /// 绑定类
 /// https://github.com/jonataslaw/getx/blob/master/documentation/zh_CN/dependency_management.md
-class TemplateBinding implements Bindings {
+class AddressBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {

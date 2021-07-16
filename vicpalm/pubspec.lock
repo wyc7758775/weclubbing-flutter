@@ -566,7 +566,7 @@ packages:
       name: image_picker
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.8.1+4"
+    version: "0.8.2"
   image_picker_for_web:
     dependency: transitive
     description:
@@ -928,7 +928,7 @@ packages:
       name: random_string
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "2.2.0-nullsafety"
+    version: "2.3.1"
   rational:
     dependency: transitive
     description:
