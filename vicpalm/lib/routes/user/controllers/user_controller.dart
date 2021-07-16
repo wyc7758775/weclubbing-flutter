@@ -9,7 +9,7 @@ class UserController extends GetxController with UserService {
 
   /// 初始化
   Future<void> init() async {
-    getUserInfoFromCacheAndRemote();
+    getUserInfo();
   }
 
   /// 初始化
@@ -18,4 +18,7 @@ class UserController extends GetxController with UserService {
     super.onInit();
     init();
   }
+
+  /// 用户 id
+  String? get userId => userInfo.id;
 }

@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
+import 'package:flutter/cupertino.dart';
 
 /// 控制器
 class GoodsInfoController extends GetxController with GoodsInfoService {
@@ -17,5 +18,89 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   void onInit() {
     super.onInit();
     init();
+
+    initScrollController();
+  }
+
+  final _scrollController = ScrollController();
+
+  ///
+  final GlobalKey _key1 = GlobalKey();
+
+  ///
+  final GlobalKey _key2 = GlobalKey();
+
+  final _currentIndex = 0.obs;
+
+  /// 当前显示模块索引
+  int get currentIndex => _currentIndex.value;
+
+  /// 详情区域y
+  double detailY = 0;
+  /// 购买区域y
+  double buyY = 0;
+
+  final _isEnd = false.obs;
+
+  /// 是否拖拽到底
+  bool get isEnd => _isEnd.value;
+
+  /// 设置当前显示模块
+  set currentIndex(int value) {
+    _currentIndex(value);
+    double move = 0;
+    if(detailY == 0){
+      RenderBox renderBox =
+      // ignore: cast_nullable_to_non_nullable
+      _key1.currentContext!.findRenderObject() as RenderBox;
+      detailY = renderBox.localToGlobal(Offset.zero).dy;
+      renderBox =
+      // ignore: cast_nullable_to_non_nullable
+      _key2.currentContext!.findRenderObject() as RenderBox;
+      buyY = renderBox.localToGlobal(Offset.zero).dy;
+    }
+
+    if (value == 1) {
+      move = detailY;
+    } else if (value == 2) {
+      move = buyY;
+    }
+    _scrollController.animateTo(value == 0 ? 0 : (move + _scrollController.position.pixels - 50 - MediaQuery.of(Get.context!).padding.top),
+        duration: const Duration(milliseconds: 500), curve: Curves.ease);
+  }
+
+  /// 滚动控制器
+  ScrollController get scrollController => _scrollController;
+
+  ///
+  GlobalKey get key2 => _key2;
+
+  ///
+  GlobalKey get key1 => _key1;
+
+  /// 初始化滚动监听
+  void initScrollController(){
+
+    scrollController.addListener(() {
+
+      if(detailY == 0){
+        RenderBox renderBox =
+        // ignore: cast_nullable_to_non_nullable
+        _key1.currentContext!.findRenderObject() as RenderBox;
+        detailY = renderBox.localToGlobal(Offset.zero).dy;
+        renderBox =
+        // ignore: cast_nullable_to_non_nullable
+        _key2.currentContext!.findRenderObject() as RenderBox;
+        buyY = renderBox.localToGlobal(Offset.zero).dy;
+      }
+
+      if(scrollController.position.pixels < detailY && currentIndex != 0){
+        _currentIndex(0);
+      }else if(scrollController.position.pixels >= detailY && scrollController.position.pixels < buyY && currentIndex != 1){
+        _currentIndex(1);
+      }else if(scrollController.position.pixels >= buyY && currentIndex != 2){
+        _currentIndex(2);
+      }
+    });
   }
 }

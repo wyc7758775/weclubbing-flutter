@@ -1,0 +1,288 @@
+// ignore_for_file: avoid_positional_boolean_parameters
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
+
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
+
+part 'im_repository.g.dart';
+
+/// 请求
+class IMRepository extends _IMApis {
+  /// 构造
+  IMRepository() : super(ApiClient());
+}
+
+/// 请求
+@RestApi()
+abstract class IMApis {
+  /// 构造
+  factory IMApis(Dio dio) = _IMApis;
+
+  /// 用户相关
+
+  /// 获取登陆 im sdk 的账号密码
+  @GET('/im/user/auth')
+  Future<ApiClientResult<GetImAuthData>> getIMAuth();
+
+  /// 获取自己的 im 信息
+  @GET('/im/user/info')
+  Future<ApiClientResult<GetSelfImInfoData>> getSelfIMInfo();
+
+  /// 获取用户的 im 信息
+  @GET('/im/user/info/{userId}')
+  Future<void> getUserIMInfo(
+    /// 用户 id
+    @Path('userId') String userId,
+  );
+
+  /// 批量获取用户信息，通常用于批量获取群成员、好友信息
+  @GET('/im/user/list')
+  Future<void> getUserIMList(
+    /// 用户 id 列表
+    @Path('list') String list,
+  );
+
+  /// 获取用户状态
+  @GET('/im/user/status')
+  Future<ApiClientResult<int>> getUserIMStatus(
+    /// 用户 id
+    @Path('userId') String userId,
+  );
+
+  /// 强制用户下线
+  @GET('/im/user/disconnect')
+  Future<void> disconnectIMUser(
+    @Path('userId') String userId,
+  );
+
+  /// 强制用户下线
+  @GET('/im/user/getCSID')
+  Future<void> getIMCSID();
+
+  /// 群组相关
+
+  /// 创建
+  @POST('/im/group/create')
+  Future<void> createIMGroup(
+    // 名称
+    @Path('groupname') String groupName,
+    // 所属人
+    @Path('owner') String owner,
+    // 简介
+    @Path('desc') String desc,
+    // 头像
+    @Path('headimg') String headImg,
+    // 是否公开
+    @Path('public') bool public,
+    // 最大人数，默认200，最大2000
+    @Path('maxusers') int maxUsers,
+    // 审核
+    @Path('members_only') bool membersOnly,
+    // 是否允许邀请进群
+    @Path('allowinvites') bool allowInvites,
+    // 标签
+    @Path('tags') String tags,
+  );
+
+  /// 修改
+  @POST('/im/group/update')
+  Future<void> updateIMGroup(
+    // 0/1
+    @Path('type') String type,
+    // 名称
+    @Path('name') String groupName,
+    // 简介
+    @Path('desc') String desc,
+    // 头像
+    @Path('headimg') String headImg,
+    // 是否校验, 0/1
+    @Path('verify') int verify,
+    // 是否公开
+    @Path('pbl') bool pbl,
+    // 最大人数，默认200，最大2000
+    @Path('maxusers') int maxUsers,
+    // 标签
+    @Path('tags') String tags,
+  );
+
+  /// 解散
+  @POST('/im/group/delete')
+  Future<void> deleteIMGroup(
+    // 群 id
+    @Path('groupId') String groupId,
+  );
+
+  /// 群信息
+  @GET('/im/group/info')
+  Future<void> getIMGroupInfo(
+    // 群 id
+    @Path('groupId') String groupId,
+  );
+
+  /// 成员列表
+  @GET('/im/group/members')
+  Future<void> getIMGroupMembers(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 群主商家代码(可传可不传，有商家代码即执行差异化删除操作)
+    @Path('merchantCode') String merchantCode,
+  );
+
+  /// 批量添加群成员
+  @POST('/im/group/addmembers')
+  Future<void> addIMGroupMembers(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 用户 id 列表
+    @Path('ids') String ids,
+    // 业务经理群需要额外新增参数
+    // json = [{groupId:'96744254799873',userId:'7962',cardId:'33',nickname:'大哥',headimg:'url'},{groupId:'96744254799873',userId:'99',cardId:'57',nickname:'无名',headimg:'url'}]
+    @Path('json') String json,
+  );
+
+  /// 添加单个群成员
+  @POST('/im/group/addmember')
+  Future<void> addIMGroupMember(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 用户 id
+    @Path('id') String id,
+    // 业务经理群需要额外新增参数
+    // json = {groupId:'100091681636355',userId:'3885',cardId:'27',nickname:'王者',headimg:'url'}
+    @Path('json') String json,
+  );
+
+  /// 批量移除群成员
+  @POST('/im/group/removemembers')
+  Future<void> removeIMGroupMembers(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 用户 id 列表
+    @Path('ids') String ids,
+  );
+
+  /// 移除群成员
+  @POST('/im/group/removemember')
+  Future<void> removeIMGroupMember(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 用户 id 列表
+    @Path('id') String id,
+  );
+
+  /// 批量禁言成员
+  @POST('/im/group/muteAdd')
+  Future<void> muteAddIMGroup(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 用户 id
+    @Path('ids') String ids,
+  );
+
+  /// 批量解除成员禁言
+  @POST('/im/group/muteRemove')
+  Future<void> muteRemoveIMGroup(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 用户 id
+    @Path('ids') String ids,
+  );
+
+  /// 禁言列表
+  @GET('/im/group/muteList')
+  Future<void> getIMGroupMuteList(
+    // 群 id
+    @Path('groupId') String groupId,
+  );
+
+  /// 用户所有群列表
+  @GET('/im/group/joinedgroups')
+  Future<void> getIMGroupJoinedList();
+
+  /// 修改企业群主
+  /// 注：仅限企业主群操作
+  @POST('/im/group/changeOwer')
+  Future<void> changeIMGroupOwner(
+    // 原有群主userID
+    @Path('oldUserId') String oldUserId,
+    // 新群主userID
+    @Path('newUserId') String newUserId,
+  );
+
+  /// 业务经理群成员列表
+  /// 注：仅限企业主群操作
+  @GET('/im/group/memberList')
+  Future<void> getIMGroupMemberList(
+    // 群 id
+    @Path('groupId') String groupId,
+  );
+
+  /// 修改本人在业务经理群的昵称、头像
+  /// 注：仅限企业主群操作
+  @POST('/im/group/changeNickName')
+  Future<void> changeIMGroupUserNickName(
+    // json = {groupId:'100094160470017',userId:'3885',nickname:'大帝',headimg:'url'}
+    @Path('json') String json,
+  );
+
+  /// 申请消息列表
+  @GET('/im/group/applyList')
+  Future<void> getIMGroupApplyList(
+    // 群 id
+    @Path('groupId') String groupId,
+  );
+
+  /// 新增申请消息
+  @POST('/im/group/applyAdd')
+  Future<void> addIMGroupApply(
+    // json = {groupId:'100094160470017',userId:'3885',content:'json字符串'}
+    @Path('json') String json,
+  );
+
+  /// 删除申请消息
+  @POST('/im/group/applyRemove')
+  Future<void> removeIMGroupApply(
+    // 群 id
+    @Path('groupId') String groupId,
+    // 用户 id
+    @Path('id') String userId,
+  );
+
+  /// 删除申请消息
+  @POST('/im/group/applyRemoves')
+  Future<void> clearIMGroupApply(
+    // 群 id
+    @Path('groupId') String groupId,
+  );
+
+  /// 会话相关
+
+  /// 发送消息
+  @POST('/im/msg/send')
+  Future<void> sendIMMsg(
+    // 发送目标用户名/目标群ID
+    @Path('target') String target,
+    // "users"/"groups",发送到个人/群
+    @Path('target_type') String targetType,
+    // 扩展消息类型
+    @Path('ext_type') String extType,
+    // 扩展消息内容
+    @Path('ext_msg') String extMsg,
+    // 环信的消息类型，不用填，默认使用txt
+    @Path('type') String type,
+    // 环信消息内容，不用填，默认空字符串
+    @Path('msg') String msg,
+  );
+
+  /// 会话列表
+  @GET('/im/msg/chatlist')
+  Future<void> getIMChatList(
+    // data=[{'id':'userId1','type':0},{'id':'groupId1','type':1}]
+    // *注：type=0为单聊， type=1为群聊，id与type从环信SDK会话列表里取
+    @Path('data') String data,
+  );
+}

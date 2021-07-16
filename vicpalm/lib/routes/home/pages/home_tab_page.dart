@@ -22,7 +22,7 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
 ///
 class HomeTabPage extends StatefulWidget {
   ///
@@ -32,6 +32,14 @@ class HomeTabPage extends StatefulWidget {
   _HomeTabPageState createState() => _HomeTabPageState();
 }
 
+
+
+
+// /// 主页标签页
+// class HomeTabPage extends GetView<UserController> {
+//   /// 登录控制器
+//   final _signController = Get.find<SignController>();
+
 class _HomeTabPageState extends State<HomeTabPage>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
@@ -39,6 +47,7 @@ class _HomeTabPageState extends State<HomeTabPage>
   ScrollController scrollController = ScrollController();
 
   final _homeController = Get.put(HomeTabFirstController());
+
 
   @override
   void initState() {
@@ -113,7 +122,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                 removeTop: true,
                 removeBottom: true,
                 child: DSWaterfallFlow.builder(
-                  itemCount: _homeController.productList.length,
+                  itemCount: 20,//_homeController.productList.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate:
@@ -125,7 +134,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                   itemBuilder: (BuildContext context, int index) {
                     return DSTouchable(onPress: (){
                       Get.to<dynamic>(const GoodsDetails(goodsId: 99));
-                    },child: GoodsVideoView(goods : _homeController.productList[index]));
+                    },child: GoodsVideoView());
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                   },
                 ),
@@ -357,6 +366,18 @@ class _HomeTabPageState extends State<HomeTabPage>
                     ),
                   ),
                 ),
+                // FlatButton(
+                //   textColor: Colors.blue,
+                //   onPressed: () {
+                //     //导航到新路由
+                //     Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => SettingPage()));
+                //     // Navigator.push<dynamic>( context,
+                //     //     MaterialPageRoute<dynamic>(builder: (context) {
+                //     //       return SettingPage();
+                //     //     }));
+                //   },
+                //   child: const Text("open new route"),
+                // ),
                 const SizedBox(
                   width: 10,
                 ),
@@ -511,9 +532,9 @@ class _HomeTabPageState extends State<HomeTabPage>
 class GoodsVideoView extends StatelessWidget {
 
   ///
-  GoodsVideoView({Key? key,required this.goods }) : super(key: key);
+  GoodsVideoView({Key? key }) : super(key: key);
 
-  late GetProductListResponseDataList goods;
+  // late GetProductListResponseDataList goods;
 
   @override
   Widget build(BuildContext context) {
