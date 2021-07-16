@@ -223,10 +223,6 @@ class DSColors {
 
   static Color get primaryColor => Theme.of(getX.Get.context!).primaryColor;
 
-  Color get whites => Theme.of(getX.Get.context!).brightness == Brightness.light
-      ? Colors.green
-      : Colors.red;
-
   Color getColors() {
     return Theme.of(getX.Get.context!).brightness == Brightness.light
         ? Colors.white
