@@ -152,10 +152,12 @@ class DSColors {
 
   static Color get primaryColor => Theme.of(getX.Get.context!).primaryColor;
 
-  static Color get color_9E => !isDark() ? const Color(0xff9E9E9E) : const Color(0xff616161);
+  static Color get color_9E =>
+      !isDark() ? const Color(0xff9E9E9E) : const Color(0xff616161);
 
-  static Color get color_FF3B30 => !isDark() ? const Color(0xffFF3B30) : const Color(0xffFF3B30);
+  static Color get color_FF3B30 =>
+      !isDark() ? const Color(0xffFF3B30) : const Color(0xffFF3B30);
 
-  static Color get color_F2 => !isDark() ? const Color(0xffF2F2F2) : const Color(0xff0D0D0D);
-
+  static Color get color_F2 =>
+      !isDark() ? const Color(0xffF2F2F2) : const Color(0xff0D0D0D);
 }

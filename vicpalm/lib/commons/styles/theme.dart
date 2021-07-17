@@ -63,10 +63,16 @@ class CustomTheme {
   static const fontSize18 = 18.0;
 
   ///
+  static const fontSize30 = 30.0;
+
+  ///
   static const fontWeightMedium = FontWeight.w500;
 
   ///
   static const fontWeightBold = FontWeight.w600;
+
+  ///
+  static const fontWeightLgBold = FontWeight.w700;
 
   ///
   static const lineHeight15 = 15;

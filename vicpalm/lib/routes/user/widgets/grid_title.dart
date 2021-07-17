@@ -45,24 +45,34 @@ class GridHasTitle extends StatefulWidget {
   _GridHasTitleState createState() => _GridHasTitleState();
 }
 
+// todo 这里写得过于垃圾，目的主要出于熟悉属性flutter的api，暂时还不知道怎么更好的使用
 class _GridHasTitleState extends State<GridHasTitle> {
+  /// 获取外层容器的圆角
+  BorderRadius getBorderRadius() {
+    return widget.isShowBottomBorder! && widget.isShowTopBorder!
+        ? BorderRadius.circular(DSCommonStyles.borderMd)
+        : widget.isShowTopBorder!
+            ? const BorderRadius.vertical(top: Radius.circular(16))
+            : widget.isShowBottomBorder!
+                ? const BorderRadius.vertical(bottom: Radius.circular(16))
+                : const BorderRadius.vertical();
+  }
+
+  /// 获取外层容器向上的距离
+  EdgeInsets getMarginTop() {
+    return widget.isShowMarginTop!
+        ? EdgeInsets.only(top: DSCommonStyles.spcingLg)
+        : const EdgeInsets.only();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: widget.isShowMarginTop!
-          ? EdgeInsets.only(top: DSCommonStyles.spcingLg)
-          : const EdgeInsets.only(),
+      margin: getMarginTop(),
       padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
       child: Container(
           decoration: BoxDecoration(
-            borderRadius: widget.isShowBottomBorder! && widget.isShowTopBorder!
-                ? BorderRadius.circular(DSCommonStyles.borderMd)
-                : widget.isShowTopBorder!
-                    ? const BorderRadius.vertical(top: Radius.circular(16))
-                    : widget.isShowBottomBorder!
-                        ? const BorderRadius.vertical(
-                            bottom: Radius.circular(16))
-                        : const BorderRadius.vertical(),
+            borderRadius: getBorderRadius(),
           ),
           clipBehavior: Clip.hardEdge,
           child: Column(

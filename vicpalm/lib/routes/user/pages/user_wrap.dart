@@ -6,6 +6,7 @@ import '../controllers/user_grid_controller.dart';
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
+import './user_wrap_switch_merchant.dart';
 
 /// 工作台骨架
 class UserWrap extends GetView<UserWrapController> {
@@ -16,7 +17,7 @@ class UserWrap extends GetView<UserWrapController> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        buildTopBackgroundImage(context),
+        buildTopBackgroundImage(),
         Column(
           children: buildContainer(context),
         ),
@@ -27,20 +28,21 @@ class UserWrap extends GetView<UserWrapController> {
   ///
   List<Widget> buildContainer(BuildContext context) {
     return [
-      buildUserInfo(context),
-      buildMyStore(context),
-      buildMyIncome(context),
-      buildMyOrder(context),
-      buildSprese(context),
-      buildBranchManage(context),
-      buildMemberManage(context),
-      buildHelpAndMarketAndSolution(context),
-      buildFooter(context)
+      buildUserInfo(),
+      buildMyStore(),
+      buildMyIncome(),
+      buildMyOrder(),
+      buildSprese(),
+      buildBranchManage(),
+      buildSwitchMerchant(),
+      buildMemberManage(),
+      buildHelpAndMarketAndSolution(),
+      buildFooter()
     ];
   }
 
   /// 头顶的背景图
-  Widget buildTopBackgroundImage(BuildContext context) {
+  Widget buildTopBackgroundImage() {
     return Container(
         // margin: const EdgeInsets.only(top: 60),
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -56,7 +58,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 用户/企业信息
-  Widget buildUserInfo(BuildContext context) {
+  Widget buildUserInfo() {
     return Container(
         margin: const EdgeInsets.only(top: 60),
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -82,7 +84,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 我的店铺
-  Widget buildMyStore(BuildContext context) {
+  Widget buildMyStore() {
     return Column(children: [
       GridHasTitle(
         title: '我的店铺',
@@ -104,7 +106,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 我的收益
-  Widget buildMyIncome(BuildContext context) {
+  Widget buildMyIncome() {
     return GridHasTitle(
       title: '我的收益',
       subName: '进入收益',
@@ -128,7 +130,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 我的订单
-  Widget buildMyOrder(BuildContext context) {
+  Widget buildMyOrder() {
     return GridHasTitle(
       title: '我的订单',
       subName: '全部订单',
@@ -138,7 +140,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 我的推广
-  Widget buildSprese(BuildContext context) {
+  Widget buildSprese() {
     return GridHasTitle(
       title: '我的推广',
       columnNum: 2,
@@ -147,7 +149,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 分店管理
-  Widget buildBranchManage(BuildContext context) {
+  Widget buildBranchManage() {
     return GridHasTitle(
         title: '分店管理',
         customChildren: Container(
@@ -199,8 +201,13 @@ class UserWrap extends GetView<UserWrapController> {
         ));
   }
 
+  /// 名片企业的切换
+  Widget buildSwitchMerchant() {
+    return SwitchMarchant();
+  }
+
   /// 人员管理
-  Widget buildMemberManage(BuildContext context) {
+  Widget buildMemberManage() {
     return GridHasTitle(
       title: '人员管理',
       customChildren: Row(
@@ -235,7 +242,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 帮助中心、资讯广场、解决方案
-  Widget buildHelpAndMarketAndSolution(BuildContext context) {
+  Widget buildHelpAndMarketAndSolution() {
     return Column(children: [
       GridHasTitle(
         title: '帮助中心',
@@ -259,7 +266,7 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 尾巴高度
-  Widget buildFooter(BuildContext context) {
+  Widget buildFooter() {
     return Container(
       height: 24,
     );
