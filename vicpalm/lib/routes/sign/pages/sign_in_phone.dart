@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -19,12 +20,20 @@ class SignInPhonePage extends GetView<SignController> {
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
+  /// 用户控制器
+  final _imController = Get.find<IMController>();
+
+  // String _phone = '18933333333';
+  // String _password = '123456';
+  String _phone = '18077794698';
+  String _password = '222222';
+
   /// 登录
   void signIn() {
     if (!_signController.isSignIn) {
       _signController.signInWithUsernameAndPassword(
-        '18933333333',
-        '123456',
+        _phone,
+        _password,
       );
     } else {
       Get.toNamed<dynamic>(UserPageKeys.user);
@@ -35,6 +44,7 @@ class SignInPhonePage extends GetView<SignController> {
   void signOut() {
     if (_signController.isSignIn) {
       _signController.signOut();
+      _imController.signOutEaseMod();
     }
   }
 
@@ -52,42 +62,45 @@ class SignInPhonePage extends GetView<SignController> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Padding(
-              padding:const EdgeInsets.all(16),
-              child:DSFieldTheme(data: DSFieldThemeData(
-
+              padding: const EdgeInsets.all(16),
+              child: DSFieldTheme(
+                data: DSFieldThemeData(),
+                child: DSField(
+                  value: _phone,
+                  hint: '请输入手机号码',
+                  maxLength: 11,
+                  change: (v) => _phone = v,
+                ),
               ),
-                  child: DSField(
-                    hint: '请输入手机号码',
-                    maxLength: 11,
-
-                  )),
             ),
             Padding(
-              padding:const EdgeInsets.all(16),
-              child:DSFieldTheme(data: DSFieldThemeData(
-
+              padding: const EdgeInsets.all(16),
+              child: DSFieldTheme(
+                data: DSFieldThemeData(),
+                child: DSField(
+                  //type: DSFieldType.passwordRect,
+                  value: _password,
+                  hint: '请输入账号密码',
+                  maxLength: 11,
+                  change: (v) => _password = v,
+                ),
               ),
-                  child: DSField(
-                    //type: DSFieldType.passwordRect,
-                    hint: '请输入账号密码',
-                    maxLength: 11,
-
-                  ))
             ),
             DSButton(
-                onPress: signIn,
-                size: DSButtonSize.large,
-                mainAxisSize:MainAxisSize.max,
-                type: DSButtonType.primary,
-                child: Obx(
-                      () => Text(
-                    // 'sign_in'.tr,
-                    (_signController.isSignIn &&
-                        _userController.userInfo.id != null
-                        ? _userController.userInfo.nickname
-                        : 'sign_in'.tr)!,
-                  ),
-                )),
+              onPress: signIn,
+              size: DSButtonSize.large,
+              mainAxisSize: MainAxisSize.max,
+              type: DSButtonType.primary,
+              child: Obx(
+                () => Text(
+                  // 'sign_in'.tr,
+                  (_signController.isSignIn &&
+                          _userController.userInfo.id != null
+                      ? _userController.userInfo.nickname
+                      : 'sign_in'.tr)!,
+                ),
+              ),
+            ),
             DSButton(
               onPress: signOut,
               child: Text('sign_out'.tr),
