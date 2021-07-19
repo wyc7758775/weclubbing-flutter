@@ -7,11 +7,11 @@ class DSListCacheController<ItemType> {
     this.cacheable = true,
     this.cacheKey,
     this.loadCacheExtent = 50,
-    required this.dataFromJson,
-    required this.dataToJson,
-  }) {
-    _dataEndIndex = loadCacheExtent;
-  }
+    this.dataFromJson,
+    this.dataToJson,
+  })  : assert(!cacheable ||
+            (cacheable && dataFromJson != null && dataToJson != null)),
+        _dataEndIndex = loadCacheExtent;
 
   /// 是否缓存
   final bool cacheable;
@@ -23,10 +23,10 @@ class DSListCacheController<ItemType> {
   final int loadCacheExtent;
 
   /// 序列化
-  final DSListItemDataFromJson<ItemType> dataFromJson;
+  final DSListItemDataFromJson<ItemType>? dataFromJson;
 
   /// 序列化
-  final DSListItemDataToJson<ItemType> dataToJson;
+  final DSListItemDataToJson<ItemType>? dataToJson;
 
   /// 本地缓存实例
   final _storage = MMKVStorage();
@@ -83,6 +83,9 @@ class DSListCacheController<ItemType> {
 
   /// 组件挂载
   void callMount(ItemType? item, int index) {
+    if (!cacheable) {
+      return;
+    }
     final _ti = _callMountPrevIndex;
     _callMountPrevIndex = index;
     if (index > _ti) {
@@ -115,6 +118,9 @@ class DSListCacheController<ItemType> {
 
   /// 组件卸载
   void callUnMount(ItemType? item, int index) {
+    if (!cacheable) {
+      return;
+    }
     final _ti = _callUnMountPrevIndex;
     _callUnMountPrevIndex = index;
     if (index < _ti) {
@@ -183,7 +189,7 @@ class DSListCacheController<ItemType> {
       }
       final data = _storage.getString(getCacheKeyAtIndex(index));
       _map[index] = data != null
-          ? dataFromJson(jsonDecode(data) as Map<String, dynamic>)
+          ? dataFromJson!(jsonDecode(data) as Map<String, dynamic>)
           : null;
     }
   }
@@ -207,7 +213,7 @@ class DSListCacheController<ItemType> {
         _map[_count] = item;
         _storage.setString(
           getCacheKeyAtIndex(_count),
-          jsonEncode(dataToJson(item)),
+          jsonEncode(dataToJson!(item)),
         );
         _count += 1;
       }
@@ -227,7 +233,7 @@ class DSListCacheController<ItemType> {
         debugPrint('dataAtIndex from storage $index');
         final data = _storage.getString(getCacheKeyAtIndex(index));
         return data != null
-            ? dataFromJson(jsonDecode(data) as Map<String, dynamic>)
+            ? dataFromJson!(jsonDecode(data) as Map<String, dynamic>)
             : null;
       }
       // debugPrint('dataAtIndex from map $index');
