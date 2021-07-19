@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/staggered_item_page.dart';
 import 'package:flutter/material.dart';
 
 /// 我的名片-直播item
@@ -9,10 +10,19 @@ class LiveItemPage extends StatefulWidget {
   _LiveItemPageState createState() => _LiveItemPageState();
 }
 
-class _LiveItemPageState extends State<LiveItemPage> {
+class _LiveItemPageState extends State<LiveItemPage>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+
   @override
   void initState() {
     super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 6),
+    );
+
+    _animationController.forward();
   }
 
   @override
@@ -21,7 +31,7 @@ class _LiveItemPageState extends State<LiveItemPage> {
       width: 72,
       height: 92,
       padding: const EdgeInsets.symmetric(
-        horizontal: 5,
+        horizontal: 2,
       ),
       // color: Colors.red,
       child: Column(
@@ -30,57 +40,60 @@ class _LiveItemPageState extends State<LiveItemPage> {
           Stack(
             alignment: Alignment.center,
             children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(40),
+              Container(
+                width: 42,
+                height: 42,
+                padding: const EdgeInsets.all(2),
+                // color: Colors.red,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: const Color(0xFFF75171),
+                  ),
+                  borderRadius: BorderRadius.circular(20),
                 ),
-                child: Image.network(
-                  "http://pic1.win4000.com/pic/c/cf/cdc983699c.jpg",
-                  width: 40,
-                  height: 40,
-                  fit: BoxFit.cover,
+                child: RotationTransition(
+                  turns: _animationController
+                    ..addStatusListener((status) {
+                      if (status == AnimationStatus.completed) {
+                        _animationController.reset();
+                        _animationController.forward();
+                      }
+                    }),
+                  child: const CircleAvatar(
+                    radius: 20,
+                    backgroundImage: NetworkImage(
+                      "http://pic1.win4000.com/pic/c/cf/cdc983699c.jpg",
+                    ),
+                  ),
                 ),
               ),
-              // Container(
-              //   height: 40,
-              //   width: 40,
-              //   padding: EdgeInsets.all(10),
-              //   margin: EdgeInsets.all(10),
-              //   decoration: BoxDecoration(
-              //     image: DecorationImage(
-              //       image: NetworkImage(
-              //           'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg'),
-              //       fit: BoxFit.cover,
-              //     ),
-              //     border: Border.all(
-              //       color: Color(0xFFF75171),
-              //       width: 2,
-              //     ),
-              //     shape: BoxShape.circle,
-              //   ),
-              // ),
-
               Container(
                 width: 30,
                 height: 14,
                 margin: const EdgeInsets.only(
                   top: 33,
                 ),
-                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Color(0xFFF75171),
+                  color: const Color(0xFFF75171),
                   border: Border.all(
                     color: Colors.white,
                     width: 2,
                   ),
                   borderRadius: BorderRadius.circular(3),
                 ),
-                child: const Text(
-                  "直播",
-                  style: TextStyle(
-                    fontSize: 7,
-                    color: Colors.white,
-                  ),
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: const [
+                    StaggeredItemPage(),
+                    Text(
+                      "直播",
+                      style: TextStyle(
+                        fontSize: 7,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -99,5 +112,11 @@ class _LiveItemPageState extends State<LiveItemPage> {
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _animationController.dispose();
   }
 }

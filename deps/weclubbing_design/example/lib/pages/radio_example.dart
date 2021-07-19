@@ -59,6 +59,7 @@ class RadioExample extends GetView<dynamic> {
               },
               labelDirection: CheckerLabelDirection.left,
               optionList: temp,
+              index: 1,
               // isDisable: true,
             ),
             // const Text(

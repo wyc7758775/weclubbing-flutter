@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_iconfont_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/message/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/user_tab_page.dart';
 
 /// 控制器
 class HomeController extends GetxController {
@@ -19,8 +20,9 @@ class HomeController extends GetxController {
   final List<Widget> tabBarViewList = [
     HomeTabPage(),
     CardHomeTabPage(),
-    MessageHomeTabPage(),
+    IMHomeTabPage(),
     UserHomeTabPage(),
+    HomeTabIconfontPage(),
   ].obs;
 
   /// 标签栏列表
@@ -29,7 +31,11 @@ class HomeController extends GetxController {
     const BottomNavigationBarItem(label: '名片', icon: Icon(Icons.home)),
     const BottomNavigationBarItem(label: '消息', icon: Icon(Icons.home)),
     const BottomNavigationBarItem(label: '我的', icon: Icon(Icons.home)),
+    const BottomNavigationBarItem(label: '图标集', icon: Icon(Icons.home)),
   ].obs;
+
+  /// 初始化
+  Future<void> init() async {}
 
   /// 初始化
   @override
@@ -37,9 +43,6 @@ class HomeController extends GetxController {
     super.onInit();
     init();
   }
-
-  /// 初始化
-  Future<void> init() async {}
 
   /// 设置活动下标
   set currentIndex(int newValue) {

@@ -9,9 +9,8 @@ class AppController extends GetxController with AppService {
 
   /// 初始化
   void init() {
-    getAutoSSDID();
-    getAutoSalt16();
     getAutoRsa();
+    getConfig();
   }
 
   /// 初始化

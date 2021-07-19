@@ -183,7 +183,7 @@ class _ListExampleTabState extends State<ListExampleTab>
   }
 
   ///
-  Future<RequestNetworkResult<ListItemInfoModel>> _getData(int page) async {
+  Future<DSListRequestNetworkResult<ListItemInfoModel>> _getData(int page) async {
     final List<ListItemInfoModel> data = [];
     List.generate(
       limit,
@@ -192,7 +192,7 @@ class _ListExampleTabState extends State<ListExampleTab>
       ),
     );
     await Future<void>.delayed(const Duration(seconds: 1));
-    return RequestNetworkResult<ListItemInfoModel>(
+    return DSListRequestNetworkResult<ListItemInfoModel>(
       // success: false,
       noMore: page >= pageCount,
       data: data,

@@ -22,6 +22,7 @@ dependencies:
     sdk: flutter
   flutter_cache_manager: ^3.0.1
   flutter_easyrefresh: ^2.2.1
+  fluwx: ^3.5.0
   gallery_saver:
     path: ../deps/gallery_saver
   get: ^4.1.4
@@ -29,6 +30,10 @@ dependencies:
     path: ../deps/get_x_route/annotation
   hex: ^0.2.0
   http: ^0.13.3
+  im_flutter_sdk:
+    git:
+      ref: flutter2_dev
+      url: https://github.com/easemob/im_flutter_sdk.git
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
   logger: ^1.0.0
@@ -47,6 +52,7 @@ dependencies:
     path: ../deps/screen_adapter
   sentry_flutter: ^5.0.0
   shared_preferences: ^2.0.5
+  sign_in_with_apple: ^3.0.0
   sqlite3_flutter_libs: ^0.4.3
   styled_widget: ^0.3.0
   url_launcher: ^6.0.3
@@ -87,10 +93,11 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/
   fonts:
-    - family: vantIcon
+    - family: Iconfont
       fonts:
-        - asset: assets/fonts/vant-icon.ttf
+        - asset: assets/fonts/iconfont.ttf
   uses-material-design: true
 flutter_icons:
   android: true

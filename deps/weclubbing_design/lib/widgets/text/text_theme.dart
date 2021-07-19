@@ -4,21 +4,22 @@ part of 'text.dart';
 @immutable
 class DSTextThemeData with Diagnosticable {
   /// 构造
-  const DSTextThemeData({
-    this.largeTitle,
-    this.title1,
-    this.title2,
-    this.title3,
-    this.title4,
-    this.title5,
-    this.headline,
-    this.body,
-    this.callout,
-    this.subheadline,
-    this.footnote,
-    this.caption1,
-    this.caption2,
-  });
+  const DSTextThemeData(
+      {this.largeTitle,
+      this.title1,
+      this.title2,
+      this.title3,
+      this.title4,
+      this.title5,
+      this.headline,
+      this.body,
+      this.callout,
+      this.subheadline,
+      this.footnote,
+      this.caption1,
+      this.caption2,
+      this.largeNumberRed,
+      this.largeNumberBlue});
 
   /// 亮色
   const DSTextThemeData.light({
@@ -100,89 +101,116 @@ class DSTextThemeData with Diagnosticable {
       fontWeight: ui.FontWeight.w500,
       color: Colors.black,
     ),
+    this.largeNumberRed = const TextStyle(
+      debugLabel: 'largeNumberRed',
+      fontSize: 30,
+      height: 42 / 30,
+      fontWeight: ui.FontWeight.w700,
+      color: Color(0xffFF6300),
+    ),
+    this.largeNumberBlue = const TextStyle(
+      debugLabel: 'largeNumberBlue',
+      fontSize: 30,
+      height: 42 / 30,
+      fontWeight: ui.FontWeight.w700,
+      color: Color(0xff2E6DFF),
+    ),
   });
 
   /// 暗色
-  const DSTextThemeData.dark({
-    this.largeTitle = const TextStyle(
-      debugLabel: 'largeTitle',
-      fontSize: 18,
-      fontWeight: ui.FontWeight.w600,
-      color: Colors.black,
-    ),
-    this.title1 = const TextStyle(
-      debugLabel: 'title1',
-      fontSize: 18,
-      fontWeight: ui.FontWeight.w500,
-      color: Colors.black,
-    ),
-    this.title2 = const TextStyle(
-      debugLabel: 'title2',
-      fontSize: 15,
-      fontWeight: ui.FontWeight.w600,
-      color: Colors.black,
-    ),
-    this.title3 = const TextStyle(
-      debugLabel: 'title3',
-      fontSize: 15,
-      fontWeight: ui.FontWeight.w500,
-      color: Colors.black,
-    ),
-    this.title4 = const TextStyle(
-      debugLabel: 'title4',
-      fontSize: 14,
-      fontWeight: ui.FontWeight.w600,
-      color: Colors.black,
-    ),
-    this.title5 = const TextStyle(
-      debugLabel: 'title5',
-      fontSize: 14,
-      fontWeight: ui.FontWeight.w500,
-      color: Colors.black,
-    ),
-    this.headline = const TextStyle(
-      debugLabel: 'headline',
-      fontSize: 13,
-      fontWeight: ui.FontWeight.w600,
-      color: Colors.black,
-    ),
-    this.body = const TextStyle(
-      debugLabel: 'body',
-      fontSize: 13,
-      fontWeight: ui.FontWeight.w500,
-      color: Colors.black,
-    ),
-    this.callout = const TextStyle(
-      debugLabel: 'callout',
-      fontSize: 12,
-      fontWeight: ui.FontWeight.w600,
-      color: Colors.black,
-    ),
-    this.subheadline = const TextStyle(
-      debugLabel: 'subheadline',
-      fontSize: 12,
-      fontWeight: FontWeight.w500,
-      color: Colors.black,
-    ),
-    this.footnote = const TextStyle(
-      debugLabel: 'footnote',
-      fontSize: 11,
-      fontWeight: ui.FontWeight.w600,
-      color: Colors.black,
-    ),
-    this.caption1 = const TextStyle(
-      debugLabel: 'caption1',
-      fontSize: 11,
-      fontWeight: ui.FontWeight.w500,
-      color: Colors.black,
-    ),
-    this.caption2 = const TextStyle(
-      debugLabel: 'caption2',
-      fontSize: 10,
-      fontWeight: ui.FontWeight.w500,
-      color: Colors.black,
-    ),
-  });
+  const DSTextThemeData.dark(
+      {this.largeTitle = const TextStyle(
+        debugLabel: 'largeTitle',
+        fontSize: 18,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.title1 = const TextStyle(
+        debugLabel: 'title1',
+        fontSize: 18,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.title2 = const TextStyle(
+        debugLabel: 'title2',
+        fontSize: 15,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.title3 = const TextStyle(
+        debugLabel: 'title3',
+        fontSize: 15,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.title4 = const TextStyle(
+        debugLabel: 'title4',
+        fontSize: 14,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.title5 = const TextStyle(
+        debugLabel: 'title5',
+        fontSize: 14,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.headline = const TextStyle(
+        debugLabel: 'headline',
+        fontSize: 13,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.body = const TextStyle(
+        debugLabel: 'body',
+        fontSize: 13,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.callout = const TextStyle(
+        debugLabel: 'callout',
+        fontSize: 12,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.subheadline = const TextStyle(
+        debugLabel: 'subheadline',
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.footnote = const TextStyle(
+        debugLabel: 'footnote',
+        fontSize: 11,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.caption1 = const TextStyle(
+        debugLabel: 'caption1',
+        fontSize: 11,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.caption2 = const TextStyle(
+        debugLabel: 'caption2',
+        fontSize: 10,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.largeNumberRed = const TextStyle(
+        debugLabel: 'largeNumberRed',
+        fontSize: 30,
+        height: 42 / 30,
+        fontWeight: ui.FontWeight.w700,
+        color: Color(0xffFF6300),
+      ),
+      this.largeNumberBlue = const TextStyle(
+        debugLabel: 'largeNumberBlue',
+        fontSize: 30,
+        height: 42 / 30,
+        fontWeight: ui.FontWeight.w700,
+        color: Color(0xff2E6DFF),
+      )});
 
   /// Large Title 超大标题 Bold 18pt 24H 600
   final TextStyle? largeTitle;
@@ -223,6 +251,12 @@ class DSTextThemeData with Diagnosticable {
   /// Caption2 Medium 10pt 15H 500
   final TextStyle? caption2;
 
+  /// largeNumberRed large 30pt 42H 700 red
+  final TextStyle? largeNumberRed;
+
+  /// largeNumberBlue large 30pt 42H 700 blue
+  final TextStyle? largeNumberBlue;
+
   /// 拷贝
   DSTextThemeData copyWith({
     TextStyle? largeTitle,
@@ -238,41 +272,45 @@ class DSTextThemeData with Diagnosticable {
     TextStyle? footnote,
     TextStyle? caption1,
     TextStyle? caption2,
+    TextStyle? largeNumberRed,
+    TextStyle? largeNumberBlue,
   }) {
     return DSTextThemeData(
-      largeTitle: largeTitle ?? this.largeTitle,
-      title1: title1 ?? this.title1,
-      title2: title2 ?? this.title2,
-      title3: title3 ?? this.title3,
-      title4: title4 ?? this.title4,
-      title5: title5 ?? this.title5,
-      headline: headline ?? this.headline,
-      body: body ?? this.body,
-      callout: callout ?? this.callout,
-      subheadline: subheadline ?? this.subheadline,
-      footnote: footnote ?? this.footnote,
-      caption1: caption1 ?? this.caption1,
-      caption2: caption2 ?? this.caption2,
-    );
+        largeTitle: largeTitle ?? this.largeTitle,
+        title1: title1 ?? this.title1,
+        title2: title2 ?? this.title2,
+        title3: title3 ?? this.title3,
+        title4: title4 ?? this.title4,
+        title5: title5 ?? this.title5,
+        headline: headline ?? this.headline,
+        body: body ?? this.body,
+        callout: callout ?? this.callout,
+        subheadline: subheadline ?? this.subheadline,
+        footnote: footnote ?? this.footnote,
+        caption1: caption1 ?? this.caption1,
+        caption2: caption2 ?? this.caption2,
+        largeNumberRed: largeNumberRed ?? this.largeNumberRed,
+        largeNumberBlue: largeNumberBlue ?? this.largeNumberBlue);
   }
 
   /// 合并
   DSTextThemeData merge(DSTextThemeData? other) {
     return copyWith(
-      largeTitle: other?.largeTitle,
-      title1: other?.title1,
-      title2: other?.title2,
-      title3: other?.title3,
-      title4: other?.title4,
-      title5: other?.title5,
-      headline: other?.headline,
-      body: other?.body,
-      callout: other?.callout,
-      subheadline: other?.subheadline,
-      footnote: other?.footnote,
-      caption1: other?.caption1,
-      caption2: other?.caption2,
-    );
+        largeTitle: other?.largeTitle,
+        title1: other?.title1,
+        title2: other?.title2,
+        title3: other?.title3,
+        title4: other?.title4,
+        title5: other?.title5,
+        headline: other?.headline,
+        body: other?.body,
+        callout: other?.callout,
+        subheadline: other?.subheadline,
+        footnote: other?.footnote,
+        caption1: other?.caption1,
+        caption2: other?.caption2,
+        largeNumberRed: other?.largeNumberRed,
+        largeNumberBlue: other?.largeNumberBlue);
   }
 
   /// 应用
@@ -286,124 +324,141 @@ class DSTextThemeData with Diagnosticable {
     TextDecorationStyle? decorationStyle,
   }) {
     return DSTextThemeData(
-      largeTitle: largeTitle?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      title1: title1?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      title2: title2?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      title3: title3?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      title4: title4?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      title5: title5?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      headline: headline?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      body: body?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      callout: callout?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      subheadline: subheadline?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      footnote: footnote?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      caption1: caption1?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      caption2: caption2?.apply(
-        color: color,
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontFamily: fontFamily,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-    );
+        largeTitle: largeTitle?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        title1: title1?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        title2: title2?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        title3: title3?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        title4: title4?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        title5: title5?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        headline: headline?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        body: body?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        callout: callout?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        subheadline: subheadline?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        footnote: footnote?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        caption1: caption1?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        caption2: caption2?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        largeNumberRed: largeNumberRed?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ),
+        largeNumberBlue: largeNumberBlue?.apply(
+          color: color,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationStyle: decorationStyle,
+          fontFamily: fontFamily,
+          fontSizeFactor: fontSizeFactor,
+          fontSizeDelta: fontSizeDelta,
+        ));
   }
 
   /// 线性插值
@@ -424,6 +479,9 @@ class DSTextThemeData with Diagnosticable {
       footnote: TextStyle.lerp(a?.footnote, b?.footnote, t),
       caption1: TextStyle.lerp(a?.caption1, b?.caption1, t),
       caption2: TextStyle.lerp(a?.caption2, b?.caption2, t),
+      largeNumberRed: TextStyle.lerp(a?.largeNumberRed, b?.largeNumberRed, t),
+      largeNumberBlue:
+          TextStyle.lerp(a?.largeNumberBlue, b?.largeNumberBlue, t),
     );
   }
 
@@ -448,26 +506,29 @@ class DSTextThemeData with Diagnosticable {
         subheadline == other.subheadline &&
         footnote == other.footnote &&
         caption1 == other.caption1 &&
-        caption2 == other.caption2;
+        caption2 == other.caption2 &&
+        largeNumberRed == other.largeNumberRed &&
+        largeNumberBlue == other.largeNumberBlue;
   }
 
   @override
   int get hashCode {
     return hashValues(
-      largeTitle,
-      title1,
-      title2,
-      title3,
-      title4,
-      title5,
-      headline,
-      body,
-      callout,
-      subheadline,
-      footnote,
-      caption1,
-      caption2,
-    );
+        largeTitle,
+        title1,
+        title2,
+        title3,
+        title4,
+        title5,
+        headline,
+        body,
+        callout,
+        subheadline,
+        footnote,
+        caption1,
+        caption2,
+        largeNumberRed,
+        largeNumberBlue);
   }
 
   @override
@@ -500,6 +561,12 @@ class DSTextThemeData with Diagnosticable {
         defaultValue: defaultTheme.caption1));
     properties.add(DiagnosticsProperty<TextStyle>('caption2', caption2,
         defaultValue: defaultTheme.caption2));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'largeNumberRed', largeNumberRed,
+        defaultValue: defaultTheme.largeNumberRed));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'largeNumberBlue', largeNumberBlue,
+        defaultValue: defaultTheme.largeNumberBlue));
   }
 }
 

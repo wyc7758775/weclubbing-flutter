@@ -1,0 +1,56 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/browding_records/browse_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/browding_records/visitor_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// 浏览记录
+
+@GetXRouteGetPage(
+  name: CardPageKeys.browsingRecords,
+)
+class BrowsingRecordsPage extends StatefulWidget {
+  /// 构造函数
+  const BrowsingRecordsPage({Key? key}) : super(key: key);
+
+  @override
+  _BrowsingRecordsPageState createState() => _BrowsingRecordsPageState();
+}
+
+class _BrowsingRecordsPageState extends State<BrowsingRecordsPage> {
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          // backgroundColor: DSColors.white,
+          title: const DSText(data: "浏览记录"),
+          bottom: const TabBar(
+            // labelColor: DSColors.color_5ABDFF,
+            // indicatorColor: DSColors.color_5ABDFF,
+            // unselectedLabelColor: DSColors.black,
+            tabs: [
+              Tab(
+                text: "浏览",
+              ),
+              Tab(
+                text: "访客",
+              ),
+            ],
+          ),
+        ),
+        body: const TabBarView(
+          children: [
+            BrowsePage(),
+            VisitorPage(),
+          ],
+        ),
+      ),
+    );
+  }
+}

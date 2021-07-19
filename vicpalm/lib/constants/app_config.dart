@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:screen_adapter/screen_adapter.dart';
 
 /// 应用设置
@@ -37,4 +39,9 @@ class AppConfig {
       // height: 667.0,
       // pixelRatio: 2.0,
       );
+
+  /// 环信 appKey
+  ///  正式服：1138190715085099#zstalk 测试服：1138190715085099#test
+  static final easeMobAppKey =
+      kReleaseMode ? '1138190715085099#zstalk' : '1138190715085099#test';
 }

@@ -8,4 +8,7 @@ class AppCacheKeys {
 
   /// rsa缓存字段
   static const String rsaCacheKey = 'RSA_CACHE_KEY';
+
+  /// config缓存字段
+  static const String configCacheKey = 'CONFIG_CACHE_KEY';
 }

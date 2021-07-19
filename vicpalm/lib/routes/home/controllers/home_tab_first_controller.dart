@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_request_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 /// 控制器
-class HomeTabFirstController extends GetxController {
+class HomeTabFirstController extends GetxController with HomeService {
   /// 构造
   HomeTabFirstController();
-
-  TabController? tabController;
 
   /// 标签活动下标
   final _currentIndex = 0.obs;
@@ -15,25 +15,33 @@ class HomeTabFirstController extends GetxController {
   /// 商品列表分类
   final _classIndex = 0.obs;
 
-  final _goodsList = <String>[].obs;
+  /// 商品列表页码
+  final productPage = 1.obs;
 
-  final _showTab = false.obs;
+  /// 直播间列表页码
+  final chatRoomPage = 1.obs;
 
-  List<String> get goodsList => _goodsList;
+  /// 商品列表
+  final _productList = <GetProductListResponseDataList>[].obs;
 
-  void addGoods(String str){
-    _goodsList.add(str);
+  /// 商品列表
+  List<GetProductListResponseDataList> get productList => _productList;
+
+  /// 初始化
+  Future<void> init() async {
+    await Future.wait([
+      getAdvertList(),
+      getRecommendMerchantList(),
+      getProductListByPage(),
+    ]);
   }
 
   /// 初始化
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
     init();
   }
-
-  /// 初始化
-  Future<void> init() async {}
 
   /// 设置活动下标
   set currentIndex(int newValue) {
@@ -43,16 +51,20 @@ class HomeTabFirstController extends GetxController {
   /// 获取活动下标
   int get currentIndex => _currentIndex.value;
 
+  /// 分类索引
   int get classIndex => _classIndex.value;
 
+  /// 分类索引
   set classIndex(int value) {
     _classIndex(value);
   }
 
-  bool get showTab => _showTab.value;
+  /// 获取商品列表
+  Future<void> getProductListByPage() async {
+    final result = await getProductList(
+        request: GetProductListRequestEntity(pageIndex: productPage.value));
 
-  set showTab(bool value) {
-    _showTab(value);
+    final GetProductListResponseData? data = result.data;
+    _productList.assignAll(data!.xList!);
   }
-
 }

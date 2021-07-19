@@ -1,15 +1,18 @@
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/search_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_design/widgets/tag/tag.dart';
+import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 class Search extends GetView<dynamic> {
-  final seachController = Get.put(SearchController());
+  final _searchController = Get.put(SearchController());
 
   @override
   Widget build(BuildContext context) {
@@ -18,62 +21,18 @@ class Search extends GetView<dynamic> {
       showAppBar: false,
       body: SafeArea(
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(
             children: [
-              DSSearchTheme(
-                data: DSSearchThemeData(
-                  iconColor: DSColors.black9,
-                  padding: 0,
-                  actionPadding: 5
-                ),
-                child: DSSearch(
-                  placeholder: "请输入搜索关键字...",
-                  ahead: [
-                    DSTouchable(
-                      onPress: () {},
-                      child: Obx(() {
-                        return Container(
-                          width: 60,
-                          child: Row(
-                            children: [
-                              Flexible(
-                                  child: DSText(
-                                data: seachController.city,
-                                style: TextStyle(color: DSColors.black3),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              )),
-                              Icon(
-                                Icons.keyboard_arrow_down,
-                                size: 20,
-                                color: DSColors.black3,
-                              )
-                            ],
-                          ),
-                        );
-                      }),
-                    ),
-                  ],
-                  actions: [
-                    DSTouchable(
-                        onPress: () {
-                          Get.back<dynamic>();
-                        },
-                        child: Container(
-                          width: 50,
-                          child: Center(
-                            child: DSText(data: "取消",style: TextStyle(color: DSColors.black9),),
-                          ),
-                        ))
-                  ],
-                  showIcon: true,
-                ),
-              ),
+              getSearch(),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
-                    children: [getHistery(),getHot()],
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      getHistory(),
+                      getHot(),
+                    ],
                   ),
                 ),
               ),
@@ -84,21 +43,174 @@ class Search extends GetView<dynamic> {
     );
   }
 
-  Widget getHistery() {
+  /// 搜索栏
+  Widget getSearch() {
+    return DSSearchTheme(
+      data: DSSearchThemeData(
+          iconColor: DSColors.black9, padding: 0, actionPadding: 5,color: DSColors.color_F8,backgroundColor: DSColors.color_EE),
+      child: DSSearch(
+        placeholder: "请输入搜索关键字...",
+        value: _searchController.keyword.value,
+        showClear: true,
+        onChange: (value){
+          _searchController.keyword(value);
+        },
+        ahead: [
+          DSTouchable(
+            onPress: () {},
+            child: Obx(() {
+              return Container(
+                width: 60,
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: DSText(
+                        data: _searchController.city,
+                        style: TextStyle(color: DSColors.black3),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Icon(
+                      Icons.keyboard_arrow_down,
+                      size: 20,
+                      color: DSColors.black3,
+                    )
+                  ],
+                ),
+              );
+            }),
+          ),
+        ],
+        actions: [
+          Obx((){
+            return DSTouchable(
+                onPress: () {
+                  if(_searchController.keyword.value.isEmpty) {
+                    Get.back<dynamic>();
+                  }else{
+                    _searchController.search();
+                  }
+                },
+                child: SizedBox(
+                  width: 50,
+                  child: Center(
+                    child: DSText(
+                      data: _searchController.keyword.value.isEmpty ? "取消" : "搜索",
+                      style: TextStyle(color: DSColors.black9),
+                    ),
+                  ),
+                ));
+          })
+        ],
+        showIcon: true,
+      ),
+    );
+  }
+
+  /// 历史记录
+  Widget getHistory() {
     return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      constraints: BoxConstraints(
+        minHeight: 250
+      ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-
+              Expanded(child: DSText(data:"历史记录",style :TextStyle(fontSize: 18,color: DSColors.black,fontWeight: FontWeight.bold))),
+              DSTouchable(
+                onPress: (){
+                  _searchController.clearHistory();
+                },
+                  child: Row(children: [
+                Icon(Icons.delete_outline,size: 20,color: DSColors.color_CC,),
+                DSText(data: "清空",style: TextStyle(color: DSColors.black9,fontSize: 14),),
+              ],))
             ],
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: DSTagTheme(
+              data: DSTagThemeData(
+                borderRadius: 5,
+                padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 3),
+                color: DSColors.color_EE,
+                titleStyle: TextStyle(fontSize: 14,color: DSColors.black9)
+              ),
+              child: Obx((){
+                return Wrap(
+                  spacing: 20,
+                  runSpacing: 25,
+                  children: _searchController.historyList.asMap().keys.map((index){
+                    return DSTag(
+                      isFold: false,
+                      title: _searchController.historyList[index],
+                    );
+                  }).toList(),
+                );
+              }),
+            ),
           )
         ],
       ),
     );
   }
 
-  Widget getHot(){
-    return Container();
+  /// 热门搜索
+  Widget getHot() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        DSText(data:"热门搜索",style :TextStyle(fontSize: 18,color: DSColors.black,fontWeight: FontWeight.bold)),
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          child: Wrap(
+            spacing: 20,
+            runSpacing: 25,
+            children: [],
+          ),
+        )
+      ],
+    );
   }
+
+  /*
+  final themeController = Get.put(ThemeController());
+  Widget getTemp() {
+    return Column(
+      children: [
+        ListTile(
+          title: Text("暗黑模式"),
+          leading: Theme.of(Get.context!).brightness == Brightness.light
+              ? Icon(Icons.access_alarms_sharp)
+              : Icon(Icons.airplanemode_active),
+          trailing: Obx(() {
+            return CupertinoSwitch(
+              activeColor: DSColors.primaryColor,
+              value: themeController.isDark,
+              onChanged: (bool value) {
+                themeController.switchTheme(isDark: value);
+              },
+            );
+          }),
+        ),
+        InkWell(
+          onTap: () {
+            MaterialColor color =
+                Colors.primaries[Random().nextInt(Colors.primaries.length - 1)];
+            themeController.primaryColor = color;
+          },
+          child: Container(
+            width: 100,
+            height: 100,
+            color: DSColors.primaryColor,
+          ),
+        )
+      ],
+    );
+  }
+  */
 }

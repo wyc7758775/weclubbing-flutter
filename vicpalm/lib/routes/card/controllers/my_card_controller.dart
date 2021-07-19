@@ -1,9 +1,76 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:flutter/cupertino.dart';
 
 /// 控制器
 class MyCardController extends GetxController {
   /// 初始化
   MyCardController();
+
+  /// 筛选栏的高度
+  final _dropDownMenuTop = 0.0.obs;
+
+  /// 外部获取筛选栏的高度
+  double get dropDownMenuTop => _dropDownMenuTop.value;
+
+  /// 设置筛选栏的高度
+  set dropDownMenuTop(double value) {
+    _dropDownMenuTop(value);
+  }
+
+  /// 是否显示筛选菜单
+  final _isShow = false.obs;
+
+  /// 外部获取是否筛选菜单
+  bool get isShow => _isShow.value;
+
+  /// 外部设置是否显示筛选菜单
+  set isShow(bool value) {
+    _isShow(value);
+  }
+
+  /// 是否显示遮罩
+  final _isMask = false.obs;
+
+  ///
+  bool get isMask => _isMask.value;
+
+  ///
+  set isMask(bool value) {
+    _isMask(!isMask);
+  }
+
+  /// 现在的筛选下标
+  final _currentFilterIndex = 0.obs;
+
+  /// 外部获取筛选下标
+  int get currentFilterIndex => _currentFilterIndex.value;
+
+  /// 外部设置筛选下标
+  set currentFilterIndex(int value) {
+    _currentFilterIndex(value);
+  }
+
+  ///
+  final _sortIndex = (-1).obs;
+
+  ///
+  int get sortIndex => _sortIndex.value;
+
+  ///
+  set sortIndex(int value) {
+    _sortIndex(value);
+  }
+
+  ///
+  final _filterMap = <String, dynamic>{}.obs;
+
+  ///
+  Map<String, dynamic> get filterMap => _filterMap;
+
+  ///
+  set filterMap(Map<String, dynamic> value) {
+    _filterMap(value);
+  }
 
   /// 初始化
   @override
@@ -14,4 +81,41 @@ class MyCardController extends GetxController {
 
   /// 初始化控制器
   Future<void> init() async {}
+
+  /// 显示遮罩
+  void show({int? index}) {
+    _isShow(true);
+    currentFilterIndex = index ?? 0;
+  }
+
+  /// 隐藏遮罩
+  void hide() {
+    _isShow(false);
+  }
+
+  /// 获取筛选栏高度
+  void getFilterBarHeight({required GlobalKey key}) {
+    final RenderBox dropDownItemRenderBox =
+        key.currentContext!.findRenderObject() as RenderBox;
+
+    final size = dropDownItemRenderBox.size;
+
+    _dropDownMenuTop(size.height);
+  }
+
+  /// 处理是否显示筛选菜单
+  void handleIsShow({required int index}) {
+    if (currentFilterIndex == index) {
+      if (isShow) {
+        hide();
+      } else {
+        show();
+      }
+    } else {
+      if (isShow) {
+        hide();
+      }
+      show();
+    }
+  }
 }
