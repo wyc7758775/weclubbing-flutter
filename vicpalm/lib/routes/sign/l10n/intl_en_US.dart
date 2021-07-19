@@ -4,4 +4,7 @@
 final Map<String, String> signEnUSLocaleMap = {
   'sign_in': 'SignIn',
   'sign_out': 'SignOut',
+  'sign_in_wechat': 'SignInWechat',
+  'sign_agreement': 'SignAgreement',
+  'sign_agree': 'SignAgree',
 };
