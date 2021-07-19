@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
 
@@ -19,6 +20,30 @@ class AddressController extends GetxController with AddressService {
     _customerAddress(value);
   }
 
+  /// 客户选择地址
+  final _customerChooseAddress =
+      CustomerAddress('', 0, '', '', '', '', '', '', '', '', '', '', 0, '').obs;
+
+  ///取值
+  CustomerAddress get customerChooseAddress => _customerChooseAddress.value;
+
+  ///赋值
+  set customerChooseAddress(CustomerAddress value) {
+    _customerChooseAddress(value);
+  }
+
+  ///客户地址列表
+  final _customerAddressList = <CustomerAddress>[].obs;
+
+  ///取值
+  // ignore: invalid_use_of_protected_member
+  List<CustomerAddress> get customerAddressList => _customerAddressList.value;
+
+  ///赋值
+  set customerAddressList(List<CustomerAddress> list) {
+    _customerAddressList(list);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -30,12 +55,31 @@ class AddressController extends GetxController with AddressService {
   Future<void> init() async {
     getCachedCityList();
     await Future.wait([
-      getCityList(),
+      // getCityList(),
     ]);
-    _customerAddress(await getCustomerDefaultAddress());
-    print(_customerAddress.value.phone);
+    //初始用户地址列表并遍历获取默认地址
+    _customerAddressList(await getCustomerAddressList());
+    // ignore: avoid_function_literals_in_foreach_calls
+    _customerAddressList.forEach((element) {
+      if (element.isDefault == 1) {
+        _customerAddress(element);
+        _customerChooseAddress(element);
+      }
+    });
   }
 
   /// 城市选择的搜索关键字
   final cityChooseKeyword = "".obs;
+
+  ///选择地址
+  void chooseAdder(int index) {
+    _customerChooseAddress(customerAddressList[index]);
+    Get.back<dynamic>();
+  }
+
+  ///选择地址
+  void toEditAdder(int index) {
+    Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
+        arguments: _customerAddressList[index]);
+  }
 }

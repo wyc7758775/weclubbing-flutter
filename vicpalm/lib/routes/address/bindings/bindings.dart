@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/edit_address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/template/controllers/controller.dart';
 
 /// 绑定类
@@ -12,5 +13,6 @@ class AddressBinding implements Bindings {
       return TemplateController();
     });
     Get.lazyPut<AddressController>(() => AddressController());
+    Get.lazyPut<EditAddressController>(() => EditAddressController());
   }
 }

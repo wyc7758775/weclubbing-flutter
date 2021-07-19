@@ -6,16 +6,16 @@ part 'customer_address_response.g.dart';
 ///客户地址返回值
 @JsonSerializable()
 class CustomerAddressResponse extends Object {
-  ///
+  /// 返回是否成功
   bool? result;
 
-  ///
+  ///返回code
   String? resultCode;
 
-  ///
+  ///返回信息
   String? message;
 
-  ///
+  ///返回客户实体
   CustomerAddress? data;
 
   ///构造
