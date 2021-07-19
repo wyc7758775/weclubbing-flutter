@@ -6,7 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_iconfont_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/user_tab_page.dart';
 
 /// 控制器
 class HomeController extends GetxController {

@@ -19,9 +19,6 @@ mixin SignService {
   /// app控制器
   final _appController = Get.find<AppController>();
 
-  /// 用户控制器
-  final _userController = Get.find<UserController>();
-
   /// 请求
   final _signRepository = SignRepository();
 
@@ -89,13 +86,19 @@ mixin SignService {
           _data.data!.id != null &&
           _data.data!.salt != null &&
           _data.data!.principal != null) {
+        if (!Get.isRegistered<UserController>()) {
+          Logger().debug('signInWithUsernameAndPassword find UserController');
+          return false;
+        }
         // 更新
         _signInData(_data.data);
         // 获取用户详情
-        final _result = await _userController.getUserInfoById(_data.data!.id!);
+        final _result =
+            await Get.find<UserController>().getUserInfoById(_data.data!.id!);
         // 获取详情失败，登录失败
         if (_result == null) {
-          /// 重置
+          Logger().debug('signInWithUsernameAndPassword getUserInfoById');
+          // 重置
           _signInData(SignInResponseData());
           return false;
         }

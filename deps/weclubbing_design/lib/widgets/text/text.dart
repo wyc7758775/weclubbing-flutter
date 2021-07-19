@@ -120,6 +120,12 @@ class DSText extends StatelessWidget {
       case DSTextType.caption2:
         value = textThemeData.caption2;
         break;
+      case DSTextType.largeNumberRed:
+        value = textThemeData.largeNumberRed;
+        break;
+      case DSTextType.largeNumberBlue:
+        value = textThemeData.largeNumberBlue;
+        break;
       default:
         break;
     }

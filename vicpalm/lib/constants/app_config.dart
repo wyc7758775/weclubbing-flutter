@@ -41,7 +41,7 @@ class AppConfig {
       );
 
   /// 环信 appKey
-  ///  正式服：1138190715085099zstalk 测试服：1138190715085099test
+  ///  正式服：1138190715085099#zstalk 测试服：1138190715085099#test
   static final easeMobAppKey =
-      kReleaseMode ? '1138190715085099zstalk' : '1138190715085099test';
+      kReleaseMode ? '1138190715085099#zstalk' : '1138190715085099#test';
 }

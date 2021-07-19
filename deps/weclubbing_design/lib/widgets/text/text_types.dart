@@ -40,4 +40,10 @@ enum DSTextType {
 
   ///
   caption2,
+
+  ///
+  largeNumberRed,
+
+  ///
+  largeNumberBlue
 }
