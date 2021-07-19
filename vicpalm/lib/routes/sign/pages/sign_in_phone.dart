@@ -77,6 +77,7 @@ class SignInPhonePage extends GetView<SignController> {
             DSButton(
                 onPress: signIn,
                 size: DSButtonSize.large,
+                mainAxisSize:MainAxisSize.max,
                 type: DSButtonType.primary,
                 child: Obx(
                       () => Text(
