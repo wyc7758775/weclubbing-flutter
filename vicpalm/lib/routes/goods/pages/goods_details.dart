@@ -57,6 +57,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 SliverToBoxAdapter(
                   child: Container(
                     key: _goodsController.key1,
+                    color: DSColors.white,
                     child: Column(
                       children: [
                         getGoodsIntroduce(),
@@ -68,6 +69,15 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 SliverToBoxAdapter(
                   child: Container(
                     key: _goodsController.key2,
+                    decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(
+                            10,
+                          ),
+                          topRight: Radius.circular(10)),
+                      color: DSColors.white,
+                    ),
+                    margin: const EdgeInsets.only(bottom: 48,),
                     child: Column(
                       children: [
                         getGoodsAttr(),
@@ -92,6 +102,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
+        color: DSColors.white
       ),
       child: Column(
         children: [
@@ -350,14 +361,6 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     final List<String> tagList = ["银框白水银", "古铜黄水银", "古铜框茶片", "玫瑰金芭比粉"];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(
-              10,
-            ),
-            topRight: Radius.circular(10)),
-        color: DSColors.white,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -526,7 +529,42 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
   Widget getPay() {
     return Container(
-      padding: const EdgeInsets.only(bottom: 48),
+      padding: const EdgeInsets.only(left: 12,right: 12),
+      child: Column(
+        children: [
+          Container(
+            height: 45,
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: DSColors.color_E5))
+            ),
+            child: Row(
+              children: [
+                Expanded(child: DSText(data: "支付方式",style: TextStyle(fontSize: 12,color: DSColors.black),)),
+                DSIcon(icon: DSIcons.wechat,color: DSColors.green,),
+                const SizedBox(width: 8,),
+                DSText(data: "微信支付",style: TextStyle(fontSize: 12,color: DSColors.black),),
+                Icon(Icons.keyboard_arrow_right,size: 18,color: DSColors.black6,)
+              ],
+            ),
+          ),
+          getKeyValue("商品总价", "￥950.00", DSColors.black3, DSColors.black9, 12, 12,false),
+          getKeyValue("物流计费", "￥0.00", DSColors.black3, DSColors.black9, 12, 12,false),
+          getKeyValue("订单总价", "￥950.00", DSColors.black3, DSColors.red, 14, 14,true),
+        ],
+      ),
+    );
+  }
+
+  Widget getKeyValue(String title,String value,Color left,Color right,double leftSize,double rightSize,bool weight){
+    return Container(
+      height: 35,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          DSText(data: title,style: TextStyle(fontSize: leftSize,color: left,fontWeight: weight ? FontWeight.bold : FontWeight.normal),),
+          DSText(data: value,style: TextStyle(fontSize: rightSize,color: right),),
+        ],
+      ),
     );
   }
 
@@ -779,8 +817,8 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                       color: opacity == 1
                           ? DSColors.white
                           : DSColors.black.withOpacity(0.5)),
-                  child: Icon(
-                    Icons.shopping_cart_outlined,
+                  child: DSIcon(
+                    icon:Iconfont.iconShoppingCart,
                     size: 20,
                     color: opacity == 1 ? DSColors.black : DSColors.white,
                   ),
@@ -794,8 +832,8 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                       color: opacity == 1
                           ? DSColors.white
                           : DSColors.black.withOpacity(0.5)),
-                  child: Icon(
-                    Icons.share,
+                  child: DSIcon(
+                    icon: Iconfont.iconShareBack,
                     size: 20,
                     color: opacity == 1 ? DSColors.black : DSColors.white,
                   ),

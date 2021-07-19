@@ -85,6 +85,8 @@ class DSColors {
   ///
   static late Color _color_FF3B30;
 
+  static late Color _color_green;
+
   static DSColors get singleton => _singleton;
 
   static bool isDark() {
@@ -160,4 +162,6 @@ class DSColors {
 
   static Color get color_F2 =>
       !isDark() ? const Color(0xffF2F2F2) : const Color(0xff0D0D0D);
+
+  static Color get green => !isDark() ? Colors.green : Colors.green;
 }
