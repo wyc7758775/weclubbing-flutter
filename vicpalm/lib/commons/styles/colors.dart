@@ -22,6 +22,9 @@ class DSColors {
   ///
   static late Color _black;
 
+  ///lightBlue50   64E1F5FE
+  static late Color _lightBlue50;
+
   ///
   static late Color _black3;
 
@@ -30,6 +33,9 @@ class DSColors {
 
   ///
   static late Color _black9;
+
+  ///
+  static late Color _black12;
 
   ///
   static late Color _black26;
@@ -85,6 +91,8 @@ class DSColors {
   ///
   static late Color _color_FF3B30;
 
+  static late Color _color_green;
+
   static DSColors get singleton => _singleton;
 
   static bool isDark() {
@@ -102,6 +110,9 @@ class DSColors {
 
   static Color get black9 =>
       !isDark() ? const Color(0xff999999) : const Color(0xff888888);
+
+  static Color get black12 =>
+      !isDark() ? const Color(0x1F000000) : const Color(0x1F000000);
 
   static Color get black26 =>
       !isDark() ? const Color(0xffF4F4F4) : const Color(0xff888888);
@@ -123,6 +134,9 @@ class DSColors {
 
   static Color get blue =>
       !isDark() ? const Color(0xFF2196F3) : const Color(0xFF2196F3);
+
+  static Color get lightBlue50 =>
+      !isDark() ? const Color(0x64E1F5FE) : const Color(0x64E1F5FE);
 
   static Color get color_5ABDFF =>
       !isDark() ? const Color(0xff5ABDFF) : const Color(0xff5ABDFF);
@@ -160,4 +174,6 @@ class DSColors {
 
   static Color get color_F2 =>
       !isDark() ? const Color(0xffF2F2F2) : const Color(0xff0D0D0D);
+
+  static Color get green => !isDark() ? Colors.green : Colors.green;
 }

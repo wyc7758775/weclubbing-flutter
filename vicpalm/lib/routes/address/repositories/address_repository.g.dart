@@ -14,29 +14,43 @@ class _AddressApis implements AddressApis {
   String? baseUrl;
 
   @override
-  Future<ApiClientResult<List<CityEntity>>> getCityList() async {
+  Future<ApiClientResult<List<dynamic>>> getCityList() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<List<CityEntity>>>(
+        _setStreamType<ApiClientResult<List<dynamic>>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/city/children',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<List<CityEntity>>.fromJson(_result.data!);
+    final value = ApiClientResult<List<dynamic>>.fromJson(_result.data!);
     return value;
   }
 
   @override
-  Future<CustomerAddressResponse> getCustomerAddress(_spi) async {
+  Future<dynamic> getAddressList(_spi) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'_spi': _spi};
     final _data = <String, dynamic>{};
+    final _result = await _dio.fetch(_setStreamType<dynamic>(
+        Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+            .compose(_dio.options, '/order/customeraddress/list',
+                queryParameters: queryParameters, data: _data)
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = _result.data!;
+    return value;
+  }
+
+  @override
+  Future<CustomerAddressResponse> delAddress(_spi, id) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'_spi': _spi, r'id': id};
+    final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<CustomerAddressResponse>(
-            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/order/customeraddress/default',
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/customeraddress/del',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = CustomerAddressResponse.fromJson(_result.data!);

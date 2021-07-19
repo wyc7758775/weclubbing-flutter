@@ -18,9 +18,9 @@ class GetProductListResponseData with JsonConvert<GetProductListResponseData> {
   // dynamic? extend;
   ///
   int? count;
-  @JSONField(name: "list")
 
   ///
+  @JSONField(name: "list")
   List<GetProductListResponseDataList>? xList;
 
   ///

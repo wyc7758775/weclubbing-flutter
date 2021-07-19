@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/sign/pages/sign_in_wechat.dart';
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -23,6 +24,7 @@ class HomeController extends GetxController {
     IMHomeTabPage(),
     UserHomeTabPage(),
     HomeTabIconfontPage(),
+    SignInWechatPage(),
   ].obs;
 
   /// 标签栏列表
@@ -32,6 +34,7 @@ class HomeController extends GetxController {
     const BottomNavigationBarItem(label: '消息', icon: Icon(Icons.home)),
     const BottomNavigationBarItem(label: '我的', icon: Icon(Icons.home)),
     const BottomNavigationBarItem(label: '图标集', icon: Icon(Icons.home)),
+    const BottomNavigationBarItem(label: '登录', icon: Icon(Icons.home)),
   ].obs;
 
   /// 初始化
