@@ -32,7 +32,7 @@ class UserHomeTabPage extends GetView<UserController> {
         Expanded(
           child: RefreshIndicator(
             onRefresh: _onRefresh,
-            child: SingleChildScrollView(child: UserWrap()),
+            child: UserWrap(),
           ),
         )
       ],
