@@ -59,7 +59,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> getUserIMList(list) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'list': list};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
@@ -72,7 +72,7 @@ class _IMApis implements IMApis {
   @override
   Future<ApiClientResult<int>> getUserIMStatus(userId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'userId': userId};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<int>>(
@@ -87,7 +87,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> disconnectIMUser(userId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'userId': userId};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
@@ -114,7 +114,17 @@ class _IMApis implements IMApis {
   Future<void> createIMGroup(groupName, owner, desc, headImg, public, maxUsers,
       membersOnly, allowInvites, tags) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'groupname': groupName,
+      r'owner': owner,
+      r'desc': desc,
+      r'headimg': headImg,
+      r'public': public,
+      r'maxusers': maxUsers,
+      r'members_only': membersOnly,
+      r'allowinvites': allowInvites,
+      r'tags': tags
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -128,7 +138,16 @@ class _IMApis implements IMApis {
   Future<void> updateIMGroup(
       type, groupName, desc, headImg, verify, pbl, maxUsers, tags) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'type': type,
+      r'name': groupName,
+      r'desc': desc,
+      r'headimg': headImg,
+      r'verify': verify,
+      r'pbl': pbl,
+      r'maxusers': maxUsers,
+      r'tags': tags
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -141,7 +160,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> deleteIMGroup(groupId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -154,7 +173,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> getIMGroupInfo(groupId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
@@ -167,7 +186,10 @@ class _IMApis implements IMApis {
   @override
   Future<void> getIMGroupMembers(groupId, merchantCode) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'groupId': groupId,
+      r'merchantCode': merchantCode
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
@@ -180,7 +202,11 @@ class _IMApis implements IMApis {
   @override
   Future<void> addIMGroupMembers(groupId, ids, json) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'groupId': groupId,
+      r'ids': ids,
+      r'json': json
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -193,7 +219,11 @@ class _IMApis implements IMApis {
   @override
   Future<void> addIMGroupMember(groupId, id, json) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'groupId': groupId,
+      r'id': id,
+      r'json': json
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -206,7 +236,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> removeIMGroupMembers(groupId, ids) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId, r'ids': ids};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -219,7 +249,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> removeIMGroupMember(groupId, id) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId, r'id': id};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -232,7 +262,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> muteAddIMGroup(groupId, ids) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId, r'ids': ids};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -245,7 +275,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> muteRemoveIMGroup(groupId, ids) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId, r'ids': ids};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -258,7 +288,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> getIMGroupMuteList(groupId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
@@ -284,7 +314,10 @@ class _IMApis implements IMApis {
   @override
   Future<void> changeIMGroupOwner(oldUserId, newUserId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'oldUserId': oldUserId,
+      r'newUserId': newUserId
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -297,7 +330,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> getIMGroupMemberList(groupId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
@@ -310,7 +343,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> changeIMGroupUserNickName(json) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'json': json};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -323,7 +356,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> getIMGroupApplyList(groupId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
@@ -336,7 +369,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> addIMGroupApply(json) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'json': json};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -349,7 +382,10 @@ class _IMApis implements IMApis {
   @override
   Future<void> removeIMGroupApply(groupId, userId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'groupId': groupId,
+      r'id': userId
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -362,7 +398,7 @@ class _IMApis implements IMApis {
   @override
   Future<void> clearIMGroupApply(groupId) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'groupId': groupId};
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -375,7 +411,14 @@ class _IMApis implements IMApis {
   @override
   Future<void> sendIMMsg(target, targetType, extType, extMsg, type, msg) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'target': target,
+      r'target_type': targetType,
+      r'ext_type': extType,
+      r'ext_msg': extMsg,
+      r'type': type,
+      r'msg': msg
+    };
     final _data = <String, dynamic>{};
     await _dio.fetch<void>(_setStreamType<void>(
         Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
@@ -386,16 +429,20 @@ class _IMApis implements IMApis {
   }
 
   @override
-  Future<void> getIMChatList(data) async {
+  Future<ApiClientResult<List<GetImChatListResponseData>>> getIMChatList(
+      data) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'data': data};
     final _data = <String, dynamic>{};
-    await _dio.fetch<void>(_setStreamType<void>(
-        Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-            .compose(_dio.options, '/im/msg/chatlist',
-                queryParameters: queryParameters, data: _data)
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    return null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<GetImChatListResponseData>>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/im/msg/chatlist',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<List<GetImChatListResponseData>>.fromJson(
+        _result.data!);
+    return value;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

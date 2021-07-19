@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/cache_keys.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/repositories/im_repository.dart';
@@ -12,9 +13,11 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 
 /// 数据层服务
 mixin IMService {
-  final _userController = Get.find<UserController>();
-
   final _imRepository = IMRepository();
+
+  String? get _userId => Get.isRegistered<UserController>()
+      ? Get.find<UserController>().userId
+      : null;
 
   /// 登陆 im sdk 的账号密码
   GetImAuthData get imAuth => _imAuth.value;
@@ -30,8 +33,7 @@ mixin IMService {
 
   /// 获取登陆 im sdk 的账号密码
   Future<bool> getIMAuth() async {
-    final userId = _userController.userId;
-    if (userId != null) {
+    if (_userId != null) {
       try {
         final _result = await _imRepository.getIMAuth();
         if (_result.isDataValid) {
@@ -53,8 +55,7 @@ mixin IMService {
 
   /// 获取自己的 im 信息
   Future<bool> getSelfIMInfo() async {
-    final userId = _userController.userId;
-    if (userId != null) {
+    if (_userId != null) {
       try {
         final _result = await _imRepository.getSelfIMInfo();
         if (_result.isDataValid) {
@@ -86,5 +87,23 @@ mixin IMService {
       );
     }
     return false;
+  }
+
+  /// 会话相关
+  Future<List<GetImChatListResponseData>> getIMConversations(
+      String data) async {
+    try {
+      final _result = await _imRepository.getIMChatList(data);
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getIMConversations',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return [];
   }
 }
