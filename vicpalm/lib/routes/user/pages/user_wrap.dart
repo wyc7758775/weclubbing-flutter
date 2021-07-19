@@ -2,25 +2,75 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:flutter/material.dart';
 
+import './user_header.dart';
+import './user_wrap_switch_merchant.dart';
 import '../controllers/user_grid_controller.dart';
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
-import './user_wrap_switch_merchant.dart';
 
-/// 工作台骨架
-class UserWrap extends GetView<UserWrapController> {
+/// 工作台
+class UserWrap extends StatefulWidget {
+  @override
+  _UserWrapState createState() => _UserWrapState();
+}
+
+class _UserWrapState extends State<UserWrap> {
   /// 控制器
   final _userWrapController = Get.put(UserWrapController());
+
+  @override
+  void initState() {
+    // 监听Widget是否绘制完毕
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        buildTopBackgroundImage(),
-        Column(
-          children: buildContainer(context),
-        ),
+        CustomScrollView(
+          slivers: [
+            SliverPersistentHeader(
+              pinned: true,
+              // floating: true,
+              delegate: UserHeader(
+                minHeight: 90,
+                maxHeight: 90,
+                // child: Stack(
+                //   children: [
+                //     buildTopBackgroundImage(),
+                //     Column(
+                //       children: buildContainer(context),
+                //     ),
+                //   ],
+                // )
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Stack(
+                children: [
+                  buildTopBackgroundImage(),
+                  Column(
+                    children: buildContainer(context),
+                  ),
+                ],
+              ),
+            )
+          ],
+        )
+        // SingleChildScrollView(
+        //     controller: _userWrapController.scrollController,
+        //     // physics: const BouncingScrollPhysics(),
+        //     child: Stack(
+        //       children: [
+        //         buildTopBackgroundImage(),
+        //         Column(
+        //           children: buildContainer(context),
+        //         ),
+        //       ],
+        //     )),
+        // UserHeader(),
       ],
     );
   }
@@ -34,6 +84,9 @@ class UserWrap extends GetView<UserWrapController> {
       buildMyOrder(),
       buildSprese(),
       buildBranchManage(),
+      Container(
+        key: _userWrapController.keyBySwitchMerchant,
+      ),
       buildSwitchMerchant(),
       buildMemberManage(),
       buildHelpAndMarketAndSolution(),
@@ -69,18 +122,12 @@ class UserWrap extends GetView<UserWrapController> {
             Container(
               margin: const EdgeInsets.only(left: 16),
               child: Text(
-                '点头像进入购物车页面哦'.trim(),
+                '狗不理包子'.trim(),
                 style: const TextStyle(color: Colors.white),
               ),
             ),
           ],
         ));
-  }
-
-  /// grid item onPress
-  void handlePress([String? e]) {
-    // ignore: avoid_print
-    print(e);
   }
 
   /// 我的店铺
@@ -203,7 +250,9 @@ class UserWrap extends GetView<UserWrapController> {
 
   /// 名片企业的切换
   Widget buildSwitchMerchant() {
-    return SwitchMarchant();
+    return SwitchMarchant(
+        onPressSwtichMerchant:
+            _userWrapController.onPressScrollToSwitchMerchant);
   }
 
   /// 人员管理
