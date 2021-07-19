@@ -69,10 +69,11 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
     _scrollController.animateTo(
         value == 0
             ? 0
-            : (move +
-                _scrollController.position.pixels -
-                50 -
-                MediaQuery.of(Get.context!).padding.top),
+            : (move
+                // + _scrollController.position.pixels
+                - 50
+                - MediaQuery.of(Get.context!).padding.top
+              ),
         duration: const Duration(milliseconds: 500),
         curve: Curves.ease);
   }
@@ -100,17 +101,6 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
         buyY = renderBox.localToGlobal(Offset.zero).dy;
       }
 
-      if (scrollController.position.pixels < detailY && currentIndex != 0) {
-        _currentIndex(0);
-      } else if (scrollController.position.pixels >= detailY &&
-          scrollController.position.pixels < buyY &&
-          currentIndex != 1) {
-        _currentIndex(1);
-      } else if (scrollController.position.pixels >= buyY &&
-          currentIndex != 2) {
-        _currentIndex(2);
-      }
-
       if (_scrollController.position.pixels >=
           _scrollController.position.maxScrollExtent) {
         _isEnd(true);
@@ -119,7 +109,22 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
           _isEnd(false);
         }
       }
-      print("${_isEnd.value}   ${_scrollController.position.pixels}   ${_scrollController.position.maxScrollExtent}");
+
+      double tempy = detailY - 50 - MediaQuery.of(Get.context!).padding.top;
+
+      if (scrollController.position.pixels < tempy && currentIndex != 0) {
+        _currentIndex(0);
+      } else if (scrollController.position.pixels >= tempy &&
+          scrollController.position.pixels < buyY &&
+          currentIndex != 1 && !_isEnd.value) {
+        _currentIndex(1);
+      } else if (scrollController.position.pixels >= buyY &&
+          currentIndex != 2) {
+        _currentIndex(2);
+      } else if(_isEnd.value){
+        _currentIndex(2);
+      }
+
     });
   }
 
