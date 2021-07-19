@@ -98,7 +98,8 @@ mixin AddressService {
   Future<List<CustomerAddress>?> getCustomerAddressList() async {
     late AddressListResponse _result;
     try {
-      _result = await _addressService.getAddressList('20060');
+      _result =
+          await _addressService.getAddressList('20060') as AddressListResponse;
     } catch (e) {
       e.printError();
     }
