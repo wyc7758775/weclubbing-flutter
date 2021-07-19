@@ -19,5 +19,13 @@ class SettingPageKeys {
   static const String authenticationCenter = '/AuthenticationCenter';
   ///使用手册页面
   static const String instructionManual = '/InstructionManual';
+  ///手机认证页面
+  static const String phoneAc = '/PhoneAc';
+  ///微信认证页面
+  static const String wechatAc = '/WechatAc';
+  ///实名认证页面
+  static const String realNameAc = '/RealNameAc';
+  ///苹果认证页面
+  static const String appleAc = '/AppleAc';
 
 }
