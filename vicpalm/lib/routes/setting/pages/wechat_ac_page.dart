@@ -1,15 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/bindings/phone_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+///
 @GetXRouteGetPage(name: SettingPageKeys.wechatAc, binding: WechatACBinding)
 class WechatACPage extends StatelessWidget {
+  ///
   const WechatACPage({Key? key}) : super(key: key);
 
   @override
@@ -22,22 +22,6 @@ class WechatACPage extends StatelessWidget {
               fontSize: CustomTheme.fontSize18,
               fontFamily: CustomTheme.fontFamily//设置字体大小ß
           ))),
-      // AppBar(
-      //   title: const Text("手机认证",
-      //       style: TextStyle(
-      //         color: Colors.black, //设置字体颜色
-      //         fontSize: 20, //设置字体大小
-      //       )),
-      //   leading: IconButton(
-      //     icon: const Icon(
-      //       Icons.arrow_back_ios,
-      //       color: Colors.black,
-      //     ),
-      //     onPressed: () => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
 
       body: Center(
         child: Column(
@@ -50,7 +34,7 @@ class WechatACPage extends StatelessWidget {
                   fontSize: 18, //设置字体大小
                 )),
             const SizedBox(height: 15),
-            Container(width:160 ,height: 0.5,color:Color(0xffeeeeee) ),
+            Container(width:160 ,height: 0.5,color:const Color(0xffeeeeee) ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -62,47 +46,40 @@ class WechatACPage extends StatelessWidget {
                     ))],
             ),
             const SizedBox(height: 8),
-            Container(width:160 ,height: 0.5,color:Color(0xffeeeeee) ),
+            Container(width: 160, height: 0.5, color: const Color(0xffeeeeee)),
             const SizedBox(height: 70),
             Container(
               // margin: EdgeInsets.only(top: 50),
               width: MediaQuery.of(context).size.width - 32,
               height: 40,
               child: ElevatedButton(
-                // color: Colors.blue,
-                  onPressed: () =>
-                      Navigator.pop(context, "我是返回值"),
-                  child: Text("解除认证",
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 14.0)),
-                  // shape: const RoundedRectangleBorder(
-                  //     side: BorderSide.none,
-                  //     borderRadius:
-                  //     BorderRadius.all(Radius.circular(20))),
+                  onPressed: () => Navigator.pop(context, "我是返回值"),
                   style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(
-                        Colors.blue), //背景颜色
-                    foregroundColor: MaterialStateProperty.all(
-                        Colors.black), //字体颜色
+                    backgroundColor: MaterialStateProperty.all(Colors.blue),
+                    //背景颜色
+                    foregroundColor: MaterialStateProperty.all(Colors.black),
+                    //字体颜色
                     // overlayColor: MaterialStateProperty.all(
                     //     Color(0xffffffff)), // 高亮色
-                    shadowColor: MaterialStateProperty.all(
-                        Color(0xffffffff)), //阴影颜色
-                    elevation:
-                    MaterialStateProperty.all(0), //阴影值
+                    shadowColor:
+                        MaterialStateProperty.all(const Color(0xffffffff)),
+                    //阴影颜色
+                    elevation: MaterialStateProperty.all(0),
+                    //阴影值
                     textStyle: MaterialStateProperty.all(
-                        TextStyle(fontSize: 12)), //字体
-                    side: MaterialStateProperty.all(BorderSide(
-                        width: 1,
-                        color: Color(0xffCAD0DB))), //边框
-                    shape: MaterialStateProperty.all(
-                        const StadiumBorder(
-                            side: BorderSide(
-                              //设置 界面效果
-                              style: BorderStyle.solid,
+                        const TextStyle(fontSize: 12)),
+                    //字体
+                    side: MaterialStateProperty.all(
+                        const BorderSide(width: 1, color: Color(0xffCAD0DB))),
+                    //边框
+                    shape: MaterialStateProperty.all(const StadiumBorder(
+                        side: BorderSide(
+                              style: BorderStyle.solid,//设置 界面效果
                               color: Color(0xffFF7F24),
                             ))), //圆角弧度
-                  )),
+                  ),
+                child: const Text("解除认证", style: TextStyle(color: Colors.white, fontSize: 14.0)),
+              ),
             )
           ],
         ),

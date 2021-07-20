@@ -2,7 +2,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/user_info_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/pages/nick_change_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -14,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
+///
 @GetXRouteGetPage(name: SettingPageKeys.info,binding: UserInfoPageBinding)
 class UserInfoPage extends GetView<dynamic> {
   // const UserInfoPage({Key? key}) : super(key: key);
@@ -90,13 +90,7 @@ class UserInfoPage extends GetView<dynamic> {
                           // color: Colors.blue,
                             onPressed: () =>
                                 Navigator.pop(context, "我是返回值"),
-                            child: Text(list[index],
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 14.0)),
-                            // shape: const RoundedRectangleBorder(
-                            //     side: BorderSide.none,
-                            //     borderRadius:
-                            //     BorderRadius.all(Radius.circular(20))),
+
                             style: ButtonStyle(
                               backgroundColor: MaterialStateProperty.all(Colors.blue),                //背景颜色
                               foregroundColor: MaterialStateProperty.all(Colors.black),                //字体颜色
@@ -114,14 +108,17 @@ class UserInfoPage extends GetView<dynamic> {
                                       )
                                   )
                               ),//圆角弧度
-                            )
+                            ),
+                          child: Text(list[index],
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 14.0)),
                         ),
                       ),
                     )
                         : index == 5
                         ? Padding(
                       padding:
-                      EdgeInsets.only(left: 12.0, right: 12.0),
+                      const EdgeInsets.only(left: 12.0, right: 12.0),
                       child: TextField(
                         // onChanged: (String text) => _phone = text,
                         maxLines: null, //不限制行数
@@ -293,39 +290,37 @@ class UserInfoPage extends GetView<dynamic> {
       // ),
     );
   }
-
-  Container _cupertinoDatePicker(CupertinoDatePickerMode mode) {
-    return Container(
-      height: 200,
-      child: CupertinoDatePicker(
-        mode: mode,
-        // 展示模式, 默认为 dateAndTime
-        initialDateTime: DateTime(2020, 10, 10),
-        // 默认选中日期
-        minimumDate: DateTime(2020, 10, 10),
-        // 最小可选日期
-        maximumDate: DateTime(2021, 10, 10),
-        // 最大可选日期
-
-        minimumYear: 2020,
-        // 最小可选年份
-        maximumYear: 2021,
-        // 最大可选年份
-
-        minuteInterval: 10,
-        // 分钟间隔
-
-        use24hFormat: true,
-        // 是否采用24小时制
-        backgroundColor: Colors.cyan,
-        // 背景色
-
-        onDateTimeChanged: (dayTime) {
-          print("onDateTimeChanged $dayTime");
-        },
-      ),
-    );
-  }
+  //
+  // Container _cupertinoDatePicker(CupertinoDatePickerMode mode) {
+  //   return Container(
+  //     height: 200,
+  //     child: CupertinoDatePicker(
+  //       mode: mode,
+  //       // 展示模式, 默认为 dateAndTime
+  //       initialDateTime: DateTime(2020, 10, 10),
+  //       // 默认选中日期
+  //       minimumDate: DateTime(2020, 10, 10),
+  //       // 最小可选日期
+  //       maximumDate: DateTime(2021, 10, 10),
+  //       // 最大可选日期
+  //
+  //       minimumYear: 2020,
+  //       // 最小可选年份
+  //       maximumYear: 2021,
+  //       // 最大可选年份
+  //       minuteInterval: 10,
+  //       // 分钟间隔
+  //       use24hFormat: true,
+  //       // 是否采用24小时制
+  //       backgroundColor: Colors.cyan,
+  //       // 背景色
+  //
+  //       onDateTimeChanged: (dayTime) {
+  //         print("onDateTimeChanged $dayTime");
+  //       },
+  //     ),
+  //   );
+  // }
 
   void _getMoreData(int index) {}
 

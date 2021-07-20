@@ -4,6 +4,7 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
@@ -11,8 +12,11 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 class PayPswSettingPage  extends GetView<dynamic> {
   const PayPswSettingPage({Key? key}) : super(key: key);
 
+
+
   @override
   Widget build(BuildContext context) {
+    DSDialog.show(titleText: "dfwq",);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar:const  DSNavBar(title: Text("设置/重置支付密码",
@@ -34,6 +38,7 @@ class PayPswSettingPage  extends GetView<dynamic> {
       //   centerTitle: true,
       // ),
       body:Column(
+
           // crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(height: 88),

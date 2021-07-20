@@ -1,13 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/bindings/apple_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+///
 @GetXRouteGetPage(name: SettingPageKeys.versionDsc)
 class VersionDscPage extends StatelessWidget {
+  ///
   const VersionDscPage({Key? key}) : super(key: key);
 
   @override
@@ -39,7 +40,7 @@ class VersionDscPage extends StatelessWidget {
     )),
 
     const SizedBox(height: 40),
-    Container(width:160 ,height: 0.5,color:Color(0xffeeeeee) ),
+    Container(width:160 ,height: 0.5,color:const Color(0xffeeeeee) ),
     const SizedBox(height: 8),
 
     Row(
@@ -59,7 +60,7 @@ class VersionDscPage extends StatelessWidget {
     ),
 
     const SizedBox(height: 8),
-    Container(width:160 ,height: 0.5,color:Color(0xffeeeeee) ),
+    Container(width:160 ,height: 0.5,color:const Color(0xffeeeeee) ),
     const SizedBox(height: 8),
 
     Row(
@@ -67,7 +68,7 @@ class VersionDscPage extends StatelessWidget {
     children: [Image.asset('assets/images/ic_launcher_android.png',width: 13,height: 16),
     const SizedBox(width: 10),
 
-    Text("手机系统版本：27",
+    const Text("手机系统版本：27",
     style: TextStyle(
     color: Color(0xff37424D), //设置字体颜色
     fontSize: 14, //设置字体大小
@@ -77,7 +78,7 @@ class VersionDscPage extends StatelessWidget {
     ),
 
     const SizedBox(height: 8),
-    Container(width:160 ,height: 0.5,color:Color(0xffeeeeee) ),
+    Container(width:160 ,height: 0.5,color:const Color(0xffeeeeee) ),
     const SizedBox(height: 15),
     const Text("当前已是最新版本",
     style: TextStyle(
