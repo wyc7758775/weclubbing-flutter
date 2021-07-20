@@ -132,9 +132,10 @@ class _HomeTabPageState extends State<HomeTabPage>
                   ),
                   itemBuilder: (BuildContext context, int index) {
                     return DSTouchable(
-                        onPress: (){
-                      Get.to<dynamic>(const GoodsDetails(goodsId: 99));
-                    },child: const VideoGoodsView());
+                        onPress: () {
+                          Get.to<dynamic>(const GoodsDetails(goodsId: 99));
+                        },
+                        child: const VideoGoodsView());
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                   },
                 ),
@@ -242,7 +243,8 @@ class _HomeTabPageState extends State<HomeTabPage>
                         width: 4,
                         height: 4,
                       )),
-                  children: _homeController.advertList.asMap().keys.map((index){
+                  children:
+                      _homeController.advertList.asMap().keys.map((index) {
                     final String? url = _homeController.advertList[index].url;
                     return Image.network(
                       url ?? "",
@@ -340,12 +342,19 @@ class _HomeTabPageState extends State<HomeTabPage>
                           return DSSwipe(
                             styles: DSSwipeStyles(
                                 containerStyles:
-                                DSSwipeContainerStyles(height: 80),
-                                indicatorStyles:
-                                DSSwipeIndicatorStyles(width: 4, height: 4)),
-                            children: _homeController.recommendMerchantList.asMap().keys.map((index) {
-                              return Image.network(_homeController.recommendMerchantList[index].url ?? "",
-                                  height: 80, fit: BoxFit.cover);
+                                    DSSwipeContainerStyles(height: 80),
+                                indicatorStyles: DSSwipeIndicatorStyles(
+                                    width: 4, height: 4)),
+                            children: _homeController.recommendMerchantList
+                                .asMap()
+                                .keys
+                                .map((index) {
+                              return Image.network(
+                                  _homeController
+                                          .recommendMerchantList[index].url ??
+                                      "",
+                                  height: 80,
+                                  fit: BoxFit.cover);
                             }).toList(),
                           );
                         }),
