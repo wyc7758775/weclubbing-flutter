@@ -31,10 +31,11 @@ class UserHomeTabPage extends GetView<UserController> {
     return Column(
       children: [
         Expanded(
-          child: RefreshIndicator(
-            onRefresh: _onRefresh,
-            child: UserWrap(),
-          ),
+          child: UserWrap(),
+          // RefreshIndicator(
+          //   onRefresh: _onRefresh,
+          //   child: UserWrap(),
+          // ),
         )
       ],
     );

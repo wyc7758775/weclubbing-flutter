@@ -46,13 +46,46 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     if (item == null) {
       return const SizedBox.shrink();
     }
+    Widget _leftIconWidget = Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: Colors.grey[100],
+        borderRadius: BorderRadius.circular(4),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: item.info?.headimg != null
+          ? DSImage(
+              item.info!.headimg!,
+              width: 48,
+              height: 48,
+            )
+          : null,
+    );
+    final _unreadCount = item.conversation?.unreadCount;
+    if (_unreadCount != null && _unreadCount > 0) {
+      _leftIconWidget = DSBadge(
+        content: _unreadCount.toString(),
+        max: 99,
+        child: _leftIconWidget,
+      );
+    }
+    final _title = item.info?.name ?? '未知';
+    final _label = item.conversation?.latestMessage?.from;
+    // print('lastReceivedMessage');
+    // print(item.conversation?.lastReceivedMessage?.toJson());
+    // print('latestMessage');
+    // print(item.conversation?.latestMessage?.toJson());
     return DSCell(
-      title: item.info.name ?? '未知',
+      center: true,
+      leftIconWidget: _leftIconWidget,
+      title: _title,
+      label: _label,
     );
   }
 
   Widget _placeholderBuilder(IMConversationEntity? item, int index) {
-    return Container(color: Colors.red);
+    return const SizedBox.shrink();
   }
 
   @override

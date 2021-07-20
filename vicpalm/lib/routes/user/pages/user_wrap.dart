@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_header.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
@@ -32,8 +33,9 @@ class _UserWrapState extends State<UserWrap> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        CustomScrollView(
-          controller: _userWrapController.scrollController,
+        EasyRefresh.custom(
+          onRefresh: () async {},
+          scrollController: _userWrapController.scrollController,
           slivers: [
             ExtendedSliverAppbar(
               toolBarColor: DSColors.primaryColor,
@@ -49,9 +51,9 @@ class _UserWrapState extends State<UserWrap> {
                     children: [
                       buildUserInfo(),
                       buildMyStore(),
-                      // Container(
-                      //   key: _userWrapController.keyBySwitchMerchant,
-                      // ),
+                      Container(
+                        key: _userWrapController.keyBySwitchMerchant,
+                      ),
                       // todo: 1. 下拉刷新的时候，从这里短截
                       // todo：2. 不能自定义导航栏的边框
                       // todo：3. 全部把其余组件都放到头部的话，头部bar的菜单的渐变系数有问题
@@ -74,9 +76,9 @@ class _UserWrapState extends State<UserWrap> {
                   buildMyOrder(),
                   buildSprese(),
                   buildBranchManage(),
-                  Container(
-                    key: _userWrapController.keyBySwitchMerchant,
-                  ),
+                  // Container(
+                  //   key: _userWrapController.keyBySwitchMerchant,
+                  // ),
                   buildSwitchMerchant(),
                   buildMemberManage(),
                   buildHelpAndMarketAndSolution(),
