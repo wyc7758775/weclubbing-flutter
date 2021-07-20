@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
@@ -7,6 +8,8 @@ import 'package:weclubbing_design/widgets/toast/toast.dart';
 class EditAddressController extends GetxController with AddressService {
   ///初始化
   EditAddressController();
+
+  final _addressController = AddressController();
 
   /// 编辑地址
   final _customerAddress =
@@ -43,13 +46,25 @@ class EditAddressController extends GetxController with AddressService {
     }
   }
 
+  ///保存地址
+  Future<void> saveAdder() async {
+    DSToast.show(text: '保存未实现');
+    // print(_customerAddress.value.areaName! +
+    //     _customerAddress.value.provinceName! +
+    //     _customerAddress.value.isDefault.toString());
+  }
+
   ///删除地址
-  void deleteAddress() {
+  Future<void> deleteAddress() async {
     if (_customerAddress.value.id == null) {
       DSToast.show(text: '地址ID为空请重试');
       Get.back<dynamic>();
     } else {
-      delCustomerAddress('20060', _customerAddress.value.id!);
+      await delCustomerAddress('20060', _customerAddress.value.id!);
+      //刷新地址列表
+      await _addressController.refreshAddress();
+      DSToast.show(text: '删除成功');
+      Get.back<dynamic>();
     }
   }
 }

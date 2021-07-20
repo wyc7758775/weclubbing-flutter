@@ -1,8 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -11,7 +11,8 @@ import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 
 ///购物车
-@GetXRouteGetPage(name: HomePageKeys.shoppingCart, binding: TemplateBinding)
+@GetXRouteGetPage(
+    name: GoodsPageKeys.shoppingCartPage, binding: TemplateBinding)
 class ShoppingCart extends StatefulWidget {
   @override
   _ShoppingCartState createState() => _ShoppingCartState();
@@ -294,6 +295,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
             children: [
               Container(
                 padding: const EdgeInsets.fromLTRB(0, 0, 20, 8),
+                width: 150,
                 child:
                     const Text('标题标题标题标题标题标题', overflow: TextOverflow.ellipsis),
               ),

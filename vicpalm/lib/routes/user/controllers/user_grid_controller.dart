@@ -1,4 +1,7 @@
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -63,6 +66,15 @@ class UserWrapController extends GetxController {
     switch (e) {
       case '设置':
         Get.toNamed<dynamic>(SettingPageKeys.setting);
+        break;
+      case '人员管理':
+        Get.toNamed<dynamic>(MemberManagerPageKeys.memberListFirst);
+        break;
+      case '客户数据':
+        Get.toNamed<dynamic>(CustomerDataPageKeys.customerData);
+        break;
+      case '分店管理':
+        Get.toNamed<dynamic>(SubbranchPageKeys.subbranchPage);
         break;
       default:
     }
