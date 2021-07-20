@@ -7,20 +7,6 @@ class UserWrapController extends GetxController {
   /// 初始化
   UserWrapController();
 
-  final _scrollController = ScrollController();
-
-  /// 初始化切换企业位置的坐标点Y
-  late double _switchMerchantDy;
-
-  /// 切换企业部分的Y坐标点
-  final GlobalKey _keyBySwitchMerchant = GlobalKey();
-
-  /// 当前滚动条的位置坐标点
-  final _currentOffset = 0.0.obs;
-
-  // /// 透明纸
-  // double _toolbarOpacity = 0;
-
   /// 初始化
   @override
   void onInit() {
@@ -28,29 +14,21 @@ class UserWrapController extends GetxController {
     WidgetsBinding.instance!.addPostFrameCallback((Duration timeStamp) {
       initScrollController();
     });
-    _scrollController.addListener(() {
-      // double t = _scrollController.offset / 2;
-      // if (t < 0.0) {
-      //   t = 0.0;
-      // } else if (t > 1.0) {
-      //   t = 1.0;
-      // }
-      // setState(() {
-      //   _toolbarOpacity = t;
-      // });
-
-      _currentOffset.value = _scrollController.offset;
-    });
   }
+
+  final _scrollController = ScrollController();
+
+  /// 初始化切换企业位置的坐标点Y
+  late double _switchMerchantDy = 0;
+
+  /// 切换企业部分的Y坐标点
+  static final _keyBySwitchMerchant = GlobalKey();
 
   ///
   GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
 
   /// 滑动控制器
   ScrollController get scrollController => _scrollController;
-
-  ///
-  double get currentOffset => _currentOffset.value;
 
   /// 初始化企业切换的坐标点
   void initScrollController() {

@@ -19,6 +19,7 @@ class UserHomeTabPage extends GetView<UserController> {
   }
 
   Future<bool> _onRefresh() async {
+    print('下拉刷新！');
     await Future.delayed(const Duration(seconds: 2), () {
       return true;
     });

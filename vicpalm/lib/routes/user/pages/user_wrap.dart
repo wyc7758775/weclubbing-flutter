@@ -1,8 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/user_header.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
-import './user_header.dart';
 import './user_wrap_switch_merchant.dart';
 import '../controllers/user_grid_controller.dart';
 import '../widgets/grid_title.dart';
@@ -30,74 +33,66 @@ class _UserWrapState extends State<UserWrap> {
     return Stack(
       children: [
         CustomScrollView(
+          controller: _userWrapController.scrollController,
           slivers: [
-            SliverPersistentHeader(
-              pinned: true,
-              // floating: true,
-              delegate: UserHeader(
-                minHeight: 90,
-                maxHeight: 90,
-                // child: Stack(
-                //   children: [
-                //     buildTopBackgroundImage(),
-                //     Column(
-                //       children: buildContainer(context),
-                //     ),
-                //   ],
-                // )
+            ExtendedSliverAppbar(
+              toolBarColor: DSColors.primaryColor,
+              leading: const SizedBox.shrink(),
+              title: const DSText(
+                data: '我的',
+                style: TextStyle(color: Colors.white),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: Stack(
+              background: Stack(
                 children: [
                   buildTopBackgroundImage(),
                   Column(
-                    children: buildContainer(context),
+                    children: [
+                      buildUserInfo(),
+                      buildMyStore(),
+                      // Container(
+                      //   key: _userWrapController.keyBySwitchMerchant,
+                      // ),
+                      // todo: 1. 下拉刷新的时候，从这里短截
+                      // todo：2. 不能自定义导航栏的边框
+                      // todo：3. 全部把其余组件都放到头部的话，头部bar的菜单的渐变系数有问题
+                    ],
+                  )
+                ],
+              ),
+            ),
+            // SliverPersistentHeader(
+            //   pinned: true,
+            //   delegate: UserHeader(
+            //     minHeight: MediaQuery.of(context).padding.top + 50,
+            //     maxHeight: MediaQuery.of(context).size.width,
+            //   ),
+            // ),
+            SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  buildMyIncome(),
+                  buildMyOrder(),
+                  buildSprese(),
+                  buildBranchManage(),
+                  Container(
+                    key: _userWrapController.keyBySwitchMerchant,
                   ),
+                  buildSwitchMerchant(),
+                  buildMemberManage(),
+                  buildHelpAndMarketAndSolution(),
+                  buildFooter()
                 ],
               ),
             )
           ],
         )
-        // SingleChildScrollView(
-        //     controller: _userWrapController.scrollController,
-        //     // physics: const BouncingScrollPhysics(),
-        //     child: Stack(
-        //       children: [
-        //         buildTopBackgroundImage(),
-        //         Column(
-        //           children: buildContainer(context),
-        //         ),
-        //       ],
-        //     )),
-        // UserHeader(),
       ],
     );
-  }
-
-  ///
-  List<Widget> buildContainer(BuildContext context) {
-    return [
-      buildUserInfo(),
-      buildMyStore(),
-      buildMyIncome(),
-      buildMyOrder(),
-      buildSprese(),
-      buildBranchManage(),
-      Container(
-        key: _userWrapController.keyBySwitchMerchant,
-      ),
-      buildSwitchMerchant(),
-      buildMemberManage(),
-      buildHelpAndMarketAndSolution(),
-      buildFooter()
-    ];
   }
 
   /// 头顶的背景图
   Widget buildTopBackgroundImage() {
     return Container(
-        // margin: const EdgeInsets.only(top: 60),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         height: 190,
         decoration: const BoxDecoration(

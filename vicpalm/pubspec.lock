@@ -376,7 +376,7 @@ packages:
     dependency: "direct main"
     description:
       name: extended_sliver
-      url: "https://pub.flutter-io.cn"
+      url: "https://pub.dartlang.org"
     source: hosted
     version: "2.0.0"
   fake_async:
