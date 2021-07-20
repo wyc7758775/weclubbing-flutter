@@ -376,7 +376,7 @@ packages:
     dependency: "direct main"
     description:
       name: extended_sliver
-      url: "https://pub.dartlang.org"
+      url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.0"
   fake_async:
@@ -643,7 +643,7 @@ packages:
     source: hosted
     version: "4.1.4"
   keframe:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: keframe
       url: "https://pub.flutter-io.cn"
