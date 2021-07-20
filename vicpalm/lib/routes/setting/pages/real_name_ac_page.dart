@@ -1,0 +1,344 @@
+import 'dart:ffi';
+
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/real_name_ac_controller.dart';
+
+import 'package:flutter/material.dart';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/setting_controller.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
+
+@GetXRouteGetPage(name: SettingPageKeys.realNameAc, binding: RealnameACBinding)
+class RealNameACPage extends GetView<dynamic> {
+  /// 设置控制器
+  final _realNameACController = Get.find<RealNameACController>();
+
+  // final _login = Get.put(SignController);
+
+  var list = [
+    '拍摄/上传二代身份证',
+    '证件识别结果',
+    '姓名',
+    '证件类型',
+    '证件号码',
+    '证件有效期',
+    '提交审核',
+  ];
+  var hintArr = [
+    '',
+    '如识别不准确，请手动修改',
+    '您的真实姓名',
+    '证件类型',
+    '请输入证件号',
+    ''
+  ];
+
+
+  void _getMoreData(int index) {
+    //   Future.delayed(Duration(milliseconds: 300)).then((e) {
+    //     setState(() {
+    //       /*往集合里添加10条数据*/
+    //       indexs.addAll(List.generate(10, (i) {
+    //         return index + i;
+    //       }));
+    //     });
+    //   });
+    // }
+  }
+
+  void tapAction(int index, BuildContext context) {
+    print(index);
+    //
+    // if (index == 0) {
+    //   // Navigator.push<dynamic>(
+    //   //   context,
+    //   //   MaterialPageRoute<dynamic>(
+    //   //     settings: const RouteSettings(name: "UserInfoPageName"),
+    //   //     builder: (v){
+    //   //       return UserInfoPage();
+    //   //     },
+    //   //   ),
+    //   // );
+    //   Get.toNamed<dynamic>(SettingPageKeys.info);
+    //   // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => UserInfoPage()));
+    // } else if (index == 1) {
+    //   // Navigator.push<dynamic>(
+    //   //   context,
+    //   //   MaterialPageRoute<dynamic>(
+    //   //     settings: const RouteSettings(name: "PswChangePageName"),
+    //   //     builder: (v){
+    //   //       return PswChangePage();
+    //   //     },
+    //   //   ),
+    //   // );
+    //   // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => PswChangePage()));
+    //   Get.toNamed<dynamic>(SettingPageKeys.pswChange);
+    // }else if (index == 2) {
+    //   // Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);
+    //   Get.toNamed<dynamic>(SettingPageKeys.payPswSet);
+    // }else if (index == 3) {
+    //   Get.toNamed<dynamic>(SettingPageKeys.authenticationCenter);
+    // }else if (index == 4) {
+    //   Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
+    // }
+
+  }
+
+  /// 构建渲染
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar:
+      const DSNavBar(title:  Text("身份认证",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily//设置字体大小ß
+          ))),
+      // AppBar(
+      //   title: Text("设置",
+      //       style: TextStyle(
+      //         color: Colors.black, //设置字体颜色
+      //         fontSize: 20, //设置字体大小
+      //       )),
+      //   leading: IconButton(
+      //     icon: Icon(
+      //       Icons.arrow_back_ios,
+      //       color: Colors.black,
+      //     ),
+      //     onPressed: () => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
+
+      body:
+      // Center(
+      //   child:
+      Column(
+        children: [
+          Expanded(
+              child: ListView.separated(
+
+                  // padding: EdgeInsets.only(top: 10),
+                  itemCount: list.length,
+                  separatorBuilder: (context, index) {
+                    return Container(
+                      color: Color(0xfff5f5f5),
+                      height:
+                      index == 0 || index == 5
+                          ? 10
+                          : index == 1
+                          ? 0
+                          : 0.5,
+                    );
+                  },
+                  itemBuilder: (context, index) {
+                    /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                    if (index == list.length - 1 && list.length < 100) {
+                      _getMoreData(index);
+                    }
+
+                    return index == 6
+                        ? Padding(
+                      padding: EdgeInsets.only(left: 12.0, right: 12.0,top: 30),
+                      child: Column(
+                        children: [Container(
+
+                          // margin: EdgeInsets.only(top: 50),
+                          width: MediaQuery.of(context).size.width - 32,
+                          height: 40,
+                          child: ElevatedButton(
+
+                            // color: Colors.blue,
+                              onPressed: () =>
+                                  Navigator.pop(context, "我是返回值"),
+                              child: Text(list[index],
+                                  style: TextStyle(
+                                      color: Colors.white, fontSize: 14.0)),
+                              // shape: const RoundedRectangleBorder(
+                              //     side: BorderSide.none,
+                              //     borderRadius:
+                              //     BorderRadius.all(Radius.circular(20))),
+                              style: ButtonStyle(
+                                backgroundColor: MaterialStateProperty.all(
+                                    Colors.blue), //背景颜色
+                                foregroundColor: MaterialStateProperty.all(
+                                    Colors.black), //字体颜色
+                                overlayColor: MaterialStateProperty.all(
+                                    Color(0xffffffff)), // 高亮色
+                                shadowColor: MaterialStateProperty.all(
+                                    Color(0xffffffff)), //阴影颜色
+                                elevation:
+                                MaterialStateProperty.all(0), //阴影值
+                                textStyle: MaterialStateProperty.all(
+                                    TextStyle(fontSize: 12)), //字体
+                                side: MaterialStateProperty.all(BorderSide(
+                                    width: 1,
+                                    color: Color(0xffCAD0DB))), //边框
+                                shape: MaterialStateProperty.all(
+                                    const StadiumBorder(
+                                        side: BorderSide(
+                                          //设置 界面效果
+                                          style: BorderStyle.solid,
+                                          color: Color(0xffFF7F24),
+                                        ))), //圆角弧度
+                              )),
+                        ),SizedBox(height: 30,),Text("信息仅用于身份认证，我们保障您的信息安全",
+                          style: TextStyle(
+                            color: Colors.lightBlue, //设置字体颜色
+                            fontSize: 12, //设置字体大小
+                          )),]
+                      ),
+                    )
+                        :index==0? Container(
+
+                      padding: EdgeInsets.only(left: 12,right: 12),
+                      color: Colors.white,
+                                height: 200,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children:[SizedBox(height: 10,),Text(list[index].toString(),
+                                      style: const TextStyle(
+                                        color: Colors.black, //设置字体颜色
+                                        fontSize: 14, //设置字体大小
+                                      )),SizedBox(height: 10,),Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [sfz(context,"拍摄/上传身份证国徽面",0),sfz(context,"拍摄/上传身份证人像面",1)],
+                                  )],
+                                )
+                              )
+                            : InkWell(
+                      onTap: () => tapAction(index, context),
+                      child: Container(
+                        color: Colors.white,
+                        height: 48,
+                        child: Padding(
+                          padding:
+                          const EdgeInsets.only(left: 12, right: 12),
+                          child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                color: Colors.white,
+                                width:90,
+                                child: Text(list[index].toString(),
+                                    style: const TextStyle(
+                                      color: Colors.black, //设置字体颜色
+                                      fontSize: 14, //设置字体大小
+                                    )),
+                              ),
+                               Container(
+                                // margin:EdgeInsets.only(top: 6),
+                                width: MediaQuery.of(context).size.width-50-100,
+                                height:40,
+                                color: Colors.white,
+                                child: Obx(() {
+                                  return
+                                    TextField(
+                                      onChanged: (String text) =>
+                                      {
+                                        print(text),
+                                        // print(_pswChangeController.passwordVisible.value.toString()),
+
+                                      },
+                                      enabled: index==1||index==3||index==5?false:true,
+                                      textAlign: TextAlign.right,
+                                      obscureText: false,
+                                      decoration: InputDecoration(
+                                        hintText: hintArr[index],
+                                        border: OutlineInputBorder(
+                                            borderRadius: BorderRadius
+                                                .circular(5.0),
+                                            borderSide: BorderSide.none),
+                                      ),
+
+                                    );
+
+                                }),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  })),
+
+        ],
+      ),
+      // ),
+    );
+  }
+
+  Widget sfz(BuildContext context,String title,int index){
+    return GestureDetector(
+      onTap: ()=>selsetImage(context, index),
+      child: Container(color: Colors.white,width: (MediaQuery.of(context).size.width-24-10)/2,height: 160,child: Column(
+        children: [Container(
+          height: 18,
+          child: Text(title,
+              style: TextStyle(
+                  color: Color(0xffcdcdcd), fontSize: 12.0)),
+        ),SizedBox(height: 5,),
+          Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: Color(0xFFFF0000), width: 0.5), // 边色与边宽度
+                color: Color(0xFF9E9E9E), // 底色
+// borderRadius: new BorderRadius.circular((20.0)), // 圆角度
+                borderRadius: new BorderRadius.vertical(top: Radius.elliptical(10, 10),bottom: Radius.elliptical(10, 10)), // 也可控件一边圆角大小
+              ),child: Obx(() {
+            return Image(image: AssetEntityImageProvider(index==0?_realNameACController.imageF.value:_realNameACController.imageZ.value, isOriginal: false));
+          },
+          ))],
+      )),
+    );}
+
+
+  void selsetImage(BuildContext context,int index){
+    DSActionSheet.show(
+      actions: [
+        DSActionSheetItem(name: "拍照", color: Colors.blue),
+        DSActionSheetItem(name: "从相册中选取", color: Colors.red)
+      ],
+      cancelText: "取消",
+      onSelect: (item,index1) async {
+        // Navigator.of(context).pop();
+
+        if (index1 == 0) {
+          final AssetEntity? entity = await CameraPicker.pickFromCamera(context);
+          final List<AssetEntity> listEntity = [];
+          if (entity != null) {
+            listEntity.add(entity);
+            index==0?_realNameACController.imageF(entity):_realNameACController.imageZ(entity);
+            if (listEntity.isNotEmpty) {
+
+              // _liveRoomSettingsController
+              //     .createOssStsUploadWithFile(listEntity);
+            }
+          }
+        } else if (index1 == 1) {
+          final List<AssetEntity>? assets = await AssetPicker.pickAssets(
+            context,
+            maxAssets: 1,
+          );
+          if (assets != null) {
+            index==0?_realNameACController.imageF(assets.first):_realNameACController.imageZ(assets.first);
+            ;
+            // _liveRoomSettingsController
+            //     .createOssStsUploadWithFile(assets);
+          }
+        }
+      },
+    );
+  }
+
+}

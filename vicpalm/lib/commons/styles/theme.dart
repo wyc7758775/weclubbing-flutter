@@ -39,6 +39,9 @@ class CustomTheme {
   static const orange = Color(0xFFFF6300);
 
   ///
+  static const naviBarTitleColor = Color(0xFF37424D);
+
+  ///
   static const fontFamily = 'PingFang SC';
 
   ///

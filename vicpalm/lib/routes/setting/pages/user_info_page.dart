@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/user_info_controller.dart';
@@ -25,22 +26,28 @@ class UserInfoPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text("基本信息",
-            style: TextStyle(
-              color: Colors.black, //设置字体颜色
-              fontSize: 20, //设置字体大小
-            )),
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: Colors.black,
-          ),
-          onPressed: () => Navigator.pop(context, "我是返回值"),
-        ),
-        backgroundColor: Colors.white,
-        centerTitle: true,
-      ),
+      appBar:const DSNavBar(title: Text("基本信息",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily//设置字体大小ß
+          ))),
+      // AppBar(
+      //   title: Text("基本信息",
+      //       style: TextStyle(
+      //         color: Colors.black, //设置字体颜色
+      //         fontSize: 20, //设置字体大小
+      //       )),
+      //   leading: IconButton(
+      //     icon: Icon(
+      //       Icons.arrow_back_ios,
+      //       color: Colors.black,
+      //     ),
+      //     onPressed: () => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
       body:
       // Center(
       //   child:
@@ -144,7 +151,7 @@ class UserInfoPage extends GetView<dynamic> {
                       //  },
                       child: Container(
                         color: Colors.white,
-                        height: index == 0 ? 70 : 46,
+                        height: index == 0 ? 72 : 48,
                         child: Padding(
                           padding:
                           EdgeInsets.only(left: 12, right: 12),
@@ -164,8 +171,8 @@ class UserInfoPage extends GetView<dynamic> {
                                     index == 0
                                         ? Container(
                                       color: Color(0xffF5F5F5),
-                                      width: 50,
-                                      height: 50,
+                                      width: 48,
+                                      height: 48,
                                       // decoration: ShapeDecoration(
                                       //     image: DecorationImage(
                                       //         image: AssetImage("images/landscape1.jpeg"),
@@ -177,9 +184,13 @@ class UserInfoPage extends GetView<dynamic> {
                                         return (_userInfoController.imageUrl.value != null && _userInfoController.imageUrl.value != "")?Image.network(
                                           'http://pic.baike.soso.com/p/20130828/20130828161137-1346445960.jpg',
                                           scale: 2.0,
-                                          width: 50,
-                                          height: 50,
-                                        ):((_userInfoController.image.value.width != 0 && _userInfoController.image.value.height != 0)?Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false)):Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false)));
+                                          width: 48,
+                                          height: 48,
+                                        ):((_userInfoController.image.value.width != 0 && _userInfoController.image.value.height != 0)?Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false),
+                                          width: 48,
+                                          height: 48,):Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false),
+                                          width: 48,
+                                          height: 48,));
                                       }),
                                     )
                                         : index == 3
@@ -381,13 +392,13 @@ class UserInfoPage extends GetView<dynamic> {
       //
       // print(result);
 
-      Get.toNamed<dynamic>(SettingPageKeys.nickName,parameters:{"name":"nickName"});
+      Get.toNamed<dynamic>(SettingPageKeys.nickName,parameters:{"name":"nickName****"});
 
     } else if (index == 2) {
       DSActionSheet.show(
           actions: [
-            DSActionSheetItem(name: "男", color: Colors.blue),
-            DSActionSheetItem(name: "女", color: Colors.red)
+            DSActionSheetItem(name: "男", color: Color(0xff37424D)),
+            DSActionSheetItem(name: "女", color: Color(0xff37424D))
           ],
           cancelText: "取消",
           onSelect: (item, index) =>

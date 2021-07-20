@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
@@ -11,6 +12,8 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
+import 'package:weclubbing_design/widgets/radio/radio_group.dart';
 
 class filterType {
   ///
@@ -47,12 +50,10 @@ class _MyCartPageState extends State<MyCartPage>
 
   late Animation _animation;
 
-  /// 筛选列表
-  List<String> filterList = ["综合排序", "全部分类", "筛选"];
-
   @override
   void initState() {
     super.initState();
+    handleFilterContentView();
 
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 300),
@@ -61,42 +62,7 @@ class _MyCartPageState extends State<MyCartPage>
   }
 
   /// 筛选列表内容
-  List<Widget> filterContentList = [
-    Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
-        color: Colors.blue,
-        child: ListView.builder(itemBuilder: (BuildContext content, int index) {
-          return Text(
-            index.toString(),
-          );
-        }),
-      ),
-    ),
-    Expanded(
-      child: Container(
-        color: Colors.red,
-        child: ListView.builder(itemBuilder: (BuildContext content, int index) {
-          return Text(
-            index.toString(),
-          );
-        }),
-      ),
-    ),
-    Expanded(
-      child: Container(
-        color: Colors.orange,
-        child: ListView.builder(itemBuilder: (BuildContext content, int index) {
-          return Text(
-            index.toString(),
-          );
-        }),
-      ),
-    ),
-  ];
+  late List<Widget> filterContentList = [];
 
   /// 获取直播列表
   Widget _getLiveBroadcastList() {
@@ -123,9 +89,9 @@ class _MyCartPageState extends State<MyCartPage>
     );
   }
 
-  ///
-  List<Widget> buildExpanded({String? text}) {
-    final List<Widget> listView = filterList.asMap().keys.map(
+  /// 筛选菜单栏
+  List<Widget> filterMenuBarView({String? text}) {
+    final List<Widget> listView = _myCardController.filterList.asMap().keys.map(
       (index) {
         return Expanded(
           child: GestureDetector(
@@ -140,7 +106,10 @@ class _MyCartPageState extends State<MyCartPage>
                 children: [
                   Flexible(
                     child: DSText(
-                      data: filterList[index],
+                      data: _myCardController.filterList[index]["dataList"]
+                              [_myCardController.filterList[index]["index"]]
+                              ["value"]
+                          .toString(),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -163,23 +132,80 @@ class _MyCartPageState extends State<MyCartPage>
 
   /// 筛选弹出菜单
   Widget filterContentView(BuildContext context) {
-    final List<Widget> listView = [];
-
-    filterContentList.asMap().keys.map((index) {
-      listView.add(filterContentList[index]);
-    }).toList();
-
     return Positioned(
       top: _myCardController.dropDownMenuTop,
       child: Column(
         children: [
           if (_myCardController.isShow)
-            Container(
-              width: MediaQuery.of(context).size.width,
-              height: 200,
-              color: DSColors.white,
-              child: listView[_myCardController.currentFilterIndex],
-            ),
+            _myCardController.currentFilterIndex == 2
+                ? Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 280,
+                    color: DSColors.white,
+                    child: Stack(
+                      children: [
+                        filterContentList[_myCardController.currentFilterIndex],
+                        Positioned(
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          child: Container(
+                            height: 48,
+                            decoration: const BoxDecoration(
+                                // color: Colors.orange,
+                                ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: DSTouchable(
+                                    onPress: () {
+                                      _myCardController.handleReset();
+                                      _myCardController.hide();
+                                    },
+                                    child: Container(
+                                      alignment: Alignment.center,
+                                      color: DSColors.white,
+                                      child: const Text("重置"),
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: DSTouchable(
+                                    onPress: () {
+                                      _myCardController.hide();
+                                    },
+                                    child: Container(
+                                      alignment: Alignment.center,
+                                      color: DSColors.blue,
+                                      child: DSText(
+                                        data: "完成",
+                                        style: TextStyle(
+                                          color: DSColors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  )
+                : Container(
+                    width: MediaQuery.of(context).size.width,
+                    // height: 200,
+                    constraints: const BoxConstraints(
+                      minHeight: 100,
+                      maxHeight: 200,
+                    ),
+                    color: DSColors.white,
+                    child: Obx(
+                      () => filterContentList[
+                          _myCardController.currentFilterIndex],
+                    ),
+                  ),
           if (_myCardController.isShow)
             GestureDetector(
               onTap: () {
@@ -194,6 +220,119 @@ class _MyCartPageState extends State<MyCartPage>
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  /// 处理视图
+  void handleFilterContentView() {
+    for (int i = 0; i < _myCardController.filterList.length - 1; i++) {
+      final List<Map<String, dynamic>> dataList = _myCardController
+          .filterList[i]["dataList"] as List<Map<String, dynamic>>;
+
+      filterContentList.add(
+        SingleChildScrollView(
+          child: DSRadioGroup(
+            direction: Axis.horizontal,
+            onChange: (value) {
+              _myCardController.changeFilterTitle(
+                  _myCardController.currentFilterIndex, value!);
+              _myCardController.hide();
+            },
+            labelDirection: CheckerLabelDirection.right,
+            optionList: dataList.map((Map<String, dynamic> value) {
+              return value["value"].toString();
+            }).toList(),
+            index: _myCardController.filterList[i]["index"] as int,
+            activeView: const Icon(
+              Icons.check,
+              color: Colors.blue,
+            ),
+            unActiveView: const Icon(
+              Icons.check,
+              color: Colors.transparent,
+            ),
+            // isDisable: true,
+          ),
+        ),
+      );
+    }
+
+    final List<Widget> temp = [];
+
+    for (int i = 0; i < _myCardController.filterLists.length; i++) {
+      final List<Map<String, dynamic>> dataList = _myCardController
+          .filterLists[i]["dataList"] as List<Map<String, dynamic>>;
+
+      temp.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            vertical: 10,
+            horizontal: 10,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _myCardController.filterLists[i]["title"].toString(),
+                style: const TextStyle(
+                  color: Colors.grey,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: dataList.asMap().keys.map((index) {
+                  return GestureDetector(
+                    onTap: () {
+                      _myCardController.changeFilterTitle(i, index);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                      ),
+                      // margin: EdgeInsets.only(left: index == 0 ? 0 : 10),
+                      decoration: BoxDecoration(
+                        color:
+                            index == _myCardController.filterLists[i]["index"]
+                                ? Colors.blue.withOpacity(0.1)
+                                : Colors.grey.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        dataList[index]["value"].toString(),
+                        style: TextStyle(
+                          color:
+                              index == _myCardController.filterLists[i]["index"]
+                                  ? Colors.blue
+                                  : Colors.grey,
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    temp.add(
+      Container(
+        height: 48,
+      ),
+    );
+
+    filterContentList.add(
+      SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: temp,
+        ),
       ),
     );
   }
@@ -215,12 +354,7 @@ class _MyCartPageState extends State<MyCartPage>
                   horizontal: 16,
                 ),
                 child: Row(
-                  // children: [
-                  //   buildExpanded(text: "综合排序我的的"),
-                  //   buildExpanded(text: "全部分类"),
-                  //   // buildExpanded(text: "筛选"),
-                  // ],
-                  children: buildExpanded(),
+                  children: filterMenuBarView(),
                 ),
               ),
               Expanded(
