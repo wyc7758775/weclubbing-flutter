@@ -243,7 +243,7 @@ class _MyCartPageState extends State<MyCartPage>
             optionList: dataList.map((Map<String, dynamic> value) {
               return value["value"].toString();
             }).toList(),
-            index: _myCardController.filterList[i]["index"] as int,
+            // index: _myCardController.filterList[i]["index"] as int,
             activeView: const Icon(
               Icons.check,
               color: Colors.blue,

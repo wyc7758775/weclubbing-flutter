@@ -227,10 +227,10 @@ class DSCell extends StatelessWidget {
       borderColor: cellThemeData.cellBorderColor,
     ).merge(dividerThemeData);
     final _touchableThemeData =
-        DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
+    DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
     final _verticalPadding = (small
-            ? cellThemeData.cellSmallVerticalPadding
-            : cellThemeData.cellVerticalPadding) ??
+        ? cellThemeData.cellSmallVerticalPadding
+        : cellThemeData.cellVerticalPadding) ??
         0;
     final _horizontalPadding = cellThemeData.cellHorizontalPadding ?? 0;
     return DSTouchableTheme(
@@ -287,17 +287,17 @@ class DSCell extends StatelessWidget {
       return const SizedBox();
     }
     final _size =
-        small ? cellThemeData.cellSmallIconSize : cellThemeData.cellIconSize;
+    small ? cellThemeData.cellSmallIconSize : cellThemeData.cellIconSize;
     return Padding(
       padding:
-          EdgeInsets.only(right: cellThemeData.cellLeftIconPaddingRight ?? 0),
+      EdgeInsets.only(right: cellThemeData.cellLeftIconPaddingRight ?? 0),
       child: leftIconWidget != null
           ? leftIconWidget!
           : DSIcon(
-              icon: leftIcon,
-              size: _size,
-              color: cellThemeData.cellTextColor,
-            ),
+        icon: leftIcon,
+        size: _size,
+        color: cellThemeData.cellTextColor,
+      ),
     );
   }
 
@@ -321,7 +321,7 @@ class DSCell extends StatelessWidget {
       return const SizedBox();
     }
     final _size =
-        small ? cellThemeData.cellSmallIconSize : cellThemeData.cellIconSize;
+    small ? cellThemeData.cellSmallIconSize : cellThemeData.cellIconSize;
     late Widget _rightIcon;
     if (rightIconWidget != null) {
       _rightIcon = rightIconWidget!;
@@ -340,7 +340,7 @@ class DSCell extends StatelessWidget {
     }
     return Padding(
       padding:
-          EdgeInsets.only(left: cellThemeData.cellRightIconPaddingLeft ?? 0),
+      EdgeInsets.only(left: cellThemeData.cellRightIconPaddingLeft ?? 0),
       child: _rightIcon,
     );
   }
@@ -351,7 +351,7 @@ class DSCell extends StatelessWidget {
       return const SizedBox();
     }
     final _fontSize =
-        small ? cellThemeData.cellSmallFontSize : cellThemeData.cellFontSize;
+    small ? cellThemeData.cellSmallFontSize : cellThemeData.cellFontSize;
     final _titleTextStyle = (themeData.textThemeData.body ?? const TextStyle())
         .copyWith(color: cellThemeData.cellTextColor, fontSize: _fontSize)
         .merge(titleTextStyle);
@@ -383,7 +383,7 @@ class DSCell extends StatelessWidget {
       return const SizedBox();
     }
     final _fontSize =
-        small ? cellThemeData.cellSmallFontSize : cellThemeData.cellFontSize;
+    small ? cellThemeData.cellSmallFontSize : cellThemeData.cellFontSize;
     final _valueTextStyle = (themeData.textThemeData.body ?? const TextStyle())
         .copyWith(color: cellThemeData.cellValueColor, fontSize: _fontSize)
         .merge(valueTextStyle);
@@ -400,7 +400,13 @@ class DSCell extends StatelessWidget {
         softWrap: true,
       );
     }
-    return Expanded(flex: 2, child: _value);
+    return Expanded(
+      flex: 2,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [_value],
+      ),
+    );
   }
 
   /// 单元格描述信息
@@ -409,11 +415,11 @@ class DSCell extends StatelessWidget {
       return const SizedBox();
     }
     final _labelTextStyle =
-        (themeData.textThemeData.caption1 ?? const TextStyle())
-            .copyWith(
-                color: cellThemeData.cellLabelColor,
-                fontSize: cellThemeData.cellLabelFontSize)
-            .merge(labelTextStyle);
+    (themeData.textThemeData.caption1 ?? const TextStyle())
+        .copyWith(
+        color: cellThemeData.cellLabelColor,
+        fontSize: cellThemeData.cellLabelFontSize)
+        .merge(labelTextStyle);
     late Widget _label;
     if (labelWidget != null) {
       _label = labelWidget!;
