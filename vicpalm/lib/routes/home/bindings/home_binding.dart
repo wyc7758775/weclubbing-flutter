@@ -10,9 +10,9 @@ class HomeBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.lazyPut<HomeController>(() => HomeController());
-    Get.lazyPut<SignController>(() => SignController());
-    Get.lazyPut<UserController>(() => UserController());
-    Get.lazyPut<IMController>(() => IMController());
+    Get.put(UserController());
+    Get.put(SignController());
+    Get.put(HomeController());
+    Get.put(IMController());
   }
 }

@@ -19,6 +19,8 @@ import 'widgets/waterfall_flow_view.dart';
 
 part 'cache/cache.dart';
 
+part 'list_controller.dart';
+
 /// 渲染列表子元素
 typedef DSListItemBuilder<ItemType> = Widget Function(
     ItemType? item, int index);
@@ -36,12 +38,12 @@ typedef DSListItemDataToJson<ItemType> = Map<String, dynamic> Function(
 
 /// 请求网络数据
 typedef DSListRequestNetworkData<ItemType>
-    = Future<RequestNetworkResult<ItemType>> Function(int pageIndex);
+    = Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
 
 /// 请求返回
-class RequestNetworkResult<ItemType> {
+class DSListRequestNetworkResult<ItemType> {
   /// 构造
-  RequestNetworkResult({
+  DSListRequestNetworkResult({
     this.success = true,
     this.noMore = false,
     this.data,
@@ -71,6 +73,9 @@ enum DSListType {
 
 ///
 class DSList<ItemType> extends StatefulWidget {
+  /// 列表控制器
+  final DSListController? listController;
+
   /// 滚动控制器
   final ScrollController? scrollController;
 
@@ -199,14 +204,14 @@ class DSList<ItemType> extends StatefulWidget {
   ///
   final int requestNetworkExtent;
 
+  /// 序列化
+  final DSListItemDataFromJson<ItemType>? dataFromJson;
+
+  /// 序列化
+  final DSListItemDataToJson<ItemType>? dataToJson;
+
   /// 请求网络数据
   final DSListRequestNetworkData<ItemType> requestNetworkData;
-
-  /// 序列化
-  final DSListItemDataFromJson<ItemType> dataFromJson;
-
-  /// 序列化
-  final DSListItemDataToJson<ItemType> dataToJson;
 
   /// 渲染子项
   final DSListItemBuilder<ItemType> itemBuilder;
@@ -222,6 +227,7 @@ class DSList<ItemType> extends StatefulWidget {
   /// 列表
   const DSList.list({
     Key? key,
+    this.listController,
     this.scrollController,
     this.refreshController,
     this.scrollDirection = Axis.vertical,
@@ -232,7 +238,7 @@ class DSList<ItemType> extends StatefulWidget {
     this.addAutomaticKeepAlives = true,
     this.addRepaintBoundaries = true,
     this.addSemanticIndexes = true,
-    this.cacheExtent = 500,
+    this.cacheExtent = 700,
     this.semanticChildCount,
     this.dragStartBehavior = DragStartBehavior.start,
     this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
@@ -265,12 +271,14 @@ class DSList<ItemType> extends StatefulWidget {
     this.loadCacheExtent = 20,
     this.loadCachePageCount = 50,
     this.requestNetworkExtent = 25,
+    this.dataFromJson,
+    this.dataToJson,
     required this.requestNetworkData,
-    required this.dataFromJson,
-    required this.dataToJson,
     required this.itemBuilder,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
+        assert(!cacheable ||
+            (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.listView,
         gridCrossAxisCount = 1,
         gridMainAxisSpacing = 0.0,
@@ -283,6 +291,7 @@ class DSList<ItemType> extends StatefulWidget {
   /// 宫格
   const DSList.grid({
     Key? key,
+    this.listController,
     this.scrollController,
     this.refreshController,
     this.scrollDirection = Axis.vertical,
@@ -329,12 +338,14 @@ class DSList<ItemType> extends StatefulWidget {
     this.loadCacheExtent = 20,
     this.loadCachePageCount = 50,
     this.requestNetworkExtent = 25,
+    this.dataFromJson,
+    this.dataToJson,
     required this.requestNetworkData,
-    required this.dataFromJson,
-    required this.dataToJson,
     required this.itemBuilder,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
+        assert(!cacheable ||
+            (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.gridView,
         waterfallFlowCrossAxisCount = 1,
         waterfallFlowMainAxisSpacing = 0,
@@ -344,6 +355,7 @@ class DSList<ItemType> extends StatefulWidget {
   /// 宫格
   const DSList.waterfallFlow({
     Key? key,
+    this.listController,
     this.scrollController,
     this.refreshController,
     this.scrollDirection = Axis.vertical,
@@ -390,12 +402,14 @@ class DSList<ItemType> extends StatefulWidget {
     this.loadCacheExtent = 20,
     this.loadCachePageCount = 50,
     this.requestNetworkExtent = 25,
+    this.dataFromJson,
+    this.dataToJson,
     required this.requestNetworkData,
-    required this.dataFromJson,
-    required this.dataToJson,
     required this.itemBuilder,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
+        assert(!cacheable ||
+            (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.waterfallFlowView,
         gridCrossAxisCount = 1,
         gridMainAxisSpacing = 0.0,
@@ -453,7 +467,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   @override
   void initState() {
-    MMKVStorage();
+    if (widget.listController != null) {
+      widget.listController!.listState = this;
+    }
     cacheController = DSListCacheController<ItemType>(
       cacheable: widget.cacheable,
       cacheKey: widget.cacheKey,
@@ -464,13 +480,21 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   }
 
   @override
+  void didUpdateWidget(DSList<ItemType> oldWidget) {
+    if (oldWidget.listController != widget.listController) {
+      widget.listController!.listState = this;
+    }
+    super.didUpdateWidget(oldWidget);
+  }
+
+  @override
   void dispose() {
     cacheController.clear();
     super.dispose();
   }
 
   /// 请求网络数据
-  Future<void> _requestNetwork(int page) async {
+  Future<void> requestNetwork(int page) async {
     // 正在加载中
     if (cacheController.isLoadingNetworkData) {
       return;
@@ -514,8 +538,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       );
     }
 
-    /// 开启网络请求
+    // 开启网络请求
     cacheController.enableNetworkLoading();
+    // 更新
+    setState(() {});
   }
 
   @override
@@ -532,14 +558,8 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       emptyWidget: _itemCount > 0 ? null : widget.emptyWidget,
       topBouncing: widget.topBouncing,
       bottomBouncing: widget.bottomBouncing,
-      onRefresh: () async {
-        await _requestNetwork(1);
-        setState(() {});
-      },
-      onLoad: () async {
-        await _requestNetwork(cacheController.pageCount);
-        setState(() {});
-      },
+      onRefresh: () => requestNetwork(1),
+      onLoad: () => requestNetwork(cacheController.pageCount),
       child: _listBuilder(),
     );
 

@@ -7,6 +7,17 @@ import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 
 /// 切换名片企业及其对应的客户数据
 class SwitchMarchant extends StatelessWidget {
+  ///
+  const SwitchMarchant({
+    Key? key,
+    this.onPressSwtichMerchant,
+  }) : super(
+          key: key,
+        );
+
+  /// 点击
+  final Function? onPressSwtichMerchant;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -45,7 +56,11 @@ class SwitchMarchant extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         DSTouchable(
-            onPress: () {},
+            onPress: () {
+              if (onPressSwtichMerchant != null) {
+                onPressSwtichMerchant!();
+              }
+            },
             child: Row(
               children: [
                 DSText(

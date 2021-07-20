@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/psw_change_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/psw_change_controller.dart';
@@ -9,6 +10,7 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 @GetXRouteGetPage(name: SettingPageKeys.pswChange,binding: PswChangePageBinding)
 class PswChangePage extends GetView<dynamic> {
@@ -18,38 +20,61 @@ class PswChangePage extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffF5F5F5),
-      appBar: AppBar(
-        title: const Text("修改密码",style: TextStyle(
-          color: Colors.black,//设置字体颜色
-          fontSize: 20,//设置字体大小
-        )),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
-          onPressed:() => Navigator.pop(context, "我是返回值"),
-        ),
+      backgroundColor: const Color(0xffF5F5F5),
+      appBar:
+       DSNavBar(title: const Text("修改密码",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily//设置字体大小ß
+          )),
         actions: <Widget>[
-          // IconButton(iconSize: 50,icon: const Icon(Icons.add,semanticLabel: "找回密码",),onPressed: (){print("tianjia");},color: Colors.black,),
-          // IconButton(icon: const Icon(Icons.clear),onPressed: (){print("qingchu");},color: Colors.black,),
-          // IconButton(icon: const Icon(Icons.arrow_drop_down),onPressed: (){print("gengduo");},color: Colors.black,),
-          Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment:CrossAxisAlignment.center,
-              children: [InkWell(
-            onTap: (){
-              // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => RetrievePswPage()));
+          InkWell(
+            onTap: () {
               Get.toNamed<dynamic>(SettingPageKeys.pswRetrieve);
             },
-            child:const Text("找回密码",style: TextStyle(
-              color: Colors.black,//设置字体颜色
-              fontSize: 10,//设置字体大小
-            )),
-          ),const SizedBox(width: 10,)]),
+            child: const Text("找回密码",
+                style: TextStyle(
+                  color: Colors.black, //设置字体颜色
+                  fontSize: 10, //设置字体大小
+                )),
+          ),
+          const SizedBox(
+            width: 10,
+          )
         ],
-
-        backgroundColor: Colors.white,
-        centerTitle: true,
       ),
+      // AppBar(
+      //   title: const Text("修改密码",style: TextStyle(
+      //     color: Colors.black,//设置字体颜色
+      //     fontSize: 20,//设置字体大小
+      //   )),
+      //   leading: IconButton(
+      //     icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
+      //     onPressed:() => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   actions: <Widget>[
+      //     // IconButton(iconSize: 50,icon: const Icon(Icons.add,semanticLabel: "找回密码",),onPressed: (){print("tianjia");},color: Colors.black,),
+      //     // IconButton(icon: const Icon(Icons.clear),onPressed: (){print("qingchu");},color: Colors.black,),
+      //     // IconButton(icon: const Icon(Icons.arrow_drop_down),onPressed: (){print("gengduo");},color: Colors.black,),
+      //     Row(
+      //         mainAxisAlignment: MainAxisAlignment.start,
+      //         crossAxisAlignment:CrossAxisAlignment.center,
+      //         children: [InkWell(
+      //       onTap: (){
+      //         // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => RetrievePswPage()));
+      //         Get.toNamed<dynamic>(SettingPageKeys.pswRetrieve);
+      //       },
+      //       child:const Text("找回密码",style: TextStyle(
+      //         color: Colors.black,//设置字体颜色
+      //         fontSize: 10,//设置字体大小
+      //       )),
+      //     ),const SizedBox(width: 10,)]),
+      //   ],
+      //
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
       body:
       // Center(
       //   child:
@@ -123,7 +148,7 @@ class PswChangePage extends GetView<dynamic> {
                       //  },
                       child: Container(
                         color: Colors.white,
-                        height: 46,
+                        height: 48,
                         child:
                         Padding(padding: EdgeInsets.only(left: 12,right: 12),
                           child: Row(
@@ -148,7 +173,7 @@ class PswChangePage extends GetView<dynamic> {
                                     Container(
                                       // margin:EdgeInsets.only(top: 6),
                                       width: MediaQuery.of(context).size.width-24-80-25-10,
-                                      height:46,
+                                      height:48,
                                       color: Colors.white,
                                       child: Obx(() {
                                         return

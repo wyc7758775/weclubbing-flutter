@@ -3,7 +3,7 @@ import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 
 import 'radio.dart';
 
-///复选框组
+///单选框组
 class DSRadioGroup extends StatefulWidget {
   ///复选框组
   DSRadioGroup({
@@ -11,7 +11,7 @@ class DSRadioGroup extends StatefulWidget {
     this.direction = Axis.vertical,
     this.labelDirection = CheckerLabelDirection.left,
     this.padding,
-    this.value = false,
+    this.index = -1,
     this.onChanged,
     this.mainAxisSize = MainAxisSize.max,
     this.isDisable = false,
@@ -34,8 +34,8 @@ class DSRadioGroup extends StatefulWidget {
   /// 边距
   EdgeInsetsGeometry? padding;
 
-  /// 值
-  bool value;
+  /// 选中索引
+  int index;
 
   /// 点击事件
   Function(bool?)? onChanged;
@@ -67,11 +67,8 @@ class DSRadioGroup extends StatefulWidget {
   }
 }
 
-///复选框组State
+///单选框组State
 class DSRadioGroupState extends State<DSRadioGroup> {
-  ///选中索引
-  int _select = -1;
-
   @override
   void initState() {
     // TODO: implement initState
@@ -88,14 +85,14 @@ class DSRadioGroupState extends State<DSRadioGroup> {
           title: Text(item),
           labelDirection: widget.labelDirection,
           padding: widget.padding,
-          value: i == _select,
+          value: i == widget.index,
           mainAxisSize: widget.mainAxisSize,
           isDisable: widget.isDisable,
           activeView: widget.activeView,
           unActiveView: widget.unActiveView,
           disableView: widget.disableView,
           onChanged: (checked) {
-            _select = i;
+            widget.index = i;
             if (widget.onChange != null) {
               widget.onChange!(i);
             }

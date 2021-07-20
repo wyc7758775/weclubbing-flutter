@@ -1,15 +1,20 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
-import '../controllers/user_grid_controller.dart';
+import './user_wrap_switch_merchant.dart';
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
-import './user_wrap_switch_merchant.dart';
 
-/// 工作台骨架
-class UserWrap extends GetView<UserWrapController> {
+/// 工作台
+class UserWrap extends StatelessWidget {
   /// 控制器
   final _userWrapController = Get.put(UserWrapController());
 
@@ -17,40 +22,59 @@ class UserWrap extends GetView<UserWrapController> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        buildTopBackgroundImage(),
-        Column(
-          children: buildContainer(context),
-        ),
+        EasyRefresh.custom(
+          onRefresh: _userWrapController.onRefresh,
+          scrollController: _userWrapController.scrollController,
+          slivers: [
+            ExtendedSliverAppbar(
+              toolBarColor: DSColors.primaryColor,
+              leading: const SizedBox.shrink(),
+              toolbarHeight: 44,
+              title: DSText(
+                data: '我的',
+                style: TextStyle(color: DSColors.color_27292B),
+              ),
+              background: Stack(
+                children: [
+                  buildTopBackgroundImage(),
+                  Column(
+                    children: [
+                      buildUserInfo(context),
+                      buildMyStore(),
+                    ],
+                  )
+                ],
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  buildMyIncome(),
+                  buildMyOrder(),
+                  buildSprese(),
+                  buildBranchManage(),
+                  buildSwitchMerchant(),
+                  buildMemberManage(),
+                  buildHelpAndMarketAndSolution(),
+                  buildFooter()
+                ],
+              ),
+            )
+          ],
+        )
       ],
     );
-  }
-
-  ///
-  List<Widget> buildContainer(BuildContext context) {
-    return [
-      buildUserInfo(),
-      buildMyStore(),
-      buildMyIncome(),
-      buildMyOrder(),
-      buildSprese(),
-      buildBranchManage(),
-      buildSwitchMerchant(),
-      buildMemberManage(),
-      buildHelpAndMarketAndSolution(),
-      buildFooter()
-    ];
   }
 
   /// 头顶的背景图
   Widget buildTopBackgroundImage() {
     return Container(
-        // margin: const EdgeInsets.only(top: 60),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         height: 190,
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: NetworkImage(
-              'https://img1.baidu.com/it/u=253337507,2981296721&fm=26&fmt=auto&gp=0.jpg',
+              'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg',
             ),
             fit: BoxFit.cover,
           ),
@@ -58,29 +82,58 @@ class UserWrap extends GetView<UserWrapController> {
   }
 
   /// 用户/企业信息
-  Widget buildUserInfo() {
+  Widget buildUserInfo(BuildContext context) {
     return Container(
         margin: const EdgeInsets.only(top: 60),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        // padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          MediaQuery.of(context).padding.top - 15,
+          16,
+          0,
+        ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const ProfileImage(
-                'https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg'),
-            Container(
-              margin: const EdgeInsets.only(left: 16),
-              child: Text(
-                '点头像进入购物车页面哦'.trim(),
-                style: const TextStyle(color: Colors.white),
-              ),
+            Row(
+              children: [
+                const ProfileImage(
+                    'https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg'),
+                Container(
+                  margin: const EdgeInsets.only(left: 16),
+                  child: Text(
+                    '狗不理包子'.trim(),
+                    style: TextStyle(color: DSColors.white),
+                  ),
+                ),
+              ],
             ),
+            Row(
+              children: [
+                DSIcon(
+                  color: DSColors.white,
+                  sizeType: DSIconSizeTypes.size24,
+                  icon: Iconfont.iconMine,
+                  onPress: () {
+                    _userWrapController.handlePress('客服');
+                  },
+                ),
+                Container(
+                  width: 16,
+                ),
+                DSIcon(
+                  color: DSColors.white,
+                  sizeType: DSIconSizeTypes.size24,
+                  icon: Iconfont.iconSetting,
+                  onPress: () {
+                    // Get.toNamed<dynamic>(UserPageKeys.setting);
+                    _userWrapController.handlePress('设置');
+                  },
+                ),
+              ],
+            )
           ],
         ));
-  }
-
-  /// grid item onPress
-  void handlePress([String? e]) {
-    // ignore: avoid_print
-    print(e);
   }
 
   /// 我的店铺
@@ -203,7 +256,10 @@ class UserWrap extends GetView<UserWrapController> {
 
   /// 名片企业的切换
   Widget buildSwitchMerchant() {
-    return SwitchMarchant();
+    return SwitchMarchant(
+        key: _userWrapController.keyBySwitchMerchant,
+        onPressSwtichMerchant:
+            _userWrapController.onPressScrollToSwitchMerchant);
   }
 
   /// 人员管理

@@ -25,6 +25,7 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
+
 ///
 class HomeTabPage extends StatefulWidget {
   ///
@@ -33,9 +34,6 @@ class HomeTabPage extends StatefulWidget {
   @override
   _HomeTabPageState createState() => _HomeTabPageState();
 }
-
-
-
 
 // /// 主页标签页
 // class HomeTabPage extends GetView<UserController> {
@@ -49,7 +47,6 @@ class _HomeTabPageState extends State<HomeTabPage>
   ScrollController scrollController = ScrollController();
 
   final _homeController = Get.put(HomeTabFirstController());
-
 
   @override
   void initState() {
@@ -124,17 +121,18 @@ class _HomeTabPageState extends State<HomeTabPage>
                 removeTop: true,
                 removeBottom: true,
                 child: DSWaterfallFlow.builder(
-                  itemCount: 20,//_homeController.productList.length,
+                  itemCount: 20, //_homeController.productList.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate:
-                  const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
                   ),
                   itemBuilder: (BuildContext context, int index) {
-                    return DSTouchable(onPress: (){
+                    return DSTouchable(
+                        onPress: (){
                       Get.to<dynamic>(const GoodsDetails(goodsId: 99));
                     },child: const VideoGoodsView());
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
@@ -234,7 +232,7 @@ class _HomeTabPageState extends State<HomeTabPage>
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(16)),
-              child: Obx((){
+              child: Obx(() {
                 return DSSwipe(
                   styles: DSSwipeStyles(
                       containerStyles: DSSwipeContainerStyles(
@@ -338,7 +336,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     child: Stack(
                       children: [
-                        Obx((){
+                        Obx(() {
                           return DSSwipe(
                             styles: DSSwipeStyles(
                                 containerStyles:
