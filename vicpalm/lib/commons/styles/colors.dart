@@ -85,7 +85,13 @@ class DSColors {
   ///
   static late Color _color_FF3B30;
 
+  ///
   static late Color _color_green;
+
+  ///
+  static late Color _color_F8CA93;
+
+  ///
 
   static DSColors get singleton => _singleton;
 
@@ -131,6 +137,9 @@ class DSColors {
 
   static Color get color_FFC637 =>
       !isDark() ? const Color(0xffFFC637) : const Color(0xffFFC637);
+
+  static Color get color_F8CA93 =>
+      !isDark() ? const Color(0xffF8CA93) : const Color(0xffF8CA93);
 
   static Color get color_F5 =>
       !isDark() ? const Color(0xffF5F5F5) : const Color(0xff0a0a0a);
