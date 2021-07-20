@@ -9,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/setting/setting_controller.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
-
 @GetXRouteGetPage(name: SettingPageKeys.setting, binding: SettingPageBinding)
 class SettingPage extends GetView<dynamic> {
   /// 设置控制器
@@ -69,12 +68,12 @@ class SettingPage extends GetView<dynamic> {
       // );
       // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => PswChangePage()));
       Get.toNamed<dynamic>(SettingPageKeys.pswChange);
-    }else if (index == 2) {
+    } else if (index == 2) {
       // Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);
       Get.toNamed<dynamic>(SettingPageKeys.payPswSet);
-    }else if (index == 3) {
+    } else if (index == 3) {
       Get.toNamed<dynamic>(SettingPageKeys.authenticationCenter);
-    }else if (index == 4) {
+    } else if (index == 4) {
       Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
     }else if (index == 5) {
 
@@ -83,7 +82,6 @@ class SettingPage extends GetView<dynamic> {
     }else if (index == 7) {
       Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
     }
-
   }
 
   /// 构建渲染
@@ -91,13 +89,13 @@ class SettingPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffF5F5F5),
-      appBar:
-      const DSNavBar(title:  Text("设置",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("设置",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("设置",
       //       style: TextStyle(
@@ -120,7 +118,6 @@ class SettingPage extends GetView<dynamic> {
           //   child:
           Column(
         children: [
-
           // DSPasswordInputMask()
           // Container(
           //       margin: const EdgeInsets.only(top: 50),

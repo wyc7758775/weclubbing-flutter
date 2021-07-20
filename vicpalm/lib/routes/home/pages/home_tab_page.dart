@@ -23,6 +23,7 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
+
 ///
 class HomeTabPage extends StatefulWidget {
   ///
@@ -31,9 +32,6 @@ class HomeTabPage extends StatefulWidget {
   @override
   _HomeTabPageState createState() => _HomeTabPageState();
 }
-
-
-
 
 // /// 主页标签页
 // class HomeTabPage extends GetView<UserController> {
@@ -47,7 +45,6 @@ class _HomeTabPageState extends State<HomeTabPage>
   ScrollController scrollController = ScrollController();
 
   final _homeController = Get.put(HomeTabFirstController());
-
 
   @override
   void initState() {
@@ -122,19 +119,21 @@ class _HomeTabPageState extends State<HomeTabPage>
                 removeTop: true,
                 removeBottom: true,
                 child: DSWaterfallFlow.builder(
-                  itemCount: 20,//_homeController.productList.length,
+                  itemCount: 20, //_homeController.productList.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate:
-                  const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
                   ),
                   itemBuilder: (BuildContext context, int index) {
-                    return DSTouchable(onPress: (){
-                      Get.to<dynamic>(const GoodsDetails(goodsId: 99));
-                    },child: GoodsVideoView());
+                    return DSTouchable(
+                        onPress: () {
+                          Get.to<dynamic>(const GoodsDetails(goodsId: 99));
+                        },
+                        child: GoodsVideoView());
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                   },
                 ),
@@ -232,7 +231,7 @@ class _HomeTabPageState extends State<HomeTabPage>
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(16)),
-              child: Obx((){
+              child: Obx(() {
                 return DSSwipe(
                   styles: DSSwipeStyles(
                       containerStyles: DSSwipeContainerStyles(
@@ -242,7 +241,8 @@ class _HomeTabPageState extends State<HomeTabPage>
                         width: 4,
                         height: 4,
                       )),
-                  children: _homeController.advertList.asMap().keys.map((index){
+                  children:
+                      _homeController.advertList.asMap().keys.map((index) {
                     final String? url = _homeController.advertList[index].url;
                     return Image.network(
                       url ?? "",
@@ -336,16 +336,23 @@ class _HomeTabPageState extends State<HomeTabPage>
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     child: Stack(
                       children: [
-                        Obx((){
+                        Obx(() {
                           return DSSwipe(
                             styles: DSSwipeStyles(
                                 containerStyles:
-                                DSSwipeContainerStyles(height: 80),
-                                indicatorStyles:
-                                DSSwipeIndicatorStyles(width: 4, height: 4)),
-                            children: _homeController.recommendMerchantList.asMap().keys.map((index) {
-                              return Image.network(_homeController.recommendMerchantList[index].url ?? "",
-                                  height: 80, fit: BoxFit.cover);
+                                    DSSwipeContainerStyles(height: 80),
+                                indicatorStyles: DSSwipeIndicatorStyles(
+                                    width: 4, height: 4)),
+                            children: _homeController.recommendMerchantList
+                                .asMap()
+                                .keys
+                                .map((index) {
+                              return Image.network(
+                                  _homeController
+                                          .recommendMerchantList[index].url ??
+                                      "",
+                                  height: 80,
+                                  fit: BoxFit.cover);
                             }).toList(),
                           );
                         }),
@@ -530,9 +537,8 @@ class _HomeTabPageState extends State<HomeTabPage>
 
 ///
 class GoodsVideoView extends StatelessWidget {
-
   ///
-  GoodsVideoView({Key? key }) : super(key: key);
+  GoodsVideoView({Key? key}) : super(key: key);
 
   // late GetProductListResponseDataList goods;
 
@@ -540,7 +546,8 @@ class GoodsVideoView extends StatelessWidget {
   Widget build(BuildContext context) {
     // Map<String,dynamic> map = json.decode(goods.fileJson!) as Map<String,dynamic>;
     //
-    const String url = "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+    const String url =
+        "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
     const String name = "dio什么的香水棒棒哒";
     const String price = "888.00";
     return Container(
@@ -687,7 +694,8 @@ class GoodsLineView extends StatelessWidget {
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(Radius.circular(10)),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(10)),
                           color: DSColors.black6),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -697,7 +705,7 @@ class GoodsLineView extends StatelessWidget {
                                 vertical: 2, horizontal: 5),
                             decoration: BoxDecoration(
                               borderRadius:
-                              const BorderRadius.all(Radius.circular(10)),
+                                  const BorderRadius.all(Radius.circular(10)),
                               color: DSColors.red,
                             ),
                             child: Row(
@@ -756,11 +764,13 @@ class GoodsLineView extends StatelessWidget {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(Radius.circular(10)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(10)),
                         border: Border.all(color: DSColors.white),
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.all(Radius.circular(8)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(8)),
                         child: Image.network(
                           url,
                           fit: BoxFit.cover,

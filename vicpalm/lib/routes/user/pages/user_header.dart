@@ -1,15 +1,9 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import '../controllers/user_grid_controller.dart';
 
 /// 工作台若隐若现的头部
 class UserHeader extends SliverPersistentHeaderDelegate {
-  /// 控制器
-  final _userWrapController = Get.put(UserWrapController());
-
   /// 最小高度
   final double minHeight;
 

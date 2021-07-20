@@ -108,7 +108,7 @@ class _GridHasTitleState extends State<GridHasTitle> {
   /// grid标题导航
   Widget subNameWidget(BuildContext context) {
     if (widget.subName == null) {
-      return Container();
+      return const SizedBox.shrink();
     }
     return DSTouchable(
         onPress: handlePress,
