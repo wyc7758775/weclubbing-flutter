@@ -133,11 +133,11 @@ class UserInfoPage extends GetView<dynamic> {
                                 borderRadius:
                                 BorderRadius.circular(5.0),
                                 borderSide: BorderSide()),
-                            enabledBorder: OutlineInputBorder(
+                            enabledBorder: const OutlineInputBorder(
                               borderSide:
                               BorderSide(color: Colors.grey),
                             ),
-                            focusedBorder: OutlineInputBorder(
+                            focusedBorder: const OutlineInputBorder(
                               borderSide:
                               BorderSide(color: Colors.grey),
                             )),
@@ -160,7 +160,7 @@ class UserInfoPage extends GetView<dynamic> {
                             MainAxisAlignment.spaceBetween,
                             children: [
                               Text(list[index].toString(),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Colors.black, //设置字体颜色
                                     fontSize: 14, //设置字体大小
                                   )),
@@ -168,8 +168,7 @@ class UserInfoPage extends GetView<dynamic> {
                                   mainAxisAlignment:
                                   MainAxisAlignment.end,
                                   children: [
-                                    index == 0
-                                        ? Container(
+                                    if (index == 0) Container(
                                       color: Color(0xffF5F5F5),
                                       width: 48,
                                       height: 48,
@@ -192,15 +191,14 @@ class UserInfoPage extends GetView<dynamic> {
                                           width: 48,
                                           height: 48,));
                                       }),
-                                    )
-                                        : index == 3
+                                    ) else index == 3
                                         ? Obx(() {
                                       return Text(
                                           _userInfoController
                                               .age.value
                                               .substring(
                                               0, 10),
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             color: Color(0xffA0A0A0), //设置字体颜色
                                             fontSize:
                                             14, //设置字体大小
@@ -213,7 +211,7 @@ class UserInfoPage extends GetView<dynamic> {
                                               .sex
                                               .value,
                                           style:
-                                          TextStyle(
+                                          const TextStyle(
                                             color: Color(0xffA0A0A0), //设置字体颜色
                                             fontSize:
                                             14, //设置字体大小
@@ -229,7 +227,7 @@ class UserInfoPage extends GetView<dynamic> {
                                             .value
                                             : list[index]
                                             .toString(),
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           color: Color(0xffA0A0A0), //设置字体颜色
                                           fontSize:
                                           14, //设置字体大小

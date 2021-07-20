@@ -31,15 +31,7 @@ class RealNameACPage extends GetView<dynamic> {
     '证件有效期',
     '提交审核',
   ];
-  var hintArr = [
-    '',
-    '如识别不准确，请手动修改',
-    '您的真实姓名',
-    '证件类型',
-    '请输入证件号',
-    ''
-  ];
-
+  var hintArr = ['', '如识别不准确，请手动修改', '您的真实姓名', '证件类型', '请输入证件号', ''];
 
   void _getMoreData(int index) {
     //   Future.delayed(Duration(milliseconds: 300)).then((e) {
@@ -88,7 +80,6 @@ class RealNameACPage extends GetView<dynamic> {
     // }else if (index == 4) {
     //   Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
     // }
-
   }
 
   /// 构建渲染
@@ -96,13 +87,13 @@ class RealNameACPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:
-      const DSNavBar(title:  Text("身份认证",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("身份认证",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("设置",
       //       style: TextStyle(
@@ -121,9 +112,9 @@ class RealNameACPage extends GetView<dynamic> {
       // ),
 
       body:
-      // Center(
-      //   child:
-      Column(
+          // Center(
+          //   child:
+          Column(
         children: [
           Expanded(
               child: ListView.separated(
@@ -133,12 +124,11 @@ class RealNameACPage extends GetView<dynamic> {
                   separatorBuilder: (context, index) {
                     return Container(
                       color: Color(0xfff5f5f5),
-                      height:
-                      index == 0 || index == 5
+                      height: index == 0 || index == 5
                           ? 10
                           : index == 1
-                          ? 0
-                          : 0.5,
+                              ? 0
+                              : 0.5,
                     );
                   },
                   itemBuilder: (context, index) {
@@ -149,178 +139,266 @@ class RealNameACPage extends GetView<dynamic> {
 
                     return index == 6
                         ? Padding(
-                      padding: EdgeInsets.only(left: 12.0, right: 12.0,top: 30),
-                      child: Column(
-                        children: [Container(
+                            padding: EdgeInsets.only(
+                                left: 12.0, right: 12.0, top: 30),
+                            child: Column(children: [
+                              Container(
+                                // margin: EdgeInsets.only(top: 50),
+                                width: MediaQuery.of(context).size.width - 32,
+                                height: 40,
+                                child: ElevatedButton(
 
-                          // margin: EdgeInsets.only(top: 50),
-                          width: MediaQuery.of(context).size.width - 32,
-                          height: 40,
-                          child: ElevatedButton(
-
-                            // color: Colors.blue,
-                              onPressed: () =>
-                                  Navigator.pop(context, "我是返回值"),
-                              child: Text(list[index],
+                                    // color: Colors.blue,
+                                    onPressed: () =>
+                                        Navigator.pop(context, "我是返回值"),
+                                    child: Text(list[index],
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 14.0)),
+                                    // shape: const RoundedRectangleBorder(
+                                    //     side: BorderSide.none,
+                                    //     borderRadius:
+                                    //     BorderRadius.all(Radius.circular(20))),
+                                    style: ButtonStyle(
+                                      backgroundColor:
+                                          MaterialStateProperty.all(
+                                              Colors.blue),
+                                      //背景颜色
+                                      foregroundColor:
+                                          MaterialStateProperty.all(
+                                              Colors.black),
+                                      //字体颜色
+                                      overlayColor: MaterialStateProperty.all(
+                                          Color(0xffffffff)),
+                                      // 高亮色
+                                      shadowColor: MaterialStateProperty.all(
+                                          Color(0xffffffff)),
+                                      //阴影颜色
+                                      elevation: MaterialStateProperty.all(0),
+                                      //阴影值
+                                      textStyle: MaterialStateProperty.all(
+                                          TextStyle(fontSize: 12)),
+                                      //字体
+                                      side: MaterialStateProperty.all(
+                                          BorderSide(
+                                              width: 1,
+                                              color: Color(0xffCAD0DB))),
+                                      //边框
+                                      shape: MaterialStateProperty.all(
+                                          const StadiumBorder(
+                                              side: BorderSide(
+                                        //设置 界面效果
+                                        style: BorderStyle.solid,
+                                        color: Color(0xffFF7F24),
+                                      ))), //圆角弧度
+                                    )),
+                              ),
+                              SizedBox(
+                                height: 30,
+                              ),
+                              Text("信息仅用于身份认证，我们保障您的信息安全",
                                   style: TextStyle(
-                                      color: Colors.white, fontSize: 14.0)),
-                              // shape: const RoundedRectangleBorder(
-                              //     side: BorderSide.none,
-                              //     borderRadius:
-                              //     BorderRadius.all(Radius.circular(20))),
-                              style: ButtonStyle(
-                                backgroundColor: MaterialStateProperty.all(
-                                    Colors.blue), //背景颜色
-                                foregroundColor: MaterialStateProperty.all(
-                                    Colors.black), //字体颜色
-                                overlayColor: MaterialStateProperty.all(
-                                    Color(0xffffffff)), // 高亮色
-                                shadowColor: MaterialStateProperty.all(
-                                    Color(0xffffffff)), //阴影颜色
-                                elevation:
-                                MaterialStateProperty.all(0), //阴影值
-                                textStyle: MaterialStateProperty.all(
-                                    TextStyle(fontSize: 12)), //字体
-                                side: MaterialStateProperty.all(BorderSide(
-                                    width: 1,
-                                    color: Color(0xffCAD0DB))), //边框
-                                shape: MaterialStateProperty.all(
-                                    const StadiumBorder(
-                                        side: BorderSide(
-                                          //设置 界面效果
-                                          style: BorderStyle.solid,
-                                          color: Color(0xffFF7F24),
-                                        ))), //圆角弧度
-                              )),
-                        ),SizedBox(height: 30,),Text("信息仅用于身份认证，我们保障您的信息安全",
-                          style: TextStyle(
-                            color: Colors.lightBlue, //设置字体颜色
-                            fontSize: 12, //设置字体大小
-                          )),]
-                      ),
-                    )
-                        :index==0? Container(
-
-                      padding: EdgeInsets.only(left: 12,right: 12),
-                      color: Colors.white,
+                                    color: Colors.lightBlue, //设置字体颜色
+                                    fontSize: 12, //设置字体大小
+                                  )),
+                            ]),
+                          )
+                        : index == 0
+                            ? Container(
+                                padding: EdgeInsets.only(left: 12, right: 12),
+                                color: Colors.white,
                                 height: 200,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                  children:[SizedBox(height: 10,),Text(list[index].toString(),
-                                      style: const TextStyle(
-                                        color: Colors.black, //设置字体颜色
-                                        fontSize: 14, //设置字体大小
-                                      )),SizedBox(height: 10,),Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [sfz(context,"拍摄/上传身份证国徽面",0),sfz(context,"拍摄/上传身份证人像面",1)],
-                                  )],
-                                )
-                              )
+                                  children: [
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text(list[index].toString(),
+                                        style: const TextStyle(
+                                          color: Colors.black, //设置字体颜色
+                                          fontSize: 14, //设置字体大小
+                                        )),
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        sfz(context, "拍摄/上传身份证国徽面", 0),
+                                        sfz(context, "拍摄/上传身份证人像面", 1)
+                                      ],
+                                    )
+                                  ],
+                                ))
                             : InkWell(
-                      onTap: () => tapAction(index, context),
-                      child: Container(
-                        color: Colors.white,
-                        height: 48,
-                        child: Padding(
-                          padding:
-                          const EdgeInsets.only(left: 12, right: 12),
-                          child: Row(
-                            mainAxisAlignment:
-                            MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                color: Colors.white,
-                                width:90,
-                                child: Text(list[index].toString(),
-                                    style: const TextStyle(
-                                      color: Colors.black, //设置字体颜色
-                                      fontSize: 14, //设置字体大小
-                                    )),
-                              ),
-                               Container(
-                                // margin:EdgeInsets.only(top: 6),
-                                width: MediaQuery.of(context).size.width-50-100,
-                                height:40,
-                                color: Colors.white,
-                                child: Obx(() {
-                                  return
-                                    TextField(
-                                      onChanged: (String text) =>
-                                      {
-                                        print(text),
-                                        // print(_pswChangeController.passwordVisible.value.toString()),
-
-                                      },
-                                      enabled: index==1||index==3||index==5?false:true,
-                                      textAlign: TextAlign.right,
-                                      obscureText: false,
-                                      decoration: InputDecoration(
-                                        hintText: hintArr[index],
-                                        border: OutlineInputBorder(
-                                            borderRadius: BorderRadius
-                                                .circular(5.0),
-                                            borderSide: BorderSide.none),
-                                      ),
-
-                                    );
-
-                                }),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
+                                onTap: () => tapAction(index, context),
+                                child: Container(
+                                  color: Colors.white,
+                                  height: 48,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 12, right: 12),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Container(
+                                          color: Colors.white,
+                                          width: 90,
+                                          child: Text(list[index].toString(),
+                                              style: const TextStyle(
+                                                color: Colors.black, //设置字体颜色
+                                                fontSize: 14, //设置字体大小
+                                              )),
+                                        ),
+                                        // Container(
+                                        //  // margin:EdgeInsets.only(top: 6),
+                                        //   color:Colors.yellow,
+                                        //  width: MediaQuery.of(context).size.width-200,
+                                        //  height:40,
+                                        //  child:
+                                        if (index == 1 || index == 3)
+                                          Text(hintArr[index],
+                                              style: const TextStyle(
+                                                color: Colors.grey, //设置字体颜色
+                                                fontSize: 14, //设置字体大小
+                                              ))
+                                        else
+                                          Obx(() {
+                                            return Container(
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width -
+                                                  24 -
+                                                  90 -
+                                                  10,
+                                              height: 40,
+                                              color: Colors.white,
+                                              child: TextField(
+                                                onChanged: (String text) => {
+                                                  print(text),
+                                                  if (index == 2) _realNameACController
+                                                          .name(text) else _realNameACController
+                                                          .cardNumber(text)
+                                                },
+                                                controller:
+                                                    TextEditingController(
+                                                        text:
+                                                            _realNameACController
+                                                                .name.value),
+                                                enabled: index == 1 ||
+                                                        index == 3 ||
+                                                        index == 5
+                                                    ? false
+                                                    : true,
+                                                textAlign: TextAlign.right,
+                                                style: const TextStyle(
+                                                  color: Colors.black, //设置字体颜色
+                                                  fontSize: 14, //设置字体大小
+                                                ),
+                                                obscureText: false,
+                                                decoration: InputDecoration(
+                                                    hintText: hintArr[index],
+                                                    border: OutlineInputBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5.0),
+                                                        borderSide:
+                                                            BorderSide.none),
+                                                    enabledBorder:
+                                                        const UnderlineInputBorder(
+                                                      borderSide: BorderSide(
+                                                          color: Color(
+                                                              0xffffffff)),
+                                                    ),
+                                                    focusedBorder:
+                                                        const UnderlineInputBorder(
+                                                      borderSide: BorderSide(
+                                                          color: Color(
+                                                              0xffffffff)),
+                                                    )),
+                                              ),
+                                            );
+                                          }),
+                                        // ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
                   })),
-
         ],
       ),
       // ),
     );
   }
 
-  Widget sfz(BuildContext context,String title,int index){
+  Widget sfz(BuildContext context, String title, int index) {
     return GestureDetector(
-      onTap: ()=>selsetImage(context, index),
-      child: Container(color: Colors.white,width: (MediaQuery.of(context).size.width-24-10)/2,height: 160,child: Column(
-        children: [Container(
-          height: 18,
-          child: Text(title,
-              style: TextStyle(
-                  color: Color(0xffcdcdcd), fontSize: 12.0)),
-        ),SizedBox(height: 5,),
-          Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: Color(0xFFFF0000), width: 0.5), // 边色与边宽度
-                color: Color(0xFF9E9E9E), // 底色
+      onTap: () => selsetImage(context, index),
+      child: Container(
+          color: Colors.white,
+          width: (MediaQuery.of(context).size.width - 24 - 10) / 2,
+          height: 160,
+          child: Column(
+            children: [
+              Container(
+                height: 18,
+                child: Text(title,
+                    style: const TextStyle(
+                        color: Color(0xffcdcdcd), fontSize: 12.0)),
+              ),
+              const SizedBox(
+                height: 5,
+              ),
+              Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Color(0xFFFF0000), width: 0.5),
+                    // 边色与边宽度
+                    color: Color(0xFF9E9E9E),
+                    // 底色
 // borderRadius: new BorderRadius.circular((20.0)), // 圆角度
-                borderRadius: new BorderRadius.vertical(top: Radius.elliptical(10, 10),bottom: Radius.elliptical(10, 10)), // 也可控件一边圆角大小
-              ),child: Obx(() {
-            return Image(image: AssetEntityImageProvider(index==0?_realNameACController.imageF.value:_realNameACController.imageZ.value, isOriginal: false));
-          },
-          ))],
-      )),
-    );}
+                    borderRadius: const BorderRadius.vertical(
+                        top: Radius.elliptical(10, 10),
+                        bottom: Radius.elliptical(10, 10)), // 也可控件一边圆角大小
+                  ),
+                  child: Obx(
+                    () {
+                      return Image(
+                          image: AssetEntityImageProvider(
+                              index == 0
+                                  ? _realNameACController.imageF.value
+                                  : _realNameACController.imageZ.value,
+                              isOriginal: false));
+                    },
+                  ))
+            ],
+          )),
+    );
+  }
 
-
-  void selsetImage(BuildContext context,int index){
+  void selsetImage(BuildContext context, int index) {
     DSActionSheet.show(
       actions: [
         DSActionSheetItem(name: "拍照", color: Colors.blue),
         DSActionSheetItem(name: "从相册中选取", color: Colors.red)
       ],
       cancelText: "取消",
-      onSelect: (item,index1) async {
+      onSelect: (item, index1) async {
         // Navigator.of(context).pop();
 
         if (index1 == 0) {
-          final AssetEntity? entity = await CameraPicker.pickFromCamera(context);
+          final AssetEntity? entity =
+              await CameraPicker.pickFromCamera(context);
           final List<AssetEntity> listEntity = [];
           if (entity != null) {
             listEntity.add(entity);
-            index==0?_realNameACController.imageF(entity):_realNameACController.imageZ(entity);
+            index == 0
+                ? _realNameACController.imageF(entity)
+                : _realNameACController.imageZ(entity);
             if (listEntity.isNotEmpty) {
-
               // _liveRoomSettingsController
               //     .createOssStsUploadWithFile(listEntity);
             }
@@ -331,7 +409,9 @@ class RealNameACPage extends GetView<dynamic> {
             maxAssets: 1,
           );
           if (assets != null) {
-            index==0?_realNameACController.imageF(assets.first):_realNameACController.imageZ(assets.first);
+            index == 0
+                ? _realNameACController.imageF(assets.first)
+                : _realNameACController.imageZ(assets.first);
             ;
             // _liveRoomSettingsController
             //     .createOssStsUploadWithFile(assets);
@@ -340,5 +420,4 @@ class RealNameACPage extends GetView<dynamic> {
       },
     );
   }
-
 }
