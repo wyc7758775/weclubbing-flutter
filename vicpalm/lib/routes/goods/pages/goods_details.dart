@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_contr
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
@@ -294,7 +293,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
               ),
               DSTouchable(
-                  onPress: () {},
+                  onPress: () {
+                    _goodsController.toReceivingAddressPage();
+                  },
                   child: Row(
                     children: [
                       DSText(
@@ -614,7 +615,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: DSColors.color_F8,width: 10),bottom: BorderSide(color: DSColors.color_F8,width: 10)),
+        border: Border(
+            top: BorderSide(color: DSColors.color_F8, width: 10),
+            bottom: BorderSide(color: DSColors.color_F8, width: 10)),
       ),
       height: 76,
       child: Row(
@@ -716,7 +719,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       DSTouchable(
-                        onPress: (){
+                        onPress: () {
                           Get.to<dynamic>(CompanyDetails());
                         },
                         child: Column(
@@ -935,6 +938,9 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                           ? DSColors.white
                           : DSColors.black.withOpacity(0.5)),
                   child: DSIcon(
+                    onPress: () {
+                      _goodsController.toShoppingCart();
+                    },
                     icon: Iconfont.iconShoppingCart,
                     size: 20,
                     color: opacity == 1 ? DSColors.black : DSColors.white,

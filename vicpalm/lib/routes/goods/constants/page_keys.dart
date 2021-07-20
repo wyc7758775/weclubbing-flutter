@@ -1,5 +1,8 @@
 /// 路由字段
-class TemplatePageKeys {
+class GoodsPageKeys {
   /// 路由
   static const String template = '/template';
+
+  /// 购物车路由
+  static const String shoppingCartPage = '/shoppingCartPage';
 }
