@@ -75,6 +75,12 @@ class SettingPage extends GetView<dynamic> {
       Get.toNamed<dynamic>(SettingPageKeys.authenticationCenter);
     } else if (index == 4) {
       Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
+    }else if (index == 5) {
+
+    }else if (index == 6) {
+
+    }else if (index == 7) {
+      Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
     }
   }
 

@@ -7,9 +7,11 @@ class RealNameACController extends GetxController {
   /// 构造
   RealNameACController();
 
-  final imageUrl = "".obs;
+  final imageUrlZ = "".obs;
+  final imageUrlF = "".obs;
   final imageZ = AssetEntity(id: "0", typeInt: 0, width: 0, height: 0).obs;
   final imageF = AssetEntity(id: "0", typeInt: 0, width: 0, height: 0).obs;
-
-
+  final expiringDate = "".obs;
+  final cardNumber = "".obs;
+  final name = "".obs;
 }

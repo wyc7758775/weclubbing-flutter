@@ -103,7 +103,9 @@ class PayPswSettingPage  extends GetView<dynamic> {
 
     print(index);
 
+
   }
+
 
 
 }

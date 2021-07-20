@@ -44,15 +44,11 @@ class InstructionManualPage extends GetView<dynamic> {
     print(index);
 
     if (index == 0) {
-      // Get.toNamed<dynamic>(SettingPageKeys.info);
+      Get.toNamed<dynamic>(SettingPageKeys.applyAgreement);
     } else if (index == 1) {
-      // Get.toNamed<dynamic>(SettingPageKeys.pswChange);
-    }else if (index == 2) {
-      // Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);
-    }else if (index == 3) {
-      // Get.toNamed<dynamic>(SettingPageKeys.payPswSet);
-    }else{
-
+      Get.toNamed<dynamic>(SettingPageKeys.aboutUs);
+    }else {
+      Get.toNamed<dynamic>(SettingPageKeys.accountCancel);
     }
   }
 
