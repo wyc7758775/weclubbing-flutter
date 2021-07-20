@@ -4,4 +4,6 @@ class SignPageKeys {
   static const String signIn = '/signIn';
   ///  手机登录
   static const String signInPhone = '/signInPhone';
+  /// 微信登录
+  static const String signInWechat = '/signInWechat';
 }

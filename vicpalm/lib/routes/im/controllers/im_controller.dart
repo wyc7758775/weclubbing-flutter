@@ -110,33 +110,47 @@ class IMController extends GetxController
 
   /// 收到消息
   @override
-  void onMessagesReceived(List<EMMessage> messages) {}
+  void onMessagesReceived(List<EMMessage> messages) {
+    Logger().info('onMessagesReceived');
+    conversationListController.silentRefresh();
+  }
 
   /// 收到cmd消息
   @override
-  void onCmdMessagesReceived(List<EMMessage> messages) {}
+  void onCmdMessagesReceived(List<EMMessage> messages) {
+    Logger().info('onCmdMessagesReceived');
+  }
 
   /// 收到消息已读
   @override
-  void onMessagesRead(List<EMMessage> messages) {}
+  void onMessagesRead(List<EMMessage> messages) {
+    Logger().info('onMessagesRead');
+  }
 
   /// 收到消息已送达
   @override
-  void onMessagesDelivered(List<EMMessage> messages) {}
+  void onMessagesDelivered(List<EMMessage> messages) {
+    Logger().info('onMessagesDelivered');
+  }
 
   /// 收到消息被撤回
   @override
-  void onMessagesRecalled(List<EMMessage> messages) {}
+  void onMessagesRecalled(List<EMMessage> messages) {
+    Logger().info('onMessagesRecalled');
+  }
 
   /// 会话列表变化
   @override
   void onConversationsUpdate() {
+    Logger().info('onConversationsUpdate');
     conversationListController.silentRefresh();
   }
 
   /// 会话已读`from`是已读的发送方, `to`是已读的接收方
   @override
-  void onConversationRead(String? from, String? to) {}
+  void onConversationRead(String? from, String? to) {
+    Logger().info('onConversationRead');
+  }
 
   /// 登录环信
   Future<bool> signInEaseMod() async {

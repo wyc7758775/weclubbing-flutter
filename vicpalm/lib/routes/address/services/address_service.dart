@@ -4,8 +4,10 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/address_list_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
@@ -92,10 +94,27 @@ mixin AddressService {
     return false;
   }
 
-  ///获取客户地址
-  Future<CustomerAddress?> getCustomerDefaultAddress() async {
-    final _result = await _addressService.getCustomerAddress('20060');
-    final customerAddress = _result.data;
-    return customerAddress;
+  ///获取客户地址列表
+  Future<List<CustomerAddress>?> getCustomerAddressList() async {
+    late AddressListResponse _result;
+    try {
+      _result =
+          await _addressService.getAddressList('20060') as AddressListResponse;
+    } catch (e) {
+      e.printError();
+    }
+    final addressList = _result.data;
+    return addressList;
+  }
+
+  ///删除客户地址
+  Future<bool> delCustomerAddress(String ssdid, String id) async {
+    late CustomerAddressResponse _result;
+    try {
+      _result = await _addressService.delAddress(ssdid, id);
+    } catch (e) {
+      e.printError();
+    }
+    return _result.result!;
   }
 }

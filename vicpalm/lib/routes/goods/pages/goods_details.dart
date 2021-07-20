@@ -1,10 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
@@ -13,6 +13,8 @@ import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 /// 商品详情
 class GoodsDetails extends StatefulWidget {
@@ -77,7 +79,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                           topRight: Radius.circular(10)),
                       color: DSColors.white,
                     ),
-                    margin: const EdgeInsets.only(bottom: 48,),
+                    margin: const EdgeInsets.only(
+                      bottom: 48,
+                    ),
                     child: Column(
                       children: [
                         getGoodsAttr(),
@@ -101,9 +105,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Container(
       padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
-        color: DSColors.white
-      ),
+          border:
+              Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
+          color: DSColors.white),
       child: Column(
         children: [
           Row(
@@ -278,7 +282,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
   Widget getAddress() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Column(
         children: [
           Row(
@@ -292,7 +296,10 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
               ),
               DSTouchable(
-                  onPress: () {},
+                  onPress: () {
+                    // Get.to<ReceivingAddressPage>(ReceivingAddressPage());
+                    Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
+                  },
                   child: Row(
                     children: [
                       DSText(
@@ -349,7 +356,10 @@ class _GoodsDetailsState extends State<GoodsDetails> {
           ),
           Row(
             children: [
-              DSText(data: "支持退货退款",style: TextStyle(fontSize: 12,color: DSColors.black3),)
+              DSText(
+                data: "支持退货退款",
+                style: TextStyle(fontSize: 12, color: DSColors.black3),
+              )
             ],
           )
         ],
@@ -505,23 +515,26 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       padding: EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
-          DSText(data: "备注",style: TextStyle(color: DSColors.black3,fontSize: 12),),
-          const SizedBox(width: 12,),
-          Expanded(child: TextField(
-            controller: _goodsController.editingController,
-            textAlign: TextAlign.end,
-            style: TextStyle(
-                color: DSColors.black3,
-                fontSize: 12),
-            decoration: InputDecoration(
-                isDense: true,
-                border: InputBorder.none,
-                hintText: "可填写你对商品的要求(选填)",
-                hintStyle: TextStyle(
-                    color: DSColors.color_CC,
-                    fontSize: 12),
-                contentPadding: EdgeInsets.zero),
-          ),)
+          DSText(
+            data: "备注",
+            style: TextStyle(color: DSColors.black3, fontSize: 12),
+          ),
+          const SizedBox(
+            width: 12,
+          ),
+          Expanded(
+            child: TextField(
+              controller: _goodsController.editingController,
+              textAlign: TextAlign.end,
+              style: TextStyle(color: DSColors.black3, fontSize: 12),
+              decoration: InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  hintText: "可填写你对商品的要求(选填)",
+                  hintStyle: TextStyle(color: DSColors.color_CC, fontSize: 12),
+                  contentPadding: EdgeInsets.zero),
+            ),
+          )
         ],
       ),
     );
@@ -529,40 +542,68 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
   Widget getPay() {
     return Container(
-      padding: const EdgeInsets.only(left: 12,right: 12),
+      padding: const EdgeInsets.only(left: 12, right: 12),
       child: Column(
         children: [
           Container(
             height: 45,
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5))
-            ),
+                border: Border(bottom: BorderSide(color: DSColors.color_E5))),
             child: Row(
               children: [
-                Expanded(child: DSText(data: "支付方式",style: TextStyle(fontSize: 12,color: DSColors.black),)),
-                DSIcon(icon: DSIcons.wechat,color: DSColors.green,),
-                const SizedBox(width: 8,),
-                DSText(data: "微信支付",style: TextStyle(fontSize: 12,color: DSColors.black),),
-                Icon(Icons.keyboard_arrow_right,size: 18,color: DSColors.black6,)
+                Expanded(
+                    child: DSText(
+                  data: "支付方式",
+                  style: TextStyle(fontSize: 12, color: DSColors.black),
+                )),
+                DSIcon(
+                  icon: DSIcons.wechat,
+                  color: DSColors.green,
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                DSText(
+                  data: "微信支付",
+                  style: TextStyle(fontSize: 12, color: DSColors.black),
+                ),
+                Icon(
+                  Icons.keyboard_arrow_right,
+                  size: 18,
+                  color: DSColors.black6,
+                )
               ],
             ),
           ),
-          getKeyValue("商品总价", "￥950.00", DSColors.black3, DSColors.black9, 12, 12,false),
-          getKeyValue("物流计费", "￥0.00", DSColors.black3, DSColors.black9, 12, 12,false),
-          getKeyValue("订单总价", "￥950.00", DSColors.black3, DSColors.red, 14, 14,true),
+          getKeyValue("商品总价", "￥950.00", DSColors.black3, DSColors.black9, 12,
+              12, false),
+          getKeyValue(
+              "物流计费", "￥0.00", DSColors.black3, DSColors.black9, 12, 12, false),
+          getKeyValue(
+              "订单总价", "￥950.00", DSColors.black3, DSColors.red, 14, 14, true),
         ],
       ),
     );
   }
 
-  Widget getKeyValue(String title,String value,Color left,Color right,double leftSize,double rightSize,bool weight){
+  Widget getKeyValue(String title, String value, Color left, Color right,
+      double leftSize, double rightSize, bool weight) {
     return Container(
       height: 35,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          DSText(data: title,style: TextStyle(fontSize: leftSize,color: left,fontWeight: weight ? FontWeight.bold : FontWeight.normal),),
-          DSText(data: value,style: TextStyle(fontSize: rightSize,color: right),),
+          DSText(
+            data: title,
+            style: TextStyle(
+                fontSize: leftSize,
+                color: left,
+                fontWeight: weight ? FontWeight.bold : FontWeight.normal),
+          ),
+          DSText(
+            data: value,
+            style: TextStyle(fontSize: rightSize, color: right),
+          ),
         ],
       ),
     );
@@ -818,7 +859,7 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                           ? DSColors.white
                           : DSColors.black.withOpacity(0.5)),
                   child: DSIcon(
-                    icon:Iconfont.iconShoppingCart,
+                    icon: Iconfont.iconShoppingCart,
                     size: 20,
                     color: opacity == 1 ? DSColors.black : DSColors.white,
                   ),

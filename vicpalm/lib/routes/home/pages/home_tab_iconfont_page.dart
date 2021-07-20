@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
@@ -70,7 +71,7 @@ class HomeTabIconfontPage extends StatelessWidget {
                     ? _userController.userInfo.nickname
                     : '登录',
                 type: DSButtonType.primary,
-                onPress: toggleSign,
+                onPress: gotoSignInPhone,
               ),
             ),
           ),
@@ -84,17 +85,8 @@ class HomeTabIconfontPage extends StatelessWidget {
   }
 
   /// 登录
-  void toggleSign() {
-    if (_signController.isSignIn) {
-      _signController.signOut();
-    } else {
-      _signController.signInWithUsernameAndPassword(
-        '18077794698',
-        '222222',
-        // '18933333333',
-        // '123456',
-      );
-    }
+  void gotoSignInPhone() {
+    Get.toNamed<void>(SignPageKeys.signInPhone);
   }
 }
 
