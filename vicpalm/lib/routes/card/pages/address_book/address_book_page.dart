@@ -18,11 +18,8 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
   binding: AddressBookBinding,
 )
 class AddressBookPage extends GetView<AddressBookController> {
-  /// 宽度
-  final width = MediaQuery.of(getx.Get.context!).size.width;
-
-  /// 高度
-  final height = MediaQuery.of(getx.Get.context!).size.height;
+  /// 名片-通讯录控制器
+  final _addressBookController = Get.put(AddressBookController());
 
   /// 交换名片
   Widget exchangeCartView() {
@@ -78,43 +75,72 @@ class AddressBookPage extends GetView<AddressBookController> {
   Container conditionScreeningView(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      // height: 100,
-      padding: const EdgeInsets.symmetric(
-        vertical: 8,
-      ),
+      height: 36,
       color: DSColors.white,
+      alignment: Alignment.center,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Row(
-            children: [
-              buildExpanded(text: "名称排序"),
-              buildExpanded(text: "收藏时间"),
-            ],
+            children: filterMenu(),
           )
         ],
       ),
     );
   }
 
-  ///
-  Expanded buildExpanded({String? text}) {
-    return Expanded(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          DSText(
-            data: text,
-            style: TextStyle(
-              color: DSColors.color_858C96,
+  /// 筛选菜单
+  List<Widget> filterMenu({String? text}) {
+    final List<Widget> viewList =
+        _addressBookController.filterList.asMap().keys.map(
+      (index) {
+        return Expanded(
+          child: DSTouchable(
+            onPress: () {
+              if (_addressBookController.currentFilterIndex == index) {
+                if (_addressBookController.filterList[index]["index"] == 0) {
+                  _addressBookController.handleFilterListIndex(index, 1);
+                } else {
+                  _addressBookController.handleFilterListIndex(index, 0);
+                }
+              }
+
+              _addressBookController.currentFilterIndex = index;
+            },
+            child: Obx(
+              () => Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  DSText(
+                    data: _addressBookController.filterList[index]["dataList"]
+                            [0]["value"]
+                        .toString(),
+                    style: TextStyle(
+                      color: index == _addressBookController.currentFilterIndex
+                          ? DSColors.black
+                          : DSColors.color_858C96,
+                    ),
+                  ),
+                  Icon(
+                    index == _addressBookController.currentFilterIndex
+                        ? _addressBookController.filterList[index]["index"] == 0
+                            ? Icons.arrow_drop_up
+                            : Icons.arrow_drop_down
+                        : Icons.unfold_more_outlined,
+                    size: 20,
+                    color: index == _addressBookController.currentFilterIndex
+                        ? DSColors.black
+                        : DSColors.color_858C96,
+                  ),
+                ],
+              ),
             ),
           ),
-          const Icon(
-            Icons.unfold_more_outlined,
-            size: 14,
-          ),
-        ],
-      ),
-    );
+        );
+      },
+    ).toList();
+
+    return viewList;
   }
 
   @override
