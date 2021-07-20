@@ -12,6 +12,7 @@ class GridHasTitle extends StatefulWidget {
       this.columnNum = 4,
       this.children = const <DSGridItem>[],
       this.customChildren,
+      this.handlePressSubName,
       this.isShowMarginTop = true,
       this.isShowBottomBorder = true,
       this.isShowTopBorder = true})
@@ -40,6 +41,9 @@ class GridHasTitle extends StatefulWidget {
 
   /// 是否显示上边框圆角
   final bool? isShowTopBorder;
+
+  /// 右边导航按钮事件
+  final Function? handlePressSubName;
 
   @override
   _GridHasTitleState createState() => _GridHasTitleState();
@@ -149,7 +153,9 @@ class _GridHasTitleState extends State<GridHasTitle> {
   /// 点击
   void handlePress([String e = '']) {
     // ignore: avoid_print
-    print(e);
+    if (widget.handlePressSubName != null) {
+      widget.handlePressSubName!();
+    }
   }
 
   /// 长按

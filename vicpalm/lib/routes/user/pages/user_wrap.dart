@@ -205,6 +205,10 @@ class UserWrap extends StatelessWidget {
   Widget buildBranchManage() {
     return GridHasTitle(
         title: '分店管理',
+        subName: '查看详情',
+        handlePressSubName: () {
+          _userWrapController.handlePress('分店管理');
+        },
         customChildren: Container(
           padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
           child: Column(
@@ -266,6 +270,10 @@ class UserWrap extends StatelessWidget {
   Widget buildMemberManage() {
     return GridHasTitle(
       title: '人员管理',
+      subName: '查看详情',
+      handlePressSubName: () {
+        _userWrapController.handlePress('人员管理');
+      },
       customChildren: Row(
         children: const [
           IncomeItem(
