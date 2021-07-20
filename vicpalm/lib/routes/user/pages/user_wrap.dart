@@ -1,74 +1,51 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/user_header.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
-import '../controllers/user_grid_controller.dart';
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
 
 /// 工作台
-class UserWrap extends StatefulWidget {
-  @override
-  _UserWrapState createState() => _UserWrapState();
-}
-
-class _UserWrapState extends State<UserWrap> {
+class UserWrap extends StatelessWidget {
   /// 控制器
   final _userWrapController = Get.put(UserWrapController());
-
-  @override
-  void initState() {
-    // 监听Widget是否绘制完毕
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         EasyRefresh.custom(
-          onRefresh: () async {},
+          onRefresh: _userWrapController.onRefresh,
           scrollController: _userWrapController.scrollController,
           slivers: [
             ExtendedSliverAppbar(
               toolBarColor: DSColors.primaryColor,
               leading: const SizedBox.shrink(),
-              title: const DSText(
+              toolbarHeight: 44,
+              title: DSText(
                 data: '我的',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: DSColors.color_27292B),
               ),
               background: Stack(
                 children: [
                   buildTopBackgroundImage(),
                   Column(
                     children: [
-                      buildUserInfo(),
+                      buildUserInfo(context),
                       buildMyStore(),
-                      Container(
-                        key: _userWrapController.keyBySwitchMerchant,
-                      ),
-                      // todo: 1. 下拉刷新的时候，从这里短截
-                      // todo：2. 不能自定义导航栏的边框
-                      // todo：3. 全部把其余组件都放到头部的话，头部bar的菜单的渐变系数有问题
                     ],
                   )
                 ],
               ),
             ),
-            // SliverPersistentHeader(
-            //   pinned: true,
-            //   delegate: UserHeader(
-            //     minHeight: MediaQuery.of(context).padding.top + 50,
-            //     maxHeight: MediaQuery.of(context).size.width,
-            //   ),
-            // ),
             SliverToBoxAdapter(
               child: Column(
                 children: [
@@ -76,9 +53,6 @@ class _UserWrapState extends State<UserWrap> {
                   buildMyOrder(),
                   buildSprese(),
                   buildBranchManage(),
-                  // Container(
-                  //   key: _userWrapController.keyBySwitchMerchant,
-                  // ),
                   buildSwitchMerchant(),
                   buildMemberManage(),
                   buildHelpAndMarketAndSolution(),
@@ -100,7 +74,7 @@ class _UserWrapState extends State<UserWrap> {
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: NetworkImage(
-              'https://img1.baidu.com/it/u=253337507,2981296721&fm=26&fmt=auto&gp=0.jpg',
+              'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg',
             ),
             fit: BoxFit.cover,
           ),
@@ -108,21 +82,56 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 用户/企业信息
-  Widget buildUserInfo() {
+  Widget buildUserInfo(BuildContext context) {
     return Container(
         margin: const EdgeInsets.only(top: 60),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        // padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          MediaQuery.of(context).padding.top - 15,
+          16,
+          0,
+        ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const ProfileImage(
-                'https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg'),
-            Container(
-              margin: const EdgeInsets.only(left: 16),
-              child: Text(
-                '狗不理包子'.trim(),
-                style: const TextStyle(color: Colors.white),
-              ),
+            Row(
+              children: [
+                const ProfileImage(
+                    'https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg'),
+                Container(
+                  margin: const EdgeInsets.only(left: 16),
+                  child: Text(
+                    '狗不理包子'.trim(),
+                    style: TextStyle(color: DSColors.white),
+                  ),
+                ),
+              ],
             ),
+            Row(
+              children: [
+                DSIcon(
+                  color: DSColors.white,
+                  sizeType: DSIconSizeTypes.size24,
+                  icon: Iconfont.iconMine,
+                  onPress: () {
+                    _userWrapController.handlePress('客服');
+                  },
+                ),
+                Container(
+                  width: 16,
+                ),
+                DSIcon(
+                  color: DSColors.white,
+                  sizeType: DSIconSizeTypes.size24,
+                  icon: Iconfont.iconSetting,
+                  onPress: () {
+                    // Get.toNamed<dynamic>(UserPageKeys.setting);
+                    _userWrapController.handlePress('设置');
+                  },
+                ),
+              ],
+            )
           ],
         ));
   }
@@ -248,6 +257,7 @@ class _UserWrapState extends State<UserWrap> {
   /// 名片企业的切换
   Widget buildSwitchMerchant() {
     return SwitchMarchant(
+        key: _userWrapController.keyBySwitchMerchant,
         onPressSwtichMerchant:
             _userWrapController.onPressScrollToSwitchMerchant);
   }
