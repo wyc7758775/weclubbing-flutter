@@ -46,7 +46,7 @@ class MyCardController extends GetxController {
   ].obs;
 
   ///
-  List filterLists = <dynamic>[
+  final filterLists = <dynamic>[
     {
       "title": "名片",
       "dataList": [
@@ -82,6 +82,7 @@ class MyCardController extends GetxController {
   void changeFilterTitle(int index, int sort) {
     if (currentFilterIndex == 2) {
       filterLists[index]["index"] = sort;
+      filterLists.assignAll(filterLists.toList());
     } else {
       filterList[index]["index"] = sort;
     }
@@ -171,6 +172,7 @@ class MyCardController extends GetxController {
   void handleReset() {
     for (int i = 0; i < filterLists.length; i++) {
       filterLists[i]["index"] = -1;
+      filterLists.assignAll(filterLists.toList());
     }
   }
 }

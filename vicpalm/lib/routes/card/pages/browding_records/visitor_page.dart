@@ -14,7 +14,7 @@ class _VisitorPageState extends State<VisitorPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.orange,
+      // color: Colors.orange,
       child: ListView.builder(
         itemCount: 10,
         itemBuilder: (BuildContext context, int index) {

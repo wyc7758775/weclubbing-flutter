@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
@@ -14,17 +13,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/radio/radio_group.dart';
-
-class filterType {
-  ///
-  final String title;
-
-  ///
-  final String parameter;
-
-  ///
-  filterType({required this.title, required this.parameter});
-}
+import 'package:weclubbing_design/widgets/tag/tag.dart';
+import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 /// 我的名片-item
 @GetXRouteGetPage(name: CardPageKeys.myCard, binding: MyCardBinding)
@@ -35,12 +25,6 @@ class MyCartPage extends StatefulWidget {
 
 class _MyCartPageState extends State<MyCartPage>
     with SingleTickerProviderStateMixin {
-  /// 宽度
-  final width = MediaQuery.of(getx.Get.context!).size.width;
-
-  /// 高度
-  final height = MediaQuery.of(getx.Get.context!).size.height;
-
   /// 控制器
   final _myCardController = Get.put(MyCardController());
 
@@ -48,21 +32,17 @@ class _MyCartPageState extends State<MyCartPage>
 
   late AnimationController _animationController;
 
-  late Animation _animation;
+  // late Animation _animation;
 
   @override
   void initState() {
     super.initState();
-    handleFilterContentView();
 
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 300),
       vsync: this,
     );
   }
-
-  /// 筛选列表内容
-  late List<Widget> filterContentList = [];
 
   /// 获取直播列表
   Widget _getLiveBroadcastList() {
@@ -130,134 +110,144 @@ class _MyCartPageState extends State<MyCartPage>
     return listView;
   }
 
-  /// 筛选弹出菜单
-  Widget filterContentView(BuildContext context) {
+  /// 遮罩层
+  Widget getMask() {
+    return DSTouchable(
+        onPress: () {
+          _myCardController.hide();
+        },
+        child: Container(
+          color: DSColors.black.withOpacity(0.1),
+        ));
+  }
+
+  /// 弹出菜单列表视图
+  Widget getFilter() {
     return Positioned(
-      top: _myCardController.dropDownMenuTop,
-      child: Column(
+        left: 0,
+        right: 0,
+        top: 0,
+        child: _myCardController.currentFilterIndex == 0
+            ? getSort()
+            : _myCardController.currentFilterIndex == 1
+                ? getType()
+                : getFilterView());
+  }
+
+  /// 排序弹出视图
+  Widget getSort() {
+    final List<Map<String, dynamic>> dataList = _myCardController.filterList[0]
+        ["dataList"] as List<Map<String, dynamic>>;
+
+    return Container(
+      color: DSColors.white,
+      child: SingleChildScrollView(
+        child: DSRadioGroup(
+          direction: Axis.horizontal,
+          onChange: (value) {
+            _myCardController.changeFilterTitle(
+                _myCardController.currentFilterIndex, value!);
+            _myCardController.hide();
+          },
+          labelDirection: CheckerLabelDirection.right,
+          optionList: dataList.map((Map<String, dynamic> value) {
+            return value["value"].toString();
+          }).toList(),
+          index: _myCardController.filterList[0]["index"] as int,
+          activeView: const Icon(
+            Icons.check,
+            color: Colors.blue,
+          ),
+          unActiveView: const Icon(
+            Icons.check,
+            color: Colors.transparent,
+          ),
+          // isDisable: true,
+        ),
+      ),
+    );
+  }
+
+  /// 分类弹出菜单
+  Widget getType() {
+    final List<Map<String, dynamic>> dataList = _myCardController.filterList[1]
+        ["dataList"] as List<Map<String, dynamic>>;
+
+    return Container(
+      color: DSColors.white,
+      height: 200,
+      child: SingleChildScrollView(
+        child: DSRadioGroup(
+          direction: Axis.horizontal,
+          onChange: (value) {
+            _myCardController.changeFilterTitle(
+                _myCardController.currentFilterIndex, value!);
+            _myCardController.hide();
+          },
+          labelDirection: CheckerLabelDirection.right,
+          optionList: dataList.map((Map<String, dynamic> value) {
+            return value["value"].toString();
+          }).toList(),
+          index: _myCardController.filterList[1]["index"] as int,
+          activeView: const Icon(
+            Icons.check,
+            color: Colors.blue,
+          ),
+          unActiveView: const Icon(
+            Icons.check,
+            color: Colors.transparent,
+          ),
+          // isDisable: true,
+        ),
+      ),
+    );
+  }
+
+  /// 筛选弹出底部按钮视图
+  Widget getFilterBottomBarView() {
+    return Container(
+      height: 48,
+      decoration: const BoxDecoration(
+          // color: Colors.orange,
+          ),
+      child: Row(
         children: [
-          if (_myCardController.isShow)
-            _myCardController.currentFilterIndex == 2
-                ? Container(
-                    width: MediaQuery.of(context).size.width,
-                    height: 280,
-                    color: DSColors.white,
-                    child: Stack(
-                      children: [
-                        filterContentList[_myCardController.currentFilterIndex],
-                        Positioned(
-                          bottom: 0,
-                          left: 0,
-                          right: 0,
-                          child: Container(
-                            height: 48,
-                            decoration: const BoxDecoration(
-                                // color: Colors.orange,
-                                ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: DSTouchable(
-                                    onPress: () {
-                                      _myCardController.handleReset();
-                                      _myCardController.hide();
-                                    },
-                                    child: Container(
-                                      alignment: Alignment.center,
-                                      color: DSColors.white,
-                                      child: const Text("重置"),
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: DSTouchable(
-                                    onPress: () {
-                                      _myCardController.hide();
-                                    },
-                                    child: Container(
-                                      alignment: Alignment.center,
-                                      color: DSColors.blue,
-                                      child: DSText(
-                                        data: "完成",
-                                        style: TextStyle(
-                                          color: DSColors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  )
-                : Container(
-                    width: MediaQuery.of(context).size.width,
-                    // height: 200,
-                    constraints: const BoxConstraints(
-                      minHeight: 100,
-                      maxHeight: 200,
-                    ),
-                    color: DSColors.white,
-                    child: Obx(
-                      () => filterContentList[
-                          _myCardController.currentFilterIndex],
-                    ),
-                  ),
-          if (_myCardController.isShow)
-            GestureDetector(
-              onTap: () {
-                if (_myCardController.isShow) {
-                  _myCardController.hide();
-                }
+          Expanded(
+            child: DSTouchable(
+              onPress: () {
+                _myCardController.handleReset();
               },
               child: Container(
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height,
-                color: Colors.black12,
+                alignment: Alignment.center,
+                // color: DSColors.white,
+                child: const Text("重置"),
               ),
             ),
+          ),
+          Expanded(
+            child: DSTouchable(
+              onPress: () {
+                _myCardController.hide();
+              },
+              child: Container(
+                alignment: Alignment.center,
+                color: DSColors.blue,
+                child: DSText(
+                  data: "完成",
+                  style: TextStyle(
+                    color: DSColors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 
-  /// 处理视图
-  void handleFilterContentView() {
-    for (int i = 0; i < _myCardController.filterList.length - 1; i++) {
-      final List<Map<String, dynamic>> dataList = _myCardController
-          .filterList[i]["dataList"] as List<Map<String, dynamic>>;
-
-      filterContentList.add(
-        SingleChildScrollView(
-          child: DSRadioGroup(
-            direction: Axis.horizontal,
-            onChange: (value) {
-              _myCardController.changeFilterTitle(
-                  _myCardController.currentFilterIndex, value!);
-              _myCardController.hide();
-            },
-            labelDirection: CheckerLabelDirection.right,
-            optionList: dataList.map((Map<String, dynamic> value) {
-              return value["value"].toString();
-            }).toList(),
-            // index: _myCardController.filterList[i]["index"] as int,
-            activeView: const Icon(
-              Icons.check,
-              color: Colors.blue,
-            ),
-            unActiveView: const Icon(
-              Icons.check,
-              color: Colors.transparent,
-            ),
-            // isDisable: true,
-          ),
-        ),
-      );
-    }
-
+  /// 筛选弹出菜单
+  Widget getFilterView() {
     final List<Widget> temp = [];
 
     for (int i = 0; i < _myCardController.filterLists.length; i++) {
@@ -266,73 +256,77 @@ class _MyCartPageState extends State<MyCartPage>
 
       temp.add(
         Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: 10,
-            horizontal: 10,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _myCardController.filterLists[i]["title"].toString(),
-                style: const TextStyle(
-                  color: Colors.grey,
+          padding: const EdgeInsets.all(8),
+          child: Obx(
+            () => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _myCardController.filterLists[i]["title"].toString(),
+                  style: const TextStyle(
+                    color: Colors.grey,
+                  ),
                 ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: dataList.asMap().keys.map((index) {
-                  return GestureDetector(
-                    onTap: () {
-                      _myCardController.changeFilterTitle(i, index);
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                      ),
-                      // margin: EdgeInsets.only(left: index == 0 ? 0 : 10),
-                      decoration: BoxDecoration(
-                        color:
-                            index == _myCardController.filterLists[i]["index"]
-                                ? Colors.blue.withOpacity(0.1)
-                                : Colors.grey.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        dataList[index]["value"].toString(),
-                        style: TextStyle(
+                const SizedBox(
+                  height: 10,
+                ),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: dataList.asMap().keys.map((index) {
+                    return DSTagTheme(
+                      data: DSTagThemeData(
                           color:
                               index == _myCardController.filterLists[i]["index"]
-                                  ? Colors.blue
-                                  : Colors.grey,
-                        ),
+                                  ? DSColors.primaryColor.withOpacity(0.2)
+                                  : DSColors.color_F8,
+                          titleStyle: TextStyle(
+                              fontSize: 12,
+                              color: index ==
+                                      _myCardController.filterLists[i]["index"]
+                                  ? DSColors.primaryColor
+                                  : DSColors.black9)),
+                      child: DSTag(
+                        title: dataList[index]["value"].toString(),
+                        click: () {
+                          if (index ==
+                              _myCardController.filterLists[i]["index"]) {
+                            _myCardController.changeFilterTitle(i, -1);
+                          } else {
+                            _myCardController.changeFilterTitle(i, index);
+                          }
+                        },
                       ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
           ),
         ),
       );
     }
 
-    temp.add(
-      Container(
-        height: 48,
-      ),
-    );
-
-    filterContentList.add(
-      SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: temp,
-        ),
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: 250,
+      color: DSColors.white,
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Row(
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: temp,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          getFilterBottomBarView(),
+        ],
       ),
     );
   }
@@ -341,77 +335,68 @@ class _MyCartPageState extends State<MyCartPage>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF6F6F6),
-      body: Stack(
+      body: Column(
         children: [
-          Column(
+          Container(
+            key: _globalKey,
+            width: MediaQuery.of(context).size.width,
+            color: DSColors.white,
+            padding: const EdgeInsets.symmetric(
+              vertical: 8,
+              horizontal: 16,
+            ),
+            child: Row(
+              children: filterMenuBarView(),
+            ),
+          ),
+          Expanded(
+              child: Stack(
             children: [
-              Container(
-                key: _globalKey,
-                width: MediaQuery.of(context).size.width,
-                color: DSColors.white,
-                padding: const EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 16,
-                ),
-                child: Row(
-                  children: filterMenuBarView(),
-                ),
+              ListView.builder(
+                itemCount: 20,
+                shrinkWrap: true,
+                itemBuilder: (BuildContext context, int index) {
+                  // if (index == 0) return _getLiveBroadcastList();
+                  return Obx(
+                    () => CardItemPage(
+                      shareList: List.generate(4, (index) {
+                        return shareListType(
+                          icon: Icon(
+                            Icons.access_time,
+                            color: DSColors.white,
+                          ),
+                          text: "微信",
+                        );
+                      }),
+                      onOpenMask: () {
+                        _myCardController.isMask = false;
+                      },
+                      isMask: _myCardController.isMask,
+                      onCloseMask: () {
+                        _myCardController.isMask = false;
+                      },
+                    ),
+                  );
+                },
               ),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: 20,
-                  shrinkWrap: true,
-                  itemBuilder: (BuildContext context, int index) {
-                    // if (index == 0) return _getLiveBroadcastList();
-                    return Obx(
-                      () => CardItemPage(
-                        shareList: [
-                          shareListType(
-                            icon: Icon(
-                              Icons.access_time,
-                              color: DSColors.white,
-                            ),
-                            text: "微信",
-                          ),
-                          shareListType(
-                            icon: Icon(
-                              Icons.access_time,
-                              color: DSColors.white,
-                            ),
-                            text: "微信",
-                          ),
-                          shareListType(
-                            icon: Icon(
-                              Icons.access_time,
-                              color: DSColors.white,
-                            ),
-                            text: "微信",
-                          ),
-                          shareListType(
-                            icon: Icon(
-                              Icons.access_time,
-                              color: DSColors.white,
-                            ),
-                            text: "微信",
-                          ),
-                        ],
-                        onOpenMask: () {
-                          _myCardController.isMask = false;
-                        },
-                        isMask: _myCardController.isMask,
-                        onCloseMask: () {
-                          _myCardController.isMask = false;
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ),
+              Obx(() {
+                return _myCardController.isShow
+                    ? getMask()
+                    : const SizedBox(
+                        width: 0,
+                        height: 0,
+                      );
+              }),
+              Obx(() {
+                return _myCardController.isShow
+                    ? getFilter()
+                    : const SizedBox(
+                        width: 0,
+                        height: 0,
+                      );
+              }),
             ],
-          ),
-          Obx(
-            () => filterContentView(context),
-          ),
+          ))
         ],
       ),
     );
