@@ -1,7 +1,7 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/user_info_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/pages/nick_change_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
+///
 @GetXRouteGetPage(name: SettingPageKeys.info,binding: UserInfoPageBinding)
 class UserInfoPage extends GetView<dynamic> {
   // const UserInfoPage({Key? key}) : super(key: key);
@@ -25,22 +26,28 @@ class UserInfoPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text("基本信息",
-            style: TextStyle(
-              color: Colors.black, //设置字体颜色
-              fontSize: 20, //设置字体大小
-            )),
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: Colors.black,
-          ),
-          onPressed: () => Navigator.pop(context, "我是返回值"),
-        ),
-        backgroundColor: Colors.white,
-        centerTitle: true,
-      ),
+      appBar:const DSNavBar(title: Text("基本信息",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily//设置字体大小ß
+          ))),
+      // AppBar(
+      //   title: Text("基本信息",
+      //       style: TextStyle(
+      //         color: Colors.black, //设置字体颜色
+      //         fontSize: 20, //设置字体大小
+      //       )),
+      //   leading: IconButton(
+      //     icon: Icon(
+      //       Icons.arrow_back_ios,
+      //       color: Colors.black,
+      //     ),
+      //     onPressed: () => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
       body:
       // Center(
       //   child:
@@ -83,13 +90,7 @@ class UserInfoPage extends GetView<dynamic> {
                           // color: Colors.blue,
                             onPressed: () =>
                                 Navigator.pop(context, "我是返回值"),
-                            child: Text(list[index],
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 14.0)),
-                            // shape: const RoundedRectangleBorder(
-                            //     side: BorderSide.none,
-                            //     borderRadius:
-                            //     BorderRadius.all(Radius.circular(20))),
+
                             style: ButtonStyle(
                               backgroundColor: MaterialStateProperty.all(Colors.blue),                //背景颜色
                               foregroundColor: MaterialStateProperty.all(Colors.black),                //字体颜色
@@ -107,14 +108,17 @@ class UserInfoPage extends GetView<dynamic> {
                                       )
                                   )
                               ),//圆角弧度
-                            )
+                            ),
+                          child: Text(list[index],
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 14.0)),
                         ),
                       ),
                     )
                         : index == 5
                         ? Padding(
                       padding:
-                      EdgeInsets.only(left: 12.0, right: 12.0),
+                      const EdgeInsets.only(left: 12.0, right: 12.0),
                       child: TextField(
                         // onChanged: (String text) => _phone = text,
                         maxLines: null, //不限制行数
@@ -126,11 +130,11 @@ class UserInfoPage extends GetView<dynamic> {
                                 borderRadius:
                                 BorderRadius.circular(5.0),
                                 borderSide: BorderSide()),
-                            enabledBorder: OutlineInputBorder(
+                            enabledBorder: const OutlineInputBorder(
                               borderSide:
                               BorderSide(color: Colors.grey),
                             ),
-                            focusedBorder: OutlineInputBorder(
+                            focusedBorder: const OutlineInputBorder(
                               borderSide:
                               BorderSide(color: Colors.grey),
                             )),
@@ -144,7 +148,7 @@ class UserInfoPage extends GetView<dynamic> {
                       //  },
                       child: Container(
                         color: Colors.white,
-                        height: index == 0 ? 70 : 46,
+                        height: index == 0 ? 72 : 48,
                         child: Padding(
                           padding:
                           EdgeInsets.only(left: 12, right: 12),
@@ -153,7 +157,7 @@ class UserInfoPage extends GetView<dynamic> {
                             MainAxisAlignment.spaceBetween,
                             children: [
                               Text(list[index].toString(),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Colors.black, //设置字体颜色
                                     fontSize: 14, //设置字体大小
                                   )),
@@ -161,11 +165,10 @@ class UserInfoPage extends GetView<dynamic> {
                                   mainAxisAlignment:
                                   MainAxisAlignment.end,
                                   children: [
-                                    index == 0
-                                        ? Container(
+                                    if (index == 0) Container(
                                       color: Color(0xffF5F5F5),
-                                      width: 50,
-                                      height: 50,
+                                      width: 48,
+                                      height: 48,
                                       // decoration: ShapeDecoration(
                                       //     image: DecorationImage(
                                       //         image: AssetImage("images/landscape1.jpeg"),
@@ -177,19 +180,22 @@ class UserInfoPage extends GetView<dynamic> {
                                         return (_userInfoController.imageUrl.value != null && _userInfoController.imageUrl.value != "")?Image.network(
                                           'http://pic.baike.soso.com/p/20130828/20130828161137-1346445960.jpg',
                                           scale: 2.0,
-                                          width: 50,
-                                          height: 50,
-                                        ):((_userInfoController.image.value.width != 0 && _userInfoController.image.value.height != 0)?Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false)):Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false)));
+                                          width: 48,
+                                          height: 48,
+                                        ):((_userInfoController.image.value.width != 0 && _userInfoController.image.value.height != 0)?Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false),
+                                          width: 48,
+                                          height: 48,):Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false),
+                                          width: 48,
+                                          height: 48,));
                                       }),
-                                    )
-                                        : index == 3
+                                    ) else index == 3
                                         ? Obx(() {
                                       return Text(
                                           _userInfoController
                                               .age.value
                                               .substring(
                                               0, 10),
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             color: Color(0xffA0A0A0), //设置字体颜色
                                             fontSize:
                                             14, //设置字体大小
@@ -202,7 +208,7 @@ class UserInfoPage extends GetView<dynamic> {
                                               .sex
                                               .value,
                                           style:
-                                          TextStyle(
+                                          const TextStyle(
                                             color: Color(0xffA0A0A0), //设置字体颜色
                                             fontSize:
                                             14, //设置字体大小
@@ -218,7 +224,7 @@ class UserInfoPage extends GetView<dynamic> {
                                             .value
                                             : list[index]
                                             .toString(),
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           color: Color(0xffA0A0A0), //设置字体颜色
                                           fontSize:
                                           14, //设置字体大小
@@ -284,39 +290,37 @@ class UserInfoPage extends GetView<dynamic> {
       // ),
     );
   }
-
-  Container _cupertinoDatePicker(CupertinoDatePickerMode mode) {
-    return Container(
-      height: 200,
-      child: CupertinoDatePicker(
-        mode: mode,
-        // 展示模式, 默认为 dateAndTime
-        initialDateTime: DateTime(2020, 10, 10),
-        // 默认选中日期
-        minimumDate: DateTime(2020, 10, 10),
-        // 最小可选日期
-        maximumDate: DateTime(2021, 10, 10),
-        // 最大可选日期
-
-        minimumYear: 2020,
-        // 最小可选年份
-        maximumYear: 2021,
-        // 最大可选年份
-
-        minuteInterval: 10,
-        // 分钟间隔
-
-        use24hFormat: true,
-        // 是否采用24小时制
-        backgroundColor: Colors.cyan,
-        // 背景色
-
-        onDateTimeChanged: (dayTime) {
-          print("onDateTimeChanged $dayTime");
-        },
-      ),
-    );
-  }
+  //
+  // Container _cupertinoDatePicker(CupertinoDatePickerMode mode) {
+  //   return Container(
+  //     height: 200,
+  //     child: CupertinoDatePicker(
+  //       mode: mode,
+  //       // 展示模式, 默认为 dateAndTime
+  //       initialDateTime: DateTime(2020, 10, 10),
+  //       // 默认选中日期
+  //       minimumDate: DateTime(2020, 10, 10),
+  //       // 最小可选日期
+  //       maximumDate: DateTime(2021, 10, 10),
+  //       // 最大可选日期
+  //
+  //       minimumYear: 2020,
+  //       // 最小可选年份
+  //       maximumYear: 2021,
+  //       // 最大可选年份
+  //       minuteInterval: 10,
+  //       // 分钟间隔
+  //       use24hFormat: true,
+  //       // 是否采用24小时制
+  //       backgroundColor: Colors.cyan,
+  //       // 背景色
+  //
+  //       onDateTimeChanged: (dayTime) {
+  //         print("onDateTimeChanged $dayTime");
+  //       },
+  //     ),
+  //   );
+  // }
 
   void _getMoreData(int index) {}
 
@@ -381,13 +385,13 @@ class UserInfoPage extends GetView<dynamic> {
       //
       // print(result);
 
-      Get.toNamed<dynamic>(SettingPageKeys.nickName,parameters:{"name":"nickName"});
+      Get.toNamed<dynamic>(SettingPageKeys.nickName,parameters:{"name":"nickName****"});
 
     } else if (index == 2) {
       DSActionSheet.show(
           actions: [
-            DSActionSheetItem(name: "男", color: Colors.blue),
-            DSActionSheetItem(name: "女", color: Colors.red)
+            DSActionSheetItem(name: "男", color: Color(0xff37424D)),
+            DSActionSheetItem(name: "女", color: Color(0xff37424D))
           ],
           cancelText: "取消",
           onSelect: (item, index) =>

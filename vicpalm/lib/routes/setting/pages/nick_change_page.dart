@@ -1,8 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 @GetXRouteGetPage(name: SettingPageKeys.nickName)
 class NickChangePage extends GetView<dynamic> {
 
@@ -18,18 +20,24 @@ class NickChangePage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: Text("修改昵称",style: TextStyle(
-          color: Colors.black,//设置字体颜色
-          fontSize: 20,//设置字体大小
-        )),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
-          onPressed:() => Navigator.pop(context, "我是返回值"),
-        ),
-        backgroundColor: Colors.white,
-        centerTitle: true,
-      ),
+      appBar:const  DSNavBar(title: Text("修改昵称",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily//设置字体大小ß
+          ))),
+      // AppBar(
+      //   title: Text("修改昵称",style: TextStyle(
+      //     color: Colors.black,//设置字体颜色
+      //     fontSize: 20,//设置字体大小
+      //   )),
+      //   leading: IconButton(
+      //     icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
+      //     onPressed:() => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
       body:
       // Center(
       //   child:
@@ -100,7 +108,7 @@ class NickChangePage extends GetView<dynamic> {
                     )
                         : Container(
                         color: Colors.white,
-                        height: index==0?100:46,
+                        height: index==0?100:48,
                         child:
                         Padding(padding: EdgeInsets.only(left: 12,right: 12),
                           child: Column(
@@ -114,26 +122,26 @@ class NickChangePage extends GetView<dynamic> {
                                 child: TextField(
                                     onChanged: (String text) => {print(text),tapAction(index, context)},
                                     // key: tfKey ,
-                                    maxLength:12,
+                                    // maxLength:12,
                                     decoration: InputDecoration(
                                       hintText: this.dic["name"] as String,
                                       border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(5.0),
-                                          borderSide: BorderSide()),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(color: Colors.grey),
+                                          borderSide: BorderSide.none),
+                                        enabledBorder: UnderlineInputBorder(
+                                          borderSide: BorderSide(color: Color(0xffeeeeee)),
                                         ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(color: Colors.grey),
+                                        focusedBorder: UnderlineInputBorder(
+                                          borderSide: BorderSide(color: Color(0xffeeeeee)),
                                         )
                                     ),
 
                                 ),
                               ),
                               SizedBox(height: 3),
-                              Text("可输12个字符长度".toString(),
+                              Text("更改昵称让更多朋友记住你哦~".toString(),
                                   style: TextStyle(
-                                    color: Colors.grey,//设置字体颜色
+                                    color: Color(0xffD8D8D8),//设置字体颜色
                                     fontSize: 12,//设置字体大小
                                   ),textAlign:TextAlign.left),
 

@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
@@ -6,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/setting_controller.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 @GetXRouteGetPage(name: SettingPageKeys.setting, binding: SettingPageBinding)
 class SettingPage extends GetView<dynamic> {
@@ -67,15 +68,20 @@ class SettingPage extends GetView<dynamic> {
       // );
       // Navigator.push<dynamic>(context, MaterialPageRoute<dynamic>(builder: (BuildContext context) => PswChangePage()));
       Get.toNamed<dynamic>(SettingPageKeys.pswChange);
-    }else if (index == 2) {
+    } else if (index == 2) {
       // Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);
       Get.toNamed<dynamic>(SettingPageKeys.payPswSet);
-    }else if (index == 3) {
+    } else if (index == 3) {
       Get.toNamed<dynamic>(SettingPageKeys.authenticationCenter);
-    }else if (index == 4) {
+    } else if (index == 4) {
       Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
-    }
+    }else if (index == 5) {
 
+    }else if (index == 6) {
+
+    }else if (index == 7) {
+      Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
+    }
   }
 
   /// 构建渲染
@@ -83,29 +89,35 @@ class SettingPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffF5F5F5),
-      appBar: AppBar(
-        title: Text("设置",
-            style: TextStyle(
-              color: Colors.black, //设置字体颜色
-              fontSize: 20, //设置字体大小
-            )),
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: Colors.black,
-          ),
-          onPressed: () => Navigator.pop(context, "我是返回值"),
-        ),
-        backgroundColor: Colors.white,
-        centerTitle: true,
-      ),
+      appBar: const DSNavBar(
+          title: Text("设置",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
+      // AppBar(
+      //   title: Text("设置",
+      //       style: TextStyle(
+      //         color: Colors.black, //设置字体颜色
+      //         fontSize: 20, //设置字体大小
+      //       )),
+      //   leading: IconButton(
+      //     icon: Icon(
+      //       Icons.arrow_back_ios,
+      //       color: Colors.black,
+      //     ),
+      //     onPressed: () => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
 
       body:
           // Center(
           //   child:
           Column(
         children: [
-
           // DSPasswordInputMask()
           // Container(
           //       margin: const EdgeInsets.only(top: 50),
@@ -205,7 +217,7 @@ class SettingPage extends GetView<dynamic> {
                             //  },
                             child: Container(
                               color: Colors.white,
-                              height: 46,
+                              height: 48,
                               child: Padding(
                                 padding:
                                     const EdgeInsets.only(left: 12, right: 12),

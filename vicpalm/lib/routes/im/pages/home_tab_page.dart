@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:flutter/material.dart';
 
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -46,13 +47,96 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     if (item == null) {
       return const SizedBox.shrink();
     }
+
     return DSCell(
-      title: item.info.name ?? '未知',
+      // center: true,
+      leftIconWidget: _getLeft(item),
+      titleWidget: _getContent(item),
+      // title: _getTitle(item),
+      // label: _getLabel(item),
+      // value: _getValue(item),
     );
   }
 
   Widget _placeholderBuilder(IMConversationEntity? item, int index) {
-    return Container(color: Colors.red);
+    return const SizedBox.shrink();
+  }
+
+  Widget _getContent(IMConversationEntity item) {
+    return Padding(
+      padding: const EdgeInsets.only(left: CustomTheme.space8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _getTitle(item),
+              const SizedBox(width: CustomTheme.space12),
+              _getValue(item),
+            ],
+          ),
+          _getLabel(item),
+        ],
+      ),
+    );
+  }
+
+  Widget _getLeft(IMConversationEntity item) {
+    Widget _leftIconWidget = Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: CustomTheme.gray_3,
+        borderRadius: BorderRadius.circular(
+          CustomTheme.borderWidthBase * 4,
+        ),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: item.info?.headimg != null
+          ? DSImage(
+              item.info!.headimg!,
+              width: 48,
+              height: 48,
+            )
+          : null,
+    );
+    final _unreadCount = item.conversation?.unreadCount;
+    if (_unreadCount != null && _unreadCount > 0) {
+      _leftIconWidget = DSBadge(
+        content: _unreadCount.toString(),
+        max: 99,
+        child: _leftIconWidget,
+      );
+    }
+    return _leftIconWidget;
+  }
+
+  Widget _getTitle(IMConversationEntity item) {
+    return Expanded(
+      child: DSText(
+        type: DSTextType.title3,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        data: (item.info?.name ?? '') +
+            'adsfasdfasdfasdfasdfasdfsadadsfasdfasdfasdfasdfasdfsad',
+      ),
+    );
+  }
+
+  Widget _getLabel(IMConversationEntity item) {
+    return DSText(
+      type: DSTextType.subheadline,
+      data: 'label',
+      style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
+    );
+  }
+
+  Widget _getValue(IMConversationEntity item) {
+    return DSText(
+      type: DSTextType.subheadline,
+      data: 'time',
+      style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
+    );
   }
 
   @override

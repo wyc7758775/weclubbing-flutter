@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/authentication_center_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/instruction_manual_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
@@ -9,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 
 @GetXRouteGetPage(name: SettingPageKeys.instructionManual, binding: InstructionManualBinding)
@@ -42,15 +44,11 @@ class InstructionManualPage extends GetView<dynamic> {
     print(index);
 
     if (index == 0) {
-      // Get.toNamed<dynamic>(SettingPageKeys.info);
+      Get.toNamed<dynamic>(SettingPageKeys.applyAgreement);
     } else if (index == 1) {
-      // Get.toNamed<dynamic>(SettingPageKeys.pswChange);
-    }else if (index == 2) {
-      // Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);
-    }else if (index == 3) {
-      // Get.toNamed<dynamic>(SettingPageKeys.payPswSet);
-    }else{
-
+      Get.toNamed<dynamic>(SettingPageKeys.aboutUs);
+    }else {
+      Get.toNamed<dynamic>(SettingPageKeys.accountCancel);
     }
   }
 
@@ -59,22 +57,28 @@ class InstructionManualPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffF5F5F5),
-      appBar: AppBar(
-        title: Text("使用手册",
-            style: TextStyle(
-              color: Colors.black, //设置字体颜色
-              fontSize: 20, //设置字体大小
-            )),
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: Colors.black,
-          ),
-          onPressed: () => Navigator.pop(context, "我是返回值"),
-        ),
-        backgroundColor: Colors.white,
-        centerTitle: true,
-      ),
+      appBar:const  DSNavBar(title: Text("使用手册",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily//设置字体大小ß
+          ))),
+      // AppBar(
+      //   title: Text("使用手册",
+      //       style: TextStyle(
+      //         color: Colors.black, //设置字体颜色
+      //         fontSize: 20, //设置字体大小
+      //       )),
+      //   leading: IconButton(
+      //     icon: Icon(
+      //       Icons.arrow_back_ios,
+      //       color: Colors.black,
+      //     ),
+      //     onPressed: () => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
 
       body:
       // Center(
@@ -105,7 +109,7 @@ class InstructionManualPage extends GetView<dynamic> {
                       onTap: () => tapAction(index, context),
                       child: Container(
                         color: Colors.white,
-                        height: 46,
+                        height: 48,
                         child: Padding(
                           padding:
                           const EdgeInsets.only(left: 12, right: 12),
