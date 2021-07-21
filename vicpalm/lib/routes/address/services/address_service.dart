@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
@@ -95,11 +96,10 @@ mixin AddressService {
   }
 
   ///获取客户地址列表
-  Future<List<CustomerAddress>?> getCustomerAddressList() async {
+  Future<List<CustomerAddress>?> getCustomerAddressList(String ssid) async {
     late AddressListResponse _result;
     try {
-      _result =
-          await _addressService.getAddressList('20060') as AddressListResponse;
+      _result = await _addressService.getAddressList(ssid);
     } catch (e) {
       e.printError();
     }
@@ -108,12 +108,62 @@ mixin AddressService {
   }
 
   ///删除客户地址
-  Future<bool> delCustomerAddress(String ssdid, String id) async {
+  Future<bool> delCustomerAddress(String userId, String id) async {
     late CustomerAddressResponse _result;
     try {
-      _result = await _addressService.delAddress(ssdid, id);
+      _result = await _addressService.delAddress(userId, id);
     } catch (e) {
       e.printError();
+    }
+    return _result.result!;
+  }
+
+  ///添加客户地址
+  Future<bool> addCustomerAddress(
+      String userId, CustomerAddress customerAddress) async {
+    late CustomerAddressResponse _result;
+    try {
+      _result = await _addressService.saveAddress(
+          userId,
+          customerAddress.address!,
+          customerAddress.linkman!,
+          customerAddress.phone!,
+          customerAddress.provinceName!,
+          customerAddress.provinceCode!,
+          customerAddress.cityName!,
+          customerAddress.cityCode!,
+          customerAddress.areaName!,
+          customerAddress.areaCode!,
+          customerAddress.isDefault!.toString());
+      DSToast.show(text: '添加成功');
+    } catch (e) {
+      e.printError();
+      DSToast.show(text: '添加失败，${_result.message}');
+    }
+    return _result.result!;
+  }
+
+  ///编辑客户地址
+  Future<bool> editCustomerAddress(
+      String userId, CustomerAddress customerAddress) async {
+    late CustomerAddressResponse _result;
+    try {
+      _result = await _addressService.editAddress(
+          userId,
+          customerAddress.id!,
+          customerAddress.address!,
+          customerAddress.linkman!,
+          customerAddress.phone!,
+          customerAddress.provinceName!,
+          customerAddress.provinceCode!,
+          customerAddress.cityName!,
+          customerAddress.cityCode!,
+          customerAddress.areaName!,
+          customerAddress.areaCode!,
+          customerAddress.isDefault!.toString());
+    } catch (e) {
+      e.printError();
+      DSToast.show(text: '编辑失败，${_result.message}');
     }
     return _result.result!;
   }
