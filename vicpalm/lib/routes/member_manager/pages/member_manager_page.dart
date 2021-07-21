@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -73,77 +74,7 @@ class MemberManagerPage extends GetView<dynamic> {
                       _getMoreData(index);
                     }
 
-                    return index == 8
-                        ? Padding(
-                      padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-                      child: Container(
-                        // margin: EdgeInsets.only(top: 50),
-                        // width: MediaQuery.of(context).size.width - 100,
-                        height: 40,
-                        child: ElevatedButton(
-                            onPressed: () =>
-                                Navigator.pop(context, "我是返回值"),
-
-                            style: ButtonStyle(
-                              backgroundColor: MaterialStateProperty.all(
-                                  Colors.blue), //背景颜色
-                              foregroundColor: MaterialStateProperty.all(
-                                  Colors.black), //字体颜色
-                              overlayColor: MaterialStateProperty.all(
-                                  const Color(0xffffffff)), // 高亮色
-                              shadowColor: MaterialStateProperty.all(
-                                  const Color(0xffffffff)), //阴影颜色
-                              elevation:
-                              MaterialStateProperty.all(0), //阴影值
-                              textStyle: MaterialStateProperty.all(
-                                  const TextStyle(fontSize: 12)), //字体
-                              side: MaterialStateProperty.all(const BorderSide(
-                                  width: 1,
-                                  color: Color(0xffCAD0DB))), //边框
-                              shape: MaterialStateProperty.all(
-                                  const StadiumBorder(
-                                      side: BorderSide(
-                                        //设置 界面效果
-                                        style: BorderStyle.solid,
-                                        color: Color(0xffFF7F24),
-                                      ))), //圆角弧度
-                            ),
-                            child: Text(list[index],
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 14.0))
-                        ),
-                      ),
-                    )
-                        : InkWell(
-                      onTap: () => tapAction(index, context),
-
-                      child: Container(
-                        color: Colors.white,
-                        height: 48,
-                        child: Padding(
-                          padding:
-                          const EdgeInsets.only(left: 12, right: 12),
-                          child: Row(
-                            mainAxisAlignment:
-                            MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(list[index].toString(),
-                                  style: const TextStyle(
-                                    color: Colors.black, //设置字体颜色
-                                    fontSize: 14, //设置字体大小
-                                  )),
-                              const Icon(
-                                Icons.arrow_forward_ios,
-                                color: Color(0xffcdcdcd),
-                                size: 12.0,
-                                semanticLabel:
-                                'Text to announce in accessibility modes',
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
+                    return MemberCell(cell_index: index,memberType: MemberType.Merchant,);
                     //Text("${index}");
                   })),
 
