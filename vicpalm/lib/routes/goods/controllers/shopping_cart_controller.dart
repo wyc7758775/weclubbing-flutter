@@ -1,16 +1,19 @@
-import 'dart:math';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///购物车控制器
 class ShoppingCartController extends GetxController with ShoppingCartService {
   ///构造
   ShoppingCartController();
 
+  ///用户控制器
+  final _userController = UserController();
+
   ///购物车信息
-  final _cartList = ShoppingCartResponse(true, '', '', <dynamic>[]).obs;
+  final _cartList = ShoppingCartResponse(true, '', '', <Data>[]).obs;
 
   ///取值
   ShoppingCartResponse get cartList => _cartList.value;
@@ -63,23 +66,34 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   /// 初始化
   Future<void> init() async {
-    ///初始化map
-    for (int i = 0; i < 5; i++) {
+    ///初始化购物车
+    if (_userController.userInfo.id != '') {
+      cartList = await getShoppingCartList(_userController.userInfo.id!);
+      // await getShoppingCartList(_userController.userInfo.id!);
+    } else {
+      DSToast.show(text: '请先登录');
+    }
+
+    ///初始化列表
+    for (int i = 0; i < cartList.data!.length; i++) {
       final List<bool> list = [];
-      for (int j = 0; j < Random().nextInt(4); j++) {
+      final List<Items> itemsList = [];
+      for (int j = 0; j < cartList.data![i].count!; j++) {
         list.add(false);
+        itemsList.add(cartList.data![i].items![j]);
       }
       final Map<String, Object> temp = {
         "tag": false,
         "list": list,
+        "items": itemsList,
       };
       _dataList.add(temp);
+      print(_dataList);
     }
   }
 
   ///移除购物车  商品
   Future<bool> removeCommodity() async {
-    await getShoppingCartList();
     // print(_dataList);
     return true;
   }
