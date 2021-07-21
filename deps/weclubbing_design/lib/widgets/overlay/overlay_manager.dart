@@ -81,13 +81,6 @@ class _DSOverlayManagerState extends State<DSOverlayManager> {
         child: widget,
       );
 
-      // ignore: parameter_assignments
-      // widget = DSOverlayProxyDispose(
-      //   disposeCallback: () {
-      //     _map[groupKey]?.remove(key);
-      //   },
-      //   child: widget,
-      // );
       _map[groupKey]![key] = _IndexWidget(
         key: uniqueKey,
         index: ++_nextAddIndex,

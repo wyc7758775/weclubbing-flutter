@@ -96,10 +96,6 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetDropdownMenuExample =
       "designWidgetDropdownMenuExample";
 
-  /// dropdownMenu 下拉菜单组合
-  static const String designWidgetDropdownMenuExample2 =
-      "designWidgetDropdownMenuExample2";
-
   /// Popover 气泡框
   static const String designWidgetPopoverExample = "designWidgetPopoverExample";
 
