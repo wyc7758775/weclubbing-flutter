@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/edit_address_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
@@ -27,7 +28,7 @@ class AddAddressPage extends StatelessWidget {
         actions: [
           DSTouchable(
               onPress: () {
-                DSToast.show(text: '保存，还没有地址数据未做   ！');
+                _editAddressController.saveAdder();
               },
               child: Row(
                 children: [
@@ -60,13 +61,30 @@ class AddAddressPage extends StatelessWidget {
                 DSField(
                   value: _editAddressController.customerAddress.linkman,
                   hint: '收货人',
+                  change: (val) {
+                    _editAddressController.customerAddress.linkman = val;
+                  },
                 ),
                 const DSDivider(),
                 Container(
-                  padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-                  child: DSField(
-                    value: _editAddressController.customerAddress.phone,
-                    hint: '手机号码',
+                  height: 50,
+                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                  child: TextField(
+                    onChanged: (val) {
+                      _editAddressController.customerAddress.phone = val;
+                    },
+                    decoration: InputDecoration(
+                      hintText: "手机号码",
+                      hintStyle:
+                          TextStyle(color: DSColors.black12, fontSize: 15),
+                      border: const OutlineInputBorder(
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                    keyboardType: TextInputType.number, //限定数字键盘
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.allow(RegExp('[0-9]'))
+                    ],
                   ),
                 ),
                 const DSDivider(),
@@ -74,9 +92,9 @@ class AddAddressPage extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
                   child: DSCell(
                     onPress: () {
-                      DSToast.show(text: '弹出城市（省市区（县））选择器');
+                      DSToast.show(text: '弹出城市省市区（县）选择器');
                     },
-                    titleWidget: const DSText(data: '弹出城市（省市区（县））选择器'),
+                    titleWidget: const DSText(data: '弹出城市省市区（县）选择器'),
                     rightIconWidget: DSTouchable(
                       onPress: () {
                         DSToast.show(text: '地图选坐标，未实现');
@@ -91,6 +109,7 @@ class AddAddressPage extends StatelessWidget {
                             data: '定位',
                             style: TextStyle(
                               color: DSColors.black,
+                              fontSize: 14,
                             ),
                           )
                         ],
@@ -98,9 +117,9 @@ class AddAddressPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(
-                  height: 100,
-                  padding: const EdgeInsets.only(left: 5.0),
+                SizedBox(
+                  height: 90,
+                  // padding: const EdgeInsets.only(left: 5.0),
                   // alignment: Alignment.topLeft,
                   child: TextField(
                     maxLines: 3,
@@ -114,7 +133,7 @@ class AddAddressPage extends StatelessWidget {
                       ),
                     ),
                     onChanged: (val) {
-                      DSToast.show(text: val);
+                      _editAddressController.customerAddress.address = val;
                     },
                   ),
                 ),
@@ -129,6 +148,9 @@ class AddAddressPage extends StatelessWidget {
             color: DSColors.white,
             child: Row(
               children: [
+                const SizedBox(
+                  width: 10,
+                ),
                 DSText(
                   data: '设置为默认地址',
                   style: TextStyle(color: DSColors.black, fontSize: 14),
