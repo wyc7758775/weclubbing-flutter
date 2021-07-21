@@ -77,9 +77,24 @@ class AddressController extends GetxController with AddressService {
     Get.back<dynamic>();
   }
 
-  ///选择地址
+  ///编辑地址
   void toEditAdder(int index) {
     Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
         arguments: _customerAddressList[index]);
+  }
+
+  ///添加地址
+  void toAddAdder() {
+    Get.toNamed<dynamic>(
+      AddressPageKeys.addAddressPage,
+    );
+  }
+
+  ///刷新客户地址列表
+  Future<void> refreshAddress() async {
+    List<CustomerAddress> newList = _customerAddressList;
+    newList = (await getCustomerAddressList())!;
+    _customerAddressList.assignAll(newList);
+    // print(_customerAddressList);
   }
 }

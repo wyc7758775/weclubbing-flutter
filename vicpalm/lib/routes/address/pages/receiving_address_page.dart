@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -26,7 +27,7 @@ class ReceivingAddressPage extends StatelessWidget {
         actions: [
           DSTouchable(
               onPress: () {
-                print('新增');
+                _addressController.toAddAdder();
               },
               child: Row(
                 children: [
@@ -41,7 +42,12 @@ class ReceivingAddressPage extends StatelessWidget {
               ))
         ],
       ),
-      body: getContent(context),
+      body: EasyRefresh(
+        onRefresh: () async {
+          _addressController.refreshAddress();
+        },
+        child: getContent(context),
+      ),
     );
   }
 
@@ -73,22 +79,27 @@ class ReceivingAddressPage extends StatelessWidget {
                                 children: [
                                   Row(
                                     children: [
-                                      DSText(
-                                        data: _addressController
-                                            .customerAddressList[index].linkman,
-                                        style: TextStyle(
-                                            color: DSColors.black,
-                                            fontSize: 16),
+                                      Obx(
+                                        () => DSText(
+                                          data: _addressController
+                                              .customerAddressList[index]
+                                              .linkman,
+                                          style: TextStyle(
+                                              color: DSColors.black,
+                                              fontSize: 16),
+                                        ),
                                       ),
                                       const SizedBox(
                                         width: 20,
                                       ),
-                                      DSText(
-                                        data: _addressController
-                                            .customerAddressList[index].phone,
-                                        style: TextStyle(
-                                            fontSize: 13,
-                                            color: DSColors.black9),
+                                      Obx(
+                                        () => DSText(
+                                          data: _addressController
+                                              .customerAddressList[index].phone,
+                                          style: TextStyle(
+                                              fontSize: 13,
+                                              color: DSColors.black9),
+                                        ),
                                       ),
                                       if (_addressController
                                               .customerAddressList[index]
@@ -116,22 +127,24 @@ class ReceivingAddressPage extends StatelessWidget {
                                   const SizedBox(
                                     height: 15,
                                   ),
-                                  DSText(
-                                    data: _addressController
-                                            .customerAddressList[index]
-                                            .provinceName! +
-                                        _addressController
-                                            .customerAddressList[index]
-                                            .cityName! +
-                                        _addressController
-                                            .customerAddressList[index]
-                                            .areaName! +
-                                        _addressController
-                                            .customerAddressList[index]
-                                            .address!,
-                                    style: TextStyle(
-                                        color: DSColors.black, fontSize: 14),
-                                  )
+                                  Obx(
+                                    () => DSText(
+                                      data: _addressController
+                                              .customerAddressList[index]
+                                              .provinceName! +
+                                          _addressController
+                                              .customerAddressList[index]
+                                              .cityName! +
+                                          _addressController
+                                              .customerAddressList[index]
+                                              .areaName! +
+                                          _addressController
+                                              .customerAddressList[index]
+                                              .address!,
+                                      style: TextStyle(
+                                          color: DSColors.black, fontSize: 14),
+                                    ),
+                                  ),
                                 ],
                               )),
                         ),
