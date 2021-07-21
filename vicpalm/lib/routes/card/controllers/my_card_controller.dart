@@ -78,16 +78,6 @@ class MyCardController extends GetxController {
     }
   ].obs;
 
-  ///
-  void changeFilterTitle(int index, int sort) {
-    if (currentFilterIndex == 2) {
-      filterLists[index]["index"] = sort;
-      filterLists.assignAll(filterLists.toList());
-    } else {
-      filterList[index]["index"] = sort;
-    }
-  }
-
   /// 是否显示筛选菜单
   final _isShow = false.obs;
 
@@ -165,6 +155,16 @@ class MyCardController extends GetxController {
         hide();
       }
       show();
+    }
+  }
+
+  /// 修改数组下标
+  void changeFilterTitle(int index, int sort) {
+    if (currentFilterIndex == 2) {
+      filterLists[index]["index"] = sort;
+      filterLists.assignAll(filterLists.toList());
+    } else {
+      filterList[index]["index"] = sort;
     }
   }
 

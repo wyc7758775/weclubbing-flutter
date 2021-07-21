@@ -1,8 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:get/state_manager.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
@@ -154,7 +156,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 size: 12,
                 color: DSColors.black9,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 5,
               ),
               DSText(
@@ -167,7 +169,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 size: 12,
                 color: DSColors.black9,
               ),
-              SizedBox(
+              const SizedBox(
                 width: 5,
               ),
               DSText(
@@ -293,9 +295,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
               ),
               DSTouchable(
-                  onPress: () {
-                    _goodsController.toReceivingAddressPage();
-                  },
+                  onPress: () {},
                   child: Row(
                     children: [
                       DSText(
@@ -615,9 +615,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        border: Border(
-            top: BorderSide(color: DSColors.color_F8, width: 10),
-            bottom: BorderSide(color: DSColors.color_F8, width: 10)),
+        border: Border(top: BorderSide(color: DSColors.color_F8,width: 10),bottom: BorderSide(color: DSColors.color_F8,width: 10)),
       ),
       height: 76,
       child: Row(
@@ -714,68 +712,66 @@ class _GoodsDetailsState extends State<GoodsDetails> {
             children: [
               Expanded(
                 flex: 2,
-                child: Container(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      DSTouchable(
-                        onPress: () {
-                          Get.to<dynamic>(CompanyDetails());
-                        },
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            DSIcon(
-                              icon: Iconfont.iconCompany,
-                              color: DSColors.color_9E,
-                            ),
-                            const SizedBox(
-                              height: 2,
-                            ),
-                            DSText(
-                              data: "企业",
-                              style: TextStyle(
-                                  color: DSColors.color_9E, fontSize: 10),
-                            )
-                          ],
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSTouchable(
+                      onPress: (){
+                        Get.to<dynamic>(CompanyDetails());
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          DSIcon(
+                            icon: Iconfont.iconCompany,
+                            color: DSColors.color_9E,
+                          ),
+                          const SizedBox(
+                            height: 2,
+                          ),
+                          DSText(
+                            data: "企业",
+                            style: TextStyle(
+                                color: DSColors.color_9E, fontSize: 10),
+                          )
+                        ],
+                      ),
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        DSIcon(
+                          icon: Iconfont.iconContact,
+                          color: DSColors.color_9E,
                         ),
-                      ),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          DSIcon(
-                            icon: Iconfont.iconContact,
-                            color: DSColors.color_9E,
-                          ),
-                          const SizedBox(
-                            height: 2,
-                          ),
-                          DSText(
-                            data: "联系",
-                            style: TextStyle(
-                                color: DSColors.color_9E, fontSize: 10),
-                          )
-                        ],
-                      ),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          DSIcon(
-                            icon: Iconfont.iconCollect,
-                            color: DSColors.color_9E,
-                          ),
-                          const SizedBox(
-                            height: 2,
-                          ),
-                          DSText(
-                            data: "收藏",
-                            style: TextStyle(
-                                color: DSColors.color_9E, fontSize: 10),
-                          )
-                        ],
-                      ),
-                    ],
-                  ),
+                        const SizedBox(
+                          height: 2,
+                        ),
+                        DSText(
+                          data: "联系",
+                          style: TextStyle(
+                              color: DSColors.color_9E, fontSize: 10),
+                        )
+                      ],
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        DSIcon(
+                          icon: Iconfont.iconCollect,
+                          color: DSColors.color_9E,
+                        ),
+                        const SizedBox(
+                          height: 2,
+                        ),
+                        DSText(
+                          data: "收藏",
+                          style: TextStyle(
+                              color: DSColors.color_9E, fontSize: 10),
+                        )
+                      ],
+                    ),
+                  ],
                 ),
               ),
               // SizedBox(width: 37,),
@@ -804,18 +800,23 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                           ),
                         ),
                         Expanded(
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.only(
-                                  topRight: Radius.circular(18),
-                                  bottomRight: Radius.circular(18)),
-                              color: DSColors.primaryColor,
-                            ),
-                            child: Center(
-                              child: DSText(
-                                data: "立即购买",
-                                style: TextStyle(
-                                    color: DSColors.white, fontSize: 13),
+                          child: DSTouchable(
+                            onPress: (){
+                              Get.to<dynamic>(const OrderList());
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: const BorderRadius.only(
+                                    topRight: Radius.circular(18),
+                                    bottomRight: Radius.circular(18)),
+                                color: DSColors.primaryColor,
+                              ),
+                              child: Center(
+                                child: DSText(
+                                  data: "立即购买",
+                                  style: TextStyle(
+                                      color: DSColors.white, fontSize: 13),
+                                ),
                               ),
                             ),
                           ),
@@ -938,9 +939,6 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                           ? DSColors.white
                           : DSColors.black.withOpacity(0.5)),
                   child: DSIcon(
-                    onPress: () {
-                      _goodsController.toShoppingCart();
-                    },
                     icon: Iconfont.iconShoppingCart,
                     size: 20,
                     color: opacity == 1 ? DSColors.black : DSColors.white,
