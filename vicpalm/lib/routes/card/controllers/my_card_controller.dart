@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 控制器
@@ -77,16 +78,6 @@ class MyCardController extends GetxController {
       "index": -1
     }
   ].obs;
-
-  ///
-  void changeFilterTitle(int index, int sort) {
-    if (currentFilterIndex == 2) {
-      filterLists[index]["index"] = sort;
-      filterLists.assignAll(filterLists.toList());
-    } else {
-      filterList[index]["index"] = sort;
-    }
-  }
 
   /// 是否显示筛选菜单
   final _isShow = false.obs;
@@ -168,11 +159,36 @@ class MyCardController extends GetxController {
     }
   }
 
+  /// 修改数组下标
+  void changeFilterTitle(int index, int sort) {
+    if (currentFilterIndex == 2) {
+      filterLists[index]["index"] = sort;
+      filterLists.assignAll(filterLists.toList());
+    } else {
+      filterList[index]["index"] = sort;
+    }
+  }
+
   /// 处理重置
   void handleReset() {
     for (int i = 0; i < filterLists.length; i++) {
       filterLists[i]["index"] = -1;
       filterLists.assignAll(filterLists.toList());
     }
+  }
+
+  /// 跳转到数据分析
+  void jumpDataAnalysis() {
+    Get.toNamed<dynamic>(CardPageKeys.dataAnalysis);
+  }
+
+  /// 跳转到经营点
+  void jumpOperatingPoint() {
+    Get.toNamed<dynamic>(CardPageKeys.operatingPoint);
+  }
+
+  /// 跳转到名片详情
+  void jumpCardDetails() {
+    Get.toNamed<dynamic>(CardPageKeys.cardDetails);
   }
 }

@@ -27,13 +27,10 @@ class UserWrap extends StatelessWidget {
           scrollController: _userWrapController.scrollController,
           slivers: [
             ExtendedSliverAppbar(
-              toolBarColor: DSColors.primaryColor,
-              leading: const SizedBox.shrink(),
+              toolBarColor: DSColors.white,
               toolbarHeight: 44,
-              title: DSText(
-                data: '我的',
-                style: TextStyle(color: DSColors.color_27292B),
-              ),
+              leading: const SizedBox.shrink(),
+              title: buildTitle(context),
               background: Stack(
                 children: [
                   buildTopBackgroundImage(),
@@ -63,6 +60,44 @@ class UserWrap extends StatelessWidget {
           ],
         )
       ],
+    );
+  }
+
+  /// 悬浮的目录
+  Widget buildTitle(BuildContext context) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0xffe5e5e5)))),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Container(
+            width: 48,
+          ),
+          DSText(
+            data: '我的',
+            style: TextStyle(color: DSColors.color_27292B),
+          ),
+          DSTouchable(
+              onPress: () {
+                _userWrapController.handlePress('设置');
+              },
+              child: Container(
+                height: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    DSText(
+                      style: TextStyle(color: DSColors.color_27292B),
+                      data: '设置'.tr,
+                    )
+                  ],
+                ),
+              ))
+        ],
+      ),
     );
   }
 
