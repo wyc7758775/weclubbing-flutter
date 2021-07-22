@@ -6,6 +6,8 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 
+import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_open_id_response_entity_entity.dart';
+
 part 'sign_repository.g.dart';
 
 /// 请求
@@ -34,5 +36,44 @@ abstract class SignApis {
 
     /// 秘钥（RSA加密16位字符串）
     @Query("key") String key,
+  );
+
+  /// 微信登录请求
+  @POST("/remote/miniprogram/login")
+  Future<ApiClientResult<SignInResponseData>> signInWechat(
+      /// 微信appId
+      @Query("appId") String appId,
+
+      /// openId
+      @Query("openId") String openId,
+
+      /// unionId
+      @Query("unionId") String unionId,
+
+      /// 手机号码，如果新用户绑定手机时候一起传上来
+      @Query("phone") String phone,
+
+      /// 秘钥（RSA加密16位字符串）
+      @Query("key") String key,
+  );
+
+  ///获取微信openid
+  @GET("/remote/wechat/authorization_app")
+  Future<ApiClientResult<SignInOpenIdResponseEntityEntity>> getOpenId(
+      /// 微信授权返回code
+      @Query("code") String code,
+  );
+
+  /// 微信登录新用户手机绑定
+  @POST("/remote/valid/phone/wechat")
+  Future<void> signBindingPhone(
+      /// 手机号码
+      @Query("phone") String phone,
+
+      /// 手机验证码
+      @Query("captcha") String captcha,
+
+      /// 随机数key
+      @Query("key") String key,
   );
 }
