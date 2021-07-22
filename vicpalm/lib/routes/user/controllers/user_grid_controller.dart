@@ -40,6 +40,7 @@ class UserWrapController extends GetxController {
   /// 下拉刷新
   Future onRefresh() async {
     await Future.delayed(const Duration(seconds: 2), () {
+      // ignore: avoid_print
       print('下拉刷新！');
       return true;
     });
@@ -49,14 +50,18 @@ class UserWrapController extends GetxController {
   /// 初始化企业切换的坐标点
   void initScrollController() {
     final RenderBox renderBox =
+        // ignore: cast_nullable_to_non_nullable
         _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
     _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
   }
 
   /// 滑动到企业切换位置
   void onPressScrollToSwitchMerchant() {
-    _scrollController.animateTo(_switchMerchantDy,
+    const double ertherHeight = 44 + 44;
+    _scrollController.animateTo(_switchMerchantDy - ertherHeight,
         duration: const Duration(milliseconds: 100), curve: Curves.decelerate);
+
+    // print('测试看看object');
   }
 
   /// icon点击判断

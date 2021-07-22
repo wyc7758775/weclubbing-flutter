@@ -402,10 +402,7 @@ class DSCell extends StatelessWidget {
     }
     return Expanded(
       flex: 2,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [_value],
-      ),
+      child: _value,
     );
   }
 

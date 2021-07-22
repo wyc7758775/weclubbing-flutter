@@ -22,6 +22,9 @@ class IMController extends GetxController
   /// 初始化
   IMController();
 
+  /// 会话列表控制器
+  final conversationListController = DSListController<IMConversationEntity>();
+
   /// 账号是否可用
   bool get accountAvailable => imAuth.userId != null && imAuth.password != null;
 
@@ -32,13 +35,16 @@ class IMController extends GetxController
   String? get version => EMClient.getInstance.flutterSDKVersion;
 
   /// 环信是否登录
-  final connected = EMClient.getInstance.connected.obs;
+  bool get isConnected => _connected.value;
+  final _connected = EMClient.getInstance.connected.obs;
 
   /// 环信是否登录
-  final isSignIn = EMClient.getInstance.isLoginBefore.obs;
+  bool get isSignIn => _isSignIn.value;
+  final _isSignIn = (EMClient.getInstance.isLoginBefore ?? false).obs;
 
   /// 错误代码
-  int? errorCode;
+  int get errorCode => _errorCode.value;
+  final _errorCode = 0.obs;
 
   /// 会话列表
   List<IMConversationEntity> get conversations => _conversations.toList();
@@ -49,8 +55,8 @@ class IMController extends GetxController
       _conversationInfoList.toList();
   final _conversationInfoList = <GetImChatListResponseData>[].obs;
 
-  /// 会话列表控制器
-  final conversationListController = DSListController<IMConversationEntity>();
+  /// 是否需要获取会话列表
+  bool _shouldGetConversations = true;
 
   /// 初始化
   Future<void> init() async {
@@ -91,6 +97,7 @@ class IMController extends GetxController
     super.onInit();
     await init();
     await signInEaseMod();
+    refreshConversations();
   }
 
   /// 初始化
@@ -104,22 +111,23 @@ class IMController extends GetxController
   /// 连接成功
   @override
   void onConnected() {
-    connected(true);
-    errorCode = null;
+    _connected(true);
+    _errorCode(0);
   }
 
   /// 连接失败
   @override
   void onDisconnected(int? code) {
-    connected(false);
-    errorCode = code;
+    _connected(false);
+    _errorCode(code ?? 0);
+    setShouldGetConversations(value: true);
   }
 
   /// 收到消息
   @override
   void onMessagesReceived(List<EMMessage> messages) {
     Logger().info('onMessagesReceived');
-    conversationListController.silentRefresh();
+    refreshConversations();
   }
 
   /// 收到cmd消息
@@ -150,6 +158,7 @@ class IMController extends GetxController
   @override
   void onConversationsUpdate() {
     Logger().info('onConversationsUpdate');
+    setShouldGetConversations(value: true);
     conversationListController.silentRefresh();
   }
 
@@ -163,12 +172,12 @@ class IMController extends GetxController
   Future<bool> signInEaseMod() async {
     if (accountAvailable) {
       try {
-        await EMClient.getInstance.login(
+        final _imId = await EMClient.getInstance.login(
           imAuth.userId!,
           imAuth.password!,
         );
-        isSignIn(EMClient.getInstance.isLoginBefore);
-        return true;
+        _isSignIn(EMClient.getInstance.isLoginBefore);
+        return _imId != null;
       } on EMError catch (error, stackTrace) {
         Logger().debug(
           'signInEaseMod',
@@ -182,7 +191,7 @@ class IMController extends GetxController
 
   /// 退出环信
   Future<bool> signOutEaseMod() async {
-    isSignIn(false);
+    _isSignIn(false);
     try {
       return (await EMClient.getInstance.logout()) ?? false;
     } catch (error, stackTrace) {
@@ -195,9 +204,16 @@ class IMController extends GetxController
     return false;
   }
 
+  /// 设置是否需要更新会话列表
+  void setShouldGetConversations({bool value = false}) {
+    if (value != _shouldGetConversations) {
+      _shouldGetConversations = value;
+    }
+  }
+
   /// 获取会话详情缓存键
   String getConversationInfoCacheKey(String id) {
-    return 'im_conversation_info_of_$id';
+    return 'IM_CONVERSATION_INFO_OF_$id';
   }
 
   /// 获取内存 [conversationInfoList] 会话详情
@@ -236,15 +252,34 @@ class IMController extends GetxController
   //   }
   // }
 
+  /// 获取会话列表结果
+  DSListRequestNetworkResult<IMConversationEntity> _getConversationsResult(
+      int pageIndex) {
+    return DSListRequestNetworkResult<IMConversationEntity>(
+      noMore: pageIndex != 1,
+      data: pageIndex != 1 ? null : conversations,
+    );
+  }
+
   /// 获取会话列表
   Future<DSListRequestNetworkResult<IMConversationEntity>> getConversations(
-      int pageIndex) async {
+      [int pageIndex = 1]) async {
+    if (!_shouldGetConversations) {
+      return _getConversationsResult(pageIndex);
+    }
+    if (!isSignIn || !isConnected) {
+      final _result = await signInEaseMod();
+      if (!_result) {
+        return _getConversationsResult(pageIndex);
+      }
+    }
     if (pageIndex == 1) {
       try {
         // 获取环信会话列表
-        final _emList =
-            await EMClient.getInstance.chatManager.loadAllConversations();
+        final _emList = await EMClient.getInstance.chatManager
+            .loadAllConversations(); // getConversationsFromServer
         // 新的会话列表
+        final _conversationMap = <String, IMConversationEntity>{};
         final _nextConversations = <IMConversationEntity>[];
         // 新的会话详情列表
         final _nextConversationInfoList = <GetImChatListResponseData>[];
@@ -256,13 +291,13 @@ class IMController extends GetxController
             final _info = getConversationInfoById(_item.id);
             // 若缓存的会话详情存在，则不从服务器获取
             if (_info != null) {
-              _nextConversations.add(IMConversationEntity(
+              _conversationMap[_item.id] = IMConversationEntity(
                 id: _item.id,
                 type: EMConversation.typeToInt(_item.type),
                 emcType: _item.type,
                 conversation: _item,
                 info: _info,
-              ));
+              );
               continue;
             }
             _params.add(<String, dynamic>{
@@ -271,38 +306,44 @@ class IMController extends GetxController
             });
           }
         }
+        // 从服务器获取会话详情列表
+        List<GetImChatListResponseData> _imConversations = [];
         if (_params.isNotEmpty) {
-          // 从服务器获取会话详情列表
-          final _imConversations =
-              await getIMConversations(json.encode(_params));
-          for (final _item in _imConversations) {
-            final _id = _item.id ?? _item.groupId;
-            if (_id != null) {
-              final _em =
-                  _emList.firstWhereOrNull((element) => element.id == _id);
-              if (_em != null) {
-                /// 缓存
-                const ApiClientResult<GetImChatListResponseData>()
-                    .toCache(cacheKey: getConversationInfoCacheKey(_id));
-                _nextConversationInfoList.add(_item);
-                _nextConversations.add(IMConversationEntity(
-                  id: _em.id,
-                  type: EMConversation.typeToInt(_em.type),
-                  emcType: _em.type,
-                  conversation: _em,
-                  info: _item,
-                ));
-              }
+          _imConversations = await getIMConversations(json.encode(_params));
+        }
+        // 生成会话列表
+        for (final _e in _emList) {
+          if (_e.id != '' && _e.type != null) {
+            // 复用
+            if (_conversationMap[_e.id] != null) {
+              _nextConversations.add(_conversationMap[_e.id]!);
+              continue;
             }
+            // 查找服务器返回的会话详情列表
+            final _c = _imConversations
+                .firstWhereOrNull((e) => e.id == _e.id || e.groupId == _e.id);
+            // 若存在则缓存
+            if (_c != null) {
+              /// 缓存
+              ApiClientResult<GetImChatListResponseData>(data: _c)
+                  .toCache(cacheKey: getConversationInfoCacheKey(_e.id));
+              _nextConversationInfoList.add(_c);
+            }
+            // 添加会话列表
+            _nextConversations.add(
+              IMConversationEntity(
+                id: _e.id,
+                type: EMConversation.typeToInt(_e.type),
+                emcType: _e.type,
+                conversation: _e,
+                info: _c,
+              ),
+            );
           }
         }
         // 更新
         _conversations.assignAll(_nextConversations);
         _conversationInfoList.addAll(_nextConversationInfoList);
-        // 返回
-        return DSListRequestNetworkResult<IMConversationEntity>(
-          data: conversations,
-        );
       } on EMError catch (error, stackTrace) {
         Logger().debug(
           'getConversations',
@@ -311,8 +352,13 @@ class IMController extends GetxController
         );
       }
     }
-    return DSListRequestNetworkResult<IMConversationEntity>(
-      noMore: true,
-    );
+    setShouldGetConversations();
+    return _getConversationsResult(pageIndex);
+  }
+
+  /// 刷新会话列表
+  Future<void> refreshConversations() async {
+    setShouldGetConversations(value: true);
+    conversationListController.silentRefresh();
   }
 }

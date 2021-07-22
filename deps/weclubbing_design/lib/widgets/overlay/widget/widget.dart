@@ -60,35 +60,3 @@ class _DSOverlayProxyInitStateState extends State<DSOverlayProxyInitState> {
     return widget.child;
   }
 }
-
-///
-// class DSOverlayProxyDispose extends StatefulWidget {
-//   ///
-//   final Widget child;
-//
-//   ///
-//   final VoidCallback disposeCallback;
-//
-//   ///
-//   const DSOverlayProxyDispose({
-//     Key? key,
-//     required this.disposeCallback,
-//     required this.child,
-//   }) : super(key: key);
-//
-//   @override
-//   _DSOverlayProxyDisposeState createState() => _DSOverlayProxyDisposeState();
-// }
-//
-// class _DSOverlayProxyDisposeState extends State<DSOverlayProxyDispose> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return widget.child;
-//   }
-//
-//   @override
-//   void dispose() {
-//     widget.disposeCallback();
-//     super.dispose();
-//   }
-// }

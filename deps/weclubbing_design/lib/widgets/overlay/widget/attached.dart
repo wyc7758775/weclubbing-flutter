@@ -5,12 +5,13 @@ part of 'widget.dart';
 /// 使用该类默认是以Offset(0,app导航栏高度)为原点
 class DSOverlayPositionDelegate extends SingleChildLayoutDelegate {
   ///
-  DSOverlayPositionDelegate({
+  const DSOverlayPositionDelegate({
     required this.target,
     required this.verticalOffset,
     required this.horizontalOffset,
     this.enableSafeArea = true,
     DSOverlayPreferDirection? preferDirection,
+    this.forceDirection = false,
   }) : preferDirection = preferDirection ?? DSOverlayPreferDirection.topCenter;
 
   ///
@@ -28,6 +29,9 @@ class DSOverlayPositionDelegate extends SingleChildLayoutDelegate {
   ///
   final DSOverlayPreferDirection preferDirection;
 
+  ///
+  final bool forceDirection;
+
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
       constraints.loosen();
@@ -43,6 +47,7 @@ class DSOverlayPositionDelegate extends SingleChildLayoutDelegate {
       verticalOffset: verticalOffset,
       horizontalOffset: horizontalOffset,
       preferDirection: preferDirection,
+      forceDirection: forceDirection,
     );
   }
 
@@ -50,7 +55,8 @@ class DSOverlayPositionDelegate extends SingleChildLayoutDelegate {
   bool shouldRelayout(DSOverlayPositionDelegate oldDelegate) {
     return target != oldDelegate.target ||
         verticalOffset != oldDelegate.verticalOffset ||
-        preferDirection != oldDelegate.preferDirection;
+        preferDirection != oldDelegate.preferDirection ||
+        forceDirection != oldDelegate.forceDirection;
   }
 }
 
@@ -63,6 +69,7 @@ Offset DSOverlayPositionBox({
   required Rect containerRect,
   required Rect targetRect,
   required DSOverlayPreferDirection preferDirection,
+  bool forceDirection = false,
   double verticalOffset = 0.0,
   double horizontalOffset = 0.0,
 }) {
@@ -98,62 +105,67 @@ Offset DSOverlayPositionBox({
 
   String direction;
 
-  // 判断主方向，index由小到大
-  if (preferDirection.toString().contains('.top')) {
-    direction = canPlaceTop() ? "top" : "bottom";
-  } else if (preferDirection.toString().contains('.bottom')) {
-    direction = canPlaceBottom() ? "bottom" : "top";
-  } else if (preferDirection.toString().contains('.left')) {
-    direction = canPlaceLeft() ? "left" : "right";
-  } else {
-    direction = canPlaceRight() ? "right" : "left";
-  }
+  if (!forceDirection) {
+    // 判断主方向，index由小到大
+    if (preferDirection.toString().contains('.top')) {
+      direction = canPlaceTop() ? "top" : "bottom";
+    } else if (preferDirection.toString().contains('.bottom')) {
+      direction = canPlaceBottom() ? "bottom" : "top";
+    } else if (preferDirection.toString().contains('.left')) {
+      direction = canPlaceLeft() ? "left" : "right";
+    } else {
+      direction = canPlaceRight() ? "right" : "left";
+    }
 
-  // 判断对齐方向
-  String _direction = preferDirection.toString().split('.').last;
-  if (preferDirection.toString().contains('.top') ||
-      preferDirection.toString().contains('.bottom')) {
-    _direction = _direction.replaceAll("top", "").replaceAll("bottom", "");
-    switch (_direction) {
-      case "Left":
-        direction += canPlaceRight(extraSpace: targetRect.width)
-            ? "Left"
-            : canPlaceLeft(extraSpace: targetRect.width)
-                ? "Right"
-                : "Center";
-        break;
-      case "Center":
-        direction += "Center";
-        break;
-      case "Right":
-        direction += canPlaceLeft(extraSpace: targetRect.width)
-            ? "Right"
-            : canPlaceRight(extraSpace: targetRect.width)
-                ? "Left"
-                : "Center";
-        break;
+    // 判断对齐方向
+    String _direction = preferDirection.toString().split('.').last;
+    if (preferDirection.toString().contains('.top') ||
+        preferDirection.toString().contains('.bottom')) {
+      _direction = _direction.replaceAll("top", "").replaceAll("bottom", "");
+
+      switch (_direction) {
+        case "Left":
+          direction += canPlaceRight(extraSpace: targetRect.width)
+              ? "Left"
+              : canPlaceLeft(extraSpace: targetRect.width)
+                  ? "Right"
+                  : "Center";
+          break;
+        case "Center":
+          direction += "Center";
+          break;
+        case "Right":
+          direction += canPlaceLeft(extraSpace: targetRect.width)
+              ? "Right"
+              : canPlaceRight(extraSpace: targetRect.width)
+                  ? "Left"
+                  : "Center";
+          break;
+      }
+    } else {
+      _direction = _direction.replaceAll("left", "").replaceAll("right", "");
+      switch (_direction) {
+        case "Top":
+          direction += canPlaceBottom(extraSpace: targetRect.height)
+              ? "Top"
+              : canPlaceTop(extraSpace: targetRect.height)
+                  ? "Bottom"
+                  : "Center";
+          break;
+        case "Center":
+          direction += "Center";
+          break;
+        case "Bottom":
+          direction += canPlaceTop(extraSpace: targetRect.height)
+              ? "Bottom"
+              : canPlaceBottom(extraSpace: targetRect.height)
+                  ? "Top"
+                  : "Center";
+          break;
+      }
     }
   } else {
-    _direction = _direction.replaceAll("left", "").replaceAll("right", "");
-    switch (_direction) {
-      case "Top":
-        direction += canPlaceBottom(extraSpace: targetRect.height)
-            ? "Top"
-            : canPlaceTop(extraSpace: targetRect.height)
-                ? "Bottom"
-                : "Center";
-        break;
-      case "Center":
-        direction += "Center";
-        break;
-      case "Bottom":
-        direction += canPlaceTop(extraSpace: targetRect.height)
-            ? "Bottom"
-            : canPlaceBottom(extraSpace: targetRect.height)
-                ? "Top"
-                : "Center";
-        break;
-    }
+    direction = preferDirection.toString().split('.').last;
   }
 
   /// 计算偏移

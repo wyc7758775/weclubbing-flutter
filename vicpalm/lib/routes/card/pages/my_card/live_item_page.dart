@@ -85,7 +85,7 @@ class _LiveItemPageState extends State<LiveItemPage>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-                    StaggeredItemPage(),
+                    // StaggeredItemPage(),
                     Text(
                       "直播",
                       style: TextStyle(

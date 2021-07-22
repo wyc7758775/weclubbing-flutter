@@ -127,7 +127,9 @@ class AddressBookPage extends GetView<AddressBookController> {
                             ? Icons.arrow_drop_up
                             : Icons.arrow_drop_down
                         : Icons.unfold_more_outlined,
-                    size: 20,
+                    size: index == _addressBookController.currentFilterIndex
+                        ? 22
+                        : 14,
                     color: index == _addressBookController.currentFilterIndex
                         ? DSColors.black
                         : DSColors.color_858C96,

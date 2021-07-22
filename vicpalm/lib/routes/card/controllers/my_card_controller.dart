@@ -1,10 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class MyCardController extends GetxController {
+class MyCardController extends GetxController with CardService {
   /// 初始化
   MyCardController();
+
+  final _myCardRepository = MyCardRepository();
 
   /// 筛选栏的高度
   final _dropDownMenuTop = 0.0.obs;
@@ -174,5 +182,43 @@ class MyCardController extends GetxController {
       filterLists[i]["index"] = -1;
       filterLists.assignAll(filterLists.toList());
     }
+  }
+
+  /// 跳转到数据分析
+  void jumpDataAnalysis() {
+    Get.toNamed<dynamic>(CardPageKeys.dataAnalysis);
+  }
+
+  /// 跳转到经营点
+  void jumpOperatingPoint() {
+    Get.toNamed<dynamic>(CardPageKeys.operatingPoint);
+  }
+
+  /// 跳转到名片详情
+  void jumpCardDetails() {
+    Get.toNamed<dynamic>(CardPageKeys.cardDetails);
+  }
+
+  /// 获取名片列表
+  Future<DSListRequestNetworkResult<GetMyCardResponseData>> getMyCards(
+      int index) async {
+    const int limit = 20;
+    final int skip = (index - 1) * limit;
+
+    try {
+      final result = await getMyCardsByFilter(
+          skip: skip.toString(), limit: limit.toString());
+      return DSListRequestNetworkResult<GetMyCardResponseData>(data: result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMyCards',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return DSListRequestNetworkResult<GetMyCardResponseData>(
+      noMore: true,
+    );
   }
 }

@@ -15,6 +15,27 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.1.0"
+  amap_flutter_base:
+    dependency: transitive
+    description:
+      name: amap_flutter_base
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.0.0"
+  amap_flutter_location:
+    dependency: "direct main"
+    description:
+      name: amap_flutter_location
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.0.0"
+  amap_flutter_map:
+    dependency: "direct main"
+    description:
+      name: amap_flutter_map
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.0.1"
   analyzer:
     dependency: transitive
     description:

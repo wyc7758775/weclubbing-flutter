@@ -55,6 +55,7 @@ class DSToast extends StatelessWidget {
   static DSOverlayFutureFunc show({
     /// [DSToastWidget]
     DSToastType? type = DSToastType.text,
+    AlignmentGeometry? align,
     DSToastPosition? position,
     String? text,
     IconData? icon,
@@ -64,20 +65,26 @@ class DSToast extends StatelessWidget {
     DSToastThemeData? toastThemeData,
 
     /// [DSOverlay.showAnimationWidget]
-    DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
-    DSOverlayAnimation? contentAnimation,
-    AlignmentGeometry? align,
-    Color maskColor = Colors.transparent,
-    Duration? duration,
+
+    /// 请看 [DSOverlay.showAnimationWidget]
     Duration animationDuration = DSThemeAnimationDuration,
     Duration animationReverseDuration = DSThemeAnimationDuration,
+    DSOverlayAnimation maskAnimation = DSOverlayFadeAnimation,
+    DSOverlayAnimation? contentAnimation,
+
+    /// 请看[DSOverlay.showEnhancedWidget]
     DSOverlayBackButtonBehavior? backButtonBehavior,
-    bool enableKeyboardSafeArea = true,
-    bool crossPage = true,
-    bool clickClose = false,
+    Duration? duration,
+    Color maskColor = Colors.transparent,
     bool allowClick = true,
-    bool ignoreContentClick = false,
+    bool clickClose = false,
+    bool crossPage = true,
     bool onlyOne = true,
+    bool enableKeyboardSafeArea = true,
+    bool ignoreContentClick = false,
+    DSOverlayFutureFunc? onShowStart,
+    DSOverlayFutureFunc? onShow,
+    DSOverlayFutureFunc? onShowEnd,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
@@ -145,21 +152,27 @@ class DSToast extends StatelessWidget {
     }
 
     return DSOverlay.showAnimationWidget(
+      /// 请看 [DSOverlay.showAnimationWidget]
       builder: _builder,
-      groupKey: toastKey,
-      maskAnimation: maskAnimation,
-      contentAnimation: _contentAnimation,
-      maskColor: maskColor,
-      backButtonBehavior: _backButtonBehavior,
-      duration: _duration,
       animationDuration: animationDuration,
       animationReverseDuration: animationReverseDuration,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      crossPage: crossPage,
-      clickClose: clickClose,
+      maskAnimation: maskAnimation,
+      contentAnimation: _contentAnimation,
+
+      /// 请看[DSOverlay.showEnhancedWidget]
+      groupKey: toastKey,
+      backButtonBehavior: _backButtonBehavior,
+      duration: _duration,
+      maskColor: maskColor,
       allowClick: _allowClick,
-      ignoreContentClick: ignoreContentClick,
+      clickClose: clickClose,
+      crossPage: crossPage,
       onlyOne: onlyOne,
+      enableKeyboardSafeArea: enableKeyboardSafeArea,
+      ignoreContentClick: ignoreContentClick,
+      onShowStart: onShowStart,
+      onShow: onShow,
+      onShowEnd: onShowEnd,
       onCloseStart: onCloseStart,
       onClose: onClose,
       onCloseEnd: onCloseEnd,

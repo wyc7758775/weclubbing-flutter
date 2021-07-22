@@ -29,6 +29,7 @@ class DSThemeData with Diagnosticable {
     DSBubbleThemeData? bubbleThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
+    DSDropdownMenuThemeData? dropdownMenuThemeData,
     DSPopoverThemeData? popoverThemeData,
     DSCollapseThemeData? collapseThemeData,
     DSNoticeBarThemeData? noticeBarThemeData,
@@ -70,6 +71,8 @@ class DSThemeData with Diagnosticable {
       bubbleThemeData: bubbleThemeData ?? DSThemeData.light().bubbleThemeData,
       gridThemeData: gridThemeData ?? DSThemeData.light().gridThemeData,
       tagThemeData: tagThemeData ?? DSThemeData.light().tagThemeData,
+      dropdownMenuThemeData:
+          dropdownMenuThemeData ?? DSThemeData.light().dropdownMenuThemeData,
       popoverThemeData:
           popoverThemeData ?? DSThemeData.light().popoverThemeData,
       collapseThemeData:
@@ -111,6 +114,7 @@ class DSThemeData with Diagnosticable {
     required this.bubbleThemeData,
     required this.gridThemeData,
     required this.tagThemeData,
+    required this.dropdownMenuThemeData,
     required this.popoverThemeData,
     required this.collapseThemeData,
     required this.noticeBarThemeData,
@@ -195,6 +199,9 @@ class DSThemeData with Diagnosticable {
   /// 标签主题
   final DSTagThemeData tagThemeData;
 
+  /// 下拉菜单主题
+  final DSDropdownMenuThemeData dropdownMenuThemeData;
+
   /// 气泡弹框主题
   final DSPopoverThemeData popoverThemeData;
 
@@ -239,6 +246,7 @@ class DSThemeData with Diagnosticable {
         bubbleThemeData: const DSBubbleThemeData.light(),
         gridThemeData: const DSGridThemeData.light(),
         tagThemeData: const DSTagThemeData.light(),
+        dropdownMenuThemeData: const DSDropdownMenuThemeData.light(),
         popoverThemeData: const DSPopoverThemeData.light(),
         collapseThemeData: const DSCollapseThemeData.light(),
         noticeBarThemeData: const DSNoticeBarThemeData.light(),
@@ -274,6 +282,7 @@ class DSThemeData with Diagnosticable {
         bubbleThemeData: const DSBubbleThemeData.dark(),
         gridThemeData: const DSGridThemeData.dark(),
         tagThemeData: const DSTagThemeData.dark(),
+        dropdownMenuThemeData: const DSDropdownMenuThemeData.dark(),
         popoverThemeData: const DSPopoverThemeData.dark(),
         collapseThemeData: const DSCollapseThemeData.dark(),
         noticeBarThemeData: const DSNoticeBarThemeData.dark(),
@@ -313,6 +322,7 @@ class DSThemeData with Diagnosticable {
     DSBubbleThemeData? bubbleThemeData,
     DSGridThemeData? gridThemeData,
     DSTagThemeData? tagThemeData,
+    DSDropdownMenuThemeData? dropdownMenuThemeData,
     DSPopoverThemeData? popoverThemeData,
     DSCollapseThemeData? collapseThemeData,
     DSStepperThemeData? stepperThemeData,
@@ -347,6 +357,8 @@ class DSThemeData with Diagnosticable {
       bubbleThemeData: bubbleThemeData ?? this.bubbleThemeData,
       gridThemeData: gridThemeData ?? this.gridThemeData,
       tagThemeData: tagThemeData ?? this.tagThemeData,
+      dropdownMenuThemeData:
+          dropdownMenuThemeData ?? this.dropdownMenuThemeData,
       popoverThemeData: popoverThemeData ?? this.popoverThemeData,
       collapseThemeData: collapseThemeData ?? this.collapseThemeData,
       noticeBarThemeData: noticeBarThemeData ?? this.noticeBarThemeData,
@@ -402,6 +414,8 @@ class DSThemeData with Diagnosticable {
           DSBubbleThemeData.lerp(a.bubbleThemeData, b.bubbleThemeData, t),
       gridThemeData: DSGridThemeData.lerp(a.gridThemeData, b.gridThemeData, t),
       tagThemeData: DSTagThemeData.lerp(a.tagThemeData, b.tagThemeData, t),
+      dropdownMenuThemeData: DSDropdownMenuThemeData.lerp(
+          a.dropdownMenuThemeData, b.dropdownMenuThemeData, t),
       popoverThemeData:
           DSPopoverThemeData.lerp(a.popoverThemeData, b.popoverThemeData, t),
       collapseThemeData:
@@ -450,6 +464,7 @@ class DSThemeData with Diagnosticable {
         other.bubbleThemeData == bubbleThemeData &&
         other.gridThemeData == gridThemeData &&
         other.tagThemeData == tagThemeData &&
+        other.dropdownMenuThemeData == dropdownMenuThemeData &&
         other.popoverThemeData == popoverThemeData &&
         other.collapseThemeData == collapseThemeData &&
         other.stepperThemeData == stepperThemeData &&
@@ -484,6 +499,7 @@ class DSThemeData with Diagnosticable {
       bubbleThemeData,
       gridThemeData,
       tagThemeData,
+      dropdownMenuThemeData,
       popoverThemeData,
       collapseThemeData,
       noticeBarThemeData,
@@ -581,6 +597,10 @@ class DSThemeData with Diagnosticable {
         defaultValue: defaultData.gridThemeData, level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSTagThemeData>('tagThemeData', tagThemeData,
         defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+    properties.add(EnumProperty<DSDropdownMenuThemeData>(
+        'dropdownMenuThemeData', dropdownMenuThemeData,
+        defaultValue: defaultData.dropdownMenuThemeData,
+        level: DiagnosticLevel.debug));
     properties.add(EnumProperty<DSPopoverThemeData>(
         'popoverThemeData', popoverThemeData,
         defaultValue: defaultData.popoverThemeData,
