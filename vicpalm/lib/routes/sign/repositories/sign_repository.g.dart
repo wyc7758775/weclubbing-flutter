@@ -34,6 +34,62 @@ class _SignApis implements SignApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<SignInResponseData>> signInWechat(
+      appId, openId, unionId, phone, key) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'appId': appId,
+      r'openId': openId,
+      r'unionId': unionId,
+      r'phone': phone,
+      r'key': key
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<SignInResponseData>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/miniprogram/login',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<SignInResponseData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<SignInOpenIdResponseEntityEntity>> getOpenId(
+      code) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'code': code};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<SignInOpenIdResponseEntityEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/wechat/authorization_app',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<SignInOpenIdResponseEntityEntity>.fromJson(
+        _result.data!);
+    return value;
+  }
+
+  @override
+  Future<void> signBindingPhone(phone, captcha, key) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'phone': phone,
+      r'captcha': captcha,
+      r'key': key
+    };
+    final _data = <String, dynamic>{};
+    await _dio.fetch<void>(_setStreamType<void>(
+        Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+            .compose(_dio.options, '/remote/valid/phone/wechat',
+                queryParameters: queryParameters, data: _data)
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    return null;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
