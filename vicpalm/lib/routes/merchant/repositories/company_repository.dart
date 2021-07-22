@@ -1,0 +1,61 @@
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
+
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+
+part 'company_repository.g.dart';
+/// 请求
+class CompanyRepository extends _CompanyApis {
+  /// 构造
+  CompanyRepository() : super(ApiClient());
+
+
+  void get(){
+
+  }
+}
+
+/// 用户模块相关接口
+@RestApi()
+abstract class CompanyApis {
+  /// 构造
+  factory CompanyApis(Dio dio) = _CompanyApis;
+
+  /// 获取企业详情
+  @GET("/remote/merchant/info")
+  Future<ApiClientResult<CompanyInfo>> getCompanyInfo(
+      /// 商品代码
+      @Query("merchantCode") String merchantCode,
+      );
+
+  /// 获取企业配置
+  @GET("/remote/biz/merchant/config/value/merchantConfig")
+  Future<ApiClientResult<List<CompanyInfoConfig>>> getCompanyConfig(
+      /// 商品代码
+      @Query("merchantCode") String merchantCode,
+      );
+
+  /// 获取企业配置
+  @GET("/remote/merchant/status")
+  Future<ApiClientResult<CompanyStatus>> getCompanyStatus(
+      /// 商品代码
+      @Query("merchantCode") String merchantCode,
+      );
+
+  /// 动态分类列表
+  @GET("/remote/biz/user/merchant/news/published/type/list")
+  Future<ApiClientResult<List<CompanyNewsType>>> getCompanyNewsTypeList(
+      /// 商品代码
+      @Query("merchantCode") String merchantCode,
+      );
+
+  /// 动态分类
+  @GET("/remote/biz/user/merchant/news/published/type/list")
+  Future<ApiClientResult<List<CompanyNewsType>>> getCompanyNewsList(
+      /// 商品代码
+      @Query("merchantCode") String merchantCode,
+      );
+
+}

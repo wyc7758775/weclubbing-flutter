@@ -1,0 +1,137 @@
+import 'dart:convert';
+
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+
+
+/// 数据层服务
+mixin CompanyService {
+
+  final _companyRepository = CompanyRepository();
+
+  final _companyMap = <String, CompanyInfo>{}.obs;
+
+  /// 获取商品池
+  Map<String,CompanyInfo> get companyMap => _companyMap;
+
+  /// 获取商品信息
+  Future<CompanyInfo> getCompanyInfoFromRemote(
+      String merchantCode) async {
+
+    CompanyInfo _resultData = CompanyInfo();
+    
+    try{
+      final _companyResult = await _companyRepository.getCompanyInfo(merchantCode);
+
+      if(_companyResult.data != null && _companyResult.result){
+
+        _resultData = _companyResult.data!;
+
+        // Map<String,dynamic>? map = _companyResult.data;
+        //
+        // if(map != null){
+        //   _resultData = CompanyInfo().fromJson(map);
+        // }
+        
+        final _companyConfig = await _companyRepository.getCompanyConfig(merchantCode);
+
+        // if(_companyConfig.data != null && _companyConfig.result){
+        // }
+        if(_companyConfig.isDataValid){
+          _resultData.companyInfoConfig = _companyConfig.data!;
+        }
+
+        final _companyStatus = await _companyRepository.getCompanyStatus(merchantCode);
+
+        if(_companyStatus.data != null && _companyStatus.result){
+          _resultData.companyStatus = _companyStatus.data!;
+        }
+      }
+
+      // _companyMap.assign(merchantCode, _resultData);
+      _companyMap[merchantCode] = _resultData;
+
+      cacheCompanyInfoMap();
+
+    }catch(error, stackTrace){
+      Logger().debug(
+        'getCompanyInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return _resultData;
+
+  }
+
+  /// 缓存商品池
+  bool cacheCompanyInfoMap(){
+    try {
+      return MMKVStorage().setString(
+        CompanyCacheKeys.companyInfoCacheKey,
+        _companyMap.toJson().toString(),
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cacheCompanyInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 获取缓存商品池
+  bool getCacheCompanyInfoMap(){
+
+    try {
+      // 从缓存获取
+      final jsonString =
+      MMKVStorage().getString(CompanyCacheKeys.companyInfoCacheKey);
+      // 序列化
+      if (jsonString != null) {
+
+        final Map<String, dynamic> temp = json.decode(jsonString) as Map<String,dynamic>;
+
+        temp.keys.map((String key){
+
+          final CompanyInfo company = CompanyInfo().fromJson(temp[key] as Map<String, dynamic>);
+
+          _companyMap[key] = company;
+        });
+
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCachedCompanyInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
+    }
+
+    return true;
+
+  }
+
+  /// 清除缓存的商品信息
+  bool clearCachedCompanyInfo() {
+    try {
+      MMKVStorage().removeValue(CompanyCacheKeys.companyInfoCacheKey);
+      return true;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'clearCachedCompanyInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+}
