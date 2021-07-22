@@ -60,7 +60,7 @@ class MemberManagerPage extends GetView<dynamic> {
         children: [
           Expanded(
               child: ListView.separated(
-                  padding: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(top: 10,left: 12,right: 12),
                   itemCount: list.length,
                   separatorBuilder: (context, index) {
                     return Container(
@@ -74,7 +74,7 @@ class MemberManagerPage extends GetView<dynamic> {
                       _getMoreData(index);
                     }
 
-                    return MemberCell(cell_index: index,memberType: MemberType.Merchant,);
+                    return MemberCell(cell_index: index,memberType: MemberType.Customer,);
                     //Text("${index}");
                   })),
 
