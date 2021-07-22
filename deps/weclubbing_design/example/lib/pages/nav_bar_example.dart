@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -13,13 +14,13 @@ class NavBarExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DSNavBar(
-        titleText: 'NavBar 导航栏',
-      ),
-      body: CustomScrollView(
+      body: EasyRefresh.custom(
+        onRefresh: () async {},
+        onLoad: () async {},
         slivers: [
           DSSliverNavBar(
             titleText: '默认(sliver)',
+            showSafeArea: true,
             background: Container(
               width: double.infinity,
               height: 200,
@@ -39,7 +40,10 @@ class NavBarExample extends StatelessWidget {
             toolbarActiveIconColor: Colors.black,
           ),
           SliverToBoxAdapter(
-            child: const DSNavBar(titleText: 'NavBar 导航栏'),
+            child: const DSNavBar(
+              titleText: 'NavBar 导航栏',
+              primary: false,
+            ),
           ),
           SliverToBoxAdapter(
             child: SizedBox(width: double.infinity, height: 1000),

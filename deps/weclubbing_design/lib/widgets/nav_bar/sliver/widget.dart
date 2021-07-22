@@ -149,7 +149,6 @@ class ExtendedSliverAppbar extends StatelessWidget {
   const ExtendedSliverAppbar({
     this.toolbarBuilder,
     this.background,
-    this.statusbarHeight,
     this.toolbarHeight,
     this.onBuild,
   });
@@ -163,25 +162,13 @@ class ExtendedSliverAppbar extends StatelessWidget {
   /// Height of Toolbar. Default value : kToolbarHeight
   final double? toolbarHeight;
 
-  /// Height of Statusbar. Default value : MediaQuery.of(context).padding.top
-  final double? statusbarHeight;
-
   /// Call when re-build on scroll.
   final ExtendedSliverAppbarBuildCallback? onBuild;
 
   @override
   Widget build(BuildContext context) {
-    final SafeArea? safeArea =
-        context.findAncestorWidgetOfExactType<SafeArea>();
-    double? statusbarHeight = this.statusbarHeight;
     final double toolbarHeight = this.toolbarHeight ?? kToolbarHeight;
-    if (statusbarHeight == null && (safeArea == null || !safeArea.top)) {
-      statusbarHeight = MediaQuery.of(context).padding.top;
-    }
-    statusbarHeight ??= 0;
-    final Widget toolbar = SizedBox(
-      height: toolbarHeight + statusbarHeight,
-    );
+    final Widget toolbar = SizedBox(height: toolbarHeight);
 
     return SliverPinnedPersistentHeader(
       delegate: _ExtendedSliverAppbarDelegate(
@@ -189,7 +176,6 @@ class ExtendedSliverAppbar extends StatelessWidget {
         maxExtentProtoType: background ?? toolbar,
         toolbarBuilder: toolbarBuilder,
         background: background,
-        statusbarHeight: statusbarHeight,
         toolbarHeight: toolbarHeight,
         onBuild: onBuild,
       ),
@@ -204,7 +190,6 @@ class _ExtendedSliverAppbarDelegate
     required Widget maxExtentProtoType,
     this.toolbarBuilder,
     this.background,
-    this.statusbarHeight,
     this.toolbarHeight,
     this.onBuild,
   }) : super(
@@ -221,9 +206,6 @@ class _ExtendedSliverAppbarDelegate
   /// Height of Toolbar. Default value : kToolbarHeight
   final double? toolbarHeight;
 
-  /// Height of Statusbar. Default value : MediaQuery.of(context).padding.top
-  final double? statusbarHeight;
-
   /// Call when re-build on scroll.
   final ExtendedSliverAppbarBuildCallback? onBuild;
 
@@ -236,9 +218,8 @@ class _ExtendedSliverAppbarDelegate
     bool overlapsContent,
   ) {
     onBuild?.call(context, shrinkOffset, minExtent, maxExtent, overlapsContent);
-    final Widget toolbar = Container(
-      height: toolbarHeight! + statusbarHeight!,
-      padding: EdgeInsets.only(top: statusbarHeight!),
+    final Widget toolbar = SizedBox(
+      height: toolbarHeight,
       child: toolbarBuilder != null
           ? toolbarBuilder!(
               context, shrinkOffset, minExtent, maxExtent, overlapsContent)
@@ -278,7 +259,6 @@ class _ExtendedSliverAppbarDelegate
             oldDelegate.maxExtentProtoType != maxExtentProtoType ||
             oldDelegate.toolbarBuilder != toolbarBuilder ||
             oldDelegate.background != background ||
-            oldDelegate.statusbarHeight != statusbarHeight ||
             oldDelegate.toolbarHeight != toolbarHeight ||
             oldDelegate.onBuild != onBuild);
   }
