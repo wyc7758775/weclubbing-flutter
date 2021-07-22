@@ -18,9 +18,9 @@ abstract class ShoppingCartApis {
   factory ShoppingCartApis(Dio dio) = _ShoppingCartApis;
 
   /// 获取购物车
-  @GET("/order/cart/list")
+  @GET("/order/cart/listCart")
   Future<ShoppingCartResponse> getCartList(
-    /// 用户_spp
-    @Query("_spp") String _spp,
+    /// 用户id
+    @Query("_spi") String _spi,
   );
 }

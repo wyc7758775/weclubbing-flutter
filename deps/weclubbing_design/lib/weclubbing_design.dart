@@ -11,6 +11,7 @@ export 'widgets/color_scheme/color_scheme.dart';
 export 'widgets/datetime_picker/datetime_picker.dart';
 export 'widgets/dialog/dialog.dart';
 export 'widgets/divider/divider.dart';
+export 'widgets/dropdown_menu/dropdown_menu.dart';
 export 'widgets/grid/grid.dart';
 export 'widgets/icon/icon.dart';
 export 'widgets/image/image.dart';

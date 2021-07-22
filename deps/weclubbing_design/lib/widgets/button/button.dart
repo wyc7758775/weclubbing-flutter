@@ -267,6 +267,7 @@ class DSButton extends StatelessWidget {
       primaryColor = buttonThemeData.buttonPlainColor;
       fontColor = buttonThemeData.buttonPlainColor;
       backgroundColor = buttonThemeData.buttonPlainBackgroundColor;
+      highlightColor = buttonThemeData.buttonNormalTypeHighlightColor;
     }
 
     if (!enable) {

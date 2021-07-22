@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
@@ -295,7 +296,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
               ),
               DSTouchable(
-                  onPress: () {},
+                  onPress: () {
+                    Get.to<dynamic>(() => ShoppingCart());
+                  },
                   child: Row(
                     children: [
                       DSText(
@@ -615,7 +618,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: DSColors.color_F8,width: 10),bottom: BorderSide(color: DSColors.color_F8,width: 10)),
+        border: Border(
+            top: BorderSide(color: DSColors.color_F8, width: 10),
+            bottom: BorderSide(color: DSColors.color_F8, width: 10)),
       ),
       height: 76,
       child: Row(
@@ -716,7 +721,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     DSTouchable(
-                      onPress: (){
+                      onPress: () {
                         Get.to<dynamic>(CompanyDetails());
                       },
                       child: Column(
@@ -749,8 +754,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                         ),
                         DSText(
                           data: "联系",
-                          style: TextStyle(
-                              color: DSColors.color_9E, fontSize: 10),
+                          style:
+                              TextStyle(color: DSColors.color_9E, fontSize: 10),
                         )
                       ],
                     ),
@@ -766,8 +771,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                         ),
                         DSText(
                           data: "收藏",
-                          style: TextStyle(
-                              color: DSColors.color_9E, fontSize: 10),
+                          style:
+                              TextStyle(color: DSColors.color_9E, fontSize: 10),
                         )
                       ],
                     ),
@@ -801,7 +806,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                         ),
                         Expanded(
                           child: DSTouchable(
-                            onPress: (){
+                            onPress: () {
                               Get.to<dynamic>(const OrderList());
                             },
                             child: Container(

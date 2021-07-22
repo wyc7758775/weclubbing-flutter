@@ -1,6 +1,8 @@
 ---
 dependencies:
   aliyun_oss: ^1.1.0
+  amap_flutter_location: ^2.0.0
+  amap_flutter_map: ^2.0.1
   back_to_desktop:
     path: ../deps/back_to_desktop
   cached_network_image: ^3.0.0
