@@ -95,7 +95,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetSearchExample',
+      name: '/designWidgetSearchExample',
       page: () => module_2.SearchExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -108,7 +108,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetUploaderExample',
+      name: '/designWidgetUploaderExample',
       page: () => module_3.GridExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -121,7 +121,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetDropdownMenuExample',
+      name: '/designWidgetDropdownMenuExample',
       page: () => module_4.DropdownMenuExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -147,7 +147,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetPopoverExample',
+      name: '/designWidgetPopoverExample',
       page: () => module_6.PopoverExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -173,7 +173,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetIndexBarExample',
+      name: '/designWidgetIndexBarExample',
       page: () => module_8.IndexBarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -186,7 +186,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetRadioExample',
+      name: '/designWidgetRadioExample',
       page: () => module_9.RadioExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -199,7 +199,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetCheckboxExample',
+      name: '/designWidgetCheckboxExample',
       page: () => module_10.CheckBoxExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -225,7 +225,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetSidebarExample',
+      name: '/designWidgetSidebarExample',
       page: () => module_12.SidebarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -251,7 +251,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetNoticeBarExample',
+      name: '/designWidgetNoticeBarExample',
       page: () => module_14.NoticeBarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -264,7 +264,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetSwipeExample',
+      name: '/designWidgetSwipeExample',
       page: () => module_15.SwipeExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -277,7 +277,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetTabViewExample',
+      name: '/designWidgetTabViewExample',
       page: () => module_16.TabViewExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -303,7 +303,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetFieldExample',
+      name: '/designWidgetFieldExample',
       page: () => module_18.FieldExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -316,7 +316,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetListExample',
+      name: '/designWidgetListExample',
       page: () => module_19.ListExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -329,7 +329,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetDatetimePickerExample',
+      name: '/designWidgetDatetimePickerExample',
       page: () => module_20.DatetimePickerExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -342,7 +342,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetActionSheetExample',
+      name: '/designWidgetActionSheetExample',
       page: () => module_21.ActionSheetExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -381,7 +381,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetSwitchExample',
+      name: '/designWidgetSwitchExample',
       page: () => module_24.SwitchExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -394,7 +394,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetStepperExample',
+      name: '/designWidgetStepperExample',
       page: () => module_25.StepperExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -420,7 +420,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetDialogExample',
+      name: '/designWidgetDialogExample',
       page: () => module_27.StepsExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -485,7 +485,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetDSCollapseExample',
+      name: '/designWidgetDSCollapseExample',
       page: () => module_32.DSCollapseExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -498,7 +498,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetPickerExample',
+      name: '/designWidgetPickerExample',
       page: () => module_33.PickerExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -524,7 +524,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetGridExample',
+      name: '/designWidgetGridExample',
       page: () => module_35.GridExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -537,7 +537,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetTagExample',
+      name: '/designWidgetTagExample',
       page: () => module_36.TagExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -550,7 +550,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetNavBarExample',
+      name: '/designWidgetNavBarExample',
       page: () => module_37.NavBarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
@@ -563,7 +563,7 @@ class GetXRoutePages {
     ),
 
     get_x.GetPage(
-      name: 'designWidgetTabBarExample',
+      name: '/designWidgetTabBarExample',
       page: () => module_38.TabBarExample(),
       popGesture: true,
       transition: get_x.Transition.cupertino,
