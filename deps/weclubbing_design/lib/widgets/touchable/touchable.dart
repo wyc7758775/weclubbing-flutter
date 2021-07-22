@@ -178,7 +178,7 @@ class DSTouchable extends ButtonStyleButton {
       primaryColor: colorSchemeData.primary,
       disabledColor: colorSchemeData.secondary,
       backgroundColor: Colors.transparent,
-      // highlightColor: Colors.transparent,
+      highlightColor: Colors.transparent,
       shadowColor: Colors.transparent,
       elevation: 0,
       textStyle: themeData.textThemeData.body,
