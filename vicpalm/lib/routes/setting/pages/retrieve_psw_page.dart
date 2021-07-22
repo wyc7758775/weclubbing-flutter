@@ -1,19 +1,15 @@
 
 
 
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/retrieve_psw_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/psw_change_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/retrieve_psw_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 @GetXRouteGetPage(name: SettingPageKeys.pswRetrieve,binding: RetrievePswPageBinding)
 class RetrievePswPage extends GetView<dynamic> {
@@ -26,37 +22,30 @@ class RetrievePswPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:
-      const DSNavBar(title: Text("设置",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
-//       AppBar(
-//         title: const Text("",style: TextStyle(
-//           color: Colors.black,//设置字体颜色
-//           fontSize: 20,//设置字体大小
-//         )),
-//         leading: IconButton(
-//           icon: const Icon(
-//             Icons.arrow_back_ios,
-//             color: Colors.black,
-//           ),
-//           onPressed: () =>
-//               // Navigator.pushAndRemoveUntil<dynamic>(context, MaterialPageRoute<dynamic>(builder: (context) => UserInfoPage()), (route) => route == null),
-//               // Navigator.pop(context, "我是返回值"),
-//             // Navigator.popUntil(context,  ModalRoute.withName('/settingPage')),
-// // Get.back<dynamic>(id: 2),
-// //             Navigator.popUntil(context, ModalRoute.withName("PswChangePageName")),
-// //             Navigator.pushAndRemoveUntil(newRoute, ModalRoute.withName("PswChangePageName")),
-//           Get.back<dynamic>(),
-//           // Navigator.of(context)..pop()..pop();
-//         ),
-//         shadowColor: Colors.white,
-//         backgroundColor: Colors.white,
-//         centerTitle: true,
-//       ),
+      appBar: AppBar(
+        title: const Text("",style: TextStyle(
+          color: Colors.black,//设置字体颜色
+          fontSize: 20,//设置字体大小
+        )),
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios,
+            color: Colors.black,
+          ),
+          onPressed: () =>
+              // Navigator.pushAndRemoveUntil<dynamic>(context, MaterialPageRoute<dynamic>(builder: (context) => UserInfoPage()), (route) => route == null),
+              // Navigator.pop(context, "我是返回值"),
+            // Navigator.popUntil(context,  ModalRoute.withName('/settingPage')),
+// Get.back<dynamic>(id: 2),
+//             Navigator.popUntil(context, ModalRoute.withName("PswChangePageName")),
+//             Navigator.pushAndRemoveUntil(newRoute, ModalRoute.withName("PswChangePageName")),
+          Get.back<dynamic>(),
+          // Navigator.of(context)..pop()..pop();
+        ),
+        shadowColor: Colors.white,
+        backgroundColor: Colors.white,
+        centerTitle: true,
+      ),
       body:
       // Center(
       //   child:
@@ -100,19 +89,12 @@ class RetrievePswPage extends GetView<dynamic> {
                         height: 40,
                         child: ElevatedButton(
                           // color: Colors.blue,
-                          onPressed: (){
+                          onPressed: () =>
                               // Navigator.pop(context, "我是返回值"),
-                            // Get.offAll<dynamic>(SettingPageKeys.setting);
-                            // Get.removeRoute<dynamic>(SettingPageKeys.pswRetrieve);
-                            // Get.offAndToNamed<dynamic>(SettingPageKeys.setting);
-                            Get.back<dynamic>();
-                            Get.back<dynamic>();//Get.offAndToNamed无效返回两个页面，重复Get.back<dynamic>()为了在密码重置成功返回到设置页面
-                            // Get.offAllNamed<dynamic>(SettingPageKeys.setting);
-                            // Get.offAllNamed<dynamic>(CardPageKeys.card);
-                            // Get.toNamed<dynamic>(SettingPageKeys.setting);
 
-                            },
+                            // Get.offAndToNamed<dynamic>(SettingPageKeys.setting),
                             // Navigator.popUntil(context,  ModalRoute.withName(SettingPageKeys.setting)),
+                            Get.offAndToNamed<dynamic>(SettingPageKeys.setting),
                           child: Text(list[index],
                               style: const TextStyle(
                                   color: Colors.white, fontSize: 14.0)),
@@ -145,7 +127,7 @@ class RetrievePswPage extends GetView<dynamic> {
                       onTap:()=> tapAction(index,context),
                       child: Container(
                         color: Colors.white,
-                        height: 48,
+                        height: 46,
                         width:MediaQuery.of(context).size.width,
                         child:
                         Padding(padding: EdgeInsets.only(right: 12),
@@ -161,7 +143,7 @@ class RetrievePswPage extends GetView<dynamic> {
                                     Container(
                                       // margin:EdgeInsets.only(top: 6),
                                       width: MediaQuery.of(context).size.width-24-25-10,
-                                      height:48,
+                                      height:46,
                                       color: Colors.white,
                                       child: index==0?TextField(
                                         controller: TextEditingController(text:list[0]),

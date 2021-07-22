@@ -16,36 +16,20 @@ class NavBarExample extends StatelessWidget {
       appBar: const DSNavBar(
         titleText: 'NavBar 导航栏',
       ),
-      body: CustomScrollView(
-        slivers: [
-          DSSliverNavBar(
-            titleText: '默认(sliver)',
-            background: Container(
-              width: double.infinity,
-              height: 200,
-              color: Colors.red,
-            ),
-          ),
-          DSSliverNavBar(
-            titleText: '自定义(sliver)',
-            background: Container(
-              width: double.infinity,
-              height: 200,
-              color: Colors.blue,
-            ),
-            toolbarInactiveTextColor: Colors.white,
-            toolbarActiveTextColor: Colors.black,
-            toolbarInactiveIconColor: Colors.white,
-            toolbarActiveIconColor: Colors.black,
-          ),
-          SliverToBoxAdapter(
-            child: const DSNavBar(titleText: 'NavBar 导航栏'),
-          ),
-          SliverToBoxAdapter(
-            child: SizedBox(width: double.infinity, height: 1000),
-          ),
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: renderExample(),
+        ),
       ),
     );
+  }
+
+  ///
+  List<Widget> renderExample() {
+    return [
+      const DSNavBar(
+        titleText: 'NavBar 导航栏',
+      ),
+    ];
   }
 }

@@ -4,21 +4,22 @@ part of 'text.dart';
 @immutable
 class DSTextThemeData with Diagnosticable {
   /// 构造
-  const DSTextThemeData({this.largeTitle,
-    this.title1,
-    this.title2,
-    this.title3,
-    this.title4,
-    this.title5,
-    this.headline,
-    this.body,
-    this.callout,
-    this.subheadline,
-    this.footnote,
-    this.caption1,
-    this.caption2,
-    this.largeNumberRed,
-    this.largeNumberBlue});
+  const DSTextThemeData(
+      {this.largeTitle,
+      this.title1,
+      this.title2,
+      this.title3,
+      this.title4,
+      this.title5,
+      this.headline,
+      this.body,
+      this.callout,
+      this.subheadline,
+      this.footnote,
+      this.caption1,
+      this.caption2,
+      this.largeNumberRed,
+      this.largeNumberBlue});
 
   /// 亮色
   const DSTextThemeData.light({
@@ -26,79 +27,79 @@ class DSTextThemeData with Diagnosticable {
       debugLabel: 'largeTitle',
       fontSize: 18,
       fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.title1 = const TextStyle(
       debugLabel: 'title1',
       fontSize: 18,
       fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.title2 = const TextStyle(
       debugLabel: 'title2',
       fontSize: 15,
       fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.title3 = const TextStyle(
       debugLabel: 'title3',
       fontSize: 15,
       fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.title4 = const TextStyle(
       debugLabel: 'title4',
       fontSize: 14,
       fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.title5 = const TextStyle(
       debugLabel: 'title5',
       fontSize: 14,
       fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.headline = const TextStyle(
       debugLabel: 'headline',
       fontSize: 13,
       fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.body = const TextStyle(
       debugLabel: 'body',
       fontSize: 13,
       fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.callout = const TextStyle(
       debugLabel: 'callout',
       fontSize: 12,
       fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.subheadline = const TextStyle(
       debugLabel: 'subheadline',
       fontSize: 12,
       fontWeight: FontWeight.w500,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.footnote = const TextStyle(
       debugLabel: 'footnote',
       fontSize: 11,
       fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.caption1 = const TextStyle(
       debugLabel: 'caption1',
       fontSize: 11,
       fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.caption2 = const TextStyle(
       debugLabel: 'caption2',
       fontSize: 10,
       fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
+      color: Colors.black,
     ),
     this.largeNumberRed = const TextStyle(
       debugLabel: 'largeNumberRed',
@@ -117,98 +118,99 @@ class DSTextThemeData with Diagnosticable {
   });
 
   /// 暗色
-  const DSTextThemeData.dark({this.largeTitle = const TextStyle(
-    debugLabel: 'largeTitle',
-    fontSize: 18,
-    fontWeight: ui.FontWeight.w600,
-    color: Color(0xFF27292B),
-  ),
-    this.title1 = const TextStyle(
-      debugLabel: 'title1',
-      fontSize: 18,
-      fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
-    ),
-    this.title2 = const TextStyle(
-      debugLabel: 'title2',
-      fontSize: 15,
-      fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
-    ),
-    this.title3 = const TextStyle(
-      debugLabel: 'title3',
-      fontSize: 15,
-      fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
-    ),
-    this.title4 = const TextStyle(
-      debugLabel: 'title4',
-      fontSize: 14,
-      fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
-    ),
-    this.title5 = const TextStyle(
-      debugLabel: 'title5',
-      fontSize: 14,
-      fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
-    ),
-    this.headline = const TextStyle(
-      debugLabel: 'headline',
-      fontSize: 13,
-      fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
-    ),
-    this.body = const TextStyle(
-      debugLabel: 'body',
-      fontSize: 13,
-      fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
-    ),
-    this.callout = const TextStyle(
-      debugLabel: 'callout',
-      fontSize: 12,
-      fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
-    ),
-    this.subheadline = const TextStyle(
-      debugLabel: 'subheadline',
-      fontSize: 12,
-      fontWeight: FontWeight.w500,
-      color: Color(0xFF27292B),
-    ),
-    this.footnote = const TextStyle(
-      debugLabel: 'footnote',
-      fontSize: 11,
-      fontWeight: ui.FontWeight.w600,
-      color: Color(0xFF27292B),
-    ),
-    this.caption1 = const TextStyle(
-      debugLabel: 'caption1',
-      fontSize: 11,
-      fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
-    ),
-    this.caption2 = const TextStyle(
-      debugLabel: 'caption2',
-      fontSize: 10,
-      fontWeight: ui.FontWeight.w500,
-      color: Color(0xFF27292B),
-    ),
-    this.largeNumberRed = const TextStyle(
-      debugLabel: 'largeNumberRed',
-      fontSize: 30,
-      height: 42 / 30,
-      fontWeight: ui.FontWeight.w700,
-      color: Color(0xffFF6300),
-    ),
-    this.largeNumberBlue = const TextStyle(
-      debugLabel: 'largeNumberBlue',
-      fontSize: 30,
-      height: 42 / 30,
-      fontWeight: ui.FontWeight.w700,
-      color: Color(0xff2E6DFF),
-    )});
+  const DSTextThemeData.dark(
+      {this.largeTitle = const TextStyle(
+        debugLabel: 'largeTitle',
+        fontSize: 18,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.title1 = const TextStyle(
+        debugLabel: 'title1',
+        fontSize: 18,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.title2 = const TextStyle(
+        debugLabel: 'title2',
+        fontSize: 15,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.title3 = const TextStyle(
+        debugLabel: 'title3',
+        fontSize: 15,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.title4 = const TextStyle(
+        debugLabel: 'title4',
+        fontSize: 14,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.title5 = const TextStyle(
+        debugLabel: 'title5',
+        fontSize: 14,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.headline = const TextStyle(
+        debugLabel: 'headline',
+        fontSize: 13,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.body = const TextStyle(
+        debugLabel: 'body',
+        fontSize: 13,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.callout = const TextStyle(
+        debugLabel: 'callout',
+        fontSize: 12,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.subheadline = const TextStyle(
+        debugLabel: 'subheadline',
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.footnote = const TextStyle(
+        debugLabel: 'footnote',
+        fontSize: 11,
+        fontWeight: ui.FontWeight.w600,
+        color: Colors.black,
+      ),
+      this.caption1 = const TextStyle(
+        debugLabel: 'caption1',
+        fontSize: 11,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.caption2 = const TextStyle(
+        debugLabel: 'caption2',
+        fontSize: 10,
+        fontWeight: ui.FontWeight.w500,
+        color: Colors.black,
+      ),
+      this.largeNumberRed = const TextStyle(
+        debugLabel: 'largeNumberRed',
+        fontSize: 30,
+        height: 42 / 30,
+        fontWeight: ui.FontWeight.w700,
+        color: Color(0xffFF6300),
+      ),
+      this.largeNumberBlue = const TextStyle(
+        debugLabel: 'largeNumberBlue',
+        fontSize: 30,
+        height: 42 / 30,
+        fontWeight: ui.FontWeight.w700,
+        color: Color(0xff2E6DFF),
+      )});
 
   /// Large Title 超大标题 Bold 18pt 24H 600
   final TextStyle? largeTitle;
@@ -461,8 +463,8 @@ class DSTextThemeData with Diagnosticable {
 
   /// 线性插值
   // ignore: prefer_constructors_over_static_methods
-  static DSTextThemeData lerp(DSTextThemeData? a, DSTextThemeData? b,
-      double t) {
+  static DSTextThemeData lerp(
+      DSTextThemeData? a, DSTextThemeData? b, double t) {
     return DSTextThemeData(
       largeTitle: TextStyle.lerp(a?.largeTitle, b?.largeTitle, t),
       title1: TextStyle.lerp(a?.title1, b?.title1, t),
@@ -479,7 +481,7 @@ class DSTextThemeData with Diagnosticable {
       caption2: TextStyle.lerp(a?.caption2, b?.caption2, t),
       largeNumberRed: TextStyle.lerp(a?.largeNumberRed, b?.largeNumberRed, t),
       largeNumberBlue:
-      TextStyle.lerp(a?.largeNumberBlue, b?.largeNumberBlue, t),
+          TextStyle.lerp(a?.largeNumberBlue, b?.largeNumberBlue, t),
     );
   }
 
@@ -597,10 +599,8 @@ class DSTextTheme extends InheritedTheme {
   /// 上下文搜索
   static DSTextThemeData of(BuildContext context) {
     final DSTextTheme? textTheme =
-    context.dependOnInheritedWidgetOfExactType<DSTextTheme>();
-    return textTheme?.data ?? DSTheme
-        .of(context)
-        .textThemeData;
+        context.dependOnInheritedWidgetOfExactType<DSTextTheme>();
+    return textTheme?.data ?? DSTheme.of(context).textThemeData;
   }
 
   @override

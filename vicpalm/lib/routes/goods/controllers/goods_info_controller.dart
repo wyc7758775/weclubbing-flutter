@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -72,9 +71,9 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
             ? 0
             : (move
                 // + _scrollController.position.pixels
-                -
-                50 -
-                MediaQuery.of(Get.context!).padding.top),
+                - 50
+                - MediaQuery.of(Get.context!).padding.top
+              ),
         duration: const Duration(milliseconds: 500),
         curve: Curves.ease);
   }
@@ -117,15 +116,15 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
         _currentIndex(0);
       } else if (scrollController.position.pixels >= tempy &&
           scrollController.position.pixels < buyY &&
-          currentIndex != 1 &&
-          !_isEnd.value) {
+          currentIndex != 1 && !_isEnd.value) {
         _currentIndex(1);
       } else if (scrollController.position.pixels >= buyY &&
           currentIndex != 2) {
         _currentIndex(2);
-      } else if (_isEnd.value) {
+      } else if(_isEnd.value){
         _currentIndex(2);
       }
+
     });
   }
 
@@ -141,14 +140,4 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
 
   /// 备注
   TextEditingController editingController = TextEditingController();
-
-  ///去购物车
-  void toShoppingCart() {
-    Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
-  }
-
-  ///去地址管理
-  void toReceivingAddressPage() {
-    Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
-  }
 }

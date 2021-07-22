@@ -18,9 +18,8 @@ extension NumTimeExtension<T extends num> on T {
   Duration get seconds => milliseconds * Duration.millisecondsPerSecond;
 
   /// 毫秒数
-  Duration get milliseconds =>
-      Duration(
-          microseconds: (this * Duration.microsecondsPerMillisecond).toInt());
+  Duration get milliseconds => Duration(
+      microseconds: (this * Duration.microsecondsPerMillisecond).toInt());
 
   /// 微妙数
   Duration get microseconds =>
@@ -34,10 +33,12 @@ extension NumTimeExtension<T extends num> on T {
 /// 时间扩展
 extension DateTimeTimeExtension on DateTime {
   /// 格式化
-  String _comFormat(int value,
-      String format,
-      String single,
-      String full,) {
+  String _comFormat(
+    int value,
+    String format,
+    String single,
+    String full,
+  ) {
     var result = format;
     if (result.contains(single)) {
       if (result.contains(full)) {
@@ -85,46 +86,6 @@ extension DateTimeTimeExtension on DateTime {
   /// 时间
   Duration get timeOfDay => hour.hours + minute.minutes + second.seconds;
 
-  /// 是否同年
-  bool get isSameYear =>
-      isAtSameYearAs(DateTime
-          .now());
-
-  /// 是否同月
-  bool get isSameMonth =>
-      isAtSameMonthAs(DateTime
-          .now());
-
-  /// 是否同日
-  bool get isSameDay =>
-      isAtSameDayAs(DateTime
-          .now());
-
-  /// 是否同时
-  bool get isSameHour =>
-      isAtSameHourAs(DateTime
-          .now());
-
-  /// 是否同分
-  bool get isSameMinute =>
-      isAtSameMinuteAs(DateTime
-          .now());
-
-  /// 是否同秒
-  bool get isSameSecond =>
-      isAtSameSecondAs(DateTime
-          .now());
-
-  /// 是否同毫秒
-  bool get isSameMillisecond =>
-      isAtSameMillisecondAs(DateTime
-          .now());
-
-  /// 是否同微秒
-  bool get isSameMicrosecond =>
-      isAtSameMicrosecondAs(DateTime
-          .now());
-
   /// 是否今天
   bool get isToday {
     return _calculateDifference(this) == 0;
@@ -148,8 +109,7 @@ extension DateTimeTimeExtension on DateTime {
   int get daysInMonth {
     final days = [
       31, // 1月
-      if (isLeapYear) 29 else
-        28, // 2月
+      if (isLeapYear) 29 else 28, // 2月
       31, // 3月
       30, // 4月
       31, // 5月
@@ -203,7 +163,8 @@ extension DateTimeTimeExtension on DateTime {
   }
 
   /// 开始时间到结束时间之间的Iterable<DateTime>
-  Iterable<DateTime> to(DateTime to, {
+  Iterable<DateTime> to(
+    DateTime to, {
     Duration by = const Duration(days: 1),
   }) sync* {
     if (isAtSameMomentAs(to)) {
@@ -262,10 +223,6 @@ extension DurationTimeExtension on Duration {
 
   /// 几周
   int get inWeeks => (inDays / daysPerWeek).ceil();
-
-  /// 与当前日期相减
-  DateTime get dateTime =>
-      DateTime.fromMicrosecondsSinceEpoch(this.inMicroseconds);
 
   /// 与当前日期相加
   DateTime get fromNow => DateTime.now() + this;

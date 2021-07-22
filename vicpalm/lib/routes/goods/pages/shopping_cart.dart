@@ -1,9 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -12,8 +11,7 @@ import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 
 ///购物车
-@GetXRouteGetPage(
-    name: GoodsPageKeys.shoppingCartPage, binding: TemplateBinding)
+@GetXRouteGetPage(name: HomePageKeys.shoppingCart, binding: TemplateBinding)
 class ShoppingCart extends StatefulWidget {
   @override
   _ShoppingCartState createState() => _ShoppingCartState();
@@ -25,14 +23,10 @@ class _ShoppingCartState extends State<ShoppingCart> {
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(
+    return Scaffold(
       backgroundColor: DSColors.black26,
-      // appBar: getAppBar(),
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
-      titleLabel: '购物车',
-      titleStyle: TextStyle(color: DSColors.black),
-      body: Obx(() => getContent()),
+      appBar: getAppBar(),
+      body: getContent(),
       bottomNavigationBar: getBottom(),
     );
   }
@@ -140,27 +134,22 @@ class _ShoppingCartState extends State<ShoppingCart> {
                           ),
                         ),
                         Container(
-                          width: 15,
-                          height: 15,
+                          width: 20,
+                          height: 20,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            image: DecorationImage(
-                                image: NetworkImage(_shoppingCartController
-                                    .cartList.data![index].storePic!),
+                            borderRadius:
+                                BorderRadius.circular(5), //实现圆形图片的方式一：   有些麻烦
+                            image: const DecorationImage(
+                                image: NetworkImage(
+                                    "https://www.itying.com/images/flutter/2.png"),
                                 fit: BoxFit.cover //铺满全屏
                                 ),
                           ),
                         ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Flexible(
-                          child: DSText(
-                            data: _shoppingCartController
-                                .cartList.data![index].storeName,
-                            style: TextStyle(fontSize: 12),
-                          ),
-                        ),
+                        DSText(
+                          data: _shoppingCartController.dataList[index]
+                              .toString(),
+                        )
                       ],
                     ),
                     MediaQuery.removePadding(
@@ -185,7 +174,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                     },
                                   ),
                                 ),
-                                _merchant(index, i),
+                                _merchant(),
                               ],
                             );
                           },
@@ -282,18 +271,18 @@ class _ShoppingCartState extends State<ShoppingCart> {
     }
   }
 
-  ///商品item  index为商家行  i为商品行
-  Widget _merchant(int index, int i) {
+  ///商品item
+  Widget _merchant() {
     return Row(
       children: [
         Container(
           width: 100,
           height: 100,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            image: DecorationImage(
-                image: NetworkImage(_shoppingCartController
-                    .cartList.data![index].items![i].eventFileJson!),
+            borderRadius: BorderRadius.circular(20), //实现圆形图片的方式一：   有些麻烦
+            image: const DecorationImage(
+                image:
+                    NetworkImage("https://www.itying.com/images/flutter/2.png"),
                 fit: BoxFit.cover //铺满全屏
                 ),
           ),
@@ -305,12 +294,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
             children: [
               Container(
                 padding: const EdgeInsets.fromLTRB(0, 0, 20, 8),
-                width: 180,
-                child: Text(
-                  _shoppingCartController
-                      .cartList.data![index].items![i].eventName!,
-                  style: const TextStyle(fontSize: 12),
-                ),
+                child:
+                    const Text('标题标题标题标题标题标题', overflow: TextOverflow.ellipsis),
               ),
               const DSText(
                 data: '标签',

@@ -29,107 +29,14 @@ class _AddressApis implements AddressApis {
   }
 
   @override
-  Future<AddressListResponse> getAddressList(_spi) async {
+  Future<CustomerAddressResponse> getCustomerAddress(_spi) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'_spi': _spi};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<AddressListResponse>(
+        _setStreamType<CustomerAddressResponse>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/order/customeraddress/list',
-                    queryParameters: queryParameters, data: _data)
-                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = AddressListResponse.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<CustomerAddressResponse> delAddress(_spi, id) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'_spi': _spi, r'id': id};
-    final _data = <String, dynamic>{};
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<CustomerAddressResponse>(
-            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/order/customeraddress/del',
-                    queryParameters: queryParameters, data: _data)
-                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = CustomerAddressResponse.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<CustomerAddressResponse> saveAddress(
-      _spi,
-      address,
-      linkman,
-      phone,
-      provinceName,
-      provinceCode,
-      cityName,
-      cityCode,
-      areaName,
-      areaCode,
-      isDefault) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'_spi': _spi,
-      r'address': address,
-      r'linkman': linkman,
-      r'phone': phone,
-      r'provinceName': provinceName,
-      r'provinceCode': provinceCode,
-      r'cityName': cityName,
-      r'cityCode': cityCode,
-      r'areaName': areaName,
-      r'areaCode': areaCode,
-      r'isDefault': isDefault
-    };
-    final _data = <String, dynamic>{};
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<CustomerAddressResponse>(
-            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/order/customeraddress/save',
-                    queryParameters: queryParameters, data: _data)
-                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = CustomerAddressResponse.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<CustomerAddressResponse> editAddress(
-      _spi,
-      id,
-      address,
-      linkman,
-      phone,
-      provinceName,
-      provinceCode,
-      cityName,
-      cityCode,
-      areaName,
-      areaCode,
-      isDefault) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'_spi': _spi,
-      r'id': id,
-      r'address': address,
-      r'linkman': linkman,
-      r'phone': phone,
-      r'provinceName': provinceName,
-      r'provinceCode': provinceCode,
-      r'cityName': cityName,
-      r'cityCode': cityCode,
-      r'areaName': areaName,
-      r'areaCode': areaCode,
-      r'isDefault': isDefault
-    };
-    final _data = <String, dynamic>{};
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<CustomerAddressResponse>(
-            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/order/customeraddress/save',
+                .compose(_dio.options, '/order/customeraddress/default',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = CustomerAddressResponse.fromJson(_result.data!);

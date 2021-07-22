@@ -113,10 +113,14 @@ const List<ExampleModel> examples = [
     'Dialog 弹出框',
     DesignWidgetExamplePageKeys.designWidgetDialogExample,
   ),
-  ExampleModel(
-    'DropdownMenu 下拉菜单',
-    DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,
-  ),
+  // ExampleModel(
+  //   'dropdown_menu 下拉菜单',
+  //   DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample,
+  // ),
+  // ExampleModel(
+  //   'dropdown_menu 下拉菜单组合',
+  //   DesignWidgetExamplePageKeys.designWidgetDropdownMenuExample2,
+  // ),
   ExampleModel(
     'Popover 气泡弹出框',
     DesignWidgetExamplePageKeys.designWidgetPopoverExample,

@@ -55,7 +55,6 @@ class DSToast extends StatelessWidget {
   static DSOverlayFutureFunc show({
     /// [DSToastWidget]
     DSToastType? type = DSToastType.text,
-    AlignmentGeometry? align,
     DSToastPosition? position,
     String? text,
     IconData? icon,
@@ -65,26 +64,20 @@ class DSToast extends StatelessWidget {
     DSToastThemeData? toastThemeData,
 
     /// [DSOverlay.showAnimationWidget]
-
-    /// 请看 [DSOverlay.showAnimationWidget]
+    DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
+    DSOverlayAnimation? contentAnimation,
+    AlignmentGeometry? align,
+    Color maskColor = Colors.transparent,
+    Duration? duration,
     Duration animationDuration = DSThemeAnimationDuration,
     Duration animationReverseDuration = DSThemeAnimationDuration,
-    DSOverlayAnimation maskAnimation = DSOverlayFadeAnimation,
-    DSOverlayAnimation? contentAnimation,
-
-    /// 请看[DSOverlay.showEnhancedWidget]
     DSOverlayBackButtonBehavior? backButtonBehavior,
-    Duration? duration,
-    Color maskColor = Colors.transparent,
-    bool allowClick = true,
-    bool clickClose = false,
-    bool crossPage = true,
-    bool onlyOne = true,
     bool enableKeyboardSafeArea = true,
+    bool crossPage = true,
+    bool clickClose = false,
+    bool allowClick = true,
     bool ignoreContentClick = false,
-    DSOverlayFutureFunc? onShowStart,
-    DSOverlayFutureFunc? onShow,
-    DSOverlayFutureFunc? onShowEnd,
+    bool onlyOne = true,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
@@ -152,27 +145,21 @@ class DSToast extends StatelessWidget {
     }
 
     return DSOverlay.showAnimationWidget(
-      /// 请看 [DSOverlay.showAnimationWidget]
       builder: _builder,
-      animationDuration: animationDuration,
-      animationReverseDuration: animationReverseDuration,
+      groupKey: toastKey,
       maskAnimation: maskAnimation,
       contentAnimation: _contentAnimation,
-
-      /// 请看[DSOverlay.showEnhancedWidget]
-      groupKey: toastKey,
+      maskColor: maskColor,
       backButtonBehavior: _backButtonBehavior,
       duration: _duration,
-      maskColor: maskColor,
-      allowClick: _allowClick,
-      clickClose: clickClose,
-      crossPage: crossPage,
-      onlyOne: onlyOne,
+      animationDuration: animationDuration,
+      animationReverseDuration: animationReverseDuration,
       enableKeyboardSafeArea: enableKeyboardSafeArea,
+      crossPage: crossPage,
+      clickClose: clickClose,
+      allowClick: _allowClick,
       ignoreContentClick: ignoreContentClick,
-      onShowStart: onShowStart,
-      onShow: onShow,
-      onShowEnd: onShowEnd,
+      onlyOne: onlyOne,
       onCloseStart: onCloseStart,
       onClose: onClose,
       onCloseEnd: onCloseEnd,

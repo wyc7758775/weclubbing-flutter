@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../../theme/theme_2.dart';
 
@@ -315,8 +316,6 @@ class DSOverlay {
   /// 显示定位遮罩
   /// 该方法可以在某个Widget(一般是Button)或者给定一个offset周围显示
   ///
-  /// 参数
-  ///
   /// [attachedBuilder] 生成需要显示的Widget的builder函数
   ///
   /// [targetContext] 目标Widget(一般是一个按钮)，使用上一般会使用[Builder]包裹，来获取到BuildContext
@@ -333,10 +332,6 @@ class DSOverlay {
   ///
   /// [enableSafeArea] 如果为true，则Overlay确保不会显示在app状态栏上面(意味着是安全的)，false则反之
   ///
-  /// 返回
-  ///
-  /// [DSOverlayFutureFunc] 关闭函数，主动调用将会关闭此Overlay
-  ///
   static DSOverlayFutureFunc showAttachedWidget({
     required DSOverlayBuilder attachedBuilder,
     BuildContext? targetContext,
@@ -344,30 +339,19 @@ class DSOverlay {
     double verticalOffset = 0.0,
     double horizontalOffset = 0.0,
     DSOverlayPreferDirection? preferDirection,
-    bool forceDirection = false,
     bool enableSafeArea = true,
 
-    /// 请看 [showAnimationWidget]
-    Duration animationDuration = DSThemeAnimationDuration,
-    Duration? animationReverseDuration,
+    /// 请看[showAnimationWidget]
     DSOverlayAnimation? maskAnimation,
     DSOverlayAnimation? contentAnimation,
-
-    /// 请看[showEnhancedWidget]
-    UniqueKey? key,
-    String? groupKey,
-    DSOverlayBackButtonBehavior? backButtonBehavior,
-    Duration? duration,
     Color maskColor = const Color(0xB3000000),
+    Duration? duration,
+    Duration? animationDuration,
+    Duration? animationReverseDuration,
     bool allowClick = true,
-    bool clickClose = true,
-    bool crossPage = false,
-    bool onlyOne = true,
     bool enableKeyboardSafeArea = true,
     bool ignoreContentClick = false,
-    DSOverlayFutureFunc? onShowStart,
-    DSOverlayFutureFunc? onShow,
-    DSOverlayFutureFunc? onShowEnd,
+    bool onlyOne = false,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
@@ -394,9 +378,20 @@ class DSOverlay {
       targetRect = Rect.fromLTWH(target.dx, target.dy, 0, 0); //点矩形
     }
     return showAnimationWidget(
-      /// 请看 [showAnimationWidget]
-      animationDuration: animationDuration,
+      allowClick: allowClick,
+      clickClose: true,
+      groupKey: attachedKey,
+      crossPage: false,
+      onlyOne: onlyOne,
+      onCloseStart: onCloseStart,
+      onClose: onClose,
+      onCloseEnd: onCloseEnd,
+      enableKeyboardSafeArea: enableKeyboardSafeArea,
+      maskColor: maskColor,
+      ignoreContentClick: ignoreContentClick,
+      animationDuration: animationDuration ?? const Duration(milliseconds: 150),
       animationReverseDuration: animationReverseDuration,
+      duration: duration,
       maskAnimation: maskAnimation,
       contentAnimation: (controller, cancel, child) =>
           DSOverlayKeyboardVisibility(
@@ -412,7 +407,6 @@ class DSOverlay {
             horizontalOffset: horizontalOffset,
             enableSafeArea: enableSafeArea,
             preferDirection: preferDirection,
-            forceDirection: forceDirection,
           ),
           child: contentAnimation != null
               ? contentAnimation(controller, cancel, child)
@@ -420,31 +414,10 @@ class DSOverlay {
         ),
       ),
       builder: attachedBuilder,
-
-      /// 请看[showEnhancedWidget]
-      key: key,
-      groupKey: groupKey ?? attachedKey,
-      backButtonBehavior: backButtonBehavior,
-      duration: duration,
-      maskColor: maskColor,
-      allowClick: allowClick,
-      clickClose: clickClose,
-      crossPage: crossPage,
-      onlyOne: onlyOne,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      ignoreContentClick: ignoreContentClick,
-      onShowStart: onShowStart,
-      onShow: onShow,
-      onShowEnd: onShowEnd,
-      onCloseStart: onCloseStart,
-      onClose: onClose,
-      onCloseEnd: onCloseEnd,
     );
   }
 
   /// 显示动画遮罩
-  ///
-  /// 参数
   ///
   /// [builder] 生成需要显示的Widget的builder函数
   ///
@@ -458,10 +431,6 @@ class DSOverlay {
   /// [contentAnimation] 包装OverlayContent区域的动画，可用于自定义动画，如果为null则表示不需要动画
   /// 使用这个函数不意味着一定要使用动画，可以额外做一些包装widget的处理
   ///
-  /// 返回
-  ///
-  /// [DSOverlayFutureFunc] 关闭函数，主动调用将会关闭此Overlay
-  ///
   static DSOverlayFutureFunc showAnimationWidget({
     required DSOverlayBuilder builder,
     required Duration animationDuration,
@@ -470,42 +439,36 @@ class DSOverlay {
     DSOverlayAnimation? contentAnimation,
 
     /// 请看[showEnhancedWidget]
+    DSOverlayBackButtonBehavior? backButtonBehavior,
     UniqueKey? key,
     String? groupKey,
-    DSOverlayBackButtonBehavior? backButtonBehavior,
     Duration? duration,
     Color maskColor = const Color(0xB3000000),
     bool allowClick = true,
     bool clickClose = false,
     bool crossPage = true,
-    bool onlyOne = false,
     bool enableKeyboardSafeArea = true,
     bool ignoreContentClick = false,
-    DSOverlayFutureFunc? onShowStart,
-    DSOverlayFutureFunc? onShow,
-    DSOverlayFutureFunc? onShowEnd,
+    bool onlyOne = false,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
   }) {
-    if (onShowStart != null) {
-      onShowStart();
-    }
     final controller = _createAnimationController(
       animationDuration,
       reverseDuration: animationReverseDuration,
     );
+
     return showEnhancedWidget(
-      key: key,
-      groupKey: groupKey,
-      backButtonBehavior: backButtonBehavior,
-      duration: duration,
-      maskColor: maskColor,
       allowClick: allowClick,
       clickClose: clickClose,
+      groupKey: groupKey,
+      key: key,
       crossPage: crossPage,
       onlyOne: onlyOne,
       enableKeyboardSafeArea: enableKeyboardSafeArea,
+      backButtonBehavior: backButtonBehavior,
+      maskColor: maskColor,
       ignoreContentClick: ignoreContentClick,
       onCloseStart: () async {
         onCloseStart?.call();
@@ -513,28 +476,22 @@ class DSOverlay {
       },
       onClose: onClose,
       onCloseEnd: onCloseEnd,
+      duration: duration,
       wrapBuilder: (cancel, child) => DSOverlayProxyInitState(
-        initStateCallback: () async {
-          if (onShow != null) {
-            onShow();
-          }
-          await controller.forward();
-          if (onShowEnd != null) {
-            onShowEnd();
-          }
+        initStateCallback: () {
+          controller.forward();
         },
         disposeCallback: () {
           controller.dispose();
         },
         child: child,
+        // DSOverlayProxyDispose(
+        //   disposeCallback: () {
+        //     controller.dispose();
+        //   },
+        //   child: child,
+        // ),
       ),
-      maskBuilder: (cancel, child) => maskAnimation != null
-          ? maskAnimation(
-              controller,
-              cancel,
-              child,
-            )
-          : child,
       builder: (cancel) => contentAnimation != null
           ? contentAnimation(
               controller,
@@ -542,6 +499,13 @@ class DSOverlay {
               builder(cancel),
             )
           : builder(cancel),
+      maskBuilder: (cancel, child) => maskAnimation != null
+          ? maskAnimation(
+              controller,
+              cancel,
+              child,
+            )
+          : child,
     );
   }
 
@@ -563,7 +527,11 @@ class DSOverlay {
   /// 例如定时关闭，点击屏幕自动关闭，离开当前Route关闭等等
   /// 请看[DSOverlay.showAnimationWidget]
   ///
-  /// 参数
+  /// [wrapBuilder] 一个wrap函数，可以用来修改MainContent区域
+  ///
+  /// [builder] 生成需要显示内容的builder函数
+  ///
+  /// [maskBuilder] 生成需要显示的mask的builder函数
   ///
   /// [key] 代表此Overlay的一个凭证，凭此key可以删除当前key所定义的Widget
   ///
@@ -582,13 +550,13 @@ class DSOverlay {
   /// [crossPage] 跨页面显示，如果为true，则该Overlay会跨越多个Route显示,
   /// 如果为false则在当前Route发生变化时，会自动关闭该Overlay，例如[Navigator.push]-[Navigator.pop]
   ///
-  /// [onlyOne] 表示是否该分组内是否在同一时间里只存在一个Overlay，区分是哪一个组是按照[groupKey]来区分的
-  ///
   /// [enableKeyboardSafeArea] 是否启用键盘安全区，防止键盘挡住Overlay
   ///
   /// [ignoreContentClick] 是否忽视OverlayContext区域
   /// 这个参数如果为true时，用户点击该OverlayContext区域时，用户可以的点击事件可以正常到达到Page上
   /// 换一句话说就是透明的(即便是Overlay背景颜色不是透明)，如果为false，则情况反之
+  ///
+  /// [onlyOne] 表示是否该分组内是否在同一时间里只存在一个Overlay，区分是哪一个组是按照[groupKey]来区分的
   ///
   /// [onCloseStart] Overlay关闭前调用
   ///
@@ -596,17 +564,10 @@ class DSOverlay {
   ///
   /// [onCloseEnd] Overlay关闭后调用
   ///
-  /// [wrapBuilder] 一个wrap函数，可以用来修改MainContent区域
-  ///
-  /// [maskBuilder] 生成需要显示的mask的builder函数
-  ///
-  /// [builder] 生成需要显示内容的builder函数
-  ///
-  /// 返回
-  ///
-  /// [DSOverlayFutureFunc] 关闭函数，主动调用将会关闭此Overlay
-  ///
   static DSOverlayFutureFunc showEnhancedWidget({
+    DSOverlayWidgetBuilder? wrapBuilder,
+    required DSOverlayBuilder builder,
+    DSOverlayWidgetBuilder? maskBuilder,
     UniqueKey? key,
     String? groupKey,
     DSOverlayBackButtonBehavior? backButtonBehavior,
@@ -615,15 +576,12 @@ class DSOverlay {
     bool allowClick = true,
     bool clickClose = false,
     bool crossPage = true,
-    bool onlyOne = false,
     bool enableKeyboardSafeArea = true,
     bool ignoreContentClick = false,
+    bool onlyOne = false,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
-    DSOverlayWidgetBuilder? wrapBuilder,
-    DSOverlayWidgetBuilder? maskBuilder,
-    required DSOverlayBuilder builder,
   }) {
     // ignore: unnecessary_null_comparison
     assert(enableKeyboardSafeArea != null);
@@ -684,8 +642,8 @@ class DSOverlay {
     }
 
     cancel = showWidget(
-      key: key,
       groupKey: groupKey,
+      key: key,
       builder: (_) {
         final child = Builder(
           builder: (context) {
@@ -746,15 +704,11 @@ class DSOverlay {
 
   /// 显示一个Widget在屏幕上，该Widget可以跨多个页面存在
   ///
-  /// 参数
-  ///
   /// [key] 代表此Overlay的一个凭证，凭此key可以删除当前key所定义的Widget
   ///
   /// [groupKey] 代表分组的key，主要用于[removeAll]和[remove]
   ///
   /// [builder] 生成需要显示的Widget的builder函数
-  ///
-  /// 返回
   ///
   /// [DSOverlayFutureFunc] 关闭函数，主动调用将会关闭此Overlay
   ///
@@ -789,7 +743,6 @@ class DSOverlay {
     dsOverlayManager.cleanAll();
   }
 
-  /// 创建动画控制器
   static AnimationController _createAnimationController(
     Duration duration, {
     Duration? reverseDuration,

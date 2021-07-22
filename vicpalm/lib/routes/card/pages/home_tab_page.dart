@@ -93,10 +93,14 @@ class CardHomeTabPage extends GetView<HomeTabController> {
                   Expanded(
                     flex: 0,
                     child: DSTouchable(
-                      onLongPress: () {
+
+
+                      onLongPress: (){
                         Get.toNamed<dynamic>(SettingPageKeys.setting);
                       },
+
                       onPress: () => _homeTabController.jumpBrowsingRecords(),
+
                       child: Icon(
                         Icons.access_time,
                         color: DSColors.black,

@@ -10,11 +10,7 @@ import '../button/button.dart';
 import '../icon/icon.dart';
 import '../text/text.dart';
 
-import 'sliver/widget.dart';
-
 part 'nav_bar_theme.dart';
-
-part 'sliver_nav_bar.dart';
 
 /// 导航栏
 class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
@@ -150,8 +146,8 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeData = DSTheme.of(context);
     final _navBarThemeData = DSNavBarTheme.of(context);
+    final themeData = DSTheme.of(context);
     final _titleTextStyle =
         (themeData.textThemeData.title1 ?? const TextStyle())
             .copyWith(

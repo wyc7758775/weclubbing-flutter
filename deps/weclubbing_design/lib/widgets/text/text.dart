@@ -127,7 +127,6 @@ class DSText extends StatelessWidget {
         value = textThemeData.largeNumberBlue;
         break;
       default:
-        value = textThemeData.body;
         break;
     }
     return (value ?? const TextStyle()).merge(style);

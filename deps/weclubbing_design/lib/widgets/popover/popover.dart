@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -33,51 +32,35 @@ enum DSPopoverDirection {
 }
 
 ///
-typedef DSPopoverBuilder = Widget Function(
-    BuildContext context, VoidCallback show);
+typedef DSPopoverBuilder = Widget Function(BuildContext context, Function show);
 
 /// 气泡弹框按钮
-class DSPopoverButton extends StatefulWidget {
+class DSPopoverButton extends StatelessWidget {
   /// 构造
   const DSPopoverButton({
     Key? key,
     this.direction = DSPopoverDirection.bottom,
+    this.maskColor = Colors.transparent,
     this.popoverBoxShadow,
+    this.animationDuration,
     this.buttonThemeData,
     required this.popoverBuilder,
     this.builder,
-    this.activeBuilder,
     this.child,
-
-    /// 请看 [DSOverlay.showAnimationWidget]
-    this.animationDuration = DSThemeAnimationDuration,
-    this.animationReverseDuration = DSThemeAnimationDuration,
-    this.maskAnimation = DSOverlayFadeAnimation,
-
-    /// 请看 [DSOverlay.showEnhancedWidget]
-    this.backButtonBehavior,
-    this.duration,
-    this.maskColor = Colors.transparent,
-    this.allowClick = false,
-    this.clickClose = true,
-    this.crossPage = false,
-    this.onlyOne = true,
-    this.enableKeyboardSafeArea = false,
-    this.ignoreContentClick = false,
-    this.onShowStart,
-    this.onShow,
-    this.onShowEnd,
-    this.onCloseStart,
-    this.onClose,
-    this.onCloseEnd,
   })  : assert(builder != null || child != null),
         super(key: key);
 
   /// 方向
   final DSPopoverDirection direction;
 
+  /// 遮罩背景
+  final Color maskColor;
+
   /// 阴影
   final List<BoxShadow>? popoverBoxShadow;
+
+  /// 动画时间
+  final Duration? animationDuration;
 
   /// 按钮主题
   final DSButtonThemeData? buttonThemeData;
@@ -88,80 +71,24 @@ class DSPopoverButton extends StatefulWidget {
   /// 构建器
   final DSPopoverBuilder? builder;
 
-  /// 构建器
-  final DSPopoverBuilder? activeBuilder;
-
   /// 子元素
   final Widget? child;
 
-  /// 请看 [DSOverlay.showAnimationWidget]
-  final Duration animationDuration;
-  final Duration animationReverseDuration;
-  final DSOverlayAnimation maskAnimation;
-
-  /// 请看 [DSOverlay.showEnhancedWidget]
-  final DSOverlayBackButtonBehavior? backButtonBehavior;
-  final Duration? duration;
-  final Color maskColor;
-  final bool allowClick;
-  final bool clickClose;
-  final bool crossPage;
-  final bool onlyOne;
-  final bool enableKeyboardSafeArea;
-  final bool ignoreContentClick;
-  final DSOverlayFutureFunc? onShowStart;
-  final DSOverlayFutureFunc? onShow;
-  final DSOverlayFutureFunc? onShowEnd;
-  final DSOverlayFutureFunc? onCloseStart;
-  final DSOverlayFutureFunc? onClose;
-  final DSOverlayFutureFunc? onCloseEnd;
-
-  @override
-  _DSPopoverButton createState() => _DSPopoverButton();
-}
-
-class _DSPopoverButton extends State<DSPopoverButton> {
-  /// 键
-  static const _groupKey = 'popoverKey';
-
-  /// 是否激活
-  bool _active = false;
-
-  /// 活动标记
-  int _mark = 0;
-
-  /// 关闭
-  DSOverlayFutureFunc? _cancel;
-
   @override
   Widget build(BuildContext context) {
-    void _show() => show(context);
-    if (_active && widget.activeBuilder != null) {
-      return widget.activeBuilder!(context, _show);
-    }
-    if (!_active && widget.builder != null) {
-      return widget.builder!(context, _show);
+    if (builder != null) {
+      return builder!(context, show);
     }
     return DSButtonTheme.merge(
-      data: widget.buttonThemeData,
       child: DSButton(
-        onPress: _show,
-        child: widget.child,
+        onPress: () => show(context),
+        child: child,
       ),
     );
   }
 
   /// 点击
   void show(BuildContext context) {
-    if (_active) {
-      if (_cancel != null) {
-        _cancel!();
-        _cancel = null;
-      }
-      return;
-    }
-    _mark += 1;
-    final __mark = _mark;
     final popoverThemeData = DSPopoverTheme.of(context);
     final _popoverConstraints = BoxConstraints(
       minWidth: popoverThemeData.popoverActionWidth ?? 0,
@@ -174,13 +101,16 @@ class _DSPopoverButton extends State<DSPopoverButton> {
     final offset = box == null ? Offset.zero : box.localToGlobal(Offset.zero);
     final attachRect =
         Rect.fromLTWH(offset.dx, offset.dy, bounds.width, bounds.height);
-    _cancel = DSOverlay.showAnimationWidget(
-      /// 请看 [DSOverlay.showAnimationWidget]
-      builder: (_) =>
-          DSPopoverScope(cancel: _cancel!, child: widget.popoverBuilder(context)),
-      animationDuration: widget.animationDuration,
-      animationReverseDuration: widget.animationReverseDuration,
-      maskAnimation: widget.maskAnimation,
+    late DSOverlayFutureFunc cancel;
+    cancel = DSOverlay.showAnimationWidget(
+      backButtonBehavior: DSOverlayBackButtonBehavior.close,
+      animationDuration: animationDuration ?? DSThemeAnimationDuration,
+      onlyOne: true,
+      crossPage: false,
+      allowClick: false,
+      clickClose: true,
+      maskColor: maskColor,
+      maskAnimation: DSOverlayFadeAnimation,
       contentAnimation: (controller, cancel, child) {
         final Tween<double> tween = Tween<double>(
           begin: 0.8,
@@ -193,7 +123,7 @@ class _DSPopoverButton extends State<DSPopoverButton> {
           animation: controller,
           builder: (_, child) {
             return _DSPopover(
-              direction: widget.direction,
+              direction: direction,
               constraints: _popoverConstraints,
               arrowWidth: popoverThemeData.popoverArrowWidth ?? 0,
               arrowHeight: popoverThemeData.popoverArrowHeight ?? 0,
@@ -202,57 +132,16 @@ class _DSPopoverButton extends State<DSPopoverButton> {
               borderRadius: popoverThemeData.popoverBorderRadius ?? 0,
               attachRect: attachRect,
               animation: _animation,
-              boxShadow: widget.popoverBoxShadow,
+              boxShadow: popoverBoxShadow,
               child: child!,
             );
           },
           child: child,
         );
       },
-
-      /// 请看[DSOverlay.showEnhancedWidget]
-      groupKey: _groupKey,
-      backButtonBehavior: widget.backButtonBehavior,
-      duration: widget.duration,
-      maskColor: widget.maskColor,
-      allowClick: widget.allowClick,
-      clickClose: widget.clickClose,
-      crossPage: widget.crossPage,
-      onlyOne: widget.onlyOne,
-      enableKeyboardSafeArea: widget.enableKeyboardSafeArea,
-      ignoreContentClick: widget.ignoreContentClick,
-      onShowStart: () async {
-        _setActive(value: true, mark: __mark);
-        if (widget.onShowStart != null) {
-          widget.onShowStart!();
-        }
-      },
-      onShow: widget.onShow,
-      onShowEnd: widget.onShowEnd,
-      onCloseStart: () async {
-        _setActive(value: false, mark: __mark);
-        if (widget.onCloseStart != null) {
-          widget.onCloseStart!();
-        }
-      },
-      onClose: widget.onClose,
-      onCloseEnd: widget.onCloseEnd,
+      builder: (_) =>
+          DSPopoverScope(cancel: cancel, child: popoverBuilder(context)),
     );
-  }
-
-  /// 切换激活状态
-  void _setActive({
-    required bool value,
-    required int mark,
-  }) {
-    if (_mark != mark) {
-      return;
-    }
-    if (_active != value) {
-      setState(() {
-        _active = value;
-      });
-    }
   }
 }
 

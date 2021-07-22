@@ -14,13 +14,4 @@ class CardPageKeys {
 
   /// 浏览记录
   static const String browsingRecords = '/browsingRecords';
-
-  /// 数据分析
-  static const String dataAnalysis = '/dataAnalysis';
-
-  ///经营点
-  static const String operatingPoint = '/operatingPoint';
-
-  ///名片详情
-  static const String cardDetails = '/cardDetails';
 }

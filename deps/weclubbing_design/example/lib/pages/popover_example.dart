@@ -59,11 +59,10 @@ class PopoverExample extends StatelessWidget {
     DSPopoverDirection direction,
   ) {
     return DSPopoverButton(
-      allowClick: true,
-      clickClose: false,
       direction: direction,
       popoverBuilder: (context) {
         void onPress() {}
+
         return DSPopoverActions(
           children: <Widget>[
             DSPopoverAction(
@@ -99,16 +98,7 @@ class PopoverExample extends StatelessWidget {
           ],
         );
       },
-      builder: (_, show) => DSButton(
-        type: DSButtonType.normal,
-        text: btnTitle,
-        onPress: show,
-      ),
-      activeBuilder: (_, show) => DSButton(
-        type: DSButtonType.primary,
-        text: btnTitle,
-        onPress: show,
-      ),
+      child: DSText(data: btnTitle),
     );
   }
 }

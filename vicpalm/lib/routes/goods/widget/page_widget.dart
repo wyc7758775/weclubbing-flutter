@@ -139,12 +139,13 @@ class PageWidget extends StatelessWidget {
                                 textAlign: TextAlign.center))
                       else
                         Expanded(child: title!),
-                      SizedBox(
-                        width: 60,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: action ?? [],
-                        ),
+                      Row(
+                        children: action ??
+                            [
+                              Container(
+                                width: 60,
+                              )
+                            ],
                       ),
                     ]))
                 : null),

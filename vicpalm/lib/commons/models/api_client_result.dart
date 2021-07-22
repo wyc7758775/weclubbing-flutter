@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
@@ -121,12 +121,8 @@ class ApiClientResult<DataType> {
           json.decode(jsonString) as Map<String, dynamic>,
         );
       }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '$_cacheKey fromCache error',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    } catch (error) {
+      debugPrint('$_cacheKey fromCache error: ${error.toString()}');
     }
     return this;
   }
@@ -135,15 +131,9 @@ class ApiClientResult<DataType> {
   bool toCache({String? cacheKey}) {
     final _cacheKey = cacheKey ?? toString();
     try {
-      // 序列化
-      final jsonString = json.encode(toJson());
-      return _cacheKey.cacheKeyToCache(jsonString);
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '$_cacheKey toCache error',
-        error: error,
-        stackTrace: stackTrace,
-      );
+      return _cacheKey.cacheKeyToCache(json.encode(toJson()));
+    } catch (error) {
+      debugPrint('$_cacheKey fromCache error: ${error.toString()}');
     }
     return false;
   }

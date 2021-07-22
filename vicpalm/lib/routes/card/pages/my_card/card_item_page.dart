@@ -1,4 +1,3 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -11,32 +10,35 @@ class shareListType {
 }
 
 /// 名片-item
-class CardItemPage extends StatefulWidget {
+class CardItemPage extends StatelessWidget {
   /// 构造函数
   CardItemPage({
     Key? key,
     this.shareList,
+    this.isMask = false,
     this.isFail = false,
-    this.isIntelligentControl = false,
-    this.isVerify = false,
+    this.onOpenMask,
+    this.onCloseMask,
     this.onDataAnalysis,
     this.onOperatingPoint,
     this.onFail,
-    this.onShareItem,
     this.onItem,
   }) : super(key: key);
 
   /// 分享列表
   List<shareListType>? shareList;
 
+  /// 是否显示遮罩层
+  bool? isMask;
+
   /// 是否失效
   bool? isFail;
 
-  /// 是否是智控
-  bool? isIntelligentControl;
+  /// 打开遮罩
+  Function? onOpenMask;
 
-  /// 是否是审核状态
-  bool? isVerify;
+  /// 关闭遮罩层
+  Function? onCloseMask;
 
   /// 数据分析
   Function(int? value)? onDataAnalysis;
@@ -47,147 +49,12 @@ class CardItemPage extends StatefulWidget {
   /// 失效点击事件
   Function()? onFail;
 
-  /// 分享点击事件
-  Function(int)? onShareItem;
-
   /// item点击事件
   Function? onItem;
 
-  @override
-  _CardItemPageState createState() => _CardItemPageState();
-}
-
-class _CardItemPageState extends State<CardItemPage> {
-  /// 是否显示遮罩层
-  bool isShowMask = false;
-
-  /// item左边主体
-  Widget leftView(Color color) {
-    return Stack(
-      children: [
-        Container(
-          height: 64,
-          width: 64,
-          decoration: BoxDecoration(
-            image: const DecorationImage(
-              image: NetworkImage(
-                'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-              ),
-              fit: BoxFit.cover,
-            ),
-            border: Border.all(
-              color: color,
-              width: 2,
-            ),
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-        Container(
-          width: 24,
-          height: 24,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(8),
-            ),
-          ),
-          alignment: Alignment.center,
-          child: const Text(
-            "旗舰",
-            style: TextStyle(
-              fontSize: 11,
-              color: Colors.white,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// item右边主体
-  Widget rightView(Color color) {
-    return Expanded(
-      child: Container(
-        height: 64,
-        // color: Colors.orange,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    "广西掌胜科技集团有限公司广西掌胜科技集团有限公司广西掌胜科技集团有限公司广西掌胜科技集团有限公司",
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: color,
-                    ),
-                  ),
-                ),
-                if (!widget.isVerify!)
-                  DSTouchable(
-                    onPress: () {
-                      if (!isShowMask) {
-                        isShowMask = true;
-                      }
-                      setState(() {});
-                    },
-                    child: Icon(
-                      Icons.more_vert,
-                      color: color,
-                    ),
-                  ),
-              ],
-            ),
-            Text(
-              "李小明·事业合伙人事业合伙人事业合伙人事业合伙人",
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11,
-                color: color,
-              ),
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    "事业合伙人事业合伙人事业合伙人事业合伙人事业合伙人事业合伙人",
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: color,
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(20),
-                    ),
-                    color: Colors.white.withOpacity(0.2),
-                  ),
-                  child: Text(
-                    '我的团队88人我的团队88人',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: color,
-                    ),
-                  ),
-                ),
-              ],
-            )
-          ],
-        ),
-      ),
-    );
-  }
-
   /// 数据分析
-  Widget dataAnalysisVIew(Color color) {
+  Widget dataAnalysisVIew() {
+    Color color = Color(0xFF605239);
     return Container(
       padding: const EdgeInsets.symmetric(
         vertical: 8,
@@ -199,34 +66,26 @@ class _CardItemPageState extends State<CardItemPage> {
       child: Row(
         children: [
           Expanded(
-            child: DSTouchable(
-              onPress: () {
-                if (widget.onDataAnalysis != null) {
-                  widget.onDataAnalysis!(0);
-                }
-              },
-              style: TextButton.styleFrom(primary: color),
-              child: Row(
-                children: const [
-                  Icon(
-                    Icons.add_circle_outline,
-                    size: 14,
+            child: Row(
+              children: const [
+                Icon(
+                  Icons.add_circle_outline,
+                  size: 14,
+                ),
+                SizedBox(
+                  width: 10,
+                ),
+                Text(
+                  "数据分析",
+                  style: TextStyle(
+                    fontSize: 11,
                   ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Text(
-                    "数据分析",
-                    style: TextStyle(
-                      fontSize: 11,
-                    ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_ios,
-                    size: 14,
-                  ),
-                ],
-              ),
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 14,
+                ),
+              ],
             ),
           ),
           Container(
@@ -240,13 +99,13 @@ class _CardItemPageState extends State<CardItemPage> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(
+                  padding: EdgeInsets.symmetric(
                     horizontal: 6,
                     vertical: 1,
                   ),
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
-                    borderRadius: const BorderRadius.all(
+                    borderRadius: BorderRadius.all(
                       Radius.circular(20),
                     ),
                     color: Colors.white.withOpacity(0.2),
@@ -259,31 +118,23 @@ class _CardItemPageState extends State<CardItemPage> {
                     ),
                   ),
                 ),
-                const SizedBox(
+                SizedBox(
                   width: 10,
                 ),
-                DSTouchable(
-                  onPress: () {
-                    if (widget.onOperatingPoint != null) {
-                      widget.onOperatingPoint!();
-                    }
-                  },
-                  style: TextButton.styleFrom(primary: color),
-                  child: Row(
-                    children: const [
-                      Text(
-                        "公司经营点:7",
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 11,
-                        ),
+                Row(
+                  children: const [
+                    Text(
+                      "公司经营点:7",
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
                       ),
-                      Icon(
-                        Icons.arrow_forward_ios,
-                        size: 14,
-                      ),
-                    ],
-                  ),
+                    ),
+                    Icon(
+                      Icons.arrow_forward_ios,
+                      size: 14,
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -293,117 +144,19 @@ class _CardItemPageState extends State<CardItemPage> {
     );
   }
 
-  /// 处理遮罩视图
-  Widget handleIsShowMaskView() {
-    return Positioned(
-      top: 0,
-      bottom: 0,
-      left: 0,
-      right: 0,
-      child: Container(
-        color: Colors.black.withOpacity(0.5),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Center(
-          child: GridView.builder(
-            shrinkWrap: true,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 5,
-              childAspectRatio: 1.5,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              return DSTouchable(
-                onPress: () {
-                  if (widget.onShareItem != null) {
-                    widget.onShareItem!(index);
-                  }
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    widget.shareList![index].icon,
-                    Text(
-                      widget.shareList![index].text,
-                      style: const TextStyle(
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-            itemCount: widget.shareList!.length,
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// 处理遮罩关闭按钮显示视图
-  Widget handleCloseBtnView() {
-    return Positioned(
-      right: 10,
-      top: 10,
-      child: DSTouchable(
-        onPress: () {
-          if (isShowMask) {
-            isShowMask = false;
-          }
-          setState(() {});
-        },
-        child: const Icon(
-          Icons.close,
-          color: Colors.white,
-        ),
-      ),
-    );
-  }
-
-  /// 处理名片失效遮罩视图
-  Widget handleCardFailMaskView() {
-    return Positioned(
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      child: Container(
-        color: Colors.black38,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            DSText(
-              data: "名片已失效",
-              style: TextStyle(
-                color: DSColors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.normal,
-              ),
-            ),
-            DSButton(
-              onPress: () {
-                if (widget.onFail != null) {
-                  widget.onFail!();
-                }
-              },
-              text: "删除",
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     Color color = Color(0xFF605239);
 
-    return GestureDetector(
-      onTap: () {
-        if (widget.onItem != null && !widget.isFail!) {
-          widget.onItem!();
-        }
-      },
+    return Container(
+      margin: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 12,
+      ),
+      // decoration: BoxDecoration(
+      //   color: Colors.orange,
+      //   borderRadius: BorderRadius.circular(12),
+      // ),
       child: ClipRRect(
         borderRadius: const BorderRadius.all(Radius.circular(12)),
         child: Stack(
@@ -424,30 +177,184 @@ class _CardItemPageState extends State<CardItemPage> {
                     padding: const EdgeInsets.all(16),
                     child: Row(
                       children: [
-                        leftView(color),
+                        Stack(
+                          children: [
+                            Container(
+                              height: 64,
+                              width: 64,
+                              decoration: BoxDecoration(
+                                image: const DecorationImage(
+                                  image: NetworkImage(
+                                    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                                  ),
+                                  fit: BoxFit.cover,
+                                ),
+                                border: Border.all(
+                                  color: color,
+                                  width: 2,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            Container(
+                              width: 24,
+                              height: 24,
+                              decoration: BoxDecoration(
+                                color: color,
+                                borderRadius: const BorderRadius.only(
+                                  topLeft: Radius.circular(8),
+                                ),
+                              ),
+                              alignment: Alignment.center,
+                              child: const Text(
+                                "旗舰",
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                         const SizedBox(
                           width: 12,
                         ),
-                        rightView(color),
+                        Expanded(
+                          child: Container(
+                            height: 64,
+                            // color: Colors.orange,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        "广西掌胜科技集团有限公司广西掌胜科技集团有限公司广西掌胜科技集团有限公司广西掌胜科技集团有限公司",
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: color,
+                                        ),
+                                      ),
+                                    ),
+                                    DSTouchable(
+                                      onPress: () {
+                                        if (onOpenMask != null) {
+                                          onOpenMask!();
+                                        }
+                                      },
+                                      child: Icon(
+                                        Icons.more_vert,
+                                        color: color,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Text(
+                                  "李小明·事业合伙人事业合伙人事业合伙人事业合伙人",
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: color,
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        "事业合伙人事业合伙人事业合伙人事业合伙人事业合伙人事业合伙人",
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          color: color,
+                                        ),
+                                      ),
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10),
+                                      decoration: BoxDecoration(
+                                        borderRadius: const BorderRadius.all(
+                                          Radius.circular(20),
+                                        ),
+                                        color: Colors.white.withOpacity(0.2),
+                                      ),
+                                      child: Text(
+                                        '我的团队88人我的团队88人',
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          color: color,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  if (widget.isIntelligentControl! && !widget.isVerify!)
-                    dataAnalysisVIew(color),
+                  dataAnalysisVIew(),
                 ],
               ),
             ),
-            if (isShowMask) handleIsShowMaskView(),
-            if (isShowMask) handleCloseBtnView(),
-            if (widget.isFail!) handleCardFailMaskView(),
-            if (widget.isVerify!)
+            if (isMask!)
+              Positioned(
+                top: 0,
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  color: Colors.black.withOpacity(0.5),
+                  padding: EdgeInsets.symmetric(horizontal: 12),
+                  child: Center(
+                    child: GridView.builder(
+                      shrinkWrap: true,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4,
+                        crossAxisSpacing: 20,
+                        mainAxisSpacing: 5,
+                        childAspectRatio: 1.5,
+                      ),
+                      itemBuilder: (BuildContext context, int index) {
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            shareList![index].icon,
+                            Text(
+                              shareList![index].text,
+                              style: const TextStyle(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                      itemCount: shareList!.length,
+                    ),
+                  ),
+                ),
+              ),
+            if (isMask!)
               Positioned(
                 right: 10,
-                bottom: 0,
-                child: DSText(
-                  data: "审核中",
-                  style: TextStyle(
-                    color: DSColors.red,
+                top: 10,
+                child: DSTouchable(
+                  onPress: () {
+                    if (onCloseMask != null) {
+                      onCloseMask!();
+                    }
+                  },
+                  child: const Icon(
+                    Icons.close,
+                    color: Colors.white,
                   ),
                 ),
               ),

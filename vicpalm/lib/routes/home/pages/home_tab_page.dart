@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/goods_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:flutter/cupertino.dart';
@@ -25,7 +23,6 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
-
 ///
 class HomeTabPage extends StatefulWidget {
   ///
@@ -34,6 +31,9 @@ class HomeTabPage extends StatefulWidget {
   @override
   _HomeTabPageState createState() => _HomeTabPageState();
 }
+
+
+
 
 // /// 主页标签页
 // class HomeTabPage extends GetView<UserController> {
@@ -47,6 +47,7 @@ class _HomeTabPageState extends State<HomeTabPage>
   ScrollController scrollController = ScrollController();
 
   final _homeController = Get.put(HomeTabFirstController());
+
 
   @override
   void initState() {
@@ -121,21 +122,19 @@ class _HomeTabPageState extends State<HomeTabPage>
                 removeTop: true,
                 removeBottom: true,
                 child: DSWaterfallFlow.builder(
-                  itemCount: 20, //_homeController.productList.length,
+                  itemCount: 20,//_homeController.productList.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate:
-                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                  const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
                   ),
                   itemBuilder: (BuildContext context, int index) {
-                    return DSTouchable(
-                        onPress: () {
-                          Get.to<dynamic>(const GoodsDetails(goodsId: 99));
-                        },
-                        child: const VideoGoodsView());
+                    return DSTouchable(onPress: (){
+                      Get.to<dynamic>(const GoodsDetails(goodsId: 99));
+                    },child: GoodsVideoView());
                     // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
                   },
                 ),
@@ -166,7 +165,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (BuildContext context, int index) {
-                    return const LiveGoodsView();
+                    return const GoodsLineView();
                   },
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
@@ -233,7 +232,7 @@ class _HomeTabPageState extends State<HomeTabPage>
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(16)),
-              child: Obx(() {
+              child: Obx((){
                 return DSSwipe(
                   styles: DSSwipeStyles(
                       containerStyles: DSSwipeContainerStyles(
@@ -243,8 +242,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                         width: 4,
                         height: 4,
                       )),
-                  children:
-                      _homeController.advertList.asMap().keys.map((index) {
+                  children: _homeController.advertList.asMap().keys.map((index){
                     final String? url = _homeController.advertList[index].url;
                     return Image.network(
                       url ?? "",
@@ -338,23 +336,16 @@ class _HomeTabPageState extends State<HomeTabPage>
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     child: Stack(
                       children: [
-                        Obx(() {
+                        Obx((){
                           return DSSwipe(
                             styles: DSSwipeStyles(
                                 containerStyles:
-                                    DSSwipeContainerStyles(height: 80),
-                                indicatorStyles: DSSwipeIndicatorStyles(
-                                    width: 4, height: 4)),
-                            children: _homeController.recommendMerchantList
-                                .asMap()
-                                .keys
-                                .map((index) {
-                              return Image.network(
-                                  _homeController
-                                          .recommendMerchantList[index].url ??
-                                      "",
-                                  height: 80,
-                                  fit: BoxFit.cover);
+                                DSSwipeContainerStyles(height: 80),
+                                indicatorStyles:
+                                DSSwipeIndicatorStyles(width: 4, height: 4)),
+                            children: _homeController.recommendMerchantList.asMap().keys.map((index) {
+                              return Image.network(_homeController.recommendMerchantList[index].url ?? "",
+                                  height: 80, fit: BoxFit.cover);
                             }).toList(),
                           );
                         }),
@@ -533,6 +524,263 @@ class _HomeTabPageState extends State<HomeTabPage>
   Widget build(BuildContext context) {
     return Scaffold(
       body: getContent(context),
+    );
+  }
+}
+
+///
+class GoodsVideoView extends StatelessWidget {
+
+  ///
+  GoodsVideoView({Key? key }) : super(key: key);
+
+  // late GetProductListResponseDataList goods;
+
+  @override
+  Widget build(BuildContext context) {
+    // Map<String,dynamic> map = json.decode(goods.fileJson!) as Map<String,dynamic>;
+    //
+    const String url = "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+    const String name = "dio什么的香水棒棒哒";
+    const String price = "888.00";
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Column(
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+            child: Image.network(
+              url,
+              height: 170,
+              fit: BoxFit.cover,
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                        child: DSText(
+                      data: name,
+                      style:
+                          TextStyle(fontSize: 14, color: DSColors.color_27292B),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ))
+                  ],
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    DSText(
+                      data: "￥",
+                      style:
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
+                    ),
+                    DSText(
+                      data: price,
+                      style:
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 5),
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          color: DSColors.color_2F95FB.withOpacity(0.05)),
+                      child: DSText(
+                        data: "到店自提",
+                        style: TextStyle(
+                            color: DSColors.color_2F95FB, fontSize: 10),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 5),
+                      margin: const EdgeInsets.only(left: 5),
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          color: DSColors.color_FF6300.withOpacity(0.05)),
+                      child: DSText(
+                        data: "全民赚佣",
+                        style: TextStyle(
+                            color: DSColors.color_FF6300, fontSize: 10),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(right: 6),
+                      width: 18,
+                      height: 18,
+                      decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(9)),
+                          color: Colors.black),
+                    ),
+                    Expanded(
+                      child: DSText(
+                        data: "Dior迪奥官方旗舰店",
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style: TextStyle(
+                            fontSize: 12, color: DSColors.color_858C96),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+///
+class GoodsLineView extends StatelessWidget {
+  ///
+  const GoodsLineView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    const String url =
+        "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+
+    return ClipRRect(
+      borderRadius: const BorderRadius.all(Radius.circular(8)),
+      child: Stack(
+        children: [
+          Container(
+            color: Colors.blue,
+            child: Column(
+              children: [
+                Expanded(
+                  child: Image.network(
+                    url,
+                    fit: BoxFit.fitHeight,
+                  ),
+                )
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.only(left: 6, bottom: 6, top: 8),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.all(Radius.circular(10)),
+                          color: DSColors.black6),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 2, horizontal: 5),
+                            decoration: BoxDecoration(
+                              borderRadius:
+                              const BorderRadius.all(Radius.circular(10)),
+                              color: DSColors.red,
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.camera),
+                                DSText(
+                                  data: "直播中",
+                                  style: TextStyle(
+                                      color: DSColors.white, fontSize: 10),
+                                )
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 2, horizontal: 5),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.fire_extinguisher,
+                                ),
+                                DSText(
+                                  data: "61",
+                                  style: TextStyle(
+                                      color: DSColors.white, fontSize: 10),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    Container()
+                  ],
+                ),
+                Expanded(child: Container()),
+                Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                          child: DSText(
+                        data: "掌创人生App演练",
+                        style: TextStyle(fontSize: 12, color: DSColors.white),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      )),
+                      const Icon(Icons.whatshot),
+                    ],
+                  ),
+                ),
+                Row(
+                  children: [
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(Radius.circular(10)),
+                        border: Border.all(color: DSColors.white),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.all(Radius.circular(8)),
+                        child: Image.network(
+                          url,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                        child: DSText(
+                      data: "掌胜科技商学院",
+                      style: TextStyle(fontSize: 12, color: DSColors.white),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    )),
+                  ],
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 }

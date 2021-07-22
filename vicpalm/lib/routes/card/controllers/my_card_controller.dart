@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 控制器
@@ -17,67 +16,6 @@ class MyCardController extends GetxController {
   set dropDownMenuTop(double value) {
     _dropDownMenuTop(value);
   }
-
-  ///
-  List filterList = <dynamic>[
-    {
-      "dataList": [
-        {"value": "综合排序", "params": "0"},
-        {"value": "最新排序", "params": "1"},
-        {"value": "热门排序", "params": "2"},
-      ],
-      "index": 0
-    },
-    {
-      "dataList": [
-        {"value": "全部分类", "params": "0"},
-        {"value": "软件", "params": "1"},
-        {"value": "商品超市", "params": "2"},
-        {"value": "一手房", "params": "3"},
-        {"value": "美容美发", "params": "4"},
-      ],
-      "index": 1
-    },
-    {
-      "dataList": [
-        {"value": "筛选", "params": "0"},
-      ],
-      "index": 0,
-    }
-  ].obs;
-
-  ///
-  final filterLists = <dynamic>[
-    {
-      "title": "名片",
-      "dataList": [
-        {"value": "商务名片", "params": "0"},
-        {"value": "贺卡名片", "params": "1"},
-        {"value": "视频名片", "params": "2"},
-        {"value": "海报名片", "params": "3"},
-      ],
-      "index": -1
-    },
-    {
-      "title": "身份",
-      "dataList": [
-        {"value": "管理员", "params": "0"},
-        {"value": "事业合伙人", "params": "1"},
-        {"value": "共享合伙人", "params": "2"},
-      ],
-      "index": -1
-    },
-    {
-      "title": "等级",
-      "dataList": [
-        {"value": "企业商家", "params": "0"},
-        {"value": "品牌商家", "params": "1"},
-        {"value": "品牌旗舰", "params": "2"},
-        {"value": "旗舰智控", "params": "3"},
-      ],
-      "index": -1
-    }
-  ].obs;
 
   /// 是否显示筛选菜单
   final _isShow = false.obs;
@@ -110,6 +48,28 @@ class MyCardController extends GetxController {
   /// 外部设置筛选下标
   set currentFilterIndex(int value) {
     _currentFilterIndex(value);
+  }
+
+  ///
+  final _sortIndex = (-1).obs;
+
+  ///
+  int get sortIndex => _sortIndex.value;
+
+  ///
+  set sortIndex(int value) {
+    _sortIndex(value);
+  }
+
+  ///
+  final _filterMap = <String, dynamic>{}.obs;
+
+  ///
+  Map<String, dynamic> get filterMap => _filterMap;
+
+  ///
+  set filterMap(Map<String, dynamic> value) {
+    _filterMap(value);
   }
 
   /// 初始化
@@ -157,38 +117,5 @@ class MyCardController extends GetxController {
       }
       show();
     }
-  }
-
-  /// 修改数组下标
-  void changeFilterTitle(int index, int sort) {
-    if (currentFilterIndex == 2) {
-      filterLists[index]["index"] = sort;
-      filterLists.assignAll(filterLists.toList());
-    } else {
-      filterList[index]["index"] = sort;
-    }
-  }
-
-  /// 处理重置
-  void handleReset() {
-    for (int i = 0; i < filterLists.length; i++) {
-      filterLists[i]["index"] = -1;
-      filterLists.assignAll(filterLists.toList());
-    }
-  }
-
-  /// 跳转到数据分析
-  void jumpDataAnalysis() {
-    Get.toNamed<dynamic>(CardPageKeys.dataAnalysis);
-  }
-
-  /// 跳转到经营点
-  void jumpOperatingPoint() {
-    Get.toNamed<dynamic>(CardPageKeys.operatingPoint);
-  }
-
-  /// 跳转到名片详情
-  void jumpCardDetails() {
-    Get.toNamed<dynamic>(CardPageKeys.cardDetails);
   }
 }

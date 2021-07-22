@@ -34,26 +34,21 @@ class DSDialog extends StatelessWidget {
     DSButtonThemeData? buttonThemeData,
     DSDialogThemeData? dialogThemeData,
 
-    /// 请看 [DSOverlay.showAnimationWidget]
+    /// [DSOverlay.showAnimationWidget]
+    DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
+    DSOverlayAnimation? contentAnimation = DSOverlayZoomInOutAnimation,
+    Color maskColor = const Color(0xB3000000),
+    Duration? duration,
     Duration animationDuration = DSThemeAnimationDuration,
     Duration animationReverseDuration = DSThemeAnimationDuration,
-    DSOverlayAnimation maskAnimation = DSOverlayFadeAnimation,
-    DSOverlayAnimation contentAnimation = DSOverlayZoomInOutAnimation,
-
-    /// 请看[DSOverlay.showEnhancedWidget]
     DSOverlayBackButtonBehavior backButtonBehavior =
         DSOverlayBackButtonBehavior.close,
-    Duration? duration,
-    Color maskColor = const Color(0xB3000000),
-    bool allowClick = false,
-    bool clickClose = true,
-    bool crossPage = false,
-    bool onlyOne = true,
     bool enableKeyboardSafeArea = false,
+    bool crossPage = false,
+    bool clickClose = true,
+    bool allowClick = false,
     bool ignoreContentClick = false,
-    DSOverlayFutureFunc? onShowStart,
-    DSOverlayFutureFunc? onShow,
-    DSOverlayFutureFunc? onShowEnd,
+    bool onlyOne = true,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
@@ -88,33 +83,29 @@ class DSDialog extends StatelessWidget {
       Widget child,
     ) {
       Widget _child = child;
-      _child = contentAnimation(controller, cancelFunc, _child);
+      if (contentAnimation != null) {
+        _child = contentAnimation(controller, cancelFunc, _child);
+      }
       _child = Align(child: _child);
       return SafeArea(child: _child);
     }
 
     final cancel = DSOverlay.showAnimationWidget(
-      /// 请看 [DSOverlay.showAnimationWidget]
       builder: _builder,
-      animationDuration: animationDuration,
-      animationReverseDuration: animationReverseDuration,
+      groupKey: _dialogKey,
       maskAnimation: maskAnimation,
       contentAnimation: _contentAnimation,
-
-      /// 请看[DSOverlay.showEnhancedWidget]
-      groupKey: _dialogKey,
+      maskColor: maskColor,
       backButtonBehavior: backButtonBehavior,
       duration: duration,
-      maskColor: maskColor,
-      allowClick: allowClick,
-      clickClose: clickClose,
-      crossPage: crossPage,
-      onlyOne: onlyOne,
+      animationDuration: animationDuration,
+      animationReverseDuration: animationReverseDuration,
       enableKeyboardSafeArea: enableKeyboardSafeArea,
+      crossPage: crossPage,
+      clickClose: clickClose,
+      allowClick: allowClick,
       ignoreContentClick: ignoreContentClick,
-      onShowStart: onShowStart,
-      onShow: onShow,
-      onShowEnd: onShowEnd,
+      onlyOne: onlyOne,
       onCloseStart: onCloseStart,
       onClose: onClose,
       onCloseEnd: onCloseEnd,

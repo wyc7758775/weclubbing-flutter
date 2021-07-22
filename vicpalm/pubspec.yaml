@@ -1,8 +1,6 @@
 ---
 dependencies:
   aliyun_oss: ^1.1.0
-  amap_flutter_location: ^2.0.0
-  amap_flutter_map: ^2.0.1
   back_to_desktop:
     path: ../deps/back_to_desktop
   cached_network_image: ^3.0.0
@@ -39,7 +37,6 @@ dependencies:
       url: https://github.com/easemob/im_flutter_sdk.git
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
-  keframe: ^2.0.1
   logger: ^1.0.0
   meta: ^1.2.4
   moor: ^4.2.1

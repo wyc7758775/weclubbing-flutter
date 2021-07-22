@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/models/address_list_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
@@ -26,97 +26,10 @@ abstract class AddressApis {
 
   ///  /order/customeraddress/list
 
-  ///获取用户地址列表
-  @GET("/order/customeraddress/list")
-  Future<AddressListResponse> getAddressList(
-    //用户标识
+  ///获取用户默认地址
+  @GET("/order/customeraddress/default")
+  Future<CustomerAddressResponse> getCustomerAddress(
+    /// 用户标识
     @Query("_spi") String _spi,
-  );
-
-  ///删除用户地址
-  @POST("/order/customeraddress/del")
-  Future<CustomerAddressResponse> delAddress(
-    //用户标识
-    @Query("_spi") String _spi,
-
-    //地址id
-    @Query("id") String id,
-  );
-
-  ///新增用户地址
-  @POST("/order/customeraddress/save")
-  Future<CustomerAddressResponse> saveAddress(
-    //用户标识
-    @Query("_spi") String _spi,
-
-    //详细地址
-    @Query("address") String address,
-
-    //收货人
-    @Query("linkman") String linkman,
-
-    //联系电话
-    @Query("phone") String phone,
-
-    //省份名称
-    @Query("provinceName") String provinceName,
-
-    //省份编号
-    @Query("provinceCode") String provinceCode,
-
-    //城市名称
-    @Query("cityName") String cityName,
-
-    //城市编号
-    @Query("cityCode") String cityCode,
-
-    //区名称
-    @Query("areaName") String areaName,
-
-    // 区编号
-    @Query("areaCode") String areaCode,
-
-    //是否为默认地址  1是默认 0是不默认
-    @Query("isDefault") String isDefault,
-  );
-
-  ///编辑用户地址
-  @POST("/order/customeraddress/save")
-  Future<CustomerAddressResponse> editAddress(
-    //用户标识
-    @Query("_spi") String _spi,
-
-    //用户标识
-    @Query("id") String id,
-
-    //详细地址
-    @Query("address") String address,
-
-    //收货人
-    @Query("linkman") String linkman,
-
-    //联系电话
-    @Query("phone") String phone,
-
-    //省份名称
-    @Query("provinceName") String provinceName,
-
-    //省份编号
-    @Query("provinceCode") String provinceCode,
-
-    //城市名称
-    @Query("cityName") String cityName,
-
-    //城市编号
-    @Query("cityCode") String cityCode,
-
-    //区名称
-    @Query("areaName") String areaName,
-
-    // 区编号
-    @Query("areaCode") String areaCode,
-
-    //是否为默认地址  1是默认 0是不默认
-    @Query("isDefault") String isDefault,
   );
 }
