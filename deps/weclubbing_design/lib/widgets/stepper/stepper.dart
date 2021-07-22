@@ -63,7 +63,7 @@ class DSStepper extends StatefulWidget {
   Function? minus;
 
   /// 值改变触发
-  Function? change;
+  Function(String value)? change;
 
   /// +-号大小
   double? labelSize;
@@ -145,7 +145,13 @@ class DSStepperState extends State<DSStepper> {
                       bottomLeft: Radius.circular(stepperTheme.borderRadius!)),
                   color: Colors.white),
               child: DSTouchable(
-                onPress: () => widget.minus != null ? widget.minus!() : minus(),
+                onPress: () { widget.minus != null ? widget.minus!() : minus();
+
+
+                if(widget.change != null){
+                  widget.change!(_controller.text);
+                }
+                },
                 child: Text(
                   ' — ',
                   style: TextStyle(
@@ -175,6 +181,11 @@ class DSStepperState extends State<DSStepper> {
                   } catch (e) {
                     setValue(widget.value);
                   }
+
+                  if(widget.change != null){
+                    widget.change!(value);
+                  }
+
                 },
               ),
             ),
@@ -188,7 +199,13 @@ class DSStepperState extends State<DSStepper> {
                       bottomRight: Radius.circular(stepperTheme.borderRadius!)),
                   color: Colors.white),
               child: DSTouchable(
-                onPress: () => widget.plus != null ? widget.plus!() : plus(),
+                onPress: () {widget.plus != null ? widget.plus!() : plus();
+
+
+                if(widget.change != null){
+                  widget.change!(_controller.text);
+                }
+                },
                 child: Text(
                   ' + ',
                   style: TextStyle(
