@@ -6,14 +6,25 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 enum MemberType {
   Merchant, CareerPartner,SharesPartner,Agent,Customer
 }
+
 ///
 class MemberCell extends StatelessWidget {
-  final MemberType memberType ;
-  final int cell_index ;
+  ///
+  final MemberType memberType;
 
-  MemberCell({Key? key, required this.memberType, required this.cell_index})
+  ///
+  final int cell_index;
+
+  ///
+  final double borderRadius;
+
+  ///
+  MemberCell(
+      {Key? key,
+      required this.memberType,
+      required this.cell_index,
+      required this.borderRadius})
       : super(key: key);
-
 
   ///
   List<String> cellItemListMerchant = [
@@ -56,11 +67,11 @@ class MemberCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return layoutCell(context,memberType,cell_index);
+    return layoutCell(context,memberType,cell_index,borderRadius);
   }
 
   ///绘制cell
-  Widget layoutCell(BuildContext context,MemberType cellType,int cell_index){
+  Widget layoutCell(BuildContext context,MemberType cellType,int cellIndex,double cellBorderRadius){
     return Container(
 
       width: MediaQuery.of(context).size.width-24,
@@ -71,14 +82,14 @@ class MemberCell extends StatelessWidget {
             color: const Color(0xfff0f0f0), //边框颜色
             width: 0.5, //边框宽度
           ), // 边色与边宽度
-          borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+          borderRadius: BorderRadius.circular(cellBorderRadius), // 圆角也可控件一边圆角大小
           //borderRadius: BorderRadius.only(
           //  topRight: Radius.circular(10),
           // bottomRight: Radius.circular(10)) //单独加某一边圆角
           boxShadow: const [BoxShadow(
             color: Color(0xfff0f0f0), //阴影颜色
-            blurRadius: 2, //阴影范围
-            spreadRadius: 12, //阴影浓度
+            blurRadius: 0, //阴影范围
+            spreadRadius: 0, //阴影浓度
           ),
           ]
       ),
@@ -97,7 +108,7 @@ class MemberCell extends StatelessWidget {
                 Positioned(
 
                   bottom: 0,
-                  child: Container(alignment: Alignment.center,width: cell_index>2?0:48,height: cell_index>2?0:20,decoration: BoxDecoration(
+                  child: Container(alignment: Alignment.center,width: cellIndex>2?0:48,height: cellIndex>2?0:20,decoration: BoxDecoration(
                       color:Color(0xff2E6DFF) , // 底色
                       border: Border.all(
                         color: Color(0xff2E6DFF), //边框颜色
@@ -114,7 +125,7 @@ class MemberCell extends StatelessWidget {
                       ),
                       ]
                   ),child:
-                  DSText(data: "TOP"+(cell_index+1).toString(),style:TextStyle(color: Color(0xffffffff),fontSize: 12),textAlign: TextAlign.center)
+                  DSText(data: "TOP"+(cellIndex+1).toString(),style:TextStyle(color: Color(0xffffffff),fontSize: 12),textAlign: TextAlign.center)
                   ),
                 ) ,
 
