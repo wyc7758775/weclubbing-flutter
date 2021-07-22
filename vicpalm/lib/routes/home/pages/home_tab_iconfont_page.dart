@@ -44,7 +44,7 @@ class HomeTabIconfontPage extends StatelessWidget {
                 height: iconSize,
                 child: DSIcon(
                   icon: _icon,
-                  color: Colors.blue,
+                  // color: Colors.blue,
                   size: 40,
                   dot: (i + 1) % 3 == 0,
                   badge: (i + 1) % 5 == 0 ? (i + 1).toString() : null,

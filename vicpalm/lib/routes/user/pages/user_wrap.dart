@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -9,22 +9,24 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
+// ignore: directives_ordering
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
 
 /// 工作台
 class UserWrap extends StatelessWidget {
-  /// 控制器
-  final _userWrapController = Get.put(UserWrapController());
+  /// 基本操作控制器
+  final _userController = Get.put(UserController());
 
   @override
   Widget build(BuildContext context) {
+    _userController.initWidgetBinding();
     return Stack(
       children: [
         EasyRefresh.custom(
-          onRefresh: _userWrapController.onRefresh,
-          scrollController: _userWrapController.scrollController,
+          onRefresh: _userController.onRefresh,
+          scrollController: _userController.scrollController,
           slivers: [
             ExtendedSliverAppbar(
               toolBarColor: DSColors.white,
@@ -81,7 +83,7 @@ class UserWrap extends StatelessWidget {
           ),
           DSTouchable(
               onPress: () {
-                _userWrapController.handlePress('设置');
+                _userController.handlePress('设置');
               },
               child: Container(
                 height: double.infinity,
@@ -150,7 +152,7 @@ class UserWrap extends StatelessWidget {
                   sizeType: DSIconSizeTypes.size24,
                   icon: Iconfont.iconMine,
                   onPress: () {
-                    _userWrapController.handlePress('客服');
+                    _userController.handlePress('客服');
                   },
                 ),
                 Container(
@@ -162,7 +164,7 @@ class UserWrap extends StatelessWidget {
                   icon: Iconfont.iconSetting,
                   onPress: () {
                     // Get.toNamed<dynamic>(UserPageKeys.setting);
-                    _userWrapController.handlePress('设置');
+                    _userController.handlePress('设置');
                   },
                 ),
               ],
@@ -178,7 +180,7 @@ class UserWrap extends StatelessWidget {
         title: '我的店铺',
         subName: '进入主页',
         isShowBottomBorder: false,
-        children: _userWrapController.iconInMyStore(),
+        children: _userController.getIconInMyStore(),
       ),
       Container(
         height: 1,
@@ -188,7 +190,7 @@ class UserWrap extends StatelessWidget {
       GridHasTitle(
         isShowMarginTop: false,
         isShowTopBorder: false,
-        children: _userWrapController.iconInMerchantManage(),
+        children: _userController.iconInMerchantManage(),
       )
     ]);
   }
@@ -223,7 +225,7 @@ class UserWrap extends StatelessWidget {
       title: '我的订单',
       subName: '全部订单',
       columnNum: 5,
-      children: _userWrapController.iconInOrder(),
+      children: _userController.iconInOrder(),
     );
   }
 
@@ -232,7 +234,7 @@ class UserWrap extends StatelessWidget {
     return GridHasTitle(
       title: '我的推广',
       columnNum: 2,
-      children: _userWrapController.iconInSprese(),
+      children: _userController.iconInSprese(),
     );
   }
 
@@ -242,7 +244,7 @@ class UserWrap extends StatelessWidget {
         title: '分店管理',
         subName: '查看详情',
         handlePressSubName: () {
-          _userWrapController.handlePress('分店管理');
+          _userController.handlePress('分店管理');
         },
         customChildren: Container(
           padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
@@ -296,9 +298,8 @@ class UserWrap extends StatelessWidget {
   /// 名片企业的切换
   Widget buildSwitchMerchant() {
     return SwitchMarchant(
-        key: _userWrapController.keyBySwitchMerchant,
-        onPressSwtichMerchant:
-            _userWrapController.onPressScrollToSwitchMerchant);
+        key: _userController.keyBySwitchMerchant,
+        onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant);
   }
 
   /// 人员管理
@@ -307,7 +308,7 @@ class UserWrap extends StatelessWidget {
       title: '人员管理',
       subName: '查看详情',
       handlePressSubName: () {
-        _userWrapController.handlePress('人员管理');
+        _userController.handlePress('人员管理');
       },
       customChildren: Row(
         children: const [
@@ -346,20 +347,20 @@ class UserWrap extends StatelessWidget {
       GridHasTitle(
         title: '帮助中心',
         isShowBottomBorder: false,
-        children: _userWrapController.iconInHelp(),
+        children: _userController.iconInHelp(),
       ),
       GridHasTitle(
         title: '资讯广场',
         isShowMarginTop: false,
         isShowTopBorder: false,
         isShowBottomBorder: false,
-        children: _userWrapController.iconInMarket(),
+        children: _userController.iconInMarket(),
       ),
       GridHasTitle(
         title: '解决方案',
         isShowMarginTop: false,
         isShowTopBorder: false,
-        children: _userWrapController.iconInSolution(),
+        children: _userController.iconInSolution(),
       )
     ]);
   }

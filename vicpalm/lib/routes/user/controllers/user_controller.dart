@@ -1,22 +1,65 @@
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
+import 'package:flutter/widgets.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import '../services/user_service.dart';
 
 /// 控制器
-class UserController extends GetxController with UserService {
+class UserController extends GetxController
+    with UserService, UserGripController {
   /// 构造
   UserController();
-
-  /// 初始化
-  Future<void> init() async {
-    getUserInfo();
-  }
 
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-    init();
+  }
+
+  /// 滑动构造函数实例化
+  final _scrollController = ScrollController();
+
+  /// 滑动控制器
+  ScrollController get scrollController => _scrollController;
+
+  /// 初始化切换企业位置的坐标点Y
+  late double _switchMerchantDy = 0;
+
+  /// 切换企业部分的Y坐标点
+  static final _keyBySwitchMerchant = GlobalKey();
+
+  ///
+  GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
+
+  /// 下拉刷新
+  Future onRefresh() async {
+    await Future.delayed(const Duration(seconds: 2), () {
+      // ignore: avoid_print
+      return true;
+    });
+    return true;
+  }
+
+  ///
+  void initWidgetBinding() {
+    WidgetsBinding.instance!.addPostFrameCallback((Duration timeStamp) {
+      initScrollController();
+    });
+  }
+
+  /// 初始化企业切换的坐标点
+  void initScrollController() {
+    final RenderBox renderBox =
+        // ignore: cast_nullable_to_non_nullable
+        _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
+    _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
+    print('这里进行什么鬼交易$_switchMerchantDy'.tr);
+  }
+
+  /// 滑动到企业切换位置
+  void onPressScrollToSwitchMerchant() {
+    const double ertherHeight = 44 + 44;
+    _scrollController.animateTo(_switchMerchantDy - ertherHeight,
+        duration: const Duration(milliseconds: 100), curve: Curves.decelerate);
   }
 
   /// 用户 id

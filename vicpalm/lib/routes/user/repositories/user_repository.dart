@@ -13,6 +13,7 @@ part 'user_repository.g.dart';
 class UserRepository extends _UserApis {
   /// 构造
   UserRepository() : super(ApiClient());
+
 }
 
 /// 请求
@@ -31,4 +32,5 @@ abstract class UserApis {
   /// 用户详情
   @GET("/remote/merchant/info/audit")
   Future<ApiClientResult<MerchantInfoResponseData>> getMerchantInfo();
+
 }
