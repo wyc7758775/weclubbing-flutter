@@ -73,25 +73,33 @@ class DSUploader extends StatelessWidget {
   Widget uploadingAndFailedView({DSUploaderType? types}) {
     Widget item = Container();
 
-    switch (types) {
-      case DSUploaderType.uploading:
-        item = const DSLoadingTheme(
-          data: DSLoadingThemeData(
-            loadingSize: 22,
-            loadingColor: Colors.white,
-          ),
-          child: DSLoading(
-            type: DSLoadingType.circular,
-          ),
-        );
-        break;
-      case DSUploaderType.failed:
-        item = const Icon(
-          Icons.error_outline,
-          size: 30,
-          color: Colors.white,
-        );
-        break;
+    if (types != null) {
+      switch (types) {
+        case DSUploaderType.uploading:
+          item = const DSLoadingTheme(
+            data: DSLoadingThemeData(
+              loadingSize: 22,
+              loadingColor: Colors.white,
+            ),
+            child: DSLoading(
+              type: DSLoadingType.circular,
+            ),
+          );
+          break;
+        case DSUploaderType.failed:
+          item = const Icon(
+            Icons.error_outline,
+            size: 30,
+            color: Colors.white,
+          );
+          break;
+        case DSUploaderType.image:
+          // TODO: Handle this case.
+          break;
+        case DSUploaderType.video:
+          // TODO: Handle this case.
+          break;
+      }
     }
 
     return Column(

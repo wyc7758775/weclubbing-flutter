@@ -1,8 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
@@ -19,9 +21,26 @@ class IMHomeTabPage extends StatefulWidget {
 }
 
 class _IMHomeTabPageState extends State<IMHomeTabPage>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, WidgetsBindingObserver {
   /// 聊天控制器
   final _imController = Get.find<IMController>();
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.inactive: // 处于这种状态的应用程序应该假设它们可能在任何时候暂停。
+        break;
+      case AppLifecycleState.resumed: //从后台切换前台，界面可见
+        SchedulerBinding.instance!.addPostFrameCallback((timeStamp) {
+          _imController.refreshConversations();
+        });
+        break;
+      case AppLifecycleState.paused: // 界面不可见，后台
+        break;
+      case AppLifecycleState.detached: // APP结束时调用
+        break;
+    }
+  }
 
   /// 构建渲染
   @override
@@ -54,7 +73,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
       titleWidget: _getContent(item),
       // title: _getTitle(item),
       // label: _getLabel(item),
-      // value: _getValue(item),
+      // value: _getTime(item),
     );
   }
 
@@ -72,7 +91,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
             children: [
               _getTitle(item),
               const SizedBox(width: CustomTheme.space12),
-              _getValue(item),
+              _getTime(item),
             ],
           ),
           _getLabel(item),
@@ -115,26 +134,68 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     return Expanded(
       child: DSText(
         type: DSTextType.title3,
+        softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: (item.info?.name ?? '') +
-            'adsfasdfasdfasdfasdfasdfsadadsfasdfasdfasdfasdfasdfsad',
+        data: item.info?.name ?? '',
       ),
     );
   }
 
   Widget _getLabel(IMConversationEntity item) {
+    final _latestMessage = item.conversation?.latestMessage;
+    final _body = _latestMessage?.body;
+    String? _result;
+    if (_body != null && _body.type != null) {
+      switch (_body.type!) {
+        case EMMessageBodyType.TXT:
+          _result = (_body as EMTextMessageBody).content;
+          break;
+        case EMMessageBodyType.IMAGE:
+          break;
+        case EMMessageBodyType.VIDEO:
+          break;
+        case EMMessageBodyType.LOCATION:
+          break;
+        case EMMessageBodyType.VOICE:
+          break;
+        case EMMessageBodyType.FILE:
+          break;
+        case EMMessageBodyType.CMD:
+          break;
+        case EMMessageBodyType.CUSTOM:
+          break;
+      }
+    }
     return DSText(
       type: DSTextType.subheadline,
-      data: 'label',
+      softWrap: false,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      data: _result,
       style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
     );
   }
 
-  Widget _getValue(IMConversationEntity item) {
+  Widget _getTime(IMConversationEntity item) {
+    final _latestMessage = item.conversation?.latestMessage;
+    final _time = _latestMessage?.localTime;
+    String? _result;
+    if (_time != null) {
+      final _dateTime = _time.milliseconds.dateTime;
+      if (_dateTime.isToday) {
+        _result = _dateTime.format(format: 'HH:mm');
+      } else if (_dateTime.wasYesterday) {
+        _result = '昨天 ${_dateTime.format(format: 'HH:mm')}';
+      } else if (_dateTime.isSameYear) {
+        _result = _dateTime.format(format: 'MM-dd');
+      } else {
+        _result = _dateTime.format(format: 'YY-MM-dd');
+      }
+    }
     return DSText(
       type: DSTextType.subheadline,
-      data: 'time',
+      data: _result,
       style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
     );
   }

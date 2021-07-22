@@ -29,22 +29,26 @@ class DSPickerCascade extends StatefulWidget {
     DSLoadingThemeData? loadingThemeData,
     DSPickerThemeData? pickerThemeData,
 
-    /// [DSOverlay.showAnimationWidget]
-    DSOverlayAnimation? maskAnimation = DSOverlayFadeAnimation,
-    DSOverlayAnimation? contentAnimation = DSOverlaySlideUpDownAnimation,
-    AlignmentGeometry? align,
-    Color maskColor = const Color(0xB3000000),
-    Duration? duration,
+    /// 请看 [DSOverlay.showAnimationWidget]
     Duration animationDuration = DSThemeAnimationDuration,
     Duration animationReverseDuration = DSThemeAnimationDuration,
+    DSOverlayAnimation maskAnimation = DSOverlayFadeAnimation,
+    DSOverlayAnimation contentAnimation = DSOverlaySlideUpDownAnimation,
+
+    /// 请看[DSOverlay.showEnhancedWidget]
     DSOverlayBackButtonBehavior backButtonBehavior =
         DSOverlayBackButtonBehavior.close,
-    bool enableKeyboardSafeArea = false,
-    bool crossPage = false,
-    bool clickClose = true,
+    Duration? duration,
+    Color maskColor = const Color(0xB3000000),
     bool allowClick = false,
-    bool ignoreContentClick = false,
+    bool clickClose = true,
+    bool crossPage = false,
     bool onlyOne = true,
+    bool enableKeyboardSafeArea = false,
+    bool ignoreContentClick = false,
+    DSOverlayFutureFunc? onShowStart,
+    DSOverlayFutureFunc? onShow,
+    DSOverlayFutureFunc? onShowEnd,
     DSOverlayFutureFunc? onCloseStart,
     DSOverlayFutureFunc? onClose,
     DSOverlayFutureFunc? onCloseEnd,
@@ -86,29 +90,33 @@ class DSPickerCascade extends StatefulWidget {
       Widget child,
     ) {
       Widget _child = child;
-      if (contentAnimation != null) {
-        _child = contentAnimation(controller, cancelFunc, _child);
-      }
+      _child = contentAnimation(controller, cancelFunc, _child);
       _child = Align(alignment: Alignment.bottomCenter, child: _child);
       return SafeArea(child: _child);
     }
 
     final cancel = DSOverlay.showAnimationWidget(
+      /// 请看 [DSOverlay.showAnimationWidget]
       builder: _builder,
-      groupKey: _pickerCascadeKey,
-      maskAnimation: maskAnimation,
-      contentAnimation: _contentAnimation,
-      maskColor: maskColor,
-      backButtonBehavior: backButtonBehavior,
-      duration: duration,
       animationDuration: animationDuration,
       animationReverseDuration: animationReverseDuration,
-      enableKeyboardSafeArea: enableKeyboardSafeArea,
-      crossPage: crossPage,
-      clickClose: clickClose,
+      maskAnimation: maskAnimation,
+      contentAnimation: _contentAnimation,
+
+      /// 请看[DSOverlay.showEnhancedWidget]
+      groupKey: _pickerCascadeKey,
+      backButtonBehavior: backButtonBehavior,
+      duration: duration,
+      maskColor: maskColor,
       allowClick: allowClick,
-      ignoreContentClick: ignoreContentClick,
+      clickClose: clickClose,
+      crossPage: crossPage,
       onlyOne: onlyOne,
+      enableKeyboardSafeArea: enableKeyboardSafeArea,
+      ignoreContentClick: ignoreContentClick,
+      onShowStart: onShowStart,
+      onShow: onShow,
+      onShowEnd: onShowEnd,
       onCloseStart: onCloseStart,
       onClose: onClose,
       onCloseEnd: onCloseEnd,
