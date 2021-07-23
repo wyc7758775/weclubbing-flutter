@@ -24,7 +24,7 @@ class CardDetailsPage extends GetView<CardDetailsController> {
               isOpacityFadeWithTitle: false,
               // isOpacityFadeWithToolbar: false,
               title: const Text(
-                '数据统计',
+                '名片详情',
                 style: TextStyle(color: Colors.black),
               ),
               leading: const BackButton(

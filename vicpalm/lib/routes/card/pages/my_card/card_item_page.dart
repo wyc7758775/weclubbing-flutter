@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -15,6 +18,7 @@ class CardItemPage extends StatefulWidget {
   /// 构造函数
   CardItemPage({
     Key? key,
+    this.item,
     this.shareList,
     this.isFail = false,
     this.isIntelligentControl = false,
@@ -25,6 +29,9 @@ class CardItemPage extends StatefulWidget {
     this.onShareItem,
     this.onItem,
   }) : super(key: key);
+
+  /// 数据模型
+  GetMyCardResponseData? item;
 
   /// 分享列表
   List<shareListType>? shareList;
@@ -63,44 +70,55 @@ class _CardItemPageState extends State<CardItemPage> {
 
   /// item左边主体
   Widget leftView(Color color) {
-    return Stack(
-      children: [
-        Container(
-          height: 64,
-          width: 64,
-          decoration: BoxDecoration(
-            image: const DecorationImage(
-              image: NetworkImage(
-                'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+    return ClipRRect(
+      child: Stack(
+        children: [
+          Container(
+            height: 64,
+            width: 64,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: NetworkImage(
+                  // 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                  widget.item?.headimg ?? '',
+                ),
+                fit: BoxFit.cover,
               ),
-              fit: BoxFit.cover,
-            ),
-            border: Border.all(
-              color: color,
-              width: 2,
-            ),
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-        Container(
-          width: 24,
-          height: 24,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(8),
+              border: Border.all(
+                color: color,
+                width: 2,
+              ),
+              borderRadius: BorderRadius.circular(8),
             ),
           ),
-          alignment: Alignment.center,
-          child: const Text(
-            "旗舰",
-            style: TextStyle(
-              fontSize: 11,
-              color: Colors.white,
+          Positioned(
+            top: 0,
+            left: -17,
+            child: Transform.rotate(
+              angle: -math.pi / 4,
+              child: Container(
+                width: 55,
+                height: 20,
+                padding: const EdgeInsets.only(bottom: 2),
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                  ),
+                ),
+                alignment: Alignment.bottomCenter,
+                child: const Text(
+                  "旗舰",
+                  style: TextStyle(
+                    fontSize: 8,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -119,7 +137,7 @@ class _CardItemPageState extends State<CardItemPage> {
               children: [
                 Expanded(
                   child: Text(
-                    "广西掌胜科技集团有限公司广西掌胜科技集团有限公司广西掌胜科技集团有限公司广西掌胜科技集团有限公司",
+                    "${widget.item?.name}+ id: ${widget.item?.id}",
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
@@ -400,7 +418,7 @@ class _CardItemPageState extends State<CardItemPage> {
 
     return GestureDetector(
       onTap: () {
-        if (widget.onItem != null && !widget.isFail!) {
+        if (widget.onItem != null && !widget.isFail! && !isShowMask) {
           widget.onItem!();
         }
       },

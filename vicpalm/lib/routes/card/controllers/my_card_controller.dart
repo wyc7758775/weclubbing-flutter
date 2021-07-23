@@ -1,11 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class MyCardController extends GetxController {
+class MyCardController extends GetxController with CardService {
   /// 初始化
   MyCardController();
+
+  final _myCardRepository = MyCardRepository();
 
   /// 筛选栏的高度
   final _dropDownMenuTop = 0.0.obs;
@@ -22,9 +29,9 @@ class MyCardController extends GetxController {
   List filterList = <dynamic>[
     {
       "dataList": [
-        {"value": "综合排序", "params": "attention"},
-        {"value": "最新排序", "params": "time"},
-        {"value": "热门排序", "params": "hot"},
+        {"value": "综合排序", "params": "0"},
+        {"value": "最新排序", "params": "1"},
+        {"value": "热门排序", "params": "2"},
       ],
       "index": 0
     },
@@ -51,29 +58,29 @@ class MyCardController extends GetxController {
     {
       "title": "名片",
       "dataList": [
-        {"value": "商务名片", "params": "business"},
-        {"value": "贺卡名片", "params": "festival"},
-        {"value": "视频名片", "params": "video"},
-        {"value": "海报名片", "params": "placard"},
+        {"value": "商务名片", "params": "0"},
+        {"value": "贺卡名片", "params": "1"},
+        {"value": "视频名片", "params": "2"},
+        {"value": "海报名片", "params": "3"},
       ],
       "index": -1
     },
     {
       "title": "身份",
       "dataList": [
-        {"value": "管理员", "params": "2"},
+        {"value": "管理员", "params": "0"},
         {"value": "事业合伙人", "params": "1"},
-        {"value": "共享合伙人", "params": "0"},
+        {"value": "共享合伙人", "params": "2"},
       ],
       "index": -1
     },
     {
       "title": "等级",
       "dataList": [
-        {"value": "企业商家", "params": "merchant"},
-        {"value": "品牌商家", "params": "channel"},
-        {"value": "品牌旗舰", "params": "ultimate"},
-        {"value": "旗舰智控", "params": "branchStore"},
+        {"value": "企业商家", "params": "0"},
+        {"value": "品牌商家", "params": "1"},
+        {"value": "品牌旗舰", "params": "2"},
+        {"value": "旗舰智控", "params": "3"},
       ],
       "index": -1
     }
@@ -190,5 +197,28 @@ class MyCardController extends GetxController {
   /// 跳转到名片详情
   void jumpCardDetails() {
     Get.toNamed<dynamic>(CardPageKeys.cardDetails);
+  }
+
+  /// 获取名片列表
+  Future<DSListRequestNetworkResult<GetMyCardResponseData>> getMyCards(
+      int index) async {
+    const int limit = 20;
+    final int skip = (index - 1) * limit;
+
+    try {
+      final result = await getMyCardsByFilter(
+          skip: skip.toString(), limit: limit.toString());
+      return DSListRequestNetworkResult<GetMyCardResponseData>(data: result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMyCards',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return DSListRequestNetworkResult<GetMyCardResponseData>(
+      noMore: true,
+    );
   }
 }
