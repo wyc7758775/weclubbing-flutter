@@ -21,9 +21,6 @@ mixin GoodsInfoService {
 
   final _goodsInfoMap = <String, GoodsInfo>{}.obs;
 
-  /// 获取商品池
-  Map<String,GoodsInfo> get goodsInfoMap => _goodsInfoMap;
-
   /// 根据 eventCode 获取商品信息
   GoodsInfo? getGoodsInfoByEventCode(String eventCode) {
     GoodsInfo? _result = _goodsInfoMap[eventCode];
@@ -93,14 +90,10 @@ mixin GoodsInfoService {
         success = _goodsSpecListResult.isDataValid &&
             _userStatusOfMerchant.isDataValid;
         _result = _result.copyWith(result: success, data: _resultData);
-
         // 更新
         _goodsInfoMap.assign(eventCode, _resultData);
-
         // 缓存
-        // cacheGoodsInfo(_resultData);
-        cacheGoodsInfoMap();
-
+        cacheGoodsInfo(_resultData);
       } else {
         _result.copyWith(
           result: false,
@@ -144,56 +137,6 @@ mixin GoodsInfoService {
       );
     }
     return _result;
-  }
-
-  /// 缓存商品池
-  bool cacheGoodsInfoMap(){
-    try {
-      return MMKVStorage().setString(
-        GoodsCacheKeys.goodsInfoCacheKey,
-        json.encode(_goodsInfoMap.toJson()),
-      );
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'cacheGoodsInfo',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
-  }
-
-  /// 获取缓存商品池
-  bool getCacheGoodsInfoMap(){
-
-    try {
-      // 从缓存获取
-      final jsonString =
-      MMKVStorage().getString(GoodsCacheKeys.goodsInfoCacheKey);
-      // 序列化
-      if (jsonString != null) {
-
-        final Map<String, dynamic> temp = json.decode(jsonString) as Map<String,dynamic>;
-
-        temp.keys.map((String key){
-          final GoodsInfo goods = GoodsInfo.fromJson(
-            temp[key] as Map<String, dynamic>,
-          );
-          _goodsInfoMap[key] = goods;
-        });
-
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCachedGoodsInfo',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      return false;
-    }
-
-    return true;
-
   }
 
   /// 缓存商品信息

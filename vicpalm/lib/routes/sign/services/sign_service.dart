@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:weclubbing_storage/weclubbing_storage.dart';
@@ -90,11 +91,122 @@ mixin SignService {
           Logger().debug('signInWithUsernameAndPassword find UserController');
           return false;
         }
+
         // 更新
         _signInData(_data.data);
         // 获取用户详情
         final _result =
             await Get.find<UserController>().getUserInfoById(_data.data!.id!);
+        // 获取详情失败，登录失败
+        if (_result == null) {
+          Logger().debug('signInWithUsernameAndPassword getUserInfoById');
+          // 重置
+          _signInData(SignInResponseData());
+          return false;
+        }
+        // 缓存
+        _data.toCache(cacheKey: SignCacheKeys.signInCacheKey);
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'signInWithUsernameAndPassword',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 获取openId
+  Future<bool> getOpenIdWithCode(
+      // 微信appid
+      String code) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 微信登录请求
+      final _openData = await _signRepository.getOpenId(
+        code,
+      );
+
+      // 有效判断
+      if (_openData.isDataValid &&
+          _openData.data!.openid != null &&
+          _openData.data!.unionid != null) {
+        if (!Get.isRegistered<UserController>()) {
+          Logger().debug('signInWithWechat find UserController');
+          return false;
+        }
+        // 微信登录
+       signInWithWechat(_openData.data!.openid!,_openData.data!.unionid!,'',appId: AppConfig.wxAppId);
+
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'signInWithUsernameAndPassword',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+
+  /// 微信登录
+  Future<bool> signInWithWechat(
+      // 获取的openid
+      String openId,
+      // 唯一id
+      String unionId,
+      // 手机号码
+      String phone,
+      // 微信appid
+      {String appId = AppConfig.wxAppId}) async {
+
+    // 获取RSAPublicKey实例以加密密码
+    final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
+    if (rsaPK == null) {
+      Logger().debug('signInWithWechat no rsaPK');
+      return false;
+    }
+    // 加密16位字符串以解密salt
+    final _key = rsaPK.encrypt(_appController.salt16);
+    // rsa加密
+    try {
+      // 微信登录请求
+      final _data = await _signRepository.signInWechat(
+        appId,
+        openId,
+        unionId,
+        phone,
+        _key,
+      );
+
+      // 有效判断
+      if (_data.isDataValid &&
+          _data.data!.id != null &&
+          _data.data!.salt != null &&
+          _data.data!.principal != null) {
+        if (!Get.isRegistered<UserController>()) {
+          Logger().debug('signInWithWechat find UserController');
+          return false;
+        }
+
+        // 判断是否绑定了手机，没有绑定手机不创建新用户, 跳转到绑定手机
+        if (_data.resultCode != null && _data.resultCode == 'user_not_find') {
+          Logger().debug('signInWithWechat no user');
+          // 跳转到绑定手机页面
+
+          return false;
+        }
+
+        // 更新
+        _signInData(_data.data);
+        // 获取用户详情
+        final _result =
+        await Get.find<UserController>().getUserInfoById(_data.data!.id!);
         // 获取详情失败，登录失败
         if (_result == null) {
           Logger().debug('signInWithUsernameAndPassword getUserInfoById');

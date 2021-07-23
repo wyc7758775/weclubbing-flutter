@@ -65,7 +65,7 @@ class ApiClientResult<DataType> {
         _result = _result.copyWith(message: json['message'] as String?);
       }
       if (json['data'] != null) {
-        if (_isBaseType(json['data'])) {
+        if (_isBaseType(json['data']) || json['data'] is Map) {
           _result = _result.copyWith(data: json['data'] as DataType);
         } else {
           _result = _result.copyWith(

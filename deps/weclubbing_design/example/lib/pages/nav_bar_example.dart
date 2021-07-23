@@ -13,13 +13,16 @@ class NavBarExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DSNavBar(
-        titleText: 'NavBar 导航栏',
-      ),
-      body: CustomScrollView(
+      // body: CustomScrollView(
+      body: EasyRefresh.custom(
+        // body: EasyRefresh(
+        onRefresh: () async {},
+        onLoad: () async {},
+        // child: CustomScrollView(
         slivers: [
           DSSliverNavBar(
             titleText: '默认(sliver)',
+            showSafeArea: true,
             background: Container(
               width: double.infinity,
               height: 200,
@@ -33,18 +36,33 @@ class NavBarExample extends StatelessWidget {
               height: 200,
               color: Colors.blue,
             ),
+            actions: [
+              DSIcon(icon: DSIcons.shrink),
+              DSText(data: '操作'),
+            ],
             toolbarInactiveTextColor: Colors.white,
             toolbarActiveTextColor: Colors.black,
             toolbarInactiveIconColor: Colors.white,
             toolbarActiveIconColor: Colors.black,
           ),
           SliverToBoxAdapter(
-            child: const DSNavBar(titleText: 'NavBar 导航栏'),
+            child: Container(
+              width: double.infinity,
+              height: 200,
+              color: Colors.green,
+            ),
           ),
           SliverToBoxAdapter(
-            child: SizedBox(width: double.infinity, height: 1000),
+            child: const DSNavBar(
+              titleText: 'NavBar 导航栏',
+              primary: false,
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: SizedBox(width: double.infinity, height: 2000),
           ),
         ],
+        // ),
       ),
     );
   }

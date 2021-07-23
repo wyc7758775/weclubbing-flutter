@@ -5,8 +5,4 @@ class GoodsPageKeys {
 
   /// 购物车路由
   static const String shoppingCartPage = '/shoppingCartPage';
-
-  /// 商品详情路由
-  static const String goodsDetailsPage = '/goodsDetails';
-
 }

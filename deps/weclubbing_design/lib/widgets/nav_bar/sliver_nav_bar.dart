@@ -1,7 +1,16 @@
 part of 'nav_bar.dart';
 
+///
+typedef DSSliverNavBarWidgetsBuilder = List<Widget> Function(
+  BuildContext context,
+  double shrinkOffset,
+  double? minExtent,
+  double maxExtent,
+  bool overlapsContent,
+);
+
 /// 导航栏
-class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
+class DSSliverNavBar extends StatelessWidget {
   /// 构造
   const DSSliverNavBar({
     Key? key,
@@ -9,7 +18,8 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
     /// [ExtendedSliverAppbar]
     this.toolbarBuilder,
     this.background,
-    this.statusbarHeight,
+    this.showSafeArea = false,
+    this.safeAreaHeight,
     this.toolbarHeight,
     this.onBuild,
 
@@ -28,7 +38,6 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.iconTheme,
     this.actionsIconTheme,
     this.textTheme,
-    this.primary = true,
     this.centerTitle = true,
     this.excludeHeaderSemantics = false,
     this.titleSpacing,
@@ -68,8 +77,11 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
   /// 导航栏高度
   final double? toolbarHeight;
 
+  /// 是否展开导航栏安全距离
+  final bool showSafeArea;
+
   /// 导航栏安全距离
-  final double? statusbarHeight;
+  final double? safeAreaHeight;
 
   /// 构建回调
   final ExtendedSliverAppbarBuildCallback? onBuild;
@@ -117,9 +129,6 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
   /// 文字主题
   final TextTheme? textTheme;
 
-  /// 跟随系统
-  final bool primary;
-
   /// 标题是否居中
   final bool centerTitle;
 
@@ -134,10 +143,6 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   ///
   final double bottomOpacity;
-
-  ///
-  @override
-  Size get preferredSize => const Size.fromHeight(44);
 
   /// 左侧组件宽度
   final double? leadingWidth;
@@ -193,12 +198,21 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
   final ExtendedSliverWidgetBuilder? titleBuilder;
 
   /// 右侧内容构建器
-  final ExtendedSliverWidgetsBuilder? actionsBuilder;
+  final DSSliverNavBarWidgetsBuilder? actionsBuilder;
 
   @override
   Widget build(BuildContext context) {
+    final SafeArea? safeArea =
+        context.findAncestorWidgetOfExactType<SafeArea>();
+    double _safeAreaHeight = safeAreaHeight ?? 0;
+    if (showSafeArea &&
+        safeAreaHeight == null &&
+        (safeArea == null || !safeArea.top)) {
+      _safeAreaHeight = MediaQuery.of(context).padding.top;
+    }
+
     final _navBarThemeData = DSNavBarTheme.of(context);
-    final _height = toolbarHeight ?? _navBarThemeData.navBarHeight;
+    final _toolbarHeight = toolbarHeight ?? _navBarThemeData.navBarHeight ?? 0;
 
     return ExtendedSliverAppbar(
       toolbarBuilder: toolbarBuilder ??
@@ -226,8 +240,8 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
               DSNavBarThemeData(
                 navBarTitleTextColor: _textColor,
                 navBarLeadingIconColor: _iconColor,
-                navBarBackgroundColor: _backgroundColor,
-                navBarHeight: _height,
+                navBarBackgroundColor: Colors.transparent,
+                navBarHeight: _toolbarHeight,
               ),
             );
             final _leading = leadingBuilder != null
@@ -242,14 +256,26 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
                 ? actionsBuilder!(context, shrinkOffset, minExtent, maxExtent,
                     overlapsContent)
                 : actions;
+            final _iconTheme = IconTheme.of(context)
+                .copyWith(color: _iconColor)
+                .merge(iconTheme);
+            final _actionsIconTheme = IconTheme.of(context)
+                .copyWith(color: _iconColor)
+                .merge(actionsIconTheme);
+            final _dsTextBodyStyles =
+                (DSTextTheme.of(context).body ?? const TextStyle())
+                    .copyWith(color: _textColor);
+            final dsTextThemeData = DSTextThemeData(body: _dsTextBodyStyles);
             return DefaultTextStyle.merge(
               style: TextStyle(color: _textColor),
-              child: IconTheme.merge(
-                data: IconThemeData(color: _iconColor),
+              child: DSTextTheme.merge(
+                data: dsTextThemeData,
                 child: DSNavBarTheme.merge(
                   data: _nextNavBarThemeData,
-                  child: SizedBox(
+                  child: Container(
                     width: MediaQuery.of(context).size.width,
+                    padding: EdgeInsets.only(top: _safeAreaHeight),
+                    color: _backgroundColor,
                     child: DSNavBar(
                       leading: _leading,
                       automaticallyImplyLeading: automaticallyImplyLeading,
@@ -262,10 +288,10 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
                       shape: shape,
                       foregroundColor: foregroundColor,
                       brightness: brightness,
-                      iconTheme: iconTheme,
-                      actionsIconTheme: actionsIconTheme,
+                      iconTheme: _iconTheme,
+                      actionsIconTheme: _actionsIconTheme,
                       textTheme: textTheme,
-                      primary: primary,
+                      primary: false,
                       centerTitle: centerTitle,
                       excludeHeaderSemantics: excludeHeaderSemantics,
                       titleSpacing: titleSpacing,
@@ -289,8 +315,7 @@ class DSSliverNavBar extends StatelessWidget implements PreferredSizeWidget {
             );
           },
       background: background,
-      statusbarHeight: statusbarHeight,
-      toolbarHeight: _height,
+      toolbarHeight: _toolbarHeight + _safeAreaHeight,
       onBuild: onBuild,
     );
   }

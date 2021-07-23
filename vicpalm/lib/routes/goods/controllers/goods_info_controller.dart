@@ -10,16 +10,15 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   GoodsInfoController();
 
   /// 初始化
-  Future<void> initGoods() async {
-    getCacheGoodsInfoMap();
+  Future<void> init() async {
+    getGoodsInfoFromRemote("20557259367951091410");
   }
 
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-
-    initGoods();
+    init();
 
     initScrollController();
   }
@@ -152,5 +151,4 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   void toReceivingAddressPage() {
     Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
   }
-
 }

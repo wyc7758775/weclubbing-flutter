@@ -21,14 +21,14 @@ class SignInWechatPage extends GetView<SignController> {
 
   /// 登录
   void signIn() {
-    if (!_signController.isSignIn) {
-      _signController.signInWithUsernameAndPassword(
-        '18933333333',
-        '123456',
-      );
-    } else {
-      Get.toNamed<dynamic>(UserPageKeys.user);
-    }
+    //测试直接调用，后续再判断
+    _signController.signWechat();
+
+    // if (!_signController.isSignIn) {
+    //   _signController.signWechat();
+    // } else {
+    //   Get.toNamed<dynamic>(UserPageKeys.user);
+    // }
   }
 
   /// 注销
