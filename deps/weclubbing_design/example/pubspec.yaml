@@ -3,12 +3,12 @@ dependencies:
   cupertino_icons: ^1.0.2
   flutter:
     sdk: flutter
+  flutter_easyrefresh: ^2.2.1
   get: ^4.1.4
   get_x_route_annotation:
     path: ../../get_x_route/annotation
   weclubbing_design:
     path: ../
-  wrapper: ^1.0.2
 description: Demonstrates how to use the weclubbing_design plugin.
 dev_dependencies:
   build_runner: any
