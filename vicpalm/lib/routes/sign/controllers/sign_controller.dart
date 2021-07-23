@@ -15,6 +15,15 @@ class SignController extends GetxController with SignService {
   void init() {
     // 初始化微信
     initFluWx();
+
+    // 监听回调
+    weChatResponseEventHandler.distinct((a, b) => a == b).listen((res) {
+      if (res is WeChatAuthResponse) {
+        //
+        //String code = res.code;
+        //getOpenIdWithCode(res.code);
+      }
+    });
   }
 
   /// 初始化
@@ -66,7 +75,7 @@ class SignController extends GetxController with SignService {
       await sendWeChatAuth(scope: scope,state: state).then((value) {
         Logger().debug('sendWeChatAuth value: $value');
        // String code = value.code as String;
-        //getOpenIdWithCode(code);
+        //
       }).catchError((dynamic onError){
 
       });
