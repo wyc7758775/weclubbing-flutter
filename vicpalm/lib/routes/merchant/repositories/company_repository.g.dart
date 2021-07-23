@@ -136,19 +136,19 @@ class _CompanyApis implements CompanyApis {
   }
 
   @override
-  Future<ApiClientResult<Map<String, int>>> countByMerchantCode(
+  Future<ApiClientResult<Map<String, dynamic>>> countByMerchantCode(
       merchantCode) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'merchantCode': merchantCode};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<Map<String, int>>>(Options(
+        _setStreamType<ApiClientResult<Map<String, dynamic>>>(Options(
                 method: 'GET', headers: <String, dynamic>{}, extra: _extra)
             .compose(
                 _dio.options, '/remote/biz/usermerchantrel/countByMerchantCode',
                 queryParameters: queryParameters, data: _data)
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<Map<String, int>>.fromJson(_result.data!);
+    final value = ApiClientResult<Map<String, dynamic>>.fromJson(_result.data!);
     return value;
   }
 

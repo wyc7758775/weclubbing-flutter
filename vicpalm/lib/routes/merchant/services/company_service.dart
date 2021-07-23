@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
@@ -71,9 +72,12 @@ mixin CompanyService {
 
         final _tempMap = await _companyRepository.countByMerchantCode(merchantCode);
         if(_tempMap.isDataValid){
-          Map<String,int> temp = _tempMap.data!;
-          _resultData.merchant!.followCount = _tempMap.data!["count"];
+          final Map<String,int> temp = Map<String,int>.from(_tempMap.data!);
+          _resultData.merchant!.followCount = temp["count"];
         }
+
+        // final _tampMap = await HttpControl.getInstance().get<Map>("/remote/biz/usermerchantrel/countByMerchantCode",data: {"merchantCode":merchantCode});
+        // _resultData.merchant!.followCount = _tampMap == null ? 0 : _tampMap["count"] as int;
 
       }
 
