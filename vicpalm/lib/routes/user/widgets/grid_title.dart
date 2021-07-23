@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
@@ -53,13 +54,15 @@ class GridHasTitle extends StatefulWidget {
 class _GridHasTitleState extends State<GridHasTitle> {
   /// 获取外层容器的圆角
   BorderRadius getBorderRadius() {
-    return widget.isShowBottomBorder! && widget.isShowTopBorder!
-        ? BorderRadius.circular(DSCommonStyles.borderMd)
-        : widget.isShowTopBorder!
-            ? const BorderRadius.vertical(top: Radius.circular(16))
-            : widget.isShowBottomBorder!
-                ? const BorderRadius.vertical(bottom: Radius.circular(16))
-                : const BorderRadius.vertical();
+    if (widget.isShowBottomBorder! && widget.isShowTopBorder!) {
+      return BorderRadius.circular(DSCommonStyles.borderMd);
+    } else if (widget.isShowTopBorder!) {
+      return const BorderRadius.vertical(top: Radius.circular(16));
+    } else if (widget.isShowBottomBorder!) {
+      return const BorderRadius.vertical(bottom: Radius.circular(16));
+    } else {
+      return const BorderRadius.vertical();
+    }
   }
 
   /// 获取外层容器向上的距离
@@ -91,8 +94,7 @@ class _GridHasTitleState extends State<GridHasTitle> {
       return const SizedBox.shrink();
     }
     return Container(
-      color: Colors.white,
-      padding: EdgeInsets.all(DSCommonStyles.spacingMd),
+      color: DSColors.white,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [titleWidget(context), subNameWidget(context)],
@@ -102,10 +104,13 @@ class _GridHasTitleState extends State<GridHasTitle> {
 
   /// grid标题
   Widget titleWidget(BuildContext context) {
-    return DSText(
-      data: widget.title,
-      style: TextStyle(
-          fontWeight: FontWeight.w500, fontSize: DSCommonStyles.fontSizeTabs),
+    return Container(
+      padding: EdgeInsets.all(DSCommonStyles.spacingMd),
+      child: DSText(
+        data: widget.title,
+        style: TextStyle(
+            fontWeight: FontWeight.w500, fontSize: DSCommonStyles.fontSizeTabs),
+      ),
     );
   }
 
@@ -116,15 +121,18 @@ class _GridHasTitleState extends State<GridHasTitle> {
     }
     return DSTouchable(
         onPress: handlePress,
-        child: Row(
-          children: [
-            DSText(
-              data: widget.subName,
-              style: const TextStyle(color: Color(0xff858C96)),
-            ),
-            const Icon(Icons.arrow_forward_ios,
-                size: 14, color: Color(0xff858C96)),
-          ],
+        child: Container(
+          padding: EdgeInsets.all(DSCommonStyles.spacingMd),
+          child: Row(
+            children: [
+              DSText(
+                data: widget.subName,
+                style: const TextStyle(color: Color(0xff858C96)),
+              ),
+              const Icon(Icons.arrow_forward_ios,
+                  size: 14, color: Color(0xff858C96)),
+            ],
+          ),
         ));
   }
 

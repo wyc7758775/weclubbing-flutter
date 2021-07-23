@@ -38,7 +38,9 @@ class NavBarExample extends StatelessWidget {
             ),
             actions: [
               DSIcon(icon: DSIcons.shrink),
-              DSText(data: '操作'),
+              Icon(DSIcons.ellipsis),
+              DSText(data: '操作1'),
+              Text('操作2'),
             ],
             toolbarInactiveTextColor: Colors.white,
             toolbarActiveTextColor: Colors.black,

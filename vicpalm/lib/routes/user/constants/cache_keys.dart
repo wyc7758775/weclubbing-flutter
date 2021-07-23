@@ -5,4 +5,7 @@ class UserCacheKeys {
 
   /// 企业详情缓存字段
   static const String merchantInfoCacheKey = 'MERCHANT_INFO_CACHE_KEY';
+
+  /// 工作台路由跳转入口显隐权限
+  static const String userAutoCacheKey = 'USER_AUTO_CACHE_KEY';
 }
