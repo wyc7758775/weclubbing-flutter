@@ -1,5 +1,14 @@
 part of 'nav_bar.dart';
 
+///
+typedef DSSliverNavBarWidgetsBuilder = List<Widget> Function(
+  BuildContext context,
+  double shrinkOffset,
+  double? minExtent,
+  double maxExtent,
+  bool overlapsContent,
+);
+
 /// 导航栏
 class DSSliverNavBar extends StatelessWidget {
   /// 构造
@@ -189,7 +198,7 @@ class DSSliverNavBar extends StatelessWidget {
   final ExtendedSliverWidgetBuilder? titleBuilder;
 
   /// 右侧内容构建器
-  final ExtendedSliverWidgetsBuilder? actionsBuilder;
+  final DSSliverNavBarWidgetsBuilder? actionsBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -208,6 +217,7 @@ class DSSliverNavBar extends StatelessWidget {
     return ExtendedSliverAppbar(
       toolbarBuilder: toolbarBuilder ??
           (context, shrinkOffset, minExtent, maxExtent, overlapsContent) {
+            // print('$shrinkOffset, $minExtent, $maxExtent');
             // 变化系数(0...1)
             final double _ratio =
                 (shrinkOffset / (maxExtent - minExtent!)).clamp(0.0, 1.0);

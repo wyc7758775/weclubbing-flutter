@@ -281,12 +281,3 @@ typedef ExtendedSliverWidgetBuilder = Widget Function(
   double maxExtent,
   bool overlapsContent,
 );
-
-///
-typedef ExtendedSliverWidgetsBuilder = List<Widget> Function(
-  BuildContext context,
-  double shrinkOffset,
-  double? minExtent,
-  double maxExtent,
-  bool overlapsContent,
-);

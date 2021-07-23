@@ -14,9 +14,12 @@ class NavBarExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // body: CustomScrollView(
       body: EasyRefresh.custom(
+        // body: EasyRefresh(
         onRefresh: () async {},
         onLoad: () async {},
+        // child: CustomScrollView(
         slivers: [
           DSSliverNavBar(
             titleText: '默认(sliver)',
@@ -27,17 +30,31 @@ class NavBarExample extends StatelessWidget {
               color: Colors.red,
             ),
           ),
-          DSSliverNavBar(
-            titleText: '自定义(sliver)',
-            background: Container(
+          SliverAppBar(
+            floating: true,
+            pinned: true,
+            title: DSText(
+              data: '111',
+            ),
+          ),
+          // DSSliverNavBar(
+          //   titleText: '自定义(sliver)',
+          //   background: Container(
+          //     width: double.infinity,
+          //     height: 200,
+          //     color: Colors.blue,
+          //   ),
+          //   toolbarInactiveTextColor: Colors.white,
+          //   toolbarActiveTextColor: Colors.black,
+          //   toolbarInactiveIconColor: Colors.white,
+          //   toolbarActiveIconColor: Colors.black,
+          // ),
+          SliverToBoxAdapter(
+            child: Container(
               width: double.infinity,
               height: 200,
-              color: Colors.blue,
+              color: Colors.green,
             ),
-            toolbarInactiveTextColor: Colors.white,
-            toolbarActiveTextColor: Colors.black,
-            toolbarInactiveIconColor: Colors.white,
-            toolbarActiveIconColor: Colors.black,
           ),
           SliverToBoxAdapter(
             child: const DSNavBar(
@@ -46,9 +63,10 @@ class NavBarExample extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(
-            child: SizedBox(width: double.infinity, height: 1000),
+            child: SizedBox(width: double.infinity, height: 2000),
           ),
         ],
+        // ),
       ),
     );
   }
