@@ -168,9 +168,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ]
         : null;
-    // print(title);
-    // print(titleText);
-    // return renderTitle(_titleTextStyle) ?? const SizedBox.shrink();
     return AppBar(
       leading: renderLeading(context, _navBarThemeData),
       automaticallyImplyLeading: automaticallyImplyLeading,
