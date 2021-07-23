@@ -67,27 +67,29 @@ class ApiClientResult<DataType> {
       final _dataType = DataType.toString();
       final _isMap = _dataType == 'Map';
       final _isMapT = _dataType.startsWith('Map<');
-      if (_isBaseType(json['data']) && (_isMap || _isMapT)) {
+      if (_isBaseType(json['data']) || _isMap || _isMapT) {
         if (_isMap) {
           _result = _result.copyWith(
-              data: Map<String, dynamic>.from(json['data'] as Map) as DataType);
+              data: Map<String, dynamic>.from(
+                  json['data'] as Map<String, dynamic>) as DataType);
         } else if (_isMapT) {
           final _tType =
               _dataType.replaceAll(' ', '').split(',').last.replaceAll('>', '');
           switch (_tType) {
             case 'int':
               _result = _result.copyWith(
-                  data: Map<String, int>.from(json['data'] as Map) as DataType);
+                  data: Map<String, int>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
               break;
             case 'double':
               _result = _result.copyWith(
-                  data: Map<String, double>.from(json['data'] as Map)
-                      as DataType);
+                  data: Map<String, double>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
               break;
             case 'bool':
               _result = _result.copyWith(
-                  data:
-                      Map<String, bool>.from(json['data'] as Map) as DataType);
+                  data: Map<String, bool>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
               break;
           }
         } else {
@@ -109,7 +111,7 @@ class ApiClientResult<DataType> {
     _result['resultCode'] = resultCode;
     _result['message'] = message;
     if (data != null) {
-      if (_isBaseType(data)) {
+      if (_isBaseType(data) || data is Map) {
         _result['data'] = data;
       } else if (data is List && (data! as List).isNotEmpty) {
         _result['data'] = (data! as List)
@@ -126,10 +128,7 @@ class ApiClientResult<DataType> {
   }
 
   static bool _isBaseType(dynamic type) {
-    return type is num ||
-        type is String ||
-        type is bool ||
-        type is Map<String, dynamic>;
+    return type is num || type is String || type is bool;
   }
 
   /// 获取缓存 data
