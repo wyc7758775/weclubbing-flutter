@@ -262,46 +262,53 @@ class DSSliverNavBar extends StatelessWidget {
             final _actionsIconTheme = IconTheme.of(context)
                 .copyWith(color: _iconColor)
                 .merge(actionsIconTheme);
+            final _dsTextBodyStyles =
+                (DSTextTheme.of(context).body ?? const TextStyle())
+                    .copyWith(color: _textColor);
+            final dsTextThemeData = DSTextThemeData(body: _dsTextBodyStyles);
             return DefaultTextStyle.merge(
               style: TextStyle(color: _textColor),
-              child: DSNavBarTheme.merge(
-                data: _nextNavBarThemeData,
-                child: Container(
-                  width: MediaQuery.of(context).size.width,
-                  padding: EdgeInsets.only(top: _safeAreaHeight),
-                  color: _backgroundColor,
-                  child: DSNavBar(
-                    leading: _leading,
-                    automaticallyImplyLeading: automaticallyImplyLeading,
-                    title: _title,
-                    actions: _actions,
-                    flexibleSpace: flexibleSpace,
-                    bottom: bottom,
-                    elevation: elevation,
-                    shadowColor: shadowColor,
-                    shape: shape,
-                    foregroundColor: foregroundColor,
-                    brightness: brightness,
-                    iconTheme: _iconTheme,
-                    actionsIconTheme: _actionsIconTheme,
-                    textTheme: textTheme,
-                    primary: false,
-                    centerTitle: centerTitle,
-                    excludeHeaderSemantics: excludeHeaderSemantics,
-                    titleSpacing: titleSpacing,
-                    toolbarOpacity: toolbarOpacity,
-                    bottomOpacity: bottomOpacity,
-                    leadingWidth: leadingWidth,
-                    backwardsCompatibility: backwardsCompatibility,
-                    toolbarTextStyle: toolbarTextStyle,
-                    titleTextStyle: titleTextStyle,
-                    systemOverlayStyle: systemOverlayStyle,
+              child: DSTextTheme.merge(
+                data: dsTextThemeData,
+                child: DSNavBarTheme.merge(
+                  data: _nextNavBarThemeData,
+                  child: Container(
+                    width: MediaQuery.of(context).size.width,
+                    padding: EdgeInsets.only(top: _safeAreaHeight),
+                    color: _backgroundColor,
+                    child: DSNavBar(
+                      leading: _leading,
+                      automaticallyImplyLeading: automaticallyImplyLeading,
+                      title: _title,
+                      actions: _actions,
+                      flexibleSpace: flexibleSpace,
+                      bottom: bottom,
+                      elevation: elevation,
+                      shadowColor: shadowColor,
+                      shape: shape,
+                      foregroundColor: foregroundColor,
+                      brightness: brightness,
+                      iconTheme: _iconTheme,
+                      actionsIconTheme: _actionsIconTheme,
+                      textTheme: textTheme,
+                      primary: false,
+                      centerTitle: centerTitle,
+                      excludeHeaderSemantics: excludeHeaderSemantics,
+                      titleSpacing: titleSpacing,
+                      toolbarOpacity: toolbarOpacity,
+                      bottomOpacity: bottomOpacity,
+                      leadingWidth: leadingWidth,
+                      backwardsCompatibility: backwardsCompatibility,
+                      toolbarTextStyle: toolbarTextStyle,
+                      titleTextStyle: titleTextStyle,
+                      systemOverlayStyle: systemOverlayStyle,
 
-                    /// custom
-                    showLeading: showLeading,
-                    onLeadingPress: onLeadingPress,
-                    titleText: titleText,
-                    leadingButtonThemeData: leadingButtonThemeData,
+                      /// custom
+                      showLeading: showLeading,
+                      onLeadingPress: onLeadingPress,
+                      titleText: titleText,
+                      leadingButtonThemeData: leadingButtonThemeData,
+                    ),
                   ),
                 ),
               ),
