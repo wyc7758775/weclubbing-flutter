@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -35,7 +36,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   }
 
   ///总价格
-  final _price = 10.00.obs;
+  final _price = 0.00.obs;
 
   /// 取值
   double get price => _price.value;
@@ -66,6 +67,9 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   /// 初始化
   Future<void> init() async {
+    //  DSToast.show(text: '加载中...', type: DSToastType.loading);
+    _dataList.clear();
+
     ///初始化购物车
     if (_userController.userInfo.id != '') {
       cartList = await getShoppingCartList(_userController.userInfo.id!);
@@ -88,21 +92,56 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
         "items": itemsList,
       };
       _dataList.add(temp);
-      print(_dataList);
     }
+    _dataList.assignAll(_dataList.toList());
   }
 
   ///移除购物车  商品
   Future<bool> removeCommodity() async {
-    // print(_dataList);
+    final ids = <String>[];
+    for (int i = 0; i < _dataList.length; i++) {
+      final map = _dataList[i];
+      final list = map['list']! as List<bool>;
+      for (int j = 0; j < list.length; j++) {
+        if (list[j]) {
+          final itemList = map['items']! as List<Items>;
+          ids.add(itemList[j].id!);
+        }
+      }
+    }
+    Logger().debug(ids);
+    if (_userController.userInfo.id != '') {
+      delShoppingCartList(_userController.userInfo.id!, ids);
+    } else {
+      DSToast.show(text: '用户ID为空，请先登录');
+    }
+    init();
     return true;
   }
 
   ///立即结算
   void pay() {
-    // getCartList('13687877147');
-    // print(dataList);
+    DSToast.show(text: '${howMuch()}');
+
     // print('立即结算');
+  }
+
+  ///计算金额
+  double howMuch() {
+    double price = 0;
+    for (int i = 0; i < _dataList.length; i++) {
+      final a = _dataList[i]['list']! as List;
+      for (int j = 0; j < a.length; j++) {
+        final Map<String, Object> map = _dataList[i];
+        final List itemTag = map['list']! as List;
+        final List item = map['items']! as List;
+        if (itemTag[j] as bool) {
+          final Items items = item[j]! as Items;
+          price += items.price! * int.parse(items.num!);
+        }
+      }
+    }
+    return price / 100;
   }
 
   ///全选，反选
@@ -118,7 +157,15 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
       temp["list"] = list;
       _dataList[i] = temp;
     }
-    _price(100.24);
+    _price(howMuch());
+  }
+
+  ///更改数量
+  void changeNum(String number, int index, int i) {
+    final map = _dataList[index];
+    final itemList = map['items']! as List<Items>;
+    itemList[i].num = number;
+    _price(howMuch());
   }
 
   ///获取全部状态
@@ -151,6 +198,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     }
     temp['list'] = array;
     _dataList[row] = temp;
+    _price(howMuch());
   }
 
   ///子项选择
@@ -174,5 +222,6 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
       temp["tag"] = false;
     }
     list[row] = temp;
+    _price(howMuch());
   }
 }

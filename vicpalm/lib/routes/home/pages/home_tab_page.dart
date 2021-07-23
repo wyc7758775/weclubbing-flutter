@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
@@ -9,7 +10,6 @@ import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_co
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
 import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
@@ -21,8 +21,6 @@ import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 ///
 class HomeTabPage extends StatefulWidget {
@@ -420,7 +418,9 @@ class _HomeTabPageState extends State<HomeTabPage>
             ),
           ),
           DSTouchable(
-            onPress: () {},
+            onPress: () {
+              Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+            },
             child: Container(
               height: 87,
               decoration: const BoxDecoration(

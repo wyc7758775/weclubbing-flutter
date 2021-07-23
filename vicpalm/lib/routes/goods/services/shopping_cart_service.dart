@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/repositories/shopping_cart_repository.dart';
@@ -16,5 +18,15 @@ mixin ShoppingCartService {
       Logger().debug(e);
     }
     return _shoppingCartResponse;
+  }
+
+  ///删除购物车
+  Future<void> delShoppingCartList(String userId, List<String> list) async {
+    try {
+      await _shoppingCartRepository.delCart(
+          userId, const JsonEncoder().convert(list));
+    } catch (e) {
+      Logger().debug(e);
+    }
   }
 }
