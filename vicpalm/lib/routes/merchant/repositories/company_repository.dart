@@ -78,7 +78,7 @@ abstract class CompanyApis {
 
   /// 企业关注人数
   @GET("/remote/biz/usermerchantrel/countByMerchantCode")
-  Future<ApiClientResult>> countByMerchantCode(
+  Future<ApiClientResult<Map<String,int>>> countByMerchantCode(
       /// 企业代码
       @Query("merchantCode") String merchantCode,
       );

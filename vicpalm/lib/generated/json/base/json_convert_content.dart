@@ -23,6 +23,8 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_goods_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_open_id_response_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/sign_in_open_id_response_entity_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
@@ -137,6 +139,8 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantCityFromJson(data as GetGoodsInfoResponseDataProductStoreMerchantCity, json) as T;
 			case GetGoodsInfoResponseDataProductStoreMerchantProvince:
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceFromJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince, json) as T;
+			case SignInOpenIdResponseEntityEntity:
+				return signInOpenIdResponseEntityEntityFromJson(data as SignInOpenIdResponseEntityEntity, json) as T;
 			case CityEntity:
 				return cityEntityFromJson(data as CityEntity, json) as T;
 			case CompanyInfo:
@@ -280,6 +284,8 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantCityToJson(data as GetGoodsInfoResponseDataProductStoreMerchantCity);
 			case GetGoodsInfoResponseDataProductStoreMerchantProvince:
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceToJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince);
+			case SignInOpenIdResponseEntityEntity:
+				return signInOpenIdResponseEntityEntityToJson(data as SignInOpenIdResponseEntityEntity);
 			case CityEntity:
 				return cityEntityToJson(data as CityEntity);
 			case CompanyInfo:
@@ -424,6 +430,8 @@ class JsonConvert<T> {
 			return GetGoodsInfoResponseDataProductStoreMerchantCity().fromJson(json);
 		}	else if(type == (GetGoodsInfoResponseDataProductStoreMerchantProvince).toString()){
 			return GetGoodsInfoResponseDataProductStoreMerchantProvince().fromJson(json);
+		}	else if(type == (SignInOpenIdResponseEntityEntity).toString()){
+			return SignInOpenIdResponseEntityEntity().fromJson(json);
 		}	else if(type == (CityEntity).toString()){
 			return CityEntity().fromJson(json);
 		}	else if(type == (CompanyInfo).toString()){
@@ -568,6 +576,8 @@ class JsonConvert<T> {
 			return data.map<GetGoodsInfoResponseDataProductStoreMerchantCity>((e) => GetGoodsInfoResponseDataProductStoreMerchantCity().fromJson(e)).toList() as M;
 		}	else if(<GetGoodsInfoResponseDataProductStoreMerchantProvince>[] is M){
 			return data.map<GetGoodsInfoResponseDataProductStoreMerchantProvince>((e) => GetGoodsInfoResponseDataProductStoreMerchantProvince().fromJson(e)).toList() as M;
+		}	else if(<SignInOpenIdResponseEntityEntity>[] is M){
+			return data.map<SignInOpenIdResponseEntityEntity>((e) => SignInOpenIdResponseEntityEntity().fromJson(e)).toList() as M;
 		}	else if(<CityEntity>[] is M){
 			return data.map<CityEntity>((e) => CityEntity().fromJson(e)).toList() as M;
 		}	else if(<CompanyInfo>[] is M){
