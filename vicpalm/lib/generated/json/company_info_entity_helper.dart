@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
-import 'package:json_annotation/json_annotation.dart';
 
 companyInfoFromJson(CompanyInfo data, Map<String, dynamic> json) {
 	if (json['merchant'] != null) {
@@ -28,8 +27,11 @@ companyInfoFromJson(CompanyInfo data, Map<String, dynamic> json) {
 	if (json['companyStatus'] != null) {
 		data.companyStatus = CompanyStatus().fromJson(json['companyStatus']);
 	}
-	if (json['companyNewsType'] != null) {
-		data.companyNewsType = (json['companyNewsType'] as List).map((v) => CompanyNewsType().fromJson(v)).toList();
+	if (json['companyNewsTypes'] != null) {
+		data.companyNewsTypes = (json['companyNewsTypes'] as List).map((v) => CompanyNewsType().fromJson(v)).toList();
+	}
+	if (json['companyGoodsType'] != null) {
+		data.companyGoodsType = CompanyGoodsType().fromJson(json['companyGoodsType']);
 	}
 	return data;
 }
@@ -44,7 +46,87 @@ Map<String, dynamic> companyInfoToJson(CompanyInfo entity) {
 	data['mainStoreCode'] = entity.mainStoreCode;
 	data['companyInfoConfig'] =  entity.companyInfoConfig.map((v) => v.toJson()).toList();
 	data['companyStatus'] = entity.companyStatus.toJson();
-	data['companyNewsType'] =  entity.companyNewsType.map((v) => v.toJson()).toList();
+	data['companyNewsTypes'] =  entity.companyNewsTypes.map((v) => v.toJson()).toList();
+	data['companyGoodsType'] = entity.companyGoodsType.toJson();
+	return data;
+}
+
+companyGoodsTypeFromJson(CompanyGoodsType data, Map<String, dynamic> json) {
+	if (json['typeList'] != null) {
+		data.typeList = (json['typeList'] as List).map((v) => CompanyGoodsTypeList().fromJson(v)).toList();
+	}
+	if (json['otherCount'] != null) {
+		data.otherCount = json['otherCount'] is String
+				? int.tryParse(json['otherCount'])
+				: json['otherCount'].toInt();
+	}
+	if (json['allCount'] != null) {
+		data.allCount = json['allCount'] is String
+				? int.tryParse(json['allCount'])
+				: json['allCount'].toInt();
+	}
+	return data;
+}
+
+Map<String, dynamic> companyGoodsTypeToJson(CompanyGoodsType entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['typeList'] =  entity.typeList.map((v) => v.toJson()).toList();
+	data['otherCount'] = entity.otherCount;
+	data['allCount'] = entity.allCount;
+	return data;
+}
+
+companyGoodsTypeListFromJson(CompanyGoodsTypeList data, Map<String, dynamic> json) {
+	if (json['code'] != null) {
+		data.code = json['code'].toString();
+	}
+	if (json['name'] != null) {
+		data.name = json['name'].toString();
+	}
+	if (json['count'] != null) {
+		data.count = json['count'] is String
+				? int.tryParse(json['count'])
+				: json['count'].toInt();
+	}
+	return data;
+}
+
+Map<String, dynamic> companyGoodsTypeListToJson(CompanyGoodsTypeList entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['code'] = entity.code;
+	data['name'] = entity.name;
+	data['count'] = entity.count;
+	return data;
+}
+
+companyNewsTypeFromJson(CompanyNewsType data, Map<String, dynamic> json) {
+	if (json['id'] != null) {
+		data.id = json['id'].toString();
+	}
+	if (json['type'] != null) {
+		data.type = json['type'].toString();
+	}
+	if (json['typeName'] != null) {
+		data.typeName = json['typeName'].toString();
+	}
+	if (json['sort'] != null) {
+		data.sort = json['sort'] is String
+				? int.tryParse(json['sort'])
+				: json['sort'].toInt();
+	}
+	if (json['tagCode'] != null) {
+		data.tagCode = json['tagCode'].toString();
+	}
+	return data;
+}
+
+Map<String, dynamic> companyNewsTypeToJson(CompanyNewsType entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['id'] = entity.id;
+	data['type'] = entity.type;
+	data['typeName'] = entity.typeName;
+	data['sort'] = entity.sort;
+	data['tagCode'] = entity.tagCode;
 	return data;
 }
 
@@ -183,6 +265,11 @@ Map<String, dynamic> companyInfoConfigToJson(CompanyInfoConfig entity) {
 companyInfoMerchantFromJson(CompanyInfoMerchant data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
 		data.id = json['id'].toString();
+	}
+	if (json['followCount'] != null) {
+		data.followCount = json['followCount'] is String
+				? int.tryParse(json['followCount'])
+				: json['followCount'].toInt();
 	}
 	if (json['createdTime'] != null) {
 		data.createdTime = json['createdTime'] is String
@@ -511,6 +598,7 @@ companyInfoMerchantFromJson(CompanyInfoMerchant data, Map<String, dynamic> json)
 Map<String, dynamic> companyInfoMerchantToJson(CompanyInfoMerchant entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['id'] = entity.id;
+	data['followCount'] = entity.followCount;
 	data['createdTime'] = entity.createdTime;
 	data['modifiedTime'] = entity.modifiedTime;
 	data['status'] = entity.status;

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
@@ -8,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_dele
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
 import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
@@ -186,110 +189,127 @@ class _CompanyDetailsState extends State<CompanyDetails> {
 
   /// 企业地址
   Widget getAddress() {
-    return Container(
-      margin: const EdgeInsets.all(12),
-      padding: const EdgeInsets.only(left: 10, top: 20),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
-          color: DSColors.white),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.only(bottom: 20),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.location_on_outlined,
-                  size: 16,
-                  color: DSColors.black9,
-                ),
-                const SizedBox(
-                  width: 6,
-                ),
-                Expanded(
-                    child: DSText(
-                      data:
-                      "我是地址很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长的地址",
-                      style: TextStyle(fontSize: 12, color: DSColors.black),
-                    )),
-                DSTouchable(
-                    onPress: () {},
-                    child: Container(
-                      width: 50,
-                      decoration: BoxDecoration(
-                        border:
-                        Border(left: BorderSide(color: DSColors.color_E5)),
-                      ),
-                      child: Center(
-                        child: DSText(
-                          data: "导航",
-                          style:
-                          TextStyle(fontSize: 12, color: DSColors.black9),
-                        ),
-                      ),
-                    ))
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.only(top: 25, bottom: 20),
-            child: IntrinsicHeight(
+    return Obx((){
+
+      final _company = _companyController.companyMap[_merchantCode]?.merchant;
+      if(_company == null){
+        return Container();
+      }
+
+      return Container(
+        margin: const EdgeInsets.all(12),
+        padding: const EdgeInsets.only(left: 10, top: 20),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+            color: DSColors.white),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.only(bottom: 20),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(
-                    Icons.list_alt_rounded,
-                    color: DSColors.black9,
+                    Icons.location_on_outlined,
                     size: 16,
+                    color: DSColors.black9,
                   ),
                   const SizedBox(
                     width: 6,
                   ),
                   Expanded(
-                    child: DSText(
-                      data:
-                      "我是企业介绍很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长的介绍",
-                      style: TextStyle(fontSize: 12, color: DSColors.black),
-                      overflow: _companyController.showDetails
-                          ? TextOverflow.visible
-                          : TextOverflow.ellipsis,
-                      maxLines: _companyController.showDetails ? null : 3,
-                    ),
-                  ),
+                      child: DSText(
+                        data: _company.addr,
+                        style: TextStyle(fontSize: 12, color: DSColors.black),
+                      )),
                   DSTouchable(
-                    onPress: () {
-                      _companyController.showDetails =
-                      !_companyController.showDetails;
-                    },
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: 50,
-                          child: Center(
-                            child: Icon(
-                              _companyController.showDetails
-                                  ? Icons.keyboard_arrow_up
-                                  : Icons.keyboard_arrow_down,
-                              color: DSColors.black9,
-                              size: 15,
-                            ),
+                      onPress: () async {
+                        final url = '${Platform.isAndroid ? 'android' : 'ios'}amap://navi?sourceApplication=amap&lat=${_company.merchantCity.lat}&lon=${_company.merchantCity.lng}&dev=0&style=2';
+
+                        final bool canLaunchUrl = await canLaunch(url);
+
+                        if (!canLaunchUrl) {
+                          DSToast.show(text:'未检测到高德地图~');
+                        }
+
+                        await launch(url);
+
+                      },
+                      child: Container(
+                        width: 50,
+                        decoration: BoxDecoration(
+                          border:
+                          Border(left: BorderSide(color: DSColors.color_E5)),
+                        ),
+                        child: Center(
+                          child: DSText(
+                            data: "导航",
+                            style:
+                            TextStyle(fontSize: 12, color: DSColors.black9),
                           ),
                         ),
-                      ],
-                    ),
-                  )
+                      ))
                 ],
               ),
             ),
-          )
-        ],
-      ),
-    );
+            Container(
+              padding: const EdgeInsets.only(top: 25, bottom: 20),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.list_alt_rounded,
+                      color: DSColors.black9,
+                      size: 16,
+                    ),
+                    const SizedBox(
+                      width: 6,
+                    ),
+                    Expanded(
+                      child: DSText(
+                        data: _company.intro,
+                        style: TextStyle(fontSize: 12, color: DSColors.black),
+                        overflow: _companyController.showDetails
+                            ? TextOverflow.visible
+                            : TextOverflow.ellipsis,
+                        maxLines: _companyController.showDetails ? null : 3,
+                      ),
+                    ),
+                    DSTouchable(
+                      onPress: () {
+                        _companyController.showDetails =
+                        !_companyController.showDetails;
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: 50,
+                            child: Center(
+                              child: Icon(
+                                _companyController.showDetails
+                                    ? Icons.keyboard_arrow_up
+                                    : Icons.keyboard_arrow_down,
+                                color: DSColors.black9,
+                                size: 15,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            )
+          ],
+        ),
+      );
+    });
   }
 
   /// 精英、合伙人、合伙人动态
@@ -447,7 +467,13 @@ class _CompanyDetailsState extends State<CompanyDetails> {
       List<Widget> list = [];
 
       if (_companyController.currentIndex == 0) {
-        list = _companyController.goodsClassList.asMap().keys.map((index) {
+
+        final _goodsType = _companyController.companyMap[_merchantCode]?.companyGoodsType;
+        if(_goodsType == null){
+          return Container();
+        }
+
+        list = _goodsType.typeList.asMap().keys.map((index) {
           return DSTagTheme(
               data: DSTagThemeData(
                 color: _companyController.classIndex == index
@@ -463,11 +489,17 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                 click: () {
                   _companyController.classIndex = index;
                 },
-                title: _companyController.goodsClassList[index],
+                title: _goodsType.typeList[index].name,
               ));
         }).toList();
       } else {
-        list = _companyController.typeList.asMap().keys.map((index) {
+
+        final _newsType = _companyController.companyMap[_merchantCode]?.companyNewsTypes;
+        if(_newsType == null){
+          return Container();
+        }
+
+        list = _newsType.asMap().keys.map((index) {
           return DSTagTheme(
               data: DSTagThemeData(
                 color: _companyController.typeIndex == index
@@ -483,7 +515,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                 click: () {
                   _companyController.typeIndex = index;
                 },
-                title: _companyController.typeList[index],
+                title: _newsType[index].typeName,
               ));
         }).toList();
       }
@@ -496,6 +528,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
           children: [
             Expanded(
               child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
                 child: Wrap(
                   spacing: 15,
                   children: list,
@@ -871,7 +904,7 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                                   width: 15,
                                 ),
                                 DSText(
-                                  data: "97关注",
+                                  data: "${company.followCount}关注",
                                   style: TextStyle(
                                       fontSize: 10, color: DSColors.black6),
                                 ),

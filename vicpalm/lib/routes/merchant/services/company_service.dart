@@ -7,29 +7,26 @@ import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
 /// 数据层服务
 mixin CompanyService {
-
   final _companyRepository = CompanyRepository();
 
   final _companyMap = <String, CompanyInfo>{}.obs;
 
   /// 获取商品池
-  Map<String,CompanyInfo> get companyMap => _companyMap;
+  Map<String, CompanyInfo> get companyMap => _companyMap;
 
   /// 获取商品信息
-  Future<CompanyInfo> getCompanyInfoFromRemote(
-      String merchantCode) async {
-
+  Future<CompanyInfo> getCompanyInfoFromRemote(String merchantCode) async {
     CompanyInfo _resultData = CompanyInfo();
-    
-    try{
-      final _companyResult = await _companyRepository.getCompanyInfo(merchantCode);
 
-      if(_companyResult.data != null && _companyResult.result){
+    try {
+      final _companyResult =
+          await _companyRepository.getCompanyInfo(merchantCode);
 
+      if (_companyResult.data != null && _companyResult.result) {
         _resultData = _companyResult.data!;
 
         // Map<String,dynamic>? map = _companyResult.data;
@@ -37,28 +34,54 @@ mixin CompanyService {
         // if(map != null){
         //   _resultData = CompanyInfo().fromJson(map);
         // }
-        
-        final _companyConfig = await _companyRepository.getCompanyConfig(merchantCode);
+
+        final _companyConfig =
+            await _companyRepository.getCompanyConfig(merchantCode);
 
         // if(_companyConfig.data != null && _companyConfig.result){
         // }
-        if(_companyConfig.isDataValid){
+        if (_companyConfig.isDataValid) {
           _resultData.companyInfoConfig = _companyConfig.data!;
         }
 
-        final _companyStatus = await _companyRepository.getCompanyStatus(merchantCode);
+        final _companyStatus =
+            await _companyRepository.getCompanyStatus(merchantCode);
 
-        if(_companyStatus.data != null && _companyStatus.result){
+        if (_companyStatus.isDataValid) {
           _resultData.companyStatus = _companyStatus.data!;
         }
+
+        final _companyNewsType =
+            await _companyRepository.getCompanyNewsTypeList(merchantCode);
+        if (_companyNewsType.isDataValid) {
+          _resultData.companyNewsTypes = _companyNewsType.data!;
+          final CompanyNewsType all = CompanyNewsType();
+          all.typeName = "全部";
+          _resultData.companyNewsTypes.insert(0, all);
+        }
+
+        final _companyGoodsType =
+            await _companyRepository.getCompanyGoodsTypeList(merchantCode);
+        if (_companyGoodsType.isDataValid) {
+          _resultData.companyGoodsType = _companyGoodsType.data!;
+          final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+          all.name = "全部商品";
+          _resultData.companyGoodsType.typeList.insert(0, all);
+        }
+
+        final _tempMap = await _companyRepository.countByMerchantCode(merchantCode);
+        if(_tempMap.isDataValid){
+          Map<String,int> temp = _tempMap.data!;
+          _resultData.merchant!.followCount = _tempMap.data!["count"];
+        }
+
       }
 
       // _companyMap.assign(merchantCode, _resultData);
       _companyMap[merchantCode] = _resultData;
 
       cacheCompanyInfoMap();
-
-    }catch(error, stackTrace){
+    } catch (error, stackTrace) {
       Logger().debug(
         'getCompanyInfo',
         error: error,
@@ -67,11 +90,10 @@ mixin CompanyService {
     }
 
     return _resultData;
-
   }
 
   /// 缓存商品池
-  bool cacheCompanyInfoMap(){
+  bool cacheCompanyInfoMap() {
     try {
       return MMKVStorage().setString(
         CompanyCacheKeys.companyInfoCacheKey,
@@ -88,24 +110,22 @@ mixin CompanyService {
   }
 
   /// 获取缓存商品池
-  bool getCacheCompanyInfoMap(){
-
+  bool getCacheCompanyInfoMap() {
     try {
       // 从缓存获取
       final jsonString =
-      MMKVStorage().getString(CompanyCacheKeys.companyInfoCacheKey);
+          MMKVStorage().getString(CompanyCacheKeys.companyInfoCacheKey);
       // 序列化
       if (jsonString != null) {
+        final Map<String, dynamic> temp =
+            json.decode(jsonString) as Map<String, dynamic>;
 
-        final Map<String, dynamic> temp = json.decode(jsonString) as Map<String,dynamic>;
-
-        temp.keys.map((String key){
-
-          final CompanyInfo company = CompanyInfo().fromJson(temp[key] as Map<String, dynamic>);
+        temp.keys.map((String key) {
+          final CompanyInfo company =
+              CompanyInfo().fromJson(temp[key] as Map<String, dynamic>);
 
           _companyMap[key] = company;
         });
-
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -117,7 +137,6 @@ mixin CompanyService {
     }
 
     return true;
-
   }
 
   /// 清除缓存的商品信息

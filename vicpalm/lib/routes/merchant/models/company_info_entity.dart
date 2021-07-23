@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
-import 'package:json_annotation/json_annotation.dart';
 
 /// 企业详情
 class CompanyInfo with JsonConvert<CompanyInfo> {
@@ -11,17 +10,41 @@ class CompanyInfo with JsonConvert<CompanyInfo> {
 	late dynamic mainStoreCode;
 	late List<CompanyInfoConfig> companyInfoConfig;
 	late CompanyStatus companyStatus;
-	late List<CompanyNewsType> companyNewsType;
+	late List<CompanyNewsType> companyNewsTypes;
+	late CompanyGoodsType companyGoodsType;
+}
+
+/// 企业商品分类
+class CompanyGoodsType with JsonConvert<CompanyGoodsType> {
+	late List<CompanyGoodsTypeList> typeList;
+	late int otherCount;
+	late int allCount;
+}
+
+class CompanyGoodsTypeList with JsonConvert<CompanyGoodsTypeList> {
+	late String code;
+	late String name;
+	late int count;
 }
 
 ///企业动态分类列表
-class CompanyNewsType{
+// class CompanyNewsType with JsonConvert<CompanyNewsType>{
+// 	late String id;
+// 	late String type;
+// 	late String typeName;
+// 	late int sort;
+// 	late dynamic tagCode;
+// }
+
+
+class CompanyNewsType with JsonConvert<CompanyNewsType> {
 	late String id;
 	late String type;
 	late String typeName;
 	late int sort;
-	late dynamic tagCode;
+	late String tagCode;
 }
+
 
 class CompanyStatus with JsonConvert<CompanyStatus>{
 	late String password;
@@ -53,6 +76,7 @@ class CompanyInfoConfig with JsonConvert<CompanyInfoConfig>{
 
 class CompanyInfoMerchant with JsonConvert<CompanyInfoMerchant> {
 	late String id;
+	int? followCount;/// 关注人数
 	late int createdTime;
 	late int modifiedTime;
 	late int status;
