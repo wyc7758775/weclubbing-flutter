@@ -21,36 +21,72 @@ class _OperatingPointPageState extends State<OperatingPointPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: EasyRefresh.custom(
+      body: EasyRefresh(
         onRefresh: () async {},
-        onLoad: () async {},
-        slivers: <Widget>[
-          DSSliverNavBar(
-            titleText: '自定义(sliver)',
-            background: Container(
-              width: double.infinity,
-              height: 200,
-              color: Colors.blue,
+        child: CustomScrollView(
+          slivers: [
+            // ExtendedSliverAppbar(
+            //   toolBarColor: Colors.white,
+            //   isOpacityFadeWithTitle: false,
+            //   // isOpacityFadeWithToolbar: false,
+            //   title: const Text(
+            //     '名片详情',
+            //     style: TextStyle(color: Colors.black),
+            //   ),
+            //   leading: const BackButton(
+            //     color: Colors.black,
+            //   ),
+            //   background: Container(
+            //     width: MediaQuery.of(context).size.width,
+            //     height: 200,
+            //     decoration: const BoxDecoration(
+            //       gradient: LinearGradient(
+            //         begin: Alignment.topRight,
+            //         end: Alignment.bottomRight,
+            //         colors: [
+            //           Color(0xFF2E6DFF),
+            //           Color(0xFF5ABDFF),
+            //         ],
+            //       ),
+            //     ),
+            //   ),
+            //   actions: const Padding(
+            //     padding: EdgeInsets.all(10.0),
+            //     child: Icon(
+            //       Icons.menu,
+            //       color: Colors.black,
+            //     ),
+            //   ),
+            //   // onBuild: () {},
+            // ),
+            DSSliverNavBar(
+              showSafeArea: true,
+              titleText: '自定义(sliver)',
+              background: Container(
+                width: double.infinity,
+                height: 200,
+                color: Colors.blue,
+              ),
+              toolbarInactiveTextColor: Colors.white,
+              toolbarActiveTextColor: Colors.black,
+              toolbarInactiveIconColor: Colors.white,
+              toolbarActiveIconColor: Colors.black,
             ),
-            toolbarInactiveTextColor: Colors.white,
-            toolbarActiveTextColor: Colors.black,
-            toolbarInactiveIconColor: Colors.white,
-            toolbarActiveIconColor: Colors.black,
-          ),
-          SliverList(
-            delegate: SliverChildBuilderDelegate((content, index) {
-              return Container(
-                height: 85,
-                alignment: Alignment.center,
-                color: Colors.primaries[index % Colors.primaries.length],
-                child: Text(
-                  '$index',
-                  style: TextStyle(color: Colors.white, fontSize: 20),
-                ),
-              );
-            }, childCount: 25),
-          )
-        ],
+            SliverList(
+              delegate: SliverChildBuilderDelegate((content, index) {
+                return Container(
+                  height: 85,
+                  alignment: Alignment.center,
+                  color: Colors.primaries[index % Colors.primaries.length],
+                  child: Text(
+                    '$index',
+                    style: TextStyle(color: Colors.white, fontSize: 20),
+                  ),
+                );
+              }, childCount: 25),
+            )
+          ],
+        ),
       ),
     );
   }
