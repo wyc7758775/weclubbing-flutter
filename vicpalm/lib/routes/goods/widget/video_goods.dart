@@ -1,39 +1,83 @@
-
-
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 带视频商品组件
 class VideoGoodsView extends StatelessWidget {
-
   ///
-  const VideoGoodsView({Key? key }) : super(key: key);
+  const VideoGoodsView(
+      {Key? key,
+      required this.id,
+      this.goodsImage,
+      this.goodsName,
+      this.price,
+      this.companyImage,
+      this.companyName,
+      this.logistics,
+      this.originalPrice,
+      this.typeCode,
+      this.typeCodeName,
+      this.videoUrl,})
+      : super(key: key);
 
-  // late GetProductListResponseDataList goods;
+  /// 商品ID
+  final int id;
+
+  /// 商品名称
+  final String? goodsName;
+
+  /// 价格
+  final String? price;
+
+  /// 原价
+  final String? originalPrice;
+
+  /// 商品图片
+  final String? goodsImage;
+
+  /// 企业图片
+  final String? companyImage;
+
+  /// 企业名称
+  final String? companyName;
+
+  /// 视频路径
+  final String? videoUrl;
+
+  /// 物流标签
+  final String? logistics;
+
+  /// 活动标签
+  final String? typeCode;
+
+  /// 活动标签名字
+  final String? typeCodeName;
 
   @override
   Widget build(BuildContext context) {
-    // Map<String,dynamic> map = json.decode(goods.fileJson!) as Map<String,dynamic>;
-    //
-    const String url = "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
-    const String name = "dio什么的香水棒棒哒";
-    const String price = "888.00";
+
     return Container(
+      padding: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(12)),
         color: DSColors.white,
       ),
       child: Column(
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-            child: Image.network(
-              url,
-              height: 170,
-              fit: BoxFit.cover,
-            ),
+          Row(
+            children: [
+              Expanded(child: AspectRatio(
+                aspectRatio: 1,
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                  child: Image.network(
+                    goodsImage ?? "",
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ))
+            ],
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -43,12 +87,12 @@ class VideoGoodsView extends StatelessWidget {
                   children: [
                     Expanded(
                         child: DSText(
-                          data: name,
-                          style:
+                      data: goodsName ,
+                      style:
                           TextStyle(fontSize: 14, color: DSColors.color_27292B),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ))
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ))
                   ],
                 ),
                 Row(
@@ -57,59 +101,42 @@ class VideoGoodsView extends StatelessWidget {
                     DSText(
                       data: "￥",
                       style:
-                      TextStyle(color: DSColors.color_FF6300, fontSize: 14),
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
                     ),
                     DSText(
                       data: price,
                       style:
-                      TextStyle(color: DSColors.color_FF6300, fontSize: 14),
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
                     ),
                   ],
                 ),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 2, horizontal: 5),
-                      decoration: BoxDecoration(
-                          borderRadius:
-                          const BorderRadius.all(Radius.circular(20)),
-                          color: DSColors.color_2F95FB.withOpacity(0.05)),
-                      child: DSText(
-                        data: "到店自提",
-                        style: TextStyle(
-                            color: DSColors.color_2F95FB, fontSize: 10),
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 2, horizontal: 5),
-                      margin: const EdgeInsets.only(left: 5),
-                      decoration: BoxDecoration(
-                          borderRadius:
-                          const BorderRadius.all(Radius.circular(20)),
-                          color: DSColors.color_FF6300.withOpacity(0.05)),
-                      child: DSText(
-                        data: "全民赚佣",
-                        style: TextStyle(
-                            color: DSColors.color_FF6300, fontSize: 10),
-                      ),
-                    ),
-                  ],
+                Container(
+                  margin: const EdgeInsets.only(top: 4,bottom: 9),
+                  child: Row(
+                    children: [
+                      getLogistics(),
+                      getActivity(),
+                    ],
+                  ),
                 ),
                 Row(
                   children: [
                     Container(
                       margin: const EdgeInsets.only(right: 6),
-                      width: 18,
-                      height: 18,
-                      decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(9)),
-                          color: Colors.black),
+                      child: ClipRRect(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(9)),
+                        child: Image.network(
+                          companyImage ?? "",
+                          width: 18,
+                          height: 18,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
                     Expanded(
                       child: DSText(
-                        data: "Dior迪奥官方旗舰店",
+                        data: companyName,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: TextStyle(
@@ -125,4 +152,86 @@ class VideoGoodsView extends StatelessWidget {
       ),
     );
   }
+
+  /// 物流标签
+  Widget getLogistics(){
+
+    String title = "";
+    Color color = Colors.white;
+
+    if (logistics == null){
+      return Container();
+    }
+
+    if(logistics == "virtual"){
+      title = "虚拟物品";
+      color = const Color(0xffFFB74D);
+    }else if(logistics == "deposit"){
+      title = "定金商品";
+      color = const Color(0xffFFB74D);
+    }else if(logistics == "logistics"){
+      title = "物流商品";
+      color = const Color(0xffFF6F00);
+    }else if(logistics == "service"){
+      title = "到店商品";
+      color = const Color(0xff2E6DFF);
+    }else if(logistics == "estate"){
+      title = "定金商品";
+      color = const Color(0xff2E6DFF);
+    }
+
+    return Container(
+        padding: const EdgeInsets.symmetric(
+            vertical: 2, horizontal: 5),
+        decoration: BoxDecoration(
+            borderRadius:
+            const BorderRadius.all(Radius.circular(20)),
+            color: color.withOpacity(0.05)),
+        child: DSText(
+          data: title,
+          style: TextStyle(
+              color: color, fontSize: 10),
+        ),
+      );
+
+  }
+
+  /// 活动标签
+  Widget getActivity(){
+
+    if(typeCode == null){
+      return Container();
+    }
+
+    Color bgColor = Colors.white;
+    Color titleColor = Colors.white;
+    String title = "";
+
+    if(typeCode == "original"){
+      bgColor = const Color(0xffF6F6F6);
+      titleColor = const Color(0xffA0A0A0);
+      title = "原价商品";
+    }else {
+      bgColor = const Color(0x0DFF6F00);
+      titleColor = const Color(0xffFF6F00);
+      title = typeCodeName??"";
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+          vertical: 2, horizontal: 5),
+      margin: const EdgeInsets.only(left: 5),
+      decoration: BoxDecoration(
+          borderRadius:
+          const BorderRadius.all(Radius.circular(20)),
+          color: bgColor),
+      child: DSText(
+        data: title,
+        style: TextStyle(
+            color: titleColor, fontSize: 10),
+      ),
+    );
+
+  }
+
 }

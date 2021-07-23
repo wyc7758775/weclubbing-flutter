@@ -1,9 +1,10 @@
-import 'dart:convert';
+
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 
 /// 控制器
-class CompanyController extends GetxController {
+class CompanyController extends GetxController with CompanyService {
 
   /// 初始化
   CompanyController();
@@ -18,15 +19,17 @@ class CompanyController extends GetxController {
   /// 初始化控制器
   Future<void> init() async {
 
-    _goodsClassList.add("全部商品");
-    _goodsClassList.add("防城港特产");
-    _goodsClassList.add("海鲜");
-
-    _typeList.add("全部");
-    _typeList.add("慈善");
-    _typeList.add("风采");
-    _typeList.add("产品介绍");
-    _typeList.add("美食制作");
+    // _goodsClassList.add("全部商品");
+    // _goodsClassList.add("防城港特产");
+    // _goodsClassList.add("海鲜");
+    //
+    // _typeList.add("全部");
+    // _typeList.add("慈善");
+    // _typeList.add("风采");
+    // _typeList.add("产品介绍");
+    // _typeList.add("美食制作");
+    clearCachedCompanyInfo();
+    getCacheCompanyInfoMap();
 
   }
 
