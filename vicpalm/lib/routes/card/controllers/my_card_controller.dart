@@ -22,9 +22,9 @@ class MyCardController extends GetxController {
   List filterList = <dynamic>[
     {
       "dataList": [
-        {"value": "综合排序", "params": "0"},
-        {"value": "最新排序", "params": "1"},
-        {"value": "热门排序", "params": "2"},
+        {"value": "综合排序", "params": "attention"},
+        {"value": "最新排序", "params": "time"},
+        {"value": "热门排序", "params": "hot"},
       ],
       "index": 0
     },
@@ -51,29 +51,29 @@ class MyCardController extends GetxController {
     {
       "title": "名片",
       "dataList": [
-        {"value": "商务名片", "params": "0"},
-        {"value": "贺卡名片", "params": "1"},
-        {"value": "视频名片", "params": "2"},
-        {"value": "海报名片", "params": "3"},
+        {"value": "商务名片", "params": "business"},
+        {"value": "贺卡名片", "params": "festival"},
+        {"value": "视频名片", "params": "video"},
+        {"value": "海报名片", "params": "placard"},
       ],
       "index": -1
     },
     {
       "title": "身份",
       "dataList": [
-        {"value": "管理员", "params": "0"},
+        {"value": "管理员", "params": "2"},
         {"value": "事业合伙人", "params": "1"},
-        {"value": "共享合伙人", "params": "2"},
+        {"value": "共享合伙人", "params": "0"},
       ],
       "index": -1
     },
     {
       "title": "等级",
       "dataList": [
-        {"value": "企业商家", "params": "0"},
-        {"value": "品牌商家", "params": "1"},
-        {"value": "品牌旗舰", "params": "2"},
-        {"value": "旗舰智控", "params": "3"},
+        {"value": "企业商家", "params": "merchant"},
+        {"value": "品牌商家", "params": "channel"},
+        {"value": "品牌旗舰", "params": "ultimate"},
+        {"value": "旗舰智控", "params": "branchStore"},
       ],
       "index": -1
     }
