@@ -67,10 +67,18 @@ class _OperatingPointPageState extends State<OperatingPointPage> {
                 height: 200,
                 color: Colors.blue,
               ),
+              actions: const [
+                Icon(Icons.menu),
+                DSText(
+                  data: "添加",
+                ),
+              ],
               toolbarInactiveTextColor: Colors.white,
               toolbarActiveTextColor: Colors.black,
               toolbarInactiveIconColor: Colors.white,
               toolbarActiveIconColor: Colors.black,
+              // toolbarActiveBackgroundColor: Colors.purpleAccent,
+              // toolbarInactiveBackgroundColor: Colors.green,
             ),
             SliverList(
               delegate: SliverChildBuilderDelegate((content, index) {

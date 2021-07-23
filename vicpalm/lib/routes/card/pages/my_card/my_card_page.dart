@@ -400,61 +400,61 @@ class _MyCartPageState extends State<MyCartPage>
           Expanded(
             child: Stack(
               children: [
-                // ListView.builder(
-                //   itemCount: 20,
-                //   shrinkWrap: true,
-                //   itemBuilder: (BuildContext context, int index) {
-                //     // if (index == 0) return _getLiveBroadcastList();
-                //     return Container(
-                //       margin: const EdgeInsets.only(
-                //         top: 12,
-                //         left: 16,
-                //         right: 16,
-                //       ),
-                //       child: CardItemPage(
-                //         shareList: List.generate(
-                //           4,
-                //           (index) {
-                //             return shareListType(
-                //               icon: Icon(
-                //                 Icons.access_time,
-                //                 color: DSColors.white,
-                //               ),
-                //               text: "微信朋友圈",
-                //             );
-                //           },
-                //         ),
-                //         // isFail: true,
-                //         isIntelligentControl: true,
-                //         // isVerify: true,
-                //         onShareItem: (index) {
-                //           print('print 10:57:点击了第 ${index}分享名片');
-                //         },
-                //         onFail: () {
-                //           print('print 10:57: 删除名片}');
-                //         },
-                //         onItem: () {
-                //           // print('print 10:55: 点击了名片}');
-                //           _myCardController.jumpCardDetails();
-                //         },
-                //         onDataAnalysis: (index) {
-                //           // print('print 10:59: 点击了数据分析}');
-                //           _myCardController.jumpDataAnalysis();
-                //         },
-                //         onOperatingPoint: () {
-                //           // print('print 10:59: 点击了经营点}');
-                //           _myCardController.jumpOperatingPoint();
-                //         },
-                //       ),
-                //     );
-                //   },
-                // ),
-                DSList<GetMyCardResponseData>.list(
-                  frameRendering: false,
-                  cacheable: false,
-                  requestNetworkData: _myCardController.getMyCards,
-                  itemBuilder: _itemBuilder,
+                ListView.builder(
+                  itemCount: 20,
+                  shrinkWrap: true,
+                  itemBuilder: (BuildContext context, int index) {
+                    // if (index == 0) return _getLiveBroadcastList();
+                    return Container(
+                      margin: const EdgeInsets.only(
+                        top: 12,
+                        left: 16,
+                        right: 16,
+                      ),
+                      child: CardItemPage(
+                        shareList: List.generate(
+                          4,
+                          (index) {
+                            return shareListType(
+                              icon: Icon(
+                                Icons.access_time,
+                                color: DSColors.white,
+                              ),
+                              text: "微信朋友圈",
+                            );
+                          },
+                        ),
+                        // isFail: true,
+                        isIntelligentControl: true,
+                        // isVerify: true,
+                        onShareItem: (index) {
+                          print('print 10:57:点击了第 ${index}分享名片');
+                        },
+                        onFail: () {
+                          print('print 10:57: 删除名片}');
+                        },
+                        onItem: () {
+                          // print('print 10:55: 点击了名片}');
+                          _myCardController.jumpCardDetails();
+                        },
+                        onDataAnalysis: (index) {
+                          // print('print 10:59: 点击了数据分析}');
+                          _myCardController.jumpDataAnalysis();
+                        },
+                        onOperatingPoint: () {
+                          // print('print 10:59: 点击了经营点}');
+                          _myCardController.jumpOperatingPoint();
+                        },
+                      ),
+                    );
+                  },
                 ),
+                // DSList<GetMyCardResponseData>.list(
+                //   frameRendering: false,
+                //   cacheable: false,
+                //   requestNetworkData: _myCardController.getMyCards,
+                //   itemBuilder: _itemBuilder,
+                // ),
                 Obx(
                   () {
                     return _myCardController.isShow
