@@ -116,7 +116,7 @@ class _LiveItemPageState extends State<LiveItemPage>
 
   @override
   void dispose() {
-    super.dispose();
     _animationController.dispose();
+    super.dispose();
   }
 }
