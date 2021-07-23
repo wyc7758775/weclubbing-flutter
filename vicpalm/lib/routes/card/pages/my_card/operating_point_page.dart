@@ -1,9 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/operating_point_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/21 14:33
 /// 说明: 经营点
@@ -18,8 +21,36 @@ class _OperatingPointPageState extends State<OperatingPointPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("经营点"),
+      body: EasyRefresh.custom(
+        onRefresh: () async {},
+        onLoad: () async {},
+        slivers: <Widget>[
+          DSSliverNavBar(
+            titleText: '自定义(sliver)',
+            background: Container(
+              width: double.infinity,
+              height: 200,
+              color: Colors.blue,
+            ),
+            toolbarInactiveTextColor: Colors.white,
+            toolbarActiveTextColor: Colors.black,
+            toolbarInactiveIconColor: Colors.white,
+            toolbarActiveIconColor: Colors.black,
+          ),
+          SliverList(
+            delegate: SliverChildBuilderDelegate((content, index) {
+              return Container(
+                height: 85,
+                alignment: Alignment.center,
+                color: Colors.primaries[index % Colors.primaries.length],
+                child: Text(
+                  '$index',
+                  style: TextStyle(color: Colors.white, fontSize: 20),
+                ),
+              );
+            }, childCount: 25),
+          )
+        ],
       ),
     );
   }
