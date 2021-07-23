@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -30,25 +29,23 @@ class NavBarExample extends StatelessWidget {
               color: Colors.red,
             ),
           ),
-          SliverAppBar(
-            floating: true,
-            pinned: true,
-            title: DSText(
-              data: '111',
+          DSSliverNavBar(
+            titleText: '自定义(sliver)',
+            background: Container(
+              width: double.infinity,
+              height: 200,
+              color: Colors.blue,
             ),
+            actions: [
+              DSIcon(
+                icon: DSIcons.shrink,
+              )
+            ],
+            toolbarInactiveTextColor: Colors.white,
+            toolbarActiveTextColor: Colors.black,
+            toolbarInactiveIconColor: Colors.white,
+            toolbarActiveIconColor: Colors.black,
           ),
-          // DSSliverNavBar(
-          //   titleText: '自定义(sliver)',
-          //   background: Container(
-          //     width: double.infinity,
-          //     height: 200,
-          //     color: Colors.blue,
-          //   ),
-          //   toolbarInactiveTextColor: Colors.white,
-          //   toolbarActiveTextColor: Colors.black,
-          //   toolbarInactiveIconColor: Colors.white,
-          //   toolbarActiveIconColor: Colors.black,
-          // ),
           SliverToBoxAdapter(
             child: Container(
               width: double.infinity,
