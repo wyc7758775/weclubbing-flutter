@@ -217,7 +217,6 @@ class DSSliverNavBar extends StatelessWidget {
     return ExtendedSliverAppbar(
       toolbarBuilder: toolbarBuilder ??
           (context, shrinkOffset, minExtent, maxExtent, overlapsContent) {
-            // print('$shrinkOffset, $minExtent, $maxExtent');
             // 变化系数(0...1)
             final double _ratio =
                 (shrinkOffset / (maxExtent - minExtent!)).clamp(0.0, 1.0);
@@ -241,7 +240,7 @@ class DSSliverNavBar extends StatelessWidget {
               DSNavBarThemeData(
                 navBarTitleTextColor: _textColor,
                 navBarLeadingIconColor: _iconColor,
-                navBarBackgroundColor: _backgroundColor,
+                navBarBackgroundColor: Colors.transparent,
                 navBarHeight: _toolbarHeight,
               ),
             );
@@ -266,6 +265,7 @@ class DSSliverNavBar extends StatelessWidget {
                   child: Container(
                     width: MediaQuery.of(context).size.width,
                     padding: EdgeInsets.only(top: _safeAreaHeight),
+                    color: _backgroundColor,
                     child: DSNavBar(
                       leading: _leading,
                       automaticallyImplyLeading: automaticallyImplyLeading,
