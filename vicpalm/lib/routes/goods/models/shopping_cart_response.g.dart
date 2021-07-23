@@ -11,8 +11,8 @@ ShoppingCartResponse _$ShoppingCartResponseFromJson(Map<String, dynamic> json) {
     json['result'] as bool,
     json['resultCode'] as String,
     json['message'] as String,
-    (json['data'] as List<dynamic>)
-        .map((e) => Data.fromJson(e as Map<String, dynamic>))
+    (json['data'] as List<dynamic>?)
+        ?.map((e) => Data.fromJson(e as Map<String, dynamic>))
         .toList(),
   );
 }
@@ -28,12 +28,12 @@ Map<String, dynamic> _$ShoppingCartResponseToJson(
 
 Data _$DataFromJson(Map<String, dynamic> json) {
   return Data(
-    json['storeCode'] as String,
-    json['storeName'] as String,
-    json['storePic'] as String,
-    json['count'] as int,
-    (json['items'] as List<dynamic>)
-        .map((e) => Items.fromJson(e as Map<String, dynamic>))
+    json['storeCode'] as String?,
+    json['storeName'] as String?,
+    json['storePic'] as String?,
+    json['count'] as int?,
+    (json['items'] as List<dynamic>?)
+        ?.map((e) => Items.fromJson(e as Map<String, dynamic>))
         .toList(),
   );
 }
@@ -48,25 +48,25 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
 
 Items _$ItemsFromJson(Map<String, dynamic> json) {
   return Items(
-    json['id'] as String,
-    json['code'] as String,
-    json['onshelfCode'] as String,
-    json['eventCode'] as String,
-    json['eventName'] as String,
-    json['eventFileJson'] as String,
-    json['typeCode'] as String,
-    json['productTypeCode'] as String,
-    json['price'] as int,
-    json['skuProperties'] as String,
-    json['num'] as String,
-    json['skuName'] as String,
-    json['status'] as int,
-    json['stock'] as int,
-    json['addressType'] as String,
-    json['productCode'] as String,
-    json['coupons'] as List<dynamic>,
-    json['productTypeCodeName'] as String,
-    json['typeName'] as String,
+    json['id'] as String?,
+    json['code'] as String?,
+    json['onshelfCode'] as String?,
+    json['eventCode'] as String?,
+    json['eventName'] as String?,
+    json['eventFileJson'] as String?,
+    json['typeCode'] as String?,
+    json['productTypeCode'] as String?,
+    json['price'] as int?,
+    json['skuProperties'] as String?,
+    json['num'] as String?,
+    json['skuName'] as String?,
+    json['status'] as int?,
+    json['stock'] as int?,
+    json['addressType'] as String?,
+    json['productCode'] as String?,
+    json['coupons'] as List<dynamic>?,
+    json['productTypeCodeName'] as String?,
+    json['typeName'] as String?,
   );
 }
 

@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -85,7 +86,11 @@ class MemberManagerPage extends GetView<dynamic> {
                 ),
                 height: 50,
                 // color: Colors.white,
-                child: ListTitleHeader(title: "合伙人概况",subTitle: "查看更多",rightCpnHidden: false,),
+                child: ListTitleHeader(title: "合伙人概况",subTitle: "查看更多",rightCpnHidden: false,tapAction: (){
+
+                  Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,parameters:{"memberType":"CareerPartner"});
+
+                },),
               ),
             ),
             // 当列表项高度固定时，使用 SliverFixedExtendList 比 SliverList 具有更高的性能
@@ -121,7 +126,11 @@ class MemberManagerPage extends GetView<dynamic> {
                 ),
                 height: 50,
                 // color: Colors.white,
-                child: ListTitleHeader(title: "代理商概况",subTitle: "查看更多",rightCpnHidden: false,),
+                child: ListTitleHeader(title: "代理商概况",subTitle: "查看更多",rightCpnHidden: false,tapAction: (){
+
+                  Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,parameters:{"memberType":"Agent"});
+
+    }),
               ),
             ),
             // 当列表项高度固定时，使用 SliverFixedExtendList 比 SliverList 具有更高的性能
@@ -157,7 +166,11 @@ class MemberManagerPage extends GetView<dynamic> {
                 ),
                 height: 50,
                 // color: Colors.white,
-                child: ListTitleHeader(title: "客户概况",subTitle: "查看更多",rightCpnHidden: false,),
+                child: ListTitleHeader(title: "客户概况",subTitle: "查看更多",rightCpnHidden: false,tapAction: (){
+
+                  Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,parameters:{"memberType":"Customer"});
+
+                }),
               ),
             ),
             // 当列表项高度固定时，使用 SliverFixedExtendList 比 SliverList 具有更高的性能

@@ -13,11 +13,16 @@ class ListTitleHeader extends StatelessWidget {
   final bool rightCpnHidden;
 
   ///
+  final  Function()  tapAction;
+
+  ///
   const ListTitleHeader(
       {Key? key,
       required this.title,
       required this.subTitle,
-      required this.rightCpnHidden})
+      required this.rightCpnHidden,
+      required this.tapAction
+      })
       : super(key: key);
 
   @override
@@ -44,20 +49,23 @@ class ListTitleHeader extends StatelessWidget {
             ),
             ]
         ),
-      padding: EdgeInsets.only(left: 12,right: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          DSText(data: title1,style:TextStyle(color: Color(0xff27292B),fontSize: 15),textAlign: TextAlign.left),
-          rightCpnHidden1==true?Container(width: 0,height: 0,):Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              DSText(data: subTitle1,style:TextStyle(color: Color(0xffABB1B8),fontSize: 12),textAlign: TextAlign.right),
-              Icon(Icons.arrow_forward_ios,color:Color(0xffABB1B8) ,size:14 ,)
-            ],
-          )
+      padding: EdgeInsets.only(left: 12,right: 12),
+      child: GestureDetector(
+        onTap: tapAction,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            DSText(data: title1,style:TextStyle(color: Color(0xff27292B),fontSize: 15),textAlign: TextAlign.left),
+            rightCpnHidden1==true?Container(width: 0,height: 0,):Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                DSText(data: subTitle1,style:TextStyle(color: Color(0xffABB1B8),fontSize: 12),textAlign: TextAlign.right),
+                Icon(Icons.arrow_forward_ios,color:Color(0xffABB1B8) ,size:12 ,)
+              ],
+            )
 
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -109,7 +109,7 @@ class MemberCell extends StatelessWidget {
 
                   bottom: 0,
                   child: Container(alignment: Alignment.center,width: cellIndex>2?0:48,height: cellIndex>2?0:20,decoration: BoxDecoration(
-                      color:Color(0xff2E6DFF) , // 底色
+                      color:cell_index>0?Color(0xff5ABDFF):Color(0xff2E6DFF) , // 底色
                       border: Border.all(
                         color: Color(0xff2E6DFF), //边框颜色
                         width: 0, //边框宽度
@@ -145,7 +145,11 @@ class MemberCell extends StatelessWidget {
                       SizedBox(width: cellType==MemberType.Customer?0:8,),
                       Container(width: cellType==MemberType.Customer?0:90,height:cellType==MemberType.Customer?0:18,child: DSText(data: "13898765432",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
                     ],),),
-                    Container(width: 40,child: DSText(data: "详情 >",style:TextStyle(color: Color(0xffDADEE2),fontSize: 12),textAlign: TextAlign.right))
+                    Container(width: 40,
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [DSText(data: "详情",style:TextStyle(color: Color(0xffDADEE2),fontSize: 12),textAlign: TextAlign.right),Icon(Icons.arrow_forward_ios,color:Color(0xffDADEE2) ,size:12 ,)])
+                    )
                   ],),
                 SizedBox(height: 4,),
                 Container(decoration: BoxDecoration(
