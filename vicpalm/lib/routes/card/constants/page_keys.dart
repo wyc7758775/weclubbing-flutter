@@ -23,4 +23,7 @@ class CardPageKeys {
 
   ///名片详情
   static const String cardDetails = '/cardDetails';
+
+  /// 贺卡名片
+  static const String festival = '/festival';
 }

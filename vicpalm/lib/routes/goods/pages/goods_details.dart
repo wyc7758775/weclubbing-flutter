@@ -1,11 +1,16 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
@@ -16,27 +21,36 @@ import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
-import 'company_details.dart';
-
 /// 商品详情
+@GetXRouteGetPage(name: GoodsPageKeys.goodsDetailsPage, binding: GoodsBinding)
 class GoodsDetails extends StatefulWidget {
   ///
-  const GoodsDetails({Key? key, required this.goodsId}) : super(key: key);
-
-  /// 商品ID
-  final int goodsId;
+  const GoodsDetails({Key? key}) : super(key: key);
 
   @override
   _GoodsDetailsState createState() => _GoodsDetailsState();
 }
 
 class _GoodsDetailsState extends State<GoodsDetails> {
-  final _goodsController = Get.put(GoodsInfoController());
+  final _goodsController = Get.find<GoodsInfoController>();
+
+  /// 商品ID
+  late String _goodsCode;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+
+    /// 商品编号
+    _goodsCode = Get.arguments == null ? "" : Get.arguments.toString();
+
+    if (_goodsCode.isEmpty) {
+      DSToast.show(text: "错误的ID");
+    } else {
+      Future.delayed(Duration.zero, () {
+        _goodsController.getGoodsInfoFromRemote(_goodsCode);
+      });
+    }
   }
 
   @override
@@ -51,9 +65,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 SliverPersistentHeader(
                   pinned: true,
                   delegate: GoodsHeader(
-                    minHeight: MediaQuery.of(context).padding.top + 50,
-                    maxHeight: MediaQuery.of(context).size.width,
-                  ),
+                      minHeight: MediaQuery.of(context).padding.top + 50,
+                      maxHeight: MediaQuery.of(context).size.width,
+                      goodsCode: _goodsCode),
                 ),
                 SliverToBoxAdapter(
                   child: getGoodsMessage(),
@@ -102,131 +116,149 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   }
 
   Widget getGoodsMessage() {
-    return Container(
-      padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
-      decoration: BoxDecoration(
-          border:
-              Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
-          color: DSColors.white),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              DSText(
-                data: "￥",
-                style: TextStyle(color: DSColors.color_FF3B30, fontSize: 12),
-              ),
-              DSText(
-                data: "299",
-                style: TextStyle(color: DSColors.color_FF3B30, fontSize: 18),
-              ),
-              const SizedBox(
-                width: 8,
-              ),
-              DSText(
-                data: "￥300",
-                style: TextStyle(
-                    color: DSColors.black9,
-                    fontSize: 12,
-                    decoration: TextDecoration.lineThrough),
-              ),
-              Expanded(child: Container()),
-              DSText(
-                data: "长期有效",
-                style: TextStyle(fontSize: 12, color: DSColors.black9),
-              ),
-            ],
-          ),
-          Container(
-            padding: const EdgeInsets.only(top: 20, bottom: 10),
-            child: Row(
-              children: [
-                Expanded(
-                    child: DSText(
-                  data: "我是商品名称我是商品名称我是商品名称我是商品名称我是商品名称我是商品名称我是商品名称",
-                  style: TextStyle(fontSize: 14, color: DSColors.black3),
-                ))
-              ],
-            ),
-          ),
-          Row(
-            children: [
-              Icon(
-                Icons.check_circle_outline,
-                size: 12,
-                color: DSColors.black9,
-              ),
-              const SizedBox(
-                width: 5,
-              ),
-              DSText(
-                data: "物流商品",
-                style: TextStyle(fontSize: 12, color: DSColors.black9),
-              ),
-              Expanded(child: Container()),
-              Icon(
-                Icons.help_outline,
-                size: 12,
-                color: DSColors.black9,
-              ),
-              const SizedBox(
-                width: 5,
-              ),
-              DSText(
-                data: "玩法说明",
-                style: TextStyle(fontSize: 12, color: DSColors.black9),
-              ),
-            ],
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_F2)),
-            ),
-            child: Row(
-              children: [
-                DSTagTheme(
-                  data: DSTagThemeData(
-                    borderRadius: 4,
-                    color: DSColors.color_F2,
-                    titleStyle: TextStyle(color: DSColors.black3, fontSize: 10),
-                  ),
-                  child: DSTag(
-                    title: "支持退货",
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(
-            height: 44,
-            child: Row(
+    return Obx(() {
+      final _goods = _goodsController.goodsInfoMap[_goodsCode]?.goodsInfo;
+
+      // /// 活动时间
+      // final _endTime = _goods!.endTime;
+      //
+      // ///
+      // final _price = _goods?.onshelf?.onshelfSkus?[0].priceYuan ?? "";
+      //
+      // final _jianyi = _goods?.
+
+      final _title = _goods?.title;
+
+      if (_goods == null) {
+        return Container();
+      }
+      return Container(
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
+        decoration: BoxDecoration(
+            border:
+                Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
+            color: DSColors.white),
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 DSText(
-                  data: "运费",
-                  style: TextStyle(color: DSColors.black3, fontSize: 14),
+                  data: "￥",
+                  style: TextStyle(color: DSColors.color_FF3B30, fontSize: 12),
+                ),
+                DSText(
+                  data: "_goods.price",
+                  style: TextStyle(color: DSColors.color_FF3B30, fontSize: 18),
                 ),
                 const SizedBox(
-                  width: 9,
+                  width: 8,
                 ),
                 DSText(
-                  data: "天津发货",
-                  style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  data: "￥300",
+                  style: TextStyle(
+                      color: DSColors.black9,
+                      fontSize: 12,
+                      decoration: TextDecoration.lineThrough),
                 ),
-                const SizedBox(
-                  width: 6,
-                ),
+                Expanded(child: Container()),
                 DSText(
-                  data: "包邮",
-                  style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  data: "长期有效",
+                  style: TextStyle(fontSize: 12, color: DSColors.black9),
                 ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
+            Container(
+              padding: const EdgeInsets.only(top: 20, bottom: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                      child: DSText(
+                    data: _title,
+                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                  ))
+                ],
+              ),
+            ),
+            Row(
+              children: [
+                Icon(
+                  Icons.check_circle_outline,
+                  size: 12,
+                  color: DSColors.black9,
+                ),
+                const SizedBox(
+                  width: 5,
+                ),
+                DSText(
+                  data: "物流商品",
+                  style: TextStyle(fontSize: 12, color: DSColors.black9),
+                ),
+                Expanded(child: Container()),
+                Icon(
+                  Icons.help_outline,
+                  size: 12,
+                  color: DSColors.black9,
+                ),
+                const SizedBox(
+                  width: 5,
+                ),
+                DSText(
+                  data: "玩法说明",
+                  style: TextStyle(fontSize: 12, color: DSColors.black9),
+                ),
+              ],
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: DSColors.color_F2)),
+              ),
+              child: Row(
+                children: [
+                  DSTagTheme(
+                    data: DSTagThemeData(
+                      borderRadius: 4,
+                      color: DSColors.color_F2,
+                      titleStyle:
+                          TextStyle(color: DSColors.black3, fontSize: 10),
+                    ),
+                    child: DSTag(
+                      title: "支持退货",
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 44,
+              child: Row(
+                children: [
+                  DSText(
+                    data: "运费",
+                    style: TextStyle(color: DSColors.black3, fontSize: 14),
+                  ),
+                  const SizedBox(
+                    width: 9,
+                  ),
+                  DSText(
+                    data: "天津发货",
+                    style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  ),
+                  const SizedBox(
+                    width: 6,
+                  ),
+                  DSText(
+                    data: "包邮",
+                    style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   Widget getGoodsIntroduce() {
@@ -296,9 +328,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
               ),
               DSTouchable(
-                  onPress: () {
-                    Get.to<dynamic>(() => ShoppingCart());
-                  },
+                  onPress: () {},
                   child: Row(
                     children: [
                       DSText(
@@ -499,7 +529,10 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       buttonWidth: 30,
                       contentHeight: 30,
                       buttonHeight: 30),
-                  child: DSStepper(),
+                  child: DSStepper(
+                    min: 0,
+                    // change: (value) {},
+                  ),
                 ),
               )
             ],
@@ -722,7 +755,13 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   children: [
                     DSTouchable(
                       onPress: () {
-                        Get.to<dynamic>(CompanyDetails());
+                        final String? code = _goodsController
+                            .goodsInfoMap[_goodsCode]
+                            ?.goodsInfo
+                            ?.merchant
+                            ?.code;
+                        Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                            arguments: code);
                       },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -840,7 +879,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 ///
 class GoodsHeader extends SliverPersistentHeaderDelegate {
   /// 控制器
-  final _goodsController = Get.put(GoodsInfoController());
+  final _goodsController = Get.find<GoodsInfoController>();
 
   /// 最小高度
   final double minHeight;
@@ -848,8 +887,14 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
   /// 最大高度
   final double maxHeight;
 
+  /// 商品编号
+  final String goodsCode;
+
   ///
-  GoodsHeader({required this.minHeight, required this.maxHeight});
+  GoodsHeader(
+      {required this.minHeight,
+      required this.maxHeight,
+      required this.goodsCode});
 
   @override
   Widget build(
@@ -873,33 +918,42 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
 
   /// 商品轮播
   Widget getSwiper(BuildContext context, double shrinkOffset) {
-    final List<String> images = [
-      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-      "http://img3.100bt.com/upload/ttq/20131130/1385814977414_middle.jpg"
-    ];
-    return Opacity(
-      opacity: 1 - shrinkOffset / maxHeight,
-      child: DSSwipe(
-        styles: DSSwipeStyles(
-          containerStyles: DSSwipeContainerStyles(
-            height: 650,
+    return Obx(() {
+      final _goods = _goodsController.goodsInfoMap[goodsCode]?.goodsInfo;
+
+      if (_goods == null) {
+        return Container();
+      }
+
+      final Map _goodsImages = json.decode(
+        _goods.fileJson.toString(),
+      ) as Map;
+      final List images = _goodsImages["illustration"] as List;
+
+      return Opacity(
+        opacity: 1 - shrinkOffset / maxHeight,
+        child: DSSwipe(
+          styles: DSSwipeStyles(
+            containerStyles: DSSwipeContainerStyles(
+              height: 650,
+            ),
+            indicatorStyles: DSSwipeIndicatorStyles(
+              width: 4,
+              height: 4,
+            ),
           ),
-          indicatorStyles: DSSwipeIndicatorStyles(
-            width: 4,
-            height: 4,
-          ),
+          children: images.asMap().keys.map((index) {
+            final String url = images[index].toString();
+            return Image.network(
+              url,
+              height: MediaQuery.of(context).size.width,
+              fit: BoxFit.cover,
+              scale: 1 - index / 10,
+            );
+          }).toList(),
         ),
-        children: images.asMap().keys.map((index) {
-          final String url = images[index];
-          return Image.network(
-            url,
-            height: MediaQuery.of(context).size.width,
-            fit: BoxFit.cover,
-            scale: 1 - index / 10,
-          );
-        }).toList(),
-      ),
-    );
+      );
+    });
   }
 
   /// 导航

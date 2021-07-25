@@ -61,29 +61,43 @@ class _OperatingPointPageState extends State<OperatingPointPage> {
             // ),
             DSSliverNavBar(
               showSafeArea: true,
-              titleText: '自定义(sliver)',
+              titleText: '数据统计',
               background: Container(
                 width: double.infinity,
                 height: 200,
                 color: Colors.blue,
               ),
+              actions: [
+                GestureDetector(
+                  onTap: () {
+                    print('print 14:55: }');
+                  },
+                  child: const Icon(Icons.menu),
+                ),
+                const SizedBox(
+                  width: 16,
+                ),
+              ],
               toolbarInactiveTextColor: Colors.white,
               toolbarActiveTextColor: Colors.black,
               toolbarInactiveIconColor: Colors.white,
               toolbarActiveIconColor: Colors.black,
             ),
             SliverList(
-              delegate: SliverChildBuilderDelegate((content, index) {
-                return Container(
-                  height: 85,
-                  alignment: Alignment.center,
-                  color: Colors.primaries[index % Colors.primaries.length],
-                  child: Text(
-                    '$index',
-                    style: TextStyle(color: Colors.white, fontSize: 20),
-                  ),
-                );
-              }, childCount: 25),
+              delegate: SliverChildBuilderDelegate(
+                (content, index) {
+                  return Container(
+                    height: 85,
+                    alignment: Alignment.center,
+                    color: Colors.primaries[index % Colors.primaries.length],
+                    child: Text(
+                      '$index',
+                      style: TextStyle(color: Colors.white, fontSize: 20),
+                    ),
+                  );
+                },
+                childCount: 25,
+              ),
             )
           ],
         ),

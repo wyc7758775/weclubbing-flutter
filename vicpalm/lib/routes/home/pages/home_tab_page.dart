@@ -1,17 +1,16 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/pages/goods_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter/rendering.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
 import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
@@ -23,9 +22,6 @@ import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
-
 ///
 class HomeTabPage extends StatefulWidget {
   ///
@@ -35,22 +31,16 @@ class HomeTabPage extends StatefulWidget {
   _HomeTabPageState createState() => _HomeTabPageState();
 }
 
-// /// 主页标签页
-// class HomeTabPage extends GetView<UserController> {
-//   /// 登录控制器
-//   final _signController = Get.find<SignController>();
-
 class _HomeTabPageState extends State<HomeTabPage>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
 
   ScrollController scrollController = ScrollController();
 
-  final _homeController = Get.put(HomeTabFirstController());
+  final _homeController = Get.find<HomeTabFirstController>();
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     tabController = TabController(length: 2, vsync: this);
@@ -120,25 +110,45 @@ class _HomeTabPageState extends State<HomeTabPage>
                 context: context,
                 removeTop: true,
                 removeBottom: true,
-                child: DSWaterfallFlow.builder(
-                  itemCount: 20, //_homeController.productList.length,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate:
-                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                  ),
-                  itemBuilder: (BuildContext context, int index) {
-                    return DSTouchable(
+                child: Obx(() {
+                  return DSWaterfallFlow.builder(
+                    itemCount: _homeController.productList.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
+                    ),
+                    itemBuilder: (BuildContext context, int index) {
+                      final _goods = _homeController.productList[index];
+                      final _company = _goods.merchant;
+                      final Map _goodsImages = json.decode(
+                        _goods.fileJson.toString(),
+                      ) as Map;
+                      final List images = _goodsImages["illustration"] as List;
+                      return DSTouchable(
                         onPress: () {
-                          Get.to<dynamic>(const GoodsDetails(goodsId: 99));
+                          Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                              arguments: _goods.code);
                         },
-                        child: const VideoGoodsView());
-                    // return Container(height: index * 50,color: Colors.blue,margin: EdgeInsets.all(10),);
-                  },
-                ),
+                        child: VideoGoodsView(
+                          id: _goods.id!,
+                          companyName: _company?.name,
+                          goodsName: _goods.title,
+                          companyImage: _company?.bgUrls?[0] ?? "",
+                          price: _goods.minPriceYuan,
+                          goodsImage:
+                              images.isNotEmpty ? images[0].toString() : "",
+                          logistics: _goods.product?.typeCode,
+                          typeCode: _goods.typeCode,
+                          typeCodeName: _goods.typeCodeName,
+                        ),
+                      );
+                    },
+                  );
+                }),
                 // child: DSList.waterfallFlow(
                 //
                 //   dataToJson: (item) {
@@ -408,7 +418,9 @@ class _HomeTabPageState extends State<HomeTabPage>
             ),
           ),
           DSTouchable(
-            onPress: () {},
+            onPress: () {
+              Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+            },
             child: Container(
               height: 87,
               decoration: const BoxDecoration(
