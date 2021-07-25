@@ -2,7 +2,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/user_wrap_switch_merchant_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -61,9 +60,6 @@ class UserWrap extends StatelessWidget {
             )
           ],
         ),
-        Obx(() => SwitchMerchantList(
-            isShowMerchantScreen: _userController.isShowSwitchMerchantList,
-            refHandle: _userController.onPressPopSwitchMerchantList))
       ],
     );
   }

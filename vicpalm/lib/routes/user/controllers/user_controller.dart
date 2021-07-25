@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:flutter/widgets.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -66,12 +68,10 @@ class UserController extends GetxController
   }
 
   /// 滑动到企业切换位置
-  void onPressScrollToSwitchMerchant() {
+  Future<void> onPressScrollToSwitchMerchant() async {
     const double ertherHeight = 44 + 44;
-    _scrollController.animateTo(_switchMerchantDy - ertherHeight,
-        duration: const Duration(milliseconds: 100), curve: Curves.decelerate);
-
-    _isShowSwitchMerchantList(true);
+    await _scrollController.animateTo(_switchMerchantDy - ertherHeight,
+        duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
   }
 
   /// 弹出选择企业List

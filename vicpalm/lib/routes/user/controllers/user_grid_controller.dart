@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
@@ -27,6 +28,9 @@ mixin UserGripController {
         break;
       case '分店管理':
         Get.toNamed<dynamic>(SubbranchPageKeys.subbranchPage);
+        break;
+      case '商品管理':
+        Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange);
         break;
       default:
     }
