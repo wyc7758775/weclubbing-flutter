@@ -91,8 +91,7 @@ class _CompanyApis implements CompanyApis {
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<CompanyNews>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options,
-                    '/remote/biz/user/merchant/news/published/type/list',
+                .compose(_dio.options, '/remote/biz/user/merchant/news/page',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = ApiClientResult<CompanyNews>.fromJson(_result.data!);
@@ -120,15 +119,14 @@ class _CompanyApis implements CompanyApis {
       merchantCode, page) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'merchantCode': merchantCode,
+      r'storeCode': merchantCode,
       r'page': page
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<CompanyGoods>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options,
-                    '/order/biz/user/merchant/news/published/type/list',
+                .compose(_dio.options, '/order/fastevent/storeHomePage',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = ApiClientResult<CompanyGoods>.fromJson(_result.data!);
@@ -136,19 +134,36 @@ class _CompanyApis implements CompanyApis {
   }
 
   @override
-  Future<ApiClientResult<Map<String, dynamic>>> countByMerchantCode(
+  Future<ApiClientResult<Map<String, int>>> countByMerchantCode(
       merchantCode) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'merchantCode': merchantCode};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<Map<String, dynamic>>>(Options(
+        _setStreamType<ApiClientResult<Map<String, int>>>(Options(
                 method: 'GET', headers: <String, dynamic>{}, extra: _extra)
             .compose(
                 _dio.options, '/remote/biz/usermerchantrel/countByMerchantCode',
                 queryParameters: queryParameters, data: _data)
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<Map<String, dynamic>>.fromJson(_result.data!);
+    final value = ApiClientResult<Map<String, int>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<Map<dynamic, dynamic>>> merchantHot(
+      merchantCode) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'merchantCode': merchantCode};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<Map<dynamic, dynamic>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/biz/user/merchant/hot',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<Map<dynamic, dynamic>>.fromJson(_result.data!);
     return value;
   }
 

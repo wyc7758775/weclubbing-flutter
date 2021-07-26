@@ -108,7 +108,7 @@ class CompanyInfoMerchant with JsonConvert<CompanyInfoMerchant> {
 	late dynamic openingTime;
 	late double lng;
 	late double lat;
-	late String intro;
+	String? intro;
 	late String userName;
 	late String userNickname;
 	late String userPhone;
