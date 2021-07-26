@@ -62,7 +62,7 @@ class DropdownMenuExample extends StatelessWidget {
       clickClose: false,
       dropdownMenuBuilder: (_) => Container(
         width: 100,
-        height: 100,
+        height: 400,
         color: Colors.red,
       ),
       builder: (_, show) => DSButton(
