@@ -70,14 +70,15 @@ class RenderSliverPinnedPersistentHeader extends RenderSliver
         overlapsContent || (constraints.scrollOffset > maxExtent - minExtent);
     layoutChild(constraints.scrollOffset, maxExtent,
         overlapsContent: overlapsContent);
+    final wrapOverlap = math.max(0.0, constraints.overlap);
     final double effectiveRemainingPaintExtent =
-        math.max(0, constraints.remainingPaintExtent - constraints.overlap);
+        math.max(0.0, constraints.remainingPaintExtent - wrapOverlap);
     final double layoutExtent = (maxExtent - constraints.scrollOffset)
         .clamp(0.0, effectiveRemainingPaintExtent);
 
     geometry = SliverGeometry(
       scrollExtent: maxExtent,
-      paintOrigin: constraints.overlap,
+      paintOrigin: wrapOverlap,
       paintExtent: math.min(childExtent, effectiveRemainingPaintExtent),
       layoutExtent: layoutExtent,
       maxPaintExtent: maxExtent,

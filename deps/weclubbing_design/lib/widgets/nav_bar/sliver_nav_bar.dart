@@ -55,6 +55,7 @@ class DSSliverNavBar extends StatelessWidget {
     this.leadingButtonThemeData,
 
     /// [DSSliverNavBar]
+    this.transparencyFactor = 1,
     this.toolbarInactiveBackgroundColor = Colors.transparent,
     this.toolbarActiveBackgroundColor,
     this.toolbarInactiveTextColor,
@@ -169,6 +170,9 @@ class DSSliverNavBar extends StatelessWidget {
   final DSButtonThemeData? leadingButtonThemeData;
 
   /// [DSSliverNavBar]
+  /// 透明系数
+  final double transparencyFactor;
+
   /// 导航栏非活动背景颜色
   final Color toolbarInactiveBackgroundColor;
 
@@ -215,7 +219,8 @@ class DSSliverNavBar extends StatelessWidget {
           (context, shrinkOffset, minExtent, maxExtent, overlapsContent) {
             // 变化系数(0...1)
             final double _ratio =
-                (shrinkOffset / (maxExtent - minExtent!)).clamp(0.0, 1.0);
+                (shrinkOffset / (maxExtent - minExtent!) * transparencyFactor)
+                    .clamp(0.0, 1.0);
             final _backgroundColor = Color.lerp(
                 toolbarInactiveBackgroundColor,
                 toolbarActiveBackgroundColor ??
