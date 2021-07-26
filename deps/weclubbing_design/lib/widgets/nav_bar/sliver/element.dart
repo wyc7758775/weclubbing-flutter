@@ -6,19 +6,19 @@ import 'render.dart';
 import 'widget.dart';
 
 ///
-class SliverPinnedPersistentHeaderElement extends RenderObjectElement {
+class DSSliverPinnedPersistentHeaderElement extends RenderObjectElement {
   ///
-  SliverPinnedPersistentHeaderElement(
-      SliverPinnedPersistentHeaderRenderObjectWidget widget)
+  DSSliverPinnedPersistentHeaderElement(
+      DSSliverPinnedPersistentHeaderRenderObjectWidget widget)
       : super(widget);
 
   @override
-  SliverPinnedPersistentHeaderRenderObjectWidget get widget =>
-      super.widget as SliverPinnedPersistentHeaderRenderObjectWidget;
+  DSSliverPinnedPersistentHeaderRenderObjectWidget get widget =>
+      super.widget as DSSliverPinnedPersistentHeaderRenderObjectWidget;
 
   @override
-  RenderSliverPinnedPersistentHeader get renderObject =>
-      super.renderObject as RenderSliverPinnedPersistentHeader;
+  DSRenderSliverPinnedPersistentHeader get renderObject =>
+      super.renderObject as DSRenderSliverPinnedPersistentHeader;
 
   Element? _minExtentPrototype;
   static final Object _minExtentPrototypeSlot = Object();
@@ -42,11 +42,11 @@ class SliverPinnedPersistentHeaderElement extends RenderObjectElement {
   }
 
   @override
-  void update(SliverPinnedPersistentHeaderRenderObjectWidget newWidget) {
-    final SliverPinnedPersistentHeaderRenderObjectWidget oldWidget = widget;
+  void update(DSSliverPinnedPersistentHeaderRenderObjectWidget newWidget) {
+    final DSSliverPinnedPersistentHeaderRenderObjectWidget oldWidget = widget;
     super.update(newWidget);
-    final SliverPinnedPersistentHeaderDelegate newDelegate = newWidget.delegate;
-    final SliverPinnedPersistentHeaderDelegate oldDelegate = oldWidget.delegate;
+    final DSSliverPinnedPersistentHeaderDelegate newDelegate = newWidget.delegate;
+    final DSSliverPinnedPersistentHeaderDelegate oldDelegate = oldWidget.delegate;
     if (newDelegate != oldDelegate &&
         (newDelegate.runtimeType != oldDelegate.runtimeType ||
             newDelegate.shouldRebuild(oldDelegate))) {

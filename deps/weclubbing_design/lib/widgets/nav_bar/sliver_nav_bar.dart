@@ -15,7 +15,7 @@ class DSSliverNavBar extends StatelessWidget {
   const DSSliverNavBar({
     Key? key,
 
-    /// [ExtendedSliverAppbar]
+    /// [DSSliverAppbar]
     this.toolbarBuilder,
     this.background,
     this.showSafeArea = false,
@@ -67,9 +67,9 @@ class DSSliverNavBar extends StatelessWidget {
     this.actionsBuilder,
   }) : super(key: key);
 
-  /// [ExtendedSliverAppbar]
+  /// [DSSliverAppbar]
   /// 导航栏构建器
-  final ExtendedSliverWidgetBuilder? toolbarBuilder;
+  final DSSliverWidgetBuilder? toolbarBuilder;
 
   /// 背景组件
   final Widget? background;
@@ -84,7 +84,7 @@ class DSSliverNavBar extends StatelessWidget {
   final double? safeAreaHeight;
 
   /// 构建回调
-  final ExtendedSliverAppbarBuildCallback? onBuild;
+  final DSSliverAppbarBuildCallback? onBuild;
 
   /// [AppBar]
   /// 左侧组件
@@ -192,10 +192,10 @@ class DSSliverNavBar extends StatelessWidget {
   final Color? toolbarActiveIconColor;
 
   /// 左侧内容构建器
-  final ExtendedSliverWidgetBuilder? leadingBuilder;
+  final DSSliverWidgetBuilder? leadingBuilder;
 
   /// 标题内容构建器
-  final ExtendedSliverWidgetBuilder? titleBuilder;
+  final DSSliverWidgetBuilder? titleBuilder;
 
   /// 右侧内容构建器
   final DSSliverNavBarWidgetsBuilder? actionsBuilder;
@@ -214,7 +214,7 @@ class DSSliverNavBar extends StatelessWidget {
     final _navBarThemeData = DSNavBarTheme.of(context);
     final _toolbarHeight = toolbarHeight ?? _navBarThemeData.navBarHeight ?? 0;
 
-    return ExtendedSliverAppbar(
+    return DSSliverAppbar(
       toolbarBuilder: toolbarBuilder ??
           (context, shrinkOffset, minExtent, maxExtent, overlapsContent) {
             // 变化系数(0...1)
