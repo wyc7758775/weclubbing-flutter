@@ -43,6 +43,7 @@ dependencies:
   keframe: ^2.0.1
   logger: ^1.0.0
   meta: ^1.2.4
+  modal_bottom_sheet: ^2.0.0
   moor: ^4.2.1
   package_info: ^2.0.0
   path: ^1.8.0
