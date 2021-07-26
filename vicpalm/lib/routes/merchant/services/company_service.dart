@@ -1,13 +1,13 @@
 import 'dart:convert';
-
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
 /// 数据层服务
 mixin CompanyService {
@@ -29,17 +29,20 @@ mixin CompanyService {
       if (_companyResult.data != null && _companyResult.result) {
         _resultData = _companyResult.data!;
 
-        // Map<String,dynamic>? map = _companyResult.data;
-        //
-        // if(map != null){
-        //   _resultData = CompanyInfo().fromJson(map);
-        // }
+        // final results = Future.value([
+        //   _companyRepository.getCompanyConfig(merchantCode),
+        //   _companyRepository.getCompanyStatus(merchantCode),
+        //   _companyRepository.getCompanyNewsTypeList(merchantCode),
+        //   _companyRepository.getCompanyGoodsTypeList(merchantCode),
+        //   _companyRepository.countByMerchantCode(merchantCode),
+        // ]);
+
+
 
         final _companyConfig =
             await _companyRepository.getCompanyConfig(merchantCode);
+        // final ApiClientResult<List<CompanyInfoConfig>> _companyConfig = results[0];
 
-        // if(_companyConfig.data != null && _companyConfig.result){
-        // }
         if (_companyConfig.isDataValid) {
           _resultData.companyInfoConfig = _companyConfig.data!;
         }
@@ -71,9 +74,12 @@ mixin CompanyService {
 
         final _tempMap = await _companyRepository.countByMerchantCode(merchantCode);
         if(_tempMap.isDataValid){
-          Map<String,int> temp = _tempMap.data!;
-          _resultData.merchant!.followCount = _tempMap.data!["count"];
+          final Map<String,int> temp = Map<String,int>.from(_tempMap.data!);
+          _resultData.merchant!.followCount = temp["count"];
         }
+
+        // final _tampMap = await HttpControl.getInstance().get<Map>("/remote/biz/usermerchantrel/countByMerchantCode",data: {"merchantCode":merchantCode});
+        // _resultData.merchant!.followCount = _tampMap == null ? 0 : _tampMap["count"] as int;
 
       }
 
@@ -153,4 +159,54 @@ mixin CompanyService {
     }
     return false;
   }
+
+  /// 访问企业
+  Future<void> merchantHot(String merchantCode) async{
+    try {
+      await _companyRepository.merchantHot(merchantCode);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'merchantHot',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 获取商品列表
+  Future<CompanyGoods> getCompanyGoods(String merchantCode,int page) async{
+    CompanyGoods _goods = CompanyGoods();
+    try {
+      final _result = await _companyRepository.getCompanyGoodsList(merchantCode,page);
+      if(_result.isDataValid){
+        _goods = _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCompanyGoods',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _goods;
+  }
+
+  /// 获取动态列表
+  Future<CompanyNews> getCompanyNews(String merchantCode,int page) async{
+    CompanyNews _news = CompanyNews();
+    try {
+      final _result = await _companyRepository.getCompanyNewsList(merchantCode,page);
+      if(_result.isDataValid){
+        _news = _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCompanyNews',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _news;
+  }
+
 }
