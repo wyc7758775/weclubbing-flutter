@@ -14,85 +14,104 @@ class StaggeredItemPage extends StatefulWidget {
 class _StaggeredItemPageState extends State<StaggeredItemPage>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
+  late Animation<double> _animation;
+  late Animation<double> _animation1;
+  late Animation<double> _animation2;
 
   @override
   void initState() {
     super.initState();
 
-    _animationController = AnimationController(
-        duration: const Duration(milliseconds: 300), vsync: this)
-      ..addStatusListener((status) {
-        if (status == AnimationStatus.completed) {
-          _animationController.reverse();
-        } else if (status == AnimationStatus.dismissed) {
-          _animationController.forward();
-        }
-      });
-    _animationController.forward();
+    _animationController =
+        AnimationController(duration: const Duration(seconds: 1), vsync: this)
+          ..addListener(() {
+            setState(() {});
+          })
+          ..addStatusListener((status) {
+            if (status == AnimationStatus.completed) {
+              _animationController.reverse();
+            } else if (status == AnimationStatus.dismissed) {
+              _animationController.forward();
+            }
+          })
+          ..forward();
+
+    _animation = Tween(begin: 0.0, end: 4.0).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: const Interval(0.0, 0.5),
+      ),
+    );
+
+    _animation1 = Tween(begin: 0.0, end: 6.0).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: const Interval(0.0, 0.7),
+      ),
+    );
+
+    _animation2 = Tween(begin: 0.0, end: 5.0).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: const Interval(0.3, 0.9),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        AnimatedBuilder(
-          animation: Tween(begin: 0.0, end: 0.0).animate(_animationController),
-          builder: (context, child) {
-            return Container(
-              width: 2,
-              height: Tween(begin: 0.0, end: 5.0)
-                  .animate(_animationController)
-                  .value,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(1),
-              ),
-              // child: child,
-            );
-          },
-        ),
-        AnimatedBuilder(
-          animation: Tween(begin: 0.0, end: 0.0).animate(_animationController),
-          builder: (context, child) {
-            return Container(
-              width: 2,
-              margin: const EdgeInsets.symmetric(
-                horizontal: 1,
-              ),
-              height: Tween(begin: 0.0, end: 6.0)
-                  .animate(_animationController)
-                  .value,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(1),
-              ),
-              // child: child,
-            );
-          },
-        ),
-        AnimatedBuilder(
-          animation: Tween(begin: 0.0, end: 0.0).animate(_animationController),
-          builder: (context, child) {
-            return Container(
-              width: 2,
-              height: Tween(begin: 0.0, end: 4.0)
-                  .animate(_animationController)
-                  .value,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(1),
-              ),
-              // child: child,
-            );
-          },
-        ),
-      ],
+    return Container(
+      height: 6,
+      alignment: Alignment.bottomCenter,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Container(
+            width: 1,
+            height: _animation.value,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(1),
+            ),
+            // child: child,
+          ),
+          const SizedBox(
+            width: 1,
+          ),
+          Container(
+            width: 1,
+            height: _animation1.value,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(1),
+            ),
+            // child: child,
+          ),
+          const SizedBox(
+            width: 1,
+          ),
+          Container(
+            width: 1,
+            height: _animation2.value,
+            // height: 6,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(1),
+            ),
+            // child: child,
+          ),
+          const SizedBox(
+            width: 1,
+          ),
+        ],
+      ),
     );
   }
 
   @override
   void dispose() {
-    super.dispose();
     _animationController.dispose();
+    super.dispose();
   }
 }
