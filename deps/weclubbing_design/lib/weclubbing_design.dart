@@ -21,6 +21,7 @@ export 'widgets/nav_bar/nav_bar.dart';
 export 'widgets/overlay/overlay.dart';
 export 'widgets/picker/picker.dart';
 export 'widgets/popover/popover.dart';
+export 'widgets/refresher/refresher.dart';
 export 'widgets/switch/switch.dart';
 export 'widgets/text/text.dart';
 export 'widgets/toast/toast.dart';
