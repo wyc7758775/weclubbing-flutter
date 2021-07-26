@@ -21,7 +21,6 @@ class UserWrap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    _userController.initWidgetBinding();
     return Stack(
       children: [
         EasyRefresh.custom(
@@ -32,14 +31,14 @@ class UserWrap extends StatelessWidget {
               toolBarColor: DSColors.white,
               toolbarHeight: 44,
               leading: const SizedBox.shrink(),
-              title: buildTitle(context),
+              title: _buildTitle(context),
               background: Stack(
                 children: [
-                  buildTopBackgroundImage(),
+                  _buildTopBackgroundImage(),
                   Column(
                     children: [
-                      buildUserInfo(context),
-                      buildMyStore(),
+                      _buildUserInfo(context),
+                      _buildMyStore(),
                     ],
                   )
                 ],
@@ -48,25 +47,25 @@ class UserWrap extends StatelessWidget {
             SliverToBoxAdapter(
               child: Column(
                 children: [
-                  buildMyIncome(),
-                  buildMyOrder(),
-                  buildSprese(),
-                  buildBranchManage(),
-                  buildSwitchMerchant(),
-                  buildMemberManage(),
-                  buildHelpAndMarketAndSolution(),
-                  buildFooter()
+                  _buildMyIncome(),
+                  _buildMyOrder(),
+                  _buildSprese(),
+                  _buildBranchManage(),
+                  _buildSwitchMerchant(),
+                  _buildMemberManage(),
+                  _buildHelpAndMarketAndSolution(),
+                  _buildFooter()
                 ],
               ),
             )
           ],
-        )
+        ),
       ],
     );
   }
 
   /// 悬浮的目录
-  Widget buildTitle(BuildContext context) {
+  Widget _buildTitle(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: const BoxDecoration(
@@ -104,7 +103,8 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 头顶的背景图
-  Widget buildTopBackgroundImage() {
+  Widget _buildTopBackgroundImage() {
+    _userController.initWidgetBinding();
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         height: 190,
@@ -119,7 +119,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 用户/企业信息
-  Widget buildUserInfo(BuildContext context) {
+  Widget _buildUserInfo(BuildContext context) {
     return Container(
         margin: const EdgeInsets.only(top: 60),
         // padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -174,7 +174,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 我的店铺
-  Widget buildMyStore() {
+  Widget _buildMyStore() {
     return Column(children: [
       GridHasTitle(
         title: '我的店铺',
@@ -196,7 +196,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 我的收益
-  Widget buildMyIncome() {
+  Widget _buildMyIncome() {
     return GridHasTitle(
       title: '我的收益',
       subName: '进入收益',
@@ -220,7 +220,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 我的订单
-  Widget buildMyOrder() {
+  Widget _buildMyOrder() {
     return GridHasTitle(
       title: '我的订单',
       subName: '全部订单',
@@ -230,7 +230,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 我的推广
-  Widget buildSprese() {
+  Widget _buildSprese() {
     return GridHasTitle(
       title: '我的推广',
       columnNum: 2,
@@ -239,7 +239,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 分店管理
-  Widget buildBranchManage() {
+  Widget _buildBranchManage() {
     return GridHasTitle(
         title: '分店管理',
         subName: '查看详情',
@@ -296,14 +296,14 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 名片企业的切换
-  Widget buildSwitchMerchant() {
+  Widget _buildSwitchMerchant() {
     return SwitchMarchant(
         key: _userController.keyBySwitchMerchant,
         onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant);
   }
 
   /// 人员管理
-  Widget buildMemberManage() {
+  Widget _buildMemberManage() {
     return GridHasTitle(
       title: '人员管理',
       subName: '查看详情',
@@ -342,7 +342,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 帮助中心、资讯广场、解决方案
-  Widget buildHelpAndMarketAndSolution() {
+  Widget _buildHelpAndMarketAndSolution() {
     return Column(children: [
       GridHasTitle(
         title: '帮助中心',
@@ -366,7 +366,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 尾巴高度
-  Widget buildFooter() {
+  Widget _buildFooter() {
     return Container(
       height: 24,
     );

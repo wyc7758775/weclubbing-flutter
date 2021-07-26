@@ -20,7 +20,17 @@ abstract class ShoppingCartApis {
   /// 获取购物车
   @GET("/order/cart/listCart")
   Future<ShoppingCartResponse> getCartList(
-    /// 用户id
+    //用户id
     @Query("_spi") String _spi,
+  );
+
+  /// 删除购物车购物车
+  @POST("/order/cart/delCarts")
+  Future<void> delCart(
+    //用户id
+    @Query("_spi") String _spi,
+
+    //ids
+    @Query("ids") String ids,
   );
 }

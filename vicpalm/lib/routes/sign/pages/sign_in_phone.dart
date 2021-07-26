@@ -1,13 +1,13 @@
-import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
@@ -25,8 +25,8 @@ class SignInPhonePage extends GetView<SignController> {
 
   // String _phone = '18933333333';
   // String _password = '123456';
-  String _phone = '18077794698';
-  String _password = '222222';
+  String _phone = '13687877147';
+  String _password = '123456';
 
   /// 登录
   void signIn() {

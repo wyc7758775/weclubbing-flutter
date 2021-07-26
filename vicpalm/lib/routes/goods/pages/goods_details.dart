@@ -531,7 +531,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       buttonHeight: 30),
                   child: DSStepper(
                     min: 0,
-                    change: (value) {},
+                    // change: (value) {},
                   ),
                 ),
               )
