@@ -32,7 +32,10 @@ class HomeTabPage extends StatefulWidget {
 }
 
 class _HomeTabPageState extends State<HomeTabPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   late TabController tabController;
 
   ScrollController scrollController = ScrollController();
@@ -543,6 +546,7 @@ class _HomeTabPageState extends State<HomeTabPage>
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       body: getContent(context),
     );
