@@ -19,9 +19,9 @@ class SignController extends GetxController with SignService {
     // 监听回调
     weChatResponseEventHandler.distinct((a, b) => a == b).listen((res) {
       if (res is WeChatAuthResponse) {
-        //
-        //String code = res.code;
-        //getOpenIdWithCode(res.code);
+        //var code = res.code!;
+        //判空
+        //getOpenIdWithCode(code);
       }
     });
   }

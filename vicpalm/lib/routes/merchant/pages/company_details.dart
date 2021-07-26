@@ -1297,7 +1297,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             style: TextStyle(fontSize: 12, color: DSColors.black),
           ),
         ),
-        if (widget.index! % 3 == 0)
+        if (widget.index % 3 == 0)
           Container(
             padding: const EdgeInsets.only(top: 10),
             child: GridView.builder(
@@ -1317,7 +1317,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
               },
             ),
           ),
-        if (widget.index! % 3 == 1)
+        if (widget.index % 3 == 1)
           Container(
             padding: const EdgeInsets.only(top: 10),
             child: Row(
