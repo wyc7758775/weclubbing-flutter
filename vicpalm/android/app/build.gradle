@@ -57,6 +57,10 @@ flutter {
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
 
+
+    implementation('com.amap.api:3dmap:latest.integration')
+    implementation('com.amap.api:location:latest.integration')
+    implementation('com.amap.api:search:latest.integration')
     implementation('com.tencent:mmkv:1.2.8')
 
     modules {
