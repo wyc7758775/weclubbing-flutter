@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///购物车控制器
@@ -67,13 +68,12 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   /// 初始化
   Future<void> init() async {
-    //  DSToast.show(text: '加载中...', type: DSToastType.loading);
+    DSToast.show(text: '加载中...', icon: Icons.search);
     _dataList.clear();
 
     ///初始化购物车
     if (_userController.userInfo.id != '') {
       cartList = await getShoppingCartList(_userController.userInfo.id!);
-      // await getShoppingCartList(_userController.userInfo.id!);
     } else {
       DSToast.show(text: '请先登录');
     }
@@ -122,7 +122,6 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ///立即结算
   void pay() {
     DSToast.show(text: '${howMuch()}');
-
     // print('立即结算');
   }
 
@@ -165,6 +164,17 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     final map = _dataList[index];
     final itemList = map['items']! as List<Items>;
     itemList[i].num = number;
+    //更新购物车数量
+    if (_userController.userInfo.id != 'a') {
+      try {
+        int num = 0;
+        num = int.parse(number);
+        upShoppingCartNum(_userController.userInfo.id!, itemList[i].code!, num);
+      } catch (e) {
+        e.printInfo();
+      }
+    }
+    //更新价格
     _price(howMuch());
   }
 

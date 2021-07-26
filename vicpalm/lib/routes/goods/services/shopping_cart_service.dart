@@ -29,4 +29,17 @@ mixin ShoppingCartService {
       Logger().debug(e);
     }
   }
+
+  ///删除购物车
+  Future<void> upShoppingCartNum(
+    String userId,
+    String cartCode,
+    int num,
+  ) async {
+    try {
+      await _shoppingCartRepository.updateNum(userId, cartCode, num);
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
 }
