@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:flutter/widgets.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -30,6 +32,17 @@ class UserController extends GetxController
   ///
   GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
 
+  /// 是否展示切换企业控件
+  final _isShowSwitchMerchantList = false.obs;
+
+  ///
+  bool get isShowSwitchMerchantList => _isShowSwitchMerchantList.value;
+
+  /// 赋值
+  set isShowSwitchMerchantList(bool value) {
+    _isShowSwitchMerchantList(value);
+  }
+
   /// 下拉刷新
   Future onRefresh() async {
     await Future.delayed(const Duration(seconds: 2), () {
@@ -52,14 +65,19 @@ class UserController extends GetxController
         // ignore: cast_nullable_to_non_nullable
         _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
     _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
-    print('这里进行什么鬼交易$_switchMerchantDy'.tr);
   }
 
   /// 滑动到企业切换位置
-  void onPressScrollToSwitchMerchant() {
+  Future<void> onPressScrollToSwitchMerchant() async {
     const double ertherHeight = 44 + 44;
-    _scrollController.animateTo(_switchMerchantDy - ertherHeight,
-        duration: const Duration(milliseconds: 100), curve: Curves.decelerate);
+    await _scrollController.animateTo(_switchMerchantDy - ertherHeight,
+        duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
+  }
+
+  /// 弹出选择企业List
+  void onPressPopSwitchMerchantList() {
+    // _isShowSwitchMerchantList.value = true;
+    _isShowSwitchMerchantList(!_isShowSwitchMerchantList.value);
   }
 
   /// 用户 id

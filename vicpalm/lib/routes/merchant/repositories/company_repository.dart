@@ -54,7 +54,7 @@ abstract class CompanyApis {
       );
 
   /// 动态列表
-  @GET("/remote/biz/user/merchant/news/published/type/list")
+  @GET("/remote/biz/user/merchant/news/page")
   Future<ApiClientResult<CompanyNews>> getCompanyNewsList(
       /// 企业代码
       @Query("merchantCode") String merchantCode,
@@ -69,10 +69,10 @@ abstract class CompanyApis {
       );
 
   /// 企业商品列表
-  @GET("/order/biz/user/merchant/news/published/type/list")
+  @GET("/order/fastevent/storeHomePage")
   Future<ApiClientResult<CompanyGoods>> getCompanyGoodsList(
       /// 企业代码
-      @Query("merchantCode") String merchantCode,
+      @Query("storeCode") String merchantCode,
       @Query("page") int page,
       );
 
@@ -84,4 +84,10 @@ abstract class CompanyApis {
       );
 
 
+  /// 访问企业
+  @GET("/remote/biz/user/merchant/hot")
+  Future<ApiClientResult<Map>> merchantHot(
+      /// 企业代码
+      @Query("merchantCode") String merchantCode,
+      );
 }
