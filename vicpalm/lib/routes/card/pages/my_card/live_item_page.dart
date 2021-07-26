@@ -20,9 +20,9 @@ class _LiveItemPageState extends State<LiveItemPage>
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
-    );
+    )..forward();
 
-    _animationController.forward();
+    // _animationController.forward();
   }
 
   @override
