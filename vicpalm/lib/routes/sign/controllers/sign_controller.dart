@@ -53,22 +53,21 @@ class SignController extends GetxController with SignService {
 
   /// 微信注册
   Future<void> initFluWx() async {
-    await registerWxApi(
+   await registerWxApi(
         appId: "wxb76f085893553aa2",
-        doOnAndroid: true,
-        doOnIOS: true,
         universalLink: "https://www.vicpalm.com/.well-known/apple-app-site-association");
   }
 
   /// 微信登录
   Future<void> signWechat() async {
+
     // 先判断是否安装了微信
-    var result = await isWeChatInstalled;
+    final result = await isWeChatInstalled;
     Logger().debug('wechat is installed $result');
 
-    var scope = "snsapi_userinfo";
+    const scope = "snsapi_userinfo";
     // 生成12位随机数
-    var state =  randomNumeric(12);
+    final state =  randomNumeric(12);
 
     // 如果安装了就调用登录
     if( result == true ) {
@@ -77,7 +76,7 @@ class SignController extends GetxController with SignService {
        // String code = value.code as String;
         //
       }).catchError((dynamic onError){
-
+        Logger().debug('wechat is installed $onError');
       });
     }else{
       // 提示未安装微信

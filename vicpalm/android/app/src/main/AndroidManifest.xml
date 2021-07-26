@@ -44,6 +44,10 @@
 
     <uses-feature android:name="android.hardware.camera" />
     <uses-feature android:name="android.hardware.camera.autofocus" />
+    <!-- android sdk 30 以上调不起微信指定微信包名 -->
+    <queries>
+        <package android:name="com.tencent.mm" />
+    </queries>
 
     <application
         android:icon="@mipmap/ic_launcher"
