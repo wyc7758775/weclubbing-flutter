@@ -34,10 +34,13 @@ class SwitchMarchant extends StatelessWidget {
 
   /// DSDROpdownMenuButton
   Widget _buildDropdownMenuButton(BuildContext context) {
-    return DSDropdownMenuButton(
-        dropdownMenuBuilder: (_) => _buildScreen(),
-        builder: (_, show) => buildMerchantTitle(show),
-        activeBuilder: (_, show) => _buildTitle(show, context));
+    return DSDropdownMenuTheme.merge(
+        data: DSDropdownMenuThemeData(
+            dropdownMenuBackgroundColor: Colors.transparent),
+        child: DSDropdownMenuButton(
+            dropdownMenuBuilder: (_) => _buildScreen(),
+            builder: (_, show) => buildMerchantTitle(show),
+            activeBuilder: (_, show) => _buildTitle(show, context)));
   }
 
   /// 下面企业的列表
@@ -46,7 +49,7 @@ class SwitchMarchant extends StatelessWidget {
       width: 100,
       height: 400,
       decoration: BoxDecoration(
-        color: DSColors.red,
+        color: DSColors.white,
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
       ),
     );
