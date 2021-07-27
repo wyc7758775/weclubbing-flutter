@@ -1,13 +1,17 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
 import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
+@GetXRouteGetPage(name: OrderPageKeys.orderList, binding: OrderList)
 /// 订单列表
 class OrderList extends StatefulWidget {
   ///
@@ -22,13 +26,19 @@ class _OrderListState extends State<OrderList>
   late TabController _tabController;
   final List<String> titles = ["全部", "待支付", "待核销", "待发货", "待收货"];
 
-  final _orderController = Get.put(OrderController());
+  final _orderController = Get.find<OrderController>();
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     _tabController = TabController(length: titles.length, vsync: this);
+  }
+
+  Future<void> getData() async{
+
+    // _orderController.
+
   }
 
   @override
