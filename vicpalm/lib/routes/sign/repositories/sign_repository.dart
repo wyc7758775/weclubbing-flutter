@@ -58,7 +58,7 @@ abstract class SignApis {
   );
 
   ///获取微信openid
-  @GET("/remote/wechat/authorization_app")
+  @POST("/remote/wechat/authorization_app")
   Future<ApiClientResult<SignInOpenIdResponseEntityEntity>> getOpenId(
       /// 微信授权返回code
       @Query("code") String code,

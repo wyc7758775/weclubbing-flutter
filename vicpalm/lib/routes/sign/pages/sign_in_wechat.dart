@@ -22,13 +22,11 @@ class SignInWechatPage extends GetView<SignController> {
   /// 登录
   void signIn() {
     //测试直接调用，后续再判断
-    _signController.signWechat();
-
-    // if (!_signController.isSignIn) {
-    //   _signController.signWechat();
-    // } else {
-    //   Get.toNamed<dynamic>(UserPageKeys.user);
-    // }
+    if (!_signController.isSignIn) {
+      _signController.signWechat();
+    } else {
+      Get.toNamed<dynamic>(UserPageKeys.user);
+    }
   }
 
   /// 注销
