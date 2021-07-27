@@ -103,15 +103,18 @@ class _OrderListState extends State<OrderList>
   Widget getOrderList() {
     return RefreshIndicator(
       onRefresh: _onRefresh,
-      child: ListView.builder(
-        itemCount: _orderController.orderList.length,
-        itemBuilder: (BuildContext context, int index) {
-          return DSTouchable(
-              onPress: () {
-                Get.to<dynamic>(OrderDetails());
-              },
-              child: const OrderItem());
-        },
+      child: Obx(
+        () => ListView.builder(
+          itemCount: _orderController.orderList.length,
+          itemBuilder: (BuildContext context, int index) {
+            return DSTouchable(
+                onPress: () {
+                  Get.to<dynamic>(OrderDetails());
+                  print(_orderController.orderList[index].code);
+                },
+                child: const OrderItem());
+          },
+        ),
       ),
     );
   }
