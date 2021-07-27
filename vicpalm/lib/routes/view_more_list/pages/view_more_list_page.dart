@@ -1,5 +1,6 @@
 
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
 import 'package:flutter/material.dart';
@@ -126,7 +127,9 @@ return MemberCell(cell_index: index,memberType: MemberType.Agent,borderRadius: 0
 
 // 列表项
 Widget _buildListItemCustomer(BuildContext context, int index){
-return MemberCell(cell_index: index,memberType: MemberType.Customer,borderRadius: 0,);
+return GestureDetector(
+    onTap: (){Get.toNamed<dynamic>(CustomerDataPageKeys.customerDetails,);},
+    child: MemberCell(cell_index: index,memberType: MemberType.Customer,borderRadius: 0,));
 }
 
 }

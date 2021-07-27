@@ -237,7 +237,7 @@ class CustomerDataPage extends GetView<dynamic> {
         Wrap(
           children: layoutItem(context, index, "title", "subStr"),
         ),
-        Container(color: Colors.white,height: 300,
+        Container(color: Colors.red,height: 300,
           child: ChartDataPage(buttonTitle: ["下单/支付","首次/复购"],),
         ),
       ],
@@ -246,7 +246,9 @@ class CustomerDataPage extends GetView<dynamic> {
 
   // 列表项
   Widget _buildListItemCustomer(BuildContext context, int index){
-    return MemberCell(cell_index: index,memberType: MemberType.Customer,borderRadius: 0,);
+    return GestureDetector(
+        onTap: (){Get.toNamed<dynamic>(CustomerDataPageKeys.customerDetails,);},
+        child: MemberCell(cell_index: index,memberType: MemberType.Customer,borderRadius: 0,));
   }
 
 

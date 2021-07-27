@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -95,7 +97,7 @@ class MemberManagerPage extends GetView<dynamic> {
             ),
             // 当列表项高度固定时，使用 SliverFixedExtendList 比 SliverList 具有更高的性能
             SliverFixedExtentList(
-                delegate: SliverChildBuilderDelegate(_buildListItemCareerPartner, childCount: 3),
+                delegate: SliverChildBuilderDelegate(_buildListItemPartner, childCount: 3),
                 itemExtent: 180.0
             ),
 
@@ -222,29 +224,65 @@ class MemberManagerPage extends GetView<dynamic> {
     );
   }
 
-
   // 列表项1
-  Widget _buildListItemMerchant(BuildContext context, int index){
-    return MemberCell(cell_index: index,memberType: MemberType.Merchant,borderRadius: 0,);
+  Widget _buildListItemMerchant(BuildContext context, int index) {
+    return MemberCell(
+      cell_index: index,
+      memberType: MemberType.Merchant,
+      borderRadius: 0,
+    );
   }
 
   // 列表项1
-  Widget _buildListItemCareerPartner(BuildContext context, int index){
-    return MemberCell(cell_index: index,memberType: MemberType.CareerPartner,borderRadius: 0,);
+  Widget _buildListItemPartner(BuildContext context, int index) {
+    return index<1?GestureDetector(
+      onTap: (){Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,parameters: {"memberType":"CareerPartner"});},
+      // onTap: (){Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,parameters: {"memberType":"SharesPartner"});},
+      child: MemberCell(
+        cell_index: index,
+        memberType: MemberType.CareerPartner,
+        borderRadius: 0,
+      ),
+    ): GestureDetector(
+    onTap: (){Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,parameters: {"memberType":"SharesPartner"});},
+    child: MemberCell(
+    cell_index: index,
+    memberType: MemberType.SharesPartner,
+    borderRadius: 0,
+    ),
+    );
   }
 
   // 列表项1
-  Widget _buildListItemSharesPartner(BuildContext context, int index){
-    return MemberCell(cell_index: index,memberType: MemberType.SharesPartner,borderRadius: 0,);
-  }
+  // Widget _buildListItemSharesPartner(BuildContext context, int index) {
+  //   return GestureDetector(
+  //     onTap: (){Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,parameters: {"memberType":"SharesPartner"});},
+  //     child: MemberCell(
+  //       cell_index: index,
+  //       memberType: MemberType.SharesPartner,
+  //       borderRadius: 0,
+  //     ),
+  //   );
+  // }
+
 // 列表项
-  Widget _buildListItemAgent(BuildContext context, int index){
-    return MemberCell(cell_index: index,memberType: MemberType.Agent,borderRadius: 0,);
+  Widget _buildListItemAgent(BuildContext context, int index) {
+    return MemberCell(
+      cell_index: index,
+      memberType: MemberType.Agent,
+      borderRadius: 0,
+    );
   }
 
   // 列表项
-  Widget _buildListItemCustomer(BuildContext context, int index){
-    return MemberCell(cell_index: index,memberType: MemberType.Customer,borderRadius: 0,);
+  Widget _buildListItemCustomer(BuildContext context, int index) {
+    return GestureDetector(
+      onTap: (){Get.toNamed<dynamic>(CustomerDataPageKeys.customerDetails,);},
+      child: MemberCell(
+        cell_index: index,
+        memberType: MemberType.Customer,
+        borderRadius: 0,
+      ),
+    );
   }
-
 }

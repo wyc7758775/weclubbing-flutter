@@ -16,7 +16,7 @@ class ChartDataPage extends StatelessWidget {
           ),
           Container(
 
-
+            color: Colors.lightGreen,
 
 
           )
@@ -49,7 +49,7 @@ List<Widget> layoutItem(BuildContext context,List<String> buttonTitle1){
                     style: TextStyle(color: Color(0xff2E6DFF), fontSize: 12),
                     textAlign: TextAlign.left),
               ),
-              SizedBox(height: 10,),
+              SizedBox(height: 7,),
               Container(width: 30,height: 3,decoration: BoxDecoration(
                   color: Color(0xff2E6DFF), // 底色
                   borderRadius: BorderRadius.circular(1.5), // 圆角也可控件一边圆角大小
