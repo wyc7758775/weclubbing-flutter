@@ -18,7 +18,19 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 主页名片标签页
 @GetXRouteGetPage(name: CardPageKeys.card, binding: HomeTabBinding)
-class CardHomeTabPage extends GetView<HomeTabController> {
+class CardHomeTabPage extends StatefulWidget {
+  ///
+  const CardHomeTabPage({Key? key}) : super(key: key);
+
+  @override
+  _CardHomeTabPageState createState() => _CardHomeTabPageState();
+}
+
+class _CardHomeTabPageState extends State<CardHomeTabPage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   /// 登录控制器
   final _signController = Get.find<SignController>();
 
@@ -78,6 +90,7 @@ class CardHomeTabPage extends GetView<HomeTabController> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return DefaultTabController(
       length: 2,
       child: Scaffold(

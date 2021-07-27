@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -9,35 +9,36 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
+// ignore: directives_ordering
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
 
 /// 工作台
 class UserWrap extends StatelessWidget {
-  /// 控制器
-  final _userWrapController = Get.put(UserWrapController());
+  /// 基本操作控制器
+  final _userController = Get.put(UserController());
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         EasyRefresh.custom(
-          onRefresh: _userWrapController.onRefresh,
-          scrollController: _userWrapController.scrollController,
+          onRefresh: _userController.onRefresh,
+          scrollController: _userController.scrollController,
           slivers: [
             ExtendedSliverAppbar(
               toolBarColor: DSColors.white,
               toolbarHeight: 44,
               leading: const SizedBox.shrink(),
-              title: buildTitle(context),
+              title: _buildTitle(context),
               background: Stack(
                 children: [
-                  buildTopBackgroundImage(),
+                  _buildTopBackgroundImage(),
                   Column(
                     children: [
-                      buildUserInfo(context),
-                      buildMyStore(),
+                      _buildUserInfo(context),
+                      _buildMyStore(),
                     ],
                   )
                 ],
@@ -46,25 +47,25 @@ class UserWrap extends StatelessWidget {
             SliverToBoxAdapter(
               child: Column(
                 children: [
-                  buildMyIncome(),
-                  buildMyOrder(),
-                  buildSprese(),
-                  buildBranchManage(),
-                  buildSwitchMerchant(),
-                  buildMemberManage(),
-                  buildHelpAndMarketAndSolution(),
-                  buildFooter()
+                  _buildMyIncome(),
+                  _buildMyOrder(),
+                  _buildSprese(),
+                  _buildBranchManage(),
+                  _buildSwitchMerchant(),
+                  _buildMemberManage(),
+                  _buildHelpAndMarketAndSolution(),
+                  _buildFooter()
                 ],
               ),
             )
           ],
-        )
+        ),
       ],
     );
   }
 
   /// 悬浮的目录
-  Widget buildTitle(BuildContext context) {
+  Widget _buildTitle(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width,
       decoration: const BoxDecoration(
@@ -81,7 +82,7 @@ class UserWrap extends StatelessWidget {
           ),
           DSTouchable(
               onPress: () {
-                _userWrapController.handlePress('设置');
+                _userController.handlePress('设置');
               },
               child: Container(
                 height: double.infinity,
@@ -102,7 +103,8 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 头顶的背景图
-  Widget buildTopBackgroundImage() {
+  Widget _buildTopBackgroundImage() {
+    _userController.initWidgetBinding();
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         height: 190,
@@ -117,7 +119,7 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 用户/企业信息
-  Widget buildUserInfo(BuildContext context) {
+  Widget _buildUserInfo(BuildContext context) {
     return Container(
         margin: const EdgeInsets.only(top: 60),
         // padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -150,7 +152,7 @@ class UserWrap extends StatelessWidget {
                   sizeType: DSIconSizeTypes.size24,
                   icon: Iconfont.iconMine,
                   onPress: () {
-                    _userWrapController.handlePress('客服');
+                    _userController.handlePress('客服');
                   },
                 ),
                 Container(
@@ -162,7 +164,7 @@ class UserWrap extends StatelessWidget {
                   icon: Iconfont.iconSetting,
                   onPress: () {
                     // Get.toNamed<dynamic>(UserPageKeys.setting);
-                    _userWrapController.handlePress('设置');
+                    _userController.handlePress('设置');
                   },
                 ),
               ],
@@ -172,13 +174,13 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 我的店铺
-  Widget buildMyStore() {
+  Widget _buildMyStore() {
     return Column(children: [
       GridHasTitle(
         title: '我的店铺',
         subName: '进入主页',
         isShowBottomBorder: false,
-        children: _userWrapController.iconInMyStore(),
+        children: _userController.getIconInMyStore(),
       ),
       Container(
         height: 1,
@@ -188,13 +190,13 @@ class UserWrap extends StatelessWidget {
       GridHasTitle(
         isShowMarginTop: false,
         isShowTopBorder: false,
-        children: _userWrapController.iconInMerchantManage(),
+        children: _userController.iconInMerchantManage(),
       )
     ]);
   }
 
   /// 我的收益
-  Widget buildMyIncome() {
+  Widget _buildMyIncome() {
     return GridHasTitle(
       title: '我的收益',
       subName: '进入收益',
@@ -218,31 +220,31 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 我的订单
-  Widget buildMyOrder() {
+  Widget _buildMyOrder() {
     return GridHasTitle(
       title: '我的订单',
       subName: '全部订单',
       columnNum: 5,
-      children: _userWrapController.iconInOrder(),
+      children: _userController.iconInOrder(),
     );
   }
 
   /// 我的推广
-  Widget buildSprese() {
+  Widget _buildSprese() {
     return GridHasTitle(
       title: '我的推广',
       columnNum: 2,
-      children: _userWrapController.iconInSprese(),
+      children: _userController.iconInSprese(),
     );
   }
 
   /// 分店管理
-  Widget buildBranchManage() {
+  Widget _buildBranchManage() {
     return GridHasTitle(
         title: '分店管理',
         subName: '查看详情',
         handlePressSubName: () {
-          _userWrapController.handlePress('分店管理');
+          _userController.handlePress('分店管理');
         },
         customChildren: Container(
           padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
@@ -294,20 +296,19 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 名片企业的切换
-  Widget buildSwitchMerchant() {
+  Widget _buildSwitchMerchant() {
     return SwitchMarchant(
-        key: _userWrapController.keyBySwitchMerchant,
-        onPressSwtichMerchant:
-            _userWrapController.onPressScrollToSwitchMerchant);
+        key: _userController.keyBySwitchMerchant,
+        onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant);
   }
 
   /// 人员管理
-  Widget buildMemberManage() {
+  Widget _buildMemberManage() {
     return GridHasTitle(
       title: '人员管理',
       subName: '查看详情',
       handlePressSubName: () {
-        _userWrapController.handlePress('人员管理');
+        _userController.handlePress('人员管理');
       },
       customChildren: Row(
         children: const [
@@ -341,31 +342,31 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 帮助中心、资讯广场、解决方案
-  Widget buildHelpAndMarketAndSolution() {
+  Widget _buildHelpAndMarketAndSolution() {
     return Column(children: [
       GridHasTitle(
         title: '帮助中心',
         isShowBottomBorder: false,
-        children: _userWrapController.iconInHelp(),
+        children: _userController.iconInHelp(),
       ),
       GridHasTitle(
         title: '资讯广场',
         isShowMarginTop: false,
         isShowTopBorder: false,
         isShowBottomBorder: false,
-        children: _userWrapController.iconInMarket(),
+        children: _userController.iconInMarket(),
       ),
       GridHasTitle(
         title: '解决方案',
         isShowMarginTop: false,
         isShowTopBorder: false,
-        children: _userWrapController.iconInSolution(),
+        children: _userController.iconInSolution(),
       )
     ]);
   }
 
   /// 尾巴高度
-  Widget buildFooter() {
+  Widget _buildFooter() {
     return Container(
       height: 24,
     );

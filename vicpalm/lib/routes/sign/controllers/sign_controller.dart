@@ -1,6 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
+
+import 'package:fluwx/fluwx.dart';
+import 'package:random_string/random_string.dart';
 
 /// 控制器
 class SignController extends GetxController with SignService {
@@ -8,7 +12,19 @@ class SignController extends GetxController with SignService {
   SignController();
 
   /// 初始化
-  void init() {}
+  void init() {
+    // 初始化微信
+    initFluWx();
+
+    // 监听回调
+    weChatResponseEventHandler.distinct((a, b) => a == b).listen((res) {
+      if (res is WeChatAuthResponse) {
+        //var code = res.code!;
+        //判空
+        //getOpenIdWithCode(code);
+      }
+    });
+  }
 
   /// 初始化
   @override
@@ -28,9 +44,44 @@ class SignController extends GetxController with SignService {
     signInWithUsernameAndPassword(username, password, loginType: loginType);
   }
 
+
   /// 退出登录逻辑
   @override
   Future<void> signOut() async {
     super.signOut();
   }
+
+  /// 微信注册
+  Future<void> initFluWx() async {
+   await registerWxApi(
+        appId: "wxb76f085893553aa2",
+        universalLink: "https://www.vicpalm.com/.well-known/apple-app-site-association");
+  }
+
+  /// 微信登录
+  Future<void> signWechat() async {
+
+    // 先判断是否安装了微信
+    final result = await isWeChatInstalled;
+    Logger().debug('wechat is installed $result');
+
+    const scope = "snsapi_userinfo";
+    // 生成12位随机数
+    final state =  randomNumeric(12);
+
+    // 如果安装了就调用登录
+    if( result == true ) {
+      await sendWeChatAuth(scope: scope,state: state).then((value) {
+        Logger().debug('sendWeChatAuth value: $value');
+       // String code = value.code as String;
+        //
+      }).catchError((dynamic onError){
+        Logger().debug('wechat is installed $onError');
+      });
+    }else{
+      // 提示未安装微信
+    }
+  }
+
+
 }

@@ -20,9 +20,9 @@ class _LiveItemPageState extends State<LiveItemPage>
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
-    );
+    )..forward();
 
-    _animationController.forward();
+    // _animationController.forward();
   }
 
   @override
@@ -85,7 +85,7 @@ class _LiveItemPageState extends State<LiveItemPage>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-                    StaggeredItemPage(),
+                    // StaggeredItemPage(),
                     Text(
                       "直播",
                       style: TextStyle(
@@ -116,7 +116,7 @@ class _LiveItemPageState extends State<LiveItemPage>
 
   @override
   void dispose() {
-    super.dispose();
     _animationController.dispose();
+    super.dispose();
   }
 }

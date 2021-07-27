@@ -6,10 +6,10 @@ import 'package:flutter/widgets.dart';
 import 'element.dart';
 import 'render.dart';
 
-/// Delegate for configuring a [SliverPinnedPersistentHeader].
-abstract class SliverPinnedPersistentHeaderDelegate {
+/// Delegate for configuring a [DSSliverPinnedPersistentHeader].
+abstract class DSSliverPinnedPersistentHeaderDelegate {
   ///
-  SliverPinnedPersistentHeaderDelegate({
+  DSSliverPinnedPersistentHeaderDelegate({
     required this.minExtentProtoType,
     required this.maxExtentProtoType,
   });
@@ -20,7 +20,7 @@ abstract class SliverPinnedPersistentHeaderDelegate {
   /// The poroto type widget of max extent
   final Widget maxExtentProtoType;
 
-  /// The widget to place inside the [SliverPinnedPersistentHeader].
+  /// The widget to place inside the [DSSliverPinnedPersistentHeader].
   ///
   /// The `context` is the [BuildContext] of the sliver.
   ///
@@ -74,47 +74,47 @@ abstract class SliverPinnedPersistentHeaderDelegate {
   /// would return a meaningfully different widget tree from [build] for the
   /// same arguments.
   bool shouldRebuild(
-      covariant SliverPinnedPersistentHeaderDelegate oldDelegate);
+      covariant DSSliverPinnedPersistentHeaderDelegate oldDelegate);
 }
 
 /// A sliver whose size varies when the sliver is scrolled to the leading edge
 /// of the viewport.
 ///
-/// This is the layout primitive that [ExtendedSliverAppbar] uses for its
+/// This is the layout primitive that [DSSliverAppbar] uses for its
 /// shrinking/growing effect.
-class SliverPinnedPersistentHeader extends StatelessWidget {
+class DSSliverPinnedPersistentHeader extends StatelessWidget {
   /// Creates a sliver that varies its size when it is scrolled to the start of
   /// a viewport.
   ///
   /// The [delegate] must not be null.
-  const SliverPinnedPersistentHeader({required this.delegate});
+  const DSSliverPinnedPersistentHeader({required this.delegate});
 
   ///
-  final SliverPinnedPersistentHeaderDelegate delegate;
+  final DSSliverPinnedPersistentHeaderDelegate delegate;
 
   @override
   Widget build(BuildContext context) {
-    return SliverPinnedPersistentHeaderRenderObjectWidget(delegate);
+    return DSSliverPinnedPersistentHeaderRenderObjectWidget(delegate);
   }
 }
 
 ///
-class SliverPinnedPersistentHeaderRenderObjectWidget
+class DSSliverPinnedPersistentHeaderRenderObjectWidget
     extends RenderObjectWidget {
   ///
-  const SliverPinnedPersistentHeaderRenderObjectWidget(this.delegate);
+  const DSSliverPinnedPersistentHeaderRenderObjectWidget(this.delegate);
 
   ///
-  final SliverPinnedPersistentHeaderDelegate delegate;
+  final DSSliverPinnedPersistentHeaderDelegate delegate;
 
   @override
   RenderObjectElement createElement() {
-    return SliverPinnedPersistentHeaderElement(this);
+    return DSSliverPinnedPersistentHeaderElement(this);
   }
 
   @override
   RenderObject createRenderObject(BuildContext context) {
-    return RenderSliverPinnedPersistentHeader();
+    return DSRenderSliverPinnedPersistentHeader();
   }
 }
 
@@ -130,32 +130,31 @@ class SliverPinnedPersistentHeaderRenderObjectWidget
 /// [SliverFixedExtentList], [SliverPrototypeExtentList], or [SliverGrid],
 /// which are more efficient because they instantiate only those children that
 /// are actually visible through the scroll view's viewport.
-class SliverPinnedToBoxAdapter extends SingleChildRenderObjectWidget {
+class DSSliverPinnedToBoxAdapter extends SingleChildRenderObjectWidget {
   /// Creates a pinned sliver that contains a single box widget.
-  const SliverPinnedToBoxAdapter({
+  const DSSliverPinnedToBoxAdapter({
     Key? key,
     Widget? child,
   }) : super(key: key, child: child);
 
   @override
-  RenderSliverPinnedToBoxAdapter createRenderObject(BuildContext context) =>
-      RenderSliverPinnedToBoxAdapter();
+  DSRenderSliverPinnedToBoxAdapter createRenderObject(BuildContext context) =>
+      DSRenderSliverPinnedToBoxAdapter();
 }
 
 /// A material design app bar that integrates with a [CustomScrollView].
-/// See more [SliverPinnedPersistentHeader].
-class ExtendedSliverAppbar extends StatelessWidget {
+/// See more [DSSliverPinnedPersistentHeader].
+class DSSliverAppbar extends StatelessWidget {
   ///
-  const ExtendedSliverAppbar({
+  const DSSliverAppbar({
     this.toolbarBuilder,
     this.background,
-    this.statusbarHeight,
     this.toolbarHeight,
     this.onBuild,
   });
 
   /// Signature for a function that creates a widget.
-  final ExtendedSliverWidgetBuilder? toolbarBuilder;
+  final DSSliverWidgetBuilder? toolbarBuilder;
 
   /// A Widget to display behind toolbar [toolbarBuilder].
   final Widget? background;
@@ -163,33 +162,20 @@ class ExtendedSliverAppbar extends StatelessWidget {
   /// Height of Toolbar. Default value : kToolbarHeight
   final double? toolbarHeight;
 
-  /// Height of Statusbar. Default value : MediaQuery.of(context).padding.top
-  final double? statusbarHeight;
-
   /// Call when re-build on scroll.
-  final ExtendedSliverAppbarBuildCallback? onBuild;
+  final DSSliverAppbarBuildCallback? onBuild;
 
   @override
   Widget build(BuildContext context) {
-    final SafeArea? safeArea =
-        context.findAncestorWidgetOfExactType<SafeArea>();
-    double? statusbarHeight = this.statusbarHeight;
     final double toolbarHeight = this.toolbarHeight ?? kToolbarHeight;
-    if (statusbarHeight == null && (safeArea == null || !safeArea.top)) {
-      statusbarHeight = MediaQuery.of(context).padding.top;
-    }
-    statusbarHeight ??= 0;
-    final Widget toolbar = SizedBox(
-      height: toolbarHeight + statusbarHeight,
-    );
+    final Widget toolbar = SizedBox(height: toolbarHeight);
 
-    return SliverPinnedPersistentHeader(
-      delegate: _ExtendedSliverAppbarDelegate(
+    return DSSliverPinnedPersistentHeader(
+      delegate: _DSSliverAppbarDelegate(
         minExtentProtoType: toolbar,
         maxExtentProtoType: background ?? toolbar,
         toolbarBuilder: toolbarBuilder,
         background: background,
-        statusbarHeight: statusbarHeight,
         toolbarHeight: toolbarHeight,
         onBuild: onBuild,
       ),
@@ -197,14 +183,12 @@ class ExtendedSliverAppbar extends StatelessWidget {
   }
 }
 
-class _ExtendedSliverAppbarDelegate
-    extends SliverPinnedPersistentHeaderDelegate {
-  _ExtendedSliverAppbarDelegate({
+class _DSSliverAppbarDelegate extends DSSliverPinnedPersistentHeaderDelegate {
+  _DSSliverAppbarDelegate({
     required Widget minExtentProtoType,
     required Widget maxExtentProtoType,
     this.toolbarBuilder,
     this.background,
-    this.statusbarHeight,
     this.toolbarHeight,
     this.onBuild,
   }) : super(
@@ -213,7 +197,7 @@ class _ExtendedSliverAppbarDelegate
         );
 
   /// Signature for a function that creates a widget.
-  final ExtendedSliverWidgetBuilder? toolbarBuilder;
+  final DSSliverWidgetBuilder? toolbarBuilder;
 
   /// A Widget to display behind toolbar [toolbarBuilder].
   final Widget? background;
@@ -221,11 +205,8 @@ class _ExtendedSliverAppbarDelegate
   /// Height of Toolbar. Default value : kToolbarHeight
   final double? toolbarHeight;
 
-  /// Height of Statusbar. Default value : MediaQuery.of(context).padding.top
-  final double? statusbarHeight;
-
   /// Call when re-build on scroll.
-  final ExtendedSliverAppbarBuildCallback? onBuild;
+  final DSSliverAppbarBuildCallback? onBuild;
 
   @override
   Widget build(
@@ -236,9 +217,8 @@ class _ExtendedSliverAppbarDelegate
     bool overlapsContent,
   ) {
     onBuild?.call(context, shrinkOffset, minExtent, maxExtent, overlapsContent);
-    final Widget toolbar = Container(
-      height: toolbarHeight! + statusbarHeight!,
-      padding: EdgeInsets.only(top: statusbarHeight!),
+    final Widget toolbar = SizedBox(
+      height: toolbarHeight,
       child: toolbarBuilder != null
           ? toolbarBuilder!(
               context, shrinkOffset, minExtent, maxExtent, overlapsContent)
@@ -268,24 +248,23 @@ class _ExtendedSliverAppbarDelegate
   }
 
   @override
-  bool shouldRebuild(SliverPinnedPersistentHeaderDelegate oldDelegate) {
+  bool shouldRebuild(DSSliverPinnedPersistentHeaderDelegate oldDelegate) {
     if (oldDelegate.runtimeType != runtimeType) {
       return true;
     }
 
-    return oldDelegate is _ExtendedSliverAppbarDelegate &&
+    return oldDelegate is _DSSliverAppbarDelegate &&
         (oldDelegate.minExtentProtoType != minExtentProtoType ||
             oldDelegate.maxExtentProtoType != maxExtentProtoType ||
             oldDelegate.toolbarBuilder != toolbarBuilder ||
             oldDelegate.background != background ||
-            oldDelegate.statusbarHeight != statusbarHeight ||
             oldDelegate.toolbarHeight != toolbarHeight ||
             oldDelegate.onBuild != onBuild);
   }
 }
 
 /// Call when re-build on scroll
-typedef ExtendedSliverAppbarBuildCallback = void Function(
+typedef DSSliverAppbarBuildCallback = void Function(
   BuildContext context,
   double shrinkOffset,
   double? minExtent,
@@ -294,16 +273,7 @@ typedef ExtendedSliverAppbarBuildCallback = void Function(
 );
 
 ///
-typedef ExtendedSliverWidgetBuilder = Widget Function(
-  BuildContext context,
-  double shrinkOffset,
-  double? minExtent,
-  double maxExtent,
-  bool overlapsContent,
-);
-
-///
-typedef ExtendedSliverWidgetsBuilder = List<Widget> Function(
+typedef DSSliverWidgetBuilder = Widget Function(
   BuildContext context,
   double shrinkOffset,
   double? minExtent,

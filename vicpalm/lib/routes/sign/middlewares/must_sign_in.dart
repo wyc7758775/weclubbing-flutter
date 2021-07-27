@@ -21,3 +21,5 @@ class MustSignIn extends GetMiddleware {
     return const RouteSettings(name: SignPageKeys.signIn);
   }
 }
+
+// {...pageKeys, ...pageKey}

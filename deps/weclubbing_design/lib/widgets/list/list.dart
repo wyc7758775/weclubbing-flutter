@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'list/list_library.dart';
@@ -38,7 +38,7 @@ typedef DSListItemDataToJson<ItemType> = Map<String, dynamic> Function(
 
 /// 请求网络数据
 typedef DSListRequestNetworkData<ItemType>
-    = Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
+= Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
 
 /// 请求返回
 class DSListRequestNetworkResult<ItemType> {
@@ -80,7 +80,7 @@ class DSList<ItemType> extends StatefulWidget {
   final ScrollController? scrollController;
 
   /// 刷新控制器
-  final EasyRefreshController? refreshController;
+  final DSRefresherController? refreshController;
 
   /// 滚动方向 [ScrollView.scrollDirection]
   final Axis scrollDirection;
@@ -128,13 +128,13 @@ class DSList<ItemType> extends StatefulWidget {
   final bool taskIndependence;
 
   /// 刷新头部
-  final Header? header;
+  final DSRefresherHeader? header;
 
   /// [EasyRefresh.headerIndex]
   final int headerIndex;
 
   /// 加载尾部
-  final Footer? footer;
+  final DSRefresherFooter? footer;
 
   /// 首次进入刷新 [EasyRefresh.firstRefresh]
   final bool firstRefresh;
@@ -275,8 +275,9 @@ class DSList<ItemType> extends StatefulWidget {
     this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
-  })  : assert(!frameRendering ||
-            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })
+      : assert(!frameRendering ||
+      (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.listView,
@@ -342,8 +343,9 @@ class DSList<ItemType> extends StatefulWidget {
     this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
-  })  : assert(!frameRendering ||
-            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })
+      : assert(!frameRendering ||
+      (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.gridView,
@@ -406,8 +408,9 @@ class DSList<ItemType> extends StatefulWidget {
     this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
-  })  : assert(!frameRendering ||
-            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })
+      : assert(!frameRendering ||
+      (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.waterfallFlowView,
@@ -422,16 +425,21 @@ class DSList<ItemType> extends StatefulWidget {
 
 /// 列表状态
 class _DSListState<ItemType> extends State<DSList<ItemType>> {
+  /// 默认滚动控制器
+  final _defaultScrollController = ScrollController();
+
   /// 滚动控制器
-  ScrollController? get scrollController =>
+  ScrollController get scrollController =>
       widget.scrollController ??
-      (widget.primary ? PrimaryScrollController.of(context) : null);
+          (widget.primary
+              ? PrimaryScrollController.of(context)
+              : null) ?? _defaultScrollController;
 
   /// 默认滚动控制器
-  final _defaultRefreshController = EasyRefreshController();
+  final _defaultRefreshController = DSRefresherController();
 
   /// 滚动控制器
-  EasyRefreshController get refreshController =>
+  DSRefresherController get refreshController =>
       widget.refreshController ?? _defaultRefreshController;
 
   /// 缓存控制器
@@ -444,7 +452,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   int get _itemCount => cacheController.itemCount;
 
   /// 默认头部
-  final _defaultHeader = ClassicalHeader(
+  final _defaultHeader = DSRefresherClassicalHeader(
     refreshText: '下拉刷新',
     refreshReadyText: '释放立即刷新',
     refreshingText: '刷新中...',
@@ -455,7 +463,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   );
 
   /// 默认尾部
-  final _defaultFooter = ClassicalFooter(
+  final _defaultFooter = DSRefresherClassicalFooter(
     loadText: '下拉加载',
     loadReadyText: '释放立即加载',
     loadingText: '加载中...',
@@ -546,7 +554,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   @override
   Widget build(BuildContext context) {
-    final _buildWidget = EasyRefresh(
+    final _buildWidget = DSRefresher(
       controller: refreshController,
       scrollController: scrollController,
       taskIndependence: widget.taskIndependence,
@@ -633,7 +641,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         break;
       case DSListType.waterfallFlowView:
         final gridDelegate =
-            DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+        DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.waterfallFlowCrossAxisCount,
           mainAxisSpacing: widget.waterfallFlowMainAxisSpacing,
           crossAxisSpacing: widget.waterfallFlowCrossAxisSpacing,
@@ -686,7 +694,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
             return FrameSeparateWidget(
               index: index,
               placeHolder:
-                  widget.frameRenderingPlaceholderBuilder!(item, index),
+              widget.frameRenderingPlaceholderBuilder!(item, index),
               child: _itemWidget,
             );
           }

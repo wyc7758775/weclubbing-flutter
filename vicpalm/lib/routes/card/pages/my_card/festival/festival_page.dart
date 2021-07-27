@@ -1,0 +1,480 @@
+import 'dart:math';
+
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// create by 韦斌 on 2021/7/23 11:01
+/// 说明: 贺卡名片
+@GetXRouteGetPage(name: CardPageKeys.festival)
+class FestivalPage extends StatefulWidget {
+  /// 构造函数
+  const FestivalPage({Key? key}) : super(key: key);
+
+  @override
+  _FestivalPageState createState() => _FestivalPageState();
+}
+
+class _FestivalPageState extends State<FestivalPage>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+
+  late Animation<double> _animation;
+
+  late Animation<double> _animation1;
+
+  bool isBack = false;
+
+  /// 编辑/删除
+  final editOrDeleteList = <DSActionSheetItem>[
+    DSActionSheetItem(name: '编辑名片', color: DSColors.blue),
+    DSActionSheetItem(name: '删除名片', color: DSColors.red),
+  ];
+
+  @override
+  void initState() {
+    _animationController = AnimationController(
+      duration: const Duration(seconds: 1),
+      vsync: this,
+    )..addListener(() {
+        setState(() {});
+      });
+
+    _animation = Tween(begin: 0.0, end: pi / 2).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: const Interval(0.0, 0.5),
+      ),
+    );
+
+    _animation1 = Tween(begin: -pi / 2, end: 0.0).animate(
+      CurvedAnimation(
+        parent: _animationController,
+        curve: const Interval(0.5, 1.0),
+      ),
+    );
+
+    super.initState();
+  }
+
+  /// 变换模板
+  Widget transformMethodView({double? animation, Widget? widget}) {
+    return Transform(
+      transform: Matrix4.identity()..rotateY(animation ?? 0.0),
+      alignment: FractionalOffset.center,
+      child: widget,
+    );
+  }
+
+  /// icon点击处理栏
+  Widget iconView() {
+    final List<IconData> iconList = [
+      Icons.contact_phone_sharp,
+      Icons.smartphone_sharp,
+      Icons.screen_share_rounded,
+      Icons.shopping_bag_outlined,
+    ];
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: iconList.asMap().keys.map((index) {
+        return DSTouchable(
+          onPress: () {
+            if (index == 0) {
+              handleOnPressFlip();
+            } else if (index == 1) {
+              handlePhonePanel();
+            } else if (index == 2) {
+              handleSharingPanelView();
+            } else if (index == 3) {
+              handleShoppingPanel();
+            }
+          },
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+            child: Icon(
+              iconList[index],
+              color: Colors.white,
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  /// 点击翻转视图
+  Widget pressFlipView() {
+    return DSButton(
+      onPress: handleOnPressFlip,
+      text: "点击翻转",
+    );
+  }
+
+  /// 处理点击翻转事件
+  void handleOnPressFlip() {
+    _animationController.stop();
+    if (isBack) {
+      _animationController.reverse();
+    } else {
+      _animationController.forward();
+    }
+    isBack = !isBack;
+  }
+
+  /// 头像
+  Widget avatarView() {
+    return Positioned(
+      top: -50,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: DSColors.white,
+            width: 3,
+          ),
+          borderRadius: BorderRadius.circular(100),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(100),
+          child: Image.network(
+            CardCommon.imgUrlOne,
+            width: 80,
+            height: 80,
+            fit: BoxFit.fill,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 列表item视图
+  Widget listItemView({String? title, String? text}) {
+    return Container(
+      margin: const EdgeInsets.symmetric(
+        horizontal: 40,
+      ),
+      padding: const EdgeInsets.only(
+        bottom: 10,
+      ),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: DSColors.color_EE,
+          ),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DSText(
+            data: title ?? '--',
+          ),
+          const SizedBox(
+            width: 10,
+          ),
+          Expanded(
+            child: DSText(
+              data: text ?? '--',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 编辑/删除面板
+  void handleEditOrDelete() {
+    DSActionSheet.show(
+      actions: editOrDeleteList,
+      cancelText: '取消',
+      fullWidth: true,
+    );
+  }
+
+  /// 电话面板
+  void handlePhonePanel() {
+    DSActionSheet.show(
+      actions: <DSActionSheetItem>[
+        DSActionSheetItem(
+          name: '呼叫 18593996892',
+          color: DSColors.blue,
+        ),
+      ],
+      cancelText: '取消',
+      fullWidth: true,
+    );
+  }
+
+  /// 分享面板
+  void handleSharingPanelView() {
+    late DSOverlayFutureFunc cancel;
+    cancel = DSActionSheet.show(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DSGrid(
+            scrollable: true,
+            showScrollBar: false,
+            scrollableLineNum: 10,
+            children: List<DSGridItem>.filled(
+              10,
+              DSGridItem(
+                text: "文字",
+                icon: DSIcons.photoO,
+                onPress: () {
+                  cancel();
+                },
+                onLongPress: () {
+                  cancel();
+                },
+              ),
+            ),
+          ),
+          const DSDivider(),
+          DSGrid(
+            scrollable: true,
+            showScrollBar: false,
+            scrollableLineNum: 10,
+            children: List<DSGridItem>.filled(
+              10,
+              DSGridItem(
+                text: "文字",
+                icon: DSIcons.photoO,
+                onPress: () {},
+                onLongPress: () {},
+              ),
+            ),
+          ),
+        ],
+      ),
+      titleText: '分享名片',
+      cancelText: '取消',
+      fullWidth: true,
+    );
+  }
+
+  /// 购物面板
+  void handleShoppingPanel() {}
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+          image: DecorationImage(
+        image: NetworkImage(CardCommon.imgUrlOne),
+        fit: BoxFit.cover,
+      )),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          title: const Text(
+            "智能名片",
+            style: TextStyle(
+              fontSize: 16,
+            ),
+          ),
+          actions: [
+            GestureDetector(
+              onTap: () {},
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.only(
+                  right: 16,
+                ),
+                child: DSTouchable(
+                  onPress: handleEditOrDelete,
+                  child: DSText(
+                    data: "编辑/删除",
+                    style: TextStyle(
+                      color: DSColors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        body: SizedBox(
+          width: MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              transformMethodView(
+                animation: _animation.value,
+                widget: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: MediaQuery.of(context).size.width - 40,
+                      height: MediaQuery.of(context).size.height - 300,
+                      color: Colors.white,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        alignment: Alignment.center,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 50),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: const [
+                                        DSText(
+                                          data: "韦斌",
+                                          style: TextStyle(
+                                            fontSize: 20,
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+                                        DSText(data: "软件开发工程师"),
+                                      ],
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.only(
+                                        top: 10,
+                                      ),
+                                      child: DSText(
+                                        data: "广西掌胜科技集团有限公司",
+                                        style: TextStyle(
+                                          color: Colors.blue,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Image.network(
+                                  CardCommon.imgUrlTwo,
+                                  width: 250,
+                                  height: 250,
+                                  fit: BoxFit.fill,
+                                ),
+                                const Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 15,
+                                  ),
+                                  child: DSText(
+                                    data:
+                                        "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
+                                    maxLines: 2,
+                                    style: TextStyle(
+                                      height: 2,
+                                    ),
+                                  ),
+                                ),
+                                pressFlipView(),
+                              ],
+                            ),
+                          ),
+                          avatarView(),
+                        ],
+                      ),
+                    ),
+                    iconView(),
+                  ],
+                ),
+              ),
+              transformMethodView(
+                animation: _animation1.value,
+                widget: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: MediaQuery.of(context).size.width - 40,
+                      height: MediaQuery.of(context).size.height - 300,
+                      color: Colors.white,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        alignment: Alignment.center,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 50),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: const [
+                                        DSText(
+                                          data: "韦斌",
+                                          style: TextStyle(
+                                            fontSize: 20,
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+                                        DSText(data: "软件开发工程师"),
+                                      ],
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: 10,
+                                      ),
+                                      child: DSText(
+                                        data: "广西掌胜科技集团有限公司",
+                                        style: TextStyle(
+                                          color: DSColors.blue,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                listItemView(title: "电话", text: "18593996892"),
+                                listItemView(title: "微信", text: "18594999999"),
+                                listItemView(
+                                    title: "地址",
+                                    text:
+                                        "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
+                                listItemView(
+                                    title: "签名",
+                                    text:
+                                        "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
+                                pressFlipView(),
+                              ],
+                            ),
+                          ),
+                          avatarView(),
+                        ],
+                      ),
+                    ),
+                    iconView(),
+                  ],
+                ),
+              ),
+              const Positioned(
+                top: 10,
+                right: 20,
+                child: PlayMusicItemPage(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+}

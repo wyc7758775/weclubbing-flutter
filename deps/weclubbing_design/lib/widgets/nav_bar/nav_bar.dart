@@ -168,7 +168,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ]
         : null;
-
     return AppBar(
       leading: renderLeading(context, _navBarThemeData),
       automaticallyImplyLeading: automaticallyImplyLeading,
@@ -194,7 +193,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: _navBarThemeData.navBarHeight,
       leadingWidth: leadingWidth,
       backwardsCompatibility: backwardsCompatibility,
-      toolbarTextStyle: _titleTextStyle,
+      toolbarTextStyle: toolbarTextStyle,
       titleTextStyle: _titleTextStyle,
       systemOverlayStyle: systemOverlayStyle,
     );

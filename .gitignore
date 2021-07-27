@@ -50,3 +50,4 @@
 
 # get_x_route
 **/*.get_x_route.dart
+**/wtbase

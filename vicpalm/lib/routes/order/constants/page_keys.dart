@@ -1,5 +1,15 @@
 /// 路由字段
-class TemplatePageKeys {
+class OrderPageKeys {
   /// 路由
   static const String template = '/template';
+
+  /// 订单详情
+  static const String orderDetail = '/orderDetail';
+
+  /// 订单列表
+  static const String orderList = '/orderList';
+
+  /// 下单
+  static const String orderMake = '/orderMake';
+
 }

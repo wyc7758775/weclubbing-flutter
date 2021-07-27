@@ -52,26 +52,53 @@ class ApiClientResult<DataType> {
       );
 
   /// 序列化
-  factory ApiClientResult.fromJson(Map<String, dynamic>? json) {
+  factory ApiClientResult.fromJson(Map<String, dynamic> json) {
     ApiClientResult<DataType> _result = ApiClientResult<DataType>();
-    if (json != null) {
-      if (json['result'] != null) {
-        _result = _result.copyWith(result: json['result'] as bool);
-      }
-      if (json['resultCode'] != null) {
-        _result = _result.copyWith(resultCode: json['resultCode'] as String?);
-      }
-      if (json['message'] != null) {
-        _result = _result.copyWith(message: json['message'] as String?);
-      }
-      if (json['data'] != null) {
-        if (_isBaseType(json['data'])) {
-          _result = _result.copyWith(data: json['data'] as DataType);
-        } else {
+    if (json['result'] != null) {
+      _result = _result.copyWith(result: json['result'] as bool);
+    }
+    if (json['resultCode'] != null) {
+      _result = _result.copyWith(resultCode: json['resultCode'] as String);
+    }
+    if (json['message'] != null) {
+      _result = _result.copyWith(message: json['message'] as String);
+    }
+    if (json['data'] != null) {
+      final _dataType = DataType.toString();
+      final _isMap = _dataType == 'Map';
+      final _isMapT = _dataType.startsWith('Map<');
+      if (_isBaseType(json['data']) || _isMap || _isMapT) {
+        if (_isMap) {
           _result = _result.copyWith(
-            data: JsonConvert.fromJsonAsT<DataType>(json['data']),
-          );
+              data: Map<String, dynamic>.from(
+                  json['data'] as Map<String, dynamic>) as DataType);
+        } else if (_isMapT) {
+          final _tType =
+              _dataType.replaceAll(' ', '').split(',').last.replaceAll('>', '');
+          switch (_tType) {
+            case 'int':
+              _result = _result.copyWith(
+                  data: Map<String, int>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
+              break;
+            case 'double':
+              _result = _result.copyWith(
+                  data: Map<String, double>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
+              break;
+            case 'bool':
+              _result = _result.copyWith(
+                  data: Map<String, bool>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
+              break;
+          }
+        } else {
+          _result = _result.copyWith(data: json['data'] as DataType);
         }
+      } else {
+        _result = _result.copyWith(
+          data: JsonConvert.fromJsonAsT<DataType>(json['data']),
+        );
       }
     }
     return _result;

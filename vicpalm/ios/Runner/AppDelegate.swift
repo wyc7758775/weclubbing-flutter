@@ -1,6 +1,9 @@
 import UIKit
 import Flutter
 
+import MAMapKit
+import AMapFoundationKit
+
 @UIApplicationMain
 @objc class AppDelegate: FlutterAppDelegate {
   override func application(

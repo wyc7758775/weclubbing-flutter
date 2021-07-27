@@ -1,71 +1,19 @@
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
-import 'package:flutter/widgets.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 /// 工作台图标常量
-class UserWrapController extends GetxController {
-  /// 初始化
-  UserWrapController();
-
-  /// 初始化
-  @override
-  void onInit() {
-    super.onInit();
-    WidgetsBinding.instance!.addPostFrameCallback((Duration timeStamp) {
-      initScrollController();
-    });
-  }
-
-  final _scrollController = ScrollController();
-
-  /// 初始化切换企业位置的坐标点Y
-  late double _switchMerchantDy = 0;
-
-  /// 切换企业部分的Y坐标点
-  static final _keyBySwitchMerchant = GlobalKey();
-
+mixin UserGripController {
   ///
-  GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
-
-  /// 滑动控制器
-  ScrollController get scrollController => _scrollController;
-
-  ///
-  Function get handlePress => _navPress;
-
-  /// 下拉刷新
-  Future onRefresh() async {
-    await Future.delayed(const Duration(seconds: 2), () {
-      // ignore: avoid_print
-      print('下拉刷新！');
-      return true;
-    });
-    return true;
-  }
-
-  /// 初始化企业切换的坐标点
-  void initScrollController() {
-    final RenderBox renderBox =
-        // ignore: cast_nullable_to_non_nullable
-        _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
-    _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
-  }
-
-  /// 滑动到企业切换位置
-  void onPressScrollToSwitchMerchant() {
-    const double ertherHeight = 44 + 44;
-    _scrollController.animateTo(_switchMerchantDy - ertherHeight,
-        duration: const Duration(milliseconds: 100), curve: Curves.decelerate);
-
-    // print('测试看看object');
-  }
+  Function get handlePress => _navRoutersPress;
 
   /// icon点击判断
-  void _navPress([String? e]) {
+  void _navRoutersPress([String? e]) {
     // ignore: avoid_print
     print(e);
     switch (e) {
@@ -81,18 +29,21 @@ class UserWrapController extends GetxController {
       case '分店管理':
         Get.toNamed<dynamic>(SubbranchPageKeys.subbranchPage);
         break;
+      case '商品管理':
+        Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange);
+        break;
       default:
     }
   }
 
   /// 我的店铺
-  List<DSGridItem> iconInMyStore() {
+  List<DSGridItem> _iconInMyStore() {
     return [
       DSGridItem(
         text: "开始直播",
-        icon: DSIcons.photoO,
+        icon: Iconfont.iconWallet,
         onPress: () {
-          _navPress('开始直播');
+          _navRoutersPress('开始直播');
         },
       ),
       DSGridItem(
@@ -100,7 +51,7 @@ class UserWrapController extends GetxController {
         icon: DSIcons.photoO,
         badge: "99",
         onPress: () {
-          _navPress('商品管理');
+          _navRoutersPress('商品管理');
         },
       ),
       DSGridItem(
@@ -108,7 +59,7 @@ class UserWrapController extends GetxController {
         badge: "9",
         icon: DSIcons.photoO,
         onPress: () {
-          _navPress('订单管理');
+          _navRoutersPress('订单管理');
         },
       ),
       DSGridItem(
@@ -118,10 +69,23 @@ class UserWrapController extends GetxController {
         onPress: () {
           // ignore: avoid_print
           // print('开始直播');
-          _navPress('货源管理');
+          _navRoutersPress('货源管理');
         },
       ),
     ];
+  }
+
+  /// 过滤后的我的店铺
+  List<DSGridItem> getIconInMyStore() {
+    final List<DSGridItem> tempArray = [];
+    const firstRow = [true, true, true, true];
+    for (int i = 0; i < 4; i++) {
+      if (firstRow[i]) {
+        tempArray.add(_iconInMyStore()[i]);
+      }
+    }
+
+    return tempArray;
   }
 
   /// 当前自己企业的其他管理
@@ -131,45 +95,45 @@ class UserWrapController extends GetxController {
         text: "代理管理",
         icon: DSIcons.photoO,
         onPress: () {
-          _navPress('沙雕');
+          _navRoutersPress('沙雕');
         },
       ),
       DSGridItem(
         text: "业务团队",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "资料库",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "企业展示",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "发布动态",
         icon: DSIcons.photoO,
         onPress: () {
-          _navPress('沙雕');
+          _navRoutersPress('沙雕');
         },
       ),
       DSGridItem(
         text: "企业信息",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "运费模版",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "订单核销",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
     ];
   }
@@ -182,32 +146,32 @@ class UserWrapController extends GetxController {
         icon: DSIcons.photoO,
         badge: "9",
         onPress: () {
-          _navPress('沙雕');
+          _navRoutersPress('沙雕');
         },
       ),
       DSGridItem(
         text: "待核销",
         icon: DSIcons.photoO,
-        badge: "99",
-        onPress: _navPress,
+        badge: "919",
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "待发货",
         badge: "9",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "待收获",
         badge: "93",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "售后",
         badge: "3",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
     ];
   }
@@ -219,14 +183,14 @@ class UserWrapController extends GetxController {
         text: "推广收益",
         icon: DSIcons.photoO,
         onPress: () {
-          _navPress('沙雕');
+          _navRoutersPress('沙雕');
         },
       ),
       DSGridItem(
         text: "推广管理",
         icon: DSIcons.photoO,
         dot: true,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       )
     ];
   }
@@ -238,24 +202,24 @@ class UserWrapController extends GetxController {
         text: "企业续费",
         icon: DSIcons.photoO,
         onPress: () {
-          _navPress('沙雕');
+          _navRoutersPress('沙雕');
         },
       ),
       DSGridItem(
         text: "增值服务",
         icon: DSIcons.photoO,
         badge: "增值",
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "企业搜索",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "合同协议",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
     ];
   }
@@ -267,18 +231,18 @@ class UserWrapController extends GetxController {
         text: "货源广场",
         icon: DSIcons.photoO,
         onPress: () {
-          _navPress('沙雕');
+          _navRoutersPress('沙雕');
         },
       ),
       DSGridItem(
         text: "企业照片",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "掌创推荐",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
     ];
   }
@@ -290,23 +254,23 @@ class UserWrapController extends GetxController {
         text: "学习园地",
         icon: DSIcons.photoO,
         onPress: () {
-          _navPress('沙雕');
+          _navRoutersPress('沙雕');
         },
       ),
       DSGridItem(
         text: "企业标杆",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "企业排名",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
       DSGridItem(
         text: "版本更新",
         icon: DSIcons.photoO,
-        onPress: _navPress,
+        onPress: _navRoutersPress,
       ),
     ];
   }

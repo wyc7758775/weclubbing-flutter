@@ -14,7 +14,19 @@ import '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: HomePageKeys.homeIconfont)
-class HomeTabIconfontPage extends StatelessWidget {
+class HomeTabIconfontPage extends StatefulWidget {
+  ///
+  const HomeTabIconfontPage({Key? key}) : super(key: key);
+
+  @override
+  _HomeTabIconfontPageState createState() => _HomeTabIconfontPageState();
+}
+
+class _HomeTabIconfontPageState extends State<HomeTabIconfontPage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   /// 登录控制器
   final _signController = Get.find<SignController>();
 
@@ -23,6 +35,7 @@ class HomeTabIconfontPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     const size = 120.0;
     const iconSize = 60.0;
     final crossAxisCount = (MediaQuery.of(context).size.width ~/ size).floor();
@@ -44,7 +57,7 @@ class HomeTabIconfontPage extends StatelessWidget {
                 height: iconSize,
                 child: DSIcon(
                   icon: _icon,
-                  color: Colors.blue,
+                  // color: Colors.blue,
                   size: 40,
                   dot: (i + 1) % 3 == 0,
                   badge: (i + 1) % 5 == 0 ? (i + 1).toString() : null,

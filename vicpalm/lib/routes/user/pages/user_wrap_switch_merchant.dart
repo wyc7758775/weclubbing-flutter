@@ -1,7 +1,5 @@
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/grid_title.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -9,11 +7,8 @@ import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 
 /// 切换名片企业及其对应的客户数据
 class SwitchMarchant extends StatelessWidget {
-  /// 控制器
-  final _userWrapController = Get.put(UserWrapController());
-
   ///
-  SwitchMarchant({
+  const SwitchMarchant({
     Key? key,
     this.onPressSwtichMerchant,
   }) : super(
@@ -25,78 +20,126 @@ class SwitchMarchant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 16.0),
-      child: Column(
-        children: [buildMerchant(), buildClientData()],
-      ),
+    return Column(
+      children: [buildMerchant(context), buildClientData()],
     );
   }
 
   /// 名片切换信息
-  Widget buildMerchant() {
+  Widget buildMerchant(BuildContext context) {
+    return Column(
+      children: [_buildDropdownMenuButton(context), buildMerchantTepy()],
+    );
+  }
+
+  /// DSDROpdownMenuButton
+  Widget _buildDropdownMenuButton(BuildContext context) {
+    return DSDropdownMenuTheme.merge(
+        data: DSDropdownMenuThemeData(
+            dropdownMenuBackgroundColor: Colors.transparent),
+        child: DSDropdownMenuButton(
+            dropdownMenuBuilder: (_) => _buildScreen(),
+            builder: (_, show) => buildMerchantTitle(show),
+            activeBuilder: (_, show) => _buildTitle(show, context)));
+  }
+
+  /// 下面企业的列表
+  Widget _buildScreen() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      width: 100,
+      height: 400,
       decoration: BoxDecoration(
         color: DSColors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      child: Column(
-        children: [
-          const SizedBox(height: 16),
-          buildMerchantTitle(),
-          const SizedBox(
-            height: 8,
-          ),
-          buildMerchantTepy()
-        ],
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
       ),
     );
   }
 
   /// 当前企业名称和二维码
-  Widget buildMerchantTitle() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget buildMerchantTitle(void Function() show) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      decoration: BoxDecoration(
+        color: DSColors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          DSTouchable(
+              onPress: () async {
+                if (onPressSwtichMerchant != null) {
+                  await onPressSwtichMerchant!();
+                  show();
+                }
+              },
+              child: Row(
+                children: [
+                  DSText(
+                    data: '日鑫假日大酒店'.trim(),
+                    type: DSTextType.title1,
+                  ),
+                  const SizedBox(width: 7),
+                  const Icon(Icons.arrow_drop_down_outlined,
+                      color: Colors.black),
+                  const SizedBox(width: 7),
+                ],
+              )),
+          DSTouchable(
+              onPress: () {},
+              child: const DSIcon(
+                  size: 20,
+                  color: Color(0xffA2A2A2),
+                  icon: Iconfont.iconWriteOff))
+        ],
+      ),
+    );
+  }
+
+  /// 点击了切换企业之后的按钮
+  Widget _buildTitle(void Function() show, BuildContext context) {
+    return Column(
       children: [
         DSTouchable(
-            onPress: () {
-              if (onPressSwtichMerchant != null) {
-                onPressSwtichMerchant!();
-              }
-            },
-            child: Row(
-              children: [
-                DSText(
-                  data: '日鑫假日大酒店'.trim(),
-                  type: DSTextType.title1,
-                ),
-                const SizedBox(width: 7),
-                const Icon(Icons.arrow_drop_down_outlined, color: Colors.black),
-                const SizedBox(width: 7),
-              ],
-            )),
-        DSTouchable(
-            onPress: () {},
-            child: const DSIcon(
-                size: 20,
-                color: Color(0xffA2A2A2),
-                icon: Iconfont.iconWriteOff))
+            onPress: show,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(32, 32, 16, 16),
+              width: MediaQuery.of(context).size.width,
+              // color: DSColors.white,
+              color: DSColors.white,
+              child: Row(
+                children: [
+                  DSText(
+                    data: '日鑫假日大酒店'.trim(),
+                    type: DSTextType.title1,
+                  ),
+                  const SizedBox(width: 7),
+                  const Icon(Icons.arrow_drop_down_outlined,
+                      color: Colors.black),
+                  const SizedBox(width: 16),
+                ],
+              ),
+            ))
       ],
     );
   }
 
   /// 企业类别和入住时间
   Widget buildMerchantTepy() {
-    return Row(
-      children: [
-        DSText(data: '特色酒店'.trim(), type: DSTextType.subheadline),
-        const SizedBox(
-          width: 16,
-        ),
-        DSText(data: '入驻时间 2021年5月7号'.trim(), type: DSTextType.subheadline),
-      ],
+    return Container(
+      color: DSColors.white,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          DSText(data: '特色酒店'.trim(), type: DSTextType.subheadline),
+          const SizedBox(
+            width: 16,
+          ),
+          DSText(data: '入驻时间 2021年5月7号'.trim(), type: DSTextType.subheadline),
+        ],
+      ),
     );
   }
 
@@ -106,7 +149,7 @@ class SwitchMarchant extends StatelessWidget {
         title: '客户数据',
         subName: '查看所有数据',
         handlePressSubName: () {
-          _userWrapController.handlePress('客户数据');
+          // _userBaseControll.handlePress('客户数据');
         },
         isShowMarginTop: false,
         isShowTopBorder: false,

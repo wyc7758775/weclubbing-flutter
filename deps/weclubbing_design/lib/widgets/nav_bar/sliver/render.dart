@@ -6,10 +6,10 @@ import 'package:flutter/widgets.dart';
 import 'element.dart';
 
 ///
-class RenderSliverPinnedPersistentHeader extends RenderSliver
+class DSRenderSliverPinnedPersistentHeader extends RenderSliver
     with RenderObjectWithChildMixin<RenderBox>, RenderSliverHelpers {
   ///
-  RenderSliverPinnedPersistentHeader({
+  DSRenderSliverPinnedPersistentHeader({
     RenderBox? child,
     RenderBox? minProtoType,
     RenderBox? maxProtoType,
@@ -70,14 +70,15 @@ class RenderSliverPinnedPersistentHeader extends RenderSliver
         overlapsContent || (constraints.scrollOffset > maxExtent - minExtent);
     layoutChild(constraints.scrollOffset, maxExtent,
         overlapsContent: overlapsContent);
+    final wrapOverlap = math.max(0.0, constraints.overlap);
     final double effectiveRemainingPaintExtent =
-        math.max(0, constraints.remainingPaintExtent - constraints.overlap);
+        math.max(0.0, constraints.remainingPaintExtent - wrapOverlap);
     final double layoutExtent = (maxExtent - constraints.scrollOffset)
         .clamp(0.0, effectiveRemainingPaintExtent);
 
     geometry = SliverGeometry(
       scrollExtent: maxExtent,
-      paintOrigin: constraints.overlap,
+      paintOrigin: wrapOverlap,
       paintExtent: math.min(childExtent, effectiveRemainingPaintExtent),
       layoutExtent: layoutExtent,
       maxPaintExtent: maxExtent,
@@ -186,30 +187,31 @@ class RenderSliverPinnedPersistentHeader extends RenderSliver
   @override
   void paint(PaintingContext context, Offset offset) {
     if (child != null && geometry!.visible) {
+      Offset _offset = offset;
       switch (applyGrowthDirectionToAxisDirection(
           constraints.axisDirection, constraints.growthDirection)) {
         case AxisDirection.up:
-          offset += Offset(
+          _offset += Offset(
               0.0,
               geometry!.paintExtent -
                   childMainAxisPosition(child) -
                   childExtent);
           break;
         case AxisDirection.down:
-          offset += Offset(0.0, childMainAxisPosition(child));
+          _offset += Offset(0.0, childMainAxisPosition(child));
           break;
         case AxisDirection.left:
-          offset += Offset(
+          _offset += Offset(
               geometry!.paintExtent -
                   childMainAxisPosition(child) -
                   childExtent,
               0.0);
           break;
         case AxisDirection.right:
-          offset += Offset(childMainAxisPosition(child), 0.0);
+          _offset += Offset(childMainAxisPosition(child), 0.0);
           break;
       }
-      context.paintChild(child!, offset);
+      context.paintChild(child!, _offset);
     }
   }
 
@@ -248,7 +250,7 @@ class RenderSliverPinnedPersistentHeader extends RenderSliver
   }
 
   ///
-  SliverPinnedPersistentHeaderElement? element;
+  DSSliverPinnedPersistentHeaderElement? element;
 
   ///
   void updateChild(double shrinkOffset, double? minExtent, double maxExtent,
@@ -308,9 +310,9 @@ class RenderSliverPinnedPersistentHeader extends RenderSliver
 }
 
 /// A pinned [RenderSliver] that contains a single [RenderBox].
-class RenderSliverPinnedToBoxAdapter extends RenderSliverSingleBoxAdapter {
+class DSRenderSliverPinnedToBoxAdapter extends RenderSliverSingleBoxAdapter {
   /// Creates a [RenderSliver] that wraps a [RenderBox].
-  RenderSliverPinnedToBoxAdapter({
+  DSRenderSliverPinnedToBoxAdapter({
     RenderBox? child,
   }) : super(child: child);
 
