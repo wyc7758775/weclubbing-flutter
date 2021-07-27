@@ -127,15 +127,14 @@ mixin SignService {
     try {
       // 微信登录请求
       final _openData = await _signRepository.getOpenId(
-        code,
+        code
       );
-
       // 有效判断
       if (_openData.isDataValid &&
           _openData.data!.openid != null &&
           _openData.data!.unionid != null) {
         if (!Get.isRegistered<UserController>()) {
-          Logger().debug('signInWithWechat find UserController');
+          Logger().debug('getOpenIdWithCode find UserController');
           return false;
         }
         // 微信登录
@@ -145,7 +144,7 @@ mixin SignService {
       }
     } catch (error, stackTrace) {
       Logger().debug(
-        'signInWithUsernameAndPassword',
+        'getOpenIdWithCode',
         error: error,
         stackTrace: stackTrace,
       );

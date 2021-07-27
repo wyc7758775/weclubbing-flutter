@@ -25,13 +25,15 @@ class UserWrap extends StatelessWidget {
       children: [
         EasyRefresh.custom(
           onRefresh: _userController.onRefresh,
-          scrollController: _userController.scrollController,
+          // scrollController: _userController.scrollController,
           slivers: [
-            ExtendedSliverAppbar(
-              toolBarColor: DSColors.white,
-              toolbarHeight: 44,
-              leading: const SizedBox.shrink(),
-              title: _buildTitle(context),
+            DSSliverNavBar(
+              transparencyFactor: 4,
+              showSafeArea: true,
+              toolbarInactiveTextColor: Colors.transparent,
+              toolbarInactiveIconColor: Colors.transparent,
+              titleText: '工作台',
+              actions: [_buildAction()],
               background: Stack(
                 children: [
                   _buildTopBackgroundImage(),
@@ -65,41 +67,20 @@ class UserWrap extends StatelessWidget {
   }
 
   /// 悬浮的目录
-  Widget _buildTitle(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: Color(0xffe5e5e5)))),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Container(
-            width: 48,
+  Widget _buildAction() {
+    return DSTouchable(
+        onPress: () {
+          _userController.handlePress('设置');
+        },
+        child: Container(
+          height: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          alignment: Alignment.center,
+          child: DSText(
+            style: TextStyle(color: DSColors.black),
+            data: '设置'.tr,
           ),
-          DSText(
-            data: '我的',
-            style: TextStyle(color: DSColors.color_27292B),
-          ),
-          DSTouchable(
-              onPress: () {
-                _userController.handlePress('设置');
-              },
-              child: Container(
-                height: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    DSText(
-                      style: TextStyle(color: DSColors.color_27292B),
-                      data: '设置'.tr,
-                    )
-                  ],
-                ),
-              ))
-        ],
-      ),
-    );
+        ));
   }
 
   /// 头顶的背景图

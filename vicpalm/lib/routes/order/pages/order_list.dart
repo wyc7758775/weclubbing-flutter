@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -113,15 +112,19 @@ class _OrderListState extends State<OrderList>
   Widget getOrderList() {
     return RefreshIndicator(
       onRefresh: _onRefresh,
-      child: ListView.builder(
-        itemCount: _orderController.orderList.length,
-        itemBuilder: (BuildContext context, int index) {
-          return DSTouchable(
-              onPress: () {
-                Get.to<dynamic>(OrderDetails());
-              },
-              child: const OrderItem());
-        },
+      child: Obx(
+        () => ListView.builder(
+          itemCount: _orderController.orderList.length,
+          itemBuilder: (BuildContext context, int index) {
+            return DSTouchable(
+                onPress: () {
+                  // Get.to<dynamic>(OrderDetails());
+                  _orderController
+                      .finish(_orderController.orderList[index].code);
+                },
+                child: const OrderItem());
+          },
+        ),
       ),
     );
   }

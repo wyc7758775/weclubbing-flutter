@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -25,5 +26,42 @@ abstract class OrderApis {
     @Query("_spi") String _spi,
     //订单编号
     @Query("code") String code,
+  );
+
+  /// 获取订单分页
+  @GET("/order/batchOrder/memberOrders")
+  Future<ApiClientResult<OrderListResponseEntity>> getOrderList(
+    //用户id
+    @Query("_spi") String _spi,
+    //页码 pageLimit
+    @Query("pageIndex") String pageIndex,
+    //页码 pageLimit
+    @Query("pageLimit") String pageLimit, [
+    //状态 (1:未付款; 2:待使用、已发货、待发货; 3:售后 )
+    @Query("statuses") String? statuses,
+    //状态(1:未付款; 2:待使用、已发货、待发货; 5:售后 )
+    @Query("status") String? status,
+    //订单状态，status=2时，待核销：waiting;待发货：tracking，待收货：receiving
+    @Query("statusCode") String? statusCode,
+    //关键词 搜索用
+    @Query("keyword") String? keyword,
+  ]);
+
+  /// 客户取消订单
+  @POST("/order/batchOrder/cancel")
+  Future<ApiClientResult<String>> cancelOrder(
+    //用户id
+    @Query("_spi") String _spi,
+    //订单编号
+    @Query("orderCodes") String orderCodes,
+  );
+
+  /// 客户订完完成
+  @POST("/order/batchOrder/finish")
+  Future<ApiClientResult<String>> finish(
+    //用户id
+    @Query("_spi") String _spi,
+    //订单编号
+    @Query("orderCodes") String orderCodes,
   );
 }
