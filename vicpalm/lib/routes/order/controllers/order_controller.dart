@@ -61,7 +61,7 @@ class OrderController extends GetxController with OrderService {
   }
 
   ///tab状态
-  final _tabStatus = Status.afterSale.obs;
+  final _tabStatus = Status.notReceipt.obs;
 
   ///获取当前tab
   Status get tabStatus => _tabStatus.value;
@@ -91,6 +91,28 @@ class OrderController extends GetxController with OrderService {
       DSToast.show(text: '用户ID为空，请先登录');
     }
     _orderInfoEntity(_orderInfo);
+  }
+
+  ///客户取消订单
+  Future<void> cancelOrder(String code) async {
+    if (_userController.userInfo.id != null) {
+      await delOrderByCode(_userController.userInfo.id!, code);
+    } else {
+      DSToast.show(text: '用户ID为空，请先登录');
+    }
+    //刷新列表
+    getAllList();
+  }
+
+  ///客户完成订单
+  Future<void> finish(String code) async {
+    if (_userController.userInfo.id != null) {
+      await finishOrder(_userController.userInfo.id!, code);
+    } else {
+      DSToast.show(text: '用户ID为空，请先登录');
+    }
+    //刷新列表
+    getAllList();
   }
 
   /// 获取订单列表

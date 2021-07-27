@@ -21,7 +21,7 @@ mixin OrderService {
     return orderInfoEntity;
   }
 
-  ///获取所有订单列表 List<OrderInfoEntity>
+  ///获取所有订单列表
   Future<List<OrderInfoEntity>> getAllOrderList(
     String userId,
     String page,
@@ -48,6 +48,26 @@ mixin OrderService {
       return _result.data!.xList;
     } else {
       return [];
+    }
+  }
+
+  ///获取订单详情
+  Future<void> delOrderByCode(String userId, String orderCodes) async {
+    try {
+      final _result = await _orderRepository.cancelOrder(userId, orderCodes);
+      Logger().error(_result.message);
+    } catch (e) {
+      Logger().error(e);
+    }
+  }
+
+  ///客户订完完成
+  Future<void> finishOrder(String userId, String orderCodes) async {
+    try {
+      final _result = await _orderRepository.finish(userId, orderCodes);
+      Logger().error(_result.message);
+    } catch (e) {
+      Logger().error(e);
     }
   }
 }

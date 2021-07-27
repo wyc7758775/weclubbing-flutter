@@ -46,4 +46,22 @@ abstract class OrderApis {
     //关键词 搜索用
     @Query("keyword") String? keyword,
   ]);
+
+  /// 客户取消订单
+  @POST("/order/batchOrder/cancel")
+  Future<ApiClientResult<String>> cancelOrder(
+    //用户id
+    @Query("_spi") String _spi,
+    //订单编号
+    @Query("orderCodes") String orderCodes,
+  );
+
+  /// 客户订完完成
+  @POST("/order/batchOrder/finish")
+  Future<ApiClientResult<String>> finish(
+    //用户id
+    @Query("_spi") String _spi,
+    //订单编号
+    @Query("orderCodes") String orderCodes,
+  );
 }
