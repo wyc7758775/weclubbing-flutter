@@ -59,7 +59,8 @@ class _GoodsManageListState extends State<GoodsManageList>
       children: [
         _buildGoodsStatusTag(),
         _buildGoodsTypeTag(),
-        _buildList(context)
+        _buildList(context),
+        _buildMainButton(),
       ],
     );
   }
@@ -106,11 +107,37 @@ class _GoodsManageListState extends State<GoodsManageList>
   Widget _buildList(BuildContext context) {
     return Expanded(
         child: ListView.builder(
-      itemCount: 20,
+      // itemCount: 60,
       shrinkWrap: true,
+      // itemExtent: 30.0,
       itemBuilder: (BuildContext context, int index) {
         return const GoodsManageItem();
       },
     ));
+  }
+
+  /// 新增自卖商品或者从货源中选择
+  Widget _buildMainButton() {
+    return Positioned(
+        top: 144,
+        left: 0,
+        child: Container(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              DSButton(
+                size: DSButtonSize.large,
+                text: "新增商品",
+                type: DSButtonType.primary,
+                onPress: () {},
+              ),
+              DSButton(
+                size: DSButtonSize.large,
+                text: "从货源中新建",
+                onPress: () {},
+              )
+            ],
+          ),
+        ));
   }
 }
