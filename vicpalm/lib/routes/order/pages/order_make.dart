@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_make_contr
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 @GetXRouteGetPage(name: OrderPageKeys.orderMake, binding: OrderTakeBinding)
@@ -49,9 +50,6 @@ class _OrderTakeState extends State<OrderTake> {
                           height: 10,
                         ),
                         getGoods(),
-                        const SizedBox(
-                          height: 10,
-                        ),
                         getOrderMoney(),
                         const SizedBox(
                           height: 10,
@@ -70,7 +68,7 @@ class _OrderTakeState extends State<OrderTake> {
   /// 地址
   Widget getAddress() {
     return Container(
-      padding: const EdgeInsets.only(top: 15,bottom: 15,left: 15,right: 12),
+      padding: const EdgeInsets.only(top: 15, bottom: 15, left: 15, right: 12),
       decoration: BoxDecoration(
         color: DSColors.white,
         borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -128,7 +126,8 @@ class _OrderTakeState extends State<OrderTake> {
     return DSTouchable(
       onPress: () {},
       child: Container(
-        padding: const EdgeInsets.only(top: 15,bottom: 15,left: 15,right: 12),
+        padding:
+            const EdgeInsets.only(top: 15, bottom: 15, left: 15, right: 12),
         decoration: BoxDecoration(
           color: DSColors.white,
           borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -213,125 +212,24 @@ class _OrderTakeState extends State<OrderTake> {
                 height: 20,
               ),
               DSText(
+                data: "定金商品",
+                style: TextStyle(fontSize: 12, color: DSColors.blue),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              getWrapGoods(showFreight: false),
+              const SizedBox(
+                height: 20,
+              ),
+              DSText(
                 data: "物流商品",
                 style: TextStyle(fontSize: 12, color: DSColors.blue),
               ),
               const SizedBox(
                 height: 20,
               ),
-              if (index == 0)
-                IntrinsicHeight(
-                  child: Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: const BorderRadius.all(Radius.circular(3)),
-                        child: Image.network(
-                          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-                          width: 70,
-                          height: 70,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 8,
-                      ),
-                      Expanded(
-                          child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: DSText(
-                                  data: "我是商品名字我是商品名字我是商品名字我是商品名字我是商品名字我是商品名字",
-                                  style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold,
-                                      color: DSColors.black),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                          DSText(
-                            data: "我是规格",
-                            style:
-                                TextStyle(color: DSColors.black9, fontSize: 10),
-                          ),
-                          Row(
-                            children: [
-                              DSText(
-                                data: "￥",
-                                style: TextStyle(
-                                    fontSize: 8, color: DSColors.color_FFC637),
-                              ),
-                              Expanded(
-                                child: DSText(
-                                  data: "11.00",
-                                  style: TextStyle(
-                                      fontSize: 13, color: DSColors.color_FFC637),
-                                ),
-                              ),
-                              DSText(
-                                data: "x3",
-                                style: TextStyle(
-                                    fontSize: 8, color: DSColors.black9),
-                              ),
-                            ],
-                          )
-                        ],
-                      ))
-                    ],
-                  ),
-                )
-              else
-                DSTouchable(
-                  onPress: () {},
-                  child: SizedBox(
-                    height: 70,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Expanded(
-                          child: Wrap(
-                            clipBehavior: Clip.hardEdge,
-                            spacing: 10,
-                            children: <String>["", "", "", "", "", "", ""]
-                                .asMap()
-                                .keys
-                                .map((i) {
-                              return ClipRRect(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(3)),
-                                child: Image.network(
-                                  "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-                                  width: 70,
-                                  height: 70,
-                                  fit: BoxFit.cover,
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            DSText(
-                              data: "共7件",
-                              style:
-                                  TextStyle(fontSize: 8, color: DSColors.black),
-                            ),
-                            Icon(
-                              Icons.more_horiz,
-                              color: DSColors.blue,
-                              size: 15,
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                ),
+              if (index == 0) getSingleGoods() else getWrapGoods(),
               const SizedBox(
                 height: 12,
               ),
@@ -456,6 +354,120 @@ class _OrderTakeState extends State<OrderTake> {
     );
   }
 
+  /// 获取单个商品
+  Widget getSingleGoods() {
+    return IntrinsicHeight(
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.all(Radius.circular(3)),
+            child: Image.network(
+              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+              width: 70,
+              height: 70,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(
+            width: 8,
+          ),
+          Expanded(
+              child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: DSText(
+                      data: "我是商品名字我是商品名字我是商品名字我是商品名字我是商品名字我是商品名字",
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: DSColors.black),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+              DSText(
+                data: "我是规格",
+                style: TextStyle(color: DSColors.black9, fontSize: 10),
+              ),
+              Row(
+                children: [
+                  DSText(
+                    data: "￥",
+                    style: TextStyle(fontSize: 8, color: DSColors.color_FFC637),
+                  ),
+                  Expanded(
+                    child: DSText(
+                      data: "11.00",
+                      style:
+                          TextStyle(fontSize: 13, color: DSColors.color_FFC637),
+                    ),
+                  ),
+                  DSText(
+                    data: "x3",
+                    style: TextStyle(fontSize: 8, color: DSColors.black9),
+                  ),
+                ],
+              )
+            ],
+          ))
+        ],
+      ),
+    );
+  }
+
+  /// 多商品省略组合
+  Widget getWrapGoods({bool showFreight = true}) {
+    return DSTouchable(
+      onPress: () {
+        showGoodsList(showFreight: showFreight);
+      },
+      child: SizedBox(
+        height: 70,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Wrap(
+                clipBehavior: Clip.hardEdge,
+                spacing: 10,
+                children:
+                    <String>["", "", "", "", "", "", ""].asMap().keys.map((i) {
+                  return ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(3)),
+                    child: Image.network(
+                      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                      width: 70,
+                      height: 70,
+                      fit: BoxFit.cover,
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+            Row(
+              children: [
+                DSText(
+                  data: "共7件",
+                  style: TextStyle(fontSize: 8, color: DSColors.black),
+                ),
+                Icon(
+                  Icons.more_horiz,
+                  color: DSColors.blue,
+                  size: 15,
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
   /// 金额
   Widget getOrderMoney() {
     return Container(
@@ -521,6 +533,149 @@ class _OrderTakeState extends State<OrderTake> {
     );
   }
 
+  /// 展示商品列表
+  void showGoodsList({bool showFreight = true}) {
+    final Widget content = Container(
+      padding: EdgeInsets.only(
+          left: 12, right: 12, bottom: MediaQuery.of(context).padding.bottom),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.only(
+            topRight: Radius.circular(8), topLeft: Radius.circular(8)),
+        color: DSColors.white,
+      ),
+      height: MediaQuery.of(context).size.height / 2,
+      child: Column(
+        children: [
+          SizedBox(
+            height: 60,
+            child: Row(
+              children: [
+                DSText(
+                  data: "商品清单",
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: DSColors.black),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Expanded(
+                  child: DSText(
+                    data: "共7件",
+                    style: TextStyle(fontSize: 10, color: DSColors.black3),
+                  ),
+                ),
+                DSTouchable(
+                    onPress: () {
+                      Navigator.pop(context);
+                    },
+                    child: Icon(
+                      Icons.close,
+                      color: DSColors.black,
+                      size: 20,
+                    )),
+              ],
+            ),
+          ),
+          Expanded(
+            child: MediaQuery.removePadding(
+              removeTop: true,
+              removeBottom: true,
+              context: context,
+              child: ListView.builder(
+                itemCount: 5,
+                itemBuilder: (BuildContext context, int index) {
+                  return getGoodsItem(showFreight: showFreight);
+                },
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+
+    showMaterialModalBottomSheet<dynamic>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        builder: (BuildContext context) {
+          return content;
+        });
+  }
+
+  Widget getGoodsItem({bool showFreight = true}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 15),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(3)),
+              child: Image.network(
+                "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                width: 65,
+                height: 65,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(
+              width: 8,
+            ),
+            Expanded(
+                child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: DSText(
+                        data: "我是山沟名称",
+                        style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: DSColors.black),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+                DSText(
+                  data: "已满18周岁-件",
+                  style: TextStyle(
+                    fontSize: 8,
+                    color: DSColors.black9,
+                  ),
+                ),
+                Row(
+                  children: [
+                    DSText(
+                      data: "￥",
+                      style: TextStyle(fontSize: 8, color: DSColors.red),
+                    ),
+                    Expanded(
+                      child: DSText(
+                        data: "1280.00",
+                        style: TextStyle(
+                            fontSize: 14, color: DSColors.color_FF6300),
+                      ),
+                    ),
+                    if (showFreight)
+                      DSText(
+                        data: "运费:包邮",
+                        style: TextStyle(color: DSColors.blue, fontSize: 10),
+                      ),
+                  ],
+                )
+              ],
+            ))
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 操作
   Widget getAction() {
     return Container(
       color: DSColors.white,
