@@ -1,14 +1,21 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/grid_title.dart';
 import 'package:flutter/material.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+
+import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 
 /// 切换名片企业及其对应的客户数据
 class SwitchMarchant extends StatelessWidget {
   ///
-  const SwitchMarchant({
+  final _userBaseControll = Get.put(UserController());
+
+  ///
+  SwitchMarchant({
     Key? key,
     this.onPressSwtichMerchant,
   }) : super(
@@ -34,10 +41,13 @@ class SwitchMarchant extends StatelessWidget {
 
   /// DSDROpdownMenuButton
   Widget _buildDropdownMenuButton(BuildContext context) {
-    return DSDropdownMenuButton(
-        dropdownMenuBuilder: (_) => _buildScreen(),
-        builder: (_, show) => buildMerchantTitle(show),
-        activeBuilder: (_, show) => _buildTitle(show, context));
+    return DSDropdownMenuTheme.merge(
+        data: DSDropdownMenuThemeData(
+            dropdownMenuBackgroundColor: Colors.transparent),
+        child: DSDropdownMenuButton(
+            dropdownMenuBuilder: (_) => _buildScreen(),
+            builder: (_, show) => buildMerchantTitle(show),
+            activeBuilder: (_, show) => _buildTitle(show, context)));
   }
 
   /// 下面企业的列表
@@ -46,7 +56,7 @@ class SwitchMarchant extends StatelessWidget {
       width: 100,
       height: 400,
       decoration: BoxDecoration(
-        color: DSColors.red,
+        color: DSColors.white,
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
       ),
     );
@@ -146,7 +156,7 @@ class SwitchMarchant extends StatelessWidget {
         title: '客户数据',
         subName: '查看所有数据',
         handlePressSubName: () {
-          // _userBaseControll.handlePress('客户数据');
+          _userBaseControll.handlePress('客户数据');
         },
         isShowMarginTop: false,
         isShowTopBorder: false,

@@ -23,7 +23,7 @@ class ProfileImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DSTouchable(
         onPress: () {
-          Get.to<ShoppingCart>(ShoppingCart());
+          // Get.to<ShoppingCart>(ShoppingCart());
         },
         style: TextButton.styleFrom(primary: Colors.green),
         clipBehavior: Clip.hardEdge,

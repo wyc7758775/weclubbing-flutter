@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
-
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
@@ -20,7 +19,6 @@ class OrderList extends StatefulWidget {
 
 class _OrderListState extends State<OrderList>
     with SingleTickerProviderStateMixin {
-
   late TabController _tabController;
   final List<String> titles = ["全部", "待支付", "待核销", "待发货", "待收货"];
 
@@ -30,7 +28,6 @@ class _OrderListState extends State<OrderList>
   void initState() {
     // TODO: implement initState
     super.initState();
-
     _tabController = TabController(length: titles.length, vsync: this);
   }
 
@@ -75,8 +72,8 @@ class _OrderListState extends State<OrderList>
     return Container(
       color: DSColors.white,
       child: TabBar(
-        unselectedLabelColor: DSColors.black,
-        labelColor: DSColors.primaryColor,
+          unselectedLabelColor: DSColors.black,
+          labelColor: DSColors.primaryColor,
           indicatorSize: TabBarIndicatorSize.label,
           controller: _tabController,
           tabs: titles.asMap().keys.map((index) {
@@ -87,9 +84,9 @@ class _OrderListState extends State<OrderList>
     );
   }
 
-  Widget getContent(){
+  Widget getContent() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: TabBarView(
         controller: _tabController,
         children: [
@@ -103,31 +100,31 @@ class _OrderListState extends State<OrderList>
     );
   }
 
-  Widget getOrderList(){
+  Widget getOrderList() {
     return RefreshIndicator(
       onRefresh: _onRefresh,
       child: ListView.builder(
-      itemCount: _orderController.orderList.length,
-      itemBuilder: (BuildContext context, int index) {
-      return DSTouchable(onPress: (){
-        Get.to<dynamic>(OrderDetails());
-      },child: const OrderItem());
-    },), );
+        itemCount: _orderController.orderList.length,
+        itemBuilder: (BuildContext context, int index) {
+          return DSTouchable(
+              onPress: () {
+                Get.to<dynamic>(OrderDetails());
+              },
+              child: const OrderItem());
+        },
+      ),
+    );
   }
 
-  Future<void> _onRefresh() async{
-
-    await Future.delayed(const Duration(seconds: 2),(){
+  Future<void> _onRefresh() async {
+    await Future.delayed(const Duration(seconds: 2), () {
       return true;
     });
-
   }
-
 }
 
 /// 订单项
 class OrderItem extends StatelessWidget {
-
   ///
   const OrderItem({Key? key}) : super(key: key);
 
@@ -149,16 +146,27 @@ class OrderItem extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(6)),
-                  child: Image.network("http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                  child: Image.network(
+                    "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
                     width: 20,
                     height: 20,
-                  fit: BoxFit.cover,),
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                Expanded(child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: DSText(data: "掌创推荐",style: TextStyle(fontSize: 15,color: DSColors.black),overflow: TextOverflow.ellipsis,),
-                ),),
-                DSText(data: "订单已完成",style: TextStyle(color: DSColors.black9,fontSize: 14),),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: DSText(
+                      data: "掌创推荐",
+                      style: TextStyle(fontSize: 15, color: DSColors.black),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+                DSText(
+                  data: "订单已完成",
+                  style: TextStyle(color: DSColors.black9, fontSize: 14),
+                ),
               ],
             ),
           ),
@@ -167,10 +175,15 @@ class OrderItem extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  child: Image.network("http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",width: 100,height: 100,
-                    fit: BoxFit.cover,),
+                  child: Image.network(
+                    "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                    width: 100,
+                    height: 100,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                Expanded(child: Container(
+                Expanded(
+                    child: Container(
                   margin: const EdgeInsets.only(left: 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,17 +194,40 @@ class OrderItem extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Expanded(child: DSText(data: "疼讯公司 - 虚拟货币",style: TextStyle(fontSize: 14,color: DSColors.black3),maxLines: 2,overflow: TextOverflow.ellipsis,)),
-                              const SizedBox(width: 40,),
-                              DSText(data: "￥18.66",style: TextStyle(fontSize: 14,color: DSColors.black3),),
+                              Expanded(
+                                  child: DSText(
+                                data: "疼讯公司 - 虚拟货币",
+                                style: TextStyle(
+                                    fontSize: 14, color: DSColors.black3),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              )),
+                              const SizedBox(
+                                width: 40,
+                              ),
+                              DSText(
+                                data: "￥18.66",
+                                style: TextStyle(
+                                    fontSize: 14, color: DSColors.black3),
+                              ),
                             ],
                           ),
-                          const SizedBox(height: 10,),
+                          const SizedBox(
+                            height: 10,
+                          ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              DSText(data: "20币(个)",style: TextStyle(fontSize: 14,color: DSColors.black9),),
-                              DSText(data: "X1",style: TextStyle(fontSize: 14,color: DSColors.black9),),
+                              DSText(
+                                data: "20币(个)",
+                                style: TextStyle(
+                                    fontSize: 14, color: DSColors.black9),
+                              ),
+                              DSText(
+                                data: "X1",
+                                style: TextStyle(
+                                    fontSize: 14, color: DSColors.black9),
+                              ),
                             ],
                           ),
                         ],
@@ -200,20 +236,32 @@ class OrderItem extends StatelessWidget {
                         spacing: 10,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(vertical: 2,horizontal: 4),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 2, horizontal: 4),
                             decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.all(Radius.circular(5)),
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(5)),
                               color: DSColors.primaryColor.withOpacity(0.2),
                             ),
-                            child: DSText(data: "物流商品",style: TextStyle(fontSize: 12,color: DSColors.primaryColor),),
+                            child: DSText(
+                              data: "物流商品",
+                              style: TextStyle(
+                                  fontSize: 12, color: DSColors.primaryColor),
+                            ),
                           ),
                           Container(
-                            padding: const EdgeInsets.symmetric(vertical: 2,horizontal: 4),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 2, horizontal: 4),
                             decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.all(Radius.circular(5)),
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(5)),
                               color: DSColors.primaryColor.withOpacity(0.2),
                             ),
-                            child: DSText(data: "全民赚佣",style: TextStyle(fontSize: 12,color: DSColors.primaryColor),),
+                            child: DSText(
+                              data: "全民赚佣",
+                              style: TextStyle(
+                                  fontSize: 12, color: DSColors.primaryColor),
+                            ),
                           ),
                         ],
                       )
@@ -231,18 +279,33 @@ class OrderItem extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-
-                DSText(data: "共1件",style: TextStyle(fontSize: 14,color: DSColors.black9),),
-                const SizedBox(width: 10,),
-                DSText(data: "运费：包邮",style: TextStyle(fontSize: 14,color: DSColors.black9),),
-                const SizedBox(width: 10,),
+                DSText(
+                  data: "共1件",
+                  style: TextStyle(fontSize: 14, color: DSColors.black9),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                DSText(
+                  data: "运费：包邮",
+                  style: TextStyle(fontSize: 14, color: DSColors.black9),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
                 Row(
                   children: [
-                    DSText(data: "需付：",style: TextStyle(fontSize: 14,color: DSColors.black9),),
-                    DSText(data: "￥18.66",style: TextStyle(fontSize: 16,color: DSColors.color_FF6300),)
+                    DSText(
+                      data: "需付：",
+                      style: TextStyle(fontSize: 14, color: DSColors.black9),
+                    ),
+                    DSText(
+                      data: "￥18.66",
+                      style:
+                          TextStyle(fontSize: 16, color: DSColors.color_FF6300),
+                    )
                   ],
                 )
-
               ],
             ),
           ),
@@ -251,27 +314,45 @@ class OrderItem extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(child: Container()),
-                Expanded(child: Row(
+                Expanded(
+                    child: Row(
                   children: [
-                    Expanded(child: DSTouchable(
+                    Expanded(
+                        child: DSTouchable(
                       child: Container(
                         height: 30,
                         decoration: BoxDecoration(
                           border: Border.all(color: DSColors.primaryColor),
-                          borderRadius: const BorderRadius.all(Radius.circular(15)),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(15)),
                         ),
-                        child: Center(child: DSText(data: "联系卖家",style: TextStyle(fontSize: 12,color: DSColors.primaryColor),),),
+                        child: Center(
+                          child: DSText(
+                            data: "联系卖家",
+                            style: TextStyle(
+                                fontSize: 12, color: DSColors.primaryColor),
+                          ),
+                        ),
                       ),
                     )),
-                    const SizedBox(width: 16,),
+                    const SizedBox(
+                      width: 16,
+                    ),
                     Expanded(
                       child: Container(
                         height: 30,
                         decoration: BoxDecoration(
                           border: Border.all(color: DSColors.black9),
-                          borderRadius: const BorderRadius.all(Radius.circular(15)),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(15)),
                         ),
-                        child: Center(child: DSText(data: "删除",style: TextStyle(fontSize: 12,color: DSColors.black9),),),
+                        child: Center(
+                          child: DSText(
+                            data: "删除",
+                            style:
+                                TextStyle(fontSize: 12, color: DSColors.black9),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -284,4 +365,3 @@ class OrderItem extends StatelessWidget {
     );
   }
 }
-

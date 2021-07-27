@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:amap_flutter_base/amap_flutter_base.dart';
+
 import 'package:screen_adapter/screen_adapter.dart';
 
 /// 应用设置
@@ -54,4 +56,10 @@ class AppConfig {
 
   /// 微信小程序id
   static const wxMinId = 'gh_71345c071922';
+
+  /// 高德地图key
+  static const aMapKey = AMapApiKey(
+    iosKey: '4b76d343bc286f4ffc70f6c6aab972b6',
+    androidKey: '0fdb87e8da451735acffd3324ce77829',
+  );
 }

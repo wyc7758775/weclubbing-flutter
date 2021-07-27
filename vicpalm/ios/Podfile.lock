@@ -10,6 +10,8 @@ PODS:
   - AMapFoundation (1.6.8)
   - AMapLocation (2.6.8):
     - AMapFoundation (~> 1.6.4)
+  - AMapSearch (7.9.0):
+    - AMapFoundation (~> 1.6.6)
   - back_to_desktop (0.0.1):
     - Flutter
   - camera (0.0.1):
@@ -106,8 +108,11 @@ PODS:
   - WechatOpenSDK (1.8.7.1)
 
 DEPENDENCIES:
+  - AMap3DMap
   - amap_flutter_location (from `.symlinks/plugins/amap_flutter_location/ios`)
   - amap_flutter_map (from `.symlinks/plugins/amap_flutter_map/ios`)
+  - AMapLocation
+  - AMapSearch
   - back_to_desktop (from `.symlinks/plugins/back_to_desktop/ios`)
   - camera (from `.symlinks/plugins/camera/ios`)
   - connectivity (from `.symlinks/plugins/connectivity/ios`)
@@ -140,6 +145,7 @@ SPEC REPOS:
     - AMap3DMap
     - AMapFoundation
     - AMapLocation
+    - AMapSearch
     - FMDB
     - HyphenateChat
     - MMKV
@@ -216,6 +222,7 @@ SPEC CHECKSUMS:
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
   AMapFoundation: 32e9a0264ee62f5aa2aaf82bdafdda7985ce09c7
   AMapLocation: dad27669c4ca68e395ce7532ff614b7d4d45f7b7
+  AMapSearch: 94cff5f6ab7233c1639111e486861ac2acea6d4b
   back_to_desktop: 2408d7568af37c6635d49c2d278bde4bebe5bcd5
   camera: 3164201dc344383e62282964016528c4f5a9ad50
   connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
@@ -254,6 +261,6 @@ SPEC CHECKSUMS:
   webview_flutter: 3603125dfd3bcbc9d8d418c3f80aeecf331c068b
   WechatOpenSDK: 6a4d1436c15b3b5fe2a0bd383f3046010186da44
 
-PODFILE CHECKSUM: aafe91acc616949ddb318b77800a7f51bffa2a4c
+PODFILE CHECKSUM: a9e93f91bf6927f7b945dffda4dca1dddf44e518
 
 COCOAPODS: 1.10.1

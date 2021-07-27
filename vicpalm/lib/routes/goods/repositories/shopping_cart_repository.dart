@@ -33,4 +33,17 @@ abstract class ShoppingCartApis {
     //ids
     @Query("ids") String ids,
   );
+
+  /// 更新购物车数量
+  @POST("/order/cart/updateNum")
+  Future<void> updateNum(
+    //用户id
+    @Query("_spi") String _spi,
+
+    //购物车code
+    @Query("cartCode") String cartCode,
+
+    //数量
+    @Query("num") int num,
+  );
 }

@@ -123,7 +123,9 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ///立即结算
   void pay() {
     // DSToast.show(text: '${howMuch()}');
-    Get.toNamed<dynamic>(OrderPageKeys.orderMake,);
+    Get.toNamed<dynamic>(
+      OrderPageKeys.orderMake,
+    );
     // print('立即结算');
   }
 
