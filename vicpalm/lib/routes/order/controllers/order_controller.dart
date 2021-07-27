@@ -23,8 +23,8 @@ class OrderController extends GetxController with OrderService {
   /// 初始化控制器
   Future<void> init() async {
     ///初始化列表
-    await getAllList();
-    Logger().debug(_orderList.length);
+    // await getAllList();
+    // Logger().debug(_orderList.length);
   }
 
   /// 订单详情
@@ -117,7 +117,12 @@ class OrderController extends GetxController with OrderService {
 
   /// 获取订单列表
   Future<void> getAllList() async {
+
     if (_userController.userInfo.id != null) {
+      final List<OrderInfoEntity> temp = await getAllOrderList(_userController.userInfo.id!,
+          "${tabIndex + 1}", keyword, "[1,2,3,4,5]");
+      _orderList.addAll(temp);
+      return;
       switch (tabStatus) {
         case Status.all:
           {

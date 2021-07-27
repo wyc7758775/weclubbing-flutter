@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
@@ -846,7 +847,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                         Expanded(
                           child: DSTouchable(
                             onPress: () {
-                              Get.to<dynamic>(const OrderList());
+                              Get.toNamed<dynamic>(OrderPageKeys.orderList);
                             },
                             child: Container(
                               decoration: BoxDecoration(
