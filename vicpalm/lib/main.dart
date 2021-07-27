@@ -1,49 +1,17 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+// import 'package:wtbase/generate/readCode/WTAnalysisReadCode.dart';
 
-// import 'package:fl_umeng/fl_umeng.dart';
-// import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
+import 'run.dart';
 
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
-
-/// app入口
+///
 Future<void> main() async {
-  /// 初始化
-  WidgetsFlutterBinding.ensureInitialized();
-
-  /// 设备方向，强制竖屏
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-  ]);
-
-  /// TODO: 注册友盟
-  if (kReleaseMode) {
-    // initWithUM(
-    //   androidAppKey: '60bbafb24d0228352bbd14f0',
-    //   iosAppKey: '60bbaf1b799cce47f936317c',
-    //   channel: 'main',
-    // );
-  }
-
-  await MMKVStorage().initInstance();
-
-  /// 初始化GetX依赖
-  await GetX.init();
-
-  /// TODO: 启动app
-  // if (kReleaseMode) {
-  //   SentryFlutter.init(
-  //         (options) {
-  //       options.dsn =
-  //       'https://32984e6c498b442bb145b99689982e58@o316621.ingest.sentry.io/5781178';
-  //     },
-  //     appRunner: () => runApp(App()),
-  //   );
+  run();
+  // if (!kReleaseMode) {
+  //   run();
   // } else {
-  runApp(App());
+  //   const downloadUrl = "http://192.168.31.122:80/com_weclubbing_vicpalm.bin";
+  //   readCode = WTAnalysisReadCode();
+  //   await readCode.initDownloadFilePath();
+  //   await readCode.downloadPathAndReadFile(downloadUrl);
+  //   readCode.executeMethod('package:com_weclubbing_vicpalm/run.dart', 'run');
   // }
 }

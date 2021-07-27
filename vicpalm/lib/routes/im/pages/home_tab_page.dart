@@ -22,6 +22,9 @@ class IMHomeTabPage extends StatefulWidget {
 
 class _IMHomeTabPageState extends State<IMHomeTabPage>
     with AutomaticKeepAliveClientMixin, WidgetsBindingObserver {
+  @override
+  bool get wantKeepAlive => true;
+
   /// 聊天控制器
   final _imController = Get.find<IMController>();
 
@@ -199,7 +202,4 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
       style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
     );
   }
-
-  @override
-  bool get wantKeepAlive => true;
 }

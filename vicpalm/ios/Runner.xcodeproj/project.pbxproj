@@ -139,7 +139,11 @@
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				E7256D44D0D7E6777A507E6E /* [CP] Embed Pods Frameworks */,
+<<<<<<< HEAD
+				DA4835BA68CD75DFE99A05C7 /* [CP] Copy Pods Resources */,
+=======
 				563AC77C0DF8AE6AB1F0CC1E /* [CP] Copy Pods Resources */,
+>>>>>>> bdb1d083f14239cb6f618cfe1844ca44600f4a42
 			);
 			buildRules = (
 			);
@@ -265,7 +269,11 @@
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
 		};
+<<<<<<< HEAD
+		DA4835BA68CD75DFE99A05C7 /* [CP] Copy Pods Resources */ = {
+=======
 		E3686ECAC4F8C991AD53CE87 /* [CP] Copy Pods Resources */ = {
+>>>>>>> bdb1d083f14239cb6f618cfe1844ca44600f4a42
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
