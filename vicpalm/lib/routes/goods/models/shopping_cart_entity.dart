@@ -2,35 +2,87 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 
 ///购物车实体
 class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
+  ///商家code
   late String? storeCode;
+
+  ///商家名
   late String? storeName;
+
+  ///商家价格
   late String? storePic;
+
+  ///商品数量
   late int? count;
-  late List<ShoppingCartItems>? items;
+
+  ///商品列表
+  late List<ShoppingCartItems> items;
 }
 
 ///商品Item
 class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
+  ///商品ID
   late String? id;
+
+  ///商品code
   late String? code;
+
+  ///上架code
   late String? onshelfCode;
+
+  ///商品名
   late String? eventName;
+
+  ///商品code
   late String? eventCode;
+
+  ///商品图
   late String? eventFileJson;
+
+  /// 不知道是啥 universalRebate
   late String? typeCode;
+
+  /// 不知道是啥 logistics
   late String? productTypeCode;
+
+  ///活动地址
   late String? eventAddress;
+
+  ///价格
   late int? price;
+
+  ///SKU
   late String? skuProperties;
+
+  ///数量
   late String? num;
+
+  ///SKU名
   late String? skuName;
+
+  ///状态
   late int? status;
+
+  ///库存
   late int? stock;
+
+  ///地址类型
   late String? addressType;
+
+  ///产品code
   late String? productCode;
+
+  ///不知道是啥
   late int? numPerUser;
+
+  ///自动完成时间
   late int? autoFinishTime;
+
+  ///优惠券列表
   // late List<dynamic>? coupons;
+
+  ///产品类型代码名称  物流 到店
   late String? productTypeCodeName;
+
+  ///类型名  玩法全民赚佣
   late String? typeName;
 }
