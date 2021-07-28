@@ -359,6 +359,6 @@ class IMController extends GetxController
   /// 刷新会话列表
   Future<void> refreshConversations() async {
     setShouldGetConversations(value: true);
-    conversationListController.silentRefresh();
+    getConversations();
   }
 }
