@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 
 class CompanyNews with JsonConvert<CompanyNews> {
 	late dynamic orderKey;
@@ -29,14 +30,14 @@ class CompanyNewsList with JsonConvert<CompanyNewsList> {
 	late int modifiedTime;
 	late int status;
 	late String merchantCode;
-	late dynamic merchant;
+	late CompanyInfoMerchant merchant;
 	late String type;
 	late String typeName;
 	late dynamic liveMerchantInfo;
 	late String description;
 	late String url;
 	late List<String> fileUrls;
-	late String json;
+	String? json;
 	late String jsonUrl;
 	late int likeCount;
 	late dynamic reason;
@@ -45,7 +46,7 @@ class CompanyNewsList with JsonConvert<CompanyNewsList> {
 	late dynamic operatorTime;
 	late dynamic title;
 	late dynamic action;
-	late dynamic params;
+	String? params;
 	late String eventCodes;
 	late List<CompanyNewsListEventList> eventList;
 	late int platform;

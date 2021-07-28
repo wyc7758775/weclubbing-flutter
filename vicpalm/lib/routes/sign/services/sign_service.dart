@@ -41,12 +41,20 @@ mixin SignService {
     if (signInData.salt == null) {
       return null;
     }
-    final encryptor = _appController.salt16Encryptor;
-    final encrypted = encrypt.Encrypted.fromBase64(signInData.salt!);
-    return encryptor.decrypt(
-      encrypted,
-      iv: encrypt.IV.fromUtf8(_appController.salt16),
-    );
+    final _encryptor = _appController.salt16Encryptor;
+    final _encrypted = encrypt.Encrypted.fromBase64(signInData.salt!);
+    String? _salt;
+    try {
+      final _iv = encrypt.IV.fromUtf8(_appController.salt16);
+      _salt = _encryptor.decrypt(_encrypted, iv: _iv);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'decryptedSalt',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _salt;
   }
 
   /// 暂存openId

@@ -5,130 +5,302 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   ///id
   late String id;
 
-  ///code
+  ///订单编号
   late String code;
 
-  ///商品code
+  ///商家code
   late String storeCode;
-  //
+
+  ///上架商家code
   late String onshelfStoreCode;
+
+  ///订单用户code
   late String userCode;
+
+  ///订单状态
   late int status;
+
+  ///总价
   late int totalPrice;
+
+  ///运费
   late int carriage;
+
+  ///总数
   late int count;
+
+  ///商家信息
   late OrderInfoStore store;
+
+  ///商家商家信息
   late OrderInfoOnshelfStore onshelfStore;
+
+  ///用户信息
   late OrderInfoUser user;
+
+  ///地址
   late String address;
+
+  ///联系人
   late String linkman;
+
+  ///联系电话
   late String phone;
+
+  ///地址类型
   late String addressType;
+
+  ///订单备注
   late String customerOrderMemo;
+
+  ///经度
   late int lng;
+
+  ///纬度
   late int lat;
+
+  ///发货时间
   late int dueTime;
+
+  ///下单时间
   late int beginTime;
   // late dynamic carriageBatchCode;
+  ///跟踪号码存在???
   late bool trackingNumberExist;
+
+  ///结束支付时间
   late int endPayTime;
+
+  ///创建时间
   late int createdTime;
+
   // late dynamic modifiedTime;
+
+  ///支付类型
   late String payMode;
+
+  ///开始交货时间
   late int startDeliveryTime;
+
+  ///结束交货时间
   late int endDeliveryTime;
+
+  ///订单变量
   late List<OrderInfoVariables> variables;
+
+  ///items
   late List<OrderInfoItems> items;
+
+  ///？？？
   late int isSigned;
+
+  ///支付状态
   late int payStatus;
+
+  ///开始时间
   late int startTime;
+
+  ///活动地址
   late String eventAddress;
+
+  ///经纬度
   late double eventLng;
+
+  ///经纬度
   late double eventLat;
+
+  ///支付价格
   late int payPrice;
   // late dynamic refUserCode;
+
+  ///产品code
   late String productCode;
+
+  ///产品
   late OrderInfoProduct product;
+
+  ///？？？
   late String isSignedEnum;
 }
 
+///商家信息
 class OrderInfoStore with JsonConvert<OrderInfoStore> {
+  ///商家地址
   late String storeAddr;
+
+  ///商家编号
   late String code;
+
+  ///商家图片
   late List<String> bgUrls;
+
+  ///商家号码
   late String storePhone;
+
+  ///经纬度
   late double storeLat;
+
+  ///商家名称
   late String name;
+
+  ///商家id
   late int id;
+
+  ///商户用户id
   late int userId;
+
+  ///经纬度
   late double storeLng;
 }
 
+///上架商家信息
 class OrderInfoOnshelfStore with JsonConvert<OrderInfoOnshelfStore> {
+  ///商家编号
   late String code;
+
+  ///商家号码
   late String phone;
+
+  ///商家图片
   late List<String> bgUrls;
+
+  ///商家名称
   late String name;
+
+  ///经纬度
   late double onshelfStoreLng;
+
+  ///商家id
   late int id;
+
+  ///经纬度
   late double onshelfStoreLat;
+
+  ///商户用户id
   late int userId;
+
+  ///上架店铺地址
   late String onshelfStoreAddr;
 }
 
+///用户信息
 class OrderInfoUser with JsonConvert<OrderInfoUser> {
+  ///用户头像
   late String headimg;
+
+  ///用户电话
   late String phone;
+
+  ///用户昵称
   late String nickname;
+
+  ///用户Id
   late int id;
 }
 
+///订单关系人（谁分享出来的）
 class OrderInfoVariables with JsonConvert<OrderInfoVariables> {
+  ///ID
   late String id;
+
+  ///订单code
   late String orderCode;
+
+  ///关系人名
   late String keyName;
+
+  ///值
   late String value;
+
+  ///关系code
   late String keyNameEnum;
+
+  ///关系名
   late String keyNameName;
 }
 
+///
 class OrderInfoItems with JsonConvert<OrderInfoItems> {
+  ///子订单号
   late String code;
+
+  ///货源类型
   late String productCode;
+
+  ///货源类型
   late String productTypeCode;
+
+  ///货源名称
   late String productName;
   // late dynamic productDescription;
   // late dynamic productFileUrl;
+  ///货源图片
   late List<String> productFileUrls;
+
+  ///货源类型
   late String sourceType;
   // late dynamic infoJson;
+
+  ///
   late String supplyPrice;
+
+  ///活动code
   late String eventCode;
+
+  ///活动类型
   late String eventTypeCode;
+
+  ///活动标题
   late String eventTitle;
   // late dynamic eventDescription;
   // late dynamic eventFileUrl;
+
+  ///活动图片
   late List<String> eventFileUrls;
+
+  ///数量
   late int num;
+
+  ///价格
   late int totalPrice;
+
+  ///折扣金额
   late int discountsAmount;
+
+  ///SKU名
   late String skuName;
+
+  ///类型
   late String typeCode;
+
+  ///
   late int returnAble;
+
+  ///
   late int damagePrice;
+
+  ///
   late int price;
   // late dynamic afterSale;
+  ///
   late List<OrderInfoItemsCoupons> coupons;
   // late dynamic eventAddress;
   // late dynamic eventLat;
   // late dynamic eventLng;
+  ///
   late int status;
   // late dynamic finishMemo;
+  ///
   late int balanceAmount;
+
+  ///
   late int autoFinishTime;
+
+  ///
   late int payPrice;
 }
 
+///
 class OrderInfoItemsCoupons with JsonConvert<OrderInfoItemsCoupons> {
   late String id;
   late int createdTime;

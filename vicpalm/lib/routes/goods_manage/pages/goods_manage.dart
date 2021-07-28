@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +11,8 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 商品管理
 @GetXRouteGetPage(name: GoodsManagePageKeys.goodsMange)
 class GoodsManagePage extends GetView<dynamic> {
+  final _goodsManageController = Get.put(GoodsManageConroller());
+
   final List<Tab> _appBarList = <Tab>[
     const Tab(
       text: "自卖商品",
@@ -23,6 +26,7 @@ class GoodsManagePage extends GetView<dynamic> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
+        backgroundColor: DSColors.color_F8,
         appBar: AppBar(
           elevation: 0,
           backgroundColor: DSColors.white,
@@ -46,7 +50,7 @@ class GoodsManagePage extends GetView<dynamic> {
             ),
           ),
         ),
-        body: const TabBarView(children: [
+        body: TabBarView(children: [
           GoodsManageList(),
           DSText(
             data: '代理商品',

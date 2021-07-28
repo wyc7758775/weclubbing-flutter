@@ -8,15 +8,10 @@ PODS:
     - AMap3DMap
     - Flutter
   - AMapFoundation (1.6.8)
-<<<<<<< HEAD
-  - AMapLocation (2.6.7):
-    - AMapFoundation (~> 1.6.4)
-=======
   - AMapLocation (2.6.8):
     - AMapFoundation (~> 1.6.4)
   - AMapSearch (7.9.0):
     - AMapFoundation (~> 1.6.6)
->>>>>>> bdb1d083f14239cb6f618cfe1844ca44600f4a42
   - back_to_desktop (0.0.1):
     - Flutter
   - camera (0.0.1):
@@ -79,24 +74,6 @@ PODS:
   - sqflite (0.0.2):
     - Flutter
     - FMDB (>= 2.7.5)
-  - sqlite3 (3.35.5):
-    - sqlite3/common (= 3.35.5)
-  - sqlite3/common (3.35.5)
-  - sqlite3/fts5 (3.35.5):
-    - sqlite3/common
-  - sqlite3/json1 (3.35.5):
-    - sqlite3/common
-  - sqlite3/perf-threadsafe (3.35.5):
-    - sqlite3/common
-  - sqlite3/rtree (3.35.5):
-    - sqlite3/common
-  - sqlite3_flutter_libs (0.0.1):
-    - Flutter
-    - sqlite3 (~> 3.35.4)
-    - sqlite3/fts5
-    - sqlite3/json1
-    - sqlite3/perf-threadsafe
-    - sqlite3/rtree
   - UMAPM (1.2.1)
   - UMCCommon (7.3.0):
     - UMAPM
@@ -113,16 +90,11 @@ PODS:
   - WechatOpenSDK (1.8.7.1)
 
 DEPENDENCIES:
-<<<<<<< HEAD
-  - amap_flutter_location (from `.symlinks/plugins/amap_flutter_location/ios`)
-  - amap_flutter_map (from `.symlinks/plugins/amap_flutter_map/ios`)
-=======
   - AMap3DMap
   - amap_flutter_location (from `.symlinks/plugins/amap_flutter_location/ios`)
   - amap_flutter_map (from `.symlinks/plugins/amap_flutter_map/ios`)
   - AMapLocation
   - AMapSearch
->>>>>>> bdb1d083f14239cb6f618cfe1844ca44600f4a42
   - back_to_desktop (from `.symlinks/plugins/back_to_desktop/ios`)
   - camera (from `.symlinks/plugins/camera/ios`)
   - connectivity (from `.symlinks/plugins/connectivity/ios`)
@@ -144,7 +116,6 @@ DEPENDENCIES:
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
   - sign_in_with_apple (from `.symlinks/plugins/sign_in_with_apple/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
-  - sqlite3_flutter_libs (from `.symlinks/plugins/sqlite3_flutter_libs/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
   - video_player (from `.symlinks/plugins/video_player/ios`)
   - wakelock (from `.symlinks/plugins/wakelock/ios`)
@@ -155,17 +126,13 @@ SPEC REPOS:
     - AMap3DMap
     - AMapFoundation
     - AMapLocation
-<<<<<<< HEAD
-=======
     - AMapSearch
->>>>>>> bdb1d083f14239cb6f618cfe1844ca44600f4a42
     - FMDB
     - HyphenateChat
     - MMKV
     - MMKVCore
     - Reachability
     - Sentry
-    - sqlite3
     - UMAPM
     - UMCCommon
     - UMDevice
@@ -218,8 +185,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/sign_in_with_apple/ios"
   sqflite:
     :path: ".symlinks/plugins/sqflite/ios"
-  sqlite3_flutter_libs:
-    :path: ".symlinks/plugins/sqlite3_flutter_libs/ios"
   url_launcher:
     :path: ".symlinks/plugins/url_launcher/ios"
   video_player:
@@ -234,12 +199,8 @@ SPEC CHECKSUMS:
   amap_flutter_location: 3e33b57f1aad80b0dfb4b399de857a1a9f071e62
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
   AMapFoundation: 32e9a0264ee62f5aa2aaf82bdafdda7985ce09c7
-<<<<<<< HEAD
-  AMapLocation: a46c30d9930d0f3a3bd21139d8f845d10ac3f01d
-=======
   AMapLocation: dad27669c4ca68e395ce7532ff614b7d4d45f7b7
   AMapSearch: 94cff5f6ab7233c1639111e486861ac2acea6d4b
->>>>>>> bdb1d083f14239cb6f618cfe1844ca44600f4a42
   back_to_desktop: 2408d7568af37c6635d49c2d278bde4bebe5bcd5
   camera: 3164201dc344383e62282964016528c4f5a9ad50
   connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
@@ -267,8 +228,6 @@ SPEC CHECKSUMS:
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
   sign_in_with_apple: 34f3f5456a45fd7ac5fb42905e2ad31dae061b4a
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
-  sqlite3: 75da32fd4e3574f6c38566a9f0114cfe792c8db5
-  sqlite3_flutter_libs: aedb7b6ba191f9a052dcef77691cf5d37437431c
   UMAPM: 58a98390bbb593b9d008f16a403ecd6c550229fd
   UMCCommon: 28938e3dbdcfecdd9fba87c75698c7d604c75372
   UMDevice: f9ed639486a73620bc7c800d1657f110df50c3e1

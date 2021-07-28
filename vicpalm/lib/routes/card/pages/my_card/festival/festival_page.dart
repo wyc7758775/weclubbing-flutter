@@ -1,11 +1,15 @@
 import 'dart:math';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/23 11:01
@@ -191,6 +195,16 @@ class _FestivalPageState extends State<FestivalPage>
       actions: editOrDeleteList,
       cancelText: '取消',
       fullWidth: true,
+      onSelect: (item, index) {
+        if (index == 0) {
+          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
+        } else if (index == 1) {
+          DSDialog.show(
+            titleText: '提示',
+            messageText: '是否要删除该名片',
+          );
+        }
+      },
     );
   }
 
@@ -257,215 +271,228 @@ class _FestivalPageState extends State<FestivalPage>
   }
 
   /// 购物面板
-  void handleShoppingPanel() {}
+  void handleShoppingPanel() {
+    showBarModalBottomSheet<dynamic>(
+      expand: true,
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => ShoppingPanelPage(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-          image: DecorationImage(
-        image: NetworkImage(CardCommon.imgUrlOne),
-        fit: BoxFit.cover,
-      )),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          elevation: 0,
+    return SizedBox.expand(
+      child: Container(
+        decoration: const BoxDecoration(
+            image: DecorationImage(
+          image: NetworkImage(CardCommon.imgUrlOne),
+          fit: BoxFit.cover,
+        )),
+        child: Scaffold(
           backgroundColor: Colors.transparent,
-          title: const Text(
-            "智能名片",
-            style: TextStyle(
-              fontSize: 16,
+          appBar: AppBar(
+            elevation: 0,
+            backgroundColor: Colors.transparent,
+            title: const Text(
+              "智能名片",
+              style: TextStyle(
+                fontSize: 16,
+              ),
             ),
-          ),
-          actions: [
-            GestureDetector(
-              onTap: () {},
-              child: Container(
-                alignment: Alignment.center,
-                padding: const EdgeInsets.only(
-                  right: 16,
-                ),
-                child: DSTouchable(
-                  onPress: handleEditOrDelete,
-                  child: DSText(
-                    data: "编辑/删除",
-                    style: TextStyle(
-                      color: DSColors.white,
+            actions: [
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.only(
+                    right: 16,
+                  ),
+                  child: DSTouchable(
+                    onPress: handleEditOrDelete,
+                    child: DSText(
+                      data: "编辑/删除",
+                      style: TextStyle(
+                        color: DSColors.white,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-        body: SizedBox(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              transformMethodView(
-                animation: _animation.value,
-                widget: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: MediaQuery.of(context).size.width - 40,
-                      height: MediaQuery.of(context).size.height - 300,
-                      color: Colors.white,
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        alignment: Alignment.center,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 50),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                Column(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: const [
-                                        DSText(
-                                          data: "韦斌",
-                                          style: TextStyle(
-                                            fontSize: 20,
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 10,
-                                        ),
-                                        DSText(data: "软件开发工程师"),
-                                      ],
-                                    ),
-                                    const Padding(
-                                      padding: EdgeInsets.only(
-                                        top: 10,
-                                      ),
-                                      child: DSText(
-                                        data: "广西掌胜科技集团有限公司",
-                                        style: TextStyle(
-                                          color: Colors.blue,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Image.network(
-                                  CardCommon.imgUrlTwo,
-                                  width: 250,
-                                  height: 250,
-                                  fit: BoxFit.fill,
-                                ),
-                                const Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 15,
-                                  ),
-                                  child: DSText(
-                                    data:
-                                        "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
-                                    maxLines: 2,
-                                    style: TextStyle(
-                                      height: 2,
-                                    ),
-                                  ),
-                                ),
-                                pressFlipView(),
-                              ],
-                            ),
-                          ),
-                          avatarView(),
-                        ],
-                      ),
-                    ),
-                    iconView(),
-                  ],
-                ),
-              ),
-              transformMethodView(
-                animation: _animation1.value,
-                widget: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: MediaQuery.of(context).size.width - 40,
-                      height: MediaQuery.of(context).size.height - 300,
-                      color: Colors.white,
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        alignment: Alignment.center,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 50),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                Column(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: const [
-                                        DSText(
-                                          data: "韦斌",
-                                          style: TextStyle(
-                                            fontSize: 20,
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 10,
-                                        ),
-                                        DSText(data: "软件开发工程师"),
-                                      ],
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        top: 10,
-                                      ),
-                                      child: DSText(
-                                        data: "广西掌胜科技集团有限公司",
-                                        style: TextStyle(
-                                          color: DSColors.blue,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                listItemView(title: "电话", text: "18593996892"),
-                                listItemView(title: "微信", text: "18594999999"),
-                                listItemView(
-                                    title: "地址",
-                                    text:
-                                        "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
-                                listItemView(
-                                    title: "签名",
-                                    text:
-                                        "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
-                                pressFlipView(),
-                              ],
-                            ),
-                          ),
-                          avatarView(),
-                        ],
-                      ),
-                    ),
-                    iconView(),
-                  ],
-                ),
-              ),
-              const Positioned(
-                top: 10,
-                right: 20,
-                child: PlayMusicItemPage(),
-              ),
             ],
+          ),
+          body: SizedBox(
+            width: MediaQuery.of(context).size.width,
+            height: MediaQuery.of(context).size.height,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                transformMethodView(
+                  animation: _animation.value,
+                  widget: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: MediaQuery.of(context).size.width - 40,
+                        height: MediaQuery.of(context).size.height - 300,
+                        color: Colors.white,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          alignment: Alignment.center,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 50),
+                              child: Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: const [
+                                          DSText(
+                                            data: "韦斌",
+                                            style: TextStyle(
+                                              fontSize: 20,
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          DSText(data: "软件开发工程师"),
+                                        ],
+                                      ),
+                                      const Padding(
+                                        padding: EdgeInsets.only(
+                                          top: 10,
+                                        ),
+                                        child: DSText(
+                                          data: "广西掌胜科技集团有限公司",
+                                          style: TextStyle(
+                                            color: Colors.blue,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Image.network(
+                                    CardCommon.imgUrlTwo,
+                                    width: 250,
+                                    height: 250,
+                                    fit: BoxFit.fill,
+                                  ),
+                                  const Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 15,
+                                    ),
+                                    child: DSText(
+                                      data:
+                                          "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
+                                      maxLines: 2,
+                                      style: TextStyle(
+                                        height: 2,
+                                      ),
+                                    ),
+                                  ),
+                                  pressFlipView(),
+                                ],
+                              ),
+                            ),
+                            avatarView(),
+                          ],
+                        ),
+                      ),
+                      iconView(),
+                    ],
+                  ),
+                ),
+                transformMethodView(
+                  animation: _animation1.value,
+                  widget: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: MediaQuery.of(context).size.width - 40,
+                        height: MediaQuery.of(context).size.height - 300,
+                        color: Colors.white,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          alignment: Alignment.center,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 50),
+                              child: Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  Column(
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: const [
+                                          DSText(
+                                            data: "韦斌",
+                                            style: TextStyle(
+                                              fontSize: 20,
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          DSText(data: "软件开发工程师"),
+                                        ],
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: 10,
+                                        ),
+                                        child: DSText(
+                                          data: "广西掌胜科技集团有限公司",
+                                          style: TextStyle(
+                                            color: DSColors.blue,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  listItemView(
+                                      title: "电话", text: "18593996892"),
+                                  listItemView(
+                                      title: "微信", text: "18594999999"),
+                                  listItemView(
+                                      title: "地址",
+                                      text:
+                                          "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
+                                  listItemView(
+                                      title: "签名",
+                                      text:
+                                          "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
+                                  pressFlipView(),
+                                ],
+                              ),
+                            ),
+                            avatarView(),
+                          ],
+                        ),
+                      ),
+                      iconView(),
+                    ],
+                  ),
+                ),
+                const Positioned(
+                  top: 10,
+                  right: 20,
+                  child: PlayMusicItemPage(),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -476,5 +503,36 @@ class _FestivalPageState extends State<FestivalPage>
   void dispose() {
     _animationController.dispose();
     super.dispose();
+  }
+}
+
+class ModalInsideModal extends StatelessWidget {
+  final bool reverse;
+
+  const ModalInsideModal({Key? key, this.reverse = false}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+        child: CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        leading: Container(),
+        middle: Text('Modal Page'),
+      ),
+      child: ListView(
+        reverse: reverse,
+        shrinkWrap: true,
+        // controller: ModalScrollController.of(context),
+        physics: ClampingScrollPhysics(),
+        children: ListTile.divideTiles(
+            context: context,
+            tiles: List.generate(
+              100,
+              (index) => ListTile(
+                title: Text('Item $index'),
+              ),
+            )).toList(),
+      ),
+    ));
   }
 }

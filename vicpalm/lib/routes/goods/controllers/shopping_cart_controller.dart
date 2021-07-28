@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -15,13 +15,13 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   final _userController = UserController();
 
   ///购物车信息
-  final _cartList = ShoppingCartResponse(true, '', '', <Data>[]).obs;
+  final _cartList = <ShoppingCartEntity>[].obs;
 
   ///取值
-  ShoppingCartResponse get cartList => _cartList.value;
+  List<ShoppingCartEntity> get cartList => _cartList;
 
   ///赋值
-  set cartList(ShoppingCartResponse shoppingCartResponse) {
+  set cartList(List<ShoppingCartEntity> shoppingCartResponse) {
     _cartList(shoppingCartResponse);
   }
 
@@ -80,12 +80,12 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     }
 
     ///初始化列表
-    for (int i = 0; i < cartList.data!.length; i++) {
+    for (int i = 0; i < cartList.length; i++) {
       final List<bool> list = [];
-      final List<Items> itemsList = [];
-      for (int j = 0; j < cartList.data![i].count!; j++) {
+      final List<ShoppingCartItems> itemsList = [];
+      for (int j = 0; j < cartList[i].count!; j++) {
         list.add(false);
-        itemsList.add(cartList.data![i].items![j]);
+        itemsList.add(cartList[i].items[j]);
       }
       final Map<String, Object> temp = {
         "tag": false,
@@ -105,7 +105,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
       final list = map['list']! as List<bool>;
       for (int j = 0; j < list.length; j++) {
         if (list[j]) {
-          final itemList = map['items']! as List<Items>;
+          final itemList = map['items']! as List<ShoppingCartItems>;
           ids.add(itemList[j].id!);
         }
       }
@@ -139,7 +139,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
         final List itemTag = map['list']! as List;
         final List item = map['items']! as List;
         if (itemTag[j] as bool) {
-          final Items items = item[j]! as Items;
+          final ShoppingCartItems items = item[j]! as ShoppingCartItems;
           price += items.price! * int.parse(items.num!);
         }
       }
@@ -166,7 +166,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ///更改数量
   void changeNum(String number, int index, int i) {
     final map = _dataList[index];
-    final itemList = map['items']! as List<Items>;
+    final itemList = map['items']! as List<ShoppingCartItems>;
     itemList[i].num = number;
     _price(howMuch());
   }

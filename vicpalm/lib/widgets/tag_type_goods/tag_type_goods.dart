@@ -87,7 +87,7 @@ class TagTypeGoods extends StatelessWidget {
     if (goodsPay == null) {
       return const SizedBox.shrink();
     }
-    Map<String, String> titleName = {
+    final Map<String, String> titleName = {
       'discount': '分享打折',
       'universalRebate': '全民赚佣',
       'inreward': '名片商城',

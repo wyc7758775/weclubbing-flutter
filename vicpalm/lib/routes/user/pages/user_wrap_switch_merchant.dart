@@ -1,14 +1,21 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/grid_title.dart';
 import 'package:flutter/material.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+
+import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 
 /// 切换名片企业及其对应的客户数据
 class SwitchMarchant extends StatelessWidget {
   ///
-  const SwitchMarchant({
+  final _userBaseControll = Get.put(UserController());
+
+  ///
+  SwitchMarchant({
     Key? key,
     this.onPressSwtichMerchant,
   }) : super(
@@ -149,7 +156,7 @@ class SwitchMarchant extends StatelessWidget {
         title: '客户数据',
         subName: '查看所有数据',
         handlePressSubName: () {
-          // _userBaseControll.handlePress('客户数据');
+          _userBaseControll.handlePress('客户数据');
         },
         isShowMarginTop: false,
         isShowTopBorder: false,

@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -280,7 +281,7 @@ class _HomeTabPageState extends State<HomeTabPage>
     final List<Color> colors = [
       DSColors.color_7EA4FC,
       DSColors.color_5ABDFF,
-      DSColors.color_FFC637
+      DSColors.color_FFB74D
     ];
     final List<String> titles = ["掌创推荐", "企业招聘", "企业排名"];
     final List<String> subTitles = ["精选推荐", "招兵买马", "TOP展示"];
@@ -422,7 +423,7 @@ class _HomeTabPageState extends State<HomeTabPage>
           ),
           DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+              Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
             },
             child: Container(
               height: 87,

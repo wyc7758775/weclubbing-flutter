@@ -26,4 +26,10 @@ class CardPageKeys {
 
   /// 贺卡名片
   static const String festival = '/festival';
+
+  /// 选择名片模板
+  static const String chooseCardTemplate = '/chooseCardTemplate';
+
+  /// 编辑名片
+  static const String editCard = '/editCard';
 }
