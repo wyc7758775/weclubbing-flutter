@@ -12,4 +12,6 @@ class OrderPageKeys {
   /// 下单
   static const String orderMake = '/orderMake';
 
+  /// 订单物流
+  static const String orderLogistics = '/OrderLogistics';
 }
