@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_response.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -19,7 +20,7 @@ abstract class ShoppingCartApis {
 
   /// 获取购物车
   @GET("/order/cart/listCart")
-  Future<ShoppingCartResponse> getCartList(
+  Future<ApiClientResult<List<ShoppingCartEntity>>> getCartList(
     //用户id
     @Query("_spi") String _spi,
   );

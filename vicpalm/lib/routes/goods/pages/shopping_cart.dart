@@ -132,7 +132,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                             borderRadius: BorderRadius.circular(5),
                             image: DecorationImage(
                                 image: NetworkImage(_shoppingCartController
-                                    .cartList.data![index].storePic!),
+                                    .cartList[index].storePic!),
                                 fit: BoxFit.cover //铺满全屏
                                 ),
                           ),
@@ -143,7 +143,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                         Flexible(
                           child: DSText(
                             data: _shoppingCartController
-                                .cartList.data![index].storeName,
+                                .cartList[index].storeName,
                             style: const TextStyle(fontSize: 12),
                           ),
                         ),
@@ -286,10 +286,9 @@ class _ShoppingCartState extends State<ShoppingCart> {
     late int num;
     late double price;
     try {
-      num = int.parse(
-          _shoppingCartController.cartList.data![index].items![i].num!);
-      price = _shoppingCartController.cartList.data![index].items![i].price!
-          .toDouble();
+      num = int.parse(_shoppingCartController.cartList[index].items![i].num!);
+      price =
+          _shoppingCartController.cartList[index].items![i].price!.toDouble();
       price = price / 100;
     } catch (e) {
       e.printError();
@@ -306,7 +305,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
               borderRadius: BorderRadius.circular(10),
               image: DecorationImage(
                   image: NetworkImage(_shoppingCartController
-                      .cartList.data![index].items![i].eventFileJson!),
+                      .cartList[index].items![i].eventFileJson!),
                   fit: BoxFit.cover //铺满全屏
                   ),
             ),
@@ -321,7 +320,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                   height: 25,
                   child: Text(
                     _shoppingCartController
-                        .cartList.data![index].items![i].eventName!,
+                        .cartList[index].items![i].eventName!,
                     style: const TextStyle(fontSize: 12),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -331,7 +330,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                     const SizedBox(width: 10),
                     DSText(
                       data: _shoppingCartController
-                          .cartList.data![index].items![i].skuName,
+                          .cartList[index].items![i].skuName,
                       style: _skuTextStyle(),
                     ),
                   ],
@@ -356,7 +355,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                       value: num,
                       min: 1,
                       max: _shoppingCartController
-                          .cartList.data![index].items![i].stock!
+                          .cartList[index].items![i].stock!
                           .toDouble(),
                       maxMsg: '库存不足',
                       width: 90,
@@ -375,12 +374,12 @@ class _ShoppingCartState extends State<ShoppingCart> {
                       width: 10,
                     ),
                     getTag(_shoppingCartController
-                        .cartList.data![index].items![i].productTypeCodeName!),
+                        .cartList[index].items![i].productTypeCodeName!),
                     const SizedBox(
                       width: 10,
                     ),
                     getTag(_shoppingCartController
-                        .cartList.data![index].items![i].typeName!),
+                        .cartList[index].items![i].typeName!),
                   ],
                 ),
               ],
