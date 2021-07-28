@@ -1,11 +1,20 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
 import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+
+@GetXRouteGetPage(name: OrderPageKeys.orderList, binding: OrderListBinding)
 
 /// 订单列表
 class OrderList extends StatefulWidget {
@@ -21,13 +30,22 @@ class _OrderListState extends State<OrderList>
   late TabController _tabController;
   final List<String> titles = ["全部", "待支付", "待核销", "待发货", "待收货"];
 
-  final _orderController = Get.put(OrderController());
+  final _orderController = Get.find<OrderController>();
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     _tabController = TabController(length: titles.length, vsync: this);
+
+    _tabController.addListener(() {
+      _orderController.tabIndex;
+    });
+    getData();
+  }
+
+  Future<void> getData() async {
+    _orderController.getAllList();
   }
 
   @override
@@ -106,13 +124,12 @@ class _OrderListState extends State<OrderList>
         () => ListView.builder(
           itemCount: _orderController.orderList.length,
           itemBuilder: (BuildContext context, int index) {
+            final OrderInfoEntity entity = _orderController.orderList[index];
             return DSTouchable(
                 onPress: () {
-                  // Get.to<dynamic>(OrderDetails());
-                  _orderController
-                      .finish(_orderController.orderList[index].code);
+                  Get.to<dynamic>(OrderDetails());
                 },
-                child: const OrderItem());
+                child: OrderItem(order: entity));
           },
         ),
       ),
@@ -129,10 +146,34 @@ class _OrderListState extends State<OrderList>
 /// 订单项
 class OrderItem extends StatelessWidget {
   ///
-  const OrderItem({Key? key}) : super(key: key);
+  const OrderItem({Key? key, required this.order}) : super(key: key);
+
+  ///
+  final OrderInfoEntity order;
 
   @override
   Widget build(BuildContext context) {
+    final OrderInfoItems items = order.items[0];
+
+    final Map _goodsImages = json.decode(
+      items.productFileUrls[0].toString(),
+    ) as Map;
+    final List images = _goodsImages["illustration"] as List;
+
+    final String companyImage = order.onshelfStore.bgUrls[0];
+    final String companyName = order.onshelfStore.name;
+    final String goodsImage = images[0].toString();
+    final String goodsName = items.productName;
+    final String goodsSku = items.skuName;
+    final String num = items.num.toString();
+    final String price = (items.price / 100).toDouble().toString();
+    final String subtotal = (items.totalPrice / 100).toDouble().toString();
+    final String total = (order.totalPrice / 100).toDouble().toString();
+    final String count = order.count.toString();
+    final String carriage = order.carriage == 0
+        ? "包邮"
+        : (order.carriage / 100).toDouble().toString();
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       margin: const EdgeInsets.only(bottom: 10),
@@ -150,7 +191,7 @@ class OrderItem extends StatelessWidget {
                 ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(6)),
                   child: Image.network(
-                    "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                    companyImage,
                     width: 20,
                     height: 20,
                     fit: BoxFit.cover,
@@ -160,7 +201,7 @@ class OrderItem extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: DSText(
-                      data: "掌创推荐",
+                      data: companyName,
                       style: TextStyle(fontSize: 15, color: DSColors.black),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -179,7 +220,7 @@ class OrderItem extends StatelessWidget {
                 ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                   child: Image.network(
-                    "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                    goodsImage,
                     width: 100,
                     height: 100,
                     fit: BoxFit.cover,
@@ -199,7 +240,7 @@ class OrderItem extends StatelessWidget {
                             children: [
                               Expanded(
                                   child: DSText(
-                                data: "疼讯公司 - 虚拟货币",
+                                data: goodsName,
                                 style: TextStyle(
                                     fontSize: 14, color: DSColors.black3),
                                 maxLines: 2,
@@ -209,7 +250,7 @@ class OrderItem extends StatelessWidget {
                                 width: 40,
                               ),
                               DSText(
-                                data: "￥18.66",
+                                data: "￥$price",
                                 style: TextStyle(
                                     fontSize: 14, color: DSColors.black3),
                               ),
@@ -222,12 +263,12 @@ class OrderItem extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               DSText(
-                                data: "20币(个)",
+                                data: goodsSku,
                                 style: TextStyle(
                                     fontSize: 14, color: DSColors.black9),
                               ),
                               DSText(
-                                data: "X1",
+                                data: "X$num",
                                 style: TextStyle(
                                     fontSize: 14, color: DSColors.black9),
                               ),
@@ -283,14 +324,14 @@ class OrderItem extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 DSText(
-                  data: "共1件",
+                  data: "共$count件",
                   style: TextStyle(fontSize: 14, color: DSColors.black9),
                 ),
                 const SizedBox(
                   width: 10,
                 ),
                 DSText(
-                  data: "运费：包邮",
+                  data: "运费：$carriage",
                   style: TextStyle(fontSize: 14, color: DSColors.black9),
                 ),
                 const SizedBox(
@@ -303,7 +344,7 @@ class OrderItem extends StatelessWidget {
                       style: TextStyle(fontSize: 14, color: DSColors.black9),
                     ),
                     DSText(
-                      data: "￥18.66",
+                      data: "￥$total",
                       style:
                           TextStyle(fontSize: 16, color: DSColors.color_FF6300),
                     )

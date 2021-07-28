@@ -111,7 +111,7 @@ class MemberDetailsHeader extends StatelessWidget {
                     SizedBox(width: 8,),
                     Container(
                       decoration: BoxDecoration(
-                          color: memberType == MemberType.CareerPartner
+                          color: memberType == MemberType.CareerPartner||memberType == MemberType.Agent
                               ? Color(0xff2E6DFF)
                               : Color(0xff5ABDFF), // 底色
                           border: Border.all(
@@ -130,12 +130,12 @@ class MemberDetailsHeader extends StatelessWidget {
                             ),
                           ]),
                       alignment: Alignment.center,
-                      width: memberType==MemberType.Customer?0:72,
+                      width: memberType==MemberType.Customer?0:memberType==MemberType.Agent?48:72,
                       height: memberType==MemberType.Customer?0:20,
                       child: DSText(
                           data: memberType == MemberType.CareerPartner
                               ? "事业合伙人"
-                              : "共享合伙人",
+                              :memberType==MemberType.Agent?"代理商":memberType==MemberType.SharesPartner?"共享合伙人":"",
                           style: TextStyle(color: Colors.white, fontSize: 12),
                           textAlign: TextAlign.center))],
                 ),

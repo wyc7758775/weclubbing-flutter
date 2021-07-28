@@ -54,14 +54,33 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         titleText: '消息',
         showLeading: false,
       ),
-      body: DSList<IMConversationEntity>.list(
-        listController: _imController.conversationListController,
-        cacheable: false,
-        firstRefreshWidget: const SizedBox.shrink(),
-        frameRenderingPlaceholderBuilder: _placeholderBuilder,
-        requestNetworkData: _imController.getConversations,
-        itemBuilder: _itemBuilder,
-      ),
+      body: Obx(() {
+        final _conversations = _imController.conversations;
+        final _slivers = <Widget>[];
+        final _len = _conversations.length;
+        for (var index = 0; index < _len; index++) {
+          if (_conversations[index].id != null &&
+              _conversations[index].conversation != null) {
+            _slivers.add(
+              SliverToBoxAdapter(
+                child: _itemBuilder(_conversations[index], index),
+              ),
+            );
+          }
+        }
+        return DSRefresher.custom(
+          slivers: _slivers,
+          onRefresh: _imController.getConversations,
+        );
+      }),
+      // DSList<IMConversationEntity>.list(
+      //   listController: _imController.conversationListController,
+      //   cacheable: false,
+      //   firstRefreshWidget: const SizedBox.shrink(),
+      //   frameRenderingPlaceholderBuilder: _placeholderBuilder,
+      //   requestNetworkData: _imController.getConversations,
+      //   itemBuilder: _itemBuilder,
+      // ),
     );
   }
 
@@ -71,12 +90,8 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     }
 
     return DSCell(
-      // center: true,
       leftIconWidget: _getLeft(item),
       titleWidget: _getContent(item),
-      // title: _getTitle(item),
-      // label: _getLabel(item),
-      // value: _getTime(item),
     );
   }
 

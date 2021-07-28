@@ -5,6 +5,8 @@ class CustomerDataPageKeys {
   static const String customerData = '/CustomerData';
   /// 客户数据详情页面
   static const String customerDetails = '/CustomerDetails';
+  /// 客户数据详情页面记录列表
+  static const String customerDetailsRecord = '/CustomerDetailsRecord';
 
 
 }

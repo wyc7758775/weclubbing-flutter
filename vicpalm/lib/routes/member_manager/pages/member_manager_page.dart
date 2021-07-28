@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/agent_details/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
@@ -183,9 +184,9 @@ class MemberManagerPage extends GetView<dynamic> {
 
             SliverToBoxAdapter(
               child: Container(
-                height: 120,
-                color: Colors.green,
-                child: Text('FotterView',style: TextStyle(color: Colors.red,fontSize: 20),),
+                height: 30,
+                // color: Colors.green,
+                child: Text('',style: TextStyle(color: Colors.red,fontSize: 20),),
               ),
             ),
 
@@ -267,10 +268,13 @@ class MemberManagerPage extends GetView<dynamic> {
 
 // 列表项
   Widget _buildListItemAgent(BuildContext context, int index) {
-    return MemberCell(
-      cell_index: index,
-      memberType: MemberType.Agent,
-      borderRadius: 0,
+    return GestureDetector(
+      onTap: (){Get.toNamed<dynamic>(AgentDetailsPageKeys.agentDetails);},
+      child: MemberCell(
+        cell_index: index,
+        memberType: MemberType.Agent,
+        borderRadius: 0,
+      ),
     );
   }
 

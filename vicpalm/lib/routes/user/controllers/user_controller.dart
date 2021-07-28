@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:flutter/widgets.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';

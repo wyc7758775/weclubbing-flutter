@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/repositories/repositories.dart';
@@ -69,5 +70,21 @@ mixin OrderService {
     } catch (e) {
       Logger().error(e);
     }
+  }
+
+  ///search
+  Future<LogisticsEntity> getLogisticsInformation(String num) async {
+    late LogisticsEntity logisticsEntity;
+    try {
+      final _result = await _orderRepository.search(num);
+      if (_result.result) {
+        logisticsEntity = _result.data!;
+      } else {
+        logisticsEntity = LogisticsEntity();
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return logisticsEntity;
   }
 }

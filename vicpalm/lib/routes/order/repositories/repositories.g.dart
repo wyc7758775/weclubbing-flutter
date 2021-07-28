@@ -91,6 +91,21 @@ class _OrderApis implements OrderApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<LogisticsEntity>> search(num) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'num': num};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<LogisticsEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/tracking/search',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<LogisticsEntity>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
