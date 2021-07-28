@@ -85,7 +85,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
       final List<ShoppingCartItems> itemsList = [];
       for (int j = 0; j < cartList[i].count!; j++) {
         list.add(false);
-        itemsList.add(cartList[i].items![j]);
+        itemsList.add(cartList[i].items[j]);
       }
       final Map<String, Object> temp = {
         "tag": false,

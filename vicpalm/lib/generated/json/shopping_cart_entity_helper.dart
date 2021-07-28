@@ -29,7 +29,7 @@ Map<String, dynamic> shoppingCartEntityToJson(ShoppingCartEntity entity) {
   data['storeName'] = entity.storeName;
   data['storePic'] = entity.storePic;
   data['count'] = entity.count;
-  data['items'] = entity.items?.map((v) => v.toJson()).toList();
+  data['items'] = entity.items.map((v) => v.toJson()).toList();
   return data;
 }
 
