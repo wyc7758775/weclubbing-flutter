@@ -59,7 +59,7 @@ class DSColors {
   static late Color _color_5ABDFF;
 
   ///
-  static late Color _color_FFC637;
+  static late Color _color_FFB74D;
 
   ///
   static late Color _color_F5;
@@ -96,6 +96,9 @@ class DSColors {
 
   ///
   static late Color _color_F8CA93;
+
+  ///
+  static late Color _color_D8;
 
   ///
 
@@ -147,8 +150,8 @@ class DSColors {
   static Color get color_5ABDFF =>
       !isDark() ? const Color(0xff5ABDFF) : const Color(0xff5ABDFF);
 
-  static Color get color_FFC637 =>
-      !isDark() ? const Color(0xffFFC637) : const Color(0xffFFC637);
+  static Color get color_FFB74D =>
+      !isDark() ? const Color(0xffFFB74D) : const Color(0xffFFB74D);
 
   static Color get color_F8CA93 =>
       !isDark() ? const Color(0xffF8CA93) : const Color(0xffF8CA93);
@@ -183,6 +186,9 @@ class DSColors {
 
   static Color get color_F2 =>
       !isDark() ? const Color(0xffF2F2F2) : const Color(0xff0D0D0D);
+
+  static Color get color_D8 =>
+      !isDark() ? const Color(0xffD8D8D8) : const Color(0xff383838);
 
   static Color get green => !isDark() ? Colors.green : Colors.green;
 }

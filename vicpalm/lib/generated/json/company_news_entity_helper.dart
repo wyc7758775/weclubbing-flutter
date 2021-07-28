@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 
 companyNewsFromJson(CompanyNews data, Map<String, dynamic> json) {
 	if (json['orderKey'] != null) {
@@ -112,7 +113,7 @@ companyNewsListFromJson(CompanyNewsList data, Map<String, dynamic> json) {
 		data.merchantCode = json['merchantCode'].toString();
 	}
 	if (json['merchant'] != null) {
-		data.merchant = json['merchant'];
+		data.merchant = CompanyInfoMerchant().fromJson(json['merchant']);
 	}
 	if (json['type'] != null) {
 		data.type = json['type'].toString();
@@ -162,7 +163,7 @@ companyNewsListFromJson(CompanyNewsList data, Map<String, dynamic> json) {
 		data.action = json['action'];
 	}
 	if (json['params'] != null) {
-		data.params = json['params'];
+		data.params = json['params'].toString();
 	}
 	if (json['eventCodes'] != null) {
 		data.eventCodes = json['eventCodes'].toString();
@@ -272,7 +273,7 @@ Map<String, dynamic> companyNewsListToJson(CompanyNewsList entity) {
 	data['modifiedTime'] = entity.modifiedTime;
 	data['status'] = entity.status;
 	data['merchantCode'] = entity.merchantCode;
-	data['merchant'] = entity.merchant;
+	data['merchant'] = entity.merchant.toJson();
 	data['type'] = entity.type;
 	data['typeName'] = entity.typeName;
 	data['liveMerchantInfo'] = entity.liveMerchantInfo;

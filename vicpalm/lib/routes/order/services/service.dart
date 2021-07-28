@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/repositories/repositories.dart';
 
 /// 数据层服务
@@ -17,5 +19,55 @@ mixin OrderService {
       Logger().error(e);
     }
     return orderInfoEntity;
+  }
+
+  ///获取所有订单列表
+  Future<List<OrderInfoEntity>> getAllOrderList(
+    String userId,
+    String page,
+    String keyword, [
+    String? statuses,
+    String? status,
+    String? statusCode,
+  ]) async {
+    late ApiClientResult<OrderListResponseEntity> _result;
+    try {
+      _result = await _orderRepository.getOrderList(
+        userId,
+        page,
+        '10',
+        statuses,
+        status,
+        statusCode,
+        keyword,
+      );
+    } catch (e) {
+      Logger().error(e);
+    }
+    if (_result.data!.xList.isNotEmpty) {
+      return _result.data!.xList;
+    } else {
+      return [];
+    }
+  }
+
+  ///获取订单详情
+  Future<void> delOrderByCode(String userId, String orderCodes) async {
+    try {
+      final _result = await _orderRepository.cancelOrder(userId, orderCodes);
+      Logger().error(_result.message);
+    } catch (e) {
+      Logger().error(e);
+    }
+  }
+
+  ///客户订完完成
+  Future<void> finishOrder(String userId, String orderCodes) async {
+    try {
+      final _result = await _orderRepository.finish(userId, orderCodes);
+      Logger().error(_result.message);
+    } catch (e) {
+      Logger().error(e);
+    }
   }
 }
