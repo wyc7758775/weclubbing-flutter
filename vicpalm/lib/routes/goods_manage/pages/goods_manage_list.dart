@@ -1,16 +1,16 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list_item.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view_item.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 /// 商品列表
 class GoodsManageList extends StatefulWidget {
-  /// 初始化
-  const GoodsManageList({Key? key}) : super(key: key);
-
   @override
   _GoodsManageListState createState() => _GoodsManageListState();
 }
@@ -20,6 +20,7 @@ class _GoodsManageListState extends State<GoodsManageList>
   late TabController _tabController;
 
   /// 控制器
+  final _goodsManageController = Get.put(GoodsManageConroller());
 
   static const _tabs1 = [
     DSTabViewItem(
@@ -65,10 +66,9 @@ class _GoodsManageListState extends State<GoodsManageList>
           children: [
             _buildGoodsStatusTag(),
             _buildGoodsTypeTag(),
-            // Stack(
-            //   children: [],
-            // ),
-            _buildList(context),
+            Expanded(
+              child: _buildList(context),
+            )
           ],
         ),
         _buildMainButton(context),
@@ -117,13 +117,13 @@ class _GoodsManageListState extends State<GoodsManageList>
 
   /// 商品列表
   Widget _buildList(BuildContext context) {
-    return Expanded(
-        child: ListView.builder(
-      shrinkWrap: true,
-      itemBuilder: (BuildContext context, int index) {
-        return const GoodsManageItem();
-      },
-    ));
+    return DSList<GoodsManageReponseList>.list(
+        frameRendering: false,
+        cacheable: false,
+        requestNetworkData: _goodsManageController.getShelfGoods,
+        itemBuilder: (GoodsManageReponseList? item, int index) {
+          return const GoodsManageItem();
+        });
   }
 
   /// 新增自卖商品或者从货源中选择

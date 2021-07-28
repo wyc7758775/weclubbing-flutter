@@ -30,7 +30,7 @@ abstract class GoodsManageApis {
     @Query("pageLimit") int pageLimit,
 
     /// 商品状态
-    @Query("statuses") String statuses,
+    @Query("statuses") String? statuses,
 
     /// 自己的企业Code，但是如果是授权的小伙子的话，就用permissionCode
     @Query("storeCode") String storeCode,
@@ -39,6 +39,6 @@ abstract class GoodsManageApis {
     @Query("productStoreCode") String productStoreCode,
 
     /// 是否是草稿箱的商品
-    @Query("draft") String draft,
+    @Query("draft") int draft,
   );
 }

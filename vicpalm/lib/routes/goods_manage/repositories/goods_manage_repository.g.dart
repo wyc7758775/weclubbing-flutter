@@ -25,6 +25,7 @@ class _GoodsManageApis implements GoodsManageApis {
       r'productStoreCode': productStoreCode,
       r'draft': draft
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<GoodsManageReponseData>>(

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/repositories/goods_manage_repository.dart';
@@ -8,19 +10,21 @@ mixin GoodsManageService {
   final _goodsManageRepository = GoodsManageRepository();
 
   /// 获取自卖商品列表的数据
-  Future<GoodsManageReponseData?> getStorePageByFilter({
-    int pageIndex = 1,
-    int pageLimit = 20,
-    String storeCode = '6',
-  }) async {
+  Future<GoodsManageReponseData?> getStorePageByFilter(
+      int pageIndex,
+      int pageLimit,
+      String statuses,
+      String storeCode,
+      String productStoreCode,
+      int draft) async {
     try {
       final _result = await _goodsManageRepository.getStorePage(
         pageIndex,
         pageLimit,
-        '',
+        statuses,
         storeCode,
-        '',
-        '',
+        productStoreCode,
+        draft,
       );
       if (_result.isDataValid) {
         return _result.data!;
