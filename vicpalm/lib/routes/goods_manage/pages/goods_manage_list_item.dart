@@ -166,7 +166,7 @@ class GoodsManageItem extends StatelessWidget {
   /// 5. 功能按钮 编辑 - 更多 - 上下架 - 销售量
   Widget _buildOptions() {
     return Container(
-      padding: EdgeInsets.fromLTRB(16, 8, 0, 16),
+      padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -183,10 +183,46 @@ class GoodsManageItem extends StatelessWidget {
               const SizedBox(
                 width: 8,
               ),
-              DSButton(
-                text: "更多",
-                plain: true,
-                onPress: () {},
+              DSPopoverButton(
+                allowClick: true,
+                direction: DSPopoverDirection.top,
+                popoverBuilder: (context) {
+                  void onPress(String key) {
+                    // ignore: avoid_print
+                    print(key);
+                  }
+
+                  return DSPopoverActions(
+                    children: <Widget>[
+                      DSPopoverAction(
+                        icon: Icons.add,
+                        text: '复制发布',
+                        onPress: () => onPress('复制发布'),
+                      ),
+                      DSPopoverAction(
+                        icon: Icons.edit,
+                        text: '上架商品',
+                        onPress: () => onPress('上架商品'),
+                      ),
+                      DSPopoverAction(
+                        icon: Icons.edit,
+                        text: '删除商品',
+                        onPress: () => onPress('删除商品'),
+                      ),
+                    ],
+                  );
+                },
+                builder: (_, show) => DSButton(
+                  text: '更多',
+                  onPress: show,
+                ),
+                activeBuilder: (_, show) => DSButton(
+                  text: '更多',
+                  onPress: show,
+                ),
+              ),
+              const SizedBox(
+                width: 8,
               )
             ],
           )

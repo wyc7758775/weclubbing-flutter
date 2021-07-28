@@ -11,7 +11,6 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 @GetXRouteGetPage(name: OrderPageKeys.orderMake, binding: OrderTakeBinding)
-
 /// 下单
 class OrderTake extends StatefulWidget {
   /// 构造
@@ -343,7 +342,7 @@ class _OrderTakeState extends State<OrderTake> {
                   DSText(
                     data: "￥10.00",
                     style:
-                        TextStyle(color: DSColors.color_FFC637, fontSize: 14),
+                        TextStyle(color: DSColors.color_FFB74D, fontSize: 14),
                   ),
                 ],
               ),
@@ -398,13 +397,13 @@ class _OrderTakeState extends State<OrderTake> {
                 children: [
                   DSText(
                     data: "￥",
-                    style: TextStyle(fontSize: 8, color: DSColors.color_FFC637),
+                    style: TextStyle(fontSize: 8, color: DSColors.color_FFB74D),
                   ),
                   Expanded(
                     child: DSText(
                       data: "11.00",
                       style:
-                          TextStyle(fontSize: 13, color: DSColors.color_FFC637),
+                          TextStyle(fontSize: 13, color: DSColors.color_FFB74D),
                     ),
                   ),
                   DSText(
@@ -492,7 +491,7 @@ class _OrderTakeState extends State<OrderTake> {
               ),
               DSText(
                 data: "￥383.00",
-                style: TextStyle(fontSize: 14, color: DSColors.color_FFC637),
+                style: TextStyle(fontSize: 14, color: DSColors.color_FFB74D),
               ),
             ],
           ),
