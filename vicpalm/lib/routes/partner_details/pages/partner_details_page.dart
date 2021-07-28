@@ -173,9 +173,9 @@ class PartnerDetailsPage extends GetView<dynamic> {
 
             SliverToBoxAdapter(
               child: Container(
-                height: 120,
-                color: Colors.green,
-                child: Text('FotterView',style: TextStyle(color: Colors.red,fontSize: 20),),
+                height: 30,
+                // color: Colors.green,
+                child: Text('',style: TextStyle(color: Colors.red,fontSize: 20),),
               ),
             ),
 
