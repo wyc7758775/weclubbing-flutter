@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/chart_data_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/customer_record_title_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/record_list_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
@@ -164,23 +166,28 @@ class CustomerDetailsPage extends GetView<dynamic> {
                     subTitle: "查看更多",
                     rightCpnHidden: false,
                     tapAction: () {
-                      Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,
-                          parameters: {"memberType": "Customer"});
+                      Get.toNamed<dynamic>(CustomerDataPageKeys.customerDetailsRecord);
                     }),
               ),
             ),
             // 当列表项高度固定时，使用 SliverFixedExtendList 比 SliverList 具有更高的性能
             SliverFixedExtentList(
-                delegate: SliverChildBuilderDelegate(_buildListItemCustomer,
-                    childCount: 3),
-                itemExtent: 180.0),
+                delegate: SliverChildBuilderDelegate((context,index){
+                  return CustomerRecordTitleView();
+                }, childCount: 1),
+                itemExtent: 40.0
+            ),
+            SliverFixedExtentList(
+                delegate: SliverChildBuilderDelegate(_buildListItemCustomerRecord,
+                    childCount: 13),
+                itemExtent: 52.0),
 
             SliverToBoxAdapter(
               child: Container(
-                height: 120,
-                color: Colors.green,
+                height: 50,
+                // color: Colors.green,
                 child: Text(
-                  'FotterView',
+                  '',
                   style: TextStyle(color: Colors.red, fontSize: 20),
                 ),
               ),
@@ -316,12 +323,9 @@ class CustomerDetailsPage extends GetView<dynamic> {
   }
 
   // 列表项
-  Widget _buildListItemCustomer(BuildContext context, int index) {
-    return MemberCell(
-      cell_index: index,
-      memberType: MemberType.Customer,
-      borderRadius: 0,
-    );
+  Widget _buildListItemCustomerRecord(BuildContext context, int index) {
+    return CustomerRecordCell(type: "wsvfgew", title: "超级好吃燕窝分享 好吃出好吃好吃超级好吃燕窝分享 好吃出好吃好吃", orderCount: "12", amount: "234", shareCount: "5458");
+
   }
 
 //  列表项1
