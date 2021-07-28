@@ -1186,13 +1186,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.1.2"
-  sqlite3_flutter_libs:
-    dependency: "direct main"
-    description:
-      name: sqlite3_flutter_libs
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.4.3"
   sqlparser:
     dependency: transitive
     description:
@@ -1228,13 +1221,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.1.0"
-  styled_widget:
-    dependency: "direct main"
-    description:
-      name: styled_widget
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.3.1+2"
   sync_http:
     dependency: transitive
     description:

@@ -40,12 +40,20 @@ mixin SignService {
     if (signInData.salt == null) {
       return null;
     }
-    final encryptor = _appController.salt16Encryptor;
-    final encrypted = encrypt.Encrypted.fromBase64(signInData.salt!);
-    return encryptor.decrypt(
-      encrypted,
-      iv: encrypt.IV.fromUtf8(_appController.salt16),
-    );
+    final _encryptor = _appController.salt16Encryptor;
+    final _encrypted = encrypt.Encrypted.fromBase64(signInData.salt!);
+    String? _salt;
+    try {
+      final _iv = encrypt.IV.fromUtf8(_appController.salt16);
+      _salt = _encryptor.decrypt(_encrypted, iv: _iv);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'decryptedSalt',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _salt;
   }
 
   /// 退出登录
@@ -126,9 +134,7 @@ mixin SignService {
     // rsa加密
     try {
       // 微信登录请求
-      final _openData = await _signRepository.getOpenId(
-        code
-      );
+      final _openData = await _signRepository.getOpenId(code);
       // 有效判断
       if (_openData.isDataValid &&
           _openData.data!.openid != null &&
@@ -138,7 +144,8 @@ mixin SignService {
           return false;
         }
         // 微信登录
-       signInWithWechat(_openData.data!.openid!,_openData.data!.unionid!,'',appId: AppConfig.wxAppId);
+        signInWithWechat(_openData.data!.openid!, _openData.data!.unionid!, '',
+            appId: AppConfig.wxAppId);
 
         return true;
       }
@@ -152,7 +159,6 @@ mixin SignService {
     return false;
   }
 
-
   /// 微信登录
   Future<bool> signInWithWechat(
       // 获取的openid
@@ -163,7 +169,6 @@ mixin SignService {
       String phone,
       // 微信appid
       {String appId = AppConfig.wxAppId}) async {
-
     // 获取RSAPublicKey实例以加密密码
     final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
     if (rsaPK == null) {
@@ -205,7 +210,7 @@ mixin SignService {
         _signInData(_data.data);
         // 获取用户详情
         final _result =
-        await Get.find<UserController>().getUserInfoById(_data.data!.id!);
+            await Get.find<UserController>().getUserInfoById(_data.data!.id!);
         // 获取详情失败，登录失败
         if (_result == null) {
           Logger().debug('signInWithUsernameAndPassword getUserInfoById');

@@ -10,6 +10,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 ///手机登录页面
 @GetXRouteGetPage(name: SignPageKeys.signInPhone, binding: SignBinding)

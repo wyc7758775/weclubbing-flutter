@@ -1,2 +1,11 @@
 /// 路由字段
-class IMPageKeys {}
+class IMPageKeys {
+  /// 聊天
+  static const String imChat = '/imChat';
+
+  /// 聊天详情
+  static const String imChatDetail = '/imChatDetail';
+
+  /// 聊天成员
+  static const String imChatMember = '/imChatMember';
+}
