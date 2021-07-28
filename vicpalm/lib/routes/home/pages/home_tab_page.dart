@@ -280,7 +280,7 @@ class _HomeTabPageState extends State<HomeTabPage>
     final List<Color> colors = [
       DSColors.color_7EA4FC,
       DSColors.color_5ABDFF,
-      DSColors.color_FFC637
+      DSColors.color_FFB74D
     ];
     final List<String> titles = ["掌创推荐", "企业招聘", "企业排名"];
     final List<String> subTitles = ["精选推荐", "招兵买马", "TOP展示"];

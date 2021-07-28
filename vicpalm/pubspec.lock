@@ -1186,6 +1186,7 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "1.1.2"
+<<<<<<< HEAD
   sqlite3_flutter_libs:
     dependency: "direct main"
     description:
@@ -1193,6 +1194,8 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.4.3"
+=======
+>>>>>>> efdb3b102f0e96a32ec625b109d977d0fb98aa6c
   sqlparser:
     dependency: transitive
     description:
@@ -1228,13 +1231,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "1.1.0"
-  styled_widget:
-    dependency: "direct main"
-    description:
-      name: styled_widget
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "0.3.1+2"
   sync_http:
     dependency: transitive
     description:

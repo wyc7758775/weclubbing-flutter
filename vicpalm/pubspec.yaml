@@ -11,7 +11,7 @@ dependencies:
   collection: ^1.15.0
   connectivity: ^3.0.3
   convex_bottom_bar: ^3.0.0
-  crypton: ^2.0.1
+  crypton: ^2.0.2
   cupertino_icons: ^1.0.2
   dartx: ^0.7.1
   device_info: ^2.0.0
@@ -54,7 +54,7 @@ dependencies:
   path_provider: ^2.0.2
   path_provider_platform_interface: ^2.0.0
   permission_handler: ^7.1.0
-  pointycastle: ^3.0.1
+  pointycastle: ^3.1.2
   qr_flutter: ^4.0.0
   random_string: ^2.2.0-nullsafety
   retrofit: ^2.0.0-beta1
@@ -63,8 +63,6 @@ dependencies:
   sentry_flutter: ^5.0.0
   shared_preferences: ^2.0.5
   sign_in_with_apple: ^3.0.0
-  sqlite3_flutter_libs: ^0.4.3
-  styled_widget: ^0.3.0
   url_launcher: ^6.0.3
   uuid: ^3.0.4
   value_layout_builder: ^0.3.1

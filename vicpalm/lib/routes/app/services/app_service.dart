@@ -21,18 +21,20 @@ mixin AppService {
 
   /// 回话id
   String get ssdid => _ssdid.value;
-  final _ssdid =
-      (AppCacheKeys.ssdidCacheKey.cacheKeyFromCache ?? const Uuid().v4()).obs;
+  final _ssdid = AppCacheKeys.ssdidCacheKey
+      .cacheKeyFromCacheOrCacheDefaultValue(const Uuid().v4())
+      .obs;
 
   /// 随机16位salt字符串
   String get salt16 => _salt16.value;
-  final _salt16 =
-      (AppCacheKeys.salt16CacheKey.cacheKeyFromCache ?? randomNumeric(16)).obs;
+  final _salt16 = (AppCacheKeys.salt16CacheKey
+          .cacheKeyFromCacheOrCacheDefaultValue(randomNumeric(16)))
+      .obs;
 
   /// 根据salt16自动生成加密控制器
   encrypt.Encrypter get salt16Encryptor {
     return encrypt.Encrypter(encrypt.AES(
-      encrypt.Key.fromUtf8(_salt16.value),
+      encrypt.Key.fromUtf8(salt16),
       mode: encrypt.AESMode.cbc,
       // padding: 'PKCS7',
     ));

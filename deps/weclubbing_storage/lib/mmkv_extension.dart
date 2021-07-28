@@ -3,14 +3,31 @@ part of 'weclubbing_storage.dart';
 /// 缓存 String 扩展
 /// T 仅支持 String int double bool
 extension StorageExtensionString on String {
-  /// 获取缓存, 失败则返回原值
+
+  /// 获取缓存, 若缓存为空，则设置并返回默认值
+  String cacheKeyFromCacheOrCacheDefaultValue(String value) {
+    String? _v = this.cacheKeyFromCache;
+    if (_v == null) {
+      return this.cacheKeyToCacheWithValue(value);
+    }
+    return _v;
+  }
+
+  /// 缓存本地, 返回缓存
+  String cacheKeyToCacheWithValue(String value) {
+    this.cacheKeyToCache(value);
+    return value;
+  }
+
+  /// 获取缓存
   String? get cacheKeyFromCache {
     if (this != '') {
       try {
         return MMKVStorage().getString(this);
       } catch (error) {
         debugPrint(
-            'StorageExtensionString cacheKeyFromCache $this error: ${error.toString()}');
+            'StorageExtensionString cacheKeyFromCache $this error: ${error
+                .toString()}');
       }
     }
   }
@@ -22,7 +39,8 @@ extension StorageExtensionString on String {
         return value.toCache(this);
       } catch (error) {
         debugPrint(
-            'StorageExtensionString cacheKeyToCache $this error: ${error.toString()}');
+            'StorageExtensionString cacheKeyToCache $this error: ${error
+                .toString()}');
       }
     }
     return false;
@@ -36,7 +54,8 @@ extension StorageExtensionString on String {
         return true;
       } catch (error) {
         debugPrint(
-            'StorageExtensionString cacheKeyRemoveCache $this error: ${error.toString()}');
+            'StorageExtensionString cacheKeyRemoveCache $this error: ${error
+                .toString()}');
       }
     }
     return false;
@@ -48,7 +67,8 @@ extension StorageExtensionString on String {
       return MMKVStorage().getString(cacheKey) ?? this;
     } catch (error) {
       debugPrint(
-          'StorageExtensionString fromCache $cacheKey error: ${error.toString()}');
+          'StorageExtensionString fromCache $cacheKey error: ${error
+              .toString()}');
     }
     return this;
   }
@@ -59,7 +79,8 @@ extension StorageExtensionString on String {
       return MMKVStorage().setString(cacheKey, this);
     } catch (error) {
       debugPrint(
-          'StorageExtensionString toCache $cacheKey error: ${error.toString()}');
+          'StorageExtensionString toCache $cacheKey error: ${error
+              .toString()}');
     }
     return false;
   }
@@ -98,7 +119,8 @@ extension StorageExtensionDouble on double {
       return MMKVStorage().getDouble(cacheKey);
     } catch (error) {
       debugPrint(
-          'StorageExtensionDouble fromCache $cacheKey error: ${error.toString()}');
+          'StorageExtensionDouble fromCache $cacheKey error: ${error
+              .toString()}');
     }
     return this;
   }
@@ -109,7 +131,8 @@ extension StorageExtensionDouble on double {
       return MMKVStorage().setDouble(cacheKey, this);
     } catch (error) {
       debugPrint(
-          'StorageExtensionDouble toCache $cacheKey error: ${error.toString()}');
+          'StorageExtensionDouble toCache $cacheKey error: ${error
+              .toString()}');
     }
     return false;
   }
@@ -123,7 +146,8 @@ extension StorageExtensionBool on bool {
       return MMKVStorage().getBool(cacheKey);
     } catch (error) {
       debugPrint(
-          'StorageExtensionBool fromCache $cacheKey error: ${error.toString()}');
+          'StorageExtensionBool fromCache $cacheKey error: ${error
+              .toString()}');
     }
     return this;
   }
