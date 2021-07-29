@@ -15,7 +15,7 @@ part 'dropdown_menu_theme.dart';
 
 ///
 typedef DSDropdownMenuBuilder = Widget Function(
-    BuildContext context, VoidCallback show);
+    BuildContext context, DSOverlayFutureFunc action);
 
 /// 下拉菜单按钮
 class DSDropdownMenuButton extends StatefulWidget {
@@ -43,7 +43,7 @@ class DSDropdownMenuButton extends StatefulWidget {
     this.backButtonBehavior,
     this.duration,
     this.maskColor = Colors.transparent,
-    this.allowClick = false,
+    this.allowClick = true,
     this.clickClose = true,
     this.crossPage = false,
     this.onlyOne = true,
@@ -62,7 +62,7 @@ class DSDropdownMenuButton extends StatefulWidget {
   final DSButtonThemeData? buttonThemeData;
 
   /// 构建器
-  final WidgetBuilder dropdownMenuBuilder;
+  final DSDropdownMenuBuilder dropdownMenuBuilder;
 
   /// 构建器
   final DSDropdownMenuBuilder? builder;
@@ -120,20 +120,24 @@ class _DSDropdownMenuButton extends State<DSDropdownMenuButton> {
 
   @override
   Widget build(BuildContext context) {
-    void _show() => show(context);
+    late Widget _button;
+    Future<void> _show() async => show(context);
     if (_active && widget.activeBuilder != null) {
-      return widget.activeBuilder!(context, _show);
+      _button = widget.activeBuilder!(context, _show);
+    } else if (!_active && widget.builder != null) {
+      _button = widget.builder!(context, _show);
+    } else {
+      _button = DSButtonTheme.merge(
+        data: widget.buttonThemeData,
+        child: DSButton(
+          onPress: _show,
+          child: widget.child,
+        ),
+      );
     }
-    if (!_active && widget.builder != null) {
-      return widget.builder!(context, _show);
-    }
-    return DSButtonTheme.merge(
-      data: widget.buttonThemeData,
-      child: DSButton(
-        onPress: _show,
-        child: widget.child,
-      ),
-    );
+    return _active && widget.allowClick
+        ? IgnorePointer(child: _button)
+        : _button;
   }
 
   /// 点击
@@ -157,7 +161,7 @@ class _DSDropdownMenuButton extends State<DSDropdownMenuButton> {
           builder: (context) => Container(
             width: double.infinity,
             color: dropdownMenuThemeData.dropdownMenuBackgroundColor,
-            child: widget.dropdownMenuBuilder(context),
+            child: widget.dropdownMenuBuilder(context, _cancel!),
           ),
         ),
       ),
