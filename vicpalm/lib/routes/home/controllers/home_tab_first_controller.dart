@@ -1,8 +1,8 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/services/home_service';
 import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 /// 控制器
 class HomeTabFirstController extends GetxController with HomeService {
@@ -26,6 +26,17 @@ class HomeTabFirstController extends GetxController with HomeService {
 
   /// 商品列表
   List<GetProductListResponseDataList> get productList => _productList;
+
+  /// 首页直播列表
+  final _liveList = <LiveEntity>[].obs;
+
+  /// 首页直播列表
+  List<LiveEntity> get liveList => _liveList;
+
+  /// 首页直播列表
+  set liveList(List<LiveEntity> list) {
+    _liveList(list);
+  }
 
   /// 初始化
   Future<void> init() async {

@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -55,6 +57,15 @@ mixin SignService {
     }
     return _salt;
   }
+
+  /// 暂存openId
+  String openId = "";
+
+  /// 暂存unionId
+  String unionId = "";
+
+  /// 统一的四位随机数
+  String randomKey4 = '';
 
   /// 退出登录
   Future<void> signOut() async {
@@ -143,9 +154,12 @@ mixin SignService {
           Logger().debug('getOpenIdWithCode find UserController');
           return false;
         }
+        //保存获取的openId和unionId 给后面绑定手机用
+        openId = _openData.data!.openid!;
+        unionId = _openData.data!.unionid!;
+
         // 微信登录
-        signInWithWechat(_openData.data!.openid!, _openData.data!.unionid!, '',
-            appId: AppConfig.wxAppId);
+        signInWithWechat(_openData.data!.openid!, _openData.data!.unionid!, '');
 
         return true;
       }
@@ -188,6 +202,14 @@ mixin SignService {
         _key,
       );
 
+      // 判断是否绑定了手机，没有绑定手机不创建新用户, 跳转到绑定手机
+      if (_data.resultCode != null && _data.resultCode == 'user_not_find') {
+        Logger().debug('signInWithWechat no user');
+        // 跳转到绑定手机页面
+        Get.toNamed<dynamic>(SignPageKeys.signInBindingPhone);
+        return false;
+      }
+
       // 有效判断
       if (_data.isDataValid &&
           _data.data!.id != null &&
@@ -195,14 +217,6 @@ mixin SignService {
           _data.data!.principal != null) {
         if (!Get.isRegistered<UserController>()) {
           Logger().debug('signInWithWechat find UserController');
-          return false;
-        }
-
-        // 判断是否绑定了手机，没有绑定手机不创建新用户, 跳转到绑定手机
-        if (_data.resultCode != null && _data.resultCode == 'user_not_find') {
-          Logger().debug('signInWithWechat no user');
-          // 跳转到绑定手机页面
-
           return false;
         }
 
@@ -220,11 +234,134 @@ mixin SignService {
         }
         // 缓存
         _data.toCache(cacheKey: SignCacheKeys.signInCacheKey);
+
+        DSToast.show(text: '登录成功');
+
         return true;
       }
     } catch (error, stackTrace) {
       Logger().debug(
         'signInWithUsernameAndPassword',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 提交手机绑定
+  Future<bool> signBindingPhoneWithCode(
+      String phone,
+      // 手机验证码
+      String code,
+      ) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 提交绑定手机
+      final _data = await _signRepository.signBindingPhone(phone, code, randomKey4);
+
+
+
+      // 有效判断
+      if (_data.result) {
+        if (!Get.isRegistered<UserController>()) {
+          Logger().debug('getOpenIdWithCode find UserController');
+          return false;
+        }
+        // 微信登录
+        signInWithWechat(openId, unionId, phone);
+
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOpenIdWithCode',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 获取手机验证码
+  Future<bool> getCaptchaClient(
+    String phone,
+    // 获取验证码的url
+    String url,
+    // 4位随机数
+    String key4,
+  ) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 获取RSAPublicKey实例以加密密码
+      final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
+      if (rsaPK == null) {
+        Logger().debug('signInWithUsernameAndPassword no rsaPK');
+        return false;
+      }
+      // 加密16位字符串以解密salt
+      final _key16 = _appController.salt16;
+
+      // 加密16位字符串以加解密
+      final encryptor = _appController.salt16Encryptor;
+
+      final _key = rsaPK.encrypt(_key16);
+
+      final _eUrl = encryptor.encrypt(url, iv: encrypt.IV.fromUtf8(_key16)).base64;
+
+      // 获取检验
+      final _data = await _signRepository.captchaClient(_eUrl, _key);
+      // 有效判断
+      if (_data.isDataValid && _data.data != null && _data.result == true) {
+        if (!Get.isRegistered<UserController>()) {
+          Logger().debug('getOpenIdWithCode find UserController');
+          return false;
+        }
+
+        // 解密
+        final _d = _data.data as String;
+        final encrypted = encrypt.Encrypted.fromBase64(_d);
+        final _keyBack = encryptor.decrypt(
+          encrypted,
+          iv: encrypt.IV.fromUtf8(_key16),
+        );
+        // 请求
+        randomKey4 = key4;
+        getCaptchaCode(phone, _keyBack, key4);
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCaptchaClient',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 获取绑定手机
+  Future<bool> getCaptchaCode(
+      // 手机号码
+      String phone,
+      // 获取验证码之前要校验返回的值 captcha
+      String captcha,
+      // 16位随机数
+      String key) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 获取检验
+      final _data = await _signRepository.getCaptchaCode(phone, captcha, key);
+      // 有效判断
+      if (_data.isDataValid && _data.result == true) {
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCaptchaCode',
         error: error,
         stackTrace: stackTrace,
       );

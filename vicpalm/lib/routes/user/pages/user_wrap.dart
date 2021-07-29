@@ -21,11 +21,12 @@ class UserWrap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
     return Stack(
       children: [
         EasyRefresh.custom(
           onRefresh: _userController.onRefresh,
-          // scrollController: _userController.scrollController,
+          scrollController: _userController.scrollController,
           slivers: [
             DSSliverNavBar(
               transparencyFactor: 4,

@@ -121,8 +121,10 @@ class _GoodsManageListState extends State<GoodsManageList>
         frameRendering: false,
         cacheable: false,
         requestNetworkData: _goodsManageController.getShelfGoods,
-        itemBuilder: (GoodsManageReponseList? item, int index) {
-          return const GoodsManageItem();
+        itemBuilder: (item, index) {
+          return GoodsManageItem(
+            goodsItem: item,
+          );
         });
   }
 
