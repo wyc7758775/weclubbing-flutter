@@ -27,6 +27,17 @@ class UserController extends GetxController
   /// 切换企业部分的Y坐标点
   static final _keyBySwitchMerchant = GlobalKey();
 
+  /// 获取苹果刘海屏幕的高度
+  final _hairBigLakeHeight = 30.0.obs;
+
+  /// 外部获取筛选栏的高度
+  double get hairBigLakeHeight => _hairBigLakeHeight.value;
+
+  /// 设置筛选栏的高度
+  set hairBigLakeHeight(double value) {
+    _hairBigLakeHeight(value);
+  }
+
   ///
   GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
 
@@ -67,7 +78,8 @@ class UserController extends GetxController
 
   /// 滑动到企业切换位置
   Future<void> onPressScrollToSwitchMerchant() async {
-    const double ertherHeight = 44 + 44;
+    final double ertherHeight = 44 + _hairBigLakeHeight.value;
+    print(_hairBigLakeHeight.value);
     await _scrollController.animateTo(_switchMerchantDy - ertherHeight,
         duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
   }
