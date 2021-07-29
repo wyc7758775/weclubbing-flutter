@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:dio/dio.dart';
@@ -63,5 +64,14 @@ abstract class OrderApis {
     @Query("_spi") String _spi,
     //订单编号
     @Query("orderCodes") String orderCodes,
+  );
+
+  ///物流查询
+  @GET("/order/tracking/search")
+  Future<ApiClientResult<LogisticsEntity>> search(
+    //用户id
+    // @Query("_spi") String _spi,
+    //订单编号
+    @Query("num") String num,
   );
 }

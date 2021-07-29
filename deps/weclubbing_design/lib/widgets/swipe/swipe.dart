@@ -137,15 +137,13 @@ class _DSSwipeState extends State<DSSwipe> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-
     if (_pageController != null) {
       _pageController!.dispose();
     }
     if (_timer != null) {
       _timer!.cancel();
     }
+    super.dispose();
   }
 
   @override

@@ -66,7 +66,7 @@ abstract class SignApis {
 
   /// 微信登录新用户手机绑定
   @POST("/remote/valid/phone/wechat")
-  Future<void> signBindingPhone(
+  Future<ApiClientResult<dynamic>> signBindingPhone(
       /// 手机号码
       @Query("phone") String phone,
 
@@ -76,4 +76,27 @@ abstract class SignApis {
       /// 随机数key
       @Query("key") String key,
   );
+
+  /// 获取手机验证码
+  @POST("/remote/valid/phone/wechat/captcha/client")
+  Future<ApiClientResult<dynamic>> getCaptchaCode(
+      /// 手机号码
+      @Query("phone") String phone,
+
+      /// 验证码校验返回的data加密
+      @Query("captcha") String captcha,
+
+      /// 加密key
+      @Query("key") String key,
+      );
+
+  /// 获取验证码前校验
+  @POST("/remote/captcha/client")
+  Future<ApiClientResult<dynamic>> captchaClient(
+      /// 对应的获取验证码应用接口
+      @Query("url") String url,
+
+      /// 随机数key
+      @Query("key") String key,
+      );
 }

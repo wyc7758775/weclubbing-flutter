@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
@@ -195,7 +196,9 @@ class _FestivalPageState extends State<FestivalPage>
       cancelText: '取消',
       fullWidth: true,
       onSelect: (item, index) {
-        if (index == 1) {
+        if (index == 0) {
+          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
+        } else if (index == 1) {
           DSDialog.show(
             titleText: '提示',
             messageText: '是否要删除该名片',
