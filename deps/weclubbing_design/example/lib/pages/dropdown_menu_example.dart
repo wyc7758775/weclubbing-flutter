@@ -58,12 +58,20 @@ class DropdownMenuExample extends StatelessWidget {
     String bodyMessage,
   ) {
     return DSDropdownMenuButton(
-      allowClick: true,
-      clickClose: false,
-      dropdownMenuBuilder: (_) => Container(
+      dropdownMenuBuilder: (_, cancel) => Container(
         width: 100,
         height: 400,
         color: Colors.red,
+        alignment: Alignment.bottomCenter,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            DSButton(
+              text: '关闭',
+              onPress: cancel,
+            ),
+          ],
+        ),
       ),
       builder: (_, show) => DSButton(
         type: DSButtonType.normal,
