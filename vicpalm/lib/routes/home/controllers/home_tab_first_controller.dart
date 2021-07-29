@@ -1,7 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_request_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/services/home_service';
 import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
 
 /// 控制器
@@ -28,13 +29,13 @@ class HomeTabFirstController extends GetxController with HomeService {
   List<GetProductListResponseDataList> get productList => _productList;
 
   /// 首页直播列表
-  final _liveList = <LiveEntity>[].obs;
+  final _liveList = <GetChatroomListResponseData>[].obs;
 
   /// 首页直播列表
-  List<LiveEntity> get liveList => _liveList;
+  List<GetChatroomListResponseData> get liveList => _liveList;
 
   /// 首页直播列表
-  set liveList(List<LiveEntity> list) {
+  set liveList(List<GetChatroomListResponseData> list) {
     _liveList(list);
   }
 
@@ -44,6 +45,7 @@ class HomeTabFirstController extends GetxController with HomeService {
       getAdvertList(),
       getRecommendMerchantList(),
       getProductListByPage(),
+      getLiveList(),
     ]);
   }
 
@@ -74,8 +76,18 @@ class HomeTabFirstController extends GetxController with HomeService {
   Future<void> getProductListByPage() async {
     final result = await getProductList(
         request: GetProductListRequestEntity(pageIndex: productPage.value));
-
     final GetProductListResponseData? data = result.data;
     _productList.assignAll(data!.xList!);
+  }
+
+  /// 获取首页直播列表
+  Future<void> getLiveList() async {
+    final result = await getChatroomList(
+        request: GetChatroomListRequestEntity(skip: chatRoomPage.value - 1));
+    final List<GetChatroomListResponseData>? data = result.data;
+    _liveList.assignAll(data ?? []);
+    _liveList.forEach((element) {
+      print(element.id);
+    });
   }
 }
