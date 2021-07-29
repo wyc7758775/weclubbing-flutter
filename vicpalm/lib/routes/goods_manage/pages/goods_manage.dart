@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list.dart';
@@ -9,10 +10,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 商品管理
-@GetXRouteGetPage(name: GoodsManagePageKeys.goodsMange)
+@GetXRouteGetPage(
+    name: GoodsManagePageKeys.goodsMange, binding: GoodsManageBinding)
 class GoodsManagePage extends GetView<dynamic> {
-  final _goodsManageController = Get.put(GoodsManageConroller());
-
   final List<Tab> _appBarList = <Tab>[
     const Tab(
       text: "自卖商品",
