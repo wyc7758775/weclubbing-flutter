@@ -31,7 +31,7 @@ class HomeTabFirstController extends GetxController with HomeService {
   final _liveList = <LiveEntity>[].obs;
 
   /// 首页直播列表
-  List<LiveEntity> get liveList => _liveList;
+  List<LiveEtity> get liveList => _liveList;
 
   /// 首页直播列表
   set liveList(List<LiveEntity> list) {
