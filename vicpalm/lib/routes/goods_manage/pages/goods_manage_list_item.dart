@@ -1,7 +1,8 @@
-import 'dart:convert';
-
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_item_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -23,8 +24,20 @@ class GoodsManageItem extends StatefulWidget {
 }
 
 class _GoodsManageItemState extends State<GoodsManageItem> {
-  /// 初始化
+  /// 商品控制器
+  final _goodsManageController = Get.put(GoodsManageConroller());
 
+  /// 商品管理控制器
+  final _goodsManageItemController = Get.put(GoodsManageItemController());
+
+  @override
+  void initState() {
+    super.initState();
+
+    _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
+  }
+
+  /// 初始化
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -88,17 +101,11 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
 
   /// 3. 商品信息主体信息
   Widget _buildGoodsInfo(BuildContext context) {
-    final String _title = widget.goodsItem?.title ?? '';
-    final Map _goodHeadImg = json.decode(
-      widget.goodsItem!.fileJson.toString(),
-    ) as Map;
-    final List images = _goodHeadImg["illustration"] as List;
-
     return _buildContent(
         child: Row(
       children: [
         ProfileImage(
-          images.isNotEmpty ? images[0].toString() : "",
+          _goodsManageItemController.goodsHeadImg,
           width: 90,
           height: 90,
         ),
@@ -109,7 +116,7 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
+              SizedBox(
                 width: MediaQuery.of(context).size.width -
                     21 -
                     90 -
@@ -120,7 +127,7 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                   softWrap: true,
-                  data: _title,
+                  data: _goodsManageItemController.goodsTitle,
                 ),
               ),
               const SizedBox(
@@ -131,27 +138,11 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
                   SizedBox(
                     width: MediaQuery.of(context).size.width - 147,
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          child: Row(
-                            children: [
-                              const DSText(
-                                data: '出厂价',
-                              ),
-                              const SizedBox(
-                                width: 4,
-                              ),
-                              const DSText(data: '¥'),
-                              const DSText(
-                                data: '989',
-                              )
-                            ],
-                          ),
-                        ),
-                        const TagTypeGoods(typeCode: 'deposit')
-                      ],
-                    ),
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildPriceText(),
+                          const TagTypeGoods(typeCode: 'deposit')
+                        ]),
                   )
                 ],
               )
@@ -162,9 +153,34 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
     ));
   }
 
+  Widget _buildPriceText() {
+    return SizedBox(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (_goodsManageController.isAgent)
+            const DSText(
+              data: '出厂价',
+            )
+          else
+            Container(),
+          const SizedBox(
+            width: 4,
+          ),
+          DSText(
+              data: '¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
+          DSText(
+            data: _goodsManageItemController.goodsPrice,
+            style: TextStyle(color: DSColors.red, fontSize: 13),
+          )
+        ],
+      ),
+    );
+  }
+
   /// 4. 当前商品状态说明：客服审核状态 - 客服下架原因说明
   Widget _buildOffShelfContext() {
-    return Container(
+    return SizedBox(
       child: Column(
         children: [
           const SizedBox(
@@ -191,7 +207,7 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           DSText(
-            data: '销售量：220',
+            data: '销售量：${_goodsManageItemController.totalNum}',
             style: TextStyle(color: DSColors.color_858C96),
           ),
           Row(
