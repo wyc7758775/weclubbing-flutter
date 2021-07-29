@@ -45,7 +45,7 @@ class SwitchMarchant extends StatelessWidget {
         data: DSDropdownMenuThemeData(
             dropdownMenuBackgroundColor: Colors.transparent),
         child: DSDropdownMenuButton(
-            dropdownMenuBuilder: (_) => _buildScreen(),
+            dropdownMenuBuilder: (_, __) => _buildScreen(),
             builder: (_, show) => buildMerchantTitle(show),
             activeBuilder: (_, show) => _buildTitle(show, context)));
   }

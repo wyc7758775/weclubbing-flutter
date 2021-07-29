@@ -14,17 +14,6 @@ class MyCardController extends GetxController with CardService {
 
   final _myCardRepository = MyCardRepository();
 
-  /// 筛选栏的高度
-  final _dropDownMenuTop = 0.0.obs;
-
-  /// 外部获取筛选栏的高度
-  double get dropDownMenuTop => _dropDownMenuTop.value;
-
-  /// 设置筛选栏的高度
-  set dropDownMenuTop(double value) {
-    _dropDownMenuTop(value);
-  }
-
   ///
   List filterList = <dynamic>[
     {
@@ -128,43 +117,6 @@ class MyCardController extends GetxController with CardService {
 
   /// 初始化控制器
   Future<void> init() async {}
-
-  /// 显示遮罩
-  void show({int? index}) {
-    _isShow(true);
-    currentFilterIndex = index ?? 0;
-  }
-
-  /// 隐藏遮罩
-  void hide() {
-    _isShow(false);
-  }
-
-  /// 获取筛选栏高度
-  void getFilterBarHeight({required GlobalKey key}) {
-    final RenderBox dropDownItemRenderBox =
-        key.currentContext!.findRenderObject() as RenderBox;
-
-    final size = dropDownItemRenderBox.size;
-
-    _dropDownMenuTop(size.height);
-  }
-
-  /// 处理是否显示筛选菜单
-  void handleIsShow({required int index}) {
-    if (currentFilterIndex == index) {
-      if (isShow) {
-        hide();
-      } else {
-        show();
-      }
-    } else {
-      if (isShow) {
-        hide();
-      }
-      show();
-    }
-  }
 
   /// 修改数组下标
   void changeFilterTitle(int index, int sort) {

@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -158,8 +159,7 @@ mixin SignService {
         unionId = _openData.data!.unionid!;
 
         // 微信登录
-        signInWithWechat(_openData.data!.openid!, _openData.data!.unionid!, '',
-            appId: AppConfig.wxAppId);
+        signInWithWechat(_openData.data!.openid!, _openData.data!.unionid!, '');
 
         return true;
       }
@@ -234,6 +234,9 @@ mixin SignService {
         }
         // 缓存
         _data.toCache(cacheKey: SignCacheKeys.signInCacheKey);
+
+        DSToast.show(text: '登录成功');
+
         return true;
       }
     } catch (error, stackTrace) {
@@ -267,7 +270,7 @@ mixin SignService {
           return false;
         }
         // 微信登录
-        signInWithWechat(openId, unionId, phone, appId: AppConfig.wxAppId);
+        signInWithWechat(openId, unionId, phone);
 
         return true;
       }

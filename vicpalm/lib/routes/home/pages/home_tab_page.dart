@@ -423,7 +423,8 @@ class _HomeTabPageState extends State<HomeTabPage>
           ),
           DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
+              Get.toNamed<dynamic>(OrderPageKeys.orderLogistics,
+                  arguments: '777038375497369');
             },
             child: Container(
               height: 87,

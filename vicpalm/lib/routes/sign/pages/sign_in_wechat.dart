@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -36,6 +37,17 @@ class SignInWechatPage extends GetView<SignController> {
     }
   }
 
+  /// 跳转手机登录页
+  void signInPhonePage() {
+    Get.toNamed<dynamic>(SignPageKeys.signInPhone);
+  }
+
+  /// 跳转到协议
+  void jumpAgreementPage() {
+    DSToast.show(text: '还没有协议页面哦');
+    ///Get.toNamed<dynamic>(SignPageKeys.signIn);
+  }
+
   /// 返回
   void back() {
     Get.back<dynamic>();
@@ -48,42 +60,85 @@ class SignInWechatPage extends GetView<SignController> {
       appBar: const DSNavBar(
 
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Row(
+      body: Stack(
+        alignment: Alignment.center,
+        children: [
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-              Expanded(
-                child:Padding(
-                    padding:const EdgeInsets.only(left: 16, right: 16),
-                    child:DSButton(
-                    onPress: signIn,
-                    size: DSButtonSize.large,
-                    mainAxisSize:MainAxisSize.max,
-                    type: DSButtonType.primary,
-                    child: Text('sign_in_wechat'.tr)
-                  )
-                 )
-                )
-              ]
+                Row(
+                    children: <Widget>[
+                      Expanded(
+                          child:Padding(
+                              padding:const EdgeInsets.only(left: 16, right: 16),
+                              child:DSButton(
+                                  onPress: signIn,
+                                  size: DSButtonSize.large,
+                                  mainAxisSize:MainAxisSize.max,
+                                  type: DSButtonType.primary,
+                                  child: Text('sign_in_wechat'.tr)
+                              )
+                          )
+                      )
+                    ]
+                ),
+                Padding(
+                  padding:const EdgeInsets.all(16),
+                  child:DSTouchable(
+                    onPress: jumpAgreementPage,
+                      child:Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          DSText(data:'sign_agree'.tr),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 8),
+                            child: DSText(
+                                style:TextStyle(color: DSColors.blue),
+                                data:'sign_agreement'.tr) ,
+                          )
+
+                        ],
+                      ),
+                  ),
+                ),
+              ],
             ),
-            Padding(
-              padding:const EdgeInsets.all(16),
-              child:Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text('注册即代表同意'.tr),
-                  DSText(
-                      style:TextStyle(color: DSColors.blue),
-                      data:"”用户协议“".tr)
+          ),
+          Positioned(
+            bottom: 34,
+            child:
+            Center(
+              child:Column(
+                children: <Widget>[
+                  DSTouchable(
+                    onPress: signInPhonePage,
+                    child: DSText(
+                        style: TextStyle(
+                            color: DSColors.black,
+                            fontSize: CustomTheme.fontSize15,
+                            fontWeight: CustomTheme.fontWeightBold
+                        ),
+                        data:'手机登录'
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: DSText(
+                        style: TextStyle(
+                          color: DSColors.color_858C96,
+                          fontSize: CustomTheme.fontSize10,
+                        ),
+                        data:'©2021 VPALM TECHNOLOGY Co.,Ltd.'
+                    )
+                  )
+
                 ],
               ) ,
             )
-
-          ],
-        ),
-      ),
+            )
+        ],
+      )
     );
   }
 }

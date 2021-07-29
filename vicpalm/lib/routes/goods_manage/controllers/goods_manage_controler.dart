@@ -15,17 +15,11 @@ class GoodsManageConroller extends GetxController with GoodsManageService {
   /// 用户信息控制器
   final _userController = UserController();
 
-  /// 自卖商品列表
-  final _shelfGoods = <GoodsManageReponseList>[].obs;
+  /// 是否是出厂价
+  late bool _isAgent = false;
 
-  /// 取
-  // ignore: invalid_use_of_protected_member
-  List<GoodsManageReponseList> get shelfGoods => _shelfGoods.value;
-
-  /// 赋值
-  set shelfGoods(List<GoodsManageReponseList> shelfGoodsResponse) {
-    _shelfGoods(shelfGoodsResponse);
-  }
+  ///
+  bool get isAgent => _isAgent;
 
   /// 初始化
   @override
@@ -50,7 +44,6 @@ class GoodsManageConroller extends GetxController with GoodsManageService {
 
       final result = await getStorePageByFilter(
           pageIndex, pageLimit, statuses, storeCode!, productStoreCode!, draft);
-      // shelfGoods = data!.xList!;
       return DSListRequestNetworkResult<GoodsManageReponseList>(
           data: result!.xList);
     } catch (error, stackTrace) {
