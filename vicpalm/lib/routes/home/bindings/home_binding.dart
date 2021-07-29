@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
@@ -16,5 +17,6 @@ class HomeBinding implements Bindings {
     Get.put(HomeController());
     Get.put(IMController());
     Get.lazyPut<HomeTabFirstController>(() => HomeTabFirstController());
+    Get.lazyPut<ShoppingCartController>(() => ShoppingCartController());
   }
 }

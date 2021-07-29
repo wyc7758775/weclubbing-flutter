@@ -39,8 +39,12 @@ class _OrderListState extends State<OrderList>
     _tabController = TabController(length: titles.length, vsync: this);
 
     _tabController.addListener(() {
-      _orderController.tabIndex;
+      if (_orderController.tabIndex != _tabController.index) {
+        _orderController.tabIndex = _tabController.index;
+        _orderController.getAllList();
+      }
     });
+
     getData();
   }
 
@@ -383,21 +387,23 @@ class OrderItem extends StatelessWidget {
                       width: 16,
                     ),
                     Expanded(
-                      child: Container(
-                        height: 30,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: DSColors.black9),
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(15)),
-                        ),
-                        child: Center(
-                          child: DSText(
-                            data: "删除",
-                            style:
-                                TextStyle(fontSize: 12, color: DSColors.black9),
-                          ),
-                        ),
-                      ),
+                      child: order.status == 3
+                          ? Container(
+                              height: 30,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: DSColors.black9),
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(15)),
+                              ),
+                              child: Center(
+                                child: DSText(
+                                  data: "删除",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black9),
+                                ),
+                              ),
+                            )
+                          : Container(),
                     ),
                   ],
                 )),

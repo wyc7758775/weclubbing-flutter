@@ -2,23 +2,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 
 companyNewsFromJson(CompanyNews data, Map<String, dynamic> json) {
-	if (json['orderKey'] != null) {
-		data.orderKey = json['orderKey'];
-	}
-	if (json['orderSort'] != null) {
-		data.orderSort = json['orderSort'];
-	}
 	if (json['condition'] != null) {
 		data.condition = json['condition'].toString();
-	}
-	if (json['filterKey'] != null) {
-		data.filterKey = json['filterKey'];
-	}
-	if (json['filter'] != null) {
-		data.filter = json['filter'];
-	}
-	if (json['extend'] != null) {
-		data.extend = json['extend'];
 	}
 	if (json['count'] != null) {
 		data.count = json['count'] is String
@@ -61,22 +46,14 @@ companyNewsFromJson(CompanyNews data, Map<String, dynamic> json) {
 	if (json['lastDisable'] != null) {
 		data.lastDisable = json['lastDisable'];
 	}
-	if (json['searchValue'] != null) {
-		data.searchValue = json['searchValue'];
-	}
 	return data;
 }
 
 Map<String, dynamic> companyNewsToJson(CompanyNews entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
-	data['orderKey'] = entity.orderKey;
-	data['orderSort'] = entity.orderSort;
 	data['condition'] = entity.condition;
-	data['filterKey'] = entity.filterKey;
-	data['filter'] = entity.filter;
-	data['extend'] = entity.extend;
 	data['count'] = entity.count;
-	data['list'] =  entity.xList.map((v) => v.toJson()).toList();
+	data['list'] =  entity.xList?.map((v) => v.toJson())?.toList();
 	data['index'] = entity.index;
 	data['limit'] = entity.limit;
 	data['page'] = entity.page;
@@ -86,7 +63,6 @@ Map<String, dynamic> companyNewsToJson(CompanyNews entity) {
 	data['prevDisable'] = entity.prevDisable;
 	data['nextDisable'] = entity.nextDisable;
 	data['lastDisable'] = entity.lastDisable;
-	data['searchValue'] = entity.searchValue;
 	return data;
 }
 
@@ -121,9 +97,6 @@ companyNewsListFromJson(CompanyNewsList data, Map<String, dynamic> json) {
 	if (json['typeName'] != null) {
 		data.typeName = json['typeName'].toString();
 	}
-	if (json['liveMerchantInfo'] != null) {
-		data.liveMerchantInfo = json['liveMerchantInfo'];
-	}
 	if (json['description'] != null) {
 		data.description = json['description'].toString();
 	}
@@ -144,23 +117,8 @@ companyNewsListFromJson(CompanyNewsList data, Map<String, dynamic> json) {
 				? int.tryParse(json['likeCount'])
 				: json['likeCount'].toInt();
 	}
-	if (json['reason'] != null) {
-		data.reason = json['reason'];
-	}
-	if (json['reasonUrl'] != null) {
-		data.reasonUrl = json['reasonUrl'];
-	}
-	if (json['operatorId'] != null) {
-		data.operatorId = json['operatorId'];
-	}
-	if (json['operatorTime'] != null) {
-		data.operatorTime = json['operatorTime'];
-	}
-	if (json['title'] != null) {
-		data.title = json['title'];
-	}
 	if (json['action'] != null) {
-		data.action = json['action'];
+		data.action = json['action'].toString();
 	}
 	if (json['params'] != null) {
 		data.params = json['params'].toString();
@@ -192,76 +150,13 @@ companyNewsListFromJson(CompanyNewsList data, Map<String, dynamic> json) {
 	if (json['userId'] != null) {
 		data.userId = json['userId'].toString();
 	}
-	if (json['app'] != null) {
-		data.app = json['app'];
-	}
-	if (json['userNickname'] != null) {
-		data.userNickname = json['userNickname'];
-	}
-	if (json['userHeadimg'] != null) {
-		data.userHeadimg = json['userHeadimg'];
-	}
-	if (json['toMerchantCode'] != null) {
-		data.toMerchantCode = json['toMerchantCode'];
-	}
 	if (json['clerk'] != null) {
 		data.clerk = json['clerk'] is String
 				? int.tryParse(json['clerk'])
 				: json['clerk'].toInt();
 	}
-	if (json['address'] != null) {
-		data.address = json['address'];
-	}
-	if (json['provinceName'] != null) {
-		data.provinceName = json['provinceName'];
-	}
-	if (json['provinceCode'] != null) {
-		data.provinceCode = json['provinceCode'];
-	}
-	if (json['cityName'] != null) {
-		data.cityName = json['cityName'];
-	}
-	if (json['cityCode'] != null) {
-		data.cityCode = json['cityCode'];
-	}
-	if (json['areaName'] != null) {
-		data.areaName = json['areaName'];
-	}
-	if (json['areaCode'] != null) {
-		data.areaCode = json['areaCode'];
-	}
-	if (json['lng'] != null) {
-		data.lng = json['lng'];
-	}
-	if (json['lat'] != null) {
-		data.lat = json['lat'];
-	}
-	if (json['newsType'] != null) {
-		data.newsType = json['newsType'];
-	}
-	if (json['coverImg'] != null) {
-		data.coverImg = json['coverImg'];
-	}
-	if (json['coverImgSize'] != null) {
-		data.coverImgSize = json['coverImgSize'];
-	}
 	if (json['isToll'] != null) {
 		data.isToll = json['isToll'].toString();
-	}
-	if (json['estateEventCodes'] != null) {
-		data.estateEventCodes = json['estateEventCodes'];
-	}
-	if (json['routeEventCodes'] != null) {
-		data.routeEventCodes = json['routeEventCodes'];
-	}
-	if (json['routeInfo'] != null) {
-		data.routeInfo = json['routeInfo'];
-	}
-	if (json['estateInfo'] != null) {
-		data.estateInfo = json['estateInfo'];
-	}
-	if (json['isDraft'] != null) {
-		data.isDraft = json['isDraft'];
 	}
 	return data;
 }
@@ -273,53 +168,26 @@ Map<String, dynamic> companyNewsListToJson(CompanyNewsList entity) {
 	data['modifiedTime'] = entity.modifiedTime;
 	data['status'] = entity.status;
 	data['merchantCode'] = entity.merchantCode;
-	data['merchant'] = entity.merchant.toJson();
+	data['merchant'] = entity.merchant?.toJson();
 	data['type'] = entity.type;
 	data['typeName'] = entity.typeName;
-	data['liveMerchantInfo'] = entity.liveMerchantInfo;
 	data['description'] = entity.description;
 	data['url'] = entity.url;
 	data['fileUrls'] = entity.fileUrls;
 	data['json'] = entity.json;
 	data['jsonUrl'] = entity.jsonUrl;
 	data['likeCount'] = entity.likeCount;
-	data['reason'] = entity.reason;
-	data['reasonUrl'] = entity.reasonUrl;
-	data['operatorId'] = entity.operatorId;
-	data['operatorTime'] = entity.operatorTime;
-	data['title'] = entity.title;
 	data['action'] = entity.action;
 	data['params'] = entity.params;
 	data['eventCodes'] = entity.eventCodes;
-	data['eventList'] =  entity.eventList.map((v) => v.toJson()).toList();
+	data['eventList'] =  entity.eventList?.map((v) => v.toJson())?.toList();
 	data['platform'] = entity.platform;
 	data['level'] = entity.level;
 	data['shares'] = entity.shares;
 	data['isLike'] = entity.isLike;
 	data['userId'] = entity.userId;
-	data['app'] = entity.app;
-	data['userNickname'] = entity.userNickname;
-	data['userHeadimg'] = entity.userHeadimg;
-	data['toMerchantCode'] = entity.toMerchantCode;
 	data['clerk'] = entity.clerk;
-	data['address'] = entity.address;
-	data['provinceName'] = entity.provinceName;
-	data['provinceCode'] = entity.provinceCode;
-	data['cityName'] = entity.cityName;
-	data['cityCode'] = entity.cityCode;
-	data['areaName'] = entity.areaName;
-	data['areaCode'] = entity.areaCode;
-	data['lng'] = entity.lng;
-	data['lat'] = entity.lat;
-	data['newsType'] = entity.newsType;
-	data['coverImg'] = entity.coverImg;
-	data['coverImgSize'] = entity.coverImgSize;
 	data['isToll'] = entity.isToll;
-	data['estateEventCodes'] = entity.estateEventCodes;
-	data['routeEventCodes'] = entity.routeEventCodes;
-	data['routeInfo'] = entity.routeInfo;
-	data['estateInfo'] = entity.estateInfo;
-	data['isDraft'] = entity.isDraft;
 	return data;
 }
 
@@ -388,9 +256,6 @@ companyNewsListEventListFromJson(CompanyNewsListEventList data, Map<String, dyna
 				? int.tryParse(json['status'])
 				: json['status'].toInt();
 	}
-	if (json['storeCode'] != null) {
-		data.storeCode = json['storeCode'];
-	}
 	if (json['startTime'] != null) {
 		data.startTime = json['startTime'] is String
 				? int.tryParse(json['startTime'])
@@ -412,16 +277,13 @@ companyNewsListEventListFromJson(CompanyNewsListEventList data, Map<String, dyna
 	if (json['merchant'] != null) {
 		data.merchant = CompanyNewsListEventListMerchant().fromJson(json['merchant']);
 	}
-	if (json['onshelf'] != null) {
-		data.onshelf = json['onshelf'];
-	}
 	if (json['modifiedTime'] != null) {
 		data.modifiedTime = json['modifiedTime'] is String
 				? int.tryParse(json['modifiedTime'])
 				: json['modifiedTime'].toInt();
 	}
 	if (json['introduce'] != null) {
-		data.introduce = json['introduce'];
+		data.introduce = json['introduce'].toString();
 	}
 	if (json['weightVideo'] != null) {
 		data.weightVideo = json['weightVideo'] is String
@@ -473,30 +335,15 @@ companyNewsListEventListFromJson(CompanyNewsListEventList data, Map<String, dyna
 				? int.tryParse(json['numPerUser'])
 				: json['numPerUser'].toInt();
 	}
-	if (json['address'] != null) {
-		data.address = json['address'];
-	}
 	if (json['sort'] != null) {
 		data.sort = json['sort'] is String
 				? int.tryParse(json['sort'])
 				: json['sort'].toInt();
 	}
-	if (json['travelEventType'] != null) {
-		data.travelEventType = json['travelEventType'];
-	}
-	if (json['travelEventTypeName'] != null) {
-		data.travelEventTypeName = json['travelEventTypeName'];
-	}
-	if (json['estateInfo'] != null) {
-		data.estateInfo = json['estateInfo'];
-	}
 	if (json['hot'] != null) {
 		data.hot = json['hot'] is String
 				? int.tryParse(json['hot'])
 				: json['hot'].toInt();
-	}
-	if (json['distance'] != null) {
-		data.distance = json['distance'];
 	}
 	if (json['hasShareBonus'] != null) {
 		data.hasShareBonus = json['hasShareBonus'] is String
@@ -541,13 +388,11 @@ Map<String, dynamic> companyNewsListEventListToJson(CompanyNewsListEventList ent
 	data['total'] = entity.total;
 	data['totalNum'] = entity.totalNum;
 	data['status'] = entity.status;
-	data['storeCode'] = entity.storeCode;
 	data['startTime'] = entity.startTime;
 	data['endTime'] = entity.endTime;
 	data['bonus'] = entity.bonus;
-	data['product'] = entity.product.toJson();
-	data['merchant'] = entity.merchant.toJson();
-	data['onshelf'] = entity.onshelf;
+	data['product'] = entity.product?.toJson();
+	data['merchant'] = entity.merchant?.toJson();
 	data['modifiedTime'] = entity.modifiedTime;
 	data['introduce'] = entity.introduce;
 	data['weightVideo'] = entity.weightVideo;
@@ -560,13 +405,8 @@ Map<String, dynamic> companyNewsListEventListToJson(CompanyNewsListEventList ent
 	data['weightTimeC'] = entity.weightTimeC;
 	data['weightSaleC'] = entity.weightSaleC;
 	data['numPerUser'] = entity.numPerUser;
-	data['address'] = entity.address;
 	data['sort'] = entity.sort;
-	data['travelEventType'] = entity.travelEventType;
-	data['travelEventTypeName'] = entity.travelEventTypeName;
-	data['estateInfo'] = entity.estateInfo;
 	data['hot'] = entity.hot;
-	data['distance'] = entity.distance;
 	data['hasShareBonus'] = entity.hasShareBonus;
 	data['typeCodeName'] = entity.typeCodeName;
 	data['statusName'] = entity.statusName;
