@@ -1,12 +1,20 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:flutter/material.dart';
 
 /// 商品管理商品item控制器
 class GoodsManageItemController extends GetxController {
   /// 初始化控制器
   GoodsManageItemController();
+
+  /// 商家头像
+  late String _merchantHeadImg = '';
+
+  String get merchantHeadImg => _merchantHeadImg;
 
   /// 商品名称
   late var _goodsTitle = '商品名称';
@@ -32,9 +40,22 @@ class GoodsManageItemController extends GetxController {
   ///
   String get goodsPrice => _goodsPrice;
 
+  /// 商品类别 - 实体/虚拟/定金
+  String _goodsTypeText = '实体商品';
+
+  ///
+  String get goodsTypeText => _goodsTypeText;
+
+  /// 商品类别字体颜色
+  Color _goodsTypeFontColor = Colors.black;
+
+  Color get goodsTypeFontColor => _goodsTypeFontColor;
+
   /// 获取商品详情的信息
   void getGoodsItemInfo(GoodsManageReponseList? goodsItemInfo) {
-    _goodsTitle = goodsItemInfo?.title ?? '';
+    _merchantHeadImg = goodsItemInfo!.merchant!.bgUrls![0];
+
+    _goodsTitle = goodsItemInfo.title ?? '';
 
     final Map _goodHeadImg = json.decode(
       goodsItemInfo!.fileJson.toString(),
@@ -45,6 +66,12 @@ class GoodsManageItemController extends GetxController {
     _totalNum = goodsItemInfo.totalNum.toString();
     _goodsPrice = getGoodsPrice(
         goodsItemInfo.minPrice.toString(), goodsItemInfo.maxPrice.toString());
+
+    final Map<String, Object> goodsTypeMap =
+        getGoodsTypeText(goodsItemInfo.product!.typeCode.toString());
+
+    _goodsTypeText = goodsTypeMap['goodsTypeText'] as String;
+    _goodsTypeFontColor = goodsTypeMap['goodsTypeTextFontColor'] as Color;
   }
 
   /// 获取商品
@@ -54,39 +81,34 @@ class GoodsManageItemController extends GetxController {
       tempPrice += maxPrice;
     }
 
-    return getPriceInFen2yuan(tempPrice);
-  }
-
-  /// fen2yuan
-  String getPriceInFen2yuan(String paramsPrice) {
-    final double tempPrice = double.parse(paramsPrice);
-    final double filtterYuan = tempPrice / 100;
-    final String finalyPrice = filtterRadixPoint(filtterYuan).toString();
-
-    return finalyPrice;
-  }
-
-  /// 删除掉转化后的小数点
-  int filtterRadixPoint(double p) {
-    return p.truncate();
+    return Util.getPriceInFen2yuan(tempPrice);
   }
 
   /// 判断是否是实体商品还是虚拟商品，定金等
+  Map<String, Object> getGoodsTypeText(String typeCode) {
+    String tempGoodsTypeText = '实体商品';
+    Color tmepGoodsTypeTextFontColor = DSColors.black;
 
-// const TNTITY_TYPE = ['logistics', 'service', 'baking']
-// const VIRTUAL_TYPE = ['virtual', 'deposit', 'estate']
+    final bool isEntityProduct = Util.entityProduct.contains(typeCode);
+    final bool isVirtualProduct = Util.virtualProduct.contains(typeCode);
+    final bool isDepositProduct = Util.depositProduct.contains(typeCode);
 
-// exports.getTypeCodeType = function (typeCode) {
-//     var type = "";
-//     if (VIRTUAL_TYPE.includes(typeCode)) {
-//         type = 'VirtualProduct';
-//     } else if (TNTITY_TYPE.includes(typeCode)) {
-//         type = 'EntityProduct';
-//     } else if (typeCode == 'fresh') {
-//         type = 'FreshProduct';
-//     }
-//     return type;
-// };
+    if (isEntityProduct) {
+      tempGoodsTypeText = '实体商品';
+      tmepGoodsTypeTextFontColor = DSColors.primaryColor;
+    } else if (isVirtualProduct) {
+      tempGoodsTypeText = '虚拟商品';
+      tmepGoodsTypeTextFontColor = DSColors.color_FFB74D;
+    } else if (isDepositProduct) {
+      tempGoodsTypeText = '定金商品';
+      tmepGoodsTypeTextFontColor = DSColors.color_FFB74D;
+    }
+
+    return {
+      'goodsTypeText': tempGoodsTypeText,
+      'goodsTypeTextFontColor': tmepGoodsTypeTextFontColor
+    };
+  }
 
   /// 初始化
   @override

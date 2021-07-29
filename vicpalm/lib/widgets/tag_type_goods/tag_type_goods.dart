@@ -61,7 +61,7 @@ class TagTypeGoods extends StatelessWidget {
         } else {
           fontColor = const Color(0xffFFB74D);
           title = '物流商品';
-          bgColor = const Color.fromARGB(255, 255, 111, 0);
+          bgColor = const Color.fromARGB(25, 255, 255, 111);
         }
         break;
       case 'service':
