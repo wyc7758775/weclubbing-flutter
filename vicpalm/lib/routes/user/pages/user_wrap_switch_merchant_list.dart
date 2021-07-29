@@ -44,7 +44,7 @@ class SwitchMerchantList extends StatelessWidget {
   Widget _buildDropdownMenuButton(BuildContext context) {
     if (isShowMerchantScreen) {
       return DSDropdownMenuButton(
-        dropdownMenuBuilder: (_) => buildScreen(),
+        dropdownMenuBuilder: (_, __) => buildScreen(),
         builder: (_, show) => _buildTitle(show, context),
         activeBuilder: (_, show) => _buildTitle(show, context),
       );
