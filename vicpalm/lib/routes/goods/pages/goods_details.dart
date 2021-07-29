@@ -43,7 +43,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     super.initState();
 
     /// 商品编号
-    _goodsCode = Get.arguments == null ? "" : Get.arguments.toString();
+    _goodsCode = Get.parameters["code"] == null ? "" : Get.parameters["code"]!;
 
     if (_goodsCode.isEmpty) {
       DSToast.show(text: "错误的ID");
@@ -919,11 +919,21 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
 
   /// 商品轮播
   Widget getSwiper(BuildContext context, double shrinkOffset) {
+
+    final String _imageKey = Get.parameters["image"] == null ? "" : Get.parameters["image"]!;
+
     return Obx(() {
       final _goods = _goodsController.goodsInfoMap[goodsCode]?.goodsInfo;
 
       if (_goods == null) {
-        return Container();
+        return Hero(
+          tag: _imageKey,
+          child: Image.network(
+            _imageKey,
+            height: MediaQuery.of(context).size.width,
+            fit: BoxFit.cover,
+          ),
+        );
       }
 
       final Map _goodsImages = json.decode(
@@ -933,25 +943,28 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
 
       return Opacity(
         opacity: 1 - shrinkOffset / maxHeight,
-        child: DSSwipe(
-          styles: DSSwipeStyles(
-            containerStyles: DSSwipeContainerStyles(
-              height: 650,
+        child: Hero(
+          tag: _imageKey,
+          child: DSSwipe(
+            styles: DSSwipeStyles(
+              containerStyles: DSSwipeContainerStyles(
+                height: 650,
+              ),
+              indicatorStyles: DSSwipeIndicatorStyles(
+                width: 4,
+                height: 4,
+              ),
             ),
-            indicatorStyles: DSSwipeIndicatorStyles(
-              width: 4,
-              height: 4,
-            ),
+            children: images.asMap().keys.map((index) {
+              final String url = images[index].toString();
+              return Image.network(
+                url,
+                height: MediaQuery.of(context).size.width,
+                fit: BoxFit.cover,
+                scale: 1 - index / 10,
+              );
+            }).toList(),
           ),
-          children: images.asMap().keys.map((index) {
-            final String url = images[index].toString();
-            return Image.network(
-              url,
-              height: MediaQuery.of(context).size.width,
-              fit: BoxFit.cover,
-              scale: 1 - index / 10,
-            );
-          }).toList(),
         ),
       );
     });

@@ -55,7 +55,7 @@ mixin CompanyService {
         }
 
         final _companyNewsType =
-            await _companyRepository.getCompanyNewsTypeList(merchantCode);
+            await _companyRepository.getCompanyNewsTypeList(merchantCode,1);
         if (_companyNewsType.isDataValid) {
           _resultData.companyNewsTypes = _companyNewsType.data!;
           final CompanyNewsType all = CompanyNewsType();
@@ -195,7 +195,7 @@ mixin CompanyService {
   Future<CompanyNews> getCompanyNews(String merchantCode,int page) async{
     CompanyNews _news = CompanyNews();
     try {
-      final _result = await _companyRepository.getCompanyNewsList(merchantCode,page);
+      final _result = await _companyRepository.getCompanyNewsList(merchantCode,page,100,true,true,"merchant");
       if(_result.isDataValid){
         _news = _result.data!;
       }
@@ -207,6 +207,24 @@ mixin CompanyService {
       );
     }
     return _news;
+  }
+
+  /// 获取企业状态
+  Future<Map> getMerchantStatus(String merchantCode) async{
+    Map res = <String,dynamic>{};
+    try {
+      final _result = await _companyRepository.merchantStatus(merchantCode);
+      if(_result.isDataValid){
+        res = _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCompanyNews',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return res;
   }
 
 }

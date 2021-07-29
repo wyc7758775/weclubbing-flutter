@@ -13,7 +13,7 @@ class CompanyRepository extends _CompanyApis {
   /// 构造
   CompanyRepository() : super(ApiClient());
 
-
+///
   void get(){
 
   }
@@ -51,6 +51,7 @@ abstract class CompanyApis {
   Future<ApiClientResult<List<CompanyNewsType>>> getCompanyNewsTypeList(
       /// 企业代码
       @Query("merchantCode") String merchantCode,
+      @Query("hidden") int hidden,
       );
 
   /// 动态列表
@@ -59,6 +60,11 @@ abstract class CompanyApis {
       /// 企业代码
       @Query("merchantCode") String merchantCode,
       @Query("page") int page,
+      @Query("limit") int limit,
+      // ignore: avoid_positional_boolean_parameters
+      @Query("setMerchant") bool setMerchant,
+      @Query("includePlatform") bool includePlatform,
+      @Query("scope") String scope,
       );
 
   /// 企业商品分类列表
@@ -87,6 +93,13 @@ abstract class CompanyApis {
   /// 访问企业
   @GET("/remote/biz/user/merchant/hot")
   Future<ApiClientResult<Map>> merchantHot(
+      /// 企业代码
+      @Query("merchantCode") String merchantCode,
+      );
+
+  /// 查询企业状态(是否在直播)
+  @GET("/remote/merchant/status")
+  Future<ApiClientResult<Map<String,dynamic>>> merchantStatus(
       /// 企业代码
       @Query("merchantCode") String merchantCode,
       );

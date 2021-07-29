@@ -134,7 +134,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                       return DSTouchable(
                         onPress: () {
                           Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                              arguments: _goods.code);
+                              parameters: {"code":_goods.code!,"image":images[0].toString()});
                         },
                         child: VideoGoodsView(
                           id: _goods.id!,

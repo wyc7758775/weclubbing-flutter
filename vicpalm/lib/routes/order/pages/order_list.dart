@@ -14,6 +14,7 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
 @GetXRouteGetPage(name: OrderPageKeys.orderList, binding: OrderListBinding)
+
 /// 订单列表
 class OrderList extends StatefulWidget {
   ///
@@ -37,16 +38,17 @@ class _OrderListState extends State<OrderList>
     _tabController = TabController(length: titles.length, vsync: this);
 
     _tabController.addListener(() {
-      _orderController.tabIndex;
+      if (_orderController.tabIndex != _tabController.index) {
+        _orderController.tabIndex = _tabController.index;
+        _orderController.getAllList();
+      }
     });
-    getData();
 
+    getData();
   }
 
-  Future<void> getData() async{
-
+  Future<void> getData() async {
     _orderController.getAllList();
-
   }
 
   @override
@@ -132,7 +134,7 @@ class _OrderListState extends State<OrderList>
                   _orderController
                       .finish(_orderController.orderList[index].code);
                 },
-                child: OrderItem(order:entity));
+                child: OrderItem(order: entity));
           },
         ),
       ),
@@ -149,14 +151,13 @@ class _OrderListState extends State<OrderList>
 /// 订单项
 class OrderItem extends StatelessWidget {
   ///
-  const OrderItem({Key? key,required this.order}) : super(key: key);
+  const OrderItem({Key? key, required this.order}) : super(key: key);
 
   ///
   final OrderInfoEntity order;
 
   @override
   Widget build(BuildContext context) {
-
     final OrderInfoItems items = order.items[0];
 
     final Map _goodsImages = json.decode(
@@ -170,11 +171,13 @@ class OrderItem extends StatelessWidget {
     final String goodsName = items.productName;
     final String goodsSku = items.skuName;
     final String num = items.num.toString();
-    final String price = (items.price/100).toDouble().toString();
-    final String subtotal = (items.totalPrice/100).toDouble().toString();
-    final String total = (order.totalPrice/100).toDouble().toString();
+    final String price = (items.price / 100).toDouble().toString();
+    final String subtotal = (items.totalPrice / 100).toDouble().toString();
+    final String total = (order.totalPrice / 100).toDouble().toString();
     final String count = order.count.toString();
-    final String carriage = order.carriage == 0 ? "包邮" : (order.carriage/100).toDouble().toString();
+    final String carriage = order.carriage == 0
+        ? "包邮"
+        : (order.carriage / 100).toDouble().toString();
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -362,6 +365,8 @@ class OrderItem extends StatelessWidget {
                 Expanded(child: Container()),
                 Expanded(
                     child: Row(
+                  textDirection:
+                      order.status == 3 ? TextDirection.ltr : TextDirection.rtl,
                   children: [
                     Expanded(
                         child: DSTouchable(
@@ -385,21 +390,23 @@ class OrderItem extends StatelessWidget {
                       width: 16,
                     ),
                     Expanded(
-                      child: Container(
-                        height: 30,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: DSColors.black9),
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(15)),
-                        ),
-                        child: Center(
-                          child: DSText(
-                            data: "删除",
-                            style:
-                                TextStyle(fontSize: 12, color: DSColors.black9),
-                          ),
-                        ),
-                      ),
+                      child: order.status == 3
+                          ? Container(
+                              height: 30,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: DSColors.black9),
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(15)),
+                              ),
+                              child: Center(
+                                child: DSText(
+                                  data: "删除",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black9),
+                                ),
+                              ),
+                            )
+                          : Container(),
                     ),
                   ],
                 )),

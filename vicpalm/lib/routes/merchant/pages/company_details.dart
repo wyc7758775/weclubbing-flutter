@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui' as ui;
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
@@ -16,7 +15,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -64,7 +62,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
     super.initState();
 
     _merchantCode = Get.arguments == null ? "" : Get.arguments.toString();
-
+    _merchantCode = "664726862303105221";
     if (_merchantCode.isEmpty) {
       DSToast.show(text: "无效的企业编码");
     } else {
@@ -93,8 +91,8 @@ class _CompanyDetailsState extends State<CompanyDetails> {
   /// 获取动态数据
   Future<bool> getNewsList() async {
     final temp = await _companyController.getCompanyNews(_merchantCode, page);
-    if (temp.xList.isNotEmpty) {
-      newsList.addAll(temp.xList);
+    if (temp.xList!.isNotEmpty) {
+      newsList.addAll(temp.xList!);
     }
     return true;
   }
@@ -191,13 +189,34 @@ class _CompanyDetailsState extends State<CompanyDetails> {
           return ListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            itemCount: 1,//newsList.length,
+            itemCount: newsList.length,
             itemBuilder: (BuildContext context, int index) {
-
               final _news = newsList[index];
+
+              final _timeNow = DateTime.now();
+              final _timeService = DateTime.fromMillisecondsSinceEpoch(
+                      _news.createdTime ?? _news.createdTime ?? 0)
+                  .toLocal();
+              final difference = _timeNow.difference(_timeService);
+
+              String _time = "";
+              if (difference.inDays == 0) {
+                _time = _timeService.format(format: "HH:mm");
+              } else if (difference.inDays == 1) {
+                _time = "昨天${_timeService.format(format: "HH:mm")}";
+              } else if (difference.inDays == 2) {
+                _time = "前天${_timeService.format(format: "HH:mm")}";
+              } else if (difference.inDays > 2) {
+                if (_timeNow.year != _timeService.year) {
+                  _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
+                } else {
+                  _time = _timeService.format(format: "MM月DD日HH:mm");
+                }
+              }
 
               return CompanyNewsItem(
                 news: _news,
+                time: _time,
               );
             },
           );
@@ -903,65 +922,67 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                       topLeft: Radius.circular(8)),
                   color: DSColors.white,
                 ),
-                child: Row(
-                  children: [
-                    Image.network(
-                      company.bgUrls.isNotEmpty ? company.bgUrls[0] : "",
-                      width: 40,
-                      height: 40,
-                      fit: BoxFit.cover,
-                    ),
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Row(
-                              children: [
-                                DSText(
-                                  data: company.name,
-                                  style: TextStyle(
-                                      fontSize: 14,
-                                      color: DSColors.black,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 2, horizontal: 3),
-                                  decoration: BoxDecoration(
-                                      color: DSColors.color_FFB74D,
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(20))),
-                                  child: const DSText(
-                                    data: "智控",
-                                    style: TextStyle(fontSize: 8),
-                                  ),
-                                )
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                DSText(
-                                  data: company.tagNameBig,
-                                  style: TextStyle(
-                                      fontSize: 10, color: DSColors.black6),
-                                ),
-                                const SizedBox(
-                                  width: 15,
-                                ),
-                                DSText(
-                                  data: "${company.followCount}关注",
-                                  style: TextStyle(
-                                      fontSize: 10, color: DSColors.black6),
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
+                child: IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      Image.network(
+                        company.bgUrls.isNotEmpty ? company.bgUrls[0] : "",
+                        width: 40,
+                        height: 40,
+                        fit: BoxFit.cover,
                       ),
-                    )
-                  ],
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Row(
+                                children: [
+                                  DSText(
+                                    data: company.name,
+                                    style: TextStyle(
+                                        fontSize: 14,
+                                        color: DSColors.black,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 2, horizontal: 3),
+                                    decoration: BoxDecoration(
+                                        color: DSColors.color_FFB74D,
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(20))),
+                                    child: const DSText(
+                                      data: "智控",
+                                      style: TextStyle(fontSize: 8),
+                                    ),
+                                  )
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  DSText(
+                                    data: company.tagNameBig,
+                                    style: TextStyle(
+                                        fontSize: 10, color: DSColors.black6),
+                                  ),
+                                  const SizedBox(
+                                    width: 15,
+                                  ),
+                                  DSText(
+                                    data: "${company.followCount}关注",
+                                    style: TextStyle(
+                                        fontSize: 10, color: DSColors.black6),
+                                  ),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
               Container(
@@ -1129,632 +1150,53 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
 }
 
 /// 企业动态
-class CompanyNewsItem extends StatefulWidget {
+class CompanyNewsItem extends StatelessWidget {
   ///
-  const CompanyNewsItem({
-    Key? key,
-    required this.news,
-  }) : super(key: key);
+  const CompanyNewsItem({Key? key, required this.news, required this.time})
+      : super(key: key);
 
   /// 类型
   final CompanyNewsList news;
 
-  @override
-  _CompanyNewsItemState createState() => _CompanyNewsItemState();
-}
-
-class _CompanyNewsItemState extends State<CompanyNewsItem> {
-
-  ui.Image? imageP;
+  /// 发布时间
+  final String time;
 
   @override
-  Widget build(BuildContext context){
-    return Container(
-      padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
-      margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(10)),
-        color: DSColors.white,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          getHead(),
-          getBody(),
-          getGoods(),
-          getFoot(),
-        ],
-      ),
-    );
-  }
-
-  Widget getHead() {
-
-    final _merchant = widget.news.merchant;
-    final _companyName = _merchant.name;
-    final _companyImage = _merchant.headimg;
-    final _timeNow = DateTime.now();
-    final _timeService = DateTime.fromMillisecondsSinceEpoch(
-        widget.news.createdTime == 0
-            ? widget.news.modifiedTime
-            : widget.news.createdTime)
-        .toLocal();
-    final difference = _timeNow.difference(_timeService);
-
-    String _time = "";
-    if (difference.inDays == 0) {
-      _time = _timeService.format(format: "HH:mm");
-    } else if (difference.inDays == 1) {
-      _time = "昨天${_timeService.format(format: "HH:mm")}";
-    } else if (difference.inDays == 2) {
-      _time = "前天${_timeService.format(format: "HH:mm")}";
-    } else if (difference.inDays > 2) {
-      if (_timeNow.year != _timeService.year) {
-        _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
-      } else {
-        _time = _timeService.format(format: "MM月DD日HH:mm");
-      }
-    }
-    final _typeName = widget.news.typeName;
-    final _type = widget.news.type;
-    Color _typeColor = DSColors.color_D8;
-    if(widget.news.action == "merchant"){
-      _typeColor = DSColors.primaryColor;
-      if(widget.news.params != null && json.decode(widget.news.params!)["merchantType"] != null){
-        _typeColor = DSColors.color_7EA4FC;
-      }
-    }else if(widget.news.action == "event"){
-      _typeColor = DSColors.primaryColor;
-    }
-
-    return Row(
-      children: [
-        ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
-          child: Image.network(
-            _companyImage,
-            width: 40,
-            height: 40,
-            fit: BoxFit.cover,
-          ),
-        ),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.only(left: 6),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Row(
-                        children: [
-                          DSText(
-                            data: _companyName,
-                            style: TextStyle(
-                                fontSize: 12,
-                                color: DSColors.black,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 3),
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(20)),
-                                color: DSColors.color_FFB74D),
-                            child: const DSText(
-                              data: "智控",
-                              style: TextStyle(fontSize: 6),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: 60,
-                      decoration: BoxDecoration(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(20)),
-                        border: Border.all(color: _typeColor),
-                      ),
-                      child: Center(
-                        child: DSText(
-                          data: _type,
-                          style:
-                              TextStyle(fontSize: 10, color: _typeColor),
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-                Row(
-                  children: [
-                    DSText(
-                      data: _time,
-                      style: TextStyle(fontSize: 10, color: DSColors.black6),
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
-        )
-      ],
-    );
-  }
-
-  Future<ui.Image> loadImage(String url) async{
-
-    AssetBundle _bundle = rootBundle;
-    ImageStream stream = FileImage(File.fromUri(Uri.parse(url)),).resolve(ImageConfiguration.empty);
-    Completer<ui.Image> completer = Completer<ui.Image>();
-    ImageStreamListener? listener;
-    listener = ImageStreamListener(
-            (ImageInfo frame, bool synchronousCall) {
-          final ui.Image image = frame.image;
-          completer.complete(image);
-          stream.removeListener(listener!);
-        }
-    );
-    stream.addListener(listener);
-    return completer.future;
-
-  }
-
-  Widget getBody() {
-
-    String _description = "";
-    final List<Map> keyValues = json.decode(widget.news.json ?? "") as List<Map>;
-    if(keyValues.isNotEmpty){
-      for(final Map _map in keyValues){
-        if(_map["type"].toString() == "text"){
-          _description = _map["value"].toString();
-          break;
-        }
-      }
-    }
-
-    /// 图片
-    final List<String> fileUrls = [];
-    final List<Map> fileList = [];
-    if(widget.news.json != null){
-      final List<Map> jsonDataArr = json.decode(widget.news.json!) as List<Map>;
-      if(jsonDataArr.isNotEmpty){
-        for(Map map in jsonDataArr){
-          if(map["type"].toString() == "image" && (map["value"].toString().endsWith(".jpg") || map["value"].toString().endsWith(".bmp") || map["value"].toString().endsWith(".jpeg") || map["value"].toString().endsWith(".png"))){
-            map["isImage"] = true;
-            fileUrls.add(map["value"].toString());
-            fileList.add(map);
-          }else if(map["type"].toString() == "video" || (map["type"].toString() == "image" && (map["value"].toString().endsWith(".mp4") || map["value"].toString().endsWith(".3gp") || map["value"].toString().endsWith(".avi") || map["value"].toString().endsWith(".mpeg") || map["value"].toString().endsWith(".mov") || map["value"].toString().endsWith(".m4v") || map["value"].toString().endsWith(".flv") || map["value"].toString().endsWith(".mp3")))){
-            map["isImage"] = false;
-            fileUrls.add(map["value"].toString());
-            fileList.add(map);
-          }else if(map["type"] == "link"){
-            fileUrls.add(map["image"].toString());
-            if(map["is3D"] != null && map["is3D"] as bool){
-              fileList.add(<String,dynamic>{"isImage":false,"type":"3DImg","value":map["image"].toString()});
-            }else{
-              fileList.add(<String,dynamic>{"isImage":false,"type":"link","value":map["image"].toString()});
-            }
-          }else if(map["type"] == "web" && map["value"] != null && (map["value"] as Map)["value"] != null && (map["value"] as Map)["image"] != null){
-            fileList.add(<String,dynamic>{"isImage":false,"type":"3DImg","value":(map["value"] as Map)["image"].toString()});
-            fileUrls.add((map["value"] as Map)["image"].toString());
-          }
-        }
-      }
-    }
-
-    Widget content = Image.network(fileUrls[0],fit: BoxFit.cover,);
-
-    if(fileList.length == 1){
-      bool alix = true;
-      if(imageP == null){
-
-        loadImage(fileUrls[0]).then((value){
-          imageP = value;
-          setState(() {
-
-          });
-        });
-        return Container();
-      }
-
-      if(imageP!.width < imageP!.height){
-        alix = false;
-      }
-
-      if(!(fileList[0]["isImage"] as bool)){
-        content = Stack(
-          alignment: Alignment.center,
-          children: [
-            content,
-            Icon(Icons.play_circle_outline,size: 20,color: DSColors.white,),
-          ],
-        );
-      }
-
-      if(!alix){
-        content = Row(
-          children: [
-            Expanded(child: content),
-            Expanded(child: Container()),
-          ],
-        );
-      }else{
-        content = Row(
-          children: [
-            Expanded(child: content,),
-          ],
-        );
-      }
-
-    }else {
-      content = Container(
-        padding: const EdgeInsets.only(top: 10),
-        child: GridView.builder(
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          itemCount: fileUrls.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            mainAxisSpacing: 4,
-            crossAxisSpacing: 4,
-          ),
-          itemBuilder: (BuildContext context, int index) {
-            return Image.network(
-              fileUrls[index],
-              fit: BoxFit.cover,
-            );
-          },
-        ),
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          padding: const EdgeInsets.only(top: 10),
-          child: DSText(
-            data: _description,
-            style: TextStyle(fontSize: 12, color: DSColors.black),
-          ),
-        ),
-        content,
-        // if (widget.index % 3 == 0)
-        //   Container(
-        //     padding: const EdgeInsets.only(top: 10),
-        //     child: GridView.builder(
-        //       physics: const NeverScrollableScrollPhysics(),
-        //       shrinkWrap: true,
-        //       itemCount: 9,
-        //       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        //         crossAxisCount: 3,
-        //         mainAxisSpacing: 4,
-        //         crossAxisSpacing: 4,
-        //       ),
-        //       itemBuilder: (BuildContext context, int index) {
-        //         return Image.network(
-        //           "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-        //           fit: BoxFit.cover,
-        //         );
-        //       },
-        //     ),
-        //   ),
-        // if (widget.index % 3 == 1)
-        //   Container(
-        //     padding: const EdgeInsets.only(top: 10),
-        //     child: Row(
-        //       children: [
-        //         Expanded(
-        //             flex: 2,
-        //             child: Stack(
-        //               alignment: Alignment.center,
-        //               children: [
-        //                 AspectRatio(
-        //                   aspectRatio: 2 / 3,
-        //                   child: Image.network(
-        //                     "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-        //                     fit: BoxFit.cover,
-        //                   ),
-        //                 ),
-        //                 IconButton(
-        //                   onPressed: () {},
-        //                   icon: Icon(
-        //                     Icons.play_circle_outline,
-        //                     size: 40,
-        //                     color: DSColors.white,
-        //                   ),
-        //                 )
-        //               ],
-        //             )),
-        //         Expanded(
-        //           flex: 3,
-        //           child: Container(),
-        //         ),
-        //       ],
-        //     ),
-        //   )
-      ],
-    );
-  }
-
-  Widget getGoods() {
-
-    if(widget.news.eventList.isEmpty){
-      return Container();
-    }
-
+  Widget build(BuildContext context) {
     Widget res = Container();
-
-    if(widget.news.action == "event"){
-
-      int minPrice = 0;
-      String activityTypeName = "";
-      String addressTypeName = "";
-      String images = "";
-      if(widget.news.json != null){
-
-        final Map jsonData = json.decode(widget.news.json ?? "") as Map;
-
-        if(jsonData["price"] != null){
-          minPrice = jsonData["price"] as int;
-        }else if(jsonData["addressTypeName"] != null){
-          addressTypeName = jsonData["addressTypeName"].toString();
-        }else if(jsonData["activityTypeName"] != null){
-          activityTypeName = jsonData["activityTypeName"].toString();
-        }else if(jsonData["images"] != null){
-          images = jsonData["images"].toString();
-        }
-
-      }
-
-      res = Row(
-        children: [
-          Expanded(
-              child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  DSText(
-                    data: "￥",
-                    style:
-                        TextStyle(fontSize: 12, color: DSColors.color_FF6300),
-                  ),
-                  DSText(
-                    data: (minPrice/100).toDouble().toString(),
-                    style:
-                        TextStyle(fontSize: 14, color: DSColors.color_FF6300),
-                  ),
-                ],
-              ),
-              if (activityTypeName.isNotEmpty)
-                Row(
-                  children: [
-                    Icon(
-                      Icons.check_circle_outline,
-                      color: DSColors.black9,
-                      size: 8,
-                    ),
-                    const SizedBox(
-                      width: 2,
-                    ),
-                    DSText(
-                      data: activityTypeName,
-                      style: TextStyle(fontSize: 10, color: DSColors.black6),
-                    ),
-                  ],
-                )
-            ],
-          )),
-          DSTouchable(
-            onPress: () {
-              // Get.to<dynamic>(GoodsPageKeys.goodsDetailsPage,
-              //     arguments: goods.code);
-            },
-            child: Container(
-              width: 70,
-              height: 25,
-              decoration: BoxDecoration(
-                color: DSColors.primaryColor,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Center(
-                child: DSText(
-                  data: "立即购买",
-                  style: TextStyle(fontSize: 12, color: DSColors.white),
-                ),
-              ),
-            ),
-          ),
-        ],
-      );
-    }
-      /// 商品类型动态排版
-    else if(widget.news.action == "merchant"){
-      /// 企业类型动态排版
-    }
-    else if(widget.news.action == "clerk" || widget.news.action == "clerkHot" || widget.news.action == "clerkNew"){
-      /// 名片类型动态排版
-      Map params = json.decode(widget.news.params ?? "") as Map;
-
-      String headImg = params["headimg"] != null ? params["headimg"].toString() : "";
-      String name = params["name"] != null ? params["name"].toString() : "";
-      String roleName = params["roleName"] != null ? params["roleName"].toString() : "";
-      final _timeNow = DateTime.now();
-
-      final _timeService = DateTime.fromMillisecondsSinceEpoch(
-          widget.news.createdTime == 0
-              ? widget.news.modifiedTime
-              : widget.news.createdTime)
-          .toLocal();
-      final difference = _timeNow.difference(_timeService);
-
-      String _time = "";
-      if (difference.inDays == 0) {
-        _time = _timeService.format(format: "HH:mm");
-      } else if (difference.inDays == 1) {
-        _time = "昨天${_timeService.format(format: "HH:mm")}";
-      } else if (difference.inDays == 2) {
-        _time = "前天${_timeService.format(format: "HH:mm")}";
-      } else if (difference.inDays > 2) {
-        if (_timeNow.year != _timeService.year) {
-          _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
-        } else {
-          _time = _timeService.format(format: "MM月DD日HH:mm");
-        }
-      }
-
-      res = Container(
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
-          color: DSColors.white,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 40,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(data: widget.news.action == "clerkHot" ? "每日最热合伙人" : widget.news.action == "clerkNew" ? "新的合伙人" : "合伙人",style: TextStyle(fontSize: 10,color: DSColors.black3),),
-                  DSText(data: "2020-12-01",style: TextStyle(fontSize: 12,color: DSColors.black6),),
-                ],
-              ),
-            ),
-            IntrinsicHeight(
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.all(Radius.circular(5)),
-                    child: Image.network("",width: 50,height: 50,),
-                  ),
-                  const SizedBox(width: 5,),
-                  Expanded(child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      DSText(data: name,style: TextStyle(fontSize: 14,color: DSColors.black3),),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          DSText(data: "事业合伙人",style: TextStyle(fontSize: 12,color: DSColors.black6),),
-                          if(widget.news.action == "clerkNew")
-                            Row(
-                              children: [
-                                DSText(data: "分享点击",style: TextStyle(fontSize: 12,color: DSColors.black6),),
-                                DSText(data: params["count"].toString(),style: TextStyle(fontSize: 14,color: DSColors.blue),),
-                                DSText(data: "次",style: TextStyle(fontSize: 12,color: DSColors.black6),),
-                              ],
-                            )
-                        ],
-                      )
-                    ],
-                  ),
-                  ),
-
-                  if(widget.news.action == "clerkNew")
-                    DSText(data:"今日最新" + params["count"].toString() + "人",style: TextStyle(fontSize: 12,color: DSColors.blue,),)
-                ],
-              ),
-            )
-          ],
-        ),
-      );
-    }
-
-    else {
-      /// 普通商品
-      final CompanyNewsListEventList goods = widget.news.eventList[0];
-      final Map _goodsImages = json.decode(
-        goods.fileJson.toString(),
-      ) as Map;
-      final List images = _goodsImages["illustration"] as List;
-
-      res = Row(
-        children: [
-          Image.network(
-            images[0].toString(),
-            width: 40,
-            height: 40,
-            fit: BoxFit.cover,
-          ),
-          const SizedBox(
-            width: 8,
-          ),
-          Expanded(
-              child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DSText(
-                data: goods.title,
-                style: TextStyle(fontSize: 10, color: DSColors.black),
-              ),
-              const SizedBox(
-                height: 4,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  DSText(
-                    data: "￥",
-                    style: TextStyle(fontSize: 8, color: DSColors.color_FF6300),
-                  ),
-                  DSText(
-                    data: goods.minPriceYuan,
-                    style:
-                        TextStyle(fontSize: 10, color: DSColors.color_FF6300),
-                  ),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  DSText(
-                    data: "已售：${goods.totalNum}",
-                    style: TextStyle(color: DSColors.black9, fontSize: 10),
-                  ),
-                ],
-              ),
-            ],
-          )),
-          DSTouchable(
-            onPress: () {
-              // Get.to<dynamic>(GoodsPageKeys.goodsDetailsPage,
-              //     arguments: goods.code);
-            },
-            child: Container(
-              width: 50,
-              height: 20,
-              decoration: BoxDecoration(
-                color: DSColors.primaryColor,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Center(
-                child: DSText(
-                  data: "立即购买",
-                  style: TextStyle(fontSize: 8, color: DSColors.white),
-                ),
-              ),
-            ),
-          ),
-        ],
-      );
+    switch (news.action) {
+      case "merchant":
+        // res = MerchantNewsItem(news: news, time: time);
+        break;
+      case "clerk":
+      case "clerkHot":
+      case "clerkNew":
+        // res = ClerkNewsItem(news: news);
+        break;
+      case "event":
+        // res = GoodsNewsItem(
+        //   news: news,
+        //   time: time
+        // );
+        break;
+      case "live":
+        // res = LiveNewsItem(news: news);
+        break;
+      case "h5":
+      case "news":
+        // res = WebNewsItem(news: news);
+        break;
+      default:
+        res = OtherNewsItem(news: news, time: time);
     }
 
     return Container(
-      margin: const EdgeInsets.symmetric(
-        vertical: 12,
-      ),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
-          color: DSColors.color_F8),
+      margin: const EdgeInsets.only(bottom: 12),
       child: res,
     );
   }
 
+  /*
   Widget getFoot() {
     return Container(
       decoration: BoxDecoration(
@@ -1861,5 +1303,1259 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
         ],
       ),
     );
+  }
+
+   */
+}
+
+/// 企业类型动态 action = "merchant"
+class MerchantNewsItem extends StatelessWidget {
+  ///
+  const MerchantNewsItem({Key? key, required this.news, required this.time})
+      : super(key: key);
+
+  /// 动态
+  final CompanyNewsList news;
+
+  /// 发布时间
+  final String time;
+
+  @override
+  Widget build(BuildContext context) {
+    final _merchant = news.merchant;
+
+    if (_merchant == null) {
+      return Container();
+    }
+
+    final Map paramsData = json.decode(news.params ?? "") as Map;
+
+    final _companyName = _merchant.name;
+    final _companyImage = _merchant.headimg;
+    // final _typeName = news.typeName;
+    final _type = news.type;
+    Color _typeColor = DSColors.color_D8;
+    if (news.action == "merchant") {
+      _typeColor = DSColors.primaryColor;
+      if (paramsData["merchantType"] != null) {
+        _typeColor = DSColors.color_7EA4FC;
+      }
+    }
+    String _introduce = "";
+    final List data = json.decode(news.json ?? "") as List;
+    for (int i = 0; i < data.length; i++) {
+      final Map map = data[i] as Map;
+      if (map["type"] == "text") {
+        _introduce = map["value"].toString();
+      }
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(
+          Radius.circular(12),
+        ),
+        color: DSColors.white,
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
+                child: Image.network(
+                  _companyImage,
+                  width: 40,
+                  height: 40,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Row(
+                              children: [
+                                DSText(
+                                  data: _companyName,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: DSColors.black,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                Container(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 3),
+                                  decoration: BoxDecoration(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(20)),
+                                      color: DSColors.color_FFB74D),
+                                  child: const DSText(
+                                    data: "智控",
+                                    style: TextStyle(fontSize: 6),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                          Container(
+                            width: 60,
+                            decoration: BoxDecoration(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(20)),
+                              border: Border.all(color: _typeColor),
+                            ),
+                            child: Center(
+                              child: DSText(
+                                data: _type,
+                                style:
+                                    TextStyle(fontSize: 10, color: _typeColor),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          DSText(
+                            data: time,
+                            style:
+                                TextStyle(fontSize: 10, color: DSColors.black6),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              )
+            ],
+          ),
+          DSText(
+            data: _introduce,
+            style: TextStyle(fontSize: 14, color: DSColors.black),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Image.network(
+                  "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                  fit: BoxFit.fitWidth,
+                ),
+              )
+            ],
+          ),
+          Container(
+            height: 45,
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: DSColors.color_E5),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.star_border,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "200",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 60,
+                    ),
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.share,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "200",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 60,
+                    ),
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.star_border,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "联系",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                DSTouchable(
+                  onPress: () {},
+                  child: Icon(
+                    Icons.more_horiz,
+                    size: 20,
+                    color: DSColors.black6,
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+/// 名片类型动态 action = "clerk","clerkHot","clerkNew"
+class ClerkNewsItem extends StatelessWidget {
+  ///
+  const ClerkNewsItem({Key? key, required this.news}) : super(key: key);
+
+  /// 动态
+  final CompanyNewsList news;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? action = news.action; // 类型
+    final Map params = json.decode(news.params ?? "") as Map;
+    final String title = action == "clerkHot"
+        ? "每日最热合伙人"
+        : action == "clerkNew"
+            ? "新的合伙人"
+            : ""; // 标题
+    final String roleName = params["roleName"].toString(); //合伙人类型
+    final String name = params["name"].toString(); // 合伙人名字
+    final String time = params["headimg"].toString(); // 发布时间
+    final String share = params["count"].toString(); // 分享点击
+    final String todayNew = params["count"].toString(); // 今日新增
+    final String image = params["headimg"].toString(); // 头像
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          color: DSColors.white),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              DSText(
+                data: title,
+                style: TextStyle(fontSize: 12, color: DSColors.black6),
+              ),
+              DSText(
+                data: time,
+                style: TextStyle(fontSize: 12, color: DSColors.black6),
+              ),
+            ],
+          ),
+          IntrinsicHeight(
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(3)),
+                  child: Image.network(
+                    image,
+                    width: 40,
+                    height: 40,
+                  ),
+                ),
+                const SizedBox(
+                  width: 6,
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      DSText(
+                        data: name,
+                        style: TextStyle(fontSize: 14, color: DSColors.black),
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          DSText(
+                            data: roleName,
+                            style:
+                                TextStyle(fontSize: 12, color: DSColors.black6),
+                          ),
+                          if (action == "clerkHot")
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                DSText(
+                                  data: "浏览次数",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black6),
+                                ),
+                                DSText(
+                                  data: share,
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.blue),
+                                ),
+                                DSText(
+                                  data: "次",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black6),
+                                )
+                              ],
+                            )
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+                if (action == "clerkNew")
+                  DSText(
+                    data: "今日新增$todayNew人",
+                    style: TextStyle(fontSize: 12, color: DSColors.blue),
+                  ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+/// 商品类型动态 action = "event"
+class GoodsNewsItem extends StatelessWidget {
+  ///
+  const GoodsNewsItem({Key? key, required this.news, required this.time})
+      : super(key: key);
+
+  /// 动态
+  final CompanyNewsList news;
+
+  /// 发布时间
+  final String time;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? action = news.action; // 类型
+
+    // final Map params = json.decode(news.params ?? "") as Map;
+
+    final CompanyInfoMerchant? merchant = news.merchant;
+    final String companyName = merchant?.name ?? "";
+    final String companyImage = (merchant?.bgUrls ?? []).isNotEmpty
+        ? merchant!.bgUrls[0].toString()
+        : "";
+
+    String minPrice = "";
+    String activityTypeName = "";
+    String addressTypeName = "";
+    String images = "";
+    String introduce = "";
+
+    /// 图片
+    final List<String> fileUrls = [];
+    final List<Map> fileList = [];
+    if (news.json != null) {
+      final List jsonDataArr = json.decode(news.json ?? "") as List;
+      if (jsonDataArr.isNotEmpty) {
+        for (int i = 0; i < jsonDataArr.length; i++) {
+          final Map map = jsonDataArr[i] as Map;
+          if (map["type"].toString() == "image" &&
+              (map["value"].toString().endsWith(".jpg") ||
+                  map["value"].toString().endsWith(".bmp") ||
+                  map["value"].toString().endsWith(".jpeg") ||
+                  map["value"].toString().endsWith(".png"))) {
+            map["isImage"] = true;
+            fileUrls.add(map["value"].toString());
+            fileList.add(map);
+          } else if (map["type"].toString() == "video" ||
+              (map["type"].toString() == "image" &&
+                  (map["value"].toString().endsWith(".mp4") ||
+                      map["value"].toString().endsWith(".3gp") ||
+                      map["value"].toString().endsWith(".avi") ||
+                      map["value"].toString().endsWith(".mpeg") ||
+                      map["value"].toString().endsWith(".mov") ||
+                      map["value"].toString().endsWith(".m4v") ||
+                      map["value"].toString().endsWith(".flv") ||
+                      map["value"].toString().endsWith(".mp3")))) {
+            map["isImage"] = false;
+            fileUrls.add(map["value"].toString());
+            fileList.add(map);
+          } else if (map["type"] == "link") {
+            fileUrls.add(map["image"].toString());
+            if (map["is3D"] != null && map["is3D"] as bool) {
+              fileList.add(<String, dynamic>{
+                "isImage": false,
+                "type": "3DImg",
+                "value": map["image"].toString()
+              });
+            } else {
+              fileList.add(<String, dynamic>{
+                "isImage": false,
+                "type": "link",
+                "value": map["image"].toString()
+              });
+            }
+          } else if (map["type"] == "web" &&
+              map["value"] != null &&
+              (map["value"] as Map)["value"] != null &&
+              (map["value"] as Map)["image"] != null) {
+            fileList.add(<String, dynamic>{
+              "isImage": false,
+              "type": "3DImg",
+              "value": (map["value"] as Map)["image"].toString()
+            });
+            fileUrls.add((map["value"] as Map)["image"].toString());
+          } else if (map["type"] == "text") {
+            introduce = map["value"].toString();
+          }
+        }
+      }
+    }
+
+    images = fileUrls.isNotEmpty ? fileUrls[0].toString() : "";
+
+    String type = news.type ?? "";
+
+    if (news.params != null) {
+      final Map jsonData = json.decode(news.params ?? "") as Map;
+      if (jsonData["price"] != null) {
+        minPrice = ((jsonData["price"] as int) / 100).toDouble().toString();
+      }
+      if (jsonData["addressTypeName"] != null) {
+        addressTypeName = jsonData["addressTypeName"].toString();
+      }
+      if (jsonData["activityTypeName"] != null) {
+        activityTypeName = jsonData["activityTypeName"].toString();
+      }
+      if (jsonData["images"] != null) {
+        images = jsonData["images"].toString();
+      }
+      if (jsonData["mark"] != null) {
+        type = jsonData["mark"].toString();
+      }
+    }
+
+    // String tag = "智控";
+    Color typeColor = DSColors.color_D8;
+    if (action == "event") {
+      typeColor = DSColors.primaryColor;
+    }
+
+    return Container(
+      padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
+      decoration: BoxDecoration(
+        color: DSColors.white,
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+      ),
+      child: Column(
+        children: [
+          IntrinsicHeight(
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  child: Image.network(
+                    companyImage,
+                    width: 40,
+                    height: 40,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  DSText(
+                                    data: companyName,
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: DSColors.black,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 3),
+                                    decoration: BoxDecoration(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(20)),
+                                        color: DSColors.color_FFB74D),
+                                    child: const DSText(
+                                      data: "智控",
+                                      style: TextStyle(fontSize: 6),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Container(
+                              constraints: const BoxConstraints(minWidth: 50),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 4, vertical: 2),
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(20)),
+                                border: Border.all(color: typeColor),
+                              ),
+                              child: Center(
+                                child: DSText(
+                                  data: type,
+                                  style:
+                                      TextStyle(fontSize: 10, color: typeColor),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            DSText(
+                              data: time,
+                              style: TextStyle(
+                                  fontSize: 10, color: DSColors.black6),
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: DSText(
+                    data: introduce,
+                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Image.network(
+                  images,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Expanded(
+                child: Container(),
+              ),
+            ],
+          ),
+          Container(
+            margin: const EdgeInsets.only(top: 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          DSText(
+                            data: "￥",
+                            style: TextStyle(
+                                fontSize: 10, color: DSColors.color_FFB74D),
+                          ),
+                          DSText(
+                            data: minPrice,
+                            style: TextStyle(
+                                fontSize: 14, color: DSColors.color_FFB74D),
+                          )
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          if (addressTypeName.isNotEmpty)
+                            Container(
+                              margin: const EdgeInsets.only(right: 12),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.check_circle_outline,
+                                    size: 10,
+                                    color: DSColors.black9,
+                                  ),
+                                  DSText(
+                                    data: addressTypeName,
+                                    style: TextStyle(
+                                        color: DSColors.black6, fontSize: 10),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          if (activityTypeName.isNotEmpty)
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.check_circle_outline,
+                                  size: 10,
+                                  color: DSColors.black9,
+                                ),
+                                DSText(
+                                  data: activityTypeName,
+                                  style: TextStyle(
+                                      color: DSColors.black6, fontSize: 10),
+                                ),
+                              ],
+                            )
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 100,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(20)),
+                    color: DSColors.primaryColor,
+                  ),
+                  child: Center(
+                    child: DSText(
+                      data: "立即购买",
+                      style: TextStyle(color: DSColors.white, fontSize: 12),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+          Container(
+            height: 45,
+            margin: const EdgeInsets.only(top: 12),
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: DSColors.color_E5),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.star_border,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "200",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 60,
+                    ),
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.share,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "200",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 60,
+                    ),
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.star_border,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "联系",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                DSTouchable(
+                  onPress: () {},
+                  child: Icon(
+                    Icons.more_horiz,
+                    size: 20,
+                    color: DSColors.black6,
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+/// 直播类型动态 action = "live"
+class LiveNewsItem extends StatefulWidget {
+  ///
+  const LiveNewsItem({Key? key, required this.news}) : super(key: key);
+
+  /// 动态
+  final CompanyNewsList news;
+
+  @override
+  _LiveNewsItemState createState() => _LiveNewsItemState();
+}
+
+class _LiveNewsItemState extends State<LiveNewsItem> {
+  int isPrivate = 0;
+  int live = 0;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    Get.find<CompanyController>()
+        .getMerchantStatus(widget.news.merchantCode!)
+        .then((Map value) {
+      isPrivate = value["isPrivate"] as int;
+      live = value["live"] as int;
+      setState(() {});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isLive = isPrivate == 0 && live == 1;
+
+    List paramsData;
+    if ((widget.news.json ?? "").isNotEmpty) {
+      paramsData = json.decode(widget.news.json ?? "") as List;
+    } else {
+      return Container();
+    }
+
+    String image = "";
+    String title = "";
+
+    for (int i = 0; i < paramsData.length; i++) {
+      final Map map = paramsData[i] as Map;
+      if (map["type"] != null && map["type"] == "text") {
+        title = map["value"].toString();
+      } else if (map["type"] != null && map["type"] == "image") {
+        image = map["value"].toString();
+      }
+    }
+
+    final String timeStr = isLive ? "正在直播，快来看看 · " : "直播已结束 · ";
+
+    return Container(
+      padding: const EdgeInsets.only(right: 12),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Row(
+        children: [
+          Stack(
+            children: [
+              Container(
+                width: 65,
+                height: 65,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.only(
+                        topRight: Radius.circular(33.5),
+                        bottomRight: Radius.circular(33.5)),
+                    gradient: LinearGradient(
+                        begin: Alignment.bottomLeft,
+                        end: Alignment.topRight,
+                        stops: const [0.0, 1.0], //[渐变起始点, 渐变结束点]
+                        //渐变颜色[始点颜色, 结束颜色]
+                        colors: [DSColors.primaryColor, DSColors.blue])),
+              ),
+              SizedBox(
+                width: 65,
+                height: 65,
+                child: Center(
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(3),
+                    ),
+                    child: Image.network(
+                      image,
+                      width: 40,
+                      height: 40,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.star,
+                size: 15,
+                color: DSColors.white.withOpacity(0.5),
+              )
+            ],
+          ),
+          Expanded(
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: title,
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: DSColors.black),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4, vertical: 2),
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          color: DSColors.color_F75171),
+                      child: DSText(
+                        data: isLive ? "直播中" : "已结束",
+                        style: TextStyle(fontSize: 14, color: DSColors.white),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    DSText(
+                      data: timeStr,
+                      style: TextStyle(fontSize: 14, color: DSColors.black6),
+                    ),
+                    Icon(
+                      Icons.bar_chart,
+                      size: 15,
+                      color: DSColors.color_F75171,
+                    )
+                  ],
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 平台推荐类型动态 action = "h5","news"
+class WebNewsItem extends StatelessWidget {
+  ///
+  const WebNewsItem({Key? key, required this.news}) : super(key: key);
+
+  /// 动态
+  final CompanyNewsList news;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container();
+  }
+}
+
+/// 商家发布及其他类型动态 action = "null"或者其他
+class OtherNewsItem extends StatefulWidget {
+  ///
+  const OtherNewsItem({Key? key, required this.news, required this.time})
+      : super(key: key);
+
+  /// 动态
+  final CompanyNewsList news;
+
+  /// 发布时间
+  final String time;
+
+  @override
+  State<StatefulWidget> createState() {
+    return _OtherNewsItemState();
+  }
+}
+
+class _OtherNewsItemState extends State<OtherNewsItem> {
+  bool isVertical = false;
+
+  bool isFirst = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final _merchant = widget.news.merchant;
+
+    if (_merchant == null) {
+      return Container();
+    }
+
+    final _companyName = _merchant.name;
+    final _companyImage = _merchant.headimg;
+    // final _typeName = widget.news.typeName;
+    // final _type = widget.news.type;
+    String introduce = "";
+
+    /// 图片
+    final List<String> fileUrls = [];
+    final List<Map> fileList = [];
+    if (widget.news.json != null) {
+      final List jsonDataArr = json.decode(widget.news.json ?? "") as List;
+      if (jsonDataArr.isNotEmpty) {
+        for (int i = 0; i < jsonDataArr.length; i++) {
+          final Map map = jsonDataArr[i] as Map;
+          if (map["type"].toString() == "image" &&
+              (map["value"].toString().endsWith(".jpg") ||
+                  map["value"].toString().endsWith(".bmp") ||
+                  map["value"].toString().endsWith(".jpeg") ||
+                  map["value"].toString().endsWith(".png"))) {
+            map["isImage"] = true;
+            fileUrls.add(map["value"].toString());
+            fileList.add(map);
+          } else if (map["type"].toString() == "video" ||
+              (map["type"].toString() == "image" &&
+                  (map["value"].toString().endsWith(".mp4") ||
+                      map["value"].toString().endsWith(".3gp") ||
+                      map["value"].toString().endsWith(".avi") ||
+                      map["value"].toString().endsWith(".mpeg") ||
+                      map["value"].toString().endsWith(".mov") ||
+                      map["value"].toString().endsWith(".m4v") ||
+                      map["value"].toString().endsWith(".flv") ||
+                      map["value"].toString().endsWith(".mp3")))) {
+            map["isImage"] = false;
+            fileUrls.add(map["value"].toString());
+            fileList.add(map);
+          } else if (map["type"] == "link") {
+            fileUrls.add(map["image"].toString());
+            if (map["is3D"] != null && map["is3D"] as bool) {
+              fileList.add(<String, dynamic>{
+                "isImage": false,
+                "type": "3DImg",
+                "value": map["image"].toString()
+              });
+            } else {
+              fileList.add(<String, dynamic>{
+                "isImage": false,
+                "type": "link",
+                "value": map["image"].toString()
+              });
+            }
+          } else if (map["type"] == "web" &&
+              map["value"] != null &&
+              (map["value"] as Map)["value"] != null &&
+              (map["value"] as Map)["image"] != null) {
+            fileList.add(<String, dynamic>{
+              "isImage": false,
+              "type": "3DImg",
+              "value": (map["value"] as Map)["image"].toString()
+            });
+            fileUrls.add((map["value"] as Map)["image"].toString());
+          } else if (map["type"] == "text") {
+            introduce = map["value"].toString();
+          }
+        }
+      }
+    }
+
+    String type = widget.news.type ?? "";
+
+    if (widget.news.params != null) {
+      final Map jsonData = json.decode(widget.news.params ?? "") as Map;
+
+      if (jsonData["mark"] != null) {
+        type = jsonData["mark"].toString();
+      }
+    }
+
+    // final String tag = "智控";
+    final Color _typeColor = DSColors.color_D8;
+
+    if (isFirst && fileUrls.length == 1) {
+      isFirst = false;
+      loadImage(fileUrls[0].toString(), (ImageInfo value) {
+        if (value.image.width > value.image.height) {
+          isVertical = false;
+        } else {
+          isVertical = true;
+        }
+
+        setState(() {});
+      });
+
+      return Container();
+    }
+
+    return Container(
+      padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: IntrinsicHeight(
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    child: Image.network(
+                      _companyImage,
+                      width: 40,
+                      height: 40,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    DSText(
+                                      data: _companyName,
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: DSColors.black,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 3),
+                                      decoration: BoxDecoration(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(20)),
+                                          color: DSColors.color_FFB74D),
+                                      child: const DSText(
+                                        data: "智控",
+                                        style: TextStyle(fontSize: 6),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 4, vertical: 2),
+                                constraints: const BoxConstraints(
+                                  minWidth: 50,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(20)),
+                                  border: Border.all(color: _typeColor),
+                                ),
+                                child: Center(
+                                  child: DSText(
+                                    data: type,
+                                    style: TextStyle(
+                                        fontSize: 10, color: _typeColor),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              DSText(
+                                data: widget.time,
+                                style: TextStyle(
+                                    fontSize: 10, color: DSColors.black6),
+                              ),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: DSText(
+              data: introduce,
+              style: TextStyle(fontSize: 14, color: DSColors.black3),
+            ),
+          ),
+          if (fileUrls.length == 1)
+            Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Image.network(
+                      fileUrls[0],
+                      fit: BoxFit.fitWidth,
+                    ),
+                  ),
+                  if (isVertical)
+                    Expanded(
+                      child: Container(),
+                    )
+                ],
+              ),
+            ),
+          Container(
+            height: 45,
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: DSColors.color_E5)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.star_border,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "200",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 60,
+                    ),
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.share,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "200",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 60,
+                    ),
+                    DSTouchable(
+                      onPress: () {},
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.star_border,
+                            size: 20,
+                            color: DSColors.black6,
+                          ),
+                          DSText(
+                            data: "联系",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                DSTouchable(
+                  onPress: () {},
+                  child: Icon(
+                    Icons.more_horiz,
+                    size: 20,
+                    color: DSColors.black6,
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  void loadImage(String url, Function loadBack) {
+    final Image image = Image.network(url);
+    image.image
+        .resolve(const ImageConfiguration())
+        .addListener(ImageStreamListener(
+      (ImageInfo info, bool _) {
+        loadBack(info);
+      },
+    ));
   }
 }

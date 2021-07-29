@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -41,12 +40,23 @@ class OrderController extends GetxController with OrderService {
   /// 当前tabIndex
   final _tabIndex = 0.obs;
 
-  /// 当前tabIndex
+  /// 当前tabIndex  0:全部,1:待支付，2:待核销,3:待发货,4:待收货,5:售后
   int get tabIndex => _tabIndex.value;
 
   /// 当前tabIndex
   set tabIndex(int value) {
     _tabIndex(value);
+  }
+
+  /// 订单页码
+  final _pageIndex = 1.obs;
+
+  /// 订单页码
+  int get pageIndex => _pageIndex.value;
+
+  /// 订单页码
+  set pageIndex(int value) {
+    _pageIndex(value);
   }
 
   /// 关键字
@@ -58,17 +68,6 @@ class OrderController extends GetxController with OrderService {
   /// 设置关键字
   set keyword(String value) {
     _keyword(value);
-  }
-
-  ///tab状态
-  final _tabStatus = Status.notReceipt.obs;
-
-  ///获取当前tab
-  Status get tabStatus => _tabStatus.value;
-
-  /// 设置tab
-  set tabStatus(Status value) {
-    _tabStatus(value);
   }
 
   /// 订单列表
@@ -119,28 +118,28 @@ class OrderController extends GetxController with OrderService {
   Future<void> getAllList() async {
 
     if (_userController.userInfo.id != null) {
-      final List<OrderInfoEntity> temp = await getAllOrderList(_userController.userInfo.id!,
-          "${tabIndex + 1}", keyword, "[1,2,3,4,5]");
-      _orderList.addAll(temp);
-      return;
-      switch (tabStatus) {
-        case Status.all:
+      // final List<OrderInfoEntity> temp = await getAllOrderList(_userController.userInfo.id!,
+      //     "${tabIndex + 1}", keyword, "[1,2,3,4,5]");
+      // _orderList.addAll(temp);
+      // return;
+      switch (tabIndex) {
+        case 0:
           {
             _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "${tabIndex + 1}", keyword, "[1,2,3,4,5]"));
+                "$pageIndex", keyword, "[1,2,3,4,5]"));
           }
           break;
-        case Status.notPay:
+        case 1:
           {
             _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "${tabIndex + 1}", keyword, "[1]"));
+                "$pageIndex", keyword, "[1]"));
           }
           break;
-        case Status.writeOff:
+        case 2:
           {
             _orderList(await getAllOrderList(
               _userController.userInfo.id!,
-              "${tabIndex + 1}",
+              "$pageIndex",
               keyword,
               null,
               "2",
@@ -148,11 +147,11 @@ class OrderController extends GetxController with OrderService {
             ));
           }
           break;
-        case Status.notShip:
+        case 3:
           {
             _orderList(await getAllOrderList(
               _userController.userInfo.id!,
-              "${tabIndex + 1}",
+              "$pageIndex",
               keyword,
               null,
               "2",
@@ -160,11 +159,11 @@ class OrderController extends GetxController with OrderService {
             ));
           }
           break;
-        case Status.notReceipt:
+        case 4:
           {
             _orderList(await getAllOrderList(
               _userController.userInfo.id!,
-              "${tabIndex + 1}",
+              "$pageIndex",
               keyword,
               null,
               "2",
@@ -172,10 +171,10 @@ class OrderController extends GetxController with OrderService {
             ));
           }
           break;
-        case Status.afterSale:
+        case 5:
           {
             _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "${tabIndex + 1}", keyword, "[4,5]"));
+                "$pageIndex", keyword, "[4,5]"));
           }
           break;
       }
@@ -183,25 +182,4 @@ class OrderController extends GetxController with OrderService {
       DSToast.show(text: '用户ID为空，请先登录');
     }
   }
-}
-
-///订单状态
-enum Status {
-  ///全部
-  all,
-
-  ///待支付
-  notPay,
-
-  ///待核销
-  writeOff,
-
-  ///待发货
-  notShip,
-
-  ///待收货
-  notReceipt,
-
-  ///售后
-  afterSale,
 }
