@@ -282,6 +282,9 @@ companyNewsListEventListFromJson(CompanyNewsListEventList data, Map<String, dyna
 				? int.tryParse(json['modifiedTime'])
 				: json['modifiedTime'].toInt();
 	}
+	if (json['introduce'] != null) {
+		data.introduce = json['introduce'].toString();
+	}
 	if (json['weightVideo'] != null) {
 		data.weightVideo = json['weightVideo'] is String
 				? int.tryParse(json['weightVideo'])
@@ -391,6 +394,7 @@ Map<String, dynamic> companyNewsListEventListToJson(CompanyNewsListEventList ent
 	data['product'] = entity.product?.toJson();
 	data['merchant'] = entity.merchant?.toJson();
 	data['modifiedTime'] = entity.modifiedTime;
+	data['introduce'] = entity.introduce;
 	data['weightVideo'] = entity.weightVideo;
 	data['weightMerchantType'] = entity.weightMerchantType;
 	data['weightTypeCode'] = entity.weightTypeCode;

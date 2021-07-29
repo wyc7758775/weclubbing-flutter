@@ -62,7 +62,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
     super.initState();
 
     _merchantCode = Get.arguments == null ? "" : Get.arguments.toString();
-    _merchantCode = "664726862303105221";
+    // _merchantCode = "664726862303105221";
     if (_merchantCode.isEmpty) {
       DSToast.show(text: "无效的企业编码");
     } else {
@@ -193,30 +193,8 @@ class _CompanyDetailsState extends State<CompanyDetails> {
             itemBuilder: (BuildContext context, int index) {
               final _news = newsList[index];
 
-              final _timeNow = DateTime.now();
-              final _timeService = DateTime.fromMillisecondsSinceEpoch(
-                      _news.createdTime ?? _news.createdTime ?? 0)
-                  .toLocal();
-              final difference = _timeNow.difference(_timeService);
-
-              String _time = "";
-              if (difference.inDays == 0) {
-                _time = _timeService.format(format: "HH:mm");
-              } else if (difference.inDays == 1) {
-                _time = "昨天${_timeService.format(format: "HH:mm")}";
-              } else if (difference.inDays == 2) {
-                _time = "前天${_timeService.format(format: "HH:mm")}";
-              } else if (difference.inDays > 2) {
-                if (_timeNow.year != _timeService.year) {
-                  _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
-                } else {
-                  _time = _timeService.format(format: "MM月DD日HH:mm");
-                }
-              }
-
               return CompanyNewsItem(
                 news: _news,
-                time: _time,
               );
             },
           );
@@ -1152,42 +1130,61 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
 /// 企业动态
 class CompanyNewsItem extends StatelessWidget {
   ///
-  const CompanyNewsItem({Key? key, required this.news, required this.time})
+  const CompanyNewsItem({Key? key, required this.news})
       : super(key: key);
 
   /// 类型
   final CompanyNewsList news;
 
-  /// 发布时间
-  final String time;
-
   @override
   Widget build(BuildContext context) {
+
+    final _timeNow = DateTime.now();
+    final _timeService = DateTime.fromMillisecondsSinceEpoch(
+        news.createdTime ?? news.createdTime ?? 0)
+        .toLocal();
+    final difference = _timeNow.difference(_timeService);
+
+    String _time = "";
+    if (difference.inDays == 0) {
+      _time = _timeService.format(format: "HH:mm");
+    } else if (difference.inDays == 1) {
+      _time = "昨天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays == 2) {
+      _time = "前天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays > 2) {
+      if (_timeNow.year != _timeService.year) {
+        _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
+      } else {
+        _time = _timeService.format(format: "MM月DD日HH:mm");
+      }
+    }
+
     Widget res = Container();
     switch (news.action) {
       case "merchant":
-        // res = MerchantNewsItem(news: news, time: time);
+        res = MerchantNewsItem(news: news, time: _time);
         break;
       case "clerk":
       case "clerkHot":
       case "clerkNew":
-        // res = ClerkNewsItem(news: news);
+        res = ClerkNewsItem(news: news);
         break;
       case "event":
-        // res = GoodsNewsItem(
-        //   news: news,
-        //   time: time
-        // );
+        res = GoodsNewsItem(
+          news: news,
+          time: _time
+        );
         break;
       case "live":
-        // res = LiveNewsItem(news: news);
+        res = LiveNewsItem(news: news);
         break;
       case "h5":
       case "news":
-        // res = WebNewsItem(news: news);
+        res = WebNewsItem(news: news);
         break;
       default:
-        res = OtherNewsItem(news: news, time: time);
+        res = OtherNewsItem(news: news, time: _time);
     }
 
     return Container(
