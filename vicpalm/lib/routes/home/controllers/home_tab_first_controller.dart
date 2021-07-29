@@ -32,6 +32,7 @@ class HomeTabFirstController extends GetxController with HomeService {
   final _liveList = <GetChatroomListResponseData>[].obs;
 
   /// 首页直播列表
+
   List<GetChatroomListResponseData> get liveList => _liveList;
 
   /// 首页直播列表

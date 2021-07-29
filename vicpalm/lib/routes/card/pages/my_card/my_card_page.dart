@@ -30,6 +30,8 @@ class _MyCartPageState extends State<MyCartPage>
   /// 控制器
   final _myCardController = Get.put(MyCardController());
 
+  late Future<void> Function() cancels;
+
   @override
   void initState() {
     super.initState();
@@ -67,7 +69,10 @@ class _MyCartPageState extends State<MyCartPage>
         return DSDropdownMenuButton(
           allowClick: true,
           // clickClose: true,
-          dropdownMenuBuilder: (onCancel) => getFilter(),
+          dropdownMenuBuilder: (_, cancel) {
+            cancels = cancel;
+            return getFilter();
+          },
           builder: (_, show) {
             return Expanded(
               child: GestureDetector(
@@ -158,6 +163,9 @@ class _MyCartPageState extends State<MyCartPage>
             onChange: (value) {
               _myCardController.changeFilterTitle(
                   _myCardController.currentFilterIndex, value!);
+              if (cancels != null) {
+                cancels();
+              }
             },
             labelDirection: CheckerLabelDirection.right,
             optionList: dataList.map((Map<String, dynamic> value) {
@@ -194,6 +202,9 @@ class _MyCartPageState extends State<MyCartPage>
             onChange: (value) {
               _myCardController.changeFilterTitle(
                   _myCardController.currentFilterIndex, value!);
+              if (cancels != null) {
+                cancels();
+              }
             },
             labelDirection: CheckerLabelDirection.right,
             optionList: dataList.map((Map<String, dynamic> value) {
