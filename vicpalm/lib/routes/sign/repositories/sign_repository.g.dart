@@ -74,7 +74,7 @@ class _SignApis implements SignApis {
   }
 
   @override
-  Future<void> signBindingPhone(phone, captcha, key) async {
+  Future<ApiClientResult<dynamic>> signBindingPhone(phone, captcha, key) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'phone': phone,
@@ -82,12 +82,49 @@ class _SignApis implements SignApis {
       r'key': key
     };
     final _data = <String, dynamic>{};
-    await _dio.fetch<void>(_setStreamType<void>(
-        Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
-            .compose(_dio.options, '/remote/valid/phone/wechat',
-                queryParameters: queryParameters, data: _data)
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    return null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/valid/phone/wechat',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> getCaptchaCode(phone, captcha, key) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'phone': phone,
+      r'captcha': captcha,
+      r'key': key
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/remote/valid/phone/wechat/captcha/client',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> captchaClient(url, key) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'url': url, r'key': key};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/captcha/client',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

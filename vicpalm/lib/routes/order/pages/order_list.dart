@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -130,9 +131,7 @@ class _OrderListState extends State<OrderList>
             final OrderInfoEntity entity = _orderController.orderList[index];
             return DSTouchable(
                 onPress: () {
-                  // Get.to<dynamic>(OrderDetails());
-                  _orderController
-                      .finish(_orderController.orderList[index].code);
+                  Get.to<dynamic>(OrderDetails());
                 },
                 child: OrderItem(order: entity));
           },
@@ -365,8 +364,6 @@ class OrderItem extends StatelessWidget {
                 Expanded(child: Container()),
                 Expanded(
                     child: Row(
-                  textDirection:
-                      order.status == 3 ? TextDirection.ltr : TextDirection.rtl,
                   children: [
                     Expanded(
                         child: DSTouchable(

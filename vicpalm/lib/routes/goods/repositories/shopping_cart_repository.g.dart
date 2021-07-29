@@ -14,17 +14,18 @@ class _ShoppingCartApis implements ShoppingCartApis {
   String? baseUrl;
 
   @override
-  Future<ShoppingCartResponse> getCartList(_spi) async {
+  Future<ApiClientResult<List<ShoppingCartEntity>>> getCartList(_spi) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'_spi': _spi};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ShoppingCartResponse>(
+        _setStreamType<ApiClientResult<List<ShoppingCartEntity>>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/order/cart/listCart',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ShoppingCartResponse.fromJson(_result.data!);
+    final value =
+        ApiClientResult<List<ShoppingCartEntity>>.fromJson(_result.data!);
     return value;
   }
 

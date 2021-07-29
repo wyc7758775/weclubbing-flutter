@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
@@ -7,9 +10,20 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///  商品/货源管理的item
-class GoodsManageItem extends StatelessWidget {
+// ignore: must_be_immutable
+class GoodsManageItem extends StatefulWidget {
+  ///
+  GoodsManageItem({Key? key, this.goodsItem}) : super(key: key);
+
+  /// 商品信息
+  GoodsManageReponseList? goodsItem;
+
+  @override
+  _GoodsManageItemState createState() => _GoodsManageItemState();
+}
+
+class _GoodsManageItemState extends State<GoodsManageItem> {
   /// 初始化
-  const GoodsManageItem({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -72,18 +86,24 @@ class GoodsManageItem extends StatelessWidget {
     ));
   }
 
-  /// 3. 商品信息主
+  /// 3. 商品信息主体信息
   Widget _buildGoodsInfo(BuildContext context) {
+    final String _title = widget.goodsItem?.title ?? '';
+    final Map _goodHeadImg = json.decode(
+      widget.goodsItem!.fileJson.toString(),
+    ) as Map;
+    final List images = _goodHeadImg["illustration"] as List;
+
     return _buildContent(
         child: Row(
       children: [
-        const ProfileImage(
-          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+        ProfileImage(
+          images.isNotEmpty ? images[0].toString() : "",
           width: 90,
           height: 90,
         ),
         const SizedBox(width: CustomTheme.space8),
-        Container(
+        SizedBox(
           height: 90,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,11 +116,11 @@ class GoodsManageItem extends StatelessWidget {
                     16 -
                     16 -
                     4, // 减掉商品详情图片 + space middle
-                child: const DSText(
+                child: DSText(
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                   softWrap: true,
-                  data: '测试直播间代理关系，你和我在一起的日子里面，你拿什么东西来和我争取',
+                  data: _title,
                 ),
               ),
               const SizedBox(
@@ -108,12 +128,12 @@ class GoodsManageItem extends StatelessWidget {
               ),
               Column(
                 children: [
-                  Container(
+                  SizedBox(
                     width: MediaQuery.of(context).size.width - 147,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
+                        SizedBox(
                           child: Row(
                             children: [
                               const DSText(
@@ -129,7 +149,7 @@ class GoodsManageItem extends StatelessWidget {
                             ],
                           ),
                         ),
-                        TagTypeGoods(typeCode: 'deposit')
+                        const TagTypeGoods(typeCode: 'deposit')
                       ],
                     ),
                   )
@@ -166,7 +186,7 @@ class GoodsManageItem extends StatelessWidget {
   /// 5. 功能按钮 编辑 - 更多 - 上下架 - 销售量
   Widget _buildOptions() {
     return Container(
-      padding: EdgeInsets.fromLTRB(16, 8, 0, 16),
+      padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -183,10 +203,46 @@ class GoodsManageItem extends StatelessWidget {
               const SizedBox(
                 width: 8,
               ),
-              DSButton(
-                text: "更多",
-                plain: true,
-                onPress: () {},
+              DSPopoverButton(
+                allowClick: true,
+                direction: DSPopoverDirection.top,
+                popoverBuilder: (context) {
+                  void onPress(String key) {
+                    // ignore: avoid_print
+                    print(key);
+                  }
+
+                  return DSPopoverActions(
+                    children: <Widget>[
+                      DSPopoverAction(
+                        icon: Icons.add,
+                        text: '复制发布',
+                        onPress: () => onPress('复制发布'),
+                      ),
+                      DSPopoverAction(
+                        icon: Icons.edit,
+                        text: '上架商品',
+                        onPress: () => onPress('上架商品'),
+                      ),
+                      DSPopoverAction(
+                        icon: Icons.edit,
+                        text: '删除商品',
+                        onPress: () => onPress('删除商品'),
+                      ),
+                    ],
+                  );
+                },
+                builder: (_, show) => DSButton(
+                  text: '更多',
+                  onPress: show,
+                ),
+                activeBuilder: (_, show) => DSButton(
+                  text: '更多',
+                  onPress: show,
+                ),
+              ),
+              const SizedBox(
+                width: 8,
               )
             ],
           )

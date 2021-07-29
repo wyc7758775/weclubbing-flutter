@@ -85,4 +85,25 @@ class SignController extends GetxController with SignService {
       // 提示未安装微信
     }
   }
+
+  /// 绑定手机
+  Future<void> signBindingPhone(
+      // 用户名
+      String phone,
+      // 密码
+      String code) async {
+    signBindingPhoneWithCode(phone, code);
+  }
+
+  /// 获取验证码
+  Future<void> getCaptcha(
+      // 用户名
+      String phone,
+      ) async {
+    // 生成12位随机数
+    final key = randomNumeric(4);
+    // 后面修改为baseUrl加后缀
+    const url = "https://test.vicpalm.com/weclubbing/remote/valid/phone/wechat/captcha/client";
+    getCaptchaClient(phone, url, key);
+  }
 }

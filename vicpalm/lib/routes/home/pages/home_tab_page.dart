@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -422,7 +423,7 @@ class _HomeTabPageState extends State<HomeTabPage>
           ),
           DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+              Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
             },
             child: Container(
               height: 87,

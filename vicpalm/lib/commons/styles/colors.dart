@@ -136,6 +136,9 @@ class DSColors {
   static Color get color_D8 =>
       !isDark() ? const Color(0xffD8D8D8) : const Color(0xff383838);
 
+  static Color get yellow_600 =>
+      !isDark() ? const Color(0xFFFDD835) : const Color(0xff383838);
+
   ///
   static Color get green => !isDark() ? Colors.green : Colors.green;
 

@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -19,20 +20,26 @@ class SignInBindingPhone extends GetView<SignController> {
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
-
   String _phone = '';
   String _code = '';
 
   /// 绑定手机
   void bindingPhone() {
     if (!_signController.isSignIn) {
-      _signController.signInWithUsernameAndPassword(
+      _signController.signBindingPhone(
         _phone,
         _code,
       );
     } else {
       Get.toNamed<dynamic>(UserPageKeys.user);
     }
+  }
+
+  /// 获取验证码
+  void getMessageCode() {
+    _signController.getCaptcha(
+      _phone
+    );
   }
 
   /// 返回
@@ -44,6 +51,13 @@ class SignInBindingPhone extends GetView<SignController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: DSNavBar(
+        title: DSText(
+          data: '手机绑定',
+          type: DSTextType.title1,
+          style: TextStyle(color: DSColors.black),
+        ),
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -65,7 +79,8 @@ class SignInBindingPhone extends GetView<SignController> {
               child: DSFieldTheme(
                 data: DSFieldThemeData(),
                 child: DSField(
-                  //type: DSFieldType.passwordRect,
+                  type: DSFieldType.code,
+                  codeClick:getMessageCode,
                   value: _code,
                   hint: '请输入验证码',
                   maxLength: 11,
@@ -78,15 +93,11 @@ class SignInBindingPhone extends GetView<SignController> {
               size: DSButtonSize.large,
               mainAxisSize: MainAxisSize.max,
               type: DSButtonType.primary,
-              child: Obx(
-                    () => Text(
-                  // 'sign_in'.tr,
-                  (_signController.isSignIn &&
-                      _userController.userInfo.id != null
-                      ? _userController.userInfo.nickname
-                      : 'sign_in'.tr)!,
-                ),
-              ),
+              child: DSText(
+                data: '确定',
+                type: DSTextType.title1,
+                style: TextStyle(color: DSColors.white),
+              )
             ),
           ],
         ),
