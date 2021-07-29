@@ -1,8 +1,13 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
@@ -18,6 +23,37 @@ class BusinessPartPage extends StatefulWidget {
 }
 
 class _BusinessPartPageState extends State<BusinessPartPage> {
+  /// 控制器
+  final _businessPartController = Get.put(BusinessPartController());
+
+  bool isRecording = false;
+
+  late Future<void> Function() cancel;
+
+  void reset(TapUpDetails details) {
+    // if (cancel != null) {
+    //   cancel();
+    // }
+  }
+
+  void parser(TapDownDetails details) {
+    // DSOverlay.showEnhancedWidget(
+    //   builder: (onCancel) {
+    //     cancel = onCancel;
+    //     return DSTouchable(
+    //       onPress: () {
+    //         onCancel();
+    //       },
+    //       child: Container(
+    //         color: Colors.red,
+    //         width: 100,
+    //         height: 100,
+    //       ),
+    //     );
+    //   },
+    // );
+  }
+
   /// 语音介绍
   Widget voiceIntroductionView() {
     return Padding(
@@ -38,33 +74,77 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                 height: 50,
                 fit: BoxFit.cover,
               ),
-              Padding(
-                padding: const EdgeInsets.only(left: 10),
-                child: DSBubble(
-                  arrow: DSBubbleArrow.leftCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.only(
+              if (isRecording)
+                Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: DSBubble(
+                        arrow: DSBubbleArrow.leftCenter,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: 10,
+                            right: 50,
+                          ),
+                          child: Row(
+                            children: const [
+                              Icon(
+                                Icons.rss_feed,
+                                size: 20,
+                              ),
+                              DSText(data: '20'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    DSText(
+                      data: "重新录音",
+                      style: TextStyle(
+                        color: DSColors.blue,
+                      ),
+                    ),
+                  ],
+                )
+              else
+                GestureDetector(
+                  onTapUp: reset,
+                  onTapDown: parser,
+                  onDoubleTap: () {
+                    print('print 11:04:}');
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(
                       left: 10,
-                      right: 50,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: DSColors.color_9E.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(5),
                     ),
                     child: Row(
-                      children: const [
+                      children: [
                         Icon(
-                          Icons.rss_feed,
+                          Icons.mic_none,
+                          color: DSColors.color_9E,
                           size: 20,
                         ),
-                        DSText(data: '20'),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        DSText(
+                          data: "按住说话",
+                          style: TextStyle(
+                            color: DSColors.color_9E,
+                          ),
+                        )
                       ],
                     ),
                   ),
                 ),
-              ),
-              DSText(
-                data: "重新录音",
-                style: TextStyle(
-                  color: DSColors.blue,
-                ),
-              ),
             ],
           ),
           Container(
@@ -73,20 +153,6 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             height: 1,
             color: Colors.grey,
           ),
-          // titleView(text: "个性签名"),
-          // DSFieldTheme(
-          //   data: DSFieldThemeData(
-          //     areaColor: Colors.red,
-          //     // areaPadding: 0,
-          //     paddingHorizontal: 0,
-          //   ),
-          //   child: DSField(
-          //     hint: "请输入个性签名...",
-          //     type: DSFieldType.area,
-          //     maxLength: 100,
-          //     showMax: true,
-          //   ),
-          // ),
         ],
       ),
     );
@@ -104,18 +170,24 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           TitleView(
             text: "个性签名",
           ),
-          DSFieldTheme(
-            data: DSFieldThemeData(
-              // areaColor: Colors.orangeAccent,
-              // areaPadding: 0,
-              paddingHorizontal: 0,
-              // paddingVertical: 0,
-            ),
-            child: DSField(
-              hint: "请输入个性签名...",
-              type: DSFieldType.area,
-              maxLength: 40,
-              showMax: true,
+          Obx(
+            () => DSFieldTheme(
+              data: DSFieldThemeData(
+                // areaColor: Colors.orangeAccent,
+                // areaPadding: 0,
+                paddingHorizontal: 0,
+                // paddingVertical: 0,
+              ),
+              child: DSField(
+                hint: "请输入个性签名...",
+                type: DSFieldType.area,
+                maxLength: 40,
+                showMax: true,
+                value: _businessPartController.signature,
+                change: (value) {
+                  _businessPartController.signature = value;
+                },
+              ),
             ),
           ),
         ],
@@ -140,27 +212,92 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             padding: const EdgeInsets.symmetric(
               vertical: 10,
             ),
-            child: Image.network(
-              CardCommon.imgUrlOne,
-              width: 100,
-              height: 100,
-              fit: BoxFit.cover,
+            child: DSTouchable(
+              onPress: () async {
+                showCupertinoModalPopup<dynamic>(
+                  context: context,
+                  builder: (context) {
+                    return CupertinoActionSheet(
+                      actions: <Widget>[
+                        CupertinoActionSheetAction(
+                          onPressed: () async {
+                            Navigator.of(context).pop();
+                            final List<AssetEntity>? assets =
+                                await AssetPicker.pickAssets(
+                              context,
+                              maxAssets: 1,
+                              requestType: RequestType.video,
+                            );
+                            if (assets != null) {
+                              // _liveRoomSettingsController
+                              //     .createOssStsUploadWithFile(assets);
+                            }
+                          },
+                          child: const Text('从相册选取'),
+                          // isDefaultAction: true,
+                        ),
+                        CupertinoActionSheetAction(
+                          onPressed: () async {
+                            Navigator.of(context).pop();
+
+                            final AssetEntity? entity =
+                                await CameraPicker.pickFromCamera(
+                              context,
+                              enableRecording: true,
+                              onlyEnableRecording: true,
+                            );
+                            final List<AssetEntity> listEntity = [];
+                            if (entity != null) {
+                              listEntity.add(entity);
+
+                              if (listEntity.isNotEmpty) {
+                                // _liveRoomSettingsController
+                                //     .createOssStsUploadWithFile(listEntity);
+                              }
+                            }
+                          },
+                          child: const Text('拍照'),
+                          // isDestructiveAction: true,
+                        ),
+                      ],
+                      cancelButton: CupertinoActionSheetAction(
+                        onPressed: () {
+                          Navigator.of(context).pop('cancel');
+                        },
+                        child: const Text('取消'),
+                      ),
+                    );
+                  },
+                );
+              },
+              child: Image.network(
+                CardCommon.imgUrlOne,
+                width: 100,
+                height: 100,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
-          DSFieldTheme(
-            data: DSFieldThemeData(
-              // areaColor: Colors.orangeAccent,
-              // areaPadding: 0,
-              paddingHorizontal: 0,
-              // paddingVertical: 0,
+          Obx(
+            () => DSFieldTheme(
+              data: DSFieldThemeData(
+                // areaColor: Colors.orangeAccent,
+                // areaPadding: 0,
+                paddingHorizontal: 0,
+                // paddingVertical: 0,
+              ),
+              child: DSField(
+                hint: "请输入视频...",
+                type: DSFieldType.area,
+                maxLength: 140,
+                showMax: true,
+                value: _businessPartController.videoIntroduction,
+                change: (value) {
+                  _businessPartController.videoIntroduction = value;
+                },
+              ),
             ),
-            child: DSField(
-              hint: "请输入视频...",
-              type: DSFieldType.area,
-              maxLength: 100,
-              showMax: true,
-            ),
-          )
+          ),
         ],
       ),
     );
