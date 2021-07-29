@@ -30,20 +30,9 @@ class _MyCartPageState extends State<MyCartPage>
   /// 控制器
   final _myCardController = Get.put(MyCardController());
 
-  final GlobalKey _globalKey = GlobalKey();
-
-  late AnimationController _animationController;
-
-  // late Animation _animation;
-
   @override
   void initState() {
     super.initState();
-
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
   }
 
   /// 获取直播列表
@@ -75,36 +64,68 @@ class _MyCartPageState extends State<MyCartPage>
   List<Widget> filterMenuBarView({String? text}) {
     final List<Widget> listView = _myCardController.filterList.asMap().keys.map(
       (index) {
-        return Expanded(
-          child: GestureDetector(
-            onTap: () {
-              _myCardController.getFilterBarHeight(key: _globalKey);
-              _myCardController.handleIsShow(index: index);
-              _myCardController.currentFilterIndex = index;
-            },
-            child: Obx(
-              () => Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: DSText(
-                      data: _myCardController.filterList[index]["dataList"]
-                              [_myCardController.filterList[index]["index"]]
-                              ["value"]
-                          .toString(),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+        return DSDropdownMenuButton(
+          allowClick: true,
+          // clickClose: true,
+          dropdownMenuBuilder: (onCancel) => getFilter(),
+          builder: (_, show) {
+            return Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  show();
+                  _myCardController.currentFilterIndex = index;
+                },
+                child: Obx(
+                  () => Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: DSText(
+                          data: _myCardController.filterList[index]["dataList"]
+                                  [_myCardController.filterList[index]["index"]]
+                                  ["value"]
+                              .toString(),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.arrow_drop_down_outlined,
+                      ),
+                    ],
                   ),
-                  Icon(
-                    _myCardController.isShow &&
-                            _myCardController.currentFilterIndex == index
-                        ? Icons.arrow_drop_up
-                        : Icons.arrow_drop_down_outlined,
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
+          activeBuilder: (_, show) {
+            return Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  show();
+                  _myCardController.currentFilterIndex = index;
+                },
+                child: Obx(
+                  () => Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: DSText(
+                          data: _myCardController.filterList[index]["dataList"]
+                                  [_myCardController.filterList[index]["index"]]
+                                  ["value"]
+                              .toString(),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.arrow_drop_up,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
         );
       },
     ).toList();
@@ -112,28 +133,13 @@ class _MyCartPageState extends State<MyCartPage>
     return listView;
   }
 
-  /// 遮罩层
-  Widget getMask() {
-    return DSTouchable(
-        onPress: () {
-          _myCardController.hide();
-        },
-        child: Container(
-          color: DSColors.black.withOpacity(0.1),
-        ));
-  }
-
   /// 弹出菜单列表视图
   Widget getFilter() {
-    return Positioned(
-        left: 0,
-        right: 0,
-        top: 0,
-        child: _myCardController.currentFilterIndex == 0
-            ? getSort()
-            : _myCardController.currentFilterIndex == 1
-                ? getType()
-                : getFilterView());
+    return _myCardController.currentFilterIndex == 0
+        ? getSort()
+        : _myCardController.currentFilterIndex == 1
+            ? getType()
+            : getFilterView();
   }
 
   /// 排序弹出视图
@@ -141,30 +147,33 @@ class _MyCartPageState extends State<MyCartPage>
     final List<Map<String, dynamic>> dataList = _myCardController.filterList[0]
         ["dataList"] as List<Map<String, dynamic>>;
 
-    return Container(
-      color: DSColors.white,
-      child: SingleChildScrollView(
-        child: DSRadioGroup(
-          direction: Axis.horizontal,
-          onChange: (value) {
-            _myCardController.changeFilterTitle(
-                _myCardController.currentFilterIndex, value!);
-            _myCardController.hide();
-          },
-          labelDirection: CheckerLabelDirection.right,
-          optionList: dataList.map((Map<String, dynamic> value) {
-            return value["value"].toString();
-          }).toList(),
-          index: _myCardController.filterList[0]["index"] as int,
-          activeView: const Icon(
-            Icons.check,
-            color: Colors.blue,
+    return Material(
+      child: Container(
+        // width: MediaQuery.of(context).size.width,
+        // height: 200,
+        color: DSColors.white,
+        child: SingleChildScrollView(
+          child: DSRadioGroup(
+            direction: Axis.horizontal,
+            onChange: (value) {
+              _myCardController.changeFilterTitle(
+                  _myCardController.currentFilterIndex, value!);
+            },
+            labelDirection: CheckerLabelDirection.right,
+            optionList: dataList.map((Map<String, dynamic> value) {
+              return value["value"].toString();
+            }).toList(),
+            index: _myCardController.filterList[0]["index"] as int,
+            activeView: const Icon(
+              Icons.check,
+              color: Colors.blue,
+            ),
+            unActiveView: const Icon(
+              Icons.check,
+              color: Colors.transparent,
+            ),
+            // isDisable: true,
           ),
-          unActiveView: const Icon(
-            Icons.check,
-            color: Colors.transparent,
-          ),
-          // isDisable: true,
         ),
       ),
     );
@@ -175,31 +184,32 @@ class _MyCartPageState extends State<MyCartPage>
     final List<Map<String, dynamic>> dataList = _myCardController.filterList[1]
         ["dataList"] as List<Map<String, dynamic>>;
 
-    return Container(
-      color: DSColors.white,
-      height: 200,
-      child: SingleChildScrollView(
-        child: DSRadioGroup(
-          direction: Axis.horizontal,
-          onChange: (value) {
-            _myCardController.changeFilterTitle(
-                _myCardController.currentFilterIndex, value!);
-            _myCardController.hide();
-          },
-          labelDirection: CheckerLabelDirection.right,
-          optionList: dataList.map((Map<String, dynamic> value) {
-            return value["value"].toString();
-          }).toList(),
-          index: _myCardController.filterList[1]["index"] as int,
-          activeView: const Icon(
-            Icons.check,
-            color: Colors.blue,
+    return Material(
+      child: Container(
+        color: DSColors.white,
+        height: 200,
+        child: SingleChildScrollView(
+          child: DSRadioGroup(
+            direction: Axis.horizontal,
+            onChange: (value) {
+              _myCardController.changeFilterTitle(
+                  _myCardController.currentFilterIndex, value!);
+            },
+            labelDirection: CheckerLabelDirection.right,
+            optionList: dataList.map((Map<String, dynamic> value) {
+              return value["value"].toString();
+            }).toList(),
+            index: _myCardController.filterList[1]["index"] as int,
+            activeView: const Icon(
+              Icons.check,
+              color: Colors.blue,
+            ),
+            unActiveView: const Icon(
+              Icons.check,
+              color: Colors.transparent,
+            ),
+            // isDisable: true,
           ),
-          unActiveView: const Icon(
-            Icons.check,
-            color: Colors.transparent,
-          ),
-          // isDisable: true,
         ),
       ),
     );
@@ -228,9 +238,7 @@ class _MyCartPageState extends State<MyCartPage>
           ),
           Expanded(
             child: DSTouchable(
-              onPress: () {
-                _myCardController.hide();
-              },
+              onPress: () {},
               child: Container(
                 alignment: Alignment.center,
                 color: DSColors.blue,
@@ -387,7 +395,6 @@ class _MyCartPageState extends State<MyCartPage>
       body: Column(
         children: [
           Container(
-            key: _globalKey,
             width: MediaQuery.of(context).size.width,
             color: DSColors.white,
             padding: const EdgeInsets.symmetric(
@@ -399,84 +406,11 @@ class _MyCartPageState extends State<MyCartPage>
             ),
           ),
           Expanded(
-            child: Stack(
-              children: [
-                // ListView.builder(
-                //   itemCount: 20,
-                //   shrinkWrap: true,
-                //   itemBuilder: (BuildContext context, int index) {
-                //     // if (index == 0) return _getLiveBroadcastList();
-                //     return Container(
-                //       margin: const EdgeInsets.only(
-                //         top: 12,
-                //         left: 16,
-                //         right: 16,
-                //       ),
-                //       child: CardItemPage(
-                //         shareList: List.generate(
-                //           4,
-                //           (index) {
-                //             return shareListType(
-                //               icon: Icon(
-                //                 Icons.access_time,
-                //                 color: DSColors.white,
-                //               ),
-                //               text: "微信朋友圈",
-                //             );
-                //           },
-                //         ),
-                //         // isFail: true,
-                //         isIntelligentControl: true,
-                //         // isVerify: true,
-                //         onShareItem: (index) {
-                //           print('print 10:57:点击了第 ${index}分享名片');
-                //         },
-                //         onFail: () {
-                //           print('print 10:57: 删除名片}');
-                //         },
-                //         onItem: () {
-                //           // print('print 10:55: 点击了名片}');
-                //           _myCardController.jumpCardDetails();
-                //         },
-                //         onDataAnalysis: (index) {
-                //           // print('print 10:59: 点击了数据分析}');
-                //           _myCardController.jumpDataAnalysis();
-                //         },
-                //         onOperatingPoint: () {
-                //           // print('print 10:59: 点击了经营点}');
-                //           _myCardController.jumpOperatingPoint();
-                //         },
-                //       ),
-                //     );
-                //   },
-                // ),
-                DSList<GetMyCardResponseData>.list(
-                  frameRendering: false,
-                  cacheable: false,
-                  requestNetworkData: _myCardController.getMyCards,
-                  itemBuilder: _itemBuilder,
-                ),
-                Obx(
-                  () {
-                    return _myCardController.isShow
-                        ? getMask()
-                        : const SizedBox(
-                            width: 0,
-                            height: 0,
-                          );
-                  },
-                ),
-                Obx(
-                  () {
-                    return _myCardController.isShow
-                        ? getFilter()
-                        : const SizedBox(
-                            width: 0,
-                            height: 0,
-                          );
-                  },
-                ),
-              ],
+            child: DSList<GetMyCardResponseData>.list(
+              frameRendering: false,
+              cacheable: false,
+              requestNetworkData: _myCardController.getMyCards,
+              itemBuilder: _itemBuilder,
             ),
           )
         ],
@@ -487,6 +421,5 @@ class _MyCartPageState extends State<MyCartPage>
   @override
   void dispose() {
     super.dispose();
-    _animationController.dispose();
   }
 }

@@ -1,19 +1,31 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
+import 'package:flutter/services.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///物流控制器
 class LogisticsController extends GetxController with OrderService {
   ///初始化
   LogisticsController();
 
+  ///物流编号 172161073414  777038375497369
+  final _code = ''.obs;
+
+  ///获取物流编号
+  String get code => _code.value;
+
+  ///设置物流编号
+  set code(String val) {
+    _code(val);
+  }
+
   /// 初始化
   @override
   Future<void> onInit() async {
     super.onInit();
+    code = Get.arguments.toString();
     await getDate();
-    print("_dataList");
-    print(_dataList);
   }
 
   ///物流信息
@@ -29,6 +41,16 @@ class LogisticsController extends GetxController with OrderService {
 
   ///获取物流信息
   Future<void> getDate() async {
-    _dataList(await getLogisticsInformation("777038375497369"));
+    _dataList(await getLogisticsInformation(code));
+  }
+
+  ///复制copy
+  void copy() {
+    if (code.isNotEmpty) {
+      Clipboard.setData(ClipboardData(text: code));
+      DSToast.show(text: '复制成功');
+    } else {
+      DSToast.show(text: '物流编号为空');
+    }
   }
 }

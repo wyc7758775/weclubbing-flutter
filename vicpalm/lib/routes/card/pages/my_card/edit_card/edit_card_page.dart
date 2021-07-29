@@ -152,29 +152,6 @@ class EditCardPage extends GetView<EditCardController> {
                         );
                       },
                     );
-
-                    // _liveRoomSettingsController.assetEntityList = assets!;
-
-                    // for (final AssetEntity entity in assets) {
-                    //   _liveRoomSettingsController.assetEntity = entity;
-                    //
-                    //   entity.originFile.then(
-                    //     (value) async {
-                    //       final _data = await _appController.ossStsUploadWithFile(
-                    //         value!,
-                    //         "cover_${_userController.userInfo.value.teacherId}_${DateTime.now().millisecondsSinceEpoch}.png",
-                    //       );
-                    //
-                    //       if (_data!.statusCode == 200 &&
-                    //           _data.statusMessage == 'ok' &&
-                    //           _data.fileUrl != null) {
-                    //         _liveRoomSettingsController.fileUrl = _data.fileUrl!;
-                    //       }
-                    //
-                    //       print('print 10:40: ${_data.toString()}');
-                    //     },
-                    //   );
-                    // }
                   },
                   child: Padding(
                     padding: const EdgeInsets.only(
@@ -265,7 +242,8 @@ class EditCardPage extends GetView<EditCardController> {
     }
 
     return PageWidget(
-      titleLabel: "${info['title']}名片编辑",
+      // titleLabel: "${info['title'] ?? ''}名片编辑",
+      titleLabel: "名片编辑",
       leadingColor: Colors.black,
       appBarColor: DSColors.white,
       backgroundColor: DSColors.white,
