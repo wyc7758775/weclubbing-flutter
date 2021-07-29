@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -14,6 +15,7 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
 @GetXRouteGetPage(name: OrderPageKeys.orderList, binding: OrderListBinding)
+
 /// 订单列表
 class OrderList extends StatefulWidget {
   ///
@@ -40,13 +42,10 @@ class _OrderListState extends State<OrderList>
       _orderController.tabIndex;
     });
     getData();
-
   }
 
-  Future<void> getData() async{
-
+  Future<void> getData() async {
     _orderController.getAllList();
-
   }
 
   @override
@@ -128,11 +127,9 @@ class _OrderListState extends State<OrderList>
             final OrderInfoEntity entity = _orderController.orderList[index];
             return DSTouchable(
                 onPress: () {
-                  // Get.to<dynamic>(OrderDetails());
-                  _orderController
-                      .finish(_orderController.orderList[index].code);
+                  Get.to<dynamic>(OrderDetails());
                 },
-                child: OrderItem(order:entity));
+                child: OrderItem(order: entity));
           },
         ),
       ),
@@ -149,14 +146,13 @@ class _OrderListState extends State<OrderList>
 /// 订单项
 class OrderItem extends StatelessWidget {
   ///
-  const OrderItem({Key? key,required this.order}) : super(key: key);
+  const OrderItem({Key? key, required this.order}) : super(key: key);
 
   ///
   final OrderInfoEntity order;
 
   @override
   Widget build(BuildContext context) {
-
     final OrderInfoItems items = order.items[0];
 
     final Map _goodsImages = json.decode(
@@ -170,11 +166,13 @@ class OrderItem extends StatelessWidget {
     final String goodsName = items.productName;
     final String goodsSku = items.skuName;
     final String num = items.num.toString();
-    final String price = (items.price/100).toDouble().toString();
-    final String subtotal = (items.totalPrice/100).toDouble().toString();
-    final String total = (order.totalPrice/100).toDouble().toString();
+    final String price = (items.price / 100).toDouble().toString();
+    final String subtotal = (items.totalPrice / 100).toDouble().toString();
+    final String total = (order.totalPrice / 100).toDouble().toString();
     final String count = order.count.toString();
-    final String carriage = order.carriage == 0 ? "包邮" : (order.carriage/100).toDouble().toString();
+    final String carriage = order.carriage == 0
+        ? "包邮"
+        : (order.carriage / 100).toDouble().toString();
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),

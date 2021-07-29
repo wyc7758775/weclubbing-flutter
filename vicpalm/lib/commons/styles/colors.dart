@@ -19,10 +19,13 @@ class DSColors {
   /// 主题操作相关颜色
   static late Color _primaryColor;
 
+  ///  FFFDD835
+  static late Color _yellow600;
+
   ///
   static late Color _black;
 
-  ///lightBlue50   64E1F5FE
+  ///
   static late Color _lightBlue50;
 
   ///
@@ -189,6 +192,9 @@ class DSColors {
 
   static Color get color_D8 =>
       !isDark() ? const Color(0xffD8D8D8) : const Color(0xff383838);
+
+  static Color get yellow_600 =>
+      !isDark() ? const Color(0xFFFDD835) : const Color(0xff383838);
 
   static Color get green => !isDark() ? Colors.green : Colors.green;
 }

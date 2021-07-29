@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -48,8 +49,11 @@ class OrderDetails extends GetView<dynamic> {
         ));
   }
 
-  Future<void> _refresh() async{
-    await Future.delayed(const Duration(seconds: 2,),(){
+  Future<void> _refresh() async {
+    await Future.delayed(
+        const Duration(
+          seconds: 2,
+        ), () {
       return true;
     });
   }
@@ -106,7 +110,7 @@ class OrderDetails extends GetView<dynamic> {
           color: DSColors.primaryColor,
         ),
         Container(
-          margin: const EdgeInsets.only(left: 12,right: 12,bottom: 10),
+          margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -121,17 +125,37 @@ class OrderDetails extends GetView<dynamic> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.location_on_outlined,color: DSColors.primaryColor,size: 20,),
-                    const SizedBox(width: 10,),
+                    Icon(
+                      Icons.location_on_outlined,
+                      color: DSColors.primaryColor,
+                      size: 20,
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          DSText(data: "啦啦啦德玛西亚 13333333333",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16,color: DSColors.black),),
-                          const SizedBox(height: 10,),
+                          DSText(
+                            data: "啦啦啦德玛西亚 13333333333",
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                                color: DSColors.black),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
                           Row(
                             children: [
-                              Expanded(child: DSText(data: "我是收货地址，很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长的收货地址",style: TextStyle(fontSize: 12,color: DSColors.black),))
+                              Expanded(
+                                  child: DSText(
+                                data:
+                                    "我是收货地址，很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长的收货地址",
+                                style: TextStyle(
+                                    fontSize: 12, color: DSColors.black),
+                              ))
                             ],
                           )
                         ],
@@ -144,16 +168,26 @@ class OrderDetails extends GetView<dynamic> {
                 height: 45,
                 child: Center(
                   child: DSTouchable(
-                    onPress: (){
-                      Clipboard.setData(const ClipboardData(text:"我是复制内容"));
+                    onPress: () {
+                      Clipboard.setData(const ClipboardData(text: "我是复制内容"));
                       DSToast.show(text: "复制成功");
                     },
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.library_add_outlined,color: DSColors.primaryColor,size: 25,),
-                        const SizedBox(width: 6,),
-                        DSText(data: "一键复制",style: TextStyle(fontSize: 14,color: DSColors.primaryColor),)
+                        Icon(
+                          Icons.library_add_outlined,
+                          color: DSColors.primaryColor,
+                          size: 25,
+                        ),
+                        const SizedBox(
+                          width: 6,
+                        ),
+                        DSText(
+                          data: "一键复制",
+                          style: TextStyle(
+                              fontSize: 14, color: DSColors.primaryColor),
+                        )
                       ],
                     ),
                   ),
@@ -169,28 +203,50 @@ class OrderDetails extends GetView<dynamic> {
   /// 物流信息
   Widget getLogistics() {
     return Container(
-      height: 55,
-      margin: const EdgeInsets.only(left: 12,right: 12,bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        color: DSColors.white,
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.local_shipping_outlined,color: DSColors.primaryColor,size: 20,),
-          Expanded(child: Container(padding: const EdgeInsets.symmetric(horizontal: 20),child: DSText(data: "已签收，本人签收，投递团员是哈哈哈哈，啦啦啦啦",style: TextStyle(color: DSColors.black,fontSize: 14),maxLines: 1,overflow: TextOverflow.ellipsis,),),),
-          Icon(Icons.keyboard_arrow_right,size: 20,color: DSColors.color_E5,),
-        ],
-      ),
-    );
+        height: 55,
+        margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          color: DSColors.white,
+        ),
+        child: DSTouchable(
+          onPress: () {
+            Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
+          },
+          child: Row(
+            children: [
+              Icon(
+                Icons.local_shipping_outlined,
+                color: DSColors.primaryColor,
+                size: 20,
+              ),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: DSText(
+                    data: "已签收，本人签收，投递团员是哈哈哈哈，啦啦啦啦",
+                    style: TextStyle(color: DSColors.black, fontSize: 14),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.keyboard_arrow_right,
+                size: 20,
+                color: DSColors.color_E5,
+              ),
+            ],
+          ),
+        ));
   }
 
   /// 商品信息
   Widget getGoodsList() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      margin: const EdgeInsets.only(left: 12,right: 12,bottom: 10),
+      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(10)),
         color: DSColors.white,
@@ -204,15 +260,23 @@ class OrderDetails extends GetView<dynamic> {
               children: [
                 ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(6)),
-                  child: Image.network("http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                  child: Image.network(
+                    "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
                     width: 20,
                     height: 20,
-                    fit: BoxFit.cover,),
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                Expanded(child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: DSText(data: "掌创推荐",style: TextStyle(fontSize: 15,color: DSColors.black),overflow: TextOverflow.ellipsis,),
-                ),),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: DSText(
+                      data: "掌创推荐",
+                      style: TextStyle(fontSize: 15, color: DSColors.black),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -226,10 +290,15 @@ class OrderDetails extends GetView<dynamic> {
                 children: [
                   ClipRRect(
                     borderRadius: const BorderRadius.all(Radius.circular(8)),
-                    child: Image.network("http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",width: 100,height: 100,
-                      fit: BoxFit.cover,),
+                    child: Image.network(
+                      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                  Expanded(child: Container(
+                  Expanded(
+                      child: Container(
                     margin: const EdgeInsets.only(left: 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,17 +309,39 @@ class OrderDetails extends GetView<dynamic> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Expanded(child: DSText(data: "疼讯公司 - 虚拟货币虚拟货币虚拟货币虚拟货币虚拟货币虚拟货币",style: TextStyle(fontSize: 14,color: DSColors.black3),overflow: TextOverflow.ellipsis,)),
-                                const SizedBox(width: 40,),
-                                DSText(data: "￥18.66",style: TextStyle(fontSize: 14,color: DSColors.black3),),
+                                Expanded(
+                                    child: DSText(
+                                  data: "疼讯公司 - 虚拟货币虚拟货币虚拟货币虚拟货币虚拟货币虚拟货币",
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.black3),
+                                  overflow: TextOverflow.ellipsis,
+                                )),
+                                const SizedBox(
+                                  width: 40,
+                                ),
+                                DSText(
+                                  data: "￥18.66",
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.black3),
+                                ),
                               ],
                             ),
-                            const SizedBox(height: 10,),
+                            const SizedBox(
+                              height: 10,
+                            ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                DSText(data: "20币(个)",style: TextStyle(fontSize: 14,color: DSColors.black9),),
-                                DSText(data: "X1",style: TextStyle(fontSize: 14,color: DSColors.black9),),
+                                DSText(
+                                  data: "20币(个)",
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.black9),
+                                ),
+                                DSText(
+                                  data: "X1",
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.black9),
+                                ),
                               ],
                             ),
                           ],
@@ -259,20 +350,32 @@ class OrderDetails extends GetView<dynamic> {
                           spacing: 10,
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(vertical: 2,horizontal: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 2, horizontal: 4),
                               decoration: BoxDecoration(
-                                borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(5)),
                                 color: DSColors.primaryColor.withOpacity(0.2),
                               ),
-                              child: DSText(data: "物流商品",style: TextStyle(fontSize: 12,color: DSColors.primaryColor),),
+                              child: DSText(
+                                data: "物流商品",
+                                style: TextStyle(
+                                    fontSize: 12, color: DSColors.primaryColor),
+                              ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(vertical: 2,horizontal: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 2, horizontal: 4),
                               decoration: BoxDecoration(
-                                borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(5)),
                                 color: DSColors.primaryColor.withOpacity(0.2),
                               ),
-                              child: DSText(data: "全民赚佣",style: TextStyle(fontSize: 12,color: DSColors.primaryColor),),
+                              child: DSText(
+                                data: "全民赚佣",
+                                style: TextStyle(
+                                    fontSize: 12, color: DSColors.primaryColor),
+                              ),
                             ),
                           ],
                         )
@@ -294,22 +397,40 @@ class OrderDetails extends GetView<dynamic> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "商品总价",style: TextStyle(fontSize: 12,color: DSColors.black9),),
-                    DSText(data: "￥72.00",style: TextStyle(fontSize: 12,color: DSColors.black9),),
+                    DSText(
+                      data: "商品总价",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
+                    DSText(
+                      data: "￥72.00",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "商品运费",style: TextStyle(fontSize: 12,color: DSColors.black9),),
-                    DSText(data: "免邮",style: TextStyle(fontSize: 12,color: DSColors.black9),),
+                    DSText(
+                      data: "商品运费",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
+                    DSText(
+                      data: "免邮",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "分享优惠",style: TextStyle(fontSize: 12,color: DSColors.black9),),
-                    DSText(data: "-￥0.00",style: TextStyle(fontSize: 12,color: DSColors.black9),),
+                    DSText(
+                      data: "分享优惠",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
+                    DSText(
+                      data: "-￥0.00",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
                   ],
                 ),
               ],
@@ -323,15 +444,27 @@ class OrderDetails extends GetView<dynamic> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "实付金额",style: TextStyle(fontSize: 14,color: DSColors.black3),),
-                    DSText(data: "￥72.00",style: TextStyle(fontSize: 14,color: DSColors.black3),),
+                    DSText(
+                      data: "实付金额",
+                      style: TextStyle(fontSize: 14, color: DSColors.black3),
+                    ),
+                    DSText(
+                      data: "￥72.00",
+                      style: TextStyle(fontSize: 14, color: DSColors.black3),
+                    ),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "订单总额",style: TextStyle(fontSize: 14,color: DSColors.black3),),
-                    DSText(data: "￥72.00",style: TextStyle(fontSize: 14,color: DSColors.black3),),
+                    DSText(
+                      data: "订单总额",
+                      style: TextStyle(fontSize: 14, color: DSColors.black3),
+                    ),
+                    DSText(
+                      data: "￥72.00",
+                      style: TextStyle(fontSize: 14, color: DSColors.black3),
+                    ),
                   ],
                 ),
               ],
@@ -346,7 +479,7 @@ class OrderDetails extends GetView<dynamic> {
   Widget getOrderMessage() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      margin: const EdgeInsets.only(left: 12,right: 12,bottom: 10),
+      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
       decoration: BoxDecoration(
         color: DSColors.white,
         borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -360,7 +493,10 @@ class OrderDetails extends GetView<dynamic> {
             ),
             child: Row(
               children: [
-                DSText(data: "订单信息",style: TextStyle(color: DSColors.black,fontSize: 16),),
+                DSText(
+                  data: "订单信息",
+                  style: TextStyle(color: DSColors.black, fontSize: 16),
+                ),
               ],
             ),
           ),
@@ -375,24 +511,40 @@ class OrderDetails extends GetView<dynamic> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "订单编号：",style: TextStyle(fontSize: 12,color: DSColors.black9),),
+                    DSText(
+                      data: "订单编号：",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
                     Row(
                       children: [
-                        DSText(data: "210618159919",style: TextStyle(fontSize: 12,color: DSColors.black9),),
-                        const SizedBox(width: 10,),
+                        DSText(
+                          data: "210618159919",
+                          style:
+                              TextStyle(fontSize: 12, color: DSColors.black9),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
                         DSTouchable(
-                          onPress: (){
-                            Clipboard.setData(const ClipboardData(text:"我是复制内容"));
-                            DSToast.show(text: "复制成功");
-                          },
+                            onPress: () {
+                              Clipboard.setData(
+                                  const ClipboardData(text: "我是复制内容"));
+                              DSToast.show(text: "复制成功");
+                            },
                             child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          decoration: BoxDecoration(
-                            borderRadius: const BorderRadius.all(Radius.circular(20)),
-                            border: Border.all(color: DSColors.black9),
-                          ),
-                          child: DSText(data: "复制",style: TextStyle(color: DSColors.black9,fontSize: 14),),
-                        ))
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(20)),
+                                border: Border.all(color: DSColors.black9),
+                              ),
+                              child: DSText(
+                                data: "复制",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 14),
+                              ),
+                            ))
                       ],
                     ),
                   ],
@@ -400,20 +552,35 @@ class OrderDetails extends GetView<dynamic> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "购买时间：",style: TextStyle(fontSize: 12,color: DSColors.black9),),
-                    DSText(data: "2021年06月18日 15:00:00",style: TextStyle(fontSize: 12,color: DSColors.black9),),
+                    DSText(
+                      data: "购买时间：",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
+                    DSText(
+                      data: "2021年06月18日 15:00:00",
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    ),
                   ],
                 ),
               ],
             ),
           ),
-          SizedBox(height: 50,child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              DSText(data: "支付方式：",style: TextStyle(fontSize: 12,color: DSColors.black9),),
-              DSText(data: "微信支付",style: TextStyle(fontSize: 12,color: DSColors.black9),)
-            ],
-          ),)
+          SizedBox(
+            height: 50,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                DSText(
+                  data: "支付方式：",
+                  style: TextStyle(fontSize: 12, color: DSColors.black9),
+                ),
+                DSText(
+                  data: "微信支付",
+                  style: TextStyle(fontSize: 12, color: DSColors.black9),
+                )
+              ],
+            ),
+          )
         ],
       ),
     );

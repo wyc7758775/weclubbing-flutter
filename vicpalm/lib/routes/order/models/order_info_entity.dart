@@ -65,16 +65,18 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   ///下单时间
   late int beginTime;
   // late dynamic carriageBatchCode;
-  ///
+  ///跟踪号码存在???
   late bool trackingNumberExist;
 
-  ///
+  ///结束支付时间
   late int endPayTime;
 
-  ///
+  ///创建时间
   late int createdTime;
+
   // late dynamic modifiedTime;
-  ///
+
+  ///支付类型
   late String payMode;
 
   ///开始交货时间
@@ -83,41 +85,41 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   ///结束交货时间
   late int endDeliveryTime;
 
-  ///
+  ///订单变量
   late List<OrderInfoVariables> variables;
 
-  ///
+  ///items
   late List<OrderInfoItems> items;
 
-  ///
+  ///？？？
   late int isSigned;
 
-  ///
+  ///支付状态
   late int payStatus;
 
-  ///
+  ///开始时间
   late int startTime;
 
-  ///
+  ///活动地址
   late String eventAddress;
 
-  ///
+  ///经纬度
   late double eventLng;
 
-  ///
+  ///经纬度
   late double eventLat;
 
-  ///
+  ///支付价格
   late int payPrice;
   // late dynamic refUserCode;
 
-  ///
+  ///产品code
   late String productCode;
 
-  ///
+  ///产品
   late OrderInfoProduct product;
 
-  ///
+  ///？？？
   late String isSignedEnum;
 }
 
@@ -135,7 +137,7 @@ class OrderInfoStore with JsonConvert<OrderInfoStore> {
   ///商家号码
   late String storePhone;
 
-  ///
+  ///经纬度
   late double storeLat;
 
   ///商家名称
@@ -147,7 +149,7 @@ class OrderInfoStore with JsonConvert<OrderInfoStore> {
   ///商户用户id
   late int userId;
 
-  ///
+  ///经纬度
   late double storeLng;
 }
 
@@ -165,19 +167,19 @@ class OrderInfoOnshelfStore with JsonConvert<OrderInfoOnshelfStore> {
   ///商家名称
   late String name;
 
-  ///
+  ///经纬度
   late double onshelfStoreLng;
 
   ///商家id
   late int id;
 
-  ///
+  ///经纬度
   late double onshelfStoreLat;
 
   ///商户用户id
   late int userId;
 
-  ///
+  ///上架店铺地址
   late String onshelfStoreAddr;
 }
 
@@ -196,13 +198,24 @@ class OrderInfoUser with JsonConvert<OrderInfoUser> {
   late int id;
 }
 
-///
+///订单关系人（谁分享出来的）
 class OrderInfoVariables with JsonConvert<OrderInfoVariables> {
+  ///ID
   late String id;
+
+  ///订单code
   late String orderCode;
+
+  ///关系人名
   late String keyName;
+
+  ///值
   late String value;
+
+  ///关系code
   late String keyNameEnum;
+
+  ///关系名
   late String keyNameName;
 }
 
@@ -250,6 +263,8 @@ class OrderInfoItems with JsonConvert<OrderInfoItems> {
 
   ///价格
   late int totalPrice;
+
+  ///折扣金额
   late int discountsAmount;
 
   ///SKU名
