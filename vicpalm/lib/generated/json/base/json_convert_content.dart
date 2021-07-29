@@ -23,6 +23,7 @@ import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_lis
 import 'package:com_weclubbing_vicpalm/generated/json/get_rsa_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/goods_manage_reponse_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/logistics_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
@@ -47,6 +48,7 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_reque
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/live_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
@@ -139,6 +141,8 @@ class JsonConvert<T> {
             as T;
       case ShoppingCartItems:
         return shoppingCartItemsFromJson(data as ShoppingCartItems, json) as T;
+      case LiveEntity:
+        return liveEntityFromJson(data as LiveEntity, json) as T;
       case GetConfigResponseData:
         return getConfigResponseDataFromJson(
             data as GetConfigResponseData, json) as T;
@@ -397,6 +401,8 @@ class JsonConvert<T> {
         return shoppingCartEntityToJson(data as ShoppingCartEntity);
       case ShoppingCartItems:
         return shoppingCartItemsToJson(data as ShoppingCartItems);
+      case LiveEntity:
+        return liveEntityToJson(data as LiveEntity);
       case GetConfigResponseData:
         return getConfigResponseDataToJson(data as GetConfigResponseData);
       case SignInResponseData:
@@ -641,6 +647,9 @@ class JsonConvert<T> {
     }
     if (type == (ShoppingCartItems).toString()) {
       return ShoppingCartItems().fromJson(json);
+    }
+    if (type == (LiveEntity).toString()) {
+      return LiveEntity().fromJson(json);
     }
     if (type == (GetConfigResponseData).toString()) {
       return GetConfigResponseData().fromJson(json);
@@ -985,6 +994,10 @@ class JsonConvert<T> {
       return data
           .map<ShoppingCartItems>((e) => ShoppingCartItems().fromJson(e))
           .toList() as M;
+    }
+    if (<LiveEntity>[] is M) {
+      return data.map<LiveEntity>((e) => LiveEntity().fromJson(e)).toList()
+          as M;
     }
     if (<GetConfigResponseData>[] is M) {
       return data
