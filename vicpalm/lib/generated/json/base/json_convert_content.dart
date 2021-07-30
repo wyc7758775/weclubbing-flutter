@@ -23,6 +23,8 @@ import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entit
 import 'package:com_weclubbing_vicpalm/generated/json/sign_in_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/logistics_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_service_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/check_in_service_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
@@ -45,6 +47,8 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_requ
 import 'package:com_weclubbing_vicpalm/generated/json/get_chatroom_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_rsa_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/check_in_fee_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
@@ -127,6 +131,8 @@ class JsonConvert<T> {
 				return logisticsEntityFromJson(data as LogisticsEntity, json) as T;
 			case LogisticsList:
 				return logisticsListFromJson(data as LogisticsList, json) as T;
+			case CheckInServiceListEntity:
+				return checkInServiceListEntityFromJson(data as CheckInServiceListEntity, json) as T;
 			case GetRecommendMerchantListRequestEntity:
 				return getRecommendMerchantListRequestEntityFromJson(data as GetRecommendMerchantListRequestEntity, json) as T;
 			case GetGoodsInfoResponseData:
@@ -207,6 +213,8 @@ class JsonConvert<T> {
 				return getChatroomListRequestEntityFromJson(data as GetChatroomListRequestEntity, json) as T;
 			case GetRsaResponseData:
 				return getRsaResponseDataFromJson(data as GetRsaResponseData, json) as T;
+			case CheckInFeeListEntity:
+				return checkInFeeListEntityFromJson(data as CheckInFeeListEntity, json) as T;
 			case GetRecommendMerchantListResponseData:
 				return getRecommendMerchantListResponseDataFromJson(data as GetRecommendMerchantListResponseData, json) as T;
 			case GetMyCardResponseEntity:
@@ -316,6 +324,8 @@ class JsonConvert<T> {
 				return logisticsEntityToJson(data as LogisticsEntity);
 			case LogisticsList:
 				return logisticsListToJson(data as LogisticsList);
+			case CheckInServiceListEntity:
+				return checkInServiceListEntityToJson(data as CheckInServiceListEntity);
 			case GetRecommendMerchantListRequestEntity:
 				return getRecommendMerchantListRequestEntityToJson(data as GetRecommendMerchantListRequestEntity);
 			case GetGoodsInfoResponseData:
@@ -396,6 +406,8 @@ class JsonConvert<T> {
 				return getChatroomListRequestEntityToJson(data as GetChatroomListRequestEntity);
 			case GetRsaResponseData:
 				return getRsaResponseDataToJson(data as GetRsaResponseData);
+			case CheckInFeeListEntity:
+				return checkInFeeListEntityToJson(data as CheckInFeeListEntity);
 			case GetRecommendMerchantListResponseData:
 				return getRecommendMerchantListResponseDataToJson(data as GetRecommendMerchantListResponseData);
 			case GetMyCardResponseEntity:
@@ -507,6 +519,11 @@ class JsonConvert<T> {
 		}	else if(type == (LogisticsList).toString()){
 			return LogisticsList().fromJson(json);
 		}	else if(type == (GetRecommendMerchantListRequestEntity).toString()){
+		}
+		if(type == (CheckInServiceListEntity).toString()){
+			return CheckInServiceListEntity().fromJson(json);
+		}
+		if(type == (GetRecommendMerchantListRequestEntity).toString()){
 			return GetRecommendMerchantListRequestEntity().fromJson(json);
 		}	else if(type == (GetGoodsInfoResponseData).toString()){
 			return GetGoodsInfoResponseData().fromJson(json);
@@ -587,6 +604,11 @@ class JsonConvert<T> {
 		}	else if(type == (GetRsaResponseData).toString()){
 			return GetRsaResponseData().fromJson(json);
 		}	else if(type == (GetRecommendMerchantListResponseData).toString()){
+		}
+		if(type == (CheckInFeeListEntity).toString()){
+			return CheckInFeeListEntity().fromJson(json);
+		}
+		if(type == (GetRecommendMerchantListResponseData).toString()){
 			return GetRecommendMerchantListResponseData().fromJson(json);
 		}	else if(type == (GetMyCardResponseEntity).toString()){
 			return GetMyCardResponseEntity().fromJson(json);
@@ -697,6 +719,11 @@ class JsonConvert<T> {
 		}	else if(<LogisticsList>[] is M){
 			return data.map<LogisticsList>((e) => LogisticsList().fromJson(e)).toList() as M;
 		}	else if(<GetRecommendMerchantListRequestEntity>[] is M){
+		}
+		if(<CheckInServiceListEntity>[] is M){
+			return data.map<CheckInServiceListEntity>((e) => CheckInServiceListEntity().fromJson(e)).toList() as M;
+		}
+		if(<GetRecommendMerchantListRequestEntity>[] is M){
 			return data.map<GetRecommendMerchantListRequestEntity>((e) => GetRecommendMerchantListRequestEntity().fromJson(e)).toList() as M;
 		}	else if(<GetGoodsInfoResponseData>[] is M){
 			return data.map<GetGoodsInfoResponseData>((e) => GetGoodsInfoResponseData().fromJson(e)).toList() as M;
@@ -777,6 +804,11 @@ class JsonConvert<T> {
 		}	else if(<GetRsaResponseData>[] is M){
 			return data.map<GetRsaResponseData>((e) => GetRsaResponseData().fromJson(e)).toList() as M;
 		}	else if(<GetRecommendMerchantListResponseData>[] is M){
+		}
+		if(<CheckInFeeListEntity>[] is M){
+			return data.map<CheckInFeeListEntity>((e) => CheckInFeeListEntity().fromJson(e)).toList() as M;
+		}
+		if(<GetRecommendMerchantListResponseData>[] is M){
 			return data.map<GetRecommendMerchantListResponseData>((e) => GetRecommendMerchantListResponseData().fromJson(e)).toList() as M;
 		}	else if(<GetMyCardResponseEntity>[] is M){
 			return data.map<GetMyCardResponseEntity>((e) => GetMyCardResponseEntity().fromJson(e)).toList() as M;
