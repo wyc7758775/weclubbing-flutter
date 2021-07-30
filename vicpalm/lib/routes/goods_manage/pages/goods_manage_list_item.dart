@@ -61,19 +61,22 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   //  一共五个层级
   /// 1. 商家信息 跳转商家主页
   Widget _buildMerchantInfo() {
+    if (!_goodsManageController.isAgent) {
+      return const SizedBox();
+    }
     return _buildContent(
         child: Row(
-      children: const [
+      children: [
         ProfileImage(
-          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+          _goodsManageItemController.merchantHeadImg,
           width: 30,
           height: 30,
         ),
-        SizedBox(width: CustomTheme.space8),
-        DSText(
+        const SizedBox(width: CustomTheme.space8),
+        const DSText(
           data: '旅行社ZS',
         ),
-        Icon(Icons.arrow_forward_ios, size: 14, color: Color(0xff858C96))
+        const Icon(Icons.arrow_forward_ios, size: 14, color: Color(0xff858C96))
       ],
     ));
   }
@@ -92,8 +95,10 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
           ),
         ),
         const SizedBox(width: CustomTheme.space4),
-        const DSText(
-          data: '实体商品',
+        DSText(
+          data: _goodsManageItemController.goodsTypeText,
+          style:
+              TextStyle(color: _goodsManageItemController.goodsTypeFontColor),
         ),
       ],
     ));
@@ -141,7 +146,11 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           _buildPriceText(),
-                          const TagTypeGoods(typeCode: 'deposit')
+                          TagTypeGoods(
+                            typeCode: widget.goodsItem!.product!.typeCode,
+                            addressType: widget.goodsItem!.addressType,
+                            goodsPay: widget.goodsItem!.typeCode,
+                          )
                         ]),
                   )
                 ],

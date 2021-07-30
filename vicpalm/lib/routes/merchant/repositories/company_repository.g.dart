@@ -63,9 +63,12 @@ class _CompanyApis implements CompanyApis {
 
   @override
   Future<ApiClientResult<List<CompanyNewsType>>> getCompanyNewsTypeList(
-      merchantCode) async {
+      merchantCode, hidden) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'merchantCode': merchantCode};
+    final queryParameters = <String, dynamic>{
+      r'merchantCode': merchantCode,
+      r'hidden': hidden
+    };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<List<CompanyNewsType>>>(
@@ -81,11 +84,15 @@ class _CompanyApis implements CompanyApis {
 
   @override
   Future<ApiClientResult<CompanyNews>> getCompanyNewsList(
-      merchantCode, page) async {
+      merchantCode, page, limit, setMerchant, includePlatform, scope) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'merchantCode': merchantCode,
-      r'page': page
+      r'page': page,
+      r'limit': limit,
+      r'setMerchant': setMerchant,
+      r'includePlatform': includePlatform,
+      r'scope': scope
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -164,6 +171,22 @@ class _CompanyApis implements CompanyApis {
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value =
         ApiClientResult<Map<dynamic, dynamic>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<Map<String, dynamic>>> merchantStatus(
+      merchantCode) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'merchantCode': merchantCode};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<Map<String, dynamic>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/merchant/status',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<Map<String, dynamic>>.fromJson(_result.data!);
     return value;
   }
 

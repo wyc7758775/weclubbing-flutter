@@ -25,7 +25,7 @@ class _GoodsManageListState extends State<GoodsManageList>
   static const _tabs1 = [
     DSTabViewItem(
       text: '水产品',
-      textStyle: TextStyle(color: Colors.black, fontSize: 13),
+      textStyle: TextStyle(color: Colors.white, fontSize: 13),
     ),
     DSTabViewItem(
       text: '智能科技',
@@ -33,10 +33,6 @@ class _GoodsManageListState extends State<GoodsManageList>
     ),
     DSTabViewItem(
       text: '智能科技',
-      textStyle: TextStyle(color: Colors.black, fontSize: 13),
-    ),
-    DSTabViewItem(
-      text: 'aa',
       textStyle: TextStyle(color: Colors.black, fontSize: 13),
     ),
     DSTabViewItem(
@@ -65,7 +61,9 @@ class _GoodsManageListState extends State<GoodsManageList>
         Column(
           children: [
             _buildGoodsStatusTag(),
+            const SizedBox(height: 4),
             _buildGoodsTypeTag(),
+            const SizedBox(height: 4),
             Expanded(
               child: _buildList(context),
             )
@@ -106,8 +104,8 @@ class _GoodsManageListState extends State<GoodsManageList>
       controller: _tabController,
       scroll: true,
       indicatorHeight: 28,
-      // bubble: true,
-      rightText: '更多',
+      bubble: true,
+      // rightText: '更多',
       rightOnPress: () {
         // print('右侧被点击');
       },

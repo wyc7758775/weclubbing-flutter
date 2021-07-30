@@ -8,12 +8,31 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 直播商品组件
 class LiveGoodsView extends StatelessWidget {
   ///
-  const LiveGoodsView({Key? key}) : super(key: key);
+  const LiveGoodsView({Key? key,required this.live,required this.isPrivate,required this.hot,required this.liveTitle,required this.name,required this.headImg,required this.bg}) : super(key: key);
+
+  /// 是否直播
+  final int live;
+
+  /// 是否私密
+  final int isPrivate;
+
+  /// 人气
+  final int hot;
+
+  /// 直播间标题
+  final String liveTitle;
+
+  /// 头像
+  final String headImg;
+
+  /// 企业名称
+  final String name;
+
+  /// 直播间背景
+  final String bg;
 
   @override
   Widget build(BuildContext context) {
-    const String url =
-        "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
 
     return ClipRRect(
       borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -25,7 +44,7 @@ class LiveGoodsView extends StatelessWidget {
               children: [
                 Expanded(
                   child: Image.network(
-                    url,
+                    bg,
                     fit: BoxFit.fitHeight,
                   ),
                 )
@@ -33,7 +52,7 @@ class LiveGoodsView extends StatelessWidget {
             ),
           ),
           Container(
-            padding: const EdgeInsets.only(left: 6, bottom: 6, top: 8),
+            padding: const EdgeInsets.only(left: 6, bottom: 6, top: 8,right: 6),
             child: Column(
               children: [
                 Row(
@@ -41,29 +60,30 @@ class LiveGoodsView extends StatelessWidget {
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(Radius.circular(10)),
+                          borderRadius: const BorderRadius.all(Radius.circular(20)),
                           color: DSColors.black6),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Container(
+                          if(live == 1)
+                            Container(
                             padding: const EdgeInsets.symmetric(
                                 vertical: 2, horizontal: 5),
                             decoration: BoxDecoration(
                               borderRadius:
-                              const BorderRadius.all(Radius.circular(10)),
+                              const BorderRadius.all(Radius.circular(20)),
                               color: DSColors.red,
                             ),
                             child: Row(
-                              children: [
-                                const Icon(Icons.camera),
-                                DSText(
-                                  data: "直播中",
-                                  style: TextStyle(
-                                      color: DSColors.white, fontSize: 10),
-                                )
-                              ],
-                            ),
+                                children: [
+                                  const Icon(Icons.camera,size: 10,),
+                                  DSText(
+                                    data: "直播中",
+                                    style: TextStyle(
+                                        color: DSColors.white, fontSize: 10),
+                                  )
+                                ],
+                              ),
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
@@ -72,9 +92,10 @@ class LiveGoodsView extends StatelessWidget {
                               children: [
                                 const Icon(
                                   Icons.fire_extinguisher,
+                                  size: 10,
                                 ),
                                 DSText(
-                                  data: "61",
+                                  data: hot.toString(),
                                   style: TextStyle(
                                       color: DSColors.white, fontSize: 10),
                                 )
@@ -84,7 +105,26 @@ class LiveGoodsView extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Container()
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 2,vertical: 1),
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(Radius.circular(20)),
+                        color: DSColors.color_FFB74D
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: const BorderRadius.all(Radius.circular(20)),
+                              border: Border.all(color: DSColors.white,)
+                            ),
+                            child: Icon(Icons.shopping_bag,color: DSColors.color_F8CA93,size: 10,),
+                          ),
+                          const SizedBox(width: 2,),
+                          DSText(data: "私密",style: TextStyle(fontSize: 10,color: DSColors.white),),
+                        ],
+                      ),
+                    )
                   ],
                 ),
                 Expanded(child: Container()),
@@ -95,7 +135,7 @@ class LiveGoodsView extends StatelessWidget {
                     children: [
                       Expanded(
                           child: DSText(
-                            data: "掌创人生App演练",
+                            data: liveTitle,
                             style: TextStyle(fontSize: 12, color: DSColors.white),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -116,14 +156,15 @@ class LiveGoodsView extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: const BorderRadius.all(Radius.circular(8)),
                         child: Image.network(
-                          url,
+                          headImg,
                           fit: BoxFit.cover,
                         ),
                       ),
                     ),
+                    const SizedBox(width: 3,),
                     Expanded(
                         child: DSText(
-                          data: "掌胜科技商学院",
+                          data: name,
                           style: TextStyle(fontSize: 12, color: DSColors.white),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

@@ -91,6 +91,11 @@ class ApiClientResult<DataType> {
                   data: Map<String, bool>.from(
                       json['data'] as Map<String, dynamic>) as DataType);
               break;
+            default:
+              _result = _result.copyWith(
+                  data: Map<String, dynamic>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
+              break;
           }
         } else {
           _result = _result.copyWith(data: json['data'] as DataType);
