@@ -119,7 +119,7 @@ Obx((){
 
 
 
-    groupsSpace: 15,
+    groupsSpace: 5,
     barGroups: getData(),
   ),
 );})
@@ -244,42 +244,45 @@ List<Widget> layoutItem(BuildContext context,List<String> buttonTitle1){
     for (int i = 0 ; i < arr1.length; i++){
       var bar = BarChartGroupData(
         x: i,
-        barsSpace: 6,
+        barsSpace: 5,
         barRods: [
-          this.barIndex.value==0?BarChartRodData(
-              width: 10,
+          // if (this.barIndex.value==0)
+            BarChartRodData(
+              width: 15,
               y: arr1[i],
               rodStackItems: [
                 BarChartRodStackItem(0, arr1[i], Color(0xff2E6DFF))
                 // BarChartRodStackItem(2000000000, 12000000000, normal),
                 // BarChartRodStackItem(12000000000, 17000000000, light),
               ],
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2))):BarChartRodData(width: 0,
-              y: 0,
-              rodStackItems: [
-                // BarChartRodStackItem(0, 13000000000, dark),
-                // BarChartRodStackItem(13000000000, 14000000000, normal),
-                BarChartRodStackItem(0, 0, Color(0xffffffff)),
-              ],
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2))),
-
-          this.barIndex.value==1?
-          BarChartRodData(
-              width: 10,
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2))) ,
+          // else BarChartRodData(width: 0,
+          //     y: 0,
+          //     rodStackItems: [
+          //       // BarChartRodStackItem(0, 13000000000, dark),
+          //       // BarChartRodStackItem(13000000000, 14000000000, normal),
+          //       BarChartRodStackItem(0, 0, Color(0xffffffff)),
+          //     ],
+          //     borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2))),
+          //
+          // if (this.barIndex.value==1)
+            BarChartRodData(
+              width: 15,
               y: arr2[i],
               rodStackItems: [
                 // BarChartRodStackItem(0, 13000000000, dark),
                 // BarChartRodStackItem(13000000000, 14000000000, normal),
                 BarChartRodStackItem(0, arr2[i], Color(0xff5ABDFF)),
               ],
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2))):BarChartRodData(width: 0,
-              y: 0,
-              rodStackItems: [
-                // BarChartRodStackItem(0, 13000000000, dark),
-                // BarChartRodStackItem(13000000000, 14000000000, normal),
-                BarChartRodStackItem(0, 0, Color(0xffffffff)),
-              ],
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2))),
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2)))
+          // else BarChartRodData(width: 0,
+          //     y: 0,
+          //     rodStackItems: [
+          //       // BarChartRodStackItem(0, 13000000000, dark),
+          //       // BarChartRodStackItem(13000000000, 14000000000, normal),
+          //       BarChartRodStackItem(0, 0, Color(0xffffffff)),
+          //     ],
+          //     borderRadius: const BorderRadius.only(topLeft: Radius.circular(2),topRight: Radius.circular(2))),
 
         ],
       );
