@@ -1,13 +1,12 @@
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin UserService {
@@ -97,5 +96,28 @@ mixin UserService {
   void deleteCachedMerchantInfo() {
     _merchantInfo(MerchantInfoResponseData());
     UserCacheKeys.merchantInfoCacheKey.cacheKeyRemoveCache;
+  }
+
+  ///我的收藏
+  //type不传查全部 企业：company，商品：event,资讯：article，动态：news
+  Future<List<MyCollectionResponseList>> getCollection([
+    String? type,
+    String? keyword,
+    String? pageIndex,
+    String? pageLimit,
+  ]) async {
+    late List<MyCollectionResponseList> list;
+    try {
+      final _result = await _userRepository.getMyCollection(
+          type, keyword, pageIndex, pageLimit);
+      if (_result.data!.xList.isNotEmpty) {
+        list = _result.data!.xList;
+      } else {
+        list = <MyCollectionResponseList>[];
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return list;
   }
 }
