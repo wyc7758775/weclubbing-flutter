@@ -52,7 +52,7 @@ class GoodsManagePage extends GetView<dynamic> {
         ),
         body: TabBarView(children: [
           GoodsManageList(),
-          DSText(
+          const DSText(
             data: '代理商品',
           )
         ]),
