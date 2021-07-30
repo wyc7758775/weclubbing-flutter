@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
@@ -7,7 +8,6 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view_item.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 /// 商品列表
 class GoodsManageList extends StatefulWidget {
@@ -61,9 +61,12 @@ class _GoodsManageListState extends State<GoodsManageList>
         Column(
           children: [
             _buildGoodsStatusTag(),
-            const SizedBox(height: 4),
+            const SizedBox(height: 8),
             _buildGoodsTypeTag(),
-            const SizedBox(height: 4),
+            const SizedBox(
+              height: 16,
+            ),
+            const Divider(),
             Expanded(
               child: _buildList(context),
             )
@@ -100,16 +103,19 @@ class _GoodsManageListState extends State<GoodsManageList>
 
   /// 商品类型tag
   Widget _buildGoodsTypeTag() {
-    return DSTabView(
-      controller: _tabController,
-      scroll: true,
-      indicatorHeight: 28,
-      bubble: true,
-      // rightText: '更多',
-      rightOnPress: () {
-        // print('右侧被点击');
-      },
-      children: _tabs1,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: DSTabView(
+        controller: _tabController,
+        scroll: true,
+        indicatorHeight: 28,
+        bubble: true,
+        // rightText: '更多',
+        rightOnPress: () {
+          // print('右侧被点击');
+        },
+        children: _tabs1,
+      ),
     );
   }
 

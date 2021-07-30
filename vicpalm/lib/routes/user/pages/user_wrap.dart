@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
-import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -14,10 +13,20 @@ import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
 
-/// 工作台
-class UserWrap extends StatelessWidget {
-  /// 基本操作控制器
+class UserWrap extends StatefulWidget {
+  const UserWrap({Key? key}) : super(key: key);
+
+  @override
+  _UserWrapState createState() => _UserWrapState();
+}
+
+class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
+
+  @override
+  initState() {
+    _userController.initWidgetBinding();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +42,7 @@ class UserWrap extends StatelessWidget {
               showSafeArea: true,
               toolbarInactiveTextColor: Colors.transparent,
               toolbarInactiveIconColor: Colors.transparent,
-              titleText: '工作台',
+              titleText: '我的',
               actions: [_buildAction()],
               background: Stack(
                 children: [
@@ -86,7 +95,6 @@ class UserWrap extends StatelessWidget {
 
   /// 头顶的背景图
   Widget _buildTopBackgroundImage() {
-    _userController.initWidgetBinding();
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         height: 190,
