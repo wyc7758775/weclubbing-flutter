@@ -13,6 +13,17 @@ class UserCollectionController extends GetxController {
     initTempData();
   }
 
+  /// typeIndex
+  final _typeIndex = 0.obs;
+
+  /// typeIndex
+  int get typeIndex => _typeIndex.value;
+
+  /// typeIndex
+  set typeIndex(int value) {
+    _typeIndex(value);
+  }
+
   ///
   final _dataList = <String>[].obs;
 
