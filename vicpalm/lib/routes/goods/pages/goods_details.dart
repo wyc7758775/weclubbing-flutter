@@ -537,13 +537,15 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   Widget getAddress() {
     return Obx(() {
       /// 收货人
-      final String name = _addressController.customerChooseAddress.linkman ?? "";
+      final String name =
+          _addressController.customerChooseAddress.linkman ?? "";
 
       /// 手机
       final String phone = _addressController.customerChooseAddress.phone ?? "";
 
       /// 地址
-      final String address = _addressController.customerChooseAddress.address ?? "";
+      final String address =
+          _addressController.customerChooseAddress.address ?? "";
 
       /// 是否支持退货
       final _returnAble =
@@ -565,7 +567,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
                 DSTouchable(
                   onPress: () {
-                    Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage,);
+                    Get.toNamed<dynamic>(
+                      AddressPageKeys.receivingAddressPage,
+                    );
                   },
                   child: Row(
                     children: [
@@ -605,7 +609,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12,),
+                  const SizedBox(
+                    height: 12,
+                  ),
                   Row(
                     children: [
                       Expanded(
@@ -969,7 +975,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Obx(() {
       if (_goodsController.isEnd) {
         return DSTouchable(
-          onPress: (){
+          onPress: () {
             Get.toNamed<dynamic>(OrderPageKeys.orderList);
           },
           child: Container(
