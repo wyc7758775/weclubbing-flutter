@@ -1,0 +1,567 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/text/text.dart';
+
+@GetXRouteGetPage(name: UserPageKeys.collectionPage, binding: CollectionBinding)
+
+/// 我的收藏
+class Collection extends StatefulWidget {
+  ///
+  const Collection({Key? key}) : super(key: key);
+
+  @override
+  _CollectionState createState() => _CollectionState();
+}
+
+class _CollectionState extends State<Collection>
+    with SingleTickerProviderStateMixin {
+  /// 控制器
+  TabController? tabController;
+
+  // final _collectionController = Get.find<UserCollectionController>();
+  final _collectionController = UserCollectionController();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    _collectionController.initTempData();
+    tabController = TabController(length: 4, vsync: this);
+    tabController!.addListener(() {
+      _collectionController.typeIndex = tabController!.index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+        brightness: Brightness.dark,
+        action: [
+          DSTouchable(
+            child: Icon(
+              Icons.search,
+              color: DSColors.white,
+              size: 30,
+            ),
+          )
+        ],
+        titleLabel: "我的收藏",
+        body: SafeArea(
+          child: Column(
+            children: [
+              getTab(),
+              Expanded(
+                child: MediaQuery.removePadding(
+                  removeTop: true,
+                  removeBottom: true,
+                  context: context,
+                  child: Obx(
+                    () => ListView.builder(
+                      itemCount: _collectionController.dataList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return CollectionItem(
+                          delBack: () {},
+                          managerBack: () {},
+                          onChange: (bool check) {},
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              Obx(() {
+                if (!_collectionController.isManager) {
+                  return Container();
+                }
+                return Container(
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: DSColors.color_E5)),
+                  ),
+                  height: 50,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      DSTouchable(
+                        onPress: () {},
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.delete_outline,
+                              color: DSColors.black3,
+                              size: 20,
+                            ),
+                            DSText(
+                              data: "删除",
+                              style: TextStyle(
+                                  fontSize: 10, color: DSColors.black3),
+                            ),
+                          ],
+                        ),
+                      ),
+                      DSTouchable(
+                        onPress: () {
+                          _collectionController.isManager = false;
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.highlight_off,
+                              color: DSColors.black3,
+                              size: 20,
+                            ),
+                            DSText(
+                              data: "取消",
+                              style: TextStyle(
+                                  fontSize: 10, color: DSColors.black3),
+                            ),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                );
+              })
+            ],
+          ),
+        ));
+  }
+
+  Widget getTab() {
+    return Container(
+      color: DSColors.white,
+      height: 60,
+      child: Center(
+        child: TabBar(
+          controller: tabController,
+          tabs: ["全部", "企业", "商品", "资讯"].map((item) {
+            return Tab(
+              text: item,
+            );
+          }).toList(),
+          indicatorSize: TabBarIndicatorSize.label,
+          labelColor: DSColors.primaryColor,
+          unselectedLabelColor: DSColors.black,
+        ),
+      ),
+    );
+  }
+}
+
+/// 收藏夹Item
+class CollectionItem extends StatefulWidget {
+  ///
+  const CollectionItem(
+      {Key? key,
+      required this.delBack,
+      required this.managerBack,
+      required this.onChange})
+      : super(key: key);
+
+  /// 删除
+  final Function delBack;
+
+  /// 批量管理
+  final Function managerBack;
+
+  /// 选择
+  final Function(bool isCheck) onChange;
+
+  @override
+  _CollectionItemState createState() => _CollectionItemState();
+}
+
+class _CollectionItemState extends State<CollectionItem> {
+  ///
+  bool showMask = false;
+
+  final _collectionController = Get.find<UserCollectionController>();
+
+  /// 是否选中
+  bool check = false;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            margin: const EdgeInsets.only(top: 10, left: 12, right: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: BoxDecoration(
+              color: DSColors.white,
+              borderRadius: const BorderRadius.all(
+                Radius.circular(12),
+              ),
+            ),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 20,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.only(
+                                bottomLeft: Radius.circular(4),
+                                bottomRight: Radius.circular(4)),
+                            color: DSColors.primaryColor),
+                        constraints: const BoxConstraints(
+                          minWidth: 50,
+                        ),
+                        child: Center(
+                          child: DSText(
+                            data: "商品超市",
+                            style:
+                                TextStyle(color: DSColors.white, fontSize: 10),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(6),
+                        ),
+                        child: Image.network(
+                          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                          width: 80,
+                          height: 80,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Expanded(
+                          child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: DSText(
+                                  data: "我是商品名称",
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.black),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              DSText(
+                                data: "￥",
+                                style: TextStyle(
+                                    fontSize: 8, color: DSColors.color_FF6300),
+                              ),
+                              DSText(
+                                data: "1280.00",
+                                style: TextStyle(
+                                    fontSize: 14, color: DSColors.color_FF6300),
+                              ),
+                            ],
+                          ),
+                          Expanded(
+                              child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.whatshot,
+                                    color: DSColors.black3,
+                                    size: 10,
+                                  ),
+                                  DSText(
+                                    data: "23833",
+                                    style: TextStyle(
+                                        color: DSColors.black3, fontSize: 10),
+                                  ),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  Icon(
+                                    Icons.location_on_outlined,
+                                    color: DSColors.black3,
+                                    size: 10,
+                                  ),
+                                  DSText(
+                                    data: "未定位",
+                                    style: TextStyle(
+                                        color: DSColors.black3, fontSize: 10),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  DSText(
+                                      data: "本地排名27",
+                                      style: TextStyle(
+                                          color: DSColors.black3,
+                                          fontSize: 10)),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  DSText(
+                                      data: "本地排名27",
+                                      style: TextStyle(
+                                          color: DSColors.black3,
+                                          fontSize: 10)),
+                                  Expanded(child: Container()),
+                                  Icon(
+                                    Icons.battery_alert,
+                                    color: DSColors.primaryColor,
+                                    size: 10,
+                                  ),
+                                  DSText(
+                                    data: "直播中...",
+                                    style: TextStyle(
+                                        color: DSColors.primaryColor,
+                                        fontSize: 10),
+                                  )
+                                ],
+                              )
+                            ],
+                          ))
+                        ],
+                      ))
+                    ],
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(top: 15),
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: DSColors.color_E5)),
+                  ),
+                  height: 35,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      DSText(
+                        data: "四海乾隆酒业港口总店   2021-07-30",
+                        style: TextStyle(color: DSColors.black6, fontSize: 10),
+                      ),
+                      DSTouchable(
+                        onPress: () {
+                          showMask = !showMask;
+                          setState(() {});
+                        },
+                        child: Icon(
+                          Icons.more_horiz,
+                          size: 20,
+                          color: DSColors.black6,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+          if (showMask)
+            DSTouchable(
+              onPress: () {
+                showMask = !showMask;
+                setState(() {});
+              },
+              child: Container(
+                margin: const EdgeInsets.only(top: 10, left: 12, right: 12),
+                decoration: BoxDecoration(
+                  color: DSColors.black.withOpacity(0.4),
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(12),
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Expanded(child: Container()),
+                              Expanded(
+                                flex: 2,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Container(
+                                          margin:
+                                              const EdgeInsets.only(bottom: 8),
+                                          width: 30,
+                                          height: 30,
+                                          decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: DSColors.white),
+                                          child: Center(
+                                            child: DSIcon(
+                                              icon: Iconfont.iconShareBack,
+                                              size: 15,
+                                              color: DSColors.black3,
+                                            ),
+                                          ),
+                                        ),
+                                        DSText(
+                                          data: "分享",
+                                          style: TextStyle(
+                                              color: DSColors.white,
+                                              fontSize: 8),
+                                        ),
+                                      ],
+                                    ),
+                                    Column(
+                                      children: [
+                                        Container(
+                                          margin:
+                                              const EdgeInsets.only(bottom: 8),
+                                          width: 30,
+                                          height: 30,
+                                          decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: DSColors.white),
+                                          child: Center(
+                                            child: DSIcon(
+                                              icon: Icons.delete_outline,
+                                              size: 15,
+                                              color: DSColors.black3,
+                                            ),
+                                          ),
+                                        ),
+                                        DSText(
+                                          data: "删除收藏",
+                                          style: TextStyle(
+                                              color: DSColors.white,
+                                              fontSize: 8),
+                                        ),
+                                      ],
+                                    ),
+                                    DSTouchable(
+                                      onPress: () {
+                                        showMask = false;
+                                        _collectionController.isManager = true;
+                                        setState(() {});
+                                      },
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                                bottom: 8),
+                                            width: 30,
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: DSColors.white),
+                                            child: Center(
+                                              child: DSIcon(
+                                                icon: Icons.layers,
+                                                size: 15,
+                                                color: DSColors.black3,
+                                              ),
+                                            ),
+                                          ),
+                                          DSText(
+                                            data: "批量管理",
+                                            style: TextStyle(
+                                                color: DSColors.white,
+                                                fontSize: 8),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Expanded(child: Container()),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          Obx(() {
+            if (_collectionController.isManager) {
+              return DSTouchable(
+                onPress: () {
+                  check = !check;
+                  setState(() {});
+                },
+                child: Container(
+                  margin: const EdgeInsets.only(top: 10, left: 12, right: 12),
+                  padding: const EdgeInsets.only(left: 20, right: 10, top: 12),
+                  decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(12),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          if (check)
+                            Icon(
+                              Icons.check_circle,
+                              color: DSColors.primaryColor,
+                              size: 20,
+                            )
+                          else
+                            Icon(
+                              Icons.check_circle,
+                              color: DSColors.black9,
+                              size: 20,
+                            ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              );
+            } else {
+              check = false;
+              return const SizedBox(
+                width: 0,
+                height: 0,
+              );
+            }
+          })
+        ],
+      ),
+    );
+  }
+}

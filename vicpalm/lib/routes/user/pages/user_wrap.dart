@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
@@ -66,6 +67,7 @@ class _UserWrapState extends State<UserWrap> {
                   _buildSwitchMerchant(),
                   _buildMemberManage(),
                   _buildHelpAndMarketAndSolution(),
+                  _buildCheckInBtn(),
                   _buildFooter()
                 ],
               ),
@@ -359,6 +361,23 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildFooter() {
     return Container(
       height: 24,
+    );
+  }
+
+  /// 入驻按钮
+  Widget _buildCheckInBtn() {
+    return Container(
+      margin: EdgeInsets.only(left: DSCommonStyles.spacingMd, top: DSCommonStyles.spacingMd),
+      child: DSTouchable(
+        onPress: () {
+          Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
+        },
+        child: Image.asset(
+            'assets/images/merchant_enter_btn.png',
+            width: 343,
+            height: 60
+        ),
+      ),
     );
   }
 }
