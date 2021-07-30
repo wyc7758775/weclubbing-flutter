@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -267,6 +268,7 @@ class _HomeTabPageState extends State<HomeTabPage>
               borderRadius: const BorderRadius.all(Radius.circular(16)),
               child: Obx(() {
                 return DSSwipe(
+                  autoPlay: false,
                   styles: DSSwipeStyles(
                       containerStyles: DSSwipeContainerStyles(
                         height: 152,
@@ -372,6 +374,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                       children: [
                         Obx(() {
                           return DSSwipe(
+                            autoPlay: false,
                             styles: DSSwipeStyles(
                                 containerStyles:
                                     DSSwipeContainerStyles(height: 80),
@@ -441,7 +444,7 @@ class _HomeTabPageState extends State<HomeTabPage>
           ),
           DSTouchable(
             onPress: () {
-              Get.to<dynamic>(Collection());
+              Get.toNamed<dynamic>(UserPageKeys.collectionPage);
             },
             child: Container(
               height: 87,

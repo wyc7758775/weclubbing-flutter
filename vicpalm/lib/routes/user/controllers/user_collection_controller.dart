@@ -35,6 +35,17 @@ class UserCollectionController extends GetxController {
     _dataList(value);
   }
 
+  /// 是否管理
+  final _isManager = false.obs;
+
+  /// 是否管理
+  bool get isManager => _isManager.value;
+
+  /// 是否管理
+  set isManager(bool value) {
+    _isManager(value);
+  }
+
   ///
 
   void initTempData() {
