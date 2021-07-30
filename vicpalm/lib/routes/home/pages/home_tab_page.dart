@@ -512,14 +512,15 @@ class _HomeTabPageState extends State<HomeTabPage>
                 padding: const EdgeInsets.only(right: 16),
                 child: DSTagTheme(
                   data: DSTagThemeData(
-                    titleStyle: TextStyle(
-                        fontSize: 12,
-                        color: i == _homeController.classIndex
-                            ? DSColors.black3
-                            : DSColors.black9),
-                    color: DSColors.color_F5,
-                    borderRadius: 5,
-                  ),
+                      titleStyle: TextStyle(
+                          fontSize: 12,
+                          color: i == _homeController.classIndex
+                              ? DSColors.black3
+                              : DSColors.black9),
+                      color: DSColors.color_F5,
+                      borderRadius: 5,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 3)),
                   child: DSTag(
                     click: () {
                       _homeController.classIndex = i;

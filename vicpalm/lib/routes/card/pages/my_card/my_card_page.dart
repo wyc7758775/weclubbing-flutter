@@ -26,7 +26,7 @@ class MyCartPage extends StatefulWidget {
 }
 
 class _MyCartPageState extends State<MyCartPage>
-    with SingleTickerProviderStateMixin {
+    with AutomaticKeepAliveClientMixin {
   /// 控制器
   final _myCardController = Get.put(MyCardController());
 
@@ -67,14 +67,15 @@ class _MyCartPageState extends State<MyCartPage>
     final List<Widget> listView = _myCardController.filterList.asMap().keys.map(
       (index) {
         return DSDropdownMenuButton(
-          allowClick: true,
+          // allowClick: true,
           // clickClose: true,
           dropdownMenuBuilder: (_, cancel) {
             cancels = cancel;
             return getFilter();
           },
           builder: (_, show) {
-            return Expanded(
+            return SizedBox(
+              width: (MediaQuery.of(context).size.width - 32) / 3,
               child: GestureDetector(
                 onTap: () {
                   show();
@@ -103,7 +104,8 @@ class _MyCartPageState extends State<MyCartPage>
             );
           },
           activeBuilder: (_, show) {
-            return Expanded(
+            return SizedBox(
+              width: (MediaQuery.of(context).size.width - 32) / 3,
               child: GestureDetector(
                 onTap: () {
                   show();
@@ -249,7 +251,11 @@ class _MyCartPageState extends State<MyCartPage>
           ),
           Expanded(
             child: DSTouchable(
-              onPress: () {},
+              onPress: () {
+                if (cancels != null) {
+                  cancels();
+                }
+              },
               child: Container(
                 alignment: Alignment.center,
                 color: DSColors.blue,
@@ -374,7 +380,7 @@ class _MyCartPageState extends State<MyCartPage>
             );
           },
         ),
-        // isFail: true,
+        isFail: item?.merchantStatus == "0" ? true : false,
         isIntelligentControl: true,
         // isVerify: true,
         onShareItem: (index) {
@@ -401,6 +407,7 @@ class _MyCartPageState extends State<MyCartPage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       backgroundColor: const Color(0xFFF6F6F6),
       body: Column(
@@ -433,4 +440,8 @@ class _MyCartPageState extends State<MyCartPage>
   void dispose() {
     super.dispose();
   }
+
+  @override
+  // TODO: implement wantKeepAlive
+  bool get wantKeepAlive => true;
 }
