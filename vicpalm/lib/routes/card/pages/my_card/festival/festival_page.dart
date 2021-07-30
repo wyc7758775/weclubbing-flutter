@@ -26,6 +26,8 @@ class FestivalPage extends StatefulWidget {
 
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
+  late AppBar appBar;
+
   late AnimationController _animationController;
 
   late Animation<double> _animation;
@@ -100,7 +102,7 @@ class _FestivalPageState extends State<FestivalPage>
             }
           },
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
             child: Icon(
               iconList[index],
               color: Colors.white,
@@ -286,13 +288,14 @@ class _FestivalPageState extends State<FestivalPage>
     return SizedBox.expand(
       child: Container(
         decoration: const BoxDecoration(
+            color: Colors.white,
             image: DecorationImage(
-          image: NetworkImage(CardCommon.imgUrlOne),
-          fit: BoxFit.cover,
-        )),
+              image: NetworkImage(CardCommon.imgUrlOne),
+              fit: BoxFit.cover,
+            )),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: AppBar(
+          appBar: appBar = AppBar(
             elevation: 0,
             backgroundColor: Colors.transparent,
             title: const Text(
@@ -337,7 +340,9 @@ class _FestivalPageState extends State<FestivalPage>
                         width: MediaQuery.of(context).size.width - 40,
                         height: MediaQuery.of(context).size.height -
                             MediaQueryData.fromWindow(window).padding.top -
-                            100,
+                            MediaQueryData.fromWindow(window).padding.bottom -
+                            appBar.preferredSize.height -
+                            110,
                         color: Colors.white,
                         child: Stack(
                           clipBehavior: Clip.none,
@@ -411,7 +416,7 @@ class _FestivalPageState extends State<FestivalPage>
                           ],
                         ),
                       ),
-                      // iconView(),
+                      iconView(),
                     ],
                   ),
                 ),
@@ -422,7 +427,11 @@ class _FestivalPageState extends State<FestivalPage>
                     children: [
                       Container(
                         width: MediaQuery.of(context).size.width - 40,
-                        height: MediaQuery.of(context).size.height - 300,
+                        height: MediaQuery.of(context).size.height -
+                            MediaQueryData.fromWindow(window).padding.top -
+                            MediaQueryData.fromWindow(window).padding.bottom -
+                            appBar.preferredSize.height -
+                            110,
                         color: Colors.white,
                         child: Stack(
                           clipBehavior: Clip.none,
