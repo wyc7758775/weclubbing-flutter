@@ -1,6 +1,3 @@
-
-
-
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -8,7 +5,16 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 直播商品组件
 class LiveGoodsView extends StatelessWidget {
   ///
-  const LiveGoodsView({Key? key,required this.live,required this.isPrivate,required this.hot,required this.liveTitle,required this.name,required this.headImg,required this.bg}) : super(key: key);
+  const LiveGoodsView(
+      {Key? key,
+      required this.live,
+      required this.isPrivate,
+      required this.hot,
+      required this.liveTitle,
+      required this.name,
+      required this.headImg,
+      required this.bg})
+      : super(key: key);
 
   /// 是否直播
   final int live;
@@ -33,7 +39,6 @@ class LiveGoodsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return ClipRRect(
       borderRadius: const BorderRadius.all(Radius.circular(8)),
       child: Stack(
@@ -52,7 +57,8 @@ class LiveGoodsView extends StatelessWidget {
             ),
           ),
           Container(
-            padding: const EdgeInsets.only(left: 6, bottom: 6, top: 8,right: 6),
+            padding:
+                const EdgeInsets.only(left: 6, bottom: 6, top: 8, right: 6),
             child: Column(
               children: [
                 Row(
@@ -60,23 +66,27 @@ class LiveGoodsView extends StatelessWidget {
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(Radius.circular(20)),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
                           color: DSColors.black6),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if(live == 1)
+                          if (live == 1)
                             Container(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 2, horizontal: 5),
-                            decoration: BoxDecoration(
-                              borderRadius:
-                              const BorderRadius.all(Radius.circular(20)),
-                              color: DSColors.red,
-                            ),
-                            child: Row(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 2, horizontal: 5),
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(20)),
+                                color: DSColors.red,
+                              ),
+                              child: Row(
                                 children: [
-                                  const Icon(Icons.camera,size: 10,),
+                                  const Icon(
+                                    Icons.camera,
+                                    size: 10,
+                                  ),
                                   DSText(
                                     data: "直播中",
                                     style: TextStyle(
@@ -84,7 +94,7 @@ class LiveGoodsView extends StatelessWidget {
                                   )
                                 ],
                               ),
-                          ),
+                            ),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 vertical: 2, horizontal: 5),
@@ -106,22 +116,35 @@ class LiveGoodsView extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 2,vertical: 1),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 2, vertical: 1),
                       decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(Radius.circular(20)),
-                        color: DSColors.color_FFB74D
-                      ),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          color: DSColors.color_FFB74D),
                       child: Row(
                         children: [
                           Container(
                             decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.all(Radius.circular(20)),
-                              border: Border.all(color: DSColors.white,)
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(20)),
+                                border: Border.all(
+                                  color: DSColors.white,
+                                )),
+                            child: Icon(
+                              Icons.shopping_bag,
+                              color: DSColors.color_F8CA93,
+                              size: 10,
                             ),
-                            child: Icon(Icons.shopping_bag,color: DSColors.color_F8CA93,size: 10,),
                           ),
-                          const SizedBox(width: 2,),
-                          DSText(data: "私密",style: TextStyle(fontSize: 10,color: DSColors.white),),
+                          const SizedBox(
+                            width: 2,
+                          ),
+                          DSText(
+                            data: "私密",
+                            style:
+                                TextStyle(fontSize: 10, color: DSColors.white),
+                          ),
                         ],
                       ),
                     )
@@ -135,11 +158,11 @@ class LiveGoodsView extends StatelessWidget {
                     children: [
                       Expanded(
                           child: DSText(
-                            data: liveTitle,
-                            style: TextStyle(fontSize: 12, color: DSColors.white),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          )),
+                        data: liveTitle,
+                        style: TextStyle(fontSize: 12, color: DSColors.white),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      )),
                       const Icon(Icons.whatshot),
                     ],
                   ),
@@ -150,25 +173,29 @@ class LiveGoodsView extends StatelessWidget {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(Radius.circular(10)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(10)),
                         border: Border.all(color: DSColors.white),
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.all(Radius.circular(8)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(8)),
                         child: Image.network(
                           headImg,
                           fit: BoxFit.cover,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 3,),
+                    const SizedBox(
+                      width: 3,
+                    ),
                     Expanded(
                         child: DSText(
-                          data: name,
-                          style: TextStyle(fontSize: 12, color: DSColors.white),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        )),
+                      data: name,
+                      style: TextStyle(fontSize: 12, color: DSColors.white),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    )),
                   ],
                 ),
               ],

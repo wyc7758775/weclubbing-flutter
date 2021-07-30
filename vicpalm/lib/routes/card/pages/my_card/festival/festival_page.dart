@@ -288,11 +288,12 @@ class _FestivalPageState extends State<FestivalPage>
     return SizedBox.expand(
       child: Container(
         decoration: const BoxDecoration(
-            color: Colors.white,
-            image: DecorationImage(
-              image: NetworkImage(CardCommon.imgUrlOne),
-              fit: BoxFit.cover,
-            )),
+          color: Colors.white,
+          image: DecorationImage(
+            image: NetworkImage(CardCommon.imgUrlOne),
+            fit: BoxFit.cover,
+          ),
+        ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: appBar = AppBar(
