@@ -1,26 +1,32 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view_item.dart';
 
+// todo: 自卖商品列表和代理商品列表切换会自动触动刷新操作
 /// 商品列表
+@GetXRouteGetPage(
+    name: GoodsManagePageKeys.shelfGoodsManage, binding: GoodsManageBinding)
 class GoodsManageList extends StatefulWidget {
   @override
   _GoodsManageListState createState() => _GoodsManageListState();
 }
 
 class _GoodsManageListState extends State<GoodsManageList>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   late TabController _tabController;
 
   /// 控制器
-  final _goodsManageController = Get.put(GoodsManageConroller());
+  final _goodsManageController = Get.put(GoodsManageController());
 
   static const _tabs1 = [
     DSTabViewItem(
@@ -43,19 +49,19 @@ class _GoodsManageListState extends State<GoodsManageList>
 
   @override
   void initState() {
-    _tabController = TabController(length: _tabs1.length, vsync: this);
     super.initState();
+    _tabController = TabController(length: _tabs1.length, vsync: this);
   }
 
   @override
   void dispose() {
-    // Called when this object is removed from the tree permanently.
-    _tabController.dispose();
     super.dispose();
+    _tabController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Stack(
       children: [
         Column(
@@ -124,7 +130,8 @@ class _GoodsManageListState extends State<GoodsManageList>
     return DSList<GoodsManageReponseList>.list(
         frameRendering: false,
         cacheable: false,
-        requestNetworkData: _goodsManageController.getShelfGoods,
+        requestNetworkData: (int index) =>
+            _goodsManageController.getShelfGoodsList(index, '自卖商品'),
         itemBuilder: (item, index) {
           return GoodsManageItem(
             goodsItem: item,
@@ -160,4 +167,8 @@ class _GoodsManageListState extends State<GoodsManageList>
           ),
         ));
   }
+
+  @override
+  // TODO: implement wantKeepAlive
+  bool get wantKeepAlive => true;
 }

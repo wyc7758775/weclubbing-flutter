@@ -14,7 +14,9 @@ import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
 
+/// 工作台
 class UserWrap extends StatefulWidget {
+  ///
   const UserWrap({Key? key}) : super(key: key);
 
   @override
@@ -25,7 +27,8 @@ class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
 
   @override
-  initState() {
+  void initState() {
+    super.initState();
     _userController.initWidgetBinding();
   }
 
@@ -367,16 +370,14 @@ class _UserWrapState extends State<UserWrap> {
   /// 入驻按钮
   Widget _buildCheckInBtn() {
     return Container(
-      margin: EdgeInsets.only(left: DSCommonStyles.spacingMd, top: DSCommonStyles.spacingMd),
+      margin: EdgeInsets.only(
+          left: DSCommonStyles.spacingMd, top: DSCommonStyles.spacingMd),
       child: DSTouchable(
         onPress: () {
           Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
         },
-        child: Image.asset(
-            'assets/images/merchant_enter_btn.png',
-            width: 343,
-            height: 60
-        ),
+        child: Image.asset('assets/images/merchant_enter_btn.png',
+            width: 343, height: 60),
       ),
     );
   }

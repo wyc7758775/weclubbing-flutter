@@ -82,7 +82,6 @@ class UserController extends GetxController
   /// 滑动到企业切换位置
   Future<void> onPressScrollToSwitchMerchant() async {
     final double ertherHeight = 44 + _hairBigLakeHeight.value;
-    print(_hairBigLakeHeight.value);
     await _scrollController.animateTo(_switchMerchantDy - ertherHeight,
         duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
   }
