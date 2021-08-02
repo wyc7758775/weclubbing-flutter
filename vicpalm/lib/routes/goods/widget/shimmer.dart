@@ -9,7 +9,19 @@ import 'package:flutter/rendering.dart';
 /// * [ShimmerDirection.ttb] top to bottom direction
 /// * [ShimmerDirection.btt] bottom to top direction
 ///
-enum ShimmerDirection { ltr, rtl, ttb, btt }
+enum ShimmerDirection {
+  ///
+  ltr,
+
+  ///
+  rtl,
+
+  ///
+  ttb,
+
+  ///
+  btt
+}
 
 ///
 /// A widget renders shimmer effect over [child] widget tree.
@@ -48,13 +60,25 @@ enum ShimmerDirection { ltr, rtl, ttb, btt }
 ///
 @immutable
 class Shimmer extends StatefulWidget {
+  ///
   final Widget child;
+
+  ///
   final Duration period;
+
+  ///
   final ShimmerDirection direction;
+
+  ///
   final Gradient gradient;
+
+  ///
   final int loop;
+
+  ///
   final bool enabled;
 
+  ///
   const Shimmer({
     Key? key,
     required this.child,
@@ -79,23 +103,19 @@ class Shimmer extends StatefulWidget {
     this.direction = ShimmerDirection.ltr,
     this.loop = 0,
     this.enabled = true,
-  })  : gradient = LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.centerRight,
-            colors: <Color>[
-              baseColor,
-              baseColor,
-              highlightColor,
-              baseColor,
-              baseColor
-            ],
-            stops: const <double>[
-              0.0,
-              0.35,
-              0.5,
-              0.65,
-              1.0
-            ]),
+  })  : gradient = LinearGradient(begin: Alignment.topLeft, colors: <Color>[
+          baseColor,
+          baseColor,
+          highlightColor,
+          baseColor,
+          baseColor
+        ], stops: const <double>[
+          0.0,
+          0.35,
+          0.5,
+          0.65,
+          1.0
+        ]),
         super(key: key);
 
   @override
@@ -153,13 +173,13 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _controller,
-      child: widget.child,
       builder: (BuildContext context, Widget? child) => _Shimmer(
-        child: child,
         direction: widget.direction,
         gradient: widget.gradient,
         percent: _controller.value,
+        child: child,
       ),
+      child: widget.child,
     );
   }
 
@@ -209,6 +229,8 @@ class _ShimmerFilter extends RenderProxyBox {
   @override
   bool get alwaysNeedsCompositing => child != null;
 
+  ///
+  // ignore: avoid_setters_without_getters
   set percent(double newValue) {
     if (newValue == _percent) {
       return;
@@ -217,6 +239,8 @@ class _ShimmerFilter extends RenderProxyBox {
     markNeedsPaint();
   }
 
+  ///
+  // ignore: avoid_setters_without_getters
   set gradient(Gradient newValue) {
     if (newValue == _gradient) {
       return;
@@ -225,6 +249,7 @@ class _ShimmerFilter extends RenderProxyBox {
     markNeedsPaint();
   }
 
+  // ignore: avoid_setters_without_getters
   set direction(ShimmerDirection newDirection) {
     if (newDirection == _direction) {
       return;

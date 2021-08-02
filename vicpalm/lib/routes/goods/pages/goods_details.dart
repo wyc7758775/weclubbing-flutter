@@ -16,7 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/skeleton.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/shimmer.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';

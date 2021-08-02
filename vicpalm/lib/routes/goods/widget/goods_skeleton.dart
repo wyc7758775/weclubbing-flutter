@@ -1,5 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/skeleton.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/shimmer.dart';
 import 'package:flutter/material.dart';
 
 import 'goods_header.dart';
