@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_contr
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/skeleton.dart';
@@ -177,27 +178,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   /// 商品图片
   Widget getGoodsImages() {
     return Obx(() {
-      List images = <dynamic>[];
-      if (goodsInfo.value.fileJson != null) {
-        final Map map = json.decode(goodsInfo.value.fileJson ?? "") as Map;
-        images = map["longPicture"] == null
-            ? <dynamic>[]
-            : map["longPicture"] as List;
-      }
-
-      return Container(
-        decoration: BoxDecoration(
-          border:
-              Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
-        ),
-        child: Column(
-          children: images.asMap().keys.map((index) {
-            return Image.network(
-              images[index].toString(),
-              width: MediaQuery.of(context).size.width,
-            );
-          }).toList(),
-        ),
+      final _goods = goodsInfo.value;
+      return GoodsImages(
+        goods: _goods,
       );
     });
   }

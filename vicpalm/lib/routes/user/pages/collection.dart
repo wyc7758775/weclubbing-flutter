@@ -215,8 +215,8 @@ class _CollectionItemState extends State<CollectionItem> {
         {
           final img = widget.itemInfo.info?.eventInfo?.fileJson;
           if (img != null) {
-            if (Commons.getImg(img).isNotEmpty) {
-              _picture = Commons.getImg(img)[0].toString();
+            if (Commons.getGoodsImg(img).isNotEmpty) {
+              _picture = Commons.getGoodsImg(img)[0].toString();
             }
           }
         }

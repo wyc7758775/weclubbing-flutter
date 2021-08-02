@@ -1,3 +1,5 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -11,6 +13,20 @@ class GoodsImages extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    List images = Commons.getGoodsImg(goods.fileJson ?? "");
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
+      ),
+      child: Column(
+        children: images.asMap().keys.map((index) {
+          return Image.network(
+            images[index].toString(),
+            width: MediaQuery.of(context).size.width,
+          );
+        }).toList(),
+      ),
+    );
   }
 }
