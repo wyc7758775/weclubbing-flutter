@@ -1086,7 +1086,7 @@ class JsonConvert<T> {
     }
     return data as T;
   }
-
+//wfq
   static _getToJson<T>(Type type, data) {
     switch (type) {
       case CompanyNews:
