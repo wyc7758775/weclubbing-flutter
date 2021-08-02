@@ -184,6 +184,9 @@ getGoodsInfoResponseDataFromJson(GetGoodsInfoResponseData data, Map<String, dyna
 	if (json['introduce'] != null) {
 		data.introduce = json['introduce'].toString();
 	}
+	if (json['eventSales'] != null) {
+		data.eventSales = GetGoodsInfoResponseDataRebateEventSales().fromJson(json['eventSales']);
+	}
 	if (json['tagName'] != null) {
 		data.tagName = json['tagName'].toString();
 	}
@@ -277,6 +280,7 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(GetGoodsInfoResponseData ent
 	data['createdUserId'] = entity.createdUserId;
 	data['addressTypeEnum'] = entity.addressTypeEnum;
 	data['introduce'] = entity.introduce;
+	data['eventSales'] = entity.eventSales?.toJson();
 	data['tagName'] = entity.tagName;
 	data['url'] = entity.url;
 	data['typeCode'] = entity.typeCode;
@@ -288,6 +292,21 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(GetGoodsInfoResponseData ent
 	data['endTime'] = entity.endTime;
 	data['priceYuan'] = entity.priceYuan;
 	data['discounPriceYuan'] = entity.discounPriceYuan;
+	return data;
+}
+
+getGoodsInfoResponseDataRebateEventSalesFromJson(GetGoodsInfoResponseDataRebateEventSales data, Map<String, dynamic> json) {
+	if (json['totalNum'] != null) {
+		data.totalNum = json['totalNum'] is String
+				? int.tryParse(json['totalNum'])
+				: json['totalNum'].toInt();
+	}
+	return data;
+}
+
+Map<String, dynamic> getGoodsInfoResponseDataRebateEventSalesToJson(GetGoodsInfoResponseDataRebateEventSales entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['totalNum'] = entity.totalNum;
 	return data;
 }
 
@@ -1271,6 +1290,11 @@ getGoodsInfoResponseDataProductSkusFromJson(GetGoodsInfoResponseDataProductSkus 
 				? int.tryParse(json['weight'])
 				: json['weight'].toInt();
 	}
+	if (json['damagePrice'] != null) {
+		data.damagePrice = json['damagePrice'] is String
+				? int.tryParse(json['damagePrice'])
+				: json['damagePrice'].toInt();
+	}
 	if (json['productCode'] != null) {
 		data.productCode = json['productCode'].toString();
 	}
@@ -1324,6 +1348,7 @@ Map<String, dynamic> getGoodsInfoResponseDataProductSkusToJson(GetGoodsInfoRespo
 	data['suggestedPriceYuan'] = entity.suggestedPriceYuan;
 	data['causePartnerBonus'] = entity.causePartnerBonus;
 	data['weight'] = entity.weight;
+	data['damagePrice'] = entity.damagePrice;
 	data['productCode'] = entity.productCode;
 	data['damagePriceYuan'] = entity.damagePriceYuan;
 	data['price'] = entity.price;

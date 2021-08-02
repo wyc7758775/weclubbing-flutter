@@ -7,6 +7,9 @@ import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -134,7 +137,10 @@ class _HomeTabPageState extends State<HomeTabPage>
                       return DSTouchable(
                         onPress: () {
                           Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                              arguments: _goods.code);
+                              parameters: {
+                                "code": _goods.code!,
+                                "image": images[0].toString()
+                              });
                         },
                         child: VideoGoodsView(
                           id: _goods.id!,
@@ -174,20 +180,34 @@ class _HomeTabPageState extends State<HomeTabPage>
                 context: context,
                 removeTop: true,
                 removeBottom: true,
-                child: GridView.builder(
-                  itemCount: 20,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemBuilder: (BuildContext context, int index) {
-                    return const LiveGoodsView();
-                  },
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    childAspectRatio: 0.66,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 6,
-                  ),
-                ),
+                child: Obx(() {
+                  return GridView.builder(
+                    itemCount: _homeController.liveList.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      childAspectRatio: 0.66,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 6,
+                    ),
+                    itemBuilder: (BuildContext context, int index) {
+                      final GetChatroomListResponseData live =
+                          _homeController.liveList[index];
+
+                      return LiveGoodsView(
+                        liveTitle: live.description ?? "",
+                        name: live.name ?? "",
+                        headImg: live.userHeadimg ?? "",
+                        bg: live.bgUrl ?? "",
+                        live: live.status ?? 0,
+                        isPrivate: live.isPrivate ?? 0,
+                        hot: live.affiliationsCount ?? 0,
+                      );
+                    },
+                  );
+                }),
               ),
             )
           ]),
@@ -248,6 +268,7 @@ class _HomeTabPageState extends State<HomeTabPage>
               borderRadius: const BorderRadius.all(Radius.circular(16)),
               child: Obx(() {
                 return DSSwipe(
+                  autoPlay: false,
                   styles: DSSwipeStyles(
                       containerStyles: DSSwipeContainerStyles(
                         height: 152,
@@ -353,6 +374,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                       children: [
                         Obx(() {
                           return DSSwipe(
+                            autoPlay: false,
                             styles: DSSwipeStyles(
                                 containerStyles:
                                     DSSwipeContainerStyles(height: 80),
@@ -422,7 +444,7 @@ class _HomeTabPageState extends State<HomeTabPage>
           ),
           DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+              Get.toNamed<dynamic>(UserPageKeys.collectionPage);
             },
             child: Container(
               height: 87,
@@ -510,14 +532,15 @@ class _HomeTabPageState extends State<HomeTabPage>
                 padding: const EdgeInsets.only(right: 16),
                 child: DSTagTheme(
                   data: DSTagThemeData(
-                    titleStyle: TextStyle(
-                        fontSize: 12,
-                        color: i == _homeController.classIndex
-                            ? DSColors.black3
-                            : DSColors.black9),
-                    color: DSColors.color_F5,
-                    borderRadius: 5,
-                  ),
+                      titleStyle: TextStyle(
+                          fontSize: 12,
+                          color: i == _homeController.classIndex
+                              ? DSColors.black3
+                              : DSColors.black9),
+                      color: DSColors.color_F5,
+                      borderRadius: 5,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 3)),
                   child: DSTag(
                     click: () {
                       _homeController.classIndex = i;

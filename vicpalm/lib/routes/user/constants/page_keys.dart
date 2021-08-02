@@ -15,4 +15,6 @@ class UserPageKeys {
   /// 企业信息
   /// 运费模版
   /// 订单核销
+  /// 我的收藏
+  static const String collectionPage = '/collectionPage';
 }

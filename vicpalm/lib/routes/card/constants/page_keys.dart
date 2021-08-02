@@ -24,6 +24,21 @@ class CardPageKeys {
   ///名片详情
   static const String cardDetails = '/cardDetails';
 
+  /// 商务名片
+  static const String business = '/business';
+
   /// 贺卡名片
   static const String festival = '/festival';
+
+  /// 海报名片
+  static const String placard = '/placard';
+
+  /// 视频名片
+  static const String video = '/video';
+
+  /// 选择名片模板
+  static const String chooseCardTemplate = '/chooseCardTemplate';
+
+  /// 编辑名片
+  static const String editCard = '/editCard';
 }

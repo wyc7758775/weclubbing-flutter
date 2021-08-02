@@ -192,7 +192,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   // dynamic? provinceCode;
 
   ///
-  // dynamic? eventSales;
+  GetGoodsInfoResponseDataRebateEventSales? eventSales;
 
   ///
   String? tagName;
@@ -235,6 +235,11 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
 
   ///
   int? discounPriceYuan;
+}
+
+///
+class GetGoodsInfoResponseDataRebateEventSales with JsonConvert<GetGoodsInfoResponseDataRebateEventSales>{
+  int? totalNum;
 }
 
 ///
@@ -933,7 +938,7 @@ class GetGoodsInfoResponseDataProductSkus
   int? weight;
 
   ///
-  // dynamic? damagePrice;
+  int? damagePrice;
 
   ///
   // dynamic? url;

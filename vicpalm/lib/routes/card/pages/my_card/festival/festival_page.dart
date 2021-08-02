@@ -1,5 +1,7 @@
+import 'dart:ui';
 import 'dart:math';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
@@ -24,6 +26,8 @@ class FestivalPage extends StatefulWidget {
 
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
+  late AppBar appBar;
+
   late AnimationController _animationController;
 
   late Animation<double> _animation;
@@ -98,7 +102,7 @@ class _FestivalPageState extends State<FestivalPage>
             }
           },
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
             child: Icon(
               iconList[index],
               color: Colors.white,
@@ -131,7 +135,7 @@ class _FestivalPageState extends State<FestivalPage>
   /// 头像
   Widget avatarView() {
     return Positioned(
-      top: -50,
+      top: -40,
       child: Container(
         decoration: BoxDecoration(
           border: Border.all(
@@ -195,7 +199,9 @@ class _FestivalPageState extends State<FestivalPage>
       cancelText: '取消',
       fullWidth: true,
       onSelect: (item, index) {
-        if (index == 1) {
+        if (index == 0) {
+          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
+        } else if (index == 1) {
           DSDialog.show(
             titleText: '提示',
             messageText: '是否要删除该名片',
@@ -282,13 +288,15 @@ class _FestivalPageState extends State<FestivalPage>
     return SizedBox.expand(
       child: Container(
         decoration: const BoxDecoration(
-            image: DecorationImage(
-          image: NetworkImage(CardCommon.imgUrlOne),
-          fit: BoxFit.cover,
-        )),
+          color: Colors.white,
+          image: DecorationImage(
+            image: NetworkImage(CardCommon.imgUrlOne),
+            fit: BoxFit.cover,
+          ),
+        ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          appBar: AppBar(
+          appBar: appBar = AppBar(
             elevation: 0,
             backgroundColor: Colors.transparent,
             title: const Text(
@@ -331,7 +339,11 @@ class _FestivalPageState extends State<FestivalPage>
                     children: [
                       Container(
                         width: MediaQuery.of(context).size.width - 40,
-                        height: MediaQuery.of(context).size.height - 300,
+                        height: MediaQuery.of(context).size.height -
+                            MediaQueryData.fromWindow(window).padding.top -
+                            MediaQueryData.fromWindow(window).padding.bottom -
+                            appBar.preferredSize.height -
+                            110,
                         color: Colors.white,
                         child: Stack(
                           clipBehavior: Clip.none,
@@ -378,8 +390,10 @@ class _FestivalPageState extends State<FestivalPage>
                                   ),
                                   Image.network(
                                     CardCommon.imgUrlTwo,
-                                    width: 250,
-                                    height: 250,
+                                    width:
+                                        MediaQuery.of(context).size.width - 200,
+                                    height:
+                                        MediaQuery.of(context).size.width - 200,
                                     fit: BoxFit.fill,
                                   ),
                                   const Padding(
@@ -414,7 +428,11 @@ class _FestivalPageState extends State<FestivalPage>
                     children: [
                       Container(
                         width: MediaQuery.of(context).size.width - 40,
-                        height: MediaQuery.of(context).size.height - 300,
+                        height: MediaQuery.of(context).size.height -
+                            MediaQueryData.fromWindow(window).padding.top -
+                            MediaQueryData.fromWindow(window).padding.bottom -
+                            appBar.preferredSize.height -
+                            110,
                         color: Colors.white,
                         child: Stack(
                           clipBehavior: Clip.none,
@@ -484,7 +502,7 @@ class _FestivalPageState extends State<FestivalPage>
                   ),
                 ),
                 const Positioned(
-                  top: 10,
+                  top: 0,
                   right: 20,
                   child: PlayMusicItemPage(),
                 ),
@@ -500,36 +518,5 @@ class _FestivalPageState extends State<FestivalPage>
   void dispose() {
     _animationController.dispose();
     super.dispose();
-  }
-}
-
-class ModalInsideModal extends StatelessWidget {
-  final bool reverse;
-
-  const ModalInsideModal({Key? key, this.reverse = false}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-        child: CupertinoPageScaffold(
-      navigationBar: CupertinoNavigationBar(
-        leading: Container(),
-        middle: Text('Modal Page'),
-      ),
-      child: ListView(
-        reverse: reverse,
-        shrinkWrap: true,
-        // controller: ModalScrollController.of(context),
-        physics: ClampingScrollPhysics(),
-        children: ListTile.divideTiles(
-            context: context,
-            tiles: List.generate(
-              100,
-              (index) => ListTile(
-                title: Text('Item $index'),
-              ),
-            )).toList(),
-      ),
-    ));
   }
 }

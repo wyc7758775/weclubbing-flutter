@@ -80,7 +80,7 @@ class _CardItemPageState extends State<CardItemPage> {
               image: DecorationImage(
                 image: NetworkImage(
                   // 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-                  widget.item?.headimg ?? '',
+                  widget.item?.merchantHeadimg ?? '',
                 ),
                 fit: BoxFit.cover,
               ),
@@ -137,7 +137,9 @@ class _CardItemPageState extends State<CardItemPage> {
               children: [
                 Expanded(
                   child: Text(
-                    "${widget.item?.name}+ id: ${widget.item?.id}",
+                    // "${widget.item?.name}+ id: ${widget.item?.id}",
+                    // widget.item?.name ?? "",
+                    widget.item?.merchantName ?? "",
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
@@ -161,7 +163,7 @@ class _CardItemPageState extends State<CardItemPage> {
               ],
             ),
             Text(
-              "李小明·事业合伙人事业合伙人事业合伙人事业合伙人",
+              "${widget.item?.name}·${widget.item?.role == 1 ? "事业合伙人" : "共享合伙人"}",
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 11,
@@ -170,9 +172,9 @@ class _CardItemPageState extends State<CardItemPage> {
             ),
             Row(
               children: [
-                Expanded(
+                Flexible(
                   child: Text(
-                    "事业合伙人事业合伙人事业合伙人事业合伙人事业合伙人事业合伙人",
+                    widget.item?.position ?? "",
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10,
@@ -181,6 +183,7 @@ class _CardItemPageState extends State<CardItemPage> {
                   ),
                 ),
                 Container(
+                  margin: const EdgeInsets.only(left: 10),
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(
@@ -189,7 +192,7 @@ class _CardItemPageState extends State<CardItemPage> {
                     color: Colors.white.withOpacity(0.2),
                   ),
                   child: Text(
-                    '我的团队88人我的团队88人',
+                    '我的团队${widget.item?.memberCount}人',
                     style: TextStyle(
                       fontSize: 10,
                       color: color,
@@ -288,15 +291,15 @@ class _CardItemPageState extends State<CardItemPage> {
                   },
                   style: TextButton.styleFrom(primary: color),
                   child: Row(
-                    children: const [
+                    children: [
                       Text(
-                        "公司经营点:7",
+                        "公司经营点:${widget.item?.branchCount}",
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 11,
                         ),
                       ),
-                      Icon(
+                      const Icon(
                         Icons.arrow_forward_ios,
                         size: 14,
                       ),

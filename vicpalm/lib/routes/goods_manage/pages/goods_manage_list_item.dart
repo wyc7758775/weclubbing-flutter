@@ -1,5 +1,9 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_item_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
@@ -7,10 +11,33 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///  商品/货源管理的item
-class GoodsManageItem extends StatelessWidget {
-  /// 初始化
-  const GoodsManageItem({Key? key}) : super(key: key);
+// ignore: must_be_immutable
+class GoodsManageItem extends StatefulWidget {
+  ///
+  GoodsManageItem({Key? key, this.goodsItem}) : super(key: key);
 
+  /// 商品信息
+  GoodsManageReponseList? goodsItem;
+
+  @override
+  _GoodsManageItemState createState() => _GoodsManageItemState();
+}
+
+class _GoodsManageItemState extends State<GoodsManageItem> {
+  /// 商品控制器
+  final _goodsManageController = Get.put(GoodsManageConroller());
+
+  /// 商品管理控制器
+  final _goodsManageItemController = Get.put(GoodsManageItemController());
+
+  @override
+  void initState() {
+    super.initState();
+
+    _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
+  }
+
+  /// 初始化
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -34,19 +61,22 @@ class GoodsManageItem extends StatelessWidget {
   //  一共五个层级
   /// 1. 商家信息 跳转商家主页
   Widget _buildMerchantInfo() {
+    if (!_goodsManageController.isAgent) {
+      return const SizedBox();
+    }
     return _buildContent(
         child: Row(
-      children: const [
+      children: [
         ProfileImage(
-          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+          _goodsManageItemController.merchantHeadImg,
           width: 30,
           height: 30,
         ),
-        SizedBox(width: CustomTheme.space8),
-        DSText(
+        const SizedBox(width: CustomTheme.space8),
+        const DSText(
           data: '旅行社ZS',
         ),
-        Icon(Icons.arrow_forward_ios, size: 14, color: Color(0xff858C96))
+        const Icon(Icons.arrow_forward_ios, size: 14, color: Color(0xff858C96))
       ],
     ));
   }
@@ -65,42 +95,44 @@ class GoodsManageItem extends StatelessWidget {
           ),
         ),
         const SizedBox(width: CustomTheme.space4),
-        const DSText(
-          data: '实体商品',
+        DSText(
+          data: _goodsManageItemController.goodsTypeText,
+          style:
+              TextStyle(color: _goodsManageItemController.goodsTypeFontColor),
         ),
       ],
     ));
   }
 
-  /// 3. 商品信息主
+  /// 3. 商品信息主体信息
   Widget _buildGoodsInfo(BuildContext context) {
     return _buildContent(
         child: Row(
       children: [
-        const ProfileImage(
-          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+        ProfileImage(
+          _goodsManageItemController.goodsHeadImg,
           width: 90,
           height: 90,
         ),
         const SizedBox(width: CustomTheme.space8),
-        Container(
+        SizedBox(
           height: 90,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
+              SizedBox(
                 width: MediaQuery.of(context).size.width -
                     21 -
                     90 -
                     16 -
                     16 -
                     4, // 减掉商品详情图片 + space middle
-                child: const DSText(
+                child: DSText(
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                   softWrap: true,
-                  data: '测试直播间代理关系，你和我在一起的日子里面，你拿什么东西来和我争取',
+                  data: _goodsManageItemController.goodsTitle,
                 ),
               ),
               const SizedBox(
@@ -108,30 +140,18 @@ class GoodsManageItem extends StatelessWidget {
               ),
               Column(
                 children: [
-                  Container(
+                  SizedBox(
                     width: MediaQuery.of(context).size.width - 147,
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          child: Row(
-                            children: [
-                              const DSText(
-                                data: '出厂价',
-                              ),
-                              const SizedBox(
-                                width: 4,
-                              ),
-                              const DSText(data: '¥'),
-                              const DSText(
-                                data: '989',
-                              )
-                            ],
-                          ),
-                        ),
-                        TagTypeGoods(typeCode: 'deposit')
-                      ],
-                    ),
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildPriceText(),
+                          TagTypeGoods(
+                            typeCode: widget.goodsItem!.product!.typeCode,
+                            addressType: widget.goodsItem!.addressType,
+                            goodsPay: widget.goodsItem!.typeCode,
+                          )
+                        ]),
                   )
                 ],
               )
@@ -142,9 +162,34 @@ class GoodsManageItem extends StatelessWidget {
     ));
   }
 
+  Widget _buildPriceText() {
+    return SizedBox(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (_goodsManageController.isAgent)
+            const DSText(
+              data: '出厂价',
+            )
+          else
+            Container(),
+          const SizedBox(
+            width: 4,
+          ),
+          DSText(
+              data: '¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
+          DSText(
+            data: _goodsManageItemController.goodsPrice,
+            style: TextStyle(color: DSColors.red, fontSize: 13),
+          )
+        ],
+      ),
+    );
+  }
+
   /// 4. 当前商品状态说明：客服审核状态 - 客服下架原因说明
   Widget _buildOffShelfContext() {
-    return Container(
+    return SizedBox(
       child: Column(
         children: [
           const SizedBox(
@@ -171,7 +216,7 @@ class GoodsManageItem extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           DSText(
-            data: '销售量：220',
+            data: '销售量：${_goodsManageItemController.totalNum}',
             style: TextStyle(color: DSColors.color_858C96),
           ),
           Row(
