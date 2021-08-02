@@ -25,6 +25,17 @@ class GoodsManageController extends GetxController with GoodsManageService {
   ///
   bool get isAgent => _isAgent;
 
+  /// 商品列表控制器
+  final goodsListController = DSListController<GoodsManageReponseList>();
+
+  /// 当前商品的列表
+  final _goodsListData =
+      DSListRequestNetworkResult<GoodsManageReponseList>(data: []).obs;
+
+  ///
+  DSListRequestNetworkResult<GoodsManageReponseList> get goodsListData =>
+      _goodsListData.value;
+
   /// 初始化
   @override
   void onInit() {
@@ -34,6 +45,11 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 获取商品列表
   Future<DSListRequestNetworkResult<GoodsManageReponseList>> getShelfGoodsList(
       int index, String? type) async {
+    if (type == '测试') {
+      return DSListRequestNetworkResult<GoodsManageReponseList>(
+        data: [],
+      );
+    }
     try {
       if (_signController.isSignIn && _userController.userInfo.id == null) {
         DSToast.show(text: '没登录');
@@ -63,33 +79,12 @@ class GoodsManageController extends GetxController with GoodsManageService {
   }
 
   /// 获取售卖中的商品列表
-  Future<DSListRequestNetworkResult<GoodsManageReponseList>> getOnSaleGoodsList(
-      int index, String? type) async {
-    try {
-      if (_signController.isSignIn && _userController.userInfo.id == null) {
-        DSToast.show(text: '没登录');
-      }
-      final int pageIndex = index;
-      const int pageLimit = 20;
-      final String statuses = json.encode([2]);
-      final String? storeCode = _userController.userInfo.merchantCode;
-      final String? productStoreCode = _userController.userInfo.merchantCode;
-      const int draft = 0;
-
-      final result = await getStorePageByFilter(
-          pageIndex, pageLimit, statuses, storeCode!, productStoreCode!, draft);
-      return DSListRequestNetworkResult<GoodsManageReponseList>(
-          data: result!.xList);
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getShelfGoods',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return DSListRequestNetworkResult<GoodsManageReponseList>(
-      noMore: true,
-    );
+  void getTestGoodsList({String? type}) async {
+    print(type);
+    getShelfGoodsList(1, '测试');
+    goodsListController.refresh();
+    // return DSListRequestNetworkResult<GoodsManageReponseList>(
+    //   data: [],
+    // );
   }
 }

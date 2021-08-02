@@ -1,4 +1,6 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -8,9 +10,12 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 /// 切换企业的列表
 class SwitchMerchantList extends StatelessWidget {
   /// 初始化
-  const SwitchMerchantList({
+  SwitchMerchantList({
     Key? key,
   }) : super(key: key);
+
+  ///
+  final _userController = Get.put(UserController());
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +77,7 @@ class SwitchMerchantList extends StatelessWidget {
     ));
   }
 
-  /// 企业展示iterm
+  /// 企业展示iterm∆
   Widget _buildMerchantItem() {
     return DSTouchable(
         onPress: () {},
@@ -82,6 +87,7 @@ class SwitchMerchantList extends StatelessWidget {
             children: [
               const ProfileImage(
                 'https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg',
+                // _userController.currentMerchantInfo.headimg,
                 width: 40,
                 height: 40,
               ),
@@ -95,7 +101,7 @@ class SwitchMerchantList extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     DSText(
-                      data: '遇见心想水果店分店2zs',
+                      data: _userController.currentMerchantInfo.name,
                     ),
                     DSText(
                       style: TextStyle(color: DSColors.black9),

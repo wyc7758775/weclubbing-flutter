@@ -67,7 +67,7 @@ class _UserWrapState extends State<UserWrap> {
                   _buildMyOrder(),
                   _buildSprese(),
                   _buildBranchManage(),
-                  _buildSwitchMerchant(),
+                  _buildSwitchMerchant(), // 切换企业
                   _buildMemberManage(),
                   _buildHelpAndMarketAndSolution(),
                   _buildCheckInBtn(),
@@ -115,26 +115,24 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 用户/企业信息
   Widget _buildUserInfo(BuildContext context) {
+    print(_userController.userInfo.nickname);
     return Container(
-        margin: const EdgeInsets.only(top: 60),
-        // padding: const EdgeInsets.symmetric(horizontal: 16),
         padding: EdgeInsets.fromLTRB(
           16,
-          MediaQuery.of(context).padding.top - 15,
+          MediaQuery.of(context).padding.top + 28,
           16,
-          0,
+          8,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               children: [
-                const ProfileImage(
-                    'https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg'),
+                ProfileImage(_userController.userInfo.headimg ?? ''),
                 Container(
                   margin: const EdgeInsets.only(left: 16),
-                  child: Text(
-                    '狗不理包子'.trim(),
+                  child: DSText(
+                    data: _userController.userInfo.nickname ?? '用户昵称',
                     style: TextStyle(color: DSColors.white),
                   ),
                 ),
@@ -158,7 +156,6 @@ class _UserWrapState extends State<UserWrap> {
                   sizeType: DSIconSizeTypes.size24,
                   icon: Iconfont.iconSetting,
                   onPress: () {
-                    // Get.toNamed<dynamic>(UserPageKeys.setting);
                     _userController.handlePress('设置');
                   },
                 ),
@@ -292,7 +289,7 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 名片企业的切换
   Widget _buildSwitchMerchant() {
-    return SwitchMarchant(
+    return SwitchMerchant(
         key: _userController.keyBySwitchMerchant,
         onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant);
   }

@@ -4,7 +4,7 @@ class GoodsManagePageKeys {
   static const String goodsMange = '/goodsMange';
 
   /// 自卖列表
-  static const String shelfGoodsManage = '/shelfGoodsManage';
+  // static const String shelfGoodsManage = '/shelfGoodsManage';
 
   /// 货源管理
   /// 商品编辑

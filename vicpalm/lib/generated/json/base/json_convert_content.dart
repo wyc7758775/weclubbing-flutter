@@ -151,6 +151,15 @@ class JsonConvert<T> {
       case MyCollectionResponseListInfo:
         return myCollectionResponseListInfoFromJson(
             data as MyCollectionResponseListInfo, json) as T;
+      case MyCollectionResponseListInfoEventInfo:
+        return myCollectionResponseListInfoEventInfoFromJson(
+            data as MyCollectionResponseListInfoEventInfo, json) as T;
+      case MyCollectionResponseListInfoEventInfoProduct:
+        return myCollectionResponseListInfoEventInfoProductFromJson(
+            data as MyCollectionResponseListInfoEventInfoProduct, json) as T;
+      case MyCollectionResponseListInfoEventInfoMerchant:
+        return myCollectionResponseListInfoEventInfoMerchantFromJson(
+            data as MyCollectionResponseListInfoEventInfoMerchant, json) as T;
       case OrderListResponseEntity:
         return orderListResponseEntityFromJson(
             data as OrderListResponseEntity, json) as T;
@@ -458,6 +467,15 @@ class JsonConvert<T> {
       case MyCollectionResponseListInfo:
         return myCollectionResponseListInfoToJson(
             data as MyCollectionResponseListInfo);
+      case MyCollectionResponseListInfoEventInfo:
+        return myCollectionResponseListInfoEventInfoToJson(
+            data as MyCollectionResponseListInfoEventInfo);
+      case MyCollectionResponseListInfoEventInfoProduct:
+        return myCollectionResponseListInfoEventInfoProductToJson(
+            data as MyCollectionResponseListInfoEventInfoProduct);
+      case MyCollectionResponseListInfoEventInfoMerchant:
+        return myCollectionResponseListInfoEventInfoMerchantToJson(
+            data as MyCollectionResponseListInfoEventInfoMerchant);
       case OrderListResponseEntity:
         return orderListResponseEntityToJson(data as OrderListResponseEntity);
       case GetGoodsSpecListResponseData:
@@ -748,6 +766,15 @@ class JsonConvert<T> {
     }
     if (type == (MyCollectionResponseListInfo).toString()) {
       return MyCollectionResponseListInfo().fromJson(json);
+    }
+    if (type == (MyCollectionResponseListInfoEventInfo).toString()) {
+      return MyCollectionResponseListInfoEventInfo().fromJson(json);
+    }
+    if (type == (MyCollectionResponseListInfoEventInfoProduct).toString()) {
+      return MyCollectionResponseListInfoEventInfoProduct().fromJson(json);
+    }
+    if (type == (MyCollectionResponseListInfoEventInfoMerchant).toString()) {
+      return MyCollectionResponseListInfoEventInfoMerchant().fromJson(json);
     }
     if (type == (OrderListResponseEntity).toString()) {
       return OrderListResponseEntity().fromJson(json);
@@ -1136,6 +1163,24 @@ class JsonConvert<T> {
       return data
           .map<MyCollectionResponseListInfo>(
               (e) => MyCollectionResponseListInfo().fromJson(e))
+          .toList() as M;
+    }
+    if (<MyCollectionResponseListInfoEventInfo>[] is M) {
+      return data
+          .map<MyCollectionResponseListInfoEventInfo>(
+              (e) => MyCollectionResponseListInfoEventInfo().fromJson(e))
+          .toList() as M;
+    }
+    if (<MyCollectionResponseListInfoEventInfoProduct>[] is M) {
+      return data
+          .map<MyCollectionResponseListInfoEventInfoProduct>(
+              (e) => MyCollectionResponseListInfoEventInfoProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<MyCollectionResponseListInfoEventInfoMerchant>[] is M) {
+      return data
+          .map<MyCollectionResponseListInfoEventInfoMerchant>((e) =>
+              MyCollectionResponseListInfoEventInfoMerchant().fromJson(e))
           .toList() as M;
     }
     if (<OrderListResponseEntity>[] is M) {
