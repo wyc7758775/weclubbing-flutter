@@ -39,22 +39,26 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   @override
   Widget build(BuildContext context) {
     _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-      child: Container(
-        decoration: BoxDecoration(
-            color: DSColors.white, borderRadius: BorderRadius.circular(16)),
-        child: Column(
-          children: [
-            _buildMerchantInfo(),
-            _buildGoodsType(),
-            _buildGoodsInfo(context),
-            _buildOffShelfContext(),
-            _buildOptions()
-          ],
-        ),
-      ),
-    );
+    return DSTouchable(
+        onPress: () => _goodsManageItemController.routerGoodsDetail(
+            widget.goodsItem?.code ?? '',
+            _goodsManageItemController.goodsHeadImg),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+          child: Container(
+            decoration: BoxDecoration(
+                color: DSColors.white, borderRadius: BorderRadius.circular(16)),
+            child: Column(
+              children: [
+                _buildMerchantInfo(),
+                _buildGoodsType(),
+                _buildGoodsInfo(context),
+                _buildOffShelfContext(),
+                _buildOptions()
+              ],
+            ),
+          ),
+        ));
   }
 
   //  一共五个层级
