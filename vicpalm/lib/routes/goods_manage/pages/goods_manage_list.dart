@@ -12,11 +12,17 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view_item.dart';
 
-// todo: 自卖商品列表和代理商品列表切换会自动触动刷新操作
 /// 商品列表
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.shelfGoodsManage, binding: GoodsManageBinding)
 class GoodsManageList extends StatefulWidget {
+  ///
+  const GoodsManageList({Key? key, required this.goodsListType})
+      : super(key: key);
+
+  /// 当前是哪个列表的当中 自卖列表列表 - 代理商品列表
+  final String goodsListType;
+
   @override
   _GoodsManageListState createState() => _GoodsManageListState();
 }
@@ -73,9 +79,7 @@ class _GoodsManageListState extends State<GoodsManageList>
               height: 16,
             ),
             const Divider(),
-            Expanded(
-              child: _buildList(context),
-            )
+            Expanded(child: _buildList(context))
           ],
         ),
         _buildMainButton(context),
@@ -83,27 +87,46 @@ class _GoodsManageListState extends State<GoodsManageList>
     );
   }
 
-  final List<Map<String, String>> tagList = [
+  final List<Map<String, String>> shelfTagList = [
     {'text': '已发布', 'redNumber': '2'},
-    {'text': '已发布', 'redNumber': '2'},
+    {'text': '已下架', 'redNumber': '2'},
     {'text': '未发布', 'redNumber': '20'},
     {'text': '待审核', 'redNumber': ''}
+  ];
+
+  final List<Map<String, String>> agentTagList = [
+    {'text': '售卖中', 'redNumber': '2'},
+    {'text': '待发布', 'redNumber': '2'},
+    {'text': '待审核', 'redNumber': '20'},
+    {'text': '已下架', 'redNumber': ''}
   ];
 
   /// 商品状态tag 已发布 - 已下架 - 未发布 - 待审核
   Widget _buildGoodsStatusTag() {
     final List<Widget> tempTag = [];
-    for (final tag in tagList) {
-      tempTag.add(Container(
-        padding: const EdgeInsets.fromLTRB(16, 16, 8, 8),
-        child: DSText(
-          data: tag['text'],
-        ),
-      ));
+
+    final currentTagList =
+        widget.goodsListType == '自卖列表' ? shelfTagList : agentTagList;
+
+    for (final tag in currentTagList) {
+      tempTag.add(DSTouchable(
+          onPress: () {
+            _goodsManageController.getTestGoodsList(type: tag['text']);
+          },
+          child: Container(
+            color: Colors.red,
+            padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
+            child: DSText(
+              data: tag['text'],
+            ),
+          )));
     }
 
-    return Row(
-      children: tempTag,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        children: tempTag,
+      ),
     );
   }
 
@@ -128,6 +151,7 @@ class _GoodsManageListState extends State<GoodsManageList>
   /// 商品列表
   Widget _buildList(BuildContext context) {
     return DSList<GoodsManageReponseList>.list(
+        listController: _goodsManageController.goodsListController,
         frameRendering: false,
         cacheable: false,
         requestNetworkData: (int index) =>
@@ -142,29 +166,42 @@ class _GoodsManageListState extends State<GoodsManageList>
   /// 新增自卖商品或者从货源中选择
   Widget _buildMainButton(BuildContext context) {
     final double safeBottom = MediaQuery.of(context).padding.bottom;
+    Widget finalButtonWidget = const SizedBox();
+
+    if (widget.goodsListType == '自卖列表') {
+      finalButtonWidget = Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          DSButton(
+            size: DSButtonSize.large,
+            text: "新增商品",
+            type: DSButtonType.primary,
+            onPress: () {},
+          ),
+          DSButton(
+            size: DSButtonSize.large,
+            text: "货源新建",
+            onPress: () {},
+          )
+        ],
+      );
+    } else if (widget.goodsListType == '代理列表') {
+      finalButtonWidget = DSButton(
+        size: DSButtonSize.large,
+        text: "前往企业资源广场",
+        type: DSButtonType.primary,
+        onPress: () {},
+      );
+    }
+
     return Positioned(
         bottom: 0,
         left: 0,
         child: Container(
           color: DSColors.black12,
-          padding: EdgeInsets.fromLTRB(0, 12, 0, safeBottom + 12),
+          padding: EdgeInsets.fromLTRB(16, 12, 16, safeBottom + 12),
           width: MediaQuery.of(context).size.width,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              DSButton(
-                size: DSButtonSize.large,
-                text: "新增商品",
-                type: DSButtonType.primary,
-                onPress: () {},
-              ),
-              DSButton(
-                size: DSButtonSize.large,
-                text: "从货源中新建",
-                onPress: () {},
-              )
-            ],
-          ),
+          child: finalButtonWidget,
         ));
   }
 

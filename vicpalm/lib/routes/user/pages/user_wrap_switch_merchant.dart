@@ -10,12 +10,12 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 切换名片企业及其对应的客户数据
-class SwitchMarchant extends StatelessWidget {
+class SwitchMerchant extends StatelessWidget {
   ///
   final _userBaseController = Get.put(UserController());
 
   ///
-  SwitchMarchant({
+  SwitchMerchant({
     Key? key,
     this.onPressSwtichMerchant,
   }) : super(
@@ -39,7 +39,7 @@ class SwitchMarchant extends StatelessWidget {
     );
   }
 
-  /// DSDROpdownMenuButton
+  /// DSDropdownMenuButton
   Widget _buildDropdownMenuButton(BuildContext context) {
     return DSDropdownMenuTheme.merge(
         data: DSDropdownMenuThemeData(
@@ -52,7 +52,7 @@ class SwitchMarchant extends StatelessWidget {
 
   /// 下面企业的列表
   Widget _buildScreen() {
-    return const SwitchMerchantList();
+    return SwitchMerchantList();
   }
 
   /// 当前企业名称和二维码
@@ -76,10 +76,11 @@ class SwitchMarchant extends StatelessWidget {
               },
               child: Row(
                 children: [
-                  DSText(
-                    data: '日鑫假日大酒店'.trim(),
-                    type: DSTextType.title1,
-                  ),
+                  Obx(() {
+                    return DSText(
+                        data: _userBaseController.currentMerchantInfo.name,
+                        style: const TextStyle(fontWeight: FontWeight.w500));
+                  }),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
@@ -106,14 +107,12 @@ class SwitchMarchant extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.fromLTRB(32, 32, 16, 16),
               width: MediaQuery.of(context).size.width,
-              // color: DSColors.white,
               color: DSColors.white,
               child: Row(
                 children: [
                   DSText(
-                    data: '日鑫假日大酒店'.trim(),
-                    type: DSTextType.title1,
-                  ),
+                      data: _userBaseController.currentMerchantInfo.name,
+                      style: const TextStyle(fontWeight: FontWeight.w500)),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),

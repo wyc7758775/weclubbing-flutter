@@ -6,8 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_li
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-import 'agent_goods_manage_list.dart';
-
 /// 商品管理
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.goodsMange, binding: GoodsManageBinding)
@@ -49,9 +47,13 @@ class GoodsManagePage extends GetView<dynamic> {
             ),
           ),
         ),
-        body: TabBarView(children: [
-          GoodsManageList(),
-          AgentGoodsManageList(),
+        body: const TabBarView(children: [
+          GoodsManageList(
+            goodsListType: '自卖列表',
+          ),
+          GoodsManageList(
+            goodsListType: '代理列表',
+          ),
         ]),
       ),
     );
