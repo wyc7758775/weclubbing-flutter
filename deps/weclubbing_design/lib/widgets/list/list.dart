@@ -38,7 +38,7 @@ typedef DSListItemDataToJson<ItemType> = Map<String, dynamic> Function(
 
 /// 请求网络数据
 typedef DSListRequestNetworkData<ItemType>
-= Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
+    = Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
 
 /// 请求返回
 class DSListRequestNetworkResult<ItemType> {
@@ -275,9 +275,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.listView,
@@ -343,9 +342,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.gridView,
@@ -408,9 +406,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         listType = DSListType.waterfallFlowView,
@@ -431,9 +428,8 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   /// 滚动控制器
   ScrollController get scrollController =>
       widget.scrollController ??
-          (widget.primary
-              ? PrimaryScrollController.of(context)
-              : null) ?? _defaultScrollController;
+      (widget.primary ? PrimaryScrollController.of(context) : null) ??
+      _defaultScrollController;
 
   /// 默认滚动控制器
   final _defaultRefreshController = DSRefresherController();
@@ -641,7 +637,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         break;
       case DSListType.waterfallFlowView:
         final gridDelegate =
-        DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+            DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.waterfallFlowCrossAxisCount,
           mainAxisSpacing: widget.waterfallFlowMainAxisSpacing,
           crossAxisSpacing: widget.waterfallFlowCrossAxisSpacing,
@@ -694,7 +690,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
             return FrameSeparateWidget(
               index: index,
               placeHolder:
-              widget.frameRenderingPlaceholderBuilder!(item, index),
+                  widget.frameRenderingPlaceholderBuilder!(item, index),
               child: _itemWidget,
             );
           }

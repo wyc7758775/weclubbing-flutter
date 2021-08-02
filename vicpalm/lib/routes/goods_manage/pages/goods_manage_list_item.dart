@@ -25,7 +25,7 @@ class GoodsManageItem extends StatefulWidget {
 
 class _GoodsManageItemState extends State<GoodsManageItem> {
   /// 商品控制器
-  final _goodsManageController = Get.put(GoodsManageConroller());
+  final _goodsManageController = Get.put(GoodsManageController());
 
   /// 商品管理控制器
   final _goodsManageItemController = Get.put(GoodsManageItemController());
@@ -33,13 +33,12 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   @override
   void initState() {
     super.initState();
-
-    _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
   }
 
   /// 初始化
   @override
   Widget build(BuildContext context) {
+    _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
       child: Container(

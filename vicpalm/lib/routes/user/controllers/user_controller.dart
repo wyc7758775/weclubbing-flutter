@@ -1,6 +1,8 @@
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
-import 'package:flutter/widgets.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_switch_response_entity.dart';
+import 'package:flutter/widgets.dart';
+
 import '../services/user_service.dart';
 
 /// 控制器
@@ -13,6 +15,25 @@ class UserController extends GetxController
   @override
   void onInit() {
     super.onInit();
+    // todo： 做测试，学习，要删除的
+    _currentMerchantInfo(SwitchMerchantData(
+      checkInET: userInfo.merchants?[0].checkInET,
+      canUpdate: userInfo.merchants?[0].canUpdate,
+      code: userInfo.merchants?[0].code,
+      role: userInfo.merchants?[0].role,
+      headimg: userInfo.merchants?[0].headimg,
+      clerkId: userInfo.merchants?[0].checkInET,
+      official: userInfo.merchants?[0].official,
+      permission: userInfo.merchants?[0].permission,
+      tagName: userInfo.merchants?[0].tagName,
+      userId: userInfo.merchants?[0].userId,
+      tagCodeBig: userInfo.merchants?[0].tagCodeBig,
+      checkInST: userInfo.merchants?[0].checkInST,
+      name: userInfo.merchants?[0].name,
+      merchantType: userInfo.merchants?[0].merchantType,
+      status: userInfo.merchants?[0].status,
+    ));
+    initWidgetBinding();
   }
 
   /// 滑动构造函数实例化
@@ -38,6 +59,12 @@ class UserController extends GetxController
     _hairBigLakeHeight(value);
   }
 
+  /// 当前选择的企业信息
+  final _currentMerchantInfo = SwitchMerchantData().obs;
+
+  ///
+  SwitchMerchantData get currentMerchantInfo => _currentMerchantInfo.value;
+
   ///
   GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
 
@@ -61,7 +88,7 @@ class UserController extends GetxController
     return true;
   }
 
-  ///
+  /// 获取工作台切换企业距离顶部的高度
   void initWidgetBinding() {
     WidgetsBinding.instance!.addPostFrameCallback((Duration timeStamp) {
       initScrollController();
@@ -78,9 +105,8 @@ class UserController extends GetxController
 
   /// 滑动到企业切换位置
   Future<void> onPressScrollToSwitchMerchant() async {
-    final double ertherHeight = 44 + _hairBigLakeHeight.value;
-    print(_hairBigLakeHeight.value);
-    await _scrollController.animateTo(_switchMerchantDy - ertherHeight,
+    final double earthierHeight = 44 + _hairBigLakeHeight.value;
+    await _scrollController.animateTo(_switchMerchantDy - earthierHeight,
         duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
   }
 

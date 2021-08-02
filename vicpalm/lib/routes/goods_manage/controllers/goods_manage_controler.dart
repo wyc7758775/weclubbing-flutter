@@ -4,22 +4,37 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 商品管理列表控制器
-class GoodsManageConroller extends GetxController with GoodsManageService {
+class GoodsManageController extends GetxController with GoodsManageService {
   /// 构造函数初始化
-  GoodsManageConroller();
+  GoodsManageController();
+
+  /// 登录控制器
+  final _signController = Get.find<SignController>();
 
   /// 用户信息控制器
   final _userController = UserController();
 
   /// 是否是出厂价
-  late bool _isAgent = false;
+  final bool _isAgent = false;
 
   ///
   bool get isAgent => _isAgent;
+
+  /// 商品列表控制器
+  final goodsListController = DSListController<GoodsManageReponseList>();
+
+  /// 当前商品的列表
+  final _goodsListData =
+      DSListRequestNetworkResult<GoodsManageReponseList>(data: []).obs;
+
+  ///
+  DSListRequestNetworkResult<GoodsManageReponseList> get goodsListData =>
+      _goodsListData.value;
 
   /// 初始化
   @override
@@ -28,14 +43,18 @@ class GoodsManageConroller extends GetxController with GoodsManageService {
   }
 
   /// 获取商品列表
-  Future<DSListRequestNetworkResult<GoodsManageReponseList>> getShelfGoods(
-      int index) async {
+  Future<DSListRequestNetworkResult<GoodsManageReponseList>> getShelfGoodsList(
+      int index, String? type) async {
+    if (type == '测试') {
+      return DSListRequestNetworkResult<GoodsManageReponseList>(
+        data: [],
+      );
+    }
     try {
-      if (_userController.userInfo.id == null) {
+      if (_signController.isSignIn && _userController.userInfo.id == null) {
         DSToast.show(text: '没登录');
       }
-
-      const int pageIndex = 1;
+      final int pageIndex = index;
       const int pageLimit = 20;
       final String statuses = json.encode([2]);
       final String? storeCode = _userController.userInfo.merchantCode;
@@ -57,5 +76,15 @@ class GoodsManageConroller extends GetxController with GoodsManageService {
     return DSListRequestNetworkResult<GoodsManageReponseList>(
       noMore: true,
     );
+  }
+
+  /// 获取售卖中的商品列表
+  void getTestGoodsList({String? type}) async {
+    print(type);
+    getShelfGoodsList(1, '测试');
+    goodsListController.refresh();
+    // return DSListRequestNetworkResult<GoodsManageReponseList>(
+    //   data: [],
+    // );
   }
 }

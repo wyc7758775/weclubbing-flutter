@@ -1,13 +1,30 @@
+import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 常用工具类
-class Commons{
-
+class Commons {
   /// 常用文字
-  static DSText getText({required String text,Color? color,double? size,FontWeight? weight}){
-    return DSText(data: text,style: TextStyle(color: color,fontSize: size,fontWeight: weight),);
+  static DSText getText(
+      {required String text, Color? color, double? size, FontWeight? weight}) {
+    return DSText(
+      data: text,
+      style: TextStyle(color: color, fontSize: size, fontWeight: weight),
+    );
   }
 
+  ///获取图片地址
+  static List<dynamic> getImg(String jsonStr,
+      {String $mapName = 'illustration'}) {
+    late List<dynamic> _result;
+    try {
+      final map = json.decode(jsonStr) as Map<String, dynamic>;
+      _result = map[$mapName] as List<dynamic>;
+    } catch (e) {
+      Logger().debug("json转换异常${e.toString()}");
+    }
+    return _result;
+  }
 }

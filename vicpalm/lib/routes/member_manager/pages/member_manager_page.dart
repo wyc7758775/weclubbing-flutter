@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/bindings/member_manager_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/controller/member_manager_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
@@ -12,10 +14,11 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 ///
-@GetXRouteGetPage(name: MemberManagerPageKeys.memberListFirst)
+@GetXRouteGetPage(name: MemberManagerPageKeys.memberListFirst,binding: MemberManagerPageBinding)
 class MemberManagerPage extends GetView<dynamic> {
+
   /// 设置控制器
-  // final _settingController = Get.find<SettingController>();
+  final _memberManagerController = Get.find<MemberManagerController>();
 
   var list = [
     '基本信息',
@@ -49,6 +52,10 @@ class MemberManagerPage extends GetView<dynamic> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+    // _memberManagerController.getClerkListWith("664726589724102245", "desc", "amount", "all", "1", "20","");
+    // _memberManagerController.getAgentListModel("664726589724102245", "desc", "amount", "1", "20");
+    _memberManagerController.getCustomerMerchantListModel("664726589724102245", "desc", "amount", "1", "20");
+    // _memberManagerController.getCustomerClerkListModel("10", "desc", "amount", "1", "20","19720");
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
