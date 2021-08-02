@@ -123,6 +123,5 @@ class GoodsManageItemController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    print('商品管理item控制器');
   }
 }

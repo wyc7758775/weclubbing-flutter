@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_r
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view.dart';
 import 'package:weclubbing_design/widgets/tab_view/tab_view_item.dart';
@@ -145,17 +146,19 @@ class _GoodsManageListState extends State<GoodsManageList>
 
   /// 商品列表
   Widget _buildList(BuildContext context) {
-    return DSList<GoodsManageReponseList>.list(
-        listController: _goodsManageController.goodsListController,
-        frameRendering: false,
-        cacheable: false,
-        requestNetworkData: (int index) =>
-            _goodsManageController.getShelfGoodsList(index, '自卖商品'),
-        itemBuilder: (item, index) {
-          return GoodsManageItem(
-            goodsItem: item,
-          );
-        });
+    return SizeCacheWidget(
+      child: DSList<GoodsManageReponseList>.list(
+          listController: _goodsManageController.goodsListController,
+          frameRendering: false,
+          cacheable: false,
+          requestNetworkData: (int index) =>
+              _goodsManageController.getShelfGoodsList(index, '自卖商品'),
+          itemBuilder: (item, index) {
+            return GoodsManageItem(
+              goodsItem: item,
+            );
+          }),
+    );
   }
 
   /// 新增自卖商品或者从货源中选择
