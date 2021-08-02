@@ -10,9 +10,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   GoodsInfoController();
 
   /// 初始化
-  Future<void> init() async {
-    getGoodsInfoFromRemote("20557259367951091410");
-  }
+  Future<void> init() async {}
 
   /// 初始化
   @override

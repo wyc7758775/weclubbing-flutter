@@ -58,7 +58,7 @@ class GoodsManageItemController extends GetxController {
     _goodsTitle = goodsItemInfo.title ?? '';
 
     final Map _goodHeadImg = json.decode(
-      goodsItemInfo!.fileJson.toString(),
+      goodsItemInfo.fileJson.toString(),
     ) as Map;
     final List images = _goodHeadImg["illustration"] as List;
     _goodsHeadImg = images.isNotEmpty ? images[0].toString() : "";
