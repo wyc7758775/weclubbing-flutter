@@ -77,7 +77,7 @@ class SwitchMerchantList extends StatelessWidget {
     ));
   }
 
-  /// 企业展示iterm
+  /// 企业展示iterm∆
   Widget _buildMerchantItem() {
     return DSTouchable(
         onPress: () {},
