@@ -1,9 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -69,10 +71,10 @@ class _CollectionState extends State<Collection>
                       itemCount: _collectionController.dataList.length,
                       itemBuilder: (BuildContext context, int index) {
                         return CollectionItem(
-                          delBack: () {},
-                          managerBack: () {},
-                          onChange: (bool check) {},
-                        );
+                            delBack: () {},
+                            managerBack: () {},
+                            onChange: (bool check) {},
+                            itemInfo: _collectionController.dataList[index]);
                       },
                     ),
                   ),
@@ -161,12 +163,13 @@ class _CollectionState extends State<Collection>
 /// 收藏夹Item
 class CollectionItem extends StatefulWidget {
   ///
-  const CollectionItem(
-      {Key? key,
-      required this.delBack,
-      required this.managerBack,
-      required this.onChange})
-      : super(key: key);
+  const CollectionItem({
+    Key? key,
+    required this.delBack,
+    required this.managerBack,
+    required this.onChange,
+    required this.itemInfo,
+  }) : super(key: key);
 
   /// 删除
   final Function delBack;
@@ -176,6 +179,9 @@ class CollectionItem extends StatefulWidget {
 
   /// 选择
   final Function(bool isCheck) onChange;
+
+  ///实体MyCollectionResponseList
+  final MyCollectionResponseList itemInfo;
 
   @override
   _CollectionItemState createState() => _CollectionItemState();
@@ -190,10 +196,39 @@ class _CollectionItemState extends State<CollectionItem> {
   /// 是否选中
   bool check = false;
 
+  ///img 图片
+  String _picture = '';
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    //根据类型拿图片  类型  0企业 1商品 3动态  没有就拿皮卡丘
+    switch (widget.itemInfo.type) {
+      case 0:
+        {
+          _picture = widget.itemInfo.info?.bgs![0] ??
+              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+        }
+        break;
+      case 1:
+        {
+          final img = widget.itemInfo.info?.eventInfo?.fileJson;
+          if (img != null) {
+            if (Commons.getImg(img).isNotEmpty) {
+              _picture = Commons.getImg(img)[0].toString();
+            }
+          }
+        }
+        break;
+      case 3:
+        {
+          _picture = widget.itemInfo.info
+                  ?.fileUrls![widget.itemInfo.info!.fileUrls!.length - 1] ??
+              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+        }
+        break;
+    }
   }
 
   @override
@@ -224,13 +259,15 @@ class _CollectionItemState extends State<CollectionItem> {
                             borderRadius: const BorderRadius.only(
                                 bottomLeft: Radius.circular(4),
                                 bottomRight: Radius.circular(4)),
-                            color: DSColors.primaryColor),
+                            color: widget.itemInfo.type == 0
+                                ? DSColors.primaryColor
+                                : DSColors.white),
                         constraints: const BoxConstraints(
                           minWidth: 50,
                         ),
                         child: Center(
                           child: DSText(
-                            data: "商品超市",
+                            data: widget.itemInfo.info?.tagName ?? '',
                             style:
                                 TextStyle(color: DSColors.white, fontSize: 10),
                           ),
@@ -247,7 +284,7 @@ class _CollectionItemState extends State<CollectionItem> {
                           Radius.circular(6),
                         ),
                         child: Image.network(
-                          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                          _picture,
                           width: 80,
                           height: 80,
                           fit: BoxFit.cover,
@@ -264,7 +301,7 @@ class _CollectionItemState extends State<CollectionItem> {
                             children: [
                               Expanded(
                                 child: DSText(
-                                  data: "我是商品名称",
+                                  data: widget.itemInfo.info?.eventInfo?.title,
                                   style: TextStyle(
                                       fontSize: 14, color: DSColors.black),
                                   maxLines: 2,
@@ -283,7 +320,8 @@ class _CollectionItemState extends State<CollectionItem> {
                                     fontSize: 8, color: DSColors.color_FF6300),
                               ),
                               DSText(
-                                data: "1280.00",
+                                data: widget
+                                    .itemInfo.info?.eventInfo?.maxPriceYuan,
                                 style: TextStyle(
                                     fontSize: 14, color: DSColors.color_FF6300),
                               ),
