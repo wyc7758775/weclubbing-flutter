@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
@@ -5,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -26,15 +26,16 @@ class _CollectionState extends State<Collection>
   /// 控制器
   TabController? tabController;
 
-  final _collectionController = Get.find<UserCollectionController>();
+  // final _collectionController = Get.find<UserCollectionController>();
+  final _collectionController = UserCollectionController();
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
+    _collectionController.initTempData();
     tabController = TabController(length: 4, vsync: this);
-
     tabController!.addListener(() {
       _collectionController.typeIndex = tabController!.index;
     });
@@ -63,14 +64,17 @@ class _CollectionState extends State<Collection>
                   removeTop: true,
                   removeBottom: true,
                   context: context,
-                  child: ListView.builder(
-                    itemBuilder: (BuildContext context, int index) {
-                      return CollectionItem(
-                        delBack: () {},
-                        managerBack: () {},
-                        onChange: (bool check) {},
-                      );
-                    },
+                  child: Obx(
+                    () => ListView.builder(
+                      itemCount: _collectionController.dataList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return CollectionItem(
+                          delBack: () {},
+                          managerBack: () {},
+                          onChange: (bool check) {},
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
@@ -140,7 +144,7 @@ class _CollectionState extends State<Collection>
       child: Center(
         child: TabBar(
           controller: tabController,
-          tabs: ["全部", "企业", "商品", "咨询"].map((item) {
+          tabs: ["全部", "企业", "商品", "资讯"].map((item) {
             return Tab(
               text: item,
             );

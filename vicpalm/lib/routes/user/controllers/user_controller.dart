@@ -1,6 +1,7 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:flutter/widgets.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+
 import '../services/user_service.dart';
 
 /// 控制器
@@ -13,6 +14,8 @@ class UserController extends GetxController
   @override
   void onInit() {
     super.onInit();
+
+    initWidgetBinding();
   }
 
   /// 滑动构造函数实例化
@@ -61,7 +64,7 @@ class UserController extends GetxController
     return true;
   }
 
-  ///
+  /// 获取工作台切换企业距离顶部的高度
   void initWidgetBinding() {
     WidgetsBinding.instance!.addPostFrameCallback((Duration timeStamp) {
       initScrollController();
@@ -79,7 +82,6 @@ class UserController extends GetxController
   /// 滑动到企业切换位置
   Future<void> onPressScrollToSwitchMerchant() async {
     final double ertherHeight = 44 + _hairBigLakeHeight.value;
-    print(_hairBigLakeHeight.value);
     await _scrollController.animateTo(_switchMerchantDy - ertherHeight,
         duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
   }

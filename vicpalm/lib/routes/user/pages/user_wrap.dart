@@ -1,9 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
-import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -15,9 +15,22 @@ import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
 
 /// 工作台
-class UserWrap extends StatelessWidget {
-  /// 基本操作控制器
+class UserWrap extends StatefulWidget {
+  ///
+  const UserWrap({Key? key}) : super(key: key);
+
+  @override
+  _UserWrapState createState() => _UserWrapState();
+}
+
+class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
+
+  @override
+  void initState() {
+    super.initState();
+    _userController.initWidgetBinding();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +46,7 @@ class UserWrap extends StatelessWidget {
               showSafeArea: true,
               toolbarInactiveTextColor: Colors.transparent,
               toolbarInactiveIconColor: Colors.transparent,
-              titleText: '工作台',
+              titleText: '我的',
               actions: [_buildAction()],
               background: Stack(
                 children: [
@@ -57,6 +70,7 @@ class UserWrap extends StatelessWidget {
                   _buildSwitchMerchant(),
                   _buildMemberManage(),
                   _buildHelpAndMarketAndSolution(),
+                  _buildCheckInBtn(),
                   _buildFooter()
                 ],
               ),
@@ -86,7 +100,6 @@ class UserWrap extends StatelessWidget {
 
   /// 头顶的背景图
   Widget _buildTopBackgroundImage() {
-    _userController.initWidgetBinding();
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         height: 190,
@@ -351,6 +364,21 @@ class UserWrap extends StatelessWidget {
   Widget _buildFooter() {
     return Container(
       height: 24,
+    );
+  }
+
+  /// 入驻按钮
+  Widget _buildCheckInBtn() {
+    return Container(
+      margin: EdgeInsets.only(
+          left: DSCommonStyles.spacingMd, top: DSCommonStyles.spacingMd),
+      child: DSTouchable(
+        onPress: () {
+          Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
+        },
+        child: Image.asset('assets/images/merchant_enter_btn.png',
+            width: 343, height: 60),
+      ),
     );
   }
 }

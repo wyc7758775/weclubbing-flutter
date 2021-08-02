@@ -14,6 +14,7 @@ class GoodsManageItemController extends GetxController {
   /// 商家头像
   late String _merchantHeadImg = '';
 
+  ///
   String get merchantHeadImg => _merchantHeadImg;
 
   /// 商品名称
@@ -49,6 +50,7 @@ class GoodsManageItemController extends GetxController {
   /// 商品类别字体颜色
   Color _goodsTypeFontColor = Colors.black;
 
+  ///
   Color get goodsTypeFontColor => _goodsTypeFontColor;
 
   /// 获取商品详情的信息
@@ -58,7 +60,7 @@ class GoodsManageItemController extends GetxController {
     _goodsTitle = goodsItemInfo.title ?? '';
 
     final Map _goodHeadImg = json.decode(
-      goodsItemInfo!.fileJson.toString(),
+      goodsItemInfo.fileJson.toString(),
     ) as Map;
     final List images = _goodHeadImg["illustration"] as List;
     _goodsHeadImg = images.isNotEmpty ? images[0].toString() : "";
@@ -114,5 +116,6 @@ class GoodsManageItemController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    print('商品管理item控制器');
   }
 }

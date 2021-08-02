@@ -7,7 +7,7 @@ class GoodsManageBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.lazyPut<GoodsManageConroller>(() => GoodsManageConroller());
+    Get.lazyPut<GoodsManageController>(() => GoodsManageController());
     Get.lazyPut<GoodsManageItemController>(() => GoodsManageItemController());
   }
 }
