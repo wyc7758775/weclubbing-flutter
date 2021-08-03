@@ -1,10 +1,8 @@
-import 'package:dio/dio.dart';
-import 'package:retrofit/retrofit.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
 
 part 'goods_manage_repository.g.dart';
 
@@ -40,5 +38,64 @@ abstract class GoodsManageApis {
 
     /// 是否是草稿箱的商品
     @Query("draft") int draft,
+  );
+
+  /// 获取代理商品已发布列表 - 已发布/待审核
+  @GET("/order/fastevent/storePage")
+  Future<ApiClientResult<GoodsManageReponseData>> getAgentOnSaleStorePage(
+    /// 页码
+    @Query("pageIndex") int pageIndex,
+
+    /// 每页总数
+    @Query("pageLimit") int pageLimit,
+
+    /// 商品状态
+    @Query("statuses") String? statuses,
+
+    /// 自己的企业Code，但是如果是授权的小伙子的话，就用permissionCode
+    @Query("storeCode") String storeCode,
+
+    /// 是否是草稿箱的商品
+    @Query("draft") int draft,
+
+    ///
+    @Query("userId") String? userId,
+
+    /// 'store'
+    @Query("sortType") String? sortType,
+
+    ///  'agent'
+    @Query("sourceType") String sourceType,
+
+    ///
+    @Query("productStoreCodeExc") String? productStoreCodeExc,
+
+    /// 商品种类
+    @Query("categoryCode") String? categoryCode,
+  );
+
+  /// 还没有发布出去的代理商品  带发布/待审核
+  @GET("/product/agent/myPage")
+  Future<ApiClientResult<GoodsManageReponseData>> getAgentProductMyPage(
+    /// 页码
+    @Query("pageIndex") int pageIndex,
+
+    /// 每页总数
+    @Query("pageLimit") int pageLimit,
+
+    /// 商品类别
+    @Query("tagCodes") String? tagCodes,
+
+    /// 代理人商铺Code
+    @Query("agentCode") String? agentCode,
+
+    /// 0
+    @Query("self") int self,
+
+    /// 商品状态
+    @Query("statuses") String? statuses,
+
+    /// JSON.stringify([1, 2, 4])
+    @Query("productStatuses") String? productStatuses,
   );
 }

@@ -85,17 +85,17 @@ class _GoodsManageListState extends State<GoodsManageList>
   }
 
   final List<Map<String, String>> shelfTagList = [
-    {'text': '已发布', 'redNumber': '2'},
-    {'text': '已下架', 'redNumber': '2'},
-    {'text': '未发布', 'redNumber': '20'},
-    {'text': '待审核', 'redNumber': ''}
+    {'text': '已发布', 'redNumber': '2', 'key': '自卖已发布'},
+    {'text': '已下架', 'redNumber': '2', 'key': '自卖已下架'},
+    {'text': '未发布', 'redNumber': '20', 'key': '自卖未发布'},
+    {'text': '待审核', 'redNumber': '', 'key': '自卖待审核'}
   ];
 
   final List<Map<String, String>> agentTagList = [
-    {'text': '售卖中', 'redNumber': '2'},
-    {'text': '待发布', 'redNumber': '2'},
-    {'text': '待审核', 'redNumber': '20'},
-    {'text': '已下架', 'redNumber': ''}
+    {'text': '售卖中', 'redNumber': '2', 'key': '代理售卖中'},
+    {'text': '待发布', 'redNumber': '2', 'key': '代理待发布'},
+    {'text': '待审核', 'redNumber': '20', 'key': '代理待审核'},
+    {'text': '已下架', 'redNumber': '', 'key': '代理已下架'}
   ];
 
   /// 商品状态tag 已发布 - 已下架 - 未发布 - 待审核
@@ -108,10 +108,9 @@ class _GoodsManageListState extends State<GoodsManageList>
     for (final tag in currentTagList) {
       tempTag.add(DSTouchable(
           onPress: () {
-            _goodsManageController.getTestGoodsList(type: tag['text']);
+            _goodsManageController.getTestGoodsList(key: tag['key']);
           },
           child: Container(
-            color: Colors.red,
             padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
             child: DSText(
               data: tag['text'],
@@ -149,26 +148,29 @@ class _GoodsManageListState extends State<GoodsManageList>
   Widget _buildList(BuildContext context) {
     return SizeCacheWidget(
       child: DSList<GoodsManageReponseList>.list(
-        listController: _goodsManageController.goodsListController,
+        listController: widget.goodsListType == '自卖列表'
+            ? _goodsManageController.shelfGoodsListController
+            : _goodsManageController.agentGoodsListController,
         frameRendering: false,
         cacheable: false,
-        requestNetworkData: (int index) =>
-            _goodsManageController.getShelfGoodsList(index, '自卖商品'),
+        emptyWidget: const Center(
+          child: DSText(data: '数据为空！'),
+        ),
+        requestNetworkData: (int index) => widget.goodsListType == '自卖列表'
+            ? _goodsManageController.getShelfGoodsList(index)
+            : _goodsManageController.getAgentOnSaleGoodsList(index),
         itemBuilder: (item, index) => FrameSeparateWidget(
           index: index,
           placeHolder: Container(
-            color: DSColors.black12,
+            decoration: BoxDecoration(
+                color: DSColors.lightBlue50,
+                borderRadius: BorderRadius.circular(16)),
             height: 226,
           ),
           child: GoodsManageItem(
             goodsItem: item,
           ),
         ),
-        // itemBuilder: (item, index) {
-        //   return GoodsManageItem(
-        //     goodsItem: item,
-        //   );
-        // }
       ),
     );
   }

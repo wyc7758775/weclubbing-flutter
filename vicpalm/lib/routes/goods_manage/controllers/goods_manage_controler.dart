@@ -16,17 +16,44 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 登录控制器
   final _signController = Get.find<SignController>();
 
+  /// 当前商品状态
+  List<int> _statuses = [1];
+
+  /// 是否是草稿
+  int _draft = 0;
+
+  /// 当前代理商品的商品的状态
+  List<int> _agentStatuses = [1];
+
+  /// 代理商品的_tagCodes
+  final String? _tagCodes = null;
+
   /// 用户信息控制器
   final _userController = UserController();
 
   /// 是否是出厂价
   final bool _isAgent = false;
 
+  /// 当前是否是出于待发布和待审核类别当中
+  final _isProduct = false.obs;
+
+  bool get isProduct => _isProduct.value;
+
+  set isProduct(bool value) {
+    _isProduct(value);
+  }
+
   ///
   bool get isAgent => _isAgent;
 
-  /// 商品列表控制器
-  final goodsListController = DSListController<GoodsManageReponseList>();
+  /// 自卖商品列表控制器
+  final shelfGoodsListController = DSListController<GoodsManageReponseList>();
+
+  /// 代理商品列表控制器
+  final agentGoodsListController = DSListController<GoodsManageReponseList>();
+
+  /// 还是货源的商品列表控制器
+  final agentProductController = DSListController<GoodsManageReponseList>();
 
   /// 当前商品的列表
   final _goodsListData =
@@ -42,27 +69,28 @@ class GoodsManageController extends GetxController with GoodsManageService {
     super.onInit();
   }
 
-  /// 获取商品列表
+  /// api1获取自卖商品列表
   Future<DSListRequestNetworkResult<GoodsManageReponseList>> getShelfGoodsList(
-      int index, String? type) async {
-    if (type == '测试') {
-      return DSListRequestNetworkResult<GoodsManageReponseList>(
-        data: [],
-      );
-    }
+      int index) async {
     try {
       if (_signController.isSignIn && _userController.userInfo.id == null) {
         DSToast.show(text: '没登录');
       }
       final int pageIndex = index;
       const int pageLimit = 20;
-      final String statuses = json.encode([2]);
+      final String statuses = json.encode(_statuses);
       final String? storeCode = _userController.userInfo.merchantCode;
       final String? productStoreCode = _userController.userInfo.merchantCode;
-      const int draft = 0;
+      final int draft = _draft;
 
       final result = await getStorePageByFilter(
-          pageIndex, pageLimit, statuses, storeCode!, productStoreCode!, draft);
+        pageIndex,
+        pageLimit,
+        statuses,
+        storeCode!,
+        productStoreCode!,
+        draft,
+      );
       return DSListRequestNetworkResult<GoodsManageReponseList>(
           data: result!.xList);
     } catch (error, stackTrace) {
@@ -78,13 +106,111 @@ class GoodsManageController extends GetxController with GoodsManageService {
     );
   }
 
+  /// api2获取代理商品自列表
+  Future<DSListRequestNetworkResult<GoodsManageReponseList>>
+      getAgentOnSaleGoodsList(int index) async {
+    try {
+      if (_signController.isSignIn && _userController.userInfo.id == null) {
+        DSToast.show(text: '没登录');
+      }
+
+      if (!_isProduct.value) {
+        final int pageIndex = index;
+        const int pageLimit = 20;
+        final String statuses = json.encode(_agentStatuses);
+        final String? storeCode = _userController.userInfo.merchantCode;
+        final int draft = _draft;
+
+        final String userId = _userController.userInfo.id!;
+        final String productStoreCodeExc =
+            _userController.userInfo.merchantCode!;
+
+        final result = await getAgentOnSaleStorePageByFilter(
+            pageIndex, pageLimit, statuses, storeCode!, draft,
+            userId: userId, productStoreCodeExc: productStoreCodeExc);
+        return DSListRequestNetworkResult<GoodsManageReponseList>(
+            data: result!.xList);
+      } else {
+        final int pageIndex = index;
+        const int pageLimit = 20;
+        final String? tagCodes = _tagCodes;
+        final String? agentCode = _userController.userInfo.merchantCode;
+        final String statuses = json.encode([1, 2, 4]);
+        final String productStatuses = json.encode([1, 2, 4]);
+
+        final result = await getAgentProductMyPageByFilter(
+          pageIndex,
+          pageLimit,
+          tagCodes,
+          agentCode,
+          statuses,
+          productStatuses,
+        );
+        return DSListRequestNetworkResult<GoodsManageReponseList>(
+            data: result!.xList);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getShelfGoods',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return DSListRequestNetworkResult<GoodsManageReponseList>(
+      noMore: true,
+    );
+  }
+
   /// 获取售卖中的商品列表
-  void getTestGoodsList({String? type}) async {
-    print(type);
-    getShelfGoodsList(1, '测试');
-    goodsListController.refresh();
-    // return DSListRequestNetworkResult<GoodsManageReponseList>(
-    //   data: [],
-    // );
+  Future<void> getTestGoodsList({String? key}) async {
+    final List<String> shelfGoodsTypeList = [
+      '自卖已发布',
+      '自卖已下架',
+      '自卖未发布',
+      '自卖待审核'
+    ];
+    final List<String> agentGoodsTypeList = ['代理售卖中', '代理已下架'];
+    final List<String> productTypeList = [
+      '代理待发布',
+      '代理待审核',
+    ];
+    switch (key) {
+      case '自卖已发布':
+        _statuses = [1];
+        _draft = 0;
+        break;
+      case '自卖已下架':
+        _statuses = [2, 4];
+        _draft = 0;
+        break;
+      case '自卖未发布':
+        _statuses = [2, 4];
+        _draft = 1;
+        break;
+      case '自卖待审核':
+        _statuses = [5];
+        _draft = 0;
+        break;
+      case '代理售卖中':
+        _agentStatuses = [1];
+        break;
+      case '代理已下架':
+        _agentStatuses = [2, 4, 5];
+        break;
+      default:
+        break;
+    }
+    if (shelfGoodsTypeList.contains(key)) {
+      shelfGoodsListController.refresh();
+    } else if (agentGoodsTypeList.contains(key)) {
+      print('代理售卖中');
+      _isProduct(false);
+      agentGoodsListController.refresh();
+    } else {
+      print('代理审核中');
+      _isProduct(true);
+      agentGoodsListController.refresh();
+    }
   }
 }
