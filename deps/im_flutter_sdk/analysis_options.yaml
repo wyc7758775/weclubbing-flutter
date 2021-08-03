@@ -1,0 +1,20 @@
+---
+analyzer:
+  errors:
+    missing_required_param: warning
+    missing_return: warning
+    todo: ignore
+  exclude:
+    - android/**
+    - ios/**
+    - build/**
+    - vendors/**
+    - resources/**
+  strong-mode:
+    implicit-casts: false
+    implicit-dynamic: false
+include: package:lint/analysis_options.yaml
+linter:
+  rules:
+    - package_api_docs
+    - public_member_api_docs

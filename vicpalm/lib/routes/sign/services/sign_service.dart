@@ -1,21 +1,17 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/sign/constants/cache_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
 /// 数据层服务
 mixin SignService {
@@ -31,6 +27,9 @@ mixin SignService {
               .dataFromCache(cacheKey: SignCacheKeys.signInCacheKey) ??
           SignInResponseData())
       .obs;
+
+  /// 用户id
+  String? get userId => _signInData.value.id;
 
   /// 是否登录
   bool get isSignIn {
@@ -251,17 +250,16 @@ mixin SignService {
 
   /// 提交手机绑定
   Future<bool> signBindingPhoneWithCode(
-      String phone,
-      // 手机验证码
-      String code,
-      ) async {
+    String phone,
+    // 手机验证码
+    String code,
+  ) async {
     // 获取RSAPublicKey实例以加密密码
     // rsa加密
     try {
       // 提交绑定手机
-      final _data = await _signRepository.signBindingPhone(phone, code, randomKey4);
-
-
+      final _data =
+          await _signRepository.signBindingPhone(phone, code, randomKey4);
 
       // 有效判断
       if (_data.result) {
@@ -309,7 +307,8 @@ mixin SignService {
 
       final _key = rsaPK.encrypt(_key16);
 
-      final _eUrl = encryptor.encrypt(url, iv: encrypt.IV.fromUtf8(_key16)).base64;
+      final _eUrl =
+          encryptor.encrypt(url, iv: encrypt.IV.fromUtf8(_key16)).base64;
 
       // 获取检验
       final _data = await _signRepository.captchaClient(_eUrl, _key);

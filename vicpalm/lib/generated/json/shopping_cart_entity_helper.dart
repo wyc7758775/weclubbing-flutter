@@ -18,6 +18,9 @@ shoppingCartEntityFromJson(ShoppingCartEntity data, Map<String, dynamic> json) {
 	if (json['items'] != null) {
 		data.items = (json['items'] as List).map((v) => ShoppingCartItems().fromJson(v)).toList();
 	}
+	if (json['isChoose'] != null) {
+		data.isChoose = json['isChoose'];
+	}
 	return data;
 }
 
@@ -28,6 +31,7 @@ Map<String, dynamic> shoppingCartEntityToJson(ShoppingCartEntity entity) {
 	data['storePic'] = entity.storePic;
 	data['count'] = entity.count;
 	data['items'] =  entity.items.map((v) => v.toJson()).toList();
+	data['isChoose'] = entity.isChoose;
 	return data;
 }
 
@@ -105,6 +109,9 @@ shoppingCartItemsFromJson(ShoppingCartItems data, Map<String, dynamic> json) {
 	if (json['typeName'] != null) {
 		data.typeName = json['typeName'].toString();
 	}
+	if (json['isChoose'] != null) {
+		data.isChoose = json['isChoose'];
+	}
 	return data;
 }
 
@@ -131,5 +138,6 @@ Map<String, dynamic> shoppingCartItemsToJson(ShoppingCartItems entity) {
 	data['autoFinishTime'] = entity.autoFinishTime;
 	data['productTypeCodeName'] = entity.productTypeCodeName;
 	data['typeName'] = entity.typeName;
+	data['isChoose'] = entity.isChoose;
 	return data;
 }
