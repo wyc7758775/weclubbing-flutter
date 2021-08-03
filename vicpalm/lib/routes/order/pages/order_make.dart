@@ -179,192 +179,198 @@ class _OrderTakeState extends State<OrderTake> {
 
   /// 商品
   Widget getGoods() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <String>["", ""].asMap().keys.map((index) {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-          margin: const EdgeInsets.only(bottom: 10),
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            color: DSColors.white,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(3),
-                    child: Image.network(
-                      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-                      width: 20,
-                      height: 20,
-                      fit: BoxFit.cover,
+    return Obx(() {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: _orderTackController.chooseList.asMap().keys.map((index) {
+          final entity = _orderTackController.chooseList[index];
+          String companyImage = entity.storePic ?? "";
+          String companyName = entity.storeName ?? "";
+
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+            margin: const EdgeInsets.only(bottom: 10),
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(12)),
+              color: DSColors.white,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(3),
+                      child: Image.network(
+                        companyImage,
+                        width: 20,
+                        height: 20,
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
-                  const SizedBox(
-                    width: 5,
-                  ),
-                  Expanded(
-                      child: DSText(
-                    data: "我是门店",
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: DSColors.black,
-                        fontWeight: FontWeight.bold),
-                  )),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black9,
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              DSText(
-                data: "定金商品",
-                style: TextStyle(fontSize: 12, color: DSColors.blue),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              getWrapGoods(showFreight: false),
-              const SizedBox(
-                height: 20,
-              ),
-              DSText(
-                data: "物流商品",
-                style: TextStyle(fontSize: 12, color: DSColors.blue),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              if (index == 0) getSingleGoods() else getWrapGoods(),
-              const SizedBox(
-                height: 12,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                      child: DSText(
-                    data: "到店商品地址",
-                    style: TextStyle(
-                        color: DSColors.black,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold),
-                  )),
-                  DSText(
-                    data: "￥33.00",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black9,
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 28,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "商品原价",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  DSText(
-                    data: "￥33.00",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "分享优惠",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  DSText(
-                    data: "暂无任何优惠",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "物流运费",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  DSText(
-                    data: "￥0.00",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              Row(
-                children: [
-                  Icon(
-                    Iconfont.iconRedEnvelopes,
-                    color: DSColors.color_FF6300,
-                    size: 20,
-                  ),
-                  Expanded(
-                    child: DSText(
-                      data: "使用券",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                    const SizedBox(
+                      width: 5,
                     ),
-                  ),
-                  DSText(
-                    data: "-￥10.00",
-                    style:
-                        TextStyle(color: DSColors.color_FF6300, fontSize: 12),
-                  ),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black9,
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 28,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "商家商品小计",
-                    style: TextStyle(color: DSColors.black3, fontSize: 14),
-                  ),
-                  DSText(
-                    data: "￥10.00",
-                    style:
-                        TextStyle(color: DSColors.color_FFB74D, fontSize: 14),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      }).toList(),
-    );
+                    Expanded(
+                        child: DSText(
+                      data: companyName,
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: DSColors.black,
+                          fontWeight: FontWeight.bold),
+                    )),
+                    Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 20,
+                      color: DSColors.black9,
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                DSText(
+                  data: "定金商品",
+                  style: TextStyle(fontSize: 12, color: DSColors.blue),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                getWrapGoods(showFreight: false),
+                const SizedBox(
+                  height: 20,
+                ),
+                DSText(
+                  data: "物流商品",
+                  style: TextStyle(fontSize: 12, color: DSColors.blue),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                if (index == 0) getSingleGoods() else getWrapGoods(),
+                const SizedBox(
+                  height: 12,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                        child: DSText(
+                      data: "到店商品地址",
+                      style: TextStyle(
+                          color: DSColors.black,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold),
+                    )),
+                    DSText(
+                      data: "￥33.00",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                    Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 20,
+                      color: DSColors.black9,
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 28,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "商品原价",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                    DSText(
+                      data: "￥33.00",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "分享优惠",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                    DSText(
+                      data: "暂无任何优惠",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "物流运费",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                    DSText(
+                      data: "￥0.00",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      Iconfont.iconRedEnvelopes,
+                      color: DSColors.color_FF6300,
+                      size: 20,
+                    ),
+                    Expanded(
+                      child: DSText(
+                        data: "使用券",
+                        style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      ),
+                    ),
+                    DSText(
+                      data: "-￥10.00",
+                      style:
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 12),
+                    ),
+                    Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 20,
+                      color: DSColors.black9,
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 28,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "商家商品小计",
+                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    ),
+                    DSText(
+                      data: "￥10.00",
+                      style:
+                          TextStyle(color: DSColors.color_FFB74D, fontSize: 14),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      );
+    });
   }
 
   /// 获取单个商品

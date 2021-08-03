@@ -1,9 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
 class GoodsInfoController extends GetxController with GoodsInfoService {
@@ -156,5 +158,19 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
     Get.find<UserCollectionController>()
         .addCollection(contentCode, CollectionType.event);
     // Get.find<UserCollectionController>().cancelCollection(contentCode, CollectionType.event);
+  }
+
+  /// 添加购物车
+  void addShoppingCart(
+      String eventCode, String skuProperties, String onshelfCode, int num) {
+    Get.find<ShoppingCartController>()
+        .addShoppingCart(eventCode, skuProperties, onshelfCode, num)
+        .then((value) {
+      if (value) {
+        DSToast.show(text: "添加成功");
+      } else {
+        DSToast.show(text: "添加失败，请稍后再试");
+      }
+    });
   }
 }
