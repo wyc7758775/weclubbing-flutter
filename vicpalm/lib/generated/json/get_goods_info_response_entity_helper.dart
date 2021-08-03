@@ -474,6 +474,9 @@ getGoodsInfoResponseDataOnshelfOnshelfSkusFromJson(GetGoodsInfoResponseDataOnshe
 				? int.tryParse(json['priceChanged'])
 				: json['priceChanged'].toInt();
 	}
+	if (json['url'] != null) {
+		data.url = json['url'].toString();
+	}
 	if (json['stockLastVer'] != null) {
 		data.stockLastVer = json['stockLastVer'] is String
 				? int.tryParse(json['stockLastVer'])
@@ -525,6 +528,7 @@ Map<String, dynamic> getGoodsInfoResponseDataOnshelfOnshelfSkusToJson(GetGoodsIn
 	data['code'] = entity.code;
 	data['priceLastVer'] = entity.priceLastVer;
 	data['priceChanged'] = entity.priceChanged;
+	data['url'] = entity.url;
 	data['stockLastVer'] = entity.stockLastVer;
 	data['productCode'] = entity.productCode;
 	data['onshelfCode'] = entity.onshelfCode;

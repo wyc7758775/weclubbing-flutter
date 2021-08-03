@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_make_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -12,7 +13,10 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ShoppingCartController();
 
   ///用户控制器
-  final _userController = UserController();
+  final _userController = Get.find<UserController>();
+
+  ///订单控制器
+  final _orderMakeController = Get.find<OrderMakeController>();
 
   ///购物车信息
   final _cartList = <ShoppingCartEntity>[].obs;
@@ -61,14 +65,20 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///初始化
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
     init();
   }
 
   /// 初始化
   Future<void> init() async {
-    //  DSToast.show(text: '加载中...', type: DSToastType.loading);
+    // await shoppingCartDataList();
+  }
+
+  ///初始化选择列表
+
+  ///刷新购物车列表
+  Future<void> shoppingCartDataList() async {
     _dataList.clear();
 
     ///初始化购物车
@@ -122,11 +132,33 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///立即结算
   void pay() {
-    // DSToast.show(text: '${howMuch()}');
-    Get.toNamed<dynamic>(
-      OrderPageKeys.orderMake,
-    );
-    // print('立即结算');
+    final List<ShoppingCartEntity> chooseList = [];
+    for (int i = 0; i < _dataList.length; i++) {
+      if (_dataList[i]['tag']! as bool) {
+        chooseList.add(_cartList[i]);
+      } else {
+        final _info = _cartList[i];
+        final a = _dataList[i]['list']! as List<bool>;
+        final items = _dataList[i]["items"]! as List<ShoppingCartItems>;
+        final List<ShoppingCartItems> temp = [];
+        for (int i = 0; i < a.length; i++) {
+          if (a[i]) {
+            temp.add(items[i]);
+          }
+        }
+        //如果子项不为空就返回数据
+        if (items.isNotEmpty) {
+          ShoppingCartEntity entity = ShoppingCartEntity();
+          entity.items = temp;
+          entity.storeName = _info.storeName;
+          entity.count = temp.length;
+          entity.storeCode = _info.storeCode;
+          chooseList.add(entity);
+        }
+      }
+    }
+    _orderMakeController.chooseList = chooseList;
+    Get.toNamed<dynamic>(OrderPageKeys.orderMake);
   }
 
   ///计算金额

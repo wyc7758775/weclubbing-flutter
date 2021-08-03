@@ -536,7 +536,7 @@ packages:
       name: get
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.3.0"
+    version: "4.3.4"
   get_x_route_annotation:
     dependency: "direct main"
     description:
@@ -603,11 +603,9 @@ packages:
   im_flutter_sdk:
     dependency: "direct main"
     description:
-      path: "."
-      ref: flutter2_dev
-      resolved-ref: "733708e56b3c97d11c66737611f574db490855e9"
-      url: "https://github.com/easemob/im_flutter_sdk.git"
-    source: git
+      path: "../deps/im_flutter_sdk"
+      relative: true
+    source: path
     version: "1.0.0"
   image:
     dependency: transitive
@@ -907,7 +905,7 @@ packages:
       name: photo_manager
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.2.8"
+    version: "1.2.9"
   platform:
     dependency: transitive
     description:

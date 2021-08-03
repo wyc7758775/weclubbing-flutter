@@ -164,8 +164,8 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     final _latestMessage = item.conversation?.latestMessage;
     final _body = _latestMessage?.body;
     String? _result;
-    if (_body != null && _body.type != null) {
-      switch (_body.type!) {
+    if (_body != null) {
+      switch (_body.type) {
         case EMMessageBodyType.TXT:
           _result = (_body as EMTextMessageBody).content;
           break;

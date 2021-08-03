@@ -219,12 +219,15 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
 
     ///H5链接
     final String? url = _checkInController.checkInFeeList[index].url;
-    return const SizedBox(
-      width: 375,
-      height: 375,
+    return const Expanded(
       child: WebView(
-        initialUrl: 'https://flutter.cn',
+        initialUrl: 'https://h5.vicpalm.com/weclubbing/businessInchoosing?merchantType=merchant',
       )
+      // child: Obx(
+      //       () => const WebView(
+      //         initialUrl: 'https://flutter.cn',
+      //       )
+      // ),
     );
   }
 

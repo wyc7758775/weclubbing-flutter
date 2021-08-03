@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 
 /// 有标题的再简单封装Grid
 class GridHasTitle extends StatefulWidget {
@@ -108,8 +108,7 @@ class _GridHasTitleState extends State<GridHasTitle> {
       padding: EdgeInsets.all(DSCommonStyles.spacingMd),
       child: DSText(
         data: widget.title,
-        style: TextStyle(
-            fontWeight: FontWeight.w500, fontSize: DSCommonStyles.fontSizeTabs),
+        style: const TextStyle(fontWeight: FontWeight.w500),
       ),
     );
   }

@@ -8,7 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -179,12 +180,13 @@ class _HomeTabPageState extends State<HomeTabPage>
                 context: context,
                 removeTop: true,
                 removeBottom: true,
-                child: Obx((){
+                child: Obx(() {
                   return GridView.builder(
                     itemCount: _homeController.liveList.length,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       childAspectRatio: 0.66,
                       mainAxisSpacing: 10,
@@ -192,7 +194,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                     ),
                     itemBuilder: (BuildContext context, int index) {
                       final GetChatroomListResponseData live =
-                      _homeController.liveList[index];
+                          _homeController.liveList[index];
 
                       return LiveGoodsView(
                         liveTitle: live.description ?? "",
@@ -266,6 +268,7 @@ class _HomeTabPageState extends State<HomeTabPage>
               borderRadius: const BorderRadius.all(Radius.circular(16)),
               child: Obx(() {
                 return DSSwipe(
+                  autoPlay: false,
                   styles: DSSwipeStyles(
                       containerStyles: DSSwipeContainerStyles(
                         height: 152,
@@ -371,6 +374,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                       children: [
                         Obx(() {
                           return DSSwipe(
+                            autoPlay: false,
                             styles: DSSwipeStyles(
                                 containerStyles:
                                     DSSwipeContainerStyles(height: 80),
@@ -440,8 +444,7 @@ class _HomeTabPageState extends State<HomeTabPage>
           ),
           DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(OrderPageKeys.orderLogistics,
-                  arguments: '777038375497369');
+              Get.toNamed<dynamic>(UserPageKeys.collectionPage);
             },
             child: Container(
               height: 87,

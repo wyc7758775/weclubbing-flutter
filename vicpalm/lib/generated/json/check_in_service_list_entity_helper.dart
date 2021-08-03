@@ -69,11 +69,8 @@ checkInServiceListEntityFromJson(CheckInServiceListEntity data, Map<String, dyna
 		data.description = json['description'].toString();
 	}
 	if (json['ticketCode'] != null) {
-		data.ticketCode = json['ticketCode'];
+		data.ticketCode = json['ticketCode'].toString();
 	}
-	// if (json['products'] != null) {
-	// 	data.products = json['products'];
-	// }
 	if (json['promoterSettleIncomeId'] != null) {
 		data.promoterSettleIncomeId = json['promoterSettleIncomeId'].toString();
 	}
@@ -105,7 +102,6 @@ Map<String, dynamic> checkInServiceListEntityToJson(CheckInServiceListEntity ent
 	data['title'] = entity.title;
 	data['description'] = entity.description;
 	data['ticketCode'] = entity.ticketCode;
-	// data['products'] = entity.products;
 	data['promoterSettleIncomeId'] = entity.promoterSettleIncomeId;
 	data['timeCheck'] = entity.timeCheck;
 	return data;
