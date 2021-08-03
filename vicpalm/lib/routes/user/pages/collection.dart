@@ -29,8 +29,7 @@ class _CollectionState extends State<Collection>
   /// 控制器
   TabController? tabController;
 
-  // final _collectionController = Get.find<UserCollectionController>();
-  final _collectionController = UserCollectionController();
+  final _collectionController = Get.find<UserCollectionController>();
 
   @override
   void initState() {
@@ -73,13 +72,14 @@ class _CollectionState extends State<Collection>
                       itemBuilder: (BuildContext context, int index) {
                         return CollectionItem(
                             delBack: () {
-                              print('delBack');
+                              _collectionController.delCollection(index);
                             },
                             managerBack: () {
                               print('managerBack');
                             },
                             onChange: (bool check) {
-                              print('check');
+                              print(check);
+                              print(index);
                             },
                             itemInfo: _collectionController.dataList[index]);
                       },

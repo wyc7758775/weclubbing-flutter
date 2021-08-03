@@ -96,7 +96,7 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   late int? autoFinishTime;
 
   ///优惠券列表
-  // late List<dynamic>? coupons;
+  late List<dynamic>? coupons;
 
   ///产品类型代码名称  物流 到店
   late String? productTypeCodeName;

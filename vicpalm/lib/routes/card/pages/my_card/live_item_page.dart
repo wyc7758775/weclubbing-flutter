@@ -20,7 +20,7 @@ class _LiveItemPageState extends State<LiveItemPage>
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
-    )..forward();
+    );
 
     // _animationController.forward();
   }
@@ -85,7 +85,7 @@ class _LiveItemPageState extends State<LiveItemPage>
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-                    StaggeredItemPage(),
+                    // StaggeredItemPage(),
                     Text(
                       "直播",
                       style: TextStyle(
