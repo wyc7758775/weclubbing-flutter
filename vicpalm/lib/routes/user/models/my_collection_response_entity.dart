@@ -5,21 +5,44 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 class MyCollectionResponseEntity with JsonConvert<MyCollectionResponseEntity> {
   // late dynamic orderKey;
   // late dynamic orderSort;
+  ///状况??
   late String condition;
   // late dynamic filterKey;
   // late dynamic filter;
   // late dynamic extend;
+
+  ///行数
   late int count;
+
+  ///列表
   @JSONField(name: "list")
   late List<MyCollectionResponseList> xList;
+
+  ///页码
   late int index;
+
+  ///页码
   late int limit;
+
+  ///页码
   late int page;
+
+  ///首先禁用
   late bool firstDisable;
+
+  ///上一页 禁用
   late bool prevDisable;
+
+  ///下一页 禁用
   late bool nextDisable;
+
+  ///最后禁用
   late bool lastDisable;
+
+  ///跳转使能
   late bool jumpEnable;
+
+  ///跳转禁用
   late bool jumpDisable;
   // late dynamic searchValue;
 }

@@ -340,10 +340,13 @@ class _ShoppingCartState extends State<ShoppingCart> {
                       Row(
                         children: [
                           const SizedBox(width: 10),
-                          DSText(
-                            data: _shoppingCartController
-                                .cartList[index].items[i].skuName,
-                            style: _skuTextStyle(),
+                          Flexible(
+                            child: DSText(
+                              overflow: TextOverflow.ellipsis,
+                              data: _shoppingCartController
+                                  .cartList[index].items[i].skuName,
+                              style: _skuTextStyle(),
+                            ),
                           ),
                         ],
                       ),

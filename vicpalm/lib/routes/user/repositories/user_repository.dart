@@ -58,7 +58,7 @@ abstract class UserApis {
   });
 
   /// 取消收藏
-  @POST("/remote/userCollect/collect")
+  @POST("/remote/userCollect/cancelCollect")
   Future<ApiClientResult<bool>> cancelCollection({
     /// 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
     @Query("contentCode") required String contentCode,

@@ -13,10 +13,10 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ShoppingCartController();
 
   ///用户控制器
-  final _userController = UserController();
+  final _userController = Get.find<UserController>();
 
   ///订单控制器
-  final _orderMakeController = OrderMakeController();
+  final _orderMakeController = Get.find<OrderMakeController>();
 
   ///购物车信息
   final _cartList = <ShoppingCartEntity>[].obs;

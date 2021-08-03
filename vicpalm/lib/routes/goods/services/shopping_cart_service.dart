@@ -35,7 +35,7 @@ mixin ShoppingCartService {
     }
   }
 
-  ///删除购物车
+  ///更新购物车数量
   Future<void> upShoppingCartNum(
     String userId,
     String cartCode,
