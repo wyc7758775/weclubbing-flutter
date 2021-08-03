@@ -13,7 +13,7 @@ class shareListType {
   shareListType({required this.icon, required this.text});
 }
 
-/// 名片-item
+/// 名片-itemmanagement
 class CardItemPage extends StatefulWidget {
   /// 构造函数
   CardItemPage({

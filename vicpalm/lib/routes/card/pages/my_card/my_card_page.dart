@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controlle
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/management_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/staggered_item_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
@@ -32,9 +33,38 @@ class _MyCartPageState extends State<MyCartPage>
 
   late Future<void> Function() cancels;
 
+  final _scrollController = ScrollController();
+
+  bool isLoading = false;
+
   @override
   void initState() {
     super.initState();
+
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+              _scrollController.position.maxScrollExtent - 100 &&
+          !isLoading) {
+        isLoading = true;
+        _myCardController.getMyCards(_myCardController.cardDataList.length + 1);
+      }
+    });
+
+    Future.delayed(Duration.zero, () {
+      _myCardController
+          .getMyCards(_myCardController.cardDataList.length)
+          .then((value) {
+        isLoading = false;
+      });
+    });
+  }
+
+  Future<bool> _refresh() async {
+    isLoading = true;
+    await _myCardController.getMyCards(0).then((value) {
+      isLoading = false;
+    });
+    return true;
   }
 
   /// 获取直播列表
@@ -241,6 +271,7 @@ class _MyCartPageState extends State<MyCartPage>
             child: DSTouchable(
               onPress: () {
                 _myCardController.handleReset();
+                _myCardController.handleRefreshList();
               },
               child: Container(
                 alignment: Alignment.center,
@@ -254,6 +285,7 @@ class _MyCartPageState extends State<MyCartPage>
               onPress: () {
                 if (cancels != null) {
                   cancels();
+                  _myCardController.handleRefreshList();
                 }
               },
               child: Container(
@@ -359,7 +391,6 @@ class _MyCartPageState extends State<MyCartPage>
   }
 
   Widget _itemBuilder(GetMyCardResponseData? item, int index) {
-    // if (index == 0) return _getLiveBroadcastList();
     return Container(
       margin: const EdgeInsets.only(
         top: 12,
@@ -428,13 +459,59 @@ class _MyCartPageState extends State<MyCartPage>
             ),
           ),
           Expanded(
-            child: DSList<GetMyCardResponseData>.list(
-              frameRendering: false,
-              cacheable: false,
-              requestNetworkData: _myCardController.getMyCards,
-              itemBuilder: _itemBuilder,
+            // child: DSList<GetMyCardResponseData>.list(
+            //   listController: _myCardController.getMyCardDsListController,
+            //   frameRendering: false,
+            //   cacheable: false,
+            //   requestNetworkData: _myCardController.getMyCards,
+            //   itemBuilder: _itemBuilder,
+            // ),
+            child: RefreshIndicator(
+              color: DSColors.primaryColor,
+              onRefresh: _refresh,
+              child: Obx(() {
+                return ListView.builder(
+                  controller: _scrollController,
+                  itemCount: _myCardController.cardDataList.length + 3,
+                  itemBuilder: (BuildContext context, int index) {
+                    if (index == 0) {
+                      return _getLiveBroadcastList();
+                    } else if (index == 1) {
+                      return Container(
+                        margin: const EdgeInsets.only(
+                          left: 16,
+                          right: 16,
+                        ),
+                        child: ManagementCardPage(),
+                      );
+                    } else if (index ==
+                        _myCardController.cardDataList.length + 2) {
+                      return Obx(
+                        () {
+                          return Container(
+                            height: 50,
+                            child: Center(
+                              child: DSText(
+                                data: _myCardController.loadingState == 0
+                                    ? "正在加载..."
+                                    : _myCardController.loadingState == 1
+                                        ? "已加载完毕"
+                                        : "没有数据",
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    } else {
+                      final GetMyCardResponseData item =
+                          _myCardController.cardDataList[index - 2];
+                      return _itemBuilder(item, index);
+                    }
+                  },
+                );
+              }),
             ),
-          )
+          ),
         ],
       ),
     );

@@ -14,6 +14,25 @@ class MyCardController extends GetxController with CardService {
 
   final _myCardRepository = MyCardRepository();
 
+  /// 名片列表DSList控制器
+  final getMyCardDsListController = DSListController<GetMyCardResponseData>();
+
+  final _cardDataList = <GetMyCardResponseData>[].obs;
+
+  ///
+  List<GetMyCardResponseData> get cardDataList => _cardDataList;
+
+  /// 翻页状态  0,正在加载,1,加载完毕,2,没有数据
+  final _loadingState = 0.obs;
+
+  ///
+  int get loadingState => _loadingState.value;
+
+  ///
+  set loadingState(int value) {
+    _loadingState(value);
+  }
+
   ///
   List filterList = <dynamic>[
     {
@@ -120,11 +139,13 @@ class MyCardController extends GetxController with CardService {
 
   /// 修改数组下标
   void changeFilterTitle(int index, int sort) {
+    /// 点击的下标为2时使用其他方法
     if (currentFilterIndex == 2) {
       filterLists[index]["index"] = sort;
       filterLists.assignAll(filterLists.toList());
     } else {
       filterList[index]["index"] = sort;
+      handleRefreshList();
     }
   }
 
@@ -134,6 +155,11 @@ class MyCardController extends GetxController with CardService {
       filterLists[i]["index"] = -1;
       filterLists.assignAll(filterLists.toList());
     }
+  }
+
+  /// 刷新列表
+  void handleRefreshList() {
+    getMyCardDsListController.refresh();
   }
 
   /// 跳转到数据分析
@@ -152,15 +178,59 @@ class MyCardController extends GetxController with CardService {
     Get.toNamed<dynamic>(CardPageKeys.festival);
   }
 
+  /// 提取参数
+  String handleExtractParameters({required List list, required int index}) {
+    return list[index]["index"] == -1
+        ? ""
+        : list[index]["dataList"][list[index]["index"]]["params"].toString();
+  }
+
   /// 获取名片列表
   Future<DSListRequestNetworkResult<GetMyCardResponseData>> getMyCards(
-      int index) async {
+    int index,
+  ) async {
     const int limit = 20;
     final int skip = (index - 1) * limit;
 
+    if (index == 0) {
+      _cardDataList.clear();
+      loadingState = 0;
+    }
+
+    /// 排序（time按时间排序，hot按热度排序，attention按常用频率排序
+    final String orderBy = handleExtractParameters(list: filterList, index: 0);
+
+    /// 名片模板
+    final String styleType =
+        handleExtractParameters(list: filterLists, index: 0);
+
+    /// 名片角色
+    final String role = handleExtractParameters(list: filterLists, index: 1);
+
+    /// 商家级别,merchant为基础，channel为品牌，ultimate为旗舰
+    final String level = handleExtractParameters(list: filterLists, index: 2);
+
     try {
       final result = await getMyCardsByFilter(
-          skip: skip.toString(), limit: limit.toString());
+        tagCode: "",
+        orderBy: orderBy,
+        styleType: styleType,
+        role: role,
+        skip: index.toString(),
+        limit: limit.toString(),
+        level: level,
+      );
+
+      if (result.isEmpty && index == 1) {
+        loadingState = 2;
+      } else if (result.isEmpty && index > 1) {
+        loadingState = 1;
+      } else {
+        loadingState = 0;
+      }
+
+      _cardDataList.addAll(result);
+
       return DSListRequestNetworkResult<GetMyCardResponseData>(data: result);
     } catch (error, stackTrace) {
       Logger().debug(
