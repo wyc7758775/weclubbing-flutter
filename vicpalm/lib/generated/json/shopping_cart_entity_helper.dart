@@ -1,143 +1,150 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 
 shoppingCartEntityFromJson(ShoppingCartEntity data, Map<String, dynamic> json) {
-	if (json['storeCode'] != null) {
-		data.storeCode = json['storeCode'].toString();
-	}
-	if (json['storeName'] != null) {
-		data.storeName = json['storeName'].toString();
-	}
-	if (json['storePic'] != null) {
-		data.storePic = json['storePic'].toString();
-	}
-	if (json['count'] != null) {
-		data.count = json['count'] is String
-				? int.tryParse(json['count'])
-				: json['count'].toInt();
-	}
-	if (json['items'] != null) {
-		data.items = (json['items'] as List).map((v) => ShoppingCartItems().fromJson(v)).toList();
-	}
-	if (json['isChoose'] != null) {
-		data.isChoose = json['isChoose'];
-	}
-	return data;
+  if (json['storeCode'] != null) {
+    data.storeCode = json['storeCode'].toString();
+  }
+  if (json['storeName'] != null) {
+    data.storeName = json['storeName'].toString();
+  }
+  if (json['storePic'] != null) {
+    data.storePic = json['storePic'].toString();
+  }
+  if (json['count'] != null) {
+    data.count = json['count'] is String
+        ? int.tryParse(json['count'])
+        : json['count'].toInt();
+  }
+  if (json['items'] != null) {
+    data.items = (json['items'] as List)
+        .map((v) => ShoppingCartItems().fromJson(v))
+        .toList();
+  }
+  if (json['isChoose'] != null) {
+    data.isChoose = json['isChoose'];
+  }
+  return data;
 }
 
 Map<String, dynamic> shoppingCartEntityToJson(ShoppingCartEntity entity) {
-	final Map<String, dynamic> data = new Map<String, dynamic>();
-	data['storeCode'] = entity.storeCode;
-	data['storeName'] = entity.storeName;
-	data['storePic'] = entity.storePic;
-	data['count'] = entity.count;
-	data['items'] =  entity.items.map((v) => v.toJson()).toList();
-	data['isChoose'] = entity.isChoose;
-	return data;
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['storeCode'] = entity.storeCode;
+  data['storeName'] = entity.storeName;
+  data['storePic'] = entity.storePic;
+  data['count'] = entity.count;
+  data['items'] = entity.items.map((v) => v.toJson()).toList();
+  data['isChoose'] = entity.isChoose;
+  return data;
 }
 
 shoppingCartItemsFromJson(ShoppingCartItems data, Map<String, dynamic> json) {
-	if (json['id'] != null) {
-		data.id = json['id'].toString();
-	}
-	if (json['code'] != null) {
-		data.code = json['code'].toString();
-	}
-	if (json['onshelfCode'] != null) {
-		data.onshelfCode = json['onshelfCode'].toString();
-	}
-	if (json['eventName'] != null) {
-		data.eventName = json['eventName'].toString();
-	}
-	if (json['eventCode'] != null) {
-		data.eventCode = json['eventCode'].toString();
-	}
-	if (json['eventFileJson'] != null) {
-		data.eventFileJson = json['eventFileJson'].toString();
-	}
-	if (json['typeCode'] != null) {
-		data.typeCode = json['typeCode'].toString();
-	}
-	if (json['productTypeCode'] != null) {
-		data.productTypeCode = json['productTypeCode'].toString();
-	}
-	if (json['eventAddress'] != null) {
-		data.eventAddress = json['eventAddress'].toString();
-	}
-	if (json['price'] != null) {
-		data.price = json['price'] is String
-				? int.tryParse(json['price'])
-				: json['price'].toInt();
-	}
-	if (json['skuProperties'] != null) {
-		data.skuProperties = json['skuProperties'].toString();
-	}
-	if (json['num'] != null) {
-		data.num = json['num'].toString();
-	}
-	if (json['skuName'] != null) {
-		data.skuName = json['skuName'].toString();
-	}
-	if (json['status'] != null) {
-		data.status = json['status'] is String
-				? int.tryParse(json['status'])
-				: json['status'].toInt();
-	}
-	if (json['stock'] != null) {
-		data.stock = json['stock'] is String
-				? int.tryParse(json['stock'])
-				: json['stock'].toInt();
-	}
-	if (json['addressType'] != null) {
-		data.addressType = json['addressType'].toString();
-	}
-	if (json['productCode'] != null) {
-		data.productCode = json['productCode'].toString();
-	}
-	if (json['numPerUser'] != null) {
-		data.numPerUser = json['numPerUser'] is String
-				? int.tryParse(json['numPerUser'])
-				: json['numPerUser'].toInt();
-	}
-	if (json['autoFinishTime'] != null) {
-		data.autoFinishTime = json['autoFinishTime'] is String
-				? int.tryParse(json['autoFinishTime'])
-				: json['autoFinishTime'].toInt();
-	}
-	if (json['productTypeCodeName'] != null) {
-		data.productTypeCodeName = json['productTypeCodeName'].toString();
-	}
-	if (json['typeName'] != null) {
-		data.typeName = json['typeName'].toString();
-	}
-	if (json['isChoose'] != null) {
-		data.isChoose = json['isChoose'];
-	}
-	return data;
+  if (json['id'] != null) {
+    data.id = json['id'].toString();
+  }
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['onshelfCode'] != null) {
+    data.onshelfCode = json['onshelfCode'].toString();
+  }
+  if (json['eventName'] != null) {
+    data.eventName = json['eventName'].toString();
+  }
+  if (json['eventCode'] != null) {
+    data.eventCode = json['eventCode'].toString();
+  }
+  if (json['eventFileJson'] != null) {
+    data.eventFileJson = json['eventFileJson'].toString();
+  }
+  if (json['typeCode'] != null) {
+    data.typeCode = json['typeCode'].toString();
+  }
+  if (json['productTypeCode'] != null) {
+    data.productTypeCode = json['productTypeCode'].toString();
+  }
+  if (json['eventAddress'] != null) {
+    data.eventAddress = json['eventAddress'].toString();
+  }
+  if (json['price'] != null) {
+    data.price = json['price'] is String
+        ? int.tryParse(json['price'])
+        : json['price'].toInt();
+  }
+  if (json['skuProperties'] != null) {
+    data.skuProperties = json['skuProperties'].toString();
+  }
+  if (json['num'] != null) {
+    data.num = json['num'].toString();
+  }
+  if (json['skuName'] != null) {
+    data.skuName = json['skuName'].toString();
+  }
+  if (json['status'] != null) {
+    data.status = json['status'] is String
+        ? int.tryParse(json['status'])
+        : json['status'].toInt();
+  }
+  if (json['stock'] != null) {
+    data.stock = json['stock'] is String
+        ? int.tryParse(json['stock'])
+        : json['stock'].toInt();
+  }
+  if (json['addressType'] != null) {
+    data.addressType = json['addressType'].toString();
+  }
+  if (json['productCode'] != null) {
+    data.productCode = json['productCode'].toString();
+  }
+  if (json['numPerUser'] != null) {
+    data.numPerUser = json['numPerUser'] is String
+        ? int.tryParse(json['numPerUser'])
+        : json['numPerUser'].toInt();
+  }
+  if (json['autoFinishTime'] != null) {
+    data.autoFinishTime = json['autoFinishTime'] is String
+        ? int.tryParse(json['autoFinishTime'])
+        : json['autoFinishTime'].toInt();
+  }
+  if (json['coupons'] != null) {
+    data.coupons =
+        (json['coupons'] as List).map((v) => v).toList().cast<dynamic>();
+  }
+  if (json['productTypeCodeName'] != null) {
+    data.productTypeCodeName = json['productTypeCodeName'].toString();
+  }
+  if (json['typeName'] != null) {
+    data.typeName = json['typeName'].toString();
+  }
+  if (json['isChoose'] != null) {
+    data.isChoose = json['isChoose'];
+  }
+  return data;
 }
 
 Map<String, dynamic> shoppingCartItemsToJson(ShoppingCartItems entity) {
-	final Map<String, dynamic> data = new Map<String, dynamic>();
-	data['id'] = entity.id;
-	data['code'] = entity.code;
-	data['onshelfCode'] = entity.onshelfCode;
-	data['eventName'] = entity.eventName;
-	data['eventCode'] = entity.eventCode;
-	data['eventFileJson'] = entity.eventFileJson;
-	data['typeCode'] = entity.typeCode;
-	data['productTypeCode'] = entity.productTypeCode;
-	data['eventAddress'] = entity.eventAddress;
-	data['price'] = entity.price;
-	data['skuProperties'] = entity.skuProperties;
-	data['num'] = entity.num;
-	data['skuName'] = entity.skuName;
-	data['status'] = entity.status;
-	data['stock'] = entity.stock;
-	data['addressType'] = entity.addressType;
-	data['productCode'] = entity.productCode;
-	data['numPerUser'] = entity.numPerUser;
-	data['autoFinishTime'] = entity.autoFinishTime;
-	data['productTypeCodeName'] = entity.productTypeCodeName;
-	data['typeName'] = entity.typeName;
-	data['isChoose'] = entity.isChoose;
-	return data;
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['id'] = entity.id;
+  data['code'] = entity.code;
+  data['onshelfCode'] = entity.onshelfCode;
+  data['eventName'] = entity.eventName;
+  data['eventCode'] = entity.eventCode;
+  data['eventFileJson'] = entity.eventFileJson;
+  data['typeCode'] = entity.typeCode;
+  data['productTypeCode'] = entity.productTypeCode;
+  data['eventAddress'] = entity.eventAddress;
+  data['price'] = entity.price;
+  data['skuProperties'] = entity.skuProperties;
+  data['num'] = entity.num;
+  data['skuName'] = entity.skuName;
+  data['status'] = entity.status;
+  data['stock'] = entity.stock;
+  data['addressType'] = entity.addressType;
+  data['productCode'] = entity.productCode;
+  data['numPerUser'] = entity.numPerUser;
+  data['autoFinishTime'] = entity.autoFinishTime;
+  data['coupons'] = entity.coupons;
+  data['productTypeCodeName'] = entity.productTypeCodeName;
+  data['typeName'] = entity.typeName;
+  data['isChoose'] = entity.isChoose;
+  return data;
 }
