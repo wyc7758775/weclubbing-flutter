@@ -63,7 +63,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
     /// 商品编号
     _goodsCode = Get.parameters["code"] == null ? "" : Get.parameters["code"]!;
-    _goodsCode = "1635727131463109155";
+    // _goodsCode = "1635727131463109155";
     // _goodsCode = "1635927104127109997";
 
     if (_goodsCode.isEmpty) {
@@ -676,7 +676,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       ),
                     ),
                     DSTouchable(
-                      onPress: () {},
+                      onPress: () {
+                        _goodsController.collection(_goodsCode);
+                      },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -983,6 +985,19 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 color: DSColors.white,
               ),
               child: DSTouchable(
+                onPress: () {
+                  _goodsController
+                      .addShoppingCart(
+                          _goodsCode,
+                          chooseSpec["properties"].toString(),
+                          chooseSpec["onshelfCode"].toString(),
+                          buyNum.value)
+                      .then((value) {
+                    if (value) {
+                      Navigator.pop(context);
+                    }
+                  });
+                },
                 child: Container(
                   height: 50,
                   decoration: BoxDecoration(

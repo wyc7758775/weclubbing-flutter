@@ -35,6 +35,22 @@ class OrderMakeController extends GetxController {
 
   ///赋值
   set chooseList(List<ShoppingCartEntity> shoppingCartResponse) {
+    for (final ShoppingCartEntity entity in shoppingCartResponse) {
+      for (final ShoppingCartItems item in entity.items) {
+        if (item.productTypeCode == "logistics") {
+          entity.logisticsItems.add(item);
+        } else if (item.productTypeCode == "service") {
+          entity.serviceItems.add(item);
+        } else if (item.productTypeCode == "virtual") {
+          entity.virtualItems.add(item);
+        } else if (item.productTypeCode == "deposit") {
+          entity.depositItems.add(item);
+        } else if (item.productTypeCode == "fresh") {
+          entity.freshItems.add(item);
+        }
+      }
+    }
+
     _chooseList(shoppingCartResponse);
   }
 }
