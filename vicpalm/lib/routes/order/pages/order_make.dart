@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -11,6 +12,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 @GetXRouteGetPage(name: OrderPageKeys.orderMake, binding: OrderTakeBinding)
+
 /// 下单
 class OrderTake extends StatefulWidget {
   /// 构造
@@ -22,6 +24,7 @@ class OrderTake extends StatefulWidget {
 
 class _OrderTakeState extends State<OrderTake> {
   final _orderTackController = Get.find<OrderMakeController>();
+  final _addressController = Get.find<AddressController>();
 
   @override
   Widget build(BuildContext context) {
@@ -66,58 +69,69 @@ class _OrderTakeState extends State<OrderTake> {
 
   /// 地址
   Widget getAddress() {
-    return Container(
-      padding: const EdgeInsets.only(top: 15, bottom: 15, left: 15, right: 12),
-      decoration: BoxDecoration(
-        color: DSColors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            Icons.location_on_outlined,
-            color: DSColors.primaryColor,
-            size: 20,
-          ),
-          const SizedBox(
-            width: 20,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                DSText(
-                  data: "收货人 13333333333",
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: DSColors.black,
-                      fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: DSText(
-                        data:
-                            "我是很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长很长的地址",
-                        style: TextStyle(color: DSColors.black3, fontSize: 12),
-                      ),
-                    )
-                  ],
-                ),
-              ],
+    return Obx(() {
+      final _address = _addressController.customerChooseAddress;
+
+      /// 收货人
+      final String linkman =
+          "${_address.linkman ?? ""}  ${_address.phone ?? ""}";
+
+      /// 地址
+      final String address = _address.address ?? "";
+      return Container(
+        padding:
+            const EdgeInsets.only(top: 15, bottom: 15, left: 15, right: 12),
+        decoration: BoxDecoration(
+          color: DSColors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.location_on_outlined,
+              color: DSColors.primaryColor,
+              size: 20,
             ),
-          ),
-          Icon(
-            Icons.keyboard_arrow_right,
-            size: 20,
-            color: DSColors.black9,
-          ),
-        ],
-      ),
-    );
+            const SizedBox(
+              width: 20,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DSText(
+                    data: linkman,
+                    style: TextStyle(
+                        fontSize: 14,
+                        color: DSColors.black,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DSText(
+                          data: address,
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 12),
+                        ),
+                      )
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.keyboard_arrow_right,
+              size: 20,
+              color: DSColors.black9,
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   /// 支付方式

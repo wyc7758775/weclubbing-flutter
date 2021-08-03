@@ -15,6 +15,9 @@ class GoodsInfo {
   ///
   int? userStatusOfMerchant;
 
+  /// 商品规格组合
+  Map<String, Map<String, dynamic>>? goodsSpecMap;
+
   /// 序列化
   factory GoodsInfo.fromJson(Map<String, dynamic>? json) {
     final _result = GoodsInfo();

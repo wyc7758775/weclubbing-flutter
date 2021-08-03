@@ -61,7 +61,7 @@ class TagTypeGoods extends StatelessWidget {
         } else {
           fontColor = const Color(0xffFFB74D);
           title = '物流商品';
-          bgColor = const Color.fromARGB(255, 255, 111, 0);
+          bgColor = const Color.fromARGB(25, 255, 255, 111);
         }
         break;
       case 'service':
@@ -74,7 +74,9 @@ class TagTypeGoods extends StatelessWidget {
 
     return DSTagTheme(
       data: DSTagThemeData(
-          color: bgColor, titleStyle: TextStyle(color: fontColor)),
+          color: bgColor,
+          padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+          titleStyle: TextStyle(color: fontColor, fontSize: 10)),
       child: DSTag(
         title: title,
         isFold: false,
@@ -93,7 +95,6 @@ class TagTypeGoods extends StatelessWidget {
       'inreward': '名片商城',
       'original': '原价商品'
     };
-
     Color fontColor = const Color.fromARGB(255, 117, 117, 117);
     Color bgColor = const Color.fromARGB(255, 247, 247, 247);
 
@@ -104,7 +105,9 @@ class TagTypeGoods extends StatelessWidget {
 
     return DSTagTheme(
       data: DSTagThemeData(
-          color: bgColor, titleStyle: TextStyle(color: fontColor)),
+          color: bgColor,
+          padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+          titleStyle: TextStyle(color: fontColor, fontSize: 10)),
       child: DSTag(
         title: titleName[goodsPay]!,
         isFold: false,

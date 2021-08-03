@@ -1,11 +1,10 @@
-import 'package:dio/dio.dart';
-import 'package:retrofit/retrofit.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
 
 part 'user_repository.g.dart';
 
@@ -31,4 +30,40 @@ abstract class UserApis {
   /// 用户详情
   @GET("/remote/merchant/info/audit")
   Future<ApiClientResult<MerchantInfoResponseData>> getMerchantInfo();
+
+  /// 用户收藏
+  @GET("/remote/userCollect/page")
+  Future<ApiClientResult<MyCollectionResponseEntity>> getMyCollection([
+    // 类型  不传查全部 企业：company，商品：event,资讯：article，动态：news
+    @Query("type") String? type,
+
+    //关键词
+    @Query("keyword") String? keyword,
+
+    //页码
+    @Query("pageIndex") String? pageIndex,
+
+    //页码
+    @Query("pageLimit") String? pageLimit,
+  ]);
+
+  /// 添加收藏
+  @POST("/remote/userCollect/collect")
+  Future<ApiClientResult<bool>> addCollection({
+    /// 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
+    @Query("contentCode") required String contentCode,
+
+    ///类型。(企业：company，商品：event,资讯：article，动态：news，游记：travelNotes，路线：route，门票：scenic，旅居路线：sojourn_route，旅居优房：sojourn_house，旅居平台攻略：sojourn_raiders)
+    @Query("type") required String type,
+  });
+
+  /// 取消收藏
+  @POST("/remote/userCollect/cancelCollect")
+  Future<ApiClientResult<bool>> cancelCollection({
+    /// 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
+    @Query("contentCode") required String contentCode,
+
+    ///类型。(企业：company，商品：event,资讯：article，动态：news，游记：travelNotes，路线：route，门票：scenic，旅居路线：sojourn_route，旅居优房：sojourn_house，旅居平台攻略：sojourn_raiders)
+    @Query("type") required String type,
+  });
 }

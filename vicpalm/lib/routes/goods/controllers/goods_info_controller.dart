@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 控制器
@@ -10,9 +11,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   GoodsInfoController();
 
   /// 初始化
-  Future<void> init() async {
-    getGoodsInfoFromRemote("20557259367951091410");
-  }
+  Future<void> init() async {}
 
   /// 初始化
   @override
@@ -150,5 +149,12 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   ///去地址管理
   void toReceivingAddressPage() {
     Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
+  }
+
+  /// 收藏
+  void collection(String contentCode) {
+    Get.find<UserCollectionController>()
+        .addCollection(contentCode, CollectionType.event);
+    // Get.find<UserCollectionController>().cancelCollection(contentCode, CollectionType.event);
   }
 }

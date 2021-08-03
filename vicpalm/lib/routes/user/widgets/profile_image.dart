@@ -1,8 +1,6 @@
-import 'package:com_weclubbing_vicpalm/routes/goods/pages/shopping_cart.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 /// 企业和用户头像
 class ProfileImage extends StatelessWidget {
@@ -18,7 +16,7 @@ class ProfileImage extends StatelessWidget {
 
   /// height
   final double? height;
-
+  // todo: 天骄替换src == '' 或者为空的时候的占位图标
   @override
   Widget build(BuildContext context) {
     return DSTouchable(

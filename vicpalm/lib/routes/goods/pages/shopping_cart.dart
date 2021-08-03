@@ -21,7 +21,7 @@ class ShoppingCart extends StatefulWidget {
 
 class _ShoppingCartState extends State<ShoppingCart> {
   ///控制器
-  final _shoppingCartController = Get.put(ShoppingCartController());
+  final _shoppingCartController = Get.find<ShoppingCartController>();
 
   ///sku文字样式
   TextStyle _skuTextStyle() => TextStyle(fontSize: 10, color: DSColors.black);
@@ -29,6 +29,16 @@ class _ShoppingCartState extends State<ShoppingCart> {
   ///价格文字样式  不知道什么颜色 先用红色顶着先
   TextStyle _priceTextStyle() =>
       const TextStyle(fontSize: 12, color: Color(0xDFF44336));
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    Future.delayed(Duration.zero, () {
+      _shoppingCartController.shoppingCartDataList();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -330,10 +340,13 @@ class _ShoppingCartState extends State<ShoppingCart> {
                       Row(
                         children: [
                           const SizedBox(width: 10),
-                          DSText(
-                            data: _shoppingCartController
-                                .cartList[index].items[i].skuName,
-                            style: _skuTextStyle(),
+                          Flexible(
+                            child: DSText(
+                              overflow: TextOverflow.ellipsis,
+                              data: _shoppingCartController
+                                  .cartList[index].items[i].skuName,
+                              style: _skuTextStyle(),
+                            ),
                           ),
                         ],
                       ),
