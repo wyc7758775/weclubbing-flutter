@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 
 /// 控制器
 class OrderMakeController extends GetxController {
@@ -24,5 +25,16 @@ class OrderMakeController extends GetxController {
   /// 是否使用会员卡充值抵扣
   set useDiscount(bool value) {
     _useDiscount(value);
+  }
+
+  ///购物车信息
+  final _chooseList = <ShoppingCartEntity>[].obs;
+
+  ///取值
+  List<ShoppingCartEntity> get chooseList => _chooseList;
+
+  ///赋值
+  set chooseList(List<ShoppingCartEntity> shoppingCartResponse) {
+    _chooseList(shoppingCartResponse);
   }
 }
