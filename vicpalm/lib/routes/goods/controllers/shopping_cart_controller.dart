@@ -2,7 +2,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -61,14 +60,22 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///初始化
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
+    final boole = await addShoppingCart(
+        '1635727107018240823', 'default=默认', '1635727107018240962', 1);
     init();
   }
 
   /// 初始化
   Future<void> init() async {
-    //  DSToast.show(text: '加载中...', type: DSToastType.loading);
+    // await shoppingCartDataList();
+  }
+
+  ///初始化选择列表
+
+  ///刷新购物车列表
+  Future<void> shoppingCartDataList() async {
     _dataList.clear();
 
     ///初始化购物车
@@ -122,11 +129,19 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///立即结算
   void pay() {
-    // DSToast.show(text: '${howMuch()}');
-    Get.toNamed<dynamic>(
-      OrderPageKeys.orderMake,
-    );
-    // print('立即结算');
+    for (int i = 0; i < _dataList.length; i++) {
+      final a = _dataList[i]['list']! as List;
+      for (int j = 0; j < a.length; j++) {
+        final Map<String, Object> map = _dataList[i];
+        final List itemTag = map['list']! as List;
+        final List item = map['items']! as List;
+        // if (itemTag[j] as bool) {
+        //   final ShoppingCartItems items = item[j]! as ShoppingCartItems;
+        //
+        // }
+        // print();
+      }
+    }
   }
 
   ///计算金额

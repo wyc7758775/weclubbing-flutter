@@ -47,4 +47,40 @@ mixin ShoppingCartService {
       Logger().debug(e);
     }
   }
+
+  ///添加购物车
+  //onshelfCode上架code
+  // eventCode活动code
+  // num  添加数量数量
+  // kuPropertiessku特征码例如： default=默认
+  Future<bool> addShoppingCart(
+      String eventCode, String skuProperties, String onshelfCode, int num,
+      {String? address,
+      String? phone,
+      String? linkman,
+      String? customerOrderMemo,
+      String? refUserCode,
+      String? startDeliveryTime,
+      String? endDeliveryTime}) async {
+    bool result = true;
+    try {
+      final _result = await _shoppingCartRepository.addCart(
+        eventCode,
+        skuProperties,
+        onshelfCode,
+        num,
+        address: address,
+        phone: phone,
+        linkman: linkman,
+        customerOrderMemo: customerOrderMemo,
+        refUserCode: refUserCode,
+        startDeliveryTime: startDeliveryTime,
+        endDeliveryTime: endDeliveryTime,
+      );
+      result = _result.result;
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return result;
+  }
 }
