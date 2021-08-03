@@ -494,57 +494,67 @@ class _CollectionItemState extends State<CollectionItem> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Column(
-                                      children: [
-                                        Container(
-                                          margin:
-                                              const EdgeInsets.only(bottom: 8),
-                                          width: 30,
-                                          height: 30,
-                                          decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: DSColors.white),
-                                          child: Center(
-                                            child: DSIcon(
-                                              icon: Iconfont.iconShareBack,
-                                              size: 15,
-                                              color: DSColors.black3,
+                                    DSTouchable(
+                                      onPress: () {
+                                        ///分享
+                                      },
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                                bottom: 8),
+                                            width: 30,
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: DSColors.white),
+                                            child: Center(
+                                              child: DSIcon(
+                                                icon: Iconfont.iconShareBack,
+                                                size: 15,
+                                                color: DSColors.black3,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        DSText(
-                                          data: "分享",
-                                          style: TextStyle(
-                                              color: DSColors.white,
-                                              fontSize: 8),
-                                        ),
-                                      ],
+                                          DSText(
+                                            data: "分享",
+                                            style: TextStyle(
+                                                color: DSColors.white,
+                                                fontSize: 8),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    Column(
-                                      children: [
-                                        Container(
-                                          margin:
-                                              const EdgeInsets.only(bottom: 8),
-                                          width: 30,
-                                          height: 30,
-                                          decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: DSColors.white),
-                                          child: Center(
-                                            child: DSIcon(
-                                              icon: Icons.delete_outline,
-                                              size: 15,
-                                              color: DSColors.black3,
+                                    DSTouchable(
+                                      onPress: () {
+                                        widget.delBack();
+                                      },
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                                bottom: 8),
+                                            width: 30,
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: DSColors.white),
+                                            child: Center(
+                                              child: DSIcon(
+                                                icon: Icons.delete_outline,
+                                                size: 15,
+                                                color: DSColors.black3,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        DSText(
-                                          data: "删除收藏",
-                                          style: TextStyle(
-                                              color: DSColors.white,
-                                              fontSize: 8),
-                                        ),
-                                      ],
+                                          DSText(
+                                            data: "删除收藏",
+                                            style: TextStyle(
+                                                color: DSColors.white,
+                                                fontSize: 8),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                     DSTouchable(
                                       onPress: () {
@@ -597,6 +607,7 @@ class _CollectionItemState extends State<CollectionItem> {
               return DSTouchable(
                 onPress: () {
                   check = !check;
+                  widget.onChange(check);
                   setState(() {});
                 },
                 child: Container(
