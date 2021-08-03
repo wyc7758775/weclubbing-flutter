@@ -73,6 +73,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_res
 import 'package:com_weclubbing_vicpalm/generated/json/add_card_signature_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_request_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/wb_get_clerk_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
@@ -382,6 +384,9 @@ class JsonConvert<T> {
       case GetAdvertListRequestEntity:
         return getAdvertListRequestEntityFromJson(
             data as GetAdvertListRequestEntity, json) as T;
+      case WbGetClerkListResponseData:
+        return wbGetClerkListResponseDataFromJson(
+            data as WbGetClerkListResponseData, json) as T;
       case GetRecommendMerchantListResponseData:
         return getRecommendMerchantListResponseDataFromJson(
             data as GetRecommendMerchantListResponseData, json) as T;
@@ -717,6 +722,9 @@ class JsonConvert<T> {
       case GetAdvertListRequestEntity:
         return getAdvertListRequestEntityToJson(
             data as GetAdvertListRequestEntity);
+      case WbGetClerkListResponseData:
+        return wbGetClerkListResponseDataToJson(
+            data as WbGetClerkListResponseData);
       case GetRecommendMerchantListResponseData:
         return getRecommendMerchantListResponseDataToJson(
             data as GetRecommendMerchantListResponseData);
@@ -1072,6 +1080,9 @@ class JsonConvert<T> {
     }
     if (type == (GetAdvertListRequestEntity).toString()) {
       return GetAdvertListRequestEntity().fromJson(json);
+    }
+    if (type == (WbGetClerkListResponseData).toString()) {
+      return WbGetClerkListResponseData().fromJson(json);
     }
     if (type == (GetRecommendMerchantListResponseData).toString()) {
       return GetRecommendMerchantListResponseData().fromJson(json);
@@ -1712,6 +1723,12 @@ class JsonConvert<T> {
       return data
           .map<GetAdvertListRequestEntity>(
               (e) => GetAdvertListRequestEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<WbGetClerkListResponseData>[] is M) {
+      return data
+          .map<WbGetClerkListResponseData>(
+              (e) => WbGetClerkListResponseData().fromJson(e))
           .toList() as M;
     }
     if (<GetRecommendMerchantListResponseData>[] is M) {

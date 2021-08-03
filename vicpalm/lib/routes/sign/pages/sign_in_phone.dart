@@ -34,7 +34,7 @@ class SignInPhonePage extends GetView<SignController> {
   /// 登录
   void signIn() {
     if (!_signController.isSignIn) {
-      _signController.signInWithUsernameAndPassword(
+      _signController.signIn(
         _phone,
         _password,
       );
@@ -56,162 +56,174 @@ class SignInPhonePage extends GetView<SignController> {
     Get.back<dynamic>();
   }
 
+  /// 跳转注册页面
+  void registerPage() {
+    Get.toNamed<dynamic>(SignPageKeys.signInPhoneRegister);
+  }
+
+  /// 跳转注册页面
+  void signWechatPage() {
+    Get.toNamed<dynamic>(SignPageKeys.signInWechat);
+  }
+
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset:false,
+        resizeToAvoidBottomInset: false,
         appBar: DSNavBar(
-        title:DSText(
-            type: DSTextType.title1,
-            style: TextStyle(
-                  color: DSColors.black,
+          title: DSText(
+              type: DSTextType.title1,
+              style: TextStyle(
+                color: DSColors.black,
               ),
-              data:'手机登录'
-          ),
-      ),
-      body: Stack(
-        alignment: Alignment.center,
-        children:[
+              data: '手机登录'),
+        ),
+        body: Stack(alignment: Alignment.center, children: [
           Container(
             child: Flex(
               direction: Axis.vertical,
-                children: [
-                  Container(
-                    height: (MediaQuery.of(context).size.height - 350)*0.3,
-                  ),
-                  Container(
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child:Padding(
-                                    padding: const EdgeInsets.only(left: 28,bottom: 32),
-                                    child:DSText(
-                                        style:TextStyle(
-                                          color: DSColors.black,
-                                          fontWeight: CustomTheme.fontWeightBold,
-                                          fontSize: CustomTheme.fontSize15,
-                                        ),
-                                        data:"手机登录") ,
+              children: [
+                Container(
+                  height: (MediaQuery.of(context).size.height - 350) * 0.3,
+                ),
+                Container(
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Row(children: <Widget>[
+                          Expanded(
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.only(left: 28, bottom: 32),
+                              child: DSText(
+                                  style: TextStyle(
+                                    color: DSColors.black,
+                                    fontWeight: CustomTheme.fontWeightBold,
+                                    fontSize: CustomTheme.fontSize15,
                                   ),
-                                )
-                              ]
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 16,right:16),
-                            child: DSFieldTheme(
-                              data: DSFieldThemeData(),
-                              child: DSField(
-                                value: _phone,
-                                hint: '请输入手机号码',
-                                maxLength: 11,
-                                change: (v) => _phone = v,
-                              ),
+                                  data: "手机登录"),
+                            ),
+                          )
+                        ]),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 16, right: 16),
+                          child: DSFieldTheme(
+                            data: DSFieldThemeData(),
+                            child: DSField(
+                              value: _phone,
+                              hint: '请输入手机号码',
+                              maxLength: 11,
+                              change: (v) => _phone = v,
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 16,right:16,top:16),
-                            child: DSFieldTheme(
-                              data: DSFieldThemeData(),
-                              child: DSField(
-                                //type: DSFieldType.passwordRect,
-                                value: _password,
-                                hint: '请输入账号密码',
-                                maxLength: 11,
-                                change: (v) => _password = v,
-                              ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              left: 16, right: 16, top: 16),
+                          child: DSFieldTheme(
+                            data: DSFieldThemeData(),
+                            child: DSField(
+                              //type: DSFieldType.passwordRect,
+                              value: _password,
+                              hint: '请输入账号密码',
+                              maxLength: 11,
+                              change: (v) => _password = v,
                             ),
                           ),
-                          Row(
-                              children: <Widget>[
-                                const Expanded(
-                                    child:Text('')
+                        ),
+                        Row(children: <Widget>[
+                          const Expanded(child: Text('')),
+                          Padding(
+                            padding:
+                                const EdgeInsets.only(right: 16, bottom: 48),
+                            child: DSText(
+                                style: TextStyle(
+                                  color: DSColors.color_858C96,
+                                  fontSize: CustomTheme.fontSize13,
                                 ),
+                                data: "忘记密码？"),
+                          ),
+                        ]),
+                        Row(children: <Widget>[
+                          Expanded(
+                              child: Padding(
+                            padding: const EdgeInsets.only(left: 16, right: 16),
+                            child: DSButton(
+                              onPress: signIn,
+                              size: DSButtonSize.large,
+                              mainAxisSize: MainAxisSize.max,
+                              type: DSButtonType.primary,
+                              child: Obx(
+                                () => Text(
+                                  // 'sign_in'.tr,
+                                  (_signController.isSignIn &&
+                                          _userController.userInfo.id != null
+                                      ? _userController.userInfo.nickname
+                                      : 'sign_in'.tr)!,
+                                ),
+                              ),
+                            ),
+                          ))
+                        ]),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: DSTouchable(
+                            onPress: registerPage,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                DSText(
+                                    style: TextStyle(color: DSColors.black),
+                                    data: '没有账户？'),
                                 Padding(
-                                  padding: const EdgeInsets.only(right: 16,bottom: 48),
-                                  child:DSText(
-                                      style:TextStyle(
-                                        color: DSColors.color_858C96,
-                                        fontSize: CustomTheme.fontSize13,
-                                      ),
-                                      data:"忘记密码？") ,
-                                ),
-                              ]
-                          ),
-                          Row(
-                              children: <Widget>[
-                                Expanded(
-                                    child:Padding(
-                                      padding:const EdgeInsets.only(left: 16, right: 16),
-                                      child:DSButton(
-                                        onPress: signIn,
-                                        size: DSButtonSize.large,
-                                        mainAxisSize: MainAxisSize.max,
-                                        type: DSButtonType.primary,
-                                        child: Obx(
-                                              () => Text(
-                                            // 'sign_in'.tr,
-                                            (_signController.isSignIn &&
-                                                _userController.userInfo.id != null
-                                                ? _userController.userInfo.nickname
-                                                : 'sign_in'.tr)!,
-                                          ),
-                                        ),
-                                      ),
-                                    )
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: DSText(
+                                      style: TextStyle(color: DSColors.blue),
+                                      data: "立即注册"),
                                 )
-                              ]
-                          ),
-                          Padding(
-                            padding:const EdgeInsets.only(top: 16),
-                            child:DSTouchable(
-                              onPress: signOut,
-                              child:Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: <Widget>[
-                                  DSText(
-                                      style:TextStyle(color: DSColors.black),
-                                      data:'没有账户？'
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 8),
-                                    child: DSText(
-                                        style:TextStyle(color: DSColors.blue),
-                                        data:"立即注册(暂时用来注销)") ,
-                                  )
-
-                                ],
-                              ),
+                              ],
                             ),
                           ),
-
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-
-                ],
+                ),
+              ],
             ),
           ),
-
           Positioned(
-              bottom: 34,
-              child:
-              Center(
-                child:Column(
+              bottom: 160,
+              child: Center(
+                child: Column(
                   children: <Widget>[
                     DSTouchable(
+                      onPress: signOut,
                       child: DSText(
                           style: TextStyle(
                             color: DSColors.black,
                             fontSize: CustomTheme.fontSize15,
                           ),
-                          data:'其他登录方式'
-                      ),
+                          data: '退出登录'),
+                    )
+                  ],
+                ),
+              )),
+          Positioned(
+              bottom: 34,
+              child: Center(
+                child: Column(
+                  children: <Widget>[
+                    DSTouchable(
+                      onPress: signWechatPage,
+                      child: DSText(
+                          style: TextStyle(
+                            color: DSColors.black,
+                            fontSize: CustomTheme.fontSize15,
+                          ),
+                          data: '其他登录方式'),
                     ),
                     Padding(
                         padding: const EdgeInsets.only(top: 16),
@@ -220,16 +232,10 @@ class SignInPhonePage extends GetView<SignController> {
                               color: DSColors.color_858C96,
                               fontSize: CustomTheme.fontSize10,
                             ),
-                            data:'©2021 VPALM TECHNOLOGY Co.,Ltd.'
-                        )
-                    )
-
+                            data: '©2021 VPALM TECHNOLOGY Co.,Ltd.'))
                   ],
-                ) ,
-              )
-          )
-        ]
-      )
-    );
+                ),
+              ))
+        ]));
   }
 }

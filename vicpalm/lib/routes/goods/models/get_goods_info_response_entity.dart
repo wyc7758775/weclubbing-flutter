@@ -235,10 +235,17 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
 
   ///
   int? discounPriceYuan;
+
+  ///
+  // List<Map>? inRewardEventProduct;
+
+  ///
+  // List<Map>? originalEventProducts;
 }
 
 ///
-class GetGoodsInfoResponseDataRebateEventSales with JsonConvert<GetGoodsInfoResponseDataRebateEventSales>{
+class GetGoodsInfoResponseDataRebateEventSales
+    with JsonConvert<GetGoodsInfoResponseDataRebateEventSales> {
   int? totalNum;
 }
 
@@ -344,7 +351,7 @@ class GetGoodsInfoResponseDataOnshelfOnshelfSkus
   int? priceChanged;
 
   ///
-  // dynamic? url;
+  String? url;
 
   ///
   int? stockLastVer;

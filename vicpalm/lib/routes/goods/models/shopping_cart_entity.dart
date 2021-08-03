@@ -8,7 +8,7 @@ class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
   ///商家名
   late String? storeName;
 
-  ///商家价格
+  ///商家头像
   late String? storePic;
 
   ///商品数量
@@ -16,6 +16,24 @@ class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
 
   ///商品列表
   late List<ShoppingCartItems> items;
+
+  /// 是否选中
+  bool isChoose = false;
+
+  /// 物流商品
+  List<ShoppingCartItems> logisticsItems = [];
+
+  /// 到店商品
+  List<ShoppingCartItems> serviceItems = [];
+
+  /// 虚拟商品
+  List<ShoppingCartItems> virtualItems = [];
+
+  /// 定金商品
+  List<ShoppingCartItems> depositItems = [];
+
+  /// 生鲜商品
+  List<ShoppingCartItems> freshItems = [];
 }
 
 ///商品Item
@@ -78,11 +96,14 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   late int? autoFinishTime;
 
   ///优惠券列表
-  // late List<dynamic>? coupons;
+  late List<dynamic>? coupons;
 
   ///产品类型代码名称  物流 到店
   late String? productTypeCodeName;
 
   ///类型名  玩法全民赚佣
   late String? typeName;
+
+  /// 是否选中
+  bool isChoose = false;
 }

@@ -1,0 +1,19 @@
+---
+author: easemob <sdk@easemob.com>
+dependencies:
+  flutter:
+    sdk: flutter
+description: Easemob IM flutter SDK.
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lint: ^1.5.3
+environment:
+  sdk: '>=2.12.0 <3.0.0'
+flutter:
+  plugin:
+    androidPackage: com.easemob.im_flutter_sdk
+    pluginClass: ImFlutterSdkPlugin
+homepage: http://www.easemob.com/product/im
+name: im_flutter_sdk
+version: 1.0.0

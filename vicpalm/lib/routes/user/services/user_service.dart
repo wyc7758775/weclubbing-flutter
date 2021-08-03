@@ -2,10 +2,12 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
@@ -119,5 +121,71 @@ mixin UserService {
       e.printError();
     }
     return list;
+  }
+
+  /// 添加收藏
+  Future<bool> addCollection(
+    String contentCode,
+    CollectionType type,
+  ) async {
+    bool result = false;
+    try {
+      final _result = await _userRepository.addCollection(
+        contentCode: contentCode,
+        type: type == CollectionType.news
+            ? "news"
+            : type == CollectionType.event
+                ? "event"
+                : type == CollectionType.company
+                    ? "company"
+                    : type == CollectionType.article
+                        ? "article"
+                        : "",
+      );
+      if (_result.isDataValid) {
+        DSToast.show(text: "添加成功");
+        result = _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'addCollection',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return result;
+  }
+
+  /// 取消收藏
+  Future<bool> cancelCollection(
+    String contentCode,
+    CollectionType type,
+  ) async {
+    bool result = false;
+    try {
+      final _result = await _userRepository.cancelCollection(
+        contentCode: contentCode,
+        type: type == CollectionType.news
+            ? "news"
+            : type == CollectionType.event
+                ? "event"
+                : type == CollectionType.company
+                    ? "company"
+                    : type == CollectionType.article
+                        ? "article"
+                        : "",
+      );
+      if (_result.isDataValid) {
+        DSToast.show(text: "取消成功");
+        result = _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cancelCollection',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return result;
   }
 }
