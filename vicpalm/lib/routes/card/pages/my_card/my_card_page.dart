@@ -387,7 +387,11 @@ class _MyCartPageState extends State<MyCartPage>
           print('print 10:57:点击了第 ${index}分享名片');
         },
         onFail: () {
-          print('print 10:57: 删除名片}');
+          DSDialog.show(
+            titleText: '提示',
+            messageText: '是否要删除该名片',
+          );
+          // print('print 10:57: 删除名片}');
         },
         onItem: () {
           // print('print 10:55: 点击了名片}');

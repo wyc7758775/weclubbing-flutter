@@ -25,10 +25,6 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_cache_manager: ^3.0.1
-#  flutter_code_push_next:
-#    git:
-#      path: flutter_code_push_next
-#      url: https://github.com/Waytoon/chimera_flutter_code_push.git
   flutter_easyrefresh: ^2.2.1
   fluwx: ^3.5.0
   gallery_saver:
@@ -39,9 +35,7 @@ dependencies:
   hex: ^0.2.0
   http: ^0.13.3
   im_flutter_sdk:
-    git:
-      ref: flutter2_dev
-      url: https://github.com/easemob/im_flutter_sdk.git
+    path: ../deps/im_flutter_sdk
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
   keframe: ^2.0.1
@@ -77,8 +71,6 @@ dependencies:
     path: ../deps/weclubbing_helper
   weclubbing_storage:
     path: ../deps/weclubbing_storage
-#  wtbase:
-#    path: ./wtbase
 description: com.weclubbing.vicpalm
 dev_dependencies:
   build_runner: ^1.10.13

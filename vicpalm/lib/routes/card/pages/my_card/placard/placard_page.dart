@@ -6,9 +6,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
-import 'package:weclubbing_design/widgets/bubble/bubble.dart';
 import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -96,43 +96,49 @@ class _PlacardPageState extends State<PlacardPage> {
         children: [
           Column(
             children: [
-              Container(
-                height: 45,
-                // color: Colors.orange,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Icon(
-                      Icons.arrow_back_ios,
-                      color: DSColors.white,
-                    ),
-                    DSText(
-                      data: "海报名片",
-                      style: TextStyle(
-                        color: DSColors.white,
-                      ),
-                    ),
-                    Container(),
-                  ],
-                ),
-              ),
+              // Container(
+              //   height: 45,
+              //   // color: Colors.orange,
+              //   child: Row(
+              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //     children: [
+              //       Icon(
+              //         Icons.arrow_back_ios,
+              //         color: DSColors.white,
+              //       ),
+              //       DSText(
+              //         data: "海报名片",
+              //         style: TextStyle(
+              //           color: DSColors.white,
+              //         ),
+              //       ),
+              //       Container(),
+              //     ],
+              //   ),
+              // ),
               Row(
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(
-                      right: 10,
-                    ),
-                    child: Icon(
-                      Icons.arrow_back_ios,
-                      color: Colors.white,
+                  DSTouchable(
+                    onPress: () {
+                      // Navigator.pop(context);
+                      Get.back<dynamic>();
+                    },
+                    child: const Padding(
+                      padding: EdgeInsets.only(
+                        right: 10,
+                      ),
+                      child: Icon(
+                        Icons.arrow_back_ios,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                   peopleView(),
                   Flexible(
                     child: Container(
                       height: 30,
-                      margin: const EdgeInsets.only(
-                        left: 20,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 10,
                       ),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
@@ -158,10 +164,28 @@ class _PlacardPageState extends State<PlacardPage> {
                       ),
                     ),
                   ),
+                  DSTouchable(
+                    onPress: handleEditOrDelete,
+                    child: Container(
+                      padding: EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: Colors.black12,
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: Icon(
+                        Icons.more_horiz,
+                        size: 22,
+                        color: DSColors.white,
+                      ),
+                    ),
+                  ),
                 ],
               ),
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
+                margin: EdgeInsets.only(
+                  top: 10,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
@@ -382,52 +406,50 @@ class _PlacardPageState extends State<PlacardPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // appBar: AppBar(
-      //   // title: Text("海报名片"),
-      //   backgroundColor: Colors.transparent,
-      //   brightness: Brightness.dark,
-      // ),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            child: Column(
-              children: [
-                Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: MediaQuery.of(context).size.width,
-                  fit: BoxFit.cover,
-                ),
-                Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: MediaQuery.of(context).size.width,
-                  fit: BoxFit.cover,
-                ),
-                Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: MediaQuery.of(context).size.width,
-                  fit: BoxFit.cover,
-                ),
-                Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: MediaQuery.of(context).size.width,
-                  fit: BoxFit.cover,
-                ),
-                Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: MediaQuery.of(context).size.width,
-                  fit: BoxFit.cover,
-                ),
-                Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: MediaQuery.of(context).size.width,
-                  fit: BoxFit.cover,
-                ),
-              ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: Stack(
+          children: [
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  Image.network(
+                    CardCommon.imgUrlTwo,
+                    width: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                  ),
+                  Image.network(
+                    CardCommon.imgUrlTwo,
+                    width: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                  ),
+                  Image.network(
+                    CardCommon.imgUrlTwo,
+                    width: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                  ),
+                  Image.network(
+                    CardCommon.imgUrlTwo,
+                    width: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                  ),
+                  Image.network(
+                    CardCommon.imgUrlTwo,
+                    width: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                  ),
+                  Image.network(
+                    CardCommon.imgUrlTwo,
+                    width: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                  ),
+                ],
+              ),
             ),
-          ),
-          operationLayer(),
-        ],
+            operationLayer(),
+          ],
+        ),
       ),
     );
   }

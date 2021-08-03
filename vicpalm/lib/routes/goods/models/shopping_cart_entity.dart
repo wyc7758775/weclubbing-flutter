@@ -8,7 +8,7 @@ class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
   ///商家名
   late String? storeName;
 
-  ///商家价格
+  ///商家头像
   late String? storePic;
 
   ///商品数量
@@ -16,6 +16,9 @@ class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
 
   ///商品列表
   late List<ShoppingCartItems> items;
+
+  /// 是否选中
+  bool isChoose = false;
 }
 
 ///商品Item
@@ -85,4 +88,7 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
 
   ///类型名  玩法全民赚佣
   late String? typeName;
+
+  /// 是否选中
+  bool isChoose = false;
 }

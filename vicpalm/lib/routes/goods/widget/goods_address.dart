@@ -1,0 +1,122 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// 地址
+class GoodsAddress extends GetView<AddressController> {
+  ///
+  const GoodsAddress({Key? key, required this.goods}) : super(key: key);
+
+  ///
+  final GetGoodsInfoResponseData goods;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      /// 收货人
+      final String name = controller.customerChooseAddress.linkman ?? "";
+
+      /// 手机
+      final String phone = controller.customerChooseAddress.phone ?? "";
+
+      /// 地址
+      final String address = controller.customerChooseAddress.address ?? "";
+
+      /// 是否支持退货
+      final _returnAble = goods.product?.returnAble == 1 ? "支持退货退款" : "不支持退货退款";
+
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                DSText(
+                  data: "收货地址",
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: DSColors.black3,
+                  ),
+                ),
+                DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(
+                      AddressPageKeys.receivingAddressPage,
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      DSText(
+                        data: "地址管理",
+                        style: TextStyle(fontSize: 14, color: DSColors.black3),
+                      ),
+                      Icon(
+                        Icons.keyboard_arrow_right,
+                        color: DSColors.black6,
+                        size: 18,
+                      )
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      DSText(
+                        data: name,
+                        style: TextStyle(
+                            color: DSColors.black,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold),
+                      ),
+                      DSText(
+                        data: phone,
+                        style: TextStyle(
+                            color: DSColors.black,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 12,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DSText(
+                          data: address,
+                          style: TextStyle(
+                            color: DSColors.black6,
+                            fontSize: 12,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Row(
+              children: [
+                DSText(
+                  data: _returnAble,
+                  style: TextStyle(fontSize: 14, color: DSColors.black),
+                )
+              ],
+            )
+          ],
+        ),
+      );
+    });
+  }
+}

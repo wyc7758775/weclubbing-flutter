@@ -14,10 +14,7 @@ class GoodsInfoRepository extends _GoodsInfoApis {
   /// 构造
   GoodsInfoRepository() : super(ApiClient());
 
-
-  void get(){
-
-  }
+  void get() {}
 }
 
 /// 用户模块相关接口

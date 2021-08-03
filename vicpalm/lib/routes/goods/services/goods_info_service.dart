@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -22,7 +23,7 @@ mixin GoodsInfoService {
   final _goodsInfoMap = <String, GoodsInfo>{}.obs;
 
   /// 获取商品池
-  Map<String,GoodsInfo> get goodsInfoMap => _goodsInfoMap;
+  Map<String, GoodsInfo> get goodsInfoMap => _goodsInfoMap;
 
   /// 根据 eventCode 获取商品信息
   GoodsInfo? getGoodsInfoByEventCode(String eventCode) {
@@ -94,13 +95,80 @@ mixin GoodsInfoService {
             _userStatusOfMerchant.isDataValid;
         _result = _result.copyWith(result: success, data: _resultData);
 
+        final Map<String, Map<String, dynamic>> specList =
+            <String, Map<String, dynamic>>{};
+        List images = <dynamic>[];
+        if (_resultData.goodsInfo?.fileJson != null) {
+          final Map map =
+              json.decode(_resultData.goodsInfo?.fileJson ?? "") as Map;
+          images = map["illustration"] == null
+              ? <dynamic>[]
+              : map["illustration"] as List;
+        }
+        final String image = images.isNotEmpty ? images[0].toString() : "";
+
+        for (final GetGoodsInfoResponseDataProductSkus productSkus
+            in _resultData.goodsInfo?.product?.skus ?? []) {
+          for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus onShelfSkus
+              in _resultData.goodsInfo?.onshelf?.onshelfSkus ?? []) {
+            if (productSkus.properties == onShelfSkus.properties) {
+              final Map<String, dynamic> sku = <String, dynamic>{};
+              sku["stock"] = productSkus.stock;
+              sku["damagePrice"] = productSkus.damagePrice;
+              sku["suggestedPriceYuan"] = productSkus.suggestedPriceYuan;
+              sku["price"] = onShelfSkus.price;
+              sku["url"] = onShelfSkus.url!.isEmpty ? image : onShelfSkus.url;
+              sku["properties"] = productSkus.properties;
+              specList[productSkus.properties!] = sku;
+              break;
+            }
+          }
+        }
+
+        if (_resultData.goodsInfo?.typeCode == "universalRebate" &&
+            _resultData.goodsInfo?.rebateEventProducts != null) {
+          for (final GetGoodsInfoResponseDataRebateEventProducts products
+              in _resultData.goodsInfo!.rebateEventProducts!) {
+            Map<String, dynamic> sku = <String, dynamic>{};
+            sku = specList[products.skuProperties]!;
+            sku["discountPrice"] = products.discountPrice;
+            sku["bonus"] = products.bonus;
+            sku["referencePrice"] = products.referencePrice;
+            specList[products.skuProperties!] = sku;
+          }
+        }
+        // else if (_resultData.goodsInfo?.typeCode == "inreward" &&
+        //     _resultData.goodsInfo?.inRewardEventProduct != null) {
+        //   for (final Map item
+        //       in _resultData.goodsInfo?.inRewardEventProduct ?? []) {
+        //     Map<String, dynamic> sku = <String, dynamic>{};
+        //     sku = specList[item["skuProperties"]]!;
+        //     sku["discountPrice"] = item["discountPrice"];
+        //     sku["bonus"] = item["bonus"];
+        //     sku["managerBonus"] = item["managerBonus"];
+        //     sku["referencePrice"] = item["referencePrice"];
+        //     specList[item["skuProperties"].toString()] = sku;
+        //   }
+        // } else if (_resultData.goodsInfo?.typeCode == "original" &&
+        //     _resultData.goodsInfo?.originalEventProducts != null) {
+        //   for (final Map item
+        //       in _resultData.goodsInfo?.originalEventProducts ?? []) {
+        //     Map<String, dynamic> sku = <String, dynamic>{};
+        //     sku = specList[item["skuProperties"]]!;
+        //     sku["discountPrice"] = item["discountPrice"];
+        //     sku["referencePrice"] = item["referencePrice"];
+        //     specList[item["skuProperties"].toString()] = sku;
+        //   }
+        // }
+
+        _resultData.goodsSpecMap = specList;
+
         // 更新
         _goodsInfoMap.assign(eventCode, _resultData);
 
         // 缓存
         // cacheGoodsInfo(_resultData);
         cacheGoodsInfoMap();
-
       } else {
         _result.copyWith(
           result: false,
@@ -147,7 +215,7 @@ mixin GoodsInfoService {
   }
 
   /// 缓存商品池
-  bool cacheGoodsInfoMap(){
+  bool cacheGoodsInfoMap() {
     try {
       return MMKVStorage().setString(
         GoodsCacheKeys.goodsInfoCacheKey,
@@ -164,24 +232,22 @@ mixin GoodsInfoService {
   }
 
   /// 获取缓存商品池
-  bool getCacheGoodsInfoMap(){
-
+  bool getCacheGoodsInfoMap() {
     try {
       // 从缓存获取
       final jsonString =
-      MMKVStorage().getString(GoodsCacheKeys.goodsInfoCacheKey);
+          MMKVStorage().getString(GoodsCacheKeys.goodsInfoCacheKey);
       // 序列化
       if (jsonString != null) {
+        final Map<String, dynamic> temp =
+            json.decode(jsonString) as Map<String, dynamic>;
 
-        final Map<String, dynamic> temp = json.decode(jsonString) as Map<String,dynamic>;
-
-        temp.keys.map((String key){
+        temp.keys.map((String key) {
           final GoodsInfo goods = GoodsInfo.fromJson(
             temp[key] as Map<String, dynamic>,
           );
           _goodsInfoMap[key] = goods;
         });
-
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -193,7 +259,6 @@ mixin GoodsInfoService {
     }
 
     return true;
-
   }
 
   /// 缓存商品信息
