@@ -145,7 +145,7 @@ class GoodsSkeleton extends StatelessWidget {
   ///
   Widget getTemp2() {
     return Container(
-      margin: const EdgeInsets.only(top: 10),
+      margin: const EdgeInsets.only(top: 10, bottom: 10),
       child: Column(
         children: [
           Container(

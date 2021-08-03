@@ -1,13 +1,8 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_address.dart';
@@ -16,22 +11,16 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/shimmer.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
@@ -47,7 +36,6 @@ class GoodsDetails extends StatefulWidget {
 
 class _GoodsDetailsState extends State<GoodsDetails> {
   final _goodsController = Get.find<GoodsInfoController>();
-  final _addressController = Get.find<AddressController>();
 
   /// 商品ID
   late String _goodsCode;
@@ -205,15 +193,15 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       final String url = chooseSpec["url"].toString();
       final String price = ((chooseSpec["price"] as int) / 100).toString();
       final int stock = chooseSpec["stock"] as int;
-      final String damagePrice =
-          ((chooseSpec["damagePrice"] as int) / 100).toDouble().toString();
-      final String suggestedPriceYuan =
-          chooseSpec["suggestedPriceYuan"].toString();
-      final String referencePrice = chooseSpec["referencePrice"].toString();
-      final String discountPrice = chooseSpec["discountPrice"].toString();
-      final String bonus = chooseSpec["bonus"].toString();
-      final String managerBonus = chooseSpec["managerBonus"].toString();
       final String title = specData[0].productSpecs?[specList[0]].value ?? "";
+      // final String damagePrice =
+      //     ((chooseSpec["damagePrice"] as int) / 100).toDouble().toString();
+      // final String suggestedPriceYuan =
+      //     chooseSpec["suggestedPriceYuan"].toString();
+      // final String referencePrice = chooseSpec["referencePrice"].toString();
+      // final String discountPrice = chooseSpec["discountPrice"].toString();
+      // final String bonus = chooseSpec["bonus"].toString();
+      // final String managerBonus = chooseSpec["managerBonus"].toString();
 
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -401,7 +389,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
         "${pStr1.isNotEmpty ? pStr1 : ""}${pStr2.isNotEmpty ? ("&$pStr2") : ""}";
     final String temp2 =
         "${pStr2.isNotEmpty ? pStr2 : ""}${pStr1.isNotEmpty ? ("&$pStr1") : ""}";
-    Map<String, dynamic> specInfo;
+
     if (specMap[temp1] != null) {
       chooseSpec(specMap[temp1]);
     } else if (specMap[temp2] != null) {
@@ -635,11 +623,10 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   children: [
                     DSTouchable(
                       onPress: () {
-                        final String? code = _goodsController
-                            .goodsInfoMap[_goodsCode]
-                            ?.goodsInfo
-                            ?.merchant
-                            ?.code;
+                        final String? code = goodsInfo.value?.merchant?.code;
+                        if (code == null) {
+                          return;
+                        }
                         Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
                             arguments: code);
                       },
@@ -661,39 +648,52 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                         ],
                       ),
                     ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        DSIcon(
-                          icon: Iconfont.iconContact,
-                          color: DSColors.color_9E,
-                        ),
-                        const SizedBox(
-                          height: 2,
-                        ),
-                        DSText(
-                          data: "联系",
-                          style:
-                              TextStyle(color: DSColors.color_9E, fontSize: 10),
-                        )
-                      ],
+                    DSTouchable(
+                      onPress: () {
+                        final String? code = goodsInfo.value?.merchant?.code;
+                        if (code == null) {
+                          return;
+                        }
+                        Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                            arguments: code);
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          DSIcon(
+                            icon: Iconfont.iconContact,
+                            color: DSColors.color_9E,
+                          ),
+                          const SizedBox(
+                            height: 2,
+                          ),
+                          DSText(
+                            data: "联系",
+                            style: TextStyle(
+                                color: DSColors.color_9E, fontSize: 10),
+                          )
+                        ],
+                      ),
                     ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        DSIcon(
-                          icon: Iconfont.iconCollect,
-                          color: DSColors.color_9E,
-                        ),
-                        const SizedBox(
-                          height: 2,
-                        ),
-                        DSText(
-                          data: "收藏",
-                          style:
-                              TextStyle(color: DSColors.color_9E, fontSize: 10),
-                        )
-                      ],
+                    DSTouchable(
+                      onPress: () {},
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          DSIcon(
+                            icon: Iconfont.iconCollect,
+                            color: DSColors.color_9E,
+                          ),
+                          const SizedBox(
+                            height: 2,
+                          ),
+                          DSText(
+                            data: "收藏",
+                            style: TextStyle(
+                                color: DSColors.color_9E, fontSize: 10),
+                          )
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -709,7 +709,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                         Expanded(
                           child: DSTouchable(
                             onPress: () {
-                              showAttr();
+                              if (goodsInfo.value.code != null) {
+                                showAttr();
+                              }
                             },
                             child: Container(
                               decoration: BoxDecoration(
@@ -731,7 +733,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                         Expanded(
                           child: DSTouchable(
                             onPress: () {
-                              Get.toNamed<dynamic>(OrderPageKeys.orderList);
+                              if (goodsInfo.value.code != null) {
+                                Get.toNamed<dynamic>(OrderPageKeys.orderList);
+                              }
                             },
                             child: Container(
                               decoration: BoxDecoration(
@@ -766,15 +770,15 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       final String url = chooseSpec["url"].toString();
       final String price = ((chooseSpec["price"] as int) / 100).toString();
       final int stock = chooseSpec["stock"] as int;
-      final String damagePrice =
-          ((chooseSpec["damagePrice"] as int) / 100).toDouble().toString();
-      final String suggestedPriceYuan =
-          chooseSpec["suggestedPriceYuan"].toString();
-      final String referencePrice = chooseSpec["referencePrice"].toString();
-      final String discountPrice = chooseSpec["discountPrice"].toString();
-      final String bonus = chooseSpec["bonus"].toString();
-      final String managerBonus = chooseSpec["managerBonus"].toString();
       final String title = specData[0].productSpecs?[specList[0]].value ?? "";
+      // final String damagePrice =
+      //     ((chooseSpec["damagePrice"] as int) / 100).toDouble().toString();
+      // final String suggestedPriceYuan =
+      //     chooseSpec["suggestedPriceYuan"].toString();
+      // final String referencePrice = chooseSpec["referencePrice"].toString();
+      // final String discountPrice = chooseSpec["discountPrice"].toString();
+      // final String bonus = chooseSpec["bonus"].toString();
+      // final String managerBonus = chooseSpec["managerBonus"].toString();
 
       return Container(
         height: MediaQuery.of(context).size.height * 0.6,
