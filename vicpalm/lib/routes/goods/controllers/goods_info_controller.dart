@@ -112,7 +112,8 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
         }
       }
 
-      double tempy = detailY - 50 - MediaQuery.of(Get.context!).padding.top;
+      final double tempy =
+          detailY - 50 - MediaQuery.of(Get.context!).padding.top;
 
       if (scrollController.position.pixels < tempy && currentIndex != 0) {
         _currentIndex(0);
@@ -161,16 +162,16 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   }
 
   /// 添加购物车
-  void addShoppingCart(
-      String eventCode, String skuProperties, String onshelfCode, int num) {
-    Get.find<ShoppingCartController>()
-        .addShoppingCart(eventCode, skuProperties, onshelfCode, num)
-        .then((value) {
-      if (value) {
-        DSToast.show(text: "添加成功");
-      } else {
-        DSToast.show(text: "添加失败，请稍后再试");
-      }
-    });
+  Future<bool> addShoppingCart(String eventCode, String skuProperties,
+      String onshelfCode, int num) async {
+    final bool value = await Get.find<ShoppingCartController>()
+        .addShoppingCart(eventCode, skuProperties, onshelfCode, num);
+
+    if (value) {
+      DSToast.show(text: "添加成功");
+    } else {
+      DSToast.show(text: "添加失败，请稍后再试");
+    }
+    return value;
   }
 }

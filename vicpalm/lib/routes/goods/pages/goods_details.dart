@@ -986,11 +986,17 @@ class _GoodsDetailsState extends State<GoodsDetails> {
               ),
               child: DSTouchable(
                 onPress: () {
-                  _goodsController.addShoppingCart(
-                      _goodsCode,
-                      chooseSpec["properties"].toString(),
-                      chooseSpec["onshelfCode"].toString(),
-                      buyNum.value);
+                  _goodsController
+                      .addShoppingCart(
+                          _goodsCode,
+                          chooseSpec["properties"].toString(),
+                          chooseSpec["onshelfCode"].toString(),
+                          buyNum.value)
+                      .then((value) {
+                    if (value) {
+                      Navigator.pop(context);
+                    }
+                  });
                 },
                 child: Container(
                   height: 50,

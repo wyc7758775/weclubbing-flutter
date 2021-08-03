@@ -19,6 +19,21 @@ class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
 
   /// 是否选中
   bool isChoose = false;
+
+  /// 物流商品
+  List<ShoppingCartItems> logisticsItems = [];
+
+  /// 到店商品
+  List<ShoppingCartItems> serviceItems = [];
+
+  /// 虚拟商品
+  List<ShoppingCartItems> virtualItems = [];
+
+  /// 定金商品
+  List<ShoppingCartItems> depositItems = [];
+
+  /// 生鲜商品
+  List<ShoppingCartItems> freshItems = [];
 }
 
 ///商品Item

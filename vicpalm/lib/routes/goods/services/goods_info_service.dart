@@ -118,7 +118,8 @@ mixin GoodsInfoService {
               sku["suggestedPriceYuan"] = productSkus.suggestedPriceYuan;
               sku["price"] = onShelfSkus.price;
               sku["onshelfCode"] = onShelfSkus.onshelfCode;
-              sku["url"] = onShelfSkus.url!.isEmpty ? image : onShelfSkus.url;
+              sku["url"] =
+                  (onShelfSkus.url ?? "").isEmpty ? image : onShelfSkus.url;
               sku["properties"] = productSkus.properties;
               specList[productSkus.properties!] = sku;
               break;
