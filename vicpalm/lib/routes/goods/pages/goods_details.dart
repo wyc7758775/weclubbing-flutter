@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
@@ -69,15 +70,22 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     if (_goodsCode.isEmpty) {
       DSToast.show(text: "错误的商品Code");
     } else {
-      Future.delayed(Duration.zero, () {
-        _goodsController.getGoodsInfoFromRemote(_goodsCode).then((value) {
-          if (value.data?.goodsInfo != null) {
-            goodsInfo(value.data!.goodsInfo);
-            specMap(value.data!.goodsSpecMap);
-            specData(value.data!.goodsSpecList);
-            setChooseSpec();
-          }
-        });
+      Future.delayed(Duration.zero, () async {
+        /// 由于缓存数据转实体类
+        GoodsInfo? temp = _goodsController.getGoodsInfoByEventCode(_goodsCode);
+
+        temp ??=
+            (await _goodsController.getGoodsInfoFromRemote(_goodsCode)).data;
+        // await _goodsController.getGoodsInfoFromRemote(_goodsCode);
+
+        if (temp != null) {
+          goodsInfo(temp.goodsInfo);
+          specMap(temp.goodsSpecMap);
+          specData(temp.goodsSpecList);
+          setChooseSpec();
+        }
+
+        // _goodsController.clearCachedGoodsInfo();
       });
     }
   }
