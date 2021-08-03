@@ -623,7 +623,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   children: [
                     DSTouchable(
                       onPress: () {
-                        final String? code = goodsInfo.value?.merchant?.code;
+                        final String? code = goodsInfo.value.merchant?.code;
                         if (code == null) {
                           return;
                         }
@@ -650,7 +650,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     ),
                     DSTouchable(
                       onPress: () {
-                        final String? code = goodsInfo.value?.merchant?.code;
+                        final String? code = goodsInfo.value.merchant?.code;
                         if (code == null) {
                           return;
                         }

@@ -2,6 +2,23 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
+/// 收藏类型
+enum CollectionType {
+  /// 企业
+  company,
+
+  /// 商品
+  event,
+
+  /// 资讯
+  article,
+
+  /// 动态
+  news,
+
+  ///
+}
+
 /// 控制器
 class UserCollectionController extends GetxController with UserService {
   /// 构造

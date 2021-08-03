@@ -25,7 +25,4 @@ class OrderMakeController extends GetxController {
   set useDiscount(bool value) {
     _useDiscount(value);
   }
-
-
-
 }

@@ -16,17 +16,12 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_header.dar
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
 import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -199,7 +194,6 @@ class _CompanyDetailsState extends State<CompanyDetails> {
             itemCount: newsList.length,
             itemBuilder: (BuildContext context, int index) {
               final _news = newsList[index];
-
               return CompanyNewsItem(
                 news: _news,
               );
