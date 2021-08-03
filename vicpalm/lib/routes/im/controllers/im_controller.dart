@@ -1,18 +1,14 @@
 import 'dart:convert';
 
 import 'package:collection/collection.dart';
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/im_conversations_entity.dart';
-import 'package:im_flutter_sdk/im_flutter_sdk.dart';
-
-import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
-import 'package:com_weclubbing_vicpalm/constants/env.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/im_conversations_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -29,18 +25,18 @@ class IMController extends GetxController
   bool get accountAvailable => imAuth.userId != null && imAuth.password != null;
 
   /// 环信 id
-  String? get id => EMClient.getInstance.currentUsername;
+  String? get id => EMClient().currentUsername;
 
   /// 环信 版本
-  String? get version => EMClient.getInstance.flutterSDKVersion;
+  String? get version => EMClient().sdkVersion;
 
   /// 环信是否登录
   bool get isConnected => _connected.value;
-  final _connected = EMClient.getInstance.connected.obs;
+  final _connected = EMClient().connected.obs;
 
   /// 环信是否登录
   bool get isSignIn => _isSignIn.value;
-  final _isSignIn = (EMClient.getInstance.isLoginBefore ?? false).obs;
+  final _isSignIn = EMClient().isLoginBefore.obs;
 
   /// 错误代码
   int get errorCode => _errorCode.value;
@@ -64,7 +60,6 @@ class IMController extends GetxController
     await getSelfIMInfo();
     // 配置环信
     final options = EMOptions(appKey: AppConfig.easeMobAppKey);
-    options.debugModel = Env.isDebug;
     // final config = EMPushConfig();
     // // 配置推送信息
     // config
@@ -84,11 +79,11 @@ class IMController extends GetxController
     //   ..enableVivoPush();
     // options.pushConfig = config;
     // 初始化环信
-    await EMClient.getInstance.init(options);
+    await EMClient().init(options);
     // 连接监听
-    EMClient.getInstance.addConnectionListener(this);
+    EMClient().addConnectionListener(this);
     // 收消息监听
-    EMClient.getInstance.chatManager.addListener(this);
+    EMClient().chatManager.addListener(this);
   }
 
   /// 初始化
@@ -104,8 +99,8 @@ class IMController extends GetxController
   @override
   void onClose() {
     super.onClose();
-    EMClient.getInstance.removeConnectionListener(this);
-    EMClient.getInstance.chatManager.removeListener(this);
+    EMClient().removeConnectionListener(this);
+    EMClient().chatManager.removeListener(this);
   }
 
   /// 连接成功
@@ -172,12 +167,9 @@ class IMController extends GetxController
   Future<bool> signInEaseMod() async {
     if (accountAvailable) {
       try {
-        final _imId = await EMClient.getInstance.login(
-          imAuth.userId!,
-          imAuth.password!,
-        );
-        _isSignIn(EMClient.getInstance.isLoginBefore);
-        return _imId != null;
+        await EMClient().login(imAuth.userId!, imAuth.password!);
+        _isSignIn(EMClient().currentUsername != null);
+        return true;
       } on EMError catch (error, stackTrace) {
         Logger().debug(
           'signInEaseMod',
@@ -193,7 +185,7 @@ class IMController extends GetxController
   Future<bool> signOutEaseMod() async {
     _isSignIn(false);
     try {
-      return (await EMClient.getInstance.logout()) ?? false;
+      return EMClient().logout();
     } catch (error, stackTrace) {
       Logger().debug(
         'signOutEaseMod',
@@ -276,7 +268,8 @@ class IMController extends GetxController
     if (pageIndex == 1) {
       try {
         // 获取环信会话列表
-        final _emList = await EMClient.getInstance.chatManager
+        final _emList = await EMClient()
+            .chatManager
             .loadAllConversations(); // getConversationsFromServer
         // 新的会话列表
         final _conversationMap = <String, IMConversationEntity>{};
@@ -286,7 +279,7 @@ class IMController extends GetxController
         // 参数
         final _params = <Map<String, dynamic>>[];
         for (final _item in _emList) {
-          if (_item.id != '' && _item.type != null) {
+          if (_item.id != '') {
             // 缓存的会话详情
             final _info = getConversationInfoById(_item.id);
             // 若缓存的会话详情存在，则不从服务器获取
@@ -313,7 +306,7 @@ class IMController extends GetxController
         }
         // 生成会话列表
         for (final _e in _emList) {
-          if (_e.id != '' && _e.type != null) {
+          if (_e.id != '') {
             // 复用
             if (_conversationMap[_e.id] != null) {
               _nextConversations.add(_conversationMap[_e.id]!);

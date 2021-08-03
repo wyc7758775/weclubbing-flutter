@@ -49,18 +49,18 @@ class IMConversationEntity {
     IMConversationEntity _result = const IMConversationEntity();
     if (json != null) {
       if (json['id'] != null) {
-        _result = _result.copyWith(id: json['id'] as String?);
+        _result = _result.copyWith(id: json['id'] as String);
       }
       if (json['type'] != null) {
-        _result = _result.copyWith(type: json['type'] as int?);
+        _result = _result.copyWith(type: json['type'] as int);
         _result = _result.copyWith(
             emcType: EMConversation.typeFromInt(
-          json['type'] as int?,
+          json['type'] as int,
         ));
       }
       if (json['emcType'] != null) {
         _result =
-            _result.copyWith(emcType: json['emcType'] as EMConversationType?);
+            _result.copyWith(emcType: json['emcType'] as EMConversationType);
       }
       if (json['conversation'] != null) {
         _result = _result.copyWith(
