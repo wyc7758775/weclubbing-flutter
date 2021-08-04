@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
-import 'package:encrypt/encrypt.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -181,8 +180,8 @@ mixin GoodsInfoService {
         // cacheGoodsInfo(_resultData);
         cacheGoodsInfoMap();
 
-        _goodsInfoRepository.clearBrowRecord(_resultData.goodsInfo!.tagCode!,
-            _resultData.goodsInfo!.tagName!, _resultData.goodsInfo!.code!);
+        _goodsInfoRepository.addStoreBrowRecord(
+            _resultData.goodsInfo!.title!, _resultData.goodsInfo!.code!);
       } else {
         _result.copyWith(
           result: false,
@@ -233,12 +232,12 @@ mixin GoodsInfoService {
     try {
       final Map<String, String> save = {};
       for (final String key in _goodsInfoMap.keys) {
-        GoodsInfo info = _goodsInfoMap[key]!;
+        final GoodsInfo info = _goodsInfoMap[key]!;
         final String str = json
             .encode(info.toJson()); //json.encode(_goodsInfoMap[key]!.toJson());
         save[key] = str;
       }
-      String jsonStr = json.encode(save);
+      final String jsonStr = json.encode(save);
       return MMKVStorage().setString(
         GoodsCacheKeys.goodsInfoCacheKey,
         jsonStr,
@@ -313,5 +312,23 @@ mixin GoodsInfoService {
       );
     }
     return false;
+  }
+
+  /// 获取物流模板
+  Future<Map<String, dynamic>> getProLogisticsInfo(
+      String productCode, String provinceCodes) async {
+    Map<String, dynamic> result = <String, dynamic>{};
+    try {
+      final data = await _goodsInfoRepository.getProLogisticsInfo(
+          productCode, provinceCodes);
+      result = data.data ?? <String, dynamic>{};
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getProLogisticsInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return result;
   }
 }

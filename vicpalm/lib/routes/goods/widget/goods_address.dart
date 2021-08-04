@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -9,10 +10,13 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 地址
 class GoodsAddress extends GetView<AddressController> {
   ///
-  const GoodsAddress({Key? key, required this.goods}) : super(key: key);
+  GoodsAddress({Key? key, required this.goods}) : super(key: key);
 
   ///
   final GetGoodsInfoResponseData goods;
+
+  ///
+  final goodsController = Get.find<GoodsInfoController>();
 
   @override
   Widget build(BuildContext context) {

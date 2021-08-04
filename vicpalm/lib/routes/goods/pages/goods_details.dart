@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
@@ -37,6 +38,7 @@ class GoodsDetails extends StatefulWidget {
 
 class _GoodsDetailsState extends State<GoodsDetails> {
   final _goodsController = Get.find<GoodsInfoController>();
+  final _addressController = Get.find<AddressController>();
 
   /// 商品ID
   late String _goodsCode;
@@ -57,6 +59,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
   /// 购买数量
   final buyNum = 1.obs;
+
+  /// 邮费
+  final postage = "".obs;
 
   @override
   void initState() {
@@ -496,8 +501,15 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 DSColors.black9, 14, 14),
             getKeyValue(
                 "商品总价", "￥950.00", DSColors.black3, DSColors.black9, 14, 14),
-            getKeyValue(
-                "物流计费", "￥0.00", DSColors.black3, DSColors.black9, 14, 14),
+            Obx(() {
+              final String provinceCode =
+                  _addressController.customerChooseAddress.provinceCode ?? "";
+              _goodsController.getPostage(
+                  goodsInfo.value.productCode!, provinceCode, postage);
+
+              return getKeyValue("物流计费", "￥${postage.value}", DSColors.black3,
+                  DSColors.black9, 14, 14);
+            }),
             Container(
               height: 45,
               decoration: BoxDecoration(
