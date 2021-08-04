@@ -37,9 +37,7 @@ class SignInBindingPhone extends GetView<SignController> {
 
   /// 获取验证码
   void getMessageCode() {
-    _signController.getCaptcha(
-      _phone
-    );
+    _signController.getCaptcha(_phone);
   }
 
   /// 返回
@@ -51,100 +49,86 @@ class SignInBindingPhone extends GetView<SignController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset:false,
-      appBar: DSNavBar(
-        title: DSText(
-          data: '手机绑定',
-          type: DSTextType.title1,
-          style: TextStyle(color: DSColors.black),
+        resizeToAvoidBottomInset: false,
+        appBar: DSNavBar(
+          title: DSText(
+            data: '手机绑定',
+            type: DSTextType.title1,
+            style: TextStyle(color: DSColors.black),
+          ),
         ),
-      ),
-
-
-      body: Stack(
-          alignment: Alignment.center,
-          children:[
-            Container(
-              child: Flex(
-                direction: Axis.vertical,
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: Container(
-
-                    ),
-
-                  ),
-                  Expanded(
-                    flex: 4,
-                    child: Container(
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: DSFieldTheme(
-                                data: DSFieldThemeData(),
-                                child: DSField(
-                                  value: _phone,
-                                  hint: '请输入手机号码',
-                                  maxLength: 11,
-                                  change: (v) => _phone = v,
-                                ),
+        body: Stack(alignment: Alignment.center, children: [
+          Container(
+            child: Flex(
+              direction: Axis.vertical,
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(),
+                ),
+                Expanded(
+                  flex: 4,
+                  child: Container(
+                    child: Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: DSFieldTheme(
+                              data: DSFieldThemeData(),
+                              child: DSField(
+                                value: _phone,
+                                hint: '请输入手机号码',
+                                maxLength: 11,
+                                change: (v) => _phone = v,
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: DSFieldTheme(
-                                data: DSFieldThemeData(),
-                                child: DSField(
-                                  type: DSFieldType.code,
-                                  codeClick:getMessageCode,
-                                  value: _code,
-                                  hint: '请输入验证码',
-                                  maxLength: 11,
-                                  change: (v) => _code = v,
-                                ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: DSFieldTheme(
+                              data: DSFieldThemeData(),
+                              child: DSField(
+                                type: DSFieldType.code,
+                                // codeClick:getMessageCode,
+                                value: _code,
+                                hint: '请输入验证码',
+                                maxLength: 11,
+                                change: (v) => _code = v,
                               ),
                             ),
-
-                            Row(
-                                children: <Widget>[
-                                  Expanded(
-                                      child:Padding(
-                                        padding:const EdgeInsets.only(top:20,left: 16, right: 16),
-                                        child:DSButton(
-                                          onPress: bindingPhone,
-                                          size: DSButtonSize.large,
-                                          mainAxisSize: MainAxisSize.max,
-                                          type: DSButtonType.primary,
-                                          child: DSText(
-                                            data: '确定',
-                                            type: DSTextType.title1,
-                                            style: TextStyle(color: DSColors.white),
-                                          ),
-                                        ),
-                                      )
-                                  )
-                                ]
-                            ),
-
-                          ],
-                        ),
+                          ),
+                          Row(children: <Widget>[
+                            Expanded(
+                                child: Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 20, left: 16, right: 16),
+                              child: DSButton(
+                                onPress: bindingPhone,
+                                size: DSButtonSize.large,
+                                mainAxisSize: MainAxisSize.max,
+                                type: DSButtonType.primary,
+                                child: DSText(
+                                  data: '确定',
+                                  type: DSTextType.title1,
+                                  style: TextStyle(color: DSColors.white),
+                                ),
+                              ),
+                            ))
+                          ]),
+                        ],
                       ),
                     ),
                   ),
-                  Expanded(
-                    flex: 3,
-                    child: Container(
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Container(),
+                ),
+              ],
             ),
-          ]
-      )
-    );
+          ),
+        ]));
   }
 }

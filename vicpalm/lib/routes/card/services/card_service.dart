@@ -8,12 +8,33 @@ mixin CardService {
 
   /// 获取名片列表
   Future<List<GetMyCardResponseData>> getMyCardsByFilter({
+    String? tagCode,
+    String? orderBy,
+    String? styleType,
+    String? role,
     String skip = "1",
     String limit = "10",
+    String? keyword,
+    String? filter,
+    String? level,
   }) async {
     try {
+      assert(tagCode != null);
+      assert(orderBy != null);
+      assert(role != null);
+
       final _result = await _myCardRepository.getMyCardList(
-          "", "", "", "", skip, limit, "", "", "");
+        tagCode: tagCode!,
+        orderBy: orderBy!,
+        styleType: "",
+        role: role!,
+        skip: skip,
+        limit: limit,
+        keyword: "",
+        filter: "",
+        level: "",
+      );
+
       if (_result.isDataValid) {
         return _result.data!;
       }

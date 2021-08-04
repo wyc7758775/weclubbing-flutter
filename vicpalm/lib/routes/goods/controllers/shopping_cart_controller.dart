@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_make_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -14,9 +13,6 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///用户控制器
   final _userController = Get.find<UserController>();
-
-  ///订单控制器
-  final _orderMakeController = Get.find<OrderMakeController>();
 
   ///购物车信息
   final _cartList = <ShoppingCartEntity>[].obs;
@@ -148,7 +144,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
         }
         //如果子项不为空就返回数据
         if (items.isNotEmpty) {
-          ShoppingCartEntity entity = ShoppingCartEntity();
+          final ShoppingCartEntity entity = ShoppingCartEntity();
           entity.items = temp;
           entity.storeName = _info.storeName;
           entity.count = temp.length;
@@ -157,8 +153,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
         }
       }
     }
-    _orderMakeController.chooseList = chooseList;
-    Get.toNamed<dynamic>(OrderPageKeys.orderMake);
+    Get.toNamed<dynamic>(OrderPageKeys.orderMake, arguments: chooseList);
   }
 
   ///计算金额

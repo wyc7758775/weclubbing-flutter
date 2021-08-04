@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
@@ -63,21 +64,43 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
     /// 商品编号
     _goodsCode = Get.parameters["code"] == null ? "" : Get.parameters["code"]!;
-    _goodsCode = "1635727131463109155";
+    // _goodsCode = "1635727131463109155";
     // _goodsCode = "1635927104127109997";
+    _goodsCode = "1635727131426104653";
 
     if (_goodsCode.isEmpty) {
       DSToast.show(text: "错误的商品Code");
     } else {
-      Future.delayed(Duration.zero, () {
-        _goodsController.getGoodsInfoFromRemote(_goodsCode).then((value) {
-          if (value.data?.goodsInfo != null) {
-            goodsInfo(value.data!.goodsInfo);
-            specMap(value.data!.goodsSpecMap);
-            specData(value.data!.goodsSpecList);
-            setChooseSpec();
-          }
-        });
+      Future.delayed(Duration.zero, () async {
+        /// 由于缓存数据转实体类
+        GoodsInfo? temp = _goodsController.getGoodsInfoByEventCode(_goodsCode);
+
+        // await _goodsController.getGoodsInfoFromRemote(_goodsCode);
+
+        if (temp == null) {
+          temp =
+              (await _goodsController.getGoodsInfoFromRemote(_goodsCode)).data;
+        } else {
+          /// 无论是否本地有缓存，都要调用一次服务器请求以刷新数据
+          _goodsController.getGoodsInfoFromRemote(_goodsCode);
+        }
+        if (temp != null) {
+          goodsInfo(temp.goodsInfo);
+          specMap(temp.goodsSpecMap);
+          specData(temp.goodsSpecList);
+          setChooseSpec();
+        }
+        // _goodsController.clearCachedGoodsInfo();
+      });
+
+      /// 添加对商品池的数据监听，
+      _goodsController.addGoodsInfoMapListener(() {
+        if (_goodsController.goodsInfoMap[_goodsCode] != null) {
+          goodsInfo(_goodsController.goodsInfoMap[_goodsCode]?.goodsInfo);
+          specMap(_goodsController.goodsInfoMap[_goodsCode]?.goodsSpecMap);
+          specData(_goodsController.goodsInfoMap[_goodsCode]?.goodsSpecList);
+          setChooseSpec();
+        }
       });
     }
   }
@@ -433,6 +456,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Obx(() {
       final String total =
           (((chooseSpec["price"] as int) / 100) * buyNum.value).toString();
+      final int finishTime = goodsInfo.value.product?.autoFinishTime ?? 0;
       return Container(
         padding: const EdgeInsets.only(left: 12, right: 12),
         child: Column(
@@ -468,8 +492,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ],
               ),
             ),
-            getKeyValue(
-                "核销截止时间", "2天内", DSColors.black3, DSColors.black9, 14, 14),
+            getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
+                DSColors.black9, 14, 14),
             getKeyValue(
                 "商品总价", "￥950.00", DSColors.black3, DSColors.black9, 14, 14),
             getKeyValue(
@@ -676,7 +700,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       ),
                     ),
                     DSTouchable(
-                      onPress: () {},
+                      onPress: () {
+                        _goodsController.collection(_goodsCode);
+                      },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -983,6 +1009,19 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 color: DSColors.white,
               ),
               child: DSTouchable(
+                onPress: () {
+                  _goodsController
+                      .addShoppingCart(
+                          _goodsCode,
+                          chooseSpec["properties"].toString(),
+                          chooseSpec["onshelfCode"].toString(),
+                          buyNum.value)
+                      .then((value) {
+                    if (value) {
+                      Navigator.pop(context);
+                    }
+                  });
+                },
                 child: Container(
                   height: 50,
                   decoration: BoxDecoration(

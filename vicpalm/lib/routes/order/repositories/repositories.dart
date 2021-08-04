@@ -74,4 +74,18 @@ abstract class OrderApis {
     //订单编号
     @Query("num") String num,
   );
+
+  ///获取优惠券列表
+  //购物车跳转到结算页后以商家为单位的购物车列表【自动/主动】计算优惠券的最优价格
+  @GET("/cloud/vip/coupon/calculationCartCoupon")
+  Future<ApiClientResult<void>> getCartCoupon(
+    //购买商品的用户code
+    @Query("userCode") String userCode,
+    //操作类型：首次从购物车调起结算页传0；在结算页操作优惠券重新计算传1，默认0
+    @Query("operate") String operate,
+    //入参示例：[{storeCode:xxxxxxx,carts:[{cartId:xx,couponIds:[xx,xx]}],couponCodes:[xxxx,xxxx]},{storeCode:xxxxxxx,carts:[{cartId:xx,couponIds:[xx,xx]}],couponCodes:[xxxx,xxxx]}]
+    @Query("param") String param,
+    //省code（计算运费用）
+    @Query("provinceCode") String provinceCode,
+  );
 }
