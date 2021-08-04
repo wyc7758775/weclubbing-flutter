@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/repositories/goods_manage_repository.dart';
 
@@ -36,7 +37,7 @@ mixin GoodsManageService {
     return null;
   }
 
-  /// 获取自卖商品列表的数据
+  /// 获取代理商品中自卖商品列表的数据
   Future<GoodsManageReponseData?> getAgentOnSaleStorePageByFilter(
     int pageIndex,
     int pageLimit,
@@ -77,10 +78,10 @@ mixin GoodsManageService {
   }
 
   /// 获取代理上皮中待审核的上皮列表
-  Future<GoodsManageReponseData?> getAgentProductMyPageByFilter(
+  Future<AgentManageReponseEntityEntity?> getAgentProductMyPageByFilter(
     int pageIndex,
     int pageLimit,
-    String? tagCodes,
+    String tagCodes,
     String? agentCode,
     String statuses,
     String productStatuses,

@@ -27,6 +27,7 @@ class SwitchMerchant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    _userBaseController.initWidgetBinding();
     return Column(
       children: [buildMerchant(context), buildClientData()],
     );
@@ -35,7 +36,7 @@ class SwitchMerchant extends StatelessWidget {
   /// 名片切换信息
   Widget buildMerchant(BuildContext context) {
     return Column(
-      children: [_buildDropdownMenuButton(context), buildMerchantTepy()],
+      children: [_buildDropdownMenuButton(context), buildMerchantType()],
     );
   }
 
@@ -45,14 +46,16 @@ class SwitchMerchant extends StatelessWidget {
         data: DSDropdownMenuThemeData(
             dropdownMenuBackgroundColor: Colors.transparent),
         child: DSDropdownMenuButton(
-            dropdownMenuBuilder: (_, __) => _buildScreen(),
+            dropdownMenuBuilder: (_, show) => _buildScreen(show),
             builder: (_, show) => buildMerchantTitle(show),
             activeBuilder: (_, show) => _buildTitle(show, context)));
   }
 
   /// 下面企业的列表
-  Widget _buildScreen() {
-    return SwitchMerchantList();
+  Widget _buildScreen(void Function() show) {
+    return SwitchMerchantList(
+      show: show,
+    );
   }
 
   /// 当前企业名称和二维码
@@ -78,7 +81,7 @@ class SwitchMerchant extends StatelessWidget {
                 children: [
                   Obx(() {
                     return DSText(
-                        data: _userBaseController.currentMerchantInfo.name,
+                        data: _userBaseController.currentMercChantInfo.name,
                         style: const TextStyle(fontWeight: FontWeight.w500));
                   }),
                   const SizedBox(width: 7),
@@ -110,9 +113,9 @@ class SwitchMerchant extends StatelessWidget {
               color: DSColors.white,
               child: Row(
                 children: [
-                  DSText(
-                      data: _userBaseController.currentMerchantInfo.name,
-                      style: const TextStyle(fontWeight: FontWeight.w500)),
+                  Obx(() => DSText(
+                      data: _userBaseController.currentMercChantInfo.name,
+                      style: const TextStyle(fontWeight: FontWeight.w500))),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
@@ -125,7 +128,7 @@ class SwitchMerchant extends StatelessWidget {
   }
 
   /// 企业类别和入住时间
-  Widget buildMerchantTepy() {
+  Widget buildMerchantType() {
     return Container(
       color: DSColors.white,
       margin: const EdgeInsets.symmetric(horizontal: 16),

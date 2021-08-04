@@ -77,7 +77,7 @@ class _GoodsManageApis implements GoodsManageApis {
   }
 
   @override
-  Future<ApiClientResult<GoodsManageReponseData>> getAgentProductMyPage(
+  Future<ApiClientResult<AgentManageReponseEntityEntity>> getAgentProductMyPage(
       pageIndex,
       pageLimit,
       tagCodes,
@@ -98,13 +98,13 @@ class _GoodsManageApis implements GoodsManageApis {
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<GoodsManageReponseData>>(
+        _setStreamType<ApiClientResult<AgentManageReponseEntityEntity>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/product/agent/myPage',
+                .compose(_dio.options, '/order/product/agent/myPage',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value =
-        ApiClientResult<GoodsManageReponseData>.fromJson(_result.data!);
+        ApiClientResult<AgentManageReponseEntityEntity>.fromJson(_result.data!);
     return value;
   }
 

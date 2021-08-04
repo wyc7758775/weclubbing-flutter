@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -75,8 +76,8 @@ abstract class GoodsManageApis {
   );
 
   /// 还没有发布出去的代理商品  带发布/待审核
-  @GET("/product/agent/myPage")
-  Future<ApiClientResult<GoodsManageReponseData>> getAgentProductMyPage(
+  @GET("/order/product/agent/myPage")
+  Future<ApiClientResult<AgentManageReponseEntityEntity>> getAgentProductMyPage(
     /// 页码
     @Query("pageIndex") int pageIndex,
 
@@ -84,7 +85,7 @@ abstract class GoodsManageApis {
     @Query("pageLimit") int pageLimit,
 
     /// 商品类别
-    @Query("tagCodes") String? tagCodes,
+    @Query("tagCodes") String tagCodes,
 
     /// 代理人商铺Code
     @Query("agentCode") String? agentCode,

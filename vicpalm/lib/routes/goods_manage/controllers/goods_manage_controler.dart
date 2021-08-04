@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -25,9 +26,6 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 当前代理商品的商品的状态
   List<int> _agentStatuses = [1];
 
-  /// 代理商品的_tagCodes
-  final String? _tagCodes = null;
-
   /// 用户信息控制器
   final _userController = UserController();
 
@@ -41,6 +39,28 @@ class GoodsManageController extends GetxController with GoodsManageService {
 
   set isProduct(bool value) {
     _isProduct(value);
+  }
+
+  /// 自卖列表当前选择的商品状态
+  final _shelfGoodsType = '自卖已发布'.obs;
+
+  ///
+  String get shelfGoodsType => _shelfGoodsType.value;
+
+  ///
+  set shelfGoodsType(String key) {
+    _shelfGoodsType(key);
+  }
+
+  /// 当前代理商品列表的商品状态
+  final _agentGoodsType = '代理售卖中'.obs;
+
+  ///
+  String get agentGoodsTyep => _agentGoodsType.value;
+
+  ///
+  set agentGoodsType(String key) {
+    _agentGoodsType(key);
   }
 
   ///
@@ -69,7 +89,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
     super.onInit();
   }
 
-  /// api1获取自卖商品列表
+  /// api1 获取自卖商品列表
   Future<DSListRequestNetworkResult<GoodsManageReponseList>> getShelfGoodsList(
       int index) async {
     try {
@@ -106,7 +126,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
     );
   }
 
-  /// api2获取代理商品自列表
+  /// api2 获取代理商品自列表
   Future<DSListRequestNetworkResult<GoodsManageReponseList>>
       getAgentOnSaleGoodsList(int index) async {
     try {
@@ -114,41 +134,20 @@ class GoodsManageController extends GetxController with GoodsManageService {
         DSToast.show(text: '没登录');
       }
 
-      if (!_isProduct.value) {
-        final int pageIndex = index;
-        const int pageLimit = 20;
-        final String statuses = json.encode(_agentStatuses);
-        final String? storeCode = _userController.userInfo.merchantCode;
-        final int draft = _draft;
+      final int pageIndex = index;
+      const int pageLimit = 20;
+      final String statuses = json.encode(_agentStatuses);
+      final String? storeCode = _userController.userInfo.merchantCode;
+      final int draft = _draft;
 
-        final String userId = _userController.userInfo.id!;
-        final String productStoreCodeExc =
-            _userController.userInfo.merchantCode!;
+      final String userId = _userController.userInfo.id!;
+      final String productStoreCodeExc = _userController.userInfo.merchantCode!;
 
-        final result = await getAgentOnSaleStorePageByFilter(
-            pageIndex, pageLimit, statuses, storeCode!, draft,
-            userId: userId, productStoreCodeExc: productStoreCodeExc);
-        return DSListRequestNetworkResult<GoodsManageReponseList>(
-            data: result!.xList);
-      } else {
-        final int pageIndex = index;
-        const int pageLimit = 20;
-        final String? tagCodes = _tagCodes;
-        final String? agentCode = _userController.userInfo.merchantCode;
-        final String statuses = json.encode([1, 2, 4]);
-        final String productStatuses = json.encode([1, 2, 4]);
-
-        final result = await getAgentProductMyPageByFilter(
-          pageIndex,
-          pageLimit,
-          tagCodes,
-          agentCode,
-          statuses,
-          productStatuses,
-        );
-        return DSListRequestNetworkResult<GoodsManageReponseList>(
-            data: result!.xList);
-      }
+      final result = await getAgentOnSaleStorePageByFilter(
+          pageIndex, pageLimit, statuses, storeCode!, draft,
+          userId: userId, productStoreCodeExc: productStoreCodeExc);
+      return DSListRequestNetworkResult<GoodsManageReponseList>(
+          data: result!.xList);
     } catch (error, stackTrace) {
       Logger().debug(
         'getShelfGoods',
@@ -158,6 +157,44 @@ class GoodsManageController extends GetxController with GoodsManageService {
     }
 
     return DSListRequestNetworkResult<GoodsManageReponseList>(
+      noMore: true,
+    );
+  }
+
+  /// api3 获取待发布和待审核的数据列表
+  Future<DSListRequestNetworkResult<AgentManageReponseEntityList>>
+      getAgentWaitSaleGoodsList(int index) async {
+    try {
+      if (_signController.isSignIn && _userController.userInfo.id == null) {
+        DSToast.show(text: '没登录');
+      }
+
+      final int pageIndex = index;
+      const int pageLimit = 20;
+      final String tagCodes = _userController.userInfo.merchantCode ?? '';
+      final String? agentCode = _userController.userInfo.merchantCode;
+      final String statuses = json.encode([1, 2, 4]);
+      final String productStatuses = json.encode([1, 2, 4]);
+
+      final result = await getAgentProductMyPageByFilter(
+        pageIndex,
+        pageLimit,
+        tagCodes,
+        agentCode,
+        statuses,
+        productStatuses,
+      );
+      return DSListRequestNetworkResult<AgentManageReponseEntityList>(
+          data: result!.xList);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getShelfGoods',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return DSListRequestNetworkResult<AgentManageReponseEntityList>(
       noMore: true,
     );
   }
@@ -203,13 +240,14 @@ class GoodsManageController extends GetxController with GoodsManageService {
     }
     if (shelfGoodsTypeList.contains(key)) {
       shelfGoodsListController.refresh();
+      _shelfGoodsType(key);
     } else if (agentGoodsTypeList.contains(key)) {
-      print('代理售卖中');
       _isProduct(false);
+      _agentGoodsType(key);
       agentGoodsListController.refresh();
     } else {
-      print('代理审核中');
       _isProduct(true);
+      _agentGoodsType(key);
       agentGoodsListController.refresh();
     }
   }

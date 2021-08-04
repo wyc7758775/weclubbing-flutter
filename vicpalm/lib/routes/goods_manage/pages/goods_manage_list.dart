@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list_item.dart';
@@ -100,30 +101,39 @@ class _GoodsManageListState extends State<GoodsManageList>
 
   /// 商品状态tag 已发布 - 已下架 - 未发布 - 待审核
   Widget _buildGoodsStatusTag() {
-    final List<Widget> tempTag = [];
+    return Obx(() {
+      final List<Widget> tempTag = [];
 
-    final currentTagList =
-        widget.goodsListType == '自卖列表' ? shelfTagList : agentTagList;
+      final currentTagList =
+          widget.goodsListType == '自卖列表' ? shelfTagList : agentTagList;
+      final currentTagType = widget.goodsListType == '自卖列表'
+          ? _goodsManageController.shelfGoodsType
+          : _goodsManageController.agentGoodsTyep;
 
-    for (final tag in currentTagList) {
-      tempTag.add(DSTouchable(
-          onPress: () {
-            _goodsManageController.getTestGoodsList(key: tag['key']);
-          },
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
-            child: DSText(
-              data: tag['text'],
-            ),
-          )));
-    }
+      for (final tag in currentTagList) {
+        tempTag.add(DSTouchable(
+            onPress: () {
+              _goodsManageController.getTestGoodsList(key: tag['key']);
+            },
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
+              child: DSText(
+                data: tag['text'],
+                style: TextStyle(
+                    fontSize: currentTagType == tag['key']
+                        ? CustomTheme.fontSize18
+                        : CustomTheme.fontSize13),
+              ),
+            )));
+      }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Row(
-        children: tempTag,
-      ),
-    );
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: Row(
+          children: tempTag,
+        ),
+      );
+    });
   }
 
   /// 商品类型tag
@@ -146,33 +156,53 @@ class _GoodsManageListState extends State<GoodsManageList>
 
   /// 商品列表
   Widget _buildList(BuildContext context) {
-    return SizeCacheWidget(
-      child: DSList<GoodsManageReponseList>.list(
-        listController: widget.goodsListType == '自卖列表'
-            ? _goodsManageController.shelfGoodsListController
-            : _goodsManageController.agentGoodsListController,
-        frameRendering: false,
-        cacheable: false,
-        emptyWidget: const Center(
-          child: DSText(data: '数据为空！'),
-        ),
-        requestNetworkData: (int index) => widget.goodsListType == '自卖列表'
-            ? _goodsManageController.getShelfGoodsList(index)
-            : _goodsManageController.getAgentOnSaleGoodsList(index),
-        itemBuilder: (item, index) => FrameSeparateWidget(
-          index: index,
-          placeHolder: Container(
-            decoration: BoxDecoration(
-                color: DSColors.lightBlue50,
-                borderRadius: BorderRadius.circular(16)),
-            height: 226,
+    if (widget.goodsListType == '自卖列表') {
+      return SizeCacheWidget(
+        child: DSList<GoodsManageReponseList>.list(
+          listController: _goodsManageController.shelfGoodsListController,
+          frameRendering: false,
+          cacheable: false,
+          emptyWidget: const Center(
+            child: DSText(data: '数据为空！'),
           ),
-          child: GoodsManageItem(
-            goodsItem: item,
+          requestNetworkData: (int index) =>
+              _goodsManageController.getShelfGoodsList(index),
+          itemBuilder: (item, index) => FrameSeparateWidget(
+            index: index,
+            placeHolder: Container(
+              decoration: BoxDecoration(
+                  color: DSColors.lightBlue50,
+                  borderRadius: BorderRadius.circular(16)),
+              height: 226,
+            ),
+            child: GoodsManageItem(goodsItem: item, type: 'shelf'),
           ),
         ),
-      ),
-    );
+      );
+    } else {
+      return SizeCacheWidget(
+        child: DSList<GoodsManageReponseList>.list(
+          listController: _goodsManageController.agentGoodsListController,
+          frameRendering: false,
+          cacheable: false,
+          emptyWidget: const Center(
+            child: DSText(data: '数据为空！'),
+          ),
+          requestNetworkData: (int index) =>
+              _goodsManageController.getAgentOnSaleGoodsList(index),
+          itemBuilder: (item, index) => FrameSeparateWidget(
+            index: index,
+            placeHolder: Container(
+              decoration: BoxDecoration(
+                  color: DSColors.lightBlue50,
+                  borderRadius: BorderRadius.circular(16)),
+              height: 226,
+            ),
+            child: GoodsManageItem(goodsItem: item, type: 'shelf'),
+          ),
+        ),
+      );
+    }
   }
 
   /// 新增自卖商品或者从货源中选择

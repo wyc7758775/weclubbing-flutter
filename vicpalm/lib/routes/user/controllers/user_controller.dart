@@ -1,9 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_switch_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/widgets.dart';
 
 import '../services/user_service.dart';
+
 
 /// 控制器
 class UserController extends GetxController
@@ -15,25 +16,8 @@ class UserController extends GetxController
   @override
   void onInit() {
     super.onInit();
-    // todo： 做测试，学习，要删除的
-    _currentMerchantInfo(SwitchMerchantData(
-      checkInET: userInfo.merchants?[0].checkInET,
-      canUpdate: userInfo.merchants?[0].canUpdate,
-      code: userInfo.merchants?[0].code,
-      role: userInfo.merchants?[0].role,
-      headimg: userInfo.merchants?[0].headimg,
-      clerkId: userInfo.merchants?[0].checkInET,
-      official: userInfo.merchants?[0].official,
-      permission: userInfo.merchants?[0].permission,
-      tagName: userInfo.merchants?[0].tagName,
-      userId: userInfo.merchants?[0].userId,
-      tagCodeBig: userInfo.merchants?[0].tagCodeBig,
-      checkInST: userInfo.merchants?[0].checkInST,
-      name: userInfo.merchants?[0].name,
-      merchantType: userInfo.merchants?[0].merchantType,
-      status: userInfo.merchants?[0].status,
-    ));
-    initWidgetBinding();
+    getFilterMerchantList();
+    _currentMercChantInfo(userInfo.merchants?[0]);
   }
 
   /// 滑动构造函数实例化
@@ -59,12 +43,6 @@ class UserController extends GetxController
     _hairBigLakeHeight(value);
   }
 
-  /// 当前选择的企业信息
-  final _currentMerchantInfo = SwitchMerchantData().obs;
-
-  ///
-  SwitchMerchantData get currentMerchantInfo => _currentMerchantInfo.value;
-
   ///
   GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
 
@@ -77,6 +55,28 @@ class UserController extends GetxController
   /// 赋值
   set isShowSwitchMerchantList(bool value) {
     _isShowSwitchMerchantList(value);
+  }
+
+  /// 高级管理列表 和 普通管理列表
+  final _filterMerchantList = <String, List<UserInfoResponseDataMerchants>>{};
+
+  ///
+  Map<String, List> get filterMerchantList => _filterMerchantList;
+
+  /// 切换当前是高级管理商家列表还是普通商家列表
+  final _currentMerchantLevel = '高级管理'.obs;
+
+  ///
+  String get currentMerchantLevel => _currentMerchantLevel.value;
+
+  ///
+  set currentMerchantLevel(String value) {
+    _currentMerchantLevel(value);
+  }
+
+  ///
+  void changeCurrentMerchantLevel(String? value) {
+    _currentMerchantLevel(value);
   }
 
   /// 下拉刷新
@@ -112,8 +112,46 @@ class UserController extends GetxController
 
   /// 弹出选择企业List
   void onPressPopSwitchMerchantList() {
-    // _isShowSwitchMerchantList.value = true;
     _isShowSwitchMerchantList(!_isShowSwitchMerchantList.value);
+  }
+
+  /// 获取过滤后的企业列表为高级管理和普通管理
+  void getFilterMerchantList() {
+    final Map<String, List<UserInfoResponseDataMerchants>>
+        tempFilterMerchantList = {
+      '高级管理': [],
+      '普通管理': [],
+    };
+
+    for (final UserInfoResponseDataMerchants element in userInfo.merchants!) {
+      if (element.role == 'merchant_owner' || element.role == 'clerk_owner') {
+        tempFilterMerchantList['高级管理']?.add(element);
+      } else if (element.permission != null && element.permission! > 0) {
+        tempFilterMerchantList['高级管理']?.add(element);
+      } else {
+        tempFilterMerchantList['普通管理']?.add(element);
+      }
+    }
+    _filterMerchantList.addAll(tempFilterMerchantList);
+  }
+
+  /// 当前切换的企业
+  final _currentMercChantInfo = UserInfoResponseDataMerchants().obs;
+
+  ///
+  UserInfoResponseDataMerchants get currentMercChantInfo =>
+      _currentMercChantInfo.value;
+
+  ///
+  set currentMercChantInfo(UserInfoResponseDataMerchants value) {
+    _currentMercChantInfo(value);
+  }
+
+  /// 点击切换企业item
+  void changeMerchant(UserInfoResponseDataMerchants? item) {
+    print(item?.name);
+    _currentMercChantInfo(item);
+    // show();
   }
 
   /// 用户 id
