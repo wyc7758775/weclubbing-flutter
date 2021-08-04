@@ -66,6 +66,23 @@ mixin SignService {
   /// 统一的四位随机数
   String randomKey4 = '';
 
+  /// 手机注册号码
+  String registerPhone = '';
+
+  /// 手机注册验证码
+  String registerCaptcha = '';
+
+  /// 手机注册的时候是否展示确认，或者输入密码
+  final _registerOrPassword = false.obs;
+
+  ///
+  bool get registerOrPassword => _registerOrPassword.value;
+
+  /// 赋值
+  set registerOrPassword(bool value) {
+    _registerOrPassword(value);
+  }
+
   /// 退出登录
   Future<void> signOut() async {
     // 删除登录数据
@@ -94,12 +111,16 @@ mixin SignService {
     final _password = rsaPK.encrypt(password);
     try {
       // 登录请求
+      final cancel = DSToast.show(type: DSToastType.loading, text: '登陆中');
+
       final _data = await _signRepository.signIn(
         username,
         _password,
         loginType,
         _key,
       );
+
+      await cancel();
       // 有效判断
       if (_data.isDataValid &&
           _data.data!.id != null &&
@@ -124,6 +145,7 @@ mixin SignService {
         }
         // 缓存
         _data.toCache(cacheKey: SignCacheKeys.signInCacheKey);
+        DSToast.show(text: '登录成功');
         return true;
       }
     } catch (error, stackTrace) {
@@ -144,6 +166,8 @@ mixin SignService {
     // rsa加密
     try {
       // 微信登录请求
+      final cancel = DSToast.show(type: DSToastType.loading, text: '登陆中');
+
       final _openData = await _signRepository.getOpenId(code);
       // 有效判断
       if (_openData.isDataValid &&
@@ -151,6 +175,7 @@ mixin SignService {
           _openData.data!.unionid != null) {
         if (!Get.isRegistered<UserController>()) {
           Logger().debug('getOpenIdWithCode find UserController');
+          await cancel();
           return false;
         }
         //保存获取的openId和unionId 给后面绑定手机用
@@ -160,6 +185,7 @@ mixin SignService {
         // 微信登录
         signInWithWechat(_openData.data!.openid!, _openData.data!.unionid!, '');
 
+        await cancel();
         return true;
       }
     } catch (error, stackTrace) {
@@ -257,6 +283,7 @@ mixin SignService {
     // 获取RSAPublicKey实例以加密密码
     // rsa加密
     try {
+      final cancel = DSToast.show(type: DSToastType.loading, text: '加载中');
       // 提交绑定手机
       final _data =
           await _signRepository.signBindingPhone(phone, code, randomKey4);
@@ -265,11 +292,12 @@ mixin SignService {
       if (_data.result) {
         if (!Get.isRegistered<UserController>()) {
           Logger().debug('getOpenIdWithCode find UserController');
+          await cancel();
           return false;
         }
         // 微信登录
         signInWithWechat(openId, unionId, phone);
-
+        await cancel();
         return true;
       }
     } catch (error, stackTrace) {
@@ -311,11 +339,14 @@ mixin SignService {
           encryptor.encrypt(url, iv: encrypt.IV.fromUtf8(_key16)).base64;
 
       // 获取检验
+      final cancel = DSToast.show(type: DSToastType.loading, text: '正在获取');
+
       final _data = await _signRepository.captchaClient(_eUrl, _key);
       // 有效判断
       if (_data.isDataValid && _data.data != null && _data.result == true) {
         if (!Get.isRegistered<UserController>()) {
           Logger().debug('getOpenIdWithCode find UserController');
+          await cancel();
           return false;
         }
 
@@ -329,6 +360,7 @@ mixin SignService {
         // 请求
         randomKey4 = key4;
         getCaptchaCode(phone, _keyBack, key4);
+        await cancel();
         return true;
       }
     } catch (error, stackTrace) {
@@ -356,6 +388,196 @@ mixin SignService {
       final _data = await _signRepository.getCaptchaCode(phone, captcha, key);
       // 有效判断
       if (_data.isDataValid && _data.result == true) {
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCaptchaCode',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 获取手机注册验证码
+  Future<bool> getRegisterCaptchaClient(
+    String phone,
+    // 获取验证码的url
+    String url,
+    // 4位随机数
+    String key4,
+  ) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 获取RSAPublicKey实例以加密密码
+      final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
+      if (rsaPK == null) {
+        Logger().debug('signInWithUsernameAndPassword no rsaPK');
+        return false;
+      }
+      // 加密16位字符串以解密salt
+      final _key16 = _appController.salt16;
+
+      // 加密16位字符串以加解密
+      final encryptor = _appController.salt16Encryptor;
+
+      final _key = rsaPK.encrypt(_key16);
+
+      final _eUrl =
+          encryptor.encrypt(url, iv: encrypt.IV.fromUtf8(_key16)).base64;
+      final cancel = DSToast.show(type: DSToastType.loading, text: '正在获取');
+      // 获取检验
+      final _data = await _signRepository.captchaClient(_eUrl, _key);
+      // 有效判断
+      if (_data.isDataValid && _data.data != null && _data.result == true) {
+        if (!Get.isRegistered<UserController>()) {
+          Logger().debug('getOpenIdWithCode find UserController');
+          await cancel();
+          return false;
+        }
+
+        // 解密
+        final _d = _data.data as String;
+        final encrypted = encrypt.Encrypted.fromBase64(_d);
+        final _keyBack = encryptor.decrypt(
+          encrypted,
+          iv: encrypt.IV.fromUtf8(_key16),
+        );
+        // 请求
+        randomKey4 = key4;
+        registerPhone = phone;
+        getPhoneRegisterCaptchaCode(phone, _keyBack, key4);
+        await cancel();
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCaptchaClient',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 获取注册验证码
+  Future<bool> getPhoneRegisterCaptchaCode(
+      // 手机号码
+      String phone,
+      // 获取验证码之前要校验返回的值 captcha
+      String captcha,
+      // 4位随机数
+      String key) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 获取检验
+      final _data =
+          await _signRepository.getPhoneCaptchaCode(phone, captcha, key);
+      DSToast.show(text: _data.message);
+      // 有效判断
+      if (_data.isDataValid && _data.result == true) {
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCaptchaCode',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 获取校验注册验证码
+  Future<bool> getRegisterValidCaptcha(
+      // 手机号码
+      String phone,
+      // 获取验证码之前要校验返回的值 captcha
+      String captcha) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 获取检验
+      final key = randomKey4;
+      final cancel = DSToast.show(type: DSToastType.loading, text: '加载中');
+
+      final _data = await _signRepository.validCaptchaCode(phone, captcha, key);
+      await cancel();
+      DSToast.show(text: _data.message);
+      // 有效判断
+      if (_data.result) {
+        registerCaptcha = captcha;
+        _registerOrPassword.value = true;
+        return true;
+      } else {
+        _registerOrPassword.value = false;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCaptchaCode',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 手机注册
+  Future<bool> registerPassword(
+    // 手机号码
+    String password,
+  ) async {
+    // 获取RSAPublicKey实例以加密密码
+    // rsa加密
+    try {
+      // 获取检验
+      final phone = registerPhone;
+      final captcha = registerCaptcha;
+
+      // 获取RSAPublicKey实例以加密密码
+      final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
+      if (rsaPK == null) {
+        Logger().debug('signInWithUsernameAndPassword no rsaPK');
+        return false;
+      }
+
+      // 加密16位字符串以解密salt
+      final _key = rsaPK.encrypt(_appController.salt16);
+      // rsa加密
+      final _password = rsaPK.encrypt(password);
+      final cancel = DSToast.show(type: DSToastType.loading, text: '正在提交');
+
+      final _data = await _signRepository.register(
+          phone, captcha, false, _key, _password);
+      await cancel();
+      // 有效判断
+      if (_data.isDataValid &&
+          _data.data!.id != null &&
+          _data.data!.salt != null &&
+          _data.data!.principal != null) {
+        if (!Get.isRegistered<UserController>()) {
+          Logger().debug('signInWithWechat find UserController');
+          return false;
+        }
+        DSToast.show(text: '注册成功');
+        // 更新
+        _signInData(_data.data);
+
+        // 获取用户详情
+        final _result =
+            await Get.find<UserController>().getUserInfoById(_data.data!.id!);
+        // 获取详情失败，登录失败
+        if (_result == null) {
+          Logger().debug('signInWithUsernameAndPassword getUserInfoById');
+          // 重置
+          _signInData(SignInResponseData());
+          return false;
+        }
+        // 缓存
+        _data.toCache(cacheKey: SignCacheKeys.signInCacheKey);
         return true;
       }
     } catch (error, stackTrace) {

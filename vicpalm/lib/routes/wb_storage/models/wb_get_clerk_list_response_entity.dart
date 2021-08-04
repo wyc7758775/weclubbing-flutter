@@ -3,15 +3,16 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// data 类型
 typedef WbGetClerkListResponseDataType = List<WbGetClerkListResponseData>;
 
-///
+/// 获取用户名片列表结果类
 class WbGetClerkListResponseEntity
     extends ApiClientResult<WbGetClerkListResponseDataType> {
-  ///
+  /// 构造
   WbGetClerkListResponseEntity({
     bool result = false,
     String? resultCode,
@@ -25,7 +26,7 @@ class WbGetClerkListResponseEntity
           data: data,
         );
 
-  ///
+  /// 数据版本
   int version;
 
   /// 序列化
@@ -141,4 +142,10 @@ class WbGetClerkListResponseData with JsonConvert<WbGetClerkListResponseData> {
 
   /// 商家名称
   String? merchantName;
+
+  /// 自定义-成员列表数据版本
+  int? getMerchantClerkListVersion;
+
+  /// 自定义-成员列表
+  List<WbGetMerchantClerkListResponseData>? members;
 }

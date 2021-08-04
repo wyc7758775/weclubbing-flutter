@@ -1,9 +1,13 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
 class GoodsInfoController extends GetxController with GoodsInfoService {
@@ -110,7 +114,8 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
         }
       }
 
-      double tempy = detailY - 50 - MediaQuery.of(Get.context!).padding.top;
+      final double tempy =
+          detailY - 50 - MediaQuery.of(Get.context!).padding.top;
 
       if (scrollController.position.pixels < tempy && currentIndex != 0) {
         _currentIndex(0);
@@ -156,5 +161,30 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
     Get.find<UserCollectionController>()
         .addCollection(contentCode, CollectionType.event);
     // Get.find<UserCollectionController>().cancelCollection(contentCode, CollectionType.event);
+  }
+
+  /// 添加购物车
+  Future<bool> addShoppingCart(String eventCode, String skuProperties,
+      String onshelfCode, int num) async {
+    final bool value = await Get.find<ShoppingCartController>()
+        .addShoppingCart(eventCode, skuProperties, onshelfCode, num);
+
+    if (value) {
+      DSToast.show(text: "添加成功");
+    } else {
+      DSToast.show(text: "添加失败，请稍后再试");
+    }
+    return value;
+  }
+
+  /// 获取运费
+  Future<void> getPostage(
+      String productCode, String provinceCode, RxString postage) async {
+    final List<String> temp = [];
+    temp.add(provinceCode);
+    getProLogisticsInfo(productCode, json.encode(temp))
+        .then((Map<String, dynamic> value) {
+      postage("0.00");
+    });
   }
 }

@@ -31,7 +31,7 @@ class _WBStorageApis implements WBStorageApis {
   }
 
   @override
-  Future<WbGetClerkListResponseEntity> getMerchantClerkList(
+  Future<WbGetMerchantClerkListResponseEntity> getMerchantClerkList(
       merchantCode, asyncCacheVersion) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -40,13 +40,13 @@ class _WBStorageApis implements WBStorageApis {
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<WbGetClerkListResponseEntity>(
+        _setStreamType<WbGetMerchantClerkListResponseEntity>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(
                     _dio.options, '/cloud/async/merchant/clerk/list/simple',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = WbGetClerkListResponseEntity.fromJson(_result.data!);
+    final value = WbGetMerchantClerkListResponseEntity.fromJson(_result.data!);
     return value;
   }
 

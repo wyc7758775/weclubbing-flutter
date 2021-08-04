@@ -308,7 +308,11 @@ class _HomeTabPageState extends State<HomeTabPage>
     final List<Widget> list = [];
     for (int i = 0; i < colors.length; i++) {
       list.add(DSTouchable(
-        onPress: () {},
+        onPress: () {
+          if (i == 1) {
+            Get.toNamed<dynamic>(UserPageKeys.browseRecordsPage);
+          }
+        },
         child: SizedBox(
           height: 80,
           child: Stack(

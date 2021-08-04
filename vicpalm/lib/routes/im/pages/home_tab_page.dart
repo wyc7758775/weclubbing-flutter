@@ -1,15 +1,13 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/im_conversations_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/im_conversations_entity.dart';
 
 /// 主页聊天标签页
 class IMHomeTabPage extends StatefulWidget {
@@ -84,6 +82,10 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     );
   }
 
+  void handlePress(IMConversationEntity item, int index) {
+    Get.toNamed<void>(IMPageKeys.imChatDetail);
+  }
+
   Widget _itemBuilder(IMConversationEntity? item, int index) {
     if (item == null) {
       return const SizedBox.shrink();
@@ -92,6 +94,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     return DSCell(
       leftIconWidget: _getLeft(item),
       titleWidget: _getContent(item),
+      onPress: () => handlePress(item, index),
     );
   }
 
