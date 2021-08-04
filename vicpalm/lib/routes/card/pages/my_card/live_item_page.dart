@@ -1,10 +1,14 @@
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/staggered_item_page.dart';
 import 'package:flutter/material.dart';
 
 /// 我的名片-直播item
 class LiveItemPage extends StatefulWidget {
   /// 构造函数
-  const LiveItemPage({Key? key}) : super(key: key);
+  const LiveItemPage({Key? key, this.item}) : super(key: key);
+
+  /// item
+  final GetCardLiveResponseData? item;
 
   @override
   _LiveItemPageState createState() => _LiveItemPageState();
@@ -59,10 +63,10 @@ class _LiveItemPageState extends State<LiveItemPage>
                         _animationController.forward();
                       }
                     }),
-                  child: const CircleAvatar(
+                  child: CircleAvatar(
                     radius: 20,
                     backgroundImage: NetworkImage(
-                      "http://pic1.win4000.com/pic/c/cf/cdc983699c.jpg",
+                      widget.item?.merchantHeadimgUrl[0] ?? "",
                     ),
                   ),
                 ),
@@ -101,8 +105,8 @@ class _LiveItemPageState extends State<LiveItemPage>
           // SizedBox(
           //   height: 7,
           // ),
-          const Text(
-            '最多最多最多最多最多最多最多最多最多最多最多最多',
+          Text(
+            widget.item?.merchantName ?? "",
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(

@@ -58,7 +58,7 @@ class CardItemPage extends StatefulWidget {
   Function(int)? onShareItem;
 
   /// item点击事件
-  Function? onItem;
+  Function(GetMyCardResponseData? item)? onItem;
 
   @override
   _CardItemPageState createState() => _CardItemPageState();
@@ -422,7 +422,7 @@ class _CardItemPageState extends State<CardItemPage> {
     return GestureDetector(
       onTap: () {
         if (widget.onItem != null && !widget.isFail! && !isShowMask) {
-          widget.onItem!();
+          widget.onItem!(widget.item);
         }
       },
       child: ClipRRect(

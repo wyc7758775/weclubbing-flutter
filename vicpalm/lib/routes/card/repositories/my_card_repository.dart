@@ -78,7 +78,7 @@ abstract class MyCardApis {
     @Query("merchantCode") required String merchantCode,
   });
 
-  /// 自己的名片详情 664726862303105221
+  /// 其他名片详情 664726862303105221
   @GET("/remote/biz/user/merchant/clerk/info")
   Future<ApiClientResult<GetOtherCardInfoResponseData>> getOtherCardInfo({
     /// 名片id
