@@ -26,6 +26,17 @@ mixin GoodsInfoService {
   /// 获取商品池
   Map<String, GoodsInfo> get goodsInfoMap => _goodsInfoMap;
 
+  /// 添加商品池监听
+  void addGoodsInfoMapListener(Function callBack) {
+    _goodsInfoMap.listen((Map<String, GoodsInfo> temp) {
+      callBack();
+    });
+
+    _goodsInfoMap.addListener(GetStream(onListen: () {
+      callBack();
+    }));
+  }
+
   /// 根据 eventCode 获取商品信息
   GoodsInfo? getGoodsInfoByEventCode(String eventCode) {
     _goodsInfoMap.assignAll(getCachedGoodsInfo());
@@ -169,6 +180,9 @@ mixin GoodsInfoService {
         // 缓存
         // cacheGoodsInfo(_resultData);
         cacheGoodsInfoMap();
+
+        _goodsInfoRepository.clearBrowRecord(_resultData.goodsInfo!.tagCode!,
+            _resultData.goodsInfo!.tagName!, _resultData.goodsInfo!.code!);
       } else {
         _result.copyWith(
           result: false,

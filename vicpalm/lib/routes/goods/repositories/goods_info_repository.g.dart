@@ -140,19 +140,23 @@ class _GoodsInfoApis implements GoodsInfoApis {
   }
 
   @override
-  Future<void> getProLogisticsInfo(productCode, provinceCodes) async {
+  Future<ApiClientResult<Map<String, dynamic>>> getProLogisticsInfo(
+      productCode, provinceCodes) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'productCode': productCode,
       r'provinceCodes': provinceCodes
     };
     final _data = <String, dynamic>{};
-    await _dio.fetch<void>(_setStreamType<void>(
-        Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-            .compose(_dio.options, '/order/logisticstemple/getProLogisticsInfo',
-                queryParameters: queryParameters, data: _data)
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    return null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<Map<String, dynamic>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/order/logisticstemple/getProLogisticsInfo',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<Map<String, dynamic>>.fromJson(_result.data!);
+    return value;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

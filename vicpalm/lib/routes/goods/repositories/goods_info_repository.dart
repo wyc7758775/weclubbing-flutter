@@ -14,6 +14,7 @@ class GoodsInfoRepository extends _GoodsInfoApis {
   /// 构造
   GoodsInfoRepository() : super(ApiClient());
 
+  ///
   void get() {}
 }
 
@@ -84,7 +85,7 @@ abstract class GoodsInfoApis {
 
   /// 获取商品的物流模板，用于判断物流费用，是否配送等
   @GET("/order/logisticstemple/getProLogisticsInfo")
-  Future<void> getProLogisticsInfo(
+  Future<ApiClientResult<Map<String, dynamic>>> getProLogisticsInfo(
     /// 商品信息中的商品代码
     @Query("productCode") String productCode,
 

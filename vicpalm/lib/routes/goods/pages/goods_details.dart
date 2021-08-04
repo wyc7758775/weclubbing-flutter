@@ -66,6 +66,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     _goodsCode = Get.parameters["code"] == null ? "" : Get.parameters["code"]!;
     // _goodsCode = "1635727131463109155";
     // _goodsCode = "1635927104127109997";
+    _goodsCode = "1635727131426104653";
 
     if (_goodsCode.isEmpty) {
       DSToast.show(text: "错误的商品Code");
@@ -74,18 +75,32 @@ class _GoodsDetailsState extends State<GoodsDetails> {
         /// 由于缓存数据转实体类
         GoodsInfo? temp = _goodsController.getGoodsInfoByEventCode(_goodsCode);
 
-        temp ??=
-            (await _goodsController.getGoodsInfoFromRemote(_goodsCode)).data;
         // await _goodsController.getGoodsInfoFromRemote(_goodsCode);
 
+        if (temp == null) {
+          temp =
+              (await _goodsController.getGoodsInfoFromRemote(_goodsCode)).data;
+        } else {
+          /// 无论是否本地有缓存，都要调用一次服务器请求以刷新数据
+          _goodsController.getGoodsInfoFromRemote(_goodsCode);
+        }
         if (temp != null) {
           goodsInfo(temp.goodsInfo);
           specMap(temp.goodsSpecMap);
           specData(temp.goodsSpecList);
           setChooseSpec();
         }
-
         // _goodsController.clearCachedGoodsInfo();
+      });
+
+      /// 添加对商品池的数据监听，
+      _goodsController.addGoodsInfoMapListener(() {
+        if (_goodsController.goodsInfoMap[_goodsCode] != null) {
+          goodsInfo(_goodsController.goodsInfoMap[_goodsCode]?.goodsInfo);
+          specMap(_goodsController.goodsInfoMap[_goodsCode]?.goodsSpecMap);
+          specData(_goodsController.goodsInfoMap[_goodsCode]?.goodsSpecList);
+          setChooseSpec();
+        }
       });
     }
   }
@@ -441,6 +456,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Obx(() {
       final String total =
           (((chooseSpec["price"] as int) / 100) * buyNum.value).toString();
+      final int finishTime = goodsInfo.value.product?.autoFinishTime ?? 0;
       return Container(
         padding: const EdgeInsets.only(left: 12, right: 12),
         child: Column(
@@ -476,8 +492,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ],
               ),
             ),
-            getKeyValue(
-                "核销截止时间", "2天内", DSColors.black3, DSColors.black9, 14, 14),
+            getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
+                DSColors.black9, 14, 14),
             getKeyValue(
                 "商品总价", "￥950.00", DSColors.black3, DSColors.black9, 14, 14),
             getKeyValue(
