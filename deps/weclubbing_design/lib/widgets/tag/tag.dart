@@ -102,26 +102,34 @@ class DSTag extends StatelessWidget {
                   color:
                       !disable ? tagThemeData.disableColor : tagThemeData.color,
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (!isFold)
-                      DSText(
-                        data: title,
-                        style: textStyle,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                      )
-                    else
-                      Expanded(
-                          child: DSText(
-                        data: title,
-                        style: textStyle,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                      ))
-                  ],
+                constraints: BoxConstraints(
+                  minWidth: tagThemeData.minWidth!,
                 ),
+                child: Center(child: Container(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (!isFold)
+                        DSText(
+                          data: title,
+                          style: textStyle,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          textAlign: TextAlign.center,
+                        )
+                      else
+                        Expanded(
+                            child: DSText(
+                              data: title,
+                              style: textStyle,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                              textAlign: TextAlign.center,
+                            ))
+                    ],
+                  ),
+                ),),
               ),
             ),
             if (showDel)
