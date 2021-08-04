@@ -67,6 +67,8 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/models/get_clerk_re
 import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/member_list_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/wb_get_merchant_clerk_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/agent_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
@@ -293,6 +295,8 @@ class JsonConvert<T> {
 				return memberListModelEntityFromJson(data as MemberListModelEntity, json) as T;
 			case MemberListModelList:
 				return memberListModelListFromJson(data as MemberListModelList, json) as T;
+			case WbGetMerchantClerkListResponseData:
+				return wbGetMerchantClerkListResponseDataFromJson(data as WbGetMerchantClerkListResponseData, json) as T;
 			case AgentListModelEntity:
 				return agentListModelEntityFromJson(data as AgentListModelEntity, json) as T;
 			case AgentListModelList:
@@ -522,6 +526,8 @@ class JsonConvert<T> {
 				return memberListModelEntityToJson(data as MemberListModelEntity);
 			case MemberListModelList:
 				return memberListModelListToJson(data as MemberListModelList);
+			case WbGetMerchantClerkListResponseData:
+				return wbGetMerchantClerkListResponseDataToJson(data as WbGetMerchantClerkListResponseData);
 			case AgentListModelEntity:
 				return agentListModelEntityToJson(data as AgentListModelEntity);
 			case AgentListModelList:
@@ -852,6 +858,9 @@ class JsonConvert<T> {
 		}
 		if(type == (MemberListModelList).toString()){
 			return MemberListModelList().fromJson(json);
+		}
+		if(type == (WbGetMerchantClerkListResponseData).toString()){
+			return WbGetMerchantClerkListResponseData().fromJson(json);
 		}
 		if(type == (AgentListModelEntity).toString()){
 			return AgentListModelEntity().fromJson(json);
@@ -1194,6 +1203,9 @@ class JsonConvert<T> {
 		}
 		if(<MemberListModelList>[] is M){
 			return data.map<MemberListModelList>((e) => MemberListModelList().fromJson(e)).toList() as M;
+		}
+		if(<WbGetMerchantClerkListResponseData>[] is M){
+			return data.map<WbGetMerchantClerkListResponseData>((e) => WbGetMerchantClerkListResponseData().fromJson(e)).toList() as M;
 		}
 		if(<AgentListModelEntity>[] is M){
 			return data.map<AgentListModelEntity>((e) => AgentListModelEntity().fromJson(e)).toList() as M;

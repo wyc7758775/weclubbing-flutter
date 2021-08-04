@@ -15,6 +15,6 @@ class WBStorageController extends GetxController with WBStorageService {
 
   /// 初始化控制器
   Future<void> init() async {
-    autoGetClerkList();
+    autoGetMerchantClerkListFromServer();
   }
 }

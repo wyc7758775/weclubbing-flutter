@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_lis
 import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 wbGetClerkListResponseDataFromJson(WbGetClerkListResponseData data, Map<String, dynamic> json) {
@@ -53,6 +54,14 @@ wbGetClerkListResponseDataFromJson(WbGetClerkListResponseData data, Map<String, 
 	if (json['merchantName'] != null) {
 		data.merchantName = json['merchantName'].toString();
 	}
+	if (json['getMerchantClerkListVersion'] != null) {
+		data.getMerchantClerkListVersion = json['getMerchantClerkListVersion'] is String
+				? int.tryParse(json['getMerchantClerkListVersion'])
+				: json['getMerchantClerkListVersion'].toInt();
+	}
+	if (json['members'] != null) {
+		data.members = (json['members'] as List).map((v) => WbGetMerchantClerkListResponseData().fromJson(v)).toList();
+	}
 	return data;
 }
 
@@ -70,5 +79,7 @@ Map<String, dynamic> wbGetClerkListResponseDataToJson(WbGetClerkListResponseData
 	data['merchantHeadimg'] = entity.merchantHeadimg;
 	data['status'] = entity.status;
 	data['merchantName'] = entity.merchantName;
+	data['getMerchantClerkListVersion'] = entity.getMerchantClerkListVersion;
+	data['members'] =  entity.members?.map((v) => v.toJson())?.toList();
 	return data;
 }

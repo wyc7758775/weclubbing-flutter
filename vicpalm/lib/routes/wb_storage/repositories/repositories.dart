@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -26,7 +27,7 @@ abstract class WBStorageApis {
 
   /// 获取企业成员列表
   @GET("/cloud/async/merchant/clerk/list/simple")
-  Future<WbGetClerkListResponseEntity> getMerchantClerkList(
+  Future<WbGetMerchantClerkListResponseEntity> getMerchantClerkList(
     /// 商家代码
     @Query("merchantCode") String merchantCode,
 
