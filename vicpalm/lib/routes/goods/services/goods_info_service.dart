@@ -25,14 +25,22 @@ mixin GoodsInfoService {
   /// 获取商品池
   Map<String, GoodsInfo> get goodsInfoMap => _goodsInfoMap;
 
+  /// 添加商品池监听
+  void addGoodsInfoMapListener(Function callBack) {
+    _goodsInfoMap.listen((Map<String, GoodsInfo> temp) {
+      callBack();
+    });
+
+    _goodsInfoMap.addListener(GetStream(onListen: () {
+      callBack();
+    }));
+  }
+
   /// 根据 eventCode 获取商品信息
   GoodsInfo? getGoodsInfoByEventCode(String eventCode) {
-    GoodsInfo? _result = _goodsInfoMap[eventCode];
+    _goodsInfoMap.assignAll(getCachedGoodsInfo());
+    final GoodsInfo? _result = _goodsInfoMap[eventCode];
     if (_result != null) {
-      return _result;
-    }
-    if ((_result = getCachedGoodsInfo()) != null) {
-      _goodsInfoMap.assign(eventCode, _result!);
       return _result;
     }
     return null;
@@ -171,6 +179,9 @@ mixin GoodsInfoService {
         // 缓存
         // cacheGoodsInfo(_resultData);
         cacheGoodsInfoMap();
+
+        _goodsInfoRepository.addStoreBrowRecord(
+            _resultData.goodsInfo!.title!, _resultData.goodsInfo!.code!);
       } else {
         _result.copyWith(
           result: false,
@@ -189,22 +200,22 @@ mixin GoodsInfoService {
   }
 
   /// 获取缓存的商品信息
-  GoodsInfo? getCachedGoodsInfo() {
-    GoodsInfo? _result;
+  Map<String, GoodsInfo> getCachedGoodsInfo() {
+    Map<String, dynamic> result = <String, dynamic>{};
     try {
       // 从缓存获取
       final jsonString =
           MMKVStorage().getString(GoodsCacheKeys.goodsInfoCacheKey);
       // 序列化
       if (jsonString != null) {
-        _result = GoodsInfo.fromJson(
-          json.decode(jsonString) as Map<String, dynamic>,
-        );
-      }
-      if (_result != null &&
-          _result.goodsInfo != null &&
-          _result.goodsInfo!.code != null) {
-        _goodsInfoMap.assign(_result.goodsInfo!.code!, _result);
+        result = json.decode(jsonString) as Map<String, dynamic>;
+
+        for (final String key in result.keys) {
+          final map =
+              json.decode(result[key].toString()) as Map<String, dynamic>;
+          final GoodsInfo temp = GoodsInfo.fromJson(map);
+          _goodsInfoMap.assign(key, temp);
+        }
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -213,15 +224,23 @@ mixin GoodsInfoService {
         stackTrace: stackTrace,
       );
     }
-    return _result;
+    return _goodsInfoMap;
   }
 
   /// 缓存商品池
   bool cacheGoodsInfoMap() {
     try {
+      final Map<String, String> save = {};
+      for (final String key in _goodsInfoMap.keys) {
+        final GoodsInfo info = _goodsInfoMap[key]!;
+        final String str = json
+            .encode(info.toJson()); //json.encode(_goodsInfoMap[key]!.toJson());
+        save[key] = str;
+      }
+      final String jsonStr = json.encode(save);
       return MMKVStorage().setString(
         GoodsCacheKeys.goodsInfoCacheKey,
-        json.encode(_goodsInfoMap.toJson()),
+        jsonStr,
       );
     } catch (error, stackTrace) {
       Logger().debug(
@@ -293,5 +312,23 @@ mixin GoodsInfoService {
       );
     }
     return false;
+  }
+
+  /// 获取物流模板
+  Future<Map<String, dynamic>> getProLogisticsInfo(
+      String productCode, String provinceCodes) async {
+    Map<String, dynamic> result = <String, dynamic>{};
+    try {
+      final data = await _goodsInfoRepository.getProLogisticsInfo(
+          productCode, provinceCodes);
+      result = data.data ?? <String, dynamic>{};
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getProLogisticsInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return result;
   }
 }

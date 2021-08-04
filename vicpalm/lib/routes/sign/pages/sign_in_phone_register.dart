@@ -167,7 +167,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
                                   data: DSFieldThemeData(),
                                   child: DSField(
                                     type: DSFieldType.code,
-                                    codeClick: getMessageCode,
+                                    // codeClick: getMessageCode,
                                     value: _code,
                                     hint: '请输入验证码',
                                     maxLength: 11,

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -173,5 +175,16 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
       DSToast.show(text: "添加失败，请稍后再试");
     }
     return value;
+  }
+
+  /// 获取运费
+  Future<void> getPostage(
+      String productCode, String provinceCode, RxString postage) async {
+    final List<String> temp = [];
+    temp.add(provinceCode);
+    getProLogisticsInfo(productCode, json.encode(temp))
+        .then((Map<String, dynamic> value) {
+      postage("0.00");
+    });
   }
 }

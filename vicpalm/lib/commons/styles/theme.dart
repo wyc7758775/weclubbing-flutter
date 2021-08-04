@@ -63,6 +63,9 @@ class CustomTheme {
   static const fontSize15 = 15.0;
 
   ///
+  static const fontSize16 = 16.0;
+
+  ///
   static const fontSize18 = 18.0;
 
   ///

@@ -129,6 +129,10 @@ class DSColors {
       !isDark() ? const Color(0xffFF3B30) : const Color(0xffFF3B30);
 
   ///
+  static Color get color_37424D =>
+      !isDark() ? const Color(0xff37424D) : const Color(0xff37424D);
+
+  ///
   static Color get color_F2 =>
       !isDark() ? const Color(0xffF2F2F2) : const Color(0xff0D0D0D);
 
@@ -144,4 +148,10 @@ class DSColors {
 
   ///
   static Color get color_F75171 => !isDark() ? const Color(0xFFF75171) : const Color(0xFFF75171);
+
+  ///主题色（蓝色）
+  static Color get main_color_blue => !isDark() ? const Color(0xFF2E6DFF) : const Color(0xFF2E6DFF);
+
+  ///页面背景颜色(灰色)
+  static Color get page_bg_color => !isDark() ? const Color(0xFFf8f8f8) : const Color(0xFFf8f8f8);
 }
