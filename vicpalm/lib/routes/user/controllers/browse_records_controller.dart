@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
@@ -41,14 +43,14 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   ///浏览记录数据
-  final _data = BrowseRecordsResponseEntity().obs;
+  final _dataList = <BrowseRecordsResponseList>[].obs;
 
-  ///获取数据
-  BrowseRecordsResponseEntity get data => _data.value;
+  ///浏览记录数据
+  List<BrowseRecordsResponseList> get dataList => _dataList;
 
-  ///设置
-  set data(BrowseRecordsResponseEntity values) {
-    _data(values);
+  ///浏览记录数据
+  set dataList(List<BrowseRecordsResponseList> value) {
+    _dataList(value);
   }
 
   ///初始化标签树
@@ -66,6 +68,8 @@ class BrowseRecordsController extends GetxController with UserService {
 
   ///获取全部收藏
   Future<void> getBrowseRecord(String catalog, String pageIndex) async {
-    _data(await getUserBrowseRecord(catalog, pageIndex));
+    getUserBrowseRecord(catalog, pageIndex).then((value) {
+      _dataList.addAll(value.xList);
+    });
   }
 }

@@ -1,12 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
+import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 
 /// 浏览记录
 @GetXRouteGetPage(
@@ -64,14 +70,13 @@ class _BrowseRecordsState extends State<BrowseRecords>
         child: Column(
           children: [
             getTab(),
-            /*
             Expanded(
               child: MediaQuery.removePadding(
                 removeTop: true,
                 removeBottom: true,
                 context: context,
                 child: DSWaterfallFlow.builder(
-                  itemCount: 10,
+                  itemCount: _controller.dataList.length,
                   gridDelegate:
                       const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
@@ -79,12 +84,10 @@ class _BrowseRecordsState extends State<BrowseRecords>
                     crossAxisSpacing: 10,
                   ),
                   itemBuilder: (BuildContext context, int index) {
-                    final _goods = _homeController.productList[index];
+                    final _goods = _controller.dataList[index].orderEvent;
                     final _company = _goods.merchant;
-                    final Map _goodsImages = json.decode(
-                      _goods.fileJson.toString(),
-                    ) as Map;
-                    final List images = _goodsImages["illustration"] as List;
+                    final List images =
+                        Commons.getGoodsImg(_goods.fileJson ?? "");
                     return DSTouchable(
                       onPress: () {
                         Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
@@ -94,11 +97,10 @@ class _BrowseRecordsState extends State<BrowseRecords>
                             });
                       },
                       child: VideoGoodsView(
-                        id: _goods.id!,
                         companyName: _company?.name,
                         goodsName: _goods.title,
                         companyImage: _company?.bgUrls?[0] ?? "",
-                        price: _goods.minPriceYuan,
+                        // price: _goods.minPriceYuan,
                         goodsImage:
                             images.isNotEmpty ? images[0].toString() : "",
                         logistics: _goods.product?.typeCode,
@@ -110,8 +112,6 @@ class _BrowseRecordsState extends State<BrowseRecords>
                 ),
               ),
             ),
-
-             */
           ],
         ),
       ),

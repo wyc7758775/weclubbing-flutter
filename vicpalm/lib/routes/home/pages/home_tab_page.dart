@@ -143,7 +143,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                               });
                         },
                         child: VideoGoodsView(
-                          id: _goods.id!,
+                          // id: _goods.id!,
                           companyName: _company?.name,
                           goodsName: _goods.title,
                           companyImage: _company?.bgUrls?[0] ?? "",

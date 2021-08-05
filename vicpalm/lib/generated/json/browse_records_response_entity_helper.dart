@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 
 browseRecordsResponseEntityFromJson(
     BrowseRecordsResponseEntity data, Map<String, dynamic> json) {
@@ -112,7 +113,7 @@ browseRecordsResponseListFromJson(
   }
   if (json['orderEvent'] != null) {
     data.orderEvent =
-        BrowseRecordsResponseListOrderEvent().fromJson(json['orderEvent']);
+        GetProductListResponseDataList().fromJson(json['orderEvent']);
   }
   return data;
 }
