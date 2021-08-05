@@ -240,4 +240,16 @@ mixin UserService {
     }
     return browse;
   }
+
+  ///清除用户浏览记录
+  Future<void> clearUserBrowseRecord() async {
+    try {
+      if (userInfo.id != null) {
+        final _result = _userRepository.clearBrowRecord(
+            recordType: '0', userId: userInfo.id!);
+      }
+    } catch (e) {
+      e.printError();
+    }
+  }
 }

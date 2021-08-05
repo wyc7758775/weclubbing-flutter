@@ -77,4 +77,9 @@ class BrowseRecordsController extends GetxController with UserService {
       _dataList.addAll(value.xList);
     });
   }
+
+  /// 清空用户浏览记录
+  void delBrowseRecord() {
+    clearUserBrowseRecord();
+  }
 }
