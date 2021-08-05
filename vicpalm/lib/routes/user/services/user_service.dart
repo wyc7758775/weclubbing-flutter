@@ -219,9 +219,9 @@ mixin UserService {
   }
 
   ///获取用户浏览记录
-  Future<List<BrowseRecordsResponseList>> getUserBrowseRecord(
+  Future<BrowseRecordsResponseEntity> getUserBrowseRecord(
       String catalog, String pageIndex) async {
-    late List<BrowseRecordsResponseList> browseList;
+    late BrowseRecordsResponseEntity browse;
     try {
       if (userInfo.id != null) {
         final _result = await _userRepository.getBrowseRecordLists(
@@ -230,14 +230,14 @@ mixin UserService {
             pageIndex: pageIndex,
             pageLimit: '10');
         if (_result.data != null) {
-          browseList = _result.data!.xList;
+          browse = _result.data!;
         } else {
-          browseList = [];
+          browse = BrowseRecordsResponseEntity();
         }
       }
     } catch (e) {
       e.printInfo();
     }
-    return browseList;
+    return browse;
   }
 }
