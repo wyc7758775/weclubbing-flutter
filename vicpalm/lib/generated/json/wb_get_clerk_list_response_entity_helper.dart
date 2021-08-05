@@ -54,6 +54,9 @@ wbGetClerkListResponseDataFromJson(WbGetClerkListResponseData data, Map<String, 
 	if (json['merchantName'] != null) {
 		data.merchantName = json['merchantName'].toString();
 	}
+	if (json['groupIds'] != null) {
+		data.groupIds = json['groupIds'].toString();
+	}
 	if (json['getMerchantClerkListVersion'] != null) {
 		data.getMerchantClerkListVersion = json['getMerchantClerkListVersion'] is String
 				? int.tryParse(json['getMerchantClerkListVersion'])
@@ -79,6 +82,7 @@ Map<String, dynamic> wbGetClerkListResponseDataToJson(WbGetClerkListResponseData
 	data['merchantHeadimg'] = entity.merchantHeadimg;
 	data['status'] = entity.status;
 	data['merchantName'] = entity.merchantName;
+	data['groupIds'] = entity.groupIds;
 	data['getMerchantClerkListVersion'] = entity.getMerchantClerkListVersion;
 	data['members'] =  entity.members?.map((v) => v.toJson())?.toList();
 	return data;
