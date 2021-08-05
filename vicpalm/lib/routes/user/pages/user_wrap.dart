@@ -39,7 +39,7 @@ class _UserWrapState extends State<UserWrap> {
   @override
   Widget build(BuildContext context) {
     _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
-    _userController.initWidgetBinding();
+
     _userController.getFilterMerchantList();
     return SizeCacheWidget(
       child: Stack(
@@ -309,6 +309,7 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 名片企业的切换
   Widget _buildSwitchMerchant() {
+    _userController.initWidgetBinding();
     return FrameSeparateWidget(
       index: 4,
       child: SwitchMerchant(
