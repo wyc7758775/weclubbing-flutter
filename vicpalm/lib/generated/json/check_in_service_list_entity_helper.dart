@@ -5,7 +5,6 @@ checkInServiceListEntityFromJson(
   if (json['id'] != null) {
     data.id = json['id'].toString();
   }
-
   if (json['createdTime'] != null) {
     data.createdTime = json['createdTime'] is String
         ? int.tryParse(json['createdTime'])
