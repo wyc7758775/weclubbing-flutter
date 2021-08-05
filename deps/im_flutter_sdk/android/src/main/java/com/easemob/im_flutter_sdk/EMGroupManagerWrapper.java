@@ -21,29 +21,30 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
-import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 
-public class EMGroupManagerWrapper extends EMWrapper implements MethodCallHandler {
+public class EMGroupManagerWrapper extends EMWrapper {
   private EMGroupChangeListener groupChangeListener;
 
-  EMGroupManagerWrapper() {
+  public EMGroupManagerWrapper() {
     super("em_group_manager");
-    setListener();
   }
 
   @Override
-  public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
+  public void onAttachedToEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onAttachedToEngine(binding);
+    setListener();
     registerListener();
   }
 
   @Override
-  public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
+  public void onDetachedFromEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onDetachedFromEngine(binding);
     unregisterListener();
+    unsetListener();
   }
 
   @Override
@@ -226,12 +227,6 @@ public class EMGroupManagerWrapper extends EMWrapper implements MethodCallHandle
     for (int i = 0; i < array.length(); i++) {
       members[i] = array.getString(i);
     }
-
-    //    EMClient.getInstance()
-    //        .groupManager()
-    //        .asyncAddUsersToGroup(
-    //            groupId, members, new EMWrapperCallBack(result, EMSDKMethod.addUsersToGroup,
-    // true));
 
     asyncRunnable(
         () -> {
@@ -867,210 +862,216 @@ public class EMGroupManagerWrapper extends EMWrapper implements MethodCallHandle
         });
   }
 
+  private void unsetListener() {
+    groupChangeListener = null;
+  }
+
   private void setListener() {
-    groupChangeListener =
-        new EMGroupChangeListener() {
+    if (groupChangeListener == null) {
+      groupChangeListener =
+          new EMGroupChangeListener() {
 
-          @Override
-          public void onWhiteListAdded(String groupId, List<String> whitelist) {}
+            @Override
+            public void onWhiteListAdded(String groupId, List<String> whitelist) {}
 
-          @Override
-          public void onWhiteListRemoved(String groupId, List<String> whitelist) {}
+            @Override
+            public void onWhiteListRemoved(String groupId, List<String> whitelist) {}
 
-          @Override
-          public void onAllMemberMuteStateChanged(String groupId, boolean isMuted) {}
+            @Override
+            public void onAllMemberMuteStateChanged(String groupId, boolean isMuted) {}
 
-          @Override
-          public void onInvitationReceived(
-              String groupId, String groupName, String inviter, String reason) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onInvitationReceived");
-            data.put("groupId", groupId);
-            data.put("groupName", groupName);
-            data.put("inviter", inviter);
-            data.put("reason", reason);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onInvitationReceived(
+                String groupId, String groupName, String inviter, String reason) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onInvitationReceived");
+              data.put("groupId", groupId);
+              data.put("groupName", groupName);
+              data.put("inviter", inviter);
+              data.put("reason", reason);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onRequestToJoinReceived(
-              String groupId, String groupName, String applicant, String reason) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onRequestToJoinReceived");
-            data.put("groupId", groupId);
-            data.put("groupName", groupName);
-            data.put("applicant", applicant);
-            data.put("reason", reason);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onRequestToJoinReceived(
+                String groupId, String groupName, String applicant, String reason) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onRequestToJoinReceived");
+              data.put("groupId", groupId);
+              data.put("groupName", groupName);
+              data.put("applicant", applicant);
+              data.put("reason", reason);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onRequestToJoinAccepted(String groupId, String groupName, String accepter) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onRequestToJoinAccepted");
-            data.put("groupId", groupId);
-            data.put("groupName", groupName);
-            data.put("accepter", accepter);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onRequestToJoinAccepted(String groupId, String groupName, String accepter) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onRequestToJoinAccepted");
+              data.put("groupId", groupId);
+              data.put("groupName", groupName);
+              data.put("accepter", accepter);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onRequestToJoinDeclined(
-              String groupId, String groupName, String decliner, String reason) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onRequestToJoinDeclined");
-            data.put("groupId", groupId);
-            data.put("groupName", groupName);
-            data.put("decliner", decliner);
-            data.put("reason", reason);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onRequestToJoinDeclined(
+                String groupId, String groupName, String decliner, String reason) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onRequestToJoinDeclined");
+              data.put("groupId", groupId);
+              data.put("groupName", groupName);
+              data.put("decliner", decliner);
+              data.put("reason", reason);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onInvitationAccepted(String groupId, String invitee, String reason) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onInvitationAccepted");
-            data.put("groupId", groupId);
-            data.put("invitee", invitee);
-            data.put("reason", reason);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onInvitationAccepted(String groupId, String invitee, String reason) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onInvitationAccepted");
+              data.put("groupId", groupId);
+              data.put("invitee", invitee);
+              data.put("reason", reason);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onInvitationDeclined(String groupId, String invitee, String reason) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onInvitationDeclined");
-            data.put("groupId", groupId);
-            data.put("invitee", invitee);
-            data.put("reason", reason);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onInvitationDeclined(String groupId, String invitee, String reason) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onInvitationDeclined");
+              data.put("groupId", groupId);
+              data.put("invitee", invitee);
+              data.put("reason", reason);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onUserRemoved(String groupId, String groupName) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onUserRemoved");
-            data.put("groupId", groupId);
-            data.put("groupName", groupName);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onUserRemoved(String groupId, String groupName) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onUserRemoved");
+              data.put("groupId", groupId);
+              data.put("groupName", groupName);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onGroupDestroyed(String groupId, String groupName) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onGroupDestroyed");
-            data.put("groupId", groupId);
-            data.put("groupName", groupName);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onGroupDestroyed(String groupId, String groupName) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onGroupDestroyed");
+              data.put("groupId", groupId);
+              data.put("groupName", groupName);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onAutoAcceptInvitationFromGroup(
-              String groupId, String inviter, String inviteMessage) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onAutoAcceptInvitationFromGroup");
-            data.put("groupId", groupId);
-            data.put("inviter", inviter);
-            data.put("inviteMessage", inviteMessage);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onAutoAcceptInvitationFromGroup(
+                String groupId, String inviter, String inviteMessage) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onAutoAcceptInvitationFromGroup");
+              data.put("groupId", groupId);
+              data.put("inviter", inviter);
+              data.put("inviteMessage", inviteMessage);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onMuteListAdded(String groupId, List<String> mutes, long muteExpire) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onMuteListAdded");
-            data.put("groupId", groupId);
-            data.put("mutes", mutes);
-            data.put("muteExpire", muteExpire);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onMuteListAdded(String groupId, List<String> mutes, long muteExpire) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onMuteListAdded");
+              data.put("groupId", groupId);
+              data.put("mutes", mutes);
+              data.put("muteExpire", muteExpire);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onMuteListRemoved(String groupId, List<String> mutes) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onMuteListRemoved");
-            data.put("groupId", groupId);
-            data.put("mutes", mutes);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onMuteListRemoved(String groupId, List<String> mutes) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onMuteListRemoved");
+              data.put("groupId", groupId);
+              data.put("mutes", mutes);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onAdminAdded(String groupId, String administrator) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onAdminAdded");
-            data.put("groupId", groupId);
-            data.put("administrator", administrator);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onAdminAdded(String groupId, String administrator) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onAdminAdded");
+              data.put("groupId", groupId);
+              data.put("administrator", administrator);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onAdminRemoved(String groupId, String administrator) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onAdminRemoved");
-            data.put("groupId", groupId);
-            data.put("administrator", administrator);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onAdminRemoved(String groupId, String administrator) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onAdminRemoved");
+              data.put("groupId", groupId);
+              data.put("administrator", administrator);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onOwnerChanged(String groupId, String newOwner, String oldOwner) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onOwnerChanged");
-            data.put("groupId", groupId);
-            data.put("newOwner", newOwner);
-            data.put("oldOwner", oldOwner);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onOwnerChanged(String groupId, String newOwner, String oldOwner) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onOwnerChanged");
+              data.put("groupId", groupId);
+              data.put("newOwner", newOwner);
+              data.put("oldOwner", oldOwner);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onMemberJoined(String groupId, String member) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onMemberJoined");
-            data.put("groupId", groupId);
-            data.put("member", member);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onMemberJoined(String groupId, String member) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onMemberJoined");
+              data.put("groupId", groupId);
+              data.put("member", member);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onMemberExited(String groupId, String member) {
-            EMLog.e("_emGroupManagerWrapper", "onMemberExited");
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onMemberExited");
-            data.put("groupId", groupId);
-            data.put("member", member);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onMemberExited(String groupId, String member) {
+              EMLog.e("_emGroupManagerWrapper", "onMemberExited");
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onMemberExited");
+              data.put("groupId", groupId);
+              data.put("member", member);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onAnnouncementChanged(String groupId, String announcement) {
-            EMLog.e("_emGroupManagerWrapper", "onAnnouncementChanged");
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onAnnouncementChanged");
-            data.put("groupId", groupId);
-            data.put("announcement", announcement);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onAnnouncementChanged(String groupId, String announcement) {
+              EMLog.e("_emGroupManagerWrapper", "onAnnouncementChanged");
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onAnnouncementChanged");
+              data.put("groupId", groupId);
+              data.put("announcement", announcement);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onSharedFileAdded(String groupId, EMMucSharedFile sharedFile) {
-            EMLog.e("_emGroupManagerWrapper", "onSharedFileAdded");
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onSharedFileAdded");
-            data.put("groupId", groupId);
-            data.put("sharedFile", EMMucSharedFileHelper.toJson(sharedFile));
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
+            @Override
+            public void onSharedFileAdded(String groupId, EMMucSharedFile sharedFile) {
+              EMLog.e("_emGroupManagerWrapper", "onSharedFileAdded");
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onSharedFileAdded");
+              data.put("groupId", groupId);
+              data.put("sharedFile", EMMucSharedFileHelper.toJson(sharedFile));
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
 
-          @Override
-          public void onSharedFileDeleted(String groupId, String fileId) {
-            EMLog.e("_emGroupManagerWrapper", "onSharedFileDeleted");
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onSharedFileDeleted");
-            data.put("groupId", groupId);
-            data.put("fileId", fileId);
-            post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
-          }
-        };
+            @Override
+            public void onSharedFileDeleted(String groupId, String fileId) {
+              EMLog.e("_emGroupManagerWrapper", "onSharedFileDeleted");
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onSharedFileDeleted");
+              data.put("groupId", groupId);
+              data.put("fileId", fileId);
+              post(() -> channel.invokeMethod(EMSDKMethod.onGroupChanged, data));
+            }
+          };
+    }
   }
 
   private void registerListener() {

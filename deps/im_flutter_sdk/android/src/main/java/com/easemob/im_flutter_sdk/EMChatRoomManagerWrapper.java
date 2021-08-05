@@ -18,28 +18,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
-import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 
-public class EMChatRoomManagerWrapper extends EMWrapper implements MethodCallHandler {
+public class EMChatRoomManagerWrapper extends EMWrapper {
   private EMChatRoomChangeListener chatRoomChangeListener;
 
-  EMChatRoomManagerWrapper() {
+  public EMChatRoomManagerWrapper() {
     super("em_chat_room_manager");
-    setListener();
   }
 
   @Override
-  public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
+  public void onAttachedToEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onAttachedToEngine(binding);
+    setListener();
     registerListener();
   }
 
   @Override
-  public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
+  public void onDetachedFromEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onDetachedFromEngine(binding);
     unregisterListener();
+    unsetListener();
   }
 
   @Override
@@ -653,144 +654,150 @@ public class EMChatRoomManagerWrapper extends EMWrapper implements MethodCallHan
         });
   }
 
+  private void unsetListener() {
+    chatRoomChangeListener = null;
+  }
+
   private void setListener() {
-    chatRoomChangeListener =
-        new EMChatRoomChangeListener() {
+    if (chatRoomChangeListener == null) {
+      chatRoomChangeListener =
+          new EMChatRoomChangeListener() {
 
-          @Override
-          public void onWhiteListAdded(String chatRoomId, List<String> whitelist) {}
+            @Override
+            public void onWhiteListAdded(String chatRoomId, List<String> whitelist) {}
 
-          @Override
-          public void onWhiteListRemoved(String chatRoomId, List<String> whitelist) {}
+            @Override
+            public void onWhiteListRemoved(String chatRoomId, List<String> whitelist) {}
 
-          @Override
-          public void onAllMemberMuteStateChanged(String chatRoomId, boolean isMuted) {}
+            @Override
+            public void onAllMemberMuteStateChanged(String chatRoomId, boolean isMuted) {}
 
-          @Override
-          public void onChatRoomDestroyed(String roomId, String roomName) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", roomId);
-                  data.put("roomName", roomName);
-                  data.put("type", "onChatRoomDestroyed");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onChatRoomDestroyed(String roomId, String roomName) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", roomId);
+                    data.put("roomName", roomName);
+                    data.put("type", "onChatRoomDestroyed");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onMemberJoined(String roomId, String participant) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", roomId);
-                  data.put("participant", participant);
-                  data.put("type", "onMemberJoined");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onMemberJoined(String roomId, String participant) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", roomId);
+                    data.put("participant", participant);
+                    data.put("type", "onMemberJoined");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onMemberExited(String roomId, String roomName, String participant) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", roomId);
-                  data.put("roomName", roomName);
-                  data.put("participant", participant);
-                  data.put("type", "onMemberExited");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onMemberExited(String roomId, String roomName, String participant) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", roomId);
+                    data.put("roomName", roomName);
+                    data.put("participant", participant);
+                    data.put("type", "onMemberExited");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onRemovedFromChatRoom(
-              int reason, String roomId, String roomName, String participant) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", roomId);
-                  data.put("roomName", roomName);
-                  data.put("participant", participant);
-                  data.put("type", "onRemovedFromChatRoom");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onRemovedFromChatRoom(
+                int reason, String roomId, String roomName, String participant) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", roomId);
+                    data.put("roomName", roomName);
+                    data.put("participant", participant);
+                    data.put("type", "onRemovedFromChatRoom");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onMuteListAdded(String chatRoomId, List<String> mutes, long expireTime) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", chatRoomId);
-                  data.put("mutes", mutes);
-                  data.put("expireTime", String.valueOf(expireTime));
-                  data.put("type", "onMuteListAdded");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onMuteListAdded(String chatRoomId, List<String> mutes, long expireTime) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", chatRoomId);
+                    data.put("mutes", mutes);
+                    data.put("expireTime", String.valueOf(expireTime));
+                    data.put("type", "onMuteListAdded");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onMuteListRemoved(String chatRoomId, List<String> mutes) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", chatRoomId);
-                  data.put("mutes", mutes);
-                  data.put("type", "onMuteListRemoved");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onMuteListRemoved(String chatRoomId, List<String> mutes) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", chatRoomId);
+                    data.put("mutes", mutes);
+                    data.put("type", "onMuteListRemoved");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onAdminAdded(String chatRoomId, String admin) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", chatRoomId);
-                  data.put("admin", admin);
-                  data.put("type", "onAdminAdded");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onAdminAdded(String chatRoomId, String admin) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", chatRoomId);
+                    data.put("admin", admin);
+                    data.put("type", "onAdminAdded");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onAdminRemoved(String chatRoomId, String admin) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", chatRoomId);
-                  data.put("admin", admin);
-                  data.put("type", "onAdminRemoved");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onAdminRemoved(String chatRoomId, String admin) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", chatRoomId);
+                    data.put("admin", admin);
+                    data.put("type", "onAdminRemoved");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onOwnerChanged(String chatRoomId, String newOwner, String oldOwner) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", chatRoomId);
-                  data.put("newOwner", newOwner);
-                  data.put("oldOwner", oldOwner);
-                  data.put("chatRoomChange", "onOwnerChanged");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
+            @Override
+            public void onOwnerChanged(String chatRoomId, String newOwner, String oldOwner) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", chatRoomId);
+                    data.put("newOwner", newOwner);
+                    data.put("oldOwner", oldOwner);
+                    data.put("chatRoomChange", "onOwnerChanged");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
 
-          @Override
-          public void onAnnouncementChanged(String chatRoomId, String announcement) {
-            post(
-                () -> {
-                  Map<String, Object> data = new HashMap<>();
-                  data.put("roomId", chatRoomId);
-                  data.put("announcement", announcement);
-                  data.put("chatRoomChange", "onAnnouncementChanged");
-                  channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
-                });
-          }
-        };
+            @Override
+            public void onAnnouncementChanged(String chatRoomId, String announcement) {
+              post(
+                  () -> {
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("roomId", chatRoomId);
+                    data.put("announcement", announcement);
+                    data.put("chatRoomChange", "onAnnouncementChanged");
+                    channel.invokeMethod(EMSDKMethod.onChatRoomChanged, data);
+                  });
+            }
+          };
+    }
   }
 
   private void registerListener() {

@@ -1,6 +1,6 @@
 name: mmkv_plugin
 description: An efficient, small mobile key-value storage framework developed by WeChat. Works on Android, iOS, macOS, Windows, and POSIX.
-version: 1.2.11
+version: 1.2.12
 homepage: https://github.com/Tencent/mmkv
 
 environment:
@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  path_provider: ^2.0.1
+  path_provider: ^2.0.2
   ffi: ^1.0.0
 
 dev_dependencies:
