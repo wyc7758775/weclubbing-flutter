@@ -11,7 +11,7 @@ class BrowseRecordsController extends GetxController with UserService {
   void onInit() {
     super.onInit();
     //初始化标签树
-    initTagTree();
+    // initTagTree();
   }
 
   /// tab索引

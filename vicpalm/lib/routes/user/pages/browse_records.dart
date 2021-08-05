@@ -1,7 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
@@ -9,8 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
-import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 
 /// 浏览记录
 @GetXRouteGetPage(
@@ -31,31 +27,21 @@ class _BrowseRecordsState extends State<BrowseRecords>
   ///
   final _controller = Get.find<BrowseRecordsController>();
 
-  final titles = [
-    "全部",
-    "水产品",
-    "房产",
-    "周边游",
-    "广告传媒",
-    "全部",
-    "水产品",
-    "房产",
-    "周边游",
-    "广告传媒"
-  ];
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
     Future.delayed(Duration.zero, () {
-      tabController = TabController(length: titles.length, vsync: this);
+      _controller.initTagTree().then((value) {
+        tabController =
+            TabController(length: _controller.tabList.length, vsync: this);
 
-      tabController!.addListener(() {
-        _controller.tabIndex = tabController!.index;
+        tabController!.addListener(() {
+          _controller.tabIndex = tabController!.index;
+        });
+        setState(() {});
       });
-      setState(() {});
     });
   }
 
@@ -144,7 +130,7 @@ class _BrowseRecordsState extends State<BrowseRecords>
         unselectedLabelColor: DSColors.black3,
         isScrollable: true,
         indicatorSize: TabBarIndicatorSize.label,
-        tabs: titles.map((item) {
+        tabs: _controller.tabList.map((item) {
           return Tab(
             text: item,
           );
