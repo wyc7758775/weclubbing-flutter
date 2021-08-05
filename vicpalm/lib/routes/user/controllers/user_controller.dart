@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/widgets.dart';
 
@@ -19,6 +21,7 @@ class UserController extends GetxController with UserService {
     super.onInit();
     if (_signController.isSignIn && userInfo.id != null) {
       _currentMercChantInfo(userInfo.merchants?[0]);
+      getOverviewByMerchantCodeInUser();
     }
   }
 
@@ -153,14 +156,39 @@ class UserController extends GetxController with UserService {
 
   /// 点击切换企业item
   void changeMerchant(UserInfoResponseDataMerchants? item) {
+    // print(item?.code);
     _currentMercChantInfo(item);
-    // show();
   }
 
-  /// icon点击判断
-  void navRoutersPress([String? e]) {
-    // navRoutersPress();
-    // handlePress(e);
+  ///
+  final _overviewData = OverviewUserResponseEntity().obs;
+
+  ///
+  OverviewUserResponseEntity get overviewData => _overviewData.value;
+
+  ///
+  set overviewData(OverviewUserResponseEntity value) {
+    _overviewData(value);
+  }
+
+  /// getOverviewByMerchantCode
+  Future<void> getOverviewByMerchantCodeInUser() async {
+    try {
+      String? userId;
+      if (_currentMercChantInfo.value.role == 'clerk_manager' ||
+          _currentMercChantInfo.value.role == 'clerk_normal') {
+        userId = userInfo.id;
+      }
+      final _result = await getOverviewByMerchantCode(userId: userId ?? '');
+
+      _overviewData(_result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getShelfGoods',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 用户 id
