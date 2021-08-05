@@ -1,11 +1,9 @@
-import 'package:dio/dio.dart';
-import 'package:retrofit/retrofit.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
 
 part 'goods_info_repository.g.dart';
 
@@ -89,4 +87,8 @@ abstract class GoodsInfoApis {
     /// 收货地址省代码列表
     @Query("provinceCodes") String provinceCodes,
   );
+
+  ///获取购物车数量
+  @GET("/order/cart/count")
+  Future<ApiClientResult<String>> getShoppingCartCount();
 }

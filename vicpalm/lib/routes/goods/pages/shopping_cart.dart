@@ -32,9 +32,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-
     Future.delayed(Duration.zero, () {
       _shoppingCartController.shoppingCartDataList();
     });
@@ -48,6 +46,10 @@ class _ShoppingCartState extends State<ShoppingCart> {
       leadingColor: DSColors.black,
       titleLabel: '购物车',
       titleStyle: TextStyle(color: DSColors.black),
+      onWillPop: () {
+        print('a');
+        Get.back<dynamic>();
+      },
       action: [
         DSTouchable(
           onPress: () {
@@ -178,6 +180,16 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                     SizedBox(
                                       width: 50,
                                       child: DSCheckbox(
+                                        isDisable: _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .status ==
+                                                0 ||
+                                            _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .stock ==
+                                                0,
                                         value: (_shoppingCartController
                                                 .dataList[index]["list"]!
                                             as List)[i] as bool,
@@ -393,22 +405,28 @@ class _ShoppingCartState extends State<ShoppingCart> {
                             style: _priceTextStyle(),
                           ),
                           const Expanded(child: SizedBox()),
-                          DSStepper(
-                            disableInput: false,
-                            labelSize: 16,
-                            value: num,
-                            min: 1,
-                            max: _shoppingCartController
-                                .cartList[index].items[i].stock!
-                                .toDouble(),
-                            maxMsg: '库存不足',
-                            width: 90,
-                            height: 20,
-                            minMsg: '最小购买数量为1',
-                            change: (a) {
-                              _shoppingCartController.changeNum(a, index, i);
-                            },
-                          ),
+                          if (_shoppingCartController
+                                      .cartList[index].items[i].status !=
+                                  0 &&
+                              _shoppingCartController
+                                      .cartList[index].items[i].stock !=
+                                  0)
+                            DSStepper(
+                              disableInput: false,
+                              labelSize: 16,
+                              value: num,
+                              min: 1,
+                              max: _shoppingCartController
+                                  .cartList[index].items[i].stock!
+                                  .toDouble(),
+                              maxMsg: '库存不足',
+                              width: 90,
+                              height: 20,
+                              minMsg: '最小购买数量为1',
+                              change: (a) {
+                                _shoppingCartController.changeNum(a, index, i);
+                              },
+                            ),
                         ],
                       ),
                       const SizedBox(height: 8),

@@ -242,14 +242,18 @@ mixin UserService {
   }
 
   ///清除用户浏览记录
-  Future<void> clearUserBrowseRecord() async {
+  Future<bool> clearUserBrowseRecord() async {
     try {
       if (userInfo.id != null) {
-        final _result = _userRepository.clearBrowRecord(
+        final _result = await _userRepository.clearBrowRecord(
             recordType: '0', userId: userInfo.id!);
+        if (_result.result) {
+          return true;
+        }
       }
     } catch (e) {
       e.printError();
     }
+    return false;
   }
 }
