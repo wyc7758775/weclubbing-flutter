@@ -85,7 +85,7 @@ class SwitchMerchant extends StatelessWidget {
                 children: [
                   Obx(() {
                     return DSText(
-                        data: _userBaseController.currentMercChantInfo.name,
+                        data: _userBaseController.currentMerchantInfo.name,
                         style: const TextStyle(fontWeight: FontWeight.w500));
                   }),
                   const SizedBox(width: 7),
@@ -118,7 +118,7 @@ class SwitchMerchant extends StatelessWidget {
               child: Row(
                 children: [
                   Obx(() => DSText(
-                      data: _userBaseController.currentMercChantInfo.name,
+                      data: _userBaseController.currentMerchantInfo.name,
                       style: const TextStyle(fontWeight: FontWeight.w500))),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,

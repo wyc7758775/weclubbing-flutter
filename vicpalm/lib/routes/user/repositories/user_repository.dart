@@ -75,9 +75,18 @@ abstract class UserApis {
     @Query("codes") required String codes,
   });
 
-  ///获取标签树
+  /// 获取标签树
   @GET("/remote/task/tag/tree")
   Future<ApiClientResult<TagTreeEntity>> getTagTree({
+    //根节点编号
+    @Query("rootCode") required String rootCode,
+    //用户ID  userId
+    @Query("userId") required String userId,
+  });
+
+  /// 工作台雷达数据
+  @GET("/remote/radar/merchant/customer/overview")
+  Future<ApiClientResult<TagTreeEntity>> getOverview({
     //根节点编号
     @Query("rootCode") required String rootCode,
     //用户ID  userId

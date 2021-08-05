@@ -34,12 +34,13 @@ class _UserWrapState extends State<UserWrap> {
   @override
   void initState() {
     super.initState();
-    _userController.initWidgetBinding();
   }
 
   @override
   Widget build(BuildContext context) {
     _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
+    _userController.initWidgetBinding();
+    _userController.getFilterMerchantList();
     return SizeCacheWidget(
       child: Stack(
         children: [
@@ -52,7 +53,9 @@ class _UserWrapState extends State<UserWrap> {
                 showSafeArea: true,
                 toolbarInactiveTextColor: Colors.transparent,
                 toolbarInactiveIconColor: Colors.transparent,
-                titleText: '我的',
+                title: Obx(() => DSText(
+                      data: _userController.currentMerchantInfo.name,
+                    )),
                 actions: [_buildAction()],
                 background: Stack(
                   children: [
