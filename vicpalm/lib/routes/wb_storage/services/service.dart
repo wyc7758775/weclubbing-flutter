@@ -12,27 +12,43 @@ mixin WBStorageService {
     return _cachedResultWbGetClerkListResponse?.data ?? [];
   }
 
-  /// 从缓存中获取商家名片详情，包含成员类别
-  WbGetClerkListResponseData? getMerchantClerkFromLocal(String merchantCode) {
+  /// 根据商家代码从缓存中获取商家名片详情，包含成员类别
+  WbGetClerkListResponseData? getMerchantClerkByCodeFromLocal(
+      String merchantCode) {
     return _wbGetClerkMap[merchantCode];
   }
 
-  /// 从缓存中获取商家成员列表
-  List<WbGetMerchantClerkListResponseData> getMerchantMembersFromLocal(
+  /// 根据群聊id从缓存中获取商家名片详情，包含成员类别
+  WbGetClerkListResponseData? getMerchantClerkByGroupIdFromLocal(
+      String groupId) {
+    return _wbGetClerkGroupMap[groupId];
+  }
+
+  /// 根据商家代码从缓存中获取商家成员列表
+  List<WbGetMerchantClerkListResponseData> getMerchantMembersByCodeFromLocal(
       String merchantCode) {
     return _wbGetClerkMap[merchantCode]?.members ?? [];
+  }
+
+  /// 根据群聊id从缓存中获取商家成员列表
+  List<WbGetMerchantClerkListResponseData> getMerchantMembersByGroupIdFromLocal(
+      String groupId) {
+    return _wbGetClerkGroupMap[groupId]?.members ?? [];
   }
 
   /// 登录控制器
   final _signController = Get.find<SignController>();
 
-  ///  缓存的用户名片列表结果
+  ///  缓存的用户企业名片列表结果
   WbGetClerkListResponseEntity? _cachedResultWbGetClerkListResponse;
 
-  /// 用户名片列表map, <merchantCode, merchantData>
+  /// 用户企业名片列表map, <merchantCode, merchantData>
   final _wbGetClerkMap = <String, WbGetClerkListResponseData>{}.obs;
 
-  /// 是否已初次获取用户名片列表
+  /// 用户企业名片列表下群聊map, <groupId, merchantData>
+  final _wbGetClerkGroupMap = <String, WbGetClerkListResponseData>{}.obs;
+
+  /// 是否已初次获取用户企业名片列表
   bool _isFirstAutoGetClerkList = false;
 
   /// 从服务器获取用户商家名片列表
@@ -65,18 +81,30 @@ mixin WBStorageService {
     // 数据列表非空
     if (_resultData.isNotEmpty) {
       // 新的数据源
-      final _map = <String, WbGetClerkListResponseData>{};
+      final _newWBGetClerkMap = <String, WbGetClerkListResponseData>{};
+      // 新的数据源
+      final _newWBGetClerkGroupMap = <String, WbGetClerkListResponseData>{};
       // [List] to [Map]
       for (final item in _resultData) {
         // 数据有效性判断
         if (item.merchantCode != null && item.clerkId != null) {
-          _map[item.merchantCode!] = item;
+          _newWBGetClerkMap[item.merchantCode!] = item;
+          final _groupIds = (item.groupIds ?? '').split(',');
+          if (_groupIds.isNotEmpty) {
+            for (final id in _groupIds) {
+              // 数据有效性判断
+              if (id.isNotEmpty) {
+                _newWBGetClerkGroupMap[id] = item;
+              }
+            }
+          }
         }
       }
       // 更新
-      _wbGetClerkMap.assignAll(_map);
+      _wbGetClerkMap.assignAll(_newWBGetClerkMap);
+      _wbGetClerkGroupMap.assignAll(_newWBGetClerkGroupMap);
     }
-    // 获取用户名片列表下所有企业成员列表
+    // 获取用户企业名片列表下所有企业成员列表
     await autoGetMerchantMembersFromServer();
   }
 
