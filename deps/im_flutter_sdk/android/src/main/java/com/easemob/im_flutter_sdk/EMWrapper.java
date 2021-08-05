@@ -17,7 +17,7 @@ import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 
-public class EMWrapper implements FlutterPlugin, MethodCallHandler {
+public class EMWrapper implements MethodCallHandler {
   public static final String CHANNEL_PREFIX = "com.easemob.im/";
 
   private final ExecutorService cachedThreadPool = Executors.newCachedThreadPool();
@@ -27,6 +27,8 @@ public class EMWrapper implements FlutterPlugin, MethodCallHandler {
   public MethodChannel channel;
 
   public String channelName;
+
+  public FlutterPlugin.FlutterPluginBinding binding;
 
   public EMWrapper(String channelName) {
     this.channelName = channelName;
@@ -60,8 +62,8 @@ public class EMWrapper implements FlutterPlugin, MethodCallHandler {
         });
   }
 
-  @Override
-  public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
+  public void onAttachedToEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
+    this.binding = binding;
     this.applicationContext = binding.getApplicationContext();
     channel =
         new MethodChannel(
@@ -74,8 +76,9 @@ public class EMWrapper implements FlutterPlugin, MethodCallHandler {
     result.notImplemented();
   }
 
-  @Override
-  public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
+  public void onDetachedFromEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
+    this.binding = null;
     channel.setMethodCallHandler(null);
+    channel = null;
   }
 }

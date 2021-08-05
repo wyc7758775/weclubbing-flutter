@@ -22,38 +22,39 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.plugin.common.JSONMethodCodec;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
-import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 
-public class EMChatManagerWrapper extends EMWrapper implements MethodCallHandler {
+public class EMChatManagerWrapper extends EMWrapper {
   private MethodChannel messageChannel;
 
   private EMMessageListener messageListener;
 
   private EMConversationListener conversationListener;
 
-  EMChatManagerWrapper() {
+  public EMChatManagerWrapper() {
     super("em_chat_manager");
-    setListener();
   }
 
   @Override
-  public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
+  public void onAttachedToEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onAttachedToEngine(binding);
-    this.messageChannel =
+    messageChannel =
         new MethodChannel(
             binding.getBinaryMessenger(), CHANNEL_PREFIX + "em_message", JSONMethodCodec.INSTANCE);
+    setListener();
     registerListener();
   }
 
   @Override
-  public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
+  public void onDetachedFromEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onDetachedFromEngine(binding);
-    messageChannel.setMethodCallHandler(null);
+    messageChannel = null;
     unregisterListener();
+    unsetListener();
   }
 
   @Override
@@ -512,87 +513,97 @@ public class EMChatManagerWrapper extends EMWrapper implements MethodCallHandler
         });
   }
 
+  private void unsetListener() {
+    messageChannel = null;
+    messageListener = null;
+    conversationListener = null;
+  }
+
   private void setListener() {
-    messageListener =
-        new EMMessageListener() {
-          @Override
-          public void onMessageReceived(List<EMMessage> messages) {
-            ArrayList<Map<String, Object>> msgList = new ArrayList<>();
-            for (EMMessage message : messages) {
-              msgList.add(EMMessageHelper.toJson(message));
-            }
-            post(() -> channel.invokeMethod(EMSDKMethod.onMessagesReceived, msgList));
-          }
-
-          @Override
-          public void onCmdMessageReceived(List<EMMessage> messages) {
-
-            ArrayList<Map<String, Object>> msgList = new ArrayList<>();
-            for (EMMessage message : messages) {
-              msgList.add(EMMessageHelper.toJson(message));
-            }
-            post(() -> channel.invokeMethod(EMSDKMethod.onCmdMessagesReceived, msgList));
-          }
-
-          @Override
-          public void onMessageRead(List<EMMessage> messages) {
-            ArrayList<Map<String, Object>> msgList = new ArrayList<>();
-            for (EMMessage message : messages) {
-              msgList.add(EMMessageHelper.toJson(message));
-              post(
-                  () ->
-                      messageChannel.invokeMethod(
-                          EMSDKMethod.onMessageReadAck, EMMessageHelper.toJson(message)));
+    if (messageListener == null) {
+      messageListener =
+          new EMMessageListener() {
+            @Override
+            public void onMessageReceived(List<EMMessage> messages) {
+              ArrayList<Map<String, Object>> msgList = new ArrayList<>();
+              for (EMMessage message : messages) {
+                msgList.add(EMMessageHelper.toJson(message));
+              }
+              post(() -> channel.invokeMethod(EMSDKMethod.onMessagesReceived, msgList));
             }
 
-            post(() -> channel.invokeMethod(EMSDKMethod.onMessagesRead, msgList));
-          }
+            @Override
+            public void onCmdMessageReceived(List<EMMessage> messages) {
 
-          @Override
-          public void onMessageDelivered(List<EMMessage> messages) {
-            ArrayList<Map<String, Object>> msgList = new ArrayList<>();
-            for (EMMessage message : messages) {
-              msgList.add(EMMessageHelper.toJson(message));
-              post(
-                  () ->
-                      messageChannel.invokeMethod(
-                          EMSDKMethod.onMessageDeliveryAck, EMMessageHelper.toJson(message)));
+              ArrayList<Map<String, Object>> msgList = new ArrayList<>();
+              for (EMMessage message : messages) {
+                msgList.add(EMMessageHelper.toJson(message));
+              }
+              post(() -> channel.invokeMethod(EMSDKMethod.onCmdMessagesReceived, msgList));
             }
-            post(() -> channel.invokeMethod(EMSDKMethod.onMessagesDelivered, msgList));
-          }
 
-          @Override
-          public void onMessageRecalled(List<EMMessage> messages) {
-            ArrayList<Map<String, Object>> msgList = new ArrayList<>();
-            for (EMMessage message : messages) {
-              msgList.add(EMMessageHelper.toJson(message));
+            @Override
+            public void onMessageRead(List<EMMessage> messages) {
+              ArrayList<Map<String, Object>> msgList = new ArrayList<>();
+              for (EMMessage message : messages) {
+                msgList.add(EMMessageHelper.toJson(message));
+                post(
+                    () ->
+                        messageChannel.invokeMethod(
+                            EMSDKMethod.onMessageReadAck, EMMessageHelper.toJson(message)));
+              }
+
+              post(() -> channel.invokeMethod(EMSDKMethod.onMessagesRead, msgList));
             }
-            post(() -> channel.invokeMethod(EMSDKMethod.onMessagesRecalled, msgList));
-          }
 
-          @Override
-          public void onMessageChanged(EMMessage message, Object change) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("message", EMMessageHelper.toJson(message));
-            post(() -> channel.invokeMethod(EMSDKMethod.onMessageStatusChanged, data));
-          }
-        };
-    conversationListener =
-        new EMConversationListener() {
-          @Override
-          public void onCoversationUpdate() {
-            Map<String, Object> data = new HashMap<>();
-            post(() -> channel.invokeMethod(EMSDKMethod.onConversationUpdate, data));
-          }
+            @Override
+            public void onMessageDelivered(List<EMMessage> messages) {
+              ArrayList<Map<String, Object>> msgList = new ArrayList<>();
+              for (EMMessage message : messages) {
+                msgList.add(EMMessageHelper.toJson(message));
+                post(
+                    () ->
+                        messageChannel.invokeMethod(
+                            EMSDKMethod.onMessageDeliveryAck, EMMessageHelper.toJson(message)));
+              }
+              post(() -> channel.invokeMethod(EMSDKMethod.onMessagesDelivered, msgList));
+            }
 
-          @Override
-          public void onConversationRead(String from, String to) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("from", from);
-            data.put("to", to);
-            post(() -> channel.invokeMethod(EMSDKMethod.onConversationHasRead, data));
-          }
-        };
+            @Override
+            public void onMessageRecalled(List<EMMessage> messages) {
+              ArrayList<Map<String, Object>> msgList = new ArrayList<>();
+              for (EMMessage message : messages) {
+                msgList.add(EMMessageHelper.toJson(message));
+              }
+              post(() -> channel.invokeMethod(EMSDKMethod.onMessagesRecalled, msgList));
+            }
+
+            @Override
+            public void onMessageChanged(EMMessage message, Object change) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("message", EMMessageHelper.toJson(message));
+              post(() -> channel.invokeMethod(EMSDKMethod.onMessageStatusChanged, data));
+            }
+          };
+    }
+    if (conversationListener == null) {
+      conversationListener =
+          new EMConversationListener() {
+            @Override
+            public void onCoversationUpdate() {
+              Map<String, Object> data = new HashMap<>();
+              post(() -> channel.invokeMethod(EMSDKMethod.onConversationUpdate, data));
+            }
+
+            @Override
+            public void onConversationRead(String from, String to) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("from", from);
+              data.put("to", to);
+              post(() -> channel.invokeMethod(EMSDKMethod.onConversationHasRead, data));
+            }
+          };
+    }
   }
 
   private void registerListener() {

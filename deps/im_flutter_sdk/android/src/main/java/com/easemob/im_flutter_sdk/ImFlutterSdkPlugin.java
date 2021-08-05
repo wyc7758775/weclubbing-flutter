@@ -13,27 +13,23 @@ import java.util.HashMap;
 import java.util.Map;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
-import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
-import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 
-public class ImFlutterSdkPlugin implements FlutterPlugin, MethodCallHandler {
+public class ImFlutterSdkPlugin implements FlutterPlugin {
   static final Handler handler = new Handler(Looper.getMainLooper());
+  private EMClientWrapper emClientWrapper;
 
   @Override
   public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
-    new EMClientWrapper();
+    emClientWrapper = new EMClientWrapper();
+    emClientWrapper.onAttachedToEngine(binding);
   }
 
   @Override
   public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
-    new EMClientWrapper().onDetachedFromEngine(binding);
-  }
-
-  @Override
-  public void onMethodCall(@NonNull MethodCall call, Result result) {
-    result.notImplemented();
+    emClientWrapper.onDetachedFromEngine(binding);
+    emClientWrapper = null;
   }
 }
 
