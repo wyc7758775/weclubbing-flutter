@@ -2,7 +2,10 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +16,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/30 15:13
 /// 说明: 视频名片
-@GetXRouteGetPage(name: CardPageKeys.video)
+@GetXRouteGetPage(name: CardPageKeys.video, binding: AllDetailsBinding)
 class VideoPage extends StatefulWidget {
   const VideoPage({Key? key}) : super(key: key);
 
@@ -23,6 +26,9 @@ class VideoPage extends StatefulWidget {
 
 class _VideoPageState extends State<VideoPage> {
   late VideoPlayerController _videoPlayerController;
+
+  ///
+  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   @override
   void initState() {

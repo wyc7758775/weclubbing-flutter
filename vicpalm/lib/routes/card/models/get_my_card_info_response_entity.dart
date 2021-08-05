@@ -1,13 +1,5 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
-class GetMyCardInfoResponseEntity
-    with JsonConvert<GetMyCardInfoResponseEntity> {
-  late bool result;
-  late String resultCode;
-  late String message;
-  late GetMyCardInfoResponseData data;
-}
-
 class GetMyCardInfoResponseData with JsonConvert<GetMyCardInfoResponseData> {
   late dynamic id;
   late dynamic createdTime;

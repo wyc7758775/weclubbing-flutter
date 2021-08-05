@@ -1,9 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -11,6 +13,8 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 class MyCardController extends GetxController with CardService {
   /// 初始化
   MyCardController();
+
+  final _userController = Get.find<UserController>();
 
   final _myCardRepository = MyCardRepository();
 
@@ -127,6 +131,17 @@ class MyCardController extends GetxController with CardService {
     _currentFilterIndex(value);
   }
 
+  /// 名片直播列表
+  final _cardLiveList = <GetCardLiveResponseData>[].obs;
+
+  /// 外界获取名片直播列表
+  List<GetCardLiveResponseData> get cardLiveList => _cardLiveList;
+
+  /// 外界设置名片直播列表
+  set cardLiveList(List<GetCardLiveResponseData> value) {
+    _cardLiveList(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -173,9 +188,22 @@ class MyCardController extends GetxController with CardService {
   }
 
   /// 跳转到名片详情
-  void jumpCardDetails() {
-    // Get.toNamed<dynamic>(CardPageKeys.cardDetails);
-    Get.toNamed<dynamic>(CardPageKeys.festival);
+  void jumpCardDetails({GetMyCardResponseData? item}) {
+    switch (item?.styleType) {
+      case "business":
+        Get.toNamed<dynamic>(CardPageKeys.business, arguments: item);
+        break;
+      case "festival":
+        Get.toNamed<dynamic>(CardPageKeys.festival, arguments: item);
+        break;
+      case "video":
+        Get.toNamed<dynamic>(CardPageKeys.video, arguments: item);
+        break;
+      case "placard":
+        Get.toNamed<dynamic>(CardPageKeys.placard, arguments: item);
+        break;
+      default:
+    }
   }
 
   /// 提取参数
@@ -183,6 +211,17 @@ class MyCardController extends GetxController with CardService {
     return list[index]["index"] == -1
         ? ""
         : list[index]["dataList"][list[index]["index"]]["params"].toString();
+  }
+
+  /// 处理名片类型
+  void handleStyleType({required String styleType, Function? fun}) {
+    switch (styleType) {
+      case "business":
+      case "festival":
+      case "video":
+      case "placard":
+      default:
+    }
   }
 
   /// 获取名片列表
@@ -194,7 +233,9 @@ class MyCardController extends GetxController with CardService {
 
     if (index == 0) {
       _cardDataList.clear();
+      _cardLiveList.clear();
       loadingState = 0;
+      getCardLives();
     }
 
     /// 排序（time按时间排序，hot按热度排序，attention按常用频率排序
@@ -243,5 +284,23 @@ class MyCardController extends GetxController with CardService {
     return DSListRequestNetworkResult<GetMyCardResponseData>(
       noMore: true,
     );
+  }
+
+  /// 获取名片直播列表
+  Future<void> getCardLives() async {
+    if (_userController.userId == null) {
+      return;
+    }
+    try {
+      final result = await getCardLive(userId: _userController.userId!);
+
+      _cardLiveList.addAll(result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCardLives',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 }

@@ -1,10 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class BrowseRecordsController extends GetxController {
+class BrowseRecordsController extends GetxController with UserService {
   /// 构造
   BrowseRecordsController();
 
@@ -12,6 +10,8 @@ class BrowseRecordsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    //初始化标签树
+    initTagTree();
   }
 
   /// tab索引
@@ -24,4 +24,32 @@ class BrowseRecordsController extends GetxController {
   set tabIndex(int value) {
     _tabIndex(value);
   }
+
+  ///tabList
+  final _tabList = <String>[].obs;
+
+  ///
+  List<String> get tabList => _tabList;
+
+  ///
+  set tabList(List<String> value) {
+    _tabList(value);
+  }
+
+  ///初始化标签树
+  Future<void> initTagTree() async {
+    final _tagTreeEntity = await getTag('productBrowsingHistory');
+    final list = _tagTreeEntity.subs;
+    final tagList = ['全部'];
+    for (final TagTreeSubs in list) {
+      if (TagTreeSubs.code != "official") {
+        tagList.add(TagTreeSubs.name);
+      }
+    }
+    _tabList(tagList);
+  }
+
+  // ///获取全部收藏
+  // Future<void>
+  // // getUserBrowseRecord('all', '2');
 }

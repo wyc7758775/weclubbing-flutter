@@ -143,7 +143,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
           }
         }
         //如果子项不为空就返回数据
-        if (items.isNotEmpty) {
+        if (temp.isNotEmpty) {
           final ShoppingCartEntity entity = ShoppingCartEntity();
           entity.items = temp;
           entity.storeName = _info.storeName;

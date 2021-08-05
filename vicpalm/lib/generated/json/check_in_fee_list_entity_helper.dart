@@ -5,6 +5,7 @@ checkInFeeListEntityFromJson(
   if (json['type'] != null) {
     data.type = json['type'].toString();
   }
+
   if (json['fee'] != null) {
     data.fee =
         json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();

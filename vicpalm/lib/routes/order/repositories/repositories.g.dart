@@ -107,7 +107,7 @@ class _OrderApis implements OrderApis {
   }
 
   @override
-  Future<ApiClientResult<void>> getCartCoupon(
+  Future<ApiClientResult<List<ShoppingCartSubmitResponseEntity>>> getCartCoupon(
       userCode, operate, param, provinceCode) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -118,13 +118,15 @@ class _OrderApis implements OrderApis {
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<void>>(
+        _setStreamType<ApiClientResult<List<ShoppingCartSubmitResponseEntity>>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(
-                    _dio.options, '/cloud/vip/coupon/calculationCartCoupon',
+                .compose(_dio.options,
+                    '/cloud/vip/system/vip/coupon/calculationCartCoupon',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<void>.fromJson(_result.data!);
+    final value =
+        ApiClientResult<List<ShoppingCartSubmitResponseEntity>>.fromJson(
+            _result.data!);
     return value;
   }
 

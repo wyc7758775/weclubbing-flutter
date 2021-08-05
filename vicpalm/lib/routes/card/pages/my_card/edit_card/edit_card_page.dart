@@ -27,11 +27,11 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
   binding: ChooseCardTemplateBinding,
 )
 class EditCardPage extends GetView<EditCardController> {
-  // /// 直播设置控制器
-  // final _editCardController = Get.find<EditCardController>();
+  /// 直播设置控制器
+  final _editCardController = Get.find<EditCardController>();
 
-  /// 控制器
-  final _editCardController = Get.put(EditCardController());
+  // /// 控制器
+  // final _editCardController = Get.put(EditCardController());
 
   /// 路由参数
   final dynamic info = Get.arguments;

@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -75,10 +76,10 @@ abstract class OrderApis {
     @Query("num") String num,
   );
 
-  ///获取优惠券列表
+  ///购物车提交获取优惠券列表
   //购物车跳转到结算页后以商家为单位的购物车列表【自动/主动】计算优惠券的最优价格
-  @GET("/cloud/vip/coupon/calculationCartCoupon")
-  Future<ApiClientResult<void>> getCartCoupon(
+  @GET("/cloud/vip/system/vip/coupon/calculationCartCoupon")
+  Future<ApiClientResult<List<ShoppingCartSubmitResponseEntity>>> getCartCoupon(
     //购买商品的用户code
     @Query("userCode") String userCode,
     //操作类型：首次从购物车调起结算页传0；在结算页操作优惠券重新计算传1，默认0

@@ -1,8 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 
 /// 控制器
-class OrderMakeController extends GetxController {
+class OrderMakeController extends GetxController with OrderService {
   /// 初始化
   OrderMakeController();
 
@@ -52,5 +53,14 @@ class OrderMakeController extends GetxController {
     }
 
     _chooseList(shoppingCartResponse);
+  }
+
+  void test() {
+    print('initinti');
+    print(chooseList.length);
+    for (final a in chooseList) {
+      print(a.count);
+    }
+    getCoupon('0', chooseList, '');
   }
 }
