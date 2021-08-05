@@ -13,28 +13,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 
-public class EMContactManagerWrapper extends EMWrapper implements MethodCallHandler {
+public class EMContactManagerWrapper extends EMWrapper {
   private EMContactListener contactListener;
 
-  EMContactManagerWrapper() {
+  public EMContactManagerWrapper() {
     super("em_contact_manager");
-    setListener();
   }
 
   @Override
-  public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
+  public void onAttachedToEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onAttachedToEngine(binding);
+    setListener();
     registerListener();
   }
 
   @Override
-  public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
+  public void onDetachedFromEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onDetachedFromEngine(binding);
     unregisterListener();
+    unsetListener();
   }
 
   @Override
@@ -202,50 +203,56 @@ public class EMContactManagerWrapper extends EMWrapper implements MethodCallHand
         });
   }
 
+  private void unsetListener() {
+    contactListener = null;
+  }
+
   private void setListener() {
-    contactListener =
-        new EMContactListener() {
-          @Override
-          public void onContactAdded(String userName) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onContactAdded");
-            data.put("username", userName);
-            post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
-          }
+    if (contactListener == null) {
+      contactListener =
+          new EMContactListener() {
+            @Override
+            public void onContactAdded(String userName) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onContactAdded");
+              data.put("username", userName);
+              post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
+            }
 
-          @Override
-          public void onContactDeleted(String userName) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onContactDeleted");
-            data.put("username", userName);
-            post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
-          }
+            @Override
+            public void onContactDeleted(String userName) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onContactDeleted");
+              data.put("username", userName);
+              post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
+            }
 
-          @Override
-          public void onContactInvited(String userName, String reason) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onContactInvited");
-            data.put("username", userName);
-            data.put("reason", reason);
-            post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
-          }
+            @Override
+            public void onContactInvited(String userName, String reason) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onContactInvited");
+              data.put("username", userName);
+              data.put("reason", reason);
+              post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
+            }
 
-          @Override
-          public void onFriendRequestAccepted(String userName) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onFriendRequestAccepted");
-            data.put("username", userName);
-            post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
-          }
+            @Override
+            public void onFriendRequestAccepted(String userName) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onFriendRequestAccepted");
+              data.put("username", userName);
+              post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
+            }
 
-          @Override
-          public void onFriendRequestDeclined(String userName) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("type", "onFriendRequestDeclined");
-            data.put("username", userName);
-            post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
-          }
-        };
+            @Override
+            public void onFriendRequestDeclined(String userName) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("type", "onFriendRequestDeclined");
+              data.put("username", userName);
+              post(() -> channel.invokeMethod(EMSDKMethod.onContactChanged, data));
+            }
+          };
+    }
   }
 
   private void registerListener() {

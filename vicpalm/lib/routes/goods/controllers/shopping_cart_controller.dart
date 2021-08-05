@@ -47,6 +47,17 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     _price(value);
   }
 
+  ///购物车数量
+  final _count = ''.obs;
+
+  ///取值
+  String get count => _count.value;
+
+  ///赋值
+  set count(String val) {
+    _count(val);
+  }
+
   ///商品列表
   final _dataList = <Map<String, Object>>[].obs;
 
@@ -68,7 +79,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   /// 初始化
   Future<void> init() async {
-    // await shoppingCartDataList();
+    _count(await getCount());
   }
 
   ///初始化选择列表

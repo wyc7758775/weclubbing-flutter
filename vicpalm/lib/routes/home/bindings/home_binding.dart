@@ -18,6 +18,6 @@ class HomeBinding implements Bindings {
     Get.put(WBStorageController());
     Get.put(IMController());
     Get.lazyPut<HomeTabFirstController>(() => HomeTabFirstController());
-    Get.lazyPut<ShoppingCartController>(() => ShoppingCartController());
+    Get.put(ShoppingCartController());
   }
 }

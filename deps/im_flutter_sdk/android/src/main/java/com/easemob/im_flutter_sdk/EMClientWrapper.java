@@ -17,43 +17,38 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 
-public class EMClientWrapper extends EMWrapper implements MethodCallHandler {
+public class EMClientWrapper extends EMWrapper {
   private EMMultiDeviceListener multiDeviceListener;
   private EMConnectionListener connectionListener;
 
-  EMClientWrapper() {
+  private EMChatManagerWrapper emChatManagerWrapper;
+  private EMContactManagerWrapper emContactManagerWrapper;
+  private EMChatRoomManagerWrapper emChatRoomManagerWrapper;
+  private EMGroupManagerWrapper emGroupManagerWrapper;
+  private EMConversationWrapper emConversationWrapper;
+  private EMPushManagerWrapper emPushManagerWrapper;
+  private EMUserInfoManagerWrapper emUserInfoManagerWrapper;
+
+  public EMClientWrapper() {
     super("em_client");
+  }
+
+  @Override
+  public void onAttachedToEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
+    super.onAttachedToEngine(binding);
     setListener();
   }
 
   @Override
-  public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
-    super.onAttachedToEngine(binding);
-    new EMChatManagerWrapper().onAttachedToEngine(binding);
-    new EMContactManagerWrapper().onAttachedToEngine(binding);
-    new EMChatRoomManagerWrapper().onAttachedToEngine(binding);
-    new EMGroupManagerWrapper().onAttachedToEngine(binding);
-    new EMConversationWrapper().onAttachedToEngine(binding);
-    new EMPushManagerWrapper().onAttachedToEngine(binding);
-    new EMUserInfoManagerWrapper().onAttachedToEngine(binding);
-    registerListener();
-  }
-
-  @Override
-  public void onDetachedFromEngine(@NonNull FlutterPluginBinding binding) {
+  public void onDetachedFromEngine(@NonNull FlutterPlugin.FlutterPluginBinding binding) {
     super.onDetachedFromEngine(binding);
-    new EMChatManagerWrapper().onDetachedFromEngine(binding);
-    new EMContactManagerWrapper().onDetachedFromEngine(binding);
-    new EMChatRoomManagerWrapper().onDetachedFromEngine(binding);
-    new EMGroupManagerWrapper().onDetachedFromEngine(binding);
-    new EMConversationWrapper().onDetachedFromEngine(binding);
-    new EMPushManagerWrapper().onDetachedFromEngine(binding);
-    new EMUserInfoManagerWrapper().onDetachedFromEngine(binding);
+    unsetManager();
     unregisterListener();
+    unsetListener();
   }
 
   @Override
@@ -92,9 +87,13 @@ public class EMClientWrapper extends EMWrapper implements MethodCallHandler {
   }
 
   private void init(JSONObject param, Result result) throws JSONException {
+
     EMOptions options = EMOptionsHelper.fromJson(param, super.applicationContext);
     EMClient.getInstance().init(super.applicationContext, options);
     EMClient.getInstance().setDebugMode(param.getBoolean("debugModel"));
+
+    setManager();
+    registerListener();
 
     Map<String, Object> data = new HashMap<>();
     data.put("isLoginBefore", EMClient.getInstance().isLoggedInBefore());
@@ -240,43 +239,114 @@ public class EMClientWrapper extends EMWrapper implements MethodCallHandler {
         });
   }
 
+  void unsetManager() {
+    if (emChatManagerWrapper != null) {
+      emChatManagerWrapper.onDetachedFromEngine(binding);
+      emChatManagerWrapper = null;
+    }
+    if (emContactManagerWrapper != null) {
+      emContactManagerWrapper.onDetachedFromEngine(binding);
+      emContactManagerWrapper = null;
+    }
+    if (emChatRoomManagerWrapper != null) {
+      emChatRoomManagerWrapper.onDetachedFromEngine(binding);
+      emChatRoomManagerWrapper = null;
+    }
+    if (emGroupManagerWrapper != null) {
+      emGroupManagerWrapper.onDetachedFromEngine(binding);
+      emGroupManagerWrapper = null;
+    }
+    if (emConversationWrapper != null) {
+      emConversationWrapper.onDetachedFromEngine(binding);
+      emConversationWrapper = null;
+    }
+    if (emPushManagerWrapper != null) {
+      emPushManagerWrapper.onDetachedFromEngine(binding);
+      emPushManagerWrapper = null;
+    }
+    if (emUserInfoManagerWrapper != null) {
+      emUserInfoManagerWrapper.onDetachedFromEngine(binding);
+      emUserInfoManagerWrapper = null;
+    }
+  }
+
+  void setManager() {
+    if (emChatManagerWrapper == null) {
+      emChatManagerWrapper = new EMChatManagerWrapper();
+      emChatManagerWrapper.onAttachedToEngine(binding);
+    }
+    if (emContactManagerWrapper == null) {
+      emContactManagerWrapper = new EMContactManagerWrapper();
+      emContactManagerWrapper.onAttachedToEngine(binding);
+    }
+    if (emChatRoomManagerWrapper == null) {
+      emChatRoomManagerWrapper = new EMChatRoomManagerWrapper();
+      emChatRoomManagerWrapper.onAttachedToEngine(binding);
+    }
+    if (emGroupManagerWrapper == null) {
+      emGroupManagerWrapper = new EMGroupManagerWrapper();
+      emGroupManagerWrapper.onAttachedToEngine(binding);
+    }
+    if (emConversationWrapper == null) {
+      emConversationWrapper = new EMConversationWrapper();
+      emConversationWrapper.onAttachedToEngine(binding);
+    }
+    if (emPushManagerWrapper == null) {
+      emPushManagerWrapper = new EMPushManagerWrapper();
+      emPushManagerWrapper.onAttachedToEngine(binding);
+    }
+    if (emUserInfoManagerWrapper == null) {
+      emUserInfoManagerWrapper = new EMUserInfoManagerWrapper();
+      emUserInfoManagerWrapper.onAttachedToEngine(binding);
+    }
+  }
+
+  private void unsetListener() {
+    multiDeviceListener = null;
+    connectionListener = null;
+  }
+
   private void setListener() {
-    multiDeviceListener =
-        new EMMultiDeviceListener() {
-          @Override
-          public void onContactEvent(int event, String target, String ext) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("event", event);
-            data.put("target", target);
-            data.put("ext", ext);
-            post(() -> channel.invokeMethod(EMSDKMethod.onMultiDeviceEvent, data));
-          }
+    if (multiDeviceListener == null) {
+      multiDeviceListener =
+          new EMMultiDeviceListener() {
+            @Override
+            public void onContactEvent(int event, String target, String ext) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("event", event);
+              data.put("target", target);
+              data.put("ext", ext);
+              post(() -> channel.invokeMethod(EMSDKMethod.onMultiDeviceEvent, data));
+            }
 
-          @Override
-          public void onGroupEvent(int event, String target, List<String> userNames) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("event", event);
-            data.put("target", target);
-            data.put("userNames", userNames);
-            post(() -> channel.invokeMethod(EMSDKMethod.onMultiDeviceEvent, data));
-          }
-        };
-    connectionListener =
-        new EMConnectionListener() {
-          @Override
-          public void onConnected() {
-            Map<String, Object> data = new HashMap<>();
-            data.put("connected", Boolean.TRUE);
-            post(() -> channel.invokeMethod(EMSDKMethod.onConnected, data));
-          }
+            @Override
+            public void onGroupEvent(int event, String target, List<String> userNames) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("event", event);
+              data.put("target", target);
+              data.put("userNames", userNames);
+              post(() -> channel.invokeMethod(EMSDKMethod.onMultiDeviceEvent, data));
+            }
+          };
+    }
+    if (connectionListener == null) {
+      connectionListener =
+          new EMConnectionListener() {
+            @Override
+            public void onConnected() {
+              Map<String, Object> data = new HashMap<>();
+              data.put("connected", Boolean.TRUE);
+              post(() -> channel.invokeMethod(EMSDKMethod.onConnected, data));
+            }
 
-          @Override
-          public void onDisconnected(int errorCode) {
-            Map<String, Object> data = new HashMap<>();
-            data.put("errorCode", errorCode);
-            post(() -> channel.invokeMethod(EMSDKMethod.onDisconnected, data));
-          }
-        };
+            @Override
+            public void onDisconnected(int errorCode) {
+              Map<String, Object> data = new HashMap<>();
+              data.put("errorCode", errorCode);
+              post(() -> channel.invokeMethod(EMSDKMethod.onDisconnected, data));
+            }
+          };
+    }
   }
 
   private void registerListener() {

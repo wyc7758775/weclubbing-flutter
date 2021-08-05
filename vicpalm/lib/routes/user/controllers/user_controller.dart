@@ -11,7 +11,7 @@ class UserController extends GetxController with UserService {
   UserController();
 
   /// 登录控制器
-  final _signController = Get.find<SignController>();
+  final _signController = Get.put(SignController());
 
   /// 初始化
   @override
@@ -125,16 +125,18 @@ class UserController extends GetxController with UserService {
       '普通管理': [],
     };
 
-    for (final UserInfoResponseDataMerchants element in userInfo.merchants!) {
-      if (element.role == 'merchant_owner' || element.role == 'clerk_owner') {
-        tempFilterMerchantList['高级管理']?.add(element);
-      } else if (element.permission != null && element.permission! > 0) {
-        tempFilterMerchantList['高级管理']?.add(element);
-      } else {
-        tempFilterMerchantList['普通管理']?.add(element);
+    if (userInfo.merchants != null) {
+      for (final UserInfoResponseDataMerchants element in userInfo.merchants!) {
+        if (element.role == 'merchant_owner' || element.role == 'clerk_owner') {
+          tempFilterMerchantList['高级管理']?.add(element);
+        } else if (element.permission != null && element.permission! > 0) {
+          tempFilterMerchantList['高级管理']?.add(element);
+        } else {
+          tempFilterMerchantList['普通管理']?.add(element);
+        }
       }
+      _filterMerchantList.addAll(tempFilterMerchantList);
     }
-    _filterMerchantList.addAll(tempFilterMerchantList);
   }
 
   /// 当前切换的企业

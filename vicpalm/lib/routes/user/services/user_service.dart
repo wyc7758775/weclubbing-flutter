@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
@@ -215,5 +216,44 @@ mixin UserService {
       e.printInfo();
     }
     return data;
+  }
+
+  ///获取用户浏览记录
+  Future<BrowseRecordsResponseEntity> getUserBrowseRecord(
+      String catalog, String pageIndex) async {
+    late BrowseRecordsResponseEntity browse;
+    try {
+      if (userInfo.id != null) {
+        final _result = await _userRepository.getBrowseRecordLists(
+            userId: userInfo.id!,
+            catalog: catalog,
+            pageIndex: pageIndex,
+            pageLimit: '10');
+        if (_result.data != null) {
+          browse = _result.data!;
+        } else {
+          browse = BrowseRecordsResponseEntity();
+        }
+      }
+    } catch (e) {
+      e.printInfo();
+    }
+    return browse;
+  }
+
+  ///清除用户浏览记录
+  Future<bool> clearUserBrowseRecord() async {
+    try {
+      if (userInfo.id != null) {
+        final _result = await _userRepository.clearBrowRecord(
+            recordType: '0', userId: userInfo.id!);
+        if (_result.result) {
+          return true;
+        }
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return false;
   }
 }

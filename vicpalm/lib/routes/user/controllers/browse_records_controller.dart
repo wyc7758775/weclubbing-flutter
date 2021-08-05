@@ -1,4 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 /// 控制器
@@ -12,6 +14,8 @@ class BrowseRecordsController extends GetxController with UserService {
     super.onInit();
     //初始化标签树
     initTagTree();
+    //初始化列表
+    getBrowseRecord('all', '1');
   }
 
   /// tab索引
@@ -26,26 +30,51 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   ///tabList
-  final _tabList = <String>[].obs;
+  final _tabList = <TagTreeSubs>[].obs;
 
   ///
-  List<String> get tabList => _tabList;
+  List<TagTreeSubs> get tabList => _tabList;
 
   ///
-  set tabList(List<String> value) {
+  set tabList(List<TagTreeSubs> value) {
     _tabList(value);
+  }
+
+  ///浏览记录数据
+  final _data = BrowseRecordsResponseEntity().obs;
+
+  ///获取数据
+  BrowseRecordsResponseEntity get data => _data.value;
+
+  ///设置
+  set data(BrowseRecordsResponseEntity values) {
+    _data(values);
   }
 
   ///初始化标签树
   Future<void> initTagTree() async {
+    _tabList.clear();
     final _tagTreeEntity = await getTag('productBrowsingHistory');
     final list = _tagTreeEntity.subs;
-    final tagList = ['全部'];
-    for (final TagTreeSubs in list) {
-      if (TagTreeSubs.code != "official") {
-        tagList.add(TagTreeSubs.name);
+    final temp = <Map<String, String>>[];
+    for (final tag in list) {
+      if (tag.code != "official") {
+        _tabList.add(tag);
       }
     }
-    _tabList(tagList);
+    final TagTreeSubs tagTreeSubs = TagTreeSubs();
+    tagTreeSubs.name = "全部";
+    tagTreeSubs.code = "all";
+    _tabList.insert(0, tagTreeSubs);
+  }
+
+  ///获取全部收藏
+  Future<void> getBrowseRecord(String catalog, String pageIndex) async {
+    _data(await getUserBrowseRecord(catalog, pageIndex));
+  }
+
+  /// 清空用户浏览记录
+  void delBrowseRecord() {
+    clearUserBrowseRecord();
   }
 }
