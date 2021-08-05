@@ -79,7 +79,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
   ///bottom
   Widget getBottom() {
     return Container(
-      height: 50,
+      height: 50 + MediaQuery.of(context).padding.bottom,
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       color: DSColors.white,
       child: Row(
         children: [

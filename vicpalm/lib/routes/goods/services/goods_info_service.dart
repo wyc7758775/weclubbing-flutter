@@ -122,6 +122,7 @@ mixin GoodsInfoService {
             if (productSkus.properties == onShelfSkus.properties) {
               final Map<String, dynamic> sku = <String, dynamic>{};
               sku["stock"] = productSkus.stock;
+              sku["weight"] = productSkus.weight;
               sku["damagePrice"] = productSkus.damagePrice;
               sku["suggestedPriceYuan"] = productSkus.suggestedPriceYuan;
               sku["price"] = onShelfSkus.price;

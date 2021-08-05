@@ -63,6 +63,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   /// 邮费
   final postage = "".obs;
 
+  /// 是否可邮寄
+  final logistic = true.obs;
+
   @override
   void initState() {
     super.initState();
@@ -423,6 +426,11 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     } else if (specMap[temp2] != null) {
       chooseSpec(specMap[temp2]);
     }
+
+    final String provinceCode =
+        _addressController.customerChooseAddress.provinceCode ?? "";
+    _goodsController.getPostage(goodsInfo.value.productCode!, provinceCode,
+        buyNum.value, chooseSpec, postage, logistic);
   }
 
   /// 备注
@@ -502,11 +510,6 @@ class _GoodsDetailsState extends State<GoodsDetails> {
             getKeyValue(
                 "商品总价", "￥950.00", DSColors.black3, DSColors.black9, 14, 14),
             Obx(() {
-              final String provinceCode =
-                  _addressController.customerChooseAddress.provinceCode ?? "";
-              _goodsController.getPostage(
-                  goodsInfo.value.productCode!, provinceCode, postage);
-
               return getKeyValue("物流计费", "￥${postage.value}", DSColors.black3,
                   DSColors.black9, 14, 14);
             }),
