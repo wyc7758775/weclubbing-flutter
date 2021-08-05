@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
@@ -82,5 +83,18 @@ abstract class UserApis {
     @Query("rootCode") required String rootCode,
     //用户ID  userId
     @Query("userId") required String userId,
+  });
+
+  ///获取用户浏览记录
+  @GET("/order/browsrecord/getBrowseRecordLists")
+  Future<ApiClientResult<BrowseRecordsResponseEntity>> getBrowseRecordLists({
+    //用户ID  userId
+    @Query("userId") required String userId,
+    //分类目录（all：所有 其他分类code和orderEvent中的tagCode一致）  catalog
+    @Query("catalog") required String catalog,
+    //页码 pageIndex
+    @Query("pageIndex") required String pageIndex,
+    //页码 pageLimit
+    @Query("pageLimit") required String pageLimit,
   });
 }

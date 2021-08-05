@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
@@ -215,5 +216,28 @@ mixin UserService {
       e.printInfo();
     }
     return data;
+  }
+
+  ///获取用户浏览记录
+  Future<List<BrowseRecordsResponseList>> getUserBrowseRecord(
+      String catalog, String pageIndex) async {
+    late List<BrowseRecordsResponseList> browseList;
+    try {
+      if (userInfo.id != null) {
+        final _result = await _userRepository.getBrowseRecordLists(
+            userId: userInfo.id!,
+            catalog: catalog,
+            pageIndex: pageIndex,
+            pageLimit: '10');
+        if (_result.data != null) {
+          browseList = _result.data!.xList;
+        } else {
+          browseList = [];
+        }
+      }
+    } catch (e) {
+      e.printInfo();
+    }
+    return browseList;
   }
 }

@@ -71,6 +71,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_signature_lis
 import 'package:com_weclubbing_vicpalm/generated/json/get_card_signature_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/wb_get_clerk_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/browse_records_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_chatroom_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
@@ -317,6 +319,38 @@ class JsonConvert<T> {
 				return getCardSignatureListResponseDataFromJson(data as GetCardSignatureListResponseData, json) as T;
 			case WbGetClerkListResponseData:
 				return wbGetClerkListResponseDataFromJson(data as WbGetClerkListResponseData, json) as T;
+			case BrowseRecordsResponseEntity:
+				return browseRecordsResponseEntityFromJson(data as BrowseRecordsResponseEntity, json) as T;
+			case BrowseRecordsResponseList:
+				return browseRecordsResponseListFromJson(data as BrowseRecordsResponseList, json) as T;
+			case BrowseRecordsResponseListOrderEvent:
+				return browseRecordsResponseListOrderEventFromJson(data as BrowseRecordsResponseListOrderEvent, json) as T;
+			case BrowseRecordsResponseListOrderEventMerchant:
+				return browseRecordsResponseListOrderEventMerchantFromJson(data as BrowseRecordsResponseListOrderEventMerchant, json) as T;
+			case BrowseRecordsResponseListOrderEventMerchantMerchantCity:
+				return browseRecordsResponseListOrderEventMerchantMerchantCityFromJson(data as BrowseRecordsResponseListOrderEventMerchantMerchantCity, json) as T;
+			case BrowseRecordsResponseListOrderEventMerchantMerchantProvince:
+				return browseRecordsResponseListOrderEventMerchantMerchantProvinceFromJson(data as BrowseRecordsResponseListOrderEventMerchantMerchantProvince, json) as T;
+			case BrowseRecordsResponseListOrderEventProduct:
+				return browseRecordsResponseListOrderEventProductFromJson(data as BrowseRecordsResponseListOrderEventProduct, json) as T;
+			case BrowseRecordsResponseListOrderEventProductStore:
+				return browseRecordsResponseListOrderEventProductStoreFromJson(data as BrowseRecordsResponseListOrderEventProductStore, json) as T;
+			case BrowseRecordsResponseListOrderEventProductStoreMerchantCity:
+				return browseRecordsResponseListOrderEventProductStoreMerchantCityFromJson(data as BrowseRecordsResponseListOrderEventProductStoreMerchantCity, json) as T;
+			case BrowseRecordsResponseListOrderEventProductStoreMerchantProvince:
+				return browseRecordsResponseListOrderEventProductStoreMerchantProvinceFromJson(data as BrowseRecordsResponseListOrderEventProductStoreMerchantProvince, json) as T;
+			case BrowseRecordsResponseListOrderEventProductSkus:
+				return browseRecordsResponseListOrderEventProductSkusFromJson(data as BrowseRecordsResponseListOrderEventProductSkus, json) as T;
+			case BrowseRecordsResponseListOrderEventProductFileJsonObj:
+				return browseRecordsResponseListOrderEventProductFileJsonObjFromJson(data as BrowseRecordsResponseListOrderEventProductFileJsonObj, json) as T;
+			case BrowseRecordsResponseListOrderEventOnshelf:
+				return browseRecordsResponseListOrderEventOnshelfFromJson(data as BrowseRecordsResponseListOrderEventOnshelf, json) as T;
+			case BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus:
+				return browseRecordsResponseListOrderEventOnshelfOnshelfSkusFromJson(data as BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus, json) as T;
+			case BrowseRecordsResponseListOrderEventOriginalEventProducts:
+				return browseRecordsResponseListOrderEventOriginalEventProductsFromJson(data as BrowseRecordsResponseListOrderEventOriginalEventProducts, json) as T;
+			case BrowseRecordsResponseListOrderEventFileJsonObj:
+				return browseRecordsResponseListOrderEventFileJsonObjFromJson(data as BrowseRecordsResponseListOrderEventFileJsonObj, json) as T;
 			case GetChatroomListRequestEntity:
 				return getChatroomListRequestEntityFromJson(data as GetChatroomListRequestEntity, json) as T;
 			case GetMyCardEliteResponseEntity:
@@ -594,6 +628,38 @@ class JsonConvert<T> {
 				return getCardSignatureListResponseDataToJson(data as GetCardSignatureListResponseData);
 			case WbGetClerkListResponseData:
 				return wbGetClerkListResponseDataToJson(data as WbGetClerkListResponseData);
+			case BrowseRecordsResponseEntity:
+				return browseRecordsResponseEntityToJson(data as BrowseRecordsResponseEntity);
+			case BrowseRecordsResponseList:
+				return browseRecordsResponseListToJson(data as BrowseRecordsResponseList);
+			case BrowseRecordsResponseListOrderEvent:
+				return browseRecordsResponseListOrderEventToJson(data as BrowseRecordsResponseListOrderEvent);
+			case BrowseRecordsResponseListOrderEventMerchant:
+				return browseRecordsResponseListOrderEventMerchantToJson(data as BrowseRecordsResponseListOrderEventMerchant);
+			case BrowseRecordsResponseListOrderEventMerchantMerchantCity:
+				return browseRecordsResponseListOrderEventMerchantMerchantCityToJson(data as BrowseRecordsResponseListOrderEventMerchantMerchantCity);
+			case BrowseRecordsResponseListOrderEventMerchantMerchantProvince:
+				return browseRecordsResponseListOrderEventMerchantMerchantProvinceToJson(data as BrowseRecordsResponseListOrderEventMerchantMerchantProvince);
+			case BrowseRecordsResponseListOrderEventProduct:
+				return browseRecordsResponseListOrderEventProductToJson(data as BrowseRecordsResponseListOrderEventProduct);
+			case BrowseRecordsResponseListOrderEventProductStore:
+				return browseRecordsResponseListOrderEventProductStoreToJson(data as BrowseRecordsResponseListOrderEventProductStore);
+			case BrowseRecordsResponseListOrderEventProductStoreMerchantCity:
+				return browseRecordsResponseListOrderEventProductStoreMerchantCityToJson(data as BrowseRecordsResponseListOrderEventProductStoreMerchantCity);
+			case BrowseRecordsResponseListOrderEventProductStoreMerchantProvince:
+				return browseRecordsResponseListOrderEventProductStoreMerchantProvinceToJson(data as BrowseRecordsResponseListOrderEventProductStoreMerchantProvince);
+			case BrowseRecordsResponseListOrderEventProductSkus:
+				return browseRecordsResponseListOrderEventProductSkusToJson(data as BrowseRecordsResponseListOrderEventProductSkus);
+			case BrowseRecordsResponseListOrderEventProductFileJsonObj:
+				return browseRecordsResponseListOrderEventProductFileJsonObjToJson(data as BrowseRecordsResponseListOrderEventProductFileJsonObj);
+			case BrowseRecordsResponseListOrderEventOnshelf:
+				return browseRecordsResponseListOrderEventOnshelfToJson(data as BrowseRecordsResponseListOrderEventOnshelf);
+			case BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus:
+				return browseRecordsResponseListOrderEventOnshelfOnshelfSkusToJson(data as BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus);
+			case BrowseRecordsResponseListOrderEventOriginalEventProducts:
+				return browseRecordsResponseListOrderEventOriginalEventProductsToJson(data as BrowseRecordsResponseListOrderEventOriginalEventProducts);
+			case BrowseRecordsResponseListOrderEventFileJsonObj:
+				return browseRecordsResponseListOrderEventFileJsonObjToJson(data as BrowseRecordsResponseListOrderEventFileJsonObj);
 			case GetChatroomListRequestEntity:
 				return getChatroomListRequestEntityToJson(data as GetChatroomListRequestEntity);
 			case GetMyCardEliteResponseEntity:
@@ -973,6 +1039,54 @@ class JsonConvert<T> {
 		}
 		if(type == (WbGetClerkListResponseData).toString()){
 			return WbGetClerkListResponseData().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseEntity).toString()){
+			return BrowseRecordsResponseEntity().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseList).toString()){
+			return BrowseRecordsResponseList().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEvent).toString()){
+			return BrowseRecordsResponseListOrderEvent().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventMerchant).toString()){
+			return BrowseRecordsResponseListOrderEventMerchant().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventMerchantMerchantCity).toString()){
+			return BrowseRecordsResponseListOrderEventMerchantMerchantCity().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventMerchantMerchantProvince).toString()){
+			return BrowseRecordsResponseListOrderEventMerchantMerchantProvince().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventProduct).toString()){
+			return BrowseRecordsResponseListOrderEventProduct().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventProductStore).toString()){
+			return BrowseRecordsResponseListOrderEventProductStore().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventProductStoreMerchantCity).toString()){
+			return BrowseRecordsResponseListOrderEventProductStoreMerchantCity().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventProductStoreMerchantProvince).toString()){
+			return BrowseRecordsResponseListOrderEventProductStoreMerchantProvince().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventProductSkus).toString()){
+			return BrowseRecordsResponseListOrderEventProductSkus().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventProductFileJsonObj).toString()){
+			return BrowseRecordsResponseListOrderEventProductFileJsonObj().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventOnshelf).toString()){
+			return BrowseRecordsResponseListOrderEventOnshelf().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus).toString()){
+			return BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventOriginalEventProducts).toString()){
+			return BrowseRecordsResponseListOrderEventOriginalEventProducts().fromJson(json);
+		}
+		if(type == (BrowseRecordsResponseListOrderEventFileJsonObj).toString()){
+			return BrowseRecordsResponseListOrderEventFileJsonObj().fromJson(json);
 		}
 		if(type == (GetChatroomListRequestEntity).toString()){
 			return GetChatroomListRequestEntity().fromJson(json);
@@ -1387,6 +1501,54 @@ class JsonConvert<T> {
 		}
 		if(<WbGetClerkListResponseData>[] is M){
 			return data.map<WbGetClerkListResponseData>((e) => WbGetClerkListResponseData().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseEntity>[] is M){
+			return data.map<BrowseRecordsResponseEntity>((e) => BrowseRecordsResponseEntity().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseList>[] is M){
+			return data.map<BrowseRecordsResponseList>((e) => BrowseRecordsResponseList().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEvent>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEvent>((e) => BrowseRecordsResponseListOrderEvent().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventMerchant>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventMerchant>((e) => BrowseRecordsResponseListOrderEventMerchant().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventMerchantMerchantCity>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventMerchantMerchantCity>((e) => BrowseRecordsResponseListOrderEventMerchantMerchantCity().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventMerchantMerchantProvince>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventMerchantMerchantProvince>((e) => BrowseRecordsResponseListOrderEventMerchantMerchantProvince().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventProduct>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventProduct>((e) => BrowseRecordsResponseListOrderEventProduct().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventProductStore>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventProductStore>((e) => BrowseRecordsResponseListOrderEventProductStore().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventProductStoreMerchantCity>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventProductStoreMerchantCity>((e) => BrowseRecordsResponseListOrderEventProductStoreMerchantCity().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventProductStoreMerchantProvince>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventProductStoreMerchantProvince>((e) => BrowseRecordsResponseListOrderEventProductStoreMerchantProvince().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventProductSkus>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventProductSkus>((e) => BrowseRecordsResponseListOrderEventProductSkus().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventProductFileJsonObj>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventProductFileJsonObj>((e) => BrowseRecordsResponseListOrderEventProductFileJsonObj().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventOnshelf>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventOnshelf>((e) => BrowseRecordsResponseListOrderEventOnshelf().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus>((e) => BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventOriginalEventProducts>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventOriginalEventProducts>((e) => BrowseRecordsResponseListOrderEventOriginalEventProducts().fromJson(e)).toList() as M;
+		}
+		if(<BrowseRecordsResponseListOrderEventFileJsonObj>[] is M){
+			return data.map<BrowseRecordsResponseListOrderEventFileJsonObj>((e) => BrowseRecordsResponseListOrderEventFileJsonObj().fromJson(e)).toList() as M;
 		}
 		if(<GetChatroomListRequestEntity>[] is M){
 			return data.map<GetChatroomListRequestEntity>((e) => GetChatroomListRequestEntity().fromJson(e)).toList() as M;

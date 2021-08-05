@@ -48,4 +48,8 @@ class BrowseRecordsController extends GetxController with UserService {
     }
     _tabList(tagList);
   }
+
+  // ///获取全部收藏
+  // Future<void>
+  // // getUserBrowseRecord('all', '2');
 }
