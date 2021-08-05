@@ -15,9 +15,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   GoodsInfoController();
 
   /// 初始化
-  Future<void> init() async {
-    _count(await getCount());
-  }
+  Future<void> init() async {}
 
   /// 初始化
   @override
@@ -34,17 +32,6 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
 
   ///
   final GlobalKey _key2 = GlobalKey();
-
-  ///购物车数量
-  final _count = ''.obs;
-
-  ///取值
-  String get count => _count.value;
-
-  ///赋值
-  set count(String val) {
-    _count(val);
-  }
 
   ///
   final _currentIndex = 0.obs;

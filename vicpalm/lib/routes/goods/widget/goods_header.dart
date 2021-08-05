@@ -1,12 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
@@ -150,13 +150,7 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                     Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
                   },
                   child: DSBadge(
-                    content:
-                        Get.find<ShoppingCartController>().dataList.isNotEmpty
-                            ? Get.find<ShoppingCartController>()
-                                .dataList
-                                .length
-                                .toString()
-                            : "",
+                    content: Get.find<ShoppingCartController>().count,
                     child: Container(
                       width: 30,
                       height: 30,

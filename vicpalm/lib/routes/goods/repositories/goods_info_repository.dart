@@ -87,8 +87,4 @@ abstract class GoodsInfoApis {
     /// 收货地址省代码列表
     @Query("provinceCodes") String provinceCodes,
   );
-
-  ///获取购物车数量
-  @GET("/order/cart/count")
-  Future<ApiClientResult<String>> getShoppingCartCount();
 }

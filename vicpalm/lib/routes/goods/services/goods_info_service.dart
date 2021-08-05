@@ -329,22 +329,4 @@ mixin GoodsInfoService {
     }
     return result;
   }
-
-  ///获取购物车数量
-  Future<String> getCount() async {
-    late String data;
-    if (_userController.userId != null) {
-      try {
-        final _result = await _goodsInfoRepository.getShoppingCartCount();
-        if (_result.data != null) {
-          data = _result.data!;
-        } else {
-          data = '';
-        }
-      } catch (e) {
-        e.printError();
-      }
-    }
-    return data;
-  }
 }
