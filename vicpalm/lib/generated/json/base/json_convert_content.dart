@@ -45,6 +45,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_respon
 import 'package:com_weclubbing_vicpalm/generated/json/get_goods_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_open_id_response_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/sign_in_open_id_response_entity_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/tag_tree_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
@@ -225,6 +227,16 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceFromJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince, json) as T;
 			case SignInOpenIdResponseEntityEntity:
 				return signInOpenIdResponseEntityEntityFromJson(data as SignInOpenIdResponseEntityEntity, json) as T;
+			case TagTreeEntity:
+				return tagTreeEntityFromJson(data as TagTreeEntity, json) as T;
+			case TagTreeSubs:
+				return tagTreeSubsFromJson(data as TagTreeSubs, json) as T;
+			case TagTreeSubsIcons:
+				return tagTreeSubsIconsFromJson(data as TagTreeSubsIcons, json) as T;
+			case TagTreeSubsSubs:
+				return tagTreeSubsSubsFromJson(data as TagTreeSubsSubs, json) as T;
+			case TagTreeSubsSubsIcons:
+				return tagTreeSubsSubsIconsFromJson(data as TagTreeSubsSubsIcons, json) as T;
 			case CityEntity:
 				return cityEntityFromJson(data as CityEntity, json) as T;
 			case GoodsManageReponseData:
@@ -492,6 +504,16 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceToJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince);
 			case SignInOpenIdResponseEntityEntity:
 				return signInOpenIdResponseEntityEntityToJson(data as SignInOpenIdResponseEntityEntity);
+			case TagTreeEntity:
+				return tagTreeEntityToJson(data as TagTreeEntity);
+			case TagTreeSubs:
+				return tagTreeSubsToJson(data as TagTreeSubs);
+			case TagTreeSubsIcons:
+				return tagTreeSubsIconsToJson(data as TagTreeSubsIcons);
+			case TagTreeSubsSubs:
+				return tagTreeSubsSubsToJson(data as TagTreeSubsSubs);
+			case TagTreeSubsSubsIcons:
+				return tagTreeSubsSubsIconsToJson(data as TagTreeSubsSubsIcons);
 			case CityEntity:
 				return cityEntityToJson(data as CityEntity);
 			case GoodsManageReponseData:
@@ -816,6 +838,21 @@ class JsonConvert<T> {
 		}
 		if(type == (SignInOpenIdResponseEntityEntity).toString()){
 			return SignInOpenIdResponseEntityEntity().fromJson(json);
+		}
+		if(type == (TagTreeEntity).toString()){
+			return TagTreeEntity().fromJson(json);
+		}
+		if(type == (TagTreeSubs).toString()){
+			return TagTreeSubs().fromJson(json);
+		}
+		if(type == (TagTreeSubsIcons).toString()){
+			return TagTreeSubsIcons().fromJson(json);
+		}
+		if(type == (TagTreeSubsSubs).toString()){
+			return TagTreeSubsSubs().fromJson(json);
+		}
+		if(type == (TagTreeSubsSubsIcons).toString()){
+			return TagTreeSubsSubsIcons().fromJson(json);
 		}
 		if(type == (CityEntity).toString()){
 			return CityEntity().fromJson(json);
@@ -1215,6 +1252,21 @@ class JsonConvert<T> {
 		}
 		if(<SignInOpenIdResponseEntityEntity>[] is M){
 			return data.map<SignInOpenIdResponseEntityEntity>((e) => SignInOpenIdResponseEntityEntity().fromJson(e)).toList() as M;
+		}
+		if(<TagTreeEntity>[] is M){
+			return data.map<TagTreeEntity>((e) => TagTreeEntity().fromJson(e)).toList() as M;
+		}
+		if(<TagTreeSubs>[] is M){
+			return data.map<TagTreeSubs>((e) => TagTreeSubs().fromJson(e)).toList() as M;
+		}
+		if(<TagTreeSubsIcons>[] is M){
+			return data.map<TagTreeSubsIcons>((e) => TagTreeSubsIcons().fromJson(e)).toList() as M;
+		}
+		if(<TagTreeSubsSubs>[] is M){
+			return data.map<TagTreeSubsSubs>((e) => TagTreeSubsSubs().fromJson(e)).toList() as M;
+		}
+		if(<TagTreeSubsSubsIcons>[] is M){
+			return data.map<TagTreeSubsSubsIcons>((e) => TagTreeSubsSubsIcons().fromJson(e)).toList() as M;
 		}
 		if(<CityEntity>[] is M){
 			return data.map<CityEntity>((e) => CityEntity().fromJson(e)).toList() as M;

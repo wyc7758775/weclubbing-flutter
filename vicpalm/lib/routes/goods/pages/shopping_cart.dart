@@ -309,6 +309,39 @@ class _ShoppingCartState extends State<ShoppingCart> {
           children: [
             Row(
               children: [
+                SizedBox(
+                  width: 100,
+                  height: 100,
+                  child: Stack(
+                    children: [
+                      Container(
+                        width: 100,
+                        height: 100,
+                        padding: const EdgeInsets.only(bottom: 20),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          image: DecorationImage(
+                              image: NetworkImage(_shoppingCartController
+                                  .cartList[index].items[i].eventFileJson!),
+                              fit: BoxFit.cover //铺满全屏
+                              ),
+                        ),
+                      ),
+                      if (_shoppingCartController
+                                  .cartList[index].items[i].status ==
+                              0 ||
+                          _shoppingCartController
+                                  .cartList[index].items[i].stock ==
+                              0)
+                        Container(
+                          width: 100,
+                          height: 100,
+                          color: DSColors.blue,
+                        ),
+                    ],
+                  ),
+                ),
+
                 Container(
                   width: 100,
                   height: 100,

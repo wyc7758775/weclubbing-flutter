@@ -1,14 +1,22 @@
+import 'dart:convert';
+import 'dart:core';
+
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/repositories/repositories.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
 /// 数据层服务
 mixin OrderService {
   ///网络请求
   final _orderRepository = OrderRepository();
+
+  ///用户控制器
+  final _userController = UserController();
 
   ///获取订单详情
   Future<OrderInfoEntity> getOrderInfoByCode(String userId, String code) async {
@@ -86,5 +94,37 @@ mixin OrderService {
       Logger().debug(e);
     }
     return logisticsEntity;
+  }
+
+  ///获取优惠券
+  //operate 操作类型首次从购物车调起结算页传0；在结算页操作优惠券重新计算传1，默认0
+  //ShoppingCartEntity
+  // provinceCode省份code
+  Future<void> getCoupon(String operate,
+      List<ShoppingCartEntity> shoppingCartList, String provinceCode) async {
+    //拼接参数  param 入参示例：
+    // [{storeCode:xxxxxxx,carts:[{cartId:xx,couponIds:[xx,xx]}],couponCodes:[xxxx,xxxx]},
+    // {storeCode:xxxxxxx,carts:[{cartId:xx,couponIds:[xx,xx]}],couponCodes:[xxxx,xxxx]}]
+    List<Map<String, dynamic>> a = [];
+    for (final element in shoppingCartList) {
+      final map = <String, dynamic>{};
+      final carts = <String, dynamic>{};
+      map['storeCode'] = element.storeCode;
+      for (final item in element.items) {
+        carts['cartId'] = item.id;
+        carts['couponIds'] = item.coupons;
+      }
+      map['carts'] = <dynamic>[];
+      map['carts'].add(carts);
+      map['couponCodes'] = <dynamic>[];
+      a.add(map);
+    }
+    final jsonStringA = json.encode(a);
+    print(jsonStringA);
+    if (_userController.userInfo.code != null) {
+      final _result = await _orderRepository.getCartCoupon(
+          _userController.userInfo.code!, '0', jsonStringA, '01020');
+      print(_result.data?.length);
+    }
   }
 }

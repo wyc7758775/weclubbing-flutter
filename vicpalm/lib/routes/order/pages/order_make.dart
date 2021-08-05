@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -791,6 +790,9 @@ class _OrderTakeState extends State<OrderTake> {
                 Expanded(child: Container()),
                 Expanded(
                   child: DSTouchable(
+                    onPress: () {
+                      _orderTackController.test();
+                    },
                     child: Container(
                       height: 40,
                       decoration: BoxDecoration(
