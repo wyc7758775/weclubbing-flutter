@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -72,5 +73,14 @@ abstract class UserApis {
   Future<ApiClientResult<bool>> delCollection({
     /// 收藏codeList
     @Query("codes") required String codes,
+  });
+
+  ///获取标签树
+  @GET("/remote/task/tag/tree")
+  Future<ApiClientResult<TagTreeEntity>> getTagTree({
+    //根节点编号
+    @Query("rootCode") required String rootCode,
+    //用户ID  userId
+    @Query("userId") required String userId,
   });
 }
