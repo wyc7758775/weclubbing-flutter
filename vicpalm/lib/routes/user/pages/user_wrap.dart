@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -27,6 +28,8 @@ class UserWrap extends StatefulWidget {
 
 class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
+
+  final _userGripController = Get.put(UserGripController());
 
   @override
   void initState() {
@@ -89,7 +92,7 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildAction() {
     return DSTouchable(
         onPress: () {
-          _userController.handlePress('设置');
+          _userGripController.handlePress('设置');
         },
         child: Container(
           height: double.infinity,
@@ -148,7 +151,7 @@ class _UserWrapState extends State<UserWrap> {
                   sizeType: DSIconSizeTypes.size24,
                   icon: Iconfont.iconMine,
                   onPress: () {
-                    _userController.handlePress('客服');
+                    _userGripController.handlePress('客服');
                   },
                 ),
                 Container(
@@ -159,7 +162,7 @@ class _UserWrapState extends State<UserWrap> {
                   sizeType: DSIconSizeTypes.size24,
                   icon: Iconfont.iconSetting,
                   onPress: () {
-                    _userController.handlePress('设置');
+                    _userGripController.handlePress('设置');
                   },
                 ),
               ],
@@ -175,7 +178,7 @@ class _UserWrapState extends State<UserWrap> {
         title: '我的店铺',
         subName: '进入主页',
         isShowBottomBorder: false,
-        children: _userController.getIconInMyStore(),
+        children: _userGripController.getIconInMyStore(),
       ),
       Container(
         height: 1,
@@ -185,7 +188,7 @@ class _UserWrapState extends State<UserWrap> {
       GridHasTitle(
         isShowMarginTop: false,
         isShowTopBorder: false,
-        children: _userController.iconInMerchantManage(),
+        children: _userGripController.iconInMerchantManage(),
       )
     ]);
   }
@@ -225,7 +228,7 @@ class _UserWrapState extends State<UserWrap> {
           title: '我的订单',
           subName: '全部订单',
           columnNum: 5,
-          children: _userController.iconInOrder(),
+          children: _userGripController.iconInOrder(),
         ));
   }
 
@@ -236,7 +239,7 @@ class _UserWrapState extends State<UserWrap> {
       child: GridHasTitle(
         title: '我的推广',
         columnNum: 2,
-        children: _userController.iconInSprese(),
+        children: _userGripController.iconInSprese(),
       ),
     );
   }
@@ -249,7 +252,7 @@ class _UserWrapState extends State<UserWrap> {
           title: '分店管理',
           subName: '查看详情',
           handlePressSubName: () {
-            _userController.handlePress('分店管理');
+            _userGripController.handlePress('分店管理');
           },
           customChildren: Container(
             padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
@@ -319,7 +322,7 @@ class _UserWrapState extends State<UserWrap> {
         title: '人员管理',
         subName: '查看详情',
         handlePressSubName: () {
-          _userController.handlePress('人员管理');
+          _userGripController.handlePress('人员管理');
         },
         customChildren: Row(
           children: const [
@@ -361,20 +364,20 @@ class _UserWrapState extends State<UserWrap> {
         GridHasTitle(
           title: '帮助中心',
           isShowBottomBorder: false,
-          children: _userController.iconInHelp(),
+          children: _userGripController.iconInHelp(),
         ),
         GridHasTitle(
           title: '资讯广场',
           isShowMarginTop: false,
           isShowTopBorder: false,
           isShowBottomBorder: false,
-          children: _userController.iconInMarket(),
+          children: _userGripController.iconInMarket(),
         ),
         GridHasTitle(
           title: '解决方案',
           isShowMarginTop: false,
           isShowTopBorder: false,
-          children: _userController.iconInSolution(),
+          children: _userGripController.iconInSolution(),
         )
       ]),
     );

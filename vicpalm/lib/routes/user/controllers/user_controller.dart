@@ -1,14 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/widgets.dart';
 
 import '../services/user_service.dart';
 
-
 /// 控制器
-class UserController extends GetxController
-    with UserService, UserGripController {
+class UserController extends GetxController with UserService {
   /// 构造
   UserController();
 
@@ -152,6 +149,12 @@ class UserController extends GetxController
     print(item?.name);
     _currentMercChantInfo(item);
     // show();
+  }
+
+  /// icon点击判断
+  void navRoutersPress([String? e]) {
+    // navRoutersPress();
+    // handlePress(e);
   }
 
   /// 用户 id

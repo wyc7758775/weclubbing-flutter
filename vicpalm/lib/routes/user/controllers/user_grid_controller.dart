@@ -1,30 +1,51 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 /// 工作台图标常量
-mixin UserGripController {
+class UserGripController {
+  ///
+  UserGripController();
+
+  /// 工作台控制器
+  final _userBaseController = Get.put(UserController());
+
   ///
   Function get handlePress => _navRoutersPress;
 
   /// icon点击判断
   void _navRoutersPress([String? e]) {
+    final String merchatCode =
+        _userBaseController.currentMercChantInfo.code ?? '';
+    final String role = _userBaseController.currentMercChantInfo.role ?? '';
+    final String userId =
+        _userBaseController.currentMercChantInfo.userId.toString();
     // ignore: avoid_print
-    print(e);
+    print(merchatCode);
     switch (e) {
       case '设置':
         Get.toNamed<dynamic>(SettingPageKeys.setting);
         break;
       case '人员管理':
-        Get.toNamed<dynamic>(MemberManagerPageKeys.memberListFirst);
+        Get.toNamed<dynamic>(MemberManagerPageKeys.memberListFirst,
+            parameters: {
+              'merchantCode': merchatCode,
+              'role': role,
+              'userId': userId
+            });
         break;
       case '客户数据':
-        Get.toNamed<dynamic>(CustomerDataPageKeys.customerData);
+        Get.toNamed<dynamic>(CustomerDataPageKeys.customerData, parameters: {
+          'merchantCode': merchatCode,
+          'role': role,
+          'userId': userId
+        });
         break;
       case '分店管理':
         Get.toNamed<dynamic>(SubbranchPageKeys.subbranchPage);

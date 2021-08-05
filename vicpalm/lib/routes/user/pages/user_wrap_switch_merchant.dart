@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_wrap_switch_merchant_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/grid_title.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -13,6 +14,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 class SwitchMerchant extends StatelessWidget {
   ///
   final _userBaseController = Get.put(UserController());
+
+  ///
+  final _userGripController = Get.put(UserGripController());
 
   ///
   SwitchMerchant({
@@ -151,7 +155,7 @@ class SwitchMerchant extends StatelessWidget {
         title: '客户数据',
         subName: '查看所有数据',
         handlePressSubName: () {
-          _userBaseController.handlePress('客户数据');
+          _userGripController.handlePress('客户数据');
         },
         isShowMarginTop: false,
         isShowTopBorder: false,
