@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_item_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -14,10 +15,21 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 // ignore: must_be_immutable
 class GoodsManageItem extends StatefulWidget {
   ///
-  GoodsManageItem({Key? key, this.goodsItem}) : super(key: key);
+  GoodsManageItem(
+      {Key? key,
+      this.goodsItem,
+      this.type,
+      AgentManageReponseEntityList? agentItem})
+      : super(key: key);
 
   /// 商品信息
   GoodsManageReponseList? goodsItem;
+
+  /// 代理商品类型
+  AgentManageReponseEntityList? agentItem;
+
+  ///
+  String? type;
 
   @override
   _GoodsManageItemState createState() => _GoodsManageItemState();
@@ -39,22 +51,33 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   @override
   Widget build(BuildContext context) {
     _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-      child: Container(
-        decoration: BoxDecoration(
-            color: DSColors.white, borderRadius: BorderRadius.circular(16)),
-        child: Column(
-          children: [
-            _buildMerchantInfo(),
-            _buildGoodsType(),
-            _buildGoodsInfo(context),
-            _buildOffShelfContext(),
-            _buildOptions()
-          ],
-        ),
-      ),
-    );
+    if (widget.type == 'agent') {
+      return const DSText(
+        data: 'ad',
+      );
+    } else {
+      return DSTouchable(
+          onPress: () => _goodsManageItemController.routerGoodsDetail(
+              widget.goodsItem?.code ?? '',
+              _goodsManageItemController.goodsHeadImg),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+            child: Container(
+              decoration: BoxDecoration(
+                  color: DSColors.white,
+                  borderRadius: BorderRadius.circular(16)),
+              child: Column(
+                children: [
+                  _buildMerchantInfo(),
+                  _buildGoodsType(),
+                  _buildGoodsInfo(context),
+                  _buildOffShelfContext(),
+                  _buildOptions()
+                ],
+              ),
+            ),
+          ));
+    }
   }
 
   //  一共五个层级

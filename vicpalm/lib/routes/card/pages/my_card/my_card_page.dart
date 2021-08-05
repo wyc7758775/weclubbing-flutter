@@ -71,21 +71,26 @@ class _MyCartPageState extends State<MyCartPage>
   Widget _getLiveBroadcastList() {
     return Container(
       height: 105,
-      margin: const EdgeInsets.symmetric(
-        vertical: 12,
-        horizontal: 16,
+      margin: const EdgeInsets.only(
+        left: 16,
+        right: 16,
+        top: 12,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListView.builder(
-        itemCount: 21,
+        itemCount: _myCardController.cardLiveList.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (BuildContext context, int index) {
-          return const Padding(
+          return Padding(
             padding: EdgeInsets.all(8.0),
-            child: LiveItemPage(),
+            child: Obx(
+              () => LiveItemPage(
+                item: _myCardController.cardLiveList[index],
+              ),
+            ),
           );
         },
       ),
@@ -424,9 +429,11 @@ class _MyCartPageState extends State<MyCartPage>
           );
           // print('print 10:57: 删除名片}');
         },
-        onItem: () {
+        onItem: (value) {
           // print('print 10:55: 点击了名片}');
-          _myCardController.jumpCardDetails();
+          if (value != null) {
+            _myCardController.jumpCardDetails(item: value);
+          }
         },
         onDataAnalysis: (index) {
           // print('print 10:59: 点击了数据分析}');
@@ -475,12 +482,15 @@ class _MyCartPageState extends State<MyCartPage>
                   itemCount: _myCardController.cardDataList.length + 3,
                   itemBuilder: (BuildContext context, int index) {
                     if (index == 0) {
-                      return _getLiveBroadcastList();
+                      return _myCardController.cardLiveList.length == 0
+                          ? Container()
+                          : _getLiveBroadcastList();
                     } else if (index == 1) {
                       return Container(
                         margin: const EdgeInsets.only(
                           left: 16,
                           right: 16,
+                          top: 12,
                         ),
                         child: ManagementCardPage(),
                       );

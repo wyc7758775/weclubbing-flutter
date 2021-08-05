@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/constants/constants_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -26,12 +28,7 @@ import 'package:get/get.dart' as getx;
 )
 
 /// 主页界面
-class CheckInSelectPage extends StatefulWidget {
-  @override
-  _CheckInSelectPageState createState() => _CheckInSelectPageState();
-}
-
-class _CheckInSelectPageState extends State<CheckInSelectPage> {
+class CheckInSelectPageState extends StatelessWidget {
   /// 宽度
   final screenWidth = MediaQuery.of(getx.Get.context!).size.width;
 
@@ -40,13 +37,6 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
 
   /// 滚动控制
   final ScrollController _scrollController = ScrollController();
-
-  @override
-  void initState() {
-    super.initState();
-    //监听滚动事件，打印滚动位置
-    _scrollController.addListener(() {});
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,12 +49,22 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
     );
   }
 
+  ///入驻类型卡片item
   void selectTypeItem(int index) {
     _checkInController.currentIndex = index;
     //返回到顶部时执行动画
     final double offset = index * (182 + 12);
     _scrollController.animateTo(offset,
         duration: const Duration(milliseconds: 200), curve: Curves.ease);
+  }
+
+  ///入驻按钮点击处理
+  void checkInOnPress() {
+    final CheckInFeeListEntity typeData = _checkInController.checkInFeeList[_checkInController.currentIndex];
+    final Map<String, dynamic> params = <String, dynamic>{};
+    params['checkInType'] = typeData.merchantType;
+    params['servicesList'] = _checkInController.serviceCheckInSelectList;
+    Get.toNamed<dynamic>(CheckInPageKeys.checkInEnter, arguments: params);
   }
 
   /// 导航
@@ -89,13 +89,13 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
               ),
             ),
             const Text("入驻掌创人生",
-                style: TextStyle(color: Colors.white, fontSize: 18)),
+                style: TextStyle(color: Colors.white, fontSize: CustomTheme.fontSize18)),
             DSTouchable(
               onPress: () {
                 Get.back<dynamic>();
               },
               child: const Text("公共事务",
-                  style: TextStyle(color: Colors.white, fontSize: 12)),
+                  style: TextStyle(color: Colors.white, fontSize: CustomTheme.fontSize12)),
             ),
           ],
         ),
@@ -184,9 +184,9 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
                             onPress: () {
                               selectTypeItem(index);
                             },
-                            child: Text('${roleName}',
+                            child: Text(roleName!,
                                 style: const TextStyle(
-                                    color: Color(0xFF37424D), fontSize: 16)),
+                                    color: Color(0xFF37424D), fontSize: CustomTheme.fontSize16)),
                           ),
                           if (_checkInController.currentIndex == index)
                             Container(
@@ -231,6 +231,7 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
     );
   }
 
+  ///增值服务列表
   List<Widget> getServiceList(BuildContext context) {
     final servicesList = _checkInController.serviceCheckInSelectList;
     final children = <Widget>[];
@@ -246,7 +247,7 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
             children: [
               const DSText(
                   data: '增值服务',
-                  style: TextStyle(color: Color(0xFF37424D), fontSize: 12)),
+                  style: TextStyle(color: Color(0xFF37424D), fontSize: CustomTheme.fontSize12)),
               Padding(
                 padding: const EdgeInsets.only(left: 12),
                 child: Stack(
@@ -315,13 +316,19 @@ class _CheckInSelectPageState extends State<CheckInSelectPage> {
               Container(
                   height: 71,
                   alignment: Alignment.center,
-                  child: const Padding(
-                      padding: EdgeInsets.only(left: 16, right: 16),
+                  child: Padding(
+                      padding: const EdgeInsets.only(left: 16, right: 16),
                       child: DSButton(
                           size: DSButtonSize.large,
                           mainAxisSize: MainAxisSize.max,
                           type: DSButtonType.primary,
-                          child: Text('立即成为商家')))),
-            ])));
+                          onPress: checkInOnPress,
+                          child: const Text('立即成为商家'),
+                      )
+                  )
+              ),
+            ]
+        ))
+    );
   }
 }

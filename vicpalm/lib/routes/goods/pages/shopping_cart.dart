@@ -79,7 +79,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
   ///bottom
   Widget getBottom() {
     return Container(
-      height: 50,
+      height: 50 + MediaQuery.of(context).padding.bottom,
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       color: DSColors.white,
       child: Row(
         children: [
@@ -309,17 +310,44 @@ class _ShoppingCartState extends State<ShoppingCart> {
           children: [
             Row(
               children: [
-                Container(
+                SizedBox(
                   width: 100,
                   height: 100,
-                  padding: const EdgeInsets.only(bottom: 20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    image: DecorationImage(
-                        image: NetworkImage(_shoppingCartController
-                            .cartList[index].items[i].eventFileJson!),
-                        fit: BoxFit.cover //铺满全屏
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image(
+                          image: NetworkImage(_shoppingCartController
+                              .cartList[index].items[i].eventFileJson!),
+                          fit: BoxFit.cover,
+                          width: 100,
+                          height: 100,
                         ),
+                      ),
+                      if (_shoppingCartController
+                                  .cartList[index].items[i].status ==
+                              0 ||
+                          _shoppingCartController
+                                  .cartList[index].items[i].stock ==
+                              0)
+                        Container(
+                          width: 100,
+                          height: 100,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: DSColors.black.withOpacity(0.4)),
+                          child: Center(
+                            child: DSText(
+                              data: "已失效",
+                              style: TextStyle(
+                                  color: DSColors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        )
+                    ],
                   ),
                 ),
                 Expanded(

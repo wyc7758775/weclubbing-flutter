@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -30,12 +31,12 @@ class _CollectionState extends State<Collection>
   TabController? tabController;
 
   final _collectionController = Get.find<UserCollectionController>();
-
+  final _b = Get.find<BrowseRecordsController>();
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-
+    _b.tabList;
     _collectionController.initTempData();
     tabController = TabController(length: 4, vsync: this);
     tabController!.addListener(() {

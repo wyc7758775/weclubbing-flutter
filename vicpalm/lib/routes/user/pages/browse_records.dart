@@ -1,0 +1,155 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
+import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
+
+/// 浏览记录
+@GetXRouteGetPage(
+    name: UserPageKeys.browseRecordsPage, binding: BrowseRecordsBinding)
+class BrowseRecords extends StatefulWidget {
+  ///
+  const BrowseRecords({Key? key}) : super(key: key);
+
+  @override
+  _BrowseRecordsState createState() => _BrowseRecordsState();
+}
+
+class _BrowseRecordsState extends State<BrowseRecords>
+    with SingleTickerProviderStateMixin {
+  ///
+  TabController? tabController;
+
+  ///
+  final _controller = Get.find<BrowseRecordsController>();
+
+  final titles = [
+    "全部",
+    "水产品",
+    "房产",
+    "周边游",
+    "广告传媒",
+    "全部",
+    "水产品",
+    "房产",
+    "周边游",
+    "广告传媒"
+  ];
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    Future.delayed(Duration.zero, () {
+      tabController = TabController(length: titles.length, vsync: this);
+
+      tabController!.addListener(() {
+        _controller.tabIndex = tabController!.index;
+      });
+      setState(() {});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+      action: [
+        DSTouchable(
+            child: DSText(
+          data: "一键清空",
+          style: TextStyle(fontSize: 12, color: DSColors.black3),
+        ))
+      ],
+      appBarColor: DSColors.white,
+      titleLabel: "浏览记录",
+      titleStyle: TextStyle(color: DSColors.black),
+      leadingColor: DSColors.black,
+      brightness: Brightness.light,
+      body: SafeArea(
+        child: Column(
+          children: [
+            getTab(),
+            /*
+            Expanded(
+              child: MediaQuery.removePadding(
+                removeTop: true,
+                removeBottom: true,
+                context: context,
+                child: DSWaterfallFlow.builder(
+                  itemCount: 10,
+                  gridDelegate:
+                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                  ),
+                  itemBuilder: (BuildContext context, int index) {
+                    final _goods = _homeController.productList[index];
+                    final _company = _goods.merchant;
+                    final Map _goodsImages = json.decode(
+                      _goods.fileJson.toString(),
+                    ) as Map;
+                    final List images = _goodsImages["illustration"] as List;
+                    return DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                            parameters: {
+                              "code": _goods.code!,
+                              "image": images[0].toString()
+                            });
+                      },
+                      child: VideoGoodsView(
+                        id: _goods.id!,
+                        companyName: _company?.name,
+                        goodsName: _goods.title,
+                        companyImage: _company?.bgUrls?[0] ?? "",
+                        price: _goods.minPriceYuan,
+                        goodsImage:
+                            images.isNotEmpty ? images[0].toString() : "",
+                        logistics: _goods.product?.typeCode,
+                        typeCode: _goods.typeCode,
+                        typeCodeName: _goods.typeCodeName,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+
+             */
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget getTab() {
+    if (tabController == null) {
+      return Container();
+    }
+    return Container(
+      color: DSColors.white,
+      child: TabBar(
+        controller: tabController,
+        labelColor: DSColors.primaryColor,
+        unselectedLabelColor: DSColors.black3,
+        isScrollable: true,
+        indicatorSize: TabBarIndicatorSize.label,
+        tabs: titles.map((item) {
+          return Tab(
+            text: item,
+          );
+        }).toList(),
+      ),
+    );
+  }
+}

@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_wrap_switch_merchant_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/grid_title.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -13,6 +14,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 class SwitchMerchant extends StatelessWidget {
   ///
   final _userBaseController = Get.put(UserController());
+
+  ///
+  final _userGripController = Get.put(UserGripController());
 
   ///
   SwitchMerchant({
@@ -27,6 +31,7 @@ class SwitchMerchant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    _userBaseController.initWidgetBinding();
     return Column(
       children: [buildMerchant(context), buildClientData()],
     );
@@ -35,7 +40,7 @@ class SwitchMerchant extends StatelessWidget {
   /// 名片切换信息
   Widget buildMerchant(BuildContext context) {
     return Column(
-      children: [_buildDropdownMenuButton(context), buildMerchantTepy()],
+      children: [_buildDropdownMenuButton(context), buildMerchantType()],
     );
   }
 
@@ -45,14 +50,16 @@ class SwitchMerchant extends StatelessWidget {
         data: DSDropdownMenuThemeData(
             dropdownMenuBackgroundColor: Colors.transparent),
         child: DSDropdownMenuButton(
-            dropdownMenuBuilder: (_, __) => _buildScreen(),
+            dropdownMenuBuilder: (_, show) => _buildScreen(show),
             builder: (_, show) => buildMerchantTitle(show),
             activeBuilder: (_, show) => _buildTitle(show, context)));
   }
 
   /// 下面企业的列表
-  Widget _buildScreen() {
-    return SwitchMerchantList();
+  Widget _buildScreen(void Function() show) {
+    return SwitchMerchantList(
+      show: show,
+    );
   }
 
   /// 当前企业名称和二维码
@@ -78,7 +85,7 @@ class SwitchMerchant extends StatelessWidget {
                 children: [
                   Obx(() {
                     return DSText(
-                        data: _userBaseController.currentMerchantInfo.name,
+                        data: _userBaseController.currentMercChantInfo.name,
                         style: const TextStyle(fontWeight: FontWeight.w500));
                   }),
                   const SizedBox(width: 7),
@@ -110,9 +117,9 @@ class SwitchMerchant extends StatelessWidget {
               color: DSColors.white,
               child: Row(
                 children: [
-                  DSText(
-                      data: _userBaseController.currentMerchantInfo.name,
-                      style: const TextStyle(fontWeight: FontWeight.w500)),
+                  Obx(() => DSText(
+                      data: _userBaseController.currentMercChantInfo.name,
+                      style: const TextStyle(fontWeight: FontWeight.w500))),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
@@ -125,7 +132,7 @@ class SwitchMerchant extends StatelessWidget {
   }
 
   /// 企业类别和入住时间
-  Widget buildMerchantTepy() {
+  Widget buildMerchantType() {
     return Container(
       color: DSColors.white,
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -148,7 +155,7 @@ class SwitchMerchant extends StatelessWidget {
         title: '客户数据',
         subName: '查看所有数据',
         handlePressSubName: () {
-          _userBaseController.handlePress('客户数据');
+          _userGripController.handlePress('客户数据');
         },
         isShowMarginTop: false,
         isShowTopBorder: false,

@@ -3,9 +3,12 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:keframe/frame_separate_widget.dart';
+import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
@@ -26,6 +29,8 @@ class UserWrap extends StatefulWidget {
 class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
 
+  final _userGripController = Get.put(UserGripController());
+
   @override
   void initState() {
     super.initState();
@@ -35,49 +40,51 @@ class _UserWrapState extends State<UserWrap> {
   @override
   Widget build(BuildContext context) {
     _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
-    return Stack(
-      children: [
-        EasyRefresh.custom(
-          onRefresh: _userController.onRefresh,
-          scrollController: _userController.scrollController,
-          slivers: [
-            DSSliverNavBar(
-              transparencyFactor: 4,
-              showSafeArea: true,
-              toolbarInactiveTextColor: Colors.transparent,
-              toolbarInactiveIconColor: Colors.transparent,
-              titleText: '我的',
-              actions: [_buildAction()],
-              background: Stack(
-                children: [
-                  _buildTopBackgroundImage(),
-                  Column(
-                    children: [
-                      _buildUserInfo(context),
-                      _buildMyStore(),
-                    ],
-                  )
-                ],
+    return SizeCacheWidget(
+      child: Stack(
+        children: [
+          EasyRefresh.custom(
+            onRefresh: _userController.onRefresh,
+            scrollController: _userController.scrollController,
+            slivers: [
+              DSSliverNavBar(
+                transparencyFactor: 4,
+                showSafeArea: true,
+                toolbarInactiveTextColor: Colors.transparent,
+                toolbarInactiveIconColor: Colors.transparent,
+                titleText: '我的',
+                actions: [_buildAction()],
+                background: Stack(
+                  children: [
+                    _buildTopBackgroundImage(),
+                    Column(
+                      children: [
+                        _buildUserInfo(context),
+                        _buildMyStore(),
+                      ],
+                    )
+                  ],
+                ),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  _buildMyIncome(),
-                  _buildMyOrder(),
-                  _buildSprese(),
-                  _buildBranchManage(),
-                  _buildSwitchMerchant(), // 切换企业
-                  _buildMemberManage(),
-                  _buildHelpAndMarketAndSolution(),
-                  _buildCheckInBtn(),
-                  _buildFooter()
-                ],
-              ),
-            )
-          ],
-        ),
-      ],
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    _buildMyIncome(),
+                    _buildMyOrder(),
+                    _buildSprese(),
+                    _buildBranchManage(),
+                    _buildSwitchMerchant(), // 切换企业
+                    _buildMemberManage(),
+                    _buildHelpAndMarketAndSolution(),
+                    _buildCheckInBtn(),
+                    _buildFooter()
+                  ],
+                ),
+              )
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -85,7 +92,7 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildAction() {
     return DSTouchable(
         onPress: () {
-          _userController.handlePress('设置');
+          _userGripController.handlePress('设置');
         },
         child: Container(
           height: double.infinity,
@@ -115,7 +122,6 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 用户/企业信息
   Widget _buildUserInfo(BuildContext context) {
-    print(_userController.userInfo.nickname);
     return Container(
         padding: EdgeInsets.fromLTRB(
           16,
@@ -145,7 +151,7 @@ class _UserWrapState extends State<UserWrap> {
                   sizeType: DSIconSizeTypes.size24,
                   icon: Iconfont.iconMine,
                   onPress: () {
-                    _userController.handlePress('客服');
+                    _userGripController.handlePress('客服');
                   },
                 ),
                 Container(
@@ -156,7 +162,7 @@ class _UserWrapState extends State<UserWrap> {
                   sizeType: DSIconSizeTypes.size24,
                   icon: Iconfont.iconSetting,
                   onPress: () {
-                    _userController.handlePress('设置');
+                    _userGripController.handlePress('设置');
                   },
                 ),
               ],
@@ -172,7 +178,7 @@ class _UserWrapState extends State<UserWrap> {
         title: '我的店铺',
         subName: '进入主页',
         isShowBottomBorder: false,
-        children: _userController.getIconInMyStore(),
+        children: _userGripController.getIconInMyStore(),
       ),
       Container(
         height: 1,
@@ -182,179 +188,199 @@ class _UserWrapState extends State<UserWrap> {
       GridHasTitle(
         isShowMarginTop: false,
         isShowTopBorder: false,
-        children: _userController.iconInMerchantManage(),
+        children: _userGripController.iconInMerchantManage(),
       )
     ]);
   }
 
   /// 我的收益
   Widget _buildMyIncome() {
-    return GridHasTitle(
-      title: '我的收益',
-      subName: '进入收益',
-      customChildren: Row(
-        children: const [
-          IncomeItem(
-            unitText: '万',
-            contansText: '可提现金额',
-          ),
-          IncomeItem(
-            unitText: '元',
-            contansText: '未审核金额',
-          ),
-          IncomeItem(
-            unitText: '',
-            contansText: '银行卡',
-          ),
-        ],
+    return FrameSeparateWidget(
+      index: -1,
+      child: GridHasTitle(
+        title: '我的收益',
+        subName: '进入收益',
+        customChildren: Row(
+          children: const [
+            IncomeItem(
+              unitText: '万',
+              contansText: '可提现金额',
+            ),
+            IncomeItem(
+              unitText: '元',
+              contansText: '未审核金额',
+            ),
+            IncomeItem(
+              unitText: '',
+              contansText: '银行卡',
+            ),
+          ],
+        ),
       ),
     );
   }
 
   /// 我的订单
   Widget _buildMyOrder() {
-    return GridHasTitle(
-      title: '我的订单',
-      subName: '全部订单',
-      columnNum: 5,
-      children: _userController.iconInOrder(),
-    );
+    return FrameSeparateWidget(
+        index: 1,
+        child: GridHasTitle(
+          title: '我的订单',
+          subName: '全部订单',
+          columnNum: 5,
+          children: _userGripController.iconInOrder(),
+        ));
   }
 
   /// 我的推广
   Widget _buildSprese() {
-    return GridHasTitle(
-      title: '我的推广',
-      columnNum: 2,
-      children: _userController.iconInSprese(),
+    return FrameSeparateWidget(
+      index: 2,
+      child: GridHasTitle(
+        title: '我的推广',
+        columnNum: 2,
+        children: _userGripController.iconInSprese(),
+      ),
     );
   }
 
   /// 分店管理
   Widget _buildBranchManage() {
-    return GridHasTitle(
-        title: '分店管理',
-        subName: '查看详情',
-        handlePressSubName: () {
-          _userController.handlePress('分店管理');
-        },
-        customChildren: Container(
-          padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
-          child: Column(
-            children: [
-              Row(
-                children: const [
-                  IncomeItem(
-                      unitText: '元',
-                      column: 2,
-                      contentText: '1.74',
-                      contansText: '总营业额',
-                      align: DivAlign.left,
-                      erthWidth: 16),
-                  IncomeItem(
+    return FrameSeparateWidget(
+      index: 3,
+      child: GridHasTitle(
+          title: '分店管理',
+          subName: '查看详情',
+          handlePressSubName: () {
+            _userGripController.handlePress('分店管理');
+          },
+          customChildren: Container(
+            padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
+            child: Column(
+              children: [
+                Row(
+                  children: const [
+                    IncomeItem(
+                        unitText: '元',
+                        column: 2,
+                        contentText: '1.74',
+                        contansText: '总营业额',
+                        align: DivAlign.left,
+                        erthWidth: 16),
+                    IncomeItem(
+                        unitText: '间',
+                        column: 2,
+                        contentText: '2',
+                        contansText: '旗下店铺',
+                        align: DivAlign.left,
+                        erthWidth: 16),
+                  ],
+                ),
+                Container(
+                  height: 16,
+                ),
+                Row(
+                  children: const [
+                    IncomeItem(
+                        unitText: '人',
+                        column: 2,
+                        contentText: '2',
+                        contansText: '本月新增客户',
+                        erthWidth: 16,
+                        align: DivAlign.left),
+                    IncomeItem(
                       unitText: '间',
                       column: 2,
-                      contentText: '2',
-                      contansText: '旗下店铺',
-                      align: DivAlign.left,
-                      erthWidth: 16),
-                ],
-              ),
-              Container(
-                height: 16,
-              ),
-              Row(
-                children: const [
-                  IncomeItem(
-                      unitText: '人',
-                      column: 2,
-                      contentText: '2',
-                      contansText: '本月新增客户',
+                      contentText: '0',
+                      contansText: '本月新增店铺',
                       erthWidth: 16,
-                      align: DivAlign.left),
-                  IncomeItem(
-                    unitText: '间',
-                    column: 2,
-                    contentText: '0',
-                    contansText: '本月新增店铺',
-                    erthWidth: 16,
-                    align: DivAlign.left,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ));
+                      align: DivAlign.left,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          )),
+    );
   }
 
   /// 名片企业的切换
   Widget _buildSwitchMerchant() {
-    return SwitchMerchant(
-        key: _userController.keyBySwitchMerchant,
-        onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant);
+    return FrameSeparateWidget(
+      index: 4,
+      child: SwitchMerchant(
+          key: _userController.keyBySwitchMerchant,
+          onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant),
+    );
   }
 
   /// 人员管理
   Widget _buildMemberManage() {
-    return GridHasTitle(
-      title: '人员管理',
-      subName: '查看详情',
-      handlePressSubName: () {
-        _userController.handlePress('人员管理');
-      },
-      customChildren: Row(
-        children: const [
-          IncomeItem(
-            unitText: '人',
-            column: 4,
-            contentText: '1030',
-            contansText: '事业合伙人',
-          ),
-          IncomeItem(
-            unitText: '人',
-            column: 4,
-            contentText: '200',
-            contansText: '共享合伙人',
-          ),
-          IncomeItem(
-            unitText: '人',
-            column: 4,
-            contentText: '122',
-            contansText: '代理商',
-          ),
-          IncomeItem(
-            unitText: '人',
-            column: 4,
-            contentText: '122',
-            contansText: '客户',
-          ),
-        ],
+    return FrameSeparateWidget(
+      index: 5,
+      child: GridHasTitle(
+        title: '人员管理',
+        subName: '查看详情',
+        handlePressSubName: () {
+          _userGripController.handlePress('人员管理');
+        },
+        customChildren: Row(
+          children: const [
+            IncomeItem(
+              unitText: '人',
+              column: 4,
+              contentText: '1030',
+              contansText: '事业合伙人',
+            ),
+            IncomeItem(
+              unitText: '人',
+              column: 4,
+              contentText: '200',
+              contansText: '共享合伙人',
+            ),
+            IncomeItem(
+              unitText: '人',
+              column: 4,
+              contentText: '122',
+              contansText: '代理商',
+            ),
+            IncomeItem(
+              unitText: '人',
+              column: 4,
+              contentText: '122',
+              contansText: '客户',
+            ),
+          ],
+        ),
       ),
     );
   }
 
   /// 帮助中心、资讯广场、解决方案
   Widget _buildHelpAndMarketAndSolution() {
-    return Column(children: [
-      GridHasTitle(
-        title: '帮助中心',
-        isShowBottomBorder: false,
-        children: _userController.iconInHelp(),
-      ),
-      GridHasTitle(
-        title: '资讯广场',
-        isShowMarginTop: false,
-        isShowTopBorder: false,
-        isShowBottomBorder: false,
-        children: _userController.iconInMarket(),
-      ),
-      GridHasTitle(
-        title: '解决方案',
-        isShowMarginTop: false,
-        isShowTopBorder: false,
-        children: _userController.iconInSolution(),
-      )
-    ]);
+    return FrameSeparateWidget(
+      index: 6,
+      child: Column(children: [
+        GridHasTitle(
+          title: '帮助中心',
+          isShowBottomBorder: false,
+          children: _userGripController.iconInHelp(),
+        ),
+        GridHasTitle(
+          title: '资讯广场',
+          isShowMarginTop: false,
+          isShowTopBorder: false,
+          isShowBottomBorder: false,
+          children: _userGripController.iconInMarket(),
+        ),
+        GridHasTitle(
+          title: '解决方案',
+          isShowMarginTop: false,
+          isShowTopBorder: false,
+          children: _userGripController.iconInSolution(),
+        )
+      ]),
+    );
   }
 
   /// 尾巴高度
