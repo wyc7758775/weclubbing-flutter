@@ -72,4 +72,9 @@ class BrowseRecordsController extends GetxController with UserService {
   Future<void> getBrowseRecord(String catalog, String pageIndex) async {
     _data(await getUserBrowseRecord(catalog, pageIndex));
   }
+
+  /// 清空用户浏览记录
+  void delBrowseRecord() {
+    clearUserBrowseRecord();
+  }
 }

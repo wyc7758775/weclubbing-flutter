@@ -97,4 +97,14 @@ abstract class UserApis {
     //页码 pageLimit
     @Query("pageLimit") required String pageLimit,
   });
+
+  /// 清空用户浏览记录
+  @POST("/order/browsrecord/clearBrowRecord")
+  Future<ApiClientResult> clearBrowRecord({
+    // 浏览记录类型 0：全部浏览记录 1：浏览活动页面 2：浏览产品页面
+    @Query("recordType") required String recordType,
+
+    //清除用户Id
+    @Query("userId") required String userId,
+  });
 }
