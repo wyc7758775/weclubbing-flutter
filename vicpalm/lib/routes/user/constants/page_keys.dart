@@ -17,4 +17,7 @@ class UserPageKeys {
   /// 订单核销
   /// 我的收藏
   static const String collectionPage = '/collectionPage';
+
+  /// 浏览记录
+  static const String browseRecordsPage = "/browseRecordsPage";
 }

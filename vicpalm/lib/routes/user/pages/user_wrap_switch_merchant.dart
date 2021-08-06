@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_wrap_switch_merchant_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/grid_title.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -10,12 +11,15 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 切换名片企业及其对应的客户数据
-class SwitchMarchant extends StatelessWidget {
+class SwitchMerchant extends StatelessWidget {
   ///
   final _userBaseController = Get.put(UserController());
 
   ///
-  SwitchMarchant({
+  final _userGripController = Get.put(UserGripController());
+
+  ///
+  SwitchMerchant({
     Key? key,
     this.onPressSwtichMerchant,
   }) : super(
@@ -27,6 +31,7 @@ class SwitchMarchant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    _userBaseController.initWidgetBinding();
     return Column(
       children: [buildMerchant(context), buildClientData()],
     );
@@ -35,24 +40,26 @@ class SwitchMarchant extends StatelessWidget {
   /// 名片切换信息
   Widget buildMerchant(BuildContext context) {
     return Column(
-      children: [_buildDropdownMenuButton(context), buildMerchantTepy()],
+      children: [_buildDropdownMenuButton(context), buildMerchantType()],
     );
   }
 
-  /// DSDROpdownMenuButton
+  /// DSDropdownMenuButton
   Widget _buildDropdownMenuButton(BuildContext context) {
     return DSDropdownMenuTheme.merge(
         data: DSDropdownMenuThemeData(
             dropdownMenuBackgroundColor: Colors.transparent),
         child: DSDropdownMenuButton(
-            dropdownMenuBuilder: (_, __) => _buildScreen(),
+            dropdownMenuBuilder: (_, show) => _buildScreen(show),
             builder: (_, show) => buildMerchantTitle(show),
             activeBuilder: (_, show) => _buildTitle(show, context)));
   }
 
   /// 下面企业的列表
-  Widget _buildScreen() {
-    return const SwitchMerchantList();
+  Widget _buildScreen(void Function() show) {
+    return SwitchMerchantList(
+      show: show,
+    );
   }
 
   /// 当前企业名称和二维码
@@ -76,10 +83,11 @@ class SwitchMarchant extends StatelessWidget {
               },
               child: Row(
                 children: [
-                  DSText(
-                    data: '日鑫假日大酒店'.trim(),
-                    type: DSTextType.title1,
-                  ),
+                  Obx(() {
+                    return DSText(
+                        data: _userBaseController.currentMerchantInfo.name,
+                        style: const TextStyle(fontWeight: FontWeight.w500));
+                  }),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
@@ -106,14 +114,12 @@ class SwitchMarchant extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.fromLTRB(32, 32, 16, 16),
               width: MediaQuery.of(context).size.width,
-              // color: DSColors.white,
               color: DSColors.white,
               child: Row(
                 children: [
-                  DSText(
-                    data: '日鑫假日大酒店'.trim(),
-                    type: DSTextType.title1,
-                  ),
+                  Obx(() => DSText(
+                      data: _userBaseController.currentMerchantInfo.name,
+                      style: const TextStyle(fontWeight: FontWeight.w500))),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
@@ -126,7 +132,7 @@ class SwitchMarchant extends StatelessWidget {
   }
 
   /// 企业类别和入住时间
-  Widget buildMerchantTepy() {
+  Widget buildMerchantType() {
     return Container(
       color: DSColors.white,
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -149,46 +155,53 @@ class SwitchMarchant extends StatelessWidget {
         title: '客户数据',
         subName: '查看所有数据',
         handlePressSubName: () {
-          _userBaseController.handlePress('客户数据');
+          _userGripController.handlePress('客户数据');
         },
         isShowMarginTop: false,
         isShowTopBorder: false,
-        customChildren: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        customChildren: Obx(() => Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
                 children: [
-                  buildClientItem(
-                      titleData: '近七日新增客户(人)',
-                      numberData: '30',
-                      textTypeData: DSTextType.largeNumberRed),
-                  buildClientItem(
-                      titleData: '新增客户总数(人)',
-                      numberData: '84',
-                      textTypeData: DSTextType.largeNumberBlue),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      buildClientItem(
+                          titleData: '近七日新增客户(人)',
+                          numberData: _userBaseController
+                              .overviewData.customercount7
+                              .toString(),
+                          textTypeData: DSTextType.largeNumberRed),
+                      buildClientItem(
+                          titleData: '新增客户总数(人)',
+                          numberData: _userBaseController
+                              .overviewData.customernumToday
+                              .toString(),
+                          textTypeData: DSTextType.largeNumberBlue),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 16,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      buildClientItem(
+                          titleData: '新增收益（元）',
+                          numberData: _userBaseController
+                              .overviewData.todayIncome
+                              .toString(),
+                          textTypeData: DSTextType.largeNumberRed),
+                      buildClientItem(
+                          titleData: '累计访问量（次）',
+                          numberData:
+                              _userBaseController.overviewData.views.toString(),
+                          textTypeData: DSTextType.largeNumberBlue),
+                    ],
+                  ),
                 ],
               ),
-              const SizedBox(
-                height: 16,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  buildClientItem(
-                      titleData: '新增收益（元）',
-                      numberData: '300000',
-                      textTypeData: DSTextType.largeNumberRed),
-                  buildClientItem(
-                      titleData: '累计访问量（次）',
-                      numberData: '20',
-                      textTypeData: DSTextType.largeNumberBlue),
-                ],
-              ),
-            ],
-          ),
-        ));
+            )));
   }
 
   /// 客户数据iterm

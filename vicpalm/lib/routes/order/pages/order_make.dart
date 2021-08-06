@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_make_controller.dart';
@@ -25,6 +27,18 @@ class OrderTake extends StatefulWidget {
 class _OrderTakeState extends State<OrderTake> {
   final _orderTackController = Get.find<OrderMakeController>();
   final _addressController = Get.find<AddressController>();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    if (Get.arguments != null) {
+      _orderTackController.chooseList =
+          Get.arguments as List<ShoppingCartEntity>;
+    } else {
+      DSToast.show(text: "错误的操作");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -179,203 +193,222 @@ class _OrderTakeState extends State<OrderTake> {
 
   /// 商品
   Widget getGoods() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <String>["", ""].asMap().keys.map((index) {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-          margin: const EdgeInsets.only(bottom: 10),
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            color: DSColors.white,
-          ),
-          child: Column(
+    return Obx(() {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: _orderTackController.chooseList.asMap().keys.map((index) {
+          final entity = _orderTackController.chooseList[index];
+          final String companyImage = entity.storePic ?? "";
+          final String companyName = entity.storeName ?? "";
+          int priceTotal = 0;
+          int moneyTotal = 0;
+          for (ShoppingCartItems item in entity.items) {
+            priceTotal += item.price ?? 0;
+          }
+          moneyTotal = priceTotal;
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+            margin: const EdgeInsets.only(bottom: 10),
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(12)),
+              color: DSColors.white,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DSTouchable(
+                  onPress: () {
+                    toCompany(entity.storeCode ?? "");
+                  },
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(3),
+                        child: Image.network(
+                          companyImage,
+                          width: 20,
+                          height: 20,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Expanded(
+                          child: DSText(
+                        data: companyName,
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: DSColors.black,
+                            fontWeight: FontWeight.bold),
+                      )),
+                      Icon(
+                        Icons.keyboard_arrow_right,
+                        size: 20,
+                        color: DSColors.black9,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                getGoodsView("定金商品", entity.depositItems),
+                getGoodsView("物流商品", entity.logisticsItems),
+                getGoodsView("到店商品", entity.serviceItems, isService: true),
+                getGoodsView("虚拟商品", entity.virtualItems),
+                getGoodsView("生鲜商品", entity.freshItems),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "商品原价",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                    DSText(
+                      data: "￥${(priceTotal / 100).toDouble().toString()}",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "分享优惠",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                    DSText(
+                      data: "暂无任何优惠",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "物流运费",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                    DSText(
+                      data: "￥0.00",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      Iconfont.iconRedEnvelopes,
+                      color: DSColors.color_FF6300,
+                      size: 20,
+                    ),
+                    Expanded(
+                      child: DSText(
+                        data: "使用券",
+                        style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      ),
+                    ),
+                    DSText(
+                      data: "-￥10.00",
+                      style:
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 12),
+                    ),
+                    Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 20,
+                      color: DSColors.black9,
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 28,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "商家商品小计",
+                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    ),
+                    DSText(
+                      data: "￥${(moneyTotal / 100).toDouble().toString()}",
+                      style:
+                          TextStyle(color: DSColors.color_FFB74D, fontSize: 14),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      );
+    });
+  }
+
+  Widget getGoodsView(String title, List<ShoppingCartItems> items,
+      {bool isService = false}) {
+    return items.isEmpty
+        ? Container()
+        : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(3),
-                    child: Image.network(
-                      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-                      width: 20,
-                      height: 20,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  const SizedBox(
-                    width: 5,
-                  ),
-                  Expanded(
-                      child: DSText(
-                    data: "我是门店",
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: DSColors.black,
-                        fontWeight: FontWeight.bold),
-                  )),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black9,
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 20,
-              ),
               DSText(
-                data: "定金商品",
+                data: title,
                 style: TextStyle(fontSize: 12, color: DSColors.blue),
               ),
               const SizedBox(
                 height: 20,
               ),
-              getWrapGoods(showFreight: false),
-              const SizedBox(
-                height: 20,
-              ),
-              DSText(
-                data: "物流商品",
-                style: TextStyle(fontSize: 12, color: DSColors.blue),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              if (index == 0) getSingleGoods() else getWrapGoods(),
-              const SizedBox(
-                height: 12,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                      child: DSText(
-                    data: "到店商品地址",
-                    style: TextStyle(
-                        color: DSColors.black,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold),
-                  )),
-                  DSText(
-                    data: "￥33.00",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black9,
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 28,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "商品原价",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  DSText(
-                    data: "￥33.00",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "分享优惠",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  DSText(
-                    data: "暂无任何优惠",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "物流运费",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                  DSText(
-                    data: "￥0.00",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              Row(
-                children: [
-                  Icon(
-                    Iconfont.iconRedEnvelopes,
-                    color: DSColors.color_FF6300,
-                    size: 20,
-                  ),
-                  Expanded(
-                    child: DSText(
-                      data: "使用券",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+              if (items.length == 1)
+                getSingleGoods(items[0])
+              else
+                getWrapGoods(items),
+              const SizedBox(height: 20),
+              if (isService)
+                Row(
+                  children: [
+                    Expanded(
+                        child: DSText(
+                      data: "到店商品地址",
+                      style: TextStyle(
+                          color: DSColors.black,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold),
+                    )),
+                    DSText(
+                      data: "查看",
+                      style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
-                  ),
-                  DSText(
-                    data: "-￥10.00",
-                    style:
-                        TextStyle(color: DSColors.color_FF6300, fontSize: 12),
-                  ),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black9,
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 28,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  DSText(
-                    data: "商家商品小计",
-                    style: TextStyle(color: DSColors.black3, fontSize: 14),
-                  ),
-                  DSText(
-                    data: "￥10.00",
-                    style:
-                        TextStyle(color: DSColors.color_FFB74D, fontSize: 14),
-                  ),
-                ],
-              ),
+                    Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 20,
+                      color: DSColors.black9,
+                    ),
+                  ],
+                ),
+              if (isService) const SizedBox(height: 20),
             ],
-          ),
-        );
-      }).toList(),
-    );
+          );
   }
 
   /// 获取单个商品
-  Widget getSingleGoods() {
+  Widget getSingleGoods(ShoppingCartItems items) {
     return IntrinsicHeight(
       child: Row(
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(3)),
             child: Image.network(
-              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+              items.eventFileJson ?? "",
               width: 70,
               height: 70,
               fit: BoxFit.cover,
@@ -393,7 +426,7 @@ class _OrderTakeState extends State<OrderTake> {
                 children: [
                   Expanded(
                     child: DSText(
-                      data: "我是商品名字我是商品名字我是商品名字我是商品名字我是商品名字我是商品名字",
+                      data: items.eventName ?? "",
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -404,7 +437,7 @@ class _OrderTakeState extends State<OrderTake> {
                 ],
               ),
               DSText(
-                data: "我是规格",
+                data: items.skuName,
                 style: TextStyle(color: DSColors.black9, fontSize: 10),
               ),
               Row(
@@ -415,13 +448,13 @@ class _OrderTakeState extends State<OrderTake> {
                   ),
                   Expanded(
                     child: DSText(
-                      data: "11.00",
+                      data: ((items.price ?? 0) / 100).toDouble().toString(),
                       style:
                           TextStyle(fontSize: 13, color: DSColors.color_FFB74D),
                     ),
                   ),
                   DSText(
-                    data: "x3",
+                    data: "x${items.num ?? 1}",
                     style: TextStyle(fontSize: 8, color: DSColors.black9),
                   ),
                 ],
@@ -434,10 +467,10 @@ class _OrderTakeState extends State<OrderTake> {
   }
 
   /// 多商品省略组合
-  Widget getWrapGoods({bool showFreight = true}) {
+  Widget getWrapGoods(List<ShoppingCartItems> items) {
     return DSTouchable(
       onPress: () {
-        showGoodsList(showFreight: showFreight);
+        showGoodsList(items);
       },
       child: SizedBox(
         height: 70,
@@ -448,12 +481,11 @@ class _OrderTakeState extends State<OrderTake> {
               child: Wrap(
                 clipBehavior: Clip.hardEdge,
                 spacing: 10,
-                children:
-                    <String>["", "", "", "", "", "", ""].asMap().keys.map((i) {
+                children: items.map((item) {
                   return ClipRRect(
                     borderRadius: const BorderRadius.all(Radius.circular(3)),
                     child: Image.network(
-                      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                      item.eventFileJson ?? "",
                       width: 70,
                       height: 70,
                       fit: BoxFit.cover,
@@ -465,7 +497,7 @@ class _OrderTakeState extends State<OrderTake> {
             Row(
               children: [
                 DSText(
-                  data: "共7件",
+                  data: "共${items.length}件",
                   style: TextStyle(fontSize: 8, color: DSColors.black),
                 ),
                 Icon(
@@ -547,7 +579,7 @@ class _OrderTakeState extends State<OrderTake> {
   }
 
   /// 展示商品列表
-  void showGoodsList({bool showFreight = true}) {
+  void showGoodsList(List<ShoppingCartItems> items) {
     final Widget content = Container(
       padding: EdgeInsets.only(
           left: 12, right: 12, bottom: MediaQuery.of(context).padding.bottom),
@@ -575,7 +607,7 @@ class _OrderTakeState extends State<OrderTake> {
                 ),
                 Expanded(
                   child: DSText(
-                    data: "共7件",
+                    data: "共${items.length}件",
                     style: TextStyle(fontSize: 10, color: DSColors.black3),
                   ),
                 ),
@@ -597,9 +629,9 @@ class _OrderTakeState extends State<OrderTake> {
               removeBottom: true,
               context: context,
               child: ListView.builder(
-                itemCount: 5,
+                itemCount: items.length,
                 itemBuilder: (BuildContext context, int index) {
-                  return getGoodsItem(showFreight: showFreight);
+                  return getGoodsItem(items[index]);
                 },
               ),
             ),
@@ -616,7 +648,7 @@ class _OrderTakeState extends State<OrderTake> {
         });
   }
 
-  Widget getGoodsItem({bool showFreight = true}) {
+  Widget getGoodsItem(ShoppingCartItems item) {
     return Container(
       margin: const EdgeInsets.only(bottom: 15),
       child: IntrinsicHeight(
@@ -625,7 +657,7 @@ class _OrderTakeState extends State<OrderTake> {
             ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(3)),
               child: Image.network(
-                "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                item.eventFileJson ?? "",
                 width: 65,
                 height: 65,
                 fit: BoxFit.cover,
@@ -643,7 +675,7 @@ class _OrderTakeState extends State<OrderTake> {
                   children: [
                     Expanded(
                       child: DSText(
-                        data: "我是山沟名称",
+                        data: item.eventName,
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -654,7 +686,7 @@ class _OrderTakeState extends State<OrderTake> {
                   ],
                 ),
                 DSText(
-                  data: "已满18周岁-件",
+                  data: item.skuName,
                   style: TextStyle(
                     fontSize: 8,
                     color: DSColors.black9,
@@ -668,12 +700,12 @@ class _OrderTakeState extends State<OrderTake> {
                     ),
                     Expanded(
                       child: DSText(
-                        data: "1280.00",
+                        data: ((item.price ?? 0) / 100).toDouble().toString(),
                         style: TextStyle(
                             fontSize: 14, color: DSColors.color_FF6300),
                       ),
                     ),
-                    if (showFreight)
+                    if (item.productTypeCode == "logistics")
                       DSText(
                         data: "运费:包邮",
                         style: TextStyle(color: DSColors.blue, fontSize: 10),
@@ -758,6 +790,9 @@ class _OrderTakeState extends State<OrderTake> {
                 Expanded(child: Container()),
                 Expanded(
                   child: DSTouchable(
+                    onPress: () {
+                      _orderTackController.test();
+                    },
                     child: Container(
                       height: 40,
                       decoration: BoxDecoration(
@@ -781,4 +816,10 @@ class _OrderTakeState extends State<OrderTake> {
       ),
     );
   }
+
+  void toCompany(String code) {
+    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage, arguments: code);
+  }
+
+  void toAddress() {}
 }

@@ -14,8 +14,16 @@ class _MyCardApis implements MyCardApis {
   String? baseUrl;
 
   @override
-  Future<ApiClientResult<List<GetMyCardResponseData>>> getMyCardList(tagCode,
-      orderBy, styleType, role, skip, limit, keyword, filter, level) async {
+  Future<ApiClientResult<List<GetMyCardResponseData>>> getMyCardList(
+      {required tagCode,
+      required orderBy,
+      required styleType,
+      required role,
+      required skip,
+      required limit,
+      required keyword,
+      required filter,
+      required level}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'tagCode': tagCode,
@@ -33,11 +41,161 @@ class _MyCardApis implements MyCardApis {
         _setStreamType<ApiClientResult<List<GetMyCardResponseData>>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options,
-                    '/order/biz/user/merchant/clerk/mine/listByFilter',
+                    '/remote/biz/user/merchant/clerk/mine/listByFilter',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value =
         ApiClientResult<List<GetMyCardResponseData>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<List<GetCardLiveResponseData>>> getCardLive(
+      {required userId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'userId': userId};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<GetCardLiveResponseData>>>(Options(
+                method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+            .compose(
+                _dio.options, '/remote/merchantClerkLive/getLiveMerchantList',
+                queryParameters: queryParameters, data: _data)
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<List<GetCardLiveResponseData>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<GetMyCardEliteResponseEntity>> getMyCardElite(
+      {required merchantCode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'merchantCode': merchantCode};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GetMyCardEliteResponseEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/remote/biz/user/merchant/clerk/user/count',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<GetMyCardEliteResponseEntity>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<GetMyCardInfoResponseData>> getMyCardInfo(
+      {required merchantCode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'merchantCode': merchantCode};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GetMyCardInfoResponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/remote/biz/user/merchant/clerk/mine/info',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<GetMyCardInfoResponseData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<GetOtherCardInfoResponseData>> getOtherCardInfo(
+      {required id}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'id': id};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GetOtherCardInfoResponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/biz/user/merchant/clerk/info',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<GetOtherCardInfoResponseData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<GetCardSignatureListResponseData>>
+      getCardSignatureList() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GetCardSignatureListResponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/remote/biz/user/clerk/template/list/mine',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<GetCardSignatureListResponseData>.fromJson(
+        _result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<DelCardSignatureResponseEntity>> delCardSignature(
+      {required id}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'id': id};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<DelCardSignatureResponseEntity>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/biz/user/clerk/template/del',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<DelCardSignatureResponseEntity>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<AddCardSignatureResponseEntity>> addCardSignature(
+      {required clerkId,
+      required content,
+      required title,
+      required url}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'clerkId': clerkId,
+      r'content': content,
+      r'title': title,
+      r'url': url
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<AddCardSignatureResponseEntity>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/biz/user/clerk/template/add',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<AddCardSignatureResponseEntity>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<List<GetBrowseByClerkIdResponseData>>>
+      getBrowseByClerkId({required clerkId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'clerkId': clerkId};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<GetBrowseByClerkIdResponseData>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options,
+                    '/remote/biz/clerkbrowsingrel/getRecordsByClerkId',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<List<GetBrowseByClerkIdResponseData>>.fromJson(
+            _result.data!);
     return value;
   }
 

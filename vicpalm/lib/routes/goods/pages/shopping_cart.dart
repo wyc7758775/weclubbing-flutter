@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -21,7 +22,7 @@ class ShoppingCart extends StatefulWidget {
 
 class _ShoppingCartState extends State<ShoppingCart> {
   ///控制器
-  final _shoppingCartController = Get.put(ShoppingCartController());
+  final _shoppingCartController = Get.find<ShoppingCartController>();
 
   ///sku文字样式
   TextStyle _skuTextStyle() => TextStyle(fontSize: 10, color: DSColors.black);
@@ -29,6 +30,14 @@ class _ShoppingCartState extends State<ShoppingCart> {
   ///价格文字样式  不知道什么颜色 先用红色顶着先
   TextStyle _priceTextStyle() =>
       const TextStyle(fontSize: 12, color: Color(0xDFF44336));
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration.zero, () {
+      _shoppingCartController.shoppingCartDataList();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +78,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
   ///bottom
   Widget getBottom() {
     return Container(
-      height: 50,
+      height: 50 + MediaQuery.of(context).padding.bottom,
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       color: DSColors.white,
       child: Row(
         children: [
@@ -113,41 +123,49 @@ class _ShoppingCartState extends State<ShoppingCart> {
                     borderRadius: BorderRadius.circular(10.0)),
                 child: Column(
                   children: [
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: 50,
-                          child: DSCheckbox(
-                            value: _shoppingCartController.dataList[index]
-                                ["tag"]! as bool,
-                            onChanged: (val) {
-                              _shoppingCartController.titleSelect(val!, index);
-                            },
+                    DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                            arguments: _shoppingCartController
+                                .cartList[index].storeCode);
+                      },
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 50,
+                            child: DSCheckbox(
+                              value: _shoppingCartController.dataList[index]
+                                  ["tag"]! as bool,
+                              onChanged: (val) {
+                                _shoppingCartController.titleSelect(
+                                    val!, index);
+                              },
+                            ),
                           ),
-                        ),
-                        Container(
-                          width: 15,
-                          height: 15,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            image: DecorationImage(
-                                image: NetworkImage(_shoppingCartController
-                                    .cartList[index].storePic!),
-                                fit: BoxFit.cover //铺满全屏
-                                ),
+                          Container(
+                            width: 15,
+                            height: 15,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5),
+                              image: DecorationImage(
+                                  image: NetworkImage(_shoppingCartController
+                                      .cartList[index].storePic!),
+                                  fit: BoxFit.cover //铺满全屏
+                                  ),
+                            ),
                           ),
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Flexible(
-                          child: DSText(
-                            data: _shoppingCartController
-                                .cartList[index].storeName,
-                            style: const TextStyle(fontSize: 12),
+                          const SizedBox(
+                            width: 10,
                           ),
-                        ),
-                      ],
+                          Flexible(
+                            child: DSText(
+                              data: _shoppingCartController
+                                  .cartList[index].storeName,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     MediaQuery.removePadding(
                         context: context,
@@ -167,6 +185,16 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                     SizedBox(
                                       width: 50,
                                       child: DSCheckbox(
+                                        isDisable: _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .status ==
+                                                0 ||
+                                            _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .stock ==
+                                                0,
                                         value: (_shoppingCartController
                                                 .dataList[index]["list"]!
                                             as List)[i] as bool,
@@ -293,121 +321,157 @@ class _ShoppingCartState extends State<ShoppingCart> {
     } catch (e) {
       e.printError();
     }
-    return SizedBox(
-        width: MediaQuery.of(context).size.width - 100,
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 100,
-                  height: 100,
-                  padding: const EdgeInsets.only(bottom: 20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    image: DecorationImage(
-                        image: NetworkImage(_shoppingCartController
-                            .cartList[index].items[i].eventFileJson!),
-                        fit: BoxFit.cover //铺满全屏
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+            arguments: _shoppingCartController.cartList[index].items[i].code);
+      },
+      child: SizedBox(
+          width: MediaQuery.of(context).size.width - 100,
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  SizedBox(
+                    width: 100,
+                    height: 100,
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Image(
+                            image: NetworkImage(_shoppingCartController
+                                .cartList[index].items[i].eventFileJson!),
+                            fit: BoxFit.cover,
+                            width: 100,
+                            height: 100,
+                          ),
                         ),
+                        if (_shoppingCartController
+                                    .cartList[index].items[i].status ==
+                                0 ||
+                            _shoppingCartController
+                                    .cartList[index].items[i].stock ==
+                                0)
+                          Container(
+                            width: 100,
+                            height: 100,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: DSColors.black.withOpacity(0.4)),
+                            child: Center(
+                              child: DSText(
+                                data: "已失效",
+                                style: TextStyle(
+                                    color: DSColors.white,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          )
+                      ],
+                    ),
                   ),
-                ),
-                Expanded(
-                  // padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.fromLTRB(10, 0, 0, 8),
-                        height: 25,
-                        child: Text(
-                          _shoppingCartController
-                              .cartList[index].items[i].eventName!,
-                          style: const TextStyle(fontSize: 12),
-                          overflow: TextOverflow.ellipsis,
+                  Expanded(
+                    // padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(10, 0, 0, 8),
+                          height: 25,
+                          child: Text(
+                            _shoppingCartController
+                                .cartList[index].items[i].eventName!,
+                            style: const TextStyle(fontSize: 12),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                      ),
-                      Row(
-                        children: [
-                          const SizedBox(width: 10),
-                          DSText(
-                            data: _shoppingCartController
-                                .cartList[index].items[i].skuName,
-                            style: _skuTextStyle(),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const SizedBox(width: 10),
-                          DSText(
-                              data: '¥',
-                              textAlign: TextAlign.center,
-                              style:
-                                  TextStyle(fontSize: 10, color: DSColors.red)),
-                          DSText(
-                            data: price.toString(),
-                            style: _priceTextStyle(),
-                          ),
-                          const Expanded(child: SizedBox()),
-                          DSStepper(
-                            disableInput: false,
-                            labelSize: 16,
-                            value: num,
-                            min: 1,
-                            max: _shoppingCartController
-                                .cartList[index].items[i].stock!
-                                .toDouble(),
-                            maxMsg: '库存不足',
-                            width: 90,
-                            height: 20,
-                            minMsg: '最小购买数量为1',
-                            change: (a) {
-                              _shoppingCartController.changeNum(a, index, i);
-                            },
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          getTag(_shoppingCartController
-                              .cartList[index].items[i].productTypeCodeName!),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          getTag(_shoppingCartController
-                              .cartList[index].items[i].typeName!),
-                        ],
-                      ),
-                    ],
+                        Row(
+                          children: [
+                            const SizedBox(width: 10),
+                            Flexible(
+                              child: DSText(
+                                overflow: TextOverflow.ellipsis,
+                                data: _shoppingCartController
+                                    .cartList[index].items[i].skuName,
+                                style: _skuTextStyle(),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const SizedBox(width: 10),
+                            DSText(
+                                data: '¥',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 10, color: DSColors.red)),
+                            DSText(
+                              data: price.toString(),
+                              style: _priceTextStyle(),
+                            ),
+                            const Expanded(child: SizedBox()),
+                            DSStepper(
+                              disableInput: false,
+                              labelSize: 16,
+                              value: num,
+                              min: 1,
+                              max: _shoppingCartController
+                                  .cartList[index].items[i].stock!
+                                  .toDouble(),
+                              maxMsg: '库存不足',
+                              width: 90,
+                              height: 20,
+                              minMsg: '最小购买数量为1',
+                              change: (a) {
+                                _shoppingCartController.changeNum(a, index, i);
+                              },
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            getTag(_shoppingCartController
+                                .cartList[index].items[i].productTypeCodeName!),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            getTag(_shoppingCartController
+                                .cartList[index].items[i].typeName!),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                // const SizedBox(height: 18),
-              ],
-            ),
-            //预留定金商品显示结束时间 新接口没有该数据
-            // if (_shoppingCartController
-            //         .cartList[index].items![i].productTypeCodeName ==
-            //     '订金')
-            //   Row(
-            //     children: [
-            //       const DSText(data: 'END'),
-            //       const SizedBox(width: 5),
-            //       DSText(
-            //         data: _shoppingCartController
-            //             .cartList[index].items![i].autoFinishTime
-            //             .toString(),
-            //       )
-            //     ],
-            //   ),
-          ],
-        ));
+                  // const SizedBox(height: 18),
+                ],
+              ),
+              //预留定金商品显示结束时间 新接口没有该数据
+              // if (_shoppingCartController
+              //         .cartList[index].items![i].productTypeCodeName ==
+              //     '订金')
+              //   Row(
+              //     children: [
+              //       const DSText(data: 'END'),
+              //       const SizedBox(width: 5),
+              //       DSText(
+              //         data: _shoppingCartController
+              //             .cartList[index].items![i].autoFinishTime
+              //             .toString(),
+              //       )
+              //     ],
+              //   ),
+            ],
+          )),
+    );
   }
 }
 

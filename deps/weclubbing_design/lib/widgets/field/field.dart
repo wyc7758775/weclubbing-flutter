@@ -22,6 +22,10 @@ enum DSFieldType {
   code,
 }
 
+///
+// ignore: camel_case_types
+typedef CodeClick = bool Function();
+
 /// 输入框
 class DSField extends StatefulWidget {
   ///
@@ -42,6 +46,7 @@ class DSField extends StatefulWidget {
     this.change,
     this.showMax = false,
     this.codeClick,
+    this.controller,
   }) : super(key: key) {
     focusNode ??= FocusNode();
   }
@@ -58,6 +63,7 @@ class DSField extends StatefulWidget {
     this.isRequired = false,
     this.change,
     this.showMax = false,
+    this.controller,
   }) {
     focusNode ??= FocusNode();
     type = DSFieldType.input;
@@ -76,6 +82,7 @@ class DSField extends StatefulWidget {
     this.isRequired = false,
     this.change,
     this.showMax = false,
+    this.controller,
   }) {
     focusNode ??= FocusNode();
     type = DSFieldType.area;
@@ -109,6 +116,9 @@ class DSField extends StatefulWidget {
 
   /// 文本框类型
   DSFieldType? type;
+
+  /// 文本框控制器
+  TextEditingController? controller;
 
   /// 标题
   String? title;
@@ -156,7 +166,7 @@ class DSField extends StatefulWidget {
   Function(String text)? change;
 
   /// 验证码点击按钮回调
-  Function? codeClick;
+  CodeClick? codeClick;
 
   @override
   _DSFieldState createState() => _DSFieldState();
@@ -174,7 +184,7 @@ class _DSFieldState extends State<DSField> {
 
   String? title;
 
-  TextEditingController controller = TextEditingController();
+  late TextEditingController controller;
 
   FocusNode focusNode = FocusNode();
 
@@ -189,6 +199,8 @@ class _DSFieldState extends State<DSField> {
   void initState() {
     // TODO: implement initState
     super.initState();
+
+    controller = widget.controller ?? TextEditingController();
 
     if (widget.type == DSFieldType.passwordRect ||
         widget.type == DSFieldType.passwordBorder) {
@@ -477,10 +489,11 @@ class _DSFieldState extends State<DSField> {
           DSTouchable(
             onPress: () {
               if (count == 0) {
-                count = 60;
-                countDown();
                 if (widget.codeClick != null) {
-                  widget.codeClick!();
+                  if (widget.codeClick!()) {
+                    count = 60;
+                    countDown();
+                  }
                 }
               }
             },

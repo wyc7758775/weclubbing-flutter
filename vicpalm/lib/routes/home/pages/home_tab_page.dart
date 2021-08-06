@@ -143,7 +143,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                               });
                         },
                         child: VideoGoodsView(
-                          id: _goods.id!,
+                          // id: _goods.id!,
                           companyName: _company?.name,
                           goodsName: _goods.title,
                           companyImage: _company?.bgUrls?[0] ?? "",
@@ -308,7 +308,11 @@ class _HomeTabPageState extends State<HomeTabPage>
     final List<Widget> list = [];
     for (int i = 0; i < colors.length; i++) {
       list.add(DSTouchable(
-        onPress: () {},
+        onPress: () {
+          if (i == 1) {
+            Get.toNamed<dynamic>(UserPageKeys.browseRecordsPage);
+          }
+        },
         child: SizedBox(
           height: 80,
           child: Stack(

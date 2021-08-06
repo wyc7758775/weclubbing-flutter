@@ -106,6 +106,30 @@ class _OrderApis implements OrderApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<List<ShoppingCartSubmitResponseEntity>>> getCartCoupon(
+      userCode, operate, param, provinceCode) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'userCode': userCode,
+      r'operate': operate,
+      r'param': param,
+      r'provinceCode': provinceCode
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<ShoppingCartSubmitResponseEntity>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options,
+                    '/cloud/vip/system/vip/coupon/calculationCartCoupon',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<List<ShoppingCartSubmitResponseEntity>>.fromJson(
+            _result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

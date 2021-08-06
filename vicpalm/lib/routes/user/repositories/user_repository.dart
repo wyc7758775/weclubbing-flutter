@@ -1,7 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -46,4 +49,75 @@ abstract class UserApis {
     //页码
     @Query("pageLimit") String? pageLimit,
   ]);
+
+  /// 添加收藏
+  @POST("/remote/userCollect/collect")
+  Future<ApiClientResult<bool>> addCollection({
+    /// 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
+    @Query("contentCode") required String contentCode,
+
+    ///类型。(企业：company，商品：event,资讯：article，动态：news，游记：travelNotes，路线：route，门票：scenic，旅居路线：sojourn_route，旅居优房：sojourn_house，旅居平台攻略：sojourn_raiders)
+    @Query("type") required String type,
+  });
+
+  /// 取消收藏
+  @POST("/remote/userCollect/cancelCollect")
+  Future<ApiClientResult<bool>> cancelCollection({
+    /// 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
+    @Query("contentCode") required String contentCode,
+
+    ///类型。(企业：company，商品：event,资讯：article，动态：news，游记：travelNotes，路线：route，门票：scenic，旅居路线：sojourn_route，旅居优房：sojourn_house，旅居平台攻略：sojourn_raiders)
+    @Query("type") required String type,
+  });
+
+  /// 取消收藏
+  @POST("/remote/userCollect/del")
+  Future<ApiClientResult<bool>> delCollection({
+    /// 收藏codeList
+    @Query("codes") required String codes,
+  });
+
+  /// 获取标签树
+  @GET("/remote/task/tag/tree")
+  Future<ApiClientResult<TagTreeEntity>> getTagTree({
+    //根节点编号
+    @Query("rootCode") required String rootCode,
+    //用户ID  userId
+    @Query("userId") required String userId,
+  });
+
+  ///获取用户浏览记录
+  @GET("/order/browsrecord/getBrowseRecordLists")
+  Future<ApiClientResult<BrowseRecordsResponseEntity>> getBrowseRecordLists({
+    //用户ID  userId
+    @Query("userId") required String userId,
+    //分类目录（all：所有 其他分类code和orderEvent中的tagCode一致）  catalog
+    @Query("catalog") required String catalog,
+    //页码 pageIndex
+    @Query("pageIndex") required String pageIndex,
+    //页码 pageLimit
+    @Query("pageLimit") required String pageLimit,
+  });
+
+  /// 清空用户浏览记录
+  @POST("/order/browsrecord/clearBrowRecord")
+  Future<ApiClientResult> clearBrowRecord({
+    // 浏览记录类型 0：全部浏览记录 1：浏览活动页面 2：浏览产品页面
+    @Query("recordType") required String recordType,
+
+    //清除用户Id
+    @Query("userId") required String userId,
+  });
+
+  /// 获取雷达数据
+  @GET("/remote/radar/merchant/customer/overview")
+  Future<ApiClientResult<OverviewUserResponseEntity>> getOverview({
+    // 浏览记录类型 0：全部浏览记录 1：浏览活动页面 2：浏览产品页面
+    @Query("merchantCode") required String merchantCode,
+
+    // if (currentMerchant.role === 'clerk_manager' || currentMerchant.role === 'clerk_normal') {
+    //    params.userId = api.d.user.id
+    // }
+    @Query("userId") String? userId,
+  });
 }

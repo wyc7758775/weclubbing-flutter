@@ -1,5 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_browse_by_clerkId_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_signature_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_other_card_info_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -20,33 +28,97 @@ abstract class MyCardApis {
   factory MyCardApis(Dio dio) = _MyCardApis;
 
   /// 获取我的名片列表
-  @GET("/order/biz/user/merchant/clerk/mine/listByFilter")
-  Future<ApiClientResult<List<GetMyCardResponseData>>> getMyCardList(
+  @GET("/remote/biz/user/merchant/clerk/mine/listByFilter")
+  Future<ApiClientResult<List<GetMyCardResponseData>>> getMyCardList({
     /// 行业
-    @Query("tagCode") String tagCode,
+    @Query("tagCode") required String tagCode,
 
     /// 排序（time按时间排序，hot按热度排序，attention按常用频率排序）
-    @Query("orderBy") String orderBy,
+    @Query("orderBy") required String orderBy,
 
     /// 名片模板
-    @Query("styleType") String styleType,
+    @Query("styleType") required String styleType,
 
     /// 名片角色/职位
-    @Query("role") String role,
+    @Query("role") required String role,
 
     /// 分页页码
-    @Query("skip") String skip,
+    @Query("skip") required String skip,
 
     /// 查询条数
-    @Query("limit") String limit,
+    @Query("limit") required String limit,
 
     /// 查询关键字
-    @Query("keyword") String keyword,
+    @Query("keyword") required String keyword,
 
     /// 过滤条件（旧版app兼容用，五一后删除,理论上跟tagCode的值一样，传tagCode，orderby这些不传）
-    @Query("filter") String filter,
+    @Query("filter") required String filter,
 
-    /// 商家级别,merchant为基础，channel为品牌，ultimate为旗舰商家级别,merchant为基础，channel为品牌，ultimate为旗舰
-    @Query("level") String level,
-  );
+    /// 商家级别,merchant为基础，channel为品牌，ultimate为旗舰商家级别
+    @Query("level") required String level,
+  });
+
+  ///  名片直播列表
+  @GET("/remote/merchantClerkLive/getLiveMerchantList")
+  Future<ApiClientResult<List<GetCardLiveResponseData>>> getCardLive({
+    /// 用户id
+    @Query("userId") required String userId,
+  });
+
+  /// 获取自己名片中的旗下精英
+  @GET("/remote/biz/user/merchant/clerk/user/count")
+  Future<ApiClientResult<GetMyCardEliteResponseEntity>> getMyCardElite({
+    /// 登录拿到的merchantCode
+    @Query("merchantCode") required String merchantCode,
+  });
+
+  /// 自己的名片详情 664726862303105221
+  @GET("/remote/biz/user/merchant/clerk/mine/info")
+  Future<ApiClientResult<GetMyCardInfoResponseData>> getMyCardInfo({
+    /// 登录拿到的merchantCode
+    @Query("merchantCode") required String merchantCode,
+  });
+
+  /// 其他名片详情 664726862303105221
+  @GET("/remote/biz/user/merchant/clerk/info")
+  Future<ApiClientResult<GetOtherCardInfoResponseData>> getOtherCardInfo({
+    /// 名片id
+    @Query("id") required String id,
+  });
+
+  /// 获取名片签名列表
+  @GET("/remote/biz/user/clerk/template/list/mine")
+  Future<ApiClientResult<GetCardSignatureListResponseData>>
+      getCardSignatureList();
+
+  /// 名片签名删除
+  @POST("/remote/biz/user/clerk/template/del")
+  Future<ApiClientResult<DelCardSignatureResponseEntity>> delCardSignature({
+    /// 模板id
+    @Query("id") required String id,
+  });
+
+  /// 名片签名新增
+  @POST("/remote/biz/user/clerk/template/add")
+  Future<ApiClientResult<AddCardSignatureResponseEntity>> addCardSignature({
+    /// 名片ID
+    @Query("clerkId") required String clerkId,
+
+    /// 分享内容
+    @Query("content") required String content,
+
+    /// 标题
+    @Query("title") required String title,
+
+    /// 路径
+    @Query("url") required String url,
+  });
+
+  /// 获取前10个浏览用户
+  @GET("/remote/biz/clerkbrowsingrel/getRecordsByClerkId")
+  Future<ApiClientResult<List<GetBrowseByClerkIdResponseData>>>
+      getBrowseByClerkId({
+    /// 名片ID
+    @Query("clerkId") required String clerkId,
+  });
 }

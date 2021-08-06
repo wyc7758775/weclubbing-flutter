@@ -1,9 +1,7 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
-
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 公共请求结果
@@ -52,8 +50,11 @@ class ApiClientResult<DataType> {
       );
 
   /// 序列化
-  factory ApiClientResult.fromJson(Map<String, dynamic> json) {
+  factory ApiClientResult.fromJson(Map<String, dynamic>? json) {
     ApiClientResult<DataType> _result = ApiClientResult<DataType>();
+    if (json == null) {
+      return _result;
+    }
     if (json['result'] != null) {
       _result = _result.copyWith(result: json['result'] as bool);
     }

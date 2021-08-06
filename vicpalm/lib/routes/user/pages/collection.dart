@@ -1,14 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 @GetXRouteGetPage(name: UserPageKeys.collectionPage, binding: CollectionBinding)
 
@@ -26,14 +30,13 @@ class _CollectionState extends State<Collection>
   /// 控制器
   TabController? tabController;
 
-  // final _collectionController = Get.find<UserCollectionController>();
-  final _collectionController = UserCollectionController();
-
+  final _collectionController = Get.find<UserCollectionController>();
+  final _b = Get.find<BrowseRecordsController>();
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-
+    _b.tabList;
     _collectionController.initTempData();
     tabController = TabController(length: 4, vsync: this);
     tabController!.addListener(() {
@@ -69,10 +72,17 @@ class _CollectionState extends State<Collection>
                       itemCount: _collectionController.dataList.length,
                       itemBuilder: (BuildContext context, int index) {
                         return CollectionItem(
-                          delBack: () {},
-                          managerBack: () {},
-                          onChange: (bool check) {},
-                        );
+                            delBack: () {
+                              _collectionController.delCollection(index);
+                            },
+                            managerBack: () {
+                              print('managerBack');
+                            },
+                            onChange: (bool check) {
+                              print(check);
+                              print(index);
+                            },
+                            itemInfo: _collectionController.dataList[index]);
                       },
                     ),
                   ),
@@ -161,12 +171,13 @@ class _CollectionState extends State<Collection>
 /// 收藏夹Item
 class CollectionItem extends StatefulWidget {
   ///
-  const CollectionItem(
-      {Key? key,
-      required this.delBack,
-      required this.managerBack,
-      required this.onChange})
-      : super(key: key);
+  const CollectionItem({
+    Key? key,
+    required this.delBack,
+    required this.managerBack,
+    required this.onChange,
+    required this.itemInfo,
+  }) : super(key: key);
 
   /// 删除
   final Function delBack;
@@ -176,6 +187,9 @@ class CollectionItem extends StatefulWidget {
 
   /// 选择
   final Function(bool isCheck) onChange;
+
+  ///实体MyCollectionResponseList
+  final MyCollectionResponseList itemInfo;
 
   @override
   _CollectionItemState createState() => _CollectionItemState();
@@ -190,10 +204,45 @@ class _CollectionItemState extends State<CollectionItem> {
   /// 是否选中
   bool check = false;
 
+  ///img 图片
+  String _picture = '';
+
+  ///创建时间
+  String date = '';
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    //根据类型拿图片  类型  0企业 1商品 3动态  没有就拿皮卡丘
+    switch (widget.itemInfo.type) {
+      case 0:
+        {
+          _picture = widget.itemInfo.info?.bgs![0] ??
+              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+        }
+        break;
+      case 1:
+        {
+          final img = widget.itemInfo.info?.eventInfo?.fileJson;
+          if (img != null) {
+            if (Commons.getGoodsImg(img).isNotEmpty) {
+              _picture = Commons.getGoodsImg(img)[0].toString();
+            }
+          }
+        }
+        break;
+      case 3:
+        {
+          _picture = widget.itemInfo.info
+                  ?.fileUrls![widget.itemInfo.info!.fileUrls!.length - 1] ??
+              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+        }
+        break;
+    }
+    date = DateTime.fromMillisecondsSinceEpoch(widget.itemInfo.createdTime ?? 0)
+        .toLocal()
+        .format(format: "yyyy-MM-dd");
   }
 
   @override
@@ -224,13 +273,15 @@ class _CollectionItemState extends State<CollectionItem> {
                             borderRadius: const BorderRadius.only(
                                 bottomLeft: Radius.circular(4),
                                 bottomRight: Radius.circular(4)),
-                            color: DSColors.primaryColor),
+                            color: widget.itemInfo.type == 0
+                                ? DSColors.primaryColor
+                                : DSColors.white),
                         constraints: const BoxConstraints(
                           minWidth: 50,
                         ),
                         child: Center(
                           child: DSText(
-                            data: "商品超市",
+                            data: widget.itemInfo.info?.tagName ?? '',
                             style:
                                 TextStyle(color: DSColors.white, fontSize: 10),
                           ),
@@ -247,7 +298,7 @@ class _CollectionItemState extends State<CollectionItem> {
                           Radius.circular(6),
                         ),
                         child: Image.network(
-                          "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
+                          _picture,
                           width: 80,
                           height: 80,
                           fit: BoxFit.cover,
@@ -260,97 +311,126 @@ class _CollectionItemState extends State<CollectionItem> {
                           child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: DSText(
-                                  data: "我是商品名称",
-                                  style: TextStyle(
-                                      fontSize: 14, color: DSColors.black),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
+                          if (widget.itemInfo.type != 3)
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: DSText(
+                                    data: widget
+                                            .itemInfo.info?.eventInfo?.title ??
+                                        widget.itemInfo.info?.name,
+                                    style: TextStyle(
+                                        fontSize: 14, color: DSColors.black),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
+                              ],
+                            ),
                           const SizedBox(height: 8),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              DSText(
-                                data: "￥",
-                                style: TextStyle(
-                                    fontSize: 8, color: DSColors.color_FF6300),
-                              ),
-                              DSText(
-                                data: "1280.00",
-                                style: TextStyle(
-                                    fontSize: 14, color: DSColors.color_FF6300),
-                              ),
-                            ],
-                          ),
-                          Expanded(
-                              child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.whatshot,
-                                    color: DSColors.black3,
-                                    size: 10,
+                          if (widget.itemInfo.type != 3)
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                DSText(
+                                  data: widget.itemInfo.type == 1 ? "￥" : "",
+                                  style: TextStyle(
+                                      fontSize: 8,
+                                      color: DSColors.color_FF6300),
+                                ),
+                                DSText(
+                                  data: widget
+                                      .itemInfo.info?.eventInfo?.maxPriceYuan,
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      color: DSColors.color_FF6300),
+                                ),
+                              ],
+                            ),
+                          if (widget.itemInfo.type != 3)
+                            Expanded(
+                                child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                if (widget.itemInfo.type == 0)
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.whatshot,
+                                        color: DSColors.black3,
+                                        size: 10,
+                                      ),
+                                      DSText(
+                                        data: widget.itemInfo.info?.hot
+                                                .toString() ??
+                                            '',
+                                        style: TextStyle(
+                                            color: DSColors.black3,
+                                            fontSize: 10),
+                                      ),
+                                      const SizedBox(
+                                        width: 8,
+                                      ),
+                                      Icon(
+                                        Icons.location_on_outlined,
+                                        color: DSColors.black3,
+                                        size: 10,
+                                      ),
+                                      DSText(
+                                        data: "未定位",
+                                        style: TextStyle(
+                                            color: DSColors.black3,
+                                            fontSize: 10),
+                                      ),
+                                    ],
                                   ),
-                                  DSText(
-                                    data: "23833",
-                                    style: TextStyle(
-                                        color: DSColors.black3, fontSize: 10),
-                                  ),
-                                  const SizedBox(
-                                    width: 8,
-                                  ),
-                                  Icon(
-                                    Icons.location_on_outlined,
-                                    color: DSColors.black3,
-                                    size: 10,
-                                  ),
-                                  DSText(
-                                    data: "未定位",
-                                    style: TextStyle(
-                                        color: DSColors.black3, fontSize: 10),
-                                  ),
-                                ],
-                              ),
-                              Row(
-                                children: [
-                                  DSText(
-                                      data: "本地排名27",
-                                      style: TextStyle(
-                                          color: DSColors.black3,
-                                          fontSize: 10)),
-                                  const SizedBox(
-                                    width: 8,
-                                  ),
-                                  DSText(
-                                      data: "本地排名27",
-                                      style: TextStyle(
-                                          color: DSColors.black3,
-                                          fontSize: 10)),
-                                  Expanded(child: Container()),
-                                  Icon(
-                                    Icons.battery_alert,
-                                    color: DSColors.primaryColor,
-                                    size: 10,
-                                  ),
-                                  DSText(
-                                    data: "直播中...",
-                                    style: TextStyle(
-                                        color: DSColors.primaryColor,
-                                        fontSize: 10),
+                                if (widget.itemInfo.type == 0)
+                                  Row(
+                                    children: [
+                                      DSText(
+                                          data:
+                                              "本地排名${widget.itemInfo.info?.hotRankLocal}",
+                                          style: TextStyle(
+                                              color: DSColors.black3,
+                                              fontSize: 10)),
+                                      const SizedBox(
+                                        width: 8,
+                                      ),
+                                      DSText(
+                                          data:
+                                              "行业排名${widget.itemInfo.info?.hotRankProvince}",
+                                          style: TextStyle(
+                                              color: DSColors.black3,
+                                              fontSize: 10)),
+                                      Expanded(child: Container()),
+                                      if (widget.itemInfo.type == 0 &&
+                                          widget.itemInfo.info?.liveStatus == 1)
+                                        Icon(
+                                          Icons.battery_alert,
+                                          color: DSColors.primaryColor,
+                                          size: 10,
+                                        ),
+                                      DSText(
+                                        data: widget.itemInfo.type == 0 &&
+                                                widget.itemInfo.info
+                                                        ?.liveStatus ==
+                                                    1
+                                            ? "直播中..."
+                                            : "",
+                                        style: TextStyle(
+                                            color: DSColors.primaryColor,
+                                            fontSize: 10),
+                                      )
+                                    ],
                                   )
-                                ],
-                              )
-                            ],
-                          ))
+                              ],
+                            )),
+                          if (widget.itemInfo.type == 3)
+                            DSText(
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 3,
+                              data: widget.itemInfo.info?.description,
+                            ),
                         ],
                       ))
                     ],
@@ -366,7 +446,7 @@ class _CollectionItemState extends State<CollectionItem> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       DSText(
-                        data: "四海乾隆酒业港口总店   2021-07-30",
+                        data: "${widget.itemInfo.storeName}   $date",
                         style: TextStyle(color: DSColors.black6, fontSize: 10),
                       ),
                       DSTouchable(
@@ -415,57 +495,67 @@ class _CollectionItemState extends State<CollectionItem> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Column(
-                                      children: [
-                                        Container(
-                                          margin:
-                                              const EdgeInsets.only(bottom: 8),
-                                          width: 30,
-                                          height: 30,
-                                          decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: DSColors.white),
-                                          child: Center(
-                                            child: DSIcon(
-                                              icon: Iconfont.iconShareBack,
-                                              size: 15,
-                                              color: DSColors.black3,
+                                    DSTouchable(
+                                      onPress: () {
+                                        ///分享
+                                      },
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                                bottom: 8),
+                                            width: 30,
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: DSColors.white),
+                                            child: Center(
+                                              child: DSIcon(
+                                                icon: Iconfont.iconShareBack,
+                                                size: 15,
+                                                color: DSColors.black3,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        DSText(
-                                          data: "分享",
-                                          style: TextStyle(
-                                              color: DSColors.white,
-                                              fontSize: 8),
-                                        ),
-                                      ],
+                                          DSText(
+                                            data: "分享",
+                                            style: TextStyle(
+                                                color: DSColors.white,
+                                                fontSize: 8),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    Column(
-                                      children: [
-                                        Container(
-                                          margin:
-                                              const EdgeInsets.only(bottom: 8),
-                                          width: 30,
-                                          height: 30,
-                                          decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: DSColors.white),
-                                          child: Center(
-                                            child: DSIcon(
-                                              icon: Icons.delete_outline,
-                                              size: 15,
-                                              color: DSColors.black3,
+                                    DSTouchable(
+                                      onPress: () {
+                                        widget.delBack();
+                                      },
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            margin: const EdgeInsets.only(
+                                                bottom: 8),
+                                            width: 30,
+                                            height: 30,
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: DSColors.white),
+                                            child: Center(
+                                              child: DSIcon(
+                                                icon: Icons.delete_outline,
+                                                size: 15,
+                                                color: DSColors.black3,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        DSText(
-                                          data: "删除收藏",
-                                          style: TextStyle(
-                                              color: DSColors.white,
-                                              fontSize: 8),
-                                        ),
-                                      ],
+                                          DSText(
+                                            data: "删除收藏",
+                                            style: TextStyle(
+                                                color: DSColors.white,
+                                                fontSize: 8),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                     DSTouchable(
                                       onPress: () {
@@ -518,6 +608,7 @@ class _CollectionItemState extends State<CollectionItem> {
               return DSTouchable(
                 onPress: () {
                   check = !check;
+                  widget.onChange(check);
                   setState(() {});
                 },
                 child: Container(

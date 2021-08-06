@@ -1,11 +1,9 @@
-import 'package:dio/dio.dart';
-import 'package:retrofit/retrofit.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
 
 part 'goods_info_repository.g.dart';
 
@@ -14,10 +12,8 @@ class GoodsInfoRepository extends _GoodsInfoApis {
   /// 构造
   GoodsInfoRepository() : super(ApiClient());
 
-
-  void get(){
-
-  }
+  ///
+  void get() {}
 }
 
 /// 用户模块相关接口
@@ -61,15 +57,12 @@ abstract class GoodsInfoApis {
   );
 
   /// 添加浏览记录
-  @GET("/browsrecord/clearBrowRecord")
-  Future<void> clearBrowRecord(
-    /// 商品 tagCode
-    @Query("catalog") String catalog,
+  @POST("/order/browsrecord/addStoreBrowRecord")
+  Future<void> addStoreBrowRecord(
+    /// 浏览标题
+    @Query("title") String title,
 
-    /// 商品 tagName
-    @Query("catalogName") String catalogName,
-
-    /// 商品代码
+    /// 活动编号
     @Query("eventCode") String eventCode,
   );
 
@@ -87,7 +80,7 @@ abstract class GoodsInfoApis {
 
   /// 获取商品的物流模板，用于判断物流费用，是否配送等
   @GET("/order/logisticstemple/getProLogisticsInfo")
-  Future<void> getProLogisticsInfo(
+  Future<ApiClientResult<Map<String, dynamic>>> getProLogisticsInfo(
     /// 商品信息中的商品代码
     @Query("productCode") String productCode,
 

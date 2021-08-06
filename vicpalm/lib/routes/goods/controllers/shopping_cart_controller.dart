@@ -12,7 +12,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ShoppingCartController();
 
   ///用户控制器
-  final _userController = UserController();
+  final _userController = Get.find<UserController>();
 
   ///购物车信息
   final _cartList = <ShoppingCartEntity>[].obs;
@@ -47,6 +47,17 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     _price(value);
   }
 
+  ///购物车数量
+  final _count = ''.obs;
+
+  ///取值
+  String get count => _count.value;
+
+  ///赋值
+  set count(String val) {
+    _count(val);
+  }
+
   ///商品列表
   final _dataList = <Map<String, Object>>[].obs;
 
@@ -61,14 +72,20 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///初始化
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
     init();
   }
 
   /// 初始化
   Future<void> init() async {
-    //  DSToast.show(text: '加载中...', type: DSToastType.loading);
+    _count(await getCount());
+  }
+
+  ///初始化选择列表
+
+  ///刷新购物车列表
+  Future<void> shoppingCartDataList() async {
     _dataList.clear();
 
     ///初始化购物车
@@ -122,11 +139,32 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///立即结算
   void pay() {
-    // DSToast.show(text: '${howMuch()}');
-    Get.toNamed<dynamic>(
-      OrderPageKeys.orderMake,
-    );
-    // print('立即结算');
+    final List<ShoppingCartEntity> chooseList = [];
+    for (int i = 0; i < _dataList.length; i++) {
+      if (_dataList[i]['tag']! as bool) {
+        chooseList.add(_cartList[i]);
+      } else {
+        final _info = _cartList[i];
+        final a = _dataList[i]['list']! as List<bool>;
+        final items = _dataList[i]["items"]! as List<ShoppingCartItems>;
+        final List<ShoppingCartItems> temp = [];
+        for (int i = 0; i < a.length; i++) {
+          if (a[i]) {
+            temp.add(items[i]);
+          }
+        }
+        //如果子项不为空就返回数据
+        if (temp.isNotEmpty) {
+          final ShoppingCartEntity entity = ShoppingCartEntity();
+          entity.items = temp;
+          entity.storeName = _info.storeName;
+          entity.count = temp.length;
+          entity.storeCode = _info.storeCode;
+          chooseList.add(entity);
+        }
+      }
+    }
+    Get.toNamed<dynamic>(OrderPageKeys.orderMake, arguments: chooseList);
   }
 
   ///计算金额

@@ -1,6 +1,24 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// 收藏类型
+enum CollectionType {
+  /// 企业
+  company,
+
+  /// 商品
+  event,
+
+  /// 资讯
+  article,
+
+  /// 动态
+  news,
+
+  ///
+}
 
 /// 控制器
 class UserCollectionController extends GetxController with UserService {
@@ -94,5 +112,32 @@ class UserCollectionController extends GetxController with UserService {
   }
 
   ///删除收藏
-  Future<void> delCollection() async {}
+  Future<void> delCollection(int index) async {
+    // _dataList[index]
+    print(_dataList[index].typeName);
+    bool flag = false;
+    switch (_dataList[index].type) {
+      case 0:
+        flag = await cancelCollection(
+            _dataList[index].code!, CollectionType.company);
+        break;
+      case 1:
+        flag = await cancelCollection(
+            _dataList[index].code!, CollectionType.event);
+        break;
+      case 2:
+        flag = await cancelCollection(
+            _dataList[index].info!.id!, CollectionType.article);
+        break;
+      case 3:
+        flag = await cancelCollection(
+            _dataList[index].info!.id!, CollectionType.news);
+        break;
+    }
+    if (flag) {
+      DSToast.show(text: '删除成功');
+      //删除成功读一次列表
+      getCollectionList();
+    }
+  }
 }

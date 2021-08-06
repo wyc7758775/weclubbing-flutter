@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -112,10 +113,15 @@ class GoodsManageItemController extends GetxController {
     };
   }
 
+  /// 跳转商品详情
+  void routerGoodsDetail(String code, String goodsImg) {
+    Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+        parameters: {"code": code, "image": goodsImg});
+  }
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-    print('商品管理item控制器');
   }
 }

@@ -16,6 +16,7 @@ class DSTagThemeData with Diagnosticable {
     this.delColor,
     this.color,
     this.disableColor,
+    this.minWidth,
   });
 
   /// 内边距
@@ -42,6 +43,9 @@ class DSTagThemeData with Diagnosticable {
   /// 不可点击颜色
   final Color? disableColor;
 
+  /// 最小宽度
+  final double? minWidth;
+
   /// 复制
   DSTagThemeData copyWith({
     EdgeInsets? padding,
@@ -52,6 +56,7 @@ class DSTagThemeData with Diagnosticable {
     Color? delColor,
     Color? color,
     Color? disableColor,
+    double? minWidth,
   }) {
     return DSTagThemeData(
       padding: padding ?? this.padding,
@@ -62,6 +67,7 @@ class DSTagThemeData with Diagnosticable {
       delColor: delColor ?? this.delColor,
       color: color ?? this.color,
       disableColor: disableColor ?? this.disableColor,
+      minWidth: minWidth ?? this.minWidth,
     );
   }
 
@@ -76,6 +82,7 @@ class DSTagThemeData with Diagnosticable {
       delColor: other?.delColor,
       color: other?.color,
       disableColor: other?.disableColor,
+      minWidth: other?.minWidth,
     );
   }
 
@@ -90,6 +97,7 @@ class DSTagThemeData with Diagnosticable {
         fontSize: 14, color: Color(0xff858C96), fontWeight: FontWeight.normal),
     this.color = Colors.white,
     this.disableColor = const Color(0xffF8F8F8),
+    this.minWidth = 50,
   });
 
   /// 暗色
@@ -103,6 +111,7 @@ class DSTagThemeData with Diagnosticable {
         fontSize: 14, color: Colors.black, fontWeight: FontWeight.normal),
     this.color = Colors.white,
     this.disableColor = const Color(0xffF8F8F8),
+    this.minWidth = 50,
   });
 
   /// 线性插值
@@ -116,6 +125,7 @@ class DSTagThemeData with Diagnosticable {
       borderRadius: lerpDouble(a?.borderRadius, b?.borderRadius, t),
       titleStyle: TextStyle.lerp(a?.titleStyle, b?.titleStyle, t),
       disableColor: Color.lerp(a?.disableColor, b?.disableColor, t),
+      minWidth: lerpDouble(a?.minWidth, b?.minWidth, t),
     );
   }
 
@@ -130,6 +140,7 @@ class DSTagThemeData with Diagnosticable {
       borderRadius,
       titleStyle,
       disableColor,
+      minWidth,
     ];
     return hashList(values);
   }
@@ -146,7 +157,8 @@ class DSTagThemeData with Diagnosticable {
         other.borderColor == borderColor &&
         other.borderRadius == borderRadius &&
         other.titleStyle == titleStyle &&
-        other.disableColor == disableColor;
+        other.disableColor == disableColor &&
+        other.minWidth == minWidth;
   }
 
   @override
@@ -167,6 +179,8 @@ class DSTagThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<TextStyle>('titleStyle', titleStyle,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('disableColor', disableColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('minWidth', minWidth,
         defaultValue: null));
   }
 }
