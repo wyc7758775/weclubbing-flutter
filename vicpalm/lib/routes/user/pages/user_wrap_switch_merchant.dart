@@ -85,7 +85,7 @@ class SwitchMerchant extends StatelessWidget {
                 children: [
                   Obx(() {
                     return DSText(
-                        data: _userBaseController.currentMercChantInfo.name,
+                        data: _userBaseController.currentMerchantInfo.name,
                         style: const TextStyle(fontWeight: FontWeight.w500));
                   }),
                   const SizedBox(width: 7),
@@ -118,7 +118,7 @@ class SwitchMerchant extends StatelessWidget {
               child: Row(
                 children: [
                   Obx(() => DSText(
-                      data: _userBaseController.currentMercChantInfo.name,
+                      data: _userBaseController.currentMerchantInfo.name,
                       style: const TextStyle(fontWeight: FontWeight.w500))),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
@@ -159,42 +159,49 @@ class SwitchMerchant extends StatelessWidget {
         },
         isShowMarginTop: false,
         isShowTopBorder: false,
-        customChildren: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        customChildren: Obx(() => Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
                 children: [
-                  buildClientItem(
-                      titleData: '近七日新增客户(人)',
-                      numberData: '30',
-                      textTypeData: DSTextType.largeNumberRed),
-                  buildClientItem(
-                      titleData: '新增客户总数(人)',
-                      numberData: '84',
-                      textTypeData: DSTextType.largeNumberBlue),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      buildClientItem(
+                          titleData: '近七日新增客户(人)',
+                          numberData: _userBaseController
+                              .overviewData.customercount7
+                              .toString(),
+                          textTypeData: DSTextType.largeNumberRed),
+                      buildClientItem(
+                          titleData: '新增客户总数(人)',
+                          numberData: _userBaseController
+                              .overviewData.customernumToday
+                              .toString(),
+                          textTypeData: DSTextType.largeNumberBlue),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 16,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      buildClientItem(
+                          titleData: '新增收益（元）',
+                          numberData: _userBaseController
+                              .overviewData.todayIncome
+                              .toString(),
+                          textTypeData: DSTextType.largeNumberRed),
+                      buildClientItem(
+                          titleData: '累计访问量（次）',
+                          numberData:
+                              _userBaseController.overviewData.views.toString(),
+                          textTypeData: DSTextType.largeNumberBlue),
+                    ],
+                  ),
                 ],
               ),
-              const SizedBox(
-                height: 16,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  buildClientItem(
-                      titleData: '新增收益（元）',
-                      numberData: '300000',
-                      textTypeData: DSTextType.largeNumberRed),
-                  buildClientItem(
-                      titleData: '累计访问量（次）',
-                      numberData: '20',
-                      textTypeData: DSTextType.largeNumberBlue),
-                ],
-              ),
-            ],
-          ),
-        ));
+            )));
   }
 
   /// 客户数据iterm

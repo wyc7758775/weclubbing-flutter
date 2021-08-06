@@ -33,9 +33,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-
     Future.delayed(Duration.zero, () {
       _shoppingCartController.shoppingCartDataList();
     });
@@ -187,6 +185,16 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                     SizedBox(
                                       width: 50,
                                       child: DSCheckbox(
+                                        isDisable: _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .status ==
+                                                0 ||
+                                            _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .stock ==
+                                                0,
                                         value: (_shoppingCartController
                                                 .dataList[index]["list"]!
                                             as List)[i] as bool,

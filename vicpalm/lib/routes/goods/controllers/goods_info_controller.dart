@@ -22,7 +22,6 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   void onInit() {
     super.onInit();
     init();
-
     initScrollController();
   }
 
@@ -34,6 +33,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   ///
   final GlobalKey _key2 = GlobalKey();
 
+  ///
   final _currentIndex = 0.obs;
 
   /// 当前显示模块索引

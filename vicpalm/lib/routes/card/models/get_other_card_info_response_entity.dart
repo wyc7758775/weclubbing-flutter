@@ -24,7 +24,7 @@ class GetOtherCardInfoResponseData
   int? merchantCertified;
   String? position;
   dynamic? qq;
-  dynamic? wx;
+  String? wx;
   String? merchantShortName;
   int? hot;
   int? shares;
@@ -40,7 +40,7 @@ class GetOtherCardInfoResponseData
   String? merchantUserId;
   dynamic? parentName;
   dynamic? clerkRead;
-  dynamic? videoUrl;
+  String? videoUrl;
   dynamic? voiceUrl;
   String? albumUrl;
   List<String>? albumUrlList;

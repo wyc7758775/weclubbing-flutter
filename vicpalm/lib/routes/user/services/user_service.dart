@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_c
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
@@ -242,14 +243,33 @@ mixin UserService {
   }
 
   ///清除用户浏览记录
-  Future<void> clearUserBrowseRecord() async {
+  Future<bool> clearUserBrowseRecord() async {
     try {
       if (userInfo.id != null) {
-        final _result = _userRepository.clearBrowRecord(
+        final _result = await _userRepository.clearBrowRecord(
             recordType: '0', userId: userInfo.id!);
+        if (_result.result) {
+          return true;
+        }
       }
     } catch (e) {
       e.printError();
     }
+    return false;
+  }
+
+  /// 获取雷达数据
+  Future<OverviewUserResponseEntity?> getOverviewByMerchantCode(
+      {String? userId}) async {
+    try {
+      final _result = await _userRepository.getOverview(
+          merchantCode: userInfo.merchantCode ?? '', userId: userId);
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return null;
   }
 }

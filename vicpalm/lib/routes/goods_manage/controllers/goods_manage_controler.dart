@@ -208,10 +208,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
       '自卖待审核'
     ];
     final List<String> agentGoodsTypeList = ['代理售卖中', '代理已下架'];
-    final List<String> productTypeList = [
-      '代理待发布',
-      '代理待审核',
-    ];
+
     switch (key) {
       case '自卖已发布':
         _statuses = [1];

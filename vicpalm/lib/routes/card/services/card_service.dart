@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_other_card_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 
 /// 数据层服务
 mixin CardService {
@@ -14,6 +17,16 @@ mixin CardService {
     required String userId,
   }) async {
     try {
+      // Map<String, Object> data = <String, Object>{};
+      // data["userId"] = userId;
+      // final _list =
+      //     await HttpControl.getInstance().get<List<GetCardLiveResponseData>>(
+      //   "/remote/merchantClerkLive/getLiveMerchantList",
+      //   data: data,
+      // );
+      //
+      // return _list!;
+
       final _result = await _myCardRepository.getCardLive(
         userId: userId,
       );
@@ -48,6 +61,27 @@ mixin CardService {
       assert(tagCode != null);
       assert(orderBy != null);
       assert(role != null);
+
+      // Map<String, Object> data = {
+      //   "_spp": "13687877147",
+      //   "ssdid": "123",
+      //   "tagCode": tagCode!,
+      //   "orderBy": orderBy!,
+      //   "styleType": "",
+      //   "role": role!,
+      //   "skip": skip,
+      //   "limit": limit,
+      //   "keyword": "",
+      //   "filter": "",
+      //   "level": "",
+      // };
+      // final _list =
+      //     await HttpControl.getInstance().get<List<GetMyCardResponseData>>(
+      //   "/remote/biz/user/merchant/clerk/mine/listByFilter",
+      //   data: data,
+      // );
+      //
+      // return _list!;
 
       final _result = await _myCardRepository.getMyCardList(
         tagCode: tagCode!,

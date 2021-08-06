@@ -3,7 +3,9 @@ import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -15,7 +17,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/23 11:01
 /// 说明: 贺卡名片
-@GetXRouteGetPage(name: CardPageKeys.festival)
+@GetXRouteGetPage(name: CardPageKeys.festival, binding: AllDetailsBinding)
 class FestivalPage extends StatefulWidget {
   /// 构造函数
   const FestivalPage({Key? key}) : super(key: key);
@@ -26,6 +28,9 @@ class FestivalPage extends StatefulWidget {
 
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
+  ///
+  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
+
   late AppBar appBar;
 
   late AnimationController _animationController;
@@ -44,6 +49,7 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   void initState() {
+    super.initState();
     _animationController = AnimationController(
       duration: const Duration(seconds: 1),
       vsync: this,
@@ -65,7 +71,8 @@ class _FestivalPageState extends State<FestivalPage>
       ),
     );
 
-    super.initState();
+    /// 获取名片详情
+    _otherCardDetailsController.getCardDetails();
   }
 
   /// 变换模板
@@ -147,7 +154,7 @@ class _FestivalPageState extends State<FestivalPage>
         child: ClipRRect(
           borderRadius: BorderRadius.circular(100),
           child: Image.network(
-            CardCommon.imgUrlOne,
+            _otherCardDetailsController.otherCardDetails.headimg ?? "",
             width: 80,
             height: 80,
             fit: BoxFit.fill,
@@ -216,7 +223,7 @@ class _FestivalPageState extends State<FestivalPage>
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 18593996892',
+          name: '呼叫 ${_otherCardDetailsController.otherCardDetails.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -362,9 +369,10 @@ class _FestivalPageState extends State<FestivalPage>
                                             MainAxisAlignment.center,
                                         crossAxisAlignment:
                                             CrossAxisAlignment.end,
-                                        children: const [
+                                        children: [
                                           DSText(
-                                            data: "韦斌",
+                                            data: _otherCardDetailsController
+                                                .otherCardDetails.name,
                                             style: TextStyle(
                                               fontSize: 20,
                                             ),
@@ -372,15 +380,19 @@ class _FestivalPageState extends State<FestivalPage>
                                           SizedBox(
                                             width: 10,
                                           ),
-                                          DSText(data: "软件开发工程师"),
+                                          DSText(
+                                            data: _otherCardDetailsController
+                                                .otherCardDetails.position,
+                                          ),
                                         ],
                                       ),
-                                      const Padding(
+                                      Padding(
                                         padding: EdgeInsets.only(
                                           top: 10,
                                         ),
                                         child: DSText(
-                                          data: "广西掌胜科技集团有限公司",
+                                          data: _otherCardDetailsController
+                                              .otherCardDetails.merchantName,
                                           style: TextStyle(
                                             color: Colors.blue,
                                           ),
@@ -451,9 +463,10 @@ class _FestivalPageState extends State<FestivalPage>
                                             MainAxisAlignment.center,
                                         crossAxisAlignment:
                                             CrossAxisAlignment.end,
-                                        children: const [
+                                        children: [
                                           DSText(
-                                            data: "韦斌",
+                                            data: _otherCardDetailsController
+                                                .otherCardDetails.name,
                                             style: TextStyle(
                                               fontSize: 20,
                                             ),
@@ -461,7 +474,9 @@ class _FestivalPageState extends State<FestivalPage>
                                           SizedBox(
                                             width: 10,
                                           ),
-                                          DSText(data: "软件开发工程师"),
+                                          DSText(
+                                              data: _otherCardDetailsController
+                                                  .otherCardDetails.position),
                                         ],
                                       ),
                                       Padding(
@@ -469,7 +484,8 @@ class _FestivalPageState extends State<FestivalPage>
                                           top: 10,
                                         ),
                                         child: DSText(
-                                          data: "广西掌胜科技集团有限公司",
+                                          data: _otherCardDetailsController
+                                              .otherCardDetails.merchantName,
                                           style: TextStyle(
                                             color: DSColors.blue,
                                           ),
@@ -478,13 +494,17 @@ class _FestivalPageState extends State<FestivalPage>
                                     ],
                                   ),
                                   listItemView(
-                                      title: "电话", text: "18593996892"),
+                                      title: "电话",
+                                      text: _otherCardDetailsController
+                                          .otherCardDetails.phone),
                                   listItemView(
-                                      title: "微信", text: "18594999999"),
+                                      title: "微信",
+                                      text: _otherCardDetailsController
+                                          .otherCardDetails.wx),
                                   listItemView(
                                       title: "地址",
-                                      text:
-                                          "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
+                                      text: _otherCardDetailsController
+                                          .otherCardDetails.merchantAddr),
                                   listItemView(
                                       title: "签名",
                                       text:

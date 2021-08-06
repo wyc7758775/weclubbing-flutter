@@ -6,6 +6,7 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 /// create by 韦斌 on 2021/8/2 11:19
 /// 说明: 海报名片
 class PlacardCommodityItem extends StatelessWidget {
+  /// 构造函数
   const PlacardCommodityItem({Key? key}) : super(key: key);
 
   @override

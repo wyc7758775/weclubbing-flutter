@@ -23,7 +23,7 @@ class EMClient {
 
   /// 通道实例
   static const MethodChannel _channel =
-      MethodChannel('$_channelPrefix/em_client', JSONMethodCodec());
+  MethodChannel('$_channelPrefix/em_client', JSONMethodCodec());
 
   /// 单例
   static EMClient? _singleton;
@@ -39,7 +39,7 @@ class EMClient {
     Future<void> _emClientCall(MethodCall call) async {
       EMLog.v('EMClient: ${call.toString()}');
       final argMap =
-          (call.arguments ?? <String, dynamic>{}) as Map<String, dynamic>;
+      (call.arguments ?? <String, dynamic>{}) as Map<String, dynamic>;
       if (call.method == EMSDKMethod.onConnected) {
         return _onConnected();
       } else if (call.method == EMSDKMethod.onDisconnected) {
@@ -163,6 +163,9 @@ class EMClient {
   ///
   Future<String> login(String username, String pwdOrToken,
       {bool isPassword = true}) async {
+    if (_isLoginBefore && _currentUsername != null) {
+      return _currentUsername!;
+    }
     final _req = <String, dynamic>{
       'username': username,
       'pwdOrToken': pwdOrToken,
@@ -338,7 +341,7 @@ class EMClient {
   Future<String> getCurrentUser() async {
     EMLog.v('getCurrentUser');
     final _result =
-        await _channel.invokeMethod<Map<String, dynamic>>(EMSDKMethod.login);
+    await _channel.invokeMethod<Map<String, dynamic>>(EMSDKMethod.login);
     EMLog.v('getCurrentUser result: $_result');
     EMError.hasErrorFromResult(_result);
     _currentUsername = _result?.stringValue(EMSDKMethod.compressLogs);

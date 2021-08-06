@@ -22,10 +22,10 @@ class UserGripController {
   /// icon点击判断
   void _navRoutersPress([String? e]) {
     final String merchatCode =
-        _userBaseController.currentMercChantInfo.code ?? '';
-    final String role = _userBaseController.currentMercChantInfo.role ?? '';
+        _userBaseController.currentMerchantInfo.code ?? '';
+    final String role = _userBaseController.currentMerchantInfo.role ?? '';
     final String userId =
-        _userBaseController.currentMercChantInfo.userId.toString();
+        _userBaseController.currentMerchantInfo.userId.toString();
     // ignore: avoid_print
     print(merchatCode);
     switch (e) {
@@ -57,7 +57,7 @@ class UserGripController {
     }
   }
 
-  /// 我的店铺
+  /// 我的店铺
   List<DSGridItem> _iconInMyStore() {
     return [
       DSGridItem(

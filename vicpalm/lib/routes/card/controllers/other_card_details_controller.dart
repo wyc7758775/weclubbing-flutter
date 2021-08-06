@@ -54,7 +54,7 @@ class OtherCardDetailsController extends GetxController with CardService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getCardDetails();
+    // getCardDetails();
   }
 
   /// 获取名片详情
@@ -63,7 +63,7 @@ class OtherCardDetailsController extends GetxController with CardService {
       return;
     }
     try {
-      final result = await getOtherCardInfo(id: info.value.id);
+      final result = await getOtherCardInfo(id: info.value.id!);
 
       if (result != null) {
         _otherCardDetails(result);

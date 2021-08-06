@@ -905,6 +905,7 @@ class EMConversationHelper {
   private static Map<String, Object> jsonStringToMap(String content) throws JSONException {
     if (content == null) return null;
     content = content.trim();
+    if (content.isEmpty()) return null;
     Map<String, Object> result = new HashMap<>();
     try {
       if (content.charAt(0) == '[') {
