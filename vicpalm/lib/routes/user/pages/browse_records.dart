@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
@@ -43,9 +44,6 @@ class _BrowseRecordsState extends State<BrowseRecords>
         tabController =
             TabController(length: _controller.tabList.length, vsync: this);
 
-        tabController!.addListener(() {
-          _controller.tabIndex = tabController!.index;
-        });
         setState(() {});
       });
     });
@@ -56,10 +54,18 @@ class _BrowseRecordsState extends State<BrowseRecords>
     return PageWidget(
       action: [
         DSTouchable(
+            onPress: () {
+              DSDialog.show(
+                  titleText: "提示",
+                  messageText: "确定清空所有足迹吗",
+                  onConfirm: () {
+                    _controller.clearUserBrowseRecord();
+                  });
+            },
             child: DSText(
-          data: "一键清空",
-          style: TextStyle(fontSize: 12, color: DSColors.black3),
-        ))
+              data: "一键清空",
+              style: TextStyle(fontSize: 12, color: DSColors.black3),
+            ))
       ],
       appBarColor: DSColors.white,
       titleLabel: "浏览记录",
@@ -71,45 +77,58 @@ class _BrowseRecordsState extends State<BrowseRecords>
           children: [
             getTab(),
             Expanded(
-              child: MediaQuery.removePadding(
-                removeTop: true,
-                removeBottom: true,
-                context: context,
-                child: DSWaterfallFlow.builder(
-                  itemCount: _controller.dataList.length,
-                  gridDelegate:
-                      const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                  ),
-                  itemBuilder: (BuildContext context, int index) {
-                    final _goods = _controller.dataList[index].orderEvent;
-                    final _company = _goods.merchant;
-                    final List images =
-                        Commons.getGoodsImg(_goods.fileJson ?? "");
-                    return DSTouchable(
-                      onPress: () {
-                        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                            parameters: {
-                              "code": _goods.code!,
-                              "image": images[0].toString()
-                            });
-                      },
-                      child: VideoGoodsView(
-                        companyName: _company?.name,
-                        goodsName: _goods.title,
-                        companyImage: _company?.bgUrls?[0] ?? "",
-                        // price: _goods.minPriceYuan,
-                        goodsImage:
-                            images.isNotEmpty ? images[0].toString() : "",
-                        logistics: _goods.product?.typeCode,
-                        typeCode: _goods.typeCode,
-                        typeCodeName: _goods.typeCodeName,
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                child: Obx(() {
+                  return MediaQuery.removePadding(
+                    removeTop: true,
+                    removeBottom: true,
+                    context: context,
+                    child: DSWaterfallFlow.builder(
+                      itemCount: _controller.dataList.length,
+                      gridDelegate:
+                          const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10,
                       ),
-                    );
-                  },
-                ),
+                      itemBuilder: (BuildContext context, int index) {
+                        final _goods = _controller.dataList[index].orderEvent;
+                        final _company = _goods.merchant;
+                        final List images =
+                            Commons.getGoodsImg(_goods.fileJson ?? "");
+                        int? _price = _goods.priceYuan;
+                        for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
+                            in _goods.onshelf?.onshelfSkus ?? []) {
+                          _price ??= sku.price!;
+                          if (sku.price != null && sku.price! <= _price) {
+                            _price = sku.price;
+                          }
+                        }
+                        return DSTouchable(
+                          onPress: () {
+                            Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                                parameters: {
+                                  "code": _goods.code!,
+                                  "image": images[0].toString()
+                                });
+                          },
+                          child: VideoGoodsView(
+                            companyName: _company?.name,
+                            goodsName: _goods.title,
+                            companyImage: _company?.bgUrls?[0] ?? "",
+                            price: (_price ?? 0 / 100).toDouble().toString(),
+                            goodsImage:
+                                images.isNotEmpty ? images[0].toString() : "",
+                            logistics: _goods.product?.typeCode,
+                            typeCode: _goods.typeCode,
+                            typeCodeName: _goods.typeCodeName,
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }),
               ),
             ),
           ],
@@ -124,18 +143,26 @@ class _BrowseRecordsState extends State<BrowseRecords>
     }
     return Container(
       color: DSColors.white,
-      child: TabBar(
-        controller: tabController,
-        labelColor: DSColors.primaryColor,
-        unselectedLabelColor: DSColors.black3,
-        isScrollable: true,
-        indicatorSize: TabBarIndicatorSize.label,
-        tabs: _controller.tabList.map((item) {
-          return Tab(
-            text: item,
-          );
-        }).toList(),
-      ),
+      child: Obx(() {
+        if (_controller.tabList.isEmpty) {
+          return Container();
+        }
+        return TabBar(
+          controller: tabController,
+          labelColor: DSColors.primaryColor,
+          unselectedLabelColor: DSColors.black3,
+          isScrollable: true,
+          indicatorSize: TabBarIndicatorSize.label,
+          onTap: (index) {
+            _controller.tabIndex = index;
+          },
+          tabs: _controller.tabList.map((item) {
+            return Tab(
+              text: item.name,
+            );
+          }).toList(),
+        );
+      }),
     );
   }
 }

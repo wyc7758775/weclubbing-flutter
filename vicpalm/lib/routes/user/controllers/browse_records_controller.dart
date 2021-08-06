@@ -1,9 +1,8 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
 class BrowseRecordsController extends GetxController with UserService {
@@ -14,9 +13,6 @@ class BrowseRecordsController extends GetxController with UserService {
   @override
   void onInit() {
     super.onInit();
-    //初始化标签树
-    // initTagTree();
-    initTagTree();
     //初始化列表
     getBrowseRecord('all', '1');
   }
@@ -27,9 +23,20 @@ class BrowseRecordsController extends GetxController with UserService {
   /// tab索引
   int get tabIndex => _tabIndex.value;
 
+  final _page = 1.obs;
+
+  int get page => _page.value;
+
+  set page(int value) {
+    _page(value);
+  }
+
   /// tab索引
   set tabIndex(int value) {
     _tabIndex(value);
+    _page(1);
+    dataList.clear();
+    getBrowseRecord(tabList[value].code, page.toString());
   }
 
   ///tabList
@@ -59,7 +66,6 @@ class BrowseRecordsController extends GetxController with UserService {
     _tabList.clear();
     final _tagTreeEntity = await getTag('productBrowsingHistory');
     final list = _tagTreeEntity.subs;
-    final temp = <Map<String, String>>[];
     for (final tag in list) {
       if (tag.code != "official") {
         _tabList.add(tag);
@@ -81,5 +87,6 @@ class BrowseRecordsController extends GetxController with UserService {
   /// 清空用户浏览记录
   void delBrowseRecord() {
     clearUserBrowseRecord();
+    DSToast.show(text: "清空浏览记录成功");
   }
 }

@@ -177,156 +177,169 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
     return value;
   }
 
-  /// 获取运费
-  Future<void> getPostage(String productCode, String provinceCode, int num,
-      Map<String, dynamic> sku, RxString postage, RxBool isLogistic) async {
+  /// 获取运费模板
+  Future<void> getPostage(
+      String productCode, String provinceCode, RxMap postageModel) async {
     final List<String> temp = [];
     temp.add(provinceCode);
     getProLogisticsInfo(productCode, json.encode(temp))
         .then((Map<String, dynamic> value) {
-      double price = 0;
-      bool logistic = false;
-      String provinceName = "";
-      String decribe = "";
+      postageModel(value);
+    });
+  }
 
-      final List payAreaList =
-          (value["chargerDetailList"] ?? <dynamic>[]) as List;
-      if (payAreaList.isNotEmpty) {
-        for (int i = 0; i < payAreaList.length; i++) {
-          final Map item = payAreaList[i] as Map;
-          if (item["provinceCode"] != null &&
-              item["provinceCode"].toString() == provinceCode) {
-            provinceName = item["provinceName"].toString();
-            if (item["areaType"].toString() == "1") {
-              /// 包邮
-              price = 0;
-              logistic = true;
-            } else if (item["areaType"].toString() == "2") {
-              /// 付费
-              logistic = true;
-              price = item["basicPrice"] as double;
-              if (value["chargeType"] != null &&
-                  value["chargeType"].toString() == "1") {
-                int weight = 1;
-                if (sku["weight"] != null) {
-                  weight = sku["weight"] as int;
-                }
-                if (item["increasePrice"] != null &&
-                    item["increaseNum"] != null &&
-                    item["proBasicNum"] != null &&
-                    (weight * num) > (item["proBasicNum"] as double)) {
-                  final double increasePrice =
-                      (((weight * num - (item["proBasicNum"] as int)) /
-                                  (item["increaseNum"] as int)) *
-                              (item["increasePrice"] as double))
-                          .ceilToDouble();
+  /// 计算运费
+  void calculationPostage(
+    String provinceCode,
+    Map<String, dynamic> sku,
+    RxString postage,
+    RxBool isLogistic,
+    int num,
+    RxMap value,
+  ) {
+    double price = 0;
+    bool logistic = false;
+    String provinceName = "";
+    String decribe = "";
 
-                  price += increasePrice;
-                }
+    final List payAreaList =
+        (value["chargerDetailList"] ?? <dynamic>[]) as List;
 
-                /// 满件包邮
-                /// 判断是否满件包邮
-                if (item["freePostageNum"] as int > 0) {
-                  if (num * weight >= (item["freePostageNum"] as int)) {
-                    price = 0;
-                    decribe = "满${g2Kg(item["freePostageNum"] as int)}公斤包邮";
-                  } else {
-                    if (decribe.isNotEmpty) {
-                      decribe =
-                          "满 ${g2Kg(item["freePostageNum"] as int)}公斤包邮,不满$decribe";
-                    } else {
-                      decribe = "满 ${g2Kg(item["freePostageNum"] as int)}公斤包邮";
-                    }
-                  }
-                }
-              } else {
-                /// 数据出错，不支持购买
-                logistic = false;
+    if (payAreaList.isNotEmpty) {
+      for (int i = 0; i < payAreaList.length; i++) {
+        final Map item = payAreaList[i] as Map;
+        if (item["provinceCode"] != null &&
+            item["provinceCode"].toString() == provinceCode) {
+          provinceName = item["provinceName"].toString();
+          if (item["areaType"].toString() == "1") {
+            /// 包邮
+            price = 0;
+            logistic = true;
+          } else if (item["areaType"].toString() == "2") {
+            /// 付费
+            logistic = true;
+            price = item["basicPrice"] as double;
+            if (value["chargeType"] != null &&
+                value["chargeType"].toString() == "1") {
+              int weight = 1;
+              if (sku["weight"] != null) {
+                weight = sku["weight"] as int;
               }
-              if (provinceName.isNotEmpty &&
-                  item["proBasicNum"] != null &&
-                  item["basicPrice"] != null &&
-                  item["increaseNum"] != null &&
-                  item["increasePrice"] != null &&
-                  sku["weight"] != null) {
-                decribe =
-                    "(单件商品重${g2Kg(sku["weight"] as int)}kg，配送到$provinceName在${g2Kg(item["proBasicNum"] as int)}kg内${fen2Yuan(item["basicPrice"] as int)}元每增${g2Kg(item["increaseNum"] as int)}kg增加${fen2Yuan(item["increasePrice"] as int)}元)";
-              }
-            } else if (value["chargeType"] != null &&
-                value["chargeType"].toString() == "2") {
               if (item["increasePrice"] != null &&
                   item["increaseNum"] != null &&
                   item["proBasicNum"] != null &&
-                  num > (item["proBasicNum"] as int)) {
+                  (weight * num) > (item["proBasicNum"] as double)) {
                 final double increasePrice =
-                    ((num - (item["proBasicNum"] as int)) /
-                            (item["increaseNum"] as int)) *
-                        (item["increasePrice"] as double);
-                price = price + increasePrice;
+                    (((weight * num - (item["proBasicNum"] as int)) /
+                                (item["increaseNum"] as int)) *
+                            (item["increasePrice"] as double))
+                        .ceilToDouble();
+
+                price += increasePrice;
               }
 
-              if (provinceName.isNotEmpty &&
-                  item["proBasicNum"] != null &&
-                  item["basicPrice"] != null) {
-                if (item["increasePrice"] != null &&
-                    item["increaseNum"] != null) {
-                  decribe =
-                      "(商品配送到$provinceName运费在${item["proBasicNum"]}件内${fen2Yuan(item["basicPrice"] as int)}元";
-
-                  if (item["freePostageNum"] != null) {
-                    if ((item["increaseNum"] as int) +
-                            (item["proBasicNum"] as int) <
-                        (item["freePostageNum"] as int)) {
-                      decribe = ",不满$decribe";
-
-                      decribe +=
-                          "，每增加${item["increaseNum"]}件增加${fen2Yuan(item["increasePrice"] as int)}元)";
-                    } else {
-                      if (item["increaseNum"].toString() == "1") {
-                        decribe += ")";
-                      } else {
-                        decribe +=
-                            "，超过${item["proBasicNum"]}件增加${fen2Yuan(item["increasePrice"] as int)}元)";
-                      }
-                    }
-                  } else {
-                    decribe +=
-                        "，每增加${item["increaseNum"]}件增加${fen2Yuan(item["increasePrice"] as int)}元)";
-                  }
-                } else {
-                  decribe =
-                      "(商品配送到$provinceName运费${fen2Yuan(item["basicPrice"] as int)}元)";
-                }
-              }
-
-              //满件包邮
-              //判断是否是满件包邮
-
+              /// 满件包邮
+              /// 判断是否满件包邮
               if (item["freePostageNum"] as int > 0) {
-                if (num >= (item["freePostageNum"] as int)) {
+                if (num * weight >= (item["freePostageNum"] as int)) {
                   price = 0;
-
-                  decribe = '满${item["freePostageNum"]}件包邮';
+                  decribe = "满${g2Kg(item["freePostageNum"] as int)}公斤包邮";
                 } else {
                   if (decribe.isNotEmpty) {
-                    decribe = '满${item["freePostageNum"]}件包邮$decribe';
+                    decribe =
+                        "满 ${g2Kg(item["freePostageNum"] as int)}公斤包邮,不满$decribe";
                   } else {
-                    decribe = '满${item["freePostageNum"]}件包邮';
+                    decribe = "满 ${g2Kg(item["freePostageNum"] as int)}公斤包邮";
                   }
+                }
+              }
+            } else {
+              /// 数据出错，不支持购买
+              logistic = false;
+            }
+            if (provinceName.isNotEmpty &&
+                item["proBasicNum"] != null &&
+                item["basicPrice"] != null &&
+                item["increaseNum"] != null &&
+                item["increasePrice"] != null &&
+                sku["weight"] != null) {
+              decribe =
+                  "(单件商品重${g2Kg(sku["weight"] as int)}kg，配送到$provinceName在${g2Kg(item["proBasicNum"] as int)}kg内${fen2Yuan(item["basicPrice"] as int)}元每增${g2Kg(item["increaseNum"] as int)}kg增加${fen2Yuan(item["increasePrice"] as int)}元)";
+            }
+          } else if (value["chargeType"] != null &&
+              value["chargeType"].toString() == "2") {
+            if (item["increasePrice"] != null &&
+                item["increaseNum"] != null &&
+                item["proBasicNum"] != null &&
+                num > (item["proBasicNum"] as int)) {
+              final double increasePrice =
+                  ((num - (item["proBasicNum"] as int)) /
+                          (item["increaseNum"] as int)) *
+                      (item["increasePrice"] as double);
+              price = price + increasePrice;
+            }
+
+            if (provinceName.isNotEmpty &&
+                item["proBasicNum"] != null &&
+                item["basicPrice"] != null) {
+              if (item["increasePrice"] != null &&
+                  item["increaseNum"] != null) {
+                decribe =
+                    "(商品配送到$provinceName运费在${item["proBasicNum"]}件内${fen2Yuan(item["basicPrice"] as int)}元";
+
+                if (item["freePostageNum"] != null) {
+                  if ((item["increaseNum"] as int) +
+                          (item["proBasicNum"] as int) <
+                      (item["freePostageNum"] as int)) {
+                    decribe = ",不满$decribe";
+
+                    decribe +=
+                        "，每增加${item["increaseNum"]}件增加${fen2Yuan(item["increasePrice"] as int)}元)";
+                  } else {
+                    if (item["increaseNum"].toString() == "1") {
+                      decribe += ")";
+                    } else {
+                      decribe +=
+                          "，超过${item["proBasicNum"]}件增加${fen2Yuan(item["increasePrice"] as int)}元)";
+                    }
+                  }
+                } else {
+                  decribe +=
+                      "，每增加${item["increaseNum"]}件增加${fen2Yuan(item["increasePrice"] as int)}元)";
+                }
+              } else {
+                decribe =
+                    "(商品配送到$provinceName运费${fen2Yuan(item["basicPrice"] as int)}元)";
+              }
+            }
+
+            //满件包邮
+            //判断是否是满件包邮
+
+            if (item["freePostageNum"] as int > 0) {
+              if (num >= (item["freePostageNum"] as int)) {
+                price = 0;
+
+                decribe = '满${item["freePostageNum"]}件包邮';
+              } else {
+                if (decribe.isNotEmpty) {
+                  decribe = '满${item["freePostageNum"]}件包邮$decribe';
+                } else {
+                  decribe = '满${item["freePostageNum"]}件包邮';
                 }
               }
             }
-          } else if (item["areaType"].toString() == "3") {
-            /// 不支持配送
-            logistic = false;
-            price = 0;
           }
-          break;
+        } else if (item["areaType"].toString() == "3") {
+          /// 不支持配送
+          logistic = false;
+          price = 0;
         }
+        break;
       }
-      isLogistic(logistic);
-      postage(price.toString());
-    });
+    }
+    isLogistic(logistic);
+    postage(price.toString());
   }
 
   /// 克转千克
