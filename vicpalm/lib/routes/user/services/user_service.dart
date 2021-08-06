@@ -10,7 +10,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
@@ -145,10 +144,7 @@ mixin UserService {
                         ? "article"
                         : "",
       );
-      if (_result.isDataValid) {
-        DSToast.show(text: "添加成功");
-        result = _result.data!;
-      }
+      result = _result.result;
     } catch (error, stackTrace) {
       Logger().debug(
         'addCollection',
@@ -160,35 +156,42 @@ mixin UserService {
   }
 
   /// 取消收藏
-  Future<bool> cancelCollection(
-    String contentCode,
-    CollectionType type,
-  ) async {
+  Future<bool> cancelCollection(String contentCode, CollectionType type) async {
     bool result = false;
-    try {
-      final _result = await _userRepository.cancelCollection(
-        contentCode: contentCode,
-        type: type == CollectionType.news
-            ? "news"
-            : type == CollectionType.event
-                ? "event"
-                : type == CollectionType.company
-                    ? "company"
-                    : type == CollectionType.article
-                        ? "article"
-                        : "",
-      );
-      if (_result.isDataValid) {
-        DSToast.show(text: "取消成功");
-        result = _result.data!;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'cancelCollection',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    String t = "";
+    switch (type) {
+      case CollectionType.news:
+        t = "news";
+        break;
+      case CollectionType.event:
+        t = "event";
+        break;
+      case CollectionType.company:
+        t = "company";
+        break;
+      case CollectionType.article:
+        t = "article";
+        break;
     }
+
+    if (userInfo.id != null) {
+      try {
+        final _result = await _userRepository.cancelCollection(
+          contentCode,
+          t,
+          userInfo.id!,
+        );
+
+        result = _result.result;
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'cancelCollection',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+
     return result;
   }
 
