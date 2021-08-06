@@ -111,19 +111,60 @@ class UserCollectionController extends GetxController with UserService {
     }
   }
 
+  ///批量管理选中item
+  void selectItem(int index) {
+    _dataList[index].isChoose = true;
+  }
+
+  ///批量管理取消选中item
+  void unSelectItem(int index) {
+    _dataList[index].isChoose = false;
+  }
+
+  ///批量删除
+  // Future<void> delList() async {
+  //   for (final list in dataList) {
+  //     if (list.isChoose) {
+  //       switch (list.type) {
+  //         case 0:
+  //           await cancelCollection(list.contentCode!, CollectionType.company);
+  //           break;
+  //         case 1:
+  //           await cancelCollection(list.contentCode!, CollectionType.event);
+  //           break;
+  //         case 2:
+  //           await cancelCollection(list.info!.id!, CollectionType.article);
+  //           break;
+  //         case 3:
+  //           await cancelCollection(list.info!.id!, CollectionType.news);
+  //           break;
+  //       }
+  //     }
+  //   }
+  //   DSToast.show(text: '删除成功');
+  //   getCollectionList();
+  // }
+
+  ///tab改变
+  Future<void> tabChange(int index) async {
+    typeIndex = index;
+    if (pageIndex == '1') {
+      _dataList.clear();
+    }
+    getCollectionList();
+  }
+
   ///删除收藏
-  Future<void> delCollection(int index) async {
-    // _dataList[index]
-    print(_dataList[index].typeName);
+  Future<void> deleteCollection(int index) async {
     bool flag = false;
     switch (_dataList[index].type) {
       case 0:
         flag = await cancelCollection(
-            _dataList[index].code!, CollectionType.company);
+            _dataList[index].contentCode!, CollectionType.company);
         break;
       case 1:
         flag = await cancelCollection(
-            _dataList[index].code!, CollectionType.event);
+            _dataList[index].contentCode!, CollectionType.event);
         break;
       case 2:
         flag = await cancelCollection(

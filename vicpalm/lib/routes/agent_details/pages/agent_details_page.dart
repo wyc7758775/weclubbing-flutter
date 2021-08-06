@@ -1,9 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/agent_details/bindings/agent_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/agent_details/controller/agent_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/pages/goods_analysis_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/pages/goods_analysis_title_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/chart_data_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/pages/member_details_header.dart';
@@ -15,23 +19,23 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 ///
-@GetXRouteGetPage(name: AgentDetailsPageKeys.agentDetails)
+@GetXRouteGetPage(name: AgentDetailsPageKeys.agentDetails,binding: AgentDetailsPageBinding)
 class AgentDetailsPage extends GetView<dynamic> {
   /// 设置控制器
-  // final _settingController = Get.find<SettingController>();
+  final _agentDetailsController = Get.find<AgentDetailsController>();
   ///
-  var list = [
-    '基本信息',
-    '密码修改',
-    '支付密码',
-    '认证中心',
-    '使用手册',
-    '隐私政策',
-    '清除缓存',
-    '版本说明',
-    '退出登录'
-  ];
-
+  // var list = [
+  //   '基本信息',
+  //   '密码修改',
+  //   '支付密码',
+  //   '认证中心',
+  //   '使用手册',
+  //   '隐私政策',
+  //   '清除缓存',
+  //   '版本说明',
+  //   '退出登录'
+  // ];
+  AgentListModelList agentModel = Get.arguments as AgentListModelList;
   ///
   var widgetTitleList = ['总订单量', '总销售金额', '分享数', '总访问量'];
 
@@ -55,6 +59,7 @@ class AgentDetailsPage extends GetView<dynamic> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+    _agentDetailsController.getAgentDetailsAction(merchantCode: agentModel.slaveMerchant.toString(),userId: agentModel.userId.toString());
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
@@ -74,7 +79,7 @@ class AgentDetailsPage extends GetView<dynamic> {
               child: Container(
                 height: 88,
                 // color: Colors.green,
-                child: MemberDetailsHeader(memberType: MemberType.Agent),
+                child: MemberDetailsHeader(memberType: MemberType.Agent,memberModel: agentModel,),
               ),
             ),
 
@@ -247,9 +252,11 @@ class AgentDetailsPage extends GetView<dynamic> {
         Wrap(
           children: layoutItem(context, index, "title", "subStr"),
         ),
-        Container(color: Colors.white,height: 300,
-          child: ChartDataPage(buttonTitle: ["访客率","每日收益"],),
-        ),
+        Obx((){return
+          Container(color: Colors.white,height: 300,
+            child: ChartDataPage(buttonTitle: ["访客率","每日收益"],memberModel: _agentDetailsController.agentDetailsData.value,),
+          );
+        }),
       ],
     );
   }

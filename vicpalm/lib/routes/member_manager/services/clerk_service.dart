@@ -9,18 +9,44 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/repositories/clerk_
 mixin ClerkService {
   final _clerkRepository = ClerkRepository();
 
+
+  /// 获取合伙人列表
+  Future<ApiClientResult<MemberListModelEntity>>getClerkListAll({
+    String merchantCode = "",
+    String orderBy = "",
+    String orderValue = "",
+    String role = "",
+    int index = 1,
+    int limit = 10,
+    String parentUserId = ""
+  }) async {
+    try {
+      final _result = await _clerkRepository.getClerkListAll(merchantCode, orderBy, orderValue, role, index, limit);
+      if (_result.isDataValid) {
+        return _result;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        '合伙人——Service',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return ApiClientResult<MemberListModelEntity>();
+  }
+
   /// 获取合伙人列表
   Future<ApiClientResult<MemberListModelEntity>>getClerkList({
     String merchantCode = "",
     String orderBy = "",
     String orderValue = "",
     String role = "",
-    String index = "1",
-    String limit = "10",
+    int index = 1,
+    int limit = 10,
     String parentUserId = ""
   }) async {
     try {
-      final _result = await _clerkRepository.getClerkList(merchantCode, orderBy, orderValue, role, index, limit, parentUserId);
+      final _result = await _clerkRepository.getClerkList(merchantCode, orderBy, orderValue, role, index, limit,parentUserId);
       if (_result.isDataValid) {
         return _result;
       }

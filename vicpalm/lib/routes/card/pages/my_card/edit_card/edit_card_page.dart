@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/festi
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/placard_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/video_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -288,20 +289,29 @@ class EditCardPage extends GetView<EditCardController> {
                   text: "保存并预览",
                   mainAxisSize: MainAxisSize.max,
                   onPress: () {
-                    switch (Get.arguments['type']) {
-                      case "business":
-                        Get.toNamed<dynamic>(CardPageKeys.business);
-                        break;
-                      case "festival":
-                        Get.toNamed<dynamic>(CardPageKeys.festival);
-                        break;
-                      case "video":
-                        Get.toNamed<dynamic>(CardPageKeys.video);
-                        break;
-                      case "placard":
-                        Get.toNamed<dynamic>(CardPageKeys.placard);
-                        break;
-                    }
+                    CustomizePopUpsPage.popUps(
+                      builder: (DSOverlayFutureFunc cancel) {
+                        return Container(
+                          width: MediaQuery.of(context).size.width,
+                          height: 300,
+                          color: Colors.cyanAccent,
+                        );
+                      },
+                    );
+                    // switch (Get.arguments['type']) {
+                    //   case "business":
+                    //     Get.toNamed<dynamic>(CardPageKeys.business);
+                    //     break;
+                    //   case "festival":
+                    //     Get.toNamed<dynamic>(CardPageKeys.festival);
+                    //     break;
+                    //   case "video":
+                    //     Get.toNamed<dynamic>(CardPageKeys.video);
+                    //     break;
+                    //   case "placard":
+                    //     Get.toNamed<dynamic>(CardPageKeys.placard);
+                    //     break;
+                    // }
                   },
                 ),
               ),

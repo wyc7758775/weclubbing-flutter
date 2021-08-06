@@ -44,14 +44,16 @@ class GetOtherCardInfoResponseData
   dynamic? voiceUrl;
   String? albumUrl;
   List<String>? albumUrlList;
-  dynamic? signature;
+
+  /// 签名
+  String? signature;
   String? styleId;
   String? styleType;
   dynamic? pendantUrl;
-  dynamic? bgskinUrl;
+  String? bgskinUrl;
   dynamic? clerkskinUrl;
-  dynamic? boxUrl;
-  dynamic? imgUrl;
+  String? boxUrl;
+  String? imgUrl;
   dynamic? bgmUrl;
   dynamic? videoDesc;
   String? live;
