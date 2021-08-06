@@ -9,4 +9,6 @@ class GoodsPageKeys {
   /// 商品详情路由
   static const String goodsDetailsPage = '/goodsDetails';
 
+  /// 货源广场路由
+  static const String goodsSourceSquare = "/goodsSourceSquare";
 }

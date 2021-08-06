@@ -83,29 +83,32 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
         );
       }
 
-      List images = Commons.getGoodsImg(_goods.fileJson ?? "");
+      final List images = Commons.getGoodsImg(_goods.fileJson ?? "");
 
       return Opacity(
         opacity: 1 - shrinkOffset / maxHeight,
-        child: DSSwipe(
-          styles: DSSwipeStyles(
-            containerStyles: DSSwipeContainerStyles(
-              height: 650,
+        child: Hero(
+          tag: _imageKey,
+          child: DSSwipe(
+            styles: DSSwipeStyles(
+              containerStyles: DSSwipeContainerStyles(
+                height: 650,
+              ),
+              indicatorStyles: DSSwipeIndicatorStyles(
+                width: 4,
+                height: 4,
+              ),
             ),
-            indicatorStyles: DSSwipeIndicatorStyles(
-              width: 4,
-              height: 4,
-            ),
+            children: images.asMap().keys.map((index) {
+              final String url = images[index].toString();
+              return Image.network(
+                url,
+                height: MediaQuery.of(context).size.width,
+                fit: BoxFit.cover,
+                scale: 1 - index / 10,
+              );
+            }).toList(),
           ),
-          children: images.asMap().keys.map((index) {
-            final String url = images[index].toString();
-            return Image.network(
-              url,
-              height: MediaQuery.of(context).size.width,
-              fit: BoxFit.cover,
-              scale: 1 - index / 10,
-            );
-          }).toList(),
         ),
       );
       // return Container();

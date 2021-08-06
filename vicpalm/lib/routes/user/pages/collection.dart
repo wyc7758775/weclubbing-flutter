@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_c
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -32,16 +33,32 @@ class _CollectionState extends State<Collection>
 
   final _collectionController = Get.find<UserCollectionController>();
   final _b = Get.find<BrowseRecordsController>();
+
+  final titles = ["全部", "企业", "商品", "资讯"];
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     _b.tabList;
     _collectionController.initTempData();
-    tabController = TabController(length: 4, vsync: this);
+    tabController = TabController(length: titles.length, vsync: this);
     tabController!.addListener(() {
       _collectionController.typeIndex = tabController!.index;
     });
+  }
+
+  Future<bool> _refresh() async {
+    await _loadData();
+
+    return true;
+  }
+
+  Future<void> _loadData({bool isRefresh = false}) async {
+    if (isRefresh) {
+      _collectionController.pageIndex = "1";
+    }
+    // await _collectionController.getData();
   }
 
   @override
@@ -68,22 +85,26 @@ class _CollectionState extends State<Collection>
                   removeBottom: true,
                   context: context,
                   child: Obx(
-                    () => ListView.builder(
-                      itemCount: _collectionController.dataList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return CollectionItem(
-                            delBack: () {
-                              _collectionController.delCollection(index);
-                            },
-                            managerBack: () {
-                              print('managerBack');
-                            },
-                            onChange: (bool check) {
-                              print(check);
-                              print(index);
-                            },
-                            itemInfo: _collectionController.dataList[index]);
-                      },
+                    () => EasyRefresh(
+                      onRefresh: _refresh,
+                      onLoad: _loadData,
+                      child: ListView.builder(
+                        itemCount: _collectionController.dataList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return CollectionItem(
+                              delBack: () {
+                                _collectionController.delCollection(index);
+                              },
+                              managerBack: () {
+                                print('managerBack');
+                              },
+                              onChange: (bool check) {
+                                print(check);
+                                print(index);
+                              },
+                              itemInfo: _collectionController.dataList[index]);
+                        },
+                      ),
                     ),
                   ),
                 ),
@@ -154,7 +175,7 @@ class _CollectionState extends State<Collection>
       child: Center(
         child: TabBar(
           controller: tabController,
-          tabs: ["全部", "企业", "商品", "资讯"].map((item) {
+          tabs: titles.map((item) {
             return Tab(
               text: item,
             );

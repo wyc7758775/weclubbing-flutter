@@ -229,7 +229,7 @@ mixin UserService {
             userId: userInfo.id!,
             catalog: catalog,
             pageIndex: pageIndex,
-            pageLimit: '1');
+            pageLimit: '10');
         if (_result.data != null) {
           browse = _result.data!;
         } else {

@@ -108,108 +108,9 @@ class _HomeTabPageState extends State<HomeTabPage>
       children: [
         getClassBar(),
         Expanded(
-          child: TabBarView(controller: tabController, children: [
-            Container(
-              margin: const EdgeInsets.only(top: 16),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                removeBottom: true,
-                child: Obx(() {
-                  return DSWaterfallFlow.builder(
-                    itemCount: _homeController.productList.length,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate:
-                        const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 10,
-                      crossAxisSpacing: 10,
-                    ),
-                    itemBuilder: (BuildContext context, int index) {
-                      final _goods = _homeController.productList[index];
-                      final _company = _goods.merchant;
-                      final Map _goodsImages = json.decode(
-                        _goods.fileJson.toString(),
-                      ) as Map;
-                      final List images = _goodsImages["illustration"] as List;
-                      return DSTouchable(
-                        onPress: () {
-                          Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                              parameters: {
-                                "code": _goods.code!,
-                                "image": images[0].toString()
-                              });
-                        },
-                        child: VideoGoodsView(
-                          // id: _goods.id!,
-                          companyName: _company?.name,
-                          goodsName: _goods.title,
-                          companyImage: _company?.bgUrls?[0] ?? "",
-                          price: _goods.minPriceYuan,
-                          goodsImage:
-                              images.isNotEmpty ? images[0].toString() : "",
-                          logistics: _goods.product?.typeCode,
-                          typeCode: _goods.typeCode,
-                          typeCodeName: _goods.typeCodeName,
-                        ),
-                      );
-                    },
-                  );
-                }),
-                // child: DSList.waterfallFlow(
-                //
-                //   dataToJson: (item) {
-                //
-                // }, itemBuilder: (Object? item, int index) {
-                //
-                // }, dataFromJson: (Map<String, dynamic> ) {
-                //
-                // }, requestNetworkData: (int pageIndex) {
-                //
-                // },
-                //
-                // ),
-              ),
-            ),
-            Container(
-              margin: const EdgeInsets.only(top: 16),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                removeBottom: true,
-                child: Obx(() {
-                  return GridView.builder(
-                    itemCount: _homeController.liveList.length,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 0.66,
-                      mainAxisSpacing: 10,
-                      crossAxisSpacing: 6,
-                    ),
-                    itemBuilder: (BuildContext context, int index) {
-                      final GetChatroomListResponseData live =
-                          _homeController.liveList[index];
-
-                      return LiveGoodsView(
-                        liveTitle: live.description ?? "",
-                        name: live.name ?? "",
-                        headImg: live.userHeadimg ?? "",
-                        bg: live.bgUrl ?? "",
-                        live: live.status ?? 0,
-                        isPrivate: live.isPrivate ?? 0,
-                        hot: live.affiliationsCount ?? 0,
-                      );
-                    },
-                  );
-                }),
-              ),
-            )
+          child: TabBarView(controller: tabController, children: const [
+            VideoGoodsList(),
+            LiveGoodsList(),
           ]),
         )
       ],
@@ -311,6 +212,8 @@ class _HomeTabPageState extends State<HomeTabPage>
         onPress: () {
           if (i == 1) {
             Get.toNamed<dynamic>(UserPageKeys.browseRecordsPage);
+          } else if (i == 2) {
+            Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
           }
         },
         child: SizedBox(
@@ -601,4 +504,148 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) {
     return true;
   }
+}
+
+/// 视频商品
+class VideoGoodsList extends StatefulWidget {
+  ///
+  const VideoGoodsList({Key? key}) : super(key: key);
+
+  @override
+  _VideoGoodsListState createState() => _VideoGoodsListState();
+}
+
+class _VideoGoodsListState extends State<VideoGoodsList>
+    with AutomaticKeepAliveClientMixin {
+  final _homeController = Get.find<HomeTabFirstController>();
+
+  @override
+  // ignore: must_call_super
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        removeBottom: true,
+        child: Obx(() {
+          return DSWaterfallFlow.builder(
+            itemCount: _homeController.productList.length,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate:
+                const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+            ),
+            itemBuilder: (BuildContext context, int index) {
+              final _goods = _homeController.productList[index];
+              final _company = _goods.merchant;
+              final Map _goodsImages = json.decode(
+                _goods.fileJson.toString(),
+              ) as Map;
+              final List images = _goodsImages["illustration"] as List;
+              return DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                      parameters: {
+                        "code": _goods.code!,
+                        "image": images[0].toString()
+                      });
+                },
+                child: VideoGoodsView(
+                  // id: _goods.id!,
+                  companyName: _company?.name,
+                  goodsName: _goods.title,
+                  companyImage: _company?.bgUrls?[0] ?? "",
+                  price: _goods.minPriceYuan,
+                  goodsImage: images.isNotEmpty ? images[0].toString() : "",
+                  logistics: _goods.product?.typeCode,
+                  typeCode: _goods.typeCode,
+                  typeCodeName: _goods.typeCodeName,
+                ),
+              );
+            },
+          );
+        }),
+        // child: DSList.waterfallFlow(
+        //
+        //   dataToJson: (item) {
+        //
+        // }, itemBuilder: (Object? item, int index) {
+        //
+        // }, dataFromJson: (Map<String, dynamic> ) {
+        //
+        // }, requestNetworkData: (int pageIndex) {
+        //
+        // },
+        //
+        // ),
+      ),
+    );
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+}
+
+/// 直播商品
+class LiveGoodsList extends StatefulWidget {
+  ///
+  const LiveGoodsList({Key? key}) : super(key: key);
+
+  @override
+  _LiveGoodsListState createState() => _LiveGoodsListState();
+}
+
+class _LiveGoodsListState extends State<LiveGoodsList>
+    with AutomaticKeepAliveClientMixin {
+  final _homeController = Get.find<HomeTabFirstController>();
+
+  @override
+  // ignore: must_call_super
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        removeBottom: true,
+        child: Obx(() {
+          return GridView.builder(
+            itemCount: _homeController.liveList.length,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 0.66,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 6,
+            ),
+            itemBuilder: (BuildContext context, int index) {
+              final GetChatroomListResponseData live =
+                  _homeController.liveList[index];
+
+              return LiveGoodsView(
+                liveTitle: live.description ?? "",
+                name: live.name ?? "",
+                headImg: live.userHeadimg ?? "",
+                bg: live.bgUrl ?? "",
+                live: live.status ?? 0,
+                isPrivate: live.isPrivate ?? 0,
+                hot: live.affiliationsCount ?? 0,
+              );
+            },
+          );
+        }),
+      ),
+    );
+  }
+
+  @override
+  // TODO: implement wantKeepAlive
+  bool get wantKeepAlive => true;
 }

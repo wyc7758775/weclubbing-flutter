@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -49,6 +50,19 @@ class _BrowseRecordsState extends State<BrowseRecords>
     });
   }
 
+  Future<bool> _refresh() async {
+    await _loadData();
+
+    return true;
+  }
+
+  Future<void> _loadData({bool isRefresh = false}) async {
+    if (isRefresh) {
+      _controller.page = 1;
+    }
+    await _controller.getData();
+  }
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
@@ -84,48 +98,55 @@ class _BrowseRecordsState extends State<BrowseRecords>
                     removeTop: true,
                     removeBottom: true,
                     context: context,
-                    child: DSWaterfallFlow.builder(
-                      itemCount: _controller.dataList.length,
-                      gridDelegate:
-                          const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 10,
-                      ),
-                      itemBuilder: (BuildContext context, int index) {
-                        final _goods = _controller.dataList[index].orderEvent;
-                        final _company = _goods.merchant;
-                        final List images =
-                            Commons.getGoodsImg(_goods.fileJson ?? "");
-                        int? _price = _goods.priceYuan;
-                        for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
-                            in _goods.onshelf?.onshelfSkus ?? []) {
-                          _price ??= sku.price!;
-                          if (sku.price != null && sku.price! <= _price) {
-                            _price = sku.price;
+                    child: EasyRefresh(
+                      controller: _controller.easyRefreshController,
+                      onRefresh: _refresh,
+                      onLoad: _loadData,
+                      child: DSWaterfallFlow.builder(
+                        itemCount: _controller.dataList.length,
+                        gridDelegate:
+                            const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 10,
+                        ),
+                        itemBuilder: (BuildContext context, int index) {
+                          final _goods = _controller.dataList[index].orderEvent;
+                          final _company = _goods.merchant;
+                          final List images =
+                              Commons.getGoodsImg(_goods.fileJson ?? "");
+                          int? _price = _goods.priceYuan;
+                          for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
+                              in _goods.onshelf?.onshelfSkus ?? []) {
+                            _price ??= sku.price!;
+                            if (sku.price != null && sku.price! <= _price) {
+                              _price = sku.price;
+                            }
                           }
-                        }
-                        return DSTouchable(
-                          onPress: () {
-                            Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                                parameters: {
-                                  "code": _goods.code!,
-                                  "image": images[0].toString()
-                                });
-                          },
-                          child: VideoGoodsView(
-                            companyName: _company?.name,
-                            goodsName: _goods.title,
-                            companyImage: _company?.bgUrls?[0] ?? "",
-                            price: (_price ?? 0 / 100).toDouble().toString(),
-                            goodsImage:
-                                images.isNotEmpty ? images[0].toString() : "",
-                            logistics: _goods.product?.typeCode,
-                            typeCode: _goods.typeCode,
-                            typeCodeName: _goods.typeCodeName,
-                          ),
-                        );
-                      },
+                          final String image =
+                              images.isEmpty ? "" : images[0].toString();
+                          return DSTouchable(
+                            onPress: () {
+                              Get.toNamed<dynamic>(
+                                  GoodsPageKeys.goodsDetailsPage,
+                                  parameters: {
+                                    "code": _goods.code!,
+                                    "image": image
+                                  });
+                            },
+                            child: VideoGoodsView(
+                              companyName: _company?.name,
+                              goodsName: _goods.title,
+                              companyImage: _company?.bgUrls?[0] ?? "",
+                              price: (_price ?? 0 / 100).toDouble().toString(),
+                              goodsImage: image,
+                              logistics: _goods.product?.typeCode,
+                              typeCode: _goods.typeCode,
+                              typeCodeName: _goods.typeCodeName,
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   );
                 }),

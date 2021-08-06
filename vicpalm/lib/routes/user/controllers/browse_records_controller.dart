@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
@@ -23,13 +24,19 @@ class BrowseRecordsController extends GetxController with UserService {
   /// tab索引
   int get tabIndex => _tabIndex.value;
 
+  /// 页码
   final _page = 1.obs;
 
+  /// 页码
   int get page => _page.value;
 
+  /// 页码
   set page(int value) {
     _page(value);
   }
+
+  /// 刷新控制器
+  EasyRefreshController easyRefreshController = EasyRefreshController();
 
   /// tab索引
   set tabIndex(int value) {
@@ -77,10 +84,21 @@ class BrowseRecordsController extends GetxController with UserService {
     _tabList.insert(0, tagTreeSubs);
   }
 
+  /// 获取数据
+  Future<void> getData() async {
+    await getBrowseRecord(tabList[_tabIndex.value].code, page.toString());
+  }
+
   ///获取全部收藏
   Future<void> getBrowseRecord(String catalog, String pageIndex) async {
+    if (pageIndex == "1") {
+      _dataList.clear();
+    }
     getUserBrowseRecord(catalog, pageIndex).then((value) {
       _dataList.addAll(value.xList);
+      if (value.count == _dataList.length) {
+        easyRefreshController.finishLoad(noMore: true);
+      }
     });
   }
 
