@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 
 ///浏览记录接口返回
 class BrowseRecordsResponseEntity
@@ -12,6 +14,7 @@ class BrowseRecordsResponseEntity
   // late dynamic extend;
   late int count;
   @JSONField(name: "list")
+  // late List<GetProductListResponseDataList> xList;
   late List<BrowseRecordsResponseList> xList;
   late int index;
   late int limit;
@@ -43,7 +46,8 @@ class BrowseRecordsResponseList with JsonConvert<BrowseRecordsResponseList> {
   // late dynamic productCode;
   late String eventCode;
   late int recordType;
-  late BrowseRecordsResponseListOrderEvent orderEvent;
+  late GetGoodsInfoResponseData orderEvent;
+  // late BrowseRecordsResponseListOrderEvent orderEvent;
 //   late dynamic bizUserMerchantNews;
 //   late dynamic newsId;
 //   late dynamic industry;

@@ -37,46 +37,89 @@ mixin CompanyService {
         //   _companyRepository.countByMerchantCode(merchantCode),
         // ]);
 
+        Future.wait<dynamic>([
+          _companyRepository.getCompanyConfig(merchantCode),
+          _companyRepository.getCompanyStatus(merchantCode),
+          _companyRepository.getCompanyNewsTypeList(merchantCode, 1),
+          _companyRepository.getCompanyGoodsTypeList(merchantCode),
+          _companyRepository.countByMerchantCode(merchantCode),
+        ]).then((value) {
+          final _companyConfig =
+              value[0] as ApiClientResult<List<CompanyInfoConfig>>;
+          final _companyStatus = value[1] as ApiClientResult<CompanyStatus>;
+          final _companyNewsType =
+              value[2] as ApiClientResult<List<CompanyNewsType>>;
+          final _companyGoodsType =
+              value[3] as ApiClientResult<CompanyGoodsType>;
+          final _tempMap = value[4] as ApiClientResult<Map<String, int>>;
 
+          if (_companyConfig.isDataValid) {
+            _resultData.companyInfoConfig = _companyConfig.data!;
+          }
 
-        final _companyConfig =
-            await _companyRepository.getCompanyConfig(merchantCode);
-        // final ApiClientResult<List<CompanyInfoConfig>> _companyConfig = results[0];
+          if (_companyStatus.isDataValid) {
+            _resultData.companyStatus = _companyStatus.data!;
+          }
 
-        if (_companyConfig.isDataValid) {
-          _resultData.companyInfoConfig = _companyConfig.data!;
-        }
+          if (_companyNewsType.isDataValid) {
+            _resultData.companyNewsTypes = _companyNewsType.data!;
+            final CompanyNewsType all = CompanyNewsType();
+            all.typeName = "全部";
+            _resultData.companyNewsTypes.insert(0, all);
+          }
 
-        final _companyStatus =
-            await _companyRepository.getCompanyStatus(merchantCode);
+          if (_companyGoodsType.isDataValid) {
+            _resultData.companyGoodsType = _companyGoodsType.data!;
+            final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+            all.name = "全部商品";
+            _resultData.companyGoodsType.typeList.insert(0, all);
+          }
 
-        if (_companyStatus.isDataValid) {
-          _resultData.companyStatus = _companyStatus.data!;
-        }
+          if (_tempMap.isDataValid) {
+            final Map<String, int> temp = Map<String, int>.from(_tempMap.data!);
+            _resultData.merchant!.followCount = temp["count"];
+          }
+        });
 
-        final _companyNewsType =
-            await _companyRepository.getCompanyNewsTypeList(merchantCode,1);
-        if (_companyNewsType.isDataValid) {
-          _resultData.companyNewsTypes = _companyNewsType.data!;
-          final CompanyNewsType all = CompanyNewsType();
-          all.typeName = "全部";
-          _resultData.companyNewsTypes.insert(0, all);
-        }
-
-        final _companyGoodsType =
-            await _companyRepository.getCompanyGoodsTypeList(merchantCode);
-        if (_companyGoodsType.isDataValid) {
-          _resultData.companyGoodsType = _companyGoodsType.data!;
-          final CompanyGoodsTypeList all = CompanyGoodsTypeList();
-          all.name = "全部商品";
-          _resultData.companyGoodsType.typeList.insert(0, all);
-        }
-
-        final _tempMap = await _companyRepository.countByMerchantCode(merchantCode);
-        if(_tempMap.isDataValid){
-          final Map<String,int> temp = Map<String,int>.from(_tempMap.data!);
-          _resultData.merchant!.followCount = temp["count"];
-        }
+        // final _companyConfig =
+        //     await _companyRepository.getCompanyConfig(merchantCode);
+        // // final ApiClientResult<List<CompanyInfoConfig>> _companyConfig = results[0];
+        //
+        // if (_companyConfig.isDataValid) {
+        //   _resultData.companyInfoConfig = _companyConfig.data!;
+        // }
+        //
+        // final _companyStatus =
+        //     await _companyRepository.getCompanyStatus(merchantCode);
+        //
+        // if (_companyStatus.isDataValid) {
+        //   _resultData.companyStatus = _companyStatus.data!;
+        // }
+        //
+        // final _companyNewsType =
+        //     await _companyRepository.getCompanyNewsTypeList(merchantCode, 1);
+        // if (_companyNewsType.isDataValid) {
+        //   _resultData.companyNewsTypes = _companyNewsType.data!;
+        //   final CompanyNewsType all = CompanyNewsType();
+        //   all.typeName = "全部";
+        //   _resultData.companyNewsTypes.insert(0, all);
+        // }
+        //
+        // final _companyGoodsType =
+        //     await _companyRepository.getCompanyGoodsTypeList(merchantCode);
+        // if (_companyGoodsType.isDataValid) {
+        //   _resultData.companyGoodsType = _companyGoodsType.data!;
+        //   final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+        //   all.name = "全部商品";
+        //   _resultData.companyGoodsType.typeList.insert(0, all);
+        // }
+        //
+        // final _tempMap =
+        //     await _companyRepository.countByMerchantCode(merchantCode);
+        // if (_tempMap.isDataValid) {
+        //   final Map<String, int> temp = Map<String, int>.from(_tempMap.data!);
+        //   _resultData.merchant!.followCount = temp["count"];
+        // }
 
         // final _tampMap = await HttpControl.getInstance().get<Map>("/remote/biz/usermerchantrel/countByMerchantCode",data: {"merchantCode":merchantCode});
         // _resultData.merchant!.followCount = _tampMap == null ? 0 : _tampMap["count"] as int;
@@ -161,7 +204,7 @@ mixin CompanyService {
   }
 
   /// 访问企业
-  Future<void> merchantHot(String merchantCode) async{
+  Future<void> merchantHot(String merchantCode) async {
     try {
       await _companyRepository.merchantHot(merchantCode);
     } catch (error, stackTrace) {
@@ -174,11 +217,12 @@ mixin CompanyService {
   }
 
   /// 获取商品列表
-  Future<CompanyGoods> getCompanyGoods(String merchantCode,int page) async{
+  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page) async {
     CompanyGoods _goods = CompanyGoods();
     try {
-      final _result = await _companyRepository.getCompanyGoodsList(merchantCode,page);
-      if(_result.isDataValid){
+      final _result =
+          await _companyRepository.getCompanyGoodsList(merchantCode, page);
+      if (_result.isDataValid) {
         _goods = _result.data!;
       }
     } catch (error, stackTrace) {
@@ -192,11 +236,12 @@ mixin CompanyService {
   }
 
   /// 获取动态列表
-  Future<CompanyNews> getCompanyNews(String merchantCode,int page) async{
+  Future<CompanyNews> getCompanyNews(String merchantCode, int page) async {
     CompanyNews _news = CompanyNews();
     try {
-      final _result = await _companyRepository.getCompanyNewsList(merchantCode,page,100,true,true,"merchant");
-      if(_result.isDataValid){
+      final _result = await _companyRepository.getCompanyNewsList(
+          merchantCode, page, 100, true, true, "merchant");
+      if (_result.isDataValid) {
         _news = _result.data!;
       }
     } catch (error, stackTrace) {
@@ -210,11 +255,11 @@ mixin CompanyService {
   }
 
   /// 获取企业状态
-  Future<Map> getMerchantStatus(String merchantCode) async{
-    Map res = <String,dynamic>{};
+  Future<Map> getMerchantStatus(String merchantCode) async {
+    Map res = <String, dynamic>{};
     try {
       final _result = await _companyRepository.merchantStatus(merchantCode);
-      if(_result.isDataValid){
+      if (_result.isDataValid) {
         res = _result.data!;
       }
     } catch (error, stackTrace) {
@@ -226,5 +271,4 @@ mixin CompanyService {
     }
     return res;
   }
-
 }

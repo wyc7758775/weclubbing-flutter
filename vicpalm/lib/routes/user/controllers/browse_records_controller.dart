@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
 class BrowseRecordsController extends GetxController with UserService {
@@ -12,8 +13,6 @@ class BrowseRecordsController extends GetxController with UserService {
   @override
   void onInit() {
     super.onInit();
-    //初始化标签树
-    initTagTree();
     //初始化列表
     getBrowseRecord('all', '1');
   }
@@ -24,9 +23,20 @@ class BrowseRecordsController extends GetxController with UserService {
   /// tab索引
   int get tabIndex => _tabIndex.value;
 
+  final _page = 1.obs;
+
+  int get page => _page.value;
+
+  set page(int value) {
+    _page(value);
+  }
+
   /// tab索引
   set tabIndex(int value) {
     _tabIndex(value);
+    _page(1);
+    dataList.clear();
+    getBrowseRecord(tabList[value].code, page.toString());
   }
 
   ///tabList
@@ -41,14 +51,14 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   ///浏览记录数据
-  final _data = BrowseRecordsResponseEntity().obs;
+  final _dataList = <BrowseRecordsResponseList>[].obs;
 
-  ///获取数据
-  BrowseRecordsResponseEntity get data => _data.value;
+  ///浏览记录数据
+  List<BrowseRecordsResponseList> get dataList => _dataList;
 
-  ///设置
-  set data(BrowseRecordsResponseEntity values) {
-    _data(values);
+  ///浏览记录数据
+  set dataList(List<BrowseRecordsResponseList> value) {
+    _dataList(value);
   }
 
   ///初始化标签树
@@ -56,7 +66,6 @@ class BrowseRecordsController extends GetxController with UserService {
     _tabList.clear();
     final _tagTreeEntity = await getTag('productBrowsingHistory');
     final list = _tagTreeEntity.subs;
-    final temp = <Map<String, String>>[];
     for (final tag in list) {
       if (tag.code != "official") {
         _tabList.add(tag);
@@ -70,11 +79,14 @@ class BrowseRecordsController extends GetxController with UserService {
 
   ///获取全部收藏
   Future<void> getBrowseRecord(String catalog, String pageIndex) async {
-    _data(await getUserBrowseRecord(catalog, pageIndex));
+    getUserBrowseRecord(catalog, pageIndex).then((value) {
+      _dataList.addAll(value.xList);
+    });
   }
 
   /// 清空用户浏览记录
   void delBrowseRecord() {
     clearUserBrowseRecord();
+    DSToast.show(text: "清空浏览记录成功");
   }
 }

@@ -594,6 +594,10 @@ class _CompanyDetailsState extends State<CompanyDetails> {
   /// 标题栏tabBar
   Widget getTabBar(BuildContext context) {
     return Obx(() {
+      if (_companyController.companyMap[_merchantCode] == null) {
+        return Container();
+      }
+
       final _configs =
           _companyController.companyMap[_merchantCode]?.companyInfoConfig;
       final _status =
@@ -763,7 +767,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                       arguments: _goods.code);
                 },
                 child: VideoGoodsView(
-                  id: _goods.id,
+                  // id: _goods.id,
                   companyName: _company.name,
                   goodsName: _goods.title,
                   companyImage: _company.bgUrls[0],
