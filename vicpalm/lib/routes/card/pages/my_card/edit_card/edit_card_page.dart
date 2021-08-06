@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/choose_card_template_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/business_part_page.dart';
@@ -32,6 +33,9 @@ class EditCardPage extends GetView<EditCardController> {
 
   // /// 控制器
   // final _editCardController = Get.put(EditCardController());
+
+  /// 名片详情控制器
+  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   /// 路由参数
   final dynamic info = Get.arguments;
@@ -154,15 +158,17 @@ class EditCardPage extends GetView<EditCardController> {
                       },
                     );
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      left: 20,
-                    ),
-                    child: Image.network(
-                      CardCommon.imgUrlOne,
-                      width: 30,
-                      height: 30,
-                      fit: BoxFit.fill,
+                  child: Obx(
+                    () => Padding(
+                      padding: const EdgeInsets.only(
+                        left: 20,
+                      ),
+                      child: Image.network(
+                        _editCardController.avatar,
+                        width: 30,
+                        height: 30,
+                        fit: BoxFit.fill,
+                      ),
                     ),
                   ),
                 ),

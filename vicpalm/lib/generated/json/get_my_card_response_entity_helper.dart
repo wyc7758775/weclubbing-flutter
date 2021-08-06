@@ -350,7 +350,7 @@ Map<String, dynamic> getMyCardResponseDataToJson(GetMyCardResponseData entity) {
   data['oldWorkStateValue'] = entity.oldWorkStateValue;
   data['merchantType'] = entity.merchantType;
   data['merchantTypeAudit'] = entity.merchantTypeAudit;
-  data['groupList'] = entity.groupList.map((v) => v.toJson()).toList();
+  data['groupList'] = entity.groupList?.map((v) => v.toJson())?.toList();
   data['ultimate'] = entity.ultimate;
   data['channel'] = entity.channel;
   return data;

@@ -80,7 +80,7 @@ getOtherCardInfoResponseDataFromJson(
     data.qq = json['qq'];
   }
   if (json['wx'] != null) {
-    data.wx = json['wx'];
+    data.wx = json['wx'].toString();
   }
   if (json['merchantShortName'] != null) {
     data.merchantShortName = json['merchantShortName'].toString();
@@ -135,7 +135,7 @@ getOtherCardInfoResponseDataFromJson(
     data.clerkRead = json['clerkRead'];
   }
   if (json['videoUrl'] != null) {
-    data.videoUrl = json['videoUrl'];
+    data.videoUrl = json['videoUrl'].toString();
   }
   if (json['voiceUrl'] != null) {
     data.voiceUrl = json['voiceUrl'];

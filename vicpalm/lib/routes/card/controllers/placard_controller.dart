@@ -63,7 +63,7 @@ class PlacardController extends GetxController with CardService {
       return;
     }
     try {
-      final result = await getOtherCardInfo(id: info.value.id);
+      final result = await getOtherCardInfo(id: info.value.id!);
 
       if (result != null) {
         _otherCardDetails(result);
