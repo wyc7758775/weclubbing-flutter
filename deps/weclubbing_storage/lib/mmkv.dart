@@ -13,7 +13,7 @@ class MMKVStorage {
 
   /// 构造
   MMKVStorage._(this.cryptKey) {
-    initInstance();
+    // initInstance();
   }
 
   final String cryptKey;

@@ -32,9 +32,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-
     Future.delayed(Duration.zero, () {
       _shoppingCartController.shoppingCartDataList();
     });
@@ -48,6 +46,10 @@ class _ShoppingCartState extends State<ShoppingCart> {
       leadingColor: DSColors.black,
       titleLabel: '购物车',
       titleStyle: TextStyle(color: DSColors.black),
+      onWillPop: () {
+        print('a');
+        Get.back<dynamic>();
+      },
       action: [
         DSTouchable(
           onPress: () {
@@ -79,7 +81,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
   ///bottom
   Widget getBottom() {
     return Container(
-      height: 50,
+      height: 50 + MediaQuery.of(context).padding.bottom,
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       color: DSColors.white,
       child: Row(
         children: [
@@ -177,6 +180,16 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                     SizedBox(
                                       width: 50,
                                       child: DSCheckbox(
+                                        isDisable: _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .status ==
+                                                0 ||
+                                            _shoppingCartController
+                                                    .cartList[index]
+                                                    .items[i]
+                                                    .stock ==
+                                                0,
                                         value: (_shoppingCartController
                                                 .dataList[index]["list"]!
                                             as List)[i] as bool,
@@ -309,17 +322,44 @@ class _ShoppingCartState extends State<ShoppingCart> {
           children: [
             Row(
               children: [
-                Container(
+                SizedBox(
                   width: 100,
                   height: 100,
-                  padding: const EdgeInsets.only(bottom: 20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    image: DecorationImage(
-                        image: NetworkImage(_shoppingCartController
-                            .cartList[index].items[i].eventFileJson!),
-                        fit: BoxFit.cover //铺满全屏
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image(
+                          image: NetworkImage(_shoppingCartController
+                              .cartList[index].items[i].eventFileJson!),
+                          fit: BoxFit.cover,
+                          width: 100,
+                          height: 100,
                         ),
+                      ),
+                      if (_shoppingCartController
+                                  .cartList[index].items[i].status ==
+                              0 ||
+                          _shoppingCartController
+                                  .cartList[index].items[i].stock ==
+                              0)
+                        Container(
+                          width: 100,
+                          height: 100,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: DSColors.black.withOpacity(0.4)),
+                          child: Center(
+                            child: DSText(
+                              data: "已失效",
+                              style: TextStyle(
+                                  color: DSColors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        )
+                    ],
                   ),
                 ),
                 Expanded(
@@ -365,22 +405,28 @@ class _ShoppingCartState extends State<ShoppingCart> {
                             style: _priceTextStyle(),
                           ),
                           const Expanded(child: SizedBox()),
-                          DSStepper(
-                            disableInput: false,
-                            labelSize: 16,
-                            value: num,
-                            min: 1,
-                            max: _shoppingCartController
-                                .cartList[index].items[i].stock!
-                                .toDouble(),
-                            maxMsg: '库存不足',
-                            width: 90,
-                            height: 20,
-                            minMsg: '最小购买数量为1',
-                            change: (a) {
-                              _shoppingCartController.changeNum(a, index, i);
-                            },
-                          ),
+                          if (_shoppingCartController
+                                      .cartList[index].items[i].status !=
+                                  0 &&
+                              _shoppingCartController
+                                      .cartList[index].items[i].stock !=
+                                  0)
+                            DSStepper(
+                              disableInput: false,
+                              labelSize: 16,
+                              value: num,
+                              min: 1,
+                              max: _shoppingCartController
+                                  .cartList[index].items[i].stock!
+                                  .toDouble(),
+                              maxMsg: '库存不足',
+                              width: 90,
+                              height: 20,
+                              minMsg: '最小购买数量为1',
+                              change: (a) {
+                                _shoppingCartController.changeNum(a, index, i);
+                              },
+                            ),
                         ],
                       ),
                       const SizedBox(height: 8),

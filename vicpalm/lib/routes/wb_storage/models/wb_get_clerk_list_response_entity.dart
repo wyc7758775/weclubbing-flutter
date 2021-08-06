@@ -143,6 +143,9 @@ class WbGetClerkListResponseData with JsonConvert<WbGetClerkListResponseData> {
   /// 商家名称
   String? merchantName;
 
+  /// 群聊id数组字符串，以逗号(,)分割
+  String? groupIds;
+
   /// 自定义-成员列表数据版本
   int? getMerchantClerkListVersion;
 

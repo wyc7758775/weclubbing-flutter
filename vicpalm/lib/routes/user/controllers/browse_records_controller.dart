@@ -1,10 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class BrowseRecordsController extends GetxController {
+class BrowseRecordsController extends GetxController with UserService {
   /// 构造
   BrowseRecordsController();
 
@@ -12,6 +12,10 @@ class BrowseRecordsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    //初始化标签树
+    initTagTree();
+    //初始化列表
+    getBrowseRecord('all', '1');
   }
 
   /// tab索引
@@ -23,5 +27,54 @@ class BrowseRecordsController extends GetxController {
   /// tab索引
   set tabIndex(int value) {
     _tabIndex(value);
+  }
+
+  ///tabList
+  final _tabList = <TagTreeSubs>[].obs;
+
+  ///
+  List<TagTreeSubs> get tabList => _tabList;
+
+  ///
+  set tabList(List<TagTreeSubs> value) {
+    _tabList(value);
+  }
+
+  ///浏览记录数据
+  final _data = BrowseRecordsResponseEntity().obs;
+
+  ///获取数据
+  BrowseRecordsResponseEntity get data => _data.value;
+
+  ///设置
+  set data(BrowseRecordsResponseEntity values) {
+    _data(values);
+  }
+
+  ///初始化标签树
+  Future<void> initTagTree() async {
+    _tabList.clear();
+    final _tagTreeEntity = await getTag('productBrowsingHistory');
+    final list = _tagTreeEntity.subs;
+    final temp = <Map<String, String>>[];
+    for (final tag in list) {
+      if (tag.code != "official") {
+        _tabList.add(tag);
+      }
+    }
+    final TagTreeSubs tagTreeSubs = TagTreeSubs();
+    tagTreeSubs.name = "全部";
+    tagTreeSubs.code = "all";
+    _tabList.insert(0, tagTreeSubs);
+  }
+
+  ///获取全部收藏
+  Future<void> getBrowseRecord(String catalog, String pageIndex) async {
+    _data(await getUserBrowseRecord(catalog, pageIndex));
+  }
+
+  /// 清空用户浏览记录
+  void delBrowseRecord() {
+    clearUserBrowseRecord();
   }
 }

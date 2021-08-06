@@ -1,39 +1,28 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_switch_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/widgets.dart';
 
 import '../services/user_service.dart';
 
 /// 控制器
-class UserController extends GetxController
-    with UserService, UserGripController {
+class UserController extends GetxController with UserService {
   /// 构造
   UserController();
+
+  /// 登录控制器
+  final _signController = Get.put(SignController());
 
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-    // todo： 做测试，学习，要删除的
-    _currentMerchantInfo(SwitchMerchantData(
-      checkInET: userInfo.merchants?[0].checkInET,
-      canUpdate: userInfo.merchants?[0].canUpdate,
-      code: userInfo.merchants?[0].code,
-      role: userInfo.merchants?[0].role,
-      headimg: userInfo.merchants?[0].headimg,
-      clerkId: userInfo.merchants?[0].checkInET,
-      official: userInfo.merchants?[0].official,
-      permission: userInfo.merchants?[0].permission,
-      tagName: userInfo.merchants?[0].tagName,
-      userId: userInfo.merchants?[0].userId,
-      tagCodeBig: userInfo.merchants?[0].tagCodeBig,
-      checkInST: userInfo.merchants?[0].checkInST,
-      name: userInfo.merchants?[0].name,
-      merchantType: userInfo.merchants?[0].merchantType,
-      status: userInfo.merchants?[0].status,
-    ));
-    initWidgetBinding();
+    if (_signController.isSignIn && userInfo.id != null) {
+      _currentMercChantInfo(userInfo.merchants?[0]);
+      getOverviewByMerchantCodeInUser();
+    }
   }
 
   /// 滑动构造函数实例化
@@ -43,12 +32,12 @@ class UserController extends GetxController
   ScrollController get scrollController => _scrollController;
 
   /// 初始化切换企业位置的坐标点Y
-  late double _switchMerchantDy = 0;
+  late double _switchMerchantDy;
 
   /// 切换企业部分的Y坐标点
   static final _keyBySwitchMerchant = GlobalKey();
 
-  /// 获取苹果刘海屏幕的高度
+  /// 获取苹果刘海屏幕的高度
   final _hairBigLakeHeight = 30.0.obs;
 
   /// 外部获取筛选栏的高度
@@ -58,12 +47,6 @@ class UserController extends GetxController
   set hairBigLakeHeight(double value) {
     _hairBigLakeHeight(value);
   }
-
-  /// 当前选择的企业信息
-  final _currentMerchantInfo = SwitchMerchantData().obs;
-
-  ///
-  SwitchMerchantData get currentMerchantInfo => _currentMerchantInfo.value;
 
   ///
   GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
@@ -77,6 +60,28 @@ class UserController extends GetxController
   /// 赋值
   set isShowSwitchMerchantList(bool value) {
     _isShowSwitchMerchantList(value);
+  }
+
+  /// 高级管理列表 和 普通管理列表
+  final _filterMerchantList = <String, List<UserInfoResponseDataMerchants>>{};
+
+  ///
+  Map<String, List> get filterMerchantList => _filterMerchantList;
+
+  /// 切换当前是高级管理商家列表还是普通商家列表
+  final _currentMerchantLevel = '高级管理'.obs;
+
+  ///
+  String get currentMerchantLevel => _currentMerchantLevel.value;
+
+  ///
+  set currentMerchantLevel(String value) {
+    _currentMerchantLevel(value);
+  }
+
+  ///
+  void changeCurrentMerchantLevel(String? value) {
+    _currentMerchantLevel(value);
   }
 
   /// 下拉刷新
@@ -112,8 +117,78 @@ class UserController extends GetxController
 
   /// 弹出选择企业List
   void onPressPopSwitchMerchantList() {
-    // _isShowSwitchMerchantList.value = true;
     _isShowSwitchMerchantList(!_isShowSwitchMerchantList.value);
+  }
+
+  /// 获取过滤后的企业列表为高级管理和普通管理
+  void getFilterMerchantList() {
+    final Map<String, List<UserInfoResponseDataMerchants>>
+        tempFilterMerchantList = {
+      '高级管理': [],
+      '普通管理': [],
+    };
+
+    if (userInfo.merchants != null) {
+      for (final UserInfoResponseDataMerchants element in userInfo.merchants!) {
+        if (element.role == 'merchant_owner' || element.role == 'clerk_owner') {
+          tempFilterMerchantList['高级管理']?.add(element);
+        } else if (element.permission != null && element.permission! > 0) {
+          tempFilterMerchantList['高级管理']?.add(element);
+        } else {
+          tempFilterMerchantList['普通管理']?.add(element);
+        }
+      }
+      _filterMerchantList.addAll(tempFilterMerchantList);
+    }
+  }
+
+  /// 当前切换的企业
+  final _currentMercChantInfo = UserInfoResponseDataMerchants().obs;
+
+  ///
+  UserInfoResponseDataMerchants get currentMerchantInfo =>
+      _currentMercChantInfo.value;
+
+  ///
+  set currentMerchantInfo(UserInfoResponseDataMerchants value) {
+    _currentMercChantInfo(value);
+  }
+
+  /// 点击切换企业item
+  void changeMerchant(UserInfoResponseDataMerchants? item) {
+    // print(item?.code);
+    _currentMercChantInfo(item);
+  }
+
+  ///
+  final _overviewData = OverviewUserResponseEntity().obs;
+
+  ///
+  OverviewUserResponseEntity get overviewData => _overviewData.value;
+
+  ///
+  set overviewData(OverviewUserResponseEntity value) {
+    _overviewData(value);
+  }
+
+  /// getOverviewByMerchantCode
+  Future<void> getOverviewByMerchantCodeInUser() async {
+    try {
+      String? userId;
+      if (_currentMercChantInfo.value.role == 'clerk_manager' ||
+          _currentMercChantInfo.value.role == 'clerk_normal') {
+        userId = userInfo.id;
+      }
+      final _result = await getOverviewByMerchantCode(userId: userId ?? '');
+
+      _overviewData(_result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getShelfGoods',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 用户 id

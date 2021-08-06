@@ -9,12 +9,16 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/browse_records_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_clerk_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/check_in_fee_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_product_list_request_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/overview_user_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_config_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
@@ -61,8 +65,12 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/tag_tree_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/agent_manage_reponse_entity_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_my_card_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_info_response_entity.dart';
@@ -123,6 +131,62 @@ class JsonConvert<T> {
             data as GetRecommendMerchantListRequestEntity, json) as T;
       case CityEntity:
         return cityEntityFromJson(data as CityEntity, json) as T;
+      case BrowseRecordsResponseEntity:
+        return browseRecordsResponseEntityFromJson(
+            data as BrowseRecordsResponseEntity, json) as T;
+      case BrowseRecordsResponseList:
+        return browseRecordsResponseListFromJson(
+            data as BrowseRecordsResponseList, json) as T;
+      case BrowseRecordsResponseListOrderEvent:
+        return browseRecordsResponseListOrderEventFromJson(
+            data as BrowseRecordsResponseListOrderEvent, json) as T;
+      case BrowseRecordsResponseListOrderEventMerchant:
+        return browseRecordsResponseListOrderEventMerchantFromJson(
+            data as BrowseRecordsResponseListOrderEventMerchant, json) as T;
+      case BrowseRecordsResponseListOrderEventMerchantMerchantCity:
+        return browseRecordsResponseListOrderEventMerchantMerchantCityFromJson(
+            data as BrowseRecordsResponseListOrderEventMerchantMerchantCity,
+            json) as T;
+      case BrowseRecordsResponseListOrderEventMerchantMerchantProvince:
+        return browseRecordsResponseListOrderEventMerchantMerchantProvinceFromJson(
+            data as BrowseRecordsResponseListOrderEventMerchantMerchantProvince,
+            json) as T;
+      case BrowseRecordsResponseListOrderEventProduct:
+        return browseRecordsResponseListOrderEventProductFromJson(
+            data as BrowseRecordsResponseListOrderEventProduct, json) as T;
+      case BrowseRecordsResponseListOrderEventProductStore:
+        return browseRecordsResponseListOrderEventProductStoreFromJson(
+            data as BrowseRecordsResponseListOrderEventProductStore, json) as T;
+      case BrowseRecordsResponseListOrderEventProductStoreMerchantCity:
+        return browseRecordsResponseListOrderEventProductStoreMerchantCityFromJson(
+            data as BrowseRecordsResponseListOrderEventProductStoreMerchantCity,
+            json) as T;
+      case BrowseRecordsResponseListOrderEventProductStoreMerchantProvince:
+        return browseRecordsResponseListOrderEventProductStoreMerchantProvinceFromJson(
+            data
+                as BrowseRecordsResponseListOrderEventProductStoreMerchantProvince,
+            json) as T;
+      case BrowseRecordsResponseListOrderEventProductSkus:
+        return browseRecordsResponseListOrderEventProductSkusFromJson(
+            data as BrowseRecordsResponseListOrderEventProductSkus, json) as T;
+      case BrowseRecordsResponseListOrderEventProductFileJsonObj:
+        return browseRecordsResponseListOrderEventProductFileJsonObjFromJson(
+            data as BrowseRecordsResponseListOrderEventProductFileJsonObj,
+            json) as T;
+      case BrowseRecordsResponseListOrderEventOnshelf:
+        return browseRecordsResponseListOrderEventOnshelfFromJson(
+            data as BrowseRecordsResponseListOrderEventOnshelf, json) as T;
+      case BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus:
+        return browseRecordsResponseListOrderEventOnshelfOnshelfSkusFromJson(
+            data as BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus,
+            json) as T;
+      case BrowseRecordsResponseListOrderEventOriginalEventProducts:
+        return browseRecordsResponseListOrderEventOriginalEventProductsFromJson(
+            data as BrowseRecordsResponseListOrderEventOriginalEventProducts,
+            json) as T;
+      case BrowseRecordsResponseListOrderEventFileJsonObj:
+        return browseRecordsResponseListOrderEventFileJsonObjFromJson(
+            data as BrowseRecordsResponseListOrderEventFileJsonObj, json) as T;
       case CustomerClerkListModelEntity:
         return customerClerkListModelEntityFromJson(
             data as CustomerClerkListModelEntity, json) as T;
@@ -135,6 +199,9 @@ class JsonConvert<T> {
       case GetProductListRequestEntity:
         return getProductListRequestEntityFromJson(
             data as GetProductListRequestEntity, json) as T;
+      case OverviewUserResponseEntity:
+        return overviewUserResponseEntityFromJson(
+            data as OverviewUserResponseEntity, json) as T;
       case GetConfigResponseData:
         return getConfigResponseDataFromJson(
             data as GetConfigResponseData, json) as T;
@@ -333,9 +400,45 @@ class JsonConvert<T> {
       case GetAdvertListResponseData:
         return getAdvertListResponseDataFromJson(
             data as GetAdvertListResponseData, json) as T;
+      case TagTreeEntity:
+        return tagTreeEntityFromJson(data as TagTreeEntity, json) as T;
+      case TagTreeSubs:
+        return tagTreeSubsFromJson(data as TagTreeSubs, json) as T;
+      case TagTreeSubsIcons:
+        return tagTreeSubsIconsFromJson(data as TagTreeSubsIcons, json) as T;
+      case TagTreeSubsSubs:
+        return tagTreeSubsSubsFromJson(data as TagTreeSubsSubs, json) as T;
+      case TagTreeSubsSubsIcons:
+        return tagTreeSubsSubsIconsFromJson(data as TagTreeSubsSubsIcons, json)
+            as T;
       case DelCardSignatureResponseEntity:
         return delCardSignatureResponseEntityFromJson(
             data as DelCardSignatureResponseEntity, json) as T;
+      case AgentManageReponseEntityEntity:
+        return agentManageReponseEntityEntityFromJson(
+            data as AgentManageReponseEntityEntity, json) as T;
+      case AgentManageReponseEntityList:
+        return agentManageReponseEntityListFromJson(
+            data as AgentManageReponseEntityList, json) as T;
+      case AgentManageReponseEntityListAgent:
+        return agentManageReponseEntityListAgentFromJson(
+            data as AgentManageReponseEntityListAgent, json) as T;
+      case AgentManageReponseEntityListProduct:
+        return agentManageReponseEntityListProductFromJson(
+            data as AgentManageReponseEntityListProduct, json) as T;
+      case AgentManageReponseEntityListProductStore:
+        return agentManageReponseEntityListProductStoreFromJson(
+            data as AgentManageReponseEntityListProductStore, json) as T;
+      case AgentManageReponseEntityListProductStoreMerchantCity:
+        return agentManageReponseEntityListProductStoreMerchantCityFromJson(
+            data as AgentManageReponseEntityListProductStoreMerchantCity,
+            json) as T;
+      case AgentManageReponseEntityListProductSkus:
+        return agentManageReponseEntityListProductSkusFromJson(
+            data as AgentManageReponseEntityListProductSkus, json) as T;
+      case AgentManageReponseEntityListProductFileJsonObj:
+        return agentManageReponseEntityListProductFileJsonObjFromJson(
+            data as AgentManageReponseEntityListProductFileJsonObj, json) as T;
       case GetMyCardResponseData:
         return getMyCardResponseDataFromJson(
             data as GetMyCardResponseData, json) as T;
@@ -480,6 +583,56 @@ class JsonConvert<T> {
             data as GetRecommendMerchantListRequestEntity);
       case CityEntity:
         return cityEntityToJson(data as CityEntity);
+      case BrowseRecordsResponseEntity:
+        return browseRecordsResponseEntityToJson(
+            data as BrowseRecordsResponseEntity);
+      case BrowseRecordsResponseList:
+        return browseRecordsResponseListToJson(
+            data as BrowseRecordsResponseList);
+      case BrowseRecordsResponseListOrderEvent:
+        return browseRecordsResponseListOrderEventToJson(
+            data as BrowseRecordsResponseListOrderEvent);
+      case BrowseRecordsResponseListOrderEventMerchant:
+        return browseRecordsResponseListOrderEventMerchantToJson(
+            data as BrowseRecordsResponseListOrderEventMerchant);
+      case BrowseRecordsResponseListOrderEventMerchantMerchantCity:
+        return browseRecordsResponseListOrderEventMerchantMerchantCityToJson(
+            data as BrowseRecordsResponseListOrderEventMerchantMerchantCity);
+      case BrowseRecordsResponseListOrderEventMerchantMerchantProvince:
+        return browseRecordsResponseListOrderEventMerchantMerchantProvinceToJson(
+            data
+                as BrowseRecordsResponseListOrderEventMerchantMerchantProvince);
+      case BrowseRecordsResponseListOrderEventProduct:
+        return browseRecordsResponseListOrderEventProductToJson(
+            data as BrowseRecordsResponseListOrderEventProduct);
+      case BrowseRecordsResponseListOrderEventProductStore:
+        return browseRecordsResponseListOrderEventProductStoreToJson(
+            data as BrowseRecordsResponseListOrderEventProductStore);
+      case BrowseRecordsResponseListOrderEventProductStoreMerchantCity:
+        return browseRecordsResponseListOrderEventProductStoreMerchantCityToJson(
+            data
+                as BrowseRecordsResponseListOrderEventProductStoreMerchantCity);
+      case BrowseRecordsResponseListOrderEventProductStoreMerchantProvince:
+        return browseRecordsResponseListOrderEventProductStoreMerchantProvinceToJson(data
+            as BrowseRecordsResponseListOrderEventProductStoreMerchantProvince);
+      case BrowseRecordsResponseListOrderEventProductSkus:
+        return browseRecordsResponseListOrderEventProductSkusToJson(
+            data as BrowseRecordsResponseListOrderEventProductSkus);
+      case BrowseRecordsResponseListOrderEventProductFileJsonObj:
+        return browseRecordsResponseListOrderEventProductFileJsonObjToJson(
+            data as BrowseRecordsResponseListOrderEventProductFileJsonObj);
+      case BrowseRecordsResponseListOrderEventOnshelf:
+        return browseRecordsResponseListOrderEventOnshelfToJson(
+            data as BrowseRecordsResponseListOrderEventOnshelf);
+      case BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus:
+        return browseRecordsResponseListOrderEventOnshelfOnshelfSkusToJson(
+            data as BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus);
+      case BrowseRecordsResponseListOrderEventOriginalEventProducts:
+        return browseRecordsResponseListOrderEventOriginalEventProductsToJson(
+            data as BrowseRecordsResponseListOrderEventOriginalEventProducts);
+      case BrowseRecordsResponseListOrderEventFileJsonObj:
+        return browseRecordsResponseListOrderEventFileJsonObjToJson(
+            data as BrowseRecordsResponseListOrderEventFileJsonObj);
       case CustomerClerkListModelEntity:
         return customerClerkListModelEntityToJson(
             data as CustomerClerkListModelEntity);
@@ -491,6 +644,9 @@ class JsonConvert<T> {
       case GetProductListRequestEntity:
         return getProductListRequestEntityToJson(
             data as GetProductListRequestEntity);
+      case OverviewUserResponseEntity:
+        return overviewUserResponseEntityToJson(
+            data as OverviewUserResponseEntity);
       case GetConfigResponseData:
         return getConfigResponseDataToJson(data as GetConfigResponseData);
       case CustomerMerchantListModelEntity:
@@ -672,9 +828,43 @@ class JsonConvert<T> {
       case GetAdvertListResponseData:
         return getAdvertListResponseDataToJson(
             data as GetAdvertListResponseData);
+      case TagTreeEntity:
+        return tagTreeEntityToJson(data as TagTreeEntity);
+      case TagTreeSubs:
+        return tagTreeSubsToJson(data as TagTreeSubs);
+      case TagTreeSubsIcons:
+        return tagTreeSubsIconsToJson(data as TagTreeSubsIcons);
+      case TagTreeSubsSubs:
+        return tagTreeSubsSubsToJson(data as TagTreeSubsSubs);
+      case TagTreeSubsSubsIcons:
+        return tagTreeSubsSubsIconsToJson(data as TagTreeSubsSubsIcons);
       case DelCardSignatureResponseEntity:
         return delCardSignatureResponseEntityToJson(
             data as DelCardSignatureResponseEntity);
+      case AgentManageReponseEntityEntity:
+        return agentManageReponseEntityEntityToJson(
+            data as AgentManageReponseEntityEntity);
+      case AgentManageReponseEntityList:
+        return agentManageReponseEntityListToJson(
+            data as AgentManageReponseEntityList);
+      case AgentManageReponseEntityListAgent:
+        return agentManageReponseEntityListAgentToJson(
+            data as AgentManageReponseEntityListAgent);
+      case AgentManageReponseEntityListProduct:
+        return agentManageReponseEntityListProductToJson(
+            data as AgentManageReponseEntityListProduct);
+      case AgentManageReponseEntityListProductStore:
+        return agentManageReponseEntityListProductStoreToJson(
+            data as AgentManageReponseEntityListProductStore);
+      case AgentManageReponseEntityListProductStoreMerchantCity:
+        return agentManageReponseEntityListProductStoreMerchantCityToJson(
+            data as AgentManageReponseEntityListProductStoreMerchantCity);
+      case AgentManageReponseEntityListProductSkus:
+        return agentManageReponseEntityListProductSkusToJson(
+            data as AgentManageReponseEntityListProductSkus);
+      case AgentManageReponseEntityListProductFileJsonObj:
+        return agentManageReponseEntityListProductFileJsonObjToJson(
+            data as AgentManageReponseEntityListProductFileJsonObj);
       case GetMyCardResponseData:
         return getMyCardResponseDataToJson(data as GetMyCardResponseData);
       case GetMyCardResponseDataGroupList:
@@ -805,6 +995,71 @@ class JsonConvert<T> {
     if (type == (CityEntity).toString()) {
       return CityEntity().fromJson(json);
     }
+    if (type == (BrowseRecordsResponseEntity).toString()) {
+      return BrowseRecordsResponseEntity().fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseList).toString()) {
+      return BrowseRecordsResponseList().fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseListOrderEvent).toString()) {
+      return BrowseRecordsResponseListOrderEvent().fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseListOrderEventMerchant).toString()) {
+      return BrowseRecordsResponseListOrderEventMerchant().fromJson(json);
+    }
+    if (type ==
+        (BrowseRecordsResponseListOrderEventMerchantMerchantCity).toString()) {
+      return BrowseRecordsResponseListOrderEventMerchantMerchantCity()
+          .fromJson(json);
+    }
+    if (type ==
+        (BrowseRecordsResponseListOrderEventMerchantMerchantProvince)
+            .toString()) {
+      return BrowseRecordsResponseListOrderEventMerchantMerchantProvince()
+          .fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseListOrderEventProduct).toString()) {
+      return BrowseRecordsResponseListOrderEventProduct().fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseListOrderEventProductStore).toString()) {
+      return BrowseRecordsResponseListOrderEventProductStore().fromJson(json);
+    }
+    if (type ==
+        (BrowseRecordsResponseListOrderEventProductStoreMerchantCity)
+            .toString()) {
+      return BrowseRecordsResponseListOrderEventProductStoreMerchantCity()
+          .fromJson(json);
+    }
+    if (type ==
+        (BrowseRecordsResponseListOrderEventProductStoreMerchantProvince)
+            .toString()) {
+      return BrowseRecordsResponseListOrderEventProductStoreMerchantProvince()
+          .fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseListOrderEventProductSkus).toString()) {
+      return BrowseRecordsResponseListOrderEventProductSkus().fromJson(json);
+    }
+    if (type ==
+        (BrowseRecordsResponseListOrderEventProductFileJsonObj).toString()) {
+      return BrowseRecordsResponseListOrderEventProductFileJsonObj()
+          .fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseListOrderEventOnshelf).toString()) {
+      return BrowseRecordsResponseListOrderEventOnshelf().fromJson(json);
+    }
+    if (type ==
+        (BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus).toString()) {
+      return BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus()
+          .fromJson(json);
+    }
+    if (type ==
+        (BrowseRecordsResponseListOrderEventOriginalEventProducts).toString()) {
+      return BrowseRecordsResponseListOrderEventOriginalEventProducts()
+          .fromJson(json);
+    }
+    if (type == (BrowseRecordsResponseListOrderEventFileJsonObj).toString()) {
+      return BrowseRecordsResponseListOrderEventFileJsonObj().fromJson(json);
+    }
     if (type == (CustomerClerkListModelEntity).toString()) {
       return CustomerClerkListModelEntity().fromJson(json);
     }
@@ -816,6 +1071,9 @@ class JsonConvert<T> {
     }
     if (type == (GetProductListRequestEntity).toString()) {
       return GetProductListRequestEntity().fromJson(json);
+    }
+    if (type == (OverviewUserResponseEntity).toString()) {
+      return OverviewUserResponseEntity().fromJson(json);
     }
     if (type == (GetConfigResponseData).toString()) {
       return GetConfigResponseData().fromJson(json);
@@ -1023,8 +1281,49 @@ class JsonConvert<T> {
     if (type == (GetAdvertListResponseData).toString()) {
       return GetAdvertListResponseData().fromJson(json);
     }
+    if (type == (TagTreeEntity).toString()) {
+      return TagTreeEntity().fromJson(json);
+    }
+    if (type == (TagTreeSubs).toString()) {
+      return TagTreeSubs().fromJson(json);
+    }
+    if (type == (TagTreeSubsIcons).toString()) {
+      return TagTreeSubsIcons().fromJson(json);
+    }
+    if (type == (TagTreeSubsSubs).toString()) {
+      return TagTreeSubsSubs().fromJson(json);
+    }
+    if (type == (TagTreeSubsSubsIcons).toString()) {
+      return TagTreeSubsSubsIcons().fromJson(json);
+    }
     if (type == (DelCardSignatureResponseEntity).toString()) {
       return DelCardSignatureResponseEntity().fromJson(json);
+    }
+    if (type == (AgentManageReponseEntityEntity).toString()) {
+      return AgentManageReponseEntityEntity().fromJson(json);
+    }
+    if (type == (AgentManageReponseEntityList).toString()) {
+      return AgentManageReponseEntityList().fromJson(json);
+    }
+    if (type == (AgentManageReponseEntityListAgent).toString()) {
+      return AgentManageReponseEntityListAgent().fromJson(json);
+    }
+    if (type == (AgentManageReponseEntityListProduct).toString()) {
+      return AgentManageReponseEntityListProduct().fromJson(json);
+    }
+    if (type == (AgentManageReponseEntityListProductStore).toString()) {
+      return AgentManageReponseEntityListProductStore().fromJson(json);
+    }
+    if (type ==
+        (AgentManageReponseEntityListProductStoreMerchantCity).toString()) {
+      return AgentManageReponseEntityListProductStoreMerchantCity()
+          .fromJson(json);
+    }
+    if (type == (AgentManageReponseEntityListProductSkus).toString()) {
+      return AgentManageReponseEntityListProductSkus().fromJson(json);
+    }
+    if (type == (AgentManageReponseEntityListProductFileJsonObj).toString()) {
+      return AgentManageReponseEntityListProductFileJsonObj().fromJson(json);
     }
     if (type == (GetMyCardResponseData).toString()) {
       return GetMyCardResponseData().fromJson(json);
@@ -1195,6 +1494,113 @@ class JsonConvert<T> {
       return data.map<CityEntity>((e) => CityEntity().fromJson(e)).toList()
           as M;
     }
+    if (<BrowseRecordsResponseEntity>[] is M) {
+      return data
+          .map<BrowseRecordsResponseEntity>(
+              (e) => BrowseRecordsResponseEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseList>[] is M) {
+      return data
+          .map<BrowseRecordsResponseList>(
+              (e) => BrowseRecordsResponseList().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEvent>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEvent>(
+              (e) => BrowseRecordsResponseListOrderEvent().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventMerchant>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventMerchant>(
+              (e) => BrowseRecordsResponseListOrderEventMerchant().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventMerchantMerchantCity>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventMerchantMerchantCity>((e) =>
+              BrowseRecordsResponseListOrderEventMerchantMerchantCity()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventMerchantMerchantProvince>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventMerchantMerchantProvince>(
+              (e) =>
+                  BrowseRecordsResponseListOrderEventMerchantMerchantProvince()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventProduct>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventProduct>(
+              (e) => BrowseRecordsResponseListOrderEventProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventProductStore>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventProductStore>((e) =>
+              BrowseRecordsResponseListOrderEventProductStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventProductStoreMerchantCity>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventProductStoreMerchantCity>(
+              (e) =>
+                  BrowseRecordsResponseListOrderEventProductStoreMerchantCity()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventProductStoreMerchantProvince>[]
+        is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventProductStoreMerchantProvince>(
+              (e) =>
+                  BrowseRecordsResponseListOrderEventProductStoreMerchantProvince()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventProductSkus>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventProductSkus>((e) =>
+              BrowseRecordsResponseListOrderEventProductSkus().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventProductFileJsonObj>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventProductFileJsonObj>((e) =>
+              BrowseRecordsResponseListOrderEventProductFileJsonObj()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventOnshelf>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventOnshelf>(
+              (e) => BrowseRecordsResponseListOrderEventOnshelf().fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus>((e) =>
+              BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventOriginalEventProducts>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventOriginalEventProducts>((e) =>
+              BrowseRecordsResponseListOrderEventOriginalEventProducts()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<BrowseRecordsResponseListOrderEventFileJsonObj>[] is M) {
+      return data
+          .map<BrowseRecordsResponseListOrderEventFileJsonObj>((e) =>
+              BrowseRecordsResponseListOrderEventFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
     if (<CustomerClerkListModelEntity>[] is M) {
       return data
           .map<CustomerClerkListModelEntity>(
@@ -1216,6 +1622,12 @@ class JsonConvert<T> {
       return data
           .map<GetProductListRequestEntity>(
               (e) => GetProductListRequestEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OverviewUserResponseEntity>[] is M) {
+      return data
+          .map<OverviewUserResponseEntity>(
+              (e) => OverviewUserResponseEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetConfigResponseData>[] is M) {
@@ -1611,10 +2023,83 @@ class JsonConvert<T> {
               (e) => GetAdvertListResponseData().fromJson(e))
           .toList() as M;
     }
+    if (<TagTreeEntity>[] is M) {
+      return data
+          .map<TagTreeEntity>((e) => TagTreeEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<TagTreeSubs>[] is M) {
+      return data.map<TagTreeSubs>((e) => TagTreeSubs().fromJson(e)).toList()
+          as M;
+    }
+    if (<TagTreeSubsIcons>[] is M) {
+      return data
+          .map<TagTreeSubsIcons>((e) => TagTreeSubsIcons().fromJson(e))
+          .toList() as M;
+    }
+    if (<TagTreeSubsSubs>[] is M) {
+      return data
+          .map<TagTreeSubsSubs>((e) => TagTreeSubsSubs().fromJson(e))
+          .toList() as M;
+    }
+    if (<TagTreeSubsSubsIcons>[] is M) {
+      return data
+          .map<TagTreeSubsSubsIcons>((e) => TagTreeSubsSubsIcons().fromJson(e))
+          .toList() as M;
+    }
     if (<DelCardSignatureResponseEntity>[] is M) {
       return data
           .map<DelCardSignatureResponseEntity>(
               (e) => DelCardSignatureResponseEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityEntity>[] is M) {
+      return data
+          .map<AgentManageReponseEntityEntity>(
+              (e) => AgentManageReponseEntityEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityList>[] is M) {
+      return data
+          .map<AgentManageReponseEntityList>(
+              (e) => AgentManageReponseEntityList().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityListAgent>[] is M) {
+      return data
+          .map<AgentManageReponseEntityListAgent>(
+              (e) => AgentManageReponseEntityListAgent().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityListProduct>[] is M) {
+      return data
+          .map<AgentManageReponseEntityListProduct>(
+              (e) => AgentManageReponseEntityListProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityListProductStore>[] is M) {
+      return data
+          .map<AgentManageReponseEntityListProductStore>(
+              (e) => AgentManageReponseEntityListProductStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityListProductStoreMerchantCity>[] is M) {
+      return data
+          .map<AgentManageReponseEntityListProductStoreMerchantCity>((e) =>
+              AgentManageReponseEntityListProductStoreMerchantCity()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityListProductSkus>[] is M) {
+      return data
+          .map<AgentManageReponseEntityListProductSkus>(
+              (e) => AgentManageReponseEntityListProductSkus().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgentManageReponseEntityListProductFileJsonObj>[] is M) {
+      return data
+          .map<AgentManageReponseEntityListProductFileJsonObj>((e) =>
+              AgentManageReponseEntityListProductFileJsonObj().fromJson(e))
           .toList() as M;
     }
     if (<GetMyCardResponseData>[] is M) {

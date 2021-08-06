@@ -2,7 +2,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -170,7 +169,7 @@ class SignInPhonePage extends GetView<SignController> {
                         Padding(
                           padding: const EdgeInsets.only(top: 16),
                           child: DSTouchable(
-                            onPress: registerPage,
+                            onPress: signOut,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: <Widget>[
@@ -181,7 +180,7 @@ class SignInPhonePage extends GetView<SignController> {
                                   padding: const EdgeInsets.only(left: 8),
                                   child: DSText(
                                       style: TextStyle(color: DSColors.blue),
-                                      data: "立即注册"),
+                                      data: "立即注册(暂时用来注销)"),
                                 )
                               ],
                             ),
@@ -194,23 +193,6 @@ class SignInPhonePage extends GetView<SignController> {
               ],
             ),
           ),
-          Positioned(
-              bottom: 160,
-              child: Center(
-                child: Column(
-                  children: <Widget>[
-                    DSTouchable(
-                      onPress: signOut,
-                      child: DSText(
-                          style: TextStyle(
-                            color: DSColors.black,
-                            fontSize: CustomTheme.fontSize15,
-                          ),
-                          data: '退出登录'),
-                    )
-                  ],
-                ),
-              )),
           Positioned(
               bottom: 34,
               child: Center(

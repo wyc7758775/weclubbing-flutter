@@ -3,8 +3,11 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -187,5 +190,86 @@ mixin UserService {
       );
     }
     return result;
+  }
+
+  ///获取标签树 rootCode根节点编号
+  //merchant所有类型都显示
+  // 标杆商家
+  // rootCode=benchmarkingMerchant
+  // 货源广场
+  // rootCode=productMerchant
+  // mainStoreCode=总店编码
+  // 企业招聘
+  // rootCode=recruitMerchantTree
+  // 合伙人招聘
+  // rootCode=staffingMerchant
+  // 浏览记录
+  // productBrowsingHistory
+  Future<TagTreeEntity> getTag(String rootCode) async {
+    late TagTreeEntity data;
+    try {
+      if (userInfo.id != null) {
+        final _result = await _userRepository.getTagTree(
+            rootCode: rootCode, userId: userInfo.id!);
+        data = _result.data!;
+      }
+    } catch (e) {
+      e.printInfo();
+    }
+    return data;
+  }
+
+  ///获取用户浏览记录
+  Future<BrowseRecordsResponseEntity> getUserBrowseRecord(
+      String catalog, String pageIndex) async {
+    late BrowseRecordsResponseEntity browse;
+    try {
+      if (userInfo.id != null) {
+        final _result = await _userRepository.getBrowseRecordLists(
+            userId: userInfo.id!,
+            catalog: catalog,
+            pageIndex: pageIndex,
+            pageLimit: '10');
+        if (_result.data != null) {
+          browse = _result.data!;
+        } else {
+          browse = BrowseRecordsResponseEntity();
+        }
+      }
+    } catch (e) {
+      e.printInfo();
+    }
+    return browse;
+  }
+
+  ///清除用户浏览记录
+  Future<bool> clearUserBrowseRecord() async {
+    try {
+      if (userInfo.id != null) {
+        final _result = await _userRepository.clearBrowRecord(
+            recordType: '0', userId: userInfo.id!);
+        if (_result.result) {
+          return true;
+        }
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return false;
+  }
+
+  /// 获取雷达数据
+  Future<OverviewUserResponseEntity?> getOverviewByMerchantCode(
+      {String? userId}) async {
+    try {
+      final _result = await _userRepository.getOverview(
+          merchantCode: userInfo.merchantCode ?? '', userId: userId);
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return null;
   }
 }
