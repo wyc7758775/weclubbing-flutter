@@ -104,25 +104,23 @@ mixin UserService {
 
   ///我的收藏
   //type不传查全部 企业：company，商品：event,资讯：article，动态：news
-  Future<List<MyCollectionResponseList>> getCollection([
+  Future<MyCollectionResponseEntity> getCollection([
     String? type,
     String? keyword,
-    String? pageIndex,
+    int? pageIndex,
     String? pageLimit,
   ]) async {
-    late List<MyCollectionResponseList> list;
+    MyCollectionResponseEntity entity = MyCollectionResponseEntity();
     try {
       final _result = await _userRepository.getMyCollection(
-          type, keyword, pageIndex, pageLimit);
-      if (_result.data!.xList.isNotEmpty) {
-        list = _result.data!.xList;
-      } else {
-        list = <MyCollectionResponseList>[];
+          type, keyword, pageIndex.toString(), pageLimit);
+      if (_result.isDataValid) {
+        entity = _result.data!;
       }
     } catch (e) {
       e.printError();
     }
-    return list;
+    return entity;
   }
 
   /// 添加收藏

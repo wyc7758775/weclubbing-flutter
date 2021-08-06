@@ -51,8 +51,11 @@ class _CollectionState extends State<Collection>
 
   Future<void> _loadData({bool isRefresh = false}) async {
     if (isRefresh) {
-      _collectionController.pageIndex = "1";
+      _collectionController.pageIndex = 1;
+    } else {
+      _collectionController.pageIndex++;
     }
+    await _collectionController.getCollectionList();
     // await _collectionController.getData();
   }
 
@@ -80,22 +83,27 @@ class _CollectionState extends State<Collection>
                   removeBottom: true,
                   context: context,
                   child: Obx(
-                    () => ListView.builder(
-                      itemCount: _collectionController.dataList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return CollectionItem(
-                            delBack: () {
-                              _collectionController.deleteCollection(index);
-                            },
-                            onChange: (bool check) {
-                              if (check) {
-                                _collectionController.selectItem(index);
-                              } else {
-                                _collectionController.unSelectItem(index);
-                              }
-                            },
-                            itemInfo: _collectionController.dataList[index]);
-                      },
+                    () => EasyRefresh(
+                      onRefresh: _refresh,
+                      onLoad: _loadData,
+                      controller: _collectionController.easyRefreshController,
+                      child: ListView.builder(
+                        itemCount: _collectionController.dataList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return CollectionItem(
+                              delBack: () {
+                                _collectionController.deleteCollection(index);
+                              },
+                              onChange: (bool check) {
+                                if (check) {
+                                  _collectionController.selectItem(index);
+                                } else {
+                                  _collectionController.unSelectItem(index);
+                                }
+                              },
+                              itemInfo: _collectionController.dataList[index]);
+                        },
+                      ),
                     ),
                   ),
                 ),
