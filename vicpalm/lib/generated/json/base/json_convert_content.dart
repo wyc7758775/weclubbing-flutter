@@ -47,6 +47,8 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_m
 import 'package:com_weclubbing_vicpalm/generated/json/agent_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/logistics_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_browse_by_clerkId_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_browse_by_clerkId_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_product_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
@@ -290,6 +292,12 @@ class JsonConvert<T> {
         return logisticsEntityFromJson(data as LogisticsEntity, json) as T;
       case LogisticsList:
         return logisticsListFromJson(data as LogisticsList, json) as T;
+      case GetBrowseByClerkIdResponseEntity:
+        return getBrowseByClerkIdResponseEntityFromJson(
+            data as GetBrowseByClerkIdResponseEntity, json) as T;
+      case GetBrowseByClerkIdResponseData:
+        return getBrowseByClerkIdResponseDataFromJson(
+            data as GetBrowseByClerkIdResponseData, json) as T;
       case GetProductListResponseData:
         return getProductListResponseDataFromJson(
             data as GetProductListResponseData, json) as T;
@@ -726,6 +734,12 @@ class JsonConvert<T> {
         return logisticsEntityToJson(data as LogisticsEntity);
       case LogisticsList:
         return logisticsListToJson(data as LogisticsList);
+      case GetBrowseByClerkIdResponseEntity:
+        return getBrowseByClerkIdResponseEntityToJson(
+            data as GetBrowseByClerkIdResponseEntity);
+      case GetBrowseByClerkIdResponseData:
+        return getBrowseByClerkIdResponseDataToJson(
+            data as GetBrowseByClerkIdResponseData);
       case GetProductListResponseData:
         return getProductListResponseDataToJson(
             data as GetProductListResponseData);
@@ -1170,6 +1184,12 @@ class JsonConvert<T> {
     }
     if (type == (LogisticsList).toString()) {
       return LogisticsList().fromJson(json);
+    }
+    if (type == (GetBrowseByClerkIdResponseEntity).toString()) {
+      return GetBrowseByClerkIdResponseEntity().fromJson(json);
+    }
+    if (type == (GetBrowseByClerkIdResponseData).toString()) {
+      return GetBrowseByClerkIdResponseData().fromJson(json);
     }
     if (type == (GetProductListResponseData).toString()) {
       return GetProductListResponseData().fromJson(json);
@@ -1806,6 +1826,18 @@ class JsonConvert<T> {
     if (<LogisticsList>[] is M) {
       return data
           .map<LogisticsList>((e) => LogisticsList().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetBrowseByClerkIdResponseEntity>[] is M) {
+      return data
+          .map<GetBrowseByClerkIdResponseEntity>(
+              (e) => GetBrowseByClerkIdResponseEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetBrowseByClerkIdResponseData>[] is M) {
+      return data
+          .map<GetBrowseByClerkIdResponseData>(
+              (e) => GetBrowseByClerkIdResponseData().fromJson(e))
           .toList() as M;
     }
     if (<GetProductListResponseData>[] is M) {

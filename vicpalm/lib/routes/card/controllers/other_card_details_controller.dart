@@ -76,4 +76,7 @@ class OtherCardDetailsController extends GetxController with CardService {
       );
     }
   }
+
+  ///
+  Future<void> getBrowseByClerkIds() async {}
 }

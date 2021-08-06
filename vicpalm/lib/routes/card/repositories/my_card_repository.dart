@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_browse_by_clerkId_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_signature_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
@@ -111,5 +112,13 @@ abstract class MyCardApis {
 
     /// 路径
     @Query("url") required String url,
+  });
+
+  /// 获取前10个浏览用户
+  @GET("/remote/biz/clerkbrowsingrel/getRecordsByClerkId")
+  Future<ApiClientResult<List<GetBrowseByClerkIdResponseData>>>
+      getBrowseByClerkId({
+    /// 名片ID
+    @Query("clerkId") required String clerkId,
   });
 }

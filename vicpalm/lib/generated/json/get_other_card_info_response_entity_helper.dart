@@ -150,7 +150,7 @@ getOtherCardInfoResponseDataFromJson(
         .cast<String>();
   }
   if (json['signature'] != null) {
-    data.signature = json['signature'];
+    data.signature = json['signature'].toString();
   }
   if (json['styleId'] != null) {
     data.styleId = json['styleId'].toString();
@@ -162,16 +162,16 @@ getOtherCardInfoResponseDataFromJson(
     data.pendantUrl = json['pendantUrl'];
   }
   if (json['bgskinUrl'] != null) {
-    data.bgskinUrl = json['bgskinUrl'];
+    data.bgskinUrl = json['bgskinUrl'].toString();
   }
   if (json['clerkskinUrl'] != null) {
     data.clerkskinUrl = json['clerkskinUrl'];
   }
   if (json['boxUrl'] != null) {
-    data.boxUrl = json['boxUrl'];
+    data.boxUrl = json['boxUrl'].toString();
   }
   if (json['imgUrl'] != null) {
-    data.imgUrl = json['imgUrl'];
+    data.imgUrl = json['imgUrl'].toString();
   }
   if (json['bgmUrl'] != null) {
     data.bgmUrl = json['bgmUrl'];

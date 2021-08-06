@@ -151,13 +151,15 @@ class _FestivalPageState extends State<FestivalPage>
           ),
           borderRadius: BorderRadius.circular(100),
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(100),
-          child: Image.network(
-            _otherCardDetailsController.otherCardDetails.headimg ?? "",
-            width: 80,
-            height: 80,
-            fit: BoxFit.fill,
+        child: Obx(
+          () => ClipRRect(
+            borderRadius: BorderRadius.circular(100),
+            child: Image.network(
+              _otherCardDetailsController.otherCardDetails.headimg ?? "",
+              width: 80,
+              height: 80,
+              fit: BoxFit.fill,
+            ),
           ),
         ),
       ),
@@ -293,240 +295,269 @@ class _FestivalPageState extends State<FestivalPage>
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          image: DecorationImage(
-            image: NetworkImage(CardCommon.imgUrlOne),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: appBar = AppBar(
-            elevation: 0,
-            backgroundColor: Colors.transparent,
-            title: const Text(
-              "智能名片",
-              style: TextStyle(
-                fontSize: 16,
+      child: Obx(
+        () => Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            image: DecorationImage(
+              image: NetworkImage(
+                _otherCardDetailsController.otherCardDetails.bgskinUrl ?? "",
               ),
+              fit: BoxFit.cover,
             ),
-            actions: [
-              GestureDetector(
-                onTap: () {},
-                child: Container(
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.only(
-                    right: 16,
-                  ),
-                  child: DSTouchable(
-                    onPress: handleEditOrDelete,
-                    child: DSText(
-                      data: "编辑/删除",
-                      style: TextStyle(
-                        color: DSColors.white,
+          ),
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: appBar = AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              title: const Text(
+                "智能名片",
+                style: TextStyle(
+                  fontSize: 16,
+                ),
+              ),
+              actions: [
+                GestureDetector(
+                  onTap: () {},
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.only(
+                      right: 16,
+                    ),
+                    child: DSTouchable(
+                      onPress: handleEditOrDelete,
+                      child: DSText(
+                        data: "编辑/删除",
+                        style: TextStyle(
+                          color: DSColors.white,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          body: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                transformMethodView(
-                  animation: _animation.value,
-                  widget: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width - 40,
-                        height: MediaQuery.of(context).size.height -
-                            MediaQueryData.fromWindow(window).padding.top -
-                            MediaQueryData.fromWindow(window).padding.bottom -
-                            appBar.preferredSize.height -
-                            110,
-                        color: Colors.white,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          alignment: Alignment.center,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 50),
-                              child: Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          DSText(
-                                            data: _otherCardDetailsController
-                                                .otherCardDetails.name,
-                                            style: TextStyle(
-                                              fontSize: 20,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          DSText(
-                                            data: _otherCardDetailsController
-                                                .otherCardDetails.position,
-                                          ),
-                                        ],
-                                      ),
-                                      Padding(
-                                        padding: EdgeInsets.only(
-                                          top: 10,
-                                        ),
-                                        child: DSText(
-                                          data: _otherCardDetailsController
-                                              .otherCardDetails.merchantName,
-                                          style: TextStyle(
-                                            color: Colors.blue,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Image.network(
-                                    CardCommon.imgUrlTwo,
-                                    width:
-                                        MediaQuery.of(context).size.width - 200,
-                                    height:
-                                        MediaQuery.of(context).size.width - 200,
-                                    fit: BoxFit.fill,
-                                  ),
-                                  const Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 15,
-                                    ),
-                                    child: DSText(
-                                      data:
-                                          "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
-                                      maxLines: 2,
-                                      style: TextStyle(
-                                        height: 2,
-                                      ),
-                                    ),
-                                  ),
-                                  pressFlipView(),
-                                ],
-                              ),
-                            ),
-                            avatarView(),
-                          ],
-                        ),
-                      ),
-                      iconView(),
-                    ],
-                  ),
-                ),
-                transformMethodView(
-                  animation: _animation1.value,
-                  widget: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width - 40,
-                        height: MediaQuery.of(context).size.height -
-                            MediaQueryData.fromWindow(window).padding.top -
-                            MediaQueryData.fromWindow(window).padding.bottom -
-                            appBar.preferredSize.height -
-                            110,
-                        color: Colors.white,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          alignment: Alignment.center,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 50),
-                              child: Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          DSText(
-                                            data: _otherCardDetailsController
-                                                .otherCardDetails.name,
-                                            style: TextStyle(
-                                              fontSize: 20,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          DSText(
-                                              data: _otherCardDetailsController
-                                                  .otherCardDetails.position),
-                                        ],
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          top: 10,
-                                        ),
-                                        child: DSText(
-                                          data: _otherCardDetailsController
-                                              .otherCardDetails.merchantName,
-                                          style: TextStyle(
-                                            color: DSColors.blue,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  listItemView(
-                                      title: "电话",
-                                      text: _otherCardDetailsController
-                                          .otherCardDetails.phone),
-                                  listItemView(
-                                      title: "微信",
-                                      text: _otherCardDetailsController
-                                          .otherCardDetails.wx),
-                                  listItemView(
-                                      title: "地址",
-                                      text: _otherCardDetailsController
-                                          .otherCardDetails.merchantAddr),
-                                  listItemView(
-                                      title: "签名",
-                                      text:
-                                          "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
-                                  pressFlipView(),
-                                ],
-                              ),
-                            ),
-                            avatarView(),
-                          ],
-                        ),
-                      ),
-                      iconView(),
-                    ],
-                  ),
-                ),
-                const Positioned(
-                  top: 0,
-                  right: 20,
-                  child: PlayMusicItemPage(),
-                ),
               ],
+            ),
+            body: SizedBox(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  transformMethodView(
+                    animation: _animation.value,
+                    widget: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: MediaQuery.of(context).size.width - 40,
+                          height: MediaQuery.of(context).size.height -
+                              MediaQueryData.fromWindow(window).padding.top -
+                              MediaQueryData.fromWindow(window).padding.bottom -
+                              appBar.preferredSize.height -
+                              110,
+                          decoration: BoxDecoration(
+                            // color: Colors.white,
+                            image: DecorationImage(
+                              image: NetworkImage(
+                                _otherCardDetailsController
+                                        .otherCardDetails.boxUrl ??
+                                    "",
+                              ),
+                              fit: BoxFit.fitHeight,
+                            ),
+                          ),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            alignment: Alignment.center,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 50),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            DSText(
+                                              data: _otherCardDetailsController
+                                                  .otherCardDetails.name,
+                                              style: TextStyle(
+                                                fontSize: 20,
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            DSText(
+                                              data: _otherCardDetailsController
+                                                  .otherCardDetails.position,
+                                            ),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                            top: 10,
+                                          ),
+                                          child: DSText(
+                                            data: _otherCardDetailsController
+                                                .otherCardDetails.merchantName,
+                                            style: TextStyle(
+                                              color: Colors.blue,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Image.network(
+                                      _otherCardDetailsController
+                                              .otherCardDetails.imgUrl ??
+                                          CardCommon.imgUrlTwo,
+                                      width: MediaQuery.of(context).size.width -
+                                          200,
+                                      height:
+                                          MediaQuery.of(context).size.width -
+                                              200,
+                                      fit: BoxFit.fill,
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 15,
+                                      ),
+                                      child: DSText(
+                                        data:
+                                            "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
+                                        maxLines: 2,
+                                        style: TextStyle(
+                                          height: 2,
+                                        ),
+                                      ),
+                                    ),
+                                    pressFlipView(),
+                                  ],
+                                ),
+                              ),
+                              avatarView(),
+                            ],
+                          ),
+                        ),
+                        iconView(),
+                      ],
+                    ),
+                  ),
+                  transformMethodView(
+                    animation: _animation1.value,
+                    widget: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: MediaQuery.of(context).size.width - 40,
+                          height: MediaQuery.of(context).size.height -
+                              MediaQueryData.fromWindow(window).padding.top -
+                              MediaQueryData.fromWindow(window).padding.bottom -
+                              appBar.preferredSize.height -
+                              110,
+                          decoration: BoxDecoration(
+                            // color: Colors.green,
+                            image: DecorationImage(
+                              image: NetworkImage(
+                                _otherCardDetailsController
+                                        .otherCardDetails.boxUrl ??
+                                    "",
+                              ),
+                              fit: BoxFit.fitHeight,
+                            ),
+                          ),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            alignment: Alignment.center,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 50),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            DSText(
+                                              data: _otherCardDetailsController
+                                                  .otherCardDetails.name,
+                                              style: TextStyle(
+                                                fontSize: 20,
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            DSText(
+                                                data:
+                                                    _otherCardDetailsController
+                                                        .otherCardDetails
+                                                        .position),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 10,
+                                          ),
+                                          child: DSText(
+                                            data: _otherCardDetailsController
+                                                .otherCardDetails.merchantName,
+                                            style: TextStyle(
+                                              color: DSColors.blue,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    listItemView(
+                                        title: "电话",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails.phone),
+                                    listItemView(
+                                        title: "微信",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails.wx),
+                                    listItemView(
+                                        title: "地址",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails.merchantAddr),
+                                    listItemView(
+                                        title: "签名",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails.signature),
+                                    pressFlipView(),
+                                  ],
+                                ),
+                              ),
+                              avatarView(),
+                            ],
+                          ),
+                        ),
+                        iconView(),
+                      ],
+                    ),
+                  ),
+                  const Positioned(
+                    top: 0,
+                    right: 20,
+                    child: PlayMusicItemPage(),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

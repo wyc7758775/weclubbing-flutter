@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_browse_by_clerkId_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_other_card_info_response_entity.dart';
@@ -128,6 +129,28 @@ mixin CardService {
       );
     }
 
+    return null;
+  }
+
+  /// 获取前10个浏览用户
+  Future<List<GetBrowseByClerkIdResponseData>?> getBrowseByClerkId({
+    required String clerkId,
+  }) async {
+    try {
+      final _result = await _myCardRepository.getBrowseByClerkId(
+        clerkId: clerkId,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getBrowseByClerkId',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
     return null;
   }
 }
