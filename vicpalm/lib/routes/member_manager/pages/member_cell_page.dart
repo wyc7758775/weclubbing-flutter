@@ -1,10 +1,14 @@
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 //定义枚举类型
 enum MemberType {
-  Merchant, CareerPartner,SharesPartner,Agent,Customer
+  Merchant, CareerPartner,SharesPartner,Agent,CustomerMerchant,CustomerClerk
 }
 
 ///
@@ -19,9 +23,13 @@ class MemberCell extends StatelessWidget {
   final double borderRadius;
 
   ///
+  final dynamic itemModel;
+
+  ///
   MemberCell(
       {Key? key,
       required this.memberType,
+        required this.itemModel,
       required this.cell_index,
       required this.borderRadius})
       : super(key: key);
@@ -67,11 +75,11 @@ class MemberCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return layoutCell(context,memberType,cell_index,borderRadius);
+    return layoutCell(context,memberType,cell_index,itemModel,borderRadius);
   }
 
   ///绘制cell
-  Widget layoutCell(BuildContext context,MemberType cellType,int cellIndex,double cellBorderRadius){
+  Widget layoutCell(BuildContext context,MemberType cellType,int cellIndex,dynamic model,double cellBorderRadius){
     return Container(
 
       width: MediaQuery.of(context).size.width-24,
@@ -103,12 +111,16 @@ class MemberCell extends StatelessWidget {
               Container(width: 60,padding: EdgeInsets.only(left: 12,top: 12),child: Stack(children: [
                 Positioned(
                     bottom: 0,
-                    child: Image.asset('assets/images/ic_launcher_ios.jpg',width: 48,height: 48,)),
+                    child:ClipRRect(
+                        borderRadius: BorderRadius.circular(24.0),//弧度
+                        child: Image.network((model is MemberListModelList)?model.headImg.toString():(model is AgentListModelList)?model.headImg.toString():model.customerHeadimg.toString(),scale: 1.0,width: 48,height: 48,))
+                ),// Image.asset('assets/images/ic_launcher_ios.jpg',width: 48,height: 48,)),
                 // SizedBox(width: 10,),
                 Positioned(
 
                   bottom: 0,
-                  child: Container(alignment: Alignment.center,width: cellIndex>2?0:48,height: cellIndex>2?0:20,decoration: BoxDecoration(
+                  child: Container(alignment: Alignment.center,width: cellIndex>2?0:48,height: cellIndex>2?0:20,
+                      decoration: BoxDecoration(
                       color:cell_index>0?Color(0xff5ABDFF):Color(0xff2E6DFF) , // 底色
                       border: Border.all(
                         color: Color(0xff2E6DFF), //边框颜色
@@ -140,10 +152,10 @@ class MemberCell extends StatelessWidget {
 
                     Container(child: Row(children: [
                       Container(constraints: BoxConstraints(
-                        maxWidth: cellType==MemberType.Customer?MediaQuery.of(context).size.width-48-48-8*2-40:MediaQuery.of(context).size.width-48-48-8*3-40-90,
-                      ),child: DSText(data: "天天咖啡店天天咖啡店天天咖啡店天天咖啡店",overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
-                      SizedBox(width: cellType==MemberType.Customer?0:8,),
-                      Container(width: cellType==MemberType.Customer?0:90,height:cellType==MemberType.Customer?0:18,child: DSText(data: "13898765432",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
+                        maxWidth: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?MediaQuery.of(context).size.width-48-48-8*2-40:MediaQuery.of(context).size.width-48-48-8*3-40-90,
+                      ),child: DSText(data: (model is AgentListModelList)?model.merchantName:((model is CustomerMerchantListModelList)?model.customer:((model is CustomerClerkListModelList)?model.customer:((model is MemberListModelList)?model.name:""))),overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
+                      SizedBox(width: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?0:8,),
+                      Container(width: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?0:90,height:(memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?0:18,child: DSText(data: model.phone.toString(),style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
                     ],),),
                     Container(width: 40,
                         child: Row(
@@ -153,10 +165,10 @@ class MemberCell extends StatelessWidget {
                   ],),
                 SizedBox(height: 4,),
                 Container(decoration: BoxDecoration(
-                    color: cellType==MemberType.Customer?Colors.white:cellType==MemberType.Agent?Color(0xff2E6DFF):cellType==MemberType.SharesPartner?Color(0xff5ABDFF):Color(0xff2E6DFF), // 底色
+                    color: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?Colors.white:cellType==MemberType.Agent?Color(0xff2E6DFF):cellType==MemberType.SharesPartner?Color(0xff5ABDFF):Color(0xff2E6DFF), // 底色
                     border: Border.all(
                       color: const Color(0xffffffff), //边框颜色
-                      width: cellType==MemberType.Customer?0:0.5, //边框宽度
+                      width: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?0:0.5, //边框宽度
                     ), // 边色与边宽度
                     borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
                     //borderRadius: BorderRadius.only(
@@ -168,7 +180,7 @@ class MemberCell extends StatelessWidget {
                       spreadRadius: 0, //阴影浓度
                     ),
                     ]
-                ),alignment: cellType==MemberType.Customer?Alignment.centerLeft:Alignment.center,width:cellType==MemberType.Customer?100:cellType==MemberType.Agent?48:72,height:20 ,child: DSText(data: cellType==MemberType.Customer?"手机号码***":cellType==MemberType.Agent?"代理商":cellType==MemberType.SharesPartner?"共享合伙人":"事业合伙人",style:TextStyle(color: cellType==MemberType.Customer?Color(0xff27292B):Color(0xffffffff),fontSize: cellType==MemberType.Customer?13:12),textAlign: TextAlign.left))
+                ),alignment: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?Alignment.centerLeft:Alignment.center,width:(memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?100:cellType==MemberType.Agent?48:72,height:20 ,child: DSText(data: (memberType==MemberType.CustomerMerchant)?(model as CustomerMerchantListModelList).phone:(memberType==MemberType.CustomerClerk)?(model as CustomerClerkListModelList).phone:cellType==MemberType.Agent?"代理商":cellType==MemberType.SharesPartner?"共享合伙人":"事业合伙人",style:TextStyle(color: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?Color(0xff27292B):Color(0xffffffff),fontSize: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?13:12),textAlign: TextAlign.left))
               ],),))
             ],
             ),
@@ -211,12 +223,12 @@ class MemberCell extends StatelessWidget {
                   width: (cellType==MemberType.SharesPartner||cellType==MemberType.Merchant)?(MediaQuery.of(context).size.width-44)/2:(MediaQuery.of(context).size.width-44)/3,
                   height: 50,
                   child: layoutItem(
-                      context, 0, cellType==MemberType.CareerPartner?cellItemListCareerPartner[3]:cellType==MemberType.Customer?cellItemListCustomer[3]:cellType==MemberType.Merchant?cellItemListMerchant[2]:cellItemListSharesPartner[2], this.cell_index.toString())),
+                      context, 0, cellType==MemberType.CareerPartner?cellItemListCareerPartner[3]:(memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?cellItemListCustomer[3]:cellType==MemberType.Merchant?cellItemListMerchant[2]:cellItemListSharesPartner[2], this.cell_index.toString())),
               Container(
                   width: (cellType==MemberType.SharesPartner||cellType==MemberType.Merchant)?(MediaQuery.of(context).size.width-44)/2:(MediaQuery.of(context).size.width-44)/3,
                   height: 50,
                   child: layoutItem(
-                      context, 0, cellType==MemberType.CareerPartner?cellItemListCareerPartner[4]:cellType==MemberType.Customer?cellItemListCustomer[4]:cellType==MemberType.SharesPartner?cellItemListSharesPartner[3]:"", cellType==MemberType.Merchant?"":this.cell_index.toString())),
+                      context, 0, cellType==MemberType.CareerPartner?cellItemListCareerPartner[4]:(memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?cellItemListCustomer[4]:cellType==MemberType.SharesPartner?cellItemListSharesPartner[3]:"", cellType==MemberType.Merchant?"":this.cell_index.toString())),
               if (cellType==MemberType.SharesPartner||cellType==MemberType.Merchant) Container(width: 0,height: 0,) else Container(
                   width: (MediaQuery.of(context).size.width-44)/3,
                   height: 50,
