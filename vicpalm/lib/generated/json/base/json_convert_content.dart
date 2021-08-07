@@ -81,6 +81,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_resp
 import 'package:com_weclubbing_vicpalm/generated/json/get_my_card_elite_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_rsa_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/management_sas_reponse_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_clerk_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
@@ -361,6 +363,8 @@ class JsonConvert<T> {
 				return getMyCardEliteResponseEntityFromJson(data as GetMyCardEliteResponseEntity, json) as T;
 			case GetRsaResponseData:
 				return getRsaResponseDataFromJson(data as GetRsaResponseData, json) as T;
+			case ManagementSasReponseEntity:
+				return managementSasReponseEntityFromJson(data as ManagementSasReponseEntity, json) as T;
 			case CustomerClerkListModelEntity:
 				return customerClerkListModelEntityFromJson(data as CustomerClerkListModelEntity, json) as T;
 			case CustomerClerkListModelList:
@@ -672,6 +676,8 @@ class JsonConvert<T> {
 				return getMyCardEliteResponseEntityToJson(data as GetMyCardEliteResponseEntity);
 			case GetRsaResponseData:
 				return getRsaResponseDataToJson(data as GetRsaResponseData);
+			case ManagementSasReponseEntity:
+				return managementSasReponseEntityToJson(data as ManagementSasReponseEntity);
 			case CustomerClerkListModelEntity:
 				return customerClerkListModelEntityToJson(data as CustomerClerkListModelEntity);
 			case CustomerClerkListModelList:
@@ -1105,6 +1111,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetRsaResponseData).toString()){
 			return GetRsaResponseData().fromJson(json);
+		}
+		if(type == (ManagementSasReponseEntity).toString()){
+			return ManagementSasReponseEntity().fromJson(json);
 		}
 		if(type == (CustomerClerkListModelEntity).toString()){
 			return CustomerClerkListModelEntity().fromJson(json);
@@ -1570,6 +1579,9 @@ class JsonConvert<T> {
 		}
 		if(<GetRsaResponseData>[] is M){
 			return data.map<GetRsaResponseData>((e) => GetRsaResponseData().fromJson(e)).toList() as M;
+		}
+		if(<ManagementSasReponseEntity>[] is M){
+			return data.map<ManagementSasReponseEntity>((e) => ManagementSasReponseEntity().fromJson(e)).toList() as M;
 		}
 		if(<CustomerClerkListModelEntity>[] is M){
 			return data.map<CustomerClerkListModelEntity>((e) => CustomerClerkListModelEntity().fromJson(e)).toList() as M;

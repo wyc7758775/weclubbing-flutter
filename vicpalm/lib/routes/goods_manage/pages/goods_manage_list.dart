@@ -234,14 +234,20 @@ class _GoodsManageListState extends State<GoodsManageList>
         type: DSButtonType.primary,
         onPress: () {},
       );
+    } else if (widget.goodsListType == '货源管理') {
+      finalButtonWidget = DSButton(
+        size: DSButtonSize.large,
+        text: "新建货源",
+        type: DSButtonType.primary,
+        onPress: () {},
+      );
     }
-
     return Positioned(
         bottom: 0,
         left: 0,
         child: Container(
           color: DSColors.black12,
-          padding: EdgeInsets.fromLTRB(16, 12, 16, safeBottom + 12),
+          padding: EdgeInsets.fromLTRB(16, 12, 16, safeBottom),
           width: MediaQuery.of(context).size.width,
           child: finalButtonWidget,
         ));

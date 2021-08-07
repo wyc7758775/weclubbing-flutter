@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 商品管理
 @GetXRouteGetPage(
@@ -18,43 +19,58 @@ class GoodsManagePage extends GetView<dynamic> {
       text: "代理商品",
     ),
   ];
+
+  /// 当前页面的路由
+  late String _currentPageType = '商品管理';
+
   @override
   Widget build(BuildContext context) {
+    _currentPageType = Get.parameters["pageType"] ?? '商品管理';
+
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         backgroundColor: DSColors.color_F8,
-        appBar: AppBar(
-          elevation: 0,
-          backgroundColor: DSColors.white,
-          centerTitle: true,
-          leading: BackButton(
-            color: DSColors.color_27292B,
-          ),
-          title: PreferredSize(
-            preferredSize: const Size.fromHeight(48),
-            child: Padding(
-              // color: Colors.red,
-              padding: const EdgeInsets.all(0),
-              child: TabBar(
-                tabs: _appBarList,
-                isScrollable: true,
-                labelColor: DSColors.primaryColor,
-                indicatorColor: DSColors.primaryColor,
-                indicatorPadding: const EdgeInsets.symmetric(horizontal: 16),
-                unselectedLabelColor: DSColors.black,
+        appBar: _currentPageType == '货源管理'
+            ? AppBar(
+                backgroundColor: DSColors.white,
+                leading: BackButton(
+                  color: DSColors.color_27292B,
+                ),
+                title: DSText(
+                  data: _currentPageType,
+                ))
+            : AppBar(
+                backgroundColor: DSColors.white,
+                centerTitle: true,
+                leading: BackButton(
+                  color: DSColors.color_27292B,
+                ),
+                title: PreferredSize(
+                  preferredSize: const Size.fromHeight(48),
+                  child: TabBar(
+                    tabs: _appBarList,
+                    isScrollable: true,
+                    labelColor: DSColors.primaryColor,
+                    indicatorColor: DSColors.primaryColor,
+                    indicatorPadding:
+                        const EdgeInsets.symmetric(horizontal: 16),
+                    unselectedLabelColor: DSColors.black,
+                  ),
+                ),
               ),
-            ),
-          ),
-        ),
-        body: const TabBarView(children: [
-          GoodsManageList(
-            goodsListType: '自卖列表',
-          ),
-          GoodsManageList(
-            goodsListType: '代理列表',
-          ),
-        ]),
+        body: _currentPageType == '货源管理'
+            ? const GoodsManageList(
+                goodsListType: '货源管理',
+              )
+            : const TabBarView(children: [
+                GoodsManageList(
+                  goodsListType: '自卖列表',
+                ),
+                GoodsManageList(
+                  goodsListType: '代理列表',
+                ),
+              ]),
       ),
     );
   }
