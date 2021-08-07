@@ -93,9 +93,6 @@ class UserCollectionController extends GetxController with UserService {
   Future<void> getCollectionList() async {
     String temp = "";
     switch (_typeIndex.value) {
-      case 0:
-        _dataList();
-        break;
       case 1:
         temp = 'company';
         break;
