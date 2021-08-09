@@ -13,21 +13,72 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/services/customer_m
 
 /// 控制器
 class MemberManagerController extends GetxController with ClerkService,AgentListModelService,CustomerClerkListModelService,CustomerMerchantListModelService  {
+
+  // final clerkList = [MemberListModelList()].obs;
+  final clerkList = <MemberListModelList>[].obs;
+  final agentList = <AgentListModelList>[].obs;
+  final customerMerchantList = <CustomerMerchantListModelList>[].obs;
+  final customerClerkList = <CustomerClerkListModelList>[].obs;
+
   /// 构造
   MemberManagerController();
 
   /// 获取合伙人列表
-  Future<ApiClientResult<MemberListModelEntity>> getClerkListWith(
-      String merchantCode,
-      String orderBy,
-      String orderValue,
-      String role,
-      String index,
-      String limit,
-      String parentUserId) async {
+  Future<ApiClientResult<MemberListModelEntity>> getClerkListWithAll(
+      {String merchantCode = "",
+      String orderBy = "",
+      String orderValue = "",
+      String role = "",
+      int index = 1,
+      int limit = 10,
+      String parentUserId = ""}) async {
     try {
-      final result = await getClerkList(merchantCode:merchantCode, orderBy:orderBy, orderValue:orderValue, role:role, index:index, limit:limit, parentUserId:parentUserId);
+      final result = await getClerkListAll(merchantCode:merchantCode, orderBy:orderBy, orderValue:orderValue, role:role, index:index, limit:limit);
       print(result.toJson());
+      ApiClientResult<MemberListModelEntity> model = result;
+      MemberListModelEntity entity = model.data!;
+      print("model"+model.resultCode!);
+      print("MemberListModelEntity"+ (entity.xList!.length > 0 ? entity.xList![0].addr! : "MemberListModelEntity"));
+      if (entity.xList!.length > 0){
+        clerkList.clear();
+        clerkList.addAll(entity.xList!);
+        print("clerkList"+clerkList.toString());
+      }
+
+      return result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        '合伙人列表',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return ApiClientResult<MemberListModelEntity>();
+  }
+
+  /// 获取合伙人列表
+  Future<ApiClientResult<MemberListModelEntity>> getClerkListWith(
+      {String merchantCode = "",
+        String orderBy = "",
+        String orderValue = "",
+        String role = "",
+        int index = 1,
+        int limit = 10,
+        String parentUserId = ""}) async {
+    try {
+      final result = await getClerkList(merchantCode:merchantCode, orderBy:orderBy, orderValue:orderValue, role:role, index:index, limit:limit,parentUserId: parentUserId);
+      print(result.toJson());
+      ApiClientResult<MemberListModelEntity> model = result;
+      MemberListModelEntity entity = model.data!;
+      print("model"+model.resultCode!);
+      print("MemberListModelEntity"+ (entity.xList!.length > 0 ? entity.xList![0].addr! : "MemberListModelEntity"));
+      if (entity.xList!.length > 0){
+        clerkList.clear();
+        clerkList.addAll(entity.xList!);
+        print("clerkList"+clerkList.toString());
+      }
+
       return result;
     } catch (error, stackTrace) {
       Logger().debug(
@@ -45,11 +96,25 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       String merchantCode,
       String orderBy,
       String orderValue,
-      String index,
-      String limit) async {
+      int index,
+      int limit) async {
     try {
       final result = await getAgentListModel_service(merchantCode:merchantCode, orderBy:orderBy, orderValue:orderValue, index:index, limit:limit);
       print(""+result.toJson().toString());
+
+      ApiClientResult<AgentListModelEntity> model = result;
+      AgentListModelEntity entity = model.data!;
+      print("model"+model.resultCode!);
+      print("AgentListModelEntity"+ (entity.xList!.length > 0 ? entity.xList![0].address! : "AgentListModelEntity"));
+      if (entity.xList!.length > 0){
+        agentList.clear();
+        agentList.addAll(entity.xList!);
+        print("agentList"+agentList.toString()+agentList.length.toString());
+        for(int i = 0 ; i < agentList.length ; i++){
+          print(agentList[i].merchantName);
+        }
+      }
+
       return result;
     } catch (error, stackTrace) {
       Logger().debug(
@@ -72,7 +137,24 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       String limit) async {
     try {
       final result = await getCustomerMerchantListModel_service(merchantCode:merchantCode, orderBy:orderBy, orderValue:orderValue, index:index, limit:limit);
-      print(""+result.toJson().toString());
+      print("商家客户列表"+result.toJson().toString());
+      ApiClientResult<CustomerMerchantListModelEntity> model = result;
+      // Loggerist<CustomerMerchantListModelList> = model.data
+      CustomerMerchantListModelEntity entity = model.data!;
+      print("model"+model.resultCode!);
+      print("商家客户列表"+entity.xList![0].addr!);
+
+
+     if (entity.xList!.length > 0){
+        customerMerchantList.clear();
+        customerMerchantList.addAll(entity.xList!);
+        print("agentList"+customerMerchantList.toString()+customerMerchantList.length.toString());
+        for(int i = 0 ; i < customerMerchantList.length ; i++){
+          print(customerMerchantList[i].customer);
+        }
+      }
+
+
       return result;
     } catch (error, stackTrace) {
       Logger().debug(
@@ -96,7 +178,20 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       ) async {
     try {
       final result = await getCustomerClerkListModel_service(merchantCode: merchantCode,orderBy: orderBy,orderValue: orderValue,index: index,limit: limit,userId: userId);
-      print(""+result.toJson().toString());
+      print("合伙人客户列表"+result.toJson().toString());
+      ApiClientResult<CustomerClerkListModelEntity> model = result;
+      // Loggerist<CustomerMerchantListModelList> = model.data
+      CustomerClerkListModelEntity entity = model.data!;
+      print("model"+model.resultCode!);
+      print("合伙人客户列表"+entity.xList![0].addr!);
+      if (entity.xList!.length > 0){
+        customerClerkList.clear();
+        customerClerkList.addAll(entity.xList!);
+        print("agentList"+customerClerkList.toString()+customerClerkList.length.toString());
+        for(int i = 0 ; i < customerClerkList.length ; i++){
+          print(customerClerkList[i].customer);
+        }
+      }
       return result;
     } catch (error, stackTrace) {
       Logger().debug(

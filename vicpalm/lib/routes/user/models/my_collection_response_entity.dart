@@ -16,7 +16,7 @@ class MyCollectionResponseEntity with JsonConvert<MyCollectionResponseEntity> {
 
   ///列表
   @JSONField(name: "list")
-  late List<MyCollectionResponseList> xList;
+  List<MyCollectionResponseList>? xList;
 
   ///页码
   late int index;
@@ -49,6 +49,9 @@ class MyCollectionResponseEntity with JsonConvert<MyCollectionResponseEntity> {
 
 ///内容列表
 class MyCollectionResponseList with JsonConvert<MyCollectionResponseList> {
+  ///是否选中
+  bool isChoose = false;
+
   // late dynamic id;
   ///code
   String? code;

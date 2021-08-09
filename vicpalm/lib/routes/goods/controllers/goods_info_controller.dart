@@ -157,9 +157,12 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   }
 
   /// 收藏
-  void collection(String contentCode) {
-    Get.find<UserCollectionController>()
+  Future<void> collection(String contentCode) async {
+    final _bool = await Get.find<UserCollectionController>()
         .addCollection(contentCode, CollectionType.event);
+    if (_bool) {
+      DSToast.show(text: '收藏成功');
+    }
     // Get.find<UserCollectionController>().cancelCollection(contentCode, CollectionType.event);
   }
 
@@ -168,7 +171,6 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
       String onshelfCode, int num) async {
     final bool value = await Get.find<ShoppingCartController>()
         .addShoppingCart(eventCode, skuProperties, onshelfCode, num);
-
     if (value) {
       DSToast.show(text: "添加成功");
     } else {
