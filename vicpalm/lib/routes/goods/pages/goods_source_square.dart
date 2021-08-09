@@ -307,7 +307,11 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
               crossAxisSpacing: 6,
             ),
             itemBuilder: (BuildContext context, int index) {
-              return const GoodsSourceItem();
+              return DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceDetails);
+                  },
+                  child: const GoodsSourceItem());
             },
           ),
         );
@@ -340,13 +344,13 @@ class GoodsSourceItem extends StatelessWidget {
                   borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(12),
                       topRight: Radius.circular(12)),
-                  child: Hero(
-                    tag: CardCommon.squareImage,
-                    child: Image.network(
-                      CardCommon.squareImage,
-                      fit: BoxFit.cover,
-                    ),
+                  // child: Hero(
+                  //   tag: CardCommon.squareImage,
+                  child: Image.network(
+                    CardCommon.squareImage,
+                    fit: BoxFit.cover,
                   ),
+                  // ),
                 ),
               ))
             ],

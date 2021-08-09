@@ -1,5 +1,14 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
+class CardDetailsResponseEntity with JsonConvert<CardDetailsResponseEntity> {
+  /// 名片详情
+  GetOtherCardInfoResponseData? cardDetails;
+
+  /// 获取前10名浏览数据
+  List<GetBrowseByClerkIdResponseData>? browseRecord;
+}
+
+/// 名片详情
 class GetOtherCardInfoResponseData
     with JsonConvert<GetOtherCardInfoResponseData> {
   String? id;
@@ -89,4 +98,19 @@ class GetOtherCardInfoResponseDataGroupList
     with JsonConvert<GetOtherCardInfoResponseDataGroupList> {
   String? groupId;
   String? groupName;
+}
+
+/// 获取前10位浏览记录
+class GetBrowseByClerkIdResponseData
+    with JsonConvert<GetBrowseByClerkIdResponseData> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? userId;
+  String? merchantCode;
+  int? clerkId;
+  dynamic? type;
+  dynamic? clerk;
+  bool? follow;
+  String? headimg;
 }
