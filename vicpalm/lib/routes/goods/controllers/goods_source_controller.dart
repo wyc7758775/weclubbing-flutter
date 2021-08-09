@@ -1,7 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_suorce_square_service.dart';
 
 /// 控制器
-class GoodsSourceDetailsController extends GetxController {
+class GoodsSourceDetailsController extends GetxController
+    with GoodsSourceSquareService {
   /// 初始化
   GoodsSourceDetailsController();
 
@@ -16,12 +19,13 @@ class GoodsSourceDetailsController extends GetxController {
   Future<void> init() async {}
 
   /// 获取货源商品数据
-  Future<String> getGoodsSourceDetailsByCode(String code) async {
-    await Future<dynamic>.delayed(
-      Duration.zero,
-    );
-
-    return "";
+  Future<GoodsSourceEntity> getGoodsSourceDetailsByCode(String code) async {
+    late GoodsSourceEntity _getProductInfo;
+    await Future<dynamic>.delayed(Duration.zero, () async {
+      //此处需要先处理好code   当前传入code为空
+      _getProductInfo = await getProductInfo('1635727141595109495');
+    });
+    return _getProductInfo;
   }
 
   /// 代理商品

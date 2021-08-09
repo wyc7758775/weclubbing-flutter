@@ -17,6 +17,7 @@ class _GoodsSourceSquareApis implements GoodsSourceSquareApis {
   Future<ApiClientResult<GoodsSourceSquareData>> getGoodsSpecList(
       {statuses,
       tagCodes,
+      storeCode,
       hidden,
       keyword,
       excludedTypeCodes,
@@ -28,6 +29,7 @@ class _GoodsSourceSquareApis implements GoodsSourceSquareApis {
     final queryParameters = <String, dynamic>{
       r'statuses': statuses,
       r'tagCodes': tagCodes,
+      r'storeCode': storeCode,
       r'hidden': hidden,
       r'keyword': keyword,
       r' excludedTypeCodes': excludedTypeCodes,
@@ -46,6 +48,22 @@ class _GoodsSourceSquareApis implements GoodsSourceSquareApis {
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value =
         ApiClientResult<GoodsSourceSquareData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<GoodsSourceEntity>> getProductInfo(productCode) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'productCode': productCode};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GoodsSourceEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/info',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<GoodsSourceEntity>.fromJson(_result.data!);
     return value;
   }
 

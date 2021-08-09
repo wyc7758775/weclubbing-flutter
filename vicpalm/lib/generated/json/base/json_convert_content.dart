@@ -69,6 +69,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_res
 import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/company_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/goods_source_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/agent_manage_reponse_entity_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
@@ -329,6 +331,20 @@ class JsonConvert<T> {
 				return companyInfoMerchantTemplateFromJson(data as CompanyInfoMerchantTemplate, json) as T;
 			case CompanyInfoMerchantTemplates:
 				return companyInfoMerchantTemplatesFromJson(data as CompanyInfoMerchantTemplates, json) as T;
+			case GoodsSourceEntity:
+				return goodsSourceEntityFromJson(data as GoodsSourceEntity, json) as T;
+			case GoodsSourceStore:
+				return goodsSourceStoreFromJson(data as GoodsSourceStore, json) as T;
+			case GoodsSourceStoreMerchantCity:
+				return goodsSourceStoreMerchantCityFromJson(data as GoodsSourceStoreMerchantCity, json) as T;
+			case GoodsSourceStoreMerchantProvince:
+				return goodsSourceStoreMerchantProvinceFromJson(data as GoodsSourceStoreMerchantProvince, json) as T;
+			case GoodsSourceSkus:
+				return goodsSourceSkusFromJson(data as GoodsSourceSkus, json) as T;
+			case GoodsSourceOrderLogisticsTemple:
+				return goodsSourceOrderLogisticsTempleFromJson(data as GoodsSourceOrderLogisticsTemple, json) as T;
+			case GoodsSourceFileJsonObj:
+				return goodsSourceFileJsonObjFromJson(data as GoodsSourceFileJsonObj, json) as T;
 			case AgentManageReponseEntityEntity:
 				return agentManageReponseEntityEntityFromJson(data as AgentManageReponseEntityEntity, json) as T;
 			case AgentManageReponseEntityList:
@@ -724,6 +740,20 @@ class JsonConvert<T> {
 				return companyInfoMerchantTemplateToJson(data as CompanyInfoMerchantTemplate);
 			case CompanyInfoMerchantTemplates:
 				return companyInfoMerchantTemplatesToJson(data as CompanyInfoMerchantTemplates);
+			case GoodsSourceEntity:
+				return goodsSourceEntityToJson(data as GoodsSourceEntity);
+			case GoodsSourceStore:
+				return goodsSourceStoreToJson(data as GoodsSourceStore);
+			case GoodsSourceStoreMerchantCity:
+				return goodsSourceStoreMerchantCityToJson(data as GoodsSourceStoreMerchantCity);
+			case GoodsSourceStoreMerchantProvince:
+				return goodsSourceStoreMerchantProvinceToJson(data as GoodsSourceStoreMerchantProvince);
+			case GoodsSourceSkus:
+				return goodsSourceSkusToJson(data as GoodsSourceSkus);
+			case GoodsSourceOrderLogisticsTemple:
+				return goodsSourceOrderLogisticsTempleToJson(data as GoodsSourceOrderLogisticsTemple);
+			case GoodsSourceFileJsonObj:
+				return goodsSourceFileJsonObjToJson(data as GoodsSourceFileJsonObj);
 			case AgentManageReponseEntityEntity:
 				return agentManageReponseEntityEntityToJson(data as AgentManageReponseEntityEntity);
 			case AgentManageReponseEntityList:
@@ -1217,6 +1247,27 @@ class JsonConvert<T> {
 		}
 		if(type == (CompanyInfoMerchantTemplates).toString()){
 			return CompanyInfoMerchantTemplates().fromJson(json);
+		}
+		if(type == (GoodsSourceEntity).toString()){
+			return GoodsSourceEntity().fromJson(json);
+		}
+		if(type == (GoodsSourceStore).toString()){
+			return GoodsSourceStore().fromJson(json);
+		}
+		if(type == (GoodsSourceStoreMerchantCity).toString()){
+			return GoodsSourceStoreMerchantCity().fromJson(json);
+		}
+		if(type == (GoodsSourceStoreMerchantProvince).toString()){
+			return GoodsSourceStoreMerchantProvince().fromJson(json);
+		}
+		if(type == (GoodsSourceSkus).toString()){
+			return GoodsSourceSkus().fromJson(json);
+		}
+		if(type == (GoodsSourceOrderLogisticsTemple).toString()){
+			return GoodsSourceOrderLogisticsTemple().fromJson(json);
+		}
+		if(type == (GoodsSourceFileJsonObj).toString()){
+			return GoodsSourceFileJsonObj().fromJson(json);
 		}
 		if(type == (AgentManageReponseEntityEntity).toString()){
 			return AgentManageReponseEntityEntity().fromJson(json);
@@ -1808,6 +1859,27 @@ class JsonConvert<T> {
 		}
 		if(<CompanyInfoMerchantTemplates>[] is M){
 			return data.map<CompanyInfoMerchantTemplates>((e) => CompanyInfoMerchantTemplates().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceEntity>[] is M){
+			return data.map<GoodsSourceEntity>((e) => GoodsSourceEntity().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceStore>[] is M){
+			return data.map<GoodsSourceStore>((e) => GoodsSourceStore().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceStoreMerchantCity>[] is M){
+			return data.map<GoodsSourceStoreMerchantCity>((e) => GoodsSourceStoreMerchantCity().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceStoreMerchantProvince>[] is M){
+			return data.map<GoodsSourceStoreMerchantProvince>((e) => GoodsSourceStoreMerchantProvince().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceSkus>[] is M){
+			return data.map<GoodsSourceSkus>((e) => GoodsSourceSkus().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceOrderLogisticsTemple>[] is M){
+			return data.map<GoodsSourceOrderLogisticsTemple>((e) => GoodsSourceOrderLogisticsTemple().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceFileJsonObj>[] is M){
+			return data.map<GoodsSourceFileJsonObj>((e) => GoodsSourceFileJsonObj().fromJson(e)).toList() as M;
 		}
 		if(<AgentManageReponseEntityEntity>[] is M){
 			return data.map<AgentManageReponseEntityEntity>((e) => AgentManageReponseEntityEntity().fromJson(e)).toList() as M;
