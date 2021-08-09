@@ -152,15 +152,25 @@ class _FestivalPageState extends State<FestivalPage>
           borderRadius: BorderRadius.circular(100),
         ),
         child: Obx(
-          () => ClipRRect(
-            borderRadius: BorderRadius.circular(100),
-            child: Image.network(
-              _otherCardDetailsController.otherCardDetails.headimg ?? "",
-              width: 80,
-              height: 80,
-              fit: BoxFit.fill,
-            ),
-          ),
+          () {
+            if (_otherCardDetailsController
+                    .otherCardDetails.cardDetails?.headimg !=
+                null) {
+              return ClipRRect(
+                borderRadius: BorderRadius.circular(100),
+                child: Image.network(
+                  _otherCardDetailsController
+                          .otherCardDetails.cardDetails?.headimg ??
+                      "",
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit.fill,
+                ),
+              );
+            } else {
+              return Container();
+            }
+          },
         ),
       ),
     );
@@ -225,7 +235,8 @@ class _FestivalPageState extends State<FestivalPage>
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 ${_otherCardDetailsController.otherCardDetails.phone}',
+          name:
+              '呼叫 ${_otherCardDetailsController.otherCardDetails.cardDetails?.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -301,7 +312,9 @@ class _FestivalPageState extends State<FestivalPage>
             color: Colors.white,
             image: DecorationImage(
               image: NetworkImage(
-                _otherCardDetailsController.otherCardDetails.bgskinUrl ?? "",
+                _otherCardDetailsController
+                        .otherCardDetails.cardDetails?.bgskinUrl ??
+                    "",
               ),
               fit: BoxFit.cover,
             ),
@@ -361,7 +374,7 @@ class _FestivalPageState extends State<FestivalPage>
                             image: DecorationImage(
                               image: NetworkImage(
                                 _otherCardDetailsController
-                                        .otherCardDetails.boxUrl ??
+                                        .otherCardDetails.cardDetails?.boxUrl ??
                                     "",
                               ),
                               fit: BoxFit.fitHeight,
@@ -387,7 +400,9 @@ class _FestivalPageState extends State<FestivalPage>
                                           children: [
                                             DSText(
                                               data: _otherCardDetailsController
-                                                  .otherCardDetails.name,
+                                                  .otherCardDetails
+                                                  .cardDetails
+                                                  ?.name,
                                               style: TextStyle(
                                                 fontSize: 20,
                                               ),
@@ -397,7 +412,9 @@ class _FestivalPageState extends State<FestivalPage>
                                             ),
                                             DSText(
                                               data: _otherCardDetailsController
-                                                  .otherCardDetails.position,
+                                                  .otherCardDetails
+                                                  .cardDetails
+                                                  ?.position,
                                             ),
                                           ],
                                         ),
@@ -407,7 +424,9 @@ class _FestivalPageState extends State<FestivalPage>
                                           ),
                                           child: DSText(
                                             data: _otherCardDetailsController
-                                                .otherCardDetails.merchantName,
+                                                .otherCardDetails
+                                                .cardDetails
+                                                ?.merchantName,
                                             style: TextStyle(
                                               color: Colors.blue,
                                             ),
@@ -417,7 +436,9 @@ class _FestivalPageState extends State<FestivalPage>
                                     ),
                                     Image.network(
                                       _otherCardDetailsController
-                                              .otherCardDetails.imgUrl ??
+                                              .otherCardDetails
+                                              .cardDetails
+                                              ?.imgUrl ??
                                           CardCommon.imgUrlTwo,
                                       width: MediaQuery.of(context).size.width -
                                           200,
@@ -468,7 +489,7 @@ class _FestivalPageState extends State<FestivalPage>
                             image: DecorationImage(
                               image: NetworkImage(
                                 _otherCardDetailsController
-                                        .otherCardDetails.boxUrl ??
+                                        .otherCardDetails.cardDetails?.boxUrl ??
                                     "",
                               ),
                               fit: BoxFit.fitHeight,
@@ -494,7 +515,9 @@ class _FestivalPageState extends State<FestivalPage>
                                           children: [
                                             DSText(
                                               data: _otherCardDetailsController
-                                                  .otherCardDetails.name,
+                                                  .otherCardDetails
+                                                  .cardDetails
+                                                  ?.name,
                                               style: TextStyle(
                                                 fontSize: 20,
                                               ),
@@ -506,7 +529,8 @@ class _FestivalPageState extends State<FestivalPage>
                                                 data:
                                                     _otherCardDetailsController
                                                         .otherCardDetails
-                                                        .position),
+                                                        .cardDetails
+                                                        ?.position),
                                           ],
                                         ),
                                         Padding(
@@ -515,7 +539,9 @@ class _FestivalPageState extends State<FestivalPage>
                                           ),
                                           child: DSText(
                                             data: _otherCardDetailsController
-                                                .otherCardDetails.merchantName,
+                                                .otherCardDetails
+                                                .cardDetails
+                                                ?.merchantName,
                                             style: TextStyle(
                                               color: DSColors.blue,
                                             ),
@@ -526,19 +552,25 @@ class _FestivalPageState extends State<FestivalPage>
                                     listItemView(
                                         title: "电话",
                                         text: _otherCardDetailsController
-                                            .otherCardDetails.phone),
+                                            .otherCardDetails
+                                            .cardDetails
+                                            ?.phone),
                                     listItemView(
                                         title: "微信",
                                         text: _otherCardDetailsController
-                                            .otherCardDetails.wx),
+                                            .otherCardDetails.cardDetails?.wx),
                                     listItemView(
                                         title: "地址",
                                         text: _otherCardDetailsController
-                                            .otherCardDetails.merchantAddr),
+                                            .otherCardDetails
+                                            .cardDetails
+                                            ?.merchantAddr),
                                     listItemView(
                                         title: "签名",
                                         text: _otherCardDetailsController
-                                            .otherCardDetails.signature),
+                                            .otherCardDetails
+                                            .cardDetails
+                                            ?.signature),
                                     pressFlipView(),
                                   ],
                                 ),
