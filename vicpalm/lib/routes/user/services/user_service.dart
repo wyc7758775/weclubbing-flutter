@@ -213,6 +213,8 @@ mixin UserService {
         final _result = await _userRepository.getTagTree(
             rootCode: rootCode, userId: userInfo.id!);
         data = _result.data!;
+      } else {
+        data = TagTreeEntity();
       }
     } catch (e) {
       e.printInfo();
