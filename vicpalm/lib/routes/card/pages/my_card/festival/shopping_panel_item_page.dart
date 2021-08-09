@@ -1,5 +1,7 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -9,11 +11,39 @@ class ShoppingPanelItemPage extends StatelessWidget {
   /// 构造函数
   ShoppingPanelItemPage({
     Key? key,
+    required this.item,
     this.onItem,
   }) : super(key: key);
 
+  ///
+  final GetCardMallGoodsListResponseDataList item;
+
   /// item点击事件
   Function? onItem;
+
+  ///
+  Widget handleFileJson() {
+    if (item.fileJson != null) {
+      final Map<String, dynamic> result =
+          json.decode(item.fileJson!) as Map<String, dynamic>;
+
+      if (result["illustration"][0] != null) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Image.network(
+            result["illustration"][0].toString(),
+            width: 90,
+            height: 90,
+            fit: BoxFit.fill,
+          ),
+        );
+      } else {
+        return Container();
+      }
+    }
+
+    return Container();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,15 +57,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
         children: [
           Row(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(5),
-                child: Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: 90,
-                  height: 90,
-                  fit: BoxFit.fill,
-                ),
-              ),
+              handleFileJson(),
               Expanded(
                 child: Container(
                   height: 90,
@@ -49,10 +71,10 @@ class ShoppingPanelItemPage extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const DSText(
-                            data: "线上商城搭建线上商城搭建线上商城搭建线上商城搭建",
+                          DSText(
+                            data: item.title,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -61,7 +83,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
                             children: [
                               Flexible(
                                 child: DSText(
-                                  data: "200",
+                                  data: item.minPriceYuan,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     color: DSColors.red,
@@ -69,16 +91,16 @@ class ShoppingPanelItemPage extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const Flexible(
+                              Flexible(
                                 child: Padding(
-                                  padding: EdgeInsets.only(
+                                  padding: const EdgeInsets.only(
                                     left: 20,
                                     top: 2,
                                   ),
                                   child: DSText(
-                                    data: "0人已购",
+                                    data: "${item.total}人已购",
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontSize: 12,
                                       color: Colors.grey,
                                     ),

@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/placard_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/video_controller.dart';
 
 /// 绑定类
@@ -9,8 +10,9 @@ class AllDetailsBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.lazyPut<PlacardController>(() => PlacardController());
-    Get.lazyPut<VideoController>(() => VideoController());
+    // Get.lazyPut<PlacardController>(() => PlacardController());
+    // Get.lazyPut<VideoController>(() => VideoController());
     Get.lazyPut<OtherCardDetailsController>(() => OtherCardDetailsController());
+    Get.lazyPut<ShoppingPanelController>(() => ShoppingPanelController());
   }
 }

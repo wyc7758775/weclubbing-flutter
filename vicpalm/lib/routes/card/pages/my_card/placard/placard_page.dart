@@ -7,6 +7,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/placard_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
@@ -36,6 +38,8 @@ class _PlacardPageState extends State<PlacardPage> {
   final dynamic info = Get.arguments;
 
   final _placardController = Get.find<OtherCardDetailsController>();
+
+  final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   /// 编辑/删除
   final editOrDeleteList = <DSActionSheetItem>[
@@ -125,6 +129,25 @@ class _PlacardPageState extends State<PlacardPage> {
       onPhonePress: handlePhonePanel,
       onShareCard: () async {
         await cancel();
+      },
+    );
+  }
+
+  /// 处理商品弹出
+  void handleMallGoods() {
+    CustomizePopUpsPage.popUps(
+      safeAreaBottom: false,
+      builder: (DSOverlayFutureFunc cancel) {
+        return ClipRRect(
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(10),
+            topRight: Radius.circular(10),
+          ),
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height / 1.5,
+            child: const ShoppingPanelPage(),
+          ),
+        );
       },
     );
   }
@@ -400,20 +423,28 @@ class _PlacardPageState extends State<PlacardPage> {
                   ),
                 ),
               ),
-              Obx(() => _placardController.isShowMerchandiseItem
-                  ? Container(
-                      width: MediaQuery.of(context).size.width - 100,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: DSColors.white,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: const PlacardCommodityItem(),
-                    )
-                  : Container()),
+              Obx(() {
+                return _placardController.isShowMerchandiseItem &&
+                        _shoppingPanelController.cardMallGoodsList.isNotEmpty
+                    ? DSTouchable(
+                        onPress: handleMallGoods,
+                        child: Container(
+                          width: MediaQuery.of(context).size.width - 100,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
+                          decoration: BoxDecoration(
+                            color: DSColors.white,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: PlacardCommodityItem(
+                            item: _shoppingPanelController.cardMallGoodsList[0],
+                          ),
+                        ),
+                      )
+                    : Container();
+              }),
               // shareCardView(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

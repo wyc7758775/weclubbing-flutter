@@ -1,28 +1,62 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 /// create by 韦斌 on 2021/8/2 11:19
-/// 说明: 海报名片
+/// 说明: 海报名片-商品item
 class PlacardCommodityItem extends StatelessWidget {
   /// 构造函数
-  const PlacardCommodityItem({Key? key}) : super(key: key);
+  const PlacardCommodityItem({
+    Key? key,
+    this.item,
+  }) : super(key: key);
+
+  ///
+  final GetCardMallGoodsListResponseDataList? item;
+
+  ///
+  Widget handleFileJson() {
+    if (item?.fileJson != null) {
+      final Map<String, dynamic> result =
+          json.decode(item!.fileJson!) as Map<String, dynamic>;
+
+      if (result["illustration"][0] != null) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Image.network(
+            result["illustration"][0].toString(),
+            width: 90,
+            height: 90,
+            fit: BoxFit.fill,
+          ),
+        );
+      } else {
+        return Container();
+      }
+    }
+
+    return Container();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(5),
-            child: Image.network(
-              CardCommon.imgUrlOne,
-              width: 80,
-              height: 80,
-              fit: BoxFit.cover,
-            ),
-          ),
+          // ClipRRect(
+          //   borderRadius: BorderRadius.circular(5),
+          //   child: Image.network(
+          //     CardCommon.imgUrlOne,
+          //     width: 80,
+          //     height: 80,
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
+          handleFileJson(),
           Expanded(
             child: Container(
               padding: EdgeInsets.only(
@@ -34,7 +68,7 @@ class PlacardCommodityItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DSText(
-                    data: "商品标商品标商品标商品标商品标商品标商品标商品标商品标",
+                    data: item?.title,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 2,
                   ),
@@ -42,7 +76,7 @@ class PlacardCommodityItem extends StatelessWidget {
                     children: [
                       Flexible(
                         child: DSText(
-                          data: "¥ 3688",
+                          data: "¥ ${item?.minPriceYuan}",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: DSColors.red,
@@ -54,7 +88,7 @@ class PlacardCommodityItem extends StatelessWidget {
                           left: 7,
                         ),
                         child: DSText(
-                          data: "858人已购",
+                          data: "${item?.total}人已购",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: DSColors.color_9E,

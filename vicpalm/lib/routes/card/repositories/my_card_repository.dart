@@ -140,25 +140,25 @@ abstract class MyCardApis {
     /// 店铺编号
     @Query("storeCode") required String storeCode,
 
-    /// 品牌厂商编号
-    @Query("productStoreCode") required String productStoreCode,
-
-    /// 排除货源类型码
-    @Query("excludedProductTypeCodes") required String excludedProductTypeCodes,
-
-    /// 状态
-    @Query("statuses") required String statuses,
-
-    /// 分组编号
-    @Query("categoryCode") required String categoryCode,
-
-    /// 隐藏标识
-    @Query("hidden") required String hidden,
-
-    /// 顺序(desc:降序; asc:升序)
-    @Query("sortOrder") required String sortOrder,
-
-    /// 排序(id:id排序; time:时间; customize:商家后台自定义排序;
-    @Query("sortType") required String sortType,
+    // /// 品牌厂商编号
+    // @Query("productStoreCode") required String productStoreCode,
+    //
+    // /// 排除货源类型码
+    // @Query("excludedProductTypeCodes") required String excludedProductTypeCodes,
+    //
+    // /// 状态
+    // @Query("statuses") required String statuses,
+    //
+    // /// 分组编号
+    // @Query("categoryCode") required String categoryCode,
+    //
+    // /// 隐藏标识
+    // @Query("hidden") required String hidden,
+    //
+    // /// 顺序(desc:降序; asc:升序)
+    // @Query("sortOrder") required String sortOrder,
+    //
+    // /// 排序(id:id排序; time:时间; customize:商家后台自定义排序;
+    // @Query("sortType") required String sortType,
   });
 }

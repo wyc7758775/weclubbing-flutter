@@ -169,13 +169,13 @@ mixin CardService {
       final _result = await _myCardRepository.getFasteventInrewardPage(
         page: page,
         storeCode: storeCode,
-        productStoreCode: productStoreCode!,
-        excludedProductTypeCodes: excludedProductTypeCodes!,
-        statuses: statuses!,
-        categoryCode: categoryCode!,
-        hidden: hidden!,
-        sortOrder: sortOrder!,
-        sortType: sortType!,
+        // productStoreCode: productStoreCode!,
+        // excludedProductTypeCodes: excludedProductTypeCodes!,
+        // statuses: statuses!,
+        // categoryCode: categoryCode!,
+        // hidden: hidden!,
+        // sortOrder: sortOrder!,
+        // sortType: sortType!,
       );
 
       if (_result.isDataValid) {

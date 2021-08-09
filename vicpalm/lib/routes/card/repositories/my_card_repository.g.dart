@@ -218,27 +218,11 @@ class _MyCardApis implements MyCardApis {
 
   @override
   Future<ApiClientResult<GetCardMallGoodsListResponseData>>
-      getFasteventInrewardPage(
-          {required page,
-          required storeCode,
-          required productStoreCode,
-          required excludedProductTypeCodes,
-          required statuses,
-          required categoryCode,
-          required hidden,
-          required sortOrder,
-          required sortType}) async {
+      getFasteventInrewardPage({required page, required storeCode}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'page': page,
-      r'storeCode': storeCode,
-      r'productStoreCode': productStoreCode,
-      r'excludedProductTypeCodes': excludedProductTypeCodes,
-      r'statuses': statuses,
-      r'categoryCode': categoryCode,
-      r'hidden': hidden,
-      r'sortOrder': sortOrder,
-      r'sortType': sortType
+      r'storeCode': storeCode
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(

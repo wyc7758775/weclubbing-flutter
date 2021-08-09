@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
@@ -11,6 +12,8 @@ import 'package:weclubbing_design/widgets/toast/toast.dart';
 class OtherCardDetailsController extends GetxController with CardService {
   /// 初始化
   OtherCardDetailsController();
+
+  // final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   /// 路由参数
   final info = (Get.arguments as GetMyCardResponseData).obs;
@@ -67,6 +70,12 @@ class OtherCardDetailsController extends GetxController with CardService {
     }
     try {
       final result = await getOtherCardInfo(id: info.value.id!);
+
+      if (info.value.merchantCode != null) {
+        await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
+          storeCode: info.value.merchantCode,
+        );
+      }
 
       if (result != null) {
         _otherCardDetails(result);

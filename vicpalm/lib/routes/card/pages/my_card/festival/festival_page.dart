@@ -6,8 +6,9 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/shopping_panel_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,8 @@ class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
   ///
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
+
+  final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   late AppBar appBar;
 
