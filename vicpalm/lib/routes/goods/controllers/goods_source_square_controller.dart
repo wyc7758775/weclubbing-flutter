@@ -1,10 +1,15 @@
-import 'dart:convert';
+import 'dart:io';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_suorce_square_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 /// 控制器
-class GoodsSourceSquareController extends GetxController {
+class GoodsSourceSquareController extends GetxController
+    with UserService, GoodsSourceSquareService {
   /// 初始化
   GoodsSourceSquareController();
 
@@ -18,24 +23,24 @@ class GoodsSourceSquareController extends GetxController {
   EasyRefreshController easyRefreshController = EasyRefreshController();
 
   /// tab数据
-  final _tabList = <String>[].obs;
+  final _tabList = <TagTreeSubs>[].obs;
 
   /// tab数据
-  List<String> get tabList => _tabList;
+  List<TagTreeSubs> get tabList => _tabList;
 
   /// tab数据
-  set tabList(List<String> value) {
+  set tabList(List<TagTreeSubs> value) {
     _tabList(value);
   }
 
-  /// 商品列表
-  final _dataList = <String>[].obs;
+  /// 货源列表数据
+  final _dataList = <GoodsSourceSquareRepositoryDataList>[].obs;
 
-  /// 商品列表
-  List<String> get dataList => _dataList;
+  /// 货源列表数据
+  List<GoodsSourceSquareRepositoryDataList> get dataList => _dataList;
 
-  /// 商品列表
-  set dataList(List<String> value) {
+  /// 货源列表数据
+  set dataList(List<GoodsSourceSquareRepositoryDataList> value) {
     _dataList(value);
   }
 
@@ -63,6 +68,17 @@ class GoodsSourceSquareController extends GetxController {
     _sortIndex(value);
   }
 
+  /// 搜索关键词
+  final _keyword = ''.obs;
+
+  /// 搜索关键词
+  String get keyword => _keyword.value;
+
+  /// 搜索关键词
+  set keyword(String value) {
+    _keyword(value);
+  }
+
   /// 页码
   int pageIndex = 1;
 
@@ -72,9 +88,12 @@ class GoodsSourceSquareController extends GetxController {
       const Duration(seconds: 1),
     );
     _tabList.clear();
-    for (int i = 0; i < 10; i++) {
-      _tabList.add("tab$i");
-    }
+    final tagTree = await getTag('productMerchant');
+    _tabList(tagTree.subs);
+    final all = TagTreeSubs();
+    all.name = '全部';
+    all.code = 'all';
+    _tabList.insert(0, all);
   }
 
   /// 获取商品数据
@@ -83,10 +102,38 @@ class GoodsSourceSquareController extends GetxController {
       _dataList.clear();
     }
 
-    Future<dynamic>.delayed(const Duration(seconds: 1), () {
-      for (int i = 0; i < 15; i++) {
-        _dataList.add(i.toString());
-      }
-    });
+    ///获取分类
+    String tagCodes = '';
+    // if (tabList[tabIndex].code == 'all') {
+    //   tagCodes = '';
+    // } else {
+    //   tagCodes = "['${tabList[tabIndex].code}']";
+    // }
+
+    late GoodsSourceSquareData goodsSourceSquareData;
+    // 苹果不展示虚拟商品
+    if (Platform.isIOS) {
+      goodsSourceSquareData = await getGoodsSpecList(
+        tagCodes: tagCodes,
+        keyword: keyword,
+        pageIndex: pageIndex.toString(),
+        statuses: '[1]', //状态
+        excludedTypeCodes: "['virtual']",
+        hidden: '0',
+        sortType: sortIndex == 0 ? 'time' : 'hot',
+      );
+    } else if (Platform.isAndroid) {
+      goodsSourceSquareData = await getGoodsSpecList(
+        tagCodes: tagCodes,
+        keyword: keyword,
+        pageIndex: pageIndex.toString(),
+        statuses: '[1]', //状态
+        sortType: sortIndex == 0 ? 'time' : 'hot',
+      );
+    }
+    _dataList.addAll(goodsSourceSquareData.xList);
+    if (goodsSourceSquareData.count == _dataList.length) {
+      easyRefreshController.finishLoad(noMore: true);
+    }
   }
 }

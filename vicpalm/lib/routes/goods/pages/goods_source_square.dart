@@ -241,7 +241,7 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
         },
         tabs: _controller.tabList.map((item) {
           return Tab(
-            text: item,
+            text: item.name,
           );
         }).toList(),
       ),
