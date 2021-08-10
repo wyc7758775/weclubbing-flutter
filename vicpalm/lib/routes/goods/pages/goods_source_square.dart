@@ -154,82 +154,87 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
 
   /// 广告
   Widget getAd() {
-    return Container(
-      color: DSColors.white,
-      padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
-      child: Column(
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Image.network(
-                    CardCommon.longImage,
-                    height: 100,
-                    fit: BoxFit.cover,
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceGuide);
+      },
+      child: Container(
+        color: DSColors.white,
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
+        child: Column(
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(12)),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Image.network(
+                      CardCommon.longImage,
+                      height: 100,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          SizedBox(
-            height: 35,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.all_inbox_outlined,
-                      size: 15,
-                      color: DSColors.black9,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    DSText(
-                      data: "发现好货/精准推荐",
-                      style: TextStyle(fontSize: 8, color: DSColors.black9),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.shield_outlined,
-                      size: 15,
-                      color: DSColors.black9,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    DSText(
-                      data: "品质精选/优质保证",
-                      style: TextStyle(fontSize: 8, color: DSColors.black9),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.show_chart,
-                      size: 15,
-                      color: DSColors.black9,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    DSText(
-                      data: "收益满满/代理赚钱",
-                      style: TextStyle(fontSize: 8, color: DSColors.black9),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          )
-        ],
+            SizedBox(
+              height: 35,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.all_inbox_outlined,
+                        size: 15,
+                        color: DSColors.black9,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      DSText(
+                        data: "发现好货/精准推荐",
+                        style: TextStyle(fontSize: 8, color: DSColors.black9),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.shield_outlined,
+                        size: 15,
+                        color: DSColors.black9,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      DSText(
+                        data: "品质精选/优质保证",
+                        style: TextStyle(fontSize: 8, color: DSColors.black9),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.show_chart,
+                        size: 15,
+                        color: DSColors.black9,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      DSText(
+                        data: "收益满满/代理赚钱",
+                        style: TextStyle(fontSize: 8, color: DSColors.black9),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
