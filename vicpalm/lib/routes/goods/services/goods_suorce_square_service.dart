@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/repositories/goods_source_square_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -165,6 +166,22 @@ mixin GoodsSourceSquareService {
       Logger().debug(e);
     }
     return _goodsSourceEntity;
+  }
+
+  ///获取货源销售情况
+  Future<ParamsEntity> getParams(String productCode) async {
+    late ParamsEntity _paramsEntity;
+    try {
+      final _result = await _goodsSourceSquareRepository.getParams(productCode);
+      if (_result.result && _result.data != null) {
+        _paramsEntity = _result.data!;
+      } else {
+        _paramsEntity = ParamsEntity();
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return _paramsEntity;
   }
 
   ///单货源代理

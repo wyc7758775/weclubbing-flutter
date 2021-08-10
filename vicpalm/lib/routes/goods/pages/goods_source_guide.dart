@@ -7,8 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_source_con
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/icon/icon.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsSourceGuide, binding: GoodsSourceDetailsBinding)
@@ -51,7 +50,7 @@ class GoodsSourceGuide extends GetView<GoodsSourceDetailsController> {
                 child: Container(
                   height: 30,
                   width: 30,
-                  color: const Color.fromARGB(155, 47, 45, 124),
+                  color: const Color.fromARGB(100, 175, 175, 175),
                   padding: const EdgeInsets.only(left: 8),
                   child: DSIcon(
                     icon: Icons.arrow_back_ios,

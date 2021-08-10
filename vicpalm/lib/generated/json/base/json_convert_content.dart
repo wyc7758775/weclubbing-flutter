@@ -119,6 +119,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response
 import 'package:com_weclubbing_vicpalm/generated/json/get_card_live_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/params_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/get_clerk_response_entity.dart';
@@ -509,6 +511,8 @@ class JsonConvert<T> {
 				return getCardLiveResponseDataFromJson(data as GetCardLiveResponseData, json) as T;
 			case GetSelfImInfoData:
 				return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;
+			case ParamsEntity:
+				return paramsEntityFromJson(data as ParamsEntity, json) as T;
 			case OrderInfoEntity:
 				return orderInfoEntityFromJson(data as OrderInfoEntity, json) as T;
 			case OrderInfoStore:
@@ -918,6 +922,8 @@ class JsonConvert<T> {
 				return getCardLiveResponseDataToJson(data as GetCardLiveResponseData);
 			case GetSelfImInfoData:
 				return getSelfImInfoDataToJson(data as GetSelfImInfoData);
+			case ParamsEntity:
+				return paramsEntityToJson(data as ParamsEntity);
 			case OrderInfoEntity:
 				return orderInfoEntityToJson(data as OrderInfoEntity);
 			case OrderInfoStore:
@@ -1514,6 +1520,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetSelfImInfoData).toString()){
 			return GetSelfImInfoData().fromJson(json);
+		}
+		if(type == (ParamsEntity).toString()){
+			return ParamsEntity().fromJson(json);
 		}
 		if(type == (OrderInfoEntity).toString()){
 			return OrderInfoEntity().fromJson(json);
@@ -2126,6 +2135,9 @@ class JsonConvert<T> {
 		}
 		if(<GetSelfImInfoData>[] is M){
 			return data.map<GetSelfImInfoData>((e) => GetSelfImInfoData().fromJson(e)).toList() as M;
+		}
+		if(<ParamsEntity>[] is M){
+			return data.map<ParamsEntity>((e) => ParamsEntity().fromJson(e)).toList() as M;
 		}
 		if(<OrderInfoEntity>[] is M){
 			return data.map<OrderInfoEntity>((e) => OrderInfoEntity().fromJson(e)).toList() as M;

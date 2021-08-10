@@ -68,6 +68,22 @@ class _GoodsSourceSquareApis implements GoodsSourceSquareApis {
   }
 
   @override
+  Future<ApiClientResult<ParamsEntity>> getParams(productCode) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'productCode': productCode};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<ParamsEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/getParams',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<ParamsEntity>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ApiClientResult<dynamic>> agentSupply(agentCode, productCode) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
