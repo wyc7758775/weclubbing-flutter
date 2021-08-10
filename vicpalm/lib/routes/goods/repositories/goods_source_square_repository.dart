@@ -59,4 +59,21 @@ abstract class GoodsSourceSquareApis {
     // 商品编号
     @Query("productCode") String? productCode,
   );
+
+  ///单货源代理
+  @POST("/order/product/agent/new")
+  Future<ApiClientResult> agentSupply(
+    // 代理人商铺code
+    @Query("agentCode") String agentCode,
+
+    // 货源code
+    @Query("productCode") String productCode,
+  );
+
+  ///整店货源代理
+  @POST("/order/product/agent/newAll")
+  Future<ApiClientResult> agentTheShop(
+    // 代理目标商铺code
+    @Query("storeCode") String storeCode,
+  );
 }

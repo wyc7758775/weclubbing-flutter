@@ -29,8 +29,14 @@ class GoodsSourceDetailsController extends GetxController
   }
 
   /// 代理商品
-  Future<void> sourceDelegate(String code) async {}
+  Future<void> sourceDelegate(String code) async {
+    // agentSupply('1635927134354104198');
+    agentSupply(code);
+  }
 
-  /// 代理整店
-  Future<void> sourceDelegateAll(String merchantCode) async {}
+  /// 代理整店 storeCode目标商铺code
+  Future<void> sourceDelegateAll(String storeCode) async {
+    // agentTheShop("1631727062519104758");
+    agentTheShop(storeCode);
+  }
 }
