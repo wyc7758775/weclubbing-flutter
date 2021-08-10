@@ -14,4 +14,7 @@ class GoodsPageKeys {
 
   /// 货源详情
   static const String goodsSourceDetails = "/goodsSourceDetails";
+
+  /// 货源引导页
+  static const String goodsSourceGuide = "/goodsSourceGuide";
 }
