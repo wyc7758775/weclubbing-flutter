@@ -1,13 +1,21 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/repositories/goods_source_square_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 ///货源广场数据层
 mixin GoodsSourceSquareService {
+  /// 货源商品池
+  final goodsSourceMap = <String, GoodsSourceEntity>{};
+
   ///用户控制器
   final _userController = Get.find<UserController>();
 
@@ -148,20 +156,92 @@ mixin GoodsSourceSquareService {
     return _goodSourceSquare;
   }
 
+  /// 从商品池获取货源商品
+  Future<GoodsSourceEntity?> getProductInfoFromCache(String productCode) async {
+    return goodsSourceMap[productCode];
+  }
+
   ///获取货源详情
-  Future<GoodsSourceEntity> getProductInfo(String productCode) async {
-    late GoodsSourceEntity _goodsSourceEntity;
+  Future<GoodsSourceEntity?> getProductInfo(String productCode) async {
+    GoodsSourceEntity? _goodsSourceEntity;
     try {
       final _result =
           await _goodsSourceSquareRepository.getProductInfo(productCode);
       if (_result.result && _result.data != null) {
-        _goodsSourceEntity = _result.data!;
-      } else {
-        _goodsSourceEntity = GoodsSourceEntity();
+        _goodsSourceEntity = _result.data;
+        goodsSourceMap[productCode] = _goodsSourceEntity!;
+        cacheGoodsSource();
       }
     } catch (e) {
       Logger().debug(e);
     }
     return _goodsSourceEntity;
+  }
+
+  /// 缓存货源商品
+  bool cacheGoodsSource() {
+    try {
+      final Map<String, String> save = {};
+      for (final String key in goodsSourceMap.keys) {
+        final GoodsSourceEntity info = goodsSourceMap[key]!;
+        final temp = info.toJson();
+        final String str = json.encode(temp);
+        save[key] = str;
+      }
+      final String jsonStr = json.encode(save);
+      return MMKVStorage().setString(
+        GoodsCacheKeys.goodsSourceCacheKey,
+        jsonStr,
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cacheGoodsSource',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
+    }
+  }
+
+  /// 读取缓存货源商品
+  bool getCacheGoodsSource() {
+    try {
+      final jsonString =
+          MMKVStorage().getString(GoodsCacheKeys.goodsSourceCacheKey);
+
+      if (jsonString == null) {
+        return false;
+      }
+
+      final Map<String, String> temp =
+          Map<String, String>.from(json.decode(jsonString) as Map);
+      for (final String key in temp.keys) {
+        final Map map = json.decode(temp[key]!) as Map;
+        goodsSourceMap[key] =
+            GoodsSourceEntity().fromJson(Map<String, dynamic>.from(map));
+      }
+      return true;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCacheGoodsSource',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
+    }
+  }
+
+  /// 清除缓存
+  bool clearCacheGoodsSource() {
+    try {
+      return MMKVStorage().setString(GoodsCacheKeys.goodsSourceCacheKey, "");
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'clearCacheGoodsSource',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
+    }
   }
 }

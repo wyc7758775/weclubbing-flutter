@@ -212,7 +212,7 @@ Map<String, dynamic> goodsSourceEntityToJson(GoodsSourceEntity entity) {
   data['status'] = entity.status;
   data['code'] = entity.code;
   data['storeCode'] = entity.storeCode;
-  data['store'] = entity.store.toJson();
+  data['store'] = entity.store?.toJson();
   data['name'] = entity.name;
   data['url'] = entity.url;
   data['fileJson'] = entity.fileJson;
@@ -224,7 +224,7 @@ Map<String, dynamic> goodsSourceEntityToJson(GoodsSourceEntity entity) {
   data['returnAble'] = entity.returnAble;
   data['autoDrawback'] = entity.autoDrawback;
   data['delayHours'] = entity.delayHours;
-  data['skus'] = entity.skus.map((v) => v.toJson()).toList();
+  data['skus'] = entity.skus?.map((v) => v.toJson())?.toList();
   data['startTime'] = entity.startTime;
   data['endTime'] = entity.endTime;
   data['sourceType'] = entity.sourceType;
@@ -238,7 +238,7 @@ Map<String, dynamic> goodsSourceEntityToJson(GoodsSourceEntity entity) {
   data['onshelfNum'] = entity.onshelfNum;
   data['agented'] = entity.agented;
   data['logistictempCode'] = entity.logistictempCode;
-  data['orderLogisticsTemple'] = entity.orderLogisticsTemple.toJson();
+  data['orderLogisticsTemple'] = entity.orderLogisticsTemple?.toJson();
   data['agentUnreaded'] = entity.agentUnreaded;
   data['introduce'] = entity.introduce;
   data['isLockSku'] = entity.isLockSku;
@@ -246,7 +246,7 @@ Map<String, dynamic> goodsSourceEntityToJson(GoodsSourceEntity entity) {
   data['createdUserId'] = entity.createdUserId;
   data['sellOut'] = entity.sellOut;
   data['houseEventCount'] = entity.houseEventCount;
-  data['fileJsonObj'] = entity.fileJsonObj.toJson();
+  data['fileJsonObj'] = entity.fileJsonObj?.toJson();
   data['sourceTypeEnum'] = entity.sourceTypeEnum;
   data['returnAbleEnum'] = entity.returnAbleEnum;
   data['autoDrawbackEnum'] = entity.autoDrawbackEnum;
@@ -559,8 +559,8 @@ Map<String, dynamic> goodsSourceStoreToJson(GoodsSourceStore entity) {
   data['merchantType'] = entity.merchantType;
   data['promoterId'] = entity.promoterId;
   data['promoterCT'] = entity.promoterCT;
-  data['merchantCity'] = entity.merchantCity.toJson();
-  data['merchantProvince'] = entity.merchantProvince.toJson();
+  data['merchantCity'] = entity.merchantCity?.toJson();
+  data['merchantProvince'] = entity.merchantProvince?.toJson();
   data['merchantCityId'] = entity.merchantCityId;
   data['name'] = entity.name;
   data['shortName'] = entity.shortName;

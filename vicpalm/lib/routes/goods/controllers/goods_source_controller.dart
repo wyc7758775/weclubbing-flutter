@@ -16,16 +16,29 @@ class GoodsSourceDetailsController extends GetxController
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    getCacheGoodsSource();
+  }
+
+  /// 从商品池获取商品
+  Future<void> getGoodsSourceFromCacheByCode(
+      String code, Rx<GoodsSourceEntity> goods) async {
+    getProductInfoFromCache(code).then((value) {
+      if (value != null) {
+        goods(value);
+      }
+    });
+  }
 
   /// 获取货源商品数据
-  Future<GoodsSourceEntity> getGoodsSourceDetailsByCode(String code) async {
-    late GoodsSourceEntity _getProductInfo;
-    await Future<dynamic>.delayed(Duration.zero, () async {
-      //此处需要先处理好code   当前传入code为空
-      _getProductInfo = await getProductInfo('1635727141595109495');
+  Future<void> getGoodsSourceDetailsByCode(
+      String code, Rx<GoodsSourceEntity> goods) async {
+    //此处需要先处理好code   当前传入code为空
+    getProductInfo(code).then((value) {
+      if (value != null) {
+        goods(value);
+      }
     });
-    return _getProductInfo;
   }
 
   /// 代理商品

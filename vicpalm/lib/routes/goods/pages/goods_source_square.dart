@@ -2,9 +2,13 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_square_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_source_square_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
+import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
@@ -133,7 +137,16 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
         child: DSSearch(
           showIcon: true,
           placeholder: "搜索想找货源...",
-          onChange: (value) {},
+          onChange: (value) {
+            _controller.keyword = value;
+            final String temp = value;
+            Future.delayed(const Duration(seconds: 1), () {
+              if (temp == _controller.keyword) {
+                _controller.pageIndex = 1;
+                _controller.getData();
+              }
+            });
+          },
         ),
       ),
     );
@@ -230,20 +243,35 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
       height: 50,
       color: DSColors.white,
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: TabBar(
-        isScrollable: true,
-        unselectedLabelColor: DSColors.black9,
-        labelColor: DSColors.primaryColor,
-        indicatorSize: TabBarIndicatorSize.label,
-        controller: _tabController,
-        onTap: (value) {
-          _controller.pageIndex = value;
-        },
-        tabs: _controller.tabList.map((item) {
-          return Tab(
-            text: item.name,
-          );
-        }).toList(),
+      child: Row(
+        children: [
+          Expanded(
+            child: TabBar(
+              isScrollable: true,
+              unselectedLabelColor: DSColors.black9,
+              labelColor: DSColors.primaryColor,
+              indicatorSize: TabBarIndicatorSize.label,
+              controller: _tabController,
+              onTap: (value) {
+                _controller.tabIndex = value;
+              },
+              tabs: _controller.tabList.map((item) {
+                return Tab(
+                  text: item.name,
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(width: 10),
+          DSTouchable(
+            onPress: toAllType,
+            child: Icon(
+              Icons.clear_all,
+              size: 20,
+              color: DSColors.black9,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -307,25 +335,95 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
               crossAxisSpacing: 6,
             ),
             itemBuilder: (BuildContext context, int index) {
+              final goods = _controller.dataList[index];
+
               return DSTouchable(
                   onPress: () {
-                    Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceDetails);
+                    final List temp = Commons.getGoodsImg(goods.fileJson);
+                    Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceDetails,
+                        parameters: {
+                          "code": goods.code,
+                          "goodsSourceImage":
+                              temp.isNotEmpty ? temp[0].toString() : ""
+                        });
                   },
-                  child: const GoodsSourceItem());
+                  child: GoodsSourceItem(goods: goods));
             },
           ),
         );
       }),
     );
   }
+
+  /// 跳转所有分类
+  Future<void> toAllType() async {
+    Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceTagTree)
+        ?.then((dynamic index) {
+      if (index != null) {
+        _tabController!.index = index as int;
+      }
+    });
+  }
 }
 
 /// 货源商品
 class GoodsSourceItem extends StatelessWidget {
   ///
-  const GoodsSourceItem({Key? key}) : super(key: key);
+  const GoodsSourceItem({Key? key, required this.goods}) : super(key: key);
+
+  ///
+  final GoodsSourceSquareRepositoryDataList goods;
+
   @override
   Widget build(BuildContext context) {
+    /// 图片
+    final images = Commons.getGoodsImg(goods.fileJson.toString());
+
+    /// 标题
+    final title = goods.name;
+
+    /// 活动标签
+    final activityStr = "";
+
+    /// 企业图片
+    final companyImage = goods.store?.userHeadimg ?? "";
+
+    /// 企业名称
+    final companyName = goods.store?.name ?? "";
+
+    String logistics = "物流商品";
+
+    /// 预计收入
+    String profitStr = "";
+
+    int profit = 0;
+
+    /// 价格
+    int? price;
+
+    for (final GoodsSourceSquareRepositoryDataListSkus skus in goods.skus) {
+      price ??= skus.price;
+      if (price < skus.price) {
+        price = skus.price;
+      }
+      final double earnings =
+          (skus.suggestedPrice - skus.price) / skus.price * 100;
+      if (profit < earnings) {
+        profit = earnings.toInt();
+        profitStr = "预计收益+$earnings%";
+      }
+    }
+
+    if (goods.typeCode == "virtual") {
+      logistics = "虚拟商品";
+    } else if (goods.typeCode == "deposit") {
+      logistics = "定金商品";
+    } else if (goods.typeCode == "logistics") {
+      logistics = "物流商品";
+    } else if (goods.typeCode == "service") {
+      logistics = "到店自提";
+    }
+
     return Container(
       padding: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
@@ -344,13 +442,14 @@ class GoodsSourceItem extends StatelessWidget {
                   borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(12),
                       topRight: Radius.circular(12)),
-                  // child: Hero(
-                  //   tag: CardCommon.squareImage,
-                  child: Image.network(
-                    CardCommon.squareImage,
-                    fit: BoxFit.cover,
+                  child: Hero(
+                    tag:
+                        "goodsSource_${images.isNotEmpty ? images[0].toString() : ""}",
+                    child: Image.network(
+                      images.isNotEmpty ? images[0].toString() : "",
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                  // ),
                 ),
               ))
             ],
@@ -365,7 +464,7 @@ class GoodsSourceItem extends StatelessWidget {
                   children: [
                     Expanded(
                         child: DSText(
-                      data: "海盐鸡海盐鸡海盐鸡海盐鸡海盐鸡海盐鸡",
+                      data: title,
                       style:
                           TextStyle(fontSize: 14, color: DSColors.color_27292B),
                       maxLines: 1,
@@ -382,50 +481,44 @@ class GoodsSourceItem extends StatelessWidget {
                           TextStyle(color: DSColors.color_FF6300, fontSize: 12),
                     ),
                     DSText(
-                      data: "49",
+                      data: (price ?? 0 / 100).toDouble().toString(),
                       style:
-                          TextStyle(color: DSColors.color_FF6300, fontSize: 25),
+                          TextStyle(color: DSColors.color_FF6300, fontSize: 20),
                     ),
                   ],
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: DSText(
-                    data: "预计收益",
-                    style: TextStyle(color: DSColors.color_FF6300, fontSize: 6),
+                    data: profitStr,
+                    style: TextStyle(color: DSColors.color_FF6300, fontSize: 8),
                   ),
                 ),
                 Container(
                   margin: const EdgeInsets.only(top: 4, bottom: 9),
                   child: Row(
                     children: [
-                      DSTagTheme(
-                          data: DSTagThemeData(
-                            borderRadius: 3,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 4, vertical: 1),
-                            color: DSColors.color_F8,
-                            titleStyle: TextStyle(
-                                fontSize: 10, color: DSColors.color_FF6300),
-                          ),
-                          child: DSTag(
-                            title: "物流商品",
-                          )),
+                      // DSTagTheme(
+                      //     data: DSTagThemeData(
+                      //       borderRadius: 3,
+                      //       padding: const EdgeInsets.symmetric(
+                      //           horizontal: 4, vertical: 1),
+                      //       color: DSColors.color_F8,
+                      //       titleStyle: TextStyle(
+                      //           fontSize: 10, color: DSColors.color_FF6300),
+                      //     ),
+                      //     child: DSTag(
+                      //       title: "物流商品",
+                      //     )),
+                      TagTypeGoods(
+                        typeCode: goods.typeCode,
+                      ),
                       const SizedBox(
                         width: 3,
                       ),
-                      DSTagTheme(
-                          data: DSTagThemeData(
-                            borderRadius: 3,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 4, vertical: 1),
-                            color: DSColors.color_F8,
-                            titleStyle:
-                                TextStyle(fontSize: 10, color: DSColors.black3),
-                          ),
-                          child: DSTag(
-                            title: "物流商品",
-                          )),
+                      TagTypeGoods(
+                        typeCode: goods.typeCode,
+                      ),
                     ],
                   ),
                 ),
@@ -437,7 +530,7 @@ class GoodsSourceItem extends StatelessWidget {
                         borderRadius:
                             const BorderRadius.all(Radius.circular(9)),
                         child: Image.network(
-                          CardCommon.squareImage,
+                          companyImage,
                           width: 18,
                           height: 18,
                           fit: BoxFit.cover,
@@ -446,7 +539,7 @@ class GoodsSourceItem extends StatelessWidget {
                     ),
                     Expanded(
                       child: DSText(
-                        data: "企业名称",
+                        data: companyName,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: TextStyle(
