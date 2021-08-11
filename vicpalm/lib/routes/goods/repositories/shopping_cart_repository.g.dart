@@ -30,16 +30,18 @@ class _ShoppingCartApis implements ShoppingCartApis {
   }
 
   @override
-  Future<void> delCart(_spi, ids) async {
+  Future<ApiClientResult<dynamic>> delCart(_spi, ids) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'_spi': _spi, r'ids': ids};
     final _data = <String, dynamic>{};
-    await _dio.fetch<void>(_setStreamType<void>(
-        Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
-            .compose(_dio.options, '/order/cart/delCarts',
-                queryParameters: queryParameters, data: _data)
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    return null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/cart/delCarts',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
   }
 
   @override
@@ -107,6 +109,86 @@ class _ShoppingCartApis implements ShoppingCartApis {
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = ApiClientResult<int>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<String>> getRecommendedBusinessCode(variable) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'variable': variable};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<String>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/biz/variableconfig/get',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<String>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<EventTypesEntity>> getEventTypes(
+      storeCode, countEvent, excludeEmpty, statuses, typeCodes) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'storeCode': storeCode,
+      r'countEvent': countEvent,
+      r'excludeEmpty': excludeEmpty,
+      r'statuses': statuses,
+      r'typeCodes': typeCodes
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<EventTypesEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/eventType/getEventTypes',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<EventTypesEntity>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<void>> getRecommendedEvent(
+      {pageIndex,
+      pageLimit,
+      keyword,
+      sortType,
+      sortOrder,
+      merchantCode,
+      storeCode,
+      categoryCode,
+      addressType,
+      productTypeCode,
+      productTypeCodes,
+      excludedProductTypeCodes,
+      hidden}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pageIndex': pageIndex,
+      r'pageLimit': pageLimit,
+      r'keyword': keyword,
+      r'sortType': sortType,
+      r'sortOrder': sortOrder,
+      r'merchantCode': merchantCode,
+      r'storeCode': storeCode,
+      r'categoryCode': categoryCode,
+      r'addressType': addressType,
+      r'productTypeCode': productTypeCode,
+      r'productTypeCodes': productTypeCodes,
+      r'excludedProductTypeCodes': excludedProductTypeCodes,
+      r'hidden': hidden
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<void>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/fastevent/storePage',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<void>.fromJson(_result.data!);
     return value;
   }
 
