@@ -1,18 +1,19 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_recommend_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 控制器
-class GoodsRecommendController extends GetxController {
+class GoodsRecommendController extends GetxController
+    with GoodsRecommendService {
   /// 初始化
   GoodsRecommendController();
 
   /// 初始化
   @override
-  void onInit() {
+  void onInit() async {
     super.onInit();
+    //初始化tagTree
+    await getEventTypes();
   }
 
   /// 翻页控制器
