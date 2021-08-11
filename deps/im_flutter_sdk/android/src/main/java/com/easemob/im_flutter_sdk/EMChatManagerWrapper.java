@@ -105,7 +105,7 @@ public class EMChatManagerWrapper extends EMWrapper {
     }
   }
 
-  private void sendMessage(JSONObject param, Result result) throws JSONException {
+  private void  sendMessage(JSONObject param, Result result) throws JSONException {
     final EMMessage msg = EMMessageHelper.fromJson(param);
     msg.setMessageStatusCallback(
         new EMWrapperCallBack(result, EMSDKMethod.sendMessage, null) {

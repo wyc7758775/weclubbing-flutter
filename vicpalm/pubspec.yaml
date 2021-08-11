@@ -20,6 +20,8 @@ dependencies:
   event_bus: ^2.0.0
   extended_image: ^4.1.0
   extended_sliver: ^2.0.0
+  extended_text: ^7.0.0
+  extended_text_field: ^8.0.0
   fl_chart: ^0.36.3
   fl_umeng: ^1.1.8
   flutter:
@@ -94,6 +96,7 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/images/emoji/
     - assets/images/ground/
     - assets/
   fonts:

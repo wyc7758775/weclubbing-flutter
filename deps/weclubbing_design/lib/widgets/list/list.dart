@@ -186,6 +186,20 @@ class DSList<ItemType> extends StatefulWidget {
 
   /// ------
 
+  /// 是否分帧渲染
+  final bool frameRendering;
+
+  /// 分帧渲染占位
+  final DSListItemBuilder<ItemType>? frameRenderingPlaceholderBuilder;
+
+  /// ------
+
+  ///
+  final bool refreshable;
+
+  ///
+  final bool loadable;
+
   ///
   final bool cacheable;
 
@@ -215,14 +229,6 @@ class DSList<ItemType> extends StatefulWidget {
 
   /// 渲染子项
   final DSListItemBuilder<ItemType> itemBuilder;
-
-  /// ------
-
-  /// 是否分帧渲染
-  final bool frameRendering;
-
-  /// 分帧渲染占位
-  final DSListItemBuilder<ItemType>? frameRenderingPlaceholderBuilder;
 
   /// 列表
   const DSList.list({
@@ -265,6 +271,8 @@ class DSList<ItemType> extends StatefulWidget {
 
     /// ------
 
+    this.refreshable = true,
+    this.loadable = true,
     this.cacheable = true,
     this.cacheKey,
     this.cacheCount = 50,
@@ -332,6 +340,8 @@ class DSList<ItemType> extends StatefulWidget {
 
     /// ------
 
+    this.refreshable = true,
+    this.loadable = true,
     this.cacheable = true,
     this.cacheKey,
     this.cacheCount = 50,
@@ -396,6 +406,8 @@ class DSList<ItemType> extends StatefulWidget {
 
     /// ------
 
+    this.refreshable = true,
+    this.loadable = true,
     this.cacheable = true,
     this.cacheKey,
     this.cacheCount = 50,
@@ -475,11 +487,15 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       widget.listController!.listState = this;
     }
     cacheController = DSListCacheController<ItemType>(
+      listState: this,
       cacheable: widget.cacheable,
       cacheKey: widget.cacheKey,
       dataFromJson: widget.dataFromJson,
       dataToJson: widget.dataToJson,
     );
+    if (widget.firstRefresh && !widget.refreshable) {
+      requestNetwork(1);
+    }
     super.initState();
   }
 
@@ -557,13 +573,15 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       header: widget.header ?? _defaultHeader,
       headerIndex: widget.headerIndex,
       footer: widget.footer ?? _defaultFooter,
-      firstRefresh: widget.firstRefresh,
+      firstRefresh: widget.firstRefresh && widget.refreshable,
       firstRefreshWidget: widget.firstRefreshWidget,
       emptyWidget: _itemCount > 0 ? null : widget.emptyWidget,
       topBouncing: widget.topBouncing,
       bottomBouncing: widget.bottomBouncing,
-      onRefresh: () => requestNetwork(1),
-      onLoad: () => requestNetwork(cacheController.pageCount),
+      onRefresh: widget.refreshable ? () => requestNetwork(1) : null,
+      onLoad: widget.loadable
+          ? () => requestNetwork(cacheController.pageCount)
+          : null,
       child: _listBuilder(),
     );
 
@@ -671,11 +689,11 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   }
 
   Widget _itemBuilder(BuildContext context, int index) {
-    const _emptyWidget = SizedBox();
+    const _emptyWidget = SizedBox.shrink();
     if (index > _itemCount) {
       return _emptyWidget;
     }
-    final item = cacheController.dataAtIndex(index);
+    final item = cacheController.dataAt(index);
     late Widget _itemWidget;
     if (widget.cacheable) {
       _itemWidget = DSListItemCacheBuilder<ItemType>(

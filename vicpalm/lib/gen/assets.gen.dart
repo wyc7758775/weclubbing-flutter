@@ -15,10 +15,28 @@ class $AssetsFontsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  AssetGenImage get bbb => const AssetGenImage('assets/images/bbb.png');
+  AssetGenImage get bg => const AssetGenImage('assets/images/bg.png');
+  AssetGenImage get channelCheckInProcessBg =>
+      const AssetGenImage('assets/images/channel_check_in_process_bg.png');
+  AssetGenImage get checkInServiceBg =>
+      const AssetGenImage('assets/images/check_in_service_bg.png');
   AssetGenImage get icLauncherAndroid =>
       const AssetGenImage('assets/images/ic_launcher_android.png');
   AssetGenImage get icLauncherIos =>
       const AssetGenImage('assets/images/ic_launcher_ios.jpg');
+  AssetGenImage get iconSearch =>
+      const AssetGenImage('assets/images/icon_search.png');
+  AssetGenImage get mainStoreCheckInProcessBg =>
+      const AssetGenImage('assets/images/main_store_check_in_process_bg.png');
+  AssetGenImage get merchantCheckInProcessBg =>
+      const AssetGenImage('assets/images/merchant_check_in_process_bg.png');
+  AssetGenImage get merchantEnterBtn =>
+      const AssetGenImage('assets/images/merchant_enter_btn.png');
+  AssetGenImage get officeCheckInProcessBg =>
+      const AssetGenImage('assets/images/office_check_in_process_bg.png');
+  AssetGenImage get ultimateCheckInProcessBg =>
+      const AssetGenImage('assets/images/ultimate_check_in_process_bg.png');
 }
 
 class Assets {
