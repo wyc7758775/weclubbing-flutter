@@ -20,4 +20,7 @@ class GoodsPageKeys {
 
   /// 货源引导页
   static const String goodsSourceGuide = "/goodsSourceGuide";
+
+  /// 掌创推荐
+  static const String goodsRecommend = "/goodsRecommend";
 }
