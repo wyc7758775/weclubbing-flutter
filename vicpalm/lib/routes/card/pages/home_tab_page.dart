@@ -5,9 +5,12 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/home_tab_controll
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/address_book_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/my_card_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/test/test.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
 import 'package:flutter/material.dart';
+
+import 'package:get/get.dart' as getx;
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
@@ -107,7 +110,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                     flex: 0,
                     child: DSTouchable(
                       onLongPress: () {
-                        Get.toNamed<dynamic>(SettingPageKeys.setting);
+                        getx.Get.to<dynamic>(test());
                       },
                       onPress: () => _homeTabController.jumpBrowsingRecords(),
                       child: Icon(

@@ -1,12 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_signature_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_other_card_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -111,5 +113,52 @@ abstract class MyCardApis {
 
     /// 路径
     @Query("url") required String url,
+  });
+
+  /// 获取前10个浏览用户
+  @GET("/remote/biz/clerkbrowsingrel/getRecordsByClerkId")
+  Future<ApiClientResult<List<GetBrowseByClerkIdResponseData>>>
+      getBrowseByClerkId({
+    /// 名片ID
+    @Query("clerkId") required String clerkId,
+  });
+
+  /// 获取用户分享信息
+  @GET("/remote/biz/usershare/get")
+  Future<ApiClientResult<GetUserShareResponseData>> getUserShare({
+    /// 分享ID
+    @Query("id") required String id,
+  });
+
+  /// 名片商城
+  @GET("/order/fastevent/inrewardPage")
+  Future<ApiClientResult<GetCardMallGoodsListResponseData>>
+      getFasteventInrewardPage({
+    /// 页码
+    @Query("page") required String page,
+
+    /// 店铺编号
+    @Query("storeCode") required String storeCode,
+
+    // /// 品牌厂商编号
+    // @Query("productStoreCode") required String productStoreCode,
+    //
+    // /// 排除货源类型码
+    // @Query("excludedProductTypeCodes") required String excludedProductTypeCodes,
+    //
+    // /// 状态
+    // @Query("statuses") required String statuses,
+    //
+    // /// 分组编号
+    // @Query("categoryCode") required String categoryCode,
+    //
+    // /// 隐藏标识
+    // @Query("hidden") required String hidden,
+    //
+    // /// 顺序(desc:降序; asc:升序)
+    // @Query("sortOrder") required String sortOrder,
+    //
+    // /// 排序(id:id排序; time:时间; customize:商家后台自定义排序;
+    // @Query("sortType") required String sortType,
   });
 }

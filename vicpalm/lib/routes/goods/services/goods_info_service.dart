@@ -1,18 +1,15 @@
 import 'dart:convert';
 
-import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_info.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/goods/repositories/goods_info_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin GoodsInfoService {
@@ -331,5 +328,24 @@ mixin GoodsInfoService {
       );
     }
     return result;
+  }
+
+  /// 获取商品规格
+  Future<List<GetGoodsSpecListResponseData>> getGoodsSpecList(
+      String productCode) async {
+    List<GetGoodsSpecListResponseData> res = [];
+    try {
+      final temp = await _goodsInfoRepository.getGoodsSpecList(productCode);
+      if (temp.isDataValid) {
+        res = temp.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getGoodsSpecList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return res;
   }
 }

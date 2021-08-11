@@ -1,12 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
@@ -83,29 +83,32 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
         );
       }
 
-      List images = Commons.getGoodsImg(_goods.fileJson ?? "");
+      final List images = Commons.getGoodsImg(_goods.fileJson ?? "");
 
       return Opacity(
         opacity: 1 - shrinkOffset / maxHeight,
-        child: DSSwipe(
-          styles: DSSwipeStyles(
-            containerStyles: DSSwipeContainerStyles(
-              height: 650,
+        child: Hero(
+          tag: _imageKey,
+          child: DSSwipe(
+            styles: DSSwipeStyles(
+              containerStyles: DSSwipeContainerStyles(
+                height: 650,
+              ),
+              indicatorStyles: DSSwipeIndicatorStyles(
+                width: 4,
+                height: 4,
+              ),
             ),
-            indicatorStyles: DSSwipeIndicatorStyles(
-              width: 4,
-              height: 4,
-            ),
+            children: images.asMap().keys.map((index) {
+              final String url = images[index].toString();
+              return Image.network(
+                url,
+                height: MediaQuery.of(context).size.width,
+                fit: BoxFit.cover,
+                scale: 1 - index / 10,
+              );
+            }).toList(),
           ),
-          children: images.asMap().keys.map((index) {
-            final String url = images[index].toString();
-            return Image.network(
-              url,
-              height: MediaQuery.of(context).size.width,
-              fit: BoxFit.cover,
-              scale: 1 - index / 10,
-            );
-          }).toList(),
         ),
       );
       // return Container();
@@ -150,13 +153,7 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                     Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
                   },
                   child: DSBadge(
-                    content:
-                        Get.find<ShoppingCartController>().dataList.isNotEmpty
-                            ? Get.find<ShoppingCartController>()
-                                .dataList
-                                .length
-                                .toString()
-                            : "",
+                    content: Get.find<ShoppingCartController>().count,
                     child: Container(
                       width: 30,
                       height: 30,

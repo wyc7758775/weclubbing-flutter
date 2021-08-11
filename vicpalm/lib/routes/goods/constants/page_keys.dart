@@ -9,4 +9,18 @@ class GoodsPageKeys {
   /// 商品详情路由
   static const String goodsDetailsPage = '/goodsDetails';
 
+  /// 货源广场路由
+  static const String goodsSourceSquare = "/goodsSourceSquare";
+
+  /// 货源分类
+  static const String goodsSourceTagTree = "/goodsSourceTagTree";
+
+  /// 货源详情
+  static const String goodsSourceDetails = "/goodsSourceDetails";
+
+  /// 货源引导页
+  static const String goodsSourceGuide = "/goodsSourceGuide";
+
+  /// 掌创推荐
+  static const String goodsRecommend = "/goodsRecommend";
 }

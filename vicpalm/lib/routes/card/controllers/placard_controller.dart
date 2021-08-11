@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_other_card_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 
 /// 控制器
@@ -63,10 +63,10 @@ class PlacardController extends GetxController with CardService {
       return;
     }
     try {
-      final result = await getOtherCardInfo(id: info.value.id);
+      final result = await getOtherCardInfo(id: info.value.id!);
 
       if (result != null) {
-        _otherCardDetails(result);
+        // _otherCardDetails(result);
       }
     } catch (error, stackTrace) {
       Logger().debug(

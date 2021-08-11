@@ -83,4 +83,8 @@ abstract class ShoppingCartApis {
     //数量
     @Query("num") int num,
   );
+
+  ///获取购物车数量
+  @GET("/order/cart/count")
+  Future<ApiClientResult<int>> getShoppingCartCount();
 }

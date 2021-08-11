@@ -1,4 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/widgets.dart';
 
@@ -9,12 +12,17 @@ class UserController extends GetxController with UserService {
   /// 构造
   UserController();
 
+  /// 登录控制器
+  final _signController = Get.put(SignController());
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-    getFilterMerchantList();
-    _currentMercChantInfo(userInfo.merchants?[0]);
+    if (_signController.isSignIn && userInfo.id != null) {
+      _currentMercChantInfo(userInfo.merchants?[0]);
+      getOverviewByMerchantCodeInUser();
+    }
   }
 
   /// 滑动构造函数实例化
@@ -24,12 +32,12 @@ class UserController extends GetxController with UserService {
   ScrollController get scrollController => _scrollController;
 
   /// 初始化切换企业位置的坐标点Y
-  late double _switchMerchantDy = 0;
+  late double _switchMerchantDy;
 
   /// 切换企业部分的Y坐标点
   static final _keyBySwitchMerchant = GlobalKey();
 
-  /// 获取苹果刘海屏幕的高度
+  /// 获取苹果刘海屏幕的高度
   final _hairBigLakeHeight = 30.0.obs;
 
   /// 外部获取筛选栏的高度
@@ -138,25 +146,49 @@ class UserController extends GetxController with UserService {
   final _currentMercChantInfo = UserInfoResponseDataMerchants().obs;
 
   ///
-  UserInfoResponseDataMerchants get currentMercChantInfo =>
+  UserInfoResponseDataMerchants get currentMerchantInfo =>
       _currentMercChantInfo.value;
 
   ///
-  set currentMercChantInfo(UserInfoResponseDataMerchants value) {
+  set currentMerchantInfo(UserInfoResponseDataMerchants value) {
     _currentMercChantInfo(value);
   }
 
   /// 点击切换企业item
   void changeMerchant(UserInfoResponseDataMerchants? item) {
-    print(item?.name);
+    // print(item?.code);
     _currentMercChantInfo(item);
-    // show();
   }
 
-  /// icon点击判断
-  void navRoutersPress([String? e]) {
-    // navRoutersPress();
-    // handlePress(e);
+  ///
+  final _overviewData = OverviewUserResponseEntity().obs;
+
+  ///
+  OverviewUserResponseEntity get overviewData => _overviewData.value;
+
+  ///
+  set overviewData(OverviewUserResponseEntity value) {
+    _overviewData(value);
+  }
+
+  /// getOverviewByMerchantCode
+  Future<void> getOverviewByMerchantCodeInUser() async {
+    try {
+      String? userId;
+      if (_currentMercChantInfo.value.role == 'clerk_manager' ||
+          _currentMercChantInfo.value.role == 'clerk_normal') {
+        userId = userInfo.id;
+      }
+      final _result = await getOverviewByMerchantCode(userId: userId ?? '');
+
+      _overviewData(_result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getShelfGoods',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 用户 id

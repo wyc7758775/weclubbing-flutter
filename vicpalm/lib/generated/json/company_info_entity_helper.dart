@@ -44,7 +44,7 @@ Map<String, dynamic> companyInfoToJson(CompanyInfo entity) {
 	data['userCode'] = entity.userCode;
 	data['app'] = entity.app;
 	data['mainStoreCode'] = entity.mainStoreCode;
-	data['companyInfoConfig'] =  entity.companyInfoConfig.map((v) => v.toJson()).toList();
+	data['companyInfoConfig'] =  entity.companyInfoConfig?.map((v) => v.toJson())?.toList();
 	data['companyStatus'] = entity.companyStatus.toJson();
 	data['companyNewsTypes'] =  entity.companyNewsTypes.map((v) => v.toJson()).toList();
 	data['companyGoodsType'] = entity.companyGoodsType.toJson();

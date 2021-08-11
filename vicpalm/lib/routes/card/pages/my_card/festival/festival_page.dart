@@ -3,9 +3,12 @@ import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/shopping_panel_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +18,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/23 11:01
 /// 说明: 贺卡名片
-@GetXRouteGetPage(name: CardPageKeys.festival)
+@GetXRouteGetPage(name: CardPageKeys.festival, binding: AllDetailsBinding)
 class FestivalPage extends StatefulWidget {
   /// 构造函数
   const FestivalPage({Key? key}) : super(key: key);
@@ -26,6 +29,11 @@ class FestivalPage extends StatefulWidget {
 
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
+  ///
+  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
+
+  final _shoppingPanelController = Get.find<ShoppingPanelController>();
+
   late AppBar appBar;
 
   late AnimationController _animationController;
@@ -44,6 +52,7 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   void initState() {
+    super.initState();
     _animationController = AnimationController(
       duration: const Duration(seconds: 1),
       vsync: this,
@@ -65,7 +74,8 @@ class _FestivalPageState extends State<FestivalPage>
       ),
     );
 
-    super.initState();
+    /// 获取名片详情
+    _otherCardDetailsController.getCardDetails();
   }
 
   /// 变换模板
@@ -144,14 +154,26 @@ class _FestivalPageState extends State<FestivalPage>
           ),
           borderRadius: BorderRadius.circular(100),
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(100),
-          child: Image.network(
-            CardCommon.imgUrlOne,
-            width: 80,
-            height: 80,
-            fit: BoxFit.fill,
-          ),
+        child: Obx(
+          () {
+            if (_otherCardDetailsController
+                    .otherCardDetails.cardDetails?.headimg !=
+                null) {
+              return ClipRRect(
+                borderRadius: BorderRadius.circular(100),
+                child: Image.network(
+                  _otherCardDetailsController
+                          .otherCardDetails.cardDetails?.headimg ??
+                      "",
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit.fill,
+                ),
+              );
+            } else {
+              return Container();
+            }
+          },
         ),
       ),
     );
@@ -216,7 +238,8 @@ class _FestivalPageState extends State<FestivalPage>
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 18593996892',
+          name:
+              '呼叫 ${_otherCardDetailsController.otherCardDetails.cardDetails?.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -286,227 +309,290 @@ class _FestivalPageState extends State<FestivalPage>
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          image: DecorationImage(
-            image: NetworkImage(CardCommon.imgUrlOne),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: appBar = AppBar(
-            elevation: 0,
-            backgroundColor: Colors.transparent,
-            title: const Text(
-              "智能名片",
-              style: TextStyle(
-                fontSize: 16,
+      child: Obx(
+        () => Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            image: DecorationImage(
+              image: NetworkImage(
+                _otherCardDetailsController
+                        .otherCardDetails.cardDetails?.bgskinUrl ??
+                    "",
               ),
+              fit: BoxFit.cover,
             ),
-            actions: [
-              GestureDetector(
-                onTap: () {},
-                child: Container(
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.only(
-                    right: 16,
-                  ),
-                  child: DSTouchable(
-                    onPress: handleEditOrDelete,
-                    child: DSText(
-                      data: "编辑/删除",
-                      style: TextStyle(
-                        color: DSColors.white,
+          ),
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: appBar = AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              title: const Text(
+                "智能名片",
+                style: TextStyle(
+                  fontSize: 16,
+                ),
+              ),
+              actions: [
+                GestureDetector(
+                  onTap: () {},
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.only(
+                      right: 16,
+                    ),
+                    child: DSTouchable(
+                      onPress: handleEditOrDelete,
+                      child: DSText(
+                        data: "编辑/删除",
+                        style: TextStyle(
+                          color: DSColors.white,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          body: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                transformMethodView(
-                  animation: _animation.value,
-                  widget: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width - 40,
-                        height: MediaQuery.of(context).size.height -
-                            MediaQueryData.fromWindow(window).padding.top -
-                            MediaQueryData.fromWindow(window).padding.bottom -
-                            appBar.preferredSize.height -
-                            110,
-                        color: Colors.white,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          alignment: Alignment.center,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 50),
-                              child: Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: const [
-                                          DSText(
-                                            data: "韦斌",
-                                            style: TextStyle(
-                                              fontSize: 20,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          DSText(data: "软件开发工程师"),
-                                        ],
-                                      ),
-                                      const Padding(
-                                        padding: EdgeInsets.only(
-                                          top: 10,
-                                        ),
-                                        child: DSText(
-                                          data: "广西掌胜科技集团有限公司",
-                                          style: TextStyle(
-                                            color: Colors.blue,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Image.network(
-                                    CardCommon.imgUrlTwo,
-                                    width:
-                                        MediaQuery.of(context).size.width - 200,
-                                    height:
-                                        MediaQuery.of(context).size.width - 200,
-                                    fit: BoxFit.fill,
-                                  ),
-                                  const Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 15,
-                                    ),
-                                    child: DSText(
-                                      data:
-                                          "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
-                                      maxLines: 2,
-                                      style: TextStyle(
-                                        height: 2,
-                                      ),
-                                    ),
-                                  ),
-                                  pressFlipView(),
-                                ],
-                              ),
-                            ),
-                            avatarView(),
-                          ],
-                        ),
-                      ),
-                      iconView(),
-                    ],
-                  ),
-                ),
-                transformMethodView(
-                  animation: _animation1.value,
-                  widget: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: MediaQuery.of(context).size.width - 40,
-                        height: MediaQuery.of(context).size.height -
-                            MediaQueryData.fromWindow(window).padding.top -
-                            MediaQueryData.fromWindow(window).padding.bottom -
-                            appBar.preferredSize.height -
-                            110,
-                        color: Colors.white,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          alignment: Alignment.center,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 50),
-                              child: Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: const [
-                                          DSText(
-                                            data: "韦斌",
-                                            style: TextStyle(
-                                              fontSize: 20,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          DSText(data: "软件开发工程师"),
-                                        ],
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          top: 10,
-                                        ),
-                                        child: DSText(
-                                          data: "广西掌胜科技集团有限公司",
-                                          style: TextStyle(
-                                            color: DSColors.blue,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  listItemView(
-                                      title: "电话", text: "18593996892"),
-                                  listItemView(
-                                      title: "微信", text: "18594999999"),
-                                  listItemView(
-                                      title: "地址",
-                                      text:
-                                          "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
-                                  listItemView(
-                                      title: "签名",
-                                      text:
-                                          "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1326-1332室"),
-                                  pressFlipView(),
-                                ],
-                              ),
-                            ),
-                            avatarView(),
-                          ],
-                        ),
-                      ),
-                      iconView(),
-                    ],
-                  ),
-                ),
-                const Positioned(
-                  top: 0,
-                  right: 20,
-                  child: PlayMusicItemPage(),
-                ),
               ],
+            ),
+            body: SizedBox(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  transformMethodView(
+                    animation: _animation.value,
+                    widget: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: MediaQuery.of(context).size.width - 40,
+                          height: MediaQuery.of(context).size.height -
+                              MediaQueryData.fromWindow(window).padding.top -
+                              MediaQueryData.fromWindow(window).padding.bottom -
+                              appBar.preferredSize.height -
+                              110,
+                          decoration: BoxDecoration(
+                            // color: Colors.white,
+                            image: DecorationImage(
+                              image: NetworkImage(
+                                _otherCardDetailsController
+                                        .otherCardDetails.cardDetails?.boxUrl ??
+                                    "",
+                              ),
+                              fit: BoxFit.fitHeight,
+                            ),
+                          ),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            alignment: Alignment.center,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 50),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            DSText(
+                                              data: _otherCardDetailsController
+                                                  .otherCardDetails
+                                                  .cardDetails
+                                                  ?.name,
+                                              style: TextStyle(
+                                                fontSize: 20,
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            DSText(
+                                              data: _otherCardDetailsController
+                                                  .otherCardDetails
+                                                  .cardDetails
+                                                  ?.position,
+                                            ),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                            top: 10,
+                                          ),
+                                          child: DSText(
+                                            data: _otherCardDetailsController
+                                                .otherCardDetails
+                                                .cardDetails
+                                                ?.merchantName,
+                                            style: TextStyle(
+                                              color: Colors.blue,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Image.network(
+                                      _otherCardDetailsController
+                                              .otherCardDetails
+                                              .cardDetails
+                                              ?.imgUrl ??
+                                          CardCommon.imgUrlTwo,
+                                      width: MediaQuery.of(context).size.width -
+                                          200,
+                                      height:
+                                          MediaQuery.of(context).size.width -
+                                              200,
+                                      fit: BoxFit.fill,
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 15,
+                                      ),
+                                      child: DSText(
+                                        data:
+                                            "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
+                                        maxLines: 2,
+                                        style: TextStyle(
+                                          height: 2,
+                                        ),
+                                      ),
+                                    ),
+                                    pressFlipView(),
+                                  ],
+                                ),
+                              ),
+                              avatarView(),
+                            ],
+                          ),
+                        ),
+                        iconView(),
+                      ],
+                    ),
+                  ),
+                  transformMethodView(
+                    animation: _animation1.value,
+                    widget: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: MediaQuery.of(context).size.width - 40,
+                          height: MediaQuery.of(context).size.height -
+                              MediaQueryData.fromWindow(window).padding.top -
+                              MediaQueryData.fromWindow(window).padding.bottom -
+                              appBar.preferredSize.height -
+                              110,
+                          decoration: BoxDecoration(
+                            // color: Colors.green,
+                            image: DecorationImage(
+                              image: NetworkImage(
+                                _otherCardDetailsController
+                                        .otherCardDetails.cardDetails?.boxUrl ??
+                                    "",
+                              ),
+                              fit: BoxFit.fitHeight,
+                            ),
+                          ),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            alignment: Alignment.center,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 50),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            DSText(
+                                              data: _otherCardDetailsController
+                                                  .otherCardDetails
+                                                  .cardDetails
+                                                  ?.name,
+                                              style: TextStyle(
+                                                fontSize: 20,
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            DSText(
+                                                data:
+                                                    _otherCardDetailsController
+                                                        .otherCardDetails
+                                                        .cardDetails
+                                                        ?.position),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 10,
+                                          ),
+                                          child: DSText(
+                                            data: _otherCardDetailsController
+                                                .otherCardDetails
+                                                .cardDetails
+                                                ?.merchantName,
+                                            style: TextStyle(
+                                              color: DSColors.blue,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    listItemView(
+                                        title: "电话",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails
+                                            .cardDetails
+                                            ?.phone),
+                                    listItemView(
+                                        title: "微信",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails.cardDetails?.wx),
+                                    listItemView(
+                                        title: "地址",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails
+                                            .cardDetails
+                                            ?.merchantAddr),
+                                    listItemView(
+                                        title: "签名",
+                                        text: _otherCardDetailsController
+                                            .otherCardDetails
+                                            .cardDetails
+                                            ?.signature),
+                                    pressFlipView(),
+                                  ],
+                                ),
+                              ),
+                              avatarView(),
+                            ],
+                          ),
+                        ),
+                        iconView(),
+                      ],
+                    ),
+                  ),
+                  const Positioned(
+                    top: 0,
+                    right: 20,
+                    child: PlayMusicItemPage(),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

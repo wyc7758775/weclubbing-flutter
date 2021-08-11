@@ -97,6 +97,7 @@ flutter:
     - assets/fonts/
     - assets/images/
     - assets/images/emoji/
+    - assets/images/ground/
     - assets/
   fonts:
     - family: Iconfont

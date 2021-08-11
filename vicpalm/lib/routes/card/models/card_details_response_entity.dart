@@ -1,5 +1,14 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
+class CardDetailsResponseEntity with JsonConvert<CardDetailsResponseEntity> {
+  /// 名片详情
+  GetOtherCardInfoResponseData? cardDetails;
+
+  /// 获取前10名浏览数据
+  List<GetBrowseByClerkIdResponseData>? browseRecord;
+}
+
+/// 名片详情
 class GetOtherCardInfoResponseData
     with JsonConvert<GetOtherCardInfoResponseData> {
   String? id;
@@ -24,7 +33,7 @@ class GetOtherCardInfoResponseData
   int? merchantCertified;
   String? position;
   dynamic? qq;
-  dynamic? wx;
+  String? wx;
   String? merchantShortName;
   int? hot;
   int? shares;
@@ -40,18 +49,20 @@ class GetOtherCardInfoResponseData
   String? merchantUserId;
   dynamic? parentName;
   dynamic? clerkRead;
-  dynamic? videoUrl;
+  String? videoUrl;
   dynamic? voiceUrl;
   String? albumUrl;
   List<String>? albumUrlList;
-  dynamic? signature;
+
+  /// 签名
+  String? signature;
   String? styleId;
   String? styleType;
   dynamic? pendantUrl;
-  dynamic? bgskinUrl;
+  String? bgskinUrl;
   dynamic? clerkskinUrl;
-  dynamic? boxUrl;
-  dynamic? imgUrl;
+  String? boxUrl;
+  String? imgUrl;
   dynamic? bgmUrl;
   dynamic? videoDesc;
   String? live;
@@ -87,4 +98,19 @@ class GetOtherCardInfoResponseDataGroupList
     with JsonConvert<GetOtherCardInfoResponseDataGroupList> {
   String? groupId;
   String? groupName;
+}
+
+/// 获取前10位浏览记录
+class GetBrowseByClerkIdResponseData
+    with JsonConvert<GetBrowseByClerkIdResponseData> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? userId;
+  String? merchantCode;
+  int? clerkId;
+  dynamic? type;
+  dynamic? clerk;
+  bool? follow;
+  String? headimg;
 }

@@ -1,8 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/bindings/customer_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/controller/customer_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/chart_data_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/customer_record_title_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/record_list_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
@@ -15,14 +19,14 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 ///
-@GetXRouteGetPage(name: CustomerDataPageKeys.customerDetails)
+@GetXRouteGetPage(name: CustomerDataPageKeys.customerDetails,binding: CustomerDetailsPageBinding)
 class CustomerDetailsPage extends GetView<dynamic> {
   Map<String, dynamic> dic = Get.parameters;
-
+  dynamic customerModel = Get.arguments;
   CustomerDetailsPage({Key? key}) : super(key: key);
 
   /// 设置控制器
-  // final _settingController = Get.find<SettingController>();
+  final _customerDetailsController = Get.find<CustomerDetailsController>();
   ///
   var list = [
     '基本信息',
@@ -54,6 +58,9 @@ class CustomerDetailsPage extends GetView<dynamic> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+    
+    _customerDetailsController.getCustomerDetailsAction((customerModel is CustomerMerchantListModelList)?(customerModel as CustomerMerchantListModelList).merchantCode.toString():(customerModel as CustomerClerkListModelList).merchantCode.toString(), (customerModel is CustomerMerchantListModelList)?(customerModel as CustomerMerchantListModelList).customerId.toString():(customerModel as CustomerClerkListModelList).customerId.toString() );
+    
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
@@ -73,7 +80,7 @@ class CustomerDetailsPage extends GetView<dynamic> {
               child: Container(
                 height: 88,
                 // color: Colors.green,
-                child: MemberDetailsHeader(memberType: MemberType.Customer),
+                child: MemberDetailsHeader(memberType: MemberType.CustomerMerchant,memberModel: customerModel,),
               ),
             ),
 
@@ -196,101 +203,7 @@ class CustomerDetailsPage extends GetView<dynamic> {
         ),
       ),
 
-      // Column(
-      //   children: [
-      //     Expanded(
-      //         child: ListView.separated(
-      //             padding: const EdgeInsets.only(top: 10),
-      //             itemCount: list.length,
-      //             separatorBuilder: (context, index) {
-      //               return Container(
-      //                 color: const Color(0xfff5f5f5),
-      //                 height:10,
-      //               );
-      //             },
-      //             itemBuilder: (context, index) {
-      //               /*加载到底部时且集合数量小于100的话，获取更多数据*/
-      //               if (index == list.length - 1 && list.length < 100) {
-      //                 _getMoreData(index);
-      //               }
-      //
-      //               return index == 8
-      //                   ? Padding(
-      //                 padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-      //                 child: Container(
-      //                   // margin: EdgeInsets.only(top: 50),
-      //                   // width: MediaQuery.of(context).size.width - 100,
-      //                   height: 40,
-      //                   child: ElevatedButton(
-      //                       onPressed: () =>
-      //                           Navigator.pop(context, "我是返回值"),
-      //
-      //                       style: ButtonStyle(
-      //                         backgroundColor: MaterialStateProperty.all(
-      //                             Colors.blue), //背景颜色
-      //                         foregroundColor: MaterialStateProperty.all(
-      //                             Colors.black), //字体颜色
-      //                         overlayColor: MaterialStateProperty.all(
-      //                             const Color(0xffffffff)), // 高亮色
-      //                         shadowColor: MaterialStateProperty.all(
-      //                             const Color(0xffffffff)), //阴影颜色
-      //                         elevation:
-      //                         MaterialStateProperty.all(0), //阴影值
-      //                         textStyle: MaterialStateProperty.all(
-      //                             const TextStyle(fontSize: 12)), //字体
-      //                         side: MaterialStateProperty.all(const BorderSide(
-      //                             width: 1,
-      //                             color: Color(0xffCAD0DB))), //边框
-      //                         shape: MaterialStateProperty.all(
-      //                             const StadiumBorder(
-      //                                 side: BorderSide(
-      //                                   //设置 界面效果
-      //                                   style: BorderStyle.solid,
-      //                                   color: Color(0xffFF7F24),
-      //                                 ))), //圆角弧度
-      //                       ),
-      //                       child: Text(list[index],
-      //                           style: const TextStyle(
-      //                               color: Colors.white, fontSize: 14.0))
-      //                   ),
-      //                 ),
-      //               )
-      //                   : InkWell(
-      //                 onTap: () => tapAction(index, context),
-      //
-      //                 child: Container(
-      //                   color: Colors.white,
-      //                   height: 48,
-      //                   child: Padding(
-      //                     padding:
-      //                     const EdgeInsets.only(left: 12, right: 12),
-      //                     child: Row(
-      //                       mainAxisAlignment:
-      //                       MainAxisAlignment.spaceBetween,
-      //                       children: [
-      //                         Text(list[index].toString(),
-      //                             style: const TextStyle(
-      //                               color: Colors.black, //设置字体颜色
-      //                               fontSize: 14, //设置字体大小
-      //                             )),
-      //                         const Icon(
-      //                           Icons.arrow_forward_ios,
-      //                           color: Color(0xffcdcdcd),
-      //                           size: 12.0,
-      //                           semanticLabel:
-      //                           'Text to announce in accessibility modes',
-      //                         ),
-      //                       ],
-      //                     ),
-      //                   ),
-      //                 ),
-      //               );
-      //               //Text("${index}");
-      //             })),
-      //
-      //   ],
-      // ),
-      // ),
+     
     );
   }
 
@@ -298,13 +211,17 @@ class CustomerDetailsPage extends GetView<dynamic> {
   Widget _buildListItem(BuildContext context, int index) {
     return Column(
       children: [
-        Container(
-          color: Colors.white,
-          height: 300,
-          child: ChartDataPage(
-            buttonTitle: ["购买力", "分享力"],
-          ),
-        ),
+        Obx((){return
+          Container(
+            color: Colors.white,
+            height: 300,
+            child: ChartDataPage(
+              buttonTitle: ["购买力", "分享力"],
+              memberModel: _customerDetailsController.customerDetailsChartEntity.value,
+            ),
+          );
+        }),
+
       ],
     );
   }
