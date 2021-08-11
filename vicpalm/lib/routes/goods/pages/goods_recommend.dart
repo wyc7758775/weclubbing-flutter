@@ -101,6 +101,13 @@ class _GoodsRecommendState extends State<GoodsRecommend>
               width: 8,
             ),
             DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(GoodsPageKeys.goodsClassList)
+                    ?.then((dynamic value) {
+                  controller.tabIndex = value as int;
+                  tabController!.index = value;
+                });
+              },
               child: Icon(
                 Icons.more_horiz,
                 color: DSColors.black,

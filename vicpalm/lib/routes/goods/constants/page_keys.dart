@@ -23,4 +23,7 @@ class GoodsPageKeys {
 
   /// 掌创推荐
   static const String goodsRecommend = "/goodsRecommend";
+
+  /// 商品分类列表
+  static const String goodsClassList = "/goodsClassList";
 }
