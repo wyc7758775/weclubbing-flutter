@@ -44,7 +44,7 @@ PODS:
     - Flutter
   - MMKV (1.2.10):
     - MMKVCore (~> 1.2.10)
-  - mmkv_plugin (1.2.11):
+  - mmkv_plugin (1.2.12):
     - Flutter
     - MMKV (>= 1.2.10)
   - MMKVCore (1.2.10)
@@ -215,7 +215,7 @@ SPEC CHECKSUMS:
   image_picker: e06f7a68f000bd36f552c1847e33cda96ed31f1f
   integration_test: 6eb66a19f7104200dcfdd62bc0077e1b09686e4f
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
-  mmkv_plugin: de9757d8ff4e0bb20b75e2d8e956d3332f06eb3a
+  mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
   MMKVCore: b00e7a09ec77a1b916aef336eedd3b99ec249978
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   package_info_plus: 6c92f08e1f853dc01228d6f553146438dafcd14e

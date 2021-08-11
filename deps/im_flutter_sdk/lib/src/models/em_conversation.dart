@@ -50,7 +50,7 @@ class EMConversation {
 
     return EMConversation._private()
       ..type = typeFromInt((map['type'] ?? 0) as int)
-      ..id = (map['con_id'] ?? '') as String
+      ..id = map['con_id'] as String?
       .._unreadCount = (map['unreadCount'] ?? 0) as int
       .._ext = ext
       .._name = name ?? ''
@@ -72,7 +72,7 @@ class EMConversation {
   }
 
   ///
-  String id = '';
+  String? id;
 
   ///
   EMConversationType type = EMConversationType.Chat;
@@ -137,7 +137,7 @@ extension EMConversationExtension on EMConversation {
     if (_name != null && _name!.isNotEmpty) {
       return _name!;
     } else {
-      return id;
+      return id ?? '';
     }
   }
 
@@ -286,20 +286,20 @@ extension EMConversationExtension on EMConversation {
     int loadCount = 20,
     EMMessageSearchDirection direction = EMMessageSearchDirection.Up,
   }) async {
-    final req = toJson();
-    req["startId"] = startMsgId;
-    req['count'] = loadCount;
-    req['direction'] = direction == EMMessageSearchDirection.Up ? "up" : "down";
-
-    final result =
+    final _req = toJson();
+    _req["startId"] = startMsgId;
+    _req['count'] = loadCount;
+    _req['direction'] =
+        direction == EMMessageSearchDirection.Up ? "up" : "down";
+    EMLog.v('loadMessages: req($_req)');
+    final _result =
         await _emConversationChannel.invokeMethod<Map<String, dynamic>>(
-            EMSDKMethod.loadMsgWithStartId, req);
-
-    EMError.hasErrorFromResult(result);
-
+            EMSDKMethod.loadMsgWithStartId, _req);
+    EMLog.v('loadMessages : result($_result)');
+    EMError.hasErrorFromResult(_result);
     final msgList = <EMMessage>[];
-    if (result != null) {
-      for (final v in (result[EMSDKMethod.loadMsgWithStartId] ?? <dynamic>[])
+    if (_result != null) {
+      for (final v in (_result[EMSDKMethod.loadMsgWithStartId] ?? <dynamic>[])
           as List<dynamic>) {
         msgList.add(EMMessage.fromJson(v as Map<String, dynamic>?));
       }

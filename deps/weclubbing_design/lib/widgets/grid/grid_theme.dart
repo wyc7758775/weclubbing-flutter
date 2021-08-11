@@ -4,7 +4,7 @@ part of 'grid.dart';
 @immutable
 class DSGridThemeData with Diagnosticable {
   /// 构造
-  DSGridThemeData({
+  const DSGridThemeData({
     this.borderWidth,
     this.borderColor,
     this.itemHeight,
