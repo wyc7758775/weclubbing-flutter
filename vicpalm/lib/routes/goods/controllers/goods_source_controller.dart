@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_suorce_square_service.dart';
 
 /// 控制器
@@ -53,5 +52,13 @@ class GoodsSourceDetailsController extends GetxController
   Future<void> sourceDelegateAll(String storeCode) async {
     // agentTheShop("1631727062519104758");
     agentTheShop(storeCode);
+  }
+
+  /// 获取商品销售数据
+  Future<void> sourceSaleData(
+      String productCode, Rx<ParamsEntity> saleData) async {
+    getParams(productCode).then((value) {
+      saleData(value);
+    });
   }
 }

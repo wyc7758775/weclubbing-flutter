@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_square
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_source_square_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
@@ -18,8 +17,6 @@ import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.d
 import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
-import 'package:weclubbing_design/widgets/tag/tag.dart';
-import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 ///
 @GetXRouteGetPage(
@@ -40,7 +37,6 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     Future.delayed(Duration.zero, () {
@@ -63,7 +59,10 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
     if (isRefresh) {
       _controller.pageIndex = 1;
     }
-    await _controller.getData();
+    _controller.pageIndex++;
+    Future.delayed(Duration.zero, () {
+      _controller.getData();
+    });
   }
 
   @override
@@ -327,34 +326,30 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
     return Container(
       padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
       child: Obx(() {
-        return RefreshIndicator(
-          onRefresh: _refresh,
-          child: DSWaterfallFlow.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: _controller.dataList.length,
-            gridDelegate:
-                const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 6,
-              crossAxisSpacing: 6,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              final goods = _controller.dataList[index];
-
-              return DSTouchable(
-                  onPress: () {
-                    final List temp = Commons.getGoodsImg(goods.fileJson);
-                    Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceDetails,
-                        parameters: {
-                          "code": goods.code,
-                          "goodsSourceImage":
-                              temp.isNotEmpty ? temp[0].toString() : ""
-                        });
-                  },
-                  child: GoodsSourceItem(goods: goods));
-            },
+        return DSWaterfallFlow.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: _controller.dataList.length,
+          gridDelegate:
+              const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 6,
+            crossAxisSpacing: 6,
           ),
+          itemBuilder: (BuildContext context, int index) {
+            final goods = _controller.dataList[index];
+
+            return DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceDetails,
+                      parameters: {
+                        "code": goods.code,
+                        "goodsSourceImage":
+                            Commons.getGoodsPoster(goods.fileJson)
+                      });
+                },
+                child: GoodsSourceItem(goods: goods));
+          },
         );
       }),
     );
@@ -382,7 +377,7 @@ class GoodsSourceItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     /// 图片
-    final images = Commons.getGoodsImg(goods.fileJson.toString());
+    final images = Commons.getGoodsPoster(goods.fileJson.toString());
 
     /// 标题
     final title = goods.name;
@@ -415,7 +410,7 @@ class GoodsSourceItem extends StatelessWidget {
           (skus.suggestedPrice - skus.price) / skus.price * 100;
       if (profit < earnings) {
         profit = earnings.toInt();
-        profitStr = "预计收益+$earnings%";
+        profitStr = "预计收益+$profit%";
       }
     }
 
@@ -448,7 +443,7 @@ class GoodsSourceItem extends StatelessWidget {
                       topLeft: Radius.circular(12),
                       topRight: Radius.circular(12)),
                   child: Image.network(
-                    images.isNotEmpty ? images[0].toString() : "",
+                    images,
                     fit: BoxFit.cover,
                   ),
                 ),

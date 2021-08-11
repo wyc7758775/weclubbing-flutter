@@ -73,6 +73,11 @@ class GoodsSourceHeader extends SliverPersistentHeaderDelegate {
     }
 
     final List images = Commons.getGoodsImg(goods?.fileJson ?? "");
+    for (final dynamic temp in images) {
+      if (temp.toString().endsWith("mp4")) {
+        images.remove(temp);
+      }
+    }
     return Opacity(
       opacity: 1 - shrinkOffset / maxHeight,
       child: DSSwipe(

@@ -113,8 +113,10 @@ class _BrowseRecordsState extends State<BrowseRecords>
                         itemBuilder: (BuildContext context, int index) {
                           final _goods = _controller.dataList[index].orderEvent;
                           final _company = _goods.merchant;
-                          final List images =
-                              Commons.getGoodsImg(_goods.fileJson ?? "");
+
+                          final image = Commons.getGoodsPoster(
+                              _goods.fileJson.toString());
+
                           int? _price = _goods.priceYuan;
                           for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
                               in _goods.onshelf?.onshelfSkus ?? []) {
@@ -123,8 +125,6 @@ class _BrowseRecordsState extends State<BrowseRecords>
                               _price = sku.price;
                             }
                           }
-                          final String image =
-                              images.isEmpty ? "" : images[0].toString();
                           return DSTouchable(
                             onPress: () {
                               Get.toNamed<dynamic>(

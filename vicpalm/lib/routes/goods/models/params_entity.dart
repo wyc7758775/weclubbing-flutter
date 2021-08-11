@@ -3,14 +3,14 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 ///销售数据实体
 class ParamsEntity with JsonConvert<ParamsEntity> {
   ///
-  late int agentNum;
+  int? agentNum;
 
   ///
-  late int receiveTime;
+  int? receiveTime;
 
   ///
-  late int trackingTime;
+  int? trackingTime;
 
   ///
-  late int orderNum;
+  int? orderNum;
 }

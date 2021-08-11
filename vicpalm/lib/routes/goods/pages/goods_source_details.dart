@@ -7,8 +7,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_contr
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_source_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_source_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/shimmer.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +44,9 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
 
   /// 商品实体
   final goods = GoodsSourceEntity().obs;
+
+  /// 销售数据
+  final saleData = ParamsEntity().obs;
 
   /// 规格列表
   final specList = <GetGoodsSpecListResponseData>[].obs;
@@ -118,6 +123,7 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
       specList(value);
       setChoose();
     });
+    controller.sourceSaleData(goodsCode!, saleData);
   }
 
   /// 设置选中规格
@@ -272,122 +278,191 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
 
   /// 货源数据
   Widget getSourceData() {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      color: DSColors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          DSText(
-            data: "货源数据",
-            style: TextStyle(
-                fontSize: 16,
-                color: DSColors.black,
-                fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(
-            height: 12,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DSText(
-                    data: "近30天销量",
-                    style: TextStyle(color: DSColors.black6, fontSize: 12),
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+    return Obx(() {
+      if (saleData.value.agentNum == null) {
+        return Shimmer.fromColors(
+          baseColor: DSColors.color_D8,
+          highlightColor: Colors.white,
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      DSText(
-                        data: "0",
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: DSColors.black,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      DSText(
-                        data: "份",
-                        style: TextStyle(fontSize: 12, color: DSColors.black3),
+                      Container(width: 80, height: 20, color: Colors.white),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                  width: 80, height: 10, color: Colors.white),
+                              const SizedBox(height: 16),
+                              Container(
+                                  width: 60, height: 20, color: Colors.white),
+                            ],
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                  width: 80, height: 10, color: Colors.white),
+                              const SizedBox(height: 16),
+                              Container(
+                                  width: 60, height: 20, color: Colors.white),
+                            ],
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                  width: 80, height: 10, color: Colors.white),
+                              const SizedBox(height: 16),
+                              Container(
+                                  width: 60, height: 20, color: Colors.white),
+                            ],
+                          )
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DSText(
-                    data: "发货时长",
-                    style: TextStyle(color: DSColors.black6, fontSize: 12),
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      DSText(
-                        data: "0",
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: DSColors.black,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      DSText(
-                        data: "天",
-                        style: TextStyle(fontSize: 12, color: DSColors.black3),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  DSText(
-                    data: "平均0天到货",
-                    style: TextStyle(color: DSColors.black9, fontSize: 10),
-                  )
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DSText(
-                    data: "近30天代理",
-                    style: TextStyle(color: DSColors.black6, fontSize: 12),
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      DSText(
-                        data: "1",
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: DSColors.black,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      DSText(
-                        data: "人",
-                        style: TextStyle(fontSize: 12, color: DSColors.black3),
-                      ),
-                    ],
-                  ),
-                ],
-              )
-            ],
+                )
+              ],
+            ),
           ),
-        ],
-      ),
-    );
+        );
+      }
+      final orderNum = saleData.value.orderNum.toString();
+      final receiveTime = saleData.value.receiveTime.toString();
+      final agentNum = saleData.value.receiveTime.toString();
+      final trackingTime = saleData.value.trackingTime.toString();
+      return Container(
+        padding: const EdgeInsets.all(12),
+        color: DSColors.white,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DSText(
+              data: "货源数据",
+              style: TextStyle(
+                  fontSize: 16,
+                  color: DSColors.black,
+                  fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(
+              height: 12,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DSText(
+                      data: "近30天销量",
+                      style: TextStyle(color: DSColors.black6, fontSize: 12),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        DSText(
+                          data: orderNum,
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: DSColors.black,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        DSText(
+                          data: "份",
+                          style:
+                              TextStyle(fontSize: 12, color: DSColors.black3),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DSText(
+                      data: "发货时长",
+                      style: TextStyle(color: DSColors.black6, fontSize: 12),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        DSText(
+                          data: receiveTime,
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: DSColors.black,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        DSText(
+                          data: "天",
+                          style:
+                              TextStyle(fontSize: 12, color: DSColors.black3),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    DSText(
+                      data: "平均$trackingTime天到货",
+                      style: TextStyle(color: DSColors.black9, fontSize: 10),
+                    )
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DSText(
+                      data: "近30天代理",
+                      style: TextStyle(color: DSColors.black6, fontSize: 12),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        DSText(
+                          data: agentNum,
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: DSColors.black,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        DSText(
+                          data: "人",
+                          style:
+                              TextStyle(fontSize: 12, color: DSColors.black3),
+                        ),
+                      ],
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   /// 货源规格
@@ -581,6 +656,57 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
   /// 商品介绍
   Widget getIntroduce() {
     return Obx(() {
+      if (goods.value.fileJson == null) {
+        return Shimmer.fromColors(
+          baseColor: DSColors.color_D8,
+          highlightColor: Colors.white,
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(width: 80, height: 20, color: Colors.white),
+                      const SizedBox(height: 12),
+                      Row(children: [
+                        Expanded(
+                            child: Container(
+                          height: 10,
+                          color: Colors.white,
+                        ))
+                      ]),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      Row(children: [
+                        Expanded(
+                            child: Container(
+                          height: 10,
+                          color: Colors.white,
+                        ))
+                      ]),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      Row(children: [
+                        Expanded(
+                            child: Container(
+                          height: 10,
+                          color: Colors.white,
+                        ))
+                      ]),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        );
+      }
       return Container(
         padding: const EdgeInsets.all(12),
         color: DSColors.white,
@@ -605,7 +731,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
               height: 10,
             ),
             Column(
-              children: Commons.getGoodsImg(goods.value.fileJson ?? "")
+              children: Commons.getGoodsImg(goods.value.fileJson ?? "",
+                      $mapName: "longPicture")
                   .map((dynamic url) {
                 return Image.network(
                   url.toString(),
