@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:flutter/cupertino.dart';
@@ -362,5 +363,11 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
     } else {
       return res.toString();
     }
+  }
+
+  /// 获取商品规格
+  Future<List<GetGoodsSpecListResponseData>> getGoodsSpecLists(
+      String productCode) async {
+    return getGoodsSpecList(productCode);
   }
 }

@@ -3,7 +3,9 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_details_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_source_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_source_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -12,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
@@ -19,29 +22,47 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
     name: GoodsPageKeys.goodsSourceDetails, binding: GoodsSourceDetailsBinding)
 
 /// 货源详情
-// ignore: must_be_immutable
-class GoodsSourceDetails extends GetView<GoodsSourceDetailsController> {
+class GoodsSourceDetails extends StatefulWidget {
+  ///
+  const GoodsSourceDetails({Key? key}) : super(key: key);
+
+  @override
+  _GoodsSourceDetailsState createState() => _GoodsSourceDetailsState();
+}
+
+class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
+  /// 货源商品控制器
+  final controller = Get.find<GoodsSourceDetailsController>();
+
+  /// 商品控制器
+  final goodsController = Get.find<GoodsInfoController>();
+
   /// 商品code
   String? goodsCode;
-
-  /// 上下文
-  late BuildContext mContext;
 
   /// 商品实体
   final goods = GoodsSourceEntity().obs;
 
-  ///
-  GoodsSourceDetails({Key? key}) : super(key: key);
+  /// 规格列表
+  final specList = <GetGoodsSpecListResponseData>[].obs;
+
+  /// 选中的规格
+  final chooseSpec = GoodsSourceSkus().obs;
+
+  /// 规格选项索引
+  final attrList = [0, 0].obs;
+
+  @override
+  void initState() {
+    super.initState();
+
+    goodsCode = Get.parameters["code"].toString();
+    controller.getGoodsSourceFromCacheByCode(goodsCode!, goods);
+    getData();
+  }
 
   @override
   Widget build(BuildContext context) {
-    mContext = context;
-    if (goodsCode == null) {
-      goodsCode = Get.parameters["code"].toString();
-      controller.getGoodsSourceFromCacheByCode(goodsCode!, goods);
-      getData();
-    }
-
     return PageWidget(
       showAppBar: false,
       backgroundColor: DSColors.color_F8,
@@ -93,6 +114,27 @@ class GoodsSourceDetails extends GetView<GoodsSourceDetailsController> {
   /// 读取数据
   Future<void> getData() async {
     controller.getGoodsSourceDetailsByCode(goodsCode!, goods);
+    goodsController.getGoodsSpecLists(goodsCode!).then((value) {
+      specList(value);
+      setChoose();
+    });
+  }
+
+  /// 设置选中规格
+  void setChoose() {
+    String temp = "";
+    if (specList.isNotEmpty) {
+      temp +=
+          "${specList[0].productSpecs![attrList[0]].specCode}=${specList[0].productSpecs![attrList[0]].value}";
+      temp += specList.length > 1
+          ? "&${specList[1].productSpecs![attrList[1]].specCode}=${specList[1].productSpecs![attrList[1]].value}"
+          : "";
+    }
+    for (final GoodsSourceSkus skus in goods.value.skus ?? []) {
+      if (skus.properties == temp) {
+        chooseSpec(skus);
+      }
+    }
   }
 
   /// 商品信息
@@ -382,7 +424,159 @@ class GoodsSourceDetails extends GetView<GoodsSourceDetailsController> {
   }
 
   /// 弹出规格
-  void showSkus() {}
+  void showSkus() {
+    final Widget content = Obx(() {
+      final String image =
+          Commons.getGoodsImg(goods.value.fileJson ?? "").isNotEmpty
+              ? Commons.getGoodsImg(goods.value.fileJson ?? "")[0].toString()
+              : "";
+
+      final int price = chooseSpec.value.price!;
+      final int stock = chooseSpec.value.stock!;
+
+      return Container(
+        height: MediaQuery.of(context).size.height / 2,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 12,
+        ),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(12),
+              topRight: Radius.circular(12),
+            ),
+            color: DSColors.white),
+        child: Column(
+          children: [
+            Container(
+              height: 100,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              ),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    child: Image.network(image),
+                  ),
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  Column(
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          DSText(
+                            data: "￥",
+                            style: TextStyle(
+                                color: DSColors.color_FF3B30, fontSize: 12),
+                          ),
+                          DSText(
+                            data: (price / 100).toDouble().toString(),
+                            style: TextStyle(
+                                color: DSColors.color_FF3B30, fontSize: 14),
+                          ),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          DSText(
+                            data: "建议零售",
+                            style:
+                                TextStyle(fontSize: 12, color: DSColors.black9),
+                          )
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      DSText(
+                        data: "库存$stock",
+                        style: TextStyle(fontSize: 10, color: DSColors.black9),
+                      ),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      DSText(
+                        data: "货源规格详情",
+                        style: TextStyle(fontSize: 12, color: DSColors.black3),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+            Column(
+              children: specList.asMap().keys.map((index) {
+                return Container(
+                  height: 80,
+                  decoration: BoxDecoration(
+                      border:
+                          Border(bottom: BorderSide(color: DSColors.color_E5))),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      DSText(
+                        data: "尺寸",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Wrap(
+                              spacing: 10,
+                              children: (specList[index].productSpecs ?? [])
+                                  .asMap()
+                                  .keys
+                                  .map((i) {
+                                return DSTouchable(
+                                  onPress: () {
+                                    attrList[index] = i;
+                                    setChoose();
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(3)),
+                                        color: attrList[index] == i
+                                            ? DSColors.primaryColor
+                                            : DSColors.color_E5),
+                                    child: DSText(
+                                      data: specList[index]
+                                          .productSpecs![i]
+                                          .value,
+                                      style: TextStyle(
+                                          fontSize: 10,
+                                          color: attrList[index] == i
+                                              ? DSColors.white
+                                              : DSColors.black3),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                );
+              }).toList(),
+            )
+          ],
+        ),
+      );
+    });
+
+    showMaterialModalBottomSheet<dynamic>(
+        context: context,
+        backgroundColor: Colors.transparent,
+        builder: (BuildContext context) {
+          return content;
+        });
+  }
 
   /// 商品介绍
   Widget getIntroduce() {
@@ -428,9 +622,9 @@ class GoodsSourceDetails extends GetView<GoodsSourceDetailsController> {
   /// 操作
   Widget getAction() {
     return Container(
-      height: 50 + MediaQuery.of(mContext).padding.bottom,
+      height: 50 + MediaQuery.of(context).padding.bottom,
       padding: EdgeInsets.only(
-          left: 12, right: 12, bottom: MediaQuery.of(mContext).padding.bottom),
+          left: 12, right: 12, bottom: MediaQuery.of(context).padding.bottom),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -560,8 +754,25 @@ class GoodsSourceDetails extends GetView<GoodsSourceDetailsController> {
   }
 
   /// 货源代理
-  void sourceDelegate() {}
+  void sourceDelegate() {
+    controller.sourceDelegate(goodsCode!).then((value) {
+      showDelegateSuccess();
+    });
+  }
 
   /// 整店货源代理
-  void sourceDelegateAll() {}
+  void sourceDelegateAll() {
+    controller.sourceDelegateAll(goods.value.store?.code ?? "").then((value) {
+      showDelegateSuccess();
+    });
+  }
+
+  void showDelegateSuccess() {
+    DSDialog.show(
+        titleText: "申请成功",
+        messageText: "待品牌厂家审批申请，通过后可查看出厂价并二次编辑开始售卖",
+        cancelText: "前往查看",
+        confirmText: "完成",
+        onConfirm: () {});
+  }
 }

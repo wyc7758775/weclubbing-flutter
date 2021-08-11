@@ -447,13 +447,9 @@ class GoodsSourceItem extends StatelessWidget {
                   borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(12),
                       topRight: Radius.circular(12)),
-                  child: Hero(
-                    tag:
-                        "goodsSource_${images.isNotEmpty ? images[0].toString() : ""}",
-                    child: Image.network(
-                      images.isNotEmpty ? images[0].toString() : "",
-                      fit: BoxFit.cover,
-                    ),
+                  child: Image.network(
+                    images.isNotEmpty ? images[0].toString() : "",
+                    fit: BoxFit.cover,
                   ),
                 ),
               ))
@@ -486,7 +482,7 @@ class GoodsSourceItem extends StatelessWidget {
                           TextStyle(color: DSColors.color_FF6300, fontSize: 12),
                     ),
                     DSText(
-                      data: (price ?? 0 / 100).toDouble().toString(),
+                      data: ((price ?? 0) / 100).toDouble().toString(),
                       style:
                           TextStyle(color: DSColors.color_FF6300, fontSize: 20),
                     ),
