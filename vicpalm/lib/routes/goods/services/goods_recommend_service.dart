@@ -43,26 +43,98 @@ mixin GoodsRecommendService {
   }
 
   ///获取掌创举荐商品列表
-  Future<GoodsRecommendEntity> getRecommendedEvent() async {
+  Future<GoodsRecommendEntity> getRecommendedEvent({
+    String? pageIndex,
+    String? pageLimit,
+    String? keyword,
+    String? tabListCode,
+    required int sortIndex,
+  }) async {
     late GoodsRecommendEntity goodsRecommendEntity;
     final code = await getCode(); //获取掌创推荐code
-    try {
-      final _result = await _goodsRecommendRepository.getRecommendedEvent(
-        merchantCode: code,
-        storeCode: code,
-        excludedProductTypeCodes: "['estate']", //不显示房产项目
-        typeCodes: "['original', 'universalRebate', 'inreward']",
-        pageIndex: '1',
-        pageLimit: '10',
-      );
-      if (_result.result && _result.data != null) {
-        goodsRecommendEntity = _result.data!;
-      } else {
-        goodsRecommendEntity = GoodsRecommendEntity();
-      }
-    } catch (e) {
-      e.toString();
+    //0最新（全部） 1物流  2到店
+    switch (sortIndex) {
+      case 0:
+        {
+          print(sortIndex);
+          try {
+            final _result = await _goodsRecommendRepository.getRecommendedEvent(
+              merchantCode: code, //我也不知道为什么要传两个code
+              storeCode: code, //原来项目传两个我也传两个
+              excludedProductTypeCodes: "['estate']", //不显示房产项目
+              typeCodes: "['original', 'universalRebate', 'inreward']",
+              pageIndex: pageIndex ?? '1',
+              pageLimit: pageLimit ?? '10',
+              keyword: keyword,
+              categoryCode: tabListCode,
+            );
+
+            if (_result.result && _result.data != null) {
+              goodsRecommendEntity = _result.data!;
+            } else {
+              goodsRecommendEntity = GoodsRecommendEntity();
+            }
+          } catch (e) {
+            e.toString();
+          }
+        }
+        break;
+      case 1:
+        {
+          print(sortIndex);
+          try {
+            final _result = await _goodsRecommendRepository.getRecommendedEvent(
+              merchantCode: code, //我也不知道为什么要传两个code
+              storeCode: code, //原来项目传两个我也传两个
+              excludedProductTypeCodes: "['estate']", //不显示房产项目
+              typeCodes: "['original', 'universalRebate', 'inreward']",
+              pageIndex: pageIndex ?? '1',
+              pageLimit: pageLimit ?? '10',
+              keyword: keyword,
+              categoryCode: tabListCode,
+              addressType: 'user',
+              productTypeCode: 'logistics',
+            );
+
+            if (_result.result && _result.data != null) {
+              goodsRecommendEntity = _result.data!;
+            } else {
+              goodsRecommendEntity = GoodsRecommendEntity();
+            }
+          } catch (e) {
+            e.toString();
+          }
+        }
+        break;
+      case 2:
+        {
+          print(sortIndex);
+          try {
+            final _result = await _goodsRecommendRepository.getRecommendedEvent(
+                merchantCode: code, //我也不知道为什么要传两个code
+                storeCode: code, //原来项目传两个我也传两个
+                excludedProductTypeCodes: "['estate']", //不显示房产项目
+                typeCodes: "['original', 'universalRebate', 'inreward']",
+                pageIndex: pageIndex ?? '1',
+                pageLimit: pageLimit ?? '10',
+                keyword: keyword,
+                categoryCode: tabListCode,
+                addressType: 'merchant',
+                productTypeCode: 'service',
+                productTypeCodes: "['logistics', 'service']");
+
+            if (_result.result && _result.data != null) {
+              goodsRecommendEntity = _result.data!;
+            } else {
+              goodsRecommendEntity = GoodsRecommendEntity();
+            }
+          } catch (e) {
+            e.toString();
+          }
+        }
+        break;
     }
+
     return goodsRecommendEntity;
   }
 }

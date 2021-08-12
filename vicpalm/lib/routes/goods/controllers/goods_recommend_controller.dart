@@ -87,9 +87,14 @@ class GoodsRecommendController extends GetxController
     if (pageIndex == 1) {
       dataList.clear();
     }
-    // 获取商品数据
-    final a = await getRecommendedEvent();
+
+    final a = await getRecommendedEvent(
+      sortIndex: sortIndex,
+      keyword: '',
+      tabListCode: tabList[tabIndex].code,
+      pageIndex: tabIndex.toString(),
+      pageLimit: '10',
+    );
     print("aaaaa ${a.count}");
-    Future.delayed(const Duration(seconds: 1), () {});
   }
 }
