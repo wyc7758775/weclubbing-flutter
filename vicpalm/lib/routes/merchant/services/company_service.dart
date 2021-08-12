@@ -37,7 +37,7 @@ mixin CompanyService {
         //   _companyRepository.countByMerchantCode(merchantCode),
         // ]);
 
-        Future.wait<dynamic>([
+        await Future.wait<dynamic>([
           _companyRepository.getCompanyConfig(merchantCode),
           _companyRepository.getCompanyStatus(merchantCode),
           _companyRepository.getCompanyNewsTypeList(merchantCode, 1),

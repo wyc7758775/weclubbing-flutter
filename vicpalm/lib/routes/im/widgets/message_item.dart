@@ -1,0 +1,231 @@
+import 'dart:ui';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/special_text/special_text_span_builder.dart';
+import 'package:extended_text/extended_text.dart';
+import 'package:flutter/material.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+/// 消息单项
+class IMMessageItem extends StatefulWidget {
+  /// 构造
+  const IMMessageItem({
+    this.message,
+    required this.index,
+  });
+
+  /// 消息
+  final EMMessage? message;
+
+  /// 下标
+  final int index;
+
+  @override
+  State<StatefulWidget> createState() => _IMMessageItemState();
+}
+
+class _IMMessageItemState extends State<IMMessageItem>
+    implements EMMessageStatusListener {
+  final _wbStorage = Get.find<WBStorageController>();
+  final _chatDetailController = Get.find<IMChatDetailController>();
+
+  EMMessage? get _message => widget.message;
+
+  EMMessageBody? get _body => _message?.body;
+
+  @override
+  void initState() {
+    if (_message != null) {
+      _message!.addMessageStatusListener(this);
+    }
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    if (_message != null) {
+      _message!.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_message == null || _message!.body == null) {
+      return const SizedBox.shrink();
+    }
+    Widget? _widget;
+    switch (_message!.body!.type) {
+      case EMMessageBodyType.TXT:
+        _widget = getTextWidget();
+        break;
+      case EMMessageBodyType.IMAGE:
+        _widget = getImageWidget();
+        break;
+      case EMMessageBodyType.VIDEO:
+        _widget = getVideoWidget();
+        break;
+      case EMMessageBodyType.LOCATION:
+        _widget = getLocationWidget();
+        break;
+      case EMMessageBodyType.VOICE:
+        _widget = getVoiceWidget();
+        break;
+      case EMMessageBodyType.FILE:
+        _widget = getFileWidget();
+        break;
+      case EMMessageBodyType.CMD:
+        _widget = getCmdWidget();
+        break;
+      case EMMessageBodyType.CUSTOM:
+        _widget = getCustomWidget();
+        break;
+    }
+    if (_widget == null) {
+      return const SizedBox.shrink();
+    }
+    final _isFromMe = _message!.isFromMe;
+    final _member = _wbStorage.getMerchantGroupMemberByIdFromLocal(
+        _message!.conversationId!, _message!.from!);
+    final _avatar = Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
+      clipBehavior: Clip.hardEdge,
+      child: _member?.headimg != null
+          ? DSImage(_member!.headimg!.resize.width(80).height(80))
+          : null,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, right: 8, bottom: 24),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (!_isFromMe) _avatar,
+          Expanded(
+            child: Container(
+              margin: EdgeInsets.only(
+                left: !_isFromMe ? 8 : 44,
+                right: _isFromMe ? 8 : 44,
+              ),
+              child: Column(
+                crossAxisAlignment: _isFromMe
+                    ? CrossAxisAlignment.end
+                    : CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding:
+                        const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+                    child: DSText(data: _member?.name),
+                  ),
+                  DSBubbleTheme.merge(
+                    data: DSBubbleThemeData(
+                      borderWidth: 0,
+                      arrowHeight: 8,
+                      arrowWidth: 8,
+                      arrowRadius: 2,
+                      arrowOffset: 8,
+                      radius: 8,
+                      padding: const EdgeInsets.all(4),
+                      backgroundColor:
+                          _isFromMe ? CustomTheme.secondary : CustomTheme.white,
+                    ),
+                    child: DSBubble(
+                      arrow: _isFromMe
+                          ? DSBubbleArrow.rightTop
+                          : DSBubbleArrow.leftTop,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: _widget,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_isFromMe) _avatar,
+        ],
+      ),
+    );
+  }
+
+  /// 文字
+  Widget? getTextWidget() {
+    final _messageBody = _body! as EMTextMessageBody;
+    return ExtendedText(
+      _messageBody.content ?? '',
+      style: CustomTheme.title3,
+      specialTextSpanBuilder:
+          CustomSpecialTextSpanBuilder.defaultCustomSpecialTextSpanBuilder,
+      selectionEnabled: true,
+      selectionWidthStyle: BoxWidthStyle.max,
+      selectionHeightStyle: BoxHeightStyle.max,
+      selectionControls: _chatDetailController.textSelectionControls,
+    );
+  }
+
+  /// 图片
+  Widget? getImageWidget() {
+    return const SizedBox.shrink();
+  }
+
+  /// 视频
+  Widget? getVideoWidget() {
+    return const SizedBox.shrink();
+  }
+
+  /// 位置
+  Widget? getLocationWidget() {
+    return const SizedBox.shrink();
+  }
+
+  /// 语音
+  Widget? getVoiceWidget() {
+    return const SizedBox.shrink();
+  }
+
+  /// 文件
+  Widget? getFileWidget() {
+    return const SizedBox.shrink();
+  }
+
+  /// 命令
+  Widget? getCmdWidget() {
+    return const SizedBox.shrink();
+  }
+
+  /// 自定义
+  Widget? getCustomWidget() {
+    return const SizedBox.shrink();
+  }
+
+  /// 消息进度
+  @override
+  void onProgress(int progress) {}
+
+  /// 消息发送失败
+  @override
+  void onError(EMError error) {}
+
+  /// 消息发送成功
+  @override
+  void onSuccess() {}
+
+  /// 消息已读
+  @override
+  void onReadAck() {}
+
+  /// 消息已送达
+  @override
+  void onDeliveryAck() {}
+
+  /// 消息状态发生改变
+  @override
+  void onStatusChanged() {}
+}

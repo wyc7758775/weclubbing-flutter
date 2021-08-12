@@ -199,6 +199,43 @@ class _MyCardApis implements MyCardApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<GetUserShareResponseData>> getUserShare(
+      {required id}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'id': id};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GetUserShareResponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/biz/usershare/get',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<GetUserShareResponseData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<GetCardMallGoodsListResponseData>>
+      getFasteventInrewardPage({required page, required storeCode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'page': page,
+      r'storeCode': storeCode
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GetCardMallGoodsListResponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/fastevent/inrewardPage',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<GetCardMallGoodsListResponseData>.fromJson(
+        _result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

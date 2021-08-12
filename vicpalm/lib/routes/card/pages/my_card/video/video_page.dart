@@ -39,7 +39,8 @@ class _VideoPageState extends State<VideoPage> {
 
     _otherCardDetailsController.getCardDetails().then((value) {
       _videoPlayerController = VideoPlayerController.network(
-          _otherCardDetailsController.otherCardDetails.videoUrl ?? ""
+          _otherCardDetailsController.otherCardDetails.cardDetails?.videoUrl ??
+              ""
           // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
           )
         ..initialize().then((_) {
@@ -62,13 +63,17 @@ class _VideoPageState extends State<VideoPage> {
   /// 分享名片
   Widget shareCardView(DSOverlayFutureFunc cancel) {
     return ShareCardPage(
-      headimg: _otherCardDetailsController.otherCardDetails.headimg,
-      name: _otherCardDetailsController.otherCardDetails.name,
-      position: _otherCardDetailsController.otherCardDetails.position,
-      phone: _otherCardDetailsController.otherCardDetails.phone,
-      wx: _otherCardDetailsController.otherCardDetails.wx,
-      merchantName: _otherCardDetailsController.otherCardDetails.merchantName,
-      merchantAddr: _otherCardDetailsController.otherCardDetails.merchantAddr,
+      headimg:
+          _otherCardDetailsController.otherCardDetails.cardDetails?.headimg,
+      name: _otherCardDetailsController.otherCardDetails.cardDetails?.name,
+      position:
+          _otherCardDetailsController.otherCardDetails.cardDetails?.position,
+      phone: _otherCardDetailsController.otherCardDetails.cardDetails?.phone,
+      wx: _otherCardDetailsController.otherCardDetails.cardDetails?.wx,
+      merchantName: _otherCardDetailsController
+          .otherCardDetails.cardDetails?.merchantName,
+      merchantAddr: _otherCardDetailsController
+          .otherCardDetails.cardDetails?.merchantAddr,
       onPhonePress: handlePhonePanel,
       onShareCard: () async {
         await cancel();
@@ -245,7 +250,7 @@ class _VideoPageState extends State<VideoPage> {
                             child: Obx(
                               () => DSText(
                                 data:
-                                    "已有${_otherCardDetailsController.otherCardDetails.hot ?? 0}人浏览",
+                                    "已有${_otherCardDetailsController.otherCardDetails.cardDetails?.hot ?? 0}人浏览",
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                                 style: TextStyle(
@@ -296,8 +301,8 @@ class _VideoPageState extends State<VideoPage> {
                               () => Row(
                                 children: [
                                   Image.network(
-                                    _otherCardDetailsController
-                                            .otherCardDetails.headimg ??
+                                    _otherCardDetailsController.otherCardDetails
+                                            .cardDetails?.headimg ??
                                         CardCommon.imgUrlTwo,
                                     width: 50,
                                     height: 50,
@@ -314,14 +319,18 @@ class _VideoPageState extends State<VideoPage> {
                                       children: [
                                         DSText(
                                           data: _otherCardDetailsController
-                                              .otherCardDetails.name,
+                                              .otherCardDetails
+                                              .cardDetails
+                                              ?.name,
                                           style: const TextStyle(
                                             fontSize: 16,
                                           ),
                                         ),
                                         DSText(
                                           data: _otherCardDetailsController
-                                              .otherCardDetails.position,
+                                              .otherCardDetails
+                                              .cardDetails
+                                              ?.position,
                                         ),
                                       ],
                                     ),
@@ -456,7 +465,8 @@ class _VideoPageState extends State<VideoPage> {
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 ${_otherCardDetailsController.otherCardDetails.phone}',
+          name:
+              '呼叫 ${_otherCardDetailsController.otherCardDetails.cardDetails?.phone}',
           color: DSColors.blue,
         ),
       ],

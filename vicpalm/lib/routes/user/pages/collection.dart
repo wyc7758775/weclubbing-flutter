@@ -4,11 +4,11 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -31,17 +31,32 @@ class _CollectionState extends State<Collection>
   TabController? tabController;
 
   final _collectionController = Get.find<UserCollectionController>();
-  final _b = Get.find<BrowseRecordsController>();
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _b.tabList;
     _collectionController.initTempData();
     tabController = TabController(length: 4, vsync: this);
     tabController!.addListener(() {
       _collectionController.typeIndex = tabController!.index;
     });
+  }
+
+  Future<bool> _refresh() async {
+    await _loadData();
+
+    return true;
+  }
+
+  Future<void> _loadData({bool isRefresh = false}) async {
+    if (isRefresh) {
+      _collectionController.pageIndex = 1;
+    } else {
+      _collectionController.pageIndex++;
+    }
+    await _collectionController.getCollectionList();
+    // await _collectionController.getData();
   }
 
   @override
@@ -68,22 +83,27 @@ class _CollectionState extends State<Collection>
                   removeBottom: true,
                   context: context,
                   child: Obx(
-                    () => ListView.builder(
-                      itemCount: _collectionController.dataList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return CollectionItem(
-                            delBack: () {
-                              _collectionController.delCollection(index);
-                            },
-                            managerBack: () {
-                              print('managerBack');
-                            },
-                            onChange: (bool check) {
-                              print(check);
-                              print(index);
-                            },
-                            itemInfo: _collectionController.dataList[index]);
-                      },
+                    () => EasyRefresh(
+                      onRefresh: _refresh,
+                      onLoad: _loadData,
+                      controller: _collectionController.easyRefreshController,
+                      child: ListView.builder(
+                        itemCount: _collectionController.dataList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return CollectionItem(
+                              delBack: () {
+                                _collectionController.deleteCollection(index);
+                              },
+                              onChange: (bool check) {
+                                if (check) {
+                                  _collectionController.selectItem(index);
+                                } else {
+                                  _collectionController.unSelectItem(index);
+                                }
+                              },
+                              itemInfo: _collectionController.dataList[index]);
+                        },
+                      ),
                     ),
                   ),
                 ),
@@ -101,7 +121,9 @@ class _CollectionState extends State<Collection>
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       DSTouchable(
-                        onPress: () {},
+                        onPress: () {
+                          // _collectionController.delList();
+                        },
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -162,6 +184,9 @@ class _CollectionState extends State<Collection>
           indicatorSize: TabBarIndicatorSize.label,
           labelColor: DSColors.primaryColor,
           unselectedLabelColor: DSColors.black,
+          onTap: (index) {
+            _collectionController.tabChange(index);
+          },
         ),
       ),
     );
@@ -174,16 +199,12 @@ class CollectionItem extends StatefulWidget {
   const CollectionItem({
     Key? key,
     required this.delBack,
-    required this.managerBack,
     required this.onChange,
     required this.itemInfo,
   }) : super(key: key);
 
   /// 删除
   final Function delBack;
-
-  /// 批量管理
-  final Function managerBack;
 
   /// 选择
   final Function(bool isCheck) onChange;
@@ -218,8 +239,9 @@ class _CollectionItemState extends State<CollectionItem> {
     switch (widget.itemInfo.type) {
       case 0:
         {
-          _picture = widget.itemInfo.info?.bgs![0] ??
-              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+          _picture = (widget.itemInfo.info?.bgs ?? []).isNotEmpty
+              ? widget.itemInfo.info!.bgs![0]
+              : "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
         }
         break;
       case 1:
@@ -234,9 +256,10 @@ class _CollectionItemState extends State<CollectionItem> {
         break;
       case 3:
         {
-          _picture = widget.itemInfo.info
-                  ?.fileUrls![widget.itemInfo.info!.fileUrls!.length - 1] ??
-              "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
+          _picture = (widget.itemInfo.info?.fileUrls ?? []).isNotEmpty
+              ? widget.itemInfo.info!
+                  .fileUrls![widget.itemInfo.info!.fileUrls!.length - 1]
+              : "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg";
         }
         break;
     }
@@ -293,15 +316,19 @@ class _CollectionItemState extends State<CollectionItem> {
                 IntrinsicHeight(
                   child: Row(
                     children: [
-                      ClipRRect(
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(6),
-                        ),
-                        child: Image.network(
-                          _picture,
-                          width: 80,
-                          height: 80,
-                          fit: BoxFit.cover,
+                      SizedBox(
+                        width: 80,
+                        height: 80,
+                        child: ClipRRect(
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(6),
+                          ),
+                          child: Image.network(
+                            _picture,
+                            width: 80,
+                            height: 80,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                       const SizedBox(

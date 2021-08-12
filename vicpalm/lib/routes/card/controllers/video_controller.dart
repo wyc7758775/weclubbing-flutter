@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_other_card_info_response_entity.dart';
 
 /// 控制器
 class VideoController extends GetxController {

@@ -17,6 +17,7 @@ class VideoGoodsView extends StatelessWidget {
     this.typeCode,
     this.typeCodeName,
     this.videoUrl,
+    this.goodsLine = 2,
   }) : super(key: key);
 
   /// 商品名称
@@ -48,6 +49,9 @@ class VideoGoodsView extends StatelessWidget {
 
   /// 活动标签名字
   final String? typeCodeName;
+
+  /// 商品名称显示行数
+  final int goodsLine;
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +87,7 @@ class VideoGoodsView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Column(
               children: [
+                const SizedBox(height: 6),
                 Row(
                   children: [
                     Expanded(

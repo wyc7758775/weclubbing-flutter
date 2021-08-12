@@ -11,4 +11,12 @@ class CardCommon {
   /// git
   static const String imgGifUrlOne =
       'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif';
+
+  /// 方形
+  static const String squareImage =
+      "https://c-ssl.duitang.com/uploads/item/201711/13/20171113162858_YAcjV.thumb.1000_0.jpeg";
+
+  /// 长形
+  static const String longImage =
+      "https://c-ssl.duitang.com/uploads/item/201410/11/20141011092234_YAmMZ.jpeg";
 }

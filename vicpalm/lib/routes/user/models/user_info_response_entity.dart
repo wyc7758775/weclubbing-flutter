@@ -7,6 +7,7 @@ class UserInfoResponseData with JsonConvert<UserInfoResponseData> {
   String? lvS;
   int? official;
   int? cityId;
+  String? mainStoreCode;
   double? dis;
   String? password;
   bool? myOrder;

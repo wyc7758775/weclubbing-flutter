@@ -18,11 +18,11 @@ class EditCardController extends GetxController {
 
   /// 初始化控制器
   Future<void> init() async {
-    name = _otherCardDetailsController.otherCardDetails.name ?? "";
-    position = _otherCardDetailsController.otherCardDetails.position ?? "";
-    phone = _otherCardDetailsController.otherCardDetails.phone ?? "";
-    weChat = _otherCardDetailsController.otherCardDetails.wx ?? "";
-    avatar = _otherCardDetailsController.otherCardDetails.headimg ?? "";
+    // name = _otherCardDetailsController.otherCardDetails.name ?? "";
+    // position = _otherCardDetailsController.otherCardDetails.position ?? "";
+    // phone = _otherCardDetailsController.otherCardDetails.phone ?? "";
+    // weChat = _otherCardDetailsController.otherCardDetails.wx ?? "";
+    // avatar = _otherCardDetailsController.otherCardDetails.headimg ?? "";
   }
 
   /// 后台返回的头像oss链接

@@ -188,11 +188,16 @@ class SubbranchPage extends GetView<dynamic> {
                   ]),
               child: Row(
                 children: [
+<<<<<<< HEAD
                   Image.asset('assets/images/icon_search@3x.png',
                       width: 16, height: 16),
                   SizedBox(
                     width: 10,
                   ),
+=======
+                  Image.asset('assets/images/icon_search.png',width: 16,height: 16),
+                  SizedBox(width: 10,),
+>>>>>>> b65b8087ff3a9d0337286c200bf20fef98e2c4d4
                   const Text("请输入关键字",
                       style: TextStyle(
                           color: Color(0xffabb1bb), //设置字体颜色
@@ -349,6 +354,7 @@ class SubbranchPage extends GetView<dynamic> {
                           type: DSDatetimePickerType.date,
                           onConfirm: (str){//
 
+<<<<<<< HEAD
                             //引入import 'package:intl/intl.dart';
                             // DateTime date = DateTime(2020, 9, 1);
                             // String dateString = DateFormat("yyyy-MM-dd").format(date).toString();
@@ -392,6 +398,55 @@ class SubbranchPage extends GetView<dynamic> {
                     ]),
               ),
             ]),
+=======
+               Container(
+                 padding: EdgeInsets.only(left: 10,right: 10),
+                 height: 24,
+               child: Row(children: [
+                 Image.asset('assets/images/icon_search.png',width: 12,height: 12),
+                 SizedBox(width: 10,),
+                 GestureDetector(child:DSText(data: "2021-01-01",style:TextStyle(color: Color(0xff858C96),fontSize: 12) ,),onTap: (){
+    DSDatetimePicker.show(
+    visibleItemCount: 6,
+    type: DSDatetimePickerType.date,
+    onConfirm: (str) =>
+    {
+    print(str)
+    });
+    } ,),
+                 SizedBox(width: 10,),
+                 GestureDetector(child:DSText(data: "~",style:TextStyle(color: Color(0xff858C96),fontSize: 12) ,) ,),
+                 SizedBox(width: 10,),
+                 GestureDetector(child:DSText(data: "2021-01-01",style:TextStyle(color: Color(0xff858C96),fontSize: 12) ,),onTap: (){
+    DSDatetimePicker.show(
+    visibleItemCount: 6,
+    type: DSDatetimePickerType.date,
+    onConfirm: (str) =>
+    {
+    print(str)
+    });
+    } ,),
+               ]),
+                 decoration: BoxDecoration(
+                     color: Colors.white, // 底色
+                     border: Border.all(
+                       color: const Color(0xfff0f0f0), //边框颜色
+                       width: 0.5, //边框宽度
+                     ), // 边色与边宽度
+                     borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                     //borderRadius: BorderRadius.only(
+                     //  topRight: Radius.circular(10),
+                     // bottomRight: Radius.circular(10)) //单独加某一边圆角
+                     boxShadow: const [BoxShadow(
+                       color: Color(0xfff0f0f0), //阴影颜色
+                       blurRadius: 2, //阴影范围
+                       spreadRadius: 12, //阴影浓度
+                     ),
+                     ]
+                 ),
+               ),
+              ]),
+>>>>>>> b65b8087ff3a9d0337286c200bf20fef98e2c4d4
           ),
           Obx(() {
             return Expanded(

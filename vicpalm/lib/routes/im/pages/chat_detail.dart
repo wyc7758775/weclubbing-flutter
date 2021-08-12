@@ -1,37 +1,118 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/widgets/message_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/widgets/send.dart';
+import 'package:extended_text/extended_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 跳转聊天详情界面路由参数
 class IMChatDetailPageProps {
   /// 构造
-  IMChatDetailPageProps();
+  IMChatDetailPageProps({
+    required this.id,
+  });
+
+  /// 会话id
+  final String id;
 }
 
+double _pointerValue = 0;
+
 /// 聊天详情界面
-@GetXRouteGetPage(name: IMPageKeys.imChatDetail)
-class IMChatDetailPage extends GetView<dynamic> {
+@GetXRouteGetPage(name: IMPageKeys.imChatDetail, binding: IMChatDetailBinding)
+class IMChatDetailPage extends GetView<IMChatDetailController> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      appBar: DSNavBar(titleText: 'IM'.tr),
-      body: Column(
+    return Material(
+      child: Column(
         children: [
           Expanded(
-            child: ListView(
-              children: <Widget>[
-                Text('聊天'),
-              ],
+            child: ExtendedTextSelectionPointerHandler(
+              builder: (List<ExtendedTextSelectionState> selectionStates) {
+                return Listener(
+                  behavior: HitTestBehavior.translucent,
+                  onPointerDown: (PointerDownEvent value) {
+                    controller.sendState?.hideKeyboard();
+                    for (final ExtendedTextSelectionState state
+                        in selectionStates) {
+                      if (!state.containsPosition(value.position)) {
+                        // clear other selection
+                        state.clearSelection();
+                      }
+                    }
+                  },
+                  onPointerMove: (PointerMoveEvent value) {
+                    controller.sendState?.hideKeyboard();
+                    // clear other selection
+                    for (final ExtendedTextSelectionState state
+                        in selectionStates) {
+                      state.clearSelection();
+                    }
+                  },
+                  child: Scaffold(
+                    resizeToAvoidBottomInset: false,
+                    appBar: DSNavBar(
+                      title:
+                          Obx(() => DSText(data: controller.conversation.name)),
+                    ),
+                    body: Listener(
+                      behavior: HitTestBehavior.translucent,
+                      onPointerDown: (PointerDownEvent value) {
+                        _pointerValue = 0;
+                      },
+                      onPointerMove: (PointerMoveEvent value) {
+                        _pointerValue += value.delta.dy;
+                        if (_pointerValue > 50) {
+                          controller.sendState?.hidePanel();
+                        }
+                      },
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Obx(
+                              () => controller.conversation.id != null
+                                  ? DSList<EMMessage>.list(
+                                      listController: controller.listController,
+                                      scrollController:
+                                          controller.scrollController,
+                                      reverse: true,
+                                      refreshable: false,
+                                      cacheable: false,
+                                      frameRenderingPlaceholderBuilder:
+                                          _placeholderBuilder,
+                                      itemBuilder: _itemBuilder,
+                                      requestNetworkData:
+                                          controller.requestMessages,
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                          ),
+                          // const IMChatSendWidget(),
+                        ],
+                      ),
+                    ),
+                    // bottomNavigationBar: const IMChatSendWidget(),
+                  ),
+                );
+              },
             ),
           ),
-          // const IMChatSendWidget(),
+          const IMChatSendWidget(),
         ],
       ),
-      bottomNavigationBar: const IMChatSendWidget(),
     );
+  }
+
+  Widget _placeholderBuilder(EMMessage? item, int index) {
+    return const SizedBox.shrink();
+  }
+
+  Widget _itemBuilder(EMMessage? item, int index) {
+    return IMMessageItem(message: item, index: index);
   }
 }

@@ -1,9 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/shopping_panel_item_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/26 19:59
@@ -17,6 +17,21 @@ class ShoppingPanelPage extends StatefulWidget {
 }
 
 class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
+  final _shoppingPanelController = Get.find<ShoppingPanelController>();
+
+  Future<bool> _refresh() async {
+    await _loadData();
+
+    return true;
+  }
+
+  Future<void> _loadData({bool isRefresh = false}) async {
+    if (isRefresh) {
+      _shoppingPanelController.page = 1;
+    }
+    await _shoppingPanelController.getData();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -26,7 +41,6 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
             Container(
               height: 60,
               padding: const EdgeInsets.only(left: 16),
-              color: DSColors.white,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -102,23 +116,32 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
               ),
             ),
             Expanded(
-              child: ListView.builder(
-                itemCount: 20,
-                shrinkWrap: true,
-                itemBuilder: (BuildContext context, int index) {
-                  // if (index == 0) return _getLiveBroadcastList();
-                  return Container(
-                    margin: const EdgeInsets.only(
-                      top: 12,
-                      left: 16,
-                      right: 16,
-                    ),
-                    child: ShoppingPanelItemPage(
-                      onItem: () {},
-                    ),
-                  );
-                },
-              ),
+              child: Obx(() {
+                return EasyRefresh(
+                  controller: _shoppingPanelController.easyRefreshController,
+                  onRefresh: _refresh,
+                  onLoad: _loadData,
+                  child: ListView.builder(
+                    itemCount:
+                        _shoppingPanelController.cardMallGoodsList.length,
+                    shrinkWrap: true,
+                    itemBuilder: (BuildContext context, int index) {
+                      return Container(
+                        margin: const EdgeInsets.only(
+                          top: 12,
+                          left: 16,
+                          right: 16,
+                        ),
+                        child: ShoppingPanelItemPage(
+                          item:
+                              _shoppingPanelController.cardMallGoodsList[index],
+                          onItem: () {},
+                        ),
+                      );
+                    },
+                  ),
+                );
+              }),
             ),
           ],
         ),
