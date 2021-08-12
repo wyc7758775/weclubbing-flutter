@@ -21,17 +21,17 @@ class CustomerDetailsRecordPage extends GetView<dynamic> {
   /// 设置控制器
   // final _settingController = Get.find<SettingController>();
   ///
-  var list = [
-    '基本信息',
-    '密码修改',
-    '支付密码',
-    '认证中心',
-    '使用手册',
-    '隐私政策',
-    '清除缓存',
-    '版本说明',
-    '退出登录'
-  ];
+  // var list = [
+  //   '基本信息',
+  //   '密码修改',
+  //   '支付密码',
+  //   '认证中心',
+  //   '使用手册',
+  //   '隐私政策',
+  //   '清除缓存',
+  //   '版本说明',
+  //   '退出登录'
+  // ];
 
   ///
   var widgetTitleList = ['总订单量', '总销售金额', '分享数', '总访问量'];

@@ -39,8 +39,8 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       MemberListModelEntity entity = model.data!;
       print("model"+model.resultCode!);
       print("MemberListModelEntity"+ (entity.xList!.length > 0 ? entity.xList![0].addr! : "MemberListModelEntity"));
+      clerkList.clear();
       if (entity.xList!.length > 0){
-        clerkList.clear();
         clerkList.addAll(entity.xList!);
         print("clerkList"+clerkList.toString());
       }
@@ -73,8 +73,8 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       MemberListModelEntity entity = model.data!;
       print("model"+model.resultCode!);
       print("MemberListModelEntity"+ (entity.xList!.length > 0 ? entity.xList![0].addr! : "MemberListModelEntity"));
+      clerkList.clear();
       if (entity.xList!.length > 0){
-        clerkList.clear();
         clerkList.addAll(entity.xList!);
         print("clerkList"+clerkList.toString());
       }
@@ -106,8 +106,8 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       AgentListModelEntity entity = model.data!;
       print("model"+model.resultCode!);
       print("AgentListModelEntity"+ (entity.xList!.length > 0 ? entity.xList![0].address! : "AgentListModelEntity"));
+      agentList.clear();
       if (entity.xList!.length > 0){
-        agentList.clear();
         agentList.addAll(entity.xList!);
         print("agentList"+agentList.toString()+agentList.length.toString());
         for(int i = 0 ; i < agentList.length ; i++){
@@ -144,9 +144,8 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       print("model"+model.resultCode!);
       print("商家客户列表"+entity.xList![0].addr!);
 
-
+      customerMerchantList.clear();
      if (entity.xList!.length > 0){
-        customerMerchantList.clear();
         customerMerchantList.addAll(entity.xList!);
         print("agentList"+customerMerchantList.toString()+customerMerchantList.length.toString());
         for(int i = 0 ; i < customerMerchantList.length ; i++){
@@ -184,8 +183,8 @@ class MemberManagerController extends GetxController with ClerkService,AgentList
       CustomerClerkListModelEntity entity = model.data!;
       print("model"+model.resultCode!);
       print("合伙人客户列表"+entity.xList![0].addr!);
+      customerClerkList.clear();
       if (entity.xList!.length > 0){
-        customerClerkList.clear();
         customerClerkList.addAll(entity.xList!);
         print("agentList"+customerClerkList.toString()+customerClerkList.length.toString());
         for(int i = 0 ; i < customerClerkList.length ; i++){
