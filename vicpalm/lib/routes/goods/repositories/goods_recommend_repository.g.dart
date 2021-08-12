@@ -51,10 +51,11 @@ class _GoodsRecommendApis implements GoodsRecommendApis {
   }
 
   @override
-  Future<ApiClientResult<void>> getRecommendedEvent(
+  Future<ApiClientResult<GoodsRecommendEntity>> getRecommendedEvent(
       {pageIndex,
       pageLimit,
       keyword,
+      typeCodes,
       sortType,
       sortOrder,
       merchantCode,
@@ -70,6 +71,7 @@ class _GoodsRecommendApis implements GoodsRecommendApis {
       r'pageIndex': pageIndex,
       r'pageLimit': pageLimit,
       r'keyword': keyword,
+      r'typeCodes': typeCodes,
       r'sortType': sortType,
       r'sortOrder': sortOrder,
       r'merchantCode': merchantCode,
@@ -84,12 +86,12 @@ class _GoodsRecommendApis implements GoodsRecommendApis {
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<void>>(
+        _setStreamType<ApiClientResult<GoodsRecommendEntity>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/order/fastevent/storePage',
+                .compose(_dio.options, '/order/fastevent/storeHomePage',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<void>.fromJson(_result.data!);
+    final value = ApiClientResult<GoodsRecommendEntity>.fromJson(_result.data!);
     return value;
   }
 

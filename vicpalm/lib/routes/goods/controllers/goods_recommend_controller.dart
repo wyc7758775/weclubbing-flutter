@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_recommend_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 
@@ -12,15 +13,21 @@ class GoodsRecommendController extends GetxController
   @override
   void onInit() async {
     super.onInit();
-    //初始化tagTree
-    await getEventTypes();
   }
 
   /// 翻页控制器
   final easyRefreshController = EasyRefreshController();
 
   /// 标签数组
-  final tabList = <String>[].obs;
+  final _tabList = <EventTypesTypeList>[].obs;
+
+  ///
+  List<EventTypesTypeList> get tabList => _tabList;
+
+  ///
+  set tabList(List<EventTypesTypeList> val) {
+    _tabList(val);
+  }
 
   /// 标签索引
   final _tabIndex = 0.obs;
@@ -56,7 +63,23 @@ class GoodsRecommendController extends GetxController
 
   /// 获取标签数据
   Future<void> getGoodsClassList() async {
-    Future.delayed(const Duration(seconds: 1), () {});
+    Future.delayed(const Duration(seconds: 1), () async {
+      //初始化tagTree
+      final _eventTypesEntity = await getEventTypes();
+      final all = EventTypesTypeList();
+      all.code = null;
+      all.name = '全部';
+      all.count = _eventTypesEntity.allCount;
+      _eventTypesEntity.typeList.insert(0, all);
+      if (_eventTypesEntity.otherCount! > 0) {
+        final other = EventTypesTypeList();
+        other.code = '0';
+        other.name = '其他';
+        other.count = _eventTypesEntity.otherCount;
+        _eventTypesEntity.typeList.add(other);
+      }
+      _tabList(_eventTypesEntity.typeList);
+    });
   }
 
   /// 获取商品数据
@@ -64,7 +87,9 @@ class GoodsRecommendController extends GetxController
     if (pageIndex == 1) {
       dataList.clear();
     }
-
+    // 获取商品数据
+    final a = await getRecommendedEvent();
+    print("aaaaa ${a.count}");
     Future.delayed(const Duration(seconds: 1), () {});
   }
 }

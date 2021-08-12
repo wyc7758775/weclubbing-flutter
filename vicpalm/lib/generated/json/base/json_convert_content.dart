@@ -37,6 +37,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/add_card_signature_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_recommend_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/goods_recommend_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_overview_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_overview_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_info_data_entity.dart';
@@ -251,6 +253,14 @@ class JsonConvert<T> {
 				return customerDetailsInfoDataDetailFromJson(data as CustomerDetailsInfoDataDetail, json) as T;
 			case CustomerDetailsInfoDataUser:
 				return customerDetailsInfoDataUserFromJson(data as CustomerDetailsInfoDataUser, json) as T;
+			case GoodsRecommendEntity:
+				return goodsRecommendEntityFromJson(data as GoodsRecommendEntity, json) as T;
+			case GoodsRecommendList:
+				return goodsRecommendListFromJson(data as GoodsRecommendList, json) as T;
+			case GoodsRecommendListProduct:
+				return goodsRecommendListProductFromJson(data as GoodsRecommendListProduct, json) as T;
+			case GoodsRecommendListMerchant:
+				return goodsRecommendListMerchantFromJson(data as GoodsRecommendListMerchant, json) as T;
 			case GetAdvertListResponseData:
 				return getAdvertListResponseDataFromJson(data as GetAdvertListResponseData, json) as T;
 			case ShoppingCartEntity:
@@ -678,6 +688,14 @@ class JsonConvert<T> {
 				return merchantInfoResponseDataProductsToJson(data as MerchantInfoResponseDataProducts);
 			case AddCardSignatureResponseEntity:
 				return addCardSignatureResponseEntityToJson(data as AddCardSignatureResponseEntity);
+			case GoodsRecommendEntity:
+				return goodsRecommendEntityToJson(data as GoodsRecommendEntity);
+			case GoodsRecommendList:
+				return goodsRecommendListToJson(data as GoodsRecommendList);
+			case GoodsRecommendListProduct:
+				return goodsRecommendListProductToJson(data as GoodsRecommendListProduct);
+			case GoodsRecommendListMerchant:
+				return goodsRecommendListMerchantToJson(data as GoodsRecommendListMerchant);
 			case CustomerOverviewEntity:
 				return customerOverviewEntityToJson(data as CustomerOverviewEntity);
 			case CustomerDetailsInfoDataEntity:
@@ -1161,6 +1179,18 @@ class JsonConvert<T> {
 		}
 		if(type == (AddCardSignatureResponseEntity).toString()){
 			return AddCardSignatureResponseEntity().fromJson(json);
+		}
+		if(type == (GoodsRecommendEntity).toString()){
+			return GoodsRecommendEntity().fromJson(json);
+		}
+		if(type == (GoodsRecommendList).toString()){
+			return GoodsRecommendList().fromJson(json);
+		}
+		if(type == (GoodsRecommendListProduct).toString()){
+			return GoodsRecommendListProduct().fromJson(json);
+		}
+		if(type == (GoodsRecommendListMerchant).toString()){
+			return GoodsRecommendListMerchant().fromJson(json);
 		}
 		if(type == (CustomerOverviewEntity).toString()){
 			return CustomerOverviewEntity().fromJson(json);
@@ -1818,6 +1848,18 @@ class JsonConvert<T> {
 		}
 		if(<AddCardSignatureResponseEntity>[] is M){
 			return data.map<AddCardSignatureResponseEntity>((e) => AddCardSignatureResponseEntity().fromJson(e)).toList() as M;
+		}
+		if(<GoodsRecommendEntity>[] is M){
+			return data.map<GoodsRecommendEntity>((e) => GoodsRecommendEntity().fromJson(e)).toList() as M;
+		}
+		if(<GoodsRecommendList>[] is M){
+			return data.map<GoodsRecommendList>((e) => GoodsRecommendList().fromJson(e)).toList() as M;
+		}
+		if(<GoodsRecommendListProduct>[] is M){
+			return data.map<GoodsRecommendListProduct>((e) => GoodsRecommendListProduct().fromJson(e)).toList() as M;
+		}
+		if(<GoodsRecommendListMerchant>[] is M){
+			return data.map<GoodsRecommendListMerchant>((e) => GoodsRecommendListMerchant().fromJson(e)).toList() as M;
 		}
 		if(<CustomerOverviewEntity>[] is M){
 			return data.map<CustomerOverviewEntity>((e) => CustomerOverviewEntity().fromJson(e)).toList() as M;

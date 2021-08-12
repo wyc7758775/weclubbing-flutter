@@ -1,18 +1,19 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_recommend_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/repositories/goods_recommend_repository.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 ///数据服务层
 mixin GoodsRecommendService {
   ///网络请求
-  final _shoppingCartRepository = GoodsRecommendRepository();
+  final _goodsRecommendRepository = GoodsRecommendRepository();
 
   ///获取掌创推荐商家
   Future<String> getCode() async {
     late ApiClientResult<String> _result;
     try {
-      _result = await _shoppingCartRepository
+      _result = await _goodsRecommendRepository
           .getRecommendedBusinessCode('recommend.merchant.code');
     } catch (e) {
       e.toString();
@@ -29,7 +30,7 @@ mixin GoodsRecommendService {
   Future<EventTypesEntity> getEventTypes() async {
     late ApiClientResult<EventTypesEntity> _result;
     try {
-      _result = await _shoppingCartRepository.getEventTypes(await getCode(),
+      _result = await _goodsRecommendRepository.getEventTypes(await getCode(),
           '1', '1', '[1]', "['original', 'universalRebate', 'inreward']");
     } catch (e) {
       e.toString();
@@ -39,5 +40,29 @@ mixin GoodsRecommendService {
     } else {
       return EventTypesEntity();
     }
+  }
+
+  ///获取掌创举荐商品列表
+  Future<GoodsRecommendEntity> getRecommendedEvent() async {
+    late GoodsRecommendEntity goodsRecommendEntity;
+    final code = await getCode(); //获取掌创推荐code
+    try {
+      final _result = await _goodsRecommendRepository.getRecommendedEvent(
+        merchantCode: code,
+        storeCode: code,
+        excludedProductTypeCodes: "['estate']", //不显示房产项目
+        typeCodes: "['original', 'universalRebate', 'inreward']",
+        pageIndex: '1',
+        pageLimit: '10',
+      );
+      if (_result.result && _result.data != null) {
+        goodsRecommendEntity = _result.data!;
+      } else {
+        goodsRecommendEntity = GoodsRecommendEntity();
+      }
+    } catch (e) {
+      e.toString();
+    }
+    return goodsRecommendEntity;
   }
 }

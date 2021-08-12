@@ -92,7 +92,7 @@ class _GoodsRecommendState extends State<GoodsRecommend>
               child: TabBar(
                 tabs: controller.tabList.map((item) {
                   return Tab(
-                    text: item,
+                    text: item.name,
                   );
                 }).toList(),
               ),
