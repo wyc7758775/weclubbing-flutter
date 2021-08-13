@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/bindings/subbranch_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
@@ -12,7 +13,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
-import 'package:intl/intl.dart';
+// import 'package:intl/intl.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 ///
 @GetXRouteGetPage(
     name: SubbranchPageKeys.subbranchPage, binding: SubbranchPageBinding)
@@ -21,8 +23,13 @@ class SubbranchPage extends GetView<dynamic> {
   final _subbranchController = Get.find<SubbranchController>();
   int pageIndex = 1;
   final orderValue = "amount".obs;
-  final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
-  final endtTime = (DateFormat("yyyy-MM-dd").format(DateTime.now()).toString()+" 23:59:59" as String).obs;
+  // final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
+  // final endtTime = (DateFormat("yyyy-MM-dd").format(DateTime.now()).toString()+" 23:59:59" as String).obs;
+
+
+  final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd")+" 00:00:00" as String).obs;
+  final endtTime = (DateTime.now().format(format: "yyyy-MM-dd")+" 23:59:59" as String).obs;
+
 // ///
 //   List<String> list = [
 //     '基本信息',
@@ -94,6 +101,11 @@ class SubbranchPage extends GetView<dynamic> {
       ],
     );
     print(context);
+
+
+    // DateTime a = DateTime.now().format("yyyy-MM-dd");
+    //
+
   }
 
   void getDataFromService() {
@@ -313,7 +325,8 @@ class SubbranchPage extends GetView<dynamic> {
                           visibleItemCount: 6,
                           type: DSDatetimePickerType.date,
                           onConfirm: (str){
-                            String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
+                            // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
+                            String dateString = str.format(format: "yyyy-MM-dd")+" 00:00:00";
                             startTime(dateString);
                             print("startTime"+startTime.toString());
                             pageIndex = 1;
@@ -368,7 +381,8 @@ class SubbranchPage extends GetView<dynamic> {
                             // var _intendtime =  DateTime.fromMillisecondsSinceEpoch(_strtimes );//方法二
 
 
-                          String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 23:59:59";
+                          // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 23:59:59";
+                          String dateString = str.format(format: "yyyy-MM-dd")+" 23:59:59";
                           endtTime(dateString);
                           print("endtTime"+endtTime.toString());
                           pageIndex = 1;
@@ -426,13 +440,19 @@ class SubbranchPage extends GetView<dynamic> {
                     //   _getMoreData(index);
                     // }
 
-                    return SubbranchCell(
-                        cell_index: index,
-                        subbranchModel: _subbranchController
-                                    .subbranchList.length >
-                                0
-                            ? _subbranchController.subbranchList[index]
-                            : SubbranchListList()); //layoutCell(context,index);
+                    return GestureDetector(
+                      onTap: (){
+
+                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+                      },
+                      child: SubbranchCell(
+                          cell_index: index,
+                          subbranchModel: _subbranchController
+                                      .subbranchList.length >
+                                  0
+                              ? _subbranchController.subbranchList[index]
+                              : SubbranchListList()),
+                    ); //layoutCell(context,index);
                   }),
             ));
           }),

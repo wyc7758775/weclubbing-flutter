@@ -1,7 +1,8 @@
-
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_manager_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/pages/business_team_mamager_cell.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/controller/subbranch_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
@@ -14,10 +15,12 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 
-
 ///
-@GetXRouteGetPage(name: BusinessTeamManagerPageKeys.businessTeamManager,binding: BusinessTeamManagerBinding)
-class BusinessTeamManagerPage extends GetView<dynamic> with WidgetsBindingObserver {
+@GetXRouteGetPage(
+    name: BusinessTeamManagerPageKeys.businessTeamManager,
+    binding: BusinessTeamManagerBinding)
+class BusinessTeamManagerPage extends GetView<dynamic>
+    with WidgetsBindingObserver {
   /// 设置控制器
   int pageIndex = 1;
   int into = 1;
@@ -28,11 +31,14 @@ class BusinessTeamManagerPage extends GetView<dynamic> with WidgetsBindingObserv
   final searchStr = "".obs;
   final keyboardShow = false.obs;
 
-
-
-  final dsSearch = DSSearch(placeholder: "请输入关键字",title: "654321",value: "123456", showIcon: true,showClear: true,onChange:(v){},);
-
-
+  final dsSearch = DSSearch(
+    placeholder: "请输入关键字",
+    title: "654321",
+    value: "123456",
+    showIcon: true,
+    showClear: true,
+    onChange: (v) {},
+  );
 
   ///
   List<String> list = [
@@ -52,7 +58,6 @@ class BusinessTeamManagerPage extends GetView<dynamic> with WidgetsBindingObserv
     '总营业额(元)',
     '订单(个)',
     '客户量(人)',
-
   ];
 
   void _getMoreData(int index) {
@@ -67,17 +72,10 @@ class BusinessTeamManagerPage extends GetView<dynamic> with WidgetsBindingObserv
     // }
   }
 
-  void tapAction(int index, BuildContext context) {
-
-  }
-
+  void tapAction(int index, BuildContext context) {}
 
   void getDataFromService() {
-
-
-
     // _subbranchController.addData(searchStr.value);
-
 
     print("页面传值" + dic.toString());
     String merchantCode = "664726589724102245";
@@ -90,180 +88,323 @@ class BusinessTeamManagerPage extends GetView<dynamic> with WidgetsBindingObserv
       userId = dic["userId"] as String;
     }
 
-
     _subbranchController.searchSubbranchListAction(
         merchantCode: merchantCode,
         index: pageIndex.toString(),
         limit: "10",
         orderBy: "desc",
         orderValue: "amount",
-        searchValue: searchStr.value.toString()
-
-    );
+        searchValue: searchStr.value.toString());
   }
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
 
-
-    ///
-    _subbranchController.getData();
-
-
-
-    ///键盘监听
-    WidgetsBinding.instance!.addObserver(this);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
-
-      if(MediaQuery.of(context).viewInsets.bottom==0){
-        //关闭键盘
-        print("关闭键盘");
-        into=into+1;
-        keyboardShow(false);
-      }else{
-        //显示键盘
-        print("显示键盘");
-        into=into+1;
-        keyboardShow(true);
-
-      }
-
-      if (searchAction==true&&keyboardShow.value==false){
-        getDataFromService();
-      }
-
-      searchAction=true;
-      print("title"+dsSearch.title.toString()+"value"+dsSearch.value.toString()+"placeholder"+dsSearch.placeholder.toString());
-
-    });
-
+    getDataFromService();
 
     return Scaffold(
-
       backgroundColor: const Color(0xfff8f8f8),
-      appBar:  DSNavBar(
-
-          title:
-          DSSearch(placeholder: "请输入关键字",value: searchStr.value,showIcon: true,showClear: false,onChange:(v){
-            searchStr(v);
-          },
-
-          ),
-
+      appBar: DSNavBar(
+          title: const Text("团队管理",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  )),
           actions: <Widget>[
+            Image.asset(
+              "assets/images/ic_launcher_ios.jpg",
+              scale: 1.0,
+              width: 20,
+              height: 20,
+            ),
             InkWell(
-              onFocusChange: (v){
-
-
-              },
+              onFocusChange: (v) {},
               onTap: () {
-                searchAction= keyboardShow.value==false?true:false;
-                FocusManager.instance.primaryFocus!.unfocus();
-                if (searchAction==true){
-                  getDataFromService();
-                }
+
 
               },
-              child:
-              Obx((){return
-                Text(keyboardShow.value==false&&into!=1?"搜索":"取消",
-                    style: TextStyle(
-                      color: Color(0xff27292B), //设置字体颜色
-                      fontSize: 14, //设置字体大小
-                    ));}),
+              child: Text("团队说明",
+                  style: TextStyle(
+                    color: Color(0xff27292B), //设置字体颜色
+                    fontSize: 14, //设置字体大小
+                  )),
             ),
             const SizedBox(
               width: 10,
             )
-          ]
-      ),
+          ]),
 
       body:
-      keyboardShow.value==false&&into!=1? GestureDetector(
-        onTap: (){
-          searchAction=false;
-          FocusManager.instance.primaryFocus!.unfocus();
-        },
-        child: Container(
-          color: Colors.white,
-          padding: EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DSText(
-                  data: "历史记录",
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                  style: TextStyle(color: Color(0xff27292B), fontSize: 12),
-                  textAlign: TextAlign.left),
-              SizedBox(height:12),
-              Wrap(
-                runSpacing: 20,
-                spacing: 10,
-                direction: Axis.horizontal,
-                alignment: WrapAlignment.start,
-                runAlignment:WrapAlignment.start,
-                children: layoutItemList(context),
 
-              )],
-          ),
-        ),
-      ):
-      Obx((){return Column(
+          // Obx((){return
+          Column(
         children: [
+          Container(
+            width: MediaQuery.of(context).size.width,
+            height: 230,
+            color: Color(0xff2E6DFF),
+            child: Stack(
+              children: [
+                Positioned(
+                    left: 0,
+                    child: Container(
+                      width: MediaQuery.of(context).size.width,
+                      height: 160,
+                      color: Color(0xff2E6DFF),
+                    )),
 
-          Expanded(
-              child: EasyRefresh(
-                onRefresh: () async {
-                  pageIndex = 1;
-                  getDataFromService();
-                },
-                onLoad: () async {
-                  pageIndex = pageIndex + 1;
-                  getDataFromService();
-                },
-                child: ListView.separated(
-                    padding: const EdgeInsets.only(left: 12,right: 12,top: 10),
-                    itemCount: _subbranchController.searchSubbranchList.length > 0
-                        ? _subbranchController.searchSubbranchList.length
-                        : 0,
-                    separatorBuilder: (context, index) {
-                      return Container(
-                        color: const Color(0xfff5f5f5),
-                        height: 10,
-                      );
+                ///搜索框
+                Positioned(
+                  left: 16,
+                  top: 16,
+                  child: GestureDetector(
+                    onTap: (){
+                      Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManagerSearchMore);
                     },
-                    itemBuilder: (context, index) {
-                      /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                      // if (index == list.length - 1 && list.length < 100) {
-                      //   _getMoreData(index);
-                      // }
+                    child: Container(
+                      // color: Colors.white,
+                      margin: EdgeInsets.only(top: 5),
+                      padding: EdgeInsets.only(left: 10),
+                      width: MediaQuery.of(context).size.width - 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: Colors.white, // 底色
+                        border: Border.all(
+                          color: const Color(0xfff0f0f0), //边框颜色
+                          width: 0.5, //边框宽度
+                        ), // 边色与边宽度
+                        borderRadius: BorderRadius.circular(16), // 圆角也可控件一边圆角大小
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset('assets/images/icon_search.png',
+                              width: 16, height: 16),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          const Text("搜索合伙人姓名",
+                              style: TextStyle(
+                                  color: Color(0xffabb1bb), //设置字体颜色
+                                  fontSize: CustomTheme.fontSize12,
+                                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                                  ))
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
 
-                      return SubbranchCell(cell_index: index,subbranchModel: _subbranchController
-                          .searchSubbranchList.length >
-                          0
-                          ? _subbranchController.searchSubbranchList[index]
-                          : SubbranchListList(),);
-                    }),
-              )),
+                ///
+                Positioned(
+                    top: 45,
+                    left: 12,
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6.0),
+                        child: Container(
+                          width: MediaQuery.of(context).size.width - 24,
+                          height: 80,
+                          child: Wrap(
+                            children:
+                                layoutItem(context, 0, ["累计销售(单)", "累计销售额(元)"]),
+                          ),
+                        ))),
 
+                Positioned(
+                    top: 130,
+                    left: 12,
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6.0),
+                        child: Container(
+                          color: Colors.white,
+                          width: MediaQuery.of(context).size.width - 24,
+                          height: 80,
+                          child: Wrap(
+                            children: layoutItemIcon(
+                                context, 0, ["事业合伙人", "共享合伙人", "邀请海报"]),
+                          ),
+                        ))),
+              ],
+            ),
+          ),
+          Container(
+            height: 10,
+          ),
+
+          ///
+          Container(
+            padding: EdgeInsets.only(left: 12, right: 12),
+            height: 50 + 30 + 45 + 240,
+            child: Expanded(
+                child: EasyRefresh(
+              onRefresh: () async {
+                getDataFromService();
+              },
+              child: CustomScrollView(
+                slivers: <Widget>[
+                  // Obx(() {
+                  // return
+                  SliverToBoxAdapter(
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          // 底色
+                          border: Border.all(
+                            color: Color(0xffffffff), //边框颜色
+                            width: 0, //边框宽度
+                          ),
+                          // 边色与边宽度
+                          // borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
+                          borderRadius: BorderRadius.only(
+                              topRight: Radius.circular(10),
+                              topLeft: Radius.circular(10)),
+                          //单独加某一边圆角
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0xfff0f0f0), //阴影颜色
+                              blurRadius: 0, //阴影范围
+                              spreadRadius: 0, //阴影浓度
+                            ),
+                          ]),
+                      height: 50,
+                      // color: Colors.white,
+                      child: ListTitleHeader(
+                        title: "旗下精英",
+                        subTitle: "查看更多",
+                        rightCpnHidden: true,
+                        tapAction: () {
+                          // Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,
+                          // parameters: {"memberType": memberType==MemberType.Merchant?"CareerPartner":"SharesPartner","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
+                        },
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Container(
+                      padding: EdgeInsets.only(left: 12),
+                      height: 30,
+                      color: Colors.white,
+                      alignment: Alignment.topLeft,
+                      child:
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Obx((){return Text(
+                              _subbranchController
+                                  .searchSubbranchList.length.toString()+'人',
+                              style: TextStyle(color: Colors.grey, fontSize: 12),
+                            );}),
+                              SizedBox(height: 5,),
+                              Container(height: 1,width: MediaQuery.of(context).size.width-48,color: Color(0xfff0f0f0),),
+                              // SizedBox(height: 10,),
+
+                            ],
+                          ),
+                    ),
+                  ),
+                  //
+                  Obx(() {
+                    return SliverFixedExtentList(
+                        delegate: SliverChildBuilderDelegate(
+                            _buildListItemPartner,
+                            childCount: _subbranchController
+                                .searchSubbranchList.length>4?4:_subbranchController
+                                .searchSubbranchList.length),
+                        itemExtent: 60.0);
+                  }),
+                  Obx((){return SliverToBoxAdapter(
+                    child:  Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        // 边色与边宽度
+                        borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(10),
+                            bottomRight: Radius.circular(10)),
+
+                      ),
+                      height: _subbranchController.searchSubbranchList.length*1.0>0?45:0,
+                      // color: Colors.white,
+                      alignment: Alignment.center,
+                      child: GestureDetector(
+                        onTap: (){
+
+                          Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManagerSearchMore);
+
+                        },
+                        child: Column(
+                          children: [
+                            Container(height: 1,width: MediaQuery.of(context).size.width-48,color: Color(0xfff0f0f0),),
+                            SizedBox(height: 10,),
+                            Text(
+                              '查看更多',
+                              style: TextStyle(color: Colors.grey, fontSize: 12),
+                            )],
+                        ),
+                      ),
+
+                    ),
+                  );})
+
+                ],
+              ),
+            )
+
+                // EasyRefresh(
+                //   onRefresh: () async {
+                //     pageIndex = 1;
+                //     getDataFromService();
+                //   },
+                //   onLoad: () async {
+                //     pageIndex = pageIndex + 1;
+                //     getDataFromService();
+                //   },
+                //   child: ListView.separated(
+                //       padding: const EdgeInsets.only(left: 12,right: 12,top: 10),
+                //       itemCount: _subbranchController.searchSubbranchList.length > 0
+                //           ? _subbranchController.searchSubbranchList.length
+                //           : 0,
+                //       separatorBuilder: (context, index) {
+                //         return Container(
+                //           color: const Color(0xfff5f5f5),
+                //           height: 0.5,
+                //         );
+                //       },
+                //       itemBuilder: (context, index) {
+                //         /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                //         // if (index == list.length - 1 && list.length < 100) {
+                //         //   _getMoreData(index);
+                //         // }
+                //
+                //         return BusinessTeamManagerCell();
+                //       }),
+                // )
+                ),
+          ),
         ],
-      );}),
+      ),
+      // }),
       // ),
     );
+  }
+
+  Widget _buildListItemPartner(BuildContext context, int index) {
+    return GestureDetector(
+        onTap: (){
+          Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamPartnerDetailsPage);
+        },
+        child: BusinessTeamManagerCell());
   }
 
   List<Widget> layoutItemList(BuildContext context) {
     List<Widget> l = [];
     for (int i = 0; i < 30; i++) {
-      Widget c =
-      ClipRRect(
+      Widget c = ClipRRect(
           borderRadius: BorderRadius.circular(24.0), //弧度
-          child:
-          GestureDetector(
-            onTap: (){
-              searchAction=true;
+          child: GestureDetector(
+            onTap: () {
+              searchAction = true;
               searchStr("666666");
               FocusManager.instance.primaryFocus!.unfocus();
             },
@@ -272,12 +413,15 @@ class BusinessTeamManagerPage extends GetView<dynamic> with WidgetsBindingObserv
               constraints: BoxConstraints(
                   maxWidth: MediaQuery.of(context).size.width / 3,
                   minWidth: 30,
-                  minHeight: 20,maxHeight: 20
-              ),
-
+                  minHeight: 20,
+                  maxHeight: 20),
               color: Color(0xfff0f0f0),
-              child:DSText(
-                  data: i > 10 ? "TMGBD"+i.toString() : i % 2 == 0 ? "历史记录叽叽喳喳" : i.toString(),
+              child: DSText(
+                  data: i > 10
+                      ? "TMGBD" + i.toString()
+                      : i % 2 == 0
+                          ? "历史记录叽叽喳喳"
+                          : i.toString(),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                   style: TextStyle(color: Color(0xff27292B), fontSize: 12),
@@ -291,7 +435,99 @@ class BusinessTeamManagerPage extends GetView<dynamic> with WidgetsBindingObserv
 
   void onPress() {}
 
+  List<Widget> layoutItem(
+      BuildContext context, int index, List<String> titleArr) {
+    // var testList = List<Widget>();
+    List<Widget> widgetList = [];
+    for (int i = 0; i < titleArr.length; i++) {
+      Widget c = Container(
+        width: (MediaQuery.of(context).size.width - 24) / titleArr.length,
+        // height: ,
+        padding: EdgeInsets.only(top: 10),
+        child: Column(
+          children: [
+            Container(
+              height: 30,
+              alignment: Alignment.center,
+              child: DSText(
+                  data: "0",
+                  maxLines: 1,
+                  style: TextStyle(color: Color(0xffffffff), fontSize: 20),
+                  textAlign: TextAlign.left),
+            ),
+            SizedBox(
+              height: 5,
+            ),
+            Container(
+              width: (MediaQuery.of(context).size.width - 24) / titleArr.length,
+              height: 20,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  DSText(
+                      data: titleArr[i],
+                      maxLines: 1,
+                      style: TextStyle(color: Color(0xffffffff), fontSize: 12),
+                      textAlign: TextAlign.left)
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+      widgetList.add(c);
+    }
+    return widgetList;
+  }
 
-
-
+  List<Widget> layoutItemIcon(
+      BuildContext context, int index, List<String> titleArr) {
+    // var testList = List<Widget>();
+    List<Widget> widgetList = [];
+    for (int i = 0; i < titleArr.length; i++) {
+      Widget c = Container(
+        color: Colors.white,
+        width: (MediaQuery.of(context).size.width - 24) / titleArr.length,
+        // height: ,
+        padding: EdgeInsets.only(top: 10),
+        child: Column(
+          children: [
+            Container(
+              color: Colors.white,
+              height: 30,
+              alignment: Alignment.center,
+              child: Image.asset(
+                "assets/images/ic_launcher_ios.jpg",
+                scale: 1.0,
+                width: 30,
+                height: 30,
+              ),
+            ),
+            SizedBox(
+              height: 5,
+            ),
+            Container(
+              color: Colors.white,
+              width: (MediaQuery.of(context).size.width - 24) / titleArr.length,
+              height: 20,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  DSText(
+                      data: titleArr[i],
+                      maxLines: 1,
+                      style: TextStyle(color: Color(0xff2E6DFF), fontSize: 12),
+                      textAlign: TextAlign.left)
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+      widgetList.add(c);
+    }
+    return widgetList;
+  }
 }
