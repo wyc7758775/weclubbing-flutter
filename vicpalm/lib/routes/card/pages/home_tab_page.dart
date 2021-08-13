@@ -61,7 +61,6 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
         )
       ],
       popoverBuilder: (context) {
-        void onPress() {}
 
         return DSPopoverActions(
           children: <Widget>[
@@ -80,7 +79,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
       },
       builder: (BuildContext context, Function show) {
         return GestureDetector(
-          onTap: () => show(context),
+          onTap: ()=> show(),
           child: Icon(
             Icons.add_circle_outline,
             color: DSColors.black,

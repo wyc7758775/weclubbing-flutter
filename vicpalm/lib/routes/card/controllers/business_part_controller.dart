@@ -50,16 +50,16 @@ class BusinessPartController extends GetxController {
     _videoIntroduction(value);
   }
 
-  /// 图片
-  final _bgImgList = <AssetEntity>[].obs;
-
-  ///
-  List<AssetEntity> get bgImgList => _bgImgList;
-
-  ///
-  set bgImgList(List<AssetEntity> value) {
-    _bgImgList(value);
-  }
+  // /// 图片
+  // final _bgImgList = <AssetEntity>[].obs;
+  //
+  // ///
+  // List<AssetEntity> get bgImgList => _bgImgList;
+  //
+  // ///
+  // set bgImgList(List<AssetEntity> value) {
+  //   _bgImgList(value);
+  // }
 
   /// 录音文件详细信息
   final _fileData = RecordResponse().obs;

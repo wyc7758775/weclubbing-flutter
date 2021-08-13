@@ -1,3 +1,4 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
@@ -161,7 +162,7 @@ class EditCardController extends GetxController {
     } else if (type == "video") {
       _videoResourceList.assignAll(assets!.toList());
     }
-    _businessPartController.bgImgList.assignAll(assets!.toList());
+    // _businessPartController.bgImgList.assignAll(assets!.toList());
     // _assetEntityList(assets);
     // _isAssetEntity(true);
     // final cancel = DSOverlay.showLoading();
@@ -174,6 +175,7 @@ class EditCardController extends GetxController {
       // _assetEntity(entity);
       await entity.originFile.then(
         (value) async {
+          AliyunOssUpload().upload(AliyunOssUploadRequest(bucketName: 'test', filePath: '', uploadId: '', objectKey: '',));
           // final _data = await _appController.ossStsUploadWithFile(
           //   value!,
           //   "cover_${_userController.userInfo.value.teacherId}_${DateTime.now().millisecondsSinceEpoch}.png",
