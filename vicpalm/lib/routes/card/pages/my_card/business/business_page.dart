@@ -17,38 +17,63 @@ class BusinessPage extends StatefulWidget {
 }
 
 class _BusinessPageState extends State<BusinessPage> {
+  /// 弹出窗口
+  Widget buildDsPopoverButtonView() {
+    return DSButtonTheme.merge(
+      data: const DSButtonThemeData(
+        buttonNormalTypeBackgroundColor: Colors.transparent,
+        buttonNormalTypeHighlightColor: Colors.transparent,
+      ),
+      child: DSPopoverButton(
+        popoverBoxShadow: const [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 5.0,
+          )
+        ],
+        popoverBuilder: (context) {
+          return DSPopoverActions(
+            children: <Widget>[
+              // DSPopoverAction(
+              //   icon: Icons.add,
+              //   text: '我的二维码',
+              //   onPress: () {},
+              // ),
+              DSPopoverAction(
+                icon: Icons.add,
+                text: '通讯录',
+                onPress: () {},
+              ),
+              DSPopoverAction(
+                icon: Icons.edit_road,
+                text: '编辑名片',
+                onPress: () {
+                  Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
+                },
+              ),
+              DSPopoverAction(
+                icon: Icons.delete_outline,
+                text: '删除名片',
+                onPress: () {},
+              ),
+            ],
+          );
+        },
+        child: Icon(
+          Icons.menu,
+          color: DSColors.white,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("商务名片"),
         actions: [
-          DSTouchable(
-            onPress: () {
-              DSActionSheet.show(
-                actions: <DSActionSheetItem>[
-                  DSActionSheetItem(name: '编辑名片', color: DSColors.blue),
-                  DSActionSheetItem(name: '删除名片', color: DSColors.red),
-                ],
-                cancelText: '取消',
-                fullWidth: true,
-                onSelect: (item, index) {
-                  if (index == 0) {
-                    Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
-                  } else if (index == 1) {
-                    DSDialog.show(
-                      titleText: '提示',
-                      messageText: '是否要删除该名片',
-                    );
-                  }
-                },
-              );
-            },
-            child: const Padding(
-              padding:  EdgeInsets.only(right: 16,),
-              child: Icon(Icons.menu,color: Colors.white,),
-            ),
-          ),
+          buildDsPopoverButtonView(),
         ],
       ),
     );
