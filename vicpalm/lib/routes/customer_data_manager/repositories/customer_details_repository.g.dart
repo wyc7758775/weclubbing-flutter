@@ -15,7 +15,7 @@ class _CustomerDetailsApis implements CustomerDetailsApis {
 
   @override
   Future<ApiClientResult<CustomerDetailsChartEntityEntity>>
-      getCustomerDetailsEntity(merchantCode, customerId) async {
+      getCustomerDetailsChartEntity(merchantCode, customerId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'merchantCode': merchantCode,
@@ -35,23 +35,90 @@ class _CustomerDetailsApis implements CustomerDetailsApis {
   }
 
   @override
-  Future<ApiClientResult<CustomerDetailsInfoEntity>> getCustomerDetailEntity(
-      merchantCode, userId, customerId) async {
+  Future<ApiClientResult<CustomerDetailsInfoDataEntity>>
+      getCustomerDetailsEntity(
+          merchantCode, customerId, userId, userType) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'merchantCode': merchantCode,
+      r'customerId': customerId,
+      r'userId': userId,
+      r'userType': userType
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<CustomerDetailsInfoDataEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/collect/getMyCustomerDetail',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<CustomerDetailsInfoDataEntity>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> getCustomerSourcesEntity(
+      merchantCode, customerId, userId, batch) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'merchantCode': merchantCode,
+      r'customerId': customerId,
+      r'userId': userId,
+      r'batch': batch
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/collect/getCustomerSources',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<CustomerOptEntity>> getCustomerOtpEntity(
+      merchantCode, userId) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'merchantCode': merchantCode,
+      r'userId': userId
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<CustomerOptEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/radar/merchant/customerOtp',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<CustomerOptEntity>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> getCustomerOtpListEntity(merchantCode,
+      userId, customerId, userType, index, limit, orderBy, orderValue) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'merchantCode': merchantCode,
       r'userId': userId,
-      r'customerId': customerId
+      r'customerId': customerId,
+      r'userType': userType,
+      r'index': index,
+      r'limit': limit,
+      r'orderBy': orderBy,
+      r'orderValue': orderValue
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<CustomerDetailsInfoEntity>>(
+        _setStreamType<ApiClientResult<dynamic>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/remote/collect/getCustomerDetail',
+                .compose(_dio.options, '/remote/radar/merchant/customerOtpList',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value =
-        ApiClientResult<CustomerDetailsInfoEntity>.fromJson(_result.data!);
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
     return value;
   }
 

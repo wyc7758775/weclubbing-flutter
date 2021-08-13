@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -5,7 +6,8 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 class SubbranchCell extends StatelessWidget {
   ///
   final int cell_index;
-   SubbranchCell({Key? key,required this.cell_index,}) : super(key: key);
+  final SubbranchListList subbranchModel;
+   SubbranchCell({Key? key,required this.cell_index,required this.subbranchModel}) : super(key: key);
 
 
   ///
@@ -54,7 +56,14 @@ class SubbranchCell extends StatelessWidget {
               Container(width: 60,padding: EdgeInsets.only(left: 12,top: 12),child: Stack(children: [
                 Positioned(
                     bottom: 0,
-                    child: Image.asset('assets/images/ic_launcher_ios.jpg',width: 48,height: 48,)),
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(24.0), //弧度
+                        child: Image.network(
+                          subbranchModel!=null&&subbranchModel.headImg!=null?subbranchModel.headImg.toString():"",
+                          scale: 1.0,
+                          width: 48,
+                          height: 48,
+                        ))),
                 // SizedBox(width: 10,),
                 Positioned(
                   bottom: 0,
@@ -91,9 +100,9 @@ class SubbranchCell extends StatelessWidget {
                     Container(child: Row(children: [
                       Container(constraints: BoxConstraints(
                         maxWidth: MediaQuery.of(context).size.width-48-48-8*3-40-90,
-                      ),child: DSText(data: "天天咖啡店天天咖啡店天天咖啡店天天咖啡店",overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
+                      ),child: DSText(data: subbranchModel!=null&&subbranchModel.merchantName!=null?subbranchModel.merchantName:"",overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
                       SizedBox(width: 8,),
-                      Container(width: 90,child: DSText(data: "13898765432",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
+                      Container(width: 90,child: DSText(data: subbranchModel!=null&&subbranchModel.phone!=null?subbranchModel.phone:"",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
                     ],),),
                     Container(width: 40,child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
@@ -101,7 +110,7 @@ class SubbranchCell extends StatelessWidget {
                     )
                   ],),
                 SizedBox(height: 4,),
-                Container(height:18 ,child: DSText(data: "广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区",style:TextStyle(color: Color(0xff858C96),fontSize: 13),textAlign: TextAlign.left))
+                Container(height:18 ,child: DSText(data: subbranchModel!=null&&subbranchModel.address!=null?subbranchModel.address:"",style:TextStyle(color: Color(0xff858C96),fontSize: 13),textAlign: TextAlign.left))
               ],),))
             ],
             ),
@@ -124,12 +133,12 @@ class SubbranchCell extends StatelessWidget {
                   width: 100,
                   height: 50,
                   child: layoutItem(
-                      context, index, cellItemList[0], index.toString())),
+                      context, index, cellItemList[0], subbranchModel!=null&&subbranchModel.amount!=null?((subbranchModel.amount as int)/100).toString():"")),
               Container(
                   width: 100,
                   height: 50,
                   child: layoutItem(
-                      context, index, cellItemList[1], index.toString())),
+                      context, index, cellItemList[1], subbranchModel!=null&&subbranchModel.orderCount!=null?subbranchModel.orderCount.toString():"")),
             ],
           ),
           Row(
@@ -139,7 +148,7 @@ class SubbranchCell extends StatelessWidget {
                   width: 100,
                   height: 50,
                   child: layoutItem(
-                      context, index, cellItemList[2], index.toString())),
+                      context, index, cellItemList[2], subbranchModel!=null&&subbranchModel.userCount!=null?subbranchModel.userCount.toString():"")),
               Container(
                   width: 100,
                   height: 50,

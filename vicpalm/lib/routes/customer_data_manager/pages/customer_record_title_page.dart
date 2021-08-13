@@ -16,21 +16,25 @@ class CustomerRecordTitleView extends StatelessWidget {
             maxLines: 1,
             style: TextStyle(color: Color(0xff858C96), fontSize: 11),
             textAlign: TextAlign.left),
-      ),Expanded(
+      ),
+        SizedBox(width: 4,),
+        Expanded(
         flex:3,
         child: DSText(
             data: "名称",
-            maxLines: 2,
+            maxLines: 3,
             style: TextStyle(color: Color(0xff858C96), fontSize: 11),
             textAlign: TextAlign.center),
-      ),Expanded(
-        flex:1,
+      ),SizedBox(width: 4,),
+        Expanded(
+        flex:2,
         child: DSText(
             data: "时间",
             maxLines: 1,
             style: TextStyle(color: Color(0xff858C96), fontSize: 11),
             textAlign: TextAlign.center),
-      ),Expanded(
+      ),SizedBox(width: 4,),
+        Expanded(
         flex:1,
         child: DSText(
             data: "浏览次数",
@@ -38,14 +42,14 @@ class CustomerRecordTitleView extends StatelessWidget {
             style: TextStyle(color: Color(0xff858C96), fontSize: 11),
             textAlign: TextAlign.center),
       ),
-        Expanded(
-        flex:1,
-        child: DSText(
-            data: "分享次数",
-            maxLines: 1,
-            style: TextStyle(color: Color(0xff858C96), fontSize: 11),
-            textAlign: TextAlign.center),
-      )
+      //   Expanded(
+      //   flex:1,
+      //   child: DSText(
+      //       data: "分享次数",
+      //       maxLines: 1,
+      //       style: TextStyle(color: Color(0xff858C96), fontSize: 11),
+      //       textAlign: TextAlign.center),
+      // )
       ],),
     );
   }

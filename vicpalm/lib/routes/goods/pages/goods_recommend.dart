@@ -1,9 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_recommend_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_recommend_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -35,9 +38,9 @@ class _GoodsRecommendState extends State<GoodsRecommend>
   void initState() {
     super.initState();
 
-    controller.getGoodsClassList().then((value) {
-      tabController =
-          TabController(length: controller.tabList.length, vsync: this);
+    Future.delayed(Duration.zero, () {
+      controller.getGoodsClassList();
+      getData();
     });
   }
 
@@ -56,33 +59,81 @@ class _GoodsRecommendState extends State<GoodsRecommend>
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        title: getTitle(),
+        showAppBar: false,
         body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            getTitle(),
             getTab(),
             getSort(),
-            getGoods(),
+            Expanded(child: getGoods()),
           ],
         ));
   }
 
   Widget getTitle() {
-    return DSSearchTheme(
-      data: DSSearchThemeData(
-          backgroundColor: Colors.transparent,
-          color: DSColors.white.withOpacity(0.2),
-          iconColor: DSColors.white,
-          hintColor: DSColors.white,
-          hintSize: 10),
-      child: DSSearch(
-        placeholder: "搜索商品...",
-        showIcon: true,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Container(
+        height: 45 + MediaQuery.of(context).padding.top,
+        padding: EdgeInsets.only(
+            top: MediaQuery.of(context).padding.top, left: 15, right: 10),
+        color: DSColors.primaryColor,
+        child: Row(
+          children: [
+            DSTouchable(
+              onPress: () {
+                Get.back<dynamic>();
+              },
+              child: Container(
+                width: 30,
+                height: 50,
+                margin: const EdgeInsets.only(right: 10),
+                child: Center(
+                  child: Icon(Icons.keyboard_arrow_left,
+                      color: DSColors.white, size: 35),
+                ),
+              ),
+            ),
+            Expanded(
+              child: DSSearchTheme(
+                data: DSSearchThemeData(
+                  color: Colors.transparent,
+                  padding: 0,
+                  backgroundColor: DSColors.white.withOpacity(0.4),
+                  iconColor: DSColors.white,
+                  hintColor: DSColors.white,
+                ),
+                child: DSSearch(
+                  showIcon: true,
+                  placeholder: "搜索商品...",
+                ),
+              ),
+            ),
+            DSTouchable(
+                child: SizedBox(
+              width: 60,
+              height: 50,
+              child: Center(
+                child: DSText(
+                  data: "搜索",
+                  style: TextStyle(color: DSColors.white, fontSize: 12),
+                ),
+              ),
+            ))
+          ],
+        ),
       ),
     );
   }
 
   Widget getTab() {
     return Obx(() {
+      if (controller.tabList.isEmpty) {
+        return Container();
+      }
+      tabController ??=
+          TabController(length: controller.tabList.length, vsync: this);
       return Container(
         height: 50,
         color: DSColors.white,
@@ -90,9 +141,14 @@ class _GoodsRecommendState extends State<GoodsRecommend>
           children: [
             Expanded(
               child: TabBar(
+                isScrollable: true,
+                labelColor: DSColors.primaryColor,
+                unselectedLabelColor: DSColors.black,
+                indicatorSize: TabBarIndicatorSize.label,
+                controller: tabController,
                 tabs: controller.tabList.map((item) {
                   return Tab(
-                    text: item,
+                    text: item.name,
                   );
                 }).toList(),
               ),
@@ -101,6 +157,13 @@ class _GoodsRecommendState extends State<GoodsRecommend>
               width: 8,
             ),
             DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(GoodsPageKeys.goodsClassList)
+                    ?.then((dynamic value) {
+                  controller.tabIndex = value as int;
+                  tabController!.index = value;
+                });
+              },
               child: Icon(
                 Icons.more_horiz,
                 color: DSColors.black,
@@ -119,7 +182,9 @@ class _GoodsRecommendState extends State<GoodsRecommend>
       return Container(
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.centerLeft,
         child: Wrap(
+          spacing: 10,
           children: titles.asMap().keys.map((index) {
             return DSTouchable(
                 onPress: () {
@@ -128,7 +193,7 @@ class _GoodsRecommendState extends State<GoodsRecommend>
                 child: DSText(
                   data: titles[index],
                   style: TextStyle(
-                      color: controller.pageIndex == index
+                      color: controller.sortIndex == index
                           ? DSColors.black
                           : DSColors.black9),
                 ));
@@ -139,60 +204,48 @@ class _GoodsRecommendState extends State<GoodsRecommend>
   }
 
   Widget getGoods() {
-    return Container(
-      padding: EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      child: EasyRefresh(
-        onRefresh: refresh,
-        onLoad: getData,
-        controller: controller.easyRefreshController,
-        child: DSWaterfallFlow.builder(
-          itemCount: controller.dataList.length,
-          gridDelegate:
-              const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-          ),
-          itemBuilder: (BuildContext context, int index) {
-            return Container();
+    return Obx(() {
+      return Container(
+        padding: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
+        child: EasyRefresh(
+          onRefresh: refresh,
+          onLoad: getData,
+          controller: controller.easyRefreshController,
+          child: DSWaterfallFlow.builder(
+            itemCount: controller.dataList.length,
+            gridDelegate:
+                const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+            ),
+            itemBuilder: (BuildContext context, int index) {
+              final _goods = controller.dataList[index];
+              final _company = _goods.merchant;
 
-            // final _goods = _controller.dataList[index].orderEvent;
-            // final _company = _goods.merchant;
-            //
-            // final image = Commons.getGoodsPoster(
-            //     _goods.fileJson.toString());
-            //
-            // int? _price = _goods.priceYuan;
-            // for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
-            // in _goods.onshelf?.onshelfSkus ?? []) {
-            //   _price ??= sku.price!;
-            //   if (sku.price != null && sku.price! <= _price) {
-            //     _price = sku.price;
-            //   }
-            // }
-            // return DSTouchable(
-            //   onPress: () {
-            //     Get.toNamed<dynamic>(
-            //         GoodsPageKeys.goodsDetailsPage,
-            //         parameters: {
-            //           "code": _goods.code!,
-            //           "image": image
-            //         });
-            //   },
-            //   child: VideoGoodsView(
-            //     companyName: _company?.name,
-            //     goodsName: _goods.title,
-            //     companyImage: _company?.bgUrls?[0] ?? "",
-            //     price: (_price ?? 0 / 100).toDouble().toString(),
-            //     goodsImage: image,
-            //     logistics: _goods.product?.typeCode,
-            //     typeCode: _goods.typeCode,
-            //     typeCodeName: _goods.typeCodeName,
-            //   ),
-            // );
-          },
+              final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+
+              final int _price = _goods.minPrice;
+              return DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                      parameters: {"code": _goods.code, "image": image});
+                },
+                child: VideoGoodsView(
+                  companyName: _company.name,
+                  goodsName: _goods.title,
+                  companyImage: _company.bgUrls[0],
+                  price: (_price / 100).toDouble().toString(),
+                  goodsImage: image,
+                  logistics: _goods.product.typeCode,
+                  typeCode: _goods.typeCode,
+                  typeCodeName: _goods.typeCodeName,
+                ),
+              );
+            },
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
