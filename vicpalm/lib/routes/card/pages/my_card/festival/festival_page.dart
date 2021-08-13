@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_co
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -108,7 +109,8 @@ class _FestivalPageState extends State<FestivalPage>
             } else if (index == 2) {
               handleSharingPanelView();
             } else if (index == 3) {
-              handleShoppingPanel();
+              // handleShoppingPanel();
+              handleMallGoods();
             }
           },
           child: Padding(
@@ -303,6 +305,27 @@ class _FestivalPageState extends State<FestivalPage>
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) => ShoppingPanelPage(),
+    );
+  }
+
+  /// 处理商品弹出
+  void handleMallGoods() {
+    CustomizePopUpsPage.popUps(
+      builder: (DSOverlayFutureFunc cancel) {
+        return SafeArea(
+          bottom: false,
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height / 1.5,
+              child: const ShoppingPanelPage(),
+            ),
+          ),
+        );
+      },
     );
   }
 

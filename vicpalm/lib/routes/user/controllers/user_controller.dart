@@ -25,6 +25,17 @@ class UserController extends GetxController with UserService {
     }
   }
 
+  /// 0：工作台，1：购物环境
+  final _userRole = 0.obs;
+
+  /// 0：工作台，1：购物环境
+  int get userRole => _userRole.value;
+
+  /// 0：工作台，1：购物环境
+  set userRole(int value) {
+    _userRole(value);
+  }
+
   /// 滑动构造函数实例化
   final _scrollController = ScrollController();
 

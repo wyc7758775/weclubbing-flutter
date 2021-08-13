@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_recommend_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -45,8 +46,8 @@ abstract class GoodsRecommendApis {
   );
 
   ///获取掌创推荐商品列表
-  @GET("/order/fastevent/storePage")
-  Future<ApiClientResult<void>> getRecommendedEvent({
+  @GET("/order/fastevent/storeHomePage")
+  Future<ApiClientResult<GoodsRecommendEntity>> getRecommendedEvent({
     // 分页
     @Query("pageIndex") String? pageIndex,
 
@@ -55,6 +56,9 @@ abstract class GoodsRecommendApis {
 
     // 搜索关键词
     @Query("keyword") String? keyword,
+
+    // 类型code  json ['original', 'universalRebate', 'inreward']
+    @Query("typeCodes") String? typeCodes,
 
     // 排序(distance:距离; time:时间; hot:热度; store:商铺; product:产品; evenType:活动类型)
     @Query("sortType") String? sortType,

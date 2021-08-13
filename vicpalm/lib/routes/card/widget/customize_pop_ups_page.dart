@@ -12,8 +12,6 @@ class CustomizePopUpsPage {
     required IndexedWidgetBuilder builder,
     AlignmentGeometry alignment = Alignment.bottomCenter,
     bool isClickMaskClose = true,
-    bool? safeAreaBottom = true,
-    bool? safeAreaTop = true,
   }) {
     DSOverlay.showAnimationWidget(
       animationDuration: const Duration(milliseconds: 200),
@@ -31,11 +29,7 @@ class CustomizePopUpsPage {
           child: _child,
         );
 
-        return SafeArea(
-          top: safeAreaTop!,
-          bottom: safeAreaBottom!,
-          child: _child,
-        );
+        return _child;
       },
       groupKey: "shareCardKey",
       backButtonBehavior: DSOverlayBackButtonBehavior.close,

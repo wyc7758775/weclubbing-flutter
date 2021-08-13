@@ -116,36 +116,40 @@ class _PlacardPageState extends State<PlacardPage> {
 
   /// 分享名片
   Widget shareCardView(DSOverlayFutureFunc cancel) {
-    return ShareCardPage(
-      headimg: _placardController.otherCardDetails.cardDetails?.headimg,
-      name: _placardController.otherCardDetails.cardDetails?.name,
-      position: _placardController.otherCardDetails.cardDetails?.position,
-      phone: _placardController.otherCardDetails.cardDetails?.phone,
-      wx: _placardController.otherCardDetails.cardDetails?.wx,
-      merchantName:
-          _placardController.otherCardDetails.cardDetails?.merchantName,
-      merchantAddr:
-          _placardController.otherCardDetails.cardDetails?.merchantAddr,
-      onPhonePress: handlePhonePanel,
-      onShareCard: () async {
-        await cancel();
-      },
+    return SafeArea(
+      child: ShareCardPage(
+        headimg: _placardController.otherCardDetails.cardDetails?.headimg,
+        name: _placardController.otherCardDetails.cardDetails?.name,
+        position: _placardController.otherCardDetails.cardDetails?.position,
+        phone: _placardController.otherCardDetails.cardDetails?.phone,
+        wx: _placardController.otherCardDetails.cardDetails?.wx,
+        merchantName:
+            _placardController.otherCardDetails.cardDetails?.merchantName,
+        merchantAddr:
+            _placardController.otherCardDetails.cardDetails?.merchantAddr,
+        onPhonePress: handlePhonePanel,
+        onShareCard: () async {
+          await cancel();
+        },
+      ),
     );
   }
 
   /// 处理商品弹出
   void handleMallGoods() {
     CustomizePopUpsPage.popUps(
-      safeAreaBottom: false,
       builder: (DSOverlayFutureFunc cancel) {
-        return ClipRRect(
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(10),
-            topRight: Radius.circular(10),
-          ),
-          child: SizedBox(
-            height: MediaQuery.of(context).size.height / 1.5,
-            child: const ShoppingPanelPage(),
+        return SafeArea(
+          bottom: false,
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height / 1.5,
+              child: const ShoppingPanelPage(),
+            ),
           ),
         );
       },

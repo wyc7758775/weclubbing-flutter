@@ -19,7 +19,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
   final GetCardMallGoodsListResponseDataList item;
 
   /// item点击事件
-  Function? onItem;
+  Function(GetCardMallGoodsListResponseDataList item)? onItem;
 
   ///
   Widget handleFileJson() {
@@ -45,12 +45,107 @@ class ShoppingPanelItemPage extends StatelessWidget {
     return Container();
   }
 
+  ///
+  Widget dividedIntoItem({
+    String? hint,
+    String? text,
+    Color? hintColor = Colors.blue,
+    Color? textColor = Colors.red,
+    double? fontSize = 10,
+  }) {
+    return Expanded(
+      child: Row(
+        children: [
+          DSText(
+            data: hint,
+            style: TextStyle(
+              color: hintColor,
+              fontSize: fontSize,
+            ),
+          ),
+          Expanded(
+            child: DSText(
+              data: text,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: textColor,
+                fontSize: fontSize,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 处理分佣
+  Widget handleDividedInto() {
+    if ((item.inRewardEventProduct ?? []).isNotEmpty) {
+      if (item.inRewardEventProduct!.length == 1) {
+        return Row(
+          children: [
+            dividedIntoItem(
+              hint: "事业合伙人提成:",
+              text: ((item.inRewardEventProduct?[0].managerBonus ?? 0) / 100)
+                  .toString(),
+            ),
+            dividedIntoItem(
+              hint: "共享合伙人提成:",
+              text:
+                  ((item.inRewardEventProduct?[0].bonus ?? 0) / 100).toString(),
+            ),
+          ],
+        );
+      } else if (item.inRewardEventProduct!.length == 2) {
+        return Column(
+          children: [
+            Row(
+              children: [
+                dividedIntoItem(
+                  hint: "事业合伙人提成:",
+                  text:
+                      ((item.inRewardEventProduct?[0].managerBonus ?? 0) / 100)
+                          .toString(),
+                ),
+                dividedIntoItem(
+                  hint: "共享合伙人提成:",
+                  text: ((item.inRewardEventProduct?[0].bonus ?? 0) / 100)
+                      .toString(),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                dividedIntoItem(
+                  hint: "我销售可获:",
+                  text:
+                      ((item.inRewardEventProduct?[0].managerBonus ?? 0) / 100)
+                          .toString(),
+                  fontSize: 8,
+                ),
+                dividedIntoItem(
+                  hint: "下级销售我获:",
+                  text: ((item.inRewardEventProduct?[0].bonus ?? 0) / 100)
+                      .toString(),
+                  fontSize: 8,
+                ),
+              ],
+            ),
+          ],
+        );
+      } else {}
+    }
+
+    return Container();
+  }
+
   @override
   Widget build(BuildContext context) {
+    handleDividedInto();
     return DSTouchable(
       onPress: () {
         if (onItem != null) {
-          onItem!();
+          onItem!(item);
         }
       },
       child: Column(
@@ -68,81 +163,57 @@ class ShoppingPanelItemPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          DSText(
-                            data: item.title,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Flexible(
-                                child: DSText(
-                                  data: item.minPriceYuan,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: DSColors.red,
-                                    fontSize: 15,
-                                  ),
-                                ),
-                              ),
-                              Flexible(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                    left: 20,
-                                    top: 2,
-                                  ),
-                                  child: DSText(
-                                    data: "${item.total}人已购",
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Container(
-                            margin: const EdgeInsets.only(top: 2),
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            color: Colors.yellow,
-                            child: DSText(
-                              data: "物流",
-                              style: TextStyle(
-                                color: DSColors.white,
-                              ),
-                            ),
-                          ),
-                        ],
+                      DSText(
+                        data: item.title,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       Row(
                         children: [
-                          DSText(
-                            data: "共享合伙人提成:",
-                            style: TextStyle(
-                              color: DSColors.blue,
-                              fontSize: 12,
-                            ),
-                          ),
-                          Expanded(
+                          Flexible(
                             child: DSText(
-                              data: "100100100100100100100100100100",
+                              data: item.minPriceYuan,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: DSColors.red,
-                                fontSize: 12,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ),
+                          Flexible(
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                left: 20,
+                                top: 2,
+                              ),
+                              child: DSText(
+                                data: "${item.total}人已购",
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey,
+                                ),
                               ),
                             ),
                           ),
                         ],
                       ),
+                      Container(
+                        // margin: const EdgeInsets.only(top: 2),
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        color: Colors.yellow,
+                        child: DSText(
+                          data: "物流",
+                          style: TextStyle(
+                            color: DSColors.white,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                      handleDividedInto(),
                     ],
                   ),
                 ),
