@@ -46,7 +46,11 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
                 children: [
                   Expanded(
                     child: DSText(
-                      data: '广西掌胜科技集团有限公司',
+                      data:
+                          _shoppingPanelController.cardMallGoodsList.isNotEmpty
+                              ? _shoppingPanelController
+                                  .cardMallGoodsList[0].merchant?.name
+                              : "",
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: DSColors.blue,
@@ -135,7 +139,9 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
                         child: ShoppingPanelItemPage(
                           item:
                               _shoppingPanelController.cardMallGoodsList[index],
-                          onItem: () {},
+                          onItem: (value) {
+                            print('print 09:38: ${value.toJson()}');
+                          },
                         ),
                       );
                     },

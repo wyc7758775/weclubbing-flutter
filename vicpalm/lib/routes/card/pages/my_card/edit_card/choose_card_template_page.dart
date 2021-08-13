@@ -1,8 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -10,7 +11,10 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/27 14:49
 /// 说明: 选择名片模板
-@GetXRouteGetPage(name: CardPageKeys.chooseCardTemplate)
+@GetXRouteGetPage(
+  name: CardPageKeys.chooseCardTemplate,
+  binding: EditCardBinding,
+)
 class ChooseCardTemplatePage extends StatefulWidget {
   /// 构造
   const ChooseCardTemplatePage({Key? key}) : super(key: key);
@@ -20,24 +24,31 @@ class ChooseCardTemplatePage extends StatefulWidget {
 }
 
 class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
-  List<String> businessCardList = [
-    CardCommon.imgUrlOne,
-    CardCommon.imgUrlTwo,
-    CardCommon.imgUrlOne,
-    CardCommon.imgUrlTwo,
-    CardCommon.imgUrlOne,
-    CardCommon.imgUrlTwo,
-    CardCommon.imgUrlOne,
-  ];
+  ///
+  final _chooseCardTemplateController =
+      Get.find<ChooseCardTemplateController>();
 
-  List<String> festivalCardList = [
-    CardCommon.imgUrlOne,
-    CardCommon.imgUrlTwo,
-    CardCommon.imgUrlOne,
-    CardCommon.imgUrlTwo,
-    CardCommon.imgUrlOne,
-    CardCommon.imgUrlTwo,
-  ];
+  /// 遮罩
+  Widget maskView() {
+    return Container(
+      color: Colors.black.withAlpha(80),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.blue,
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: const Icon(
+              Icons.check,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   /// 上传模板
   Widget uploadTemplateView({IconData? icon = Icons.add, String? text}) {
@@ -87,18 +98,62 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         ),
         SizedBox(
           width: MediaQuery.of(context).size.width,
-          child: Wrap(
-            runSpacing: 16,
-            alignment: WrapAlignment.spaceBetween,
-            children: businessCardList.asMap().keys.map((index) {
-              return Image.network(
-                businessCardList[index],
-                width: (MediaQuery.of(context).size.width - 16 * 3) / 2,
-                height: 100,
-                fit: BoxFit.fill,
-              );
-            }).toList(),
-          ),
+          child: Obx(() {
+            return Wrap(
+              runSpacing: 16,
+              alignment: WrapAlignment.spaceBetween,
+              children: (_chooseCardTemplateController
+                              .businessAndFestivalBgImg["businessBg"] ??
+                          [])
+                      .isNotEmpty
+                  ? _chooseCardTemplateController
+                      .businessAndFestivalBgImg["businessBg"]!
+                      .asMap()
+                      .keys
+                      .map((index) {
+                      return ClipRRect(
+                        borderRadius: BorderRadius.circular(5),
+                        child: Stack(
+                          children: [
+                            Image.network(
+                              _chooseCardTemplateController
+                                      .businessAndFestivalBgImg['businessBg']![
+                                  index],
+                              width:
+                                  (MediaQuery.of(context).size.width - 16 * 3) /
+                                      2,
+                              height: 100,
+                              fit: BoxFit.fill,
+                            ),
+                            Positioned(
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              child: GestureDetector(
+                                onTap: () {
+                                  _chooseCardTemplateController
+                                      .handleBgTap([0, index]);
+                                },
+                                child: _chooseCardTemplateController
+                                        .currentIndex
+                                        .toString()
+                                        .contains([0, index].toString())
+                                    ? maskView()
+                                    : Container(
+                                        color: Colors.white.withAlpha(0),
+                                      ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }).toList()
+                  : [
+                      Container(),
+                    ],
+            );
+          }),
         ),
       ],
     );
@@ -123,18 +178,59 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         ),
         SizedBox(
           width: MediaQuery.of(context).size.width,
-          child: Wrap(
-            runSpacing: 16,
-            alignment: WrapAlignment.spaceBetween,
-            children: festivalCardList.asMap().keys.map((index) {
-              return Image.network(
-                festivalCardList[index],
-                width: (MediaQuery.of(context).size.width - 16 * 3) / 3,
-                height: (MediaQuery.of(context).size.width - 16 * 3) / 3,
-                fit: BoxFit.fill,
-              );
-            }).toList(),
-          ),
+          child: Obx(() {
+            return Wrap(
+              runSpacing: 16,
+              alignment: WrapAlignment.spaceBetween,
+              children: (_chooseCardTemplateController
+                              .businessAndFestivalBgImg["festivalBg"] ??
+                          [])
+                      .isNotEmpty
+                  ? _chooseCardTemplateController
+                      .businessAndFestivalBgImg["festivalBg"]!
+                      .asMap()
+                      .keys
+                      .map((index) {
+                      return Stack(
+                        children: [
+                          Image.network(
+                            _chooseCardTemplateController
+                                .businessAndFestivalBgImg['festivalBg']![index],
+                            width:
+                                (MediaQuery.of(context).size.width - 16 * 3) /
+                                    3,
+                            height:
+                                (MediaQuery.of(context).size.width - 16 * 3) /
+                                    3,
+                            fit: BoxFit.fill,
+                          ),
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            child: GestureDetector(
+                              onTap: () {
+                                _chooseCardTemplateController
+                                    .handleBgTap([1, index]);
+                              },
+                              child: _chooseCardTemplateController.currentIndex
+                                      .toString()
+                                      .contains([1, index].toString())
+                                  ? maskView()
+                                  : Container(
+                                      color: Colors.white.withAlpha(0),
+                                    ),
+                            ),
+                          ),
+                        ],
+                      );
+                    }).toList()
+                  : [
+                      Container(),
+                    ],
+            );
+          }),
         ),
       ],
     );
@@ -158,12 +254,9 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
           ),
         ),
         DSTouchable(
-          // onPress: () {
-          //   Get.toNamed<dynamic>(
-          //     CardPageKeys.editCard,
-          //     arguments: {"title": "视频", "type": "video"},
-          //   );
-          // },
+          onPress: () {
+            _chooseCardTemplateController.handleBgTap([3, 0]);
+          },
           child: uploadTemplateView(text: "请上传视频"),
         ),
         const Padding(
@@ -199,12 +292,9 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
           ),
         ),
         DSTouchable(
-          // onPress: () {
-          //   Get.toNamed<dynamic>(
-          //     CardPageKeys.editCard,
-          //     arguments: {"title": "海报", "type": "placard"},
-          //   );
-          // },
+          onPress: () {
+            _chooseCardTemplateController.handleBgTap([2, 0]);
+          },
           child: uploadTemplateView(text: "请上传海报"),
         )
       ],
@@ -229,7 +319,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             businessCardView(),
-            festivalCardView(),
+            // festivalCardView(),
             placardCardView(),
             videoCardView(),
           ],

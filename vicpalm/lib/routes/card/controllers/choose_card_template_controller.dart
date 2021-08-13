@@ -1,9 +1,54 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 
 /// 控制器
-class ChooseCardTemplateController extends GetxController {
+class ChooseCardTemplateController extends GetxController with CardService {
   /// 初始化
   ChooseCardTemplateController();
+
+  /// 获取所有名片模板
+  final _styleAllList = <GetStyleAllResponseData>[].obs;
+
+  ///
+  List<GetStyleAllResponseData> get styleAllList => _styleAllList;
+
+  ///
+  set styleAllList(List<GetStyleAllResponseData> value) {
+    _styleAllList(value);
+  }
+
+  /// 确认密码
+  final currentIndex = [0, 0].obs;
+
+  // ///
+  // List<int> get currentIndex => _currentIndex;
+  //
+  // ///
+  // set currentIndex(List<int> value) {
+  //   print('print 15:05: ${value.toString()}');
+  //   print('print 15:05: ${value.toString().contains([0, 1].toString())}');
+  //   _currentIndex(value);
+  //   // _currentIndex.addAll(_currentIndex.toList());
+  // }
+
+  /// 商务名片和贺卡名片背景图map
+  final businessAndFestivalBgImg = <String, List<String>>{
+    "businessBg": [
+      CardCommon.imgUrlOne,
+      CardCommon.imgUrlTwo,
+      CardCommon.imgUrlOne,
+      CardCommon.imgUrlTwo,
+      CardCommon.imgUrlOne,
+      CardCommon.imgUrlTwo,
+      CardCommon.imgUrlOne,
+    ],
+    "festivalBg": [],
+  }.obs;
 
   /// 初始化
   @override
@@ -13,5 +58,50 @@ class ChooseCardTemplateController extends GetxController {
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    getStyleAlls();
+  }
+
+  ///
+  void handleBgTap(List<int> value) {
+    currentIndex(value);
+    // currentIndex.assignAll(currentIndex.toList());
+  }
+
+  /// 获取所有模板
+  Future<void> getStyleAlls() async {
+    final temporary = <String>[];
+
+    try {
+      final result = await getStyleAll();
+
+      if (result != null) {
+        _styleAllList(result);
+        result.map((value) {
+          if (value.styleValue == "festival") {
+            if ((value.jsonUrl ?? []).isNotEmpty) {
+              final Map<String, dynamic> parseJson =
+                  json.decode(value.jsonUrl![0]) as Map<String, dynamic>;
+              if (parseJson.isNotEmpty &&
+                  (parseJson["imgUrl"] as List).isNotEmpty) {
+                for (int i = 0; i < (parseJson["imgUrl"] as List).length; i++) {
+                  temporary.add(parseJson["imgUrl"][i].toString());
+                }
+              }
+            }
+          }
+        }).toList();
+
+        if (temporary.isNotEmpty) {
+          businessAndFestivalBgImg['festivalBg'] = temporary;
+        }
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCardLives',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }

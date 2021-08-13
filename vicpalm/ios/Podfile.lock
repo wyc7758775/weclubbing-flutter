@@ -26,6 +26,8 @@ PODS:
     - UMCCommon
     - UMDevice
   - Flutter (1.0.0)
+  - flutter_plugin_record (0.0.1):
+    - Flutter
   - fluwx (0.0.1):
     - Flutter
     - WechatOpenSDK (= 1.8.7.1)
@@ -101,6 +103,7 @@ DEPENDENCIES:
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - fl_umeng (from `.symlinks/plugins/fl_umeng/ios`)
   - Flutter (from `Flutter`)
+  - flutter_plugin_record (from `.symlinks/plugins/flutter_plugin_record/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
@@ -155,6 +158,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/fl_umeng/ios"
   Flutter:
     :path: Flutter
+  flutter_plugin_record:
+    :path: ".symlinks/plugins/flutter_plugin_record/ios"
   fluwx:
     :path: ".symlinks/plugins/fluwx/ios"
   gallery_saver:
@@ -207,6 +212,7 @@ SPEC CHECKSUMS:
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   fl_umeng: 7aff15240546f4c7425aea9bc2c8edee8be5544d
   Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
+  flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
   fluwx: 07a55ed66bf3a4961e836a2a411b02dcada32902
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08

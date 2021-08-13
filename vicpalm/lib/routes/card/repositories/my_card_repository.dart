@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_signature_lis
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -161,4 +162,8 @@ abstract class MyCardApis {
     // /// 排序(id:id排序; time:时间; customize:商家后台自定义排序;
     // @Query("sortType") required String sortType,
   });
+
+  /// 获取所有名片模板 13687877147
+  @GET("/remote/biz/clerk/style/getStyleAll")
+  Future<ApiClientResult<List<GetStyleAllResponseData>>> getStyleAll();
 }
