@@ -7,19 +7,16 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_r
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
-import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+import 'goods_info.dart';
 
 ///  商品/货源管理的item
 // ignore: must_be_immutable
 class GoodsManageItem extends StatefulWidget {
   ///
-  GoodsManageItem(
-      {Key? key,
-      this.goodsItem,
-      this.type,
-      AgentManageReponseEntityList? agentItem})
+  GoodsManageItem({Key? key, this.goodsItem, this.type, this.agentItem})
       : super(key: key);
 
   /// 商品信息
@@ -29,18 +26,18 @@ class GoodsManageItem extends StatefulWidget {
   AgentManageReponseEntityList? agentItem;
 
   ///
-  String? type;
+  String? type = 'shelf';
 
   @override
   _GoodsManageItemState createState() => _GoodsManageItemState();
 }
 
 class _GoodsManageItemState extends State<GoodsManageItem> {
-  /// 商品控制器
-  final _goodsManageController = Get.put(GoodsManageController());
-
   /// 商品管理控制器
   final _goodsManageItemController = Get.put(GoodsManageItemController());
+
+  /// 商品列表控制器
+  final _goodsManageController = Get.put(GoodsManageController());
 
   @override
   void initState() {
@@ -50,40 +47,38 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   /// 初始化
   @override
   Widget build(BuildContext context) {
-    _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
     if (widget.type == 'agent') {
-      return const DSText(
-        data: 'ad',
-      );
+      _goodsManageItemController.getGoodsAgentItemInfo(widget.agentItem);
     } else {
-      return DSTouchable(
-          onPress: () => _goodsManageItemController.routerGoodsDetail(
-              widget.goodsItem?.code ?? '',
-              _goodsManageItemController.goodsHeadImg),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-            child: Container(
-              decoration: BoxDecoration(
-                  color: DSColors.white,
-                  borderRadius: BorderRadius.circular(16)),
-              child: Column(
-                children: [
-                  _buildMerchantInfo(),
-                  _buildGoodsType(),
-                  _buildGoodsInfo(context),
-                  _buildOffShelfContext(),
-                  _buildOptions()
-                ],
-              ),
-            ),
-          ));
+      _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
     }
+    return DSTouchable(
+        onPress: () => _goodsManageItemController.routerGoodsDetail(
+            widget.goodsItem?.code ?? '',
+            _goodsManageItemController.goodsHeadImg),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+          child: Container(
+            decoration: BoxDecoration(
+                color: DSColors.white, borderRadius: BorderRadius.circular(16)),
+            child: Column(
+              children: [
+                _buildMerchantInfo(),
+                _buildGoodsType(),
+                _buildGoodsInfo(context),
+                _buildOffShelfContext(),
+                _buildOptions(),
+              ],
+            ),
+          ),
+        ));
   }
 
   //  一共五个层级
   /// 1. 商家信息 跳转商家主页
   Widget _buildMerchantInfo() {
-    if (!_goodsManageController.isAgent) {
+    //
+    if (widget.type != 'agent') {
       return const SizedBox();
     }
     return _buildContent(
@@ -95,8 +90,8 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
           height: 30,
         ),
         const SizedBox(width: CustomTheme.space8),
-        const DSText(
-          data: '旅行社ZS',
+        DSText(
+          data: _goodsManageItemController.merchantName,
         ),
         const Icon(Icons.arrow_forward_ios, size: 14, color: Color(0xff858C96))
       ],
@@ -129,84 +124,18 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   /// 3. 商品信息主体信息
   Widget _buildGoodsInfo(BuildContext context) {
     return _buildContent(
-        child: Row(
-      children: [
-        ProfileImage(
-          _goodsManageItemController.goodsHeadImg,
-          width: 90,
-          height: 90,
-        ),
-        const SizedBox(width: CustomTheme.space8),
-        SizedBox(
-          height: 90,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SizedBox(
-                width: MediaQuery.of(context).size.width -
-                    21 -
-                    90 -
-                    16 -
-                    16 -
-                    4, // 减掉商品详情图片 + space middle
-                child: DSText(
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  softWrap: true,
-                  data: _goodsManageItemController.goodsTitle,
-                ),
-              ),
-              const SizedBox(
-                height: CustomTheme.space4,
-              ),
-              Column(
-                children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width - 147,
-                    child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildPriceText(),
-                          TagTypeGoods(
-                            typeCode: widget.goodsItem!.product!.typeCode,
-                            addressType: widget.goodsItem!.addressType,
-                            goodsPay: widget.goodsItem!.typeCode,
-                          )
-                        ]),
-                  )
-                ],
-              )
-            ],
-          ),
-        )
-      ],
-    ));
-  }
-
-  Widget _buildPriceText() {
-    return SizedBox(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          if (_goodsManageController.isAgent)
-            const DSText(
-              data: '出厂价',
-            )
-          else
-            Container(),
-          const SizedBox(
-            width: 4,
-          ),
-          DSText(
-              data: '¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
-          DSText(
-            data: _goodsManageItemController.goodsPrice,
-            style: TextStyle(color: DSColors.red, fontSize: 13),
-          )
-        ],
-      ),
-    );
+        child: GoodsInfoWidget(
+            goodsHeadImg: _goodsManageItemController.goodsHeadImg,
+            goodsTitle: _goodsManageItemController.goodsTitle,
+            goodsPrice: _goodsManageItemController.goodsPrice,
+            typeCode: widget.type != 'agent'
+                ? widget.goodsItem!.product!.typeCode
+                : null,
+            addressType:
+                widget.type != 'agent' ? widget.goodsItem!.addressType : null,
+            goodsPay:
+                widget.type != 'agent' ? widget.goodsItem!.typeCode : null,
+            goodsType: widget.type));
   }
 
   /// 4. 当前商品状态说明：客服审核状态 - 客服下架原因说明
@@ -232,70 +161,140 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
 
   /// 5. 功能按钮 编辑 - 更多 - 上下架 - 销售量
   Widget _buildOptions() {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          DSText(
-            data: '销售量：${_goodsManageItemController.totalNum}',
-            style: TextStyle(color: DSColors.color_858C96),
-          ),
-          Row(
-            children: [
-              DSButton(
-                text: "编辑",
-                onPress: () {},
-              ),
-              const SizedBox(
-                width: 8,
-              ),
-              DSPopoverButton(
-                allowClick: true,
-                direction: DSPopoverDirection.top,
-                popoverBuilder: (context) {
-                  void onPress(String key) {
-                    // ignore: avoid_print
-                    print(key);
-                  }
+    /// 售卖中的商品item功能按钮
+    final Widget onSaleWidget = Row(
+      children: [
+        DSButton(
+          text: "编辑",
+          onPress: () {},
+        ),
+        const SizedBox(
+          width: 8,
+        ),
+        DSPopoverButton(
+          allowClick: true,
+          direction: DSPopoverDirection.top,
+          popoverBuilder: (context) {
+            void onPress(String key) {
+              // ignore: avoid_print
+              print(key);
+            }
 
-                  return DSPopoverActions(
-                    children: <Widget>[
-                      DSPopoverAction(
-                        icon: Icons.add,
-                        text: '复制发布',
-                        onPress: () => onPress('复制发布'),
-                      ),
-                      DSPopoverAction(
-                        icon: Icons.edit,
-                        text: '上架商品',
-                        onPress: () => onPress('上架商品'),
-                      ),
-                      DSPopoverAction(
-                        icon: Icons.edit,
-                        text: '删除商品',
-                        onPress: () => onPress('删除商品'),
-                      ),
-                    ],
-                  );
-                },
-                builder: (_, show) => DSButton(
-                  text: '更多',
-                  onPress: show,
+            return DSPopoverActions(
+              children: <Widget>[
+                DSPopoverAction(
+                  icon: Icons.add,
+                  text: '复制发布',
+                  onPress: () => onPress('复制发布'),
                 ),
-                activeBuilder: (_, show) => DSButton(
-                  text: '更多',
-                  onPress: show,
+                DSPopoverAction(
+                  icon: Icons.edit,
+                  text: '上架商品',
+                  onPress: () => onPress('上架商品'),
                 ),
-              ),
-              const SizedBox(
-                width: 8,
-              )
-            ],
+                DSPopoverAction(
+                  icon: Icons.edit,
+                  text: '删除商品',
+                  onPress: () => onPress('删除商品'),
+                ),
+              ],
+            );
+          },
+          builder: (_, show) => DSButton(
+            plain: true,
+            text: '更多',
+            onPress: show,
+          ),
+          activeBuilder: (_, show) => DSButton(
+            plain: true,
+            text: '更多',
+            onPress: show,
+          ),
+        ),
+        const SizedBox(
+          width: 8,
+        )
+      ],
+    );
+
+    /// 待发布的代理商品Item的功能按钮
+    final Map<String, Widget> agentOptions = {
+      '代理待发布': Row(
+        children: [
+          DSButton(
+            text: "一键发布",
+            type: DSButtonType.primary,
+            onPress: () {},
+          ),
+          const SizedBox(
+            width: 8,
+          ),
+          DSButton(
+            text: "退出代理",
+            onPress: () {},
+          ),
+          const SizedBox(
+            width: 8,
           )
         ],
       ),
-    );
+      '代理待审核': Row(
+        children: [
+          DSButton(
+            text: "查看详情",
+            onPress: () {},
+          ),
+          const SizedBox(
+            width: 8,
+          ),
+          DSButton(
+            text: "取消申请",
+            onPress: () {},
+          ),
+          const SizedBox(
+            width: 8,
+          )
+        ],
+      )
+    };
+    // print(_goodsManageController.currentTagName);
+    if (widget.type == 'shelf') {
+      return Container(
+        padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            if (_goodsManageItemController.totalNum != '')
+              DSText(
+                data: '销售量：${_goodsManageItemController.totalNum}',
+                style: TextStyle(color: DSColors.color_858C96),
+              )
+            else
+              const SizedBox(),
+            onSaleWidget
+          ],
+        ),
+      );
+    } else {
+      return Container(
+        padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
+        child: Obx(() => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                if (_goodsManageItemController.totalNum != '')
+                  DSText(
+                    data: '销售量：${_goodsManageItemController.totalNum}',
+                    style: TextStyle(color: DSColors.color_858C96),
+                  )
+                else
+                  const SizedBox(),
+                agentOptions[
+                        _goodsManageController.agentGoodsTyep.toString()] ??
+                    Container()
+              ],
+            )),
+      );
+    }
   }
 
   /// 每个层级外框容器

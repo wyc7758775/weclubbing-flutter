@@ -77,11 +77,11 @@ mixin GoodsManageService {
     return null;
   }
 
-  /// 获取代理上皮中待审核的上皮列表
+  /// 获取代理商品中待审核的上皮列表
   Future<AgentManageReponseEntityEntity?> getAgentProductMyPageByFilter(
     int pageIndex,
     int pageLimit,
-    String tagCodes,
+    String? tagCodes,
     String? agentCode,
     String statuses,
     String productStatuses,

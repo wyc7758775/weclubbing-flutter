@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -18,6 +19,12 @@ class GoodsManageItemController extends GetxController {
   ///
   String get merchantHeadImg => _merchantHeadImg;
 
+  /// 企业名称
+  late String _merchantName = '';
+
+  ///
+  String get merchantName => _merchantName;
+
   /// 商品名称
   late var _goodsTitle = '商品名称';
 
@@ -31,7 +38,7 @@ class GoodsManageItemController extends GetxController {
   String get goodsHeadImg => _goodsHeadImg;
 
   /// 自买商品销量
-  late String _totalNum = '0';
+  late String _totalNum;
 
   ///
   String get totalNum => _totalNum;
@@ -54,7 +61,7 @@ class GoodsManageItemController extends GetxController {
   ///
   Color get goodsTypeFontColor => _goodsTypeFontColor;
 
-  /// 获取商品详情的信息
+  /// 过滤自卖商品详情的信息
   void getGoodsItemInfo(GoodsManageReponseList? goodsItemInfo) {
     _merchantHeadImg = goodsItemInfo!.merchant!.bgUrls![0];
 
@@ -73,11 +80,36 @@ class GoodsManageItemController extends GetxController {
     final Map<String, Object> goodsTypeMap =
         getGoodsTypeText(goodsItemInfo.product!.typeCode.toString());
 
-    _goodsTypeText = goodsTypeMap['goodsTypeText'] as String;
+    _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
+    // ignore: cast_nullable_to_non_nullable
     _goodsTypeFontColor = goodsTypeMap['goodsTypeTextFontColor'] as Color;
   }
 
-  /// 获取商品
+  /// 过滤代理商品的信息
+  void getGoodsAgentItemInfo(AgentManageReponseEntityList? goodsItemInfo) {
+    _merchantHeadImg = goodsItemInfo!.product!.store!.bgUrls![0];
+    _merchantName = goodsItemInfo.product!.store!.name ?? '';
+
+    _goodsTitle = goodsItemInfo.product!.name!;
+
+    final Map _goodHeadImg = json.decode(
+      goodsItemInfo.product!.fileJson.toString(),
+    ) as Map;
+    final List images = _goodHeadImg["illustration"] as List;
+    _goodsHeadImg = images.isNotEmpty ? images[0].toString() : "";
+    _totalNum = '';
+    _goodsPrice = '200';
+
+    final Map<String, Object> goodsTypeMap =
+        getGoodsTypeText(goodsItemInfo.product!.typeCode.toString());
+
+    _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
+    _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
+    // ignore: cast_nullable_to_non_nullable
+    _goodsTypeFontColor = goodsTypeMap['goodsTypeTextFontColor'] as Color;
+  }
+
+  /// 获取商品价格区间
   String getGoodsPrice(String minPrice, String maxPrice) {
     String tempPrice = minPrice;
     if (minPrice != maxPrice) {
