@@ -37,7 +37,8 @@ class _OrderListState extends State<OrderList>
     // TODO: implement initState
     super.initState();
     _tabController = TabController(length: titles.length, vsync: this);
-
+    _orderController.tabIndex = Get.arguments as int;
+    _tabController.index = _orderController.tabIndex;
     _tabController.addListener(() {
       if (_orderController.tabIndex != _tabController.index) {
         _orderController.tabIndex = _tabController.index;
