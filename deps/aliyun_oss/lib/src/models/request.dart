@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:aliyun_oss/src/tools/log.dart';
 
 ///
@@ -135,8 +137,8 @@ class AliyunOssUploadRequest extends AliyunOssBaseRequest {
     data['filePath'] = filePath;
     data['waitUntilFinished'] = waitUntilFinished;
     data['callbackParam'] =
-        callbackParam?.toJson() ?? const <String, dynamic>{};
-    data['callbackVar'] = callbackVar;
+        jsonEncode(callbackParam?.toJson() ?? const <String, dynamic>{});
+    data['callbackVar'] = jsonEncode(callbackVar);
     return data;
   }
 
@@ -213,8 +215,8 @@ class AliyunOssMultipartUploadRequest extends AliyunOssBaseRequest {
     data['objectKey'] = objectKey;
     data['filePath'] = filePath;
     data['callbackParam'] =
-        callbackParam?.toJson() ?? const <String, dynamic>{};
-    data['callbackVar'] = callbackVar;
+        jsonEncode(callbackParam?.toJson() ?? const <String, dynamic>{});
+    data['callbackVar'] = jsonEncode(callbackVar);
     return data;
   }
 

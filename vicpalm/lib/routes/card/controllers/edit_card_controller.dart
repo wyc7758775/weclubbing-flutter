@@ -1,3 +1,4 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
@@ -152,8 +153,7 @@ class EditCardController extends GetxController {
   }
 
   /// 上传图片到oss
-  Future<void> createOssStsUploadWithFile(
-    List<AssetEntity>? assets, {
+  Future<void> createOssStsUploadWithFile(List<AssetEntity>? assets, {
     String? type,
   }) async {
     if (type == "image") {
@@ -173,7 +173,13 @@ class EditCardController extends GetxController {
       //   }
       // _assetEntity(entity);
       await entity.originFile.then(
-        (value) async {
+            (value) async {
+          AliyunOssUpload().upload(AliyunOssUploadRequest(
+             uploadId: '123456',
+             bucketName: 'weclubbing',
+             objectKey: 'test.png',
+             filePath: value?.path ?? '',
+          ));
           // final _data = await _appController.ossStsUploadWithFile(
           //   value!,
           //   "cover_${_userController.userInfo.value.teacherId}_${DateTime.now().millisecondsSinceEpoch}.png",
