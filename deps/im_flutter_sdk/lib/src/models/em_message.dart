@@ -1,5 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -134,7 +136,7 @@ class MessageCallBackManager {
       EMLog.v('MessageCallBackManager: ${call.toString()}');
       final argMap =
           (call.arguments ?? <String, dynamic>{}) as Map<String, dynamic>;
-      final localTime = argMap['localTime'] as int?;
+      final localTime = (argMap['localTime'] ?? 0) as int?;
       final msg = cacheMessageMap[localTime.toString()];
       if (msg != null) {
         if (call.method == EMSDKMethod.onMessageProgressUpdate) {
@@ -176,24 +178,28 @@ class MessageCallBackManager {
 class EMMessage {
   /// 构造
   EMMessage({
-    this.msgId,
+    String? msgId,
     this.conversationId,
     this.from,
     this.to,
-    this.localTime,
-    this.serverTime,
+    int? localTime,
+    int? serverTime,
     this.hasDeliverAck = false,
     this.hasReadAck = false,
     this.hasRead = false,
     this.chatType = EMMessageChatType.Chat,
     this.direction = EMMessageDirection.SEND,
     this.status = EMMessageStatus.CREATE,
-    this.attributes,
+    this.attributes = const <String, dynamic>{},
     this.body,
-  });
+  })  : msgId = msgId ??
+            DateTime.now().millisecondsSinceEpoch.toString() +
+                Random().nextInt(99999).toString(),
+        localTime = localTime ?? DateTime.now().millisecondsSinceEpoch,
+        serverTime = serverTime ?? DateTime.now().millisecondsSinceEpoch;
 
   /// 消息id
-  String? msgId;
+  String msgId;
 
   /// 本地消息id
   // String msgLocalId = DateTime.now().millisecondsSinceEpoch.toString() +
@@ -209,10 +215,10 @@ class EMMessage {
   String? to;
 
   /// 消息本地时间，毫秒
-  int? localTime;
+  int localTime;
 
   /// 消息的服务器时间，毫秒
-  int? serverTime;
+  int serverTime;
 
   /// 消息是否收到已送达回执
   bool hasDeliverAck;
@@ -233,45 +239,66 @@ class EMMessage {
   EMMessageStatus status;
 
   /// 消息扩展
-  Map<String, dynamic>? attributes;
+  Map<String, dynamic> attributes;
 
   /// 消息实体
   EMMessageBody? body;
 
+  /// 消息发送方是否当前登录用户
+  bool get isFromMe =>
+      from != null &&
+      EMClient().currentUsername != null &&
+      from == EMClient().currentUsername;
+
+  /// 消息接收方是否当前登录用户
+  bool get isToMe =>
+      to != null &&
+      EMClient().currentUsername != null &&
+      to == EMClient().currentUsername;
+
   /// 构造接收的消息
   EMMessage.createReceiveMessage({
-    this.msgId,
+    String? msgId,
     this.conversationId,
     this.from,
     this.to,
-    this.localTime,
-    this.serverTime,
+    int? localTime,
+    int? serverTime,
     this.hasDeliverAck = false,
     this.hasReadAck = false,
     this.hasRead = false,
     this.chatType = EMMessageChatType.Chat,
     this.direction = EMMessageDirection.RECEIVE,
     this.status = EMMessageStatus.CREATE,
-    this.attributes,
+    this.attributes = const <String, dynamic>{},
     required this.body,
-  });
+  })  : msgId = msgId ??
+            DateTime.now().millisecondsSinceEpoch.toString() +
+                Random().nextInt(99999).toString(),
+        localTime = localTime ?? DateTime.now().millisecondsSinceEpoch,
+        serverTime = serverTime ?? DateTime.now().millisecondsSinceEpoch;
 
   /// 构造发送的消息
   EMMessage.createSendMessage({
-    this.msgId,
+    String? msgId,
     required this.to,
-    this.localTime,
-    this.serverTime,
+    int? localTime,
+    int? serverTime,
     this.hasDeliverAck = false,
     this.hasReadAck = false,
     this.hasRead = true,
     this.chatType = EMMessageChatType.Chat,
     this.direction = EMMessageDirection.SEND,
     this.status = EMMessageStatus.CREATE,
-    this.attributes,
+    this.attributes = const <String, dynamic>{},
     required this.body,
-  })  : from = EMClient().currentUsername,
-        conversationId = to;
+  })  : msgId = msgId ??
+            DateTime.now().millisecondsSinceEpoch.toString() +
+                Random().nextInt(99999).toString(),
+        from = EMClient().currentUsername,
+        conversationId = to,
+        localTime = localTime ?? DateTime.now().millisecondsSinceEpoch,
+        serverTime = serverTime ?? DateTime.now().millisecondsSinceEpoch;
 
   /// 移除消息
   void dispose() {
@@ -473,11 +500,13 @@ class EMMessage {
 
   /// 序列化为 [EMMessage]
   factory EMMessage.fromJson(Map<String, dynamic>? map) {
+    final _from = map?['from'] as String?;
     return EMMessage(
       to: map?['to'] as String?,
-      from: map?['from'] as String?,
+      from: _from,
       body: _bodyFromMap(map?['body'] as Map<String, dynamic>?),
-      attributes: map?['attributes'] as Map<String, dynamic>?,
+      attributes:
+          (map?['attributes'] ?? <String, dynamic>{}) as Map<String, dynamic>,
       direction: map?['direction'] == 'send'
           ? EMMessageDirection.SEND
           : EMMessageDirection.RECEIVE,
@@ -487,8 +516,10 @@ class EMMessage {
       msgId: map?['msgId'] as String?,
       conversationId: map?['conversationId'] as String?,
       chatType: chatTypeFromInt((map?['chatType'] ?? 0) as int),
-      localTime: map?['localTime'] as int?,
-      serverTime: map?['serverTime'] as int?,
+      localTime:
+          (map?['localTime'] ?? DateTime.now().millisecondsSinceEpoch) as int,
+      serverTime:
+          (map?['serverTime'] ?? DateTime.now().millisecondsSinceEpoch) as int,
       status: _chatStatusFromInt((map?['status'] ?? 0) as int),
     );
   }

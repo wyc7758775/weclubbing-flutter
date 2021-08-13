@@ -1,12 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_source_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -17,19 +12,20 @@ import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 
 ///
 class GoodsSourceHeader extends SliverPersistentHeaderDelegate {
-  /// 控制器
-  final _goodsController = Get.find<GoodsSourceDetailsController>();
-
   /// 最小高度
   final double minHeight;
 
   /// 最大高度
   final double maxHeight;
 
+  /// 货源商品
+  GoodsSourceEntity? goods;
+
   ///
   GoodsSourceHeader({
     required this.minHeight,
     required this.maxHeight,
+    this.goods,
   });
 
   @override
@@ -60,33 +56,30 @@ class GoodsSourceHeader extends SliverPersistentHeaderDelegate {
 
   /// 商品轮播
   Widget getSwiper(BuildContext context, double shrinkOffset) {
-    // final String _imageKey =
-    //     Get.parameters["image"] == null ? "" : Get.parameters["image"]!;
+    final String key = Get.parameters["goodsSourceImage"] == null
+        ? ""
+        : Get.parameters["goodsSourceImage"]!;
 
-    // return Obx(() {
-    // final _goods = _goodsController.goodsInfoMap[goodsCode]?.goodsInfo;
-    //
-    // if (_goods == null) {
-    //   return SizedBox(
-    //     width: MediaQuery.of(context).size.width,
-    //     height: maxHeight,
-    //     child: Hero(
-    //       tag: _imageKey,
-    //       child: Image.network(
-    //         _imageKey,
-    //         height: MediaQuery.of(context).size.width,
-    //         fit: BoxFit.cover,
-    //       ),
-    //     ),
-    //   );
-    // }
+    if (goods == null) {
+      return SizedBox(
+        width: MediaQuery.of(context).size.width,
+        height: maxHeight,
+        child: Image.network(
+          key,
+          height: MediaQuery.of(context).size.width,
+          fit: BoxFit.cover,
+        ),
+      );
+    }
 
-    // final List images = Commons.getGoodsImg(_goods.fileJson ?? "");
-    final List images = <dynamic>[CardCommon.longImage];
+    final List images = Commons.getGoodsImg(goods?.fileJson ?? "");
+    for (final dynamic temp in images) {
+      if (temp.toString().endsWith("mp4")) {
+        images.remove(temp);
+      }
+    }
     return Opacity(
       opacity: 1 - shrinkOffset / maxHeight,
-      // child: Hero(
-      //   tag: _imageKey,
       child: DSSwipe(
         styles: DSSwipeStyles(
           containerStyles: DSSwipeContainerStyles(
@@ -107,10 +100,7 @@ class GoodsSourceHeader extends SliverPersistentHeaderDelegate {
           );
         }).toList(),
       ),
-      // ),
     );
-    // return Container();
-    // });
   }
 
   /// 导航

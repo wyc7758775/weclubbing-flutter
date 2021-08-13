@@ -210,7 +210,9 @@ class _HomeTabPageState extends State<HomeTabPage>
     for (int i = 0; i < colors.length; i++) {
       list.add(DSTouchable(
         onPress: () {
-          if (i == 1) {
+          if (i == 0) {
+            Get.toNamed<dynamic>(GoodsPageKeys.goodsRecommend);
+          } else if (i == 1) {
             Get.toNamed<dynamic>(UserPageKeys.browseRecordsPage);
           } else if (i == 2) {
             Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);

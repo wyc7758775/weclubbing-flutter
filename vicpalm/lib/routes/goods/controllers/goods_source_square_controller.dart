@@ -104,11 +104,13 @@ class GoodsSourceSquareController extends GetxController
 
     ///获取分类
     String tagCodes = '';
-    // if (tabList[tabIndex].code == 'all') {
-    //   tagCodes = '';
-    // } else {
-    //   tagCodes = "['${tabList[tabIndex].code}']";
-    // }
+    if (tabList.isNotEmpty) {
+      if (tabList[tabIndex].code == 'all') {
+        tagCodes = '';
+      } else {
+        tagCodes = "['${tabList[tabIndex].code}']";
+      }
+    }
 
     late GoodsSourceSquareData goodsSourceSquareData;
     // 苹果不展示虚拟商品

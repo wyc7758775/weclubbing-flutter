@@ -31,28 +31,46 @@ class ViewMoreListPage extends GetView<dynamic> {
 
   void getDataFromService() {
     var str = dic["memberType"] as String;
+
+    String merchantCode = "";
+    if (dic.isNotEmpty && dic["merchantCode"]!=null){
+      merchantCode = dic["merchantCode"] as String;
+    }
+
+    String userId = "";
+    if (dic.isNotEmpty && dic["userId"]!=null){
+      userId = dic["userId"] as String;
+    }
+
     var grade = str;
     switch (grade) {
-      case "Partner":
+      case "CareerPartner":
         {
 
           //获取和活泼人列表
           _viewMoreMemberController.getClerkListWithAll(
-              merchantCode: "664726589724102245", orderBy: "desc", orderValue: "amount", role: "all", index: pageIndex, limit: 10);//parentUserId
+              merchantCode: merchantCode, orderBy: "desc", orderValue: "amount", role: "all", index: pageIndex, limit: 10);//parentUserId
+        }
+        break;
+      case "SharesPartner":
+        {
+          //获取和活泼人列表
+          _viewMoreMemberController.getClerkListWithAll(
+              merchantCode: merchantCode, orderBy: "desc", orderValue: "amount", role: "all", index: pageIndex, limit: 10 , parentUserId: userId);//parentUserId
         }
         break;
       case "Agent":
         {
           //获取代理商列表
           _viewMoreMemberController.getAgentListModel(
-              "664726589724102245", "desc", "amount", pageIndex, 10);
+              merchantCode, "desc", "amount", pageIndex, 10);
         }
         break;
       case "CustomerMerchant":
         {
           //获取商家客户列表
           _viewMoreMemberController.getCustomerMerchantListModel(
-              "664726589724102245", "desc", "amount", pageIndex.toString(), "10");
+              merchantCode, "desc", "amount", pageIndex.toString(), "10");
 
         }
         break;
@@ -61,7 +79,7 @@ class ViewMoreListPage extends GetView<dynamic> {
 
           //获取合伙人客户列表
           _viewMoreMemberController.getCustomerClerkListModel(
-              "10", "desc", "amount", pageIndex.toString(), "10", "19720");
+              merchantCode, "desc", "amount", pageIndex.toString(), "10", userId);
         }
         break;
       default:
@@ -102,7 +120,7 @@ print(str);
                         const EdgeInsets.only(left: 12, right: 12, top: 10),
                     itemCount: str == "Agent"
                         ? _viewMoreMemberController.agentList.length
-                        : str == "Partner"
+                        : str == "CareerPartner"||str == "SharesPartner"
                             ? _viewMoreMemberController.clerkList.length
                             : str == "CustomerMerchant"
                                 ? _viewMoreMemberController
@@ -122,11 +140,18 @@ print(str);
                       // }
                       var grade = str;
                       switch (grade) {
-                        case "Partner":
+                        case "CareerPartner":
                           {
                             return
                                 // Obx((){return
                                 _buildListItemCareerPartner(context, index);
+                            // });
+                          }
+                        case "SharesPartner":
+                          {
+                            return
+                              // Obx((){return
+                              _buildListItemCareerPartner(context, index);
                             // });
                           }
                           break;

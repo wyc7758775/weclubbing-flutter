@@ -364,7 +364,7 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListToJson(
   data['status'] = entity.status;
   data['code'] = entity.code;
   data['storeCode'] = entity.storeCode;
-  data['store'] = entity.store.toJson();
+  data['store'] = entity.store?.toJson();
   data['name'] = entity.name;
   data['description'] = entity.description;
   data['url'] = entity.url;

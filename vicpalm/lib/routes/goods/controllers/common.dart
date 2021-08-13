@@ -27,4 +27,17 @@ class Commons {
     }
     return _result;
   }
+
+  /// 获取商品图片的封面
+  static String getGoodsPoster(String jsonStr) {
+    String result = "";
+    final List images = getGoodsImg(jsonStr);
+    for (final dynamic temp in images) {
+      if (!temp.toString().endsWith("mp4")) {
+        result = temp.toString();
+        break;
+      }
+    }
+    return result;
+  }
 }

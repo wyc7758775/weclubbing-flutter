@@ -160,8 +160,8 @@ class _DSSearchState extends State<DSSearch> {
                         const OutlineInputBorder(borderSide: BorderSide.none),
                     contentPadding: const EdgeInsets.all(0),
                     hintText: widget.placeholder,
-                    hintStyle: const TextStyle(
-                      color: Color(0xffABB1B8),
+                    hintStyle: TextStyle(
+                      color: seachThemeData.hintColor,
                       fontSize: 12,
                     ),
                   ),
@@ -215,8 +215,8 @@ class _DSSearchState extends State<DSSearch> {
               border: const OutlineInputBorder(borderSide: BorderSide.none),
               contentPadding: const EdgeInsets.all(0),
               hintText: widget.placeholder,
-              hintStyle: const TextStyle(
-                color: Color(0xffABB1B8),
+              hintStyle: TextStyle(
+                color: seachThemeData.hintColor,
                 fontSize: 12,
               ),
             ),

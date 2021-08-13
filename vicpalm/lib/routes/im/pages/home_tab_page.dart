@@ -9,6 +9,8 @@ import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+import 'chat_detail.dart';
+
 /// 主页聊天标签页
 class IMHomeTabPage extends StatefulWidget {
   ///
@@ -83,7 +85,10 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
   }
 
   void handlePress(IMConversationEntity item, int index) {
-    Get.toNamed<void>(IMPageKeys.imChatDetail);
+    if (item.conversation?.id != null && item.conversation!.id != '') {
+      Get.toNamed<void>(IMPageKeys.imChatDetail,
+          arguments: IMChatDetailPageProps(id: item.conversation!.id!));
+    }
   }
 
   Widget _itemBuilder(IMConversationEntity? item, int index) {

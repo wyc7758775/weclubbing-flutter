@@ -1,4 +1,8 @@
 PODS:
+  - aliyun_oss (0.0.1):
+    - AliyunOSSiOS
+    - Flutter
+  - AliyunOSSiOS (2.10.10)
   - AMap3DMap (8.0.0):
     - AMapFoundation (~> 1.6.8)
   - amap_flutter_location (0.0.1):
@@ -92,6 +96,7 @@ PODS:
   - WechatOpenSDK (1.8.7.1)
 
 DEPENDENCIES:
+  - aliyun_oss (from `.symlinks/plugins/aliyun_oss/ios`)
   - AMap3DMap
   - amap_flutter_location (from `.symlinks/plugins/amap_flutter_location/ios`)
   - amap_flutter_map (from `.symlinks/plugins/amap_flutter_map/ios`)
@@ -126,6 +131,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - AliyunOSSiOS
     - AMap3DMap
     - AMapFoundation
     - AMapLocation
@@ -142,6 +148,8 @@ SPEC REPOS:
     - WechatOpenSDK
 
 EXTERNAL SOURCES:
+  aliyun_oss:
+    :path: ".symlinks/plugins/aliyun_oss/ios"
   amap_flutter_location:
     :path: ".symlinks/plugins/amap_flutter_location/ios"
   amap_flutter_map:
@@ -200,6 +208,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/webview_flutter/ios"
 
 SPEC CHECKSUMS:
+  aliyun_oss: 9e0be307eea3f762b3261d7eeb6d73c01906201f
+  AliyunOSSiOS: b8f1dfc229cd9abf68c8ee0cb245c2d66e00dd96
   AMap3DMap: 89b82eaad00f9246f59d2a6103eff18be5b9dd4f
   amap_flutter_location: 3e33b57f1aad80b0dfb4b399de857a1a9f071e62
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
@@ -245,4 +255,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: a9e93f91bf6927f7b945dffda4dca1dddf44e518
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.10.2

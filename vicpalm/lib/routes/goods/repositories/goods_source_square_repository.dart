@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -58,5 +59,29 @@ abstract class GoodsSourceSquareApis {
   Future<ApiClientResult<GoodsSourceEntity>> getProductInfo(
     // 商品编号
     @Query("productCode") String? productCode,
+  );
+
+  ///获取商品销售情况
+  @GET("/order/product/getParams")
+  Future<ApiClientResult<ParamsEntity>> getParams(
+    // 商品编号
+    @Query("productCode") String? productCode,
+  );
+
+  ///单货源代理
+  @POST("/order/product/agent/new")
+  Future<ApiClientResult> agentSupply(
+    // 代理人商铺code
+    @Query("agentCode") String agentCode,
+
+    // 货源code
+    @Query("productCode") String productCode,
+  );
+
+  ///整店货源代理
+  @POST("/order/product/agent/newAll")
+  Future<ApiClientResult> agentTheShop(
+    // 代理目标商铺code
+    @Query("storeCode") String storeCode,
   );
 }

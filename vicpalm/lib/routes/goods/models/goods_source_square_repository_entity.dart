@@ -55,7 +55,7 @@ class GoodsSourceSquareRepositoryDataList
   late int status;
   late String code;
   late String storeCode;
-  late GoodsSourceSquareRepositoryDataListStore store;
+  GoodsSourceSquareRepositoryDataListStore? store;
   late String name;
   late String description;
   late String url;
@@ -177,7 +177,7 @@ class GoodsSourceSquareRepositoryDataListStore
   // late dynamic merchantProvince;
   // late dynamic merchantArea;
   late String merchantCityId;
-  late String name;
+  String? name;
   late String shortName;
   late String phone;
   late int hiddenPhone;
@@ -192,7 +192,7 @@ class GoodsSourceSquareRepositoryDataListStore
   late String userNickname;
   late String userPhone;
   late int hot;
-  late String userHeadimg;
+  String? userHeadimg;
   late int hotRankLocal;
   late int hotRankProvince;
   late int hotRankCountry;
