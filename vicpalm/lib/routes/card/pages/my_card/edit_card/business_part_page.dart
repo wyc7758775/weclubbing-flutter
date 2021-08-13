@@ -402,7 +402,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
       onPress: () async {
         final List<AssetEntity>? assets = await AssetPicker.pickAssets(
           context,
-          selectedAssets: _businessPartController.bgImgList,
+          selectedAssets: _editCardController.pictureAlbumList,
           maxAssets: 6,
         );
         if (assets != null) {
@@ -447,7 +447,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
   List<Widget> handleBgShowList() {
     final List<Widget> viewList = [];
 
-    for (int i = 0; i < _businessPartController.bgImgList.length; i++) {
+    for (int i = 0; i < _editCardController.pictureAlbumList.length; i++) {
       viewList.add(
         ClipRRect(
           borderRadius: BorderRadius.circular(10),
@@ -455,7 +455,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             children: [
               Image(
                 image: AssetEntityImageProvider(
-                  _businessPartController.bgImgList[i],
+                  _editCardController.pictureAlbumList[i],
                   isOriginal: false,
                 ),
                 width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
@@ -466,7 +466,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                 right: 0,
                 child: DSTouchable(
                   onPress: () {
-                    _businessPartController.bgImgList.removeAt(i);
+                    _editCardController.pictureAlbumList.removeAt(i);
                   },
                   child: Container(
                     decoration: const BoxDecoration(
@@ -500,7 +500,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
       viewList.add(placeholderView());
     }
 
-    if (_businessPartController.bgImgList.isEmpty) {
+    if (_editCardController.pictureAlbumList.isEmpty) {
       viewList.add(placeholderView());
     }
 

@@ -52,41 +52,50 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
   ];
 
   /// 弹出窗口
-  DSPopoverButton buildDsPopoverButtonView() {
-    return DSPopoverButton(
-      popoverBoxShadow: const [
-        BoxShadow(
-          color: Colors.black12,
-          blurRadius: 5.0,
-        )
-      ],
-      popoverBuilder: (context) {
-        void onPress() {}
-
-        return DSPopoverActions(
-          children: <Widget>[
-            DSPopoverAction(
-              icon: Icons.add,
-              text: '申请名片',
-              onPress: () => _homeTabController.jumpApplyCard(),
-            ),
-            DSPopoverAction(
-              icon: Icons.qr_code_scanner,
-              text: '扫一扫',
-              onPress: () => _homeTabController.jumpScan(),
-            ),
-          ],
-        );
-      },
-      builder: (BuildContext context, Function show) {
-        return GestureDetector(
-          onTap: () => show(context),
-          child: Icon(
-            Icons.add_circle_outline,
-            color: DSColors.black,
-          ),
-        );
-      },
+  Widget buildDsPopoverButtonView() {
+    return DSButtonTheme.merge(
+      data: const DSButtonThemeData(
+        buttonNormalTypeBackgroundColor: Colors.transparent,
+        buttonMediumSizePaddingVertical: 0,
+        buttonMediumSizePaddingHorizontal: 0,
+      ),
+      child: DSPopoverButton(
+        popoverBoxShadow: const [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 5.0,
+          )
+        ],
+        popoverBuilder: (context) {
+          return DSPopoverActions(
+            children: <Widget>[
+              DSPopoverAction(
+                icon: Icons.add,
+                text: '申请名片',
+                onPress: () => _homeTabController.jumpApplyCard(),
+              ),
+              DSPopoverAction(
+                icon: Icons.qr_code_scanner,
+                text: '扫一扫',
+                onPress: () => _homeTabController.jumpScan(),
+              ),
+            ],
+          );
+        },
+        child: Icon(
+          Icons.add_circle_outline,
+          color: DSColors.black,
+        ),
+        // builder: (BuildContext context, Function show) {
+        //   return GestureDetector(
+        //     onTap: ()=> show(),
+        //     child: Icon(
+        //       Icons.add_circle_outline,
+        //       color: DSColors.black,
+        //     ),
+        //   );
+        // },
+      ),
     );
   }
 

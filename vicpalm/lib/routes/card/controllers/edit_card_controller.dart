@@ -153,7 +153,8 @@ class EditCardController extends GetxController {
   }
 
   /// 上传图片到oss
-  Future<void> createOssStsUploadWithFile(List<AssetEntity>? assets, {
+  Future<void> createOssStsUploadWithFile(
+    List<AssetEntity>? assets, {
     String? type,
   }) async {
     if (type == "image") {
@@ -161,7 +162,7 @@ class EditCardController extends GetxController {
     } else if (type == "video") {
       _videoResourceList.assignAll(assets!.toList());
     }
-    _businessPartController.bgImgList.assignAll(assets!.toList());
+    // _businessPartController.bgImgList.assignAll(assets!.toList());
     // _assetEntityList(assets);
     // _isAssetEntity(true);
     // final cancel = DSOverlay.showLoading();
@@ -173,12 +174,12 @@ class EditCardController extends GetxController {
       //   }
       // _assetEntity(entity);
       await entity.originFile.then(
-            (value) async {
+        (value) async {
           AliyunOssUpload().upload(AliyunOssUploadRequest(
-             uploadId: '123456',
-             bucketName: 'weclubbing',
-             objectKey: 'test.png',
-             filePath: value?.path ?? '',
+            uploadId: '123456',
+            bucketName: 'weclubbing',
+            objectKey: 'test.png',
+            filePath: value?.path ?? '',
           ));
           // final _data = await _appController.ossStsUploadWithFile(
           //   value!,
