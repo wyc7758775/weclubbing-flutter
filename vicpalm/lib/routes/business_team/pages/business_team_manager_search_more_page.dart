@@ -15,7 +15,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
-import 'package:intl/intl.dart';
+// import 'package:intl/intl.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.businessTeamManagerSearchMore)
@@ -24,8 +25,10 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
   final _subbranchController = Get.find<SubbranchController>();
   int pageIndex = 1;
   final orderValue = "amount".obs;
-  final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
-  final endtTime = (DateFormat("yyyy-MM-dd").format(DateTime.now()).toString()+" 23:59:59" as String).obs;
+  // final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
+  // final endtTime = (DateFormat("yyyy-MM-dd").format(DateTime.now()).toString()+" 23:59:59" as String).obs;
+  final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd").toString()+" 00:00:00" as String).obs;
+  final endtTime = (DateTime.now().format(format: "yyyy-MM-dd").toString()+" 23:59:59" as String).obs;
 // ///
 //   List<String> list = [
 //     '基本信息',
@@ -253,7 +256,9 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                           visibleItemCount: 6,
                           type: DSDatetimePickerType.date,
                           onConfirm: (str){
-                            String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
+                            // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
+                            String dateString = str.format(format: "yyyy-MM-dd").toString()+" 00:00:00";
+
                             startTime(dateString);
                             print("startTime"+startTime.toString());
                             pageIndex = 1;
@@ -292,7 +297,8 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                           type: DSDatetimePickerType.date,
                           onConfirm: (str){//
 
-                            String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 23:59:59";
+                            // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 23:59:59";
+                            String dateString = str.format(format: "yyyy-MM-dd").toString()+" 23:59:59";
                             endtTime(dateString);
                             print("endtTime"+endtTime.toString());
                             pageIndex = 1;
