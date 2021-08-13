@@ -501,18 +501,23 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
     );
   }
 
+  /// 加入我们
   void toJoinUs() {}
 
+  /// 辅助功能
   void toOtherAction({required int index}) {
     if (index == 0) {
       Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
     }
   }
 
+  /// 点击推广人
   void toPromoter() {}
 
+  /// 点击收益(进入收益为空，可提现0，未审核1，银行卡2)
   void toProfit({int? index}) {}
 
+  /// 点击订单
   void toOrder({int? index}) {
     if (index == 4) {
     } else {
@@ -521,6 +526,7 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
     }
   }
 
+  /// 点击主要功能(收藏，浏览，购物车，会员卡)
   void toMainAction({required int index}) {
     if (index == 0) {
       /// 我的收藏
@@ -532,7 +538,9 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
     } else if (index == 3) {}
   }
 
+  /// 客服
   void toCustomerService() {}
 
+  /// 设置
   void toSetting() {}
 }
