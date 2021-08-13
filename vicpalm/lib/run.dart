@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:aliyun_oss/aliyun_oss.dart';
 // import 'package:fl_umeng/fl_umeng.dart';
 // import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
@@ -9,6 +10,8 @@ import 'package:weclubbing_storage/weclubbing_storage.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
+
+import 'commons/logger/logger.dart';
 
 /// app入口
 Future<void> run() async {
@@ -29,7 +32,31 @@ Future<void> run() async {
     // );
   }
 
-  await MMKVStorage().initInstance();
+  try {
+    await MMKVStorage().initInstance();
+  } catch (error, stackTrace) {
+    Logger().debug(
+      'init mmkv',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+
+  try {
+    await AliyunOssClient().enableLog();
+    await AliyunOssClient().init(
+      const AliyunOssInitRequest(
+        serverUrl: 'http://test.vicpalm.com/weclubbing/remote/oss/sts/url',
+        endpoint: 'http://oss-cn-shenzhen.aliyuncs.com',
+      ),
+    );
+  } catch (error, stackTrace) {
+    Logger().debug(
+      'init aliyun oss',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
 
   /// 初始化GetX依赖
   await GetX.init();
