@@ -1,9 +1,12 @@
 /// 路由字段
 class BusinessTeamManagerPageKeys {
   /// 路由
-  /// 代理商概况页面
+  /// 团队管理页面
   static const String businessTeamManager = '/BusinessTeamManager';
-
+  /// 团队管理查看更多/搜索页面
+  static const String businessTeamManagerSearchMore = '/BusinessTeamManagerSearchMore';
+  /// 团队管理合伙人详情页面
+  static const String businessTeamPartnerDetailsPage = '/BusinessTeamPartnerDetailsPage';
 
 
 
