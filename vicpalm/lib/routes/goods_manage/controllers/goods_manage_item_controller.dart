@@ -49,6 +49,12 @@ class GoodsManageItemController extends GetxController {
   ///
   String get goodsPrice => _goodsPrice;
 
+  /// 截止时间 默认长期有效
+  late String _endTimeText = '未设置截止时间';
+
+  ///
+  String get endTimeText => _endTimeText;
+
   /// 商品类别 - 实体/虚拟/定金
   String _goodsTypeText = '实体商品';
 
@@ -76,6 +82,8 @@ class GoodsManageItemController extends GetxController {
     _totalNum = goodsItemInfo.totalNum.toString();
     _goodsPrice = getGoodsPrice(
         goodsItemInfo.minPrice.toString(), goodsItemInfo.maxPrice.toString());
+
+    _endTimeText = Util.getEndTimeText(goodsItemInfo.endTime ?? 0);
 
     final Map<String, Object> goodsTypeMap =
         getGoodsTypeText(goodsItemInfo.product!.typeCode.toString());

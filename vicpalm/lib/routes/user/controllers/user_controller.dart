@@ -164,7 +164,6 @@ class UserController extends GetxController with UserService {
 
   /// 点击切换企业item
   void changeMerchant(UserInfoResponseDataMerchants? item) {
-    // print(item?.code);
     _currentMercChantInfo(item);
     getCheckInSt(checkInET: item!.checkInET, CheckInSt: item.checkInST);
     getOverviewByMerchantCodeInUser();

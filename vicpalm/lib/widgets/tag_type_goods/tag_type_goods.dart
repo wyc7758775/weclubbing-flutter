@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
@@ -36,7 +37,7 @@ class TagTypeGoods extends StatelessWidget {
   Widget _buildGoodsTypeStyles() {
     Color fontColor = const Color(0xffE0EFFF);
     Color bgColor = const Color.fromARGB(25, 255, 111, 0);
-    String title = '物流商品';
+    String title = '';
 
     if (typeCode == null) {
       return const SizedBox.shrink();
@@ -71,16 +72,11 @@ class TagTypeGoods extends StatelessWidget {
         break;
       default:
     }
-
-    return DSTagTheme(
-      data: DSTagThemeData(
-          color: bgColor,
-          padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
-          titleStyle: TextStyle(color: fontColor, fontSize: 10)),
-      child: DSTag(
-        title: title,
-        isFold: false,
-      ),
+    if (title == '') return const SizedBox();
+    return DSBadge(
+      content: title,
+      textStyle: TextStyle(color: fontColor),
+      color: bgColor,
     );
   }
 
@@ -103,15 +99,10 @@ class TagTypeGoods extends StatelessWidget {
       bgColor = const Color(0xffFFF8F2);
     }
 
-    return DSTagTheme(
-      data: DSTagThemeData(
-          color: bgColor,
-          padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
-          titleStyle: TextStyle(color: fontColor, fontSize: 10)),
-      child: DSTag(
-        title: titleName[goodsPay]!,
-        isFold: false,
-      ),
+    return DSBadge(
+      content: titleName[goodsPay]!,
+      textStyle: TextStyle(color: fontColor),
+      color: bgColor,
     );
   }
 }

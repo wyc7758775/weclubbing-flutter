@@ -267,7 +267,6 @@ class GoodsManageController extends GetxController with GoodsManageService {
       shelfGoodsListController.refresh();
       _shelfGoodsType(key);
     } else if (agentGoodsTypeList.contains(key)) {
-      print('等着你的到来');
       _isProduct(false);
       _agentGoodsType(key);
       _currentTagName('售卖中');
