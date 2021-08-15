@@ -248,6 +248,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                           icon: DSIcons.photoO,
                           onPress: () {
                             cancel();
+                            _goodsManageController.navRouters('新增实体商品');
                           },
                           onLongPress: () {
                             cancel();
@@ -258,6 +259,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                           icon: DSIcons.photoO,
                           onPress: () {
                             cancel();
+                            _goodsManageController.navRouters('新增虚拟商品');
                           },
                           onLongPress: () {
                             cancel();

@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_item_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
@@ -36,9 +35,6 @@ class GoodsManageItem extends StatefulWidget {
 class _GoodsManageItemState extends State<GoodsManageItem> {
   /// 商品管理控制器
   final _goodsManageItemController = Get.put(GoodsManageItemController());
-
-  /// 商品列表控制器
-  final _goodsManageController = Get.put(GoodsManageController());
 
   @override
   void initState() {

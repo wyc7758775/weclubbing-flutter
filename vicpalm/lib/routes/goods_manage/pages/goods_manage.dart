@@ -10,6 +10,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 商品管理
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.goodsMange, binding: GoodsManageBinding)
+// ignore: must_be_immutable
 class GoodsManagePage extends GetView<dynamic> {
   final List<Tab> _appBarList = <Tab>[
     const Tab(
@@ -37,9 +38,7 @@ class GoodsManagePage extends GetView<dynamic> {
                 leading: BackButton(
                   color: DSColors.color_27292B,
                 ),
-                title: DSText(
-                  data: _currentPageType,
-                ))
+                title: DSText(data: _currentPageType, type: DSTextType.title1))
             : AppBar(
                 backgroundColor: DSColors.white,
                 centerTitle: true,

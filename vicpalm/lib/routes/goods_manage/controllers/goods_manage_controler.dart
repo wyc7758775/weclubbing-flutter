@@ -1,7 +1,7 @@
 import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
@@ -112,7 +112,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
           data: result!.xList);
     } catch (error, stackTrace) {
       Logger().debug(
-        'getShelfGoods',
+        'getShelfGoodsList',
         error: error,
         stackTrace: stackTrace,
       );
@@ -147,7 +147,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
           data: result!.xList);
     } catch (error, stackTrace) {
       Logger().debug(
-        'getShelfGoods',
+        'getAgentOnSaleGoodsList',
         error: error,
         stackTrace: stackTrace,
       );
@@ -184,7 +184,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
           data: result!.xList);
     } catch (error, stackTrace) {
       Logger().debug(
-        'getShelfGoods',
+        'getAgentWaitSaleGoodsList',
         error: error,
         stackTrace: stackTrace,
       );
@@ -277,5 +277,24 @@ class GoodsManageController extends GetxController with GoodsManageService {
       _currentTagName('待发布');
       agentProductController.refresh();
     }
+  }
+
+  /// 路由带参数初始化数据化
+  Map<String, Map<String, Object>> routers = {
+    '新增实体商品': {
+      'key': GoodsManagePageKeys.goodsPlayTypeSelect,
+      'goodsTypeTitle': '实体商品玩法'
+    },
+    '新增虚拟商品': {
+      'key': GoodsManagePageKeys.goodsPlayTypeSelect,
+      'goodsTypeTitle': '虚拟商品玩法'
+    },
+  };
+
+  /// 路由跳转 1. key 2.params
+  void navRouters(String key) {
+    Get.toNamed<dynamic>(routers[key]!['key'].toString(), parameters: {
+      'goodsTypeTitle': routers[key]!['goodsTypeTitle'].toString()
+    });
   }
 }
