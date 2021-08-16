@@ -5,23 +5,20 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 带视频商品组件
 class VideoGoodsView extends StatelessWidget {
   ///
-  const VideoGoodsView(
-      {Key? key,
-      required this.id,
-      this.goodsImage,
-      this.goodsName,
-      this.price,
-      this.companyImage,
-      this.companyName,
-      this.logistics,
-      this.originalPrice,
-      this.typeCode,
-      this.typeCodeName,
-      this.videoUrl,})
-      : super(key: key);
-
-  /// 商品ID
-  final int id;
+  const VideoGoodsView({
+    Key? key,
+    this.goodsImage,
+    this.goodsName,
+    this.price,
+    this.companyImage,
+    this.companyName,
+    this.logistics,
+    this.originalPrice,
+    this.typeCode,
+    this.typeCodeName,
+    this.videoUrl,
+    this.goodsLine = 2,
+  }) : super(key: key);
 
   /// 商品名称
   final String? goodsName;
@@ -53,9 +50,11 @@ class VideoGoodsView extends StatelessWidget {
   /// 活动标签名字
   final String? typeCodeName;
 
+  /// 商品名称显示行数
+  final int goodsLine;
+
   @override
   Widget build(BuildContext context) {
-
     return Container(
       padding: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
@@ -66,11 +65,13 @@ class VideoGoodsView extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: AspectRatio(
+              Expanded(
+                  child: AspectRatio(
                 aspectRatio: 1,
                 child: ClipRRect(
                   borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                      topLeft: Radius.circular(12),
+                      topRight: Radius.circular(12)),
                   child: Hero(
                     tag: goodsImage!,
                     child: Image.network(
@@ -86,11 +87,12 @@ class VideoGoodsView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Column(
               children: [
+                const SizedBox(height: 6),
                 Row(
                   children: [
                     Expanded(
                         child: DSText(
-                      data: goodsName ,
+                      data: goodsName,
                       style:
                           TextStyle(fontSize: 14, color: DSColors.color_27292B),
                       maxLines: 2,
@@ -114,7 +116,7 @@ class VideoGoodsView extends StatelessWidget {
                   ],
                 ),
                 Container(
-                  margin: const EdgeInsets.only(top: 4,bottom: 9),
+                  margin: const EdgeInsets.only(top: 4, bottom: 9),
                   child: Row(
                     children: [
                       getLogistics(),
@@ -157,52 +159,46 @@ class VideoGoodsView extends StatelessWidget {
   }
 
   /// 物流标签
-  Widget getLogistics(){
-
+  Widget getLogistics() {
     String title = "";
     Color color = Colors.white;
 
-    if (logistics == null){
+    if (logistics == null) {
       return Container();
     }
 
-    if(logistics == "virtual"){
+    if (logistics == "virtual") {
       title = "虚拟物品";
       color = const Color(0xffFFB74D);
-    }else if(logistics == "deposit"){
+    } else if (logistics == "deposit") {
       title = "定金商品";
       color = const Color(0xffFFB74D);
-    }else if(logistics == "logistics"){
+    } else if (logistics == "logistics") {
       title = "物流商品";
       color = const Color(0xffFF6F00);
-    }else if(logistics == "service"){
+    } else if (logistics == "service") {
       title = "到店商品";
       color = const Color(0xff2E6DFF);
-    }else if(logistics == "estate"){
+    } else if (logistics == "estate") {
       title = "定金商品";
       color = const Color(0xff2E6DFF);
     }
 
     return Container(
-        padding: const EdgeInsets.symmetric(
-            vertical: 2, horizontal: 5),
-        decoration: BoxDecoration(
-            borderRadius:
-            const BorderRadius.all(Radius.circular(20)),
-            color: color.withOpacity(0.05)),
-        child: DSText(
-          data: title,
-          style: TextStyle(
-              color: color, fontSize: 10),
-        ),
-      );
-
+      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5),
+      decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
+          color: color.withOpacity(0.05)),
+      child: DSText(
+        data: title,
+        style: TextStyle(color: color, fontSize: 10),
+      ),
+    );
   }
 
   /// 活动标签
-  Widget getActivity(){
-
-    if(typeCode == null){
+  Widget getActivity() {
+    if (typeCode == null) {
       return Container();
     }
 
@@ -210,31 +206,26 @@ class VideoGoodsView extends StatelessWidget {
     Color titleColor = Colors.white;
     String title = "";
 
-    if(typeCode == "original"){
+    if (typeCode == "original") {
       bgColor = const Color(0xffF6F6F6);
       titleColor = const Color(0xffA0A0A0);
       title = "原价商品";
-    }else {
+    } else {
       bgColor = const Color(0x0DFF6F00);
       titleColor = const Color(0xffFF6F00);
-      title = typeCodeName??"";
+      title = typeCodeName ?? "";
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-          vertical: 2, horizontal: 5),
+      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5),
       margin: const EdgeInsets.only(left: 5),
       decoration: BoxDecoration(
-          borderRadius:
-          const BorderRadius.all(Radius.circular(20)),
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
           color: bgColor),
       child: DSText(
         data: title,
-        style: TextStyle(
-            color: titleColor, fontSize: 10),
+        style: TextStyle(color: titleColor, fontSize: 10),
       ),
     );
-
   }
-
 }

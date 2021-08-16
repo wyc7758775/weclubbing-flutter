@@ -135,6 +135,8 @@ class IMController extends GetxController
   @override
   void onMessagesRead(List<EMMessage> messages) {
     Logger().info('onMessagesRead');
+    setShouldGetConversations(value: true);
+    conversationListController.silentRefresh();
   }
 
   /// 收到消息已送达
@@ -279,12 +281,12 @@ class IMController extends GetxController
         // 参数
         final _params = <Map<String, dynamic>>[];
         for (final _item in _emList) {
-          if (_item.id != '') {
+          if (_item.id != null && _item.id != '') {
             // 缓存的会话详情
-            final _info = getConversationInfoById(_item.id);
+            final _info = getConversationInfoById(_item.id!);
             // 若缓存的会话详情存在，则不从服务器获取
             if (_info != null) {
-              _conversationMap[_item.id] = IMConversationEntity(
+              _conversationMap[_item.id!] = IMConversationEntity(
                 id: _item.id,
                 type: EMConversation.typeToInt(_item.type),
                 emcType: _item.type,
@@ -306,7 +308,7 @@ class IMController extends GetxController
         }
         // 生成会话列表
         for (final _e in _emList) {
-          if (_e.id != '') {
+          if (_e.id != null && _e.id != '') {
             // 复用
             if (_conversationMap[_e.id] != null) {
               _nextConversations.add(_conversationMap[_e.id]!);
@@ -319,7 +321,7 @@ class IMController extends GetxController
             if (_c != null) {
               /// 缓存
               ApiClientResult<GetImChatListResponseData>(data: _c)
-                  .toCache(cacheKey: getConversationInfoCacheKey(_e.id));
+                  .toCache(cacheKey: getConversationInfoCacheKey(_e.id!));
               _nextConversationInfoList.add(_c);
             }
             // 添加会话列表

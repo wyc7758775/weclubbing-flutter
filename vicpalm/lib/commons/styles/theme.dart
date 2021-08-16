@@ -139,7 +139,7 @@ class CustomTheme {
   static const largeTitle = TextStyle(
     debugLabel: 'custom theme text styles largeTitle',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight24 / CustomTheme.fontSize18,
+    // height: CustomTheme.lineHeight24 / CustomTheme.fontSize18,
     fontSize: CustomTheme.fontSize18,
     fontWeight: CustomTheme.fontWeightBold,
     color: CustomTheme.black2,
@@ -150,7 +150,7 @@ class CustomTheme {
   static const title1 = TextStyle(
     debugLabel: 'custom theme text styles title1',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight24 / CustomTheme.fontSize18,
+    // height: CustomTheme.lineHeight24 / CustomTheme.fontSize18,
     fontSize: CustomTheme.fontSize18,
     fontWeight: CustomTheme.fontWeightMedium,
     color: CustomTheme.black2,
@@ -161,7 +161,7 @@ class CustomTheme {
   static const title2 = TextStyle(
     debugLabel: 'custom theme text styles title2',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight24 / CustomTheme.fontSize15,
+    // height: CustomTheme.lineHeight24 / CustomTheme.fontSize15,
     fontSize: CustomTheme.fontSize15,
     fontWeight: CustomTheme.fontWeightBold,
     color: CustomTheme.black2,
@@ -172,7 +172,7 @@ class CustomTheme {
   static const title3 = TextStyle(
     debugLabel: 'custom theme text styles title3',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight24 / CustomTheme.fontSize15,
+    // height: CustomTheme.lineHeight24 / CustomTheme.fontSize15,
     fontSize: CustomTheme.fontSize15,
     fontWeight: CustomTheme.fontWeightMedium,
     color: CustomTheme.black2,
@@ -183,7 +183,7 @@ class CustomTheme {
   static const title4 = TextStyle(
     debugLabel: 'custom theme text styles title4',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight24 / CustomTheme.fontSize14,
+    // height: CustomTheme.lineHeight24 / CustomTheme.fontSize14,
     fontSize: CustomTheme.fontSize14,
     fontWeight: CustomTheme.fontWeightBold,
     color: CustomTheme.black2,
@@ -194,7 +194,7 @@ class CustomTheme {
   static const title5 = TextStyle(
     debugLabel: 'custom theme text styles title5',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight24 / CustomTheme.fontSize14,
+    // height: CustomTheme.lineHeight24 / CustomTheme.fontSize14,
     fontSize: CustomTheme.fontSize14,
     fontWeight: CustomTheme.fontWeightMedium,
     color: CustomTheme.black2,
@@ -205,7 +205,7 @@ class CustomTheme {
   static const headline = TextStyle(
     debugLabel: 'custom theme text styles headline',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight22 / CustomTheme.fontSize13,
+    // height: CustomTheme.lineHeight22 / CustomTheme.fontSize13,
     fontSize: CustomTheme.fontSize13,
     fontWeight: CustomTheme.fontWeightBold,
     color: CustomTheme.black2,
@@ -216,7 +216,7 @@ class CustomTheme {
   static const body = TextStyle(
     debugLabel: 'custom theme text styles body',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight22 / CustomTheme.fontSize13,
+    // height: CustomTheme.lineHeight22 / CustomTheme.fontSize13,
     fontSize: CustomTheme.fontSize13,
     fontWeight: CustomTheme.fontWeightMedium,
     color: CustomTheme.black2,
@@ -227,7 +227,7 @@ class CustomTheme {
   static const callout = TextStyle(
     debugLabel: 'custom theme text styles callout',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight20 / CustomTheme.fontSize12,
+    // height: CustomTheme.lineHeight20 / CustomTheme.fontSize12,
     fontSize: CustomTheme.fontSize12,
     fontWeight: CustomTheme.fontWeightBold,
     color: CustomTheme.black2,
@@ -238,7 +238,7 @@ class CustomTheme {
   static const subheadline = TextStyle(
     debugLabel: 'custom theme text styles subheadline',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight20 / CustomTheme.fontSize12,
+    // height: CustomTheme.lineHeight20 / CustomTheme.fontSize12,
     fontSize: CustomTheme.fontSize12,
     fontWeight: CustomTheme.fontWeightMedium,
     color: CustomTheme.black2,
@@ -249,7 +249,7 @@ class CustomTheme {
   static const footnote = TextStyle(
     debugLabel: 'custom theme text styles footnote',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight17 / CustomTheme.fontSize11,
+    // height: CustomTheme.lineHeight17 / CustomTheme.fontSize11,
     fontSize: CustomTheme.fontSize11,
     fontWeight: CustomTheme.fontWeightBold,
     color: CustomTheme.black2,
@@ -260,7 +260,7 @@ class CustomTheme {
   static const caption1 = TextStyle(
     debugLabel: 'custom theme text styles caption1',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight17 / CustomTheme.fontSize11,
+    // height: CustomTheme.lineHeight17 / CustomTheme.fontSize11,
     fontSize: CustomTheme.fontSize11,
     fontWeight: CustomTheme.fontWeightMedium,
     color: CustomTheme.black2,
@@ -271,7 +271,7 @@ class CustomTheme {
   static const caption2 = TextStyle(
     debugLabel: 'custom theme text styles caption2',
     fontFamily: CustomTheme.fontFamily,
-    height: CustomTheme.lineHeight15 / CustomTheme.fontSize10,
+    // height: CustomTheme.lineHeight15 / CustomTheme.fontSize10,
     fontSize: CustomTheme.fontSize10,
     fontWeight: CustomTheme.fontWeightMedium,
     color: CustomTheme.black2,

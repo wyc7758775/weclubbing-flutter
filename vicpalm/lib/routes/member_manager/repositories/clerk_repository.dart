@@ -20,6 +20,30 @@ abstract class ClerkApis {
 
   /// 获取合伙人列表
   @GET("/remote/radar/clerk/clerkList")
+  Future<ApiClientResult<MemberListModelEntity>> getClerkListAll(
+      ///商家code
+      @Query("merchantCode") String merchantCode,
+
+      /// 排序（正序asc，倒序desc）
+      @Query("orderBy") String orderBy,
+
+      /// 按营业额amount、带给事业合伙人的收入parent_income、带个商家的收入merchant_income、订单量orderCount
+      @Query("orderValue") String orderValue,
+
+      /// 筛选名片角色，传0共享合伙人，传1事业合伙人，all或者不传查看全部
+      @Query("role") String role,
+
+      /// 分页页码
+      @Query("index") int index,
+
+      /// 查询条数
+      @Query("limit") int limit,
+
+
+      );
+
+  /// 获取合伙人列表
+  @GET("/remote/radar/clerk/clerkList")
   Future<ApiClientResult<MemberListModelEntity>> getClerkList(
       ///商家code
       @Query("merchantCode") String merchantCode,
@@ -34,10 +58,11 @@ abstract class ClerkApis {
       @Query("role") String role,
 
       /// 分页页码
-      @Query("index") String index,
+      @Query("index") int index,
 
       /// 查询条数
-      @Query("limit") String limit,
+      @Query("limit") int limit,
+
 
       /// 事业合伙人userId、商家查看合伙人列表可以不用传userId
       @Query("parentUserId") String parentUserId,

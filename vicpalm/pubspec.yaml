@@ -1,6 +1,7 @@
 ---
 dependencies:
-  aliyun_oss: ^1.1.0
+  aliyun_oss: 
+    path: ../deps/aliyun_oss
   amap_flutter_location: ^2.0.0
   amap_flutter_map: ^2.0.1
   back_to_desktop:
@@ -20,12 +21,15 @@ dependencies:
   event_bus: ^2.0.0
   extended_image: ^4.1.0
   extended_sliver: ^2.0.0
+  extended_text: ^7.0.0
+  extended_text_field: ^8.0.0
   fl_chart: ^0.36.3
   fl_umeng: ^1.1.8
   flutter:
     sdk: flutter
   flutter_cache_manager: ^3.0.1
   flutter_easyrefresh: ^2.2.1
+  flutter_plugin_record: ^1.0.1
   fluwx: ^3.5.0
   gallery_saver:
     path: ../deps/gallery_saver
@@ -94,6 +98,9 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/images/emoji/
+    - assets/images/ground/
+    - assets/images/mainhome/
     - assets/
   fonts:
     - family: Iconfont

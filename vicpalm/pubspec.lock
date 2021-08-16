@@ -11,10 +11,10 @@ packages:
   aliyun_oss:
     dependency: "direct main"
     description:
-      name: aliyun_oss
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "1.1.0"
+      path: "../deps/aliyun_oss"
+      relative: true
+    source: path
+    version: "0.0.1"
   amap_flutter_base:
     dependency: transitive
     description:
@@ -147,7 +147,7 @@ packages:
       name: built_value
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "8.1.1"
+    version: "8.1.2"
   cached_network_image:
     dependency: "direct main"
     description:
@@ -407,6 +407,27 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "2.0.0"
+  extended_text:
+    dependency: "direct main"
+    description:
+      name: extended_text
+      url: "https://pub.dartlang.org"
+    source: hosted
+    version: "7.0.0"
+  extended_text_field:
+    dependency: "direct main"
+    description:
+      name: extended_text_field
+      url: "https://pub.dartlang.org"
+    source: hosted
+    version: "8.0.0"
+  extended_text_library:
+    dependency: transitive
+    description:
+      name: extended_text_library
+      url: "https://pub.dartlang.org"
+    source: hosted
+    version: "7.0.0"
   fake_async:
     dependency: transitive
     description:
@@ -501,6 +522,13 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "2.0.2"
+  flutter_plugin_record:
+    dependency: "direct main"
+    description:
+      name: flutter_plugin_record
+      url: "https://pub.dartlang.org"
+    source: hosted
+    version: "1.0.1"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -517,7 +545,7 @@ packages:
       name: fluwx
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "3.5.0"
+    version: "3.5.1"
   fuchsia_remote_debug_protocol:
     dependency: transitive
     description: flutter
@@ -536,7 +564,7 @@ packages:
       name: get
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "4.3.4"
+    version: "4.3.8"
   get_x_route_annotation:
     dependency: "direct main"
     description:
@@ -620,7 +648,7 @@ packages:
       name: image_picker
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "0.8.3"
+    version: "0.8.3+2"
   image_picker_for_web:
     dependency: transitive
     description:
@@ -640,13 +668,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  intl:
-    dependency: transitive
-    description:
-      name: intl
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "0.17.0"
   io:
     dependency: transitive
     description:
@@ -1358,7 +1379,7 @@ packages:
       name: video_player
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "2.1.12"
+    version: "2.1.13"
   video_player_platform_interface:
     dependency: transitive
     description:
@@ -1449,7 +1470,7 @@ packages:
       name: webview_flutter
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "2.0.10"
+    version: "2.0.12"
   wechat_assets_picker:
     dependency: "direct main"
     description:
@@ -1515,4 +1536,4 @@ packages:
     version: "3.1.0"
 sdks:
   dart: ">=2.13.0 <3.0.0"
-  flutter: ">=2.0.0"
+  flutter: ">=2.2.0"

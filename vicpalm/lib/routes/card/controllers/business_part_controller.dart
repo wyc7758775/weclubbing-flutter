@@ -1,4 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:flutter_plugin_record/const/response.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
 /// 控制器
 class BusinessPartController extends GetxController {
@@ -15,36 +17,40 @@ class BusinessPartController extends GetxController {
   /// 初始化控制器
   Future<void> init() async {}
 
-  /// 个性签名
-  final _signature = "".obs;
+  /// -------
+  /// 属性
+  /// ------
 
-  /// 外界获取个性签名
-  String get signature => _signature.value;
+  /// 录音文件详细信息
+  final _fileData = RecordResponse().obs;
 
-  /// 外界设置个性签名
-  set signature(String value) {
-    _signature(value);
+  ///
+  RecordResponse get fileData => _fileData.value;
+
+  ///
+  set fileData(RecordResponse value) {
+    _fileData(value);
   }
 
-  /// 视频文件oss url
-  final _videoFileOssUrl = "".obs;
+  /// 是否在播放语音
+  final _isPlay = false.obs;
 
-  /// 外界获取视频文件oss url
-  String get videoFileOssUrl => _videoFileOssUrl.value;
+  ///
+  bool get isPlay => _isPlay.value;
 
-  /// 外界设置视频文件oss url
-  set videoFileOssUrl(String value) {
-    _videoFileOssUrl(value);
+  ///
+  set isPlay(bool value) {
+    _isPlay(value);
   }
 
-  /// 视频介绍
-  final _videoIntroduction = "".obs;
+  /// 振幅
+  final _amplitude = "".obs;
 
-  /// 外界获取视频介绍
-  String get videoIntroduction => _videoIntroduction.value;
+  ///
+  String get amplitude => _amplitude.value;
 
-  /// 外界设置视频介绍
-  set videoIntroduction(String value) {
-    _videoIntroduction(value);
+  ///
+  set amplitude(String value) {
+    _amplitude(value);
   }
 }

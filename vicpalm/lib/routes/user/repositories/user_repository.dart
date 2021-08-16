@@ -63,20 +63,16 @@ abstract class UserApis {
 
   /// 取消收藏
   @POST("/remote/userCollect/cancelCollect")
-  Future<ApiClientResult<bool>> cancelCollection({
+  Future<ApiClientResult<bool>> cancelCollection(
     /// 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
-    @Query("contentCode") required String contentCode,
+    @Query("contentCode") String contentCode,
 
     ///类型。(企业：company，商品：event,资讯：article，动态：news，游记：travelNotes，路线：route，门票：scenic，旅居路线：sojourn_route，旅居优房：sojourn_house，旅居平台攻略：sojourn_raiders)
-    @Query("type") required String type,
-  });
+    @Query("type") String type,
 
-  /// 取消收藏
-  @POST("/remote/userCollect/del")
-  Future<ApiClientResult<bool>> delCollection({
-    /// 收藏codeList
-    @Query("codes") required String codes,
-  });
+    ///用户ID
+    @Query("_spi") String _spi,
+  );
 
   /// 获取标签树
   @GET("/remote/task/tag/tree")

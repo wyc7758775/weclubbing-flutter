@@ -66,6 +66,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   /// 是否可邮寄
   final logistic = true.obs;
 
+  /// 运费模板
+  final postageModel = <dynamic, dynamic>{}.obs;
+
   @override
   void initState() {
     super.initState();
@@ -109,6 +112,13 @@ class _GoodsDetailsState extends State<GoodsDetails> {
           specData(_goodsController.goodsInfoMap[_goodsCode]?.goodsSpecList);
           setChooseSpec();
         }
+      });
+
+      buyNum.listen((value) {
+        final String provinceCode =
+            _addressController.customerChooseAddress.provinceCode ?? "";
+        _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
+            logistic, buyNum.value, postageModel);
       });
     }
   }
@@ -224,7 +234,10 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       final String url = chooseSpec["url"].toString();
       final String price = ((chooseSpec["price"] as int) / 100).toString();
       final int stock = chooseSpec["stock"] as int;
-      final String title = specData[0].productSpecs?[specList[0]].value ?? "";
+      String title = specData[0].productSpecs?[specList[0]].value ?? "";
+      if (specData.length > 1) {
+        title += "-${specData[1].productSpecs?[specList[1]].value ?? ""}";
+      }
       // final String damagePrice =
       //     ((chooseSpec["damagePrice"] as int) / 100).toDouble().toString();
       // final String suggestedPriceYuan =
@@ -295,18 +308,26 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                           ),
                         ],
                       ),
-                      DSTagTheme(
-                        data: DSTagThemeData(
-                          color: DSColors.color_F2,
-                          borderRadius: 3,
-                          titleStyle:
-                              TextStyle(color: DSColors.black3, fontSize: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 2),
+                        constraints: const BoxConstraints(minWidth: 50),
+                        decoration: BoxDecoration(
+                            color: DSColors.color_F2,
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(3))),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: DSText(
+                                  data: title,
+                                  style: TextStyle(
+                                      color: DSColors.black3, fontSize: 10)),
+                            )
+                          ],
                         ),
-                        child: DSTag(
-                          title: title,
-                          isFold: false,
-                        ),
-                      ),
+                      )
                     ],
                   ))
                 ],
@@ -391,6 +412,17 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       max: stock.toDouble(),
                       change: (value) {
                         buyNum(int.parse(value));
+
+                        final String provinceCode = _addressController
+                                .customerChooseAddress.provinceCode ??
+                            "";
+                        _goodsController.calculationPostage(
+                            provinceCode,
+                            chooseSpec,
+                            postage,
+                            logistic,
+                            buyNum.value,
+                            postageModel);
                       },
                     ),
                   ),
@@ -429,8 +461,13 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
     final String provinceCode =
         _addressController.customerChooseAddress.provinceCode ?? "";
-    _goodsController.getPostage(goodsInfo.value.productCode!, provinceCode,
-        buyNum.value, chooseSpec, postage, logistic);
+
+    _goodsController
+        .getPostage(goodsInfo.value.productCode!, provinceCode, postageModel)
+        .then((value) {
+      _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
+          logistic, buyNum.value, postageModel);
+    });
   }
 
   /// 备注
@@ -1001,6 +1038,17 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                                 max: stock.toDouble(),
                                 change: (value) {
                                   buyNum(int.parse(value));
+
+                                  final String provinceCode = _addressController
+                                          .customerChooseAddress.provinceCode ??
+                                      "";
+                                  _goodsController.calculationPostage(
+                                      provinceCode,
+                                      chooseSpec,
+                                      postage,
+                                      logistic,
+                                      buyNum.value,
+                                      postageModel);
                                 },
                               ),
                             ),

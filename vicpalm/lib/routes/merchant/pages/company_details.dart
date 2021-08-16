@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -594,6 +595,10 @@ class _CompanyDetailsState extends State<CompanyDetails> {
   /// 标题栏tabBar
   Widget getTabBar(BuildContext context) {
     return Obx(() {
+      if (_companyController.companyMap[_merchantCode] == null) {
+        return Container();
+      }
+
       final _configs =
           _companyController.companyMap[_merchantCode]?.companyInfoConfig;
       final _status =
@@ -754,21 +759,21 @@ class _CompanyDetailsState extends State<CompanyDetails> {
               final Map<String, dynamic> _goodsImages = json.decode(
                 _goods.fileJson.toString(),
               ) as Map<String, dynamic>;
-              final List<String> images = (_goodsImages["illustration"] as List)
-                  .map((dynamic e) => e.toString())
-                  .toList();
+
+              final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+
               return DSTouchable(
                 onPress: () {
                   Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
                       arguments: _goods.code);
                 },
                 child: VideoGoodsView(
-                  id: _goods.id,
+                  // id: _goods.id,
                   companyName: _company.name,
                   goodsName: _goods.title,
                   companyImage: _company.bgUrls[0],
                   price: _goods.minPriceYuan,
-                  goodsImage: images[0],
+                  goodsImage: image,
                 ),
               );
             },

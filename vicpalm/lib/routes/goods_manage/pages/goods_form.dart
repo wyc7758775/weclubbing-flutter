@@ -5,13 +5,12 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
-import 'package:intl/intl.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 商品编辑生成表单
 @GetXRouteGetPage(
@@ -189,8 +188,8 @@ class _GoodsFormState extends State<GoodsForm> {
               const SizedBox(),
             DSCell(
               title: '设置截止时间',
-              value: DateFormat('yyyy-MM-dd – kk:mm')
-                  .format(_goodsFormController.deadline)
+              value: _goodsFormController.deadline
+                  .format(format: "yyyy-MM-dd – kk:mm")
                   .toString(),
               arrowDirection: DSCellArrowDirection.right,
               onPress: () {

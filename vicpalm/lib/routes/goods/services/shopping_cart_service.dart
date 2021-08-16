@@ -106,4 +106,6 @@ mixin ShoppingCartService {
     }
     return data;
   }
+
+  var code = '';
 }

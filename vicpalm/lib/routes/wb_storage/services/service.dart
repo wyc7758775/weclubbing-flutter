@@ -1,3 +1,5 @@
+import 'package:collection/collection.dart';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_storage/constants/cache_keys.dart';
@@ -34,6 +36,14 @@ mixin WBStorageService {
   List<WbGetMerchantClerkListResponseData> getMerchantMembersByGroupIdFromLocal(
       String groupId) {
     return _wbGetClerkGroupMap[groupId]?.members ?? [];
+  }
+
+  /// 根据群聊id，用户id从缓存中获取商家成员
+  WbGetMerchantClerkListResponseData? getMerchantGroupMemberByIdFromLocal(
+      String groupId, String userId) {
+    final _members = getMerchantMembersByGroupIdFromLocal(groupId);
+    return _members
+        .firstWhereOrNull((item) => item.userId.toString() == userId);
   }
 
   /// 登录控制器
@@ -120,6 +130,7 @@ mixin WBStorageService {
         _merchantCodes.map((e) => getMerchantClerkList(e.merchantCode!, e)));
     // 刷新数据源
     _wbGetClerkMap.refresh();
+    _wbGetClerkGroupMap.refresh();
   }
 
   /// 获取企业成员列表
@@ -139,8 +150,8 @@ mixin WBStorageService {
         (merchant.getMerchantClerkListVersion ?? _cachedResult.version)
             .toString();
     // 拿到缓存的数据版本号，请求服务器
-    final _result = await WBStorageRepositories()
-        .getMerchantClerkList(merchantCode, _version);
+    final _result =
+        await WBStorageRepositories().getMerchantClerkList(merchantCode, '0');
     // 返回的数据列表
     List<WbGetMerchantClerkListResponseData> _members = [];
     int _getMerchantClerkListVersion = 0;
@@ -159,5 +170,14 @@ mixin WBStorageService {
     merchant.members = _members;
     // 更新企业名片
     _wbGetClerkMap[merchantCode] = merchant;
+    final _groupIds = (merchant.groupIds ?? '').split(',');
+    if (_groupIds.isNotEmpty) {
+      for (final id in _groupIds) {
+        // 数据有效性判断
+        if (id.isNotEmpty) {
+          _wbGetClerkGroupMap[id] = merchant;
+        }
+      }
+    }
   }
 }

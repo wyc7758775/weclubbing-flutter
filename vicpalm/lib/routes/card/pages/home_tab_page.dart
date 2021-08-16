@@ -5,9 +5,12 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/home_tab_controll
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/address_book_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/my_card_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/test/test.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
 import 'package:flutter/material.dart';
+
+import 'package:get/get.dart' as getx;
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
@@ -49,41 +52,50 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
   ];
 
   /// 弹出窗口
-  DSPopoverButton buildDsPopoverButtonView() {
-    return DSPopoverButton(
-      popoverBoxShadow: const [
-        BoxShadow(
-          color: Colors.black12,
-          blurRadius: 5.0,
-        )
-      ],
-      popoverBuilder: (context) {
-        void onPress() {}
-
-        return DSPopoverActions(
-          children: <Widget>[
-            DSPopoverAction(
-              icon: Icons.add,
-              text: '申请名片',
-              onPress: () => _homeTabController.jumpApplyCard(),
-            ),
-            DSPopoverAction(
-              icon: Icons.qr_code_scanner,
-              text: '扫一扫',
-              onPress: () => _homeTabController.jumpScan(),
-            ),
-          ],
-        );
-      },
-      builder: (BuildContext context, Function show) {
-        return GestureDetector(
-          onTap: () => show(context),
-          child: Icon(
-            Icons.add_circle_outline,
-            color: DSColors.black,
-          ),
-        );
-      },
+  Widget buildDsPopoverButtonView() {
+    return DSButtonTheme.merge(
+      data: const DSButtonThemeData(
+        buttonNormalTypeBackgroundColor: Colors.transparent,
+        buttonMediumSizePaddingVertical: 0,
+        buttonMediumSizePaddingHorizontal: 0,
+      ),
+      child: DSPopoverButton(
+        popoverBoxShadow: const [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 5.0,
+          )
+        ],
+        popoverBuilder: (context) {
+          return DSPopoverActions(
+            children: <Widget>[
+              DSPopoverAction(
+                icon: Icons.add,
+                text: '申请名片',
+                onPress: () => _homeTabController.jumpApplyCard(),
+              ),
+              DSPopoverAction(
+                icon: Icons.qr_code_scanner,
+                text: '扫一扫',
+                onPress: () => _homeTabController.jumpScan(),
+              ),
+            ],
+          );
+        },
+        child: Icon(
+          Icons.add_circle_outline,
+          color: DSColors.black,
+        ),
+        // builder: (BuildContext context, Function show) {
+        //   return GestureDetector(
+        //     onTap: ()=> show(),
+        //     child: Icon(
+        //       Icons.add_circle_outline,
+        //       color: DSColors.black,
+        //     ),
+        //   );
+        // },
+      ),
     );
   }
 
@@ -107,7 +119,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                     flex: 0,
                     child: DSTouchable(
                       onLongPress: () {
-                        Get.toNamed<dynamic>(SettingPageKeys.setting);
+                        getx.Get.to<dynamic>(test());
                       },
                       onPress: () => _homeTabController.jumpBrowsingRecords(),
                       child: Icon(

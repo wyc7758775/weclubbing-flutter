@@ -1,3 +1,7 @@
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/pages/partner_details_page.dart';
 import 'package:flutter/material.dart';
@@ -5,14 +9,26 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 
 class MemberDetailsHeader extends StatelessWidget {
   final MemberType memberType;
-
+  final dynamic memberModel;
   const MemberDetailsHeader({
     Key? key,
-    required this.memberType,
-  }) : super(key: key);
+    required this.memberType,required this.memberModel}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    var PName = ((memberModel != null)&&memberModel is MemberListModelList)?(memberModel as MemberListModelList).name!:
+    ((memberModel != null)&&memberModel is AgentListModelList)?(memberModel as AgentListModelList).merchantName!:
+    ((memberModel != null)&&memberModel is CustomerMerchantListModelList)?(memberModel as CustomerMerchantListModelList).customer!:
+    (memberModel as CustomerClerkListModelList).customer!;
+    var PPhone = ((memberModel != null)&&memberModel is MemberListModelList)?(memberModel as MemberListModelList).phone!:
+    ((memberModel != null)&&memberModel is AgentListModelList)?(memberModel as AgentListModelList).phone!:
+    ((memberModel != null)&&memberModel is CustomerMerchantListModelList)?(memberModel as CustomerMerchantListModelList).phone!:
+    (memberModel as CustomerClerkListModelList).phone!;
+    var PAddr = ((memberModel != null)&&memberModel is MemberListModelList)?(memberModel as MemberListModelList).addr!:
+    ((memberModel != null)&&memberModel is AgentListModelList)?(memberModel as AgentListModelList).address!:
+    ((memberModel != null)&&memberModel is CustomerMerchantListModelList)?(memberModel as CustomerMerchantListModelList).addr!:
+    (memberModel as CustomerClerkListModelList).addr!;
+    print("**************"+PName);
     return Container(
       // height: 60,
       padding: EdgeInsets.only(right: 12),
@@ -25,11 +41,10 @@ class MemberDetailsHeader extends StatelessWidget {
               children: [
                 Positioned(
                     bottom: 12,
-                    child: Image.asset(
-                      'assets/images/ic_launcher_ios.jpg',
-                      width: 60,
-                      height: 60,
-                    )),
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(30.0),//弧度
+                        child: Image.network((memberModel is MemberListModelList)?memberModel.headImg.toString():(memberModel is AgentListModelList)?memberModel.headImg.toString():memberModel.customerHeadimg.toString(),scale: 1.0,width: 60,height: 60,))
+                ),
                 // SizedBox(width: 10,),
               ],
             ),
@@ -62,8 +77,8 @@ class MemberDetailsHeader extends StatelessWidget {
                                     8 * 3 -
                                     90,
                               ),
-                              child: const DSText(
-                                  data: "天天咖啡店天天咖啡店天天咖啡店天天咖啡店",
+                              child: DSText(
+                                  data: PName,
                                   overflow: TextOverflow.ellipsis,
                                   maxLines: 1,
                                   style: TextStyle(
@@ -75,8 +90,8 @@ class MemberDetailsHeader extends StatelessWidget {
                           Container(
                               width: 90,
                               height: 18,
-                              child: const DSText(
-                                  data: "13898765432",
+                              child:  DSText(
+                                  data: PPhone,
                                   style: TextStyle(
                                       color: Color(0xffffffff), fontSize: 14),
                                   textAlign: TextAlign.left)),
@@ -92,7 +107,7 @@ class MemberDetailsHeader extends StatelessWidget {
                   children: [
                     Container(
                         constraints: BoxConstraints(
-                          maxWidth: memberType==MemberType.Customer?(MediaQuery.of(context).size.width -
+                          maxWidth: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?(MediaQuery.of(context).size.width -
                               48 -
                               60 -
                               8 * 2):MediaQuery.of(context).size.width -
@@ -101,8 +116,8 @@ class MemberDetailsHeader extends StatelessWidget {
                               8 * 3 -
                               72,
                         ),
-                        child: const DSText(
-                            data: "天天咖啡店天天咖啡店天天咖啡店天天咖啡店",
+                        child:  DSText(
+                            data: PAddr,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                             style: TextStyle(
@@ -130,8 +145,8 @@ class MemberDetailsHeader extends StatelessWidget {
                             ),
                           ]),
                       alignment: Alignment.center,
-                      width: memberType==MemberType.Customer?0:memberType==MemberType.Agent?48:72,
-                      height: memberType==MemberType.Customer?0:20,
+                      width: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?0:memberType==MemberType.Agent?48:72,
+                      height: (memberType==MemberType.CustomerMerchant||memberType==MemberType.CustomerClerk)?0:20,
                       child: DSText(
                           data: memberType == MemberType.CareerPartner
                               ? "事业合伙人"

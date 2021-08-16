@@ -1,15 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/bindings/choose_card_template_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/business_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/festival_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/placard_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/video_part_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -24,17 +24,17 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
 /// 说明: 编辑名片
 @GetXRouteGetPage(
   name: CardPageKeys.editCard,
-  binding: ChooseCardTemplateBinding,
+  binding: EditCardBinding,
 )
 class EditCardPage extends GetView<EditCardController> {
   /// 直播设置控制器
   final _editCardController = Get.find<EditCardController>();
 
-  // /// 控制器
-  // final _editCardController = Get.put(EditCardController());
+  /// 名片详情控制器
+  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
-  /// 路由参数
-  final dynamic info = Get.arguments;
+  // /// 路由参数
+  // final dynamic info = Get.arguments;
 
   ///
   BuildContext? context;
@@ -117,6 +117,8 @@ class EditCardPage extends GetView<EditCardController> {
                                   maxAssets: 1,
                                 );
                                 if (assets != null) {
+                                  _editCardController
+                                      .createOssStsUploadWithFile(assets);
                                   // _liveRoomSettingsController
                                   //     .createOssStsUploadWithFile(assets);
                                 }
@@ -154,16 +156,22 @@ class EditCardPage extends GetView<EditCardController> {
                       },
                     );
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      left: 20,
-                    ),
-                    child: Image.network(
-                      CardCommon.imgUrlOne,
-                      width: 30,
-                      height: 30,
-                      fit: BoxFit.fill,
-                    ),
+                  child: Obx(
+                    () {
+                      return _editCardController.avatar.isNotEmpty
+                          ? Padding(
+                              padding: const EdgeInsets.only(
+                                left: 20,
+                              ),
+                              child: Image.network(
+                                _editCardController.avatar,
+                                width: 30,
+                                height: 30,
+                                fit: BoxFit.fill,
+                              ),
+                            )
+                          : Container();
+                    },
                   ),
                 ),
                 const Padding(
@@ -223,7 +231,7 @@ class EditCardPage extends GetView<EditCardController> {
 
   /// 显示名片类型界面
   Widget handleShowView() {
-    switch (Get.arguments['type']) {
+    switch (_editCardController.info['type']) {
       case 'business':
         return const BusinessPartPage();
       case "festival":
@@ -282,20 +290,18 @@ class EditCardPage extends GetView<EditCardController> {
                   text: "保存并预览",
                   mainAxisSize: MainAxisSize.max,
                   onPress: () {
-                    switch (Get.arguments['type']) {
-                      case "business":
-                        Get.toNamed<dynamic>(CardPageKeys.business);
-                        break;
-                      case "festival":
-                        Get.toNamed<dynamic>(CardPageKeys.festival);
-                        break;
-                      case "video":
-                        Get.toNamed<dynamic>(CardPageKeys.video);
-                        break;
-                      case "placard":
-                        Get.toNamed<dynamic>(CardPageKeys.placard);
-                        break;
-                    }
+                    CustomizePopUpsPage.popUps(
+                      builder: (DSOverlayFutureFunc cancel) {
+                        return SafeArea(
+                          bottom: false,
+                          child: Container(
+                            width: MediaQuery.of(context).size.width,
+                            height: 300,
+                            color: Colors.cyanAccent,
+                          ),
+                        );
+                      },
+                    );
                   },
                 ),
               ),

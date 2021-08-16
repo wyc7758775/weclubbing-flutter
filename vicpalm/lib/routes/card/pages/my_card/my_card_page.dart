@@ -78,19 +78,19 @@ class _MyCartPageState extends State<MyCartPage>
       ),
       decoration: BoxDecoration(
         color: Colors.white,
+        // color: Colors.orange,
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListView.builder(
         itemCount: _myCardController.cardLiveList.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (BuildContext context, int index) {
-          return Padding(
-            padding: EdgeInsets.all(8.0),
-            child: Obx(
-              () => LiveItemPage(
+          return Obx(
+            () {
+              return LiveItemPage(
                 item: _myCardController.cardLiveList[index],
-              ),
-            ),
+              );
+            },
           );
         },
       ),

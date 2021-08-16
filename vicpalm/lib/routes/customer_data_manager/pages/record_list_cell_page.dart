@@ -22,7 +22,8 @@ class CustomerRecordCell extends StatelessWidget {
               maxLines: 1,
               style: TextStyle(color: Color(0xff858C96), fontSize: 12),
               textAlign: TextAlign.center),
-        ),Expanded(
+        ),SizedBox(width: 4,),
+        Expanded(
         flex:3,
         child: Row(
           children: [
@@ -42,28 +43,32 @@ class CustomerRecordCell extends StatelessWidget {
                   textAlign: TextAlign.left),
             )],
         ),
-      ),Expanded(
-        flex:1,
+      ),SizedBox(width: 4,),
+        Expanded(
+        flex:2,
         child: DSText(
             data: orderCount,
             maxLines: 1,
             style: TextStyle(color: Color(0xff858C96), fontSize: 12),
             textAlign: TextAlign.center),
-      ),Expanded(
+      ),SizedBox(width: 4,),
+        Expanded(
         flex:1,
         child: DSText(
             data: amount,
             maxLines: 1,
             style: TextStyle(color: Color(0xff858C96), fontSize: 12),
             textAlign: TextAlign.center),
-      ),Expanded(
-        flex:1,
-        child: DSText(
-            data: shareCount,
-            maxLines: 1,
-            style: TextStyle(color: Color(0xff858C96), fontSize: 12),
-            textAlign: TextAlign.center),
-      )],),
+      ),
+      //   Expanded(
+      //   flex:1,
+      //   child: DSText(
+      //       data: shareCount,
+      //       maxLines: 1,
+      //       style: TextStyle(color: Color(0xff858C96), fontSize: 12),
+      //       textAlign: TextAlign.center),
+      // )
+      ],),
     );
   }
 }

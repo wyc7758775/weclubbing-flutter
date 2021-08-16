@@ -11,7 +11,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
@@ -106,25 +105,23 @@ mixin UserService {
 
   ///我的收藏
   //type不传查全部 企业：company，商品：event,资讯：article，动态：news
-  Future<List<MyCollectionResponseList>> getCollection([
+  Future<MyCollectionResponseEntity> getCollection([
     String? type,
     String? keyword,
-    String? pageIndex,
+    int? pageIndex,
     String? pageLimit,
   ]) async {
-    late List<MyCollectionResponseList> list;
+    MyCollectionResponseEntity entity = MyCollectionResponseEntity();
     try {
       final _result = await _userRepository.getMyCollection(
-          type, keyword, pageIndex, pageLimit);
-      if (_result.data!.xList.isNotEmpty) {
-        list = _result.data!.xList;
-      } else {
-        list = <MyCollectionResponseList>[];
+          type, keyword, pageIndex.toString(), pageLimit);
+      if (_result.isDataValid) {
+        entity = _result.data!;
       }
     } catch (e) {
       e.printError();
     }
-    return list;
+    return entity;
   }
 
   /// 添加收藏
@@ -146,10 +143,7 @@ mixin UserService {
                         ? "article"
                         : "",
       );
-      if (_result.isDataValid) {
-        DSToast.show(text: "添加成功");
-        result = _result.data!;
-      }
+      result = _result.result;
     } catch (error, stackTrace) {
       Logger().debug(
         'addCollection',
@@ -161,35 +155,42 @@ mixin UserService {
   }
 
   /// 取消收藏
-  Future<bool> cancelCollection(
-    String contentCode,
-    CollectionType type,
-  ) async {
+  Future<bool> cancelCollection(String contentCode, CollectionType type) async {
     bool result = false;
-    try {
-      final _result = await _userRepository.cancelCollection(
-        contentCode: contentCode,
-        type: type == CollectionType.news
-            ? "news"
-            : type == CollectionType.event
-                ? "event"
-                : type == CollectionType.company
-                    ? "company"
-                    : type == CollectionType.article
-                        ? "article"
-                        : "",
-      );
-      if (_result.isDataValid) {
-        DSToast.show(text: "取消成功");
-        result = _result.data!;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'cancelCollection',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    String t = "";
+    switch (type) {
+      case CollectionType.news:
+        t = "news";
+        break;
+      case CollectionType.event:
+        t = "event";
+        break;
+      case CollectionType.company:
+        t = "company";
+        break;
+      case CollectionType.article:
+        t = "article";
+        break;
     }
+
+    if (userInfo.id != null) {
+      try {
+        final _result = await _userRepository.cancelCollection(
+          contentCode,
+          t,
+          userInfo.id!,
+        );
+
+        result = _result.result;
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'cancelCollection',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+
     return result;
   }
 
@@ -213,6 +214,8 @@ mixin UserService {
         final _result = await _userRepository.getTagTree(
             rootCode: rootCode, userId: userInfo.id!);
         data = _result.data!;
+      } else {
+        data = TagTreeEntity();
       }
     } catch (e) {
       e.printInfo();

@@ -329,4 +329,23 @@ mixin GoodsInfoService {
     }
     return result;
   }
+
+  /// 获取商品规格
+  Future<List<GetGoodsSpecListResponseData>> getGoodsSpecList(
+      String productCode) async {
+    List<GetGoodsSpecListResponseData> res = [];
+    try {
+      final temp = await _goodsInfoRepository.getGoodsSpecList(productCode);
+      if (temp.isDataValid) {
+        res = temp.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getGoodsSpecList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return res;
+  }
 }

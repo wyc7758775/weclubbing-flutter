@@ -5,9 +5,13 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -18,6 +22,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 说明: 视频名片
 @GetXRouteGetPage(name: CardPageKeys.video, binding: AllDetailsBinding)
 class VideoPage extends StatefulWidget {
+  /// 构造函数
   const VideoPage({Key? key}) : super(key: key);
 
   @override
@@ -25,20 +30,32 @@ class VideoPage extends StatefulWidget {
 }
 
 class _VideoPageState extends State<VideoPage> {
-  late VideoPlayerController _videoPlayerController;
+  VideoPlayerController? _videoPlayerController;
 
   ///
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
+  final _shoppingPanelController = Get.find<ShoppingPanelController>();
+
   @override
   void initState() {
     super.initState();
-    _videoPlayerController = VideoPlayerController.network(
-        'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4')
-      ..initialize().then((_) {
-        // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
-        setState(() {});
-      });
+
+    _otherCardDetailsController.getCardDetails().then((value) {
+      _videoPlayerController = VideoPlayerController.network(
+          _otherCardDetailsController.otherCardDetails.cardDetails?.videoUrl ??
+              ""
+          // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
+          )
+        ..initialize().then((_) {
+          /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
+          setState(() {});
+
+          _videoPlayerController!.play();
+        });
+
+      // _videoPlayerController.setLooping(true);
+    });
   }
 
   /// 编辑/删除
@@ -47,55 +64,154 @@ class _VideoPageState extends State<VideoPage> {
     DSActionSheetItem(name: '删除名片', color: DSColors.red),
   ];
 
+  /// 分享名片
+  Widget shareCardView(DSOverlayFutureFunc cancel) {
+    return ShareCardPage(
+      headimg:
+          _otherCardDetailsController.otherCardDetails.cardDetails?.headimg,
+      name: _otherCardDetailsController.otherCardDetails.cardDetails?.name,
+      position:
+          _otherCardDetailsController.otherCardDetails.cardDetails?.position,
+      phone: _otherCardDetailsController.otherCardDetails.cardDetails?.phone,
+      wx: _otherCardDetailsController.otherCardDetails.cardDetails?.wx,
+      merchantName: _otherCardDetailsController
+          .otherCardDetails.cardDetails?.merchantName,
+      merchantAddr: _otherCardDetailsController
+          .otherCardDetails.cardDetails?.merchantAddr,
+      onPhonePress: handlePhonePanel,
+      onShareCard: () async {
+        await cancel();
+      },
+    );
+  }
+
+  ///
   Widget peopleView() {
-    return Container(
-      height: 30,
-      // color: Colors.red,
-      child: Stack(
-        children: List.generate(
-          7,
-          (index) {
-            if (index == 6) {
+    if ((_otherCardDetailsController.otherCardDetails.browseRecord ?? [])
+        .isNotEmpty) {
+      return Container(
+        height: 30,
+        // color: Colors.red,
+        child: Stack(
+          children: List.generate(
+            _otherCardDetailsController.otherCardDetails.browseRecord!.length >=
+                    6
+                ? 7
+                : _otherCardDetailsController
+                        .otherCardDetails.browseRecord?.length ??
+                    1,
+            (index) {
+              if (index == 6) {
+                return Container(
+                  width: 28,
+                  height: 28,
+                  margin: EdgeInsets.only(left: index * 20),
+                  decoration: BoxDecoration(
+                    color: DSColors.color_9E,
+                    border: Border.all(
+                      color: DSColors.white,
+                      width: 2,
+                    ),
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: Icon(
+                    Icons.more_horiz,
+                    color: DSColors.white,
+                  ),
+                );
+              }
               return Container(
-                width: 28,
-                height: 28,
                 margin: EdgeInsets.only(left: index * 20),
                 decoration: BoxDecoration(
-                  color: DSColors.color_9E,
                   border: Border.all(
                     color: DSColors.white,
                     width: 2,
                   ),
                   borderRadius: BorderRadius.circular(100),
                 ),
-                child: Icon(
-                  Icons.more_horiz,
-                  color: DSColors.white,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(100),
+                  child: Image.network(
+                    _otherCardDetailsController
+                            .otherCardDetails.browseRecord![index].headimg ??
+                        CardCommon.imgUrlTwo,
+                    width: 26,
+                    height: 26,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               );
-            }
-            return Container(
-              margin: EdgeInsets.only(left: index * 20),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: DSColors.white,
-                  width: 2,
-                ),
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: Image.network(
-                  CardCommon.imgUrlTwo,
-                  width: 26,
-                  height: 26,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            );
-          },
+            },
+          ),
         ),
-      ),
+      );
+    }
+
+    return Container();
+  }
+
+  /// 处理icon点击事件
+  void handleIconTap({int? index}) {
+    if (index == 0) {
+      handleEditOrDelete();
+    } else if (index == 1) {
+      CustomizePopUpsPage.popUps(builder: shareCardView);
+    } else if (index == 2) {
+      handlePhonePanel();
+    } else if (index == 3) {}
+  }
+
+  /// icon列表
+  Widget handleIconList() {
+    final List<IconData> iconList = [
+      Icons.more_horiz,
+      Icons.contact_phone_sharp,
+      Icons.smartphone_sharp,
+      Icons.screen_share_rounded,
+    ];
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: iconList.asMap().keys.map((index) {
+        return DSTouchable(
+          onPress: () {
+            handleIconTap(index: index);
+          },
+          child: Container(
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: Colors.black12,
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: Icon(
+              iconList[index],
+              size: 22,
+              color: DSColors.white,
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  /// 处理商品弹出
+  void handleMallGoods() {
+    CustomizePopUpsPage.popUps(
+      builder: (DSOverlayFutureFunc cancel) {
+        return SafeArea(
+          bottom: false,
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height / 1.5,
+              child: const ShoppingPanelPage(),
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -111,28 +227,32 @@ class _VideoPageState extends State<VideoPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          // Container(
+          //   height: 45,
+          //   // color: Colors.orange,
+          //   color: Colors.black.withAlpha(22),
+          //   child: Row(
+          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //     children: [
+          //       Icon(
+          //         Icons.arrow_back_ios,
+          //         color: DSColors.white,
+          //       ),
+          //       DSText(
+          //         data: "视频名片",
+          //         style: TextStyle(
+          //           color: DSColors.white,
+          //         ),
+          //       ),
+          //       const Icon(
+          //         Icons.arrow_back_ios,
+          //         color: Colors.transparent,
+          //       ),
+          //     ],
+          //   ),
+          // ),
           Column(
             children: [
-              // Container(
-              //   height: 45,
-              //   // color: Colors.orange,
-              //   child: Row(
-              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //     children: [
-              //       Icon(
-              //         Icons.arrow_back_ios,
-              //         color: DSColors.white,
-              //       ),
-              //       DSText(
-              //         data: "海报名片",
-              //         style: TextStyle(
-              //           color: DSColors.white,
-              //         ),
-              //       ),
-              //       Container(),
-              //     ],
-              //   ),
-              // ),
               Row(
                 children: [
                   DSTouchable(
@@ -150,7 +270,9 @@ class _VideoPageState extends State<VideoPage> {
                       ),
                     ),
                   ),
-                  peopleView(),
+                  Obx(() {
+                    return peopleView();
+                  }),
                   Flexible(
                     child: Container(
                       height: 30,
@@ -168,106 +290,23 @@ class _VideoPageState extends State<VideoPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Flexible(
-                            child: DSText(
-                              data: "已有689999人浏览",
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                              style: TextStyle(
-                                color: DSColors.white,
+                            child: Obx(
+                              () => DSText(
+                                data:
+                                    "已有${_otherCardDetailsController.otherCardDetails.cardDetails?.hot ?? 0}人浏览",
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                style: TextStyle(
+                                  color: DSColors.white,
+                                ),
                               ),
                             ),
                           ),
                         ],
-                      ),
-                    ),
-                  ),
-                  DSTouchable(
-                    onPress: handleEditOrDelete,
-                    child: Container(
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: Colors.black12,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Icon(
-                        Icons.more_horiz,
-                        size: 22,
-                        color: DSColors.white,
                       ),
                     ),
                   ),
                 ],
-              ),
-              Container(
-                padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
-                margin: EdgeInsets.only(
-                  top: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Image.network(
-                          CardCommon.imgUrlTwo,
-                          width: 50,
-                          height: 50,
-                          fit: BoxFit.cover,
-                        ),
-                        Container(
-                          height: 50,
-                          padding: const EdgeInsets.only(left: 10),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
-                              DSText(
-                                data: "韦斌",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                ),
-                              ),
-                              DSText(
-                                data: "软件开发工程师",
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      decoration: const BoxDecoration(
-                        color: Colors.black,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(100),
-                          bottomLeft: Radius.circular(100),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.account_balance_wallet_outlined,
-                            color: DSColors.white,
-                          ),
-                          DSText(
-                            data: "进入企业",
-                            style: TextStyle(
-                              color: DSColors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
               ),
             ],
           ),
@@ -277,8 +316,8 @@ class _VideoPageState extends State<VideoPage> {
               Container(
                 width: MediaQuery.of(context).size.width - 100,
                 height: 100,
-                padding: EdgeInsets.all(10),
-                margin: EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.all(10),
+                margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                   color: Colors.black12,
                   borderRadius: BorderRadius.circular(10),
@@ -293,17 +332,27 @@ class _VideoPageState extends State<VideoPage> {
                   ),
                 ),
               ),
-              Container(
-                width: MediaQuery.of(context).size.width - 100,
-                padding: EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 16,
-                ),
-                decoration: BoxDecoration(
-                  color: DSColors.white,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: PlacardCommodityItem(),
+              Obx(
+                () => _otherCardDetailsController.isShowMerchandiseItem &&
+                        _shoppingPanelController.cardMallGoodsList.isNotEmpty
+                    ? DSTouchable(
+                        onPress: handleMallGoods,
+                        child: Container(
+                          width: MediaQuery.of(context).size.width - 100,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
+                          decoration: BoxDecoration(
+                            color: DSColors.white,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: PlacardCommodityItem(
+                            item: _shoppingPanelController.cardMallGoodsList[0],
+                          ),
+                        ),
+                      )
+                    : Container(),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -311,73 +360,21 @@ class _VideoPageState extends State<VideoPage> {
                 children: [
                   Flexible(
                     flex: 3,
-                    child: Icon(
-                      Icons.shopping_bag_outlined,
-                      size: 50,
-                      color: DSColors.white,
+                    child: DSTouchable(
+                      onPress: () {
+                        _otherCardDetailsController.isShowMerchandiseItem =
+                            !_otherCardDetailsController.isShowMerchandiseItem;
+                      },
+                      child: Icon(
+                        Icons.shopping_bag_outlined,
+                        size: 50,
+                        color: DSColors.white,
+                      ),
                     ),
                   ),
                   Flexible(
                     flex: 3,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        DSTouchable(
-                          onPress: handleEditOrDelete,
-                          child: Container(
-                            padding: EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              color: Colors.black12,
-                              borderRadius: BorderRadius.circular(100),
-                            ),
-                            child: Icon(
-                              Icons.more_horiz,
-                              size: 22,
-                              color: DSColors.white,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            color: Colors.black12,
-                            borderRadius: BorderRadius.circular(100),
-                          ),
-                          child: Icon(
-                            Icons.contact_phone_sharp,
-                            size: 22,
-                            color: DSColors.white,
-                          ),
-                        ),
-                        DSTouchable(
-                          onPress: handlePhonePanel,
-                          child: Container(
-                            padding: EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              color: Colors.black12,
-                              borderRadius: BorderRadius.circular(100),
-                            ),
-                            child: Icon(
-                              Icons.smartphone_sharp,
-                              size: 22,
-                              color: DSColors.white,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            color: Colors.black12,
-                            borderRadius: BorderRadius.circular(100),
-                          ),
-                          child: Icon(
-                            Icons.screen_share_rounded,
-                            size: 22,
-                            color: DSColors.white,
-                          ),
-                        ),
-                      ],
-                    ),
+                    child: handleIconList(),
                   ),
                 ],
               ),
@@ -412,7 +409,8 @@ class _VideoPageState extends State<VideoPage> {
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 18593996892',
+          name:
+              '呼叫 ${_otherCardDetailsController.otherCardDetails.cardDetails?.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -430,48 +428,52 @@ class _VideoPageState extends State<VideoPage> {
           children: [
             DSTouchable(
               onPress: () {
-                setState(() {
-                  _videoPlayerController.value.isPlaying
-                      ? _videoPlayerController.pause()
-                      : _videoPlayerController.play();
-                });
+                if (_videoPlayerController != null) {
+                  _videoPlayerController!.value.isPlaying
+                      ? _videoPlayerController!.pause()
+                      : _videoPlayerController!.play();
+                  setState(() {});
+                }
               },
-              child: Center(
-                child: _videoPlayerController.value.isInitialized
-                    ? AspectRatio(
-                        aspectRatio: _videoPlayerController.value.aspectRatio,
-                        child: VideoPlayer(_videoPlayerController),
-                      )
-                    : Container(),
-              ),
+              child: _videoPlayerController == null
+                  ? Container()
+                  : Center(
+                      child: _videoPlayerController!.value.isInitialized
+                          ? AspectRatio(
+                              aspectRatio:
+                                  _videoPlayerController!.value.aspectRatio,
+                              child: VideoPlayer(_videoPlayerController!),
+                            )
+                          : Container(),
+                    ),
             ),
             operationLayer(),
-            Positioned(
-              top: (MediaQuery.of(context).size.height - 5) / 2,
-              left: (MediaQuery.of(context).size.width - 5) / 2,
-              child: DSTouchable(
-                onPress: () {
-                  setState(() {
-                    _videoPlayerController.value.isPlaying
-                        ? _videoPlayerController.pause()
-                        : _videoPlayerController.play();
-                  });
-                },
-                child: Container(
-                  padding: EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: DSColors.black.withOpacity(0.5),
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                  child: Icon(
-                    _videoPlayerController.value.isPlaying
-                        ? Icons.pause
-                        : Icons.play_arrow,
-                    color: DSColors.white,
-                  ),
-                ),
-              ),
-            ),
+            // Positioned(
+            //   top: (MediaQuery.of(context).size.height - 5) / 2,
+            //   left: (MediaQuery.of(context).size.width - 5) / 2,
+            //   child: DSTouchable(
+            //     onPress: () {
+            //       setState(() {
+            //         _videoPlayerController.value.isPlaying
+            //             ? _videoPlayerController.pause()
+            //             : _videoPlayerController.play();
+            //       });
+            //     },
+            //     child: Container(
+            //       padding: EdgeInsets.all(10),
+            //       decoration: BoxDecoration(
+            //         color: DSColors.black.withOpacity(0.5),
+            //         borderRadius: BorderRadius.circular(100),
+            //       ),
+            //       child: Icon(
+            //         _videoPlayerController.value.isPlaying
+            //             ? Icons.pause
+            //             : Icons.play_arrow,
+            //         color: DSColors.white,
+            //       ),
+            //     ),
+            //   ),
+            // ),
           ],
         ),
       ),
@@ -480,7 +482,9 @@ class _VideoPageState extends State<VideoPage> {
 
   @override
   void dispose() {
-    _videoPlayerController.dispose();
+    if (_videoPlayerController != null) {
+      _videoPlayerController!.dispose();
+    }
     super.dispose();
   }
 }

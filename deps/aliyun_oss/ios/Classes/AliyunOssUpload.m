@@ -1,0 +1,381 @@
+#import "AliyunOssUpload.h"
+#import "AliyunOssClient.h"
+#import "AliyunOssMethod.h"
+
+@implementation AliyunOssUpload
+
+static NSMutableDictionary *requests;
+
+#pragma mark - FlutterPlugin
+
+- (instancetype)initWithChannelName:(NSString *)aChannelName
+        registrar:(NSObject<FlutterPluginRegistrar>*)registrar {
+	if(self = [super initWithChannelName:aChannelName
+	           registrar:registrar]) {
+		requests = [[NSMutableDictionary alloc] init];
+	}
+	return self;
+}
+
+- (void)handleMethodCall:(FlutterMethodCall*)call result:(FlutterResult)result {
+	if ([AliyunOssMethodKeyUpload isEqualToString:call.method]) {
+		[self upload:call result:result];
+	} else if ([AliyunOssMethodKeyCancelUpload isEqualToString:call.method]) {
+		[self cancelUpload:call result:result];
+	} else if ([AliyunOssMethodKeyInitMultipartUpload isEqualToString:call.method]) {
+		[self initMultipartUpload:call result:result];
+	} else if ([AliyunOssMethodKeyMultipartUpload isEqualToString:call.method]) {
+		[self multipartUpload:call result:result];
+	} else if ([AliyunOssMethodKeyAbortMultipartUpload isEqualToString:call.method]) {
+		[self abortMultipartUpload:call result:result];
+	} else if ([AliyunOssMethodKeyListParts isEqualToString:call.method]) {
+		[self listParts:call result:result];
+	} else {
+		result(FlutterMethodNotImplemented);
+	}
+}
+
+#pragma mark - Actions
+
+- (void)upload:(FlutterMethodCall *)call result:(FlutterResult)result {
+	__weak typeof(self) weakSelf = self;
+
+	if (![AliyunOssClient.getInstance checkInit:AliyunOssMethodKeyUpload result:result]) {
+		return;
+	}
+
+	NSString *uploadId = call.arguments[@"uploadId"];
+	NSString *bucketName = call.arguments[@"bucketName"];
+	NSString *objectKey = call.arguments[@"objectKey"];
+	NSString *filePath = call.arguments[@"filePath"];
+	BOOL waitUntilFinished = [call.arguments[@"waitUntilFinished"] boolValue];
+
+	NSString *callbackParam = call.arguments[@"callbackParam"];
+	NSString *callbackVar = call.arguments[@"callbackVar"];
+
+	OSSPutObjectRequest *request = [OSSPutObjectRequest new];
+	request.bucketName = bucketName;
+	request.objectKey = objectKey;
+	request.uploadingFileURL = [NSURL fileURLWithPath:filePath];
+
+	// （可选）设置contentType。
+	// put.contentType = @"application/octet-stream";
+	// （可选）设置contentMd5校验。
+	// 设置文件路径的contentMd5校验。
+	// put.contentMd5 = [OSSUtil base64Md5ForFilePath:filePath];
+	// 设置二进制数据的contentMd5校验。
+	// put.contentMd5 = [OSSUtil base64Md5ForData:<NSData *>];
+
+	if (callbackParam) {
+		// 设置回调参数
+		request.callbackParam = [AliyunOssWrapper convert2DictionaryWithJSONString:callbackParam];
+		// 设置自定义变量
+		request.callbackVar = [AliyunOssWrapper convert2DictionaryWithJSONString:callbackVar];;
+	}
+
+	request.uploadProgress = ^(int64_t bytesSent, int64_t totalByteSent, int64_t totalBytesExpectedToSend) {
+		NSDictionary *arguments = @{
+			@"uploadId": uploadId,
+			@"bytesSent": @(bytesSent),
+			@"totalByteSent": @(totalByteSent),
+			@"totalBytesExpectedToSend": @(totalBytesExpectedToSend)
+		};
+		[weakSelf wrapperCallBack:result
+		 channelName:AliyunOssMethodKeyOnUploading
+		 error:nil
+		 object:arguments];
+	};
+
+	// 配置可选字段。
+	// put.contentType = @"application/octet-stream";
+	// put.contentMd5 = @"";
+	// put.contentEncoding = @"";
+	// put.contentDisposition = @"";
+	// 可以在上传文件时设置文件元数据或者HTTP头部。
+	// put.objectMeta = [NSMutableDictionary dictionaryWithObjectsAndKeys:@"value1", @"x-oss-meta-name1", nil];
+
+	OSSTask *task = [AliyunOssClient.getInstance.client putObject:request];
+	[task continueWithBlock:^id (OSSTask *task) {
+	         if (!waitUntilFinished) {
+			 [requests removeObjectForKey:@"uploadId"];
+		 }
+	         OSSPutObjectResult * ossResult = task.result;
+	         NSMutableDictionary *arguments = [[NSMutableDictionary alloc] init];
+	         arguments[@"uploadId"]=uploadId;
+	         if (ossResult.eTag != nil) {
+			 arguments[@"eTag"] = ossResult.eTag;
+		 }
+	         if (ossResult.requestId != nil) {
+			 arguments[@"requestId"] = ossResult.requestId;
+		 }
+	         if (ossResult.serverReturnJsonString != nil) {
+			 arguments[@"serverReturnJsonString"] = ossResult.serverReturnJsonString;
+		 }
+	         if(task.error) {
+			 [weakSelf wrapperCallBack:result
+			  channelName:AliyunOssMethodKeyOnUploadError
+			  error:task.error
+			  object:arguments];
+		 } else {
+			 [weakSelf wrapperCallBack:result
+			  channelName:AliyunOssMethodKeyOnUploadSuccess
+			  error:nil
+			  object:arguments];
+		 }
+	         return nil;
+	 }];
+
+	if (waitUntilFinished) {
+		[task waitUntilFinished];
+	} else {
+		[requests setObject:request forKey:uploadId];
+	}
+
+	[weakSelf wrapperCallBack:result
+	 channelName:AliyunOssMethodKeyUpload
+	 error:nil
+	 object:@{
+	         @"uploadId": uploadId
+	}];
+}
+
+- (void)cancelUpload:(FlutterMethodCall *)call result:(FlutterResult)result {
+	__weak typeof(self) weakSelf = self;
+
+	NSString *uploadId = call.arguments[@"uploadId"];
+	if (uploadId) {
+		OSSPutObjectRequest *request = [requests valueForKey:@"uploadId"];
+		if (request && ![request isCancelled]) {
+			[request cancel];
+			[requests removeObjectForKey:@"uploadId"];
+		}
+	}
+
+	[weakSelf wrapperCallBack:result
+	 channelName:AliyunOssMethodKeyInitMultipartUpload
+	 error:nil
+	 object:@{
+	         @"uploadId": uploadId
+	}];
+}
+
+- (void)initMultipartUpload:(FlutterMethodCall *)call result:(FlutterResult)result {
+	__weak typeof(self) weakSelf = self;
+
+	if (![AliyunOssClient.getInstance checkInit:AliyunOssMethodKeyInitMultipartUpload result:result]) {
+		return;
+	}
+
+	NSString *bucketName = call.arguments[@"bucketName"];
+	NSString *objectKey = call.arguments[@"objectKey"];
+
+	__block NSString * uploadId = nil;
+	OSSInitMultipartUploadRequest * init = [OSSInitMultipartUploadRequest new];
+	init.bucketName = bucketName;
+	init.objectKey = objectKey;
+	// init.contentType = @"application/octet-stream";
+	// multipartUploadInit返回的结果中包含UploadId，UploadId是分片上传的唯一标识。
+	OSSTask * initTask = [AliyunOssClient.getInstance.client multipartUploadInit:init];
+	[initTask waitUntilFinished];
+
+	[weakSelf wrapperCallBack:result
+	 channelName:AliyunOssMethodKeyInitMultipartUpload
+	 error:initTask.error
+	 object:@{
+	         @"uploadId": uploadId
+	}];
+}
+
+- (void)multipartUpload:(FlutterMethodCall *)call result:(FlutterResult)result {
+	__weak typeof(self) weakSelf = self;
+
+	if (![AliyunOssClient.getInstance checkInit:AliyunOssMethodKeyMultipartUpload result:result]) {
+		return;
+	}
+
+	NSString *bucketName = call.arguments[@"bucketName"];
+	NSString *objectKey = call.arguments[@"objectKey"];
+	NSString *filePath = call.arguments[@"filePath"];
+	NSString *uploadId = call.arguments[@"uploadId"];
+	int chuckCount = [call.arguments[@"chuckCount"] intValue];
+
+	NSString *callbackParam = call.arguments[@"callbackParam"];
+	NSString *callbackVar = call.arguments[@"callbackVar"];
+
+	[weakSelf wrapperCallBack:result
+	 channelName:AliyunOssMethodKeyMultipartUpload
+	 error:nil
+	 object:@{
+	         @"uploadId": uploadId
+	}];
+
+	__block NSMutableArray * partInfos = [NSMutableArray new];
+	// 指定要上传的文件。
+	NSString * path = [NSHomeDirectory() stringByAppendingPathComponent:filePath];
+	// 获取文件大小。
+	uint64_t fileSize = [[[NSFileManager defaultManager] attributesOfItemAtPath:path error:nil] fileSize];
+	// 设置分片上传数量。
+	int count = 2;
+	if (chuckCount > 0) {
+		count = chuckCount;
+	}
+	// 设置分片大小。
+	uint64_t offset = fileSize/count;
+	for (int i = 1; i <= chuckCount; i++) {
+		OSSUploadPartRequest * uploadPart = [OSSUploadPartRequest new];
+		uploadPart.bucketName = bucketName;
+		uploadPart.objectkey = objectKey;
+		uploadPart.uploadId = uploadId;
+		uploadPart.partNumber = i;
+
+//		uploadPart.contentMd5 = [OSSUtil fileMD5String:filepath];
+
+		NSFileHandle* readHandle = [NSFileHandle fileHandleForReadingAtPath:path];
+		[readHandle seekToFileOffset:offset * (i - 1)];
+
+		NSData* data = [readHandle readDataOfLength:offset];
+		uploadPart.uploadPartData = data;
+
+		uploadPart.uploadPartProgress = ^(int64_t bytesSent, int64_t totalByteSent, int64_t totalBytesExpectedToSend) {
+		        NSDictionary *arguments = @{
+		                @"uploadId": uploadId,
+		                @"partCount": @(count),
+		                @"partNumber": @(i),
+		                @"bytesSent": @(bytesSent),
+		                @"totalByteSent": @(totalByteSent),
+		                @"totalBytesExpectedToSend": @(totalBytesExpectedToSend)
+			};
+		        [weakSelf wrapperCallBack:result
+		         channelName:AliyunOssMethodKeyOnMultipartUploading
+		         error:nil
+		         object:arguments];
+		};
+
+		OSSTask * uploadPartTask = [AliyunOssClient.getInstance.client uploadPart:uploadPart];
+
+		[uploadPartTask waitUntilFinished];
+
+		if (!uploadPartTask.error) {
+			OSSUploadPartResult * result = uploadPartTask.result;
+			uint64_t fileSize = [[[NSFileManager defaultManager] attributesOfItemAtPath:uploadPart.uploadPartFileURL.absoluteString error:nil] fileSize];
+			[partInfos addObject:[OSSPartInfo partInfoWithPartNum:i eTag:result.eTag size:fileSize crc64:0]];
+		} else {
+			[weakSelf wrapperCallBack:result
+			 channelName:AliyunOssMethodKeyOnMultipartUploadError
+			 error:uploadPartTask.error
+			 object:@{
+			         @"uploadId": uploadId
+			}];
+			return;
+		}
+	}
+
+	OSSCompleteMultipartUploadRequest * complete = [OSSCompleteMultipartUploadRequest new];
+	complete.bucketName = bucketName;
+	complete.objectKey = objectKey;
+	complete.uploadId = uploadId;
+	complete.partInfos = partInfos;
+
+	if (callbackParam) {
+		// 设置回调参数
+		complete.callbackParam = [AliyunOssWrapper convert2DictionaryWithJSONString:callbackParam];
+		// 设置自定义变量
+		complete.callbackVar = [AliyunOssWrapper convert2DictionaryWithJSONString:callbackVar];;
+	}
+
+	OSSTask * completeTask = [AliyunOssClient.getInstance.client completeMultipartUpload:complete];
+
+	[[completeTask continueWithBlock:^id (OSSTask *task) {
+	          OSSCompleteMultipartUploadResult * ossResult = task.result;
+	          NSMutableDictionary *arguments = [[NSMutableDictionary alloc] init];
+	          arguments[@"uploadId"] = uploadId;
+	          arguments[@"partCount"] = @(count);
+	          if (ossResult.eTag != nil) {
+			  arguments[@"eTag"] = ossResult.eTag;
+		  }
+	          if (ossResult.requestId != nil) {
+			  arguments[@"requestId"] = ossResult.requestId;
+		  }
+	          if (ossResult.serverReturnJsonString != nil) {
+			  arguments[@"serverReturnJsonString"] = ossResult.serverReturnJsonString;
+		  }
+	          if (task.error) {
+			  [weakSelf wrapperCallBack:result
+			   channelName:AliyunOssMethodKeyOnMultipartUploadError
+			   error:task.error
+			   object:arguments];
+
+		  } else {
+			  [weakSelf wrapperCallBack:result
+			   channelName:AliyunOssMethodKeyOnMultipartUploadSuccess
+			   error:nil
+			   object:arguments];
+		  }
+	          return nil;
+	  }] waitUntilFinished];
+}
+
+- (void)abortMultipartUpload:(FlutterMethodCall *)call result:(FlutterResult)result {
+	__weak typeof(self) weakSelf = self;
+
+	if (![AliyunOssClient.getInstance checkInit:AliyunOssMethodKeyAbortMultipartUpload result:result]) {
+		return;
+	}
+
+	NSString *bucketName = call.arguments[@"bucketName"];
+	NSString *objectKey = call.arguments[@"objectKey"];
+	NSString *uploadId = call.arguments[@"uploadId"];
+
+	OSSAbortMultipartUploadRequest * abort = [OSSAbortMultipartUploadRequest new];
+	abort.bucketName = bucketName;
+	abort.objectKey = objectKey;
+	abort.uploadId = uploadId;
+	OSSTask * abortTask = [AliyunOssClient.getInstance.client abortMultipartUpload:abort];
+
+	[abortTask waitUntilFinished];
+
+	[weakSelf wrapperCallBack:result
+	 channelName:AliyunOssMethodKeyAbortMultipartUpload
+	 error:abortTask.error
+	 object:@{
+	         @"uploadId": uploadId
+	}];
+}
+
+- (void)listParts:(FlutterMethodCall *)call result:(FlutterResult)result {
+	__weak typeof(self) weakSelf = self;
+
+	if (![AliyunOssClient.getInstance checkInit:AliyunOssMethodKeyListParts result:result]) {
+		return;
+	}
+
+	NSString *bucketName = call.arguments[@"bucketName"];
+	NSString *objectKey = call.arguments[@"objectKey"];
+	NSString *uploadId = call.arguments[@"uploadId"];
+
+	OSSListPartsRequest * listParts = [OSSListPartsRequest new];
+	listParts.bucketName = bucketName;
+	listParts.objectKey = objectKey;
+	listParts.uploadId =  uploadId;
+	OSSTask * listPartTask = [AliyunOssClient.getInstance.client listParts:listParts];
+
+	[listPartTask continueWithBlock:^id (OSSTask *task) {
+	         if (!task.error) {
+			 OSSListPartsResult * listPartResult = task.result;
+			 for (NSDictionary * partInfo in listPartResult.parts) {
+				 NSLog(@"each part: %@", partInfo);
+			 }
+		 } else {
+		 }
+
+	         [weakSelf wrapperCallBack:result
+	          channelName:AliyunOssMethodKeyListParts
+	          error:task.error
+	          object:@{
+	                  @"uploadId": uploadId
+		 }];
+	         return nil;
+	 }];
+}
+
+@end

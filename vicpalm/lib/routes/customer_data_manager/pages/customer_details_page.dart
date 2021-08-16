@@ -1,8 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/bindings/customer_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/controller/customer_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/chart_data_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/customer_record_title_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/pages/record_list_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
@@ -15,14 +19,14 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 ///
-@GetXRouteGetPage(name: CustomerDataPageKeys.customerDetails)
+@GetXRouteGetPage(name: CustomerDataPageKeys.customerDetails,binding: CustomerDetailsPageBinding)
 class CustomerDetailsPage extends GetView<dynamic> {
   Map<String, dynamic> dic = Get.parameters;
-
+  dynamic customerModel = Get.arguments;
   CustomerDetailsPage({Key? key}) : super(key: key);
 
   /// 设置控制器
-  // final _settingController = Get.find<SettingController>();
+  final _customerDetailsController = Get.find<CustomerDetailsController>();
   ///
   var list = [
     '基本信息',
@@ -51,11 +55,152 @@ class CustomerDetailsPage extends GetView<dynamic> {
     // Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
   }
 
+  void getSource(){
+    if (customerModel != null) {
+      // if (_customerDetailsController.customerDetailsInfoDataEntity != null &&
+      //     _customerDetailsController.customerDetailsInfoDataEntity.value !=
+      //         null &&
+      //     _customerDetailsController.customerDetailsInfoDataEntity.value.user !=
+      //         null &&
+      //     _customerDetailsController.customerDetailsInfoDataEntity.value.user!
+      //         .batch != null &&
+      //     _customerDetailsController.customerDetailsInfoDataEntity.value.user!
+      //         .batch!.length > 0) {
+        _customerDetailsController.getCustomerSourcesAction(
+            merchantCode: (customerModel is CustomerMerchantListModelList)
+                ? (customerModel as CustomerMerchantListModelList)
+                .merchantCode
+                .toString()
+                : (customerModel as CustomerClerkListModelList)
+                .merchantCode
+                .toString(),
+            userId: (customerModel is CustomerMerchantListModelList)
+                ? (customerModel as CustomerMerchantListModelList)
+                .userId
+                .toString()
+                : (customerModel as CustomerClerkListModelList).userId
+                .toString(),
+            customerId: (customerModel is CustomerMerchantListModelList)
+                ? (customerModel as CustomerMerchantListModelList)
+                .customerId
+                .toString()
+                : (customerModel as CustomerClerkListModelList)
+                .customerId
+                .toString(),
+            batch: "app_111318_1627790948790_16013644");
+      // }
+    }
+  }
+
+  void getData(){
+
+    if (customerModel != null){
+      print((customerModel as CustomerMerchantListModelList).userId.toString());
+      _customerDetailsController.getCustomerDetailsEchartAction(
+          (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .merchantCode
+              .toString()
+              : (customerModel as CustomerClerkListModelList)
+              .merchantCode
+              .toString(),
+          (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .customerId
+              .toString()
+              : (customerModel as CustomerClerkListModelList)
+              .customerId
+              .toString());
+
+      _customerDetailsController.getCustomerDetailsAction(
+          merchantCode: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .merchantCode
+              .toString()
+              : (customerModel as CustomerClerkListModelList)
+              .merchantCode
+              .toString(),
+          customerId: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .customerId
+              .toString()
+              : (customerModel as CustomerClerkListModelList)
+              .customerId
+              .toString(),
+          userId: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .userId
+              .toString()
+              : (customerModel as CustomerClerkListModelList).userId.toString(),
+
+          userType: (customerModel is CustomerMerchantListModelList)
+              ? "merchant"
+              : "clerk");
+
+      _customerDetailsController.getCustomerOtpAction(
+          merchantCode: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .merchantCode
+              .toString()
+              : (customerModel as CustomerClerkListModelList)
+              .merchantCode
+              .toString(),
+
+          userId: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .userId
+              .toString()
+              : (customerModel as CustomerClerkListModelList).userId.toString(),
+          );
+
+
+
+      _customerDetailsController.getCustomerOtpListAction(
+          merchantCode: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .merchantCode
+              .toString()
+              : (customerModel as CustomerClerkListModelList)
+              .merchantCode
+              .toString(),
+          customerId: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .customerId
+              .toString()
+              : (customerModel as CustomerClerkListModelList)
+              .customerId
+              .toString(),
+          userId: (customerModel is CustomerMerchantListModelList)
+              ? (customerModel as CustomerMerchantListModelList)
+              .userId
+              .toString()
+              : (customerModel as CustomerClerkListModelList).userId.toString(),
+
+          userType: (customerModel is CustomerMerchantListModelList)
+              ? "merchant"
+              : "clerk",
+          orderBy: "desc",
+    orderValue: "time",
+    index: "1",
+    limit: "10"
+
+    );
+
+
+
+    }
+  }
+
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
+   getData();
+
+
+
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+
+        backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
           title: Text("客户概况",
               style: TextStyle(
@@ -73,7 +218,7 @@ class CustomerDetailsPage extends GetView<dynamic> {
               child: Container(
                 height: 88,
                 // color: Colors.green,
-                child: MemberDetailsHeader(memberType: MemberType.Customer),
+                child: MemberDetailsHeader(memberType: MemberType.CustomerMerchant,memberModel: customerModel,),
               ),
             ),
 
@@ -196,101 +341,7 @@ class CustomerDetailsPage extends GetView<dynamic> {
         ),
       ),
 
-      // Column(
-      //   children: [
-      //     Expanded(
-      //         child: ListView.separated(
-      //             padding: const EdgeInsets.only(top: 10),
-      //             itemCount: list.length,
-      //             separatorBuilder: (context, index) {
-      //               return Container(
-      //                 color: const Color(0xfff5f5f5),
-      //                 height:10,
-      //               );
-      //             },
-      //             itemBuilder: (context, index) {
-      //               /*加载到底部时且集合数量小于100的话，获取更多数据*/
-      //               if (index == list.length - 1 && list.length < 100) {
-      //                 _getMoreData(index);
-      //               }
-      //
-      //               return index == 8
-      //                   ? Padding(
-      //                 padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-      //                 child: Container(
-      //                   // margin: EdgeInsets.only(top: 50),
-      //                   // width: MediaQuery.of(context).size.width - 100,
-      //                   height: 40,
-      //                   child: ElevatedButton(
-      //                       onPressed: () =>
-      //                           Navigator.pop(context, "我是返回值"),
-      //
-      //                       style: ButtonStyle(
-      //                         backgroundColor: MaterialStateProperty.all(
-      //                             Colors.blue), //背景颜色
-      //                         foregroundColor: MaterialStateProperty.all(
-      //                             Colors.black), //字体颜色
-      //                         overlayColor: MaterialStateProperty.all(
-      //                             const Color(0xffffffff)), // 高亮色
-      //                         shadowColor: MaterialStateProperty.all(
-      //                             const Color(0xffffffff)), //阴影颜色
-      //                         elevation:
-      //                         MaterialStateProperty.all(0), //阴影值
-      //                         textStyle: MaterialStateProperty.all(
-      //                             const TextStyle(fontSize: 12)), //字体
-      //                         side: MaterialStateProperty.all(const BorderSide(
-      //                             width: 1,
-      //                             color: Color(0xffCAD0DB))), //边框
-      //                         shape: MaterialStateProperty.all(
-      //                             const StadiumBorder(
-      //                                 side: BorderSide(
-      //                                   //设置 界面效果
-      //                                   style: BorderStyle.solid,
-      //                                   color: Color(0xffFF7F24),
-      //                                 ))), //圆角弧度
-      //                       ),
-      //                       child: Text(list[index],
-      //                           style: const TextStyle(
-      //                               color: Colors.white, fontSize: 14.0))
-      //                   ),
-      //                 ),
-      //               )
-      //                   : InkWell(
-      //                 onTap: () => tapAction(index, context),
-      //
-      //                 child: Container(
-      //                   color: Colors.white,
-      //                   height: 48,
-      //                   child: Padding(
-      //                     padding:
-      //                     const EdgeInsets.only(left: 12, right: 12),
-      //                     child: Row(
-      //                       mainAxisAlignment:
-      //                       MainAxisAlignment.spaceBetween,
-      //                       children: [
-      //                         Text(list[index].toString(),
-      //                             style: const TextStyle(
-      //                               color: Colors.black, //设置字体颜色
-      //                               fontSize: 14, //设置字体大小
-      //                             )),
-      //                         const Icon(
-      //                           Icons.arrow_forward_ios,
-      //                           color: Color(0xffcdcdcd),
-      //                           size: 12.0,
-      //                           semanticLabel:
-      //                           'Text to announce in accessibility modes',
-      //                         ),
-      //                       ],
-      //                     ),
-      //                   ),
-      //                 ),
-      //               );
-      //               //Text("${index}");
-      //             })),
-      //
-      //   ],
-      // ),
-      // ),
+     
     );
   }
 
@@ -298,13 +349,17 @@ class CustomerDetailsPage extends GetView<dynamic> {
   Widget _buildListItem(BuildContext context, int index) {
     return Column(
       children: [
-        Container(
-          color: Colors.white,
-          height: 300,
-          child: ChartDataPage(
-            buttonTitle: ["购买力", "分享力"],
-          ),
-        ),
+        Obx((){return
+          Container(
+            color: Colors.white,
+            height: 300,
+            child: ChartDataPage(
+              buttonTitle: ["购买力", "分享力"],
+              memberModel: _customerDetailsController.customerDetailsChartEntity.value,
+            ),
+          );
+        }),
+
       ],
     );
   }
@@ -330,6 +385,7 @@ class CustomerDetailsPage extends GetView<dynamic> {
 
 //  列表项1
   Widget _buildListItemSharesPartner(BuildContext context, int index) {
+
     return Container(
       padding: const EdgeInsets.only(left: 12, right: 12, top: 12, bottom: 16),
       decoration: BoxDecoration(
@@ -404,7 +460,7 @@ class CustomerDetailsPage extends GetView<dynamic> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 DSText(
-                    data: (6 - i).toString(),
+                    data: i==0?(_customerDetailsController.customerOptEntity!=null&&_customerDetailsController.customerOptEntity.value!=null&&_customerDetailsController.customerOptEntity.value.orderViews!=null?_customerDetailsController.customerOptEntity.value.orderViews.toString():"0"):i==1?"0":i==2?(_customerDetailsController.customerOptEntity!=null&&_customerDetailsController.customerOptEntity.value!=null&&_customerDetailsController.customerOptEntity.value.orderShares!=null?_customerDetailsController.customerOptEntity.value.orderShares.toString():"0"):(_customerDetailsController.customerOptEntity!=null&&_customerDetailsController.customerOptEntity.value!=null&&_customerDetailsController.customerOptEntity.value.clerkShares!=null?_customerDetailsController.customerOptEntity.value.clerkShares.toString():"0"),
                     maxLines: 1,
                     style: TextStyle(color: Color(0xff27292B), fontSize: 15),
                     textAlign: TextAlign.left),

@@ -12,8 +12,8 @@ mixin AgentListModelService {
     String merchantCode = "",
     String orderBy = "",
     String orderValue = "",
-    String index = "1",
-    String limit = "10",
+    int index = 1,
+    int limit = 10,
 
   }) async {
     try {

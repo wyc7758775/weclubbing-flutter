@@ -52,7 +52,7 @@ Map<String, dynamic> myCollectionResponseEntityToJson(MyCollectionResponseEntity
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['condition'] = entity.condition;
 	data['count'] = entity.count;
-	data['list'] =  entity.xList.map((v) => v.toJson()).toList();
+	data['list'] =  entity.xList?.map((v) => v.toJson())?.toList();
 	data['index'] = entity.index;
 	data['limit'] = entity.limit;
 	data['page'] = entity.page;
@@ -66,6 +66,9 @@ Map<String, dynamic> myCollectionResponseEntityToJson(MyCollectionResponseEntity
 }
 
 myCollectionResponseListFromJson(MyCollectionResponseList data, Map<String, dynamic> json) {
+	if (json['isChoose'] != null) {
+		data.isChoose = json['isChoose'];
+	}
 	if (json['code'] != null) {
 		data.code = json['code'].toString();
 	}
@@ -105,6 +108,7 @@ myCollectionResponseListFromJson(MyCollectionResponseList data, Map<String, dyna
 
 Map<String, dynamic> myCollectionResponseListToJson(MyCollectionResponseList entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['isChoose'] = entity.isChoose;
 	data['code'] = entity.code;
 	data['type'] = entity.type;
 	data['storeCode'] = entity.storeCode;

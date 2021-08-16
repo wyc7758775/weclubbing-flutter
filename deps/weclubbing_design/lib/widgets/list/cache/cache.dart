@@ -4,6 +4,7 @@ part of '../list.dart';
 class DSListCacheController<ItemType> {
   /// 构造
   DSListCacheController({
+    required this.listState,
     this.cacheable = true,
     this.cacheKey,
     this.loadCacheExtent = 50,
@@ -12,6 +13,9 @@ class DSListCacheController<ItemType> {
   })  : assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         _dataEndIndex = loadCacheExtent;
+
+  /// 状态
+  final _DSListState<ItemType> listState;
 
   /// 是否缓存
   final bool cacheable;
@@ -80,6 +84,12 @@ class DSListCacheController<ItemType> {
 
   /// 缓存字段
   String getCacheKeyAtIndex(int index) => '${cacheKeyPattern}_$index';
+
+  /// 刷新列表状态
+  void refreshListState() {
+    // ignore: invalid_use_of_protected_member
+    listState.setState(() {});
+  }
 
   /// 组件挂载
   void callMount(ItemType? item, int index) {
@@ -195,6 +205,22 @@ class DSListCacheController<ItemType> {
   }
 
   /// 添加数据
+  void add(ItemType item) {
+    final _count = itemCount;
+    _itemCount += 1;
+    _dataEndIndex = _itemCount;
+    if (!cacheable) {
+      _list.add(item);
+    } else {
+      _map[_count] = item;
+      _storage.setString(
+        getCacheKeyAtIndex(_count),
+        jsonEncode(dataToJson!(item)),
+      );
+    }
+  }
+
+  /// 添加数据
   void addAll(List<ItemType>? list) {
     if (list == null || list.isEmpty) {
       return;
@@ -220,8 +246,76 @@ class DSListCacheController<ItemType> {
     }
   }
 
-  /// 根据下标获取数据
-  ItemType? dataAtIndex(int index) {
+  /// 插入数据
+  void insert(int index, ItemType item) {
+    insertAll(index, [item]);
+  }
+
+  /// 插入数据
+  void insertAll(int index, List<ItemType>? list) {
+    assert(index >= 0 && index <= _list.length);
+    if (list == null || list.isEmpty) {
+      return;
+    }
+    final _count = itemCount;
+    _itemCount += list.length;
+    _dataEndIndex = _itemCount;
+    if (!cacheable) {
+      _list.insertAll(index, list);
+    } else {
+      ItemType item;
+      final len = list.length;
+      // 后移
+      for (var i = _count - 1; i >= index; i--) {
+        final ni = i + len;
+        final data = _storage.getString(getCacheKeyAtIndex(i)) ?? '';
+        _storage.setString(getCacheKeyAtIndex(ni), data);
+        _map[ni] = _map[i];
+      }
+      // 插入
+      for (var i = 0; i < len; i++) {
+        item = list[i];
+        _map[index + i] = item;
+        _storage.setString(
+          getCacheKeyAtIndex(index + i),
+          jsonEncode(dataToJson!(item)),
+        );
+      }
+    }
+    refreshListState();
+  }
+
+  /// 插入头部
+  void insertAllHead(List<ItemType>? list) {
+    insertAll(0, list);
+  }
+
+  /// 插入尾部
+  void insertAllTail(List<ItemType>? list) {
+    insertAll(itemCount, list);
+  }
+
+  /// 删除数据
+  void removeAt(int index, ItemType item) {
+    assert(index >= 0 && index < _list.length);
+    _storage.removeValue(getCacheKeyAtIndex(index));
+    _map[index] = null;
+    refreshListState();
+  }
+
+  /// 更新数据
+  void upadteAt(int index, ItemType item) {
+    assert(index >= 0 && index < _list.length);
+    _storage.setString(
+      getCacheKeyAtIndex(index),
+      jsonEncode(dataToJson!(item)),
+    );
+    _map[index] = item;
+    refreshListState();
+  }
+
+  /// 获取数据
+  ItemType? dataAt(int index) {
     if (index > (itemCount - 1) || index < 0) {
       return null;
     }
@@ -230,13 +324,11 @@ class DSListCacheController<ItemType> {
     } else {
       final item = _map[index];
       if (item == null) {
-        debugPrint('dataAtIndex from storage $index');
         final data = _storage.getString(getCacheKeyAtIndex(index));
         return data != null
             ? dataFromJson!(jsonDecode(data) as Map<String, dynamic>)
             : null;
       }
-      // debugPrint('dataAtIndex from map $index');
       return item;
     }
   }

@@ -27,6 +27,9 @@ userInfoResponseDataFromJson(UserInfoResponseData data, Map<String, dynamic> jso
 				? int.tryParse(json['cityId'])
 				: json['cityId'].toInt();
 	}
+	if (json['mainStoreCode'] != null) {
+		data.mainStoreCode = json['mainStoreCode'].toString();
+	}
 	if (json['dis'] != null) {
 		data.dis = json['dis'] is String
 				? double.tryParse(json['dis'])
@@ -199,6 +202,7 @@ Map<String, dynamic> userInfoResponseDataToJson(UserInfoResponseData entity) {
 	data['lvS'] = entity.lvS;
 	data['official'] = entity.official;
 	data['cityId'] = entity.cityId;
+	data['mainStoreCode'] = entity.mainStoreCode;
 	data['dis'] = entity.dis;
 	data['password'] = entity.password;
 	data['myOrder'] = entity.myOrder;

@@ -1,4 +1,8 @@
 PODS:
+  - aliyun_oss (0.0.1):
+    - AliyunOSSiOS
+    - Flutter
+  - AliyunOSSiOS (2.10.10)
   - AMap3DMap (8.0.0):
     - AMapFoundation (~> 1.6.8)
   - amap_flutter_location (0.0.1):
@@ -26,6 +30,8 @@ PODS:
     - UMCCommon
     - UMDevice
   - Flutter (1.0.0)
+  - flutter_plugin_record (0.0.1):
+    - Flutter
   - fluwx (0.0.1):
     - Flutter
     - WechatOpenSDK (= 1.8.7.1)
@@ -90,6 +96,7 @@ PODS:
   - WechatOpenSDK (1.8.7.1)
 
 DEPENDENCIES:
+  - aliyun_oss (from `.symlinks/plugins/aliyun_oss/ios`)
   - AMap3DMap
   - amap_flutter_location (from `.symlinks/plugins/amap_flutter_location/ios`)
   - amap_flutter_map (from `.symlinks/plugins/amap_flutter_map/ios`)
@@ -101,6 +108,7 @@ DEPENDENCIES:
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - fl_umeng (from `.symlinks/plugins/fl_umeng/ios`)
   - Flutter (from `Flutter`)
+  - flutter_plugin_record (from `.symlinks/plugins/flutter_plugin_record/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
@@ -123,6 +131,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - AliyunOSSiOS
     - AMap3DMap
     - AMapFoundation
     - AMapLocation
@@ -139,6 +148,8 @@ SPEC REPOS:
     - WechatOpenSDK
 
 EXTERNAL SOURCES:
+  aliyun_oss:
+    :path: ".symlinks/plugins/aliyun_oss/ios"
   amap_flutter_location:
     :path: ".symlinks/plugins/amap_flutter_location/ios"
   amap_flutter_map:
@@ -155,6 +166,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/fl_umeng/ios"
   Flutter:
     :path: Flutter
+  flutter_plugin_record:
+    :path: ".symlinks/plugins/flutter_plugin_record/ios"
   fluwx:
     :path: ".symlinks/plugins/fluwx/ios"
   gallery_saver:
@@ -195,6 +208,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/webview_flutter/ios"
 
 SPEC CHECKSUMS:
+  aliyun_oss: 9e0be307eea3f762b3261d7eeb6d73c01906201f
+  AliyunOSSiOS: b8f1dfc229cd9abf68c8ee0cb245c2d66e00dd96
   AMap3DMap: 89b82eaad00f9246f59d2a6103eff18be5b9dd4f
   amap_flutter_location: 3e33b57f1aad80b0dfb4b399de857a1a9f071e62
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
@@ -207,6 +222,7 @@ SPEC CHECKSUMS:
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   fl_umeng: 7aff15240546f4c7425aea9bc2c8edee8be5544d
   Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
+  flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
   fluwx: 07a55ed66bf3a4961e836a2a411b02dcada32902
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08

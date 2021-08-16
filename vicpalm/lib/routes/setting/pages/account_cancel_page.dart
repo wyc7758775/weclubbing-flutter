@@ -42,7 +42,7 @@ class AccountCancelPage extends StatelessWidget {
           children: [
 
             Expanded(child: Column(children: [
-              Image.asset('assets/images/截屏2021-07-19 10.24.22.png',width: MediaQuery.of(context).size.width-32,height: (MediaQuery.of(context).size.width-32)*158/343,),
+              Image.asset('assets/images/bbb.png',width: MediaQuery.of(context).size.width-32,height: (MediaQuery.of(context).size.width-32)*158/343,),
               const SizedBox(height: 24),
               const Text("注销规则",
                   style: TextStyle(

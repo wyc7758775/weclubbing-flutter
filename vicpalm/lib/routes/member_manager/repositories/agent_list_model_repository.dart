@@ -31,10 +31,10 @@ abstract class AgentListModelApis {
       @Query("orderValue") String orderValue,
 
       /// 分页页码
-      @Query("index") String index,
+      @Query("index") int index,
 
       /// 查询条数
-      @Query("limit") String limit,
+      @Query("limit") int limit,
 
 
 
