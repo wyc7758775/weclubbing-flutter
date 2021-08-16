@@ -24,7 +24,6 @@
 	return self;
 }
 
-
 - (void)wrapperCallBack:(FlutterResult)result
         channelName:(NSString *)aChannelName
         error:(NSError *)error
@@ -41,6 +40,22 @@
 			result(dic);
 		});
 	}
+}
+
+- (void)wrapperInvokeMethod:(NSString *)method
+        error:(NSError *)error
+        object:(NSObject *)aObj
+{
+	NSMutableDictionary *dic = [NSMutableDictionary dictionary];
+	dic[@"error"] = [error toJson];
+	if (aObj) {
+		dic[method] = aObj;
+	}
+
+	aliyun_oss_dispatch_main_async_safe(^(){
+		[self.channel invokeMethod:method
+		 arguments:dic];
+	});
 }
 
 - (void)handleMethodCall:(FlutterMethodCall*)call result:(FlutterResult)result {

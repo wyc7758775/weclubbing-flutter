@@ -175,12 +175,28 @@ class EditCardController extends GetxController {
       // _assetEntity(entity);
       await entity.originFile.then(
         (value) async {
-          AliyunOssUpload().upload(AliyunOssUploadRequest(
-            uploadId: '123456',
-            bucketName: 'weclubbing',
-            objectKey: 'test.png',
-            filePath: value?.path ?? '',
-          ));
+          /// 单文件上传
+          // await AliyunOssUpload().upload(AliyunOssUploadRequest(
+          //   uploadId: '123456',
+          //   bucketName: 'weclubbing',
+          //   objectKey: 'test.png',
+          //   filePath: value?.path ?? '',
+          // ));
+
+          /// 分片上传
+          // final _uploadId = await AliyunOssUpload()
+          //     .initMultipartUpload(const AliyunOssInitMultipartUploadRequest(
+          //   bucketName: 'weclubbing',
+          //   objectKey: 'test.png',
+          // ));
+          // await AliyunOssUpload()
+          //     .multipartUpload(AliyunOssMultipartUploadRequest(
+          //   uploadId: _uploadId,
+          //   bucketName: 'weclubbing',
+          //   objectKey: 'test.png',
+          //   filePath: value?.path ?? '',
+          // ));
+
           // final _data = await _appController.ossStsUploadWithFile(
           //   value!,
           //   "cover_${_userController.userInfo.value.teacherId}_${DateTime.now().millisecondsSinceEpoch}.png",
