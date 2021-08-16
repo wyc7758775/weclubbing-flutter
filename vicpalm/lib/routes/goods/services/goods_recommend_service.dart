@@ -56,7 +56,6 @@ mixin GoodsRecommendService {
     switch (sortIndex) {
       case 0:
         {
-          print(sortIndex);
           try {
             final _result = await _goodsRecommendRepository.getRecommendedEvent(
               merchantCode: code, //我也不知道为什么要传两个code
@@ -81,7 +80,6 @@ mixin GoodsRecommendService {
         break;
       case 1:
         {
-          print(sortIndex);
           try {
             final _result = await _goodsRecommendRepository.getRecommendedEvent(
               merchantCode: code, //我也不知道为什么要传两个code
@@ -108,7 +106,6 @@ mixin GoodsRecommendService {
         break;
       case 2:
         {
-          print(sortIndex);
           try {
             final _result = await _goodsRecommendRepository.getRecommendedEvent(
                 merchantCode: code, //我也不知道为什么要传两个code

@@ -218,6 +218,13 @@ class EditCardController extends GetxController {
             );
           }
 
+          // AliyunOssUpload().upload(AliyunOssUploadRequest(
+          //   uploadId: '123456',
+          //   bucketName: 'weclubbing',
+          //   objectKey: 'test.png',
+          //   filePath: value?.path ?? '',
+          // ));
+
           // final _data = await _appController.ossStsUploadWithFile(
           //   value!,
           //   "cover_${_userController.userInfo.value.teacherId}_${DateTime.now().millisecondsSinceEpoch}.png",

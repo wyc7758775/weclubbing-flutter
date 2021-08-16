@@ -111,11 +111,17 @@ static NSMutableDictionary *requests;
 	         if (ossResult.serverReturnJsonString != nil) {
 			 arguments[@"serverReturnJsonString"] = ossResult.serverReturnJsonString;
 		 }
-
-	         [weakSelf wrapperCallBack:result
-	          channelName:AliyunOssMethodKeyOnUploadError
-	          error:task.error
-	          object:arguments];
+	         if(task.error) {
+			 [weakSelf wrapperCallBack:result
+			  channelName:AliyunOssMethodKeyOnUploadError
+			  error:task.error
+			  object:arguments];
+		 } else {
+			 [weakSelf wrapperCallBack:result
+			  channelName:AliyunOssMethodKeyOnUploadSuccess
+			  error:nil
+			  object:arguments];
+		 }
 	         return nil;
 	 }];
 
@@ -293,10 +299,18 @@ static NSMutableDictionary *requests;
 	          if (ossResult.serverReturnJsonString != nil) {
 			  arguments[@"serverReturnJsonString"] = ossResult.serverReturnJsonString;
 		  }
-	          [weakSelf wrapperCallBack:result
-	           channelName:AliyunOssMethodKeyOnMultipartUploadError
-	           error:task.error
-	           object:arguments];
+	          if (task.error) {
+			  [weakSelf wrapperCallBack:result
+			   channelName:AliyunOssMethodKeyOnMultipartUploadError
+			   error:task.error
+			   object:arguments];
+
+		  } else {
+			  [weakSelf wrapperCallBack:result
+			   channelName:AliyunOssMethodKeyOnMultipartUploadSuccess
+			   error:nil
+			   object:arguments];
+		  }
 	          return nil;
 	  }] waitUntilFinished];
 }

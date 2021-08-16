@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
+
 // import 'package:fl_umeng/fl_umeng.dart';
 // import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
@@ -46,8 +47,8 @@ Future<void> run() async {
     await AliyunOssClient().enableLog();
     await AliyunOssClient().init(
       const AliyunOssInitRequest(
-        serverUrl: 'http://test.vicpalm.com/weclubbing/remote/oss/sts/url',
-        endpoint: 'http://oss-cn-shenzhen.aliyuncs.com',
+        serverUrl: 'https://test.vicpalm.com/weclubbing/remote/oss/sts/url',
+        endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
       ),
     );
   } catch (error, stackTrace) {

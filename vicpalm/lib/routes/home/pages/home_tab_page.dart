@@ -8,8 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -293,12 +293,18 @@ class _HomeTabPageState extends State<HomeTabPage>
                                 .asMap()
                                 .keys
                                 .map((index) {
-                              return Image.network(
-                                  _homeController
-                                          .recommendMerchantList[index].url ??
-                                      "",
-                                  height: 80,
-                                  fit: BoxFit.cover);
+                              return DSTouchable(
+                                onPress: () {
+                                  Get.toNamed<dynamic>(
+                                      CompanyPageKeys.benchmarkingBusinessPage);
+                                },
+                                child: Image.network(
+                                    _homeController
+                                            .recommendMerchantList[index].url ??
+                                        "",
+                                    height: 80,
+                                    fit: BoxFit.cover),
+                              );
                             }).toList(),
                           );
                         }),
