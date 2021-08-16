@@ -1,15 +1,6 @@
-import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_list_response_entity.dart';
-import 'dart:convert';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
 
-wbGetClerkListResponseDataFromJson(WbGetClerkListResponseData data, Map<String, dynamic> json) {
-	if (json['merchantCode'] != null) {
-		data.merchantCode = json['merchantCode'].toString();
-	}
-	if (json['merchantStatus'] != null) {
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity!= null) {
 		data.merchantStatus = json['merchantStatus'] is String
 				? int.tryParse(json['merchantStatus'])
 				: json['merchantStatus'].toInt();

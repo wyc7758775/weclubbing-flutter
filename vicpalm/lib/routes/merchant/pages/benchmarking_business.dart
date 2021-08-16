@@ -4,13 +4,16 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/benchmark_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/benchmarking_business_item.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_design/widgets/tag/tag.dart';
+import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 ///标杆商家
 @GetXRouteGetPage(
@@ -35,14 +38,19 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: 10 + MediaQuery.of(context).padding.top,
-            ),
+            SizedBox(height: 10 + MediaQuery.of(context).padding.top),
             getTitle(),
+            getTab(),
+            Obx(() {
+              if (controller.dataList.isNotEmpty) {
+                return Expanded(child: getBody());
+              } else {
+                return Container();
+              }
+            }),
             SizedBox(
               height: MediaQuery.of(context).padding.bottom,
             ),
-            getTab(),
           ],
         ));
   }
@@ -53,7 +61,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
         const SizedBox(width: 10),
         DSTouchable(
           onPress: () {
-            print("aaaaa");
+            Get.back<dynamic>();
           },
           child: DSIcon(
             icon: DSIcons.arrowLeft,
@@ -83,6 +91,10 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
             child: DSSearch(
               showIcon: true,
               placeholder: "搜索标杆商家",
+              onChange: (val) {
+                controller.keyword = val;
+                getData();
+              },
             ),
           ),
         ),
@@ -99,43 +111,175 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
       tabController ??=
           TabController(length: controller.tabList.length, vsync: this);
       return Container(
-        height: 50,
+        // height: 50,
         color: DSColors.white,
-        child: Row(
+        child: Column(
           children: [
-            Expanded(
-              child: TabBar(
-                isScrollable: true,
-                labelColor: DSColors.primaryColor,
-                unselectedLabelColor: DSColors.black,
-                indicatorSize: TabBarIndicatorSize.label,
-                controller: tabController,
-                tabs: controller.tabList.map((item) {
-                  return Tab(
-                    text: item.name,
-                  );
-                }).toList(),
+            Row(
+              children: [
+                Expanded(
+                  child: TabBar(
+                    isScrollable: true,
+                    labelColor: DSColors.primaryColor,
+                    unselectedLabelColor: DSColors.black,
+                    indicatorSize: TabBarIndicatorSize.label,
+                    controller: tabController,
+                    onTap: (val) {
+                      controller.tabIndex = val;
+                      getData();
+                    },
+                    tabs: controller.tabList.map((item) {
+                      return Tab(
+                        text: item.name,
+                      );
+                    }).toList(),
+                  ),
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                DSTouchable(
+                  onPress: () {
+                    print('more');
+                  },
+                  child: Icon(
+                    Icons.clear_all,
+                    size: 15,
+                    color: DSColors.black9,
+                  ),
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+              ],
+            ),
+            Container(
+                color: const Color.fromARGB(255, 248, 248, 248), height: 2),
+            SizedBox(
+              height: 40,
+              child: Row(
+                children: [
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  DSTouchable(
+                    child: Row(
+                      children: const <Widget>[
+                        DSText(data: '全国'),
+                        DSIcon(
+                          icon: DSIcons.arrowDown,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(child: Container()),
+                  Obx(() => DSTagTheme(
+                      data: DSTagThemeData(
+                        titleStyle: TextStyle(
+                            color: controller.sortIndex == 0
+                                ? DSColors.primaryColor
+                                : DSColors.black3,
+                            fontSize: 10),
+                        color: controller.sortIndex == 0
+                            ? DSColors.primaryColor.withOpacity(0.1)
+                            : DSColors.color_F2,
+                      ),
+                      child: SizedBox(
+                        height: 25,
+                        child: DSTag(
+                          isFold: false,
+                          title: '距离最近',
+                          click: () {
+                            controller.sortIndex = 0;
+                            getData();
+                          },
+                        ),
+                      ))),
+                  const SizedBox(width: 10),
+                  Obx(() => DSTagTheme(
+                      data: DSTagThemeData(
+                        titleStyle: TextStyle(
+                            color: controller.sortIndex == 1
+                                ? DSColors.primaryColor
+                                : DSColors.black3,
+                            fontSize: 10),
+                        color: controller.sortIndex == 1
+                            ? DSColors.primaryColor.withOpacity(0.1)
+                            : DSColors.color_F2,
+                      ),
+                      child: SizedBox(
+                        height: 25,
+                        child: DSTag(
+                          isFold: false,
+                          title: '最新上架',
+                          click: () {
+                            controller.sortIndex = 1;
+                            getData();
+                          },
+                        ),
+                      ))),
+                  const SizedBox(width: 10),
+                ],
               ),
-            ),
-            const SizedBox(
-              width: 8,
-            ),
-            DSTouchable(
-              onPress: () {
-                print('more');
-              },
-              child: Icon(
-                Icons.clear_all,
-                size: 15,
-                color: DSColors.black9,
-              ),
-            ),
-            const SizedBox(
-              width: 8,
-            ),
+            )
           ],
         ),
       );
     });
+  }
+
+  Widget getBody() {
+    return Obx(() {
+      return Container(
+        padding:
+            const EdgeInsets.only(left: 15, right: 15, bottom: 10, top: 10),
+        child: EasyRefresh(
+          onRefresh: refresh,
+          onLoad: getData,
+          child: ListView.builder(
+              itemCount: controller.dataList.length,
+              itemBuilder: (context, index) {
+                return Column(
+                  children: [
+                    const SizedBox(height: 10),
+                    BenchmarkingBusinessItem(
+                      benchmarkEntity: controller.dataList[index],
+                    ),
+                    if (index == 2 ||
+                        (index == controller.dataList.length - 1 &&
+                            controller.dataList.length < 3))
+                      Container(
+                        padding: const EdgeInsets.only(top: 20),
+                        child: DSTouchable(
+                          onPress: () {},
+                          child: Image.asset(
+                              'assets/images/mainhome/recommend_merchant_ad@2x.png'),
+                        ),
+                      ),
+                    if (index == controller.dataList.length - 1)
+                      Container(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: DSText(
+                          data: '没有更多了~',
+                          style: TextStyle(color: DSColors.black9),
+                        ),
+                      ),
+                  ],
+                );
+              }),
+        ),
+      );
+    });
+  }
+
+  /// 刷新
+  Future<bool> refresh() async {
+    setState(() {});
+    return true;
+  }
+
+  /// 读取数据
+  Future<void> getData() async {
+    await controller.getData();
   }
 }
