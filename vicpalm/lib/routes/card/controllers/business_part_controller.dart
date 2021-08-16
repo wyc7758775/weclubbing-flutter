@@ -17,49 +17,9 @@ class BusinessPartController extends GetxController {
   /// 初始化控制器
   Future<void> init() async {}
 
-  /// 个性签名
-  final _signature = "".obs;
-
-  /// 外界获取个性签名
-  String get signature => _signature.value;
-
-  /// 外界设置个性签名
-  set signature(String value) {
-    _signature(value);
-  }
-
-  /// 视频文件oss url
-  final _videoFileOssUrl = "".obs;
-
-  /// 外界获取视频文件oss url
-  String get videoFileOssUrl => _videoFileOssUrl.value;
-
-  /// 外界设置视频文件oss url
-  set videoFileOssUrl(String value) {
-    _videoFileOssUrl(value);
-  }
-
-  /// 视频介绍
-  final _videoIntroduction = "".obs;
-
-  /// 外界获取视频介绍
-  String get videoIntroduction => _videoIntroduction.value;
-
-  /// 外界设置视频介绍
-  set videoIntroduction(String value) {
-    _videoIntroduction(value);
-  }
-
-  // /// 图片
-  // final _bgImgList = <AssetEntity>[].obs;
-  //
-  // ///
-  // List<AssetEntity> get bgImgList => _bgImgList;
-  //
-  // ///
-  // set bgImgList(List<AssetEntity> value) {
-  //   _bgImgList(value);
-  // }
+  /// -------
+  /// 属性
+  /// ------
 
   /// 录音文件详细信息
   final _fileData = RecordResponse().obs;
@@ -81,5 +41,16 @@ class BusinessPartController extends GetxController {
   ///
   set isPlay(bool value) {
     _isPlay(value);
+  }
+
+  /// 振幅
+  final _amplitude = "".obs;
+
+  ///
+  String get amplitude => _amplitude.value;
+
+  ///
+  set amplitude(String value) {
+    _amplitude(value);
   }
 }
