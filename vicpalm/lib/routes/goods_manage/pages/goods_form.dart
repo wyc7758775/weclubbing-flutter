@@ -5,11 +5,13 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:intl/intl.dart';
 
 /// 商品编辑生成表单
 @GetXRouteGetPage(
@@ -157,55 +159,89 @@ class _GoodsFormState extends State<GoodsForm> {
     );
   }
 
-  bool _switchValue = true;
-
   /// 5. 其他各种属性配置
   Widget _buildPropertyConfig() {
-    return Column(
-      children: [
-        DSCell(
-          title: "分享优惠",
-          rightIconWidget: DSSwitch(
-            value: _switchValue,
-            onChange: ({required bool value}) {
-              setState(() {
-                _switchValue = value;
-              });
-            },
-          ),
-        ),
-        DSCell(
-            title: '设置额截止时间',
-            value: '2031-08-13 20:20',
-            arrowDirection: DSCellArrowDirection.right,
-            onPress: () {}),
-        DSCell(
-            title: '商品途径',
-            value: '到店商品',
-            arrowDirection: DSCellArrowDirection.right,
-            onPress: () {
-              _buildPopFutureFunc();
-            }),
-        DSCell(
-            title: '提货地址',
-            // value: '广西庄主自治区南宁市鱼峰区燕子岭路4号',
-            label: '广西庄主自治区南宁市鱼峰区燕子岭路4号',
-            // rightIcon: DSIcons.locationO,
-            onPress: () {}),
-        DSCell(
-          title: "支持退款",
-          border: false,
-          rightIconWidget: DSSwitch(
-            value: _switchValue,
-            onChange: ({required bool value}) {
-              setState(() {
-                _switchValue = value;
-              });
-            },
-          ),
-        ),
-      ],
-    );
+    return Obx(() => Column(
+          children: [
+            DSCell(
+              title: "分享优惠",
+              rightIconWidget: DSSwitch(
+                value: _goodsFormController.switchPreferentialValue,
+                onChange: ({required bool value}) {
+                  _goodsFormController.switchPreferentialValue = value;
+                },
+              ),
+            ),
+            if (_goodsFormController.switchPreferentialValue)
+              DSField(
+                hint: "用户分享商品后购买获得的优惠",
+                title: "优惠金额",
+                value: "",
+                maxLength: 10,
+                rightWidget: Row(
+                  children: const [SizedBox(width: 4), DSText(data: '元/单位')],
+                ),
+                isRequired: true,
+                showError: true,
+                change: (text) {},
+              )
+            else
+              const SizedBox(),
+            DSCell(
+              title: '设置截止时间',
+              value: DateFormat('yyyy-MM-dd – kk:mm')
+                  .format(_goodsFormController.deadline)
+                  .toString(),
+              arrowDirection: DSCellArrowDirection.right,
+              onPress: () {
+                DSDatetimePicker.show(onConfirm: (value) {
+                  _goodsFormController.deadline = value;
+                });
+              },
+            ),
+            DSCell(
+                title: '商品途径',
+                value: _goodsFormController
+                    .commodityRoutes[_goodsFormController.switchCommodityRoute],
+                arrowDirection: DSCellArrowDirection.right,
+                onPress: () {
+                  _buildPopFutureFunc();
+                }),
+            if (_goodsFormController.switchCommodityRoute == 'service')
+              DSCell(
+                  title: '提货地址', label: '广西庄主自治区南宁市鱼峰区燕子岭路4号', onPress: () {})
+            else if (_goodsFormController.switchCommodityRoute == 'logistice')
+              DSCell(
+                  title: '选择运费模版',
+                  value: '默认包邮',
+                  valueTextStyle: TextStyle(color: DSColors.color_FF6300),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {}),
+            DSField(
+              leftWidget: const DSText(
+                data: '支付后自动核销期限',
+                style: TextStyle(fontSize: 15),
+              ),
+              value: '',
+              maxLine: 1,
+              maxLength: 10,
+              rightWidget: DSText(data: '天'.tr),
+              change: (text) {},
+            ),
+            DSCell(
+              title: "支持退款",
+              border: false,
+              rightIconWidget: DSSwitch(
+                value: _goodsFormController.switchReturnValue,
+                onChange: ({required bool value}) {
+                  setState(() {
+                    _goodsFormController.switchReturnValue = value;
+                  });
+                },
+              ),
+            ),
+          ],
+        ));
   }
 
   /// 6. 发布新建 保存草稿箱
@@ -276,9 +312,11 @@ class _GoodsFormState extends State<GoodsForm> {
                 icon: DSIcons.photoO,
                 onPress: () {
                   cancel();
+                  _goodsFormController.switchCommodityRoute = 'service';
                 },
                 onLongPress: () {
                   cancel();
+                  _goodsFormController.switchCommodityRoute = 'service';
                 },
               ),
               DSGridItem(
@@ -286,9 +324,11 @@ class _GoodsFormState extends State<GoodsForm> {
                 icon: DSIcons.photoO,
                 onPress: () {
                   cancel();
+                  _goodsFormController.switchCommodityRoute = 'logistice';
                 },
                 onLongPress: () {
                   cancel();
+                  _goodsFormController.switchCommodityRoute = 'logistice';
                 },
               )
             ],

@@ -51,6 +51,7 @@ class GoodsPlayTypeSelectControler extends GetxController
     super.onInit();
   }
 
+  /// 路由跳转
   void navRoutes(String key) {
     Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm,
         parameters: {'goodsPlayType': key});
