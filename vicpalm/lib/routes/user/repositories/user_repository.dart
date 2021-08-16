@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
@@ -108,12 +109,16 @@ abstract class UserApis {
   /// 获取雷达数据
   @GET("/remote/radar/merchant/customer/overview")
   Future<ApiClientResult<OverviewUserResponseEntity>> getOverview({
-    // 浏览记录类型 0：全部浏览记录 1：浏览活动页面 2：浏览产品页面
     @Query("merchantCode") required String merchantCode,
-
-    // if (currentMerchant.role === 'clerk_manager' || currentMerchant.role === 'clerk_normal') {
-    //    params.userId = api.d.user.id
-    // }
     @Query("userId") String? userId,
   });
+
+  /// 获取人员管理的数据
+  @GET("/remote/radar/merchant/getManagementSas")
+  Future<ApiClientResult<ManagementSasReponseEntity>> getManagementSas(
+      {
+      // userId, merchantCode, type
+      @Query("merchantCode") required String merchantCode,
+      @Query("userId") required String userId,
+      @Query("type") required String type});
 }

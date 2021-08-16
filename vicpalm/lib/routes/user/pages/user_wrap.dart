@@ -135,18 +135,18 @@ class _UserWrapState extends State<UserWrap> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                ProfileImage(_userController.userInfo.headimg ?? ''),
-                Container(
-                  margin: const EdgeInsets.only(left: 16),
-                  child: DSText(
-                    data: _userController.userInfo.nickname ?? '用户昵称',
-                    style: TextStyle(color: DSColors.white),
-                  ),
-                ),
-              ],
-            ),
+            Obx(() => Row(
+                  children: [
+                    ProfileImage(_userController.userInfo.headimg ?? ''),
+                    Container(
+                      margin: const EdgeInsets.only(left: 16),
+                      child: DSText(
+                        data: _userController.userInfo.nickname ?? '用户昵称',
+                        style: TextStyle(color: DSColors.white),
+                      ),
+                    ),
+                  ],
+                )),
             Row(
               children: [
                 DSIcon(
@@ -328,34 +328,38 @@ class _UserWrapState extends State<UserWrap> {
         handlePressSubName: () {
           _userGripController.handlePress('人员管理');
         },
-        customChildren: Row(
-          children: const [
-            IncomeItem(
-              unitText: '人',
-              column: 4,
-              contentText: '1030',
-              contansText: '事业合伙人',
-            ),
-            IncomeItem(
-              unitText: '人',
-              column: 4,
-              contentText: '200',
-              contansText: '共享合伙人',
-            ),
-            IncomeItem(
-              unitText: '人',
-              column: 4,
-              contentText: '122',
-              contansText: '代理商',
-            ),
-            IncomeItem(
-              unitText: '人',
-              column: 4,
-              contentText: '122',
-              contansText: '客户',
-            ),
-          ],
-        ),
+        customChildren: Obx(() => Row(
+              children: [
+                IncomeItem(
+                  unitText: '人',
+                  column: 4,
+                  contentText:
+                      _userController.managementSasData.role1Count.toString(),
+                  contansText: '事业合伙人',
+                ),
+                IncomeItem(
+                  unitText: '人',
+                  column: 4,
+                  contentText:
+                      _userController.managementSasData.role0Count.toString(),
+                  contansText: '共享合伙人',
+                ),
+                IncomeItem(
+                  unitText: '人',
+                  column: 4,
+                  contentText:
+                      _userController.managementSasData.agent.toString(),
+                  contansText: '代理商',
+                ),
+                IncomeItem(
+                  unitText: '人',
+                  column: 4,
+                  contentText:
+                      _userController.customerDataInOverview.toString(),
+                  contansText: '客户',
+                ),
+              ],
+            )),
       ),
     );
   }

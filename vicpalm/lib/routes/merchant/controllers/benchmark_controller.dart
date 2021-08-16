@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/benchmark_entity.d
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/benchmarking_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///标杆商家控制器
 class BenchmarkController extends GetxController
@@ -19,6 +20,44 @@ class BenchmarkController extends GetxController
   /// tab数据
   set tabList(List<TagTreeSubs> value) {
     _tabList(value);
+  }
+
+  /// 标签索引
+  final _tabIndex = 0.obs;
+
+  /// 标签索引
+  int get tabIndex => _tabIndex.value;
+
+  /// 标签索引
+  set tabIndex(int value) {
+    _tabIndex(value);
+    pageIndex = 1;
+  }
+
+  /// 页码
+  int pageIndex = 1;
+
+  /// 排序
+  final _sortIndex = 0.obs;
+
+  /// 排序
+  int get sortIndex => _sortIndex.value;
+
+  /// 排序
+  set sortIndex(int value) {
+    _sortIndex(value);
+    pageIndex = 1;
+  }
+
+  ///关键词
+  final _keyword = ''.obs;
+
+  ///关键词
+  String get keyword => _keyword.value;
+
+  ///关键词
+  set keyword(String val) {
+    _keyword(val);
   }
 
   /// 标杆企业数据
@@ -42,6 +81,19 @@ class BenchmarkController extends GetxController
     _tabList.insert(0, all);
 
     _dataList(await getBenchmark());
+  }
+
+  /// 获取数据
+  Future<void> getData() async {
+    _dataList.clear();
+    final cancel = DSToast.show(type: DSToastType.loading, text: '加载中');
+    if (tabIndex == 0) {
+      _dataList(await getBenchmark(sort: sortIndex, keyword: keyword));
+    } else {
+      _dataList(await getBenchmark(
+          sort: sortIndex, keyword: keyword, tagCode: tabList[tabIndex].code));
+    }
+    await cancel();
   }
 
   /// 初始化

@@ -85,7 +85,7 @@ abstract class GoodsManageApis {
     @Query("pageLimit") int pageLimit,
 
     /// 商品类别
-    @Query("tagCodes") String tagCodes,
+    @Query("tagCodes") String? tagCodes,
 
     /// 代理人商铺Code
     @Query("agentCode") String? agentCode,
@@ -94,9 +94,9 @@ abstract class GoodsManageApis {
     @Query("self") int self,
 
     /// 商品状态
-    @Query("statuses") String? statuses,
+    @Query("statuses") String statuses,
 
     /// JSON.stringify([1, 2, 4])
-    @Query("productStatuses") String? productStatuses,
+    @Query("productStatuses") String productStatuses,
   );
 }
