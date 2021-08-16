@@ -1,13 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/30 15:12
 /// 说明: 商务名片
-@GetXRouteGetPage(name: CardPageKeys.business)
+@GetXRouteGetPage(
+  name: CardPageKeys.business,
+  binding: AllDetailsBinding,
+)
 class BusinessPage extends StatefulWidget {
   ///
   const BusinessPage({Key? key}) : super(key: key);
@@ -17,6 +22,17 @@ class BusinessPage extends StatefulWidget {
 }
 
 class _BusinessPageState extends State<BusinessPage> {
+  ///
+  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
+
+  @override
+  void initState() {
+    super.initState();
+
+    /// 获取名片详情
+    _otherCardDetailsController.getCardDetails();
+  }
+
   /// 弹出窗口
   Widget buildDsPopoverButtonView() {
     return DSButtonTheme.merge(
@@ -77,5 +93,10 @@ class _BusinessPageState extends State<BusinessPage> {
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 }

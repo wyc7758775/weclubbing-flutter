@@ -1,5 +1,6 @@
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:flutter_plugin_record/const/response.dart';
@@ -93,9 +94,35 @@ class EditCardController extends GetxController {
     _weChat(value);
   }
 
-  /// -------
+  /// ----------
+  /// 商务名片内容
+  /// ----------
+
+  /// 个性签名
+  final _signature = "".obs;
+
+  /// 外界获取个性签名
+  String get signature => _signature.value;
+
+  /// 外界设置个性签名
+  set signature(String value) {
+    _signature(value);
+  }
+
+  /// 视频介绍
+  final _videoIntroduction = "".obs;
+
+  /// 外界获取视频介绍
+  String get videoIntroduction => _videoIntroduction.value;
+
+  /// 外界设置视频介绍
+  set videoIntroduction(String value) {
+    _videoIntroduction(value);
+  }
+
+  /// ---------
   /// 公用-开始
-  /// -------
+  /// ---------
 
   /// 录音文件详细信息
   final _voiceResources = RecordResponse().obs;
@@ -175,7 +202,22 @@ class EditCardController extends GetxController {
       // _assetEntity(entity);
       await entity.originFile.then(
         (value) async {
-          AliyunOssUpload().upload(AliyunOssUploadRequest(bucketName: 'test', filePath: '', uploadId: '', objectKey: '',));
+          try {
+            AliyunOssUpload().upload(AliyunOssUploadRequest(
+              bucketName: 'test',
+              filePath: value.toString(),
+              uploadId: DateTime.now().millisecondsSinceEpoch.toString(),
+              objectKey:
+                  "${_otherCardDetailsController.otherCardDetails.cardDetails?.id}_${DateTime.now().millisecondsSinceEpoch}.png",
+            ));
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'createOssStsUploadWithFile',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }
+
           // final _data = await _appController.ossStsUploadWithFile(
           //   value!,
           //   "cover_${_userController.userInfo.value.teacherId}_${DateTime.now().millisecondsSinceEpoch}.png",
