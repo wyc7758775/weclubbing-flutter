@@ -312,5 +312,7 @@ class _BankCardEditState extends State<BankCardEdit> {
   void confirmPassword(String password) {}
 
   /// 忘记密码
-  void forgetPassword() {}
+  void forgetPassword() {
+    Get.toNamed<dynamic>(UserPageKeys.resetPaymentPassword);
+  }
 }

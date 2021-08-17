@@ -304,5 +304,9 @@ class MyProfit extends GetView<ProfitController> {
   void toSettlement() {}
 
   /// 操作
-  void actions(int index) {}
+  void actions(int index) {
+    if (index == 2) {
+      Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
+    }
+  }
 }

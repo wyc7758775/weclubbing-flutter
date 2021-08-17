@@ -16,7 +16,6 @@ class DSColors {
 
   DSColors._getInstance();
 
-
   ///
 
   static DSColors get singleton => _singleton;
@@ -73,6 +72,10 @@ class DSColors {
   ///
   static Color get blue =>
       !isDark() ? const Color(0xFF2196F3) : const Color(0xFF2196F3);
+
+  ///
+  static Color get color_728fc6 =>
+      !isDark() ? const Color(0xff728fc6) : const Color(0xff728fc6);
 
   ///
   static Color get lightBlue50 =>
@@ -147,11 +150,14 @@ class DSColors {
   static Color get green => !isDark() ? Colors.green : Colors.green;
 
   ///
-  static Color get color_F75171 => !isDark() ? const Color(0xFFF75171) : const Color(0xFFF75171);
+  static Color get color_F75171 =>
+      !isDark() ? const Color(0xFFF75171) : const Color(0xFFF75171);
 
   ///主题色（蓝色）
-  static Color get main_color_blue => !isDark() ? const Color(0xFF2E6DFF) : const Color(0xFF2E6DFF);
+  static Color get main_color_blue =>
+      !isDark() ? const Color(0xFF2E6DFF) : const Color(0xFF2E6DFF);
 
   ///页面背景颜色(灰色)
-  static Color get page_bg_color => !isDark() ? const Color(0xFFf8f8f8) : const Color(0xFFf8f8f8);
+  static Color get page_bg_color =>
+      !isDark() ? const Color(0xFFf8f8f8) : const Color(0xFFf8f8f8);
 }

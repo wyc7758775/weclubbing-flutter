@@ -49,6 +49,8 @@ class UserPageKeys {
   static const String editBankCard = "/editBankCard";
 
   /// 未审核金额/未到账金额
-  static const String unExamine = "/unExamineAmount";
+  static const String unExamineUnArrival = "/unExamineUnArrivalAmount";
 
+  /// 重置支付密码
+  static const String resetPaymentPassword = "/resetPaymentPassword";
 }
