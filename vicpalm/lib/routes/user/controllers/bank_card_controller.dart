@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 /// 控制器
-class BankCardController extends GetxController{
+class BankCardController extends GetxController with UserService {
   /// 构造
   BankCardController();
 
