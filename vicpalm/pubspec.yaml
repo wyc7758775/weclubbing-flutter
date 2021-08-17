@@ -101,6 +101,9 @@ flutter:
     - assets/images/emoji/
     - assets/images/ground/
     - assets/images/mainhome/
+    - assets/images/wallet/
+    - assets/images/wallet/bankCard/
+    - assets/images/wallet/bankCard/icon/
     - assets/
   fonts:
     - family: Iconfont
