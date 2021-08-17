@@ -75,4 +75,50 @@ class Util {
 
     return number.floor().toString();
   }
+
+  /// 元 -> 万 -> 百万 -> 千万 -> 亿
+  static Map<String, String> unitConvert(double watting) {
+    final List<String> moneyUnits = ["元", "万元", "亿元", "万亿"];
+    const int dividend = 10000;
+    double currentNum = watting;
+    String currentUnit = moneyUnits[0];
+
+    for (int i = 0; i < 4; i++) {
+      currentUnit = moneyUnits[i];
+
+      if (strNumSize(currentNum) < 5) {
+        break;
+      }
+
+      currentNum = currentNum / dividend;
+    }
+    final String currentNumString = currentNum.toString();
+
+    var a = currentNumString.split('.');
+    final String piToBefore = a[0];
+    String piToOver;
+
+    if (a[1].length > 1) {
+      piToOver = a[1].substring(0, 2);
+    } else {
+      piToOver = a[1];
+    }
+
+    final String moneyOfYuan = "$piToBefore.$piToOver";
+    return {'num': moneyOfYuan, 'unit': currentUnit};
+  }
+
+  /// 获取钱的位数
+  static int strNumSize(double watting) {
+    String filterWatting = watting.toString();
+    final int index = filterWatting.indexOf('.');
+
+    if (index != -1) {
+      filterWatting = filterWatting.substring(0, index);
+    }
+
+    final int length = filterWatting.length;
+
+    return length;
+  }
 }

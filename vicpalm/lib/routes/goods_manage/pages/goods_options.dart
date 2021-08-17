@@ -46,6 +46,12 @@ class GoodsOptionsWidget extends StatelessWidget {
         DSPopoverButton(
           allowClick: true,
           direction: DSPopoverDirection.top,
+          popoverBoxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 5.0,
+            )
+          ],
           popoverBuilder: (context) {
             void onPress(String key) {
               // ignore: avoid_print

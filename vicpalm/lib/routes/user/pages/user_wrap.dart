@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
@@ -53,6 +54,7 @@ class _UserWrapState extends State<UserWrap> {
                 showSafeArea: true,
                 toolbarInactiveTextColor: Colors.transparent,
                 toolbarInactiveIconColor: Colors.transparent,
+                toolbarActiveIconColor: Colors.transparent,
                 title: Obx(() => DSText(
                       data: _userController.currentMerchantInfo.name,
                     )),
@@ -206,13 +208,13 @@ class _UserWrapState extends State<UserWrap> {
         customChildren: Row(
           children: [
             IncomeItem(
-              contentText: _getWatting(),
-              unitText: '元',
+              contentText: _getWatting()['num'].toString(),
+              unitText: _getWatting()['unit'].toString(),
               contansText: '可提现金额',
             ),
             IncomeItem(
-              contentText: _getPending(),
-              unitText: '元',
+              contentText: _getPending()['num'].toString(),
+              unitText: _getPending()['unit'].toString(),
               contansText: '未审核金额',
             ),
             IncomeItem(
@@ -418,20 +420,17 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 获取可提现金额
-  String _getWatting() {
-    var watting = _userController.settlementEntity.waiting.toString();
-    var money =
-        "${watting.substring(0, watting.length - 2)}.${watting.substring(watting.length - 2)}";
-    return money;
+  Map<String, String> _getWatting() {
+    final double watting = _userController.settlementEntity.waiting.toDouble();
+
+    return Util.unitConvert(watting);
   }
 
   /// 获取审核中金额
-  String _getPending() {
-    int pending = _userController.settlementEntity.pending +
+  Map<String, String> _getPending() {
+    final int pending = _userController.settlementEntity.pending +
         _userController.settlementEntity.outstandingOrdersIncome;
-    var watting = pending.toString();
-    var money =
-        "${watting.substring(0, watting.length - 2)}.${watting.substring(watting.length - 2)}";
-    return money;
+    final double watting = pending.toDouble();
+    return Util.unitConvert(watting);
   }
 }
