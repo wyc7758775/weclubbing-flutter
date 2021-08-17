@@ -139,6 +139,8 @@ public class AliyunOssUpload extends AliyunOssWrapper {
 
                     Map<String, Object> data = new HashMap<>();
                     data.put("uploadId", uploadId);
+                    data.put("bucketName", bucketName);
+                    data.put("objectKey", objectKey);
                     data.put("eTag", res.getETag());
                     data.put("requestId", res.getRequestId());
                     data.put("serverReturnJsonString", res.getServerCallbackReturnBody());
@@ -315,6 +317,8 @@ public class AliyunOssUpload extends AliyunOssWrapper {
                       MultipartUploadRequest req, CompleteMultipartUploadResult res) {
                     Map<String, Object> data = new HashMap<>();
                     data.put("uploadId", uploadId);
+                    data.put("bucketName", bucketName);
+                    data.put("objectKey", objectKey);
                     data.put("eTag", res.getETag());
                     data.put("requestId", res.getRequestId());
                     data.put("serverReturnJsonString", res.getServerCallbackReturnBody());

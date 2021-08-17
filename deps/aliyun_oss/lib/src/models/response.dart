@@ -1,4 +1,6 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:aliyun_oss/src/tools/extension.dart';
+import 'package:aliyun_oss/src/tools/log.dart';
 
 /// 基础返回类
 class AliyunOssBaseResponse {
@@ -20,6 +22,12 @@ class AliyunOssBaseResponse {
 
   /// 序列化为 [Map]
   Map<String, dynamic> toJson() => <String, dynamic>{'uploadId': uploadId};
+
+  /// 打印
+  void debugLog() => AliyunOssLog.v('AliyunOssBaseResponse: ${toString()}');
+
+  @override
+  String toString() => toJson().toString();
 }
 
 /// 上传中回调结果
@@ -55,6 +63,14 @@ class AliyunOssOnUploadingResponse extends AliyunOssBaseResponse {
     data['totalBytesExpectedToSend'] = totalBytesExpectedToSend;
     return data;
   }
+
+  /// 打印
+  @override
+  void debugLog() =>
+      AliyunOssLog.v('AliyunOssOnUploadingResponse: ${toString()}');
+
+  @override
+  String toString() => toJson().toString();
 }
 
 /// 上传结束回调结果
@@ -62,10 +78,22 @@ class AliyunOssOnUploadedResponse extends AliyunOssBaseResponse {
   /// 构造
   const AliyunOssOnUploadedResponse({
     required String uploadId,
+    required this.bucketName,
+    required this.objectKey,
+    this.remoteUrl,
     this.eTag,
     this.requestId,
     this.serverReturnJsonString,
   }) : super(uploadId: uploadId);
+
+  /// 仓库名称
+  final String bucketName;
+
+  /// 上传后的文件名称（及后缀）
+  final String objectKey;
+
+  /// 远端链接
+  final String? remoteUrl;
 
   /// 可忽略
   final String? eTag;
@@ -78,9 +106,18 @@ class AliyunOssOnUploadedResponse extends AliyunOssBaseResponse {
 
   /// 序列化
   factory AliyunOssOnUploadedResponse.fromJson(Map<String, dynamic>? map) {
-    if (map == null) return const AliyunOssOnUploadedResponse(uploadId: '');
+    if (map == null) {
+      return const AliyunOssOnUploadedResponse(
+          uploadId: '', bucketName: '', objectKey: '');
+    }
+    final _uploadId = map.stringValue('uploadId') ?? '';
+    final _bucketName = map.stringValue('bucketName') ?? '';
+    final _objectKey = map.stringValue('objectKey') ?? '';
     return AliyunOssOnUploadedResponse(
-      uploadId: map.stringValue('uploadId') ?? '',
+      uploadId: _uploadId,
+      bucketName: _bucketName,
+      objectKey: _objectKey,
+      remoteUrl: AliyunOssClient().getRemoteUrl(_bucketName, _objectKey),
       eTag: map.stringValue('eTag'),
       requestId: map.stringValue('requestId'),
       serverReturnJsonString: map.stringValue('serverReturnJsonString'),
@@ -92,10 +129,21 @@ class AliyunOssOnUploadedResponse extends AliyunOssBaseResponse {
   Map<String, dynamic> toJson() {
     final data = super.toJson();
     data['eTag'] = eTag;
+    data['bucketName'] = bucketName;
+    data['objectKey'] = objectKey;
+    data['remoteUrl'] = remoteUrl;
     data['requestId'] = requestId;
     data['serverReturnJsonString'] = serverReturnJsonString;
     return data;
   }
+
+  /// 打印
+  @override
+  void debugLog() =>
+      AliyunOssLog.v('AliyunOssOnUploadedResponse: ${toString()}');
+
+  @override
+  String toString() => toJson().toString();
 }
 
 /// 分片上传中回调结果
@@ -145,6 +193,14 @@ class AliyunOssOnMultipartUploadingResponse
     data['partNumber'] = partNumber;
     return data;
   }
+
+  /// 打印
+  @override
+  void debugLog() =>
+      AliyunOssLog.v('AliyunOssOnMultipartUploadingResponse: ${toString()}');
+
+  @override
+  String toString() => toJson().toString();
 }
 
 /// 分片上传结束回调结果
@@ -152,12 +208,18 @@ class AliyunOssOnMultipartUploadedResponse extends AliyunOssOnUploadedResponse {
   /// 构造
   const AliyunOssOnMultipartUploadedResponse({
     required String uploadId,
+    required String bucketName,
+    required String objectKey,
+    String? remoteUrl,
     String? eTag,
     String? requestId,
     String? serverReturnJsonString,
     this.partCount = 2,
   }) : super(
           uploadId: uploadId,
+          bucketName: bucketName,
+          objectKey: objectKey,
+          remoteUrl: remoteUrl,
           eTag: eTag,
           requestId: requestId,
           serverReturnJsonString: serverReturnJsonString,
@@ -170,10 +232,17 @@ class AliyunOssOnMultipartUploadedResponse extends AliyunOssOnUploadedResponse {
   factory AliyunOssOnMultipartUploadedResponse.fromJson(
       Map<String, dynamic>? map) {
     if (map == null) {
-      return const AliyunOssOnMultipartUploadedResponse(uploadId: '');
+      return const AliyunOssOnMultipartUploadedResponse(
+          uploadId: '', bucketName: '', objectKey: '');
     }
+    final _uploadId = map.stringValue('uploadId') ?? '';
+    final _bucketName = map.stringValue('bucketName') ?? '';
+    final _objectKey = map.stringValue('objectKey') ?? '';
     return AliyunOssOnMultipartUploadedResponse(
-      uploadId: map.stringValue('uploadId') ?? '',
+      uploadId: _uploadId,
+      bucketName: _bucketName,
+      objectKey: _objectKey,
+      remoteUrl: AliyunOssClient().getRemoteUrl(_bucketName, _objectKey),
       eTag: map.stringValue('eTag'),
       requestId: map.stringValue('requestId'),
       serverReturnJsonString: map.stringValue('serverReturnJsonString'),
@@ -191,4 +260,12 @@ class AliyunOssOnMultipartUploadedResponse extends AliyunOssOnUploadedResponse {
     data['partCount'] = partCount;
     return data;
   }
+
+  /// 打印
+  @override
+  void debugLog() =>
+      AliyunOssLog.v('AliyunOssOnMultipartUploadedResponse: ${toString()}');
+
+  @override
+  String toString() => toJson().toString();
 }
