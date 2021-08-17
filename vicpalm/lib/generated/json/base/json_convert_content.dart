@@ -139,6 +139,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_r
 import 'package:com_weclubbing_vicpalm/generated/json/get_goods_spec_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/company_goods_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/bankcard_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/bankcard_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/models/shares_partner_details_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/shares_partner_details_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
@@ -577,6 +579,8 @@ class JsonConvert<T> {
 				return companyGoodsListProductFromJson(data as CompanyGoodsListProduct, json) as T;
 			case CompanyGoodsListMerchant:
 				return companyGoodsListMerchantFromJson(data as CompanyGoodsListMerchant, json) as T;
+			case BankcardEntity:
+				return bankcardEntityFromJson(data as BankcardEntity, json) as T;
 			case SharesPartnerDetailsModelEntity:
 				return sharesPartnerDetailsModelEntityFromJson(data as SharesPartnerDetailsModelEntity, json) as T;
 			case SharesPartnerDetailsModelIncomeList:
@@ -1038,6 +1042,8 @@ class JsonConvert<T> {
 				return companyGoodsListProductToJson(data as CompanyGoodsListProduct);
 			case CompanyGoodsListMerchant:
 				return companyGoodsListMerchantToJson(data as CompanyGoodsListMerchant);
+			case BankcardEntity:
+				return bankcardEntityToJson(data as BankcardEntity);
 			case SharesPartnerDetailsModelEntity:
 				return sharesPartnerDetailsModelEntityToJson(data as SharesPartnerDetailsModelEntity);
 			case SharesPartnerDetailsModelIncomeList:
@@ -1705,6 +1711,9 @@ class JsonConvert<T> {
 		}
 		if(type == (CompanyGoodsListMerchant).toString()){
 			return CompanyGoodsListMerchant().fromJson(json);
+		}
+		if(type == (BankcardEntity).toString()){
+			return BankcardEntity().fromJson(json);
 		}
 		if(type == (SharesPartnerDetailsModelEntity).toString()){
 			return SharesPartnerDetailsModelEntity().fromJson(json);
@@ -2395,6 +2404,9 @@ class JsonConvert<T> {
 		}
 		if(<CompanyGoodsListMerchant>[] is M){
 			return data.map<CompanyGoodsListMerchant>((e) => CompanyGoodsListMerchant().fromJson(e)).toList() as M;
+		}
+		if(<BankcardEntity>[] is M){
+			return data.map<BankcardEntity>((e) => BankcardEntity().fromJson(e)).toList() as M;
 		}
 		if(<SharesPartnerDetailsModelEntity>[] is M){
 			return data.map<SharesPartnerDetailsModelEntity>((e) => SharesPartnerDetailsModelEntity().fromJson(e)).toList() as M;

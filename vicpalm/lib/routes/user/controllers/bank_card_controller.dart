@@ -1,5 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bank_card_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 /// 控制器
@@ -8,7 +8,7 @@ class BankCardController extends GetxController with UserService {
   BankCardController();
 
   /// 银行卡列表
-  final dataList = <BankCardInfo>[].obs;
+  final dataList = <BankcardEntity>[].obs;
 
   /// 初始化
   @override
@@ -18,7 +18,9 @@ class BankCardController extends GetxController with UserService {
   }
 
   /// 获取卡列表
-  Future<void> getBankCardList() async {}
+  Future<void> getBankCardList() async {
+    getBankcardList();
+  }
 
   /// 获取卡详情
   void getBankCardDetails(String cardId) {}

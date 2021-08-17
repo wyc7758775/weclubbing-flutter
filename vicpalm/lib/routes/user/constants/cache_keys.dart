@@ -8,4 +8,7 @@ class UserCacheKeys {
 
   /// 工作台路由跳转入口显隐权限
   static const String userAutoCacheKey = 'USER_AUTO_CACHE_KEY';
+
+  /// 收益缓存字段
+  static const String userSettlementEntity = 'USER_SETTLEMENT_ENTITY_KEY';
 }

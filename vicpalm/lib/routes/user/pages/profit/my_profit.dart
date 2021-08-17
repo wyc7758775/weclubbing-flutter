@@ -22,6 +22,7 @@ class MyProfit extends GetView<ProfitController> {
 
   @override
   Widget build(BuildContext context) {
+    controller.onInit();
     return PageWidget(
         titleLabel: "我的收益",
         appBarColor: DSColors.white,
