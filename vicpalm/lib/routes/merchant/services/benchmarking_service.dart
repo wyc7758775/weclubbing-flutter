@@ -7,12 +7,15 @@ mixin BenchmarkingService {
   final _benchmarkingRepository = BenchmarkingRepository();
 
   ///获取标杆商家列表
-  Future<List<BenchmarkEntity>> getBenchmark() async {
+  Future<List<BenchmarkEntity>> getBenchmark(
+      {int? sort, String? keyword, String? tagCode}) async {
     List<BenchmarkEntity> list = [];
     try {
       final _result = await _benchmarkingRepository.getBenchmark(
         recommendType: "benchmarking",
-        orderBy: "time",
+        orderBy: sort == 1 ? "time" : "distance",
+        filter: keyword,
+        tagCode: tagCode,
       );
       if (_result.result && _result.data != null) {
         list = _result.data!;

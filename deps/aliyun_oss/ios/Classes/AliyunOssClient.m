@@ -17,20 +17,13 @@ static AliyunOssClient* instance = nil;
 	return instance;
 }
 
-+(id) allocWithZone:(struct _NSZone*)zone
-{
-	static dispatch_once_t onceToken;
-	dispatch_once(&onceToken, ^{
-		instance = [super allocWithZone:zone];
-	});    return instance;
-}
-
 #pragma mark - FlutterPlugin
 
 - (instancetype)initWithChannelName:(NSString *)aChannelName
         registrar:(NSObject<FlutterPluginRegistrar>*)registrar {
 	if(self = [super initWithChannelName:aChannelName
 	           registrar:registrar]) {
+		[self registerManagers];
 	}
 	return self;
 }
@@ -57,7 +50,7 @@ static AliyunOssClient* instance = nil;
 #pragma mark - Actions
 
 - (void)enableLog:(FlutterMethodCall*)call result:(FlutterResult)result {
-    __weak typeof(self) weakSelf = self;
+	__weak typeof(self) weakSelf = self;
 
 	BOOL enable = [call.arguments[@"enable"] boolValue];
 
@@ -91,8 +84,6 @@ static AliyunOssClient* instance = nil;
 	conf.timeoutIntervalForRequest = timeoutIntervalForRequest; // 网络请求的超时时间 30
 	conf.timeoutIntervalForResource = timeoutIntervalForResource; // 允许资源传输的最长时间 24 * 60 * 60
 	self.client = [[OSSClient alloc] initWithEndpoint:endpoint credentialProvider:credential clientConfiguration:conf];
-
-	[self registerManagers];
 
 	[weakSelf wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyInit
