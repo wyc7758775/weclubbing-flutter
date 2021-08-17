@@ -33,7 +33,8 @@ class BankCardList extends GetView<BankCardController> {
                 itemBuilder: (BuildContext context, int index) {
                   return Column(
                     children: [
-                      const BankCardItem(),
+                      DSTouchable(
+                          onPress: toCardDetails, child: const BankCardItem()),
                       if (index == 10 - 1)
                         DSTouchable(
                           onPress: toAddBankCard,
@@ -96,6 +97,11 @@ class BankCardList extends GetView<BankCardController> {
             ),
           ),
         ));
+  }
+
+  /// 跳转详情
+  void toCardDetails() {
+    Get.toNamed<dynamic>(UserPageKeys.bankCardDetails);
   }
 
   /// 刷新
