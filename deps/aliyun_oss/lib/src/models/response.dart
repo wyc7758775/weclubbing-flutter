@@ -27,13 +27,9 @@ class AliyunOssOnUploadingResponse extends AliyunOssBaseResponse {
   /// 构造
   const AliyunOssOnUploadingResponse({
     required String uploadId,
-    this.bytesSent = 0,
     this.totalByteSent = 0,
     this.totalBytesExpectedToSend = 0,
   }) : super(uploadId: uploadId);
-
-  /// 当前回调上传的文件大小（可忽略）
-  final int bytesSent;
 
   /// 已上传文件大小
   final int totalByteSent;
@@ -46,7 +42,6 @@ class AliyunOssOnUploadingResponse extends AliyunOssBaseResponse {
     if (map == null) return const AliyunOssOnUploadingResponse(uploadId: '');
     return AliyunOssOnUploadingResponse(
       uploadId: map.stringValue('uploadId') ?? '',
-      bytesSent: map.intValue('bytesSent') ?? 0,
       totalByteSent: map.intValue('totalByteSent') ?? 0,
       totalBytesExpectedToSend: map.intValue('totalBytesExpectedToSend') ?? 0,
     );
@@ -56,7 +51,6 @@ class AliyunOssOnUploadingResponse extends AliyunOssBaseResponse {
   @override
   Map<String, dynamic> toJson() {
     final data = super.toJson();
-    data['bytesSent'] = bytesSent;
     data['totalByteSent'] = totalByteSent;
     data['totalBytesExpectedToSend'] = totalBytesExpectedToSend;
     return data;
@@ -110,14 +104,12 @@ class AliyunOssOnMultipartUploadingResponse
   /// 构造
   const AliyunOssOnMultipartUploadingResponse({
     required String uploadId,
-    int bytesSent = 0,
     int totalByteSent = 0,
     int totalBytesExpectedToSend = 0,
     this.partCount = 2,
     this.partNumber = 1,
   }) : super(
           uploadId: uploadId,
-          bytesSent: bytesSent,
           totalByteSent: totalByteSent,
           totalBytesExpectedToSend: totalBytesExpectedToSend,
         );
@@ -136,7 +128,6 @@ class AliyunOssOnMultipartUploadingResponse
     }
     return AliyunOssOnMultipartUploadingResponse(
       uploadId: map.stringValue('uploadId') ?? '',
-      bytesSent: map.intValue('bytesSent') ?? 0,
       totalByteSent: map.intValue('totalByteSent') ?? 0,
       totalBytesExpectedToSend: map.intValue('totalBytesExpectedToSend') ?? 0,
       partCount: map.intValue('partCount') ?? 2,
@@ -148,7 +139,6 @@ class AliyunOssOnMultipartUploadingResponse
   @override
   Map<String, dynamic> toJson() {
     final data = super.toJson();
-    data['bytesSent'] = bytesSent;
     data['totalByteSent'] = totalByteSent;
     data['totalBytesExpectedToSend'] = totalBytesExpectedToSend;
     data['partCount'] = partCount;

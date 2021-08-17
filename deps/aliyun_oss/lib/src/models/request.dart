@@ -62,6 +62,7 @@ class AliyunOssInitRequest {
     required this.serverUrl,
     required this.endpoint,
     this.maxRetryCount = 3,
+    this.maxConcurrentRequestCount = 5,
     this.timeoutIntervalForRequest = 30,
     this.timeoutIntervalForResource = 24 * 60 * 60,
   });
@@ -75,6 +76,9 @@ class AliyunOssInitRequest {
   /// 最大重试次数
   final int maxRetryCount;
 
+  /// 最大并发数量
+  final int maxConcurrentRequestCount;
+
   /// 网络请求的超时时间
   final int timeoutIntervalForRequest;
 
@@ -82,11 +86,11 @@ class AliyunOssInitRequest {
   final int timeoutIntervalForResource;
 
   /// 序列化为 [Map]
-  Map<String, dynamic> toJson() =>
-      <String, dynamic>{
+  Map<String, dynamic> toJson() => <String, dynamic>{
         'serverUrl': serverUrl,
         'endpoint': endpoint,
         'maxRetryCount': maxRetryCount,
+        'maxConcurrentRequestCount': maxConcurrentRequestCount,
         'timeoutIntervalForRequest': timeoutIntervalForRequest,
         'timeoutIntervalForResource': timeoutIntervalForResource,
       };

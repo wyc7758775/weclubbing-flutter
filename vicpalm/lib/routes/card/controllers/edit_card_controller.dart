@@ -202,29 +202,29 @@ class EditCardController extends GetxController {
       // _assetEntity(entity);
       await entity.originFile.then(
         (value) async {
-          try {
-            AliyunOssUpload().upload(AliyunOssUploadRequest(
-              bucketName: 'test',
-              filePath: value.toString(),
-              uploadId: DateTime.now().millisecondsSinceEpoch.toString(),
-              objectKey:
-                  "${_otherCardDetailsController.otherCardDetails.cardDetails?.id}_${DateTime.now().millisecondsSinceEpoch}.png",
-            ));
-          } catch (error, stackTrace) {
-            Logger().debug(
-              'createOssStsUploadWithFile',
-              error: error,
-              stackTrace: stackTrace,
-            );
-          }
+          // try {
+          //   AliyunOssUpload().upload(AliyunOssUploadRequest(
+          //     bucketName: 'test',
+          //     filePath: value.toString(),
+          //     uploadId: DateTime.now().millisecondsSinceEpoch.toString(),
+          //     objectKey:
+          //         "${_otherCardDetailsController.otherCardDetails.cardDetails?.id}_${DateTime.now().millisecondsSinceEpoch}.png",
+          //   ));
+          // } catch (error, stackTrace) {
+          //   Logger().debug(
+          //     'createOssStsUploadWithFile',
+          //     error: error,
+          //     stackTrace: stackTrace,
+          //   );
+          // }
 
           /// 单文件上传
-          // await AliyunOssUpload().upload(AliyunOssUploadRequest(
-          //   uploadId: '123456',
-          //   bucketName: 'weclubbing',
-          //   objectKey: 'test.png',
-          //   filePath: value?.path ?? '',
-          // ));
+          await AliyunOssUpload().upload(AliyunOssUploadRequest(
+            uploadId: '123456',
+            bucketName: 'weclubbing',
+            objectKey: 'test.png',
+            filePath: value?.path ?? '',
+          ));
 
           /// 分片上传
           // final _uploadId = await AliyunOssUpload()

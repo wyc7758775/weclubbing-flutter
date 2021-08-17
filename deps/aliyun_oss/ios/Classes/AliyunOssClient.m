@@ -72,6 +72,7 @@ static AliyunOssClient* instance = nil;
 	NSString *serverUrl = call.arguments[@"serverUrl"];
 	NSString *endpoint = call.arguments[@"endpoint"];
 	int maxRetryCount = [call.arguments[@"maxRetryCount"] intValue];
+    int maxConcurrentRequestCount = [call.arguments[@"maxConcurrentRequestCount"] intValue];
 	int timeoutIntervalForRequest = [call.arguments[@"timeoutIntervalForRequest"] intValue];
 	int timeoutIntervalForResource = [call.arguments[@"timeoutIntervalForResource"] intValue];
 
@@ -81,6 +82,7 @@ static AliyunOssClient* instance = nil;
 	// 配置
 	OSSClientConfiguration * conf = [OSSClientConfiguration new];
 	conf.maxRetryCount = maxRetryCount; // 网络请求遇到异常失败后的重试次数 3
+    conf.maxConcurrentRequestCount = maxConcurrentRequestCount; // 最大并发请求数 5
 	conf.timeoutIntervalForRequest = timeoutIntervalForRequest; // 网络请求的超时时间 30
 	conf.timeoutIntervalForResource = timeoutIntervalForResource; // 允许资源传输的最长时间 24 * 60 * 60
 	self.client = [[OSSClient alloc] initWithEndpoint:endpoint credentialProvider:credential clientConfiguration:conf];

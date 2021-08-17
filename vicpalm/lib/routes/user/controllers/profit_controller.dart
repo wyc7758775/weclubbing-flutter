@@ -1,16 +1,33 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 /// 控制器
-class ProfitController extends GetxController {
+class ProfitController extends GetxController with UserService {
   /// 构造
   ProfitController();
+
+  /// 我的收益实体
+  final _settlementEntity = SettlementEntity().obs;
+
+  /// 我的收益实体
+  SettlementEntity get settlementEntity => _settlementEntity.value;
+
+  /// 我的收益实体
+  set settlementEntity(SettlementEntity settlementEntity) {
+    _settlementEntity(settlementEntity);
+  }
 
   /// 初始化
   @override
   void onInit() {
     super.onInit();
+    getUserMoney();
+  }
+
+  /// 获取用户收益金额
+  Future<void> getUserMoney() async {
+    final _result = await getSettlementSum();
+    _settlementEntity(_result);
   }
 
   /// 获取未审核金额数据

@@ -18,6 +18,7 @@ class BankCardList extends GetView<BankCardController> {
 
   @override
   Widget build(BuildContext context) {
+    controller.onInit();
     return PageWidget(
         titleLabel: "银行卡",
         titleStyle: TextStyle(color: DSColors.black),
