@@ -1,6 +1,6 @@
 ---
 dependencies:
-  aliyun_oss: 
+  aliyun_oss:
     path: ../deps/aliyun_oss
   amap_flutter_location: ^2.0.0
   amap_flutter_map: ^2.0.1
