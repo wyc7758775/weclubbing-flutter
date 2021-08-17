@@ -26,4 +26,13 @@ class GoodsManageCopywriting {
 
   /// 名片商品
   static const String inrewardText = '名片商品';
+
+  /// 优惠金额暂未字符串
+  static const String discountPlaceholdText = '用户分享商品后购买获得的优惠';
+
+  ///
+  static const String goodsTitlePlaceholdText = '例如：韩版复古皮鞋，新潮时尚款';
+
+  ///
+  static const String goodsDesPlaceholdText = '例如：商品的详情说明（选填）';
 }
