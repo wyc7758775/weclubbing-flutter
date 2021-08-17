@@ -20,4 +20,37 @@ class UserPageKeys {
 
   /// 浏览记录
   static const String browseRecordsPage = "/browseRecordsPage";
+
+  /// 我的收益
+  static const String myProfit = "/myProfit";
+
+  /// 收支记录
+  static const String incomeExpensesRecords = "/incomeExpensesRecords";
+
+  /// 提现记录
+  static const String withdrawalRecords = "/withdrawalRecords";
+
+  /// 身份认证
+  static const String identityAuthentication = "/identityAuthentication";
+
+  /// 支付设置
+  static const String paymentSetting = "/paymentSetting";
+
+  /// 结算提现
+  static const String settlement = "/settlement";
+
+  /// 银行卡列表
+  static const String bankCardList = "/bankCardList";
+
+  /// 银行卡详情
+  static const String bankCardDetails = "/bankCardDetails";
+
+  /// 银行卡编辑
+  static const String editBankCard = "/editBankCard";
+
+  /// 未审核金额/未到账金额
+  static const String unExamineUnArrival = "/unExamineUnArrivalAmount";
+
+  /// 重置支付密码
+  static const String resetPaymentPassword = "/resetPaymentPassword";
 }

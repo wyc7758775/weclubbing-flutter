@@ -79,7 +79,6 @@ static NSMutableDictionary *requests;
 	request.uploadProgress = ^(int64_t bytesSent, int64_t totalByteSent, int64_t totalBytesExpectedToSend) {
 		NSDictionary *arguments = @{
 			@"uploadId": uploadId,
-			@"bytesSent": @(bytesSent),
 			@"totalByteSent": @(totalByteSent),
 			@"totalBytesExpectedToSend": @(totalBytesExpectedToSend)
 		};
@@ -91,7 +90,6 @@ static NSMutableDictionary *requests;
 //    request.uploadRetryCallback = ^(int64_t bytesSent, int64_t totalByteSent, int64_t totalBytesExpectedToSend) {
 //        NSDictionary *arguments = @{
 //            @"uploadId": uploadId,
-//            @"bytesSent": @(bytesSent),
 //            @"totalByteSent": @(totalByteSent),
 //            @"totalBytesExpectedToSend": @(totalBytesExpectedToSend)
 //        };
@@ -154,6 +152,10 @@ static NSMutableDictionary *requests;
 
 - (void)cancelUpload:(FlutterMethodCall *)call result:(FlutterResult)result {
 	__weak typeof(self) weakSelf = self;
+
+	if (![AliyunOssClient.getInstance checkInit:AliyunOssMethodKeyInitMultipartUpload result:result]) {
+		return;
+	}
 
 	NSString *uploadId = call.arguments[@"uploadId"];
 	if (uploadId) {
@@ -249,7 +251,6 @@ static NSMutableDictionary *requests;
 		                @"uploadId": uploadId,
 		                @"partCount": @(partCount),
 		                @"partNumber": @(i),
-		                @"bytesSent": @(bytesSent),
 		                @"totalByteSent": @(totalByteSent),
 		                @"totalBytesExpectedToSend": @(totalBytesExpectedToSend)
 			};

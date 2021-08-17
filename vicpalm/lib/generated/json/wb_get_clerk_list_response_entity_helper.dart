@@ -1,7 +1,4 @@
 import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
-
-wbGetClerkListResponseDataFromJson(
     WbGetClerkListResponseData data, Map<String, dynamic> json) {
   if (json['merchantCode'] != null) {
     data.merchantCode = json['merchantCode'].toString();
@@ -65,26 +62,5 @@ wbGetClerkListResponseDataFromJson(
         .map((v) => WbGetMerchantClerkListResponseData().fromJson(v))
         .toList();
   }
-  return data;
-}
-
-Map<String, dynamic> wbGetClerkListResponseDataToJson(
-    WbGetClerkListResponseData entity) {
-  final Map<String, dynamic> data = new Map<String, dynamic>();
-  data['merchantCode'] = entity.merchantCode;
-  data['merchantStatus'] = entity.merchantStatus;
-  data['role'] = entity.role;
-  data['memberCount'] = entity.memberCount;
-  data['name'] = entity.name;
-  data['clerkId'] = entity.clerkId;
-  data['merchantHidden'] = entity.merchantHidden;
-  data['position'] = entity.position;
-  data['merchantType'] = entity.merchantType;
-  data['merchantHeadimg'] = entity.merchantHeadimg;
-  data['status'] = entity.status;
-  data['merchantName'] = entity.merchantName;
-  data['groupIds'] = entity.groupIds;
-  data['getMerchantClerkListVersion'] = entity.getMerchantClerkListVersion;
-  data['members'] = entity.members?.map((v) => v.toJson())?.toList();
   return data;
 }

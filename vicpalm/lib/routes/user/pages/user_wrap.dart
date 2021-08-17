@@ -204,16 +204,20 @@ class _UserWrapState extends State<UserWrap> {
         title: '我的收益',
         subName: '进入收益',
         customChildren: Row(
-          children: const [
+          children: [
             IncomeItem(
-              unitText: '万',
+              contentText: _getWatting(),
+              unitText: '元',
               contansText: '可提现金额',
             ),
             IncomeItem(
+              contentText: _getPending(),
               unitText: '元',
               contansText: '未审核金额',
             ),
             IncomeItem(
+              contentText:
+                  _userController.settlementEntity.merchantBankCard.toString(),
               unitText: '',
               contansText: '银行卡',
             ),
@@ -411,5 +415,23 @@ class _UserWrapState extends State<UserWrap> {
             width: 343, height: 60),
       ),
     );
+  }
+
+  /// 获取可提现金额
+  String _getWatting() {
+    var watting = _userController.settlementEntity.waiting.toString();
+    var money =
+        "${watting.substring(0, watting.length - 2)}.${watting.substring(watting.length - 2)}";
+    return money;
+  }
+
+  /// 获取审核中金额
+  String _getPending() {
+    int pending = _userController.settlementEntity.pending +
+        _userController.settlementEntity.outstandingOrdersIncome;
+    var watting = pending.toString();
+    var money =
+        "${watting.substring(0, watting.length - 2)}.${watting.substring(watting.length - 2)}";
+    return money;
   }
 }

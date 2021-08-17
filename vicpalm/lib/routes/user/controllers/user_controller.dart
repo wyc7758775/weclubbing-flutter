@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/widgets.dart';
 
@@ -27,6 +28,7 @@ class UserController extends GetxController with UserService {
           CheckInSt: userInfo.merchants?[0].checkInST);
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
+      getUserMoney();
     }
   }
 
@@ -39,6 +41,17 @@ class UserController extends GetxController with UserService {
   /// 0：工作台，1：购物环境
   set userRole(int value) {
     _userRole(value);
+  }
+
+  /// 我的收益实体
+  final _settlementEntity = SettlementEntity().obs;
+
+  /// 我的收益实体
+  SettlementEntity get settlementEntity => _settlementEntity.value;
+
+  /// 我的收益实体
+  set settlementEntity(SettlementEntity settlementEntity) {
+    _settlementEntity(settlementEntity);
   }
 
   /// 滑动构造函数实例化
@@ -266,6 +279,12 @@ class UserController extends GetxController with UserService {
         type: 'merchant',
         userId: userInfo.id.toString());
     _managementSasData(_result);
+  }
+
+  /// 获取用户收益金额
+  Future<void> getUserMoney() async {
+    final _result = await getSettlementSum();
+    _settlementEntity(_result);
   }
 
   /// 用户 id

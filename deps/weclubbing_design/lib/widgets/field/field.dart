@@ -45,6 +45,7 @@ class DSField extends StatefulWidget {
     this.rightWidget,
     this.change,
     this.showMax = false,
+    this.keyboarType,
     this.codeClick,
     this.controller,
   }) : super(key: key) {
@@ -53,9 +54,10 @@ class DSField extends StatefulWidget {
 
   DSField.input({
     this.title,
+    this.textAlign = TextAlign.start,
     this.value,
     this.hint,
-    this.maxLine = 4,
+    this.maxLine = 1,
     this.keyName,
     this.maxLength = 500,
     this.focusNode,
@@ -63,6 +65,7 @@ class DSField extends StatefulWidget {
     this.isRequired = false,
     this.change,
     this.showMax = false,
+    this.keyboarType,
     this.controller,
   }) {
     focusNode ??= FocusNode();
@@ -71,6 +74,7 @@ class DSField extends StatefulWidget {
 
   /// 文本域
   DSField.area({
+    this.textAlign = TextAlign.start,
     this.title,
     this.value,
     this.hint,
@@ -83,6 +87,7 @@ class DSField extends StatefulWidget {
     this.change,
     this.showMax = false,
     this.controller,
+    this.keyboarType,
   }) {
     focusNode ??= FocusNode();
     type = DSFieldType.area;
@@ -119,6 +124,12 @@ class DSField extends StatefulWidget {
 
   /// 文本框控制器
   TextEditingController? controller;
+
+  /// 键盘类型
+  TextInputType? keyboarType;
+
+  /// 对齐方式
+  TextAlign? textAlign;
 
   /// 标题
   String? title;
@@ -197,7 +208,6 @@ class _DSFieldState extends State<DSField> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     controller = widget.controller ?? TextEditingController();
@@ -236,6 +246,9 @@ class _DSFieldState extends State<DSField> {
   void setValue() {
     if (fieldHeight != 0) {
       controller.text = widget.value ?? "";
+      controller.selection = TextSelection.fromPosition(TextPosition(
+          affinity: TextAffinity.downstream,
+          offset: controller.text.length));
     } else {
       Future.delayed(const Duration(microseconds: 100), () {
         setValue();
@@ -285,7 +298,7 @@ class _DSFieldState extends State<DSField> {
               constraints: BoxConstraints(
                   minHeight: widget.type == DSFieldType.area
                       ? 0
-                      : math.max(titleHeight, fieldHeight)),
+                      : (widget.showMax! || widget.showError!) ? math.max(titleHeight, fieldHeight) : 0) ,
               width: fieldThemeData.titleWidth,
               child: Wrap(
                 children: [
@@ -307,7 +320,7 @@ class _DSFieldState extends State<DSField> {
               padding: EdgeInsets.all(widget.type == DSFieldType.area
                   ? fieldThemeData.areaPadding!
                   : 0),
-              constraints: BoxConstraints(minHeight: titleHeight),
+              constraints: BoxConstraints(minHeight: (widget.showMax! || widget.showError!) ? titleHeight : 0),
               decoration: widget.type == DSFieldType.area
                   ? BoxDecoration(
                       color: fieldThemeData.areaColor,
@@ -323,6 +336,8 @@ class _DSFieldState extends State<DSField> {
                     children: [
                       Expanded(
                         child: TextField(
+                          textAlign: widget.textAlign??TextAlign.start,
+                          keyboardType: widget.keyboarType ?? TextInputType.text,
                           focusNode: widget.focusNode,
                           controller: controller,
                           key: fieldKey,
@@ -351,13 +366,16 @@ class _DSFieldState extends State<DSField> {
                       ),
                     ],
                   ),
+
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      showError(fieldThemeData),
-                      showMax(fieldThemeData)
-                    ],
-                  )
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        if(widget.showError!)
+                          showError(fieldThemeData),
+                        if(widget.showMax!)
+                          showMax(fieldThemeData)
+                      ],
+                  ),
                 ],
               ),
             ),
@@ -461,6 +479,7 @@ class _DSFieldState extends State<DSField> {
             ),
           Expanded(
             child: TextField(
+              keyboardType: widget.keyboarType ?? TextInputType.text,
               focusNode: widget.focusNode,
               controller: controller,
               key: fieldKey,
