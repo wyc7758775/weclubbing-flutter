@@ -19,6 +19,14 @@ class AliyunOssClient {
   /// 单例
   static AliyunOssClient? _singleton;
 
+  /// 初始化设置
+  AliyunOssInitRequest? get initOptions => _initOptions;
+  AliyunOssInitRequest? _initOptions;
+
+  /// 是否已初始化
+  bool get isInit => _isInit && initOptions != null && initOptions != null;
+  bool _isInit = false;
+
   /// 单例
   factory AliyunOssClient() {
     _singleton ??= AliyunOssClient._();
@@ -51,6 +59,37 @@ class AliyunOssClient {
         AliyunOssMethod.init, request.toJson());
     AliyunOssLog.v('init result: $_result');
     AliyunOssError.hasErrorFromResult(_result);
+    _initOptions = request;
+    _isInit = true;
     return true;
+  }
+
+  /// 工具函数
+  String getRemoteUrl(
+    String bucketName,
+    String objectKey,
+  ) {
+    assert(isInit);
+    final _endpoint = initOptions!.endpoint;
+    String _result = '';
+    List<String> _endpointArr = [];
+    if (_endpoint.startsWith('http://')) {
+      _endpointArr = _endpoint.split('http://');
+      _endpointArr.removeAt(0);
+      _endpointArr.insert(0, '$bucketName.');
+      _endpointArr.add('/$objectKey');
+      _result = 'http://${_endpointArr.join().replaceAll('//', '/')}';
+    } else if (_endpoint.startsWith('https://')) {
+      _endpointArr = _endpoint.split('https://');
+      _endpointArr.removeAt(0);
+      _endpointArr.insert(0, '$bucketName.');
+      _endpointArr.add('/$objectKey');
+      _result = 'https://${_endpointArr.join().replaceAll('//', '/')}';
+    } else {
+      _endpointArr.insert(0, '$bucketName.');
+      _endpointArr.add('/$objectKey');
+      _result = 'https://${_endpointArr.join().replaceAll('//', '/')}';
+    }
+    return _result;
   }
 }
