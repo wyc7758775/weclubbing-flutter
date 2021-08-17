@@ -3,6 +3,12 @@ class GoodsManagePageKeys {
   /// 商品管理
   static const String goodsMange = '/goodsMange';
 
+  /// 编辑商品选择玩法
+  static const String goodsPlayTypeSelect = '/goodsPlayTypeSelect';
+
+  /// 商品编辑表单
+  static const String goodsForm = '/goodsForm';
+
   /// 自卖列表
   // static const String shelfGoodsManage = '/shelfGoodsManage';
 

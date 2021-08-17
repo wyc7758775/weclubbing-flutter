@@ -5,7 +5,7 @@
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar>*)registrar {
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-variable"
-	AliyunOssClient *wrapper =  [[AliyunOssClient alloc] initWithChannelName:AliyunOssChannelName(@"client") registrar:registrar];
+	AliyunOssClient *clientWrapper = [AliyunOssClient.getInstance initWithChannelName:AliyunOssChannelName(@"client") registrar:registrar];
 #pragma clang diagnostic pop
 }
 

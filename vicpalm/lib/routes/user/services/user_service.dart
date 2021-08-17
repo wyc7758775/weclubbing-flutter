@@ -3,10 +3,13 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
@@ -274,5 +277,50 @@ mixin UserService {
       e.printError();
     }
     return null;
+  }
+
+  /// 获取人员管理数据
+  Future<ManagementSasReponseEntity?> getManagementSasByMerchantCode(
+      {required String userId,
+      String type = 'merchant',
+      required String merchantCode}) async {
+    try {
+      final _result = await _userRepository.getManagementSas(
+          merchantCode: merchantCode, userId: userInfo.id ?? '', type: type);
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return null;
+  }
+
+  ///  获取用户结算金额
+  Future<SettlementEntity> getSettlementSum() async {
+    SettlementEntity settlementEntity = SettlementEntity();
+    try {
+      final _result = await _userRepository.getSettlementSum();
+      if (_result.result && _result.data != null) {
+        settlementEntity = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return settlementEntity;
+  }
+
+  /// 获取用户银行卡列表
+  Future<List<BankcardEntity>> getBankcardList() async {
+    List<BankcardEntity> _bankcardEntity = <BankcardEntity>[];
+    try {
+      final _result = await _userRepository.getBankcardList();
+      if (_result.result && _result.data != null) {
+        _bankcardEntity = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return _bankcardEntity;
   }
 }

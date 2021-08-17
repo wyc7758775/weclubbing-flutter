@@ -34,7 +34,7 @@ class AliyunOssClient {
     _channel.setMethodCallHandler(_aliyunOssClientCall);
   }
 
-  ///
+  /// 允许打印日志
   Future<bool> enableLog({bool enable = !kReleaseMode}) async {
     AliyunOssLog.v('enableLog: enable($enable)');
     final _result = await _channel.invokeMethod<Map<String, dynamic>>(
@@ -44,7 +44,7 @@ class AliyunOssClient {
     return true;
   }
 
-  ///
+  /// 初始化
   Future<bool> init(AliyunOssInitRequest request) async {
     request.debugLog();
     final _result = await _channel.invokeMethod<Map<String, dynamic>>(

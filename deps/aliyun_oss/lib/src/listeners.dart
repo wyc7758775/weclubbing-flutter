@@ -3,7 +3,7 @@
 import 'package:aliyun_oss/src/models/error.dart';
 import 'package:aliyun_oss/src/models/response.dart';
 
-///
+/// 上传监听接口
 abstract class AliyunOssUploadListener {
   ///
   void onUploading(AliyunOssOnUploadingResponse data);
@@ -15,7 +15,7 @@ abstract class AliyunOssUploadListener {
   void onUploadError(AliyunOssError error);
 }
 
-///
+/// 分片上传监听接口
 abstract class AliyunOssMultipartUploadListener {
   ///
   void onMultipartUploading(AliyunOssOnMultipartUploadingResponse data);

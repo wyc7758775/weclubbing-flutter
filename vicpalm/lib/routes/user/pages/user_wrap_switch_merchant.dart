@@ -139,11 +139,19 @@ class SwitchMerchant extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          DSText(data: '特色酒店'.trim(), type: DSTextType.subheadline),
+          Obx(() => DSText(
+              data: _userBaseController.currentMerchantInfo.tagName
+                  .toString()
+                  .trim(),
+              type: DSTextType.subheadline)),
           const SizedBox(
             width: 16,
           ),
-          DSText(data: '入驻时间 2021年5月7号'.trim(), type: DSTextType.subheadline),
+          Obx(
+            () => DSText(
+                data: _userBaseController.checkInETTime.trim(),
+                type: DSTextType.subheadline),
+          )
         ],
       ),
     );

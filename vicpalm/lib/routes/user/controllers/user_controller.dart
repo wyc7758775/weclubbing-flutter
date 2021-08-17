@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/widgets.dart';
 
@@ -21,7 +23,12 @@ class UserController extends GetxController with UserService {
     super.onInit();
     if (_signController.isSignIn && userInfo.id != null) {
       _currentMercChantInfo(userInfo.merchants?[0]);
+      getCheckInSt(
+          checkInET: userInfo.merchants?[0].checkInET,
+          CheckInSt: userInfo.merchants?[0].checkInST);
       getOverviewByMerchantCodeInUser();
+      getManagementSasByMerchantCodeInUser();
+      getUserMoney();
     }
   }
 
@@ -34,6 +41,17 @@ class UserController extends GetxController with UserService {
   /// 0：工作台，1：购物环境
   set userRole(int value) {
     _userRole(value);
+  }
+
+  /// 我的收益实体
+  final _settlementEntity = SettlementEntity().obs;
+
+  /// 我的收益实体
+  SettlementEntity get settlementEntity => _settlementEntity.value;
+
+  /// 我的收益实体
+  set settlementEntity(SettlementEntity settlementEntity) {
+    _settlementEntity(settlementEntity);
   }
 
   /// 滑动构造函数实例化
@@ -97,10 +115,13 @@ class UserController extends GetxController with UserService {
 
   /// 下拉刷新
   Future onRefresh() async {
-    await Future.delayed(const Duration(seconds: 2), () {
-      // ignore: avoid_print
-      return true;
-    });
+    if (_signController.isSignIn && userInfo.id != null) {
+      _currentMercChantInfo(userInfo.merchants?[0]);
+      getOverviewByMerchantCodeInUser();
+      getManagementSasByMerchantCodeInUser();
+    }
+    // ignore: avoid_print
+    print('下拉刷新start');
     return true;
   }
 
@@ -167,8 +188,34 @@ class UserController extends GetxController with UserService {
 
   /// 点击切换企业item
   void changeMerchant(UserInfoResponseDataMerchants? item) {
-    // print(item?.code);
     _currentMercChantInfo(item);
+    getCheckInSt(checkInET: item!.checkInET, CheckInSt: item.checkInST);
+    getOverviewByMerchantCodeInUser();
+    getManagementSasByMerchantCodeInUser();
+  }
+
+  /// 入驻时间或者到期 时间
+  final _checkInETTime = '到期时间：xxx年x月x日'.obs;
+
+  ///
+  String get checkInETTime => _checkInETTime.value;
+
+  ///
+  set checkInETTime(String value) {
+    _checkInETTime(value);
+  }
+
+  /// 过滤出入驻时间或者到期时间
+  void getCheckInSt({int? checkInET, int? CheckInSt}) {
+    ///
+    final String timerTypeText = checkInET != null ? '到期时间：' : '入驻时间：';
+
+    String finalText = '${timerTypeText}xxx年x月x日';
+    final int? noEmptyTime = checkInET ?? CheckInSt;
+    final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+    finalText =
+        '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
+    _checkInETTime(finalText);
   }
 
   ///
@@ -182,7 +229,7 @@ class UserController extends GetxController with UserService {
     _overviewData(value);
   }
 
-  /// getOverviewByMerchantCode
+  /// 获取客户数据
   Future<void> getOverviewByMerchantCodeInUser() async {
     try {
       String? userId;
@@ -193,6 +240,7 @@ class UserController extends GetxController with UserService {
       final _result = await getOverviewByMerchantCode(userId: userId ?? '');
 
       _overviewData(_result);
+      _customerDataInOverview(_result!.sumCustomercount.toString());
     } catch (error, stackTrace) {
       Logger().debug(
         'getShelfGoods',
@@ -200,6 +248,43 @@ class UserController extends GetxController with UserService {
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 人员管理中的客户数据
+  final _customerDataInOverview = '0'.obs;
+
+  ///
+  String get customerDataInOverview => _customerDataInOverview.value;
+
+  ///
+  set customerDataInOverview(String value) {
+    _customerDataInOverview(value);
+  }
+
+  /// 人员管理数据
+  final _managementSasData = ManagementSasReponseEntity().obs;
+
+  ///
+  ManagementSasReponseEntity get managementSasData => _managementSasData.value;
+
+  ///
+  set managementSasData(ManagementSasReponseEntity value) {
+    _managementSasData(value);
+  }
+
+  /// 获取人员管理数据
+  Future<void> getManagementSasByMerchantCodeInUser() async {
+    final _result = await getManagementSasByMerchantCode(
+        merchantCode: userInfo.merchantCode.toString(),
+        type: 'merchant',
+        userId: userInfo.id.toString());
+    _managementSasData(_result);
+  }
+
+  /// 获取用户收益金额
+  Future<void> getUserMoney() async {
+    final _result = await getSettlementSum();
+    _settlementEntity(_result);
   }
 
   /// 用户 id

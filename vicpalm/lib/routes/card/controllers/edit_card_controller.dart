@@ -215,6 +215,41 @@ class EditCardController extends GetxController
 
           // AliyunOssUpload().upload(AliyunOssUploadRequest(
           //   uploadId: '123456',
+
+          // try {
+          //   AliyunOssUpload().upload(AliyunOssUploadRequest(
+          //     bucketName: 'test',
+          //     filePath: value.toString(),
+          //     uploadId: DateTime.now().millisecondsSinceEpoch.toString(),
+          //     objectKey:
+          //         "${_otherCardDetailsController.otherCardDetails.cardDetails?.id}_${DateTime.now().millisecondsSinceEpoch}.png",
+          //   ));
+          // } catch (error, stackTrace) {
+          //   Logger().debug(
+          //     'createOssStsUploadWithFile',
+          //     error: error,
+          //     stackTrace: stackTrace,
+          //   );
+          // }
+
+          /// 单文件上传
+          await AliyunOssUpload().upload(AliyunOssUploadRequest(
+            uploadId: '123456',
+            bucketName: 'weclubbing',
+            objectKey: 'test.png',
+            filePath: value?.path ?? '',
+          ));
+
+          /// 分片上传
+          // final _uploadId = await AliyunOssUpload()
+          //     .initMultipartUpload(const AliyunOssInitMultipartUploadRequest(
+          //   bucketName: 'weclubbing',
+          //   objectKey: 'test.png',
+          // ));
+          // await AliyunOssUpload()
+          //     .multipartUpload(AliyunOssMultipartUploadRequest(
+          //   uploadId: _uploadId,
+
           //   bucketName: 'weclubbing',
           //   objectKey: 'test.png',
           //   filePath: value?.path ?? '',

@@ -279,9 +279,12 @@ class RealNameACPage extends GetView<dynamic> {
                                               child: TextField(
                                                 onChanged: (String text) => {
                                                   print(text),
-                                                  if (index == 2) _realNameACController
-                                                          .name(text) else _realNameACController
-                                                          .cardNumber(text)
+                                                  if (index == 2)
+                                                    _realNameACController
+                                                        .name(text)
+                                                  else
+                                                    _realNameACController
+                                                        .cardNumber(text)
                                                 },
                                                 controller:
                                                     TextEditingController(

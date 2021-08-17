@@ -515,7 +515,9 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
   void toPromoter() {}
 
   /// 点击收益(进入收益为空，可提现0，未审核1，银行卡2)
-  void toProfit({int? index}) {}
+  void toProfit({int? index}) {
+    Get.toNamed<dynamic>(UserPageKeys.myProfit);
+  }
 
   /// 点击订单
   void toOrder({int? index}) {

@@ -11,13 +11,18 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 /// 切换企业的列表
-class SwitchMerchantList extends StatelessWidget {
+class SwitchMerchantList extends StatefulWidget {
   /// 关闭切换企业列表
   late void Function() show;
 
   /// 初始化
   SwitchMerchantList({Key? key, required this.show}) : super(key: key);
 
+  @override
+  _SwitchMerchantListState createState() => _SwitchMerchantListState();
+}
+
+class _SwitchMerchantListState extends State<SwitchMerchantList> {
   ///
   final _userController = Get.put(UserController());
 
@@ -125,7 +130,7 @@ class SwitchMerchantList extends StatelessWidget {
     return DSTouchable(
         onPress: () {
           _userController.changeMerchant(item);
-          show();
+          widget.show();
         },
         child: Container(
           padding: const EdgeInsets.all(16),

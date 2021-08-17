@@ -34,4 +34,45 @@ class Util {
   static int filtterRadixPoint(double p) {
     return p.truncate();
   }
+
+  /// 倒计时，精确到秒; params为时间戳,13位
+  static String getEndTimeText(int endTime, {int? nowTime}) {
+    nowTime ??= DateTime.now().millisecondsSinceEpoch;
+    // ignore: parameter_assignments
+    endTime = endTime.toString().length < 13
+        ? int.parse('${endTime.toString()}000')
+        : endTime;
+
+    if (nowTime > endTime) return '已结束';
+
+    final int diffTime = endTime - nowTime;
+
+    final double day = diffTime / (24 * 3600 * 1000).floor();
+    if (day > 365) {
+      return '长期有效';
+    }
+    // 天数
+    final String days = filterSinpleNum(day);
+    // 计算小时数
+    final leave1 = diffTime % (24 * 3600 * 1000);
+    final String hours = filterSinpleNum(leave1 / (3600 * 1000));
+    // 计算分钟数
+    final leave2 = leave1 % (3600 * 1000);
+    final String minutes = filterSinpleNum(leave2 / (60 * 1000));
+    // 计算秒数
+    final leave3 = leave2 % (60 * 1000);
+    final String seconds = filterSinpleNum(leave3 / 1000);
+
+    return '$days:$hours:$minutes:$seconds';
+  }
+
+  /// 数字没有超过两位数在前面默认加一个0
+  static String filterSinpleNum(double? number) {
+    if (number!.floor().toString().length < 2) {
+      final tempNumber = number.floor();
+      return '0$tempNumber';
+    }
+
+    return number.floor().toString();
+  }
 }
