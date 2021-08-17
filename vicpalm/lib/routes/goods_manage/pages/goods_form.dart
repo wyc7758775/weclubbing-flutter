@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/goods_play_type.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -102,7 +103,7 @@ class _GoodsFormState extends State<GoodsForm> {
             data: DSFieldThemeData(titleWidth: 70, paddingContent: 10),
             child: Column(children: [
               DSField(
-                hint: "例如：韩版复古皮鞋，新潮时尚款",
+                hint: GoodsManageCopywriting.goodsTitlePlaceholdText,
                 title: "标题",
                 value: "",
                 isRequired: true,
@@ -113,7 +114,7 @@ class _GoodsFormState extends State<GoodsForm> {
               ),
               const DSDivider(),
               DSField(
-                hint: "例如：商品的详情说明（选填）",
+                hint: GoodsManageCopywriting.goodsDesPlaceholdText,
                 title: "描述",
                 value: "",
                 showError: true,
@@ -173,7 +174,7 @@ class _GoodsFormState extends State<GoodsForm> {
             ),
             if (_goodsFormController.switchPreferentialValue)
               DSField(
-                hint: "用户分享商品后购买获得的优惠",
+                hint: GoodsManageCopywriting.discountPlaceholdText,
                 title: "优惠金额",
                 value: "",
                 maxLength: 10,
