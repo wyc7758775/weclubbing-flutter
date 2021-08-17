@@ -241,7 +241,7 @@ class _UserWrapState extends State<UserWrap> {
       index: 2,
       child: GridHasTitle(
         title: '我的推广',
-        columnNum: 2,
+        columnNum: 3,
         children: _userGripController.iconInSprese(),
       ),
     );

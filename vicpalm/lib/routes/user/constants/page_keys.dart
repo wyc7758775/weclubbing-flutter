@@ -20,4 +20,20 @@ class UserPageKeys {
 
   /// 浏览记录
   static const String browseRecordsPage = "/browseRecordsPage";
+
+  /// create by 韦斌 on 2021/8/16 17:16
+  /// 说明: 我的推广
+  static const String promotePage = "/promotePage";
+
+  /// create by 韦斌 on 2021/8/16 17:20
+  /// 说明: 优惠券
+  static const String couponPage = "/couponPage";
+
+  /// create by 韦斌 on 2021/8/17 16:47
+  /// 说明: 推广说明
+  static const String promotionDescriptionPage = "/promotionDescriptionPage";
+
+  /// create by 韦斌 on 2021/8/17 17:05
+  /// 说明: 资质认证
+  static const String certificationPage = "/certificationPage";
 }

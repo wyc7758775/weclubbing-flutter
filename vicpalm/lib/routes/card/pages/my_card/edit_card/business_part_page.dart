@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_con
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/play_voice_loading.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/const/response.dart';
@@ -14,8 +14,6 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
-
-import 'dart:math';
 
 /// create by 韦斌 on 2021/7/28 11:21
 /// 说明: 商务名片部分item
@@ -34,6 +32,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
   final _editCardController = Get.find<EditCardController>();
 
   bool isRecording = false;
+
+  GlobalKey<PlayVoiceLoadingState> globalKey = GlobalKey();
 
   late Future<void> Function() cancel;
 
@@ -77,6 +77,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
       print("播放状态   " + data.playState);
       if (data.playState == 'complete') {
         _businessPartController.isPlay = false;
+        globalKey.currentState!.handlePress();
       }
     });
 
@@ -174,9 +175,11 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                             if (_businessPartController.isPlay) {
                               recordPlugin.stopPlay();
                               _businessPartController.isPlay = false;
+                              globalKey.currentState!.handlePress();
                             } else {
                               recordPlugin.play();
                               _businessPartController.isPlay = true;
+                              globalKey.currentState!.handlePress();
                             }
                           },
                           child: DSBubble(
@@ -188,28 +191,17 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                               ),
                               child: Row(
                                 children: [
-                                  if (_businessPartController.isPlay)
-                                    const DSLoadingTheme(
-                                      data: DSLoadingThemeData(
-                                        loadingSize: 15,
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsets.only(right: 10),
-                                        child: DSLoading(),
-                                      ),
-                                    )
-                                  else
-                                    Transform.rotate(
-                                      angle: pi / 2,
-                                      child: const Icon(
-                                        Icons.wifi,
-                                        size: 15,
-                                      ),
+                                  PlayVoiceLoading(
+                                    key: globalKey,
+                                    size: const Size(15, 15),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 5),
+                                    child: DSText(
+                                      data: _businessPartController
+                                          .fileData.audioTimeLength!
+                                          .toStringAsFixed(1),
                                     ),
-                                  DSText(
-                                    data: _businessPartController
-                                        .fileData.audioTimeLength!
-                                        .toStringAsFixed(1),
                                   ),
                                 ],
                               ),

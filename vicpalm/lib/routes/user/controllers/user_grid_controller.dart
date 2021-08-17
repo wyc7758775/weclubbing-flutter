@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -52,6 +53,25 @@ class UserGripController {
         break;
       case '商品管理':
         Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange);
+        break;
+      case '推广收益':
+        Get.toNamed<dynamic>(
+          UserPageKeys.promotePage,
+          arguments: {
+            'currentIndex': '0',
+          },
+        );
+        break;
+      case '推广管理':
+        Get.toNamed<dynamic>(
+          UserPageKeys.promotePage,
+          arguments: {
+            'currentIndex': '1',
+          },
+        );
+        break;
+      case '优惠券':
+        Get.toNamed<dynamic>(UserPageKeys.couponPage);
         break;
       default:
     }
@@ -204,14 +224,24 @@ class UserGripController {
         text: "推广收益",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('沙雕');
+          _navRoutersPress('推广收益');
         },
       ),
       DSGridItem(
         text: "推广管理",
         icon: DSIcons.photoO,
         dot: true,
-        onPress: _navRoutersPress,
+        onPress: () {
+          _navRoutersPress('推广管理');
+        },
+      ),
+      DSGridItem(
+        text: "优惠券",
+        icon: DSIcons.photoO,
+        dot: true,
+        onPress: () {
+          _navRoutersPress('优惠券');
+        },
       )
     ];
   }
