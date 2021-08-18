@@ -44,4 +44,11 @@ class ProfitController extends GetxController with UserService, ProfitService {
   Future<UnArrivalInfo> getUnArrivalData(int pageIndex) async {
     return UnArrivalInfo();
   }
+
+  /// 获取收支记录
+  Future<void> getIncomeExpensesRecords(
+      {required String type,
+      required int pageIndex,
+      required String startTime,
+      required String endTime}) async {}
 }
