@@ -10,20 +10,11 @@ bankcardEntityFromJson(BankcardEntity data, Map<String, dynamic> json) {
 	if (json['userCode'] != null) {
 		data.userCode = json['userCode'].toString();
 	}
-	if (json['merchantCode'] != null) {
-		data.merchantCode = json['merchantCode'];
-	}
 	if (json['name'] != null) {
 		data.name = json['name'].toString();
 	}
 	if (json['bankCard'] != null) {
 		data.bankCard = json['bankCard'].toString();
-	}
-	if (json['bankName'] != null) {
-		data.bankName = json['bankName'];
-	}
-	if (json['bankCode'] != null) {
-		data.bankCode = json['bankCode'];
 	}
 	if (json['idCard'] != null) {
 		data.idCard = json['idCard'].toString();
@@ -58,11 +49,8 @@ Map<String, dynamic> bankcardEntityToJson(BankcardEntity entity) {
 	data['id'] = entity.id;
 	data['code'] = entity.code;
 	data['userCode'] = entity.userCode;
-	data['merchantCode'] = entity.merchantCode;
 	data['name'] = entity.name;
 	data['bankCard'] = entity.bankCard;
-	data['bankName'] = entity.bankName;
-	data['bankCode'] = entity.bankCode;
 	data['idCard'] = entity.idCard;
 	data['phone'] = entity.phone;
 	data['isCompanyAccount'] = entity.isCompanyAccount;

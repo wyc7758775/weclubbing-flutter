@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/goods_play_type.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_input.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
@@ -140,6 +141,28 @@ class _GoodsFormState extends State<GoodsForm> {
 
   /// 4. 规格及库存
   Widget _buildSku(BuildContext context) {
+    final List<SKUField> leftRights = [
+      SKUField(
+        '零售价',
+        placeholdText: '输入零售价',
+        isShowLaber: true,
+      ),
+      SKUField('库存', placeholdText: '按照实际情况'),
+      SKUField('参考价', placeholdText: '(选填)')
+    ];
+
+    final List<SKUField> inrewardFields = [
+      SKUField(
+        '共享合伙人',
+        type: SKUFieldType.topBottom,
+        placeholdText: '佣金金额(元)',
+      ),
+      SKUField(
+        '事业合伙人',
+        type: SKUFieldType.topBottom,
+        placeholdText: '佣金金额(元)',
+      ),
+    ];
     return SizedBox(
       child: Column(
         children: [
@@ -155,48 +178,23 @@ class _GoodsFormState extends State<GoodsForm> {
               color: Colors.white,
               child: Column(
                 children: [
-                  Wrap(
-                    runSpacing: 16,
-                    spacing: 12,
-                    alignment: WrapAlignment.spaceBetween,
-                    children: [
-                      SKUField(
-                        '零售价',
-                        placeholdText: '输入零售价',
-                        isShowLaber: true,
-                      ),
-                      SKUField('库存', placeholdText: '按照实际情况'),
-                      SKUField('参考价', placeholdText: '(选填)'),
-                      // SKUField('零售价'),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      const SizedBox(
-                        height: 8,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SKUField(
-                            '共享合伙人',
-                            type: SKUFieldType.topBottom,
-                            placeholdText: '佣金金额',
-                          ),
-                          const SizedBox(
-                            width: 16,
-                          ),
-                          SKUField(
-                            '事业合伙人',
-                            type: SKUFieldType.topBottom,
-                            placeholdText: '佣金金额',
-                          ),
-                        ],
-                      )
-                    ],
+                  SKUField(
+                    '全民赚佣',
+                    laberText: '他人购买后分享人获得佣金',
+                    placeholdText: '佣金金额',
+                    type: SKUFieldType.line,
                   ),
                   const SizedBox(
-                    height: 18,
+                    height: 16,
+                  ),
+                  SkuBox(
+                    children: leftRights,
+                  ),
+                  SkuBox(
+                    children: inrewardFields,
+                  ),
+                  const SizedBox(
+                    height: 16,
                   )
                 ],
               )),

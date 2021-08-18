@@ -11,7 +11,10 @@ enum SKUFieldType {
   leftRight,
 
   /// 上建名下值
-  topBottom
+  topBottom,
+
+  /// 一条线
+  line
 }
 
 /// sku输入框
@@ -54,10 +57,36 @@ class _SKUFieldState extends State<SKUField> {
       SKUFieldType.leftRight: _buildLeftRightBox(context),
       SKUFieldType.topBottom: _buildTopBottomBox(context),
     };
+
+    if (widget.type == SKUFieldType.line) {
+      return _buildLineBox(context);
+    }
     return SizedBox(
       width: MediaQuery.of(context).size.width / 2 - 16,
       child: wraps[widget.type] ?? const SizedBox.shrink(),
     );
+  }
+
+  /// 占据一行
+  Widget _buildLineBox(BuildContext context) {
+    return SizedBox(
+        width: MediaQuery.of(context).size.width - 16,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              children: [
+                DSText(data: widget.title),
+                DSBadge(
+                  content: widget.laberText.toString(),
+                  textStyle: const TextStyle(color: Color(0xff2E6DFF)),
+                  color: const Color(0x112E6DFF),
+                ),
+              ],
+            ),
+            _buildInput(context)
+          ],
+        ));
   }
 
   /// 左右对称的输入框box
