@@ -18,7 +18,7 @@ import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
 import '../widgets/profile_image.dart';
 
-/// 工作台
+/// 工作台 : 想要查看的哪个模块的话，直接搜索对应标题
 class UserWrap extends StatefulWidget {
   ///
   const UserWrap({Key? key}) : super(key: key);
@@ -40,8 +40,8 @@ class _UserWrapState extends State<UserWrap> {
   @override
   Widget build(BuildContext context) {
     _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
-
     _userController.getFilterMerchantList();
+
     return SizeCacheWidget(
       child: Stack(
         children: [

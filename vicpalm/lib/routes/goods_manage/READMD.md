@@ -1,0 +1,23 @@
+## 结构
+
+- goods_manage_list : 商品列表
+- goods_manage_list_item: 商品列表的item，包含了自卖、代理甚至货源的item，三者有相似不全等的关系
+- goods_manage: 界面的容器
+- goods_play_type_select: 新建自卖或者一键发布代理商品的玩法选择界面
+- goods_info: 商品item中中间部分商品的信息，包含商品的预览图、价格、玩法tag、商品类型tag；因为判断也不少，且可以复用到订单，故提取出来
+- goods_form: 商品新增、编辑的表单界面;包含自卖商品，代理商品以及货源
+- goods_options: 商品管理中item下面的主要功能按钮;暂时没有顾及到货源的item，所以命名有一点问题
+
+## 控制器
+
+- goods_form_controller: 表单的控制器
+- goods_manage_controler: 列表的控制器
+- goods_manage_item_controller: 商品item
+- goods_manage_play_typeSelect_contoler: 商品玩法的控制器
+
+## todo-list
+
+-[] 商品分类切换的逻辑
+-[] 货源item的样式配置
+-[] 商品发布 - sku编辑
+-[] 商品发布 - 图片和视频的上传
