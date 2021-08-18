@@ -13,6 +13,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 未审核/未到账金额
 @GetXRouteGetPage(name: UserPageKeys.unExamineUnArrival, binding: ProfitBinding)
+// ignore: must_be_immutable
 class UnExamineUnArrival extends GetView<ProfitController> {
   ///
   UnExamineUnArrival({Key? key}) : super(key: key);
@@ -22,6 +23,12 @@ class UnExamineUnArrival extends GetView<ProfitController> {
 
   /// 页码
   int pageIndex = 1;
+
+  /// 未审核数据
+  final unExamineData = <String>[].obs;
+
+  /// 未到账数据
+  final unArrivalData = <String>[].obs;
 
   /// 刷新
   Future<bool> refresh() async {
@@ -46,81 +53,88 @@ class UnExamineUnArrival extends GetView<ProfitController> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
+        titleStyle: TextStyle(color: DSColors.black),
+        leadingColor: DSColors.black,
+        appBarColor: DSColors.white,
+        titleLabel: type == 0 ? "未审核金额" : "未到账金额",
         body: SafeArea(
-      child: EasyRefresh(
-        onRefresh: refresh,
-        onLoad: getData,
-        child: ListView.builder(
-          itemCount: 10,
-          itemBuilder: (BuildContext context, int index) {
-            return Container(
-              height: 80,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                color: DSColors.white,
-                border: Border(
-                  bottom: BorderSide(color: DSColors.color_EE),
-                ),
-              ),
-              child: IntrinsicHeight(
-                child: Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: const BorderRadius.all(Radius.circular(20)),
-                      child: Image.network(
-                        CardCommon.squareImage,
-                        width: 40,
-                        height: 40,
-                        fit: BoxFit.cover,
-                      ),
+          child: EasyRefresh(
+            onRefresh: refresh,
+            onLoad: getData,
+            child: ListView.builder(
+              itemCount: 10,
+              itemBuilder: (BuildContext context, int index) {
+                return Container(
+                  height: 80,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: DSColors.white,
+                    border: Border(
+                      bottom: BorderSide(color: DSColors.color_EE),
                     ),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  ),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          child: Image.network(
+                            CardCommon.squareImage,
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 12,
+                        ),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              DSText(
-                                data: "哈哈哈哈",
-                                style: TextStyle(
-                                    color: DSColors.black3, fontSize: 14),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  DSText(
+                                    data: "哈哈哈哈",
+                                    style: TextStyle(
+                                        color: DSColors.black3, fontSize: 14),
+                                  ),
+                                  DSText(
+                                    data: "￥666.00",
+                                    style: TextStyle(
+                                        color: DSColors.black, fontSize: 18),
+                                  ),
+                                ],
                               ),
-                              DSText(
-                                data: "￥666.00",
-                                style: TextStyle(
-                                    color: DSColors.black, fontSize: 18),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  DSText(
+                                    data: "2020年07月26日",
+                                    style: TextStyle(
+                                        color: DSColors.black9, fontSize: 10),
+                                  ),
+                                  DSText(
+                                    data: "商家未结算订单",
+                                    style: TextStyle(
+                                        color: DSColors.blue, fontSize: 12),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              DSText(
-                                data: "2020年07月26日",
-                                style: TextStyle(
-                                    color: DSColors.black9, fontSize: 10),
-                              ),
-                              DSText(
-                                data: "商家未结算订单",
-                                style: TextStyle(
-                                    color: DSColors.blue, fontSize: 12),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    ));
+                        )
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ));
   }
 }
