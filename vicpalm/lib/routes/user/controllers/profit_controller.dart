@@ -2,10 +2,11 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/profit_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 /// 控制器
-class ProfitController extends GetxController with UserService {
+class ProfitController extends GetxController with UserService, ProfitService {
   /// 构造
   ProfitController();
 
@@ -25,6 +26,7 @@ class ProfitController extends GetxController with UserService {
   void onInit() {
     super.onInit();
     getUserMoney();
+    getUnreviewedList(1, 10);
   }
 
   /// 获取用户收益金额
@@ -42,4 +44,11 @@ class ProfitController extends GetxController with UserService {
   Future<UnArrivalInfo> getUnArrivalData(int pageIndex) async {
     return UnArrivalInfo();
   }
+
+  /// 获取收支记录
+  Future<void> getIncomeExpensesRecords(
+      {required String type,
+      required int pageIndex,
+      required String startTime,
+      required String endTime}) async {}
 }

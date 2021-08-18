@@ -292,7 +292,13 @@ class MyProfit extends GetView<ProfitController> {
 
   ///
   void headClick(int index) {
-    if (index == 2) {
+    if (index == 0) {
+      /// 跳转未审核
+      Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrival, arguments: 0);
+    } else if (index == 1) {
+      /// 跳转未到账
+      Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrival, arguments: 1);
+    } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.bankCardList);
     }
   }
@@ -305,6 +311,9 @@ class MyProfit extends GetView<ProfitController> {
 
   /// 操作
   void actions(int index) {
+    if (index == 0) {
+      Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
+    }
     if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }
