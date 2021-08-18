@@ -102,4 +102,23 @@ mixin ProfitService {
     }
     return tag;
   }
+
+  /// 获取未审核金额
+  Future<bool> getUnreviewedList(int index, int limit) async {
+    var tag = false;
+    try {
+      final _result = await _profitRepository.getUnreviewedList(
+        index: 1,
+        limit: 20,
+        pendingStatus: true,
+        mode: 'order',
+      );
+      if (_result.result && _result.data != null) {
+        tag = _result.result;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return tag;
+  }
 }
