@@ -1,4 +1,4 @@
-import 'package:com_weclubbing_vicpalm/routes/user/models/bankcard_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 
 bankcardEntityFromJson(BankcardEntity data, Map<String, dynamic> json) {
 	if (json['id'] != null) {

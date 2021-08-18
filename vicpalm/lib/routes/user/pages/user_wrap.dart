@@ -60,37 +60,72 @@ class _UserWrapState extends State<UserWrap> {
                     )),
                 actions: [_buildAction()],
                 background: Stack(
-                  children: [
-                    _buildTopBackgroundImage(),
-                    Column(
-                      children: [
-                        _buildUserInfo(context),
-                        _buildMyStore(),
-                      ],
-                    )
-                  ],
+                  children: [_buildTopBackgroundImage(), _buildHeader()],
                 ),
               ),
               SliverToBoxAdapter(
-                child: Column(
-                  children: [
-                    _buildMyIncome(),
-                    _buildMyOrder(),
-                    _buildSprese(),
-                    _buildBranchManage(),
-                    _buildSwitchMerchant(), // 切换企业
-                    _buildMemberManage(),
-                    _buildHelpAndMarketAndSolution(),
-                    _buildCheckInBtn(),
-                    _buildFooter()
-                  ],
-                ),
+                child: _buildContainer(),
               )
             ],
           ),
         ],
       ),
     );
+  }
+
+  /// 工作台和用户信息界面的切换 头部主要区域
+  Widget _buildHeader() {
+    final Map<int, Widget> headerMap = {
+      0: Column(
+        children: [
+          _buildUserInfo(context),
+          _buildMyStore(),
+        ],
+      ),
+      1: Column(
+        children: [
+          _buildUserInfo(context),
+          _buildFourRoutesInUser(),
+          _buildMyOrder(),
+        ],
+      )
+    };
+
+    return Obx(() =>
+        headerMap[Get.find<UserController>().userRole] ??
+        const SizedBox.shrink());
+  }
+
+  /// 工作台和用户信息界面的切换 下面的主要区域
+  Widget _buildContainer() {
+    final Map<int, Widget> containerMap = {
+      0: Column(
+        children: [
+          _buildMyIncome(),
+          _buildMyOrder(),
+          _buildSprese(),
+          _buildBranchManage(),
+          _buildSwitchMerchant(), // 切换企业
+          _buildMemberManage(),
+          _buildHelpAndMarketAndSolution(),
+          _buildCheckInBtn(),
+          _buildFooter()
+        ],
+      ),
+      1: Column(
+        children: [
+          _buildMyIncome(),
+          _buildSprese(),
+          _buildAccessibility(),
+          _buildCheckInBtn(),
+          _buildFooter()
+        ],
+      )
+    };
+
+    return Obx(() =>
+        containerMap[Get.find<UserController>().userRole] ??
+        const SizedBox.shrink());
   }
 
   /// 悬浮的目录
@@ -112,17 +147,19 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 头顶的背景图
   Widget _buildTopBackgroundImage() {
-    return Container(
+    return Obx(() => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        height: 190,
-        decoration: const BoxDecoration(
+        height: Get.find<UserController>().userRole == 0 ? 190 : 270,
+        decoration: BoxDecoration(
           image: DecorationImage(
             image: NetworkImage(
-              'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg',
+              Get.find<UserController>().userRole == 0
+                  ? 'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg'
+                  : 'https://mmbiz.qpic.cn/mmbiz_jpg/FQr9XGdo463ryvHIkickKsUpybqXyTKvEjrMGFyjVCUhstdHLicWttLKLL5EIvzoMXURlJicJjMMKtKoEXSicRXk3Q/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1',
             ),
             fit: BoxFit.cover,
           ),
-        ));
+        )));
   }
 
   /// 用户/企业信息
@@ -176,6 +213,45 @@ class _UserWrapState extends State<UserWrap> {
         ));
   }
 
+  /// 购物环境 - 用户头像下面的四大主要入口
+  Widget _buildFourRoutesInUser() {
+    final titles = ["我的收藏", "浏览记录", "购物车", "会员卡"];
+    final count = [7, 65, 29, 7];
+    return SizedBox(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const SizedBox(
+            height: 24,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: titles.asMap().keys.map((index) {
+              return DSTouchable(
+                onPress: () {
+                  _userGripController.handlePress(titles[index]);
+                },
+                child: Column(
+                  children: [
+                    DSText(
+                      data: count[index].toString(),
+                      style: TextStyle(fontSize: 24, color: DSColors.white),
+                    ),
+                    const SizedBox(height: 8),
+                    DSText(
+                      data: titles[index],
+                      style: TextStyle(fontSize: 12, color: DSColors.white),
+                    )
+                  ],
+                ),
+              );
+            }).toList(),
+          )
+        ],
+      ),
+    );
+  }
+
   /// 我的店铺
   Widget _buildMyStore() {
     return Column(children: [
@@ -205,6 +281,9 @@ class _UserWrapState extends State<UserWrap> {
       child: GridHasTitle(
         title: '我的收益',
         subName: '进入收益',
+        handlePressSubName: () {
+          _userGripController.handlePress('我的收益');
+        },
         customChildren: Row(
           children: [
             IncomeItem(
@@ -237,6 +316,9 @@ class _UserWrapState extends State<UserWrap> {
           title: '我的订单',
           subName: '全部订单',
           columnNum: 5,
+          handlePressSubName: () {
+            _userGripController.handlePress('全部订单');
+          },
           children: _userGripController.iconInOrder(),
         ));
   }
@@ -397,25 +479,42 @@ class _UserWrapState extends State<UserWrap> {
     );
   }
 
-  /// 尾巴高度
-  Widget _buildFooter() {
-    return Container(
-      height: 24,
+  /// 购物环境 - 辅助功能
+  Widget _buildAccessibility() {
+    return FrameSeparateWidget(
+      index: 5,
+      child: GridHasTitle(
+        title: '辅助功能',
+        columnNum: 4,
+        children: _userGripController.iconInAccessibility(),
+      ),
     );
   }
 
   /// 入驻按钮
   Widget _buildCheckInBtn() {
-    return Container(
-      margin: EdgeInsets.only(
-          left: DSCommonStyles.spacingMd, top: DSCommonStyles.spacingMd),
-      child: DSTouchable(
-        onPress: () {
-          Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
-        },
-        child: Image.asset('assets/images/merchant_enter_btn.png',
-            width: 343, height: 60),
+    return Column(children: [
+      const SizedBox(
+        height: 16,
       ),
+      Container(
+        margin: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
+        child: DSTouchable(
+          onPress: () {
+            Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
+          },
+          child: Image.asset(
+            'assets/images/merchant_enter_btn.png',
+          ),
+        ),
+      )
+    ]);
+  }
+
+  /// 尾巴高度
+  Widget _buildFooter() {
+    return Container(
+      height: 24,
     );
   }
 

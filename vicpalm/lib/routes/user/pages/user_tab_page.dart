@@ -27,20 +27,6 @@ class _UserHomeTabPageState extends State<UserHomeTabPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Scaffold(
-      backgroundColor: const Color(0xFFF6F6F6),
-      body: mainView(context),
-    );
-  }
-
-  /// 页面架构
-  Widget mainView(BuildContext context) {
-    return Obx(() {
-      if (Get.find<UserController>().userRole == 0) {
-        return const UserWrap();
-      } else {
-        return const UserShoppingTabPage();
-      }
-    });
+    return const Scaffold(backgroundColor: Color(0xFFF6F6F6), body: UserWrap());
   }
 }
