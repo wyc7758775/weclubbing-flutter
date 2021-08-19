@@ -17,22 +17,21 @@ import 'bank_card_list.dart';
 @GetXRouteGetPage(name: UserPageKeys.bankCardDetails, binding: ProfitBinding)
 class BankCardDetails extends GetView<BankCardController> {
   ///
-  BankCardDetails({Key? key}) : super(key: key);
-
-  /// 银行卡
-  final bankCard = BankcardEntity().obs;
+  const BankCardDetails({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       body: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-            child: BankCardItem(
-              item: bankCard.value,
-            ),
-          ),
+          Obx(() {
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+              child: BankCardItem(
+                item: controller.bankCard,
+              ),
+            );
+          }),
           const SizedBox(
             height: 20,
           ),
@@ -70,7 +69,7 @@ class BankCardDetails extends GetView<BankCardController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   DSText(
-                    data: "接触绑定",
+                    data: "解除绑定",
                     style: TextStyle(color: DSColors.red, fontSize: 14),
                   ),
                   Icon(
@@ -89,7 +88,8 @@ class BankCardDetails extends GetView<BankCardController> {
 
   /// 修改持卡信息
   void toCardEdit() {
-    Get.toNamed<dynamic>(UserPageKeys.editBankCard);
+    Get.toNamed<dynamic>(UserPageKeys.editBankCard,
+        arguments: controller.bankCard.id);
   }
 
   /// 解除绑定

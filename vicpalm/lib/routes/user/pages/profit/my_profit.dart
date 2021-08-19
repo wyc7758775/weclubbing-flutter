@@ -304,17 +304,22 @@ class MyProfit extends GetView<ProfitController> {
   }
 
   /// 金额问题
-  void toMoneyHelp() {}
+  void toMoneyHelp() {
+    Get.toNamed<dynamic>(UserPageKeys.amountProblem);
+  }
 
   /// 提现
-  void toSettlement() {}
+  void toSettlement() {
+    Get.toNamed<dynamic>(UserPageKeys.settlement);
+  }
 
   /// 操作
   void actions(int index) {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
-    }
-    if (index == 2) {
+    } else if (index == 1) {
+      Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+    } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }
   }

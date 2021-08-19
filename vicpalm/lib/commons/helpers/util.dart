@@ -1,3 +1,8 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:crypton/crypton.dart';
+
 /// util
 class Util {
   /// 单例
@@ -120,5 +125,20 @@ class Util {
     final int length = filterWatting.length;
 
     return length;
+  }
+
+  /// MD5加密
+  static String? md5(String password) {
+    final _appController = Get.find<AppController>();
+    final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
+    if (rsaPK == null) {
+      Logger().debug('signInWithUsernameAndPassword no rsaPK');
+      return null;
+    }
+    // 加密16位字符串以解密salt
+    final _key = rsaPK.encrypt(_appController.salt16);
+    // rsa加密
+    final _password = rsaPK.encrypt(password);
+    return _password;
   }
 }

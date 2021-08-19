@@ -37,7 +37,9 @@ class BankCardList extends GetView<BankCardController> {
                     return Column(
                       children: [
                         DSTouchable(
-                          onPress: toCardDetails,
+                          onPress: () {
+                            toCardDetails(index);
+                          },
                           child: BankCardItem(
                             item: controller.dataList[index],
                           ),
@@ -111,7 +113,8 @@ class BankCardList extends GetView<BankCardController> {
   }
 
   /// 跳转详情
-  void toCardDetails() {
+  void toCardDetails(int index) {
+    controller.bankCard = controller.dataList[index];
     Get.toNamed<dynamic>(UserPageKeys.bankCardDetails);
   }
 

@@ -10,6 +10,28 @@ class BankCardController extends GetxController with ProfitService {
   /// 银行卡列表
   final dataList = <BankcardEntity>[].obs;
 
+  /// 银行卡
+  final _bankCard = BankcardEntity().obs;
+
+  /// 银行卡
+  set bankCard(BankcardEntity value) {
+    _bankCard(value);
+  }
+
+  /// 银行卡
+  BankcardEntity get bankCard => _bankCard.value;
+
+  /// 默认银行卡
+  final _defaultCard = BankcardEntity().obs;
+
+  /// 默认银行卡
+  BankcardEntity get defaultCard => _defaultCard.value;
+
+  /// 默认银行卡
+  set defaultCard(BankcardEntity value) {
+    _defaultCard(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -45,7 +67,9 @@ class BankCardController extends GetxController with ProfitService {
   void getBankCardDetails(String cardId) {}
 
   /// 解绑银行卡
-  void unBindBankCard() {}
+  void unBindBankCard() {
+    delBandCard(bankCard.code);
+  }
 
   /// 编辑银行卡
   void editBankCard(

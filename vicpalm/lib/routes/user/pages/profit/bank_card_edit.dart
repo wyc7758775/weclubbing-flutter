@@ -48,7 +48,11 @@ class _BankCardEditState extends State<BankCardEdit> {
 
     if (Get.arguments != null) {
       cardId = Get.arguments.toString();
-      controller.getBankCardDetails(cardId!);
+      cardNo.text = controller.bankCard.bankCard;
+      id.text = controller.bankCard.idCard;
+      name.text = controller.bankCard.name;
+      phone.text = controller.bankCard.phone;
+      isDefault(controller.bankCard.isDefault == 1);
     }
   }
 
@@ -99,7 +103,7 @@ class _BankCardEditState extends State<BankCardEdit> {
                 color: DSColors.red,
                 title: "银行卡预留的手机号",
                 hint: "请输入银行卡预留的手机号",
-                textEditingController: name,
+                textEditingController: phone,
               ),
               Container(
                 padding: const EdgeInsets.only(right: 12),
@@ -194,7 +198,6 @@ class _BankCardEditState extends State<BankCardEdit> {
 
   /// 操作
   void action() {
-    /*
     if (cardNo.text.isEmpty ||
         id.text.isEmpty ||
         name.text.isEmpty ||
@@ -202,19 +205,26 @@ class _BankCardEditState extends State<BankCardEdit> {
       DSToast.show(text: "请输入正确的信息");
       return;
     }
-    if(cardId == null) {
+    if (cardId == null) {
       controller.editBankCard(
-          cardNo: cardNo.text,
-          idNo: id.text,
-          phone: phone.text,
-          name: name.text,
-          cardId: cardId,
-          isDefault: isDefault.value);
-    }else{
-      showPassWord();
+        cardNo: cardNo.text,
+        idNo: id.text,
+        phone: phone.text,
+        name: name.text,
+        cardId: cardId,
+        isDefault: isDefault.value,
+      );
+    } else {
+      controller.editBankCard(
+        cardNo: cardNo.text,
+        idNo: id.text,
+        phone: phone.text,
+        name: name.text,
+        cardId: cardId,
+        isDefault: isDefault.value,
+      );
+      // showPassWord();
     }
-    */
-    showPassWord();
   }
 
   /// 弹出密码输入

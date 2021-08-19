@@ -51,4 +51,10 @@ class ProfitController extends GetxController with UserService, ProfitService {
       required int pageIndex,
       required String startTime,
       required String endTime}) async {}
+
+  /// 获取提现记录
+  Future<void> getWithdrawalRecords(
+      {required String startTime,
+      required String endTime,
+      required int pageIndex}) async {}
 }
