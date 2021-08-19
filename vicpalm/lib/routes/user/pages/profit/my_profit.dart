@@ -279,7 +279,7 @@ class MyProfit extends GetView<ProfitController> {
                   Icon(
                     Icons.keyboard_arrow_right,
                     size: 20,
-                    color: DSColors.color_F8,
+                    color: DSColors.black9,
                   ),
                 ],
               ),

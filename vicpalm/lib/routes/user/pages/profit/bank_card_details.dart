@@ -4,10 +4,12 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:get/get.dart';
 
 import 'bank_card_list.dart';
 
@@ -15,7 +17,10 @@ import 'bank_card_list.dart';
 @GetXRouteGetPage(name: UserPageKeys.bankCardDetails, binding: ProfitBinding)
 class BankCardDetails extends GetView<BankCardController> {
   ///
-  const BankCardDetails({Key? key}) : super(key: key);
+  BankCardDetails({Key? key}) : super(key: key);
+
+  /// 银行卡
+  final bankCard = BankcardEntity().obs;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +29,9 @@ class BankCardDetails extends GetView<BankCardController> {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-            child: const BankCardItem(),
+            child: BankCardItem(
+              item: bankCard.value,
+            ),
           ),
           const SizedBox(
             height: 20,
