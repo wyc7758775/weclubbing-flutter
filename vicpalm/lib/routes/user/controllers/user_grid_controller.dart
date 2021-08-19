@@ -75,8 +75,8 @@ class UserGripController {
           },
         );
         break;
-      case '优惠券':
-        Get.toNamed<dynamic>(UserPageKeys.couponPage);
+      case '邀请名片':
+        Get.toNamed<dynamic>(UserPageKeys.inviteCardPage);
         break;
       default:
     }
@@ -241,11 +241,11 @@ class UserGripController {
         },
       ),
       DSGridItem(
-        text: "优惠券",
+        text: "邀请名片",
         icon: DSIcons.photoO,
         dot: true,
         onPress: () {
-          _navRoutersPress('优惠券');
+          _navRoutersPress('邀请名片');
         },
       )
     ];

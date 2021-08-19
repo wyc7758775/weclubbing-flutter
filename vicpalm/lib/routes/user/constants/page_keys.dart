@@ -37,6 +37,14 @@ class UserPageKeys {
   /// 说明: 资质认证
   static const String certificationPage = "/certificationPage";
 
+  /// create by 韦斌 on 2021/8/18 15:08
+  /// 说明: 委托收款授权书
+  static const String powerAttorneyPage = "/powerAttorneyPage";
+
+  /// create by 韦斌 on 2021/8/19 15:06
+  /// 说明: 邀请名片
+  static const String inviteCardPage = "/inviteCardPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 

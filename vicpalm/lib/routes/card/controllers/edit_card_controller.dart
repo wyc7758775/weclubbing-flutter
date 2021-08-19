@@ -232,13 +232,13 @@ class EditCardController extends GetxController
           //   );
           // }
 
-          /// 单文件上传
-          await AliyunOssUpload().upload(AliyunOssUploadRequest(
-            uploadId: '123456',
-            bucketName: 'weclubbing',
-            objectKey: 'test.png',
-            filePath: value?.path ?? '',
-          ));
+          // /// 单文件上传
+          // await AliyunOssUpload().upload(AliyunOssUploadRequest(
+          //   uploadId: '123456',
+          //   bucketName: 'weclubbing',
+          //   objectKey: 'test.png',
+          //   filePath: value?.path ?? '',
+          // ));
 
           /// 分片上传
           // final _uploadId = await AliyunOssUpload()

@@ -15,4 +15,15 @@ class CertificationController extends GetxController {
 
   /// 初始化控制器
   Future<void> init() async {}
+
+  /// 授权日期
+  final _authorizationDate = DateTime.now().obs;
+
+  /// 获取授权日期
+  DateTime get authorizationDate => _authorizationDate.value;
+
+  /// 设置授权日期
+  set authorizationDate(DateTime value) {
+    _authorizationDate(value);
+  }
 }

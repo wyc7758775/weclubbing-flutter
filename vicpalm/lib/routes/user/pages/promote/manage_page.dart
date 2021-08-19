@@ -38,13 +38,13 @@ class _ManagePageState extends State<ManagePage>
   Widget promoterView() {
     return Container(
       margin: EdgeInsets.only(
-        top: 16,
-        left: 16,
-        right: 16,
+        top: 12,
+        left: 12,
+        right: 12,
       ),
       padding: EdgeInsets.symmetric(
-        horizontal: 24,
-        vertical: 16,
+        horizontal: 12,
+        vertical: 12,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -56,13 +56,17 @@ class _ManagePageState extends State<ManagePage>
             height: 45,
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: Image.network(
-                    CardCommon.imgUrlOne,
-                    width: 45,
-                    height: 45,
-                    fit: BoxFit.fill,
+                Container(
+                  width: 45,
+                  height: 45,
+                  decoration: BoxDecoration(
+                    image: const DecorationImage(
+                      image: NetworkImage(
+                        CardCommon.imgUrlOne,
+                      ),
+                      fit: BoxFit.fill,
+                    ),
+                    borderRadius: BorderRadius.circular(5),
                   ),
                 ),
                 Expanded(
@@ -73,7 +77,7 @@ class _ManagePageState extends State<ManagePage>
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                      children: const [
                         DSText(
                           data: "这是名字十之二这是名字十之二这是名字十之二这是名字十之二",
                           overflow: TextOverflow.ellipsis,
@@ -94,7 +98,7 @@ class _ManagePageState extends State<ManagePage>
             ),
           ),
           const SizedBox(
-            height: 30,
+            height: 24,
           ),
           Row(
             children: const [
@@ -132,7 +136,7 @@ class _ManagePageState extends State<ManagePage>
                 Expanded(
                   child: Container(
                     margin: EdgeInsets.symmetric(horizontal: 10),
-                    height: 3,
+                    height: 12,
                     decoration: BoxDecoration(
                       color: Colors.grey,
                       borderRadius: BorderRadius.circular(10),
@@ -171,22 +175,27 @@ class _ManagePageState extends State<ManagePage>
               fontSize: 12,
             ),
           ),
-          Row(
-            children: [
-              Flexible(
-                child: DSText(
-                  data: amount,
-                  overflow: TextOverflow.ellipsis,
+          Padding(
+            padding: const EdgeInsets.only(
+              top: 7,
+            ),
+            child: Row(
+              children: [
+                Flexible(
+                  child: DSText(
+                    data: amount,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
-              DSText(
-                data: unit,
-                style: const TextStyle(
-                  color: Colors.grey,
-                  fontSize: 12,
+                DSText(
+                  data: unit,
+                  style: const TextStyle(
+                    color: Colors.grey,
+                    fontSize: 12,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -237,16 +246,11 @@ class _ManagePageState extends State<ManagePage>
   Widget incomeAndEnterpriseView() {
     return Container(
       margin: const EdgeInsets.only(
-        left: 16,
-        top: 16,
-        right: 16,
+        left: 12,
+        top: 12,
+        right: 12,
       ),
-      padding: const EdgeInsets.only(
-        left: 16,
-        top: 16,
-        right: 16,
-        bottom: 16,
-      ),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
@@ -313,7 +317,7 @@ class _ManagePageState extends State<ManagePage>
             unselectedLabelColor: Colors.black,
           ),
           Container(
-            height: 50,
+            height: 60,
             padding: const EdgeInsets.only(top: 10),
             child: TabBarView(
               controller: _tabController,
@@ -331,13 +335,13 @@ class _ManagePageState extends State<ManagePage>
   /// 过期企业管理
   Widget expiredBusinessView() {
     return Container(
-      height: 60,
+      height: 56,
       margin: const EdgeInsets.only(
-        left: 16,
-        top: 16,
-        right: 16,
+        left: 12,
+        top: 12,
+        right: 12,
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
@@ -348,13 +352,13 @@ class _ManagePageState extends State<ManagePage>
           const DSText(
             data: "过期企业管理",
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 14,
               fontWeight: FontWeight.normal,
             ),
           ),
           Icon(
             Icons.arrow_forward_ios,
-            size: 20,
+            size: 15,
             color: Colors.grey.withAlpha(100),
           ),
         ],
@@ -365,8 +369,7 @@ class _ManagePageState extends State<ManagePage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: Color(0xf4f4f4),
-      backgroundColor: Colors.grey.withAlpha(50),
+      backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         elevation: 0.0,
         backgroundColor: Colors.white,
