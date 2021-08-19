@@ -34,41 +34,70 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
                       actionSheetMaxHeightRatio: 1,
                       actionSheetTitleHeight: 80,
                       actionSheetBackgroundColor: Colors.red),
-                  child: DSButton(
-                    text: '选择sku',
-                    onPress: () {
-                      late DSOverlayFutureFunc cancel;
-                      cancel = DSActionSheet.show(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const DSText(data: '自定义面板'),
-                            SizedBox(
-                              height: 297,
-                              child: SingleChildScrollView(
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      width: 200,
-                                      height: 100,
-                                      color: Colors.red,
-                                    ),
-                                    Container(
-                                      width: 200,
-                                      height: 220,
-                                      color: Colors.yellow,
-                                    ),
-                                  ],
+                  child: DSActionSheet(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const DSText(data: '自定义面板'),
+                        SizedBox(
+                          height: 297,
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Container(
+                                  width: 200,
+                                  height: 100,
+                                  color: Colors.red,
                                 ),
-                              ),
+                                Container(
+                                  width: 200,
+                                  height: 220,
+                                  color: Colors.yellow,
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                        titleText: '提示文本、解释文本、警示文本',
-                        cancelText: '取消',
-                      );
-                    },
+                      ],
+                    ),
+                    titleText: '提示文本、解释文本、警示文本',
+                    cancelText: '取消',
                   )),
+              DSButton(
+                text: '选择sku',
+                onPress: () {
+                  late DSOverlayFutureFunc cancel;
+                  cancel = DSActionSheet.show(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const DSText(data: '自定义面板'),
+                        SizedBox(
+                          height: 297,
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Container(
+                                  width: 200,
+                                  height: 100,
+                                  color: Colors.red,
+                                ),
+                                Container(
+                                  width: 200,
+                                  height: 220,
+                                  color: Colors.yellow,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    titleText: '提示文本、解释文本、警示文本',
+                    cancelText: '取消',
+                  );
+                },
+              )
             ],
           ),
         ));
