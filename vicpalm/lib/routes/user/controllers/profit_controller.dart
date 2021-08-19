@@ -26,7 +26,19 @@ class ProfitController extends GetxController with UserService, ProfitService {
   void onInit() {
     super.onInit();
     getUserMoney();
-    getUnreviewedList(1, 10);
+
+    // /// 未审核列表   详情也是这里取
+    // getUnreviewedList(1, 10);
+    // /// 结算提现页列表
+    // getSettlementList(1, 20);
+    // ///{"totalAmount":10112738,"serviceAmount":50173,"taxAmount":0,"idCardOk":true,"licenseOk":true,"packageAmount":4997338}
+    // /// 结算提现页最下方总计  可提现金额数据   账户提现数据
+    // getUserPayAllSum();
+    // /// 提现记录列表  传参：时间格式如下 不传查全部
+    // getBillList('1', '10',
+    //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
+    // /// 提现总计
+    // getUserBilloutSum();
   }
 
   /// 获取用户收益金额
@@ -37,7 +49,8 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取未审核金额数据
   Future<UnExamineInfo> getUnExamineData(int pageIndex) async {
-    return UnExamineInfo();
+    final unExamineInfo = await getUnreviewedList(pageIndex, 0);
+    return unExamineInfo;
   }
 
   /// 获取未到账金额数据

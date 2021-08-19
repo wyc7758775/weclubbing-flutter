@@ -520,9 +520,13 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 获取可提现金额
   Map<String, String> _getWatting() {
-    final double watting = _userController.settlementEntity.waiting.toDouble();
+    if (_userController.settlementEntity.waiting != null) {
+      final double watting =
+          _userController.settlementEntity.waiting.toDouble();
 
-    return Util.unitConvert(watting);
+      return Util.unitConvert(watting);
+    }
+    return {'num': '0', 'unit': '元'};
   }
 
   /// 获取审核中金额
