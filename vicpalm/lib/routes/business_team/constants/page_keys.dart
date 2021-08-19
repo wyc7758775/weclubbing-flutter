@@ -7,7 +7,10 @@ class BusinessTeamManagerPageKeys {
   static const String businessTeamManagerSearchMore = '/BusinessTeamManagerSearchMore';
   /// 团队管理合伙人详情页面
   static const String businessTeamPartnerDetailsPage = '/BusinessTeamPartnerDetailsPage';
-
+  /// 团队管理招聘管理页面
+  static const String businessTeamRecruitmentManagementPage = '/BusinessTeamRecruitmentManagementPage';
+  /// 发布合伙人
+  static const String businessTeamRecruitmentReleasePage = '/BusinessTeamRecruitmentReleasePage';
 
 
 }

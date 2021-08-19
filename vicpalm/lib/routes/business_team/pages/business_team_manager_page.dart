@@ -233,10 +233,11 @@ class BusinessTeamManagerPage extends GetView<dynamic>
           ),
 
           ///
-          Container(
-            padding: EdgeInsets.only(left: 12, right: 12),
-            height: 50 + 30 + 45 + 240,
-            child: Expanded(
+          // Container(
+          //   padding: EdgeInsets.only(left: 12, right: 12),
+          //   height: 50 + 30 + 45 + 240+50,
+          //   child:
+            Expanded(
                 child: EasyRefresh(
               onRefresh: () async {
                 getDataFromService();
@@ -247,8 +248,9 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                   // return
                   SliverToBoxAdapter(
                     child: Container(
+                      padding: EdgeInsets.only(left: 12, right: 12),
                       decoration: BoxDecoration(
-                          color: Colors.white,
+                          // color: Colors.white,
                           // 底色
                           border: Border.all(
                             color: Color(0xffffffff), //边框颜色
@@ -282,26 +284,29 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                   ),
                   SliverToBoxAdapter(
                     child: Container(
-                      padding: EdgeInsets.only(left: 12),
-                      height: 30,
-                      color: Colors.white,
-                      alignment: Alignment.topLeft,
-                      child:
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Obx((){return Text(
-                              _subbranchController
-                                  .searchSubbranchList.length.toString()+'人',
-                              style: TextStyle(color: Colors.grey, fontSize: 12),
-                            );}),
-                              SizedBox(height: 5,),
-                              Container(height: 1,width: MediaQuery.of(context).size.width-48,color: Color(0xfff0f0f0),),
-                              // SizedBox(height: 10,),
+                      padding: EdgeInsets.only(left: 12, right: 12),
+                      child: Container(
+                        padding: EdgeInsets.only(left: 12, right: 12),
+                        height: 30,
+                        color: Colors.white,
+                        alignment: Alignment.topLeft,
+                        child:
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Obx((){return Text(
+                                _subbranchController
+                                    .searchSubbranchList.length.toString()+'人',
+                                style: TextStyle(color: Colors.grey, fontSize: 12),
+                              );}),
+                                SizedBox(height: 5,),
+                                Container(height: 1,width: MediaQuery.of(context).size.width-48,color: Color(0xfff0f0f0),),
+                                // SizedBox(height: 10,),
 
-                            ],
-                          ),
+                              ],
+                            ),
+                      ),
                     ),
                   ),
                   //
@@ -317,7 +322,7 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                   Obx((){return SliverToBoxAdapter(
                     child:  Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        // color: Colors.white,
                         // 边色与边宽度
                         borderRadius: BorderRadius.only(
                             bottomLeft: Radius.circular(10),
@@ -333,19 +338,36 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                           Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManagerSearchMore);
 
                         },
-                        child: Column(
-                          children: [
-                            Container(height: 1,width: MediaQuery.of(context).size.width-48,color: Color(0xfff0f0f0),),
-                            SizedBox(height: 10,),
-                            Text(
-                              '查看更多',
-                              style: TextStyle(color: Colors.grey, fontSize: 12),
-                            )],
+                        child: Container(
+                          padding: EdgeInsets.only(left: 12, right: 12),
+                          child: Container(
+                            // padding: EdgeInsets.only(left: 12, right: 12),
+                            color: Colors.white,
+                            child: Column(
+                              children: [
+                                Container(height: 1,width: MediaQuery.of(context).size.width-24,color: Color(0xfff0f0f0),),
+                                SizedBox(height: 10,),
+                                Text(
+                                  '查看更多',
+                                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                                )],
+                            ),
+                          ),
                         ),
                       ),
 
                     ),
-                  );})
+                  );}),
+                  SliverPadding(
+                    padding: EdgeInsets.all(
+                         5),
+                  ),
+                  SliverFixedExtentList(
+                      delegate: SliverChildBuilderDelegate(_bottomView,
+                          childCount:
+                          1),
+                      itemExtent: 60.0),
+                  // Container(width: MediaQuery.of(context).size.width,height: 50,color: Colors.red,)
 
                 ],
               ),
@@ -381,11 +403,29 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                 //       }),
                 // )
                 ),
-          ),
+          // ),
         ],
       ),
       // }),
       // ),
+    );
+  }
+
+  Widget _bottomView(BuildContext context, int index) {
+    return GestureDetector(
+      onTap: (){
+        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamRecruitmentManagementPage);
+      },
+      child: Container(
+        padding: EdgeInsets.only(left: 12),
+        width: MediaQuery.of(context).size.width,
+        height: 50,
+        child: Stack(
+          children: [
+            Image.asset('assets/images/channel_check_in_process_bg.png', width: MediaQuery.of(context).size.width-24, height:60,fit: BoxFit.fill,)
+          ],
+        ),
+      ),
     );
   }
 
@@ -530,4 +570,6 @@ class BusinessTeamManagerPage extends GetView<dynamic>
     }
     return widgetList;
   }
+
+
 }
