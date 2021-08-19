@@ -77,7 +77,6 @@ class _GoodsManageListState extends State<GoodsManageList>
             const SizedBox(
               height: 16,
             ),
-            const Divider(),
             Expanded(child: _buildList(context))
           ],
         ),
@@ -277,7 +276,9 @@ class _GoodsManageListState extends State<GoodsManageList>
           DSButton(
             size: DSButtonSize.large,
             text: "货源新建",
-            onPress: () {},
+            onPress: () {
+              _goodsManageController.navRouters('从货源中新建');
+            },
           )
         ],
       ),
@@ -285,7 +286,9 @@ class _GoodsManageListState extends State<GoodsManageList>
         size: DSButtonSize.large,
         text: "前往企业资源广场",
         type: DSButtonType.primary,
-        onPress: () {},
+        onPress: () {
+          _goodsManageController.navRouters('企业货源广场');
+        },
       ),
       '货源管理': DSButton(
         size: DSButtonSize.large,
@@ -295,17 +298,19 @@ class _GoodsManageListState extends State<GoodsManageList>
       ),
     };
 
-    final Widget finalButtonWidget =
+    final Widget _finalButtonWidget =
         buttonOfNewMap[widget.goodsListType.toString()] ?? const SizedBox();
 
     return Positioned(
         bottom: 0,
         left: 0,
         child: Container(
-          color: DSColors.black12,
+          decoration: BoxDecoration(
+            boxShadow: [BoxShadow(color: DSColors.black12, blurRadius: 20.0)],
+          ),
           padding: EdgeInsets.fromLTRB(16, 12, 16, safeBottom),
           width: MediaQuery.of(context).size.width,
-          child: finalButtonWidget,
+          child: _finalButtonWidget,
         ));
   }
 

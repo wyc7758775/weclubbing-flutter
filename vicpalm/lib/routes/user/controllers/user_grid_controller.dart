@@ -1,7 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -21,17 +24,28 @@ class UserGripController {
   Function get handlePress => _navRoutersPress;
 
   /// icon点击判断
-  void _navRoutersPress([String? e]) {
+  void _navRoutersPress([String? e, Map<String, String>? params]) {
     final String merchatCode =
         _userBaseController.currentMerchantInfo.code ?? '';
     final String role = _userBaseController.currentMerchantInfo.role ?? '';
     final String userId =
         _userBaseController.currentMerchantInfo.userId.toString();
     // ignore: avoid_print
-    print(merchatCode);
+    print(e);
     switch (e) {
       case '设置':
         Get.toNamed<dynamic>(SettingPageKeys.setting);
+        break;
+      case '我的收藏':
+        Get.toNamed<dynamic>(UserPageKeys.collectionPage);
+        break;
+      case '浏览记录':
+        Get.toNamed<dynamic>(UserPageKeys.browseRecordsPage);
+        break;
+      case '购物车':
+        Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+        break;
+      case '会员卡':
         break;
       case '人员管理':
         Get.toNamed<dynamic>(MemberManagerPageKeys.memberListFirst,
@@ -47,6 +61,9 @@ class UserGripController {
           'role': role,
           'userId': userId
         });
+        break;
+      case '我的收益':
+        Get.toNamed<dynamic>(UserPageKeys.myProfit);
         break;
       case '分店管理':
         Get.toNamed<dynamic>(SubbranchPageKeys.subbranchPage);
@@ -78,8 +95,35 @@ class UserGripController {
       case '邀请名片':
         Get.toNamed<dynamic>(UserPageKeys.inviteCardPage);
         break;
+
+      case '全部订单':
+      case '待支付':
+      case '待核销':
+      case '待发货':
+      case '待收获':
+      case '售后':
+        Get.toNamed<dynamic>(OrderPageKeys.orderList,
+            arguments: getOrderListIndex(e.toString()));
+        break;
+      case '收获地址':
+        Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
+        break;
       default:
     }
+  }
+
+  ///
+  int? getOrderListIndex(String name) {
+    final Map<String, int> listIndexMap = {
+      '全部订单': 0,
+      '待支付': 1,
+      '待核销': 2,
+      '待发货': 3,
+      '待收获': 4,
+      '售后': 5,
+    };
+
+    return listIndexMap[name.toString()];
   }
 
   /// 我的店铺
@@ -192,32 +236,40 @@ class UserGripController {
         icon: DSIcons.photoO,
         badge: "9",
         onPress: () {
-          _navRoutersPress('沙雕');
+          _navRoutersPress('待支付', {'index': '0'});
         },
       ),
       DSGridItem(
         text: "待核销",
         icon: DSIcons.photoO,
         badge: "919",
-        onPress: _navRoutersPress,
+        onPress: () {
+          _navRoutersPress('待核销');
+        },
       ),
       DSGridItem(
         text: "待发货",
         badge: "9",
         icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
+        onPress: () {
+          _navRoutersPress('待发货');
+        },
       ),
       DSGridItem(
         text: "待收获",
         badge: "93",
         icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
+        onPress: () {
+          _navRoutersPress('待收获');
+        },
       ),
       DSGridItem(
         text: "售后",
         badge: "3",
         icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
+        onPress: () {
+          _navRoutersPress('售后');
+        },
       ),
     ];
   }
@@ -327,6 +379,54 @@ class UserGripController {
         text: "版本更新",
         icon: DSIcons.photoO,
         onPress: _navRoutersPress,
+      ),
+    ];
+  }
+
+  /// 辅助功能
+  List<DSGridItem> iconInAccessibility() {
+    return [
+      DSGridItem(
+        text: "收获地址",
+        icon: DSIcons.photoO,
+        onPress: () {
+          _navRoutersPress('收获地址');
+        },
+      ),
+      DSGridItem(
+        text: "版本更新",
+        icon: DSIcons.photoO,
+        onPress: () {
+          _navRoutersPress('版本更新');
+        },
+      ),
+      DSGridItem(
+        text: "分享app",
+        icon: DSIcons.photoO,
+        onPress: () {
+          _navRoutersPress('分享app');
+        },
+      ),
+      DSGridItem(
+        text: "学习园地",
+        icon: DSIcons.photoO,
+        onPress: () {
+          _navRoutersPress('学习园地');
+        },
+      ),
+      DSGridItem(
+        text: "协议管理",
+        icon: DSIcons.photoO,
+        onPress: () {
+          _navRoutersPress('协议管理');
+        },
+      ),
+      DSGridItem(
+        text: "优惠券",
+        icon: DSIcons.photoO,
+        onPress: () {
+          _navRoutersPress('优惠券');
+        },
       ),
     ];
   }

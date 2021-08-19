@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
@@ -120,8 +121,6 @@ class UserController extends GetxController with UserService {
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
     }
-    // ignore: avoid_print
-    print('下拉刷新start');
     return true;
   }
 
@@ -276,7 +275,6 @@ class UserController extends GetxController with UserService {
   Future<void> getManagementSasByMerchantCodeInUser() async {
     final _result = await getManagementSasByMerchantCode(
         merchantCode: userInfo.merchantCode.toString(),
-        type: 'merchant',
         userId: userInfo.id.toString());
     _managementSasData(_result);
   }

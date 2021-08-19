@@ -115,6 +115,8 @@ static NSMutableDictionary *requests;
 	         OSSPutObjectResult * ossResult = task.result;
 	         NSMutableDictionary *arguments = [[NSMutableDictionary alloc] init];
 	         arguments[@"uploadId"]=uploadId;
+	         arguments[@"bucketName"] = bucketName;
+	         arguments[@"objectKey"] = objectKey;
 	         if (ossResult.eTag != nil) {
 			 arguments[@"eTag"] = ossResult.eTag;
 		 }
@@ -299,6 +301,8 @@ static NSMutableDictionary *requests;
 	          OSSCompleteMultipartUploadResult * ossResult = task.result;
 	          NSMutableDictionary *arguments = [[NSMutableDictionary alloc] init];
 	          arguments[@"uploadId"] = uploadId;
+	          arguments[@"bucketName"] = bucketName;
+	          arguments[@"objectKey"] = objectKey;
 	          arguments[@"partCount"] = @(partCount);
 	          if (ossResult.eTag != nil) {
 			  arguments[@"eTag"] = ossResult.eTag;
