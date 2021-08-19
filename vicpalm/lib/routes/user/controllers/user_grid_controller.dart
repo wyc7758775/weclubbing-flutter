@@ -32,7 +32,6 @@ class UserGripController {
         _userBaseController.currentMerchantInfo.userId.toString();
     // ignore: avoid_print
     print(e);
-    print(params);
     switch (e) {
       case '设置':
         Get.toNamed<dynamic>(SettingPageKeys.setting);
