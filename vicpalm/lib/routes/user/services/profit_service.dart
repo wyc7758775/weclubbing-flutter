@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
@@ -207,5 +208,26 @@ mixin ProfitService {
       Logger().debug('getUserBilloutSum', error: e);
     }
     return str;
+  }
+
+  /// 获取未到账列表
+  Future<List<UnArrivalInfo>> getOutstandingOrderList(
+      String pageIndex, String pageLimit) async {
+    List<UnArrivalInfo> _unArrivalInfo = [];
+    try {
+      final _result = await _profitRepository.getOutstandingOrderList(
+        skip: pageIndex,
+        limit: pageLimit,
+      );
+      if (_result.result && _result.data != null) {
+        _unArrivalInfo = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getUserPayAllSum',
+        error: e,
+      );
+    }
+    return _unArrivalInfo;
   }
 }

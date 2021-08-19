@@ -97,6 +97,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/generated/json/company_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/goods_source_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/un_arrival_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/agent_manage_reponse_entity_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
@@ -435,6 +437,8 @@ class JsonConvert<T> {
 				return goodsSourceOrderLogisticsTempleFromJson(data as GoodsSourceOrderLogisticsTemple, json) as T;
 			case GoodsSourceFileJsonObj:
 				return goodsSourceFileJsonObjFromJson(data as GoodsSourceFileJsonObj, json) as T;
+			case UnArrivalInfo:
+				return unArrivalInfoFromJson(data as UnArrivalInfo, json) as T;
 			case AgentManageReponseEntityEntity:
 				return agentManageReponseEntityEntityFromJson(data as AgentManageReponseEntityEntity, json) as T;
 			case AgentManageReponseEntityList:
@@ -908,6 +912,8 @@ class JsonConvert<T> {
 				return goodsSourceOrderLogisticsTempleToJson(data as GoodsSourceOrderLogisticsTemple);
 			case GoodsSourceFileJsonObj:
 				return goodsSourceFileJsonObjToJson(data as GoodsSourceFileJsonObj);
+			case UnArrivalInfo:
+				return unArrivalInfoToJson(data as UnArrivalInfo);
 			case AgentManageReponseEntityEntity:
 				return agentManageReponseEntityEntityToJson(data as AgentManageReponseEntityEntity);
 			case AgentManageReponseEntityList:
@@ -1512,6 +1518,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GoodsSourceFileJsonObj).toString()){
 			return GoodsSourceFileJsonObj().fromJson(json);
+		}
+		if(type == (UnArrivalInfo).toString()){
+			return UnArrivalInfo().fromJson(json);
 		}
 		if(type == (AgentManageReponseEntityEntity).toString()){
 			return AgentManageReponseEntityEntity().fromJson(json);
@@ -2220,6 +2229,9 @@ class JsonConvert<T> {
 		}
 		if(<GoodsSourceFileJsonObj>[] is M){
 			return data.map<GoodsSourceFileJsonObj>((e) => GoodsSourceFileJsonObj().fromJson(e)).toList() as M;
+		}
+		if(<UnArrivalInfo>[] is M){
+			return data.map<UnArrivalInfo>((e) => UnArrivalInfo().fromJson(e)).toList() as M;
 		}
 		if(<AgentManageReponseEntityEntity>[] is M){
 			return data.map<AgentManageReponseEntityEntity>((e) => AgentManageReponseEntityEntity().fromJson(e)).toList() as M;
