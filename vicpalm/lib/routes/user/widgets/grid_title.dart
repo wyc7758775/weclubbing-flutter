@@ -68,7 +68,7 @@ class _GridHasTitleState extends State<GridHasTitle> {
   /// 获取外层容器向上的距离
   EdgeInsets getMarginTop() {
     return widget.isShowMarginTop!
-        ? EdgeInsets.only(top: DSCommonStyles.spcingLg)
+        ? EdgeInsets.only(top: DSCommonStyles.spacingMd)
         : const EdgeInsets.only();
   }
 
@@ -120,6 +120,9 @@ class _GridHasTitleState extends State<GridHasTitle> {
     }
     return DSTouchable(
         onPress: handlePress,
+        style: ButtonStyle(
+          overlayColor: MaterialStateProperty.all(DSColors.black26),
+        ),
         child: Container(
           padding: EdgeInsets.all(DSCommonStyles.spacingMd),
           child: Row(
@@ -149,7 +152,6 @@ class _GridHasTitleState extends State<GridHasTitle> {
       }
     }
     final _children = [...widget.children];
-    // final _children = renderMyStore();
     return DSGrid(
       // square: true,
       columnNum: widget.columnNum,

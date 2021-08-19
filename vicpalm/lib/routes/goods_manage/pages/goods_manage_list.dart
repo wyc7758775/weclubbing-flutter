@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list_item.dart';
 import 'package:flutter/material.dart';
@@ -76,7 +77,6 @@ class _GoodsManageListState extends State<GoodsManageList>
             const SizedBox(
               height: 16,
             ),
-            const Divider(),
             Expanded(child: _buildList(context))
           ],
         ),
@@ -85,27 +85,14 @@ class _GoodsManageListState extends State<GoodsManageList>
     );
   }
 
-  final List<Map<String, String>> shelfTagList = [
-    {'text': '已发布', 'redNumber': '2', 'key': '自卖已发布'},
-    {'text': '已下架', 'redNumber': '2', 'key': '自卖已下架'},
-    {'text': '未发布', 'redNumber': '20', 'key': '自卖未发布'},
-    {'text': '待审核', 'redNumber': '', 'key': '自卖待审核'}
-  ];
-
-  final List<Map<String, String>> agentTagList = [
-    {'text': '售卖中', 'redNumber': '2', 'key': '代理售卖中'},
-    {'text': '待发布', 'redNumber': '2', 'key': '代理待发布'},
-    {'text': '待审核', 'redNumber': '20', 'key': '代理待审核'},
-    {'text': '已下架', 'redNumber': '', 'key': '代理已下架'}
-  ];
-
   /// 商品状态tag 已发布 - 已下架 - 未发布 - 待审核
   Widget _buildGoodsStatusTag() {
     return Obx(() {
       final List<Widget> tempTag = [];
 
-      final currentTagList =
-          widget.goodsListType == '自卖列表' ? shelfTagList : agentTagList;
+      final currentTagList = widget.goodsListType == '自卖列表'
+          ? _goodsManageController.shelfTagList
+          : _goodsManageController.agentTagList;
       final currentTagType = widget.goodsListType == '自卖列表'
           ? _goodsManageController.shelfGoodsType
           : _goodsManageController.agentGoodsTyep;
@@ -155,39 +142,46 @@ class _GoodsManageListState extends State<GoodsManageList>
   }
 
   /// 商品列表
+  // todo: 这里处理得是在太糟糕了。但是对于Obx运用还不够明白，一时间不知道怎么处理好一些。这里最大的问题是类型变化，在这里怎么让DSList的<>中类型能够自动变化
   Widget _buildList(BuildContext context) {
     if (widget.goodsListType == '自卖列表') {
-      return SizeCacheWidget(
-        child: DSList<GoodsManageReponseList>.list(
-          listController: _goodsManageController.shelfGoodsListController,
-          frameRendering: false,
-          cacheable: false,
-          emptyWidget: const Center(
-            child: DSText(data: '数据为空！'),
-          ),
-          requestNetworkData: (int index) =>
-              _goodsManageController.getShelfGoodsList(index),
-          itemBuilder: (item, index) => FrameSeparateWidget(
-            index: index,
-            placeHolder: Container(
-              decoration: BoxDecoration(
-                  color: DSColors.lightBlue50,
-                  borderRadius: BorderRadius.circular(16)),
-              height: 226,
-            ),
-            child: GoodsManageItem(goodsItem: item, type: 'shelf'),
-          ),
-        ),
-      );
+      return _buildListOfShlef(context);
     } else {
-      return SizeCacheWidget(
+      return _buildListOfAgent(context);
+    }
+  }
+
+  /// 自卖商品列表
+  Widget _buildListOfShlef(BuildContext context) {
+    return SizeCacheWidget(
+      child: DSList<GoodsManageReponseList>.list(
+        listController: _goodsManageController.shelfGoodsListController,
+        frameRendering: false,
+        cacheable: false,
+        requestNetworkData: (int index) =>
+            _goodsManageController.getShelfGoodsList(index),
+        itemBuilder: (item, index) => FrameSeparateWidget(
+          index: index,
+          placeHolder: Container(
+            decoration: BoxDecoration(
+                color: DSColors.lightBlue50,
+                borderRadius: BorderRadius.circular(16)),
+            height: 226,
+          ),
+          child: GoodsManageItem(goodsItem: item, type: 'shelf'),
+        ),
+      ),
+    );
+  }
+
+  /// 代理商品列表
+  Widget _buildListOfAgent(BuildContext context) {
+    final Map<String, Widget> agentListMap = {
+      '售卖中': SizeCacheWidget(
         child: DSList<GoodsManageReponseList>.list(
           listController: _goodsManageController.agentGoodsListController,
           frameRendering: false,
           cacheable: false,
-          emptyWidget: const Center(
-            child: DSText(data: '数据为空！'),
-          ),
           requestNetworkData: (int index) =>
               _goodsManageController.getAgentOnSaleGoodsList(index),
           itemBuilder: (item, index) => FrameSeparateWidget(
@@ -201,49 +195,122 @@ class _GoodsManageListState extends State<GoodsManageList>
             child: GoodsManageItem(goodsItem: item, type: 'shelf'),
           ),
         ),
-      );
-    }
+      ),
+      '待发布': SizeCacheWidget(
+          child: DSList<AgentManageReponseEntityList>.list(
+        listController: _goodsManageController.agentProductController,
+        frameRendering: false,
+        cacheable: false,
+        requestNetworkData: (int index) =>
+            _goodsManageController.getAgentWaitSaleGoodsList(index),
+        itemBuilder: (item, index) => FrameSeparateWidget(
+          index: index,
+          placeHolder: Container(
+            decoration: BoxDecoration(
+                color: DSColors.lightBlue50,
+                borderRadius: BorderRadius.circular(16)),
+            height: 226,
+          ),
+          child: GoodsManageItem(agentItem: item, type: 'agent'),
+        ),
+      ))
+    };
+    return Obx(() {
+      return agentListMap[_goodsManageController.currentTagName.toString()] ??
+          Container();
+    });
   }
 
   /// 新增自卖商品或者从货源中选择
   Widget _buildMainButton(BuildContext context) {
     final double safeBottom = MediaQuery.of(context).padding.bottom;
-    Widget finalButtonWidget = const SizedBox();
 
-    if (widget.goodsListType == '自卖列表') {
-      finalButtonWidget = Row(
+    final Map<String, Widget> buttonOfNewMap = {
+      '自卖列表': Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           DSButton(
             size: DSButtonSize.large,
             text: "新增商品",
             type: DSButtonType.primary,
-            onPress: () {},
+            onPress: () {
+              late DSOverlayFutureFunc cancel;
+              cancel = DSActionSheet.show(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    DSGrid(
+                      columnNum: 2,
+                      children: [
+                        DSGridItem(
+                          text: "实体商品",
+                          icon: DSIcons.photoO,
+                          onPress: () {
+                            cancel();
+                            _goodsManageController.navRouters('新增实体商品');
+                          },
+                          onLongPress: () {
+                            cancel();
+                          },
+                        ),
+                        DSGridItem(
+                          text: "虚拟商品",
+                          icon: DSIcons.photoO,
+                          onPress: () {
+                            cancel();
+                            _goodsManageController.navRouters('新增虚拟商品');
+                          },
+                          onLongPress: () {
+                            cancel();
+                          },
+                        )
+                      ],
+                    ),
+                  ],
+                ),
+                cancelText: '取消',
+              );
+            },
           ),
+          // _buildActionSheet(),
           DSButton(
             size: DSButtonSize.large,
             text: "货源新建",
-            onPress: () {},
+            onPress: () {
+              _goodsManageController.navRouters('从货源中新建');
+            },
           )
         ],
-      );
-    } else if (widget.goodsListType == '代理列表') {
-      finalButtonWidget = DSButton(
+      ),
+      '代理列表': DSButton(
         size: DSButtonSize.large,
         text: "前往企业资源广场",
         type: DSButtonType.primary,
+        onPress: () {
+          _goodsManageController.navRouters('企业货源广场');
+        },
+      ),
+      '货源管理': DSButton(
+        size: DSButtonSize.large,
+        text: "新建货源",
+        type: DSButtonType.primary,
         onPress: () {},
-      );
-    }
+      ),
+    };
+
+    final Widget _finalButtonWidget =
+        buttonOfNewMap[widget.goodsListType.toString()] ?? const SizedBox();
 
     return Positioned(
         bottom: 0,
         left: 0,
         child: Container(
-          color: DSColors.black12,
-          padding: EdgeInsets.fromLTRB(16, 12, 16, safeBottom + 12),
+          decoration: BoxDecoration(
+            boxShadow: [BoxShadow(color: DSColors.black12, blurRadius: 20.0)],
+          ),
+          padding: EdgeInsets.fromLTRB(16, 12, 16, safeBottom),
           width: MediaQuery.of(context).size.width,
-          child: finalButtonWidget,
+          child: _finalButtonWidget,
         ));
   }
 

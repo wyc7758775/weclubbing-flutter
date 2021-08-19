@@ -27,7 +27,12 @@ android {
     defaultConfig {
         minSdkVersion 16
     }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 }
 dependencies {
-    implementation 'com.aliyun.dpa:oss-android-sdk:+'
+    implementation 'com.google.code.gson:gson:2.8.7'
+    implementation 'com.aliyun.dpa:oss-android-sdk:2.9.8'
 }

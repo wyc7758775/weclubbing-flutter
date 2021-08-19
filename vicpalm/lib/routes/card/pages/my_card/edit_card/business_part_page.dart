@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_con
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/play_voice_loading.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/const/response.dart';
@@ -14,8 +14,6 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
-
-import 'dart:math';
 
 /// create by 韦斌 on 2021/7/28 11:21
 /// 说明: 商务名片部分item
@@ -34,6 +32,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
   final _editCardController = Get.find<EditCardController>();
 
   bool isRecording = false;
+
+  GlobalKey<PlayVoiceLoadingState> globalKey = GlobalKey();
 
   late Future<void> Function() cancel;
 
@@ -77,8 +77,67 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
       print("播放状态   " + data.playState);
       if (data.playState == 'complete') {
         _businessPartController.isPlay = false;
+        globalKey.currentState!.handlePress();
       }
     });
+
+    ///录制过程监听录制的声音的大小 方便做语音动画显示图片的样式
+    recordPlugin.responseFromAmplitude.listen((data) {
+      var voiceData = double.parse(data.msg!);
+      var tempVoice = "";
+      if (voiceData > 0 && voiceData < 0.1) {
+        tempVoice = "images/voice_volume_2.png";
+        _businessPartController.amplitude = "2";
+      } else if (voiceData > 0.2 && voiceData < 0.3) {
+        tempVoice = "images/voice_volume_3.png";
+        _businessPartController.amplitude = "3";
+      } else if (voiceData > 0.3 && voiceData < 0.4) {
+        tempVoice = "images/voice_volume_4.png";
+        _businessPartController.amplitude = "4";
+      } else if (voiceData > 0.4 && voiceData < 0.5) {
+        tempVoice = "images/voice_volume_5.png";
+        _businessPartController.amplitude = "5";
+      } else if (voiceData > 0.5 && voiceData < 0.6) {
+        tempVoice = "images/voice_volume_6.png";
+        _businessPartController.amplitude = "6";
+      } else if (voiceData > 0.6 && voiceData < 0.7) {
+        tempVoice = "images/voice_volume_7.png";
+        _businessPartController.amplitude = "7";
+      } else if (voiceData > 0.7 && voiceData < 1) {
+        tempVoice = "images/voice_volume_7.png";
+        _businessPartController.amplitude = "7";
+      }
+      // setState(() {
+      //   voiceIco = tempVoice;
+      //   if (overlayEntry != null) {
+      //     overlayEntry.markNeedsBuild();
+      //   }
+      // });
+
+      // print("振幅大小   " + voiceData.toString() + "  ");
+    });
+  }
+
+  /// 处理振幅
+  Widget handleAmplitude() {
+    const double height = 60;
+
+    return Container(
+      color: Colors.blue,
+      height: height,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: List.generate(6, (index) {
+          return Container(
+            width: 10 + (10 * (6 - index) * 0.2),
+            height: (height / 6) / 2,
+            margin: const EdgeInsets.only(top: 5),
+            color: Colors.orange,
+          );
+        }).toList(),
+      ),
+    );
   }
 
   /// 语音介绍
@@ -96,12 +155,15 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           Obx(() {
             return Row(
               children: [
-                Image.network(
-                  _editCardController.avatar,
-                  width: 50,
-                  height: 50,
-                  fit: BoxFit.cover,
-                ),
+                if (_editCardController.avatar.isNotEmpty)
+                  Image.network(
+                    _editCardController.avatar,
+                    width: 50,
+                    height: 50,
+                    fit: BoxFit.cover,
+                  )
+                else
+                  Container(),
                 if (_businessPartController.fileData.path != null &&
                     _businessPartController.fileData.audioTimeLength != 0)
                   Row(
@@ -113,9 +175,11 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                             if (_businessPartController.isPlay) {
                               recordPlugin.stopPlay();
                               _businessPartController.isPlay = false;
+                              globalKey.currentState!.handlePress();
                             } else {
                               recordPlugin.play();
                               _businessPartController.isPlay = true;
+                              globalKey.currentState!.handlePress();
                             }
                           },
                           child: DSBubble(
@@ -127,28 +191,17 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                               ),
                               child: Row(
                                 children: [
-                                  if (_businessPartController.isPlay)
-                                    const DSLoadingTheme(
-                                      data: DSLoadingThemeData(
-                                        loadingSize: 15,
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsets.only(right: 10),
-                                        child: DSLoading(),
-                                      ),
-                                    )
-                                  else
-                                    Transform.rotate(
-                                      angle: pi / 2,
-                                      child: const Icon(
-                                        Icons.wifi,
-                                        size: 15,
-                                      ),
+                                  PlayVoiceLoading(
+                                    key: globalKey,
+                                    size: const Size(15, 15),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 5),
+                                    child: DSText(
+                                      data: _businessPartController
+                                          .fileData.audioTimeLength!
+                                          .toStringAsFixed(1),
                                     ),
-                                  DSText(
-                                    data: _businessPartController
-                                        .fileData.audioTimeLength!
-                                        .toStringAsFixed(1),
                                   ),
                                 ],
                               ),
@@ -214,11 +267,18 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                                   color: DSColors.color_9E,
                                   size: 60,
                                 ),
+                                Obx(() {
+                                  return Text(
+                                    _businessPartController.amplitude,
+                                  );
+                                }),
+                                // handleAmplitude(),
                                 // Container(
                                 //   color: Colors.blue,
                                 //   height: 60,
                                 //   child: Column(
-                                //     crossAxisAlignment: CrossAxisAlignment.start,
+                                //     crossAxisAlignment:
+                                //         CrossAxisAlignment.start,
                                 //     mainAxisAlignment: MainAxisAlignment.end,
                                 //     children: List.generate(6, (index) {
                                 //       return Container(
@@ -312,9 +372,9 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                 type: DSFieldType.area,
                 maxLength: 40,
                 showMax: true,
-                value: _businessPartController.signature,
+                value: _editCardController.signature,
                 change: (value) {
-                  _businessPartController.signature = value;
+                  _editCardController.signature = value;
                 },
               ),
             ),
@@ -341,36 +401,42 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             padding: const EdgeInsets.symmetric(
               vertical: 10,
             ),
-            child: DSTouchable(
-              onPress: () async {
-                // Navigator.of(context).pop();
-                final List<AssetEntity>? assets = await AssetPicker.pickAssets(
-                  context,
-                  maxAssets: 1,
-                  requestType: RequestType.video,
-                  filterOptions: FilterOptionGroup(
-                    videoOption: const FilterOption(
-                      durationConstraint: DurationConstraint(
-                        min: Duration(seconds: 5),
-                        max: Duration(minutes: 5),
-                      ),
-                    ),
-                  ),
-                );
-                if (assets != null) {
-                  _editCardController.createOssStsUploadWithFile(
-                    assets,
-                    type: "video",
-                  );
-                }
-              },
-              child: Image.network(
-                CardCommon.imgUrlOne,
-                width: 100,
-                height: 100,
-                fit: BoxFit.cover,
-              ),
-            ),
+            child: Obx(() {
+              return _editCardController.videoResourceList.isNotEmpty
+                  ? imageOrVideoExhibitView(
+                      type: "video",
+                      entity: _editCardController.videoResourceList[0],
+                      onDeletePress: () {
+                        _editCardController.videoResourceList.removeAt(0);
+                      },
+                    )
+                  : DSTouchable(
+                      onPress: () async {
+                        // Navigator.of(context).pop();
+                        final List<AssetEntity>? assets =
+                            await AssetPicker.pickAssets(
+                          context,
+                          maxAssets: 1,
+                          requestType: RequestType.video,
+                          filterOptions: FilterOptionGroup(
+                            videoOption: const FilterOption(
+                              durationConstraint: DurationConstraint(
+                                min: Duration(seconds: 5),
+                                max: Duration(minutes: 5),
+                              ),
+                            ),
+                          ),
+                        );
+                        if (assets != null) {
+                          _editCardController.createOssStsUploadWithFile(
+                            assets,
+                            type: "video",
+                          );
+                        }
+                      },
+                      child: imageOrVideoPlaceholderView(type: "video"),
+                    );
+            }),
           ),
           Obx(
             () => DSFieldTheme(
@@ -385,9 +451,9 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                 type: DSFieldType.area,
                 maxLength: 140,
                 showMax: true,
-                value: _businessPartController.videoIntroduction,
+                value: _editCardController.videoIntroduction,
                 change: (value) {
-                  _businessPartController.videoIntroduction = value;
+                  _editCardController.videoIntroduction = value;
                 },
               ),
             ),
@@ -397,12 +463,100 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
     );
   }
 
+  /// 图片或者视频占位视图
+  Widget imageOrVideoPlaceholderView({String? type = "image"}) {
+    return Container(
+      width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+      height: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: Colors.blue,
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            type == "image" ? Icons.image_outlined : Icons.video_call_outlined,
+            color: Colors.blue,
+          ),
+          const SizedBox(
+            height: 5,
+          ),
+          DSText(
+            data: type == "image" ? "图片" : "视频",
+            style: const TextStyle(
+              color: Colors.blue,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 图片或视频展示视图
+  Widget imageOrVideoExhibitView({
+    required AssetEntity entity,
+    String? type = "image",
+    Function()? onDeletePress,
+    Function()? onItemPress,
+  }) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Stack(
+        children: [
+          Image(
+            image: AssetEntityImageProvider(
+              entity,
+              isOriginal: false,
+            ),
+            width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+            height: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+            fit: BoxFit.cover,
+          ),
+          Positioned(
+            right: 0,
+            child: DSTouchable(
+              onPress: onDeletePress,
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Colors.black12,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(10),
+                  ),
+                ),
+                child: const Icon(
+                  Icons.close,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+          if (type == "video")
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              bottom: 0,
+              child: Icon(
+                Icons.play_circle_outline,
+                color: Colors.white,
+                size: (MediaQuery.of(context).size.width - 16 * 4) / 9,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// 图片占位视图
   Widget placeholderView() {
     return DSTouchable(
       onPress: () async {
         final List<AssetEntity>? assets = await AssetPicker.pickAssets(
           context,
-          selectedAssets: _businessPartController.bgImgList,
+          selectedAssets: _editCardController.pictureAlbumList,
           maxAssets: 6,
         );
         if (assets != null) {
@@ -412,79 +566,58 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           );
         }
       },
-      child: Container(
-        width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
-        height: (MediaQuery.of(context).size.width - 16 * 4) / 3,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: Colors.blue,
-          ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            Icon(
-              Icons.image_outlined,
-              color: Colors.blue,
-            ),
-            SizedBox(
-              height: 5,
-            ),
-            DSText(
-              data: "图片",
-              style: TextStyle(
-                color: Colors.blue,
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: imageOrVideoPlaceholderView(),
     );
   }
 
-  ///
+  /// 处理图片不足时添加占位图
   List<Widget> handleBgShowList() {
     final List<Widget> viewList = [];
 
-    for (int i = 0; i < _businessPartController.bgImgList.length; i++) {
+    for (int i = 0; i < _editCardController.pictureAlbumList.length; i++) {
       viewList.add(
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: Stack(
-            children: [
-              Image(
-                image: AssetEntityImageProvider(
-                  _businessPartController.bgImgList[i],
-                  isOriginal: false,
-                ),
-                width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
-                height: (MediaQuery.of(context).size.width - 16 * 4) / 3,
-                fit: BoxFit.cover,
-              ),
-              Positioned(
-                right: 0,
-                child: DSTouchable(
-                  onPress: () {
-                    _businessPartController.bgImgList.removeAt(i);
-                  },
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      color: Colors.black12,
-                      borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(10),
-                      ),
-                    ),
-                    child: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+        imageOrVideoExhibitView(
+          entity: _editCardController.pictureAlbumList[i],
+          onDeletePress: () {
+            _editCardController.pictureAlbumList.removeAt(i);
+          },
         ),
+        // ClipRRect(
+        //   borderRadius: BorderRadius.circular(10),
+        //   child: Stack(
+        //     children: [
+        //       Image(
+        //         image: AssetEntityImageProvider(
+        //           _editCardController.pictureAlbumList[i],
+        //           isOriginal: false,
+        //         ),
+        //         width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+        //         height: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+        //         fit: BoxFit.cover,
+        //       ),
+        //       Positioned(
+        //         right: 0,
+        //         child: DSTouchable(
+        //           onPress: () {
+        //             _editCardController.pictureAlbumList.removeAt(i);
+        //           },
+        //           child: Container(
+        //             decoration: const BoxDecoration(
+        //               color: Colors.black12,
+        //               borderRadius: BorderRadius.only(
+        //                 bottomLeft: Radius.circular(10),
+        //               ),
+        //             ),
+        //             child: const Icon(
+        //               Icons.close,
+        //               color: Colors.white,
+        //             ),
+        //           ),
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
       );
     }
 
@@ -500,7 +633,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
       viewList.add(placeholderView());
     }
 
-    if (_businessPartController.bgImgList.isEmpty) {
+    if (_editCardController.pictureAlbumList.isEmpty) {
       viewList.add(placeholderView());
     }
 

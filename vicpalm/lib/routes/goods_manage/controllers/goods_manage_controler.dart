@@ -1,7 +1,8 @@
 import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
@@ -29,12 +30,10 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 用户信息控制器
   final _userController = UserController();
 
-  /// 是否是出厂价
-  final bool _isAgent = false;
-
   /// 当前是否是出于待发布和待审核类别当中
   final _isProduct = false.obs;
 
+  ///
   bool get isProduct => _isProduct.value;
 
   set isProduct(bool value) {
@@ -44,7 +43,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 自卖列表当前选择的商品状态
   final _shelfGoodsType = '自卖已发布'.obs;
 
-  ///
+  /// 当前自卖商品列表的商品状态
   String get shelfGoodsType => _shelfGoodsType.value;
 
   ///
@@ -59,12 +58,10 @@ class GoodsManageController extends GetxController with GoodsManageService {
   String get agentGoodsTyep => _agentGoodsType.value;
 
   ///
+  // ignore: avoid_setters_without_getters
   set agentGoodsType(String key) {
     _agentGoodsType(key);
   }
-
-  ///
-  bool get isAgent => _isAgent;
 
   /// 自卖商品列表控制器
   final shelfGoodsListController = DSListController<GoodsManageReponseList>();
@@ -73,7 +70,8 @@ class GoodsManageController extends GetxController with GoodsManageService {
   final agentGoodsListController = DSListController<GoodsManageReponseList>();
 
   /// 还是货源的商品列表控制器
-  final agentProductController = DSListController<GoodsManageReponseList>();
+  final agentProductController =
+      DSListController<AgentManageReponseEntityList>();
 
   /// 当前商品的列表
   final _goodsListData =
@@ -115,7 +113,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
           data: result!.xList);
     } catch (error, stackTrace) {
       Logger().debug(
-        'getShelfGoods',
+        'getShelfGoodsList',
         error: error,
         stackTrace: stackTrace,
       );
@@ -150,7 +148,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
           data: result!.xList);
     } catch (error, stackTrace) {
       Logger().debug(
-        'getShelfGoods',
+        'getAgentOnSaleGoodsList',
         error: error,
         stackTrace: stackTrace,
       );
@@ -168,18 +166,17 @@ class GoodsManageController extends GetxController with GoodsManageService {
       if (_signController.isSignIn && _userController.userInfo.id == null) {
         DSToast.show(text: '没登录');
       }
-
+      final List<int> tempStatuses = [1, 2, 4];
       final int pageIndex = index;
       const int pageLimit = 20;
-      final String tagCodes = _userController.userInfo.merchantCode ?? '';
+      // final String tagCodes;
       final String? agentCode = _userController.userInfo.merchantCode;
-      final String statuses = json.encode([1, 2, 4]);
-      final String productStatuses = json.encode([1, 2, 4]);
-
+      final String statuses = json.encode(tempStatuses);
+      final String productStatuses = json.encode(tempStatuses);
       final result = await getAgentProductMyPageByFilter(
         pageIndex,
         pageLimit,
-        tagCodes,
+        null,
         agentCode,
         statuses,
         productStatuses,
@@ -188,7 +185,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
           data: result!.xList);
     } catch (error, stackTrace) {
       Logger().debug(
-        'getShelfGoods',
+        'getAgentWaitSaleGoodsList',
         error: error,
         stackTrace: stackTrace,
       );
@@ -199,7 +196,38 @@ class GoodsManageController extends GetxController with GoodsManageService {
     );
   }
 
-  /// 获取售卖中的商品列表
+  /// 用在判断代理商品列表中，当前是售卖中或者待发布
+  final _currentTagName = '售卖中'.obs;
+
+  ///
+  String get currentTagName => _currentTagName.value;
+  set currentTagName(String value) {
+    _currentTagName(value);
+  }
+
+  /// 商品状态tag类型 - 自卖列表
+  final _shelfTagList = [
+    {'text': '已发布', 'redNumber': '2', 'key': '自卖已发布'},
+    {'text': '已下架', 'redNumber': '2', 'key': '自卖已下架'},
+    {'text': '未发布', 'redNumber': '20', 'key': '自卖未发布'},
+    {'text': '待审核', 'redNumber': '', 'key': '自卖待审核'}
+  ];
+
+  ///
+  List<Map<String, String>> get shelfTagList => _shelfTagList;
+
+  /// 商品状态tag类型 - 代理商品列表
+  final _agentTagList = [
+    {'text': '售卖中', 'redNumber': '2', 'key': '代理售卖中'},
+    {'text': '待发布', 'redNumber': '2', 'key': '代理待发布'},
+    {'text': '待审核', 'redNumber': '20', 'key': '代理待审核'},
+    {'text': '已下架', 'redNumber': '', 'key': '代理已下架'}
+  ];
+
+  ///
+  List<Map<String, String>> get agentTagList => _agentTagList;
+
+  /// 切换商品列表数据By商品的当前状态
   Future<void> getTestGoodsList({String? key}) async {
     final List<String> shelfGoodsTypeList = [
       '自卖已发布',
@@ -208,6 +236,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
       '自卖待审核'
     ];
     final List<String> agentGoodsTypeList = ['代理售卖中', '代理已下架'];
+    final List<String> agentNoSoleGoodsTypeList = ['代理待发布', '代理待审核'];
 
     switch (key) {
       case '自卖已发布':
@@ -241,11 +270,48 @@ class GoodsManageController extends GetxController with GoodsManageService {
     } else if (agentGoodsTypeList.contains(key)) {
       _isProduct(false);
       _agentGoodsType(key);
+      _currentTagName('售卖中');
       agentGoodsListController.refresh();
-    } else {
+    } else if (agentNoSoleGoodsTypeList.contains(key)) {
       _isProduct(true);
       _agentGoodsType(key);
-      agentGoodsListController.refresh();
+      _currentTagName('待发布');
+      agentProductController.refresh();
     }
+  }
+
+  /// 路由带参数初始化数据化
+  Map<String, Map<String, Map<String, String>>> routers = {
+    '新增实体商品': {
+      'key': {
+        'value': GoodsManagePageKeys.goodsPlayTypeSelect,
+      },
+      'parameters': {'goodsTypeTitle': '实体商品玩法'},
+    },
+    '新增虚拟商品': {
+      'key': {
+        'value': GoodsManagePageKeys.goodsPlayTypeSelect,
+      },
+      'parameters': {'goodsTypeTitle': '虚拟商品玩法'},
+    },
+    '从货源中新建': {
+      'key': {
+        'value': GoodsManagePageKeys.goodsMange,
+      },
+      'parameters': {'pageType': '货源管理'},
+    },
+    '企业货源广场': {
+      'key': {'value': GoodsPageKeys.goodsSourceSquare},
+      'parameters': {},
+    }
+  };
+
+  /// 路由跳转 1. key 2.params
+  void navRouters(String key) {
+    final currentKey = routers[key];
+    final currentParameters = currentKey!['parameters'];
+
+    Get.toNamed<dynamic>(currentKey['key']!['value'].toString(),
+        parameters: currentParameters);
   }
 }

@@ -4,13 +4,11 @@ import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.d
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/business_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/festival_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/placard_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/video_part_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -31,9 +29,6 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
 class EditCardPage extends GetView<EditCardController> {
   /// 直播设置控制器
   final _editCardController = Get.find<EditCardController>();
-
-  // /// 控制器
-  // final _editCardController = Get.put(EditCardController());
 
   /// 名片详情控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
@@ -136,7 +131,9 @@ class EditCardPage extends GetView<EditCardController> {
                                 Navigator.of(context).pop();
 
                                 final AssetEntity? entity =
-                                    await CameraPicker.pickFromCamera(context);
+                                    await CameraPicker.pickFromCamera(
+                                  context,
+                                );
                                 final List<AssetEntity> listEntity = [];
                                 if (entity != null) {
                                   listEntity.add(entity);

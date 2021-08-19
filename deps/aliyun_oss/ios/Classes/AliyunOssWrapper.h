@@ -16,6 +16,10 @@ NS_ASSUME_NONNULL_BEGIN
         error:(NSError *__nullable)error
         object:(NSObject *__nullable)aObj;
 
+- (void)wrapperInvokeMethod:(NSString *)method
+        error:(NSError *__nullable)error
+        object:(NSObject *__nullable)aObj;
+
 + (NSString *)convert2JSONWithDictionary:(NSDictionary *)dic;
 + (NSDictionary *)convert2DictionaryWithJSONString:(NSString *)jsonString;
 
