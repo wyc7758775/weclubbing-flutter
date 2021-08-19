@@ -6,7 +6,7 @@ import 'package:retrofit/retrofit.dart';
 
 part 'profit_repository.g.dart';
 
-/// 请求
+/// 请求_我的收益相关
 class ProfitRepository extends _ProfitApis {
   /// 构造
   ProfitRepository() : super(ApiClient());
@@ -58,5 +58,18 @@ abstract class ProfitApis {
   Future<ApiClientResult<bool>> delBankCard({
     //  银行卡ID
     @Query("id") required String id,
+  });
+
+  /// 获取未审核金额列表
+  @GET("/remote/fastSettlement/userSettlements")
+  Future<ApiClientResult<bool>> getUnreviewedList({
+    //  分页
+    @Query("index") required int index,
+    //  分页
+    @Query("limit") required int limit,
+    // 待入账
+    @Query("pendingStatus") required bool pendingStatus,
+    //  模式 order/merchant
+    @Query("mode") required String mode,
   });
 }

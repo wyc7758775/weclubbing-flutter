@@ -5,11 +5,11 @@ class BankcardEntity with JsonConvert<BankcardEntity> {
   late String id;
   late String code;
   late String userCode;
-  late dynamic merchantCode;
+  // late dynamic merchantCode;
   late String name;
   late String bankCard;
-  late dynamic bankName;
-  late dynamic bankCode;
+  // late dynamic bankName;
+  // late dynamic bankCode;
   late String idCard;
   late String phone;
   late int isCompanyAccount;

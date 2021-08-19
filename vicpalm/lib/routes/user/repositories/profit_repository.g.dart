@@ -106,6 +106,30 @@ class _ProfitApis implements ProfitApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<bool>> getUnreviewedList(
+      {required index,
+      required limit,
+      required pendingStatus,
+      required mode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'index': index,
+      r'limit': limit,
+      r'pendingStatus': pendingStatus,
+      r'mode': mode
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<bool>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/fastSettlement/userSettlements',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<bool>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
