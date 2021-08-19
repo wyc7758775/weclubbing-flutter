@@ -21,6 +21,30 @@ class UserPageKeys {
   /// 浏览记录
   static const String browseRecordsPage = "/browseRecordsPage";
 
+  /// create by 韦斌 on 2021/8/16 17:16
+  /// 说明: 我的推广
+  static const String promotePage = "/promotePage";
+
+  /// create by 韦斌 on 2021/8/16 17:20
+  /// 说明: 优惠券
+  static const String couponPage = "/couponPage";
+
+  /// create by 韦斌 on 2021/8/17 16:47
+  /// 说明: 推广说明
+  static const String promotionDescriptionPage = "/promotionDescriptionPage";
+
+  /// create by 韦斌 on 2021/8/17 17:05
+  /// 说明: 资质认证
+  static const String certificationPage = "/certificationPage";
+
+  /// create by 韦斌 on 2021/8/18 15:08
+  /// 说明: 委托收款授权书
+  static const String powerAttorneyPage = "/powerAttorneyPage";
+
+  /// create by 韦斌 on 2021/8/19 15:06
+  /// 说明: 邀请名片
+  static const String inviteCardPage = "/inviteCardPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 
@@ -49,6 +73,9 @@ class UserPageKeys {
   static const String editBankCard = "/editBankCard";
 
   /// 未审核金额/未到账金额
+
+  static const String unExamine = "/unExamineAmount";
+
   static const String unExamineUnArrival = "/unExamineUnArrivalAmount";
 
   /// 重置支付密码

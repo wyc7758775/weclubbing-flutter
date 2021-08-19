@@ -107,26 +107,84 @@ class _ProfitApis implements ProfitApis {
   }
 
   @override
-  Future<ApiClientResult<bool>> getUnreviewedList(
+  Future<ApiClientResult<UnExamineInfo>> getUnreviewedList(
       {required index,
       required limit,
-      required pendingStatus,
-      required mode}) async {
+      pendingStatus,
+      waitingStatus,
+      required mode,
+      type}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'index': index,
       r'limit': limit,
       r'pendingStatus': pendingStatus,
-      r'mode': mode
+      r'waitingStatus	': waitingStatus,
+      r'mode': mode,
+      r'type': type
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<bool>>(
+        _setStreamType<ApiClientResult<UnExamineInfo>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/remote/fastSettlement/userSettlements',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<bool>.fromJson(_result.data!);
+    final value = ApiClientResult<UnExamineInfo>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<UserPayAllSum>> getUserPayAllSum(mode) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'mode': mode};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<UserPayAllSum>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/billout/userPayAllSum',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<UserPayAllSum>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<BillOutsResponse>> getBillList(
+      {required pageIndex, required pageLimit, startTime, endTime}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pageIndex': pageIndex,
+      r'pageLimit': pageLimit,
+      r'startTime': startTime,
+      r'endTime': endTime
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<BillOutsResponse>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/fastSettlement/billouts',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<BillOutsResponse>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<Map<dynamic, dynamic>>> getUserBilloutSum() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<Map<dynamic, dynamic>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/fastSettlement/userBilloutSum',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<Map<dynamic, dynamic>>.fromJson(_result.data!);
     return value;
   }
 

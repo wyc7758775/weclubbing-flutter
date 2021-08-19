@@ -76,6 +76,26 @@ class UserGripController {
         Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange,
             parameters: {'pageType': '货源管理'});
         break;
+      case '推广收益':
+        Get.toNamed<dynamic>(
+          UserPageKeys.promotePage,
+          arguments: {
+            'currentIndex': '0',
+          },
+        );
+        break;
+      case '推广管理':
+        Get.toNamed<dynamic>(
+          UserPageKeys.promotePage,
+          arguments: {
+            'currentIndex': '1',
+          },
+        );
+        break;
+      case '邀请名片':
+        Get.toNamed<dynamic>(UserPageKeys.inviteCardPage);
+        break;
+
       case '全部订单':
       case '待支付':
       case '待核销':
@@ -261,14 +281,24 @@ class UserGripController {
         text: "推广收益",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('沙雕');
+          _navRoutersPress('推广收益');
         },
       ),
       DSGridItem(
         text: "推广管理",
         icon: DSIcons.photoO,
         dot: true,
-        onPress: _navRoutersPress,
+        onPress: () {
+          _navRoutersPress('推广管理');
+        },
+      ),
+      DSGridItem(
+        text: "邀请名片",
+        icon: DSIcons.photoO,
+        dot: true,
+        onPress: () {
+          _navRoutersPress('邀请名片');
+        },
       )
     ];
   }

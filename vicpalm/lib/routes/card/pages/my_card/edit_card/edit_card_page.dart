@@ -131,7 +131,9 @@ class EditCardPage extends GetView<EditCardController> {
                                 Navigator.of(context).pop();
 
                                 final AssetEntity? entity =
-                                    await CameraPicker.pickFromCamera(context);
+                                    await CameraPicker.pickFromCamera(
+                                  context,
+                                );
                                 final List<AssetEntity> listEntity = [];
                                 if (entity != null) {
                                   listEntity.add(entity);

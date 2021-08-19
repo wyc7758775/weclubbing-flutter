@@ -7,9 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_e
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/management_card_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/staggered_item_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -31,7 +29,7 @@ class _MyCartPageState extends State<MyCartPage>
   /// 控制器
   final _myCardController = Get.put(MyCardController());
 
-  late Future<void> Function() cancels;
+  Future<void> Function()? cancels;
 
   final _scrollController = ScrollController();
 
@@ -201,7 +199,7 @@ class _MyCartPageState extends State<MyCartPage>
               _myCardController.changeFilterTitle(
                   _myCardController.currentFilterIndex, value!);
               if (cancels != null) {
-                cancels();
+                cancels!();
               }
             },
             labelDirection: CheckerLabelDirection.right,
@@ -240,7 +238,7 @@ class _MyCartPageState extends State<MyCartPage>
               _myCardController.changeFilterTitle(
                   _myCardController.currentFilterIndex, value!);
               if (cancels != null) {
-                cancels();
+                cancels!();
               }
             },
             labelDirection: CheckerLabelDirection.right,
@@ -289,7 +287,7 @@ class _MyCartPageState extends State<MyCartPage>
             child: DSTouchable(
               onPress: () {
                 if (cancels != null) {
-                  cancels();
+                  cancels!();
                   _myCardController.handleRefreshList();
                 }
               },
@@ -416,11 +414,11 @@ class _MyCartPageState extends State<MyCartPage>
             );
           },
         ),
-        isFail: item?.merchantStatus == "0" ? true : false,
+        isFail: item?.merchantStatus == "0",
         isIntelligentControl: true,
         // isVerify: true,
         onShareItem: (index) {
-          print('print 10:57:点击了第 ${index}分享名片');
+          // print('print 10:57:点击了第 $index分享名片');
         },
         onFail: () {
           DSDialog.show(
@@ -482,7 +480,7 @@ class _MyCartPageState extends State<MyCartPage>
                   itemCount: _myCardController.cardDataList.length + 3,
                   itemBuilder: (BuildContext context, int index) {
                     if (index == 0) {
-                      return _myCardController.cardLiveList.length == 0
+                      return _myCardController.cardLiveList.isEmpty
                           ? Container()
                           : _getLiveBroadcastList();
                     } else if (index == 1) {
@@ -492,13 +490,14 @@ class _MyCartPageState extends State<MyCartPage>
                           right: 16,
                           top: 12,
                         ),
-                        child: ManagementCardPage(),
+                        child: const ManagementCardPage(),
                       );
                     } else if (index ==
                         _myCardController.cardDataList.length + 2) {
                       return Obx(
                         () {
                           return Container(
+                            color: Colors.transparent,
                             height: 50,
                             child: Center(
                               child: DSText(
