@@ -1,6 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/profit_repository.dart';
 
@@ -104,21 +107,105 @@ mixin ProfitService {
   }
 
   /// 获取未审核金额
-  Future<bool> getUnreviewedList(int index, int limit) async {
-    var tag = false;
+  Future<UnExamineInfo> getUnreviewedList(int index, int limit) async {
+    UnExamineInfo _responseEntity = UnExamineInfo();
     try {
       final _result = await _profitRepository.getUnreviewedList(
-        index: 1,
-        limit: 20,
+        index: index,
+        limit: limit,
         pendingStatus: true,
         mode: 'order',
       );
       if (_result.result && _result.data != null) {
-        tag = _result.result;
+        _responseEntity = _result.data!;
       }
     } catch (e) {
-      Logger().debug(e);
+      Logger().debug(
+        'getUnreviewedList',
+        error: e,
+      );
     }
-    return tag;
+    return _responseEntity;
+  }
+
+  /// 获取结算提现列表
+  Future<UnExamineInfo> getSettlementList(int index, int limit) async {
+    UnExamineInfo _responseEntity = UnExamineInfo();
+    try {
+      final _result = await _profitRepository.getUnreviewedList(
+        index: index,
+        limit: limit,
+        waitingStatus: true,
+        mode: 'order',
+        type: 'type_income',
+      );
+      if (_result.result && _result.data != null) {
+        _responseEntity = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getUnreviewedList',
+        error: e,
+      );
+    }
+    return _responseEntity;
+  }
+
+  /// 获取出账金额、手续费
+  Future<UserPayAllSum> getUserPayAllSum() async {
+    UserPayAllSum _userPayALLSum = UserPayAllSum();
+    try {
+      final _result = await _profitRepository.getUserPayAllSum('order');
+      if (_result.result && _result.data != null) {
+        _userPayALLSum = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getUserPayAllSum',
+        error: e,
+      );
+    }
+    return _userPayALLSum;
+  }
+
+  /// 获取提现记录列表
+  Future<BillOutsResponse> getBillList(
+    String pageIndex,
+    String pageLimit, {
+    String? startTime,
+    String? endTime,
+  }) async {
+    BillOutsResponse _userPayALLSum = BillOutsResponse();
+    try {
+      final _result = await _profitRepository.getBillList(
+        pageIndex: pageIndex,
+        pageLimit: pageLimit,
+        startTime: startTime,
+        endTime: endTime,
+      );
+      if (_result.result && _result.data != null) {
+        _userPayALLSum = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getUserPayAllSum',
+        error: e,
+      );
+    }
+    return _userPayALLSum;
+  }
+
+  /// 获取用户提现总计
+  Future<String> getUserBilloutSum() async {
+    String str = '';
+    try {
+      final _result = await _profitRepository.getUserBilloutSum();
+      if (_result.result) {
+        str = _result.data!['income'].toString();
+      }
+    } catch (e) {
+      Logger().debug('getUserBilloutSum', error: e);
+    }
+    return str;
   }
 }

@@ -1,6 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -62,14 +65,42 @@ abstract class ProfitApis {
 
   /// 获取未审核金额列表
   @GET("/remote/fastSettlement/userSettlements")
-  Future<ApiClientResult<bool>> getUnreviewedList({
+  Future<ApiClientResult<UnExamineInfo>> getUnreviewedList({
     //  分页
     @Query("index") required int index,
     //  分页
     @Query("limit") required int limit,
     // 待入账
-    @Query("pendingStatus") required bool pendingStatus,
+    @Query("pendingStatus") bool? pendingStatus,
+    // 待出账
+    @Query("waitingStatus	") bool? waitingStatus,
     //  模式 order/merchant
     @Query("mode") required String mode,
+    // 结算类型   提现列表时type_income
+    @Query("type") String? type,
   });
+
+  /// 根据时间计算出账金额、手续费
+  @POST("/remote/billout/userPayAllSum")
+  Future<ApiClientResult<UserPayAllSum>> getUserPayAllSum(
+    //  模式 order/merchant
+    @Query("mode") String mode,
+  );
+
+  /// 获取出账单列表（提现记录）
+  @GET("/remote/fastSettlement/billouts")
+  Future<ApiClientResult<BillOutsResponse>> getBillList({
+    //  分页
+    @Query("pageIndex") required String pageIndex,
+    //  分页
+    @Query("pageLimit") required String pageLimit,
+    //  开始时间
+    @Query("startTime") String? startTime,
+    //  结束时间
+    @Query("endTime") String? endTime,
+  });
+
+  /// 获取用户提现总计
+  @GET("/remote/fastSettlement/userBilloutSum")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> getUserBilloutSum();
 }
