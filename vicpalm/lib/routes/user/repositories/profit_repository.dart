@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:dio/dio.dart';
@@ -98,6 +99,15 @@ abstract class ProfitApis {
     @Query("startTime") String? startTime,
     //  结束时间
     @Query("endTime") String? endTime,
+  });
+
+  /// 获取出账单列表（提现记录）
+  @GET("/remote/settlement/getOutstandingOrderList")
+  Future<ApiClientResult<List<UnArrivalInfo>>> getOutstandingOrderList({
+    //  分页
+    @Query("skip") required String skip,
+    //  分页
+    @Query("limit") required String limit,
   });
 
   /// 获取用户提现总计

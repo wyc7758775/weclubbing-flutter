@@ -39,6 +39,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
     // /// 提现总计
     // getUserBilloutSum();
+    getOutstandingOrderList('1', '10');
   }
 
   /// 获取用户收益金额
