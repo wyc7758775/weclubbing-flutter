@@ -251,6 +251,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                           },
                           onLongPress: () {
                             cancel();
+                            _goodsManageController.navRouters('新增实体商品');
                           },
                         ),
                         DSGridItem(
@@ -262,6 +263,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                           },
                           onLongPress: () {
                             cancel();
+                            _goodsManageController.navRouters('新增虚拟商品');
                           },
                         )
                       ],

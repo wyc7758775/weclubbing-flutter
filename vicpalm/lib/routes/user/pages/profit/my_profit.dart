@@ -24,18 +24,19 @@ class MyProfit extends GetView<ProfitController> {
   Widget build(BuildContext context) {
     controller.onInit();
     return PageWidget(
-        titleLabel: "我的收益",
-        appBarColor: DSColors.white,
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              getPanel(),
-              getAction(),
-            ],
-          ),
-        ));
+      titleLabel: "我的收益",
+      appBarColor: DSColors.white,
+      titleStyle: TextStyle(color: DSColors.black),
+      leadingColor: DSColors.black,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            getPanel(),
+            getAction(),
+          ],
+        ),
+      ),
+    );
   }
 
   ///
@@ -279,7 +280,7 @@ class MyProfit extends GetView<ProfitController> {
                   Icon(
                     Icons.keyboard_arrow_right,
                     size: 20,
-                    color: DSColors.color_F8,
+                    color: DSColors.black9,
                   ),
                 ],
               ),
@@ -304,18 +305,23 @@ class MyProfit extends GetView<ProfitController> {
   }
 
   /// 金额问题
-  void toMoneyHelp() {}
+  void toMoneyHelp() {
+    Get.toNamed<dynamic>(UserPageKeys.amountProblem);
+  }
 
   /// 提现
-  void toSettlement() {}
+  void toSettlement() {
+    Get.toNamed<dynamic>(UserPageKeys.settlement);
+  }
 
   /// 操作
 
   void actions(int index) {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
-    }
-    if (index == 2) {
+    } else if (index == 1) {
+      Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+    } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }
   }

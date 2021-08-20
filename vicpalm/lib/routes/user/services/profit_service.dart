@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
@@ -47,12 +49,12 @@ mixin ProfitService {
   }
 
   /// 验证用户支付密码
-  Future<bool> personalCheckPin(String pin) async {
-    var tag = false;
+  Future<ApiClientResult<bool>> personalCheckPin(String pin) async {
+    var tag = const ApiClientResult<bool>();
     try {
       final _result = await _profitRepository.personalCheckPin(pin);
       if (_result.result && _result.data != null) {
-        tag = _result.result;
+        tag = _result;
       }
     } catch (e) {
       Logger().debug(e);
@@ -61,7 +63,7 @@ mixin ProfitService {
   }
 
   /// 添加银行卡
-  Future<bool> addBankCard({
+  Future<ApiClientResult<bool>> addBankCard({
     String? name,
     String? idCard,
     String? bankCard,
@@ -69,7 +71,7 @@ mixin ProfitService {
     int? isDefault,
     String? id,
   }) async {
-    var tag = false;
+    var tag = const ApiClientResult<bool>();
     try {
       if (userInfo.merchantCode != null) {
         final _result = await _profitRepository.addBankCard(
@@ -82,9 +84,7 @@ mixin ProfitService {
           isDefault: isDefault,
           id: id,
         );
-        if (_result.result && _result.data != null) {
-          tag = _result.result;
-        }
+        tag = _result;
       }
     } catch (e) {
       Logger().debug(e);
@@ -93,13 +93,11 @@ mixin ProfitService {
   }
 
   /// 解除绑定
-  Future<bool> delBandCard(String id) async {
-    var tag = false;
+  Future<ApiClientResult<bool>> delBandCard(String id) async {
+    var tag = const ApiClientResult<bool>();
     try {
       final _result = await _profitRepository.delBankCard(id: id);
-      if (_result.result && _result.data != null) {
-        tag = _result.data!;
-      }
+      tag = _result;
     } catch (e) {
       Logger().debug(e);
     }
@@ -207,5 +205,26 @@ mixin ProfitService {
       Logger().debug('getUserBilloutSum', error: e);
     }
     return str;
+  }
+
+  /// 获取未到账列表
+  Future<List<UnArrivalInfo>> getOutstandingOrderList(
+      String pageIndex, String pageLimit) async {
+    List<UnArrivalInfo> _unArrivalInfo = [];
+    try {
+      final _result = await _profitRepository.getOutstandingOrderList(
+        skip: pageIndex,
+        limit: pageLimit,
+      );
+      if (_result.result && _result.data != null) {
+        _unArrivalInfo = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getUserPayAllSum',
+        error: e,
+      );
+    }
+    return _unArrivalInfo;
   }
 }

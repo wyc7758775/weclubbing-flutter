@@ -66,6 +66,9 @@ class UserPageKeys {
   /// 提现记录
   static const String withdrawalRecords = "/withdrawalRecords";
 
+  /// 提现
+  static const String withdrawal = "/withdrawal";
+
   /// 身份认证
   static const String identityAuthentication = "/identityAuthentication";
 
@@ -92,4 +95,7 @@ class UserPageKeys {
 
   /// 重置支付密码
   static const String resetPaymentPassword = "/resetPaymentPassword";
+
+  /// 金额问题
+  static const String amountProblem = "/amountProblem";
 }
