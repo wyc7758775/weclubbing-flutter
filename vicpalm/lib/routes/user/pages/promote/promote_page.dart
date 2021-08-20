@@ -2,8 +2,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/promote_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/income_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/income/income_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 

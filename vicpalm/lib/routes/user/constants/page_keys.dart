@@ -45,6 +45,18 @@ class UserPageKeys {
   /// 说明: 邀请名片
   static const String inviteCardPage = "/inviteCardPage";
 
+  /// create by 韦斌 on 2021/8/19 19:14
+  /// 说明: 企业银行卡
+  static const String corporateBankCardPage = "/corporateBankCardPage";
+
+  /// create by 韦斌 on 2021/8/20 16:08
+  /// 说明: 金额问题
+  static const String amountQuestionPage = "/amountQuestionPage";
+
+  /// create by 韦斌 on 2021/8/20 16:51
+  /// 说明: 奖励金
+  static const String bonusPage = "/bonusPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 

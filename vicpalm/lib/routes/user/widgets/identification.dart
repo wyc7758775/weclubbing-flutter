@@ -96,6 +96,4 @@ class IdentificationPage {
       ),
     );
   }
-
-  static void test() {}
 }
