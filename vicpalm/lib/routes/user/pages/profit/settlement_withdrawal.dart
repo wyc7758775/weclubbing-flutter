@@ -190,7 +190,7 @@ class SettlementItem extends StatelessWidget {
                     ),
                     DSText(
                       data: "待结算",
-                      style: TextStyle(fontSize: 12, color: DSColors.black3),
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
                     ),
                   ],
                 ),
