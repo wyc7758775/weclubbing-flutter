@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
@@ -48,12 +49,12 @@ mixin ProfitService {
   }
 
   /// 验证用户支付密码
-  Future<bool> personalCheckPin(String pin) async {
-    var tag = false;
+  Future<ApiClientResult<bool>> personalCheckPin(String pin) async {
+    var tag = const ApiClientResult<bool>();
     try {
       final _result = await _profitRepository.personalCheckPin(pin);
       if (_result.result && _result.data != null) {
-        tag = _result.result;
+        tag = _result;
       }
     } catch (e) {
       Logger().debug(e);
@@ -62,7 +63,7 @@ mixin ProfitService {
   }
 
   /// 添加银行卡
-  Future<bool> addBankCard({
+  Future<ApiClientResult<bool>> addBankCard({
     String? name,
     String? idCard,
     String? bankCard,
@@ -70,7 +71,7 @@ mixin ProfitService {
     int? isDefault,
     String? id,
   }) async {
-    var tag = false;
+    var tag = const ApiClientResult<bool>();
     try {
       if (userInfo.merchantCode != null) {
         final _result = await _profitRepository.addBankCard(
@@ -83,9 +84,7 @@ mixin ProfitService {
           isDefault: isDefault,
           id: id,
         );
-        if (_result.result && _result.data != null) {
-          tag = _result.result;
-        }
+        tag = _result;
       }
     } catch (e) {
       Logger().debug(e);
@@ -94,13 +93,11 @@ mixin ProfitService {
   }
 
   /// 解除绑定
-  Future<bool> delBandCard(String id) async {
-    var tag = false;
+  Future<ApiClientResult<bool>> delBandCard(String id) async {
+    var tag = const ApiClientResult<bool>();
     try {
       final _result = await _profitRepository.delBankCard(id: id);
-      if (_result.result && _result.data != null) {
-        tag = _result.data!;
-      }
+      tag = _result;
     } catch (e) {
       Logger().debug(e);
     }

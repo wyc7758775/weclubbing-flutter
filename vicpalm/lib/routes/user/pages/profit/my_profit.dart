@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
@@ -24,24 +25,30 @@ class MyProfit extends GetView<ProfitController> {
   Widget build(BuildContext context) {
     controller.onInit();
     return PageWidget(
-        titleLabel: "我的收益",
-        appBarColor: DSColors.white,
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              getPanel(),
-              getAction(),
-            ],
-          ),
-        ));
+      titleLabel: "我的收益",
+      appBarColor: DSColors.white,
+      titleStyle: TextStyle(color: DSColors.black),
+      leadingColor: DSColors.black,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            getPanel(),
+            getAction(),
+          ],
+        ),
+      ),
+    );
   }
 
   ///
   Widget getPanel() {
     final titles = ["未审核金额", "未到账金额", "我的银行卡"];
-    final counts = [0.0, 0.0, 1.0];
+    final counts = [
+      Util.getPriceInFen2yuan(controller.settlementEntity.pending.toString()),
+      Util.getPriceInFen2yuan(
+          controller.settlementEntity.outstandingOrdersIncome.toString()),
+      controller.settlementEntity.bankCards.toString(),
+    ].obs;
     return Container(
       padding: const EdgeInsets.only(top: 20),
       margin: const EdgeInsets.only(bottom: 10),
@@ -113,13 +120,15 @@ class MyProfit extends GetView<ProfitController> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        DSText(
-                          data: "0.00",
-                          style: TextStyle(
-                              color: DSColors.white,
-                              fontSize: 50,
-                              fontWeight: FontWeight.bold),
-                        ),
+                        Obx(() => DSText(
+                              data: Util.getPriceInFen2yuan(controller
+                                  .settlementEntity.waiting
+                                  .toString()),
+                              style: TextStyle(
+                                  color: DSColors.white,
+                                  fontSize: 50,
+                                  fontWeight: FontWeight.bold),
+                            )),
                         const SizedBox(
                           height: 20,
                         ),
@@ -194,17 +203,17 @@ class MyProfit extends GetView<ProfitController> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                DSText(
-                                  data: index != 2
-                                      ? counts[index].toString()
-                                      : counts[index].toInt().toString(),
-                                  style: TextStyle(
-                                    color: index == 0
-                                        ? DSColors.primaryColor
-                                        : DSColors.black3,
-                                    fontSize: 18,
-                                  ),
-                                )
+                                Obx(() => DSText(
+                                      data: index != 2
+                                          ? counts[index]
+                                          : counts[index],
+                                      style: TextStyle(
+                                        color: index == 0
+                                            ? DSColors.primaryColor
+                                            : DSColors.black3,
+                                        fontSize: 18,
+                                      ),
+                                    ))
                               ],
                             )
                           ],
@@ -279,7 +288,7 @@ class MyProfit extends GetView<ProfitController> {
                   Icon(
                     Icons.keyboard_arrow_right,
                     size: 20,
-                    color: DSColors.color_F8,
+                    color: DSColors.black9,
                   ),
                 ],
               ),
@@ -304,18 +313,23 @@ class MyProfit extends GetView<ProfitController> {
   }
 
   /// 金额问题
-  void toMoneyHelp() {}
+  void toMoneyHelp() {
+    Get.toNamed<dynamic>(UserPageKeys.amountProblem);
+  }
 
   /// 提现
-  void toSettlement() {}
+  void toSettlement() {
+    Get.toNamed<dynamic>(UserPageKeys.settlement);
+  }
 
   /// 操作
 
   void actions(int index) {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
-    }
-    if (index == 2) {
+    } else if (index == 1) {
+      Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+    } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }
   }

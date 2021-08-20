@@ -27,8 +27,6 @@ class ProfitController extends GetxController with UserService, ProfitService {
     super.onInit();
     getUserMoney();
 
-    /// 未审核列表   详情也是这里取
-    getUnreviewedList(1, 10);
     // /// 结算提现页列表
     // getSettlementList(1, 20);
     // ///{"totalAmount":10112738,"serviceAmount":50173,"taxAmount":0,"idCardOk":true,"licenseOk":true,"packageAmount":4997338}
@@ -39,8 +37,6 @@ class ProfitController extends GetxController with UserService, ProfitService {
     //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
     // /// 提现总计
     // getUserBilloutSum();
-    // /// 未到账金额列表
-    // getOutstandingOrderList('1', '10');
   }
 
   /// 获取用户收益金额
@@ -51,13 +47,16 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取未审核金额数据
   Future<UnExamineInfo> getUnExamineData(int pageIndex) async {
-    final unExamineInfo = await getUnreviewedList(pageIndex, 0);
+    final unExamineInfo = await getUnreviewedList(pageIndex, 10);
     return unExamineInfo;
   }
 
   /// 获取未到账金额数据
-  Future<UnArrivalInfo> getUnArrivalData(int pageIndex) async {
-    return UnArrivalInfo();
+  Future<List<UnArrivalInfo>> getUnArrivalData(int pageIndex) async {
+    /// 未到账金额列表
+    final list =
+        await getOutstandingOrderList(((pageIndex - 1) * 10).toString(), '10');
+    return list;
   }
 
   /// 获取收支记录
@@ -66,4 +65,10 @@ class ProfitController extends GetxController with UserService, ProfitService {
       required int pageIndex,
       required String startTime,
       required String endTime}) async {}
+
+  /// 获取提现记录
+  Future<void> getWithdrawalRecords(
+      {required String startTime,
+      required String endTime,
+      required int pageIndex}) async {}
 }
