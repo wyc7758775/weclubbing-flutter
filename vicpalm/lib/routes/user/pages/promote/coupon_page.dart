@@ -3,8 +3,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/exchange_b
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/coupon_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/income_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/income/income_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
