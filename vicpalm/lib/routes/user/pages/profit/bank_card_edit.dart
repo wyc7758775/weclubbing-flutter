@@ -4,11 +4,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 
 /// 编辑银行卡
 @GetXRouteGetPage(name: UserPageKeys.editBankCard, binding: BankCardBinding)
@@ -205,8 +204,36 @@ class _BankCardEditState extends State<BankCardEdit> {
       DSToast.show(text: "请输入正确的信息");
       return;
     }
+
+    checkPassword();
+  }
+
+  /// 判断是否有密码
+  void checkPassword() {
+    controller.hadPassword().then((value) {
+      if (value) {
+        showPassword();
+      } else {
+        /// 跳转去设置
+      }
+    });
+  }
+
+  /// 弹出密码输入
+  void showPassword() {
+    PaymentPassword.show(
+        message: "绑定银行卡",
+        result: (value) {
+          if (value) {
+            submit();
+          }
+        });
+  }
+
+  Future<void> submit() async {
+    bool result = false;
     if (cardId == null) {
-      controller.editBankCard(
+      result = await controller.editBankCard(
         cardNo: cardNo.text,
         idNo: id.text,
         phone: phone.text,
@@ -215,7 +242,7 @@ class _BankCardEditState extends State<BankCardEdit> {
         isDefault: isDefault.value,
       );
     } else {
-      controller.editBankCard(
+      result = await controller.editBankCard(
         cardNo: cardNo.text,
         idNo: id.text,
         phone: phone.text,
@@ -223,106 +250,9 @@ class _BankCardEditState extends State<BankCardEdit> {
         cardId: cardId,
         isDefault: isDefault.value,
       );
-      // showPassWord();
     }
-  }
-
-  /// 弹出密码输入
-  void showPassWord() {
-    final res = DSTouchable(
-      onPress: () {
-        Navigator.pop(context);
-      },
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height,
-        child: Column(
-          children: [
-            Container(
-              height: 260,
-              margin: EdgeInsets.only(
-                  left: 24,
-                  right: 24,
-                  top: kToolbarHeight + MediaQuery.of(context).padding.top),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(12)),
-                  color: DSColors.white),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      DSTouchable(
-                          onPress: () {
-                            Navigator.pop(context);
-                          },
-                          child: Icon(
-                            Icons.close,
-                            size: 20,
-                            color: DSColors.black3,
-                          )),
-                      const SizedBox(width: 8),
-                      DSText(
-                        data: "输入支付密码",
-                        style: TextStyle(fontSize: 12, color: DSColors.black3),
-                      ),
-                      const SizedBox(width: 20, height: 20),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 25,
-                  ),
-                  DSText(
-                    data: "绑定银行卡",
-                    style: TextStyle(fontSize: 16, color: DSColors.black),
-                  ),
-                  const SizedBox(
-                    height: 25,
-                  ),
-                  DSText(
-                    data: "请输入支付密码验证身份",
-                    style: TextStyle(fontSize: 12, color: DSColors.black),
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  DSField.password(
-                    maxLength: 6,
-                    change: (value) {
-                      confirmPassword(value);
-                    },
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  DSTouchable(
-                    onPress: forgetPassword,
-                    child: DSText(
-                      data: "忘记密码",
-                      style: TextStyle(fontSize: 10, color: DSColors.black9),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          ],
-        ),
-      ),
-    );
-
-    showMaterialModalBottomSheet<dynamic>(
-        context: context,
-        backgroundColor: DSColors.black.withOpacity(0.3),
-        builder: (BuildContext context) {
-          return res;
-        });
-  }
-
-  /// 验证密码
-  void confirmPassword(String password) {}
-
-  /// 忘记密码
-  void forgetPassword() {
-    Get.toNamed<dynamic>(UserPageKeys.resetPaymentPassword);
+    if (result) {
+      Get.back<dynamic>();
+    }
   }
 }
