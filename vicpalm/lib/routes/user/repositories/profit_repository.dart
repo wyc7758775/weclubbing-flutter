@@ -101,7 +101,7 @@ abstract class ProfitApis {
     @Query("endTime") String? endTime,
   });
 
-  /// 获取出账单列表（提现记录）
+  /// 获取未到账列表
   @GET("/remote/settlement/getOutstandingOrderList")
   Future<ApiClientResult<List<UnArrivalInfo>>> getOutstandingOrderList({
     //  分页
