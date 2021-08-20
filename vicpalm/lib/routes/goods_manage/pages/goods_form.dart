@@ -172,7 +172,9 @@ class _GoodsFormState extends State<GoodsForm> {
               value: '更多规格和库存',
               valueTextStyle: TextStyle(color: DSColors.color_FF6300),
               arrowDirection: DSCellArrowDirection.right,
-              onPress: () {}),
+              onPress: () {
+                _goodsFormController.navRoute('自定义sku');
+              }),
           Container(
               width: MediaQuery.of(context).size.width,
               color: Colors.white,
@@ -189,6 +191,9 @@ class _GoodsFormState extends State<GoodsForm> {
                   ),
                   SkuBox(
                     children: leftRights,
+                  ),
+                  const SizedBox(
+                    height: 8,
                   ),
                   SkuBox(
                     children: inrewardFields,

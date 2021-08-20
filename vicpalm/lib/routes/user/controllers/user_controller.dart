@@ -133,10 +133,12 @@ class UserController extends GetxController with UserService {
 
   /// 初始化企业切换的坐标点
   void initScrollController() {
-    final RenderBox renderBox =
-        // ignore: cast_nullable_to_non_nullable
-        _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
-    _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
+    if (_keyBySwitchMerchant.currentContext!.findRenderObject() != null) {
+      final RenderBox renderBox =
+          // ignore: cast_nullable_to_non_nullable
+          _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
+      _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
+    }
   }
 
   /// 滑动到企业切换位置

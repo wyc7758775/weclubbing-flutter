@@ -27,8 +27,8 @@ class ProfitController extends GetxController with UserService, ProfitService {
     super.onInit();
     getUserMoney();
 
-    // /// 未审核列表   详情也是这里取
-    // getUnreviewedList(1, 10);
+    /// 未审核列表   详情也是这里取
+    getUnreviewedList(1, 10);
     // /// 结算提现页列表
     // getSettlementList(1, 20);
     // ///{"totalAmount":10112738,"serviceAmount":50173,"taxAmount":0,"idCardOk":true,"licenseOk":true,"packageAmount":4997338}
@@ -39,6 +39,8 @@ class ProfitController extends GetxController with UserService, ProfitService {
     //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
     // /// 提现总计
     // getUserBilloutSum();
+    // /// 未到账金额列表
+    // getOutstandingOrderList('1', '10');
   }
 
   /// 获取用户收益金额

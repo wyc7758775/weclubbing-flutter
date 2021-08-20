@@ -99,4 +99,7 @@ abstract class GoodsManageApis {
     /// JSON.stringify([1, 2, 4])
     @Query("productStatuses") String productStatuses,
   );
+
+  /// 获取sku规格
+  /// ORDER_URL+ "/spec/list"
 }

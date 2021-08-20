@@ -296,9 +296,8 @@ class _UserWrapState extends State<UserWrap> {
               unitText: _getPending()['unit'].toString(),
               contansText: '未审核金额',
             ),
-            IncomeItem(
-              contentText:
-                  _userController.settlementEntity.merchantBankCard.toString(),
+            const IncomeItem(
+              contentText: '1',
               unitText: '',
               contansText: '银行卡',
             ),
@@ -329,7 +328,7 @@ class _UserWrapState extends State<UserWrap> {
       index: 2,
       child: GridHasTitle(
         title: '我的推广',
-        columnNum: 2,
+        columnNum: 3,
         children: _userGripController.iconInSprese(),
       ),
     );

@@ -173,6 +173,23 @@ class _ProfitApis implements ProfitApis {
   }
 
   @override
+  Future<ApiClientResult<List<UnArrivalInfo>>> getOutstandingOrderList(
+      {required skip, required limit}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'skip': skip, r'limit': limit};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<UnArrivalInfo>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/remote/settlement/getOutstandingOrderList',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<List<UnArrivalInfo>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ApiClientResult<Map<dynamic, dynamic>>> getUserBilloutSum() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

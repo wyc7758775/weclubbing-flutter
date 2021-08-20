@@ -1,20 +1,17 @@
-import 'dart:ffi';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_chart_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_chart_entity_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/models/career_partner_details_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/models/shares_partner_details_model_entity.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
-import 'package:flutter/material.dart';
 
 class ChartDataPage extends StatelessWidget {
   final dynamic memberModel;
+
   ChartDataPage(
       {Key? key, required this.buttonTitle, required this.memberModel})
       : super(key: key);
@@ -31,6 +28,7 @@ class ChartDataPage extends StatelessWidget {
 
   final List<String> buttonTitle;
   final barIndex = 0.obs;
+
   @override
   Widget build(BuildContext context) {
     ///客户数据
@@ -195,8 +193,9 @@ class ChartDataPage extends StatelessWidget {
                             show: true,
                             bottomTitles: SideTitles(
                               showTitles: true,
-                              getTextStyles: (value, temp) => const TextStyle(
-                                  color: Color(0xff27292B), fontSize: 10),
+                              getTextStyles: (value, doubleValue) =>
+                                  const TextStyle(
+                                      color: Color(0xff27292B), fontSize: 10),
                               margin: 10,
                               getTitles: (double value) {
                                 switch (value.toInt()) {
@@ -263,11 +262,12 @@ class ChartDataPage extends StatelessWidget {
                             ),
                             leftTitles: SideTitles(
                               showTitles: true,
-                              getTextStyles: (value, temp) => const TextStyle(
-                                  color: Color(
-                                    0xff27292B,
-                                  ),
-                                  fontSize: 10),
+                              getTextStyles: (value, doublevalue) =>
+                                  const TextStyle(
+                                      color: Color(
+                                        0xff27292B,
+                                      ),
+                                      fontSize: 10),
                               margin: 0,
                             ),
                           ),

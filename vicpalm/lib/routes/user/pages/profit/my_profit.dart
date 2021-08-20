@@ -315,6 +315,7 @@ class MyProfit extends GetView<ProfitController> {
   }
 
   /// 操作
+
   void actions(int index) {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);

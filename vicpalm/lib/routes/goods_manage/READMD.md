@@ -15,6 +15,14 @@
 - goods_manage_item_controller: 商品item
 - goods_manage_play_typeSelect_contoler: 商品玩法的控制器
 
+## 业务逻辑
+
+自定义sku流程：
+
+1. 第一次进入的话，没有选择sku规格会弹出规格窗口
+2. 返回上一页保存刚刚添加的，只有在生成该商品，或者从form页面返回才对保存到本地的sku清空
+3. 两种规格都是多对多的关系
+
 ## todo-list
 
 -[] 商品分类切换的逻辑
