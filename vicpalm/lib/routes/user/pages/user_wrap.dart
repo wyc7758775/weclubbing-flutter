@@ -519,13 +519,9 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 获取可提现金额
   Map<String, String> _getWatting() {
-    if (_userController.settlementEntity.waiting != null) {
-      final double watting =
-          _userController.settlementEntity.waiting.toDouble();
-
-      return Util.unitConvert(watting);
-    }
-    return {'num': '0', 'unit': '元'};
+    final double watting = _userController.settlementEntity.waiting.toDouble();
+    return Util.unitConvert(watting / 100);
+    // return {'num': '0', 'unit': '元'};
   }
 
   /// 获取审核中金额
@@ -533,6 +529,6 @@ class _UserWrapState extends State<UserWrap> {
     final int pending = _userController.settlementEntity.pending +
         _userController.settlementEntity.outstandingOrdersIncome;
     final double watting = pending.toDouble();
-    return Util.unitConvert(watting);
+    return Util.unitConvert(watting / 100);
   }
 }
