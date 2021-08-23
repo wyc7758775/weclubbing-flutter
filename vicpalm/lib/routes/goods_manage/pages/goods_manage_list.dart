@@ -90,14 +90,23 @@ class _GoodsManageListState extends State<GoodsManageList>
     return Obx(() {
       final List<Widget> tempTag = [];
 
-      final currentTagList = widget.goodsListType == '自卖列表'
-          ? _goodsManageController.shelfTagList
-          : _goodsManageController.agentTagList;
-      final currentTagType = widget.goodsListType == '自卖列表'
-          ? _goodsManageController.shelfGoodsType
-          : _goodsManageController.agentGoodsTyep;
+      final tags = {
+        '自卖列表': _goodsManageController.shelfTagList,
+        '代理列表': _goodsManageController.agentTagList,
+        '货源管理': _goodsManageController.productTagList,
+      };
 
-      for (final tag in currentTagList) {
+      final tagType = {
+        '自卖列表': _goodsManageController.shelfGoodsType,
+        '代理列表': _goodsManageController.agentGoodsTyep,
+        '货源管理': _goodsManageController.productType,
+      };
+
+      final currentTagList = tags[widget.goodsListType];
+
+      final currentTagType = tagType[widget.goodsListType];
+
+      for (final tag in currentTagList!) {
         tempTag.add(DSTouchable(
             onPress: () {
               _goodsManageController.getTestGoodsList(key: tag['key']);
@@ -144,11 +153,13 @@ class _GoodsManageListState extends State<GoodsManageList>
   /// 商品列表
   // todo: 这里处理得是在太糟糕了。但是对于Obx运用还不够明白，一时间不知道怎么处理好一些。这里最大的问题是类型变化，在这里怎么让DSList的<>中类型能够自动变化
   Widget _buildList(BuildContext context) {
-    if (widget.goodsListType == '自卖列表') {
-      return _buildListOfShlef(context);
-    } else {
-      return _buildListOfAgent(context);
-    }
+    final buildList = {
+      '自卖列表': _buildListOfShlef(context),
+      '代理列表': _buildListOfAgent(context),
+      '货源管理': _buildListOfShlef(context)
+    };
+
+    return buildList[widget.goodsListType] ?? const SizedBox.shrink();
   }
 
   /// 自卖商品列表

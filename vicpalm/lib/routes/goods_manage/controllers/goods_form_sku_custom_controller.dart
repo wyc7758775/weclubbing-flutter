@@ -47,6 +47,34 @@ class GoodsFormSkuCustomController extends GetxController
     _currentSkued(value);
   }
 
+  /// 上面的sku属性
+  final _topSkus =
+      <String>['目标选中', '目标选中', '目标选中', '超出了7个字啊超出了7个字啊超出了7个字啊'].obs;
+
+  ///
+  List<String> get topSkus => _topSkus.value;
+  set topSkus(List<String> value) {
+    _topSkus(value);
+  }
+
+  /// 下面的sku属性
+  final _bottomSkus = <String>['吃土陶', '选中', '目标选中', '超出了7个字啊超出'].obs;
+
+  ///
+  List<String> get bottomSkus => _bottomSkus.value;
+  set bottomSkus(List<String> value) {
+    _topSkus(value);
+  }
+
+  /// 是否弹出要输入的skuproperty
+  final _isShowinptuSkuProperty = false.obs;
+
+  ///
+  bool get isShowinptuSkuProperty => _isShowinptuSkuProperty.value;
+  set isShowinptuSkuProperty(bool value) {
+    _isShowinptuSkuProperty(value);
+  }
+
   /// 方法初始化
   @override
   void onInit() {
