@@ -3,6 +3,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
@@ -12,7 +14,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 结算提现
 @GetXRouteGetPage(name: UserPageKeys.settlement, binding: ProfitBinding)
 // ignore: must_be_immutable
-class SettlementWithdrawal extends StatelessWidget {
+class SettlementWithdrawal extends GetView<ProfitController> {
   ///
   SettlementWithdrawal({Key? key}) : super(key: key);
 
@@ -25,6 +27,9 @@ class SettlementWithdrawal extends StatelessWidget {
   /// 页码
   int pageIndex = 1;
 
+  /// 数据
+  final dataList = <BillOutsResponseList>[].obs;
+
   /// 刷新
   Future<bool> refresh() async {
     await getData();
@@ -32,7 +37,9 @@ class SettlementWithdrawal extends StatelessWidget {
   }
 
   /// 获取数据
-  Future<void> getData() async {}
+  Future<void> getData() async {
+    controller.getWithdrawalRecords(pageIndex: pageIndex);
+  }
 
   @override
   Widget build(BuildContext context) {

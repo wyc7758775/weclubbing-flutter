@@ -78,12 +78,16 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
     } else {
       pageIndex++;
     }
-    controller.getIncomeExpensesRecords(
+    controller
+        .getIncomeExpensesRecords(
       type: "",
       pageIndex: pageIndex,
       startTime: startTime.value,
       endTime: endTime.value,
-    );
+    )
+        .then((value) {
+      // if(value.)
+    });
   }
 
   @override
@@ -373,77 +377,91 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           child: ListView.builder(
             itemCount: 10,
             itemBuilder: (BuildContext context, int index) {
-              return Container(
-                margin: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-                ),
-                height: 85,
-                child: Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: const BorderRadius.all(Radius.circular(20)),
-                      child: Image.network(
-                        CardCommon.squareImage,
-                        width: 40,
-                        height: 40,
-                        fit: BoxFit.cover,
+              return DSTouchable(
+                onPress: () {
+                  toDetails();
+                },
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    border:
+                        Border(bottom: BorderSide(color: DSColors.color_EE)),
+                  ),
+                  height: 85,
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(20)),
+                        child: Image.network(
+                          CardCommon.squareImage,
+                          width: 40,
+                          height: 40,
+                          fit: BoxFit.cover,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: DSText(
-                                  data: "客户订单收益",
-                                  style: TextStyle(
-                                      color: DSColors.black3, fontSize: 14),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: DSText(
+                                    data: "客户订单收益",
+                                    style: TextStyle(
+                                        color: DSColors.black3, fontSize: 14),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                              ),
-                              DSText(
-                                data: "￥55.00",
-                                style: TextStyle(
-                                    fontSize: 16, color: DSColors.color_d60048),
-                              )
-                            ],
-                          ),
-                          DSText(
-                            data: "[订单收益]",
-                            style:
-                                TextStyle(color: DSColors.black9, fontSize: 12),
-                          ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: DSText(
-                                  data: "2021年08月15日 18：00：00",
+                                DSText(
+                                  data: "￥55.00",
                                   style: TextStyle(
-                                      color: DSColors.black9, fontSize: 12),
+                                      fontSize: 16,
+                                      color: DSColors.color_d60048),
+                                )
+                              ],
+                            ),
+                            DSText(
+                              data: "[订单收益]",
+                              style: TextStyle(
+                                  color: DSColors.black9, fontSize: 12),
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: DSText(
+                                    data: "2021年08月15日 18：00：00",
+                                    style: TextStyle(
+                                        color: DSColors.black9, fontSize: 12),
+                                  ),
                                 ),
-                              ),
-                              DSText(
-                                data: "待审核",
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.color_FF3B30),
-                              )
-                            ],
-                          ),
-                        ],
+                                DSText(
+                                  data: "待审核",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: DSColors.color_FF3B30),
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },
           )),
     );
     // });
+  }
+
+  /// 详情
+  void toDetails() {
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails);
   }
 }

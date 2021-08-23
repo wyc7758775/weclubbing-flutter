@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
@@ -13,6 +14,17 @@ class ProfitController extends GetxController with UserService, ProfitService {
   /// 我的收益实体
   final _settlementEntity = SettlementEntity().obs;
 
+  /// 提现总计
+  final _withdrawalSum = "0".obs;
+
+  /// 提现总计
+  String get withdrawalSum => _withdrawalSum.value;
+
+  /// 提现总计
+  set withdrawalSum(String value) {
+    _withdrawalSum(value);
+  }
+
   /// 我的收益实体
   SettlementEntity get settlementEntity => _settlementEntity.value;
 
@@ -26,6 +38,9 @@ class ProfitController extends GetxController with UserService, ProfitService {
   void onInit() {
     super.onInit();
     getUserMoney();
+
+    /// 获取提现总计
+    getWithdrawalSum();
 
     // /// 结算提现页列表
     // getSettlementList(1, 20);
@@ -67,8 +82,18 @@ class ProfitController extends GetxController with UserService, ProfitService {
       required String endTime}) async {}
 
   /// 获取提现记录
-  Future<void> getWithdrawalRecords(
-      {required String startTime,
-      required String endTime,
-      required int pageIndex}) async {}
+  Future<BillOutsResponse> getWithdrawalRecords(
+      {String? startTime, String? endTime, required int pageIndex}) async {
+    final temp = await getBillList(pageIndex.toString(), '10',
+        startTime: startTime, endTime: endTime);
+
+    return temp;
+  }
+
+  /// 获取提现总计
+  void getWithdrawalSum() {
+    getUserBilloutSum().then((value) {
+      withdrawalSum = value;
+    });
+  }
 }
