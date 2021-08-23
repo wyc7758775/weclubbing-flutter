@@ -29,6 +29,21 @@ class _ProfitApis implements ProfitApis {
   }
 
   @override
+  Future<ApiClientResult<DefaultBankCard>> getDefaultBankcard() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<DefaultBankCard>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/bankcard/default',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<DefaultBankCard>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ApiClientResult<bool>> personalHavePin() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -198,6 +213,31 @@ class _ProfitApis implements ProfitApis {
         _setStreamType<ApiClientResult<Map<dynamic, dynamic>>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/remote/fastSettlement/userBilloutSum',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<Map<dynamic, dynamic>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<Map<dynamic, dynamic>>> userPayAll(
+      {required bankCardId,
+      required memo,
+      required mode,
+      required time}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'bankCardId': bankCardId,
+      r'memo': memo,
+      r'mode': mode,
+      r'time': time
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<Map<dynamic, dynamic>>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/atest/billout/userPayAll',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value =

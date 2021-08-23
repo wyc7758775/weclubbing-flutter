@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
@@ -26,7 +27,11 @@ abstract class ProfitApis {
   @GET("/remote/bankcard/list")
   Future<ApiClientResult<List<BankcardEntity>>> getBankcardList();
 
-  /// 是否有支付密码
+  /// 获取用户默认银行卡
+  @GET("/remote/bankcard/default")
+  Future<ApiClientResult<DefaultBankCard>> getDefaultBankcard();
+
+  /// 是否有支付密码获取
   @POST("/remote/personal/havePin")
   Future<ApiClientResult<bool>> personalHavePin();
 
@@ -113,4 +118,19 @@ abstract class ProfitApis {
   /// 获取用户提现总计
   @GET("/remote/fastSettlement/userBilloutSum")
   Future<ApiClientResult<Map<dynamic, dynamic>>> getUserBilloutSum();
+
+  /// 用户提现  BILLOUT_USER_PAY_ALL:REMOTE_URL + "/billout/userPayAll",
+  ///         BILLOUT_USER_PAY_ALL_TEST:REMOTE_URL + "/atest/billout/userPayAll",
+  /// 用户提现
+  @POST("/remote/atest/billout/userPayAll")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> userPayAll({
+    // 银行卡ID
+    @Query("bankCardId") required String bankCardId,
+    //  备注
+    @Query("memo") required String memo,
+    //  模式 order/merchant
+    @Query("mode") required String mode,
+    //  时间
+    @Query("time") required String time,
+  });
 }

@@ -3,11 +3,13 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/profit_repository.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 ///收益相关服务
 mixin ProfitService {
@@ -226,5 +228,40 @@ mixin ProfitService {
       );
     }
     return _unArrivalInfo;
+  }
+
+  /// 获取用户默认银行卡
+  Future<DefaultBankCard> getDefaultBankcard() async {
+    var defaultBankcard = DefaultBankCard();
+    try {
+      final _result = await _profitRepository.getDefaultBankcard();
+      if (_result.result && _result.data != null) {
+        defaultBankcard = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('getDefaultBankcard', error: e);
+    }
+    return defaultBankcard;
+  }
+
+  /// 用户提现
+  Future<ApiClientResult> userPayAll(String bankCardId) async {
+    ApiClientResult apiClientResult =
+        const ApiClientResult<Map<dynamic, dynamic>>();
+    //创建时间对象，获取当前时间
+    final now = DateTime.now();
+    final time = DateTime.fromMillisecondsSinceEpoch(now.millisecondsSinceEpoch)
+        .format(format: "yyyy-MM-dd HH:mm:ss");
+    try {
+      apiClientResult = await _profitRepository.userPayAll(
+        mode: 'order',
+        memo: '掌创人生个人提现',
+        bankCardId: bankCardId,
+        time: time,
+      );
+    } catch (e) {
+      Logger().debug('userPayAll', error: e);
+    }
+    return apiClientResult;
   }
 }
