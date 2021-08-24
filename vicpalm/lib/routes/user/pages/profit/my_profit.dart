@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -24,6 +25,11 @@ class MyProfit extends GetView<ProfitController> {
   @override
   Widget build(BuildContext context) {
     controller.onInit();
+
+    LocationManager().getLocation();
+
+    print(LocationManager().locationInfo);
+
     return PageWidget(
       titleLabel: "我的收益",
       appBarColor: DSColors.white,
