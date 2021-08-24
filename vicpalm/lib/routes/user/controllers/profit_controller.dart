@@ -52,6 +52,13 @@ class ProfitController extends GetxController with UserService, ProfitService {
     //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
     // /// 提现总计
     // getUserBilloutSum();
+
+    // /// 获取用户默认银行卡  实体DefaultBankCard   6216602600003531212
+    // getDefaultBankcard();
+    // /// 获取认证状态    data -states 1 审核中   2已认证   其他状态未知
+    // getUserCert();
+    // /// 用户提现参数是银行卡ID！！！！！不是卡号
+    // userPayAll('430');
   }
 
   /// 获取用户收益金额

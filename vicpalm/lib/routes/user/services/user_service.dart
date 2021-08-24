@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
@@ -307,5 +308,19 @@ mixin UserService {
       Logger().debug(e);
     }
     return settlementEntity;
+  }
+
+  ///  获取用户结算金额
+  Future<PersonalCert> getUserCert() async {
+    PersonalCert personalCert = PersonalCert();
+    try {
+      final _result = await _userRepository.getUserCert('idCard');
+      if (_result.result && _result.data != null) {
+        personalCert = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return personalCert;
   }
 }
