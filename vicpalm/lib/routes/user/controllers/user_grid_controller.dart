@@ -108,6 +108,12 @@ class UserGripController {
       case '收获地址':
         Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
         break;
+      case "版本更新":
+        Get.toNamed<dynamic>(UserPageKeys.versionUpdate);
+        break;
+      case "优惠券":
+        Get.toNamed<dynamic>(UserPageKeys.couponList);
+        break;
       default:
     }
   }

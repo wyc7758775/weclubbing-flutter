@@ -108,4 +108,10 @@ class UserPageKeys {
 
   /// 提现结果
   static const String withdrawalResult = "/withdrawalResult";
+
+  /// 版本更新
+  static const String versionUpdate = "/versionUpdate";
+
+  /// 优惠券列表
+  static const String couponList = "/couponList";
 }
