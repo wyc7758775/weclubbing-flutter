@@ -30,39 +30,6 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 用户信息控制器
   final _userController = UserController();
 
-  /// 当前是否是出于待发布和待审核类别当中
-  final _isProduct = false.obs;
-
-  ///
-  bool get isProduct => _isProduct.value;
-
-  set isProduct(bool value) {
-    _isProduct(value);
-  }
-
-  /// 自卖列表当前选择的商品状态
-  final _shelfGoodsType = '自卖已发布'.obs;
-
-  /// 当前自卖商品列表的商品状态
-  String get shelfGoodsType => _shelfGoodsType.value;
-
-  ///
-  set shelfGoodsType(String key) {
-    _shelfGoodsType(key);
-  }
-
-  /// 当前代理商品列表的商品状态
-  final _agentGoodsType = '代理售卖中'.obs;
-
-  ///
-  String get agentGoodsTyep => _agentGoodsType.value;
-
-  ///
-  // ignore: avoid_setters_without_getters
-  set agentGoodsType(String key) {
-    _agentGoodsType(key);
-  }
-
   /// 自卖商品列表控制器
   final shelfGoodsListController = DSListController<GoodsManageReponseList>();
 
@@ -205,6 +172,37 @@ class GoodsManageController extends GetxController with GoodsManageService {
     _currentTagName(value);
   }
 
+  /// 自卖列表当前选择的商品状态
+  final _shelfGoodsType = '自卖已发布'.obs;
+
+  /// 当前自卖商品列表的商品状态
+  String get shelfGoodsType => _shelfGoodsType.value;
+
+  ///
+  set shelfGoodsType(String key) {
+    _shelfGoodsType(key);
+  }
+
+  /// 当前代理商品列表的商品状态
+  final _agentGoodsType = '代理售卖中'.obs;
+
+  ///
+  String get agentGoodsTyep => _agentGoodsType.value;
+
+  ///
+  set agentGoodsType(String key) {
+    _agentGoodsType(key);
+  }
+
+  /// 当前货源的状态
+  final _productType = '货源已发布'.obs;
+
+  ///
+  String get productType => _productType.value;
+  set productType(String key) {
+    _productType(key);
+  }
+
   /// 商品状态tag类型 - 自卖列表
   final _shelfTagList = [
     {'text': '已发布', 'redNumber': '2', 'key': '自卖已发布'},
@@ -227,6 +225,16 @@ class GoodsManageController extends GetxController with GoodsManageService {
   ///
   List<Map<String, String>> get agentTagList => _agentTagList;
 
+  /// 货源状态tag列表
+  final _productTagList = [
+    {'text': '已发布', 'key': '货源已发布'},
+    {'text': '已下架', 'key': '货源已下架'},
+    {'text': '未发布', 'key': '货源未发布'},
+  ];
+
+  ///
+  List<Map<String, String>> get productTagList => _productTagList;
+
   /// 切换商品列表数据By商品的当前状态
   Future<void> getTestGoodsList({String? key}) async {
     final List<String> shelfGoodsTypeList = [
@@ -237,6 +245,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
     ];
     final List<String> agentGoodsTypeList = ['代理售卖中', '代理已下架'];
     final List<String> agentNoSoleGoodsTypeList = ['代理待发布', '代理待审核'];
+    final List<String> productTypeList = ['货源已发布', '货源已下架', '货源未发布'];
 
     switch (key) {
       case '自卖已发布':
@@ -268,15 +277,17 @@ class GoodsManageController extends GetxController with GoodsManageService {
       shelfGoodsListController.refresh();
       _shelfGoodsType(key);
     } else if (agentGoodsTypeList.contains(key)) {
-      _isProduct(false);
       _agentGoodsType(key);
       _currentTagName('售卖中');
       agentGoodsListController.refresh();
     } else if (agentNoSoleGoodsTypeList.contains(key)) {
-      _isProduct(true);
       _agentGoodsType(key);
       _currentTagName('待发布');
       agentProductController.refresh();
+    } else if (productTypeList.contains(key)) {
+      _productType(key);
+      shelfGoodsListController.refresh();
+      _shelfGoodsType(key);
     }
   }
 

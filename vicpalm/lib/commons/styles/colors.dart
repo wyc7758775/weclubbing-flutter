@@ -157,6 +157,11 @@ class DSColors {
   static Color get color_F75171 =>
       !isDark() ? const Color(0xFFF75171) : const Color(0xFFF75171);
 
+  /// 很多tag用的背景浅浅浅蓝 0x112E6DFF: tag
+  // ignore: non_constant_identifier_names
+  static Color get tagBgColorSimple =>
+      !isDark() ? const Color(0x112E6DFF) : const Color(0x112E6DFF);
+
   ///主题色（蓝色）
   static Color get main_color_blue =>
       !isDark() ? const Color(0xFF2E6DFF) : const Color(0xFF2E6DFF);

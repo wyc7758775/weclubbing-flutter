@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
@@ -42,7 +43,6 @@ class MyProfit extends GetView<ProfitController> {
   ///
   Widget getPanel() {
     final titles = ["未审核金额", "未到账金额", "我的银行卡"];
-    final counts = [0.0, 0.0, 1.0];
     return Container(
       padding: const EdgeInsets.only(top: 20),
       margin: const EdgeInsets.only(bottom: 10),
@@ -114,13 +114,15 @@ class MyProfit extends GetView<ProfitController> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        DSText(
-                          data: "0.00",
-                          style: TextStyle(
-                              color: DSColors.white,
-                              fontSize: 50,
-                              fontWeight: FontWeight.bold),
-                        ),
+                        Obx(() => DSText(
+                              data: Util.getPriceInFen2yuan(controller
+                                  .settlementEntity.waiting
+                                  .toString()),
+                              style: TextStyle(
+                                  color: DSColors.white,
+                                  fontSize: 50,
+                                  fontWeight: FontWeight.bold),
+                            )),
                         const SizedBox(
                           height: 20,
                         ),
@@ -195,17 +197,31 @@ class MyProfit extends GetView<ProfitController> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                DSText(
-                                  data: index != 2
-                                      ? counts[index].toString()
-                                      : counts[index].toInt().toString(),
-                                  style: TextStyle(
-                                    color: index == 0
-                                        ? DSColors.primaryColor
-                                        : DSColors.black3,
-                                    fontSize: 18,
-                                  ),
-                                )
+                                Obx(() {
+                                  String text = "";
+                                  if (index == 0) {
+                                    text = Util.getPriceInFen2yuan(controller
+                                        .settlementEntity.pending
+                                        .toString());
+                                  } else if (index == 1) {
+                                    text = Util.getPriceInFen2yuan(controller
+                                        .settlementEntity
+                                        .outstandingOrdersIncome
+                                        .toString());
+                                  } else if (index == 2) {
+                                    text = controller.settlementEntity.bankCards
+                                        .toString();
+                                  }
+                                  return DSText(
+                                    data: text,
+                                    style: TextStyle(
+                                      color: index == 0
+                                          ? DSColors.primaryColor
+                                          : DSColors.black3,
+                                      fontSize: 18,
+                                    ),
+                                  );
+                                })
                               ],
                             )
                           ],
