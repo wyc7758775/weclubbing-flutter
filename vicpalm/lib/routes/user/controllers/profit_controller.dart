@@ -37,7 +37,10 @@ class ProfitController extends GetxController with UserService, ProfitService {
   @override
   void onInit() {
     super.onInit();
-    getUserMoney();
+    // getUserMoney();
+    getIncomeAndPay(
+      typeIndex: 5,
+    );
 
     /// 获取提现总计
     getWithdrawalSum();

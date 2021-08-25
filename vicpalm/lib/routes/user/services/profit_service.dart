@@ -264,4 +264,120 @@ mixin ProfitService {
     }
     return apiClientResult;
   }
+
+  /// 获取收支记录
+  Future<void> getIncomeAndPay({
+    required int typeIndex,
+    int? secondTypeIndex,
+    int? index,
+    int? limit,
+    String? startTime,
+    String? endTime,
+  }) async {
+    try {
+      // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
+      // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+      switch (typeIndex) {
+        case 0:
+          {
+            final _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                types: "['type_pay','type_income','type_refund']");
+          }
+          break;
+        case 1:
+          {
+            if (secondTypeIndex == 0) {
+              final _result = await _profitRepository.getUnreviewedList(
+                  index: index ?? 1,
+                  limit: limit ?? 10,
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  types: "['type_pay','type_income']");
+            }
+            if (secondTypeIndex == 1) {
+              final _result = await _profitRepository.getUnreviewedList(
+                  index: index ?? 1,
+                  limit: limit ?? 10,
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  type: 'type_income');
+            }
+            if (secondTypeIndex == 2) {
+              final _result = await _profitRepository.getUnreviewedList(
+                  index: index ?? 1,
+                  limit: limit ?? 10,
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  type: 'type_pay');
+            }
+          }
+          break;
+        case 2:
+          {
+            final _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_pay',
+                statuses: "['4']");
+          }
+          break;
+        case 3:
+          {
+            final _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_income',
+                batchNums:
+                    "['customer_order_income','customer_order_income_supply']");
+          }
+          break;
+        case 4:
+          {
+            //0全部 1全民赚佣 2合伙人提成 3推广收益
+            final _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                types: "['type_income']",
+                batchNums:
+                    "['customer_order_bonus', 'customer_order_member_bonus', 'customer_order_manager_bonus', 'promoter_income','promoter_owner_income', 'promoter_owner_super_income', 'promoter_owner_level3_income', ]");
+          }
+          break;
+        case 5:
+          {
+            final _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: "type_refund",
+                statuses: "['1','2','3','4']");
+          }
+          break;
+      }
+
+      // if (_result.result && _result.data != null) {}
+    } catch (e) {
+      Logger().debug(
+        'getIncomeAndPay',
+        error: e,
+      );
+    }
+  }
 }

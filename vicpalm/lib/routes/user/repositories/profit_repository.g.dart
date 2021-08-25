@@ -127,8 +127,14 @@ class _ProfitApis implements ProfitApis {
       required limit,
       pendingStatus,
       waitingStatus,
-      required mode,
-      type}) async {
+      mode,
+      type,
+      startTime,
+      endTime,
+      relationType,
+      types,
+      batchNums,
+      statuses}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'index': index,
@@ -136,7 +142,13 @@ class _ProfitApis implements ProfitApis {
       r'pendingStatus': pendingStatus,
       r'waitingStatus	': waitingStatus,
       r'mode': mode,
-      r'type': type
+      r'type': type,
+      r'startTime': startTime,
+      r'endTime': endTime,
+      r'relationType': relationType,
+      r'types': types,
+      r'batchNums': batchNums,
+      r'statuses': statuses
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
