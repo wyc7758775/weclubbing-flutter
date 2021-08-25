@@ -110,7 +110,7 @@ class DSColors {
 
   ///
   static Color get color_F8 =>
-      !isDark() ? const Color(0xffF8F8F8) : const Color(0xff080808);
+      !isDark() ? const Color(0xfff8f8f8) : const Color(0xff080808);
 
   ///
   static Color get color_EE =>
