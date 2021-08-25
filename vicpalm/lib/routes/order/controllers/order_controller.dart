@@ -116,7 +116,6 @@ class OrderController extends GetxController with OrderService {
 
   /// 获取订单列表
   Future<void> getAllList() async {
-
     if (_userController.userInfo.id != null) {
       // final List<OrderInfoEntity> temp = await getAllOrderList(_userController.userInfo.id!,
       //     "${tabIndex + 1}", keyword, "[1,2,3,4,5]");
@@ -131,8 +130,8 @@ class OrderController extends GetxController with OrderService {
           break;
         case 1:
           {
-            _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "$pageIndex", keyword, "[1]"));
+            _orderList(await getAllOrderList(
+                _userController.userInfo.id!, "$pageIndex", keyword, "[1]"));
           }
           break;
         case 2:
@@ -173,8 +172,8 @@ class OrderController extends GetxController with OrderService {
           break;
         case 5:
           {
-            _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "$pageIndex", keyword, "[4,5]"));
+            _orderList(await getAllOrderList(
+                _userController.userInfo.id!, "$pageIndex", keyword, "[4,5]"));
           }
           break;
       }
