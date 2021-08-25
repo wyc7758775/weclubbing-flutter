@@ -163,6 +163,45 @@ class _ProfitApis implements ProfitApis {
   }
 
   @override
+  Future<ApiClientResult<Map<dynamic, dynamic>>> getSum(
+      {pendingStatus,
+      waitingStatus,
+      mode,
+      type,
+      startTime,
+      endTime,
+      relationType,
+      types,
+      batchNums,
+      statuses}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pendingStatus': pendingStatus,
+      r'waitingStatus': waitingStatus,
+      r'mode': mode,
+      r'type': type,
+      r'startTime': startTime,
+      r'endTime': endTime,
+      r'relationType': relationType,
+      r'types': types,
+      r'batchNums': batchNums,
+      r'statuses': statuses
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<Map<dynamic, dynamic>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/remote/fastSettlement/userSettlementSum',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<Map<dynamic, dynamic>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ApiClientResult<UserPayAllSum>> getUserPayAllSum(mode) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'mode': mode};
