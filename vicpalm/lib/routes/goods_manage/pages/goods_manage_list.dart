@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -156,7 +157,7 @@ class _GoodsManageListState extends State<GoodsManageList>
     final buildList = {
       '自卖列表': _buildListOfShlef(context),
       '代理列表': _buildListOfAgent(context),
-      '货源管理': _buildListOfShlef(context)
+      '货源管理': _buildListOfProduct(context)
     };
 
     return buildList[widget.goodsListType] ?? const SizedBox.shrink();
@@ -179,7 +180,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                 borderRadius: BorderRadius.circular(16)),
             height: 226,
           ),
-          child: GoodsManageItem(goodsItem: item, type: 'shelf'),
+          child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf),
         ),
       ),
     );
@@ -203,7 +204,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                   borderRadius: BorderRadius.circular(16)),
               height: 226,
             ),
-            child: GoodsManageItem(goodsItem: item, type: 'shelf'),
+            child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf),
           ),
         ),
       ),
@@ -222,7 +223,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                 borderRadius: BorderRadius.circular(16)),
             height: 226,
           ),
-          child: GoodsManageItem(agentItem: item, type: 'agent'),
+          child: GoodsManageItem(agentItem: item, type: GoodsItemType.agent),
         ),
       ))
     };
@@ -230,6 +231,28 @@ class _GoodsManageListState extends State<GoodsManageList>
       return agentListMap[_goodsManageController.currentTagName.toString()] ??
           Container();
     });
+  }
+
+  /// 货源商品列表
+  Widget _buildListOfProduct(BuildContext context) {
+    return SizeCacheWidget(
+        child: DSList<ProductManageReponseList>.list(
+      listController: _goodsManageController.productListContoller,
+      frameRendering: false,
+      cacheable: false,
+      requestNetworkData: (int index) =>
+          _goodsManageController.getStoreProductList(index),
+      itemBuilder: (item, index) => FrameSeparateWidget(
+        index: index,
+        placeHolder: Container(
+          decoration: BoxDecoration(
+              color: DSColors.lightBlue50,
+              borderRadius: BorderRadius.circular(16)),
+          height: 226,
+        ),
+        child: GoodsManageItem(productItem: item, type: GoodsItemType.product),
+      ),
+    ));
   }
 
   /// 新增自卖商品或者从货源中选择

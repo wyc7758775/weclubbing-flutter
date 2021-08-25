@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -36,9 +37,12 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 代理商品列表控制器
   final agentGoodsListController = DSListController<GoodsManageReponseList>();
 
-  /// 还是货源的商品列表控制器
+  /// 还是货源的代理商品列表控制器
   final agentProductController =
       DSListController<AgentManageReponseEntityList>();
+
+  /// 货源列表
+  final productListContoller = DSListController<ProductManageReponseList>();
 
   /// 当前商品的列表
   final _goodsListData =
@@ -159,6 +163,33 @@ class GoodsManageController extends GetxController with GoodsManageService {
     }
 
     return DSListRequestNetworkResult<AgentManageReponseEntityList>(
+      noMore: true,
+    );
+  }
+
+  /// api4：获取货源的数据列表
+  Future<DSListRequestNetworkResult<ProductManageReponseList>>
+      getStoreProductList(int index) async {
+    try {
+      if (_signController.isSignIn && _userController.userInfo.id == null) {
+        DSToast.show(text: '没登录');
+      }
+      final int pageIndex = index;
+      final String storeCode = _userController.userInfo.merchantCode ?? '';
+      final String statuses = json.encode([1]);
+      final result =
+          await getStoreProduct(pageIndex, 20, statuses, storeCode, null);
+      return DSListRequestNetworkResult<ProductManageReponseList>(
+          data: result!.xList);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getStoreProduct',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return DSListRequestNetworkResult<ProductManageReponseList>(
       noMore: true,
     );
   }
