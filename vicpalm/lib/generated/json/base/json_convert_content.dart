@@ -135,6 +135,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_r
 import 'package:com_weclubbing_vicpalm/generated/json/goods_source_square_repository_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_rsa_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/default_bank_card_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/management_sas_reponse_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
@@ -173,6 +175,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart
 import 'package:com_weclubbing_vicpalm/generated/json/settlement_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/personal_cert_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/get_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_response_entity_helper.dart';
 
@@ -601,6 +605,8 @@ class JsonConvert<T> {
 				return goodsSourceSquareRepositoryDataListAttachSpecListFromJson(data as GoodsSourceSquareRepositoryDataListAttachSpecList, json) as T;
 			case GetRsaResponseData:
 				return getRsaResponseDataFromJson(data as GetRsaResponseData, json) as T;
+			case DefaultBankCard:
+				return defaultBankCardFromJson(data as DefaultBankCard, json) as T;
 			case ManagementSasReponseEntity:
 				return managementSasReponseEntityFromJson(data as ManagementSasReponseEntity, json) as T;
 			case CustomerClerkListModelEntity:
@@ -679,6 +685,8 @@ class JsonConvert<T> {
 				return orderInfoProductSkusFromJson(data as OrderInfoProductSkus, json) as T;
 			case OrderInfoProductFileJsonObj:
 				return orderInfoProductFileJsonObjFromJson(data as OrderInfoProductFileJsonObj, json) as T;
+			case PersonalCert:
+				return personalCertFromJson(data as PersonalCert, json) as T;
 			case GetClerkResponseEntity:
 				return getClerkResponseEntityFromJson(data as GetClerkResponseEntity, json) as T;
 			case GetClerkResponseData:
@@ -1104,6 +1112,8 @@ class JsonConvert<T> {
 				return goodsSourceSquareRepositoryDataListAttachSpecListToJson(data as GoodsSourceSquareRepositoryDataListAttachSpecList);
 			case GetRsaResponseData:
 				return getRsaResponseDataToJson(data as GetRsaResponseData);
+			case DefaultBankCard:
+				return defaultBankCardToJson(data as DefaultBankCard);
 			case ManagementSasReponseEntity:
 				return managementSasReponseEntityToJson(data as ManagementSasReponseEntity);
 			case CustomerClerkListModelEntity:
@@ -1182,6 +1192,8 @@ class JsonConvert<T> {
 				return orderInfoProductSkusToJson(data as OrderInfoProductSkus);
 			case OrderInfoProductFileJsonObj:
 				return orderInfoProductFileJsonObjToJson(data as OrderInfoProductFileJsonObj);
+			case PersonalCert:
+				return personalCertToJson(data as PersonalCert);
 			case GetClerkResponseEntity:
 				return getClerkResponseEntityToJson(data as GetClerkResponseEntity);
 			case GetClerkResponseData:
@@ -1815,6 +1827,9 @@ class JsonConvert<T> {
 		if(type == (GetRsaResponseData).toString()){
 			return GetRsaResponseData().fromJson(json);
 		}
+		if(type == (DefaultBankCard).toString()){
+			return DefaultBankCard().fromJson(json);
+		}
 		if(type == (ManagementSasReponseEntity).toString()){
 			return ManagementSasReponseEntity().fromJson(json);
 		}
@@ -1931,6 +1946,9 @@ class JsonConvert<T> {
 		}
 		if(type == (OrderInfoProductFileJsonObj).toString()){
 			return OrderInfoProductFileJsonObj().fromJson(json);
+		}
+		if(type == (PersonalCert).toString()){
+			return PersonalCert().fromJson(json);
 		}
 		if(type == (GetClerkResponseEntity).toString()){
 			return GetClerkResponseEntity().fromJson(json);
@@ -2568,6 +2586,9 @@ class JsonConvert<T> {
 		if(<GetRsaResponseData>[] is M){
 			return data.map<GetRsaResponseData>((e) => GetRsaResponseData().fromJson(e)).toList() as M;
 		}
+		if(<DefaultBankCard>[] is M){
+			return data.map<DefaultBankCard>((e) => DefaultBankCard().fromJson(e)).toList() as M;
+		}
 		if(<ManagementSasReponseEntity>[] is M){
 			return data.map<ManagementSasReponseEntity>((e) => ManagementSasReponseEntity().fromJson(e)).toList() as M;
 		}
@@ -2684,6 +2705,9 @@ class JsonConvert<T> {
 		}
 		if(<OrderInfoProductFileJsonObj>[] is M){
 			return data.map<OrderInfoProductFileJsonObj>((e) => OrderInfoProductFileJsonObj().fromJson(e)).toList() as M;
+		}
+		if(<PersonalCert>[] is M){
+			return data.map<PersonalCert>((e) => PersonalCert().fromJson(e)).toList() as M;
 		}
 		if(<GetClerkResponseEntity>[] is M){
 			return data.map<GetClerkResponseEntity>((e) => GetClerkResponseEntity().fromJson(e)).toList() as M;

@@ -308,5 +308,7 @@ class IdConfirm extends GetView<ProfitController> {
   }
 
   /// 提交
-  void submit() {}
+  void submit() {
+    Get.toNamed<dynamic>(UserPageKeys.idConfirmResult);
+  }
 }

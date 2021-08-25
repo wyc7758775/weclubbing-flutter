@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
@@ -13,6 +14,17 @@ class ProfitController extends GetxController with UserService, ProfitService {
   /// 我的收益实体
   final _settlementEntity = SettlementEntity().obs;
 
+  /// 提现总计
+  final _withdrawalSum = "0".obs;
+
+  /// 提现总计
+  String get withdrawalSum => _withdrawalSum.value;
+
+  /// 提现总计
+  set withdrawalSum(String value) {
+    _withdrawalSum(value);
+  }
+
   /// 我的收益实体
   SettlementEntity get settlementEntity => _settlementEntity.value;
 
@@ -25,10 +37,28 @@ class ProfitController extends GetxController with UserService, ProfitService {
   @override
   void onInit() {
     super.onInit();
-    getUserMoney();
+
+    // ///用户收益金额 银行卡数量
+    // getUserMoney();
+
+    // /// 收支记录列表  参数为item下标 有子选项的要传子选项的下标
+    // getIncomeAndPay(typeIndex: 4, secondTypeIndex: 3);
+
+    // /// 收支记录列表统计  参数为item下标 有子选项的要传子选项的下标
+    // 返回map  {"income":252438,"pay":351500,"refund":0} 收入 支出 退款
+    // getSum(typeIndex: 4, secondTypeIndex: 1);
+
+    /// 获取提现总计
+    getWithdrawalSum();
 
     // /// 结算提现页列表
-    // getSettlementList(1, 20);
+    // getSettlementList(
+    //   index: 1,
+    //   limit: 20,
+    //   mode: 'order',
+    //   type: 'type_income',
+    //   waitingStatus: true,
+    // );
     // ///{"totalAmount":10112738,"serviceAmount":50173,"taxAmount":0,"idCardOk":true,"licenseOk":true,"packageAmount":4997338}
     // /// 结算提现页最下方总计  可提现金额数据   账户提现数据
     // getUserPayAllSum();
@@ -37,6 +67,13 @@ class ProfitController extends GetxController with UserService, ProfitService {
     //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
     // /// 提现总计
     // getUserBilloutSum();
+
+    // /// 获取用户默认银行卡  实体DefaultBankCard   6216602600003531212
+    // getDefaultBankcard();
+    // /// 获取认证状态    data -states 1 审核中   2已认证   其他状态未知
+    // getUserCert();
+    // /// 用户提现参数是银行卡ID！！！！！不是卡号
+    // userPayAll('430');
   }
 
   /// 获取用户收益金额
@@ -67,8 +104,18 @@ class ProfitController extends GetxController with UserService, ProfitService {
       required String endTime}) async {}
 
   /// 获取提现记录
-  Future<void> getWithdrawalRecords(
-      {required String startTime,
-      required String endTime,
-      required int pageIndex}) async {}
+  Future<BillOutsResponse> getWithdrawalRecords(
+      {String? startTime, String? endTime, required int pageIndex}) async {
+    final temp = await getBillList(pageIndex.toString(), '10',
+        startTime: startTime, endTime: endTime);
+
+    return temp;
+  }
+
+  /// 获取提现总计
+  void getWithdrawalSum() {
+    getUserBilloutSum().then((value) {
+      withdrawalSum = value;
+    });
+  }
 }

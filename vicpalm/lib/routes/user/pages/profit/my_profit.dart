@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -24,6 +25,11 @@ class MyProfit extends GetView<ProfitController> {
   @override
   Widget build(BuildContext context) {
     controller.onInit();
+
+    LocationManager().getLocation();
+
+    print(LocationManager().locationInfo);
+
     return PageWidget(
       titleLabel: "我的收益",
       appBarColor: DSColors.white,
@@ -43,12 +49,6 @@ class MyProfit extends GetView<ProfitController> {
   ///
   Widget getPanel() {
     final titles = ["未审核金额", "未到账金额", "我的银行卡"];
-    final counts = [
-      Util.getPriceInFen2yuan(controller.settlementEntity.pending.toString()),
-      Util.getPriceInFen2yuan(
-          controller.settlementEntity.outstandingOrdersIncome.toString()),
-      controller.settlementEntity.bankCards.toString(),
-    ].obs;
     return Container(
       padding: const EdgeInsets.only(top: 20),
       margin: const EdgeInsets.only(bottom: 10),
@@ -203,17 +203,31 @@ class MyProfit extends GetView<ProfitController> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Obx(() => DSText(
-                                      data: index != 2
-                                          ? counts[index]
-                                          : counts[index],
-                                      style: TextStyle(
-                                        color: index == 0
-                                            ? DSColors.primaryColor
-                                            : DSColors.black3,
-                                        fontSize: 18,
-                                      ),
-                                    ))
+                                Obx(() {
+                                  String text = "";
+                                  if (index == 0) {
+                                    text = Util.getPriceInFen2yuan(controller
+                                        .settlementEntity.pending
+                                        .toString());
+                                  } else if (index == 1) {
+                                    text = Util.getPriceInFen2yuan(controller
+                                        .settlementEntity
+                                        .outstandingOrdersIncome
+                                        .toString());
+                                  } else if (index == 2) {
+                                    text = controller.settlementEntity.bankCards
+                                        .toString();
+                                  }
+                                  return DSText(
+                                    data: text,
+                                    style: TextStyle(
+                                      color: index == 0
+                                          ? DSColors.primaryColor
+                                          : DSColors.black3,
+                                      fontSize: 18,
+                                    ),
+                                  );
+                                })
                               ],
                             )
                           ],

@@ -88,9 +88,9 @@ class UserPageKeys {
   static const String editBankCard = "/editBankCard";
 
   /// 未审核金额/未到账金额
-
   static const String unExamine = "/unExamineAmount";
 
+  /// 未审核/未到账
   static const String unExamineUnArrival = "/unExamineUnArrivalAmount";
 
   /// 重置支付密码
@@ -98,4 +98,20 @@ class UserPageKeys {
 
   /// 金额问题
   static const String amountProblem = "/amountProblem";
+
+  /// 提现详情
+  static const String settlementWithdrawalDetails =
+      "/SettlementWithdrawalDetails";
+
+  /// 实人认证结果
+  static const String idConfirmResult = "/idConfirmResult";
+
+  /// 提现结果
+  static const String withdrawalResult = "/withdrawalResult";
+
+  /// 版本更新
+  static const String versionUpdate = "/versionUpdate";
+
+  /// 优惠券列表
+  static const String couponList = "/couponList";
 }

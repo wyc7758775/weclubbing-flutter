@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
@@ -26,7 +27,11 @@ abstract class ProfitApis {
   @GET("/remote/bankcard/list")
   Future<ApiClientResult<List<BankcardEntity>>> getBankcardList();
 
-  /// 是否有支付密码
+  /// 获取用户默认银行卡
+  @GET("/remote/bankcard/default")
+  Future<ApiClientResult<DefaultBankCard>> getDefaultBankcard();
+
+  /// 是否有支付密码获取
   @POST("/remote/personal/havePin")
   Future<ApiClientResult<bool>> personalHavePin();
 
@@ -64,7 +69,7 @@ abstract class ProfitApis {
     @Query("id") required String id,
   });
 
-  /// 获取未审核金额列表
+  /// 获取未审核金额列表 收支记录列表
   @GET("/remote/fastSettlement/userSettlements")
   Future<ApiClientResult<UnExamineInfo>> getUnreviewedList({
     //  分页
@@ -74,11 +79,48 @@ abstract class ProfitApis {
     // 待入账
     @Query("pendingStatus") bool? pendingStatus,
     // 待出账
-    @Query("waitingStatus	") bool? waitingStatus,
+    @Query("waitingStatus") bool? waitingStatus,
     //  模式 order/merchant
-    @Query("mode") required String mode,
+    @Query("mode") String? mode,
     // 结算类型   提现列表时type_income
     @Query("type") String? type,
+    // 开始时间
+    @Query("startTime") String? startTime,
+    //  结束时间
+    @Query("endTime") String? endTime,
+    //  业务类型
+    @Query("relationType") String? relationType,
+    // 结算类型json   ['type_pay','type_income','type_refund']
+    @Query("types") String? types,
+    // 批次编号
+    @Query("batchNums") String? batchNums,
+    // 状态
+    @Query("statuses") String? statuses,
+  });
+
+  /// 获取收支统计
+  @GET("/remote/fastSettlement/userSettlementSum")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> getSum({
+    // 待入账
+    @Query("pendingStatus") bool? pendingStatus,
+    // 待出账
+    @Query("waitingStatus") bool? waitingStatus,
+    //  模式 order/merchant
+    @Query("mode") String? mode,
+    // 结算类型   提现列表时type_income
+    @Query("type") String? type,
+    // 开始时间
+    @Query("startTime") String? startTime,
+    //  结束时间
+    @Query("endTime") String? endTime,
+    //  业务类型
+    @Query("relationType") String? relationType,
+    // 结算类型json   ['type_pay','type_income','type_refund']
+    @Query("types") String? types,
+    // 批次编号
+    @Query("batchNums") String? batchNums,
+    // 状态
+    @Query("statuses") String? statuses,
   });
 
   /// 根据时间计算出账金额、手续费
@@ -113,4 +155,19 @@ abstract class ProfitApis {
   /// 获取用户提现总计
   @GET("/remote/fastSettlement/userBilloutSum")
   Future<ApiClientResult<Map<dynamic, dynamic>>> getUserBilloutSum();
+
+  /// 用户提现  BILLOUT_USER_PAY_ALL:REMOTE_URL + "/billout/userPayAll",
+  ///         BILLOUT_USER_PAY_ALL_TEST:REMOTE_URL + "/atest/billout/userPayAll",
+  /// 用户提现
+  @POST("/remote/atest/billout/userPayAll")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> userPayAll({
+    // 银行卡ID
+    @Query("bankCardId") required String bankCardId,
+    //  备注
+    @Query("memo") required String memo,
+    //  模式 order/merchant
+    @Query("mode") required String mode,
+    //  时间
+    @Query("time") required String time,
+  });
 }
