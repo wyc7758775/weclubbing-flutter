@@ -123,7 +123,7 @@ mixin GoodsManageService {
           statuses,
           storeCode,
           json.encode(['agent']),
-          null,
+          draft,
           categoryCode);
       if (_result.isDataValid) {
         return _result.data!;

@@ -174,11 +174,27 @@ class GoodsManageController extends GetxController with GoodsManageService {
       if (_signController.isSignIn && _userController.userInfo.id == null) {
         DSToast.show(text: '没登录');
       }
+
+      final Map<String, List<int>> productStatuses = {
+        '货源已发布': [1],
+        '货源已下架': [2, 4],
+        '货源未发布': [2],
+      };
+
+      final productDraft = {
+        '货源已发布': null,
+        '货源已下架': 0,
+        '货源未发布': 1,
+      };
+
+      final tempStatuses = productStatuses[_productType];
+      final tempDraft = productDraft[_productType];
+
       final int pageIndex = index;
       final String storeCode = _userController.userInfo.merchantCode ?? '';
-      final String statuses = json.encode([1]);
+      final String statuses = json.encode(tempStatuses);
       final result =
-          await getStoreProduct(pageIndex, 20, statuses, storeCode, null);
+          await getStoreProduct(pageIndex, 20, statuses, storeCode, tempDraft);
       return DSListRequestNetworkResult<ProductManageReponseList>(
           data: result!.xList);
     } catch (error, stackTrace) {
@@ -317,8 +333,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
       agentProductController.refresh();
     } else if (productTypeList.contains(key)) {
       _productType(key);
-      shelfGoodsListController.refresh();
-      _shelfGoodsType(key);
+      productListContoller.refresh();
     }
   }
 
