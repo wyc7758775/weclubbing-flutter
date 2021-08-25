@@ -79,7 +79,7 @@ abstract class ProfitApis {
     // 待入账
     @Query("pendingStatus") bool? pendingStatus,
     // 待出账
-    @Query("waitingStatus	") bool? waitingStatus,
+    @Query("waitingStatus") bool? waitingStatus,
     //  模式 order/merchant
     @Query("mode") String? mode,
     // 结算类型   提现列表时type_income

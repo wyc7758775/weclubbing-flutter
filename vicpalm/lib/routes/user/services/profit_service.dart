@@ -129,15 +129,29 @@ mixin ProfitService {
   }
 
   /// 获取结算提现列表
-  Future<UnExamineInfo> getSettlementList(int index, int limit) async {
+  Future<UnExamineInfo> getSettlementList({
+    int? index,
+    int? limit,
+    String? mode,
+    String? type,
+    String? types,
+    String? startTime,
+    String? endTime,
+    bool? pendingStatus,
+    bool? waitingStatus,
+  }) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
     try {
       final _result = await _profitRepository.getUnreviewedList(
-        index: index,
-        limit: limit,
-        waitingStatus: true,
-        mode: 'order',
-        type: 'type_income',
+        index: index ?? 1,
+        limit: limit ?? 10,
+        waitingStatus: waitingStatus,
+        pendingStatus: pendingStatus,
+        startTime: startTime,
+        endTime: endTime,
+        mode: mode,
+        type: type,
+        types: types,
       );
       if (_result.result && _result.data != null) {
         _responseEntity = _result.data!;

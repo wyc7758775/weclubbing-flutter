@@ -140,7 +140,7 @@ class _ProfitApis implements ProfitApis {
       r'index': index,
       r'limit': limit,
       r'pendingStatus': pendingStatus,
-      r'waitingStatus	': waitingStatus,
+      r'waitingStatus': waitingStatus,
       r'mode': mode,
       r'type': type,
       r'startTime': startTime,
