@@ -1,9 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -388,7 +390,13 @@ class _ManagePageState extends State<ManagePage>
         actions: [
           DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(UserPageKeys.promotionDescriptionPage);
+              Get.toNamed<dynamic>(
+                ProtocolPageKeys.protocolPage,
+                arguments: {
+                  "title": "推广说明",
+                  "url": IndustryConstant.link_promoterIntroduce
+                },
+              );
             },
             child: Padding(
               padding: const EdgeInsets.only(right: 16),

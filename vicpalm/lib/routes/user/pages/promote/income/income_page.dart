@@ -1,8 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -20,7 +23,7 @@ class _IncomePageState extends State<IncomePage> {
   /// 控制器
   final _promoteController = Get.find<PromoteController>();
 
-  /// 未审核和待收入
+  /// 未审核和待收入模板
   Widget unreviewedAndPendingIncomeItem({
     Color? color,
     String? hint,
@@ -117,7 +120,14 @@ class _IncomePageState extends State<IncomePage> {
                       ),
                       DSTouchable(
                         onPress: () {
-                          Get.toNamed<dynamic>(UserPageKeys.amountQuestionPage);
+                          Get.toNamed<dynamic>(
+                            ProtocolPageKeys.protocolPage,
+                            arguments: {
+                              "title": "金额问题", // 标题
+                              "url":
+                                  IndustryConstant.promoter_wallet_money // url
+                            },
+                          );
                         },
                         child: Row(
                           children: const [
@@ -166,8 +176,8 @@ class _IncomePageState extends State<IncomePage> {
                           );
                         }),
                       ),
-                      const DSButtonTheme(
-                        data: DSButtonThemeData(
+                      DSButtonTheme(
+                        data: const DSButtonThemeData(
                           buttonLargeSizeHeight: 32,
                           buttonPrimaryTypeBackgroundColor: Colors.white,
                           buttonPrimaryTypeColor: Colors.blue,
@@ -176,6 +186,9 @@ class _IncomePageState extends State<IncomePage> {
                         child: DSButton(
                           type: DSButtonType.primary,
                           size: DSButtonSize.large,
+                          onPress: () {
+                            Get.toNamed<dynamic>(UserPageKeys.settlement);
+                          },
                           text: "结算提现",
                         ),
                       ),
@@ -197,6 +210,12 @@ class _IncomePageState extends State<IncomePage> {
                     text:
                         (_promoteController.settlementSum.merchantPending ?? 0)
                             .toString(),
+                    onPress: () {
+                      Get.toNamed<dynamic>(
+                        UserPageKeys.unExamineUnArrival,
+                        arguments: 0,
+                      );
+                    },
                   );
                 }),
                 Container(
@@ -270,7 +289,7 @@ class _IncomePageState extends State<IncomePage> {
                   ),
                   const Flexible(
                     child: DSText(
-                      data: "12",
+                      data: "1",
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 20,
@@ -412,20 +431,30 @@ class _IncomePageState extends State<IncomePage> {
   Widget itemDisplayAreaView() {
     return Column(
       children: [
-        itemView(labelLeft: "提现记录"),
-        itemView(labelLeft: "奖励金"),
+        itemView(
+            labelLeft: "提现记录",
+            onPress: () {
+              Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+            }),
+        itemView(
+            labelLeft: "奖励金",
+            onPress: () {
+              Get.toNamed<dynamic>(UserPageKeys.bonusPage);
+            }),
         Obx(() {
           return itemView(
-            labelLeft: "实名认证",
-            labelRight:
-                _promoteController.certification.idCardCertification?.status !=
-                        null
-                    ? approvalStatusView(
-                        status: _promoteController
-                            .certification.idCardCertification!.status!,
-                      )
-                    : Container(),
-          );
+              labelLeft: "实名认证",
+              labelRight: _promoteController
+                          .certification.idCardCertification?.status !=
+                      null
+                  ? approvalStatusView(
+                      status: _promoteController
+                          .certification.idCardCertification!.status!,
+                    )
+                  : Container(),
+              onPress: () {
+                Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
+              });
         }),
         Obx(() {
           return itemView(
@@ -452,23 +481,45 @@ class _IncomePageState extends State<IncomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8),
-      appBar: AppBar(
-        elevation: 0.0,
-        backgroundColor: Colors.white,
-        iconTheme: const IconThemeData(
-          color: Colors.black, //修改颜色
-        ),
-        title: DSText(
-          data: "收益提现",
-          style: TextStyle(
-            color: DSColors.black,
-            fontSize: 16,
-            fontWeight: FontWeight.normal,
-          ),
-        ),
-        centerTitle: true,
+    // return Scaffold(
+    //   backgroundColor: const Color(0xFFF8F8F8),
+    //   appBar: AppBar(
+    //     elevation: 0.0,
+    //     backgroundColor: Colors.white,
+    //     iconTheme: const IconThemeData(
+    //       color: Colors.black, //修改颜色
+    //     ),
+    //     title: DSText(
+    //       data: "收益提现",
+    //       style: TextStyle(
+    //         color: DSColors.black,
+    //         fontSize: 16,
+    //         fontWeight: FontWeight.normal,
+    //       ),
+    //     ),
+    //     centerTitle: true,
+    //   ),
+    //   body: SingleChildScrollView(
+    //     child: Column(
+    //       children: [
+    //         amountDisplayAreaView(),
+    //         const SizedBox(
+    //           height: 12,
+    //         ),
+    //         itemDisplayAreaView(),
+    //       ],
+    //     ),
+    //   ),
+    // );
+
+    return PageWidget(
+      titleLabel: "收益提现",
+      leadingColor: Colors.black,
+      appBarColor: DSColors.color_F8,
+      titleStyle: TextStyle(
+        color: DSColors.black,
+        fontSize: 16,
+        fontWeight: FontWeight.normal,
       ),
       body: SingleChildScrollView(
         child: Column(
