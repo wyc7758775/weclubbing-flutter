@@ -13,6 +13,8 @@ import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/custo
 import 'package:com_weclubbing_vicpalm/generated/json/customer_opt_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_details_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_cert_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/company_news_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
@@ -23,6 +25,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage
 import 'package:com_weclubbing_vicpalm/generated/json/product_manage_reponse_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/user_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_page_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_income_page_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_share_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
@@ -53,6 +57,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_recommend_entit
 import 'package:com_weclubbing_vicpalm/generated/json/goods_recommend_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_info_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_details_info_data_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_count_credit_code_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
@@ -101,6 +107,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_r
 import 'package:com_weclubbing_vicpalm/generated/json/goods_manage_reponse_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_income_count_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/company_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
@@ -165,10 +173,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity
 import 'package:com_weclubbing_vicpalm/generated/json/bankcard_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/models/shares_partner_details_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/shares_partner_details_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/study_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_card_live_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/study_center_response.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/study_center_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_settlement_sum_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
@@ -213,6 +221,10 @@ class JsonConvert<T> {
 				return customerOptEntityFromJson(data as CustomerOptEntity, json) as T;
 			case CustomerDetailsInfoEntity:
 				return customerDetailsInfoEntityFromJson(data as CustomerDetailsInfoEntity, json) as T;
+			case GetCertListResponseData:
+				return getCertListResponseDataFromJson(data as GetCertListResponseData, json) as T;
+			case GetCertListResponseDataBankCardData:
+				return getCertListResponseDataBankCardDataFromJson(data as GetCertListResponseDataBankCardData, json) as T;
 			case CompanyNews:
 				return companyNewsFromJson(data as CompanyNews, json) as T;
 			case CompanyNewsList:
@@ -263,6 +275,8 @@ class JsonConvert<T> {
 				return userInfoResponseDataMyMerchantFromJson(data as UserInfoResponseDataMyMerchant, json) as T;
 			case UserInfoResponseDataMerchants:
 				return userInfoResponseDataMerchantsFromJson(data as UserInfoResponseDataMerchants, json) as T;
+			case GetIncomePageResponseData:
+				return getIncomePageResponseDataFromJson(data as GetIncomePageResponseData, json) as T;
 			case GetUserShareResponseData:
 				return getUserShareResponseDataFromJson(data as GetUserShareResponseData, json) as T;
 			case CardDetailsResponseEntity:
@@ -331,6 +345,8 @@ class JsonConvert<T> {
 				return customerDetailsInfoDataDetailFromJson(data as CustomerDetailsInfoDataDetail, json) as T;
 			case CustomerDetailsInfoDataUser:
 				return customerDetailsInfoDataUserFromJson(data as CustomerDetailsInfoDataUser, json) as T;
+			case GetCountCreditCodeResponseData:
+				return getCountCreditCodeResponseDataFromJson(data as GetCountCreditCodeResponseData, json) as T;
 			case GetAdvertListResponseData:
 				return getAdvertListResponseDataFromJson(data as GetAdvertListResponseData, json) as T;
 			case ShoppingCartEntity:
@@ -449,6 +465,8 @@ class JsonConvert<T> {
 				return goodsManageReponseListMerchantFromJson(data as GoodsManageReponseListMerchant, json) as T;
 			case DelCardSignatureResponseEntity:
 				return delCardSignatureResponseEntityFromJson(data as DelCardSignatureResponseEntity, json) as T;
+			case GetIncomeCountResponseData:
+				return getIncomeCountResponseDataFromJson(data as GetIncomeCountResponseData, json) as T;
 			case CompanyInfo:
 				return companyInfoFromJson(data as CompanyInfo, json) as T;
 			case CompanyGoodsType:
@@ -661,20 +679,26 @@ class JsonConvert<T> {
 				return sharesPartnerDetailsModelIncomeListFromJson(data as SharesPartnerDetailsModelIncomeList, json) as T;
 			case SharesPartnerDetailsModelCustomerCountList7:
 				return sharesPartnerDetailsModelCustomerCountList7FromJson(data as SharesPartnerDetailsModelCustomerCountList7, json) as T;
+			case StudyResponse:
+				return studyResponseFromJson(data as StudyResponse, json) as T;
+			case StudyResponseModifiedTime:
+				return studyResponseModifiedTimeFromJson(data as StudyResponseModifiedTime, json) as T;
+			case StudyResponseCreatedTime:
+				return studyResponseCreatedTimeFromJson(data as StudyResponseCreatedTime, json) as T;
+			case StudyResponseCateList:
+				return studyResponseCateListFromJson(data as StudyResponseCateList, json) as T;
+			case StudyResponseCateListModifiedTime:
+				return studyResponseCateListModifiedTimeFromJson(data as StudyResponseCateListModifiedTime, json) as T;
+			case StudyResponseCateListCreatedTime:
+				return studyResponseCateListCreatedTimeFromJson(data as StudyResponseCateListCreatedTime, json) as T;
+			case StudyResponseDataList:
+				return studyResponseDataListFromJson(data as StudyResponseDataList, json) as T;
+			case StudyResponseDataListModifiedTime:
+				return studyResponseDataListModifiedTimeFromJson(data as StudyResponseDataListModifiedTime, json) as T;
+			case StudyResponseDataListCreatedTime:
+				return studyResponseDataListCreatedTimeFromJson(data as StudyResponseDataListCreatedTime, json) as T;
 			case GetCardLiveResponseData:
 				return getCardLiveResponseDataFromJson(data as GetCardLiveResponseData, json) as T;
-			case StudyCenterResponse:
-				return studyCenterResponseFromJson(data as StudyCenterResponse, json) as T;
-			case StudyCenterResponseModifiedTime:
-				return studyCenterResponseModifiedTimeFromJson(data as StudyCenterResponseModifiedTime, json) as T;
-			case StudyCenterResponseCreatedTime:
-				return studyCenterResponseCreatedTimeFromJson(data as StudyCenterResponseCreatedTime, json) as T;
-			case StudyCenterResponseDataList:
-				return studyCenterResponseDataListFromJson(data as StudyCenterResponseDataList, json) as T;
-			case StudyCenterResponseDataListModifiedTime:
-				return studyCenterResponseDataListModifiedTimeFromJson(data as StudyCenterResponseDataListModifiedTime, json) as T;
-			case StudyCenterResponseDataListCreatedTime:
-				return studyCenterResponseDataListCreatedTimeFromJson(data as StudyCenterResponseDataListCreatedTime, json) as T;
 			case GetSettlementSumResponseData:
 				return getSettlementSumResponseDataFromJson(data as GetSettlementSumResponseData, json) as T;
 			case GetSelfImInfoData:
@@ -738,6 +762,10 @@ class JsonConvert<T> {
 				return customerOptEntityToJson(data as CustomerOptEntity);
 			case CustomerDetailsInfoEntity:
 				return customerDetailsInfoEntityToJson(data as CustomerDetailsInfoEntity);
+			case GetCertListResponseData:
+				return getCertListResponseDataToJson(data as GetCertListResponseData);
+			case GetCertListResponseDataBankCardData:
+				return getCertListResponseDataBankCardDataToJson(data as GetCertListResponseDataBankCardData);
 			case CompanyNews:
 				return companyNewsToJson(data as CompanyNews);
 			case CompanyNewsList:
@@ -788,6 +816,8 @@ class JsonConvert<T> {
 				return userInfoResponseDataMyMerchantToJson(data as UserInfoResponseDataMyMerchant);
 			case UserInfoResponseDataMerchants:
 				return userInfoResponseDataMerchantsToJson(data as UserInfoResponseDataMerchants);
+			case GetIncomePageResponseData:
+				return getIncomePageResponseDataToJson(data as GetIncomePageResponseData);
 			case GetUserShareResponseData:
 				return getUserShareResponseDataToJson(data as GetUserShareResponseData);
 			case CardDetailsResponseEntity:
@@ -856,6 +886,8 @@ class JsonConvert<T> {
 				return customerDetailsInfoDataDetailToJson(data as CustomerDetailsInfoDataDetail);
 			case CustomerDetailsInfoDataUser:
 				return customerDetailsInfoDataUserToJson(data as CustomerDetailsInfoDataUser);
+			case GetCountCreditCodeResponseData:
+				return getCountCreditCodeResponseDataToJson(data as GetCountCreditCodeResponseData);
 			case GetAdvertListResponseData:
 				return getAdvertListResponseDataToJson(data as GetAdvertListResponseData);
 			case ShoppingCartEntity:
@@ -974,6 +1006,8 @@ class JsonConvert<T> {
 				return goodsManageReponseListMerchantToJson(data as GoodsManageReponseListMerchant);
 			case DelCardSignatureResponseEntity:
 				return delCardSignatureResponseEntityToJson(data as DelCardSignatureResponseEntity);
+			case GetIncomeCountResponseData:
+				return getIncomeCountResponseDataToJson(data as GetIncomeCountResponseData);
 			case CompanyInfo:
 				return companyInfoToJson(data as CompanyInfo);
 			case CompanyGoodsType:
@@ -1186,20 +1220,26 @@ class JsonConvert<T> {
 				return sharesPartnerDetailsModelIncomeListToJson(data as SharesPartnerDetailsModelIncomeList);
 			case SharesPartnerDetailsModelCustomerCountList7:
 				return sharesPartnerDetailsModelCustomerCountList7ToJson(data as SharesPartnerDetailsModelCustomerCountList7);
+			case StudyResponse:
+				return studyResponseToJson(data as StudyResponse);
+			case StudyResponseModifiedTime:
+				return studyResponseModifiedTimeToJson(data as StudyResponseModifiedTime);
+			case StudyResponseCreatedTime:
+				return studyResponseCreatedTimeToJson(data as StudyResponseCreatedTime);
+			case StudyResponseCateList:
+				return studyResponseCateListToJson(data as StudyResponseCateList);
+			case StudyResponseCateListModifiedTime:
+				return studyResponseCateListModifiedTimeToJson(data as StudyResponseCateListModifiedTime);
+			case StudyResponseCateListCreatedTime:
+				return studyResponseCateListCreatedTimeToJson(data as StudyResponseCateListCreatedTime);
+			case StudyResponseDataList:
+				return studyResponseDataListToJson(data as StudyResponseDataList);
+			case StudyResponseDataListModifiedTime:
+				return studyResponseDataListModifiedTimeToJson(data as StudyResponseDataListModifiedTime);
+			case StudyResponseDataListCreatedTime:
+				return studyResponseDataListCreatedTimeToJson(data as StudyResponseDataListCreatedTime);
 			case GetCardLiveResponseData:
 				return getCardLiveResponseDataToJson(data as GetCardLiveResponseData);
-			case StudyCenterResponse:
-				return studyCenterResponseToJson(data as StudyCenterResponse);
-			case StudyCenterResponseModifiedTime:
-				return studyCenterResponseModifiedTimeToJson(data as StudyCenterResponseModifiedTime);
-			case StudyCenterResponseCreatedTime:
-				return studyCenterResponseCreatedTimeToJson(data as StudyCenterResponseCreatedTime);
-			case StudyCenterResponseDataList:
-				return studyCenterResponseDataListToJson(data as StudyCenterResponseDataList);
-			case StudyCenterResponseDataListModifiedTime:
-				return studyCenterResponseDataListModifiedTimeToJson(data as StudyCenterResponseDataListModifiedTime);
-			case StudyCenterResponseDataListCreatedTime:
-				return studyCenterResponseDataListCreatedTimeToJson(data as StudyCenterResponseDataListCreatedTime);
 			case GetSettlementSumResponseData:
 				return getSettlementSumResponseDataToJson(data as GetSettlementSumResponseData);
 			case GetSelfImInfoData:
@@ -1272,6 +1312,12 @@ class JsonConvert<T> {
 		}
 		if(type == (CustomerDetailsInfoEntity).toString()){
 			return CustomerDetailsInfoEntity().fromJson(json);
+		}
+		if(type == (GetCertListResponseData).toString()){
+			return GetCertListResponseData().fromJson(json);
+		}
+		if(type == (GetCertListResponseDataBankCardData).toString()){
+			return GetCertListResponseDataBankCardData().fromJson(json);
 		}
 		if(type == (CompanyNews).toString()){
 			return CompanyNews().fromJson(json);
@@ -1347,6 +1393,9 @@ class JsonConvert<T> {
 		}
 		if(type == (UserInfoResponseDataMerchants).toString()){
 			return UserInfoResponseDataMerchants().fromJson(json);
+		}
+		if(type == (GetIncomePageResponseData).toString()){
+			return GetIncomePageResponseData().fromJson(json);
 		}
 		if(type == (GetUserShareResponseData).toString()){
 			return GetUserShareResponseData().fromJson(json);
@@ -1449,6 +1498,9 @@ class JsonConvert<T> {
 		}
 		if(type == (CustomerDetailsInfoDataUser).toString()){
 			return CustomerDetailsInfoDataUser().fromJson(json);
+		}
+		if(type == (GetCountCreditCodeResponseData).toString()){
+			return GetCountCreditCodeResponseData().fromJson(json);
 		}
 		if(type == (GetAdvertListResponseData).toString()){
 			return GetAdvertListResponseData().fromJson(json);
@@ -1626,6 +1678,9 @@ class JsonConvert<T> {
 		}
 		if(type == (DelCardSignatureResponseEntity).toString()){
 			return DelCardSignatureResponseEntity().fromJson(json);
+		}
+		if(type == (GetIncomeCountResponseData).toString()){
+			return GetIncomeCountResponseData().fromJson(json);
 		}
 		if(type == (CompanyInfo).toString()){
 			return CompanyInfo().fromJson(json);
@@ -1945,26 +2000,35 @@ class JsonConvert<T> {
 		if(type == (SharesPartnerDetailsModelCustomerCountList7).toString()){
 			return SharesPartnerDetailsModelCustomerCountList7().fromJson(json);
 		}
+		if(type == (StudyResponse).toString()){
+			return StudyResponse().fromJson(json);
+		}
+		if(type == (StudyResponseModifiedTime).toString()){
+			return StudyResponseModifiedTime().fromJson(json);
+		}
+		if(type == (StudyResponseCreatedTime).toString()){
+			return StudyResponseCreatedTime().fromJson(json);
+		}
+		if(type == (StudyResponseCateList).toString()){
+			return StudyResponseCateList().fromJson(json);
+		}
+		if(type == (StudyResponseCateListModifiedTime).toString()){
+			return StudyResponseCateListModifiedTime().fromJson(json);
+		}
+		if(type == (StudyResponseCateListCreatedTime).toString()){
+			return StudyResponseCateListCreatedTime().fromJson(json);
+		}
+		if(type == (StudyResponseDataList).toString()){
+			return StudyResponseDataList().fromJson(json);
+		}
+		if(type == (StudyResponseDataListModifiedTime).toString()){
+			return StudyResponseDataListModifiedTime().fromJson(json);
+		}
+		if(type == (StudyResponseDataListCreatedTime).toString()){
+			return StudyResponseDataListCreatedTime().fromJson(json);
+		}
 		if(type == (GetCardLiveResponseData).toString()){
 			return GetCardLiveResponseData().fromJson(json);
-		}
-		if(type == (StudyCenterResponse).toString()){
-			return StudyCenterResponse().fromJson(json);
-		}
-		if(type == (StudyCenterResponseModifiedTime).toString()){
-			return StudyCenterResponseModifiedTime().fromJson(json);
-		}
-		if(type == (StudyCenterResponseCreatedTime).toString()){
-			return StudyCenterResponseCreatedTime().fromJson(json);
-		}
-		if(type == (StudyCenterResponseDataList).toString()){
-			return StudyCenterResponseDataList().fromJson(json);
-		}
-		if(type == (StudyCenterResponseDataListModifiedTime).toString()){
-			return StudyCenterResponseDataListModifiedTime().fromJson(json);
-		}
-		if(type == (StudyCenterResponseDataListCreatedTime).toString()){
-			return StudyCenterResponseDataListCreatedTime().fromJson(json);
 		}
 		if(type == (GetSettlementSumResponseData).toString()){
 			return GetSettlementSumResponseData().fromJson(json);
@@ -2059,6 +2123,12 @@ class JsonConvert<T> {
 		if(<CustomerDetailsInfoEntity>[] is M){
 			return data.map<CustomerDetailsInfoEntity>((e) => CustomerDetailsInfoEntity().fromJson(e)).toList() as M;
 		}
+		if(<GetCertListResponseData>[] is M){
+			return data.map<GetCertListResponseData>((e) => GetCertListResponseData().fromJson(e)).toList() as M;
+		}
+		if(<GetCertListResponseDataBankCardData>[] is M){
+			return data.map<GetCertListResponseDataBankCardData>((e) => GetCertListResponseDataBankCardData().fromJson(e)).toList() as M;
+		}
 		if(<CompanyNews>[] is M){
 			return data.map<CompanyNews>((e) => CompanyNews().fromJson(e)).toList() as M;
 		}
@@ -2133,6 +2203,9 @@ class JsonConvert<T> {
 		}
 		if(<UserInfoResponseDataMerchants>[] is M){
 			return data.map<UserInfoResponseDataMerchants>((e) => UserInfoResponseDataMerchants().fromJson(e)).toList() as M;
+		}
+		if(<GetIncomePageResponseData>[] is M){
+			return data.map<GetIncomePageResponseData>((e) => GetIncomePageResponseData().fromJson(e)).toList() as M;
 		}
 		if(<GetUserShareResponseData>[] is M){
 			return data.map<GetUserShareResponseData>((e) => GetUserShareResponseData().fromJson(e)).toList() as M;
@@ -2235,6 +2308,9 @@ class JsonConvert<T> {
 		}
 		if(<CustomerDetailsInfoDataUser>[] is M){
 			return data.map<CustomerDetailsInfoDataUser>((e) => CustomerDetailsInfoDataUser().fromJson(e)).toList() as M;
+		}
+		if(<GetCountCreditCodeResponseData>[] is M){
+			return data.map<GetCountCreditCodeResponseData>((e) => GetCountCreditCodeResponseData().fromJson(e)).toList() as M;
 		}
 		if(<GetAdvertListResponseData>[] is M){
 			return data.map<GetAdvertListResponseData>((e) => GetAdvertListResponseData().fromJson(e)).toList() as M;
@@ -2412,6 +2488,9 @@ class JsonConvert<T> {
 		}
 		if(<DelCardSignatureResponseEntity>[] is M){
 			return data.map<DelCardSignatureResponseEntity>((e) => DelCardSignatureResponseEntity().fromJson(e)).toList() as M;
+		}
+		if(<GetIncomeCountResponseData>[] is M){
+			return data.map<GetIncomeCountResponseData>((e) => GetIncomeCountResponseData().fromJson(e)).toList() as M;
 		}
 		if(<CompanyInfo>[] is M){
 			return data.map<CompanyInfo>((e) => CompanyInfo().fromJson(e)).toList() as M;
@@ -2731,26 +2810,35 @@ class JsonConvert<T> {
 		if(<SharesPartnerDetailsModelCustomerCountList7>[] is M){
 			return data.map<SharesPartnerDetailsModelCustomerCountList7>((e) => SharesPartnerDetailsModelCustomerCountList7().fromJson(e)).toList() as M;
 		}
+		if(<StudyResponse>[] is M){
+			return data.map<StudyResponse>((e) => StudyResponse().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseModifiedTime>[] is M){
+			return data.map<StudyResponseModifiedTime>((e) => StudyResponseModifiedTime().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseCreatedTime>[] is M){
+			return data.map<StudyResponseCreatedTime>((e) => StudyResponseCreatedTime().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseCateList>[] is M){
+			return data.map<StudyResponseCateList>((e) => StudyResponseCateList().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseCateListModifiedTime>[] is M){
+			return data.map<StudyResponseCateListModifiedTime>((e) => StudyResponseCateListModifiedTime().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseCateListCreatedTime>[] is M){
+			return data.map<StudyResponseCateListCreatedTime>((e) => StudyResponseCateListCreatedTime().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseDataList>[] is M){
+			return data.map<StudyResponseDataList>((e) => StudyResponseDataList().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseDataListModifiedTime>[] is M){
+			return data.map<StudyResponseDataListModifiedTime>((e) => StudyResponseDataListModifiedTime().fromJson(e)).toList() as M;
+		}
+		if(<StudyResponseDataListCreatedTime>[] is M){
+			return data.map<StudyResponseDataListCreatedTime>((e) => StudyResponseDataListCreatedTime().fromJson(e)).toList() as M;
+		}
 		if(<GetCardLiveResponseData>[] is M){
 			return data.map<GetCardLiveResponseData>((e) => GetCardLiveResponseData().fromJson(e)).toList() as M;
-		}
-		if(<StudyCenterResponse>[] is M){
-			return data.map<StudyCenterResponse>((e) => StudyCenterResponse().fromJson(e)).toList() as M;
-		}
-		if(<StudyCenterResponseModifiedTime>[] is M){
-			return data.map<StudyCenterResponseModifiedTime>((e) => StudyCenterResponseModifiedTime().fromJson(e)).toList() as M;
-		}
-		if(<StudyCenterResponseCreatedTime>[] is M){
-			return data.map<StudyCenterResponseCreatedTime>((e) => StudyCenterResponseCreatedTime().fromJson(e)).toList() as M;
-		}
-		if(<StudyCenterResponseDataList>[] is M){
-			return data.map<StudyCenterResponseDataList>((e) => StudyCenterResponseDataList().fromJson(e)).toList() as M;
-		}
-		if(<StudyCenterResponseDataListModifiedTime>[] is M){
-			return data.map<StudyCenterResponseDataListModifiedTime>((e) => StudyCenterResponseDataListModifiedTime().fromJson(e)).toList() as M;
-		}
-		if(<StudyCenterResponseDataListCreatedTime>[] is M){
-			return data.map<StudyCenterResponseDataListCreatedTime>((e) => StudyCenterResponseDataListCreatedTime().fromJson(e)).toList() as M;
 		}
 		if(<GetSettlementSumResponseData>[] is M){
 			return data.map<GetSettlementSumResponseData>((e) => GetSettlementSumResponseData().fromJson(e)).toList() as M;
