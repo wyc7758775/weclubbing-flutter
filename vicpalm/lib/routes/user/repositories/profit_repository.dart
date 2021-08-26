@@ -69,7 +69,7 @@ abstract class ProfitApis {
     @Query("id") required String id,
   });
 
-  /// 获取未审核金额列表
+  /// 获取未审核金额列表 收支记录列表
   @GET("/remote/fastSettlement/userSettlements")
   Future<ApiClientResult<UnExamineInfo>> getUnreviewedList({
     //  分页
@@ -79,11 +79,48 @@ abstract class ProfitApis {
     // 待入账
     @Query("pendingStatus") bool? pendingStatus,
     // 待出账
-    @Query("waitingStatus	") bool? waitingStatus,
+    @Query("waitingStatus") bool? waitingStatus,
     //  模式 order/merchant
-    @Query("mode") required String mode,
+    @Query("mode") String? mode,
     // 结算类型   提现列表时type_income
     @Query("type") String? type,
+    // 开始时间
+    @Query("startTime") String? startTime,
+    //  结束时间
+    @Query("endTime") String? endTime,
+    //  业务类型
+    @Query("relationType") String? relationType,
+    // 结算类型json   ['type_pay','type_income','type_refund']
+    @Query("types") String? types,
+    // 批次编号
+    @Query("batchNums") String? batchNums,
+    // 状态
+    @Query("statuses") String? statuses,
+  });
+
+  /// 获取收支统计
+  @GET("/remote/fastSettlement/userSettlementSum")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> getSum({
+    // 待入账
+    @Query("pendingStatus") bool? pendingStatus,
+    // 待出账
+    @Query("waitingStatus") bool? waitingStatus,
+    //  模式 order/merchant
+    @Query("mode") String? mode,
+    // 结算类型   提现列表时type_income
+    @Query("type") String? type,
+    // 开始时间
+    @Query("startTime") String? startTime,
+    //  结束时间
+    @Query("endTime") String? endTime,
+    //  业务类型
+    @Query("relationType") String? relationType,
+    // 结算类型json   ['type_pay','type_income','type_refund']
+    @Query("types") String? types,
+    // 批次编号
+    @Query("batchNums") String? batchNums,
+    // 状态
+    @Query("statuses") String? statuses,
   });
 
   /// 根据时间计算出账金额、手续费

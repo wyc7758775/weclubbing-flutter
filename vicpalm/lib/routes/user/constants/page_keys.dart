@@ -21,6 +21,9 @@ class UserPageKeys {
   /// 浏览记录
   static const String browseRecordsPage = "/browseRecordsPage";
 
+  /// 学习园地
+  static const String learningFieldPage = "/learningFieldPage";
+
   /// create by 韦斌 on 2021/8/16 17:16
   /// 说明: 我的推广
   static const String promotePage = "/promotePage";

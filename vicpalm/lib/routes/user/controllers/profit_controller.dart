@@ -37,13 +37,28 @@ class ProfitController extends GetxController with UserService, ProfitService {
   @override
   void onInit() {
     super.onInit();
-    getUserMoney();
+
+    // ///用户收益金额 银行卡数量
+    // getUserMoney();
+
+    // /// 收支记录列表  参数为item下标 有子选项的要传子选项的下标
+    // getIncomeAndPay(typeIndex: 4, secondTypeIndex: 3);
+
+    // /// 收支记录列表统计  参数为item下标 有子选项的要传子选项的下标
+    // 返回map  {"income":252438,"pay":351500,"refund":0} 收入 支出 退款
+    // getSum(typeIndex: 4, secondTypeIndex: 1);
 
     /// 获取提现总计
     getWithdrawalSum();
 
     // /// 结算提现页列表
-    // getSettlementList(1, 20);
+    // getSettlementList(
+    //   index: 1,
+    //   limit: 20,
+    //   mode: 'order',
+    //   type: 'type_income',
+    //   waitingStatus: true,
+    // );
     // ///{"totalAmount":10112738,"serviceAmount":50173,"taxAmount":0,"idCardOk":true,"licenseOk":true,"packageAmount":4997338}
     // /// 结算提现页最下方总计  可提现金额数据   账户提现数据
     // getUserPayAllSum();

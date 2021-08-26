@@ -45,8 +45,8 @@ class SettlementWithdrawalDetails extends GetView<ProfitController> {
               decoration: BoxDecoration(
                   color: DSColors.white,
                   borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(20),
-                    bottomRight: Radius.circular(20),
+                    bottomLeft: Radius.elliptical(20, 20),
+                    bottomRight: Radius.elliptical(-20, -20),
                   )),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

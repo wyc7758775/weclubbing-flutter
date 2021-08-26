@@ -129,15 +129,29 @@ mixin ProfitService {
   }
 
   /// 获取结算提现列表
-  Future<UnExamineInfo> getSettlementList(int index, int limit) async {
+  Future<UnExamineInfo> getSettlementList({
+    int? index,
+    int? limit,
+    String? mode,
+    String? type,
+    String? types,
+    String? startTime,
+    String? endTime,
+    bool? pendingStatus,
+    bool? waitingStatus,
+  }) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
     try {
       final _result = await _profitRepository.getUnreviewedList(
-        index: index,
-        limit: limit,
-        waitingStatus: true,
-        mode: 'order',
-        type: 'type_income',
+        index: index ?? 1,
+        limit: limit ?? 10,
+        waitingStatus: waitingStatus,
+        pendingStatus: pendingStatus,
+        startTime: startTime,
+        endTime: endTime,
+        mode: mode,
+        type: type,
+        types: types,
       );
       if (_result.result && _result.data != null) {
         _responseEntity = _result.data!;
@@ -263,5 +277,275 @@ mixin ProfitService {
       Logger().debug('userPayAll', error: e);
     }
     return apiClientResult;
+  }
+
+  /// 获取收支记录
+  Future<UnExamineInfo> getIncomeAndPay({
+    required int typeIndex,
+    int? secondTypeIndex,
+    int? index,
+    int? limit,
+    String? startTime,
+    String? endTime,
+  }) async {
+    ApiClientResult<UnExamineInfo> _result = const ApiClientResult();
+    try {
+      // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
+      // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+      switch (typeIndex) {
+        case 0:
+          {
+            _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                types: "['type_pay','type_income','type_refund']");
+          }
+          break;
+        case 1:
+          {
+            if (secondTypeIndex == 0) {
+              _result = await _profitRepository.getUnreviewedList(
+                  index: index ?? 1,
+                  limit: limit ?? 10,
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  types: "['type_pay','type_income']");
+            }
+            if (secondTypeIndex == 1) {
+              _result = await _profitRepository.getUnreviewedList(
+                  index: index ?? 1,
+                  limit: limit ?? 10,
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  type: 'type_income');
+            }
+            if (secondTypeIndex == 2) {
+              _result = await _profitRepository.getUnreviewedList(
+                  index: index ?? 1,
+                  limit: limit ?? 10,
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  type: 'type_pay',
+                  statuses: "['4']");
+            }
+          }
+          break;
+        case 2:
+          {
+            _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_pay',
+                statuses: "['4']");
+          }
+          break;
+        case 3:
+          {
+            _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_income',
+                batchNums:
+                    "['customer_order_income','customer_order_income_supply']");
+          }
+          break;
+        case 4:
+          {
+            //0全部 1全民赚佣 2合伙人提成 3推广收益
+            String? batchNums;
+            switch (secondTypeIndex) {
+              case 0:
+                {
+                  batchNums =
+                      "['customer_order_bonus','customer_order_member_bonus','customer_order_manager_bonus','promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income','customer_order_income','customer_order_income_supply']";
+                }
+                break;
+              case 1:
+                {
+                  batchNums = "['customer_order_bonus']";
+                }
+                break;
+              case 2:
+                {
+                  batchNums =
+                      "['customer_order_member_bonus','customer_order_manager_bonus']";
+                }
+                break;
+              case 3:
+                {
+                  batchNums =
+                      "['promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income']";
+                }
+                break;
+            }
+            _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_income',
+                batchNums: batchNums);
+          }
+          break;
+        case 5:
+          {
+            _result = await _profitRepository.getUnreviewedList(
+                index: index ?? 1,
+                limit: limit ?? 10,
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: "type_refund",
+                statuses: "['1','2','3','4']");
+          }
+          break;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getIncomeAndPay',
+        error: e,
+      );
+    }
+    return _result.data!;
+  }
+
+  /// 获取收支记录统计
+  Future<Map> getSum({
+    required int typeIndex,
+    int? secondTypeIndex,
+    String? startTime,
+    String? endTime,
+  }) async {
+    ApiClientResult<Map<dynamic, dynamic>> _result = const ApiClientResult();
+    Map<dynamic, dynamic> map = <dynamic, dynamic>{};
+    try {
+      // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
+      // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+      switch (typeIndex) {
+        case 0:
+          {
+            _result = await _profitRepository.getSum(
+                startTime: startTime,
+                endTime: endTime,
+                types: "['type_pay','type_income','type_refund']");
+          }
+          break;
+        case 1:
+          {
+            if (secondTypeIndex == 0) {
+              _result = await _profitRepository.getSum(
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  types: "['type_pay','type_income']");
+            }
+            if (secondTypeIndex == 1) {
+              _result = await _profitRepository.getSum(
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  type: 'type_income');
+            }
+            if (secondTypeIndex == 2) {
+              _result = await _profitRepository.getSum(
+                  startTime: startTime,
+                  endTime: endTime,
+                  relationType: "relation_type_gift",
+                  type: 'type_pay',
+                  statuses: "['4']");
+            }
+          }
+          break;
+        case 2:
+          {
+            _result = await _profitRepository.getSum(
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_pay',
+                statuses: "['4']");
+          }
+          break;
+        case 3:
+          {
+            _result = await _profitRepository.getSum(
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_income',
+                batchNums:
+                    "['customer_order_income','customer_order_income_supply']");
+          }
+          break;
+        case 4:
+          {
+            //0全部 1全民赚佣 2合伙人提成 3推广收益
+            String? batchNums;
+            switch (secondTypeIndex) {
+              case 0:
+                {
+                  batchNums =
+                      "['customer_order_bonus','customer_order_member_bonus','customer_order_manager_bonus','promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income','customer_order_income','customer_order_income_supply']";
+                }
+                break;
+              case 1:
+                {
+                  batchNums = "['customer_order_bonus']";
+                }
+                break;
+              case 2:
+                {
+                  batchNums =
+                      "['customer_order_member_bonus','customer_order_manager_bonus']";
+                }
+                break;
+              case 3:
+                {
+                  batchNums =
+                      "['promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income']";
+                }
+                break;
+            }
+            _result = await _profitRepository.getSum(
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: 'type_income',
+                batchNums: batchNums);
+          }
+          break;
+        case 5:
+          {
+            _result = await _profitRepository.getSum(
+                startTime: startTime,
+                endTime: endTime,
+                relationType: "relation_type_customer_order",
+                type: "type_refund",
+                statuses: "['1','2','3','4']");
+          }
+          break;
+      }
+      if (_result.result && _result.data != null) {
+        map = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getIncomeAndPay',
+        error: e,
+      );
+    }
+    return map;
   }
 }

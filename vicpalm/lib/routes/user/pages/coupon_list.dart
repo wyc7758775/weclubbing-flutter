@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/dashed_decoration.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/coupon_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -172,9 +173,10 @@ class _CouponListState extends State<CouponList>
                         height: 22,
                       ),
                       Container(
-                        decoration: BoxDecoration(
-                            border: Border(
-                                top: BorderSide(color: DSColors.black9))),
+                        decoration: DashedDecoration(
+                          border:
+                              Border(top: BorderSide(color: DSColors.black9)),
+                        ),
                         height: 40,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
