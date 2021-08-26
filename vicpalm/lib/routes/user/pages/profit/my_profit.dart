@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
@@ -38,8 +39,9 @@ class MyProfit extends GetView<ProfitController> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            getPanel(),
-            getAction(),
+            Container(color: Colors.blue, child: const MerchantMap()),
+            // getPanel(),
+            // getAction(),
           ],
         ),
       ),

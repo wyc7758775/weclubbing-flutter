@@ -105,6 +105,7 @@ flutter:
     - assets/images/wallet/bankCard/
     - assets/images/wallet/bankCard/icon/
     - assets/
+    - assets/json/
   fonts:
     - family: Iconfont
       fonts:
