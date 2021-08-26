@@ -422,8 +422,9 @@ class _VideoPageState extends State<VideoPage> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.light,
       child: Scaffold(
+        backgroundColor: DSColors.black,
         body: Stack(
           children: [
             DSTouchable(

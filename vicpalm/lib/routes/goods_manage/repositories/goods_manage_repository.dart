@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -98,5 +99,32 @@ abstract class GoodsManageApis {
 
     /// JSON.stringify([1, 2, 4])
     @Query("productStatuses") String productStatuses,
+  );
+
+  /// 获取sku规格
+  /// ORDER_URL+ "/spec/list"
+  /// 获取货源商品列表 "/product/storePage"
+  @GET('/order/product/storePage')
+  Future<ApiClientResult<ProductManageReponseEntity>> getStoreProduct(
+    /// 页码
+    @Query("pageIndex") int pageIndex,
+
+    /// 每页总数
+    @Query("pageLimit") int pageLimit,
+
+    /// 商品状态
+    @Query("statuses") String statuses,
+
+    /// 代理人商铺Code
+    @Query("storeCode") String? storeCode,
+
+    /// 0
+    @Query("sourceTypes") String sourceTypes,
+
+    /// 是否是草稿箱
+    @Query("draft") int? draft,
+
+    /// 商品类别
+    @Query("categoryCode") String? categoryCode,
   );
 }

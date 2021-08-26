@@ -108,6 +108,32 @@ class _GoodsManageApis implements GoodsManageApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<ProductManageReponseEntity>> getStoreProduct(pageIndex,
+      pageLimit, statuses, storeCode, sourceTypes, draft, categoryCode) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pageIndex': pageIndex,
+      r'pageLimit': pageLimit,
+      r'statuses': statuses,
+      r'storeCode': storeCode,
+      r'sourceTypes': sourceTypes,
+      r'draft': draft,
+      r'categoryCode': categoryCode
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<ProductManageReponseEntity>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/storePage',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<ProductManageReponseEntity>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

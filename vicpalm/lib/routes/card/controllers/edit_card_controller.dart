@@ -7,7 +7,8 @@ import 'package:flutter_plugin_record/const/response.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
 /// 控制器
-class EditCardController extends GetxController {
+class EditCardController extends GetxController
+    implements AliyunOssUploadListener {
   /// 初始化
   EditCardController();
 
@@ -37,6 +38,7 @@ class EditCardController extends GetxController {
     weChat = _otherCardDetailsController.otherCardDetails.cardDetails?.wx ?? "";
     avatar =
         _otherCardDetailsController.otherCardDetails.cardDetails?.headimg ?? "";
+    AliyunOssUpload().addUploadListener(this);
   }
 
   /// 后台返回的头像oss链接
@@ -202,6 +204,18 @@ class EditCardController extends GetxController {
       // _assetEntity(entity);
       await entity.originFile.then(
         (value) async {
+          AliyunOssUpload().upload(AliyunOssUploadRequest(
+            bucketName: 'weclubbing',
+            filePath: value!.path,
+            uploadId: DateTime.now().millisecondsSinceEpoch.toString(),
+            objectKey:
+                "${_otherCardDetailsController.otherCardDetails.cardDetails?.id}_${DateTime.now().millisecondsSinceEpoch}.png",
+            callbackParam: AliyunOssCallbackParam(callbackUrl: ""),
+          ));
+
+          // AliyunOssUpload().upload(AliyunOssUploadRequest(
+          //   uploadId: '123456',
+
           // try {
           //   AliyunOssUpload().upload(AliyunOssUploadRequest(
           //     bucketName: 'test',
@@ -218,13 +232,13 @@ class EditCardController extends GetxController {
           //   );
           // }
 
-          /// 单文件上传
-          await AliyunOssUpload().upload(AliyunOssUploadRequest(
-            uploadId: '123456',
-            bucketName: 'weclubbing',
-            objectKey: 'test.png',
-            filePath: value?.path ?? '',
-          ));
+          // /// 单文件上传
+          // await AliyunOssUpload().upload(AliyunOssUploadRequest(
+          //   uploadId: '123456',
+          //   bucketName: 'weclubbing',
+          //   objectKey: 'test.png',
+          //   filePath: value?.path ?? '',
+          // ));
 
           /// 分片上传
           // final _uploadId = await AliyunOssUpload()
@@ -235,6 +249,7 @@ class EditCardController extends GetxController {
           // await AliyunOssUpload()
           //     .multipartUpload(AliyunOssMultipartUploadRequest(
           //   uploadId: _uploadId,
+
           //   bucketName: 'weclubbing',
           //   objectKey: 'test.png',
           //   filePath: value?.path ?? '',
@@ -259,5 +274,20 @@ class EditCardController extends GetxController {
       );
     }
     // await cancel();
+  }
+
+  @override
+  void onUploadError(AliyunOssError error) {
+    print('print 15:39: 上传失败: ${error}');
+  }
+
+  @override
+  void onUploadSuccess(AliyunOssOnUploadedResponse data) {
+    print('print 15:39: 上传成功: ${data}');
+  }
+
+  @override
+  void onUploading(AliyunOssOnUploadingResponse data) {
+    print('print 15:39: 上传中: ${data}');
   }
 }

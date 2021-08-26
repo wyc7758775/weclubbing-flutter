@@ -1,45 +1,138 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/bankcard_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/profit_service.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
-class BankCardController extends GetxController with UserService {
+class BankCardController extends GetxController with ProfitService {
   /// 构造
   BankCardController();
 
   /// 银行卡列表
   final dataList = <BankcardEntity>[].obs;
 
+  /// 银行卡
+  final _bankCard = BankcardEntity().obs;
+
+  /// 银行卡
+  set bankCard(BankcardEntity value) {
+    _bankCard(value);
+  }
+
+  /// 银行卡
+  BankcardEntity get bankCard => _bankCard.value;
+
+  /// 默认银行卡
+  final _defaultCard = BankcardEntity().obs;
+
+  /// 默认银行卡
+  BankcardEntity get defaultCard => _defaultCard.value;
+
+  /// 默认银行卡
+  set defaultCard(BankcardEntity value) {
+    _defaultCard(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-    getBankCardList();
+    // /// 有密码？
+    // personalHavePin();
+    // /// 验证密码
+    // personalCheckPin('pin');
+    // /// 获取银行卡列表
+    // getBankcardList();
+    // /// 添加银行卡/修改银行卡    添加时不需要传id,修改时需要
+    // addBankCard(
+    //   id: "430",
+    //   name: "韦增杰",
+    //   idCard: "452123199711113412",
+    //   bankCard: "6216602600003531212",
+    //   phone: "13687877147",
+    //   isDefault: 0,
+    // );
+    // /// 解除绑定 参数 BankcardEntity.id
+    // delBandCard("421");
+    getBankCard();
   }
 
   /// 获取卡列表
-  Future<void> getBankCardList() async {
-    getBankcardList();
+  Future<void> getBankCard() async {
+    getBankcardList().then((value) {
+      dataList.addAll(value);
+    });
   }
 
   /// 获取卡详情
   void getBankCardDetails(String cardId) {}
 
   /// 解绑银行卡
-  void unBindBankCard() {}
+  Future<void> unBindBankCard() async {
+    final ApiClientResult<bool> result = await delBandCard(bankCard.id);
+    if (result.result) {
+      DSToast.show(text: "操作成功");
+      Get.back<dynamic>();
+    } else {
+      DSToast.show(text: result.message);
+    }
+  }
 
   /// 编辑银行卡
-  void editBankCard(
+  Future<bool> editBankCard(
       {String? cardId,
       required String cardNo,
       required String idNo,
       required String phone,
       required String name,
-      bool isDefault = false}) {
+      bool isDefault = false}) async {
+    late ApiClientResult<bool> result;
     if (cardId == null) {
       /// 添加
+      result = await addBankCard(
+          name: name,
+          idCard: idNo,
+          bankCard: cardNo,
+          phone: phone,
+          isDefault: isDefault ? 1 : 0);
     } else {
       /// 编辑
+      result = await addBankCard(
+          id: cardId,
+          name: name,
+          idCard: idNo,
+          bankCard: cardNo,
+          phone: phone,
+          isDefault: isDefault ? 1 : 0);
+    }
+
+    if (result.result) {
+      DSToast.show(text: "操作成功");
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+      return false;
+    }
+  }
+
+  /// 判断是否有密码
+  Future<bool> hadPassword() async {
+    final bool result = await personalHavePin();
+    return result;
+  }
+
+  /// 验证支付密码
+  Future<bool> checkPassword(String password) async {
+    final ApiClientResult<bool> result =
+        await personalCheckPin(Util.md5(password) ?? "");
+
+    if (result.data ?? false) {
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+      return false;
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
 
 ///
@@ -63,5 +64,10 @@ class GoodsFormController extends GetxController with GoodsManageService {
   @override
   void onInit() {
     super.onInit();
+  }
+
+  /// 路由跳转
+  void navRoute(String key) {
+    Get.toNamed<dynamic>(GoodsManagePageKeys.shelfGoodsManage);
   }
 }

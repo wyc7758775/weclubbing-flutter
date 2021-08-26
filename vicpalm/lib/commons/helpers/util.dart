@@ -1,3 +1,8 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:crypton/crypton.dart';
+
 /// util
 class Util {
   /// 单例
@@ -22,16 +27,18 @@ class Util {
   static const List<String> depositProduct = ['deposit'];
 
   /// fen2yuan
-  static String getPriceInFen2yuan(String paramsPrice) {
+  static String getPriceInFen2yuan(String paramsPrice, {bool sample = false}) {
     final double tempPrice = double.parse(paramsPrice);
     final double filtterYuan = tempPrice / 100;
-    final String finalyPrice = filtterRadixPoint(filtterYuan).toString();
+    final String finalyPrice = sample
+        ? filterRadixPoint(filtterYuan).toString()
+        : filtterYuan.toString();
 
     return finalyPrice;
   }
 
   /// 删除掉转化后的小数点
-  static int filtterRadixPoint(double p) {
+  static int filterRadixPoint(double p) {
     return p.truncate();
   }
 
@@ -74,5 +81,66 @@ class Util {
     }
 
     return number.floor().toString();
+  }
+
+  /// 元 -> 万 -> 百万 -> 千万 -> 亿 以及对应的数字
+  static Map<String, String> unitConvert(double watting) {
+    final List<String> moneyUnits = ["元", "万元", "亿元", "万亿"];
+    const int dividend = 10000;
+    double currentNum = watting;
+    String currentUnit = moneyUnits[0];
+
+    for (int i = 0; i < 4; i++) {
+      currentUnit = moneyUnits[i];
+
+      if (strNumSize(currentNum) < 5) {
+        break;
+      }
+
+      currentNum = currentNum / dividend;
+    }
+    final String currentNumString = currentNum.toString();
+
+    List<String> a = currentNumString.split('.');
+    final String piToBefore = a[0];
+    String piToOver;
+
+    if (a[1].length > 1) {
+      piToOver = a[1].substring(0, 2);
+    } else {
+      piToOver = a[1];
+    }
+
+    final String moneyOfYuan = "$piToBefore.$piToOver";
+    return {'num': moneyOfYuan, 'unit': currentUnit};
+  }
+
+  /// 获取钱的位数
+  static int strNumSize(double watting) {
+    String filterWatting = watting.toString();
+    final int index = filterWatting.indexOf('.');
+
+    if (index != -1) {
+      filterWatting = filterWatting.substring(0, index);
+    }
+
+    final int length = filterWatting.length;
+
+    return length;
+  }
+
+  /// MD5加密
+  static String? md5(String password) {
+    final _appController = Get.find<AppController>();
+    final RSAPublicKey? rsaPK = _appController.computedRSAPublicKey;
+    if (rsaPK == null) {
+      Logger().debug('signInWithUsernameAndPassword no rsaPK');
+      return null;
+    }
+    // 加密16位字符串以解密salt
+    final _key = rsaPK.encrypt(_appController.salt16);
+    // rsa加密
+    final _password = rsaPK.encrypt(password);
+    return _password;
   }
 }

@@ -67,6 +67,7 @@ class DSField extends StatefulWidget {
     this.showMax = false,
     this.keyboarType,
     this.controller,
+    this.rightWidget,
   }) {
     focusNode ??= FocusNode();
     type = DSFieldType.input;
@@ -108,6 +109,7 @@ class DSField extends StatefulWidget {
     this.value,
     bool isBorder = false,
     bool showPassword = true,
+    bool visible = false,
   }) {
     if (isBorder) {
       type = DSFieldType.passwordBorder;
@@ -117,6 +119,7 @@ class DSField extends StatefulWidget {
     isRequired ??= showPassword;
     maxLength ??= 6;
     focusNode ??= FocusNode();
+    keyboarType = visible ? TextInputType.text : TextInputType.visiblePassword;
   }
 
   /// 文本框类型
@@ -550,6 +553,7 @@ class _DSFieldState extends State<DSField> {
                         width: fieldThemeData.passwordBorder!))),
         child: Center(
           child: TextField(
+            keyboardType: widget.keyboarType,
             focusNode: focusList[i],
             controller: controllerList[i],
             obscureText: !widget.isRequired!,

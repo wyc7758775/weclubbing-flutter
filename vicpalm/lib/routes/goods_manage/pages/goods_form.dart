@@ -4,6 +4,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/goods_play_type.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_box.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_input.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -46,7 +48,7 @@ class _GoodsFormState extends State<GoodsForm> {
           _buildSort(),
           _buildContext(),
           _buildMedia(),
-          _buildSku(),
+          _buildSku(context),
           _buildPropertyConfig(),
           _buildMainButton(context),
         ],
@@ -138,7 +140,29 @@ class _GoodsFormState extends State<GoodsForm> {
   }
 
   /// 4. 规格及库存
-  Widget _buildSku() {
+  Widget _buildSku(BuildContext context) {
+    final List<SKUField> leftRights = [
+      SKUField(
+        '零售价',
+        placeholdText: '输入零售价',
+        isShowLaber: true,
+      ),
+      SKUField('库存', placeholdText: '按照实际情况'),
+      SKUField('参考价', placeholdText: '(选填)')
+    ];
+
+    final List<SKUField> inrewardFields = [
+      SKUField(
+        '共享合伙人',
+        type: SKUFieldType.topBottom,
+        placeholdText: '佣金金额(元)',
+      ),
+      SKUField(
+        '事业合伙人',
+        type: SKUFieldType.topBottom,
+        placeholdText: '佣金金额(元)',
+      ),
+    ];
     return SizedBox(
       child: Column(
         children: [
@@ -148,11 +172,37 @@ class _GoodsFormState extends State<GoodsForm> {
               value: '更多规格和库存',
               valueTextStyle: TextStyle(color: DSColors.color_FF6300),
               arrowDirection: DSCellArrowDirection.right,
-              onPress: () {}),
+              onPress: () {
+                _goodsFormController.navRoute('自定义sku');
+              }),
           Container(
-            height: 100,
-            color: Colors.white,
-          ),
+              width: MediaQuery.of(context).size.width,
+              color: Colors.white,
+              child: Column(
+                children: [
+                  SKUField(
+                    '全民赚佣',
+                    laberText: '他人购买后分享人获得佣金',
+                    placeholdText: '佣金金额',
+                    type: SKUFieldType.line,
+                  ),
+                  const SizedBox(
+                    height: 16,
+                  ),
+                  SkuBox(
+                    children: leftRights,
+                  ),
+                  const SizedBox(
+                    height: 8,
+                  ),
+                  SkuBox(
+                    children: inrewardFields,
+                  ),
+                  const SizedBox(
+                    height: 16,
+                  )
+                ],
+              )),
           const SizedBox(height: 8),
         ],
       ),
@@ -161,7 +211,9 @@ class _GoodsFormState extends State<GoodsForm> {
 
   /// 5. 其他各种属性配置
   Widget _buildPropertyConfig() {
-    return Obx(() => Column(
+    return Obx(() => Container(
+        color: DSColors.white,
+        child: Column(
           children: [
             DSCell(
               title: "分享优惠",
@@ -190,7 +242,7 @@ class _GoodsFormState extends State<GoodsForm> {
             DSCell(
               title: '设置截止时间',
               value: _goodsFormController.deadline
-                  .format(format: "yyyy-MM-dd – kk:mm")
+                  .format(format: "yyyy-MM-dd – HH:mm")
                   .toString(),
               arrowDirection: DSCellArrowDirection.right,
               onPress: () {
@@ -217,17 +269,16 @@ class _GoodsFormState extends State<GoodsForm> {
                   valueTextStyle: TextStyle(color: DSColors.color_FF6300),
                   arrowDirection: DSCellArrowDirection.right,
                   onPress: () {}),
-            DSField(
-              leftWidget: const DSText(
-                data: '支付后自动核销期限',
-                style: TextStyle(fontSize: 15),
-              ),
+            DSField.input(
+              title: '支付后自动核销期限',
               value: '',
-              maxLine: 1,
-              maxLength: 10,
-              rightWidget: DSText(data: '天'.tr),
+              isRequired: true,
+              textAlign: TextAlign.right,
+              maxLength: 6,
+              rightWidget: Center(child: DSText(data: '天'.tr)),
               change: (text) {},
             ),
+            const DSDivider(),
             DSCell(
               title: "支持退款",
               border: false,
@@ -241,7 +292,7 @@ class _GoodsFormState extends State<GoodsForm> {
               ),
             ),
           ],
-        ));
+        )));
   }
 
   /// 6. 发布新建 保存草稿箱

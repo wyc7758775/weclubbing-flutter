@@ -110,7 +110,7 @@ class DSColors {
 
   ///
   static Color get color_F8 =>
-      !isDark() ? const Color(0xffF8F8F8) : const Color(0xff080808);
+      !isDark() ? const Color(0xfff8f8f8) : const Color(0xff080808);
 
   ///
   static Color get color_EE =>
@@ -130,6 +130,10 @@ class DSColors {
   ///
   static Color get color_FF3B30 =>
       !isDark() ? const Color(0xffFF3B30) : const Color(0xffFF3B30);
+
+  ///
+  static Color get color_d60048 =>
+      !isDark() ? const Color(0xffd60048) : const Color(0xffd60048);
 
   ///
   static Color get color_37424D =>
@@ -152,6 +156,11 @@ class DSColors {
   ///
   static Color get color_F75171 =>
       !isDark() ? const Color(0xFFF75171) : const Color(0xFFF75171);
+
+  /// 很多tag用的背景浅浅浅蓝 0x112E6DFF: tag
+  // ignore: non_constant_identifier_names
+  static Color get tagBgColorSimple =>
+      !isDark() ? const Color(0x112E6DFF) : const Color(0x112E6DFF);
 
   ///主题色（蓝色）
   static Color get main_color_blue =>

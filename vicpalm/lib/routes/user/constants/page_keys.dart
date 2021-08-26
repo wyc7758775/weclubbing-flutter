@@ -21,6 +21,45 @@ class UserPageKeys {
   /// 浏览记录
   static const String browseRecordsPage = "/browseRecordsPage";
 
+  /// 学习园地
+  static const String learningFieldPage = "/learningFieldPage";
+
+  /// create by 韦斌 on 2021/8/16 17:16
+  /// 说明: 我的推广
+  static const String promotePage = "/promotePage";
+
+  /// create by 韦斌 on 2021/8/16 17:20
+  /// 说明: 优惠券
+  static const String couponPage = "/couponPage";
+
+  /// create by 韦斌 on 2021/8/17 16:47
+  /// 说明: 推广说明
+  static const String promotionDescriptionPage = "/promotionDescriptionPage";
+
+  /// create by 韦斌 on 2021/8/17 17:05
+  /// 说明: 资质认证
+  static const String certificationPage = "/certificationPage";
+
+  /// create by 韦斌 on 2021/8/18 15:08
+  /// 说明: 委托收款授权书
+  static const String powerAttorneyPage = "/powerAttorneyPage";
+
+  /// create by 韦斌 on 2021/8/19 15:06
+  /// 说明: 邀请名片
+  static const String inviteCardPage = "/inviteCardPage";
+
+  /// create by 韦斌 on 2021/8/19 19:14
+  /// 说明: 企业银行卡
+  static const String corporateBankCardPage = "/corporateBankCardPage";
+
+  /// create by 韦斌 on 2021/8/20 16:08
+  /// 说明: 金额问题
+  static const String amountQuestionPage = "/amountQuestionPage";
+
+  /// create by 韦斌 on 2021/8/20 16:51
+  /// 说明: 奖励金
+  static const String bonusPage = "/bonusPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 
@@ -29,6 +68,9 @@ class UserPageKeys {
 
   /// 提现记录
   static const String withdrawalRecords = "/withdrawalRecords";
+
+  /// 提现
+  static const String withdrawal = "/withdrawal";
 
   /// 身份认证
   static const String identityAuthentication = "/identityAuthentication";
@@ -49,8 +91,30 @@ class UserPageKeys {
   static const String editBankCard = "/editBankCard";
 
   /// 未审核金额/未到账金额
+  static const String unExamine = "/unExamineAmount";
+
+  /// 未审核/未到账
   static const String unExamineUnArrival = "/unExamineUnArrivalAmount";
 
   /// 重置支付密码
   static const String resetPaymentPassword = "/resetPaymentPassword";
+
+  /// 金额问题
+  static const String amountProblem = "/amountProblem";
+
+  /// 提现详情
+  static const String settlementWithdrawalDetails =
+      "/SettlementWithdrawalDetails";
+
+  /// 实人认证结果
+  static const String idConfirmResult = "/idConfirmResult";
+
+  /// 提现结果
+  static const String withdrawalResult = "/withdrawalResult";
+
+  /// 版本更新
+  static const String versionUpdate = "/versionUpdate";
+
+  /// 优惠券列表
+  static const String couponList = "/couponList";
 }

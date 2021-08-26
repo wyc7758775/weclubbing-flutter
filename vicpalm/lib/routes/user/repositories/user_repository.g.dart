@@ -230,17 +230,18 @@ class _UserApis implements UserApis {
   }
 
   @override
-  Future<ApiClientResult<List<BankcardEntity>>> getBankcardList() async {
+  Future<ApiClientResult<PersonalCert>> getUserCert(type) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'type': type};
+    queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<List<BankcardEntity>>>(
+        _setStreamType<ApiClientResult<PersonalCert>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/remote/bankcard/list',
+                .compose(_dio.options, '/remote/personal/cert/find',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<List<BankcardEntity>>.fromJson(_result.data!);
+    final value = ApiClientResult<PersonalCert>.fromJson(_result.data!);
     return value;
   }
 

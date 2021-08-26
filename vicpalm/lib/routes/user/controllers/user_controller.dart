@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
@@ -120,8 +121,6 @@ class UserController extends GetxController with UserService {
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
     }
-    // ignore: avoid_print
-    print('下拉刷新start');
     return true;
   }
 
@@ -134,10 +133,12 @@ class UserController extends GetxController with UserService {
 
   /// 初始化企业切换的坐标点
   void initScrollController() {
-    final RenderBox renderBox =
-        // ignore: cast_nullable_to_non_nullable
-        _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
-    _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
+    if (_keyBySwitchMerchant.currentContext!.findRenderObject() != null) {
+      final RenderBox renderBox =
+          // ignore: cast_nullable_to_non_nullable
+          _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
+      _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
+    }
   }
 
   /// 滑动到企业切换位置
@@ -276,7 +277,6 @@ class UserController extends GetxController with UserService {
   Future<void> getManagementSasByMerchantCodeInUser() async {
     final _result = await getManagementSasByMerchantCode(
         merchantCode: userInfo.merchantCode.toString(),
-        type: 'merchant',
         userId: userInfo.id.toString());
     _managementSasData(_result);
   }

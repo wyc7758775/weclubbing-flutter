@@ -4,8 +4,10 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:flutter/material.dart';
 
 /// 商品管理商品item控制器
@@ -37,6 +39,12 @@ class GoodsManageItemController extends GetxController {
   ///
   String get goodsHeadImg => _goodsHeadImg;
 
+  /// 建议零售价
+  late String _suggestedPrice = '0.0';
+
+  ///
+  String get suggestedPrice => _suggestedPrice;
+
   /// 自买商品销量
   late String _totalNum;
 
@@ -55,6 +63,18 @@ class GoodsManageItemController extends GetxController {
   ///
   String get endTimeText => _endTimeText;
 
+  /// 是否支持退货
+  late String _returnAbleStr = '支持退货';
+
+  ///
+  String get returnAbleStr => _returnAbleStr;
+
+  ///
+  late String _autoAgentValue = '一键代理';
+
+  ///
+  String get autoAgentValue => _autoAgentValue;
+
   /// 商品类别 - 实体/虚拟/定金
   String _goodsTypeText = '实体商品';
 
@@ -66,6 +86,12 @@ class GoodsManageItemController extends GetxController {
 
   ///
   Color get goodsTypeFontColor => _goodsTypeFontColor;
+
+  /// 货源item 图片列表
+  late List<dynamic> _productImages;
+
+  ///
+  List<dynamic> get productImages => _productImages;
 
   /// 过滤自卖商品详情的信息
   void getGoodsItemInfo(GoodsManageReponseList? goodsItemInfo) {
@@ -125,6 +151,88 @@ class GoodsManageItemController extends GetxController {
     }
 
     return Util.getPriceInFen2yuan(tempPrice);
+  }
+
+  /// 过滤货源商品的信息
+  void getProductItemInfo(ProductManageReponseList? productItemInfo) {
+    final Map<String, Object> goodsTypeMap =
+        getGoodsTypeText(productItemInfo!.typeCode.toString());
+    _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
+    // ignore: cast_nullable_to_non_nullable
+    _goodsTypeFontColor = goodsTypeMap['goodsTypeTextFontColor'] as Color;
+    _goodsTitle = productItemInfo.name!;
+    _totalNum = '';
+    _goodsPrice = getProductPrice(productItemInfo)['price'].toString();
+    _suggestedPrice =
+        getProductPrice(productItemInfo)['suggestedPrice'].toString();
+    _endTimeText = Util.getEndTimeText(productItemInfo.endTime ?? 0);
+    _returnAbleStr = productItemInfo.returnAble == 1 ? '支持退货' : '不可退货';
+    _autoAgentValue = productItemInfo.autoAgent == 1 ? '一键代理' : '';
+
+    _productImages = Commons.getGoodsImg(productItemInfo.fileJson.toString());
+  }
+
+  /// 获取货源价格区间 和建议零售价区间
+  Map<String, String> getProductPrice(ProductManageReponseList product) {
+    int minPrice = 0;
+    int maxPrice = 0;
+    int minSuggestedPrice = 0;
+    int maxSuggestedPrice = 0;
+
+    /// 还会有sku为空或者为null的情况；这个时候直接返回外外层价格就好
+    if (product.skus == null || product.skus!.isEmpty) {
+      minPrice = product.price!;
+      maxPrice = product.price!;
+    }
+
+    minPrice = product.skus![0].price!;
+    maxPrice = product.skus![0].price!;
+    minSuggestedPrice = product.skus![0].suggestedPrice!;
+    maxSuggestedPrice = product.skus![0].suggestedPrice!;
+
+    for (int i = 0; i < product.skus!.length; i++) {
+      if (product.skus![i].price! < minPrice) {
+        minPrice = product.skus![i].price!;
+      }
+      if (product.skus![i].price! > maxPrice) {
+        maxPrice = product.skus![i].price!;
+      }
+
+      if (product.skus![i].suggestedPrice! < minSuggestedPrice) {
+        minSuggestedPrice = product.skus![i].suggestedPrice!;
+      }
+      if (product.skus![i].suggestedPrice! > minSuggestedPrice) {
+        maxSuggestedPrice = product.skus![i].suggestedPrice!;
+      }
+    }
+
+    final String minPriceText =
+        Util.getPriceInFen2yuan(minPrice.toString(), sample: true);
+    final String maxPriceText =
+        Util.getPriceInFen2yuan(maxPrice.toString(), sample: true);
+
+    final String minSuggestedPriceText =
+        Util.getPriceInFen2yuan(minSuggestedPrice.toString(), sample: true);
+    final String maxSuggestedPriceText =
+        Util.getPriceInFen2yuan(maxSuggestedPrice.toString(), sample: true);
+
+    String finalPriceText = '0';
+    String finalSuggestedPriceText = '0';
+    // 最大最小值如果相等的话 就只返回一个就行了
+    if (minPriceText == maxPriceText) {
+      finalPriceText = minPriceText;
+    } else {
+      finalPriceText = '$minPriceText - $maxPriceText';
+    }
+
+    if (minSuggestedPriceText == maxSuggestedPriceText) {
+      finalSuggestedPriceText = minSuggestedPriceText;
+    } else {
+      finalSuggestedPriceText =
+          '$minSuggestedPriceText - $maxSuggestedPriceText';
+    }
+
+    return {'price': finalPriceText, 'suggestedPrice': finalSuggestedPriceText};
   }
 
   /// 判断是否是实体商品还是虚拟商品，定金等
