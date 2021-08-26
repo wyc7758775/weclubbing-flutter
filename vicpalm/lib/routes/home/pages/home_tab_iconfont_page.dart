@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -90,10 +91,23 @@ class _HomeTabIconfontPageState extends State<HomeTabIconfontPage>
           ),
         ],
       ),
-      body: GridView.count(
-        crossAxisCount: crossAxisCount,
-        children: children,
+      body: Column(
+        children: [
+          AliyunOssUploader(
+            controller: AliyunOssUploaderController(),
+          ),
+          Expanded(
+            child: GridView.count(
+              crossAxisCount: crossAxisCount,
+              children: children,
+            ),
+          ),
+        ],
       ),
+      // body: GridView.count(
+      //   crossAxisCount: crossAxisCount,
+      //   children: children,
+      // ),
     );
   }
 

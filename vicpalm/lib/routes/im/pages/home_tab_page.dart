@@ -138,7 +138,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
       ),
       clipBehavior: Clip.hardEdge,
       child: item.info?.headimg != null
-          ? DSImage(
+          ? DSImage.network(
               item.info!.headimg!,
               width: 48,
               height: 48,

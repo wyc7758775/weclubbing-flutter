@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // import 'package:fl_umeng/fl_umeng.dart';
 // import 'package:sentry_flutter/sentry_flutter.dart';
@@ -72,6 +73,6 @@ Future<void> run() async {
   //     appRunner: () => runApp(App()),
   //   );
   // } else {
-  runApp(App());
+  runApp(const ProviderScope(child: App()));
   // }
 }

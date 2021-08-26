@@ -158,7 +158,7 @@ class DSIcon extends StatelessWidget {
     if (iconUrl != null) {
       _icon = DSImageTheme.merge(
         data: imageThemeData,
-        child: DSImage(
+        child: DSImage.network(
           iconUrl!,
           width: _size,
           height: _size,

@@ -1,260 +1,488 @@
+import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:extended_image/extended_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-
-import '../../theme/theme_2.dart';
-
-import '../icon/icon.dart';
+import 'package:flutter/services.dart';
+import 'package:weclubbing_design/theme/theme_2.dart';
 
 part 'image_theme.dart';
 
 /// 图片
-class DSImage extends StatelessWidget {
-  /// 初始化
-  const DSImage(
-    this.src, {
+class DSImage extends ExtendedImage {
+  /// 构造
+  DSImage({
     Key? key,
+    required ImageProvider image,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? width,
+    double? height,
+    Color? color,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    Alignment alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = false,
+    FilterQuality filterQuality = FilterQuality.low,
+    LoadStateChanged? loadStateChanged,
+    BoxBorder? border,
+    BoxShape? shape,
+    BorderRadius? borderRadius,
+    Clip clipBehavior = Clip.antiAlias,
+    bool enableLoadState = false,
+    BeforePaintImage? beforePaintImage,
+    AfterPaintImage? afterPaintImage,
+    ExtendedImageMode mode = ExtendedImageMode.none,
+    bool enableMemoryCache = true,
+    bool clearMemoryCacheIfFailed = true,
+    DoubleTap? onDoubleTap,
+    InitGestureConfigHandler? initGestureConfigHandler,
+    bool enableSlideOutPage = false,
+    BoxConstraints? constraints,
+    Key? extendedImageEditorKey,
+    InitEditorConfigHandler? initEditorConfigHandler,
+    HeroBuilderForSlidingPage? heroBuilderForSlidingPage,
+    bool clearMemoryCacheWhenDispose = false,
+    Key? extendedImageGestureKey,
+    bool isAntiAlias = false,
+    bool handleLoadingProgress = false,
+  }) : super(
+          key: key,
+          image: image,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: excludeFromSemantics,
+          width: width,
+          height: height,
+          color: color,
+          colorBlendMode: colorBlendMode,
+          fit: fit,
+          alignment: alignment,
+          repeat: repeat,
+          centerSlice: centerSlice,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          filterQuality: filterQuality,
+          loadStateChanged: loadStateChanged,
+          border: border,
+          shape: shape,
+          borderRadius: borderRadius,
+          clipBehavior: clipBehavior,
+          enableLoadState: enableLoadState,
+          beforePaintImage: beforePaintImage,
+          afterPaintImage: afterPaintImage,
+          mode: mode,
+          enableMemoryCache: enableMemoryCache,
+          clearMemoryCacheIfFailed: clearMemoryCacheIfFailed,
+          onDoubleTap: onDoubleTap,
+          initGestureConfigHandler: initGestureConfigHandler,
+          enableSlideOutPage: enableSlideOutPage,
+          constraints: constraints,
+          extendedImageEditorKey: extendedImageEditorKey,
+          initEditorConfigHandler: initEditorConfigHandler,
+          heroBuilderForSlidingPage: heroBuilderForSlidingPage,
+          clearMemoryCacheWhenDispose: clearMemoryCacheWhenDispose,
+          extendedImageGestureKey: extendedImageGestureKey,
+          isAntiAlias: isAntiAlias,
+          handleLoadingProgress: handleLoadingProgress,
+        );
 
-    /// CachedNetworkImage
-    this.httpHeaders,
-    this.imageBuilder,
-    this.placeholder,
-    // this.progressIndicatorBuilder,
-    this.errorWidget,
-    this.fadeOutDuration = Duration.zero,
-    this.fadeOutCurve = Curves.easeOut,
-    this.fadeInDuration = Duration.zero,
-    this.fadeInCurve = Curves.easeIn,
-    this.width,
-    this.height,
-    this.fit = BoxFit.fill,
-    this.alignment = Alignment.center,
-    this.repeat = ImageRepeat.noRepeat,
-    this.matchTextDirection = false,
-    this.cacheManager,
-    this.useOldImageOnUrlChange = false,
-    this.color,
-    this.filterQuality = FilterQuality.low,
-    this.colorBlendMode,
-    this.placeholderFadeInDuration,
-    this.memCacheWidth,
-    this.memCacheHeight,
-    this.cacheKey,
-    this.maxWidthDiskCache,
-    this.maxHeightDiskCache,
+  /// 网络图片
+  DSImage.network(
+    String url, {
+    Key? key,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? width,
+    double? height,
+    Color? color,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    Alignment alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = false,
+    FilterQuality filterQuality = FilterQuality.low,
+    LoadStateChanged? loadStateChanged,
+    BoxBorder? border,
+    BoxShape? shape,
+    BorderRadius? borderRadius,
+    Clip clipBehavior = Clip.antiAlias,
+    bool enableLoadState = true,
+    BeforePaintImage? beforePaintImage,
+    AfterPaintImage? afterPaintImage,
+    ExtendedImageMode mode = ExtendedImageMode.none,
+    bool enableMemoryCache = true,
+    bool clearMemoryCacheIfFailed = true,
+    DoubleTap? onDoubleTap,
+    InitGestureConfigHandler? initGestureConfigHandler,
+    bool enableSlideOutPage = false,
+    BoxConstraints? constraints,
+    Key? extendedImageEditorKey,
+    InitEditorConfigHandler? initEditorConfigHandler,
+    HeroBuilderForSlidingPage? heroBuilderForSlidingPage,
+    bool clearMemoryCacheWhenDispose = false,
+    Key? extendedImageGestureKey,
+    bool isAntiAlias = false,
+    bool handleLoadingProgress = false,
 
-    /// custom
-    this.radius = 0,
-    this.round = false,
-    this.showProgress = false,
-    this.showLoading = true,
-    this.showError = true,
-    this.loadingIcon = DSIcons.photo,
-    this.errorIcon = DSIcons.photoFail,
-    this.progressWidget,
-    this.loadingWidget,
-  }) : super(key: key);
+    ///
+    CancellationToken? cancelToken,
+    int retries = 3,
+    Duration? timeLimit,
+    Map<String, String>? headers,
+    bool cache = true,
+    double scale = 1.0,
+    Duration timeRetry = const Duration(milliseconds: 100),
+    int? cacheWidth,
+    int? cacheHeight,
+    String? cacheKey,
+    bool printError = true,
+    double? compressionRatio,
+    int? maxBytes,
+    bool cacheRawData = false,
+    String? imageCacheName,
+    Duration? cacheMaxAge,
+  }) : super.network(
+          url,
+          key: key,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: excludeFromSemantics,
+          width: width,
+          height: height,
+          color: color,
+          colorBlendMode: colorBlendMode,
+          fit: fit,
+          alignment: alignment,
+          repeat: repeat,
+          centerSlice: centerSlice,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          filterQuality: filterQuality,
+          loadStateChanged: loadStateChanged,
+          shape: shape,
+          border: border,
+          borderRadius: borderRadius,
+          clipBehavior: clipBehavior,
+          enableLoadState: enableLoadState,
+          beforePaintImage: beforePaintImage,
+          afterPaintImage: afterPaintImage,
+          mode: mode,
+          enableMemoryCache: enableMemoryCache,
+          clearMemoryCacheIfFailed: clearMemoryCacheIfFailed,
+          onDoubleTap: onDoubleTap,
+          initGestureConfigHandler: initGestureConfigHandler,
+          enableSlideOutPage: enableSlideOutPage,
+          constraints: constraints,
+          cancelToken: cancelToken,
+          retries: retries,
+          timeLimit: timeLimit,
+          headers: headers,
+          cache: cache,
+          scale: scale,
+          timeRetry: timeRetry,
+          extendedImageEditorKey: extendedImageEditorKey,
+          initEditorConfigHandler: initEditorConfigHandler,
+          heroBuilderForSlidingPage: heroBuilderForSlidingPage,
+          clearMemoryCacheWhenDispose: clearMemoryCacheWhenDispose,
+          handleLoadingProgress: handleLoadingProgress,
+          extendedImageGestureKey: extendedImageGestureKey,
+          cacheWidth: cacheWidth,
+          cacheHeight: cacheHeight,
+          isAntiAlias: isAntiAlias,
+          cacheKey: cacheKey,
+          printError: printError,
+          compressionRatio: compressionRatio,
+          maxBytes: maxBytes,
+          cacheRawData: cacheRawData,
+          imageCacheName: imageCacheName,
+          cacheMaxAge: cacheMaxAge,
+        );
 
-  /// 链接
-  final String src;
+  /// 本地图片
+  DSImage.file(
+    File file, {
+    Key? key,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? width,
+    double? height,
+    Color? color,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    Alignment alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = false,
+    FilterQuality filterQuality = FilterQuality.low,
+    LoadStateChanged? loadStateChanged,
+    BoxBorder? border,
+    BoxShape? shape,
+    BorderRadius? borderRadius,
+    Clip clipBehavior = Clip.antiAlias,
+    bool enableLoadState = false,
+    BeforePaintImage? beforePaintImage,
+    AfterPaintImage? afterPaintImage,
+    ExtendedImageMode mode = ExtendedImageMode.none,
+    bool enableMemoryCache = true,
+    bool clearMemoryCacheIfFailed = true,
+    DoubleTap? onDoubleTap,
+    InitGestureConfigHandler? initGestureConfigHandler,
+    bool enableSlideOutPage = false,
+    BoxConstraints? constraints,
+    Key? extendedImageEditorKey,
+    InitEditorConfigHandler? initEditorConfigHandler,
+    HeroBuilderForSlidingPage? heroBuilderForSlidingPage,
+    bool clearMemoryCacheWhenDispose = false,
+    Key? extendedImageGestureKey,
+    bool isAntiAlias = false,
 
-  /// 缓存
-  final BaseCacheManager? cacheManager;
+    ///
+    double scale = 1.0,
+    int? cacheWidth,
+    int? cacheHeight,
+    double? compressionRatio,
+    int? maxBytes,
+    bool cacheRawData = false,
+    String? imageCacheName,
+  }) : super.file(
+          file,
+          key: key,
+          scale: scale,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: excludeFromSemantics,
+          width: width,
+          height: height,
+          color: color,
+          colorBlendMode: colorBlendMode,
+          fit: fit,
+          alignment: alignment,
+          repeat: repeat,
+          centerSlice: centerSlice,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          filterQuality: filterQuality,
+          loadStateChanged: loadStateChanged,
+          shape: shape,
+          border: border,
+          borderRadius: borderRadius,
+          clipBehavior: clipBehavior,
+          enableLoadState: enableLoadState,
+          beforePaintImage: beforePaintImage,
+          afterPaintImage: afterPaintImage,
+          mode: mode,
+          enableMemoryCache: enableMemoryCache,
+          clearMemoryCacheIfFailed: clearMemoryCacheIfFailed,
+          onDoubleTap: onDoubleTap,
+          initGestureConfigHandler: initGestureConfigHandler,
+          enableSlideOutPage: enableSlideOutPage,
+          constraints: constraints,
+          extendedImageEditorKey: extendedImageEditorKey,
+          initEditorConfigHandler: initEditorConfigHandler,
+          heroBuilderForSlidingPage: heroBuilderForSlidingPage,
+          clearMemoryCacheWhenDispose: clearMemoryCacheWhenDispose,
+          extendedImageGestureKey: extendedImageGestureKey,
+          cacheWidth: cacheWidth,
+          cacheHeight: cacheHeight,
+          isAntiAlias: isAntiAlias,
+          compressionRatio: compressionRatio,
+          maxBytes: maxBytes,
+          cacheRawData: cacheRawData,
+          imageCacheName: imageCacheName,
+        );
 
-  /// 缓存关键字
-  final String? cacheKey;
+  /// 本地资源
+  DSImage.asset(
+    String name, {
+    Key? key,
+    AssetBundle? bundle,
+    String? package,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? width,
+    double? height,
+    Color? color,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    Alignment alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = false,
+    FilterQuality filterQuality = FilterQuality.low,
+    LoadStateChanged? loadStateChanged,
+    BoxBorder? border,
+    BoxShape? shape,
+    BorderRadius? borderRadius,
+    Clip clipBehavior = Clip.antiAlias,
+    bool enableLoadState = false,
+    BeforePaintImage? beforePaintImage,
+    AfterPaintImage? afterPaintImage,
+    ExtendedImageMode mode = ExtendedImageMode.none,
+    bool enableMemoryCache = true,
+    bool clearMemoryCacheIfFailed = true,
+    DoubleTap? onDoubleTap,
+    InitGestureConfigHandler? initGestureConfigHandler,
+    bool enableSlideOutPage = false,
+    BoxConstraints? constraints,
+    Key? extendedImageEditorKey,
+    InitEditorConfigHandler? initEditorConfigHandler,
+    HeroBuilderForSlidingPage? heroBuilderForSlidingPage,
+    bool clearMemoryCacheWhenDispose = false,
+    Key? extendedImageGestureKey,
+    bool isAntiAlias = false,
 
-  /// 自定义构建渲染
-  final ImageWidgetBuilder? imageBuilder;
+    ///
+    double scale = 1.0,
+    int? cacheWidth,
+    int? cacheHeight,
+    double? compressionRatio,
+    int? maxBytes,
+    bool cacheRawData = false,
+    String? imageCacheName,
+  }) : super.asset(
+          name,
+          key: key,
+          bundle: bundle,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: excludeFromSemantics,
+          scale: scale,
+          width: width,
+          height: height,
+          color: color,
+          colorBlendMode: colorBlendMode,
+          fit: fit,
+          alignment: alignment,
+          repeat: repeat,
+          centerSlice: centerSlice,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          package: package,
+          filterQuality: filterQuality,
+          loadStateChanged: loadStateChanged,
+          shape: shape,
+          border: border,
+          borderRadius: borderRadius,
+          clipBehavior: clipBehavior,
+          enableLoadState: enableLoadState,
+          beforePaintImage: beforePaintImage,
+          afterPaintImage: afterPaintImage,
+          mode: mode,
+          enableMemoryCache: enableMemoryCache,
+          clearMemoryCacheIfFailed: clearMemoryCacheIfFailed,
+          onDoubleTap: onDoubleTap,
+          initGestureConfigHandler: initGestureConfigHandler,
+          enableSlideOutPage: enableSlideOutPage,
+          constraints: constraints,
+          extendedImageEditorKey: extendedImageEditorKey,
+          initEditorConfigHandler: initEditorConfigHandler,
+          heroBuilderForSlidingPage: heroBuilderForSlidingPage,
+          clearMemoryCacheWhenDispose: clearMemoryCacheWhenDispose,
+          extendedImageGestureKey: extendedImageGestureKey,
+          cacheWidth: cacheWidth,
+          cacheHeight: cacheHeight,
+          isAntiAlias: isAntiAlias,
+          compressionRatio: compressionRatio,
+          maxBytes: maxBytes,
+          cacheRawData: cacheRawData,
+          imageCacheName: imageCacheName,
+        );
 
-  /// 覆盖层
-  final PlaceholderWidgetBuilder? placeholder;
+  /// 内存
+  DSImage.memory(
+    Uint8List bytes, {
+    Key? key,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? width,
+    double? height,
+    Color? color,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    Alignment alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = false,
+    FilterQuality filterQuality = FilterQuality.low,
+    LoadStateChanged? loadStateChanged,
+    BoxBorder? border,
+    BoxShape? shape,
+    BorderRadius? borderRadius,
+    Clip clipBehavior = Clip.antiAlias,
+    bool enableLoadState = false,
+    BeforePaintImage? beforePaintImage,
+    AfterPaintImage? afterPaintImage,
+    ExtendedImageMode mode = ExtendedImageMode.none,
+    bool enableMemoryCache = true,
+    bool clearMemoryCacheIfFailed = true,
+    DoubleTap? onDoubleTap,
+    InitGestureConfigHandler? initGestureConfigHandler,
+    bool enableSlideOutPage = false,
+    BoxConstraints? constraints,
+    Key? extendedImageEditorKey,
+    InitEditorConfigHandler? initEditorConfigHandler,
+    HeroBuilderForSlidingPage? heroBuilderForSlidingPage,
+    bool clearMemoryCacheWhenDispose = false,
+    Key? extendedImageGestureKey,
+    bool isAntiAlias = false,
 
-  /// 下载进度构建渲染
-  // final ProgressIndicatorBuilder? progressIndicatorBuilder;
-
-  /// 错误构建渲染
-  final LoadingErrorWidgetBuilder? errorWidget;
-
-  /// 覆盖物淡入动画时间
-  final Duration? placeholderFadeInDuration;
-
-  /// 覆盖物淡出动画时间
-  final Duration? fadeOutDuration;
-
-  ///
-  final Curve fadeOutCurve;
-
-  /// 淡入动画时间
-  final Duration fadeInDuration;
-
-  ///
-  final Curve fadeInCurve;
-
-  /// 宽度
-  final double? width;
-
-  /// 高度
-  final double? height;
-
-  /// 适配
-  final BoxFit? fit;
-
-  /// 定位
-  final Alignment alignment;
-
-  /// 重复
-  final ImageRepeat repeat;
-
-  ///
-  final bool matchTextDirection;
-
-  /// 网络请求头
-  final Map<String, String>? httpHeaders;
-
-  /// 是否使用旧图片
-  final bool useOldImageOnUrlChange;
-
-  /// 颜色
-  final Color? color;
-
-  /// 颜色混合模式
-  final BlendMode? colorBlendMode;
-
-  /// 图片质量
-  final FilterQuality filterQuality;
-
-  /// 缓存宽度
-  final int? memCacheWidth;
-
-  /// 缓存高度
-  final int? memCacheHeight;
-
-  /// 缓存最大宽度
-  final int? maxWidthDiskCache;
-
-  /// 缓存最大高度
-  final int? maxHeightDiskCache;
-
-  /// custom
-
-  /// 圆角大小
-  final double radius;
-
-  /// 是否显示为圆形
-  final bool round;
-
-  /// 是否展示下载进度
-  final bool showProgress;
-
-  /// 是否展示加载中提示
-  final bool showLoading;
-
-  /// 是否展示加载失败提示
-  final bool showError;
-
-  /// 加载时提示的图标
-  final IconData loadingIcon;
-
-  /// 失败时提示的图标
-  final IconData errorIcon;
-
-  /// 下载进度组件
-  final Widget? progressWidget;
-
-  /// 加载时提示的组件
-  final Widget? loadingWidget;
-
-  /// 是否展示下载进度
-  bool get hasProgress => showProgress && progressWidget != null;
-
-  /// 构建渲染
-  @override
-  Widget build(BuildContext context) {
-    return CachedNetworkImage(
-      imageUrl: src,
-      httpHeaders: httpHeaders,
-      imageBuilder: imageBuilder,
-      placeholder: renderPlaceholder,
-      // progressIndicatorBuilder: renderProgressIndicator,
-      errorWidget: renderError,
-      fadeOutDuration: fadeOutDuration,
-      fadeOutCurve: fadeOutCurve,
-      fadeInDuration: fadeInDuration,
-      fadeInCurve: fadeInCurve,
-      width: width,
-      height: height,
-      fit: fit,
-      alignment: alignment,
-      repeat: repeat,
-      matchTextDirection: matchTextDirection,
-      cacheManager: cacheManager,
-      useOldImageOnUrlChange: useOldImageOnUrlChange,
-      color: color,
-      filterQuality: filterQuality,
-      colorBlendMode: colorBlendMode,
-      placeholderFadeInDuration: placeholderFadeInDuration,
-      memCacheWidth: memCacheWidth,
-      memCacheHeight: memCacheHeight,
-      cacheKey: cacheKey,
-      maxWidthDiskCache: maxWidthDiskCache,
-      maxHeightDiskCache: maxHeightDiskCache,
-    );
-  }
-
-  /// 下载进度
-  // Widget renderProgressIndicator(
-  //   BuildContext context,
-  //   String url,
-  //   DownloadProgress progress,
-  // ) {
-  //   if (progressIndicatorBuilder != null) {
-  //     progressIndicatorBuilder!(context, url, progress);
-  //   }
-  //   if (hasProgress) {}
-  //   return const SizedBox();
-  // }
-
-  /// 覆盖物
-  Widget renderPlaceholder(
-    BuildContext context,
-    String url,
-  ) {
-    final imageThemeData = DSImageTheme.of(context);
-    if (placeholder != null) {
-      return placeholder!(context, url);
-    }
-    if (hasProgress || !showLoading) {
-      if (loadingWidget != null) {
-        return loadingWidget!;
-      }
-      return DSIcon(
-        icon: loadingIcon,
-        size: imageThemeData.imageLoadingIconSize,
-        color: imageThemeData.imageLoadingIconColor,
-      );
-    }
-    return const SizedBox();
-  }
-
-  /// 失败
-  Widget renderError(
-    BuildContext context,
-    String url,
-    dynamic error,
-  ) {
-    final imageThemeData = DSImageTheme.of(context);
-    if (errorWidget != null) {
-      return errorWidget!(context, url, error);
-    }
-    return DSIcon(
-      icon: errorIcon,
-      size: imageThemeData.imageLoadingIconSize,
-      color: imageThemeData.imageLoadingIconColor,
-    );
-  }
+    ///
+    double scale = 1.0,
+    int? cacheWidth,
+    int? cacheHeight,
+    double? compressionRatio,
+    int? maxBytes,
+    bool cacheRawData = false,
+    String? imageCacheName,
+  }) : super.memory(
+          bytes,
+          key: key,
+          scale: scale,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: excludeFromSemantics,
+          width: width,
+          height: height,
+          color: color,
+          colorBlendMode: colorBlendMode,
+          fit: fit,
+          alignment: alignment,
+          repeat: repeat,
+          centerSlice: centerSlice,
+          matchTextDirection: matchTextDirection,
+          gaplessPlayback: gaplessPlayback,
+          filterQuality: filterQuality,
+          loadStateChanged: loadStateChanged,
+          shape: shape,
+          border: border,
+          borderRadius: borderRadius,
+          clipBehavior: clipBehavior,
+          enableLoadState: enableLoadState,
+          beforePaintImage: beforePaintImage,
+          afterPaintImage: afterPaintImage,
+          mode: mode,
+          enableMemoryCache: enableMemoryCache,
+          clearMemoryCacheIfFailed: clearMemoryCacheIfFailed,
+          onDoubleTap: onDoubleTap,
+          initGestureConfigHandler: initGestureConfigHandler,
+          enableSlideOutPage: enableSlideOutPage,
+          constraints: constraints,
+          extendedImageEditorKey: extendedImageEditorKey,
+          initEditorConfigHandler: initEditorConfigHandler,
+          heroBuilderForSlidingPage: heroBuilderForSlidingPage,
+          clearMemoryCacheWhenDispose: clearMemoryCacheWhenDispose,
+          extendedImageGestureKey: extendedImageGestureKey,
+          cacheWidth: cacheWidth,
+          cacheHeight: cacheHeight,
+          isAntiAlias: isAntiAlias,
+          compressionRatio: compressionRatio,
+          maxBytes: maxBytes,
+          cacheRawData: cacheRawData,
+          imageCacheName: imageCacheName,
+        );
 }
