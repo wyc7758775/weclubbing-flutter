@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/repositories/goods_manage_repository.dart';
 
 /// 商品管理数据层服务
@@ -108,4 +111,36 @@ mixin GoodsManageService {
     }
     return null;
   }
+
+  /// 获取货源列表
+  Future<ProductManageReponseEntity?> getStoreProduct(int pageIndex,
+      int pageLimit, String statuses, String storeCode, int? draft,
+      {String? categoryCode}) async {
+    try {
+      final _result = await _goodsManageRepository.getStoreProduct(
+          pageIndex,
+          pageLimit,
+          statuses,
+          storeCode,
+          json.encode(['agent']),
+          draft,
+          categoryCode);
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentProductMyPageByFilter',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
 }
+// pageIndex: this.pageIndex,
+// pageLimit: this.pageLimit,
+// statuses: JSON.stringify(this.state.statuses),
+// storeCode: this.storeCode,
+// sourceTypes: JSON.stringify(['agent']),
+// draft: this.state.draft

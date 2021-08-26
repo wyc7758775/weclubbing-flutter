@@ -108,6 +108,9 @@ class UserGripController {
       case '收获地址':
         Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
         break;
+      case '学习园地':
+        Get.toNamed<dynamic>(UserPageKeys.learningFieldPage);
+        break;
       case "版本更新":
         Get.toNamed<dynamic>(UserPageKeys.versionUpdate);
         break;

@@ -4,7 +4,9 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_item_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_options.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_product_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
@@ -12,11 +14,24 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'goods_info.dart';
 
+/// 当前商品的类别
+enum GoodsItemType {
+  /// 自卖
+  shelf,
+
+  /// 代理
+  agent,
+
+  /// 货源
+  product
+}
+
 ///  商品/货源管理的item
 // ignore: must_be_immutable
 class GoodsManageItem extends StatefulWidget {
   ///
-  GoodsManageItem({Key? key, this.goodsItem, this.type, this.agentItem})
+  GoodsManageItem(
+      {Key? key, this.goodsItem, this.type, this.agentItem, this.productItem})
       : super(key: key);
 
   /// 商品信息
@@ -25,8 +40,11 @@ class GoodsManageItem extends StatefulWidget {
   /// 代理商品类型
   AgentManageReponseEntityList? agentItem;
 
+  /// 货源商品类型
+  ProductManageReponseList? productItem;
+
   ///
-  String? type = 'shelf';
+  GoodsItemType? type = GoodsItemType.shelf;
 
   @override
   _GoodsManageItemState createState() => _GoodsManageItemState();
@@ -44,10 +62,12 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   /// 初始化
   @override
   Widget build(BuildContext context) {
-    if (widget.type == 'agent') {
+    if (widget.type == GoodsItemType.agent) {
       _goodsManageItemController.getGoodsAgentItemInfo(widget.agentItem);
-    } else {
+    } else if (widget.type == GoodsItemType.shelf) {
       _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
+    } else if (widget.type == GoodsItemType.product) {
+      _goodsManageItemController.getProductItemInfo(widget.productItem);
     }
     return DSTouchable(
         onPress: () => _goodsManageItemController.routerGoodsDetail(
@@ -75,7 +95,7 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
   /// 1. 商家信息 跳转商家主页
   Widget _buildMerchantInfo() {
     //
-    if (widget.type != 'agent') {
+    if (widget.type != GoodsItemType.agent) {
       return const SizedBox();
     }
     return _buildContent(
@@ -120,20 +140,44 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
 
   /// 3. 商品信息主体信息
   Widget _buildGoodsInfo(BuildContext context) {
-    return _buildContent(
-        child: GoodsInfoWidget(
-            goodsHeadImg: _goodsManageItemController.goodsHeadImg,
-            goodsTitle: _goodsManageItemController.goodsTitle,
-            goodsPrice: _goodsManageItemController.goodsPrice,
-            endTime: _goodsManageItemController.endTimeText,
-            typeCode: widget.type != 'agent'
-                ? widget.goodsItem!.product!.typeCode
-                : null,
-            addressType:
-                widget.type != 'agent' ? widget.goodsItem!.addressType : null,
-            goodsPay:
-                widget.type != 'agent' ? widget.goodsItem!.typeCode : null,
-            goodsType: widget.type));
+    if (widget.type == GoodsItemType.shelf) {
+      return _buildEventInfo(context);
+    } else if (widget.type == GoodsItemType.agent) {
+      return _buildEventInfo(context);
+    } else {
+      return _buildProductInfo(context);
+    }
+  }
+
+  /// 3.1 活动info
+  Widget _buildEventInfo(BuildContext context) {
+    return GoodsInfoWidget(
+        goodsHeadImg: _goodsManageItemController.goodsHeadImg,
+        goodsTitle: _goodsManageItemController.goodsTitle,
+        goodsPrice: _goodsManageItemController.goodsPrice,
+        endTime: _goodsManageItemController.endTimeText,
+        typeCode: widget.type != GoodsItemType.agent
+            ? widget.goodsItem!.product!.typeCode
+            : null,
+        addressType: widget.type != GoodsItemType.agent
+            ? widget.goodsItem!.addressType
+            : null,
+        goodsPay: widget.type != GoodsItemType.agent
+            ? widget.goodsItem!.typeCode
+            : null,
+        goodsType: widget.type);
+  }
+
+  /// 3.2 货源info
+  Widget _buildProductInfo(BuildContext context) {
+    return GoodsInfoProduct(
+      images: _goodsManageItemController.productImages,
+      title: _goodsManageItemController.goodsTitle,
+      goodsPrice: _goodsManageItemController.goodsPrice,
+      suggestedPrice: _goodsManageItemController.suggestedPrice,
+      returnAbleStr: _goodsManageItemController.returnAbleStr,
+      autoAgentValue: _goodsManageItemController.autoAgentValue,
+    );
   }
 
   /// 4. 当前商品状态说明：客服审核状态 - 客服下架原因说明
@@ -159,7 +203,7 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
 
   /// 5. 功能按钮 编辑 - 更多 - 上下架 - 销售量
   Widget _buildOptions() {
-    return GoodsOptionsWidget(type: widget.type.toString());
+    return GoodsOptionsWidget(type: widget.type);
   }
 
   /// 每个层级外框容器

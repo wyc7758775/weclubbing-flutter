@@ -98,7 +98,7 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                 return SizedBox(
                   height: MediaQuery.of(context).size.height,
                   child: ListView.builder(
-                    itemCount: _unExamineData.value.count,
+                    itemCount: _unExamineData.value.xList.length,
                     itemBuilder: (BuildContext context, int index) {
                       return Column(
                         children: [
@@ -115,8 +115,14 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(20)),
                                     child: Image.network(
-                                      Commons.getGoodsImg(_unExamineData.value
-                                          .xList[index].picture)[0] as String,
+                                      _unExamineData.value.xList[index].memo ==
+                                              '红包收益'
+                                          ? _unExamineData
+                                              .value.xList[index].picture
+                                          : Commons.getGoodsImg(_unExamineData
+                                              .value
+                                              .xList[index]
+                                              .picture)[0] as String,
                                       width: 40,
                                       height: 40,
                                       fit: BoxFit.cover,
@@ -135,7 +141,7 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                                           children: [
                                             DSText(
                                               data: _unExamineData
-                                                  .value.xList[index].batchName,
+                                                  .value.xList[index].summary,
                                               style: TextStyle(
                                                   color: DSColors.black3,
                                                   fontSize: 14),
