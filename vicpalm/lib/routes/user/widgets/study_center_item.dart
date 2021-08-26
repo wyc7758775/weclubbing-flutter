@@ -1,12 +1,94 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/study_center_response.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 学习园地精选推荐item
 class StudyCenterItem extends StatelessWidget {
+  ///
+  final StudyCenterResponseDataList? dataList;
 
-  final
+  ///
+  const StudyCenterItem({Key? key, this.dataList}) : super(key: key);
+
+  /// 标题字体样式
+  TextStyle get _titleStyle => TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.bold,
+        color: DSColors.black,
+      );
+
+  /// 内容字体样式
+  TextStyle get _contentStyle =>
+      TextStyle(fontSize: 12, color: DSColors.black9);
+
+  /// 播放字体样式
+  TextStyle get _playStyle => TextStyle(fontSize: 10, color: DSColors.black9);
+
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
-    throw UnimplementedError();
+    return Container(
+      margin: const EdgeInsets.only(top: 12, left: 12, right: 12),
+      decoration: BoxDecoration(
+          color: DSColors.white,
+          borderRadius: const BorderRadius.all(Radius.circular(5.0))),
+      height: 120,
+      child: Row(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+                color: DSColors.blue,
+                borderRadius: const BorderRadius.all(Radius.circular(10.0))),
+            width: 100,
+            height: 100,
+          ),
+          const SizedBox(width: 5),
+          Expanded(
+              child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Flexible(
+                    child: DSText(
+                      data: '如何入住掌创人生如何入住掌创人生如何入住掌创人生',
+                      style: _titleStyle,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 20),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Flexible(
+                    child: DSText(
+                      data: '如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: _contentStyle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  DSText(data: '播放 . 99', style: _playStyle),
+                  Expanded(child: Container()),
+                  const DSIcon(icon: DSIcons.shareO),
+                  DSText(data: '分享', style: _playStyle),
+                  const SizedBox(width: 10),
+                ],
+              ),
+              const SizedBox(height: 10),
+            ],
+          )),
+        ],
+      ),
+    );
   }
 }

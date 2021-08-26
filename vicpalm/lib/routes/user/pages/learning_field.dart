@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/user_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/study_center_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -168,7 +169,10 @@ class _LearningFieldState extends State<LearningField> {
                                     Image.asset('assets/images/filtrate.png'),
                               ),
                               const SizedBox(width: 5),
-                              const DSText(data: '筛选标签'),
+                              DSText(
+                                data: '筛选标签',
+                                style: TextStyle(color: DSColors.black),
+                              ),
                               const SizedBox(width: 12),
                             ],
                           ))
@@ -183,7 +187,7 @@ class _LearningFieldState extends State<LearningField> {
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: 10,
                       itemBuilder: (BuildContext context, int index) {
-                        return Container(height: 150, color: DSColors.blue);
+                        return const StudyCenterItem();
                       }),
                 ),
               )
