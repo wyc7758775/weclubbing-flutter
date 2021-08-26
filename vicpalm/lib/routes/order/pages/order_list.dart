@@ -100,18 +100,15 @@ class _OrderListState extends State<OrderList>
   /// 订单list
   Widget _getContent() {
     return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: TabBarView(
-          controller: _tabController,
-          children: [
-            OrderListContent(tagIndex: 0),
-            OrderListContent(tagIndex: 1),
-            OrderListContent(tagIndex: 2),
-            OrderListContent(tagIndex: 3),
-            OrderListContent(tagIndex: 4),
-          ],
-        ),
+      child: TabBarView(
+        controller: _tabController,
+        children: [
+          OrderListContent(tagIndex: 0),
+          OrderListContent(tagIndex: 1),
+          OrderListContent(tagIndex: 2),
+          OrderListContent(tagIndex: 3),
+          OrderListContent(tagIndex: 4),
+        ],
       ),
     );
   }
