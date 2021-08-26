@@ -1,10 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/certification_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/identification.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/camera_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -38,6 +40,7 @@ class _CertificationPageState extends State<CertificationPage> {
     String? title,
     double? titleWidth = 60,
     String? hint,
+    TextInputType? keyboarType,
     String? value,
     Function(String text)? onChange,
     bool? isShowBorder = true,
@@ -58,6 +61,7 @@ class _CertificationPageState extends State<CertificationPage> {
               title: title ?? "",
               hint: hint ?? "",
               value: value,
+              keyboarType: keyboarType,
               change: onChange,
             ),
           ),
@@ -75,50 +79,68 @@ class _CertificationPageState extends State<CertificationPage> {
   /// 选择提示框
   Widget selectPromptBox({
     String? hint = '上传',
+    String? url,
     bool isShowExample = false,
-    Function()? onPress,
+    Function()? onUploadPress, // 上传按钮点击事件
+    Function()? onImgPress, // 点击
     Function()? onExamplePress,
+    Function()? onClosePress,
   }) {
     return Stack(
       children: [
-        DSTouchable(
-          onPress: onPress,
-          child: Container(
-            width: MediaQuery.of(context).size.width,
-            height: 160,
-            margin: const EdgeInsets.only(top: 12),
-            decoration: BoxDecoration(
-              color: Colors.grey.withAlpha(30),
-              borderRadius: BorderRadius.circular(10),
+        if (url == "" || url == null)
+          DSTouchable(
+            onPress: onUploadPress,
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              height: 160,
+              decoration: BoxDecoration(
+                color: Colors.grey.withAlpha(30),
+                borderRadius: BorderRadius.circular(DSCommonStyles.borderSm),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border.all(color: Colors.grey.withAlpha(100)),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(
+                      Icons.add,
+                      color: Colors.blue,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  DSText(
+                    data: hint,
+                    style: const TextStyle(
+                      color: Colors.blue,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: Colors.grey.withAlpha(100)),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.add,
-                    color: Colors.blue,
-                  ),
+          )
+        else
+          DSTouchable(
+            onPress: onImgPress,
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              height: 160,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(DSCommonStyles.borderSm),
+                image: DecorationImage(
+                  image: NetworkImage(url),
+                  fit: BoxFit.fill,
                 ),
-                const SizedBox(
-                  height: 10,
-                ),
-                DSText(
-                  data: hint,
-                  style: const TextStyle(
-                    color: Colors.blue,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
         Visibility(
           visible: isShowExample,
           child: DSTouchable(
@@ -128,7 +150,7 @@ class _CertificationPageState extends State<CertificationPage> {
                 horizontal: 5,
               ),
               margin: const EdgeInsets.only(
-                top: 20,
+                top: 10,
                 left: 10,
               ),
               decoration: BoxDecoration(
@@ -141,6 +163,26 @@ class _CertificationPageState extends State<CertificationPage> {
                   fontSize: 12,
                   color: DSColors.white,
                 ),
+              ),
+            ),
+          ),
+        ),
+        Visibility(
+          visible: url != null && url != "",
+          child: Positioned(
+            right: 0,
+            // top: 20,
+            child: GestureDetector(
+              onTap: onClosePress,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.grey,
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(DSCommonStyles.borderSm),
+                    bottomLeft: Radius.circular(DSCommonStyles.borderSm),
+                  ),
+                ),
+                child: const Icon(Icons.close),
               ),
             ),
           ),
@@ -160,44 +202,66 @@ class _CertificationPageState extends State<CertificationPage> {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              DSText(
+            children: [
+              const DSText(
                 data: "营业执照",
                 style: TextStyle(
                   fontSize: 16,
                 ),
               ),
-              // DSText(
-              //   data: "一张营业执照只能绑定5个掌创人生账户",
-              //   style: TextStyle(
-              //     color: Colors.blue,
-              //   ),
-              // ),
+              Obx(() {
+                return _certificationController.creditCodeRelated.max != null
+                    ? DSText(
+                        data:
+                            "一张营业执照只能绑定${_certificationController.creditCodeRelated.max}个掌创人生账户",
+                        style: const TextStyle(
+                          color: Colors.blue,
+                        ),
+                      )
+                    : Container();
+              }),
             ],
           ),
           Padding(
             padding: const EdgeInsets.only(
               top: 12,
             ),
-            child: basicInfoItemView(
-              title: "统一信用代码",
-              titleWidth: 120,
-              hint: "请输入统一信用代码",
-              isShowBorder: false,
-            ),
+            child: Obx(() {
+              return basicInfoItemView(
+                  title: "统一信用代码",
+                  titleWidth: 120,
+                  hint: "请输入统一信用代码",
+                  isShowBorder: false,
+                  value: _certificationController.licenseNum,
+                  onChange: (value) {
+                    _certificationController.licenseNum = value;
+                  });
+            }),
           ),
-          selectPromptBox(
-            hint: "上传营业执照",
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: DSText(
-              data: "当前已绑定账号: 0",
-              style: TextStyle(
-                color: Colors.red,
-                fontSize: 12,
-              ),
-            ),
+          Obx(() {
+            return selectPromptBox(
+              hint: "上传营业执照",
+              url: _certificationController.license,
+              onClosePress: () {
+                _certificationController.license = "";
+              },
+              onUploadPress: () {
+                CameraPage.normal(context: context);
+              },
+            );
+          }),
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Obx(() {
+              return DSText(
+                data:
+                    "当前已绑定账号: ${_certificationController.creditCodeRelated.count ?? 0}",
+                style: const TextStyle(
+                  color: Colors.red,
+                  fontSize: 12,
+                ),
+              );
+            }),
           ),
         ],
       ),
@@ -207,7 +271,7 @@ class _CertificationPageState extends State<CertificationPage> {
   /// 法人信息
   Widget corporateInformationView() {
     return Container(
-      padding: EdgeInsets.only(
+      padding: const EdgeInsets.only(
         left: 16,
         top: 16,
         right: 16,
@@ -215,7 +279,7 @@ class _CertificationPageState extends State<CertificationPage> {
       child: Column(
         children: [
           Row(
-            children: [
+            children: const [
               DSText(
                 data: "法人/经营者信息",
                 style: TextStyle(
@@ -233,7 +297,7 @@ class _CertificationPageState extends State<CertificationPage> {
                 Expanded(
                   child: Column(
                     children: [
-                      DSText(
+                      const DSText(
                         data: "拍照/上传身份证国徽面",
                         style: TextStyle(
                           color: Colors.grey,
@@ -267,7 +331,7 @@ class _CertificationPageState extends State<CertificationPage> {
                                   CupertinoActionSheetAction(
                                     onPressed: () async {
                                       Navigator.of(context).pop();
-                                      IdentificationPage.identify(
+                                      CameraPage.identify(
                                         context: context,
                                         title: "上传身份证国徽面",
                                       );
@@ -453,7 +517,7 @@ class _CertificationPageState extends State<CertificationPage> {
                                   CupertinoActionSheetAction(
                                     onPressed: () async {
                                       Navigator.of(context).pop();
-                                      IdentificationPage.identify(
+                                      CameraPage.identify(
                                         context: context,
                                         title: "上传身份证人像面",
                                         callback: (value) {},
@@ -476,7 +540,7 @@ class _CertificationPageState extends State<CertificationPage> {
                         child: Container(
                           width: MediaQuery.of(context).size.width,
                           height: 100,
-                          margin: EdgeInsets.only(top: 10),
+                          margin: const EdgeInsets.only(top: 10),
                           color: Colors.orange,
                           child: Icon(
                             Icons.add,
@@ -494,26 +558,45 @@ class _CertificationPageState extends State<CertificationPage> {
             padding: const EdgeInsets.only(
               top: 12,
             ),
-            child: basicInfoItemView(
-              title: "姓名",
-              hint: "请输入真实姓名",
-              // isShowBorder: false,
-            ),
+            child: Obx(() {
+              return basicInfoItemView(
+                  title: "姓名",
+                  hint: "请输入真实姓名",
+                  // isShowBorder: false,
+                  value: _certificationController.idCardName,
+                  onChange: (value) {
+                    _certificationController.idCardName = value;
+                  });
+            }),
           ),
-          basicInfoItemView(
-            title: "证件号码",
-            hint: "请输入证件号码",
-            // isShowBorder: false,
-          ),
-          Container(
+          Obx(() {
+            return basicInfoItemView(
+                title: "证件号码",
+                hint: "请输入证件号码",
+                value: _certificationController.idCardNumber,
+                keyboarType: TextInputType.text,
+                onChange: (value) {
+                  _certificationController.idCardNumber = value;
+                });
+          }),
+          SizedBox(
             height: 45,
             // color: Colors.orange,
             // margin: EdgeInsets.only(top: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(data: "证件有效期"),
-                DSText(data: "2021-08-18"),
+                const DSText(data: "证件有效期"),
+                Obx(() {
+                  return Row(
+                    children: [
+                      DSText(data: _certificationController.validST),
+                      if (_certificationController.validST != "")
+                        const DSText(data: "至"),
+                      DSText(data: _certificationController.validET),
+                    ],
+                  );
+                }),
               ],
             ),
           ),
@@ -525,7 +608,7 @@ class _CertificationPageState extends State<CertificationPage> {
   /// 银行卡信息
   Widget bankCard() {
     return Container(
-      padding: EdgeInsets.only(
+      padding: const EdgeInsets.only(
         top: 16,
         left: 16,
         right: 16,
@@ -533,7 +616,7 @@ class _CertificationPageState extends State<CertificationPage> {
       child: Column(
         children: [
           Row(
-            children: [
+            children: const [
               DSText(
                 data: "绑定法人/委托代理人银行卡",
                 style: TextStyle(
@@ -546,28 +629,50 @@ class _CertificationPageState extends State<CertificationPage> {
             padding: const EdgeInsets.only(
               top: 12,
             ),
-            child: basicInfoItemView(
-              title: "持卡人姓名",
-              titleWidth: 100,
-              hint: "请输入法人或委托代理...",
-            ),
+            child: Obx(() {
+              return basicInfoItemView(
+                  title: "持卡人姓名",
+                  titleWidth: 100,
+                  hint: "请输入法人或委托代理...",
+                  value: _certificationController.bankCardName,
+                  onChange: (value) {
+                    _certificationController.bankCardName = value;
+                  });
+            }),
           ),
-          basicInfoItemView(
-            title: "身份证号码",
-            titleWidth: 100,
-            hint: "请输入姓名对应身份证号",
-          ),
-          basicInfoItemView(
-            title: "银行卡卡号",
-            titleWidth: 100,
-            hint: "持卡人银行卡卡号",
-          ),
-          basicInfoItemView(
-            title: "银行预留手机号",
-            titleWidth: 120,
-            hint: "请输入预留手机号",
-            isShowBorder: false,
-          ),
+          Obx(() {
+            return basicInfoItemView(
+                title: "身份证号码",
+                titleWidth: 100,
+                hint: "请输入姓名对应身份证号",
+                value: _certificationController.bankCardIdCardNum,
+                onChange: (value) {
+                  _certificationController.bankCardIdCardNum = value;
+                });
+          }),
+          Obx(() {
+            return basicInfoItemView(
+                title: "银行卡卡号",
+                titleWidth: 100,
+                hint: "持卡人银行卡卡号",
+                keyboarType: TextInputType.number,
+                value: _certificationController.bankCardNum,
+                onChange: (value) {
+                  _certificationController.bankCardNum = value;
+                });
+          }),
+          Obx(() {
+            return basicInfoItemView(
+                title: "银行预留手机号",
+                titleWidth: 120,
+                hint: "请输入预留手机号",
+                isShowBorder: false,
+                keyboarType: TextInputType.phone,
+                value: _certificationController.bankCardPhone,
+                onChange: (value) {
+                  _certificationController.bankCardPhone = value;
+                });
+          }),
         ],
       ),
     );
@@ -592,12 +697,30 @@ class _CertificationPageState extends State<CertificationPage> {
               ),
             ],
           ),
-          selectPromptBox(
-              hint: "上传授权委托书",
-              isShowExample: true,
-              onExamplePress: () {
-                Get.toNamed<dynamic>(UserPageKeys.powerAttorneyPage);
-              }),
+          Obx(() {
+            return Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: selectPromptBox(
+                hint: "上传授权委托书",
+                isShowExample: true,
+                url: _certificationController.authorization,
+                onExamplePress: () {
+                  Get.toNamed<dynamic>(UserPageKeys.powerAttorneyPage);
+                },
+                onClosePress: () {
+                  _certificationController.authorization = "";
+                },
+                onUploadPress: () {
+                  CameraPage.normal(
+                    context: context,
+                    callback: (value) {
+                      print('print 10:46: ${value}');
+                    },
+                  );
+                },
+              ),
+            );
+          }),
           Obx(() {
             return DSTouchable(
               onPress: () {
@@ -673,23 +796,14 @@ class _CertificationPageState extends State<CertificationPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        elevation: 0.0,
-        backgroundColor: Colors.white,
-        iconTheme: const IconThemeData(
-          color: Colors.black, //修改颜色
-        ),
-        title: DSText(
-          data: "资质认证",
-          style: TextStyle(
-            color: DSColors.black,
-            fontSize: 16,
-            fontWeight: FontWeight.normal,
-          ),
-        ),
-        centerTitle: true,
+    return PageWidget(
+      titleLabel: "资质认证",
+      leadingColor: Colors.black,
+      appBarColor: DSColors.color_F8,
+      titleStyle: TextStyle(
+        color: DSColors.black,
+        fontSize: 16,
+        fontWeight: FontWeight.normal,
       ),
       body: SingleChildScrollView(
         child: Container(

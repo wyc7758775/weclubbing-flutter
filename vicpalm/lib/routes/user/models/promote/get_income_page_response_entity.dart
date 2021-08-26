@@ -1,0 +1,47 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+
+class GetIncomePageResponseData with JsonConvert<GetIncomePageResponseData> {
+  String? id;
+  int? status;
+  String? userId;
+  String? payCode;
+  String? settleType;
+  int? income;
+  int? timeST;
+  int? timeIT;
+  int? timeET;
+  String? type;
+  String? typeName;
+  String? merchantTypeName;
+  String? payTypeName;
+  String? merchantName;
+  String? fromUserId;
+  int? minYearCount;
+  int? partner;
+  int? star;
+  dynamic? ownerId;
+  dynamic? ownerName;
+  int? ownerStatus;
+  int? ownerFiexd;
+  int? ownerYearCount;
+  int? ownerFeeSum;
+  dynamic? ownerSuperId;
+  dynamic? ownerSuperName;
+  int? ownerSuperStatus;
+  int? ownerSuperFiexd;
+  int? ownerSuperYearCount;
+  int? ownerSuperFeeSum;
+  int? minFeeSum;
+  int? minYearCountModel;
+  String? model;
+  dynamic? ownerTimeModel;
+  dynamic? ownerSuperTimeModel;
+  int? ownerYearCountModel;
+  int? ownerFeeSumModel;
+  int? ownerSuperYearCountModel;
+  int? ownerSuperFeeSumModel;
+  dynamic? waitDetail;
+  String? statusName;
+  int? time;
+  String? name;
+}
