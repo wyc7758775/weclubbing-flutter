@@ -309,6 +309,7 @@ class _BonusPageState extends State<BonusPage> {
         child: ListView.builder(
           itemCount: _bonusController.incomePage.length,
           itemBuilder: (BuildContext context, int index) {
+            final item = _bonusController.incomePage[index];
             return DSTouchable(
               onPress: () {},
               child: Container(
@@ -319,16 +320,6 @@ class _BonusPageState extends State<BonusPage> {
                 height: 85,
                 child: Row(
                   children: [
-                    ClipRRect(
-                      borderRadius: const BorderRadius.all(Radius.circular(20)),
-                      child: Image.network(
-                        CardCommon.squareImage,
-                        width: 40,
-                        height: 40,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -338,22 +329,27 @@ class _BonusPageState extends State<BonusPage> {
                             children: [
                               Expanded(
                                 child: DSText(
-                                  data: "客户订单收益",
+                                  data: item.name,
                                   style: TextStyle(
-                                      color: DSColors.black3, fontSize: 14),
+                                    color: DSColors.black3,
+                                    fontSize: 14,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                               DSText(
-                                data: "￥55.00",
+                                data:
+                                    "￥${Util.getPriceInFen2yuan((item.income ?? 0).toString())}",
                                 style: TextStyle(
                                     fontSize: 16, color: DSColors.color_d60048),
                               )
                             ],
                           ),
                           DSText(
-                            data: "[订单收益]",
+                            data: DateTime.fromMillisecondsSinceEpoch(
+                                    item.timeST ?? 0)
+                                .format(format: "yyyy年MM月dd日 HH:mm:ss"),
                             style:
                                 TextStyle(color: DSColors.black9, fontSize: 12),
                           ),
@@ -361,16 +357,13 @@ class _BonusPageState extends State<BonusPage> {
                             children: [
                               Expanded(
                                 child: DSText(
-                                  data: "2021年08月15日 18：00：00",
+                                  data: item.statusName,
                                   style: TextStyle(
-                                      color: DSColors.black9, fontSize: 12),
+                                    color: DSColors.primaryColor,
+                                    fontSize: 12,
+                                  ),
                                 ),
                               ),
-                              DSText(
-                                data: "待审核",
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.color_FF3B30),
-                              )
                             ],
                           ),
                         ],
@@ -403,7 +396,9 @@ class _BonusPageState extends State<BonusPage> {
             children: filterMenuBarView(),
           ),
           getDateTime(),
-          getRecords(),
+          Obx(() {
+            return getRecords();
+          }),
         ],
       ),
     );

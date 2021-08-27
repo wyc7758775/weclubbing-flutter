@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/cert_save_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
@@ -43,7 +44,7 @@ abstract class PromoteApis {
   Future<ApiClientResult<GetMerchantBankCardResponseData>>
       getMerchantBankCard();
 
-  /// 待收入列表
+  /// 待收入列表 18376477819
   @GET("/remote/biz/user/income/page/list")
   Future<ApiClientResult<List<GetIncomePageResponseData>>> getIncomePage({
     /// 第一页
@@ -53,16 +54,16 @@ abstract class PromoteApis {
     @Query("limit") required int limit,
 
     /// 时间类型timeST/timeIT/timeET
-    @Query("timeType") required String timeType,
+    @Query("timeType") String? timeType,
 
     /// 分润状态(-1待分润/1已分润)
-    @Query("status") required String status,
+    @Query("status") String? status,
 
     /// 过滤字符串
-    @Query("startTime") required String startTime,
+    @Query("startTime") String? startTime,
 
     /// 过滤字符串
-    @Query("endTime") required String endTime,
+    @Query("endTime") String? endTime,
   });
 
   /// 收入统计 18376477819
@@ -87,5 +88,15 @@ abstract class PromoteApis {
   Future<ApiClientResult<GetCountCreditCodeResponseData>> getCountCreditCode({
     /// 统一信用代码
     @Query("creditCode") required String creditCode,
+  });
+
+  /// 上传认证信息 18376477819
+  @POST("/remote/personal/cert/saves")
+  Future<ApiClientResult<CertSaveResponseEntity>> certSave({
+    /// 修改字段 /idCard/license/licenseAndBank
+    @Query("items") required String items,
+
+    /// 营业执照与对公银行卡
+    @Query("licenseAndBank") required String licenseAndBank,
   });
 }

@@ -1,4 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/cert_save_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
@@ -93,8 +95,8 @@ mixin PromoteService {
 
   /// 获取待收入列表
   Future<List<GetIncomePageResponseData>?> getIncomePage({
-    int limit = 0,
-    int index = 20,
+    int limit = 10,
+    int index = 1,
     String startTime = "",
     String endTime = "",
     String status = "1",
@@ -184,6 +186,29 @@ mixin PromoteService {
     } catch (error, stackTrace) {
       Logger().debug(
         'countCreditCode',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 上传认证信息
+  Future<ApiClientResult<CertSaveResponseEntity>?> certSave({
+    required String items,
+    required String licenseAndBank,
+  }) async {
+    try {
+      final _result = await _promoteRepository.certSave(
+        items: items,
+        licenseAndBank: licenseAndBank,
+      );
+
+      return _result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'certSave',
         error: error,
         stackTrace: stackTrace,
       );
