@@ -68,10 +68,10 @@ class _PromoteApis implements PromoteApis {
   Future<ApiClientResult<List<GetIncomePageResponseData>>> getIncomePage(
       {required index,
       required limit,
-      required timeType,
-      required status,
-      required startTime,
-      required endTime}) async {
+      timeType,
+      status,
+      startTime,
+      endTime}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'index': index,
@@ -81,6 +81,7 @@ class _PromoteApis implements PromoteApis {
       r'startTime': startTime,
       r'endTime': endTime
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<List<GetIncomePageResponseData>>>(
@@ -144,6 +145,26 @@ class _PromoteApis implements PromoteApis {
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value =
         ApiClientResult<GetCountCreditCodeResponseData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<CertSaveResponseEntity>> certSave(
+      {required items, required licenseAndBank}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'items': items,
+      r'licenseAndBank': licenseAndBank
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<CertSaveResponseEntity>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/personal/cert/saves',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<CertSaveResponseEntity>.fromJson(_result.data!);
     return value;
   }
 

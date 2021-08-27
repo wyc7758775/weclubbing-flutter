@@ -143,7 +143,7 @@ class BonusController extends GetxController with PromoteService {
     }
 
     getIncomePage(
-      limit: pageIndex,
+      index: pageIndex,
       status: handleParams(),
       timeType: handleParams(index: 1),
     ).then((value) {

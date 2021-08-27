@@ -1,9 +1,11 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/8/16 17:20
@@ -300,5 +302,118 @@ class CertificationController extends GetxController with PromoteService {
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 处理轻提示
+  bool? handleToastShow({
+    required String field,
+    String? text,
+  }) {
+    if (field.isEmpty) {
+      DSToast.show(text: text);
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  /// 提交资质认证信息
+  Future<bool> createSubmit() async {
+    if (license.isEmpty) {
+      DSToast.show(text: "请上传营业执照");
+      return false;
+    }
+    if (licenseNum.isEmpty) {
+      DSToast.show(text: "请输入统一信用代码");
+      return false;
+    }
+    if (idCardName.isEmpty) {
+      DSToast.show(text: "请输入法人身份证姓名");
+      return false;
+    }
+    if (idCardNumber.isEmpty) {
+      DSToast.show(text: "请输入法人身份证号码");
+      return false;
+    }
+    if (!Regular.isIdCard(idCardNumber)) {
+      DSToast.show(text: "法人身份证号码格式不合法");
+      return false;
+    }
+
+    if (idCardFront.isEmpty) {
+      DSToast.show(text: "请上传身份证国徽面");
+      return false;
+    }
+    if (bankCardName.isEmpty) {
+      DSToast.show(text: "请输入持卡人姓名");
+      return false;
+    }
+    if (bankCardIdCardNum.isEmpty) {
+      DSToast.show(text: "请输入身份证号");
+      return false;
+    }
+    if (!Regular.isIdCard(bankCardIdCardNum)) {
+      DSToast.show(text: "身份证号码格式不合法");
+      return false;
+    }
+    if (bankCardPhone.isEmpty) {
+      DSToast.show(text: "请输入手机号码");
+      return false;
+    }
+    const String num = "185939977899";
+    if (!Regular.isChinaPhoneLegal(num)) {
+      DSToast.show(text: "银行预留手机号码不合法");
+      return false;
+    }
+    if (!Regular.isChinaPhoneLegal(bankCardPhone)) {
+      DSToast.show(text: "银行预留手机号码不合法");
+      return false;
+    }
+    if (authorization.isEmpty) {
+      DSToast.show(text: "请上传授权委托书");
+      return false;
+    }
+
+    final Map<String, String> params = <String, String>{};
+    final List<String> licenseUrls = [];
+    if (license != "") {
+      licenseUrls.add(license);
+      if (authorization != "") {
+        licenseUrls.add(authorization);
+      }
+    }
+    params["corpName"] = idCardName;
+    params["corpIdCard"] = idCardNumber;
+    params["corpIdCardPic"] = json.encode([idCardFront, idCardBack]);
+    params["corpValidST"] = validST;
+    params["corpValidET"] = validET;
+    params["authorizationDate"] =
+        authorizationDate.format(format: "yyyy-MM-dd");
+    params["url"] = licenseNum;
+    params["urls"] = licenseUrls.toString();
+    params["name"] = bankCardName;
+    params["idCard"] = bankCardIdCardNum;
+    params["bankCard"] = bankCardNum;
+    params["phone"] = bankCardPhone;
+
+    try {
+      final _result = await certSave(
+        items: 'licenseAndBank',
+        licenseAndBank: json.encode(params),
+      );
+
+      if (_result != null && _result.result && _result.data != null) {
+        return true;
+      }
+      DSToast.show(text: _result?.message ?? "提交认证失败!");
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'createSubmit',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return false;
   }
 }
