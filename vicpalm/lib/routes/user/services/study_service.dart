@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/study_repository.dart';
 
@@ -20,6 +21,29 @@ mixin StudyService {
       return _result.data!;
     } else {
       return [];
+    }
+  }
+
+  /// 获取学习园地首页数据
+  Future<RecommendList> getRecommendList({
+    int? pageIndex,
+    int? pageLimit,
+    int? pid,
+  }) async {
+    late ApiClientResult<RecommendList> _result;
+    try {
+      _result = await _studyRepository.getRecommendList(
+        index: pageIndex,
+        limit: pageLimit,
+        pid: pid,
+      );
+    } catch (e) {
+      Logger().debug(e.toString());
+    }
+    if (_result.result && _result.data != null) {
+      return _result.data!;
+    } else {
+      return RecommendList();
     }
   }
 }

@@ -19,6 +19,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entit
 import 'package:com_weclubbing_vicpalm/generated/json/company_news_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_qualification_and_identity_certification_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/recommend_list_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/agent_details_data_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
@@ -239,6 +241,10 @@ class JsonConvert<T> {
 				return getQualificationAndIdentityCertificationResponseEntityFromJson(data as GetQualificationAndIdentityCertificationResponseEntity, json) as T;
 			case GetPersonalCertResponseData:
 				return getPersonalCertResponseDataFromJson(data as GetPersonalCertResponseData, json) as T;
+			case RecommendList:
+				return recommendListFromJson(data as RecommendList, json) as T;
+			case RecommendListList:
+				return recommendListListFromJson(data as RecommendListList, json) as T;
 			case AgentDetailsDataEntity:
 				return agentDetailsDataEntityFromJson(data as AgentDetailsDataEntity, json) as T;
 			case AgentDetailsDataIncomelist7:
@@ -780,6 +786,10 @@ class JsonConvert<T> {
 				return getQualificationAndIdentityCertificationResponseEntityToJson(data as GetQualificationAndIdentityCertificationResponseEntity);
 			case GetPersonalCertResponseData:
 				return getPersonalCertResponseDataToJson(data as GetPersonalCertResponseData);
+			case RecommendList:
+				return recommendListToJson(data as RecommendList);
+			case RecommendListList:
+				return recommendListListToJson(data as RecommendListList);
 			case AgentDetailsDataEntity:
 				return agentDetailsDataEntityToJson(data as AgentDetailsDataEntity);
 			case AgentDetailsDataIncomelist7:
@@ -1339,6 +1349,12 @@ class JsonConvert<T> {
 		}
 		if(type == (GetPersonalCertResponseData).toString()){
 			return GetPersonalCertResponseData().fromJson(json);
+		}
+		if(type == (RecommendList).toString()){
+			return RecommendList().fromJson(json);
+		}
+		if(type == (RecommendListList).toString()){
+			return RecommendListList().fromJson(json);
 		}
 		if(type == (AgentDetailsDataEntity).toString()){
 			return AgentDetailsDataEntity().fromJson(json);
@@ -2149,6 +2165,12 @@ class JsonConvert<T> {
 		}
 		if(<GetPersonalCertResponseData>[] is M){
 			return data.map<GetPersonalCertResponseData>((e) => GetPersonalCertResponseData().fromJson(e)).toList() as M;
+		}
+		if(<RecommendList>[] is M){
+			return data.map<RecommendList>((e) => RecommendList().fromJson(e)).toList() as M;
+		}
+		if(<RecommendListList>[] is M){
+			return data.map<RecommendListList>((e) => RecommendListList().fromJson(e)).toList() as M;
 		}
 		if(<AgentDetailsDataEntity>[] is M){
 			return data.map<AgentDetailsDataEntity>((e) => AgentDetailsDataEntity().fromJson(e)).toList() as M;
