@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/study_center_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -19,6 +19,6 @@ abstract class StudyApis {
   factory StudyApis(Dio dio) = _StudyApis;
 
   /// 学习园地首页数据
-  @GET("/remote/biz/learn/public/web/index")
-  Future<ApiClientResult<StudyCenterResponse>> getStudyData();
+  @GET("/remote/biz/learn/public/index")
+  Future<ApiClientResult<List<StudyResponse>>> getStudyData();
 }

@@ -1,8 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/user_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/study_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/study_center_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -24,8 +26,10 @@ class LearningField extends StatefulWidget {
 
 class _LearningFieldState extends State<LearningField> {
   final scrollController = ScrollController();
+  final controller = Get.find<StudyController>();
   @override
   Widget build(BuildContext context) {
+    controller.onInit();
     return PageWidget(
         titleLabel: '学习园地',
         titleStyle: TextStyle(color: DSColors.black),
@@ -183,12 +187,15 @@ class _LearningFieldState extends State<LearningField> {
               SliverToBoxAdapter(
                 child: SizedBox(
                   height: 1000,
-                  child: ListView.builder(
+                  child: Obx(() => ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: 10,
+                      itemCount: controller.studyResponse[1].dataList?.length,
                       itemBuilder: (BuildContext context, int index) {
-                        return const StudyCenterItem();
-                      }),
+                        return StudyCenterItem(
+                          dataList:
+                              controller.studyResponse[1].dataList![index],
+                        );
+                      })),
                 ),
               )
             ],

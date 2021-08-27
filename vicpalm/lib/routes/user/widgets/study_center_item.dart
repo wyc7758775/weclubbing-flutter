@@ -1,12 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/study_center_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 学习园地精选推荐item
 class StudyCenterItem extends StatelessWidget {
   ///
-  final StudyCenterResponseDataList? dataList;
+  final StudyResponseDataList? dataList;
 
   ///
   const StudyCenterItem({Key? key, this.dataList}) : super(key: key);
@@ -52,7 +52,7 @@ class StudyCenterItem extends StatelessWidget {
                 children: [
                   Flexible(
                     child: DSText(
-                      data: '如何入住掌创人生如何入住掌创人生如何入住掌创人生',
+                      data: dataList?.title ?? '',
                       style: _titleStyle,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -65,7 +65,7 @@ class StudyCenterItem extends StatelessWidget {
                 children: [
                   Flexible(
                     child: DSText(
-                      data: '如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生',
+                      data: dataList?.context ?? '',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: _contentStyle,
@@ -77,7 +77,9 @@ class StudyCenterItem extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  DSText(data: '播放 . 99', style: _playStyle),
+                  DSText(
+                      data: '播放 . ${dataList?.reading ?? ''}',
+                      style: _playStyle),
                   Expanded(child: Container()),
                   const DSIcon(icon: DSIcons.shareO),
                   DSText(data: '分享', style: _playStyle),
