@@ -165,6 +165,8 @@ class DashedDecoration extends Decoration {
             ..addRRect(borderRadius!.resolve(textDirection).toRRect(rect));
         }
         break;
+      default:
+        break;
     }
     return clipPath;
   }
@@ -310,6 +312,8 @@ class DashedDecoration extends Decoration {
         final Offset center = size.center(Offset.zero);
         final double distance = (position - center).distance;
         return distance <= math.min(size.width, size.height) / 2.0;
+      default:
+        break;
     }
     return false;
   }
@@ -372,6 +376,8 @@ class _BoxDecorationPainter extends BoxPainter {
               paint);
         }
         break;
+      default:
+        break;
     }
   }
 
@@ -411,6 +417,8 @@ class _BoxDecorationPainter extends BoxPainter {
                 .resolve(configuration.textDirection)
                 .toRRect(rect));
         }
+        break;
+      default:
         break;
     }
     _imagePainter!.paint(canvas, rect, clipPath, configuration);

@@ -25,11 +25,11 @@ class MyProfit extends GetView<ProfitController> {
 
   @override
   Widget build(BuildContext context) {
-    controller.onInit();
-
-    LocationManager().getLocation();
-
-    print(LocationManager().locationInfo);
+    // controller.onInit();
+    //
+    // LocationManager().getLocation();
+    //
+    // print(LocationManager().locationInfo);
 
     return PageWidget(
       titleLabel: "我的收益",
