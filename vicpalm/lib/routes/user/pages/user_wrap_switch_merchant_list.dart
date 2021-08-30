@@ -137,7 +137,7 @@ class _SwitchMerchantListState extends State<SwitchMerchantList> {
           child: Row(
             children: [
               ProfileImage(
-                item?.headimg ?? '',
+                src: item?.headimg,
                 width: 40,
                 height: 40,
               ),
