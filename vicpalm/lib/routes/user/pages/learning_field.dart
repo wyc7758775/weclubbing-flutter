@@ -26,16 +26,6 @@ class LearningField extends GetView<StudyController> {
   ///滑动控制器
   final scrollController = ScrollController();
 
-  /// 交易类型
-  final typeList = <Map<String, String>>[
-    {"title": "全部交易"},
-    {"title": "打赏"},
-    {"title": "商品购买"},
-    {"title": "商品售卖"},
-    {"title": "提成分润"},
-    {"title": "售后退款"},
-  ];
-
   /// 类型索引
   final typeIndex = 0.obs;
 
@@ -52,7 +42,7 @@ class LearningField extends GetView<StudyController> {
     } else {
       controller.pageIndex++;
     }
-    controller.initData();
+    await controller.upData(typeIndex.value);
   }
 
   @override
@@ -102,10 +92,10 @@ class LearningField extends GetView<StudyController> {
                 return ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: controller.studyResponse[2].dataList?.length,
+                    itemCount: controller.recommendList.length,
                     itemBuilder: (BuildContext context, int index) {
                       return StudyCenterItem(
-                        dataList: controller.studyResponse[2].dataList![index],
+                        dataList: controller.recommendList[index],
                         isPlay: index == 0,
                       );
                     });
@@ -313,7 +303,7 @@ class LearningField extends GetView<StudyController> {
         dropdownMenuBuilder:
             (BuildContext context, Future<void> Function() action) {
           return Container(
-            height: 170,
+            height: 220,
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.only(
                   bottomRight: Radius.circular(12),
@@ -332,34 +322,38 @@ class LearningField extends GetView<StudyController> {
                   height: 20,
                 ),
                 Obx(() {
-                  return Wrap(
-                    spacing: 20,
-                    runSpacing: 25,
-                    children: typeList.asMap().keys.map((index) {
-                      return DSTagTheme(
-                        data: DSTagThemeData(
-                            minWidth: 60,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 6),
-                            color: typeIndex.value == index
-                                ? DSColors.primaryColor.withOpacity(0.2)
-                                : DSColors.color_EE,
-                            titleStyle: TextStyle(
-                                fontSize: 12,
-                                color: typeIndex.value == index
-                                    ? DSColors.primaryColor
-                                    : DSColors.black9)),
-                        child: DSTag(
-                          title: typeList[index]["title"]!.toString(),
-                          click: () {
-                            typeIndex(index);
-                            action();
-                            getData(isRefresh: true);
-                          },
-                        ),
-                      );
-                    }).toList(),
-                  );
+                  if (controller.studyResponse.isNotEmpty) {
+                    return Wrap(
+                      spacing: 20,
+                      runSpacing: 25,
+                      children: controller.tagList.asMap().keys.map((index) {
+                        return DSTagTheme(
+                          data: DSTagThemeData(
+                              minWidth: 60,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                              color: typeIndex.value == index
+                                  ? DSColors.primaryColor.withOpacity(0.2)
+                                  : DSColors.color_EE,
+                              titleStyle: TextStyle(
+                                  fontSize: 12,
+                                  color: typeIndex.value == index
+                                      ? DSColors.primaryColor
+                                      : DSColors.black9)),
+                          child: DSTag(
+                            title: controller.tagList[index],
+                            click: () {
+                              typeIndex(index);
+                              action();
+                              getData(isRefresh: true);
+                            },
+                          ),
+                        );
+                      }).toList(),
+                    );
+                  } else {
+                    return Container();
+                  }
                 })
               ],
             ),

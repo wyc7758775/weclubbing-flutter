@@ -29,6 +29,7 @@ mixin StudyService {
     int? pageIndex,
     int? pageLimit,
     int? pid,
+    String? tag,
   }) async {
     late ApiClientResult<RecommendList> _result;
     try {
@@ -36,6 +37,7 @@ mixin StudyService {
         index: pageIndex,
         limit: pageLimit,
         pid: pid,
+        tag: tag,
       );
     } catch (e) {
       Logger().debug(e.toString());

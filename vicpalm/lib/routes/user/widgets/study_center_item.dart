@@ -1,12 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 学习园地精选推荐item
 class StudyCenterItem extends StatelessWidget {
   ///
-  final StudyResponseDataList? dataList;
+  final RecommendListList? dataList;
 
   ///
   final bool? isPlay;
