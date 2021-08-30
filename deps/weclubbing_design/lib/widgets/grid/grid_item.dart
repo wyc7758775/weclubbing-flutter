@@ -73,7 +73,6 @@ class DSGridItem extends StatelessWidget {
     final scope = DSGridScope.of(context);
     final parent = scope.parent;
     final double _size = scope.constraints.maxWidth / parent.columnNum;
-    final int _index = parent.children.indexOf(this);
 
     final _surround = parent.border && parent.gutter > 0.0;
     final _borderColor = gridThemeData.borderColor ?? Colors.transparent;
@@ -113,9 +112,7 @@ class DSGridItem extends StatelessWidget {
           maxHeight: _height,
         ),
         padding: EdgeInsets.only(right: parent.gutter),
-        margin: EdgeInsets.only(
-          top: _index >= parent.columnNum ? parent.gutter : 0,
-        ),
+        margin: EdgeInsets.only(top: parent.gutter),
         child: Container(
           decoration: _decoration,
           clipBehavior: clipBehavior,

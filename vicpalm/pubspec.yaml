@@ -31,7 +31,6 @@ dependencies:
   flutter_easyrefresh: ^2.2.1
   flutter_hooks: ^0.18.0
   flutter_plugin_record: ^1.0.1
-  flutter_riverpod: ^1.0.0-dev.6
   fluwx: ^3.5.0
   gallery_saver:
     path: ../deps/gallery_saver
@@ -39,7 +38,6 @@ dependencies:
   get_x_route_annotation:
     path: ../deps/get_x_route/annotation
   hex: ^0.2.0
-  hooks_riverpod: ^1.0.0-dev.6
   http: ^0.13.3
   im_flutter_sdk:
     path: ../deps/im_flutter_sdk
@@ -59,7 +57,6 @@ dependencies:
   qr_flutter: ^4.0.0
   random_string: ^2.2.0-nullsafety
   retrofit: ^2.0.0-beta1
-  riverpod: ^1.0.0-dev.6
   screen_adapter:
     path: ../deps/screen_adapter
   sentry_flutter: ^5.0.0

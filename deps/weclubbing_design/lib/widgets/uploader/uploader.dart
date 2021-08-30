@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -48,8 +49,7 @@ class DSUploader extends StatelessWidget {
         index,
       ));
     }
-    if (props.showUpload &&
-        (props.maxCount == null || length < props.maxCount!)) {
+    if (props.showUpload && length < props.maxCount) {
       children.add(_renderUploadItem(_themeData, _uploaderThemeData));
     }
     return DSGridTheme.merge(
@@ -64,41 +64,49 @@ class DSUploader extends StatelessWidget {
     );
   }
 
-  Widget _renderItem(
-    BuildContext context,
-    DSThemeData themeData,
-    DSUploaderThemeData uploaderThemeData,
-    DSUploaderItem item,
-    int index,
-  ) {
+  Widget _renderItem(BuildContext context,
+      DSThemeData themeData,
+      DSUploaderThemeData uploaderThemeData,
+      DSUploaderItem item,
+      int index,) {
     final _textThemeData = themeData.textThemeData;
     final _textStyle = (_textThemeData.body ?? const TextStyle()).copyWith(
       fontSize: uploaderThemeData.uploaderMaskTextFontSize,
       color: uploaderThemeData.uploaderMaskTextColor,
     );
-    final _itemWidget = DSGridItem(
+    return DSGridItem(
       clipBehavior: Clip.hardEdge,
       decoration:
-          BoxDecoration(borderRadius: uploaderThemeData.uploaderBorderRadius),
+      BoxDecoration(borderRadius: uploaderThemeData.uploaderBorderRadius),
       onPress: () => _handlePreview(item, index),
       child: Stack(
         alignment: Alignment.center,
         children: [
-          if (item.path != null)
-            DSImage.file(
-              File(item.path!),
-              width: double.infinity,
-              height: double.infinity,
-              fit: BoxFit.cover,
-            )
-          else if (item.url != null)
-            DSImage.network(
-              item.url!,
-              width: double.infinity,
-              height: double.infinity,
-              fit: BoxFit.cover,
-            ),
-          if (item.status != DSUploaderStatus.done)
+          if (item.isImage || item.isVideo)
+            if (item.data != null)
+              DSImage.memory(
+                item.data!,
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+              )
+            else
+              if (item.path != null)
+                DSImage.file(
+                  File(item.path!),
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
+                )
+              else
+                if (item.url != null)
+                  DSImage.network(
+                    item.url!,
+                    width: double.infinity,
+                    height: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+          if (item.status != DSUploaderStatus.successed)
             Container(
               alignment: Alignment.center,
               width: double.infinity,
@@ -118,11 +126,10 @@ class DSUploader extends StatelessWidget {
                   else
                     DSIcon(
                       touchableThemeData:
-                          const DSTouchableThemeData(style: ButtonStyle()),
+                      const DSTouchableThemeData(style: ButtonStyle()),
                       icon: DSIcons.infoO,
                       size: uploaderThemeData.uploaderMaskIconSize,
                       color: uploaderThemeData.uploaderMaskIconColor,
-                      onPress: () => _handleDelete(item, index),
                     ),
                   if (item.message != null) ...[
                     const SizedBox(height: 4),
@@ -131,27 +138,27 @@ class DSUploader extends StatelessWidget {
                 ],
               ),
             ),
-          if (item.status == DSUploaderStatus.done &&
+          if (item.status == DSUploaderStatus.successed &&
               (item.isAudio || item.isVideo))
             Container(
               alignment: Alignment.center,
               width: double.infinity,
               height: double.infinity,
+              color: uploaderThemeData.uploaderMaskBackgroundColor,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   DSIcon(
                     touchableThemeData:
-                        const DSTouchableThemeData(style: ButtonStyle()),
+                    const DSTouchableThemeData(style: ButtonStyle()),
                     icon: DSIcons.playCircle,
                     size: (uploaderThemeData.uploaderMaskIconSize ?? 0) * 1.5,
                     color: uploaderThemeData.uploaderMaskIconColor,
-                    onPress: () => _handleDelete(item, index),
                   ),
                 ],
               ),
             ),
-          if (props.deletable && item.status != DSUploaderStatus.uploading)
+          if (props.deletable)
             Positioned(
               top: 0,
               right: 0,
@@ -164,7 +171,7 @@ class DSUploader extends StatelessWidget {
                 ),
                 child: DSIcon(
                   touchableThemeData:
-                      const DSTouchableThemeData(style: ButtonStyle()),
+                  const DSTouchableThemeData(style: ButtonStyle()),
                   icon: DSIcons.cross,
                   size: uploaderThemeData.uploaderDeleteIconSize,
                   color: uploaderThemeData.uploaderDeleteIconColor,
@@ -175,14 +182,10 @@ class DSUploader extends StatelessWidget {
         ],
       ),
     );
-    if (item.wrapperBuilder != null) {
-      return item.wrapperBuilder!(context, _itemWidget);
-    }
-    return _itemWidget;
   }
 
-  DSGridItem _renderUploadItem(
-      DSThemeData themeData, DSUploaderThemeData uploaderThemeData) {
+  DSGridItem _renderUploadItem(DSThemeData themeData,
+      DSUploaderThemeData uploaderThemeData) {
     final _textThemeData = themeData.textThemeData;
     final _textStyle = (_textThemeData.body ?? const TextStyle()).copyWith(
       fontSize: uploaderThemeData.uploaderTextFontSize,
@@ -208,10 +211,11 @@ class DSUploader extends StatelessWidget {
             ),
           if (props.uploadTextWidget != null)
             props.uploadTextWidget!
-          else ...[
-            const SizedBox(height: 4),
-            DSText(data: props.uploadText, style: _textStyle),
-          ],
+          else
+            ...[
+              const SizedBox(height: 4),
+              DSText(data: props.uploadText, style: _textStyle),
+            ],
         ],
       ),
     );

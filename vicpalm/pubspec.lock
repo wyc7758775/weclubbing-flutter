@@ -536,13 +536,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.1"
-  flutter_riverpod:
-    dependency: "direct main"
-    description:
-      name: flutter_riverpod
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "1.0.0-dev.6"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -560,13 +553,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "3.5.1"
-  freezed_annotation:
-    dependency: transitive
-    description:
-      name: freezed_annotation
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.14.2"
   fuchsia_remote_debug_protocol:
     dependency: transitive
     description: flutter
@@ -621,13 +607,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.2.0"
-  hooks_riverpod:
-    dependency: "direct main"
-    description:
-      name: hooks_riverpod
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "1.0.0-dev.6"
   http:
     dependency: "direct main"
     description:
@@ -1067,13 +1046,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.0-beta3"
-  riverpod:
-    dependency: "direct main"
-    description:
-      name: riverpod
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "1.0.0-dev.6"
   rxdart:
     dependency: transitive
     description:
@@ -1254,13 +1226,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.10.0"
-  state_notifier:
-    dependency: transitive
-    description:
-      name: state_notifier
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.7.0"
   stream_channel:
     dependency: transitive
     description:

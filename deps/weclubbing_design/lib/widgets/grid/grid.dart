@@ -31,8 +31,7 @@ class DSGrid extends StatefulWidget {
     this.scrollableLineNum = 8,
     this.contentDirection = Axis.vertical,
     this.children = const <DSGridItem>[],
-  })
-      : assert(columnNum > 0),
+  })  : assert(columnNum > 0),
         assert(gutter >= 0),
         super(key: key);
 
@@ -87,7 +86,7 @@ class _DSGridState extends State<DSGrid> {
     }
     final _children = [...widget.children];
     final leftNum =
-    widget.scrollable ? widget.scrollableLineNum : widget.columnNum;
+        widget.scrollable ? widget.scrollableLineNum : widget.columnNum;
     final left = _children.length % leftNum;
     final leftLength = left > 0 ? leftNum - left : 0;
     if (leftLength > 0) {
@@ -108,12 +107,12 @@ class _DSGridState extends State<DSGrid> {
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) =>
             DSGridScope(
-              parent: widget,
-              constraints: constraints,
-              child: widget.scrollable
-                  ? buildScrollable(context, constraints)
-                  : buildContent(context),
-            ),
+          parent: widget,
+          constraints: constraints,
+          child: widget.scrollable
+              ? buildScrollable(context, constraints)
+              : buildContent(context),
+        ),
       ),
     );
   }
@@ -142,7 +141,7 @@ class _DSGridState extends State<DSGrid> {
                 decoration: BoxDecoration(
                   color: gridThemeData.scrollBarColor,
                   borderRadius:
-                  BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
+                      BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
                 ),
                 child: child,
               );
@@ -153,7 +152,7 @@ class _DSGridState extends State<DSGrid> {
               decoration: BoxDecoration(
                 color: gridThemeData.scrollBarIndicatorColor,
                 borderRadius:
-                BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
+                    BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
               ),
             ),
           ),
@@ -162,8 +161,8 @@ class _DSGridState extends State<DSGrid> {
     );
   }
 
-  Widget buildScrollableContent(BuildContext context,
-      BoxConstraints constraints) {
+  Widget buildScrollableContent(
+      BuildContext context, BoxConstraints constraints) {
     final scrollableWidth =
         widget.scrollableLineNum * constraints.maxWidth / widget.columnNum;
     return ScrollConfiguration(
@@ -181,19 +180,23 @@ class _DSGridState extends State<DSGrid> {
   }
 
   Widget buildContent(BuildContext context) {
+    final _length = widget.children.length;
     final _children = [...widget.children];
     final leftNum =
-    widget.scrollable ? widget.scrollableLineNum : widget.columnNum;
-    final left = _children.length % leftNum;
+        widget.scrollable ? widget.scrollableLineNum : widget.columnNum;
+    final left = _length % leftNum;
     final leftLength = left > 0 ? leftNum - left : 0;
     if (leftLength > 0) {
       for (var i = 0; i < leftLength; i++) {
         _children.add(const DSGridItem());
       }
     }
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: _children,
+    return Container(
+      margin: EdgeInsets.only(bottom: widget.gutter),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: _children,
+      ),
     );
   }
 
@@ -238,8 +241,8 @@ class DSGridScope extends InheritedWidget {
 
 class _DSGridScrollBehavior extends ScrollBehavior {
   @override
-  Widget buildViewportChrome(BuildContext context, Widget child,
-      AxisDirection axisDirection) {
+  Widget buildViewportChrome(
+      BuildContext context, Widget child, AxisDirection axisDirection) {
     return GlowingOverscrollIndicator(
       showLeading: false,
       showTrailing: false,

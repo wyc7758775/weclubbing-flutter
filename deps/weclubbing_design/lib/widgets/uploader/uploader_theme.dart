@@ -404,6 +404,20 @@ class DSUploaderTheme extends InheritedTheme {
     required Widget child,
   }) : super(key: key, child: child);
 
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSUploaderThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSUploaderTheme.of(context).merge(data);
+        return DSUploaderTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
   /// 主题数据
   final DSUploaderThemeData data;
 

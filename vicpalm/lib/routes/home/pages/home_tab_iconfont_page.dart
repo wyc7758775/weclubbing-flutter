@@ -93,9 +93,8 @@ class _HomeTabIconfontPageState extends State<HomeTabIconfontPage>
       ),
       body: Column(
         children: [
-          AliyunOssUploader(
-            controller: AliyunOssUploaderController(),
-          ),
+          const AliyunOssUploader(
+              props: DSUploaderProps(value: [], maxCount: 2)),
           Expanded(
             child: GridView.count(
               crossAxisCount: crossAxisCount,

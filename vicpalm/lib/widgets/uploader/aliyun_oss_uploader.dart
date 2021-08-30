@@ -1,118 +1,137 @@
+import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:aliyun_oss/aliyun_oss.dart';
+import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:photo_manager/photo_manager.dart';
-import 'package:riverpod/riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
+
+// import 'package:wechat_camera_picker/src/widget/camera_picker_viewer.dart';
+
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 part 'aliyun_oss_uploader_controller.dart';
 
+part 'aliyun_oss_uploader_hook.dart';
+
 part 'aliyun_oss_uploader_item.dart';
 
-part 'aliyun_oss_uploader_model.dart';
+part 'aliyun_oss_uploader_props.dart';
 
-///
-enum AliyunOssUploadItemFileType {
-  ///
-  image,
+const _uuid = Uuid();
 
-  ///
-  video,
-
-  ///
-  audio,
-
-  ///
-  other,
-}
+/// 改变回调函数类型
+typedef AliyunOssUploadChangeCallback = void Function(
+    List<DSUploaderItem> value);
 
 /// 阿里云选择上传
-class AliyunOssUploader extends HookConsumerWidget {
-  static final _defaultController = AliyunOssUploaderController();
-
-  ///
+class AliyunOssUploader extends HookWidget {
+  /// 构造
   const AliyunOssUploader({
     Key? key,
     this.controller,
+    this.props = const DSUploaderProps(value: []),
+    this.onChange,
+    this.uploaderThemeData,
   }) : super(key: key);
 
   /// 控制器
   final AliyunOssUploaderController? controller;
 
-  AliyunOssUploaderController get _controller =>
-      controller ?? _defaultController;
+  /// 参数
+  final DSUploaderProps props;
+
+  /// 改变回调
+  final AliyunOssUploadChangeCallback? onChange;
+
+  /// 主题
+  final DSUploaderThemeData? uploaderThemeData;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    _controller.ref = ref;
-    final _list = ref.watch(_controller.listProvider);
-    print(_list.length);
-
-    return AliyunOssUploaderScope(
-      parent: this,
-      child: DSUploader(
-        props: DSUploaderProps(
-          value: [
-            for (var _item in _list)
-              DSUploaderItem(
-                url: _item.remoteUrl,
-                path: _item.filePath,
-                isAudio: _item.fileType == AliyunOssUploadItemFileType.audio,
-                isVideo: _item.fileType == AliyunOssUploadItemFileType.video,
-                status: _item.uploaded
-                    ? DSUploaderStatus.done
-                    : DSUploaderStatus.uploading,
-                progress: _item.uploadProgress,
-                wrapperBuilder: (context, child) => ProviderScope(
-                  overrides: [
-                    _itemTemp.overrideWithValue(_item),
-                  ],
-                  child: child,
-                ),
-              ),
-            // _getAddButton(),
-          ],
-          onChoice: _controller.showActionSheet,
-          // onDelete: () {},
-          // onPreview: () {},
-        ),
-      ),
+  Widget build(BuildContext context) {
+    final _controller = controller ?? useAliyunOssUploaderController(context);
+    useEffect(() {
+      _controller.maxCount = props.maxCount;
+      final _initValue = props.value.length > props.maxCount
+          ? props.value.getRange(0, props.maxCount)
+          : props.value;
+      for (final _item in _initValue) {
+        _controller.add(AliyunOssUploadItem.toAliyunOssUploadItem(item: _item));
+      }
+      AliyunOssUpload().addUploadListener(_controller);
+      return () {
+        AliyunOssUpload().removeUploadListener(_controller);
+      };
+    }, [_controller]);
+    return DSUploaderTheme.merge(
+      data: uploaderThemeData,
+      child: _AliyunOssUploaderCPN(props: props, controller: _controller),
     );
   }
 }
 
-/// 作用域
-class AliyunOssUploaderScope extends InheritedWidget {
+/// 阿里云选择上传
+class _AliyunOssUploaderCPN extends StatelessWidget {
   /// 构造
-  const AliyunOssUploaderScope({
+  const _AliyunOssUploaderCPN({
     Key? key,
-    required this.parent,
-    required Widget child,
-  }) : super(key: key, child: child);
+    required this.controller,
+    required this.props,
+    this.onChange,
+  }) : super(key: key);
 
-  /// 父节点
-  final AliyunOssUploader parent;
+  /// 控制器
+  final AliyunOssUploaderController controller;
 
-  /// 上下文
-  static AliyunOssUploaderScope of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<AliyunOssUploaderScope>();
-    if (scope == null) {
-      throw 'GridItem must be a child widget of Grid';
-    }
-    return scope;
-  }
+  /// 参数
+  final DSUploaderProps props;
+
+  /// 改变回调
+  final AliyunOssUploadChangeCallback? onChange;
 
   @override
-  bool updateShouldNotify(AliyunOssUploaderScope oldWidget) {
-    return parent != oldWidget.parent;
+  Widget build(BuildContext context) {
+    return Obx(
+      () => DSUploader(
+        props: props.merge(
+          DSUploaderProps(
+            value: [
+              for (var _item in controller.value)
+                DSUploaderItem(
+                  url: _item.url,
+                  path: _item.path,
+                  data: _item.data,
+                  isAudio: _item.isAudio,
+                  isVideo: _item.isVideo,
+                  status: _item.status,
+                  progress: _item.progress,
+                ),
+              // _getAddButton(),
+            ],
+            disabled: props.disabled || !controller.canAdd,
+            onChoice: () => controller.showActionSheet(onChange),
+            onDelete: _handleRemove,
+            onPreview: _handlePreview,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _handleRemove(DSUploaderItem item, int index) {
+    controller.removeByIndex(index);
+    props.onDelete?.call(item, index);
+  }
+
+  void _handlePreview(DSUploaderItem item, int index) {
+    props.onPreview?.call(item, index);
   }
 }
