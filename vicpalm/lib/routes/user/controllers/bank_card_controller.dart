@@ -61,8 +61,14 @@ class BankCardController extends GetxController with ProfitService {
 
   /// 获取卡列表
   Future<void> getBankCard() async {
+    dataList.clear();
     getBankcardList().then((value) {
       dataList.addAll(value);
+      for (final temp in dataList) {
+        if (temp.isDefault == 1) {
+          defaultCard = temp;
+        }
+      }
     });
   }
 

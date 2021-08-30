@@ -1,15 +1,21 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/profit_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
 class ProfitController extends GetxController with UserService, ProfitService {
   /// 构造
   ProfitController();
+
+  /// 用户认证状态
+  final userIdState = PersonalCert().obs;
 
   /// 我的收益实体
   final _settlementEntity = SettlementEntity().obs;
@@ -51,6 +57,9 @@ class ProfitController extends GetxController with UserService, ProfitService {
     /// 获取提现总计
     getWithdrawalSum();
 
+    /// 获取认证状态
+    getUserIDState();
+
     // /// 结算提现页列表
     // getSettlementList(
     //   index: 1,
@@ -61,7 +70,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // );
     // ///{"totalAmount":10112738,"serviceAmount":50173,"taxAmount":0,"idCardOk":true,"licenseOk":true,"packageAmount":4997338}
     // /// 结算提现页最下方总计  可提现金额数据   账户提现数据
-    // getUserPayAllSum();
+    getUserPayAllSum();
     // /// 提现记录列表  传参：时间格式如下 不传查全部
     // getBillList('1', '10',
     //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
@@ -74,6 +83,17 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // getUserCert();
     // /// 用户提现参数是银行卡ID！！！！！不是卡号
     // userPayAll('430');
+  }
+
+  /// 结算提现列表
+  Future<UnExamineInfo> getSettlementByPage({required int pageIndex}) async {
+    return getSettlementList(
+      index: 1,
+      limit: 20,
+      mode: 'order',
+      type: 'type_income',
+      waitingStatus: true,
+    );
   }
 
   /// 获取用户收益金额
@@ -97,11 +117,20 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }
 
   /// 获取收支记录
-  Future<void> getIncomeExpensesRecords(
-      {required String type,
-      required int pageIndex,
-      required String startTime,
-      required String endTime}) async {}
+  Future<UnExamineInfo> getIncomeExpensesRecords({
+    required int type,
+    int? second,
+    required int pageIndex,
+    String? startTime,
+    String? endTime,
+  }) async {
+    return getIncomeAndPay(
+        index: pageIndex,
+        typeIndex: type,
+        secondTypeIndex: second,
+        startTime: startTime,
+        endTime: endTime);
+  }
 
   /// 获取提现记录
   Future<BillOutsResponse> getWithdrawalRecords(
@@ -117,5 +146,38 @@ class ProfitController extends GetxController with UserService, ProfitService {
     getUserBilloutSum().then((value) {
       withdrawalSum = value;
     });
+  }
+
+  /// 结算提现页总计
+  Future<UserPayAllSum> getUserPayAllSumForSettlement() {
+    return getUserPayAllSum();
+  }
+
+  /// 结算提交
+  Future<bool> withdrawalSubmit(String cardId) async {
+    final result = await userPayAll(cardId);
+    if (!result.success) {
+      DSToast.show(text: result.message);
+    }
+    return result.success;
+  }
+
+  /// 获取用户当前身份认证状态
+  Future<void> getUserIDState() async {
+    userIdState(await getUserCert());
+  }
+
+  /// 获取收支记录总计
+  Future<Map> getIncomeExpensesRecordsSum({
+    required int type,
+    int? second,
+    String? startTime,
+    String? endTime,
+  }) async {
+    return getSum(
+        typeIndex: type,
+        secondTypeIndex: type == 0 ? null : second,
+        startTime: startTime,
+        endTime: endTime);
   }
 }

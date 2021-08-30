@@ -25,11 +25,11 @@ class MyProfit extends GetView<ProfitController> {
 
   @override
   Widget build(BuildContext context) {
-    // controller.onInit();
-    //
-    // LocationManager().getLocation();
-    //
-    // print(LocationManager().locationInfo);
+    controller.onInit();
+
+    LocationManager().getLocation();
+
+    print(LocationManager().locationInfo);
 
     return PageWidget(
       titleLabel: "我的收益",
@@ -39,9 +39,9 @@ class MyProfit extends GetView<ProfitController> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Container(color: Colors.blue, child: const MerchantMap()),
-            // getPanel(),
-            // getAction(),
+            // Container(color: Colors.blue, child: const MerchantMap()),
+            getPanel(),
+            getAction(),
           ],
         ),
       ),
@@ -295,10 +295,19 @@ class MyProfit extends GetView<ProfitController> {
                             const BorderRadius.all(Radius.circular(3)),
                         color: DSColors.color_F8,
                       ),
-                      child: DSText(
-                        data: "未认证",
-                        style: TextStyle(color: DSColors.black9, fontSize: 10),
-                      ),
+                      child: Obx(() {
+                        return DSText(
+                          data: controller.userIdState.value.status == null
+                              ? ""
+                              : controller.userIdState.value.status == 1
+                                  ? "审核中"
+                                  : controller.userIdState.value.status == 2
+                                      ? "已认证"
+                                      : "未认证",
+                          style:
+                              TextStyle(color: DSColors.black9, fontSize: 10),
+                        );
+                      }),
                     ),
                   if (index == 2) const SizedBox(width: 8),
                   Icon(

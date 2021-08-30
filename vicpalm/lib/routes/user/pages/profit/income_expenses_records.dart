@@ -1,9 +1,11 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
@@ -23,7 +25,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   IncomeExpensesRecords({Key? key}) : super(key: key);
 
   /// 刷新控制器
-  EasyRefreshController easyRefreshController = EasyRefreshController();
+  EasyRefreshController? easyRefreshController;
 
   /// 类型索引
   final typeIndex = 0.obs;
@@ -33,6 +35,15 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
 
   /// 页码
   int pageIndex = 1;
+
+  /// 总收入
+  final totalIncome = 0.obs;
+
+  /// 总支出
+  final totalExpend = 0.obs;
+
+  /// 数据表
+  final dataList = <UnExamineInfoList>[].obs;
 
   /// 交易类型
   final typeList = <Map<String, Object>>[
@@ -75,23 +86,46 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   Future<void> getData({bool isRefresh = false}) async {
     if (isRefresh) {
       pageIndex = 1;
+      controller
+          .getIncomeExpensesRecordsSum(
+        type: typeIndex.value,
+        second: secondTypeIndex.value,
+        startTime: startTime.value,
+        endTime: endTime.value,
+      )
+          .then((value) {
+        totalIncome.value = 0;
+        totalExpend.value = 0;
+      });
     } else {
       pageIndex++;
     }
     controller
         .getIncomeExpensesRecords(
-      type: "",
+      type: typeIndex.value,
+      second: secondTypeIndex.value,
       pageIndex: pageIndex,
       startTime: startTime.value,
       endTime: endTime.value,
     )
         .then((value) {
-      // if(value.)
+      if (pageIndex == 1) {
+        dataList.clear();
+      }
+      dataList.addAll(value.xList);
+      if (value.count == dataList.length) {
+        easyRefreshController!.finishLoad(noMore: true);
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (easyRefreshController == null) {
+      easyRefreshController = EasyRefreshController();
+      getData(isRefresh: true);
+    }
+
     return PageWidget(
         appBarColor: DSColors.white,
         titleLabel: "收支记录",
@@ -357,7 +391,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           ),
           Expanded(
             child: DSText(
-              data: "收入￥10000.00支出￥10000.00",
+              data:
+                  "收入￥${Util.getPriceInFen2yuan(totalIncome.toString())}支出￥${Util.getPriceInFen2yuan(totalExpend.toString())}",
               style: TextStyle(fontSize: 12, color: DSColors.black9),
               textAlign: TextAlign.end,
             ),
@@ -369,96 +404,101 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
 
   /// 数据列表
   Widget getRecords() {
-    // return Obx(() {
-    return Expanded(
-      child: EasyRefresh(
-          onLoad: getData,
-          onRefresh: refresh,
-          controller: easyRefreshController,
-          child: ListView.builder(
-            itemCount: 10,
-            itemBuilder: (BuildContext context, int index) {
-              return DSTouchable(
-                onPress: () {
-                  toDetails();
-                },
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    border:
-                        Border(bottom: BorderSide(color: DSColors.color_EE)),
-                  ),
-                  height: 85,
-                  child: Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(20)),
-                        child: Image.network(
-                          CardCommon.squareImage,
-                          width: 40,
-                          height: 40,
-                          fit: BoxFit.cover,
+    return Obx(() {
+      return Expanded(
+        child: EasyRefresh(
+            onLoad: getData,
+            onRefresh: refresh,
+            controller: easyRefreshController,
+            child: ListView.builder(
+              itemCount: dataList.length,
+              itemBuilder: (BuildContext context, int index) {
+                final item = dataList[index];
+
+                return DSTouchable(
+                  onPress: () {
+                    toDetails();
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      border:
+                          Border(bottom: BorderSide(color: DSColors.color_EE)),
+                    ),
+                    height: 85,
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          child: Image.network(
+                            CardCommon.squareImage,
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: DSText(
-                                    data: "客户订单收益",
-                                    style: TextStyle(
-                                        color: DSColors.black3, fontSize: 14),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: DSText(
+                                      data: item.title,
+                                      style: TextStyle(
+                                          color: DSColors.black3, fontSize: 14),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
-                                ),
-                                DSText(
-                                  data: "￥55.00",
-                                  style: TextStyle(
-                                      fontSize: 16,
-                                      color: DSColors.color_d60048),
-                                )
-                              ],
-                            ),
-                            DSText(
-                              data: "[订单收益]",
-                              style: TextStyle(
-                                  color: DSColors.black9, fontSize: 12),
-                            ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: DSText(
-                                    data: "2021年08月15日 18：00：00",
+                                  DSText(
+                                    data: "￥${item.amountYuan}",
                                     style: TextStyle(
-                                        color: DSColors.black9, fontSize: 12),
+                                        fontSize: 16,
+                                        color: DSColors.color_d60048),
+                                  )
+                                ],
+                              ),
+                              DSText(
+                                data: item.type,
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 12),
+                              ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: DSText(
+                                      data: DateTime.fromMicrosecondsSinceEpoch(
+                                              item.createdTime)
+                                          .format(
+                                              format: "yyyy-MM-dd HH:mm:ss"),
+                                      style: TextStyle(
+                                          color: DSColors.black9, fontSize: 12),
+                                    ),
                                   ),
-                                ),
-                                DSText(
-                                  data: "待审核",
-                                  style: TextStyle(
-                                      fontSize: 12,
-                                      color: DSColors.color_FF3B30),
-                                )
-                              ],
-                            ),
-                          ],
+                                  DSText(
+                                    data: item.statusName,
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: DSColors.color_FF3B30),
+                                  )
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
-          )),
-    );
-    // });
+                );
+              },
+            )),
+      );
+    });
   }
 
   /// 详情
