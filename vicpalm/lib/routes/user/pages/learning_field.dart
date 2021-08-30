@@ -189,14 +189,17 @@ class LearningField extends GetView<StudyController> {
                 child: Obx(
                   () => Column(
                     children: [
-                      Image.network(
-                        controller.studyResponse[1].cateList?[0].icon ?? '',
-                        width: 35,
-                        height: 35,
-                      ),
-                      DSText(
-                          data: controller.studyResponse[1].cateList?[0].name ??
-                              ''),
+                      if (controller.studyResponse.isNotEmpty)
+                        Image.network(
+                          controller.studyResponse[1].cateList?[0].icon ?? '',
+                          width: 35,
+                          height: 35,
+                        ),
+                      if (controller.studyResponse.isNotEmpty)
+                        DSText(
+                            data:
+                                controller.studyResponse[1].cateList?[0].name ??
+                                    ''),
                     ],
                   ),
                 ),
@@ -206,14 +209,17 @@ class LearningField extends GetView<StudyController> {
                 child: Obx(
                   () => Column(
                     children: [
-                      Image.network(
-                        controller.studyResponse[1].cateList?[1].icon ?? '',
-                        width: 35,
-                        height: 35,
-                      ),
-                      DSText(
-                          data: controller.studyResponse[1].cateList?[1].name ??
-                              ''),
+                      if (controller.studyResponse.isNotEmpty)
+                        Image.network(
+                          controller.studyResponse[1].cateList?[1].icon ?? '',
+                          width: 35,
+                          height: 35,
+                        ),
+                      if (controller.studyResponse.isNotEmpty)
+                        DSText(
+                            data:
+                                controller.studyResponse[1].cateList?[1].name ??
+                                    ''),
                     ],
                   ),
                 ),
@@ -223,14 +229,17 @@ class LearningField extends GetView<StudyController> {
                 child: Obx(
                   () => Column(
                     children: [
-                      Image.network(
-                        controller.studyResponse[1].cateList?[2].icon ?? '',
-                        width: 35,
-                        height: 35,
-                      ),
-                      DSText(
-                          data: controller.studyResponse[1].cateList?[2].name ??
-                              ''),
+                      if (controller.studyResponse.isNotEmpty)
+                        Image.network(
+                          controller.studyResponse[1].cateList?[2].icon ?? '',
+                          width: 35,
+                          height: 35,
+                        ),
+                      if (controller.studyResponse.isNotEmpty)
+                        DSText(
+                            data:
+                                controller.studyResponse[1].cateList?[2].name ??
+                                    ''),
                     ],
                   ),
                 ),
@@ -240,14 +249,17 @@ class LearningField extends GetView<StudyController> {
                 child: Obx(
                   () => Column(
                     children: [
-                      Image.network(
-                        controller.studyResponse[1].cateList?[3].icon ?? '',
-                        width: 35,
-                        height: 35,
-                      ),
-                      DSText(
-                          data: controller.studyResponse[1].cateList?[3].name ??
-                              ''),
+                      if (controller.studyResponse.isNotEmpty)
+                        Image.network(
+                          controller.studyResponse[1].cateList?[3].icon ?? '',
+                          width: 35,
+                          height: 35,
+                        ),
+                      if (controller.studyResponse.isNotEmpty)
+                        DSText(
+                            data:
+                                controller.studyResponse[1].cateList?[3].name ??
+                                    ''),
                     ],
                   ),
                 ),
@@ -286,36 +298,13 @@ class LearningField extends GetView<StudyController> {
               })
             ],
           ),
-          // Obx(
-          //   () => getDropDownMenu(),
-          // ),
-          DSTouchable(
-              onPress: () {
-                scrollController.animateTo(280,
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.ease);
-              },
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 15,
-                    height: 15,
-                    child: Image.asset('assets/images/filtrate.png'),
-                  ),
-                  const SizedBox(width: 5),
-                  DSText(
-                    data: '筛选标签',
-                    style: TextStyle(color: DSColors.black),
-                  ),
-                  const SizedBox(width: 12),
-                ],
-              ))
+          getDropDownMenu(),
         ],
       ),
     );
   }
 
-  /// 下拉菜单
+  /// 筛选标签
   Widget getDropDownMenu() {
     return DSDropdownMenuTheme.merge(
       data: DSDropdownMenuThemeData(
@@ -336,7 +325,7 @@ class LearningField extends GetView<StudyController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 DSText(
-                  data: "选择交易类型",
+                  data: "选择标签",
                   style: TextStyle(fontSize: 14, color: DSColors.black3),
                 ),
                 const SizedBox(
@@ -349,24 +338,21 @@ class LearningField extends GetView<StudyController> {
                     children: typeList.asMap().keys.map((index) {
                       return DSTagTheme(
                         data: DSTagThemeData(
-                            minWidth: 80,
+                            minWidth: 60,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 6),
-                            color: true
-                                // typeIndex.value == index
+                            color: typeIndex.value == index
                                 ? DSColors.primaryColor.withOpacity(0.2)
                                 : DSColors.color_EE,
                             titleStyle: TextStyle(
                                 fontSize: 12,
-                                color: true
-                                    // typeIndex.value == index
+                                color: typeIndex.value == index
                                     ? DSColors.primaryColor
                                     : DSColors.black9)),
                         child: DSTag(
                           title: typeList[index]["title"]!.toString(),
                           click: () {
-                            // typeIndex(index);
-                            // secondTypeIndex(0);
+                            typeIndex(index);
                             action();
                             getData(isRefresh: true);
                           },
@@ -384,29 +370,26 @@ class LearningField extends GetView<StudyController> {
             onPress: action,
             child: Container(
               height: 45,
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-              ),
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  Obx(() {
-                    return Container(
-                      constraints: const BoxConstraints(
-                        minWidth: 65,
-                      ),
-                      child: DSText(
-                        data: typeList[typeIndex.value]["title"].toString(),
-                        style: TextStyle(
-                            color: DSColors.primaryColor, fontSize: 14),
-                      ),
-                    );
-                  }),
-                  Icon(
-                    Icons.keyboard_arrow_up,
-                    size: 20,
-                    color: DSColors.primaryColor,
-                  ),
+                  if (controller.studyResponse.isNotEmpty)
+                    SizedBox(
+                      width: 15,
+                      height: 15,
+                      child: Image.asset('assets/images/filtrate.png'),
+                    ),
+                  const SizedBox(width: 5),
+                  if (controller.studyResponse.isNotEmpty)
+                    Container(
+                        constraints: const BoxConstraints(
+                          minWidth: 45,
+                        ),
+                        child: DSText(
+                          data: '筛选标签',
+                          style:
+                              TextStyle(color: DSColors.black9, fontSize: 14),
+                        )),
                 ],
               ),
             ),
@@ -414,33 +397,37 @@ class LearningField extends GetView<StudyController> {
         },
         builder: (BuildContext context, Future<void> Function() action) {
           return DSTouchable(
-            onPress: action,
+            onPress: () async {
+              await scrollController.animateTo(280,
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.ease);
+              action();
+            },
             child: Container(
               height: 45,
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-              ),
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Row(
-                children: [
-                  Obx(() {
-                    return Container(
-                      constraints: const BoxConstraints(
-                        minWidth: 65,
+              child: Obx(
+                () => Row(
+                  children: [
+                    if (controller.studyResponse.isNotEmpty)
+                      SizedBox(
+                        width: 15,
+                        height: 15,
+                        child: Image.asset('assets/images/filtrate.png'),
                       ),
-                      child: DSText(
-                        data: typeList[typeIndex.value]["title"].toString(),
-                        style: TextStyle(
-                            color: DSColors.primaryColor, fontSize: 14),
-                      ),
-                    );
-                  }),
-                  Icon(
-                    Icons.keyboard_arrow_down,
-                    size: 20,
-                    color: DSColors.primaryColor,
-                  ),
-                ],
+                    const SizedBox(width: 5),
+                    if (controller.studyResponse.isNotEmpty)
+                      Container(
+                          constraints: const BoxConstraints(
+                            minWidth: 45,
+                          ),
+                          child: DSText(
+                            data: '筛选标签',
+                            style:
+                                TextStyle(color: DSColors.black9, fontSize: 14),
+                          )),
+                  ],
+                ),
               ),
             ),
           );
