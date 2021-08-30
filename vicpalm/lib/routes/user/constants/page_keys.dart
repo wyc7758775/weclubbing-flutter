@@ -55,6 +55,9 @@ class UserPageKeys {
   /// 我的收益
   static const String myProfit = "/myProfit";
 
+  ///  运费模板
+  static const String freightFemplatePage = "/freightFemplatePage";
+
   /// 收支记录
   static const String incomeExpensesRecords = "/incomeExpensesRecords";
 
