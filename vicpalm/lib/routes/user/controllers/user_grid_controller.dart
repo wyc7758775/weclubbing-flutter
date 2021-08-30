@@ -117,6 +117,9 @@ class UserGripController {
       case "优惠券":
         Get.toNamed<dynamic>(UserPageKeys.couponList);
         break;
+      case '运费模板':
+        // Get.toNamed<dynamic>(UserPageKeys.couponList);
+        break;
       default:
     }
   }
@@ -225,10 +228,11 @@ class UserGripController {
         onPress: _navRoutersPress,
       ),
       DSGridItem(
-        text: "运费模版",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
+          text: "运费模版",
+          icon: DSIcons.photoO,
+          onPress: () {
+            _navRoutersPress('运费模板');
+          }),
       DSGridItem(
         text: "订单核销",
         icon: DSIcons.photoO,

@@ -108,7 +108,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
         ));
   }
 
-  /// 下拉菜单  运费模板
+  /// 下拉菜单
   Widget getDropDownMenu() {
     return DSDropdownMenuTheme.merge(
       data: DSDropdownMenuThemeData(
