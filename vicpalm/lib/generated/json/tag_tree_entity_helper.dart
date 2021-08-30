@@ -62,7 +62,7 @@ Map<String, dynamic> tagTreeEntityToJson(TagTreeEntity entity) {
 	data['isDefault'] = entity.isDefault;
 	data['income'] = entity.income;
 	data['outcome'] = entity.outcome;
-	data['subs'] =  entity.subs.map((v) => v.toJson()).toList();
+	data['subs'] =  entity.subs?.map((v) => v.toJson())?.toList();
 	data['level'] = entity.level;
 	return data;
 }
@@ -132,12 +132,12 @@ Map<String, dynamic> tagTreeSubsToJson(TagTreeSubs entity) {
 	data['name'] = entity.name;
 	data['sort'] = entity.sort;
 	data['icon'] = entity.icon;
-	data['icons'] =  entity.icons.map((v) => v.toJson()).toList();
+	data['icons'] =  entity.icons?.map((v) => v.toJson())?.toList();
 	data['needAudited'] = entity.needAudited;
 	data['isDefault'] = entity.isDefault;
 	data['income'] = entity.income;
 	data['outcome'] = entity.outcome;
-	data['subs'] =  entity.subs.map((v) => v.toJson()).toList();
+	data['subs'] =  entity.subs?.map((v) => v.toJson())?.toList();
 	data['level'] = entity.level;
 	return data;
 }
@@ -229,7 +229,7 @@ Map<String, dynamic> tagTreeSubsSubsToJson(TagTreeSubsSubs entity) {
 	data['name'] = entity.name;
 	data['sort'] = entity.sort;
 	data['icon'] = entity.icon;
-	data['icons'] =  entity.icons.map((v) => v.toJson()).toList();
+	data['icons'] =  entity.icons?.map((v) => v.toJson())?.toList();
 	data['needAudited'] = entity.needAudited;
 	data['isDefault'] = entity.isDefault;
 	data['income'] = entity.income;

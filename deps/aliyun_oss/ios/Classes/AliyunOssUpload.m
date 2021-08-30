@@ -83,6 +83,7 @@ static NSMutableDictionary *requests;
 			@"totalBytesExpectedToSend": @(totalBytesExpectedToSend)
 		};
 		[weakSelf wrapperInvokeMethod:AliyunOssMethodKeyOnUploading
+		 uploadId:uploadId
 		 error:nil
 		 object:arguments];
 	};
@@ -128,10 +129,12 @@ static NSMutableDictionary *requests;
 		 }
 	         if(task.error) {
 			 [weakSelf wrapperInvokeMethod:AliyunOssMethodKeyOnUploadError
+			  uploadId:uploadId
 			  error:task.error
 			  object:arguments];
 		 } else {
 			 [weakSelf wrapperInvokeMethod:AliyunOssMethodKeyOnUploadSuccess
+			  uploadId:uploadId
 			  error:nil
 			  object:arguments];
 		 }
@@ -146,6 +149,7 @@ static NSMutableDictionary *requests;
 
 	[weakSelf wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyUpload
+	 uploadId:uploadId
 	 error:nil
 	 object:@{
 	         @"uploadId": uploadId
@@ -170,6 +174,7 @@ static NSMutableDictionary *requests;
 
 	[weakSelf wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyInitMultipartUpload
+	 uploadId:uploadId
 	 error:nil
 	 object:@{
 	         @"uploadId": uploadId
@@ -197,6 +202,7 @@ static NSMutableDictionary *requests;
 
 	[weakSelf wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyInitMultipartUpload
+	 uploadId:nil
 	 error:initTask.error
 	 object:@{
 	         @"uploadId": initResult.uploadId
@@ -221,6 +227,7 @@ static NSMutableDictionary *requests;
 
 	[weakSelf wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyMultipartUpload
+	 uploadId:uploadId
 	 error:nil
 	 object:@{
 	         @"uploadId": uploadId
@@ -257,6 +264,7 @@ static NSMutableDictionary *requests;
 		                @"totalBytesExpectedToSend": @(totalBytesExpectedToSend)
 			};
 		        [weakSelf wrapperInvokeMethod:AliyunOssMethodKeyOnMultipartUploading
+		         uploadId:uploadId
 		         error:nil
 		         object:arguments];
 		};
@@ -271,6 +279,7 @@ static NSMutableDictionary *requests;
 			[partInfos addObject:[OSSPartInfo partInfoWithPartNum:i eTag:result.eTag size:fileSize crc64:0]];
 		} else {
 			[weakSelf wrapperInvokeMethod:AliyunOssMethodKeyOnMultipartUploadError
+			 uploadId:uploadId
 			 error:uploadPartTask.error
 			 object:@{
 			         @"uploadId": uploadId
@@ -315,11 +324,13 @@ static NSMutableDictionary *requests;
 		  }
 	          if (task.error) {
 			  [weakSelf wrapperInvokeMethod:AliyunOssMethodKeyOnMultipartUploadError
+			   uploadId:uploadId
 			   error:task.error
 			   object:arguments];
 
 		  } else {
 			  [weakSelf wrapperInvokeMethod:AliyunOssMethodKeyOnMultipartUploadSuccess
+			   uploadId:uploadId
 			   error:nil
 			   object:arguments];
 		  }
@@ -348,6 +359,7 @@ static NSMutableDictionary *requests;
 
 	[weakSelf wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyAbortMultipartUpload
+	 uploadId:uploadId
 	 error:abortTask.error
 	 object:@{
 	         @"uploadId": uploadId
@@ -382,6 +394,7 @@ static NSMutableDictionary *requests;
 
 	         [weakSelf wrapperCallBack:result
 	          channelName:AliyunOssMethodKeyListParts
+	          uploadId:uploadId
 	          error:task.error
 	          object:@{
 	                  @"uploadId": uploadId

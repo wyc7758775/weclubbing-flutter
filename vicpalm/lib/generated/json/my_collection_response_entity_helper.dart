@@ -382,8 +382,8 @@ Map<String, dynamic> myCollectionResponseListInfoEventInfoToJson(MyCollectionRes
 	data['total'] = entity.total;
 	data['totalNum'] = entity.totalNum;
 	data['status'] = entity.status;
-	data['product'] = entity.product.toJson();
-	data['merchant'] = entity.merchant.toJson();
+	data['product'] = entity.product?.toJson();
+	data['merchant'] = entity.merchant?.toJson();
 	data['statusName'] = entity.statusName;
 	data['typeCodeName'] = entity.typeCodeName;
 	data['statusStr'] = entity.statusStr;

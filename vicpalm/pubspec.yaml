@@ -29,6 +29,7 @@ dependencies:
     sdk: flutter
   flutter_cache_manager: ^3.0.1
   flutter_easyrefresh: ^2.2.1
+  flutter_hooks: ^0.18.0
   flutter_plugin_record: ^1.0.1
   fluwx: ^3.5.0
   gallery_saver:
@@ -51,6 +52,7 @@ dependencies:
   path: ^1.8.0
   path_provider: ^2.0.2
   permission_handler: ^7.1.0
+  photo_manager: ^1.3.1
   pointycastle: ^3.1.2
   qr_flutter: ^4.0.0
   random_string: ^2.2.0-nullsafety
@@ -66,8 +68,8 @@ dependencies:
   video_player: ^2.1.1
   wakelock: ^0.5.2
   webview_flutter: ^2.0.4
-  wechat_assets_picker: ^5.5.2
-  wechat_camera_picker: ^2.2.0
+  wechat_assets_picker: ^6.0.3
+  wechat_camera_picker: ^2.3.0
   weclubbing_design:
     path: ../deps/weclubbing_design
   weclubbing_helper:

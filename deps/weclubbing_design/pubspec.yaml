@@ -2,6 +2,7 @@
 dependencies:
   cached_network_image: ^3.0.0
   collection: ^1.15.0
+  extended_image: ^4.1.0
   flustars: ^2.0.1
   flutter:
     sdk: flutter
@@ -10,6 +11,8 @@ dependencies:
   json_annotation: ^4.0.1
   keframe: ^2.0.1
   value_layout_builder: ^0.3.1
+  weclubbing_helper:
+    path: ../weclubbing_helper
   weclubbing_storage:
     path: ../weclubbing_storage
 description: A new Flutter package project.

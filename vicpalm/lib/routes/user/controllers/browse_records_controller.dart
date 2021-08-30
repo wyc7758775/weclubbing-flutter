@@ -72,7 +72,7 @@ class BrowseRecordsController extends GetxController with UserService {
   Future<void> initTagTree() async {
     _tabList.clear();
     final _tagTreeEntity = await getTag('productBrowsingHistory');
-    final list = _tagTreeEntity.subs;
+    final list = _tagTreeEntity.subs ?? [];
     for (final tag in list) {
       if (tag.code != "official") {
         _tabList.add(tag);
@@ -90,7 +90,10 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   ///获取全部收藏
-  Future<void> getBrowseRecord(String catalog, String pageIndex) async {
+  Future<void> getBrowseRecord(String? catalog, String pageIndex) async {
+    if (catalog == null) {
+      return;
+    }
     if (pageIndex == "1") {
       _dataList.clear();
     }

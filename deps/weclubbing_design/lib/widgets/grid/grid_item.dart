@@ -10,6 +10,8 @@ class DSGridItem extends StatelessWidget {
     this.iconUrl,
     this.dot = false,
     this.badge,
+    this.decoration,
+    this.clipBehavior = Clip.none,
     this.textStyle,
     this.badgeThemeData,
     this.buttonThemeData,
@@ -34,6 +36,12 @@ class DSGridItem extends StatelessWidget {
 
   /// 徽标内容
   final String? badge;
+
+  ///
+  final BoxDecoration? decoration;
+
+  ///
+  final Clip clipBehavior;
 
   /// 文字样式
   final TextStyle? textStyle;
@@ -64,23 +72,23 @@ class DSGridItem extends StatelessWidget {
     final gridThemeData = DSGridTheme.of(context);
     final scope = DSGridScope.of(context);
     final parent = scope.parent;
-    final double size = scope.constraints.maxWidth / parent.columnNum;
-    final int index = parent.children.indexOf(this);
+    final double _size = scope.constraints.maxWidth / parent.columnNum;
 
-    final surround = parent.border && parent.gutter > 0.0;
-    final borderColor = gridThemeData.borderColor ?? Colors.transparent;
-    final borderWidth = gridThemeData.borderWidth ?? 0;
-    final borderSide = BorderSide(color: borderColor, width: borderWidth);
-    final decoration = parent.border
-        ? BoxDecoration(
-            border: Border(
-              right: borderSide,
-              bottom: borderSide,
-              left: surround ? borderSide : BorderSide.none,
-              top: surround ? borderSide : BorderSide.none,
-            ),
-          )
-        : null;
+    final _surround = parent.border && parent.gutter > 0.0;
+    final _borderColor = gridThemeData.borderColor ?? Colors.transparent;
+    final _borderWidth = gridThemeData.borderWidth ?? 0;
+    final _borderSide = BorderSide(color: _borderColor, width: _borderWidth);
+    final _decoration = parent.border
+        ? decoration ??
+            BoxDecoration(
+              border: Border(
+                right: _borderSide,
+                bottom: _borderSide,
+                left: _surround ? _borderSide : BorderSide.none,
+                top: _surround ? _borderSide : BorderSide.none,
+              ),
+            )
+        : decoration;
 
     final _buttonThemeData = DSButtonThemeData(
       buttonMediumSizeHeight: gridThemeData.itemHeight,
@@ -88,34 +96,44 @@ class DSGridItem extends StatelessWidget {
       buttonNormalTypeBackgroundColor: gridThemeData.itemContentBackgroundColor,
       buttonNormalTypeHighlightColor: gridThemeData.itemContentActiveColor,
     ).merge(buttonThemeData);
+    final _width = _size;
+    final _height =
+        (parent.square ? _size : gridThemeData.itemHeight) ?? double.infinity;
 
     return DSButtonTheme.merge(
       data: _buttonThemeData,
       child: Container(
-        width: size,
-        height: parent.square ? size : gridThemeData.itemHeight,
-        padding: EdgeInsets.only(right: parent.gutter),
-        margin: EdgeInsets.only(
-          top: index >= parent.columnNum ? parent.gutter : 0,
+        width: _width,
+        height: _height,
+        constraints: BoxConstraints(
+          minWidth: _width,
+          maxWidth: _width,
+          minHeight: _height,
+          maxHeight: _height,
         ),
+        padding: EdgeInsets.only(right: parent.gutter),
+        margin: EdgeInsets.only(top: parent.gutter),
         child: Container(
-          decoration: decoration,
+          decoration: _decoration,
+          clipBehavior: clipBehavior,
           child: DSButton(
             round: false,
             padding: gridThemeData.itemContentPadding,
             mainAxisSize: MainAxisSize.max,
             onPress: onPress,
             onLongPress: onLongPress,
-            child: Flex(
-              mainAxisAlignment: parent.center
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.start,
-              crossAxisAlignment: parent.center
-                  ? CrossAxisAlignment.center
-                  : CrossAxisAlignment.start,
-              direction: parent.contentDirection,
-              children: _buildContent(context),
-            ),
+            child: child != null
+                ? child!
+                : Flex(
+                    mainAxisAlignment: parent.center
+                        ? MainAxisAlignment.center
+                        : MainAxisAlignment.start,
+                    crossAxisAlignment: parent.center
+                        ? CrossAxisAlignment.center
+                        : CrossAxisAlignment.start,
+                    direction: parent.contentDirection,
+                    children: _buildContent(context),
+                  ),
           ),
         ),
       ),
@@ -123,10 +141,6 @@ class DSGridItem extends StatelessWidget {
   }
 
   List<Widget> _buildContent(BuildContext context) {
-    if (child != null) {
-      return <Widget>[child!];
-    }
-
     final gridThemeData = DSGridTheme.of(context);
     return <Widget>[
       _buildIcon(context),

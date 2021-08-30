@@ -13,6 +13,7 @@ import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
+
 // ignore: directives_ordering
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
@@ -176,7 +177,7 @@ class _UserWrapState extends State<UserWrap> {
           children: [
             Obx(() => Row(
                   children: [
-                    ProfileImage(_userController.userInfo.headimg ?? ''),
+                    ProfileImage(src: _userController.userInfo.headimg),
                     Container(
                       margin: const EdgeInsets.only(left: 16),
                       child: DSText(
@@ -518,15 +519,16 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 获取可提现金额
   Map<String, String> _getWatting() {
-    final double watting = _userController.settlementEntity.waiting.toDouble();
+    final double watting =
+        (_userController.settlementEntity.waiting ?? 0).toDouble();
     return Util.unitConvert(watting / 100);
     // return {'num': '0', 'unit': '元'};
   }
 
   /// 获取审核中金额
   Map<String, String> _getPending() {
-    final int pending = _userController.settlementEntity.pending +
-        _userController.settlementEntity.outstandingOrdersIncome;
+    final int pending = (_userController.settlementEntity.pending ?? 0) +
+        (_userController.settlementEntity.outstandingOrdersIncome ?? 0);
     final double watting = pending.toDouble();
     return Util.unitConvert(watting / 100);
   }

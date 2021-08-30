@@ -126,21 +126,21 @@ class GridExample extends StatelessWidget {
           DSGridItem(
             onPress: handlePress,
             onLongPress: handleLongPress,
-            child: const DSImage(
+            child: DSImage.network(
               "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
             ),
           ),
           DSGridItem(
             onPress: handlePress,
             onLongPress: handleLongPress,
-            child: const DSImage(
+            child: DSImage.network(
               "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
             ),
           ),
           DSGridItem(
             onPress: handlePress,
             onLongPress: handleLongPress,
-            child: const DSImage(
+            child: DSImage.network(
               "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg",
             ),
           ),

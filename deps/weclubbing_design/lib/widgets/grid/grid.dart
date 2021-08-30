@@ -69,7 +69,7 @@ class DSGrid extends StatefulWidget {
   final Axis contentDirection;
 
   /// 内容
-  final List<DSGridItem> children;
+  final List<Widget> children;
 
   @override
   _DSGridState createState() => _DSGridState();
@@ -180,19 +180,23 @@ class _DSGridState extends State<DSGrid> {
   }
 
   Widget buildContent(BuildContext context) {
+    final _length = widget.children.length;
     final _children = [...widget.children];
     final leftNum =
         widget.scrollable ? widget.scrollableLineNum : widget.columnNum;
-    final left = _children.length % leftNum;
+    final left = _length % leftNum;
     final leftLength = left > 0 ? leftNum - left : 0;
     if (leftLength > 0) {
       for (var i = 0; i < leftLength; i++) {
         _children.add(const DSGridItem());
       }
     }
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: _children,
+    return Container(
+      margin: EdgeInsets.only(bottom: widget.gutter),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: _children,
+      ),
     );
   }
 
