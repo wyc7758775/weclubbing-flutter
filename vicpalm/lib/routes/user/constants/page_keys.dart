@@ -32,10 +32,6 @@ class UserPageKeys {
   /// 说明: 优惠券
   static const String couponPage = "/couponPage";
 
-  /// create by 韦斌 on 2021/8/17 16:47
-  /// 说明: 推广说明
-  static const String promotionDescriptionPage = "/promotionDescriptionPage";
-
   /// create by 韦斌 on 2021/8/17 17:05
   /// 说明: 资质认证
   static const String certificationPage = "/certificationPage";
@@ -51,10 +47,6 @@ class UserPageKeys {
   /// create by 韦斌 on 2021/8/19 19:14
   /// 说明: 企业银行卡
   static const String corporateBankCardPage = "/corporateBankCardPage";
-
-  /// create by 韦斌 on 2021/8/20 16:08
-  /// 说明: 金额问题
-  static const String amountQuestionPage = "/amountQuestionPage";
 
   /// create by 韦斌 on 2021/8/20 16:51
   /// 说明: 奖励金

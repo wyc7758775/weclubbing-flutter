@@ -396,7 +396,6 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 名片企业的切换
   Widget _buildSwitchMerchant() {
-    _userController.initWidgetBinding();
     return FrameSeparateWidget(
       index: 4,
       child: SwitchMerchant(

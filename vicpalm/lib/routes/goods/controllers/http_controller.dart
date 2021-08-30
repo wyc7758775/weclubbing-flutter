@@ -9,18 +9,24 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 enum HttpMethod {
   ///
   get,
+
   ///
   post,
+
   ///
   patch,
+
   ///
-  delete, }
+  delete,
+}
 
 /// 网络请求
 class HttpControl {
   static HttpControl? _httpControl;
+
   ///
   Dio? dio;
+
   ///
   Options? options;
 
@@ -33,16 +39,16 @@ class HttpControl {
   /// 构造
   HttpControl() {
     dio = Dio();
-    dio!.options.connectTimeout = 20000;
-    dio!.options.receiveTimeout = 10000;
+    dio!.options.connectTimeout = 50000;
+    dio!.options.receiveTimeout = 20000;
   }
 
   Future<T?> get<T>(
     String action, {
     Map<String, Object>? data,
     bool? loading,
-        Function? success,
-        Function? fail,
+    Function? success,
+    Function? fail,
   }) async {
     return call<T>(
       action,
@@ -59,8 +65,8 @@ class HttpControl {
     String action, {
     Map<String, Object>? data,
     bool? loading,
-        Function? success,
-        Function? fail,
+    Function? success,
+    Function? fail,
   }) async {
     return call<T>(
       action,
@@ -77,8 +83,8 @@ class HttpControl {
     String action, {
     Map<String, Object>? data,
     bool? loading,
-        Function? success,
-        Function? fail,
+    Function? success,
+    Function? fail,
   }) async {
     return call<T>(
       action,
@@ -175,6 +181,13 @@ class HttpControl {
 //     }
 //   }
 
+  ///
+  Future<T?> requit<T>(String url) async {
+    final response = await dio!.get<dynamic>(url);
+    final _map = Map<String, dynamic>.from(response.data as Map);
+    return _map as T;
+  }
+
   /// 网络请求
   Future<T?> call<T>(
     String action, {
@@ -182,7 +195,7 @@ class HttpControl {
     HttpMethod method = HttpMethod.get,
     bool? loading,
     Function? success,
-        Function? fail,
+    Function? fail,
   }) async {
     /// 是否显示loading
     if (loading ?? false) {
@@ -192,9 +205,13 @@ class HttpControl {
     /// 基础api
     String url = Env().data.apiBaseUrl;
 
+    /// 若action为方法，则是正常调用，若action为完整url，则认为是访问第三方网站，直接把返回值回调
+    bool isNormal = true;
+
     /// action.startsWith 检测字符串是否为"http"开头
     if (action.startsWith("http")) {
       url = action;
+      isNormal = false;
     } else {
       url += action;
     }
@@ -212,26 +229,23 @@ class HttpControl {
     //   dio = new Dio(options);
     // }
 
-    httpLog();
+    // httpLog();
 
     late Response response;
 
-    try{
-
+    try {
       if (method == HttpMethod.get) {
-        response = await dio!
-            .get<dynamic>(url, queryParameters: data);
+        response = await dio!.get<dynamic>(url, queryParameters: data);
+
+        dynamic temp = response.data;
       } else if (method == HttpMethod.post) {
 //      FormData formData = FormData.fromMap(data);
-        response = await dio!
-            .post<dynamic>(url, data: data);
+        response = await dio!.post<dynamic>(url, data: data);
       } else if (method == HttpMethod.patch) {
         // FormData formData = FormData.fromMap(data);
         response = await dio!.patch<dynamic>(url, data: data);
       }
-
-    }on DioError catch (error){
-
+    } on DioError catch (error) {
       String errorStr = "";
 
       hideLoading();
@@ -269,19 +283,24 @@ class HttpControl {
       return null;
     }
 
+    if (!isNormal) {
+      final _map = Map<String, dynamic>.from(response.data as Map);
+      return _map as T;
+    }
+
     final bool result = response.data["result"] as bool;
     T? t;
     if (result) {
       try {
-        if (<T>[] is List<Map>){
+        if (<T>[] is List<Map>) {
           final _map = Map<String, dynamic>.from(response.data["data"] as Map);
-          if(success != null){
+          if (success != null) {
             success(_map);
           }
           return _map as T;
         } else {
           t = JsonConvert.fromJsonAsT(response.data["data"]);
-          if(success != null){
+          if (success != null) {
             success(t);
           }
         }
@@ -298,7 +317,6 @@ class HttpControl {
       }
       return null;
     }
-
   }
 
   /// 显示loading

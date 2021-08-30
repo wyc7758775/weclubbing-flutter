@@ -313,7 +313,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                     onPress: () {
                       final DateTime? maxDate = endTime.value.isEmpty
                           ? null
-                          : DateTime.parse(endTime.value);
+                          : DateTime.parse(endTime.value)
+                              .add(const Duration(days: 1));
                       DSDatetimePicker.show(
                           type: DSDatetimePickerType.date,
                           maxDate: maxDate,

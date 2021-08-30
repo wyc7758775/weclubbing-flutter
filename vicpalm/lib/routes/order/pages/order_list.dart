@@ -4,19 +4,16 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list_content.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
-import 'order_list_item.dart';
-
 @GetXRouteGetPage(name: OrderPageKeys.orderList, binding: OrderListBinding)
 
-/// 订单列表
+/// 订单列表框架
 class OrderList extends StatefulWidget {
   ///
   const OrderList({Key? key}) : super(key: key);
@@ -42,15 +39,8 @@ class _OrderListState extends State<OrderList>
     _tabController.addListener(() {
       if (_orderController.tabIndex != _tabController.index) {
         _orderController.tabIndex = _tabController.index;
-        _orderController.getAllList();
       }
     });
-
-    getData();
-  }
-
-  Future<void> getData() async {
-    _orderController.getAllList();
   }
 
   @override
@@ -61,10 +51,8 @@ class _OrderListState extends State<OrderList>
       leadingColor: DSColors.black,
       titleStyle: TextStyle(color: DSColors.black),
       action: [_buildActions()],
-      body: SafeArea(
-        child: Column(
-          children: [_buildSearch(), _getTabs(), _getContent()],
-        ),
+      body: Column(
+        children: [_buildSearch(), _getTabs(), _getContent()],
       ),
     );
   }
@@ -112,46 +100,16 @@ class _OrderListState extends State<OrderList>
   /// 订单list
   Widget _getContent() {
     return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: TabBarView(
-          controller: _tabController,
-          children: [
-            _getOrderList(),
-            _getOrderList(),
-            _getOrderList(),
-            _getOrderList(),
-            _getOrderList(),
-          ],
-        ),
+      child: TabBarView(
+        controller: _tabController,
+        children: [
+          OrderListContent(tagIndex: 0),
+          OrderListContent(tagIndex: 1),
+          OrderListContent(tagIndex: 2),
+          OrderListContent(tagIndex: 3),
+          OrderListContent(tagIndex: 4),
+        ],
       ),
     );
-  }
-
-  Widget _getOrderList() {
-    return RefreshIndicator(
-      onRefresh: _onRefresh,
-      child: Obx(
-        () => ListView.builder(
-          itemCount: _orderController.orderList.length,
-          itemBuilder: (BuildContext context, int index) {
-            final OrderInfoEntity entity = _orderController.orderList[index];
-            return DSTouchable(
-                onPress: () {
-                  Get.to<dynamic>(OrderDetails());
-                },
-                child: OrderItem(order: entity));
-          },
-        ),
-      ),
-    );
-  }
-
-  Future<void> _onRefresh() async {
-    await Future.delayed(const Duration(seconds: 2), () {
-      return true;
-    });
   }
 }
-
-/// 订单项
