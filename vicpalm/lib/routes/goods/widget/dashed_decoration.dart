@@ -312,7 +312,7 @@ class DashedDecoration extends Decoration {
         final double distance = (position - center).distance;
         return distance <= math.min(size.width, size.height) / 2.0;
       default:
-        break;
+        return false;
     }
   }
 
