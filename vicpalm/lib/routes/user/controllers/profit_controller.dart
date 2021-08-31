@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
@@ -52,7 +53,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
     // /// 收支记录列表统计  参数为item下标 有子选项的要传子选项的下标
     // 返回map  {"income":252438,"pay":351500,"refund":0} 收入 支出 退款
-    getSum(typeIndex: 0);
+    // getSum(typeIndex: 0);
 
     /// 获取提现总计
     // getWithdrawalSum();
@@ -83,6 +84,18 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // getUserCert();
     // /// 用户提现参数是银行卡ID！！！！！不是卡号
     // userPayAll('430');
+
+    /// 提交身份认证
+    saveCert(
+      name: '韦全蛋',
+      url: '123456789012345678',
+      urls: [
+        CardCommon.longImage,
+        CardCommon.squareImage,
+      ],
+      validST: '2016-10-21',
+      validET: '2026-10-21',
+    );
   }
 
   /// 结算提现列表

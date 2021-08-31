@@ -8,12 +8,18 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_pag
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/promote_repository.dart';
 
 /// 我的推广相关服务
 mixin PromoteService {
   /// 推广接口实例
   final _promoteRepository = PromoteRepository();
+
+  /// ----------
+  /// 收益提现
+  /// ----------
 
   /// 获取用户金额
   Future<GetSettlementSumResponseData?> getSettlementSum({
@@ -209,6 +215,100 @@ mixin PromoteService {
     } catch (error, stackTrace) {
       Logger().debug(
         'certSave',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// ----------
+  /// 推广管理
+  /// ----------
+
+  ///  获取推广管理总数据
+  Future<GetManageAllDataResponseEntity?> getManageAllData({
+    required String userId,
+  }) async {
+    final GetManageAllDataResponseEntity _allData =
+        GetManageAllDataResponseEntity();
+    try {
+      await Future.wait([
+        _promoteRepository.getAgentPartnerStatus(),
+        _promoteRepository.getPromoterRelationCityList(userId: userId),
+        _promoteRepository.getPromoterRelationUserInfo(userId: userId),
+        _promoteRepository.getPromoterRelationTagList(userId: userId),
+        _promoteRepository.getPromoterRelationMerchantCount(userId: userId),
+      ]).then((value) {
+        final _status =
+            value[0] as ApiClientResult<GetAgentPartnerStatusResponseData>;
+        final _cityList = value[1]
+            as ApiClientResult<List<GetPromoterRelationCityListResponseData>>;
+        final _userInfo = value[2]
+            as ApiClientResult<GetPromoterRelationUserInfoResponseData>;
+        final _tagList = value[3]
+            as ApiClientResult<List<GetPromoterRelationTagListResponseData>>;
+        final _merchantCount = value[4];
+
+        if (_status.isDataValid) {
+          _allData.agentPartnerStatus = _status.data;
+        }
+        if (_cityList.isDataValid) {
+          _allData.promoterRelationCityList = _cityList.data;
+        }
+        if (_userInfo.isDataValid) {
+          _allData.promoterRelationUserInfo = _userInfo.data;
+        }
+        if (_tagList.isDataValid) {
+          _allData.promoterRelationTagList = _tagList.data;
+        }
+        if (_merchantCount.isDataValid) {
+          _allData.promoterRelationMerchantCount =
+              (_merchantCount.data ?? 0) as int;
+        }
+      });
+
+      return _allData;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getManageAllData',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户推广企业列表 测试: userId:99
+  Future<List<GetPromoterRelationMerchantListResponseData>?>
+      getPromoterRelationMerchantList({
+    required String userId,
+    required int skip,
+    required int limit,
+    String? startDT,
+    String? endDT,
+    String? merchantCityId,
+    String? tagCode,
+  }) async {
+    try {
+      final _result = await _promoteRepository.getPromoterRelationMerchantList(
+        userId: userId,
+        skip: skip,
+        limit: limit,
+        startDT: startDT,
+        endDT: endDT,
+        merchantCityId: merchantCityId,
+        tagCode: tagCode,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getPromoterRelationMerchantList',
         error: error,
         stackTrace: stackTrace,
       );
