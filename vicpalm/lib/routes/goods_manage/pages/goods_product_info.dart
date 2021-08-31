@@ -57,7 +57,7 @@ class GoodsInfoProduct extends StatelessWidget {
     for (int i = 0; i < images!.length; i++) {
       swiperImages.add(Row(
         children: [
-          DSImage(
+          DSImage.network(
             images![i].toString(),
             width: 100,
             height: 90,

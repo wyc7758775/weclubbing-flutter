@@ -19,23 +19,23 @@ class ImageExample extends StatelessWidget {
       ),
       body: Column(
         children: [
-          DSImage(
+          DSImage.network(
             "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
             width: 100,
             height: 100,
           ),
-          DSImage(
+          DSImage.network(
             "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
             width: 100,
             height: 100,
-            radius: 20,
+            // radius: 20,
           ),
-          DSImage(
+          DSImage.network(
             "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?${DateTime.now().millisecondsSinceEpoch}",
             width: 100,
             height: 100,
-            radius: 20,
-            round: true,
+            // radius: 20,
+            // round: true,
           )
         ],
       ),

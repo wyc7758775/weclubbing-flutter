@@ -35,10 +35,11 @@ class GoodsSourceTagTree extends GetView<GoodsSourceSquareController> {
                 },
                 child: Column(
                   children: [
-                    Image.network(
-                      controller.tabList[index + 1].icon,
-                      fit: BoxFit.fitWidth,
-                    ),
+                    if (controller.tabList[index + 1].icon != null)
+                      Image.network(
+                        controller.tabList[index + 1].icon!,
+                        fit: BoxFit.fitWidth,
+                      ),
                     const SizedBox(
                       height: 5,
                     ),

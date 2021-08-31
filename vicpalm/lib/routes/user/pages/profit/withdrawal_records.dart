@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -195,8 +194,9 @@ class WithdrawalRecords extends GetView<ProfitController> {
 
   /// 弹窗选日期
   void showDatePicker(int type) {
-    final DateTime? maxDate =
-        endTime.value.isEmpty ? null : DateTime.parse(endTime.value);
+    final DateTime? maxDate = endTime.value.isEmpty
+        ? null
+        : DateTime.parse(endTime.value).add(const Duration(days: 1));
     final DateTime? minDate =
         startTime.value.isEmpty ? null : DateTime.parse(startTime.value);
 

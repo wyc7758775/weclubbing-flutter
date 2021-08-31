@@ -98,7 +98,7 @@ class _IMMessageItemState extends State<IMMessageItem>
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
       clipBehavior: Clip.hardEdge,
       child: _member?.headimg != null
-          ? DSImage(_member!.headimg!.resize.width(80).height(80))
+          ? DSImage.network(_member!.headimg!.resize.width(80).height(80))
           : null,
     );
     return Padding(

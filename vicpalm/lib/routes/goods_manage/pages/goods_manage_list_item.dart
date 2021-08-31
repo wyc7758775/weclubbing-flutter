@@ -102,7 +102,7 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
         child: Row(
       children: [
         ProfileImage(
-          _goodsManageItemController.merchantHeadImg,
+          src: _goodsManageItemController.merchantHeadImg,
           width: 30,
           height: 30,
         ),

@@ -183,7 +183,8 @@ class _ListExampleTabState extends State<ListExampleTab>
   }
 
   ///
-  Future<DSListRequestNetworkResult<ListItemInfoModel>> _getData(int page) async {
+  Future<DSListRequestNetworkResult<ListItemInfoModel>> _getData(
+      int page) async {
     final List<ListItemInfoModel> data = [];
     List.generate(
       limit,
@@ -302,12 +303,12 @@ class _ListExampleTabState extends State<ListExampleTab>
   Widget _listItemBuilder(ListItemInfoModel? item, int index) {
     return Row(
       children: [
-        DSImage(
+        DSImage.network(
           "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?$index}",
           width: 100,
           height: 100,
         ),
-        DSImage(
+        DSImage.network(
           "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?0$index}",
           width: 100,
           height: 100,
@@ -325,7 +326,7 @@ class _ListExampleTabState extends State<ListExampleTab>
       children: [
         Column(
           children: [
-            DSImage(
+            DSImage.network(
               "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?0$index}",
               width: 100,
               height: 100,
@@ -342,7 +343,7 @@ class _ListExampleTabState extends State<ListExampleTab>
   Widget _waterfallFlowItemBuilder(ListItemInfoModel? item, int index) {
     return Row(
       children: [
-        DSImage(
+        DSImage.network(
           "https://img.pic88.com/preview/2020/10/08/16021093225f7e3f8a5e466.jpg?$index}",
           width: 100,
           height: getWaterFallFlowHeightAtIndex(index),

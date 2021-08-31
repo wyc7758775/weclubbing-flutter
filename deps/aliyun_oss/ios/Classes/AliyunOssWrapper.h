@@ -13,10 +13,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)wrapperCallBack:(FlutterResult)result
         channelName:(NSString *)aChannelName
+        uploadId:(NSString *__nullable)uploadId
         error:(NSError *__nullable)error
         object:(NSObject *__nullable)aObj;
 
 - (void)wrapperInvokeMethod:(NSString *)method
+        uploadId:(NSString *__nullable)uploadId
         error:(NSError *__nullable)error
         object:(NSObject *__nullable)aObj;
 

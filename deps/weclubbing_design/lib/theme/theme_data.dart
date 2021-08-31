@@ -22,6 +22,7 @@ class DSThemeData with Diagnosticable {
     DSDialogThemeData? dialogThemeData,
     DSActionSheetThemeData? actionSheetThemeData,
     DSSwitchThemeData? switchThemeData,
+    DSUploaderThemeData? uploaderThemeData,
     DSDividerThemeData? dividerThemeData,
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
@@ -62,6 +63,8 @@ class DSThemeData with Diagnosticable {
       actionSheetThemeData:
           actionSheetThemeData ?? DSThemeData.light().actionSheetThemeData,
       switchThemeData: switchThemeData ?? DSThemeData.light().switchThemeData,
+      uploaderThemeData:
+          uploaderThemeData ?? DSThemeData.light().uploaderThemeData,
       dividerThemeData:
           dividerThemeData ?? DSThemeData.light().dividerThemeData,
       indexBarThemeData:
@@ -107,6 +110,7 @@ class DSThemeData with Diagnosticable {
     required this.dialogThemeData,
     required this.actionSheetThemeData,
     required this.switchThemeData,
+    required this.uploaderThemeData,
     required this.dividerThemeData,
     required this.indexBarThemeData,
     required this.searchThemeData,
@@ -171,7 +175,6 @@ class DSThemeData with Diagnosticable {
   /// 索引栏主题
   final DSIndexBarThemeData indexBarThemeData;
 
-  /// 对话框
   /// 对话框主题
   final DSDialogThemeData dialogThemeData;
 
@@ -180,6 +183,9 @@ class DSThemeData with Diagnosticable {
 
   /// 开关主题
   final DSSwitchThemeData switchThemeData;
+
+  /// 文件上传主题
+  final DSUploaderThemeData uploaderThemeData;
 
   /// 分割线
   final DSDividerThemeData dividerThemeData;
@@ -239,6 +245,7 @@ class DSThemeData with Diagnosticable {
         dialogThemeData: const DSDialogThemeData.light(),
         actionSheetThemeData: const DSActionSheetThemeData.light(),
         switchThemeData: const DSSwitchThemeData.light(),
+        uploaderThemeData: const DSUploaderThemeData.light(),
         dividerThemeData: const DSDividerThemeData.light(),
         indexBarThemeData: const DSIndexBarThemeData.light(),
         searchThemeData: const DSSearchThemeData.light(),
@@ -275,6 +282,7 @@ class DSThemeData with Diagnosticable {
         dialogThemeData: const DSDialogThemeData.dark(),
         actionSheetThemeData: const DSActionSheetThemeData.dark(),
         switchThemeData: const DSSwitchThemeData.dark(),
+        uploaderThemeData: const DSUploaderThemeData.dark(),
         dividerThemeData: const DSDividerThemeData.dark(),
         indexBarThemeData: const DSIndexBarThemeData.dark(),
         searchThemeData: const DSSearchThemeData.dark(),
@@ -315,6 +323,7 @@ class DSThemeData with Diagnosticable {
     DSDialogThemeData? dialogThemeData,
     DSActionSheetThemeData? actionSheetThemeData,
     DSSwitchThemeData? switchThemeData,
+    DSUploaderThemeData? uploaderThemeData,
     DSDividerThemeData? dividerThemeData,
     DSIndexBarThemeData? indexBarThemeData,
     DSSearchThemeData? searchThemeData,
@@ -350,6 +359,7 @@ class DSThemeData with Diagnosticable {
       dialogThemeData: dialogThemeData ?? this.dialogThemeData,
       actionSheetThemeData: actionSheetThemeData ?? this.actionSheetThemeData,
       switchThemeData: switchThemeData ?? this.switchThemeData,
+      uploaderThemeData: uploaderThemeData ?? this.uploaderThemeData,
       dividerThemeData: dividerThemeData ?? this.dividerThemeData,
       indexBarThemeData: indexBarThemeData ?? this.indexBarThemeData,
       searchThemeData: searchThemeData ?? this.searchThemeData,
@@ -402,6 +412,8 @@ class DSThemeData with Diagnosticable {
           a.actionSheetThemeData, b.actionSheetThemeData, t),
       switchThemeData:
           DSSwitchThemeData.lerp(a.switchThemeData, b.switchThemeData, t),
+      uploaderThemeData:
+          DSUploaderThemeData.lerp(a.uploaderThemeData, b.uploaderThemeData, t),
       dividerThemeData:
           DSDividerThemeData.lerp(a.dividerThemeData, b.dividerThemeData, t),
       indexBarThemeData:
@@ -457,6 +469,7 @@ class DSThemeData with Diagnosticable {
         other.dialogThemeData == dialogThemeData &&
         other.actionSheetThemeData == actionSheetThemeData &&
         other.switchThemeData == switchThemeData &&
+        other.uploaderThemeData == uploaderThemeData &&
         other.dividerThemeData == dividerThemeData &&
         other.indexBarThemeData == indexBarThemeData &&
         other.searchThemeData == searchThemeData &&

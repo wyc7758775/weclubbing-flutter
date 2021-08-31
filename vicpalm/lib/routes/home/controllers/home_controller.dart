@@ -1,8 +1,9 @@
-import 'package:com_weclubbing_vicpalm/routes/sign/pages/sign_in_wechat.dart';
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
+import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_text_font_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/pages/sign_in_wechat.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_iconfont_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
@@ -19,12 +20,13 @@ class HomeController extends GetxController {
 
   /// 标签页列表
   final List<Widget> tabBarViewList = [
-    HomeTabPage(),
-    CardHomeTabPage(),
-    IMHomeTabPage(),
-    UserHomeTabPage(),
-    HomeTabIconfontPage(),
-    SignInWechatPage(),
+    const HomeTabPage(),
+    const CardHomeTabPage(),
+    const IMHomeTabPage(),
+    const UserHomeTabPage(),
+    const HomeTabIconfontPage(),
+    const HomeTabTextFontPage(),
+    const SignInWechatPage(),
   ].obs;
 
   /// 标签栏列表
@@ -34,6 +36,7 @@ class HomeController extends GetxController {
     const BottomNavigationBarItem(label: '消息', icon: Icon(Icons.home)),
     const BottomNavigationBarItem(label: '我的', icon: Icon(Icons.home)),
     const BottomNavigationBarItem(label: '图标集', icon: Icon(Icons.home)),
+    const BottomNavigationBarItem(label: '字体', icon: Icon(Icons.home)),
     const BottomNavigationBarItem(label: '登录', icon: Icon(Icons.home)),
   ].obs;
 

@@ -26,6 +26,7 @@ export 'widgets/switch/switch.dart';
 export 'widgets/text/text.dart';
 export 'widgets/toast/toast.dart';
 export 'widgets/touchable/touchable.dart';
+export 'widgets/uploader/uploader.dart';
 
 // export 'widgets/sidebar/sidebar.dart';
 // export 'widgets/sidebar/sidebar_styles.dart';

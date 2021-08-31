@@ -159,10 +159,12 @@ public class AliyunOssUpload extends AliyunOssWrapper {
 
                     Map<String, Object> errorData = new HashMap<>();
                     if (clientException != null) {
-                      errorData = AliyunOssErrorHelper.toJson(-500, clientException.getMessage());
+                      errorData =
+                          AliyunOssErrorHelper.toJson(uploadId, -500, clientException.getMessage());
                     } else if (serviceException != null) {
                       errorData =
                           AliyunOssErrorHelper.toJson(
+                              uploadId,
                               Integer.parseInt(serviceException.getErrorCode()),
                               serviceException.getMessage());
                     }
@@ -225,7 +227,7 @@ public class AliyunOssUpload extends AliyunOssWrapper {
       // initResult返回的结果中包含UploadId，UploadId用于唯一标识本次Multipart Upload事件。
       uploadId = initResult.getUploadId();
     } catch (Exception e) {
-      asyncRunnable(() -> onError(result, e));
+      asyncRunnable(() -> onError(result, null, e));
       return;
     }
 
@@ -256,7 +258,7 @@ public class AliyunOssUpload extends AliyunOssWrapper {
       RandomAccessFile raf = new RandomAccessFile(filePath, "r");
       fileSize = raf.length();
     } catch (Exception e) {
-      asyncRunnable(() -> onError(result, e));
+      asyncRunnable(() -> onError(result, uploadId, e));
       return;
     }
 
@@ -332,10 +334,12 @@ public class AliyunOssUpload extends AliyunOssWrapper {
                       ServiceException serviceException) {
                     Map<String, Object> errorData = new HashMap<>();
                     if (clientException != null) {
-                      errorData = AliyunOssErrorHelper.toJson(-500, clientException.getMessage());
+                      errorData =
+                          AliyunOssErrorHelper.toJson(uploadId, -500, clientException.getMessage());
                     } else if (serviceException != null) {
                       errorData =
                           AliyunOssErrorHelper.toJson(
+                              uploadId,
                               Integer.parseInt(serviceException.getErrorCode()),
                               serviceException.getMessage());
                     }
@@ -363,7 +367,7 @@ public class AliyunOssUpload extends AliyunOssWrapper {
       AbortMultipartUploadResult abortResult =
           AliyunOssClient.getInstance().client.abortMultipartUpload(abort);
     } catch (Exception e) {
-      asyncRunnable(() -> onError(result, e));
+      asyncRunnable(() -> onError(result, uploadId, e));
       return;
     }
 
@@ -391,7 +395,7 @@ public class AliyunOssUpload extends AliyunOssWrapper {
       listParts = new ListPartsRequest(bucketName, objectKey, uploadId);
       listPartsResult = AliyunOssClient.getInstance().client.listParts(listParts);
     } catch (Exception e) {
-      asyncRunnable(() -> onError(result, e));
+      asyncRunnable(() -> onError(result, uploadId, e));
       return;
     }
 

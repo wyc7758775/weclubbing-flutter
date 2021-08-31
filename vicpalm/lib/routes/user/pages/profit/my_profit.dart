@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
@@ -38,6 +39,7 @@ class MyProfit extends GetView<ProfitController> {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            // Container(color: Colors.blue, child: const MerchantMap()),
             getPanel(),
             getAction(),
           ],
@@ -293,10 +295,19 @@ class MyProfit extends GetView<ProfitController> {
                             const BorderRadius.all(Radius.circular(3)),
                         color: DSColors.color_F8,
                       ),
-                      child: DSText(
-                        data: "未认证",
-                        style: TextStyle(color: DSColors.black9, fontSize: 10),
-                      ),
+                      child: Obx(() {
+                        return DSText(
+                          data: controller.userIdState.value.status == null
+                              ? ""
+                              : controller.userIdState.value.status == 1
+                                  ? "审核中"
+                                  : controller.userIdState.value.status == 2
+                                      ? "已认证"
+                                      : "未认证",
+                          style:
+                              TextStyle(color: DSColors.black9, fontSize: 10),
+                        );
+                      }),
                     ),
                   if (index == 2) const SizedBox(width: 8),
                   Icon(

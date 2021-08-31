@@ -1,15 +1,19 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 学习园地精选推荐item
 class StudyCenterItem extends StatelessWidget {
   ///
-  final StudyResponseDataList? dataList;
+  final RecommendListList? dataList;
 
   ///
-  const StudyCenterItem({Key? key, this.dataList}) : super(key: key);
+  final bool? isPlay;
+
+  ///
+  const StudyCenterItem({Key? key, this.dataList, this.isPlay = true})
+      : super(key: key);
 
   /// 标题字体样式
   TextStyle get _titleStyle => TextStyle(
@@ -35,17 +39,27 @@ class StudyCenterItem extends StatelessWidget {
       height: 120,
       child: Row(
         children: [
-          Container(
-            decoration: BoxDecoration(
-                color: DSColors.blue,
-                borderRadius: const BorderRadius.all(Radius.circular(10.0))),
-            width: 100,
-            height: 100,
+          const SizedBox(width: 5),
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(7.0),
+                child: Image.network(dataList?.icon ?? '',
+                    width: 100, height: 100),
+              ),
+              if (isPlay!)
+                const Positioned(
+                  right: 5,
+                  top: 5,
+                  child: DSIcon(icon: DSIcons.playCircleO),
+                ),
+            ],
           ),
           const SizedBox(width: 5),
           Expanded(
               child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const SizedBox(height: 10),
               Row(
