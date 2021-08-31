@@ -19,4 +19,7 @@ class GoodsManagePageKeys {
 
   /// 物流模版
   /// 运费模版
+
+  /// 经营行业
+  static const String businessIndustry = "/businessIndustry";
 }
