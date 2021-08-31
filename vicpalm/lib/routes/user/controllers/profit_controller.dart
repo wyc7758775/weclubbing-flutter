@@ -52,13 +52,13 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
     // /// 收支记录列表统计  参数为item下标 有子选项的要传子选项的下标
     // 返回map  {"income":252438,"pay":351500,"refund":0} 收入 支出 退款
-    // getSum(typeIndex: 4, secondTypeIndex: 1);
+    getSum(typeIndex: 0);
 
     /// 获取提现总计
-    getWithdrawalSum();
+    // getWithdrawalSum();
 
     /// 获取认证状态
-    getUserIDState();
+    // getUserIDState();
 
     // /// 结算提现页列表
     // getSettlementList(
@@ -70,7 +70,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // );
     // ///{"totalAmount":10112738,"serviceAmount":50173,"taxAmount":0,"idCardOk":true,"licenseOk":true,"packageAmount":4997338}
     // /// 结算提现页最下方总计  可提现金额数据   账户提现数据
-    getUserPayAllSum();
+    // getUserPayAllSum();
     // /// 提现记录列表  传参：时间格式如下 不传查全部
     // getBillList('1', '10',
     //     startTime: '2021-04-01 00:00:00', endTime: '2021-04-22 23:59:59');
@@ -176,7 +176,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }) async {
     return getSum(
         typeIndex: type,
-        secondTypeIndex: type == 0 ? null : second,
+        secondTypeIndex: type == 0 || type == 4 ? null : second,
         startTime: startTime,
         endTime: endTime);
   }

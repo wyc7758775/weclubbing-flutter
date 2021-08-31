@@ -30,12 +30,13 @@ class _StudyApis implements StudyApis {
 
   @override
   Future<ApiClientResult<RecommendList>> getRecommendList(
-      {index, limit, pid}) async {
+      {index, limit, pid, tag}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'index': index,
       r'limit': limit,
-      r'pid': pid
+      r'pid': pid,
+      r'tag': tag
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
