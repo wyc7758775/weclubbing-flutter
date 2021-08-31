@@ -133,4 +133,20 @@ abstract class UserApis {
   Future<ApiClientResult<PersonalCert>> getUserCert(
     @Query("type") String? type,
   );
+
+  /// 上传认证信息
+  @POST("/remote/personal/cert/saves")
+  Future<ApiClientResult> saveCert({
+    // 修改字段  idCard身份证
+    @Query("items") String? items,
+
+    // 身份证json{}
+    @Query("idCard") String? idCard,
+
+    // 营业执照
+    @Query("license") String? license,
+
+    // 营业执照与对公银行卡
+    @Query("licenseAndBank") String? licenseAndBank,
+  });
 }

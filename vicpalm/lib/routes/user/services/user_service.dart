@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -310,7 +312,7 @@ mixin UserService {
     return settlementEntity;
   }
 
-  ///  获取用户结算金额
+  ///  获取用户认证状态
   Future<PersonalCert> getUserCert() async {
     PersonalCert personalCert = PersonalCert();
     try {
@@ -322,5 +324,33 @@ mixin UserService {
       Logger().debug(e);
     }
     return personalCert;
+  }
+
+  /// 上传认证信息 saveCert
+  Future<ApiClientResult> saveCert({
+    required String name,
+    required String url,
+    required List<String> urls,
+    String? validST,
+    String? validET,
+  }) async {
+    final map = {
+      'name': name,
+      'url': url,
+      'urls': json.encode(urls),
+      'validST': validST,
+      'validET': validET,
+    };
+    final idCard = json.encode(map);
+    try {
+      final _result =
+          await _userRepository.saveCert(items: 'idCard', idCard: idCard);
+      if (_result.hasData) {
+        return _result;
+      }
+    } catch (e) {
+      Logger().debug("上传认证信息 saveCert", error: e);
+    }
+    return const ApiClientResult<String>();
   }
 }
