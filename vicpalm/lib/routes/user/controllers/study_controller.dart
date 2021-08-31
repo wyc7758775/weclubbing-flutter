@@ -68,22 +68,19 @@ class StudyController extends GetxController with StudyService {
   }
 
   /// 加载数据
-
-  /// 筛选
   Future<void> upData(int typeIndex) async {
+    print('aaaaa $pageIndex');
     final _result = await getRecommendList(
         pageIndex: pageIndex,
         pageLimit: 10,
-        tag: tagList[typeIndex],
+        tag: typeIndex == 0 ? '' : tagList[typeIndex],
         pid: int.parse(studyResponse[2].id ?? ''));
     if (_result.xList != null) {
       if (pageIndex == 1) {
         recommendList.clear();
-        recommendList.addAll(_result.xList!);
-      } else {
-        recommendList.addAll(_result.xList!);
       }
+      recommendList.addAll(_result.xList!);
     }
-    print(recommendList.length);
+    print(recommendList);
   }
 }

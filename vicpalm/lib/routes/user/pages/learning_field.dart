@@ -29,6 +29,9 @@ class LearningField extends GetView<StudyController> {
   /// 类型索引
   final typeIndex = 0.obs;
 
+  ///
+  BuildContext? mContext;
+
   /// 刷新
   Future<bool> refresh() async {
     await getData(isRefresh: true);
@@ -40,13 +43,14 @@ class LearningField extends GetView<StudyController> {
     if (isRefresh) {
       controller.pageIndex = 1;
     } else {
-      controller.pageIndex++;
+      controller.pageIndex = controller.pageIndex + 1;
     }
     await controller.upData(typeIndex.value);
   }
 
   @override
   Widget build(BuildContext context) {
+    mContext ??= context;
     return PageWidget(
       titleLabel: '学习园地',
       titleStyle: TextStyle(color: DSColors.black),
@@ -88,8 +92,11 @@ class LearningField extends GetView<StudyController> {
           //精选举荐列表
           SliverToBoxAdapter(
             child: Obx(() {
-              if (controller.studyResponse.isNotEmpty) {
-                return ListView.builder(
+              // if (controller.studyResponse.isNotEmpty) {
+              return Container(
+                constraints: BoxConstraints(
+                    minHeight: MediaQuery.of(mContext!).size.height),
+                child: ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: controller.recommendList.length,
@@ -98,10 +105,11 @@ class LearningField extends GetView<StudyController> {
                         dataList: controller.recommendList[index],
                         isPlay: index == 0,
                       );
-                    });
-              } else {
-                return Container();
-              }
+                    }),
+              );
+              // } else {
+              //   return Container();
+              // }
             }),
           ),
         ],

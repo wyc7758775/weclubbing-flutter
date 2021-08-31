@@ -31,6 +31,7 @@ mixin StudyService {
     int? pid,
     String? tag,
   }) async {
+    print('$pid$tag');
     late ApiClientResult<RecommendList> _result;
     try {
       _result = await _studyRepository.getRecommendList(
