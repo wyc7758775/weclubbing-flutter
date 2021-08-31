@@ -34,7 +34,6 @@ PODS:
     - Flutter
   - fluwx (0.0.1):
     - Flutter
-    - WechatOpenSDK (= 1.8.7.1)
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
@@ -93,7 +92,6 @@ PODS:
     - Flutter
   - webview_flutter (0.0.1):
     - Flutter
-  - WechatOpenSDK (1.8.7.1)
 
 DEPENDENCIES:
   - aliyun_oss (from `.symlinks/plugins/aliyun_oss/ios`)
@@ -145,7 +143,6 @@ SPEC REPOS:
     - UMAPM
     - UMCCommon
     - UMDevice
-    - WechatOpenSDK
 
 EXTERNAL SOURCES:
   aliyun_oss:
@@ -223,7 +220,7 @@ SPEC CHECKSUMS:
   fl_umeng: 7aff15240546f4c7425aea9bc2c8edee8be5544d
   Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
   flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
-  fluwx: 07a55ed66bf3a4961e836a2a411b02dcada32902
+  fluwx: c64c2b84b965279aaa251a80b5b6a1cd0ef7bd45
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
   HyphenateChat: dc9bedc84c610b9031c86a36b3231604d01026b4
@@ -251,7 +248,6 @@ SPEC CHECKSUMS:
   video_player: 9cc823b1d9da7e8427ee591e8438bfbcde500e6e
   wakelock: d0fc7c864128eac40eba1617cb5264d9c940b46f
   webview_flutter: 3603125dfd3bcbc9d8d418c3f80aeecf331c068b
-  WechatOpenSDK: 6a4d1436c15b3b5fe2a0bd383f3046010186da44
 
 PODFILE CHECKSUM: a9e93f91bf6927f7b945dffda4dca1dddf44e518
 
