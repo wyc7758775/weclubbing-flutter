@@ -20,6 +20,12 @@ tagTreeEntityFromJson(TagTreeEntity data, Map<String, dynamic> json) {
 				? int.tryParse(json['sort'])
 				: json['sort'].toInt();
 	}
+	if (json['icon'] != null) {
+		data.icon = json['icon'].toString();
+	}
+	if (json['icons'] != null) {
+		data.icons = (json['icons'] as List).map((v) => TagTreeSubsSubsIcons().fromJson(v)).toList();
+	}
 	if (json['needAudited'] != null) {
 		data.needAudited = json['needAudited'] is String
 				? int.tryParse(json['needAudited'])
@@ -58,6 +64,8 @@ Map<String, dynamic> tagTreeEntityToJson(TagTreeEntity entity) {
 	data['status'] = entity.status;
 	data['name'] = entity.name;
 	data['sort'] = entity.sort;
+	data['icon'] = entity.icon;
+	data['icons'] =  entity.icons?.map((v) => v.toJson())?.toList();
 	data['needAudited'] = entity.needAudited;
 	data['isDefault'] = entity.isDefault;
 	data['income'] = entity.income;
