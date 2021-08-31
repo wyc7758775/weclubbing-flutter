@@ -12,9 +12,16 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.businessIndustry,
     binding: BusinessIndustryBinding)
-class BusinessIndustry extends GetView<BusinessIndustryController> {
+class BusinessIndustry extends StatefulWidget {
   ///
-  BusinessIndustry({Key? key}) : super(key: key);
+  const BusinessIndustry({Key? key}) : super(key: key);
+
+  @override
+  _BusinessIndustryState createState() => _BusinessIndustryState();
+}
+
+class _BusinessIndustryState extends State<BusinessIndustry> {
+  final controller = Get.find<BusinessIndustryController>();
 
   /// 一级高度
   final mainHeight = 45.0;
@@ -37,12 +44,81 @@ class BusinessIndustry extends GetView<BusinessIndustryController> {
   /// 二级控制器
   final secondScrollController = ScrollController();
 
+  /// 一屏显示一级数
+  double maxMainCount = 0;
+
+  /// 高度数组
+  List<double> heightList = [];
+
+  @override
+  void initState() {
+    super.initState();
+
+    secondScrollController.addListener(() {
+      final pixels = secondScrollController.position.pixels;
+
+      int position = 0;
+      for (int i = 0; i < heightList.length - 1; i++) {
+        final min = heightList[i];
+        final max = heightList[i + 1];
+
+        if (pixels > min && pixels <= max) {
+          position = i;
+          break;
+        }
+      }
+      if (position != controller.mainLevelIndex.value) {
+        controller.mainLevelIndex(position);
+        if (position < controller.dataList.length - maxMainCount) {
+          mainScrollController.animateTo(
+              mainHeight * controller.mainLevelIndex.value,
+              duration: const Duration(microseconds: 300),
+              curve: Curves.ease);
+        } else {
+          mainScrollController.animateTo(
+              mainHeight * (controller.dataList.length - maxMainCount),
+              duration: const Duration(microseconds: 300),
+              curve: Curves.ease);
+        }
+      }
+    });
+
+    controller.getBusinessIndustry().then((value) {
+      for (int i = 0; i < controller.dataList.length; i++) {
+        heightList.add(calculationHeight(i));
+      }
+    });
+  }
+
+  /// 计算高度
+  double calculationHeight(int index) {
+    double result = 0;
+    for (int i = 0; i < index; i++) {
+      final item = controller.dataList[i];
+      result += titleHeight; // 标题高
+      result += (item.subs ?? []).length % 2 == 0
+          ? (item.subs ?? []).length / 2 * (secondHeight + secondSpacing)
+          : ((item.subs ?? []).length ~/ 2 + 1) *
+              (secondHeight + secondSpacing); // 子组件高
+    }
+
+    return result;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (secondWidth == 0) {
-      secondWidth = (MediaQuery.of(context).size.width - 28) / 3 * 2;
+      secondWidth =
+          ((MediaQuery.of(context).size.width - 28 - 1) / 3 * 2 - 6) / 2;
+
+      maxMainCount = (MediaQuery.of(context).size.height -
+              kToolbarHeight -
+              MediaQuery.of(context).padding.top -
+              MediaQuery.of(context).padding.bottom) /
+          mainHeight;
     }
     return PageWidget(
+        appBarColor: DSColors.white,
         backgroundColor: DSColors.white,
         titleLabel: "经营行业",
         titleStyle: TextStyle(fontSize: 16, color: DSColors.black),
@@ -62,9 +138,16 @@ class BusinessIndustry extends GetView<BusinessIndustryController> {
     return Obx(() {
       return ListView.builder(
         controller: mainScrollController,
-        itemCount: 30,
+        itemCount: controller.dataList.length,
         itemBuilder: (BuildContext context, int index) {
-          return getMainItem(index);
+          return DSTouchable(
+              onPress: () {
+                // controller.mainLevelIndex(index);
+                secondScrollController.animateTo(heightList[index] + 1,
+                    duration: const Duration(microseconds: 300),
+                    curve: Curves.ease);
+              },
+              child: getMainItem(index));
         },
       );
     });
@@ -73,13 +156,32 @@ class BusinessIndustry extends GetView<BusinessIndustryController> {
   ///
   Widget getMainItem(int index) {
     return Obx(() {
+      final item = controller.dataList[index];
       return Container(
         height: mainHeight,
         decoration: BoxDecoration(
           color: controller.mainLevelIndex.value == index
               ? DSColors.white
-              : DSColors.color_E5,
+              : DSColors.color_F8,
           border: Border(bottom: BorderSide(color: DSColors.white)),
+        ),
+        child: Stack(
+          alignment: Alignment.centerLeft,
+          children: [
+            Center(
+              child: DSText(
+                data: item.name,
+              ),
+            ),
+            if (controller.mainLevelIndex.value == index)
+              Positioned(
+                  left: 0,
+                  child: Container(
+                    width: 4,
+                    height: 20,
+                    color: DSColors.primaryColor,
+                  )),
+          ],
         ),
       );
     });
@@ -98,13 +200,15 @@ class BusinessIndustry extends GetView<BusinessIndustryController> {
     });
   }
 
+  ///
   Widget getSecondItem(int index) {
     return Obx(() {
       final item = controller.dataList[index];
       return Container(
+        padding: EdgeInsets.only(bottom: secondSpacing),
         decoration: BoxDecoration(
           color: DSColors.white,
-          border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+          border: Border(bottom: BorderSide(color: DSColors.color_F5)),
         ),
         child: Column(
           children: [
@@ -128,28 +232,42 @@ class BusinessIndustry extends GetView<BusinessIndustryController> {
                 ],
               ),
             ),
-            Wrap(
-              spacing: secondSpacing,
-              runSpacing: secondSpacing,
-              children: (item.subs ?? []).asMap().keys.map((int i) {
-                final tag = item.subs![i];
-                return Container(
-                  height: secondHeight,
-                  width: secondWidth,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: DSColors.color_E5,
+            Row(
+              children: [
+                Expanded(
+                  child: Wrap(
+                    spacing: secondSpacing,
+                    runSpacing: secondSpacing,
+                    children: (item.subs ?? []).asMap().keys.map((int i) {
+                      final tag = item.subs![i];
+                      return DSTouchable(
+                        onPress: () {
+                          /// 点击回调
+                          Get.back<dynamic>(result: tag);
+                        },
+                        child: Container(
+                          height: secondHeight,
+                          width: secondWidth,
+                          padding: const EdgeInsets.only(left: 8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: DSColors.color_F8,
+                          ),
+                          child: Row(
+                            children: [
+                              DSText(
+                                data: tag.name,
+                                style: TextStyle(
+                                    color: DSColors.black3, fontSize: 12),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }).toList(),
                   ),
-                  child: Row(
-                    children: [
-                      DSText(
-                        data: tag.name,
-                        style: TextStyle(color: DSColors.black3, fontSize: 12),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
+                ),
+              ],
             ),
           ],
         ),

@@ -20,8 +20,6 @@ class BusinessIndustryController extends GetxController with UserService {
   @override
   void onInit() {
     super.onInit();
-
-    getBusinessIndustry();
   }
 
   /// 获取经营行业数据
