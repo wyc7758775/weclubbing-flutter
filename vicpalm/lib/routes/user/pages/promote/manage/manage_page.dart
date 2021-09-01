@@ -1,16 +1,22 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/bonus_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
+import 'package:weclubbing_design/widgets/tag/tag.dart';
+import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/8/16 16:44
 /// 说明: 推广管理
@@ -25,13 +31,14 @@ class ManagePage extends StatefulWidget {
 class _ManagePageState extends State<ManagePage>
     with SingleTickerProviderStateMixin {
   final _promoteController = Get.find<PromoteController>();
+  final _bonusController = Get.put(BonusController());
 
   final List<String> _incomeAndEnterpriseItemList = ["收入", "企业数"];
 
   late TabController _tabController;
 
   final GlobalKey _globalKey = GlobalKey();
-  final GlobalKey _globalKey1 = GlobalKey();
+  final GlobalKey _filterMenu = GlobalKey();
 
   final ScrollController _scrollController = ScrollController();
   Future<void> Function()? cancels;
@@ -466,83 +473,149 @@ class _ManagePageState extends State<ManagePage>
     );
   }
 
+  /// 时间筛选
+  Widget getDateTime() {
+    return Row(
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DSText(
+              data: "时间",
+              style: TextStyle(color: DSColors.black9),
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: DSCommonStyles.spacingSm),
+              child: Obx(() {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    DSTouchable(
+                      onPress: () {
+                        final DateTime? maxDate =
+                            _promoteController.endDT.isEmpty
+                                ? null
+                                : DateTime.parse(_promoteController.endDT);
+                        DSDatetimePicker.show(
+                            type: DSDatetimePickerType.date,
+                            maxDate: maxDate,
+                            onConfirm: (value) {
+                              _promoteController.startDT =
+                                  value.format(format: "yyyy-MM-dd");
+                            });
+                      },
+                      child: DSText(
+                        data: _promoteController.startDT.isEmpty
+                            ? "起始日期"
+                            : _promoteController.startDT,
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: DSText(
+                        data: "至",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                    ),
+                    DSTouchable(
+                      onPress: () {
+                        final DateTime? minDate =
+                            _promoteController.startDT.isEmpty
+                                ? null
+                                : DateTime.parse(_promoteController.startDT);
+                        DSDatetimePicker.show(
+                            type: DSDatetimePickerType.date,
+                            minDate: minDate,
+                            onConfirm: (value) {
+                              _promoteController.endDT =
+                                  value.format(format: "yyyy-MM-dd");
+                            });
+                      },
+                      child: DSText(
+                        data: _promoteController.endDT.isEmpty
+                            ? "结束日期"
+                            : _promoteController.endDT,
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                    ),
+                  ],
+                );
+              }),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget getFilter() {
+    final List<Widget> viewList = [];
+    for (int i = 0; i < _promoteController.filterList.length; i++) {
+      final List<Map<String, dynamic>> dataList = _promoteController
+          .filterList[i]["dataList"] as List<Map<String, dynamic>>;
+
+      viewList.add(
+        Padding(
+          padding: EdgeInsets.only(top: DSCommonStyles.spacingSm),
+          child: Obx(() {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _promoteController.filterList[i]["title"].toString(),
+                  style: const TextStyle(
+                    color: Colors.grey,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: dataList.asMap().keys.map((index) {
+                    return DSTagTheme(
+                      data: DSTagThemeData(
+                        color:
+                            index == _promoteController.filterList[i]["index"]
+                                ? DSColors.primaryColor.withOpacity(0.2)
+                                : DSColors.color_F8,
+                        titleStyle: TextStyle(
+                          fontSize: 12,
+                          color:
+                              index == _promoteController.filterList[i]["index"]
+                                  ? DSColors.primaryColor
+                                  : DSColors.black9,
+                        ),
+                      ),
+                      child: DSTag(
+                        title: dataList[index]["value"].toString(),
+                        click: () {
+                          if (index ==
+                              _promoteController.filterList[i]["index"]) {
+                            _promoteController.changeFilterTitle(i, -1);
+                          } else {
+                            _promoteController.changeFilterTitle(i, index);
+                          }
+                        },
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            );
+          }),
+        ),
+      );
+    }
+    return Column(
+      children: viewList,
+    );
+  }
+
   /// 筛选菜单栏
   Widget filterMenuBarView() {
-    // final List<Widget> listView =
-    //     _promoteController.filterList.asMap().keys.map(
-    //   (index) {
-    //     return DSDropdownMenuTheme.merge(
-    //       data: DSDropdownMenuThemeData(
-    //         dropdownMenuBackgroundColor: Colors.transparent,
-    //       ),
-    //       child: DSDropdownMenuButton(
-    //         dropdownMenuBuilder: (_, cancel) {
-    //           cancels = cancel;
-    //           return Container();
-    //           // return getFilter();
-    //         },
-    //         builder: (_, show) {
-    //           return SizedBox(
-    //             width: (MediaQuery.of(context).size.width - 32) / 3,
-    //             child: GestureDetector(
-    //               onTap: () {
-    //                 show();
-    //                 // _bonusController.currentIndex = index;
-    //               },
-    //               child: Row(
-    //                 mainAxisAlignment: MainAxisAlignment.center,
-    //                 children: [
-    //                   Flexible(
-    //                     child: DSText(
-    //                       data: _promoteController.filterList[index]["dataList"]
-    //                               [_promoteController.filterList[index]
-    //                                   ["index"]]["value"]
-    //                           .toString(),
-    //                       overflow: TextOverflow.ellipsis,
-    //                     ),
-    //                   ),
-    //                   const Icon(
-    //                     Icons.arrow_drop_down_outlined,
-    //                   ),
-    //                 ],
-    //               ),
-    //             ),
-    //           );
-    //         },
-    //         activeBuilder: (_, show) {
-    //           return SizedBox(
-    //             width: (MediaQuery.of(context).size.width - 32) / 3,
-    //             child: GestureDetector(
-    //               onTap: () {
-    //                 show();
-    //                 // _bonusController.currentIndex = index;
-    //               },
-    //               child: Row(
-    //                 mainAxisAlignment: MainAxisAlignment.center,
-    //                 children: [
-    //                   Flexible(
-    //                     child: DSText(
-    //                       data: _promoteController.filterList[index]["dataList"]
-    //                               [_promoteController.filterList[index]
-    //                                   ["index"]]["value"]
-    //                           .toString(),
-    //                       overflow: TextOverflow.ellipsis,
-    //                     ),
-    //                   ),
-    //                   const Icon(
-    //                     Icons.arrow_drop_up,
-    //                   ),
-    //                 ],
-    //               ),
-    //             ),
-    //           );
-    //         },
-    //       ),
-    //     );
-    //   },
-    // ).toList();
-    //
-    // return listView;
     return DSDropdownMenuTheme.merge(
       data: DSDropdownMenuThemeData(
         dropdownMenuBackgroundColor: Colors.transparent,
@@ -558,12 +631,17 @@ class _ManagePageState extends State<ManagePage>
               children: [
                 Expanded(
                   child: SingleChildScrollView(
-                    child: Column(
-                      children: List.generate(100, (index) {
-                        return DSText(
-                          data: "$index",
-                        );
-                      }),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: DSCommonStyles.spacingSm,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          getDateTime(),
+                          getFilter(),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -572,31 +650,43 @@ class _ManagePageState extends State<ManagePage>
                   child: Row(
                     children: [
                       Expanded(
-                        child: Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            border: Border(
-                              top: BorderSide(color: DSColors.color_E5),
+                        child: DSTouchable(
+                          onPress: () {
+                            _promoteController.handleReset();
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              border: Border(
+                                top: BorderSide(color: DSColors.color_E5),
+                              ),
                             ),
-                          ),
-                          child: DSText(
-                            data: "重置",
+                            child: const DSText(
+                              data: "重置",
+                            ),
                           ),
                         ),
                       ),
                       Expanded(
-                        child: Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: Colors.blue,
-                            border: Border(
-                              top: BorderSide(color: Colors.blue),
+                        child: DSTouchable(
+                          onPress: () {
+                            if (cancels != null) {
+                              cancels!();
+                            }
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(
+                              color: Colors.blue,
+                              border: Border(
+                                top: BorderSide(color: Colors.blue),
+                              ),
                             ),
-                          ),
-                          child: DSText(
-                            data: "完成",
-                            style: TextStyle(
-                              color: Colors.white,
+                            child: const DSText(
+                              data: "完成",
+                              style: TextStyle(
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
@@ -611,20 +701,27 @@ class _ManagePageState extends State<ManagePage>
         },
         builder: (_, show) {
           return GestureDetector(
-            onTap: () {
+            onTap: () async {
+              // print(
+              //     'print 16:15: ${MediaQuery.of(context).padding.top + kToolbarHeight}');
+              // final double appBarHeight =
+              //     MediaQuery.of(context).padding.top + kToolbarHeight;
+              // final renderBox =
+              //     _filterMenu.currentContext!.findRenderObject() as RenderBox;
+              // print('print 16:18: ${renderBox.localToGlobal(Offset.zero).dy}');
+              // print('print 16:23: ${renderBox.globalToLocal(Offset.zero)}');
+
               if (_globalKey.currentContext!.size!.height != 0) {
-                _scrollController.animateTo(
+                await _scrollController.animateTo(
                   _globalKey.currentContext!.size!.height,
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeIn,
                 );
-              }
-              final RenderBox dropDownItemRenderBox =
-                  _globalKey1.currentContext!.findRenderObject() as RenderBox;
 
-              final offset = dropDownItemRenderBox.localToGlobal(Offset.zero);
-              print('print 15:34: ${offset}');
-              show();
+                Future.delayed(const Duration(milliseconds: 100), () {
+                  show();
+                });
+              }
             },
             child: Container(
               color: Colors.white,
@@ -665,13 +762,17 @@ class _ManagePageState extends State<ManagePage>
                       ),
                       Row(
                         children: [
-                          DSText(
-                            data: "起始日期",
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: DSColors.black9,
-                            ),
-                          ),
+                          Obx(() {
+                            return DSText(
+                              data: _promoteController.startDT.isEmpty
+                                  ? "起始日期"
+                                  : _promoteController.startDT,
+                              style: TextStyle(
+                                color: DSColors.black9,
+                                fontSize: 12,
+                              ),
+                            );
+                          }),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 5),
                             child: DSText(
@@ -679,16 +780,21 @@ class _ManagePageState extends State<ManagePage>
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: DSColors.black9,
+                                fontSize: 12,
                               ),
                             ),
                           ),
-                          DSText(
-                            data: "结束日期",
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: DSColors.black9,
-                            ),
-                          ),
+                          Obx(() {
+                            return DSText(
+                              data: _promoteController.endDT.isEmpty
+                                  ? "结束日期"
+                                  : _promoteController.endDT,
+                              style: TextStyle(
+                                color: DSColors.black9,
+                                fontSize: 12,
+                              ),
+                            );
+                          }),
                         ],
                       ),
                     ],
@@ -716,13 +822,13 @@ class _ManagePageState extends State<ManagePage>
         activeBuilder: (_, show) {
           return GestureDetector(
             onTap: () {
-              if (_globalKey.currentContext!.size!.height != 0) {
-                _scrollController.animateTo(
-                  _globalKey.currentContext!.size!.height,
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeIn,
-                );
-              }
+              // if (_globalKey.currentContext!.size!.height != 0) {
+              //   _scrollController.animateTo(
+              //     _globalKey.currentContext!.size!.height,
+              //     duration: const Duration(milliseconds: 300),
+              //     curve: Curves.easeIn,
+              //   );
+              // }
               show();
             },
             child: SizedBox(
@@ -762,13 +868,17 @@ class _ManagePageState extends State<ManagePage>
                       ),
                       Row(
                         children: [
-                          DSText(
-                            data: "起始日期",
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: DSColors.black9,
-                            ),
-                          ),
+                          Obx(() {
+                            return DSText(
+                              data: _promoteController.startDT.isEmpty
+                                  ? "起始日期"
+                                  : _promoteController.startDT,
+                              style: TextStyle(
+                                color: DSColors.black9,
+                                fontSize: 12,
+                              ),
+                            );
+                          }),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 5),
                             child: DSText(
@@ -776,18 +886,51 @@ class _ManagePageState extends State<ManagePage>
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: DSColors.black9,
+                                fontSize: 12,
                               ),
                             ),
                           ),
-                          DSText(
-                            data: "结束日期",
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: DSColors.black9,
-                            ),
-                          ),
+                          Obx(() {
+                            return DSText(
+                              data: _promoteController.endDT.isEmpty
+                                  ? "结束日期"
+                                  : _promoteController.endDT,
+                              style: TextStyle(
+                                color: DSColors.black9,
+                                fontSize: 12,
+                              ),
+                            );
+                          }),
                         ],
                       ),
+                      // Row(
+                      //   children: [
+                      //     DSText(
+                      //       data: "起始日期",
+                      //       overflow: TextOverflow.ellipsis,
+                      //       style: TextStyle(
+                      //         color: DSColors.black9,
+                      //       ),
+                      //     ),
+                      //     Padding(
+                      //       padding: const EdgeInsets.symmetric(horizontal: 5),
+                      //       child: DSText(
+                      //         data: "至",
+                      //         overflow: TextOverflow.ellipsis,
+                      //         style: TextStyle(
+                      //           color: DSColors.black9,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //     DSText(
+                      //       data: "结束日期",
+                      //       overflow: TextOverflow.ellipsis,
+                      //       style: TextStyle(
+                      //         color: DSColors.black9,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
                   Row(
@@ -869,8 +1012,9 @@ class _ManagePageState extends State<ManagePage>
         ],
       ),
       body: EasyRefresh(
-        onRefresh: () async {},
-        onLoad: () async {},
+        onRefresh: _promoteController.refreshs,
+        onLoad: _promoteController.getData,
+        controller: _promoteController.easyRefreshController,
         child: CustomScrollView(
           controller: _scrollController,
           slivers: <Widget>[
@@ -888,7 +1032,7 @@ class _ManagePageState extends State<ManagePage>
               pinned: true,
               delegate: CustomSliverDelegate(
                 child: Container(
-                  key: _globalKey1,
+                  key: _filterMenu,
                   width: MediaQuery.of(context).size.width,
                   height: 50,
                   color: Colors.white,

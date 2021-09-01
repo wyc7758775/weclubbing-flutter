@@ -262,7 +262,19 @@ class _CertificationPageState extends State<CertificationPage> {
                 _certificationController.license = "";
               },
               onUploadPress: () {
-                CameraPage.normal(context: context);
+                CameraPage.normal(
+                  context: context,
+                  callback: (v) {
+                    if (v.isNotEmpty) {
+                      _certificationController.handleOssUpload(entityList: v);
+                      // for (final AssetEntity entity in v) {
+                      //   entity.originFile.then((value) {
+                      //     print('print 10:02: ${value}');
+                      //   });
+                      // }
+                    }
+                  },
+                );
               },
             );
           }),
