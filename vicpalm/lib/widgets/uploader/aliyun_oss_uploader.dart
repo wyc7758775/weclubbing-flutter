@@ -28,6 +28,13 @@ part 'aliyun_oss_uploader_props.dart';
 
 const _uuid = Uuid();
 
+/// 预览、删除回调函数类型
+typedef AliyunOssUploadPressCallback = void Function(
+    DSUploaderItem value, int index);
+
+/// 预览、删除回调函数类型
+typedef AliyunOssUploadRemoveCallback = void Function(DSUploaderItem value);
+
 /// 改变回调函数类型
 typedef AliyunOssUploadChangeCallback = void Function(
     List<DSUploaderItem> value);
@@ -39,6 +46,8 @@ class AliyunOssUploader extends HookWidget {
     Key? key,
     this.controller,
     this.props = const DSUploaderProps(value: []),
+    this.onPress,
+    this.onRemove,
     this.onChange,
     this.uploaderThemeData,
   }) : super(key: key);
@@ -48,6 +57,12 @@ class AliyunOssUploader extends HookWidget {
 
   /// 参数
   final DSUploaderProps props;
+
+  /// 预览回调
+  final AliyunOssUploadPressCallback? onPress;
+
+  /// 删除回调
+  final AliyunOssUploadRemoveCallback? onRemove;
 
   /// 改变回调
   final AliyunOssUploadChangeCallback? onChange;
@@ -85,6 +100,8 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
     Key? key,
     required this.controller,
     required this.props,
+    this.onPress,
+    this.onRemove,
     this.onChange,
   }) : super(key: key);
 
@@ -93,6 +110,12 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
 
   /// 参数
   final DSUploaderProps props;
+
+  /// 预览回调
+  final AliyunOssUploadPressCallback? onPress;
+
+  /// 删除回调
+  final AliyunOssUploadRemoveCallback? onRemove;
 
   /// 改变回调
   final AliyunOssUploadChangeCallback? onChange;
@@ -127,11 +150,13 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
   }
 
   void _handleRemove(DSUploaderItem item, int index) {
-    controller.removeByIndex(index);
+    final _item = controller.removeByIndex(index);
     props.onDelete?.call(item, index);
+    onRemove?.call(_item);
   }
 
   void _handlePreview(DSUploaderItem item, int index) {
     props.onPreview?.call(item, index);
+    onPress?.call(item, index);
   }
 }
