@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/live_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_tab_first_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -213,7 +214,7 @@ class _HomeTabPageState extends State<HomeTabPage>
           if (i == 0) {
             Get.toNamed<dynamic>(GoodsPageKeys.goodsRecommend);
           } else if (i == 1) {
-            Get.toNamed<dynamic>(UserPageKeys.browseRecordsPage);
+            Get.toNamed<dynamic>(GoodsManagePageKeys.businessIndustry);
           } else if (i == 2) {
             Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
           }
