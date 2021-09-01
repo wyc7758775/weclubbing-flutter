@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/8/16 17:23
@@ -21,6 +22,9 @@ class PromoteController extends GetxController with PromoteService {
   /// 用户id
   final userId = Get.find<UserController>().userId;
 
+  /// 刷新控制器
+  EasyRefreshController easyRefreshController = EasyRefreshController();
+
   /// 初始化
   @override
   void onInit() {
@@ -34,16 +38,17 @@ class PromoteController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
-    // if (info["currentIndex"] != null &&
-    //     (int.parse(info["currentIndex"]!)) == 0) {
-    //   getSettlementSums();
-    //   getCertification();
-    // } else {
-    //   getManageAllDatas();
-    // }
-    getSettlementSums();
-    getCertification();
-    getManageAllDatas();
+    if (info["currentIndex"] != null &&
+        (int.parse(info["currentIndex"]!)) == 0) {
+      getSettlementSums();
+      getCertification();
+    } else {
+      getManageAllDatas();
+    }
+    // getSettlementSums();
+    // getCertification();
+    // getManageAllDatas();
+    await getData(isRefresh: true);
   }
 
   /// 下标
@@ -139,49 +144,76 @@ class PromoteController extends GetxController with PromoteService {
     _isShowFilterBar(value);
   }
 
+  /// 筛选开始时间
+  final _startDT = "".obs;
+
+  /// 获取筛选开始时间
+  String get startDT => _startDT.value;
+
+  /// 设置开始时间
+  set startDT(String value) {
+    _startDT(value);
+  }
+
+  /// 筛选筛选结束时间
+  final _endDT = "".obs;
+
+  /// 获取筛选结束时间
+  String get endDT => _endDT.value;
+
+  /// 设置筛选结束时间
+  set endDT(String value) {
+    _endDT(value);
+  }
+
+  /// 筛选是否已经更改
+  final _isFilterChange = false.obs;
+
+  /// 获取筛选是否已经更改
+  bool get isFilterChange => _isFilterChange.value;
+
+  /// 设置筛选是否已经更改
+  set isFilterChange(bool value) {
+    _isFilterChange(value);
+  }
+
   /// 筛选类型
   final filterList = <dynamic>[
     {
       "dataList": [
         {
-          "value": "全部奖励金",
+          "value": "",
           "params": "",
         },
-        {
-          "value": "限时奖励金",
-          "params": "-1",
-        },
-        {
-          "value": "已获得",
-          "params": "1",
-        },
-        {
-          "value": "已过期",
-          "params": "0",
-        }
       ],
-      "index": 0,
-      "hint": "选择分润状态"
+      "index": -1,
+      "title": "推广的城市"
     },
     {
       "dataList": [
         {
-          "value": "开始时间",
-          "params": "timeST",
-        },
-        {
-          "value": "获得时间",
-          "params": "timeIT",
-        },
-        {
-          "value": "过期时间",
-          "params": "timeET",
+          "value": "",
+          "params": "",
         },
       ],
-      "index": 0,
-      "hint": "选择时间类型"
+      "index": -1,
+      "title": "推广的分类"
     }
-  ];
+  ].obs;
+
+  /// 处理重置
+  void handleReset() {
+    for (int i = 0; i < filterList.length; i++) {
+      filterList[i]["index"] = -1;
+      filterList.assignAll(filterList.toList());
+    }
+  }
+
+  /// 修改数组下标
+  void changeFilterTitle(int index, int sort) {
+    filterList[index]["index"] = sort;
+    filterList.assignAll(filterList.toList());
+  }
 
   /// 获取认证数据
   Future<void> getCertification() async {
@@ -241,11 +273,37 @@ class PromoteController extends GetxController with PromoteService {
       return;
     }
 
+    final List<Map<String, String>> cityList = [];
+    final List<Map<String, String>> tagList = [];
+
     try {
       final result = await getManageAllData(userId: userId!);
 
       if (result != null) {
         _manageAllData(result);
+
+        /// 推广的城市
+        if (result.promoterRelationCityList != null) {
+          final Map<String, String> cityMap = {};
+          result.promoterRelationCityList?.map((e) {
+            cityMap["value"] = e.name!;
+            cityMap["params"] = e.id!;
+          }).toList();
+          cityList.add(cityMap);
+        }
+
+        /// 推广分类
+        if (result.promoterRelationTagList != null) {
+          final Map<String, String> tagMap = {};
+          result.promoterRelationTagList?.map((e) {
+            tagMap["value"] = e.name!;
+            tagMap["params"] = e.code!;
+          }).toList();
+          tagList.add(tagMap);
+        }
+        filterList[0]["dataList"] = cityList;
+        filterList[1]["dataList"] = tagList;
+        filterList.assignAll(filterList.toList());
       }
     } catch (error, stackTrace) {
       Logger().debug(

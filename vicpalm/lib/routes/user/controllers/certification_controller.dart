@@ -5,6 +5,8 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
+import 'package:photo_manager/photo_manager.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
@@ -25,6 +27,10 @@ class CertificationController extends GetxController with PromoteService {
   Future<void> init() async {
     getCertLists();
   }
+
+  /// 阿里云控制器
+  final AliyunOssUploaderController _aliyunOssUploaderController =
+      AliyunOssUploaderController();
 
   /// ----------
   /// 营业执照
@@ -415,5 +421,30 @@ class CertificationController extends GetxController with PromoteService {
     }
 
     return false;
+  }
+
+  /// 处理阿里云上传
+  void handleOssUpload({required List<AssetEntity> entityList}) async {
+    final _list = <AliyunOssUploadItem>[];
+    if (entityList.isNotEmpty) {
+      for (final AssetEntity entity in entityList) {
+        await entity.originFile.then((value) {
+          _list.add(
+            AliyunOssUploadItem(
+              bucketName: 'weclubbing',
+              objectKey: value!.path.split('/').last,
+              asset: entity,
+            ),
+          );
+        });
+      }
+    }
+    _aliyunOssUploaderController.addAll(_list);
+  }
+
+  @override
+  void dispose() {
+    _aliyunOssUploaderController.dispose();
+    super.dispose();
   }
 }
