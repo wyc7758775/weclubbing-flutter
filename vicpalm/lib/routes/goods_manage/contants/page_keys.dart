@@ -22,4 +22,17 @@ class GoodsManagePageKeys {
 
   /// 经营行业
   static const String businessIndustry = "/businessIndustry";
+
+  /// 代理管理
+  /// 代理列表
+  static const String delegateManageList = "/delegateManageList";
+
+  /// 货源待编辑
+  static const String goodsSourceEdit = "/goodsSourceEdit";
+
+  /// 货源编辑详情
+  static const String goodsSourceDetails = "/goodsSourceDetails";
+
+  /// 货源玩法
+  static const String goodsSourcePlay = "/goodsSourcePlay";
 }

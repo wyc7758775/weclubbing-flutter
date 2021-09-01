@@ -193,4 +193,23 @@ class ProfitController extends GetxController with UserService, ProfitService {
         startTime: startTime,
         endTime: endTime);
   }
+
+  // Future<bool> submitIdConfirm({String name,String url,List<String> urls,String validST,String validET}) async{
+  //
+  //   final result = await saveCert(
+  //     name: '韦全蛋',
+  //     url: '123456789012345678',
+  //     urls: [
+  //       CardCommon.longImage,
+  //       CardCommon.squareImage,
+  //     ],
+  //     validST: '2016-10-21',
+  //     validET: '2026-10-21',
+  //   );
+  //   if(result.success){
+  //     return true;
+  //   }else{
+  //     DSToast.show(text: result.message);
+  //   }
+  // }
 }

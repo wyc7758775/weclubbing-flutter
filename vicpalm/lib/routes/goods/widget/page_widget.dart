@@ -104,7 +104,7 @@ class PageWidget extends StatelessWidget {
                 ? AppBar(
                     elevation: 0,
                     automaticallyImplyLeading: false,
-                    backgroundColor: appBarColor ?? DSColors.primaryColor,
+                    backgroundColor: appBarColor ?? DSColors.white,
                     // Theme.of(context).appBarTheme.backgroundColor,
                     brightness: brightness ??
                         ((Theme.of(context).brightness != Brightness.dark)

@@ -109,7 +109,7 @@ class _BusinessIndustryState extends State<BusinessIndustry> {
   Widget build(BuildContext context) {
     if (secondWidth == 0) {
       secondWidth =
-          ((MediaQuery.of(context).size.width - 28 - 1) / 3 * 2 - 6) / 2;
+          ((MediaQuery.of(context).size.width - 28 - 1) / 4 * 3 - 6) / 2;
 
       maxMainCount = (MediaQuery.of(context).size.height -
               kToolbarHeight -
@@ -127,7 +127,7 @@ class _BusinessIndustryState extends State<BusinessIndustry> {
           children: [
             Expanded(child: getMainLevel()),
             const SizedBox(width: 14),
-            Expanded(flex: 2, child: getSecondLevel()),
+            Expanded(flex: 3, child: getSecondLevel()),
             const SizedBox(width: 14),
           ],
         ));
