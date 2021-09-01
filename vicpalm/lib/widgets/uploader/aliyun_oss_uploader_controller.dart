@@ -4,7 +4,7 @@ part of 'aliyun_oss_uploader.dart';
 
 /// 上传回调函数类型
 typedef AliyunOssUploaderUploadCallback = void Function(
-    AliyunOssUploadItem? value);
+    AliyunOssUploadItem value);
 
 /// 控制器
 class AliyunOssUploaderController extends GetxController
@@ -40,6 +40,9 @@ class AliyunOssUploaderController extends GetxController
   /// 数据源
   List<AliyunOssUploadItem> get value => _value.value;
   final _value = <AliyunOssUploadItem>[].obs;
+
+  /// 唯一id
+  final _uuid = const Uuid().v4;
 
   /// 总数
   int maxCount = 0;
@@ -267,8 +270,20 @@ class AliyunOssUploaderController extends GetxController
     }
   }
 
+  /// 通过uploadId设置上传完成后阿里云链接
+  AliyunOssUploadItem? setUploadSuccessByUploadId(
+      String uploadId, String remoteUrl) {
+    final index = _value.indexWhere((element) => element.uploadId == uploadId);
+    if (index >= 0) {
+      final item = _value[index]
+          .copyWith(url: remoteUrl, status: DSUploaderStatus.successed);
+      _value[index] = item;
+      return item;
+    }
+  }
+
   /// 通过uploadId设置上传状态
-  AliyunOssUploadItem? setUploadStatusById(
+  AliyunOssUploadItem? setUploadStatusByUploadId(
       String uploadId, DSUploaderStatus status) {
     final index = _value.indexWhere((element) => element.uploadId == uploadId);
     if (index >= 0) {
@@ -279,7 +294,8 @@ class AliyunOssUploaderController extends GetxController
   }
 
   /// 通过uploadId设置上传进度
-  AliyunOssUploadItem? setUploadProgressById(String uploadId, double progress) {
+  AliyunOssUploadItem? setUploadProgressByUploadId(
+      String uploadId, double progress) {
     final index = _value.indexWhere((element) => element.uploadId == uploadId);
     if (index >= 0) {
       final item = _value[index].copyWith(progress: progress);
@@ -306,7 +322,7 @@ class AliyunOssUploaderController extends GetxController
               filePath: _item.path!,
             ),
           );
-          setUploadStatusById(_item.uploadId, DSUploaderStatus.uploading);
+          setUploadStatusByUploadId(_item.uploadId, DSUploaderStatus.uploading);
         } catch (_) {}
       }
     }
@@ -315,26 +331,58 @@ class AliyunOssUploaderController extends GetxController
   /// 上传错误回调
   @override
   void onUploadError(AliyunOssError error) {
-    if (error.uploadId != null) {
+    if (error.uploadId != null &&
+        value.firstWhereOrNull((e) => e.uploadId == error.uploadId!) != null) {
       final _item =
-          setUploadStatusById(error.uploadId!, DSUploaderStatus.failed);
-      onAliyunUploadError?.call(_item);
+          setUploadStatusByUploadId(error.uploadId!, DSUploaderStatus.failed);
+      if (_item != null) {
+        onAliyunUploadError?.call(_item);
+      }
     }
   }
 
   /// 上传成功回调
   @override
   void onUploadSuccess(AliyunOssOnUploadedResponse data) {
-    final _item =
-        setUploadStatusById(data.uploadId, DSUploaderStatus.successed);
-    onAliyunUploadSuccess?.call(_item);
+    if (data.remoteUrl != null) {
+      final _item = setUploadSuccessByUploadId(data.uploadId, data.remoteUrl!);
+      if (_item != null) {
+        onAliyunUploadSuccess?.call(_item);
+      }
+    }
   }
 
   /// 上传中回调
   @override
   void onUploading(AliyunOssOnUploadingResponse data) {
-    final _item = setUploadProgressById(
+    final _item = setUploadProgressByUploadId(
         data.uploadId, data.totalByteSent / data.totalBytesExpectedToSend);
-    onAliyunUploading?.call(_item);
+    if (_item != null) {
+      onAliyunUploading?.call(_item);
+    }
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other.runtimeType != runtimeType) {
+      return false;
+    }
+    return other is AliyunOssUploaderController && other._uuid == _uuid;
+  }
+
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[_uuid];
+    return hashList(values);
+  }
+
+  ///
+  @override
+  void dispose() {
+    super.dispose();
+    clear();
   }
 }

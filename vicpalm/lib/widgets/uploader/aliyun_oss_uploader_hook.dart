@@ -24,7 +24,7 @@ class _AliyunOssUploaderControllerTimeAliveState extends HookState<
   @override
   void initHook() {
     super.initHook();
-    _controller = Get.put<AliyunOssUploaderController>(
+    _controller ??= Get.put<AliyunOssUploaderController>(
       AliyunOssUploaderController(),
       tag: _tag,
     );
@@ -36,8 +36,9 @@ class _AliyunOssUploaderControllerTimeAliveState extends HookState<
   @override
   void dispose() {
     super.dispose();
-    _controller?.clear();
+    _controller?.dispose();
     _controller = null;
+    Get.delete<AliyunOssUploaderController>(tag: _tag);
   }
 
   @override
