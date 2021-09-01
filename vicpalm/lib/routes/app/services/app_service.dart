@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_oss_sts_response_entity.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:random_string/random_string.dart';
@@ -65,6 +66,13 @@ mixin AppService {
           GetConfigResponseData())
       .obs;
 
+  /// 配置
+  GetOssStsResponseData get ossSts => _ossSts.value;
+  final _ossSts = (const ApiClientResult<GetOssStsResponseData>()
+              .dataFromCache(cacheKey: AppCacheKeys.ossStsCacheKey) ??
+          GetOssStsResponseData())
+      .obs;
+
   /// 获取 rsa
   Future<bool> getAutoRsa() async {
     GetRsaResponseData? _data = rsa;
@@ -110,6 +118,28 @@ mixin AppService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getConfig',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 请求oss
+  Future<bool> getOssSts() async {
+    try {
+      // 从服务器获取
+      final _result = await _appRepository.getOssSts();
+      if (_result.isDataValid) {
+        // 更新
+        _ossSts(_result.data);
+        // 缓存
+        _result.toCache(cacheKey: AppCacheKeys.ossStsCacheKey);
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOssSts',
         error: error,
         stackTrace: stackTrace,
       );

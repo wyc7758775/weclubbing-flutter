@@ -4,8 +4,9 @@ part of 'aliyun_oss_uploader.dart';
 class AliyunOssUploadItem extends DSUploaderItem {
   /// 构造
   AliyunOssUploadItem({
-    required this.bucketName,
-    required this.objectKey,
+    String? bucketName,
+    this.objectKey = 'upload/temp',
+    this.uploadName,
     String? uploadId,
     String? url,
     String? path,
@@ -17,7 +18,9 @@ class AliyunOssUploadItem extends DSUploaderItem {
     double progress = 0,
     String? message,
     this.asset,
-  })  : uploadId = uploadId ?? _uuid.v4(),
+  })  : bucketName =
+            bucketName ?? Get.find<AppController>().ossSts.bucket ?? '',
+        uploadId = uploadId ?? _uuid.v4(),
         super(
           url: url,
           path: path,
@@ -31,16 +34,53 @@ class AliyunOssUploadItem extends DSUploaderItem {
         );
 
   /// 仓库名称
-  final String bucketName;
+  late String bucketName;
 
-  /// 仓库文件名称
+  /// 仓库目录
   final String objectKey;
+
+  /// 文件名
+  final String? uploadName;
 
   /// 上传唯一标识
   final String uploadId;
 
   /// 本地资源
   final AssetEntity? asset;
+
+  /// 获取上传路径，仓库名+文件名
+  String getUploadPath({bool useLocalFileName = false, String ext = 'tmp'}) {
+    String _uploadPath = '';
+    if (path == null) {
+      return _uploadPath;
+    }
+    final _localFileNameAndExt = path!.split('/').last;
+    final _localFileNameAndExtArr = _localFileNameAndExt.split('.');
+    final _localFileName = _localFileNameAndExtArr.first;
+    final _localFileExt = _localFileNameAndExtArr.last.toLowerCase();
+    final _ext = _localFileExt.isNotEmpty ? _localFileExt : ext;
+    if (useLocalFileName && _localFileNameAndExt.isNotEmpty) {
+      _uploadPath = '$objectKey/$_localFileName.$_ext';
+    } else {
+      final _timeStr = DateTime.now().format(format: 'yyyy/MM/dd/HH/mm/ss');
+      final _idStr = Get.find<UserController>().userId ?? randomAlphaNumeric(6);
+      final _nameStr = randomAlphaNumeric(6);
+      if (uploadName != null) {
+        if (uploadName!.split('/').last.contains('.')) {
+          _uploadPath = '$_timeStr/$uploadName';
+        }
+        _uploadPath = '$_timeStr/$uploadName.$_ext';
+      } else {
+        _uploadPath = '$_timeStr/${_idStr}_$_nameStr.$_ext';
+      }
+    }
+    _uploadPath = '$objectKey/$_uploadPath';
+    _uploadPath = _uploadPath.replaceAll('//', '/').replaceAll('..', '.');
+    if (_uploadPath.startsWith('/')) {
+      _uploadPath = _uploadPath.replaceFirst('/', '');
+    }
+    return _uploadPath;
+  }
 
   /// [DSUploaderItem] to [AliyunOssUploadItem]
   AliyunOssUploadItem.toAliyunOssUploadItem({
@@ -49,6 +89,7 @@ class AliyunOssUploadItem extends DSUploaderItem {
     this.asset,
   })  : bucketName = '',
         objectKey = '',
+        uploadName = '',
         uploadId = uploadId ?? _uuid.v4(),
         super(
           url: item.url,

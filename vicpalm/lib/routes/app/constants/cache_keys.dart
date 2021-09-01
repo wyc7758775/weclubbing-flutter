@@ -11,4 +11,7 @@ class AppCacheKeys {
 
   /// config缓存字段
   static const String configCacheKey = 'CONFIG_CACHE_KEY';
+
+  /// oss缓存字段
+  static const String ossStsCacheKey = 'OSS_STS_CACHE_KEY';
 }

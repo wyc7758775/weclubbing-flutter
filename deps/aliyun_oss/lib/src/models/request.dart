@@ -86,7 +86,8 @@ class AliyunOssInitRequest {
   final int timeoutIntervalForResource;
 
   /// 序列化为 [Map]
-  Map<String, dynamic> toJson() => <String, dynamic>{
+  Map<String, dynamic> toJson() =>
+      <String, dynamic>{
         'serverUrl': serverUrl,
         'endpoint': endpoint,
         'maxRetryCount': maxRetryCount,
@@ -118,7 +119,7 @@ class AliyunOssUploadRequest extends AliyunOssBaseRequest {
   /// 仓库名称
   final String bucketName;
 
-  /// 上传后的文件名称（及后缀）
+  /// 上传后的文件路径，目录+文件名称（及后缀）
   final String objectKey;
 
   /// 文件路径
@@ -166,7 +167,7 @@ class AliyunOssInitMultipartUploadRequest {
   /// 仓库名称
   final String bucketName;
 
-  /// 上传后的文件名称（及后缀）
+  /// 上传后的文件路径，目录+文件名称（及后缀）
   final String objectKey;
 
   /// 序列化为 [Map]
@@ -201,7 +202,7 @@ class AliyunOssMultipartUploadRequest extends AliyunOssBaseRequest {
   /// 仓库名称
   final String bucketName;
 
-  /// 上传后的文件名称（及后缀）
+  /// 上传后的文件路径，目录+文件名称（及后缀）
   final String objectKey;
 
   /// 文件路径
@@ -251,7 +252,7 @@ class AliyunOssAbortMultipartUploadRequest extends AliyunOssBaseRequest {
   /// 仓库名称
   final String bucketName;
 
-  /// 上传后的文件名称（及后缀）
+  /// 上传后的文件路径，目录+文件名称（及后缀）
   final String objectKey;
 
   /// 序列化为 [Map]
@@ -284,7 +285,7 @@ class AliyunOssListPartsRequest extends AliyunOssBaseRequest {
   /// 仓库名称
   final String bucketName;
 
-  /// 上传后的文件名称（及后缀）
+  /// 上传后的文件路径，目录+文件名称（及后缀）
   final String objectKey;
 
   /// 序列化为 [Map]

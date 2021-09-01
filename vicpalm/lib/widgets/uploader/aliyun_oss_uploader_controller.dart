@@ -3,6 +3,10 @@
 part of 'aliyun_oss_uploader.dart';
 
 /// 上传回调函数类型
+typedef AliyunOssUploaderRenameForObjectKey = String Function(
+    AliyunOssUploadItem value);
+
+/// 上传回调函数类型
 typedef AliyunOssUploaderUploadCallback = void Function(
     AliyunOssUploadItem value);
 
@@ -13,6 +17,7 @@ class AliyunOssUploaderController extends GetxController
   AliyunOssUploaderController({
     this.pickAssetsProps = const AliyunOssUploaderPickAssetsProps(),
     this.pickFromCameraProps = const AliyunOssUploaderPickFromCameraProps(),
+    this.uploadPath = 'upload/temp',
     this.renameForObjectKey,
     this.onAliyunUploadError,
     this.onAliyunUploadSuccess,
@@ -25,8 +30,11 @@ class AliyunOssUploaderController extends GetxController
   /// 拍照参数
   final AliyunOssUploaderPickFromCameraProps pickFromCameraProps;
 
-  /// 重命名文件名
-  final String Function(String path)? renameForObjectKey;
+  /// 上传目录，如upload/temp
+  final String uploadPath;
+
+  /// 重命名文件路径
+  final AliyunOssUploaderRenameForObjectKey? renameForObjectKey;
 
   /// 上传错误回调
   final AliyunOssUploaderUploadCallback? onAliyunUploadError;
@@ -187,10 +195,7 @@ class AliyunOssUploaderController extends GetxController
                   }
                   _list.add(_item ??
                       AliyunOssUploadItem(
-                        bucketName: 'weclubbing',
-                        objectKey: renameForObjectKey != null
-                            ? renameForObjectKey!(_value.path)
-                            : _value.path.split('/').last,
+                        objectKey: uploadPath,
                         data: _isImage || _isVideo ? _thumbData : null,
                         path: _value.path,
                         isImage: _isImage,
@@ -318,7 +323,9 @@ class AliyunOssUploaderController extends GetxController
             AliyunOssUploadRequest(
               uploadId: _item.uploadId,
               bucketName: _item.bucketName,
-              objectKey: _item.objectKey,
+              objectKey: renameForObjectKey != null
+                  ? renameForObjectKey!(_item)
+                  : _item.getUploadPath(),
               filePath: _item.path!,
             ),
           );
