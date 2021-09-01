@@ -118,7 +118,10 @@ class UserGripController {
         Get.toNamed<dynamic>(UserPageKeys.couponList);
         break;
       case '运费模板':
-         Get.toNamed<dynamic>(UserPageKeys.freightFemplatePage);
+        Get.toNamed<dynamic>(UserPageKeys.freightFemplatePage);
+        break;
+      case "代理管理":
+        Get.toNamed<dynamic>(GoodsManagePageKeys.delegateManageList);
         break;
       default:
     }
@@ -197,7 +200,7 @@ class UserGripController {
         text: "代理管理",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('沙雕');
+          _navRoutersPress('代理管理');
         },
       ),
       DSGridItem(
