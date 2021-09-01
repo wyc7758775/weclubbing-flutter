@@ -5,7 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/address_list_response.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
@@ -16,16 +16,16 @@ import 'package:weclubbing_storage/weclubbing_storage.dart';
 mixin AddressService {
   final _addressService = AddressRepository();
 
-  final _cityList = <CityEntity>[].obs;
+  final _cityList = <City>[].obs;
 
   /// 选择城市的城市列表
-  List<CityEntity> get cityList => _cityList.toList();
+  List<City> get cityList => _cityList.toList();
 
   /// 获取城市列表
   Future<bool> getCityList() async {
     try {
-      final _result = await _addressService.getCityList();
-      if (_result.isDataValid && _result.data!.isNotEmpty) {
+      final _result = await _addressService.getCityList(pcode: '01');
+      if (_result.result && _result.data != null) {
         _cityList.assignAll(_result.data!);
         cacheAdvertList(_result);
         return true;
@@ -37,12 +37,11 @@ mixin AddressService {
         stackTrace: stackTrace,
       );
     }
-
     return false;
   }
 
   /// 缓存城市列表
-  bool cacheAdvertList(ApiClientResult<List<CityEntity>> result) {
+  bool cacheAdvertList(ApiClientResult<List<City>> result) {
     try {
       return MMKVStorage()
           .setString(AddressCacheKeys.cityListCacheKey, json.encode(result));
@@ -57,13 +56,13 @@ mixin AddressService {
   }
 
   /// 获取缓存的选择城市城市列表
-  List<CityEntity>? getCachedCityList() {
-    ApiClientResult<List<CityEntity>>? _result;
+  List<City>? getCachedCityList() {
+    ApiClientResult<List<City>>? _result;
     try {
       final jsonString =
           MMKVStorage().getString(AddressCacheKeys.cityListCacheKey);
       if (jsonString != null) {
-        _result = ApiClientResult<List<CityEntity>>.fromJson(
+        _result = ApiClientResult<List<City>>.fromJson(
           json.decode(jsonString) as Map<String, dynamic>,
         );
       }

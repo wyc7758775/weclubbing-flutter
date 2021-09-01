@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/address_list_response.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/models/city_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
@@ -19,10 +19,6 @@ class AddressRepository extends _AddressApis {
 abstract class AddressApis {
   ///
   factory AddressApis(Dio dio) = _AddressApis;
-
-  /// 获取全国
-  @GET("/city/children")
-  Future<ApiClientResult<List<CityEntity>>> getCityList();
 
   ///  /order/customeraddress/list
 
@@ -119,4 +115,11 @@ abstract class AddressApis {
     //是否为默认地址  1是默认 0是不默认
     @Query("isDefault") String isDefault,
   );
+
+  /// 获取34省
+  @GET("/remote/city/list")
+  Future<ApiClientResult<List<City>>> getCityList({
+    // 省份编号
+    @Query("pcode") String? pcode,
+  });
 }
