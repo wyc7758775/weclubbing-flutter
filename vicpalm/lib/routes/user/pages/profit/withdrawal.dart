@@ -48,9 +48,6 @@ class Withdrawal extends GetView<ProfitController> {
     return PageWidget(
       titleLabel: "提现",
       backgroundColor: DSColors.white,
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
-      titleStyle: TextStyle(color: DSColors.black),
       body: Container(
         decoration: BoxDecoration(
             border:

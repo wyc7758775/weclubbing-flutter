@@ -12,7 +12,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 货源代理编辑
 @GetXRouteGetPage(
-    name: GoodsManagePageKeys.goodsSourceDetails,
+    name: GoodsManagePageKeys.goodsSourceEditDetails,
     binding: DelegateManageBinding)
 class GoodsSourceDetails extends StatefulWidget {
   ///
@@ -52,6 +52,12 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
+      titleLabel: "哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈",
+      body: Container(),
+    );
+
+    /*
+    return PageWidget(
         body: SafeArea(
       child: Container(
         padding:
@@ -75,6 +81,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
         ),
       ),
     ));
+
+     */
   }
 
   /// 分类

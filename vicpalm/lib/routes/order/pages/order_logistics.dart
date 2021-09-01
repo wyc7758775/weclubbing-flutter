@@ -21,9 +21,6 @@ class OrderLogistics extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: '订单物流',
-      leadingColor: DSColors.black,
-      titleStyle: TextStyle(color: DSColors.black),
-      appBarColor: DSColors.white,
       body: SingleChildScrollView(
           child: Column(
         children: <Widget>[

@@ -27,15 +27,8 @@ class MyProfit extends GetView<ProfitController> {
   Widget build(BuildContext context) {
     controller.onInit();
 
-    LocationManager().getLocation();
-
-    print(LocationManager().locationInfo);
-
     return PageWidget(
       titleLabel: "我的收益",
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(color: DSColors.black),
-      leadingColor: DSColors.black,
       body: SingleChildScrollView(
         child: Column(
           children: [

@@ -79,9 +79,6 @@ class UnExamineUnArrival extends GetView<ProfitController> {
   Widget build(BuildContext context) {
     getData(isRefresh: true);
     return PageWidget(
-      titleStyle: TextStyle(color: DSColors.black),
-      leadingColor: DSColors.black,
-      appBarColor: DSColors.white,
       titleLabel: type == 0 ? "未审核金额" : "未到账金额",
       body: _getBody(context, type),
     );

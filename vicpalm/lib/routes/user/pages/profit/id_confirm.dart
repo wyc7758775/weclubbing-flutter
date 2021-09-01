@@ -36,10 +36,7 @@ class IdConfirm extends GetView<ProfitController> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-      appBarColor: DSColors.white,
       titleLabel: "身份认证",
-      titleStyle: TextStyle(color: DSColors.black),
-      leadingColor: DSColors.black,
       body: SingleChildScrollView(
         child: Column(
           children: [getPicture(), getMessage(), getAction()],

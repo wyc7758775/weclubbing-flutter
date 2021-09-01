@@ -118,11 +118,8 @@ class _BusinessIndustryState extends State<BusinessIndustry> {
           mainHeight;
     }
     return PageWidget(
-        appBarColor: DSColors.white,
         backgroundColor: DSColors.white,
         titleLabel: "经营行业",
-        titleStyle: TextStyle(fontSize: 16, color: DSColors.black),
-        leadingColor: DSColors.black,
         body: Row(
           children: [
             Expanded(child: getMainLevel()),

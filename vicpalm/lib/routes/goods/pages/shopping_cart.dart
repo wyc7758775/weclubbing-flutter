@@ -43,10 +43,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
   Widget build(BuildContext context) {
     return PageWidget(
       backgroundColor: DSColors.black26,
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
       titleLabel: '购物车',
-      titleStyle: TextStyle(color: DSColors.black),
       action: [
         DSTouchable(
           onPress: () {

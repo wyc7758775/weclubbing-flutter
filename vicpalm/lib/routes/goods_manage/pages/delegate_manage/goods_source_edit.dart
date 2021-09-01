@@ -53,8 +53,6 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
   Widget build(BuildContext context) {
     return PageWidget(
         titleLabel: "货源待编辑",
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
         body: SafeArea(
           child: EasyRefresh(
             onLoad: getData,
@@ -241,5 +239,7 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
 
   void quiltDelegate(int index) {}
 
-  void toEdit(int index) {}
+  void toEdit(int index) {
+    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsSourceEditDetails);
+  }
 }

@@ -81,14 +81,7 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "企业银行卡",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
       backgroundColor: DSColors.color_F8,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: SizedBox(
         // color: Colors.red,
         child: Obx(() {

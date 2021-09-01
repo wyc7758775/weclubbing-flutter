@@ -77,7 +77,8 @@ class _GoodsRecommendState extends State<GoodsRecommend>
       child: Container(
         height: 45 + MediaQuery.of(context).padding.top,
         padding: EdgeInsets.only(
-            top: MediaQuery.of(context).padding.top, left: 15, right: 10),
+          top: MediaQuery.of(context).padding.top,
+        ),
         color: DSColors.primaryColor,
         child: Row(
           children: [

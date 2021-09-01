@@ -45,9 +45,6 @@ class _CouponListState extends State<CouponList>
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
-      titleStyle: TextStyle(color: DSColors.black),
       titleLabel: "优惠券",
       body: SafeArea(
         child: Column(

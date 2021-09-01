@@ -15,10 +15,7 @@ class WithdrawalResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        titleStyle: TextStyle(color: DSColors.black),
         titleLabel: "提现结果",
-        leadingColor: DSColors.black,
-        appBarColor: DSColors.white,
         backgroundColor: DSColors.white,
         onWillPop: () {
           Get.back<dynamic>();

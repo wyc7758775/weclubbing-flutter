@@ -21,9 +21,6 @@ class BankCardList extends GetView<BankCardController> {
     // controller.onInit();
     return PageWidget(
         titleLabel: "银行卡",
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
-        appBarColor: DSColors.white,
         body: SafeArea(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),

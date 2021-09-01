@@ -59,10 +59,7 @@ class _BankCardEditState extends State<BankCardEdit> {
   Widget build(BuildContext context) {
     return PageWidget(
         titleLabel: Get.arguments == null ? "添加银行卡" : "编辑银行卡",
-        appBarColor: DSColors.white,
-        leadingColor: DSColors.black,
         backgroundColor: DSColors.white,
-        titleStyle: TextStyle(color: DSColors.black),
         body: Container(
           padding: const EdgeInsets.only(left: 12),
           child: Column(
