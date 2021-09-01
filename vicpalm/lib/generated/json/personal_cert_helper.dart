@@ -47,6 +47,16 @@ personalCertFromJson(PersonalCert data, Map<String, dynamic> json) {
 				? int.tryParse(json['audit'])
 				: json['audit'].toInt();
 	}
+	if (json['validST'] != null) {
+		data.validST = json['validST'] is String
+				? int.tryParse(json['validST'])
+				: json['validST'].toInt();
+	}
+	if (json['validET'] != null) {
+		data.validET = json['validET'] is String
+				? int.tryParse(json['validET'])
+				: json['validET'].toInt();
+	}
 	return data;
 }
 
@@ -64,5 +74,7 @@ Map<String, dynamic> personalCertToJson(PersonalCert entity) {
 	data['operatorId'] = entity.operatorId;
 	data['operatorTime'] = entity.operatorTime;
 	data['audit'] = entity.audit;
+	data['validST'] = entity.validST;
+	data['validET'] = entity.validET;
 	return data;
 }

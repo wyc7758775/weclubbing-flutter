@@ -1,9 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/8/16 17:23
 /// 说明: 我的推广-控制器
@@ -14,21 +18,32 @@ class PromoteController extends GetxController with PromoteService {
   ///
   final info = (Get.arguments as Map<String, String>).obs;
 
+  /// 用户id
+  final userId = Get.find<UserController>().userId;
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-    init();
 
     if (info["currentIndex"] != null) {
       _currentIndex(int.parse(info["currentIndex"]!));
     }
+    init();
   }
 
   /// 初始化控制器
   Future<void> init() async {
+    // if (info["currentIndex"] != null &&
+    //     (int.parse(info["currentIndex"]!)) == 0) {
+    //   getSettlementSums();
+    //   getCertification();
+    // } else {
+    //   getManageAllDatas();
+    // }
     getSettlementSums();
     getCertification();
+    getManageAllDatas();
   }
 
   /// 下标
@@ -90,6 +105,84 @@ class PromoteController extends GetxController with PromoteService {
     _merchantBankCard(value);
   }
 
+  /// 推广管理总数据
+  final _manageAllData = GetManageAllDataResponseEntity().obs;
+
+  /// 获取推广管理总数据
+  GetManageAllDataResponseEntity get manageAllData => _manageAllData.value;
+
+  /// 设置推广管理总数据
+  set manageAllData(GetManageAllDataResponseEntity value) {
+    _manageAllData(value);
+  }
+
+  /// 用户推广企业列表
+  final _merchantList = <GetPromoterRelationMerchantListResponseData>[].obs;
+
+  /// 获取用户推广企业列表
+  List<GetPromoterRelationMerchantListResponseData> get merchantList =>
+      _merchantList;
+
+  /// 设置用户推广企业列表
+  set merchantList(List<GetPromoterRelationMerchantListResponseData> value) {
+    _merchantList(value);
+  }
+
+  /// 是否显示筛选栏
+  final _isShowFilterBar = false.obs;
+
+  /// 获取是否显示筛选栏
+  bool get isShowFilterBar => _isShowFilterBar.value;
+
+  /// 设置是否显示筛选栏
+  set isShowFilterBar(bool value) {
+    _isShowFilterBar(value);
+  }
+
+  /// 筛选类型
+  final filterList = <dynamic>[
+    {
+      "dataList": [
+        {
+          "value": "全部奖励金",
+          "params": "",
+        },
+        {
+          "value": "限时奖励金",
+          "params": "-1",
+        },
+        {
+          "value": "已获得",
+          "params": "1",
+        },
+        {
+          "value": "已过期",
+          "params": "0",
+        }
+      ],
+      "index": 0,
+      "hint": "选择分润状态"
+    },
+    {
+      "dataList": [
+        {
+          "value": "开始时间",
+          "params": "timeST",
+        },
+        {
+          "value": "获得时间",
+          "params": "timeIT",
+        },
+        {
+          "value": "过期时间",
+          "params": "timeET",
+        },
+      ],
+      "index": 0,
+      "hint": "选择时间类型"
+    }
+  ];
+
   /// 获取认证数据
   Future<void> getCertification() async {
     try {
@@ -139,5 +232,60 @@ class PromoteController extends GetxController with PromoteService {
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 获取管理总数据
+  Future<void> getManageAllDatas() async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+
+    try {
+      final result = await getManageAllData(userId: userId!);
+
+      if (result != null) {
+        _manageAllData(result);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getManageAllDatas',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 页码
+  int pageIndex = 1;
+
+  /// 刷新
+  Future<bool> refreshs() async {
+    await getData(isRefresh: true);
+    _merchantList.clear();
+    return true;
+  }
+
+  /// 获取用户推广企业列表
+  Future<void> getData({bool isRefresh = false}) async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+    if (isRefresh) {
+      pageIndex = 1;
+    } else {
+      pageIndex++;
+    }
+
+    getPromoterRelationMerchantList(
+      limit: 20,
+      skip: 0,
+      userId: userId!,
+    ).then((value) {
+      if (value != null) {
+        _merchantList.addAll(value);
+      }
+    });
   }
 }

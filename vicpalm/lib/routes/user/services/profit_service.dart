@@ -405,7 +405,7 @@ mixin ProfitService {
                 index: index ?? 1,
                 limit: limit ?? 10,
                 startTime: startTime,
-                endTime: endTime,
+                endTime: endTime ?? DateTime.now().toString().substring(0, 19),
                 relationType: "relation_type_customer_order",
                 type: "type_refund",
                 statuses: "['1','2','3','4']");
@@ -438,7 +438,7 @@ mixin ProfitService {
           {
             _result = await _profitRepository.getSum(
                 startTime: startTime,
-                endTime: endTime,
+                endTime: endTime ?? DateTime.now().toString().substring(0, 19),
                 types: "['type_pay','type_income','type_refund']");
           }
           break;

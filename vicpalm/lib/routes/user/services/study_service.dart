@@ -29,13 +29,16 @@ mixin StudyService {
     int? pageIndex,
     int? pageLimit,
     int? pid,
+    String? tag,
   }) async {
+    print('$pid$tag');
     late ApiClientResult<RecommendList> _result;
     try {
       _result = await _studyRepository.getRecommendList(
         index: pageIndex,
         limit: pageLimit,
         pid: pid,
+        tag: tag,
       );
     } catch (e) {
       Logger().debug(e.toString());

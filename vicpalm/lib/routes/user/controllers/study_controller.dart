@@ -38,6 +38,17 @@ class StudyController extends GetxController with StudyService {
     _pageIndex(val);
   }
 
+  /// 分类
+  final _tagList = ['全部'].obs;
+
+  /// 分类
+  List<String> get tagList => _tagList;
+
+  /// 分类
+  set tagList(List<String> val) {
+    _tagList(val);
+  }
+
   /// 初始化数据
   @override
   void onInit() {
@@ -52,6 +63,24 @@ class StudyController extends GetxController with StudyService {
     if (_result.xList != null) {
       recommendList.clear();
       recommendList.addAll(_result.xList!);
+      _tagList.addAll(studyResponse[2].tagList ?? []);
     }
+  }
+
+  /// 加载数据
+  Future<void> upData(int typeIndex) async {
+    print('aaaaa $pageIndex');
+    final _result = await getRecommendList(
+        pageIndex: pageIndex,
+        pageLimit: 10,
+        tag: typeIndex == 0 ? '' : tagList[typeIndex],
+        pid: int.parse(studyResponse[2].id ?? ''));
+    if (_result.xList != null) {
+      if (pageIndex == 1) {
+        recommendList.clear();
+      }
+      recommendList.addAll(_result.xList!);
+    }
+    print(recommendList);
   }
 }

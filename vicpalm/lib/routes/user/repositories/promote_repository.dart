@@ -8,6 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_pag
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -24,6 +26,10 @@ class PromoteRepository extends _PromoteApis {
 abstract class PromoteApis {
   ///构造
   factory PromoteApis(Dio dio) = _PromoteApis;
+
+  /// ----------
+  /// 收益提现
+  /// ----------
 
   /// 用户验证
   @GET("/remote/personal/cert/find")
@@ -98,5 +104,71 @@ abstract class PromoteApis {
 
     /// 营业执照与对公银行卡
     @Query("licenseAndBank") required String licenseAndBank,
+  });
+
+  /// ----------
+  /// 推广管理
+  /// ----------
+
+  /// 获取我的个人代理信息
+  @GET("/remote/biz/user/agent/partner/mine/status")
+  Future<ApiClientResult<GetAgentPartnerStatusResponseData>>
+      getAgentPartnerStatus();
+
+  /// 获取获取推广人城市列表 测试: userId:99
+  @GET("/remote/biz/promoter/relation/user/city/list")
+  Future<ApiClientResult<List<GetPromoterRelationCityListResponseData>>>
+      getPromoterRelationCityList({
+    /// 用户id
+    @Query("userId") required String userId,
+  });
+
+  /// 获取用户统计信息 测试: userId:99
+  @GET("/remote/biz/promoter/relation/user/info")
+  Future<ApiClientResult<GetPromoterRelationUserInfoResponseData>>
+      getPromoterRelationUserInfo({
+    /// 用户id
+    @Query("userId") required String userId,
+  });
+
+  /// 获取用户推广企业列表 测试: userId:99
+  @GET("/remote/biz/promoter/relation/user/tag/list")
+  Future<ApiClientResult<List<GetPromoterRelationTagListResponseData>>>
+      getPromoterRelationTagList({
+    /// 用户id
+    @Query("userId") required String userId,
+  });
+
+  /// 获取用户已推广的分类 测试: userId:99
+  @GET("/remote/biz/promoter/relation/user/merchant/count")
+  Future<ApiClientResult> getPromoterRelationMerchantCount({
+    /// 用户id
+    @Query("userId") required String userId,
+  });
+
+  /// 获取用户推广企业列表 测试: userId:99
+  @GET("/remote/biz/promoter/relation/user/merchant/list")
+  Future<ApiClientResult<List<GetPromoterRelationMerchantListResponseData>>>
+      getPromoterRelationMerchantList({
+    /// 用户id
+    @Query("userId") required String userId,
+
+    /// 跳过多少条
+    @Query("skip") required int skip,
+
+    /// 每页多少条
+    @Query("limit") required int limit,
+
+    /// 开始时间20190801
+    @Query("startDT") String? startDT,
+
+    /// 结束时间20190801
+    @Query("endDT") String? endDT,
+
+    /// 城市id
+    @Query("merchantCityId") String? merchantCityId,
+
+    /// 行业编码
+    @Query("tagCode") String? tagCode,
   });
 }

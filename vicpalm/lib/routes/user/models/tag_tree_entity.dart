@@ -21,10 +21,10 @@ class TagTreeEntity with JsonConvert<TagTreeEntity> {
   int? sort;
 
   ///
-  // dynamic? icon;
+  String? icon;
 
   ///
-  // dynamic? icons;
+  List<TagTreeSubsSubsIcons>? icons;
 
   ///
   int? needAudited;

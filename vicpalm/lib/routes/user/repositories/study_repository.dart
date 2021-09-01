@@ -32,5 +32,7 @@ abstract class StudyApis {
     @Query("limit") int? limit,
     //  分类ID
     @Query("pid") int? pid,
+    //  筛选标签
+    @Query("tag") String? tag,
   });
 }
