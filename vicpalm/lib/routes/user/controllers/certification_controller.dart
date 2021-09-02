@@ -17,9 +17,6 @@ class CertificationController extends GetxController with PromoteService {
   /// 初始化
   CertificationController();
 
-  /// 阿里云控制器
-  late AliyunOssUploaderController _aliyunOssUploaderController;
-
   /// 初始化
   @override
   void onInit() {
@@ -29,17 +26,11 @@ class CertificationController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
-    _aliyunOssUploaderController = AliyunOssUploaderController(
-      onAliyunUploadSuccess: (success) {
-        if (success.url != null) {
-          _license(success.url);
-        }
-      },
-      onAliyunUploading: (value) {},
-    );
-    AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
     getCertLists();
   }
+
+  /// 营业执照上传进度
+  final licenseUpload = 0.0.obs;
 
   /// 营业执照
   final _license = "".obs;
@@ -432,34 +423,8 @@ class CertificationController extends GetxController with PromoteService {
     return false;
   }
 
-  /// 处理阿里云上传
-  void handleOssUpload({required List<AssetEntity> entityList}) async {
-    final _list = <AliyunOssUploaderItem>[];
-    if (entityList.isNotEmpty) {
-      for (final AssetEntity entity in entityList) {
-        await entity.originFile.then((value) {
-          _list.add(
-            AliyunOssUploaderItem(
-              bucketName: 'weclubbing',
-              // data: entity.thumbData,
-              path: value!.path,
-              // isImage: _isImage,
-              // isAudio: _isAudio,
-              // isVideo: _isVideo,
-              objectKey: value.path.split('/').last,
-              asset: entity,
-            ),
-          );
-        });
-      }
-    }
-    _aliyunOssUploaderController.addAll(_list);
-  }
-
   @override
   void dispose() {
-    AliyunOssUpload().removeUploadListener(_aliyunOssUploaderController);
-    _aliyunOssUploaderController.dispose();
     super.dispose();
   }
 }
