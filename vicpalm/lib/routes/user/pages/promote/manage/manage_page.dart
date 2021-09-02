@@ -4,16 +4,13 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/bonus_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_list_item.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -30,17 +27,25 @@ class ManagePage extends StatefulWidget {
 
 class _ManagePageState extends State<ManagePage>
     with SingleTickerProviderStateMixin {
+  /// 控制器
   final _promoteController = Get.find<PromoteController>();
-  final _bonusController = Get.put(BonusController());
 
+  /// tab列表配置
   final List<String> _incomeAndEnterpriseItemList = ["收入", "企业数"];
 
+  /// tab控制器
   late TabController _tabController;
 
+  ///
   final GlobalKey _globalKey = GlobalKey();
+
+  /// 筛选菜单key
   final GlobalKey _filterMenu = GlobalKey();
 
+  /// CustomScrollView控制器
   final ScrollController _scrollController = ScrollController();
+
+  /// 弹出筛选菜单关闭函数
   Future<void> Function()? cancels;
 
   @override
@@ -238,18 +243,88 @@ class _ManagePageState extends State<ManagePage>
 
   /// 收入
   Widget incomeView() {
-    return Row(
+    final int sum = _promoteController
+            .manageAllData.promoterRelationUserInfo?.income?.sum ??
+        0;
+    final int sumYear = _promoteController
+            .manageAllData.promoterRelationUserInfo?.income?.sumYear ??
+        0;
+    final int sumMine = _promoteController
+            .manageAllData.promoterRelationUserInfo?.income?.sumMine ??
+        0;
+    final int sumYearMine = _promoteController
+            .manageAllData.promoterRelationUserInfo?.income?.sumYearMine ??
+        0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        incomeAndEnterpriseItemView(
-          label: '我推广的总收益',
-          amount: "0.000000000",
+        Visibility(
+          visible:
+              _promoteController.manageAllData.agentPartnerStatus?.status == 1,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const DSText(
+                      data: "所有总收益",
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(left: DSCommonStyles.spacingSm),
+                      child: DSText(
+                        data: "包含旗下推广员带来的收益",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: DSColors.primaryColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    incomeAndEnterpriseItemView(
+                      label: '总收益',
+                      amount: Util.getPriceInFen2yuan(sum.toString()),
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    incomeAndEnterpriseItemView(
+                      label: '总年费收益',
+                      amount: Util.getPriceInFen2yuan(sumYear.toString()),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(
-          width: 10,
-        ),
-        incomeAndEnterpriseItemView(
-          label: '我推广的年费',
-          amount: "0.000000000",
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const DSText(
+              data: "我的推广收益",
+            ),
+            Row(
+              children: [
+                incomeAndEnterpriseItemView(
+                  label: '我推广的总收益',
+                  amount: Util.getPriceInFen2yuan(sumMine.toString()),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                incomeAndEnterpriseItemView(
+                  label: '我推广的年费',
+                  amount: Util.getPriceInFen2yuan(sumYearMine.toString()),
+                ),
+              ],
+            ),
+          ],
         ),
       ],
     );
@@ -257,20 +332,91 @@ class _ManagePageState extends State<ManagePage>
 
   /// 企业数
   Widget enterpriseView() {
-    return Row(
+    final int count = _promoteController
+            .manageAllData.promoterRelationUserInfo?.merchant?.count ??
+        0;
+    final int countYear = _promoteController
+            .manageAllData.promoterRelationUserInfo?.merchant?.countYear ??
+        0;
+    final int countMine = _promoteController
+            .manageAllData.promoterRelationUserInfo?.merchant?.countMine ??
+        0;
+    final int countYearMine = _promoteController
+            .manageAllData.promoterRelationUserInfo?.merchant?.countYearMine ??
+        0;
+
+    return Column(
       children: [
-        incomeAndEnterpriseItemView(
-          label: '我推广的总入驻',
-          amount: "0",
-          unit: "家",
+        Visibility(
+          visible:
+              _promoteController.manageAllData.agentPartnerStatus?.status == 1,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const DSText(
+                      data: "所有总入驻",
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(left: DSCommonStyles.spacingSm),
+                      child: DSText(
+                        data: "包含旗下推广员带来的入驻",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: DSColors.primaryColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    incomeAndEnterpriseItemView(
+                      label: '总入驻',
+                      amount: "$count",
+                      unit: "家",
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    incomeAndEnterpriseItemView(
+                      label: '总年费入驻',
+                      amount: "$countYear",
+                      unit: "家",
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(
-          width: 10,
-        ),
-        incomeAndEnterpriseItemView(
-          label: '总年费入驻',
-          amount: "0",
-          unit: "家",
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const DSText(
+              data: "我自己的入驻",
+            ),
+            Row(
+              children: [
+                incomeAndEnterpriseItemView(
+                  label: '我推广的总入驻',
+                  amount: "$countMine",
+                  unit: "家",
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                incomeAndEnterpriseItemView(
+                  label: '总年费入驻',
+                  amount: "$countYearMine",
+                  unit: "家",
+                ),
+              ],
+            ),
+          ],
         ),
       ],
     );
@@ -350,17 +496,23 @@ class _ManagePageState extends State<ManagePage>
             labelColor: Colors.blue,
             unselectedLabelColor: Colors.black,
           ),
-          Container(
-            height: 60,
-            padding: const EdgeInsets.only(top: 10),
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                incomeView(),
-                enterpriseView(),
-              ],
-            ),
-          ),
+          Obx(() {
+            return Container(
+              height:
+                  _promoteController.manageAllData.agentPartnerStatus?.status ==
+                          1
+                      ? 160
+                      : 80,
+              padding: const EdgeInsets.only(top: 10),
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  incomeView(),
+                  enterpriseView(),
+                ],
+              ),
+            );
+          }),
         ],
       ),
     );
@@ -673,6 +825,7 @@ class _ManagePageState extends State<ManagePage>
                             if (cancels != null) {
                               cancels!();
                             }
+                            _promoteController.getData();
                           },
                           child: Container(
                             alignment: Alignment.center,
@@ -903,34 +1056,6 @@ class _ManagePageState extends State<ManagePage>
                           }),
                         ],
                       ),
-                      // Row(
-                      //   children: [
-                      //     DSText(
-                      //       data: "起始日期",
-                      //       overflow: TextOverflow.ellipsis,
-                      //       style: TextStyle(
-                      //         color: DSColors.black9,
-                      //       ),
-                      //     ),
-                      //     Padding(
-                      //       padding: const EdgeInsets.symmetric(horizontal: 5),
-                      //       child: DSText(
-                      //         data: "至",
-                      //         overflow: TextOverflow.ellipsis,
-                      //         style: TextStyle(
-                      //           color: DSColors.black9,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //     DSText(
-                      //       data: "结束日期",
-                      //       overflow: TextOverflow.ellipsis,
-                      //       style: TextStyle(
-                      //         color: DSColors.black9,
-                      //       ),
-                      //     ),
-                      //   ],
-                      // ),
                     ],
                   ),
                   Row(
@@ -1046,16 +1171,41 @@ class _ManagePageState extends State<ManagePage>
               ),
             ),
             SliverToBoxAdapter(
+              child: Obx(() {
+                return ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: _promoteController.merchantList.length,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    final item = _promoteController.merchantList[index];
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        top: 10,
+                        left: DSCommonStyles.spacingSm,
+                        right: DSCommonStyles.spacingSm,
+                      ),
+                      child: MerchantListItem(
+                        item: item,
+                        onItemPress: (params) {},
+                      ),
+                    );
+                  },
+                );
+              }),
+            ),
+            SliverToBoxAdapter(
               child: ListView.builder(
                 shrinkWrap: true,
-                itemCount: 10,
+                itemCount: (MediaQuery.of(context).size.height -
+                        MediaQuery.of(context).padding.top -
+                        kToolbarHeight) ~/
+                    130,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (BuildContext context, int index) {
-                  return Container(
-                    width: MediaQuery.of(context).size.width,
+                  return const SizedBox(
                     height: 100,
-                    margin: EdgeInsets.only(top: 10),
-                    color: Colors.red,
+                    width: 100,
+                    // color: index.isEven ? Colors.blue : Colors.red,
                   );
                 },
               ),

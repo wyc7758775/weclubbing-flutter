@@ -93,8 +93,19 @@ class _HomeTabIconfontPageState extends State<HomeTabIconfontPage>
       ),
       body: Column(
         children: [
-          const AliyunOssUploader(
-              props: DSUploaderProps(value: [], maxCount: 2)),
+          AliyunOssUploader(
+            props: DSUploaderProps(
+                columnNum: 1,
+                showUploadWhenMaxCount: false,
+                value: [],
+                maxCount: 1,
+                uploadWidget: Container(
+                  width: 100,
+                  height: 100,
+                  color: Colors.red,
+                ),
+                gridThemeData: DSGridThemeData(itemHeight: 300)),
+          ),
           Expanded(
             child: GridView.count(
               crossAxisCount: crossAxisCount,

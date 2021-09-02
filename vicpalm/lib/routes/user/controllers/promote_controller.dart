@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_pro
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/8/16 17:23
 /// 说明: 我的推广-控制器
@@ -324,6 +325,19 @@ class PromoteController extends GetxController with PromoteService {
     return true;
   }
 
+  /// 处理参数问题
+  String? handleParams({
+    int index = 0,
+  }) {
+    if (filterList[index]["dataList"][filterList[index]["index"]]["params"] !=
+        "") {
+      return filterList[index]["dataList"][filterList[index]["index"]]["params"]
+          .toString();
+    }
+
+    return null;
+  }
+
   /// 获取用户推广企业列表
   Future<void> getData({bool isRefresh = false}) async {
     if (userId == null) {
@@ -336,10 +350,24 @@ class PromoteController extends GetxController with PromoteService {
       pageIndex++;
     }
 
+    print(
+        'print 18:02: ${startDT.isNotEmpty ? DateTime.parse(startDT).format(format: "yyyyMMdd") : ""}');
+
+    const int limit = 20;
+    final int skip = (pageIndex - 1) * limit;
+
     getPromoterRelationMerchantList(
-      limit: 20,
-      skip: 0,
+      limit: limit,
+      skip: skip,
       userId: userId!,
+      startDT: startDT.isNotEmpty
+          ? DateTime.parse(startDT).format(format: "yyyyMMdd")
+          : "",
+      endDT: endDT.isNotEmpty
+          ? DateTime.parse(endDT).format(format: "yyyyMMdd")
+          : "",
+      // merchantCityId: handleParams(index: 0),
+      // tagCode: handleParams(index: 1),
     ).then((value) {
       if (value != null) {
         _merchantList.addAll(value);
