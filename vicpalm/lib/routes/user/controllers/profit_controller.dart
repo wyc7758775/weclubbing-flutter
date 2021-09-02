@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
@@ -109,9 +108,9 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // );
     //
 
-    // scanBankcard(url: CardCommon.longImage);
-
-    // configure 正面（人像面）传0或者不传  背面（国徽面）传1
+    // 银行卡识别
+    // scanBankcard(url: "");
+    // 身份证识别 configure 正面（人像面）传0或者不传  背面（国徽面）传1
     // scanIdCard(
     //     url: 'https://oss.vicpalm.com/upload/merchant/bank/2021/09/02/11/15/00/20060_6YAsce.jpg',configure: 0);
   }

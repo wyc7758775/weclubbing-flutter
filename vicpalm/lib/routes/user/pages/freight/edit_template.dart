@@ -299,7 +299,7 @@ class EditTemplatePage extends GetView<FreightController> {
           Obx(
             () => Container(
               color: DSColors.black12,
-              height: controller.payCity.isNotEmpty ? 0.5 : 0,
+              height: controller.payCity.isNotEmpty ? 0 : 0.5,
               margin: const EdgeInsets.only(top: 5, bottom: 15),
             ),
           ),
@@ -312,7 +312,9 @@ class EditTemplatePage extends GetView<FreightController> {
                       children: [
                         Container(
                           width: 150,
+                          color: DSColors.color_F8,
                           child: DSCheckbox(
+                            padding: EdgeInsets.zero,
                             title: const DSText(
                               data: '按件数计费',
                             ),
@@ -320,7 +322,9 @@ class EditTemplatePage extends GetView<FreightController> {
                         ),
                         Container(
                           width: 150,
+                          color: DSColors.color_F8,
                           child: DSCheckbox(
+                            padding: EdgeInsets.zero,
                             title: const DSText(
                               data: '按重量计费',
                             ),
