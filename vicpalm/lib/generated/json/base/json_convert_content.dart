@@ -41,6 +41,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_cart_submit_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_frpcodes_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pay_frpcodes_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/id_card_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/overview_user_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
@@ -313,6 +315,18 @@ class JsonConvert<T> {
 				return shoppingCartSubmitResponseCouponListFromJson(data as ShoppingCartSubmitResponseCouponList, json) as T;
 			case PayFrpcodesModelEntity:
 				return payFrpcodesModelEntityFromJson(data as PayFrpcodesModelEntity, json) as T;
+			case IdCardInfo:
+				return idCardInfoFromJson(data as IdCardInfo, json) as T;
+			case IdCardInfoCardRegion:
+				return idCardInfoCardRegionFromJson(data as IdCardInfoCardRegion, json) as T;
+			case IdCardInfoFaceRect:
+				return idCardInfoFaceRectFromJson(data as IdCardInfoFaceRect, json) as T;
+			case IdCardInfoFaceRectCenter:
+				return idCardInfoFaceRectCenterFromJson(data as IdCardInfoFaceRectCenter, json) as T;
+			case IdCardInfoFaceRectSize:
+				return idCardInfoFaceRectSizeFromJson(data as IdCardInfoFaceRectSize, json) as T;
+			case IdCardInfoFaceRectVertices:
+				return idCardInfoFaceRectVerticesFromJson(data as IdCardInfoFaceRectVertices, json) as T;
 			case OverviewUserResponseEntity:
 				return overviewUserResponseEntityFromJson(data as OverviewUserResponseEntity, json) as T;
 			case MemberListModelEntity:
@@ -884,6 +898,18 @@ class JsonConvert<T> {
 				return shoppingCartSubmitResponseCouponListToJson(data as ShoppingCartSubmitResponseCouponList);
 			case PayFrpcodesModelEntity:
 				return payFrpcodesModelEntityToJson(data as PayFrpcodesModelEntity);
+			case IdCardInfo:
+				return idCardInfoToJson(data as IdCardInfo);
+			case IdCardInfoCardRegion:
+				return idCardInfoCardRegionToJson(data as IdCardInfoCardRegion);
+			case IdCardInfoFaceRect:
+				return idCardInfoFaceRectToJson(data as IdCardInfoFaceRect);
+			case IdCardInfoFaceRectCenter:
+				return idCardInfoFaceRectCenterToJson(data as IdCardInfoFaceRectCenter);
+			case IdCardInfoFaceRectSize:
+				return idCardInfoFaceRectSizeToJson(data as IdCardInfoFaceRectSize);
+			case IdCardInfoFaceRectVertices:
+				return idCardInfoFaceRectVerticesToJson(data as IdCardInfoFaceRectVertices);
 			case OverviewUserResponseEntity:
 				return overviewUserResponseEntityToJson(data as OverviewUserResponseEntity);
 			case MemberListModelEntity:
@@ -1505,6 +1531,24 @@ class JsonConvert<T> {
 		}
 		if(type == (PayFrpcodesModelEntity).toString()){
 			return PayFrpcodesModelEntity().fromJson(json);
+		}
+		if(type == (IdCardInfo).toString()){
+			return IdCardInfo().fromJson(json);
+		}
+		if(type == (IdCardInfoCardRegion).toString()){
+			return IdCardInfoCardRegion().fromJson(json);
+		}
+		if(type == (IdCardInfoFaceRect).toString()){
+			return IdCardInfoFaceRect().fromJson(json);
+		}
+		if(type == (IdCardInfoFaceRectCenter).toString()){
+			return IdCardInfoFaceRectCenter().fromJson(json);
+		}
+		if(type == (IdCardInfoFaceRectSize).toString()){
+			return IdCardInfoFaceRectSize().fromJson(json);
+		}
+		if(type == (IdCardInfoFaceRectVertices).toString()){
+			return IdCardInfoFaceRectVertices().fromJson(json);
 		}
 		if(type == (OverviewUserResponseEntity).toString()){
 			return OverviewUserResponseEntity().fromJson(json);
@@ -2360,6 +2404,24 @@ class JsonConvert<T> {
 		}
 		if(<PayFrpcodesModelEntity>[] is M){
 			return data.map<PayFrpcodesModelEntity>((e) => PayFrpcodesModelEntity().fromJson(e)).toList() as M;
+		}
+		if(<IdCardInfo>[] is M){
+			return data.map<IdCardInfo>((e) => IdCardInfo().fromJson(e)).toList() as M;
+		}
+		if(<IdCardInfoCardRegion>[] is M){
+			return data.map<IdCardInfoCardRegion>((e) => IdCardInfoCardRegion().fromJson(e)).toList() as M;
+		}
+		if(<IdCardInfoFaceRect>[] is M){
+			return data.map<IdCardInfoFaceRect>((e) => IdCardInfoFaceRect().fromJson(e)).toList() as M;
+		}
+		if(<IdCardInfoFaceRectCenter>[] is M){
+			return data.map<IdCardInfoFaceRectCenter>((e) => IdCardInfoFaceRectCenter().fromJson(e)).toList() as M;
+		}
+		if(<IdCardInfoFaceRectSize>[] is M){
+			return data.map<IdCardInfoFaceRectSize>((e) => IdCardInfoFaceRectSize().fromJson(e)).toList() as M;
+		}
+		if(<IdCardInfoFaceRectVertices>[] is M){
+			return data.map<IdCardInfoFaceRectVertices>((e) => IdCardInfoFaceRectVertices().fromJson(e)).toList() as M;
 		}
 		if(<OverviewUserResponseEntity>[] is M){
 			return data.map<OverviewUserResponseEntity>((e) => OverviewUserResponseEntity().fromJson(e)).toList() as M;

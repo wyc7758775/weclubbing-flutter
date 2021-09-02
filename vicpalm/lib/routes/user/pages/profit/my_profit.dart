@@ -25,8 +25,6 @@ class MyProfit extends GetView<ProfitController> {
 
   @override
   Widget build(BuildContext context) {
-    controller.onInit();
-
     return PageWidget(
       titleLabel: "我的收益",
       body: SingleChildScrollView(
@@ -292,11 +290,13 @@ class MyProfit extends GetView<ProfitController> {
                         return DSText(
                           data: controller.userIdState.value.status == null
                               ? ""
-                              : controller.userIdState.value.status == 1
-                                  ? "审核中"
-                                  : controller.userIdState.value.status == 2
-                                      ? "已认证"
-                                      : "未认证",
+                              : controller.userIdState.value.status == 0
+                                  ? "审核不通过"
+                                  : controller.userIdState.value.status == 1
+                                      ? "审核中"
+                                      : controller.userIdState.value.status == 2
+                                          ? "已认证"
+                                          : "未认证",
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 10),
                         );
