@@ -151,7 +151,12 @@ class IdConfirm extends GetView<ProfitController> {
                                     90 /
                                     150),
                       ),
-                      onChange: (values) {},
+                      onChangeSuccess: (value) {
+                        print(value);
+                        if (value.isNotEmpty) {
+                          front(value[0].url);
+                        }
+                      },
                     ),
                   ],
                 ),
@@ -163,7 +168,7 @@ class IdConfirm extends GetView<ProfitController> {
                 child: Column(
                   children: [
                     DSText(
-                      data: "拍摄/上传身份证国徽面",
+                      data: "拍摄/上传身份证人像面",
                       style: TextStyle(fontSize: 12, color: DSColors.black9),
                     ),
                     const SizedBox(
@@ -218,7 +223,11 @@ class IdConfirm extends GetView<ProfitController> {
                                     90 /
                                     150),
                       ),
-                      onChange: (values) {},
+                      onChangeSuccess: (value) {
+                        if (value.isNotEmpty) {
+                          back(value[0].url);
+                        }
+                      },
                     )
                   ],
                 ),
@@ -355,6 +364,10 @@ class IdConfirm extends GetView<ProfitController> {
     );
   }
 
+  void submitIdFront() {
+    // controller
+  }
+
   /// 提交
   Widget getAction() {
     return Column(
@@ -386,7 +399,13 @@ class IdConfirm extends GetView<ProfitController> {
 
   /// 提交
   void submit() {
-    if (name.value.isEmpty) {
+    if (front.value.isEmpty) {
+      DSToast.show(text: "请上传身份证国徽面照片");
+      return;
+    } else if (back.value.isEmpty) {
+      DSToast.show(text: "请上传身份证人像面照片");
+      return;
+    } else if (name.value.isEmpty) {
       DSToast.show(text: "请输入姓名");
       return;
     } else if (idNo.value.isEmpty) {
@@ -400,7 +419,7 @@ class IdConfirm extends GetView<ProfitController> {
         .submitIdConfirm(
             name: name.value,
             url: idNo.value,
-            urls: [],
+            urls: [front.value, back.value],
             validST: validST.value,
             validET: validET.value)
         .then((value) {
