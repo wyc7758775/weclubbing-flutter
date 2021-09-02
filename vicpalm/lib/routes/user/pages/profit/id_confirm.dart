@@ -79,11 +79,23 @@ class IdConfirm extends GetView<ProfitController> {
               Icon(
                 Icons.error_outline,
                 size: 15,
-                color: DSColors.color_d60048,
+                color: controller.userIdState.value.status == 2
+                    ? DSColors.black9
+                    : DSColors.color_d60048,
               ),
               DSText(
-                data: "审核中",
-                style: TextStyle(fontSize: 14, color: DSColors.color_d60048),
+                data: controller.userIdState.value.status == 0
+                    ? "审核不通过"
+                    : controller.userIdState.value.status == 1
+                        ? "审核中"
+                        : controller.userIdState.value.status == 2
+                            ? "已认证"
+                            : "未认证",
+                style: TextStyle(
+                    fontSize: 14,
+                    color: controller.userIdState.value.status == 2
+                        ? DSColors.black9
+                        : DSColors.color_d60048),
               )
             ],
           ),
@@ -152,9 +164,9 @@ class IdConfirm extends GetView<ProfitController> {
                                     150),
                       ),
                       onChangeSuccess: (value) {
-                        print(value);
                         if (value.isNotEmpty) {
                           front(value[0].url);
+                          submitIdFront(1);
                         }
                       },
                     ),
@@ -226,6 +238,7 @@ class IdConfirm extends GetView<ProfitController> {
                       onChangeSuccess: (value) {
                         if (value.isNotEmpty) {
                           back(value[0].url);
+                          submitIdFront(0);
                         }
                       },
                     )
@@ -241,6 +254,17 @@ class IdConfirm extends GetView<ProfitController> {
 
   /// 身份信息
   Widget getMessage() {
+    if (controller.userIdState.value.validST != null &&
+        controller.userIdState.value.validET != null) {
+      validST(DateTime.fromMicrosecondsSinceEpoch(
+              controller.userIdState.value.validST!)
+          .format(format: "yyyy.MM.dd"));
+      validET(DateTime.fromMicrosecondsSinceEpoch(
+              controller.userIdState.value.validET!)
+          .format(format: "yyyy.MM.dd"));
+    }
+    name(controller.userIdState.value.name);
+    idNo(controller.userIdState.value.url);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       color: DSColors.white,
@@ -276,7 +300,6 @@ class IdConfirm extends GetView<ProfitController> {
               ),
               child: Center(
                 child: Obx(() {
-                  name(controller.userIdState.value.name);
                   return DSField.input(
                     textAlign: TextAlign.end,
                     title: "姓名",
@@ -314,7 +337,6 @@ class IdConfirm extends GetView<ProfitController> {
               ),
               child: Center(
                 child: Obx(() {
-                  idNo(controller.userIdState.value.url);
                   return DSField.input(
                     title: "证件号码",
                     textAlign: TextAlign.end,
@@ -340,17 +362,7 @@ class IdConfirm extends GetView<ProfitController> {
                       style: TextStyle(color: DSColors.black3, fontSize: 14),
                     ),
                     Obx(() {
-                      String effectiveDate = "";
-                      if (controller.userIdState.value.validST != null &&
-                          controller.userIdState.value.validET != null) {
-                        validST(DateTime.fromMicrosecondsSinceEpoch(
-                                controller.userIdState.value.validST!)
-                            .format(format: "yyyy.MM.dd"));
-                        validET(DateTime.fromMicrosecondsSinceEpoch(
-                                controller.userIdState.value.validET!)
-                            .format(format: "yyyy.MM.dd"));
-                        effectiveDate = "${validST.value}-${validET.value}";
-                      }
+                      final effectiveDate = "${validST.value}-${validET.value}";
                       return DSText(
                         data: effectiveDate,
                         style: TextStyle(color: DSColors.black3, fontSize: 14),
@@ -364,8 +376,23 @@ class IdConfirm extends GetView<ProfitController> {
     );
   }
 
-  void submitIdFront() {
-    // controller
+  /// 身份证提交
+  void submitIdFront(int type) {
+    /// 0人像，1国徽
+    controller
+        .getIdMsgByImage(type == 0 ? back.value : front.value, type)
+        .then((value) {
+      if (type == 0) {
+        name(value.name);
+        idNo(value.num);
+      } else {
+        if (value.startDate != null) {
+          validST(
+              DateTime.parse(value.startDate!).format(format: "yyyy.MM.dd"));
+          validET(DateTime.parse(value.endDate!).format(format: "yyyy.MM.dd"));
+        }
+      }
+    });
   }
 
   /// 提交
@@ -424,7 +451,7 @@ class IdConfirm extends GetView<ProfitController> {
             validET: validET.value)
         .then((value) {
       if (value) {
-        DSToast.show(text: "提交成功");
+        Get.toNamed<dynamic>(UserPageKeys.idConfirmResult);
       }
     });
   }

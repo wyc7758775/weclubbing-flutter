@@ -551,14 +551,15 @@ mixin ProfitService {
   }
 
   /// 扫描身份证  configure  0正面 1背面
-  Future<IdCardInfo> scanIdCard(
+  Future<ApiClientResult<IdCardInfo>> scanIdCard(
       {required String url, int? configure = 0}) async {
-    IdCardInfo idCardInfo = IdCardInfo();
+    ApiClientResult<IdCardInfo> idCardInfo =
+        const ApiClientResult<IdCardInfo>();
     try {
       final _result = await _profitRepository.scanIdCard(
           imageUrl: url, configure: configure == 0 ? "face" : "back");
       if (_result.result && _result.data != null) {
-        idCardInfo = _result.data!;
+        idCardInfo = _result;
       }
     } catch (e) {
       Logger().debug('scanIdCard', error: e);

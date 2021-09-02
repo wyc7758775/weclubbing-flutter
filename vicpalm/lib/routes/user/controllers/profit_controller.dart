@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
@@ -231,5 +232,17 @@ class ProfitController extends GetxController with UserService, ProfitService {
       DSToast.show(text: result.message);
     }
     return false;
+  }
+
+  /// 提交身份证识别
+  Future<IdCardInfo> getIdMsgByImage(String url, int configure) async {
+    // configure 正面（人像面）传0或者不传  背面（国徽面）传1
+    final result = await scanIdCard(url: url, configure: configure);
+    if (result.result) {
+      return result.data!;
+    } else {
+      DSToast.show(text: result.message);
+      return IdCardInfo();
+    }
   }
 }
