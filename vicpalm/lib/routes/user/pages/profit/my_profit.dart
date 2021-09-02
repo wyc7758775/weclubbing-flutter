@@ -287,12 +287,11 @@ class MyProfit extends GetView<ProfitController> {
                         color: DSColors.color_F8,
                       ),
                       child: Obx(() {
-                        String result = "";
                         return DSText(
                           data: controller.userIdState.value.status == null
-                              ? "审核不通过"
+                              ? ""
                               : controller.userIdState.value.status == 0
-                                  ? ""
+                                  ? "审核不通过"
                                   : controller.userIdState.value.status == 1
                                       ? "审核中"
                                       : controller.userIdState.value.status == 2
