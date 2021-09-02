@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -5,11 +7,13 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 身份验证
 @GetXRouteGetPage(
@@ -30,11 +34,18 @@ class IdConfirm extends GetView<ProfitController> {
   /// 证件号码
   final idNo = "".obs;
 
-  /// 证件有效期
-  final effectiveDate = "".obs;
+  /// 证件有效期开始
+  final validST = "".obs;
+
+  /// 证件有效期结束
+  final validET = "".obs;
+
+  ///
+  late BuildContext context;
 
   @override
   Widget build(BuildContext context) {
+    this.context = context;
     return PageWidget(
       titleLabel: "身份认证",
       body: SingleChildScrollView(
@@ -47,6 +58,8 @@ class IdConfirm extends GetView<ProfitController> {
 
   /// 身份证照片
   Widget getPicture() {
+    final temp = controller.userIdState.value.urls ?? "";
+    final urls = json.decode(temp) as List;
     return Container(
       color: DSColors.white,
       margin: const EdgeInsets.only(bottom: 10),
@@ -54,9 +67,25 @@ class IdConfirm extends GetView<ProfitController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DSText(
-            data: "拍摄/上传二代身份证",
-            style: TextStyle(color: DSColors.black, fontSize: 14),
+          Row(
+            children: [
+              DSText(
+                data: "拍摄/上传二代身份证",
+                style: TextStyle(color: DSColors.black, fontSize: 14),
+              ),
+              const SizedBox(
+                width: 8,
+              ),
+              Icon(
+                Icons.error_outline,
+                size: 15,
+                color: DSColors.color_d60048,
+              ),
+              DSText(
+                data: "审核中",
+                style: TextStyle(fontSize: 14, color: DSColors.color_d60048),
+              )
+            ],
           ),
           const SizedBox(
             height: 15,
@@ -73,41 +102,57 @@ class IdConfirm extends GetView<ProfitController> {
                     const SizedBox(
                       height: 6,
                     ),
-                    AspectRatio(
-                      aspectRatio: 150 / 90,
-                      child: ClipRRect(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(8)),
-                        child: front.value.isEmpty
-                            ? Container(
-                                decoration:
-                                    BoxDecoration(color: DSColors.color_EE),
-                                child: Center(
-                                  child: Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: DSColors.color_D8),
-                                        color: DSColors.white,
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(6))),
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.add,
-                                        size: 25,
-                                        color: DSColors.primaryColor,
+                    AliyunOssUploader(
+                      props: DSUploaderProps(
+                        gutter: 0,
+                        columnNum: 1,
+                        showUploadWhenMaxCount: false,
+                        value: [
+                          DSUploaderItem(
+                              url: urls.isNotEmpty ? urls[0].toString() : "")
+                        ],
+                        maxCount: 1,
+                        uploadWidget: ClipRRect(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(8)),
+                          child: front.value.isEmpty
+                              ? Container(
+                                  decoration:
+                                      BoxDecoration(color: DSColors.color_EE),
+                                  child: Center(
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: DSColors.color_D8),
+                                          color: DSColors.white,
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(6))),
+                                      child: Center(
+                                        child: Icon(
+                                          Icons.add,
+                                          size: 25,
+                                          color: DSColors.primaryColor,
+                                        ),
                                       ),
                                     ),
                                   ),
+                                )
+                              : Image.network(
+                                  CardCommon.longImage,
+                                  fit: BoxFit.cover,
                                 ),
-                              )
-                            : Image.network(
-                                CardCommon.longImage,
-                                fit: BoxFit.cover,
-                              ),
+                        ),
+                        gridThemeData: DSGridThemeData(
+                            itemHeight:
+                                (MediaQuery.of(context).size.width - 24 - 10) /
+                                    2 *
+                                    90 /
+                                    150),
                       ),
-                    )
+                      onChange: (values) {},
+                    ),
                   ],
                 ),
               ),
@@ -124,40 +169,56 @@ class IdConfirm extends GetView<ProfitController> {
                     const SizedBox(
                       height: 6,
                     ),
-                    AspectRatio(
-                      aspectRatio: 150 / 90,
-                      child: ClipRRect(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(8)),
-                        child: back.value.isEmpty
-                            ? Container(
-                                decoration:
-                                    BoxDecoration(color: DSColors.color_EE),
-                                child: Center(
-                                  child: Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: DSColors.color_D8),
-                                        color: DSColors.white,
-                                        borderRadius: const BorderRadius.all(
-                                            Radius.circular(6))),
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.add,
-                                        size: 25,
-                                        color: DSColors.primaryColor,
+                    AliyunOssUploader(
+                      props: DSUploaderProps(
+                        gutter: 0,
+                        columnNum: 1,
+                        showUploadWhenMaxCount: false,
+                        value: [
+                          DSUploaderItem(
+                              url: urls.length > 1 ? urls[1].toString() : "")
+                        ],
+                        maxCount: 1,
+                        uploadWidget: ClipRRect(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(8)),
+                          child: front.value.isEmpty
+                              ? Container(
+                                  decoration:
+                                      BoxDecoration(color: DSColors.color_EE),
+                                  child: Center(
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: DSColors.color_D8),
+                                          color: DSColors.white,
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(6))),
+                                      child: Center(
+                                        child: Icon(
+                                          Icons.add,
+                                          size: 25,
+                                          color: DSColors.primaryColor,
+                                        ),
                                       ),
                                     ),
                                   ),
+                                )
+                              : Image.network(
+                                  CardCommon.longImage,
+                                  fit: BoxFit.cover,
                                 ),
-                              )
-                            : Image.network(
-                                CardCommon.longImage,
-                                fit: BoxFit.cover,
-                              ),
+                        ),
+                        gridThemeData: DSGridThemeData(
+                            itemHeight:
+                                (MediaQuery.of(context).size.width - 24 - 10) /
+                                    2 *
+                                    90 /
+                                    150),
                       ),
+                      onChange: (values) {},
                     )
                   ],
                 ),
@@ -205,15 +266,18 @@ class IdConfirm extends GetView<ProfitController> {
                 border: Border(bottom: BorderSide(color: DSColors.color_EE)),
               ),
               child: Center(
-                child: DSField.input(
-                  textAlign: TextAlign.end,
-                  title: "姓名",
-                  hint: "您的真实姓名",
-                  value: name.value,
-                  change: (value) {
-                    name(value);
-                  },
-                ),
+                child: Obx(() {
+                  name(controller.userIdState.value.name);
+                  return DSField.input(
+                    textAlign: TextAlign.end,
+                    title: "姓名",
+                    hint: "您的真实姓名",
+                    value: name.value,
+                    change: (value) {
+                      name(value);
+                    },
+                  );
+                }),
               ),
             ),
             Container(
@@ -240,15 +304,18 @@ class IdConfirm extends GetView<ProfitController> {
                 border: Border(bottom: BorderSide(color: DSColors.color_EE)),
               ),
               child: Center(
-                child: DSField.input(
-                  title: "证件号码",
-                  textAlign: TextAlign.end,
-                  value: name.value,
-                  hint: "请输入证件号码",
-                  change: (value) {
-                    name(value);
-                  },
-                ),
+                child: Obx(() {
+                  idNo(controller.userIdState.value.url);
+                  return DSField.input(
+                    title: "证件号码",
+                    textAlign: TextAlign.end,
+                    value: idNo.value,
+                    hint: "请输入证件号码",
+                    change: (value) {
+                      idNo(value);
+                    },
+                  );
+                }),
               ),
             ),
             Container(
@@ -263,10 +330,23 @@ class IdConfirm extends GetView<ProfitController> {
                       data: "证件有效期",
                       style: TextStyle(color: DSColors.black3, fontSize: 14),
                     ),
-                    DSText(
-                      data: effectiveDate.value,
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
-                    ),
+                    Obx(() {
+                      String effectiveDate = "";
+                      if (controller.userIdState.value.validST != null &&
+                          controller.userIdState.value.validET != null) {
+                        validST(DateTime.fromMicrosecondsSinceEpoch(
+                                controller.userIdState.value.validST!)
+                            .format(format: "yyyy.MM.dd"));
+                        validET(DateTime.fromMicrosecondsSinceEpoch(
+                                controller.userIdState.value.validET!)
+                            .format(format: "yyyy.MM.dd"));
+                        effectiveDate = "${validST.value}-${validET.value}";
+                      }
+                      return DSText(
+                        data: effectiveDate,
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      );
+                    }),
                   ],
                 )),
           ],
@@ -306,6 +386,27 @@ class IdConfirm extends GetView<ProfitController> {
 
   /// 提交
   void submit() {
-    Get.toNamed<dynamic>(UserPageKeys.idConfirmResult);
+    if (name.value.isEmpty) {
+      DSToast.show(text: "请输入姓名");
+      return;
+    } else if (idNo.value.isEmpty) {
+      DSToast.show(text: "请输入证件号码");
+      return;
+    } else if (validST.value.isEmpty || validET.value.isEmpty) {
+      DSToast.show(text: "请重新识别身份证有效期");
+      return;
+    }
+    controller
+        .submitIdConfirm(
+            name: name.value,
+            url: idNo.value,
+            urls: [],
+            validST: validST.value,
+            validET: validET.value)
+        .then((value) {
+      if (value) {
+        DSToast.show(text: "提交成功");
+      }
+    });
   }
 }

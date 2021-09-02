@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
@@ -59,7 +60,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // getWithdrawalSum();
 
     /// 获取认证状态
-    // getUserIDState();
+    getUserIDState();
 
     // /// 结算提现页列表
     // getSettlementList(
@@ -86,16 +87,16 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // userPayAll('430');
 
     /// 提交身份认证
-    saveCert(
-      name: '韦全蛋',
-      url: '123456789012345678',
-      urls: [
-        CardCommon.longImage,
-        CardCommon.squareImage,
-      ],
-      validST: '2016-10-21',
-      validET: '2026-10-21',
-    );
+    // saveCert(
+    //   name: '韦全蛋',
+    //   url: '123456789012345678',
+    //   urls: [
+    //     CardCommon.longImage,
+    //     CardCommon.squareImage,
+    //   ],
+    //   validST: '2016-10-21',
+    //   validET: '2026-10-21',
+    // );
   }
 
   /// 结算提现列表
@@ -194,22 +195,25 @@ class ProfitController extends GetxController with UserService, ProfitService {
         endTime: endTime);
   }
 
-  // Future<bool> submitIdConfirm({String name,String url,List<String> urls,String validST,String validET}) async{
-  //
-  //   final result = await saveCert(
-  //     name: '韦全蛋',
-  //     url: '123456789012345678',
-  //     urls: [
-  //       CardCommon.longImage,
-  //       CardCommon.squareImage,
-  //     ],
-  //     validST: '2016-10-21',
-  //     validET: '2026-10-21',
-  //   );
-  //   if(result.success){
-  //     return true;
-  //   }else{
-  //     DSToast.show(text: result.message);
-  //   }
-  // }
+  /// 提交身份认证
+  Future<bool> submitIdConfirm(
+      {required String name,
+      required String url,
+      required List<String> urls,
+      required String validST,
+      required String validET}) async {
+    final result = await saveCert(
+      name: name,
+      url: url,
+      urls: urls,
+      validST: validST,
+      validET: validET,
+    );
+    if (result.success) {
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+    }
+    return false;
+  }
 }
