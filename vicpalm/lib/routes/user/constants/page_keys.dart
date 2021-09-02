@@ -58,6 +58,9 @@ class UserPageKeys {
   ///  运费模板
   static const String freightFemplatePage = "/freightFemplatePage";
 
+  /// 运费模板编辑页
+  static const String editTemplatePage = "/editTemplatePage";
+
   /// 收支记录
   static const String incomeExpensesRecords = "/incomeExpensesRecords";
 

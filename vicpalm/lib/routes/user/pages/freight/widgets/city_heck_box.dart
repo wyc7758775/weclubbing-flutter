@@ -9,11 +9,18 @@ class DSCityCheckBox extends StatefulWidget {
   /// 是否选择
   bool value;
 
+  /// 标题
+  String? title;
+
   /// 点击事件
   Function(bool?)? onChanged;
 
   /// 构造
-  DSCityCheckBox({Key? key, required this.value, required this.onChanged})
+  DSCityCheckBox(
+      {Key? key,
+      required this.value,
+      required this.title,
+      required this.onChanged})
       : super(key: key);
 
   @override
@@ -24,13 +31,13 @@ class _DSCityCheckBoxState extends State<DSCityCheckBox> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 90,
+      width: 80,
       height: 30,
       decoration: BoxDecoration(
           //  背景颜色
-          color: DSColors.color_F8,
+          color: DSColors.white,
           //  设置四周圆角 角度
-          borderRadius: const BorderRadius.all(Radius.circular(4.0)),
+          borderRadius: const BorderRadius.all(Radius.circular(8.0)),
           //  边框
           border: Border.all(
             color: widget.value ? DSColors.blue : DSColors.black9,
@@ -46,7 +53,7 @@ class _DSCityCheckBoxState extends State<DSCityCheckBox> {
           });
         },
         title: DSText(
-          data: '广西',
+          data: widget.title,
           style: TextStyle(color: DSColors.blue),
         ),
         activeView: Container(
