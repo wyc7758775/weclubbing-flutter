@@ -434,12 +434,12 @@ class CertificationController extends GetxController with PromoteService {
 
   /// 处理阿里云上传
   void handleOssUpload({required List<AssetEntity> entityList}) async {
-    final _list = <AliyunOssUploadItem>[];
+    final _list = <AliyunOssUploaderItem>[];
     if (entityList.isNotEmpty) {
       for (final AssetEntity entity in entityList) {
         await entity.originFile.then((value) {
           _list.add(
-            AliyunOssUploadItem(
+            AliyunOssUploaderItem(
               bucketName: 'weclubbing',
               // data: entity.thumbData,
               path: value!.path,
