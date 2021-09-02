@@ -1,9 +1,9 @@
 part of 'aliyun_oss_uploader.dart';
 
 /// 上传项
-class AliyunOssUploadItem extends DSUploaderItem {
+class AliyunOssUploaderItem extends DSUploaderItem {
   /// 构造
-  AliyunOssUploadItem({
+  AliyunOssUploaderItem({
     String? bucketName,
     this.objectKey = 'upload/temp',
     this.uploadName,
@@ -82,8 +82,8 @@ class AliyunOssUploadItem extends DSUploaderItem {
     return _uploadPath;
   }
 
-  /// [DSUploaderItem] to [AliyunOssUploadItem]
-  AliyunOssUploadItem.toAliyunOssUploadItem({
+  /// [DSUploaderItem] to [AliyunOssUploaderItem]
+  AliyunOssUploaderItem.toAliyunOssUploadItem({
     required DSUploaderItem item,
     String? uploadId,
     this.asset,
@@ -104,7 +104,7 @@ class AliyunOssUploadItem extends DSUploaderItem {
         );
 
   /// 复制
-  AliyunOssUploadItem copyWith({
+  AliyunOssUploaderItem copyWith({
     String? bucketName,
     String? objectKey,
     String? uploadId,
@@ -119,7 +119,7 @@ class AliyunOssUploadItem extends DSUploaderItem {
     String? message,
     AssetEntity? asset,
   }) {
-    return AliyunOssUploadItem(
+    return AliyunOssUploaderItem(
       bucketName: bucketName ?? this.bucketName,
       objectKey: objectKey ?? this.objectKey,
       uploadId: uploadId ?? this.uploadId,
@@ -137,7 +137,7 @@ class AliyunOssUploadItem extends DSUploaderItem {
   }
 
   /// 合并
-  AliyunOssUploadItem merge(AliyunOssUploadItem? other) {
+  AliyunOssUploaderItem merge(AliyunOssUploaderItem? other) {
     return copyWith(
       bucketName: other?.bucketName,
       objectKey: other?.objectKey,
@@ -162,7 +162,7 @@ class AliyunOssUploadItem extends DSUploaderItem {
     if (other.runtimeType != runtimeType) {
       return false;
     }
-    return other is AliyunOssUploadItem &&
+    return other is AliyunOssUploaderItem &&
         other.bucketName == bucketName &&
         other.objectKey == objectKey &&
         other.uploadId == uploadId &&

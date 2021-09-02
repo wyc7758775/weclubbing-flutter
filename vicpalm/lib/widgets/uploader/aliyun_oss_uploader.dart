@@ -32,15 +32,20 @@ part 'aliyun_oss_uploader_props.dart';
 const _uuid = Uuid();
 
 /// 预览、删除回调函数类型
-typedef AliyunOssUploadPressCallback = void Function(
-    DSUploaderItem value, int index);
+typedef AliyunOssUploadOnPressCallback = void Function(
+    List<AliyunOssUploaderItem> value, AliyunOssUploaderItem item, int index);
 
 /// 预览、删除回调函数类型
-typedef AliyunOssUploadRemoveCallback = void Function(DSUploaderItem value);
+typedef AliyunOssUploadOnRemoveCallback = void Function(
+    List<AliyunOssUploaderItem> value, AliyunOssUploaderItem item);
 
 /// 改变回调函数类型
-typedef AliyunOssUploadChangeCallback = void Function(
-    List<DSUploaderItem> value);
+typedef AliyunOssUploadOnChangeCallback = void Function(
+    List<AliyunOssUploaderItem> value);
+
+/// 改变回调函数类型
+typedef AliyunOssUploadOnChangeItemCallback = void Function(
+    AliyunOssUploaderItem value, int index);
 
 /// 阿里云选择上传
 class AliyunOssUploader extends HookWidget {
@@ -52,6 +57,10 @@ class AliyunOssUploader extends HookWidget {
     this.onPress,
     this.onRemove,
     this.onChange,
+    this.onChangeItem,
+    this.onChangeUploading,
+    this.onChangeSuccess,
+    this.onChangeError,
     this.uploaderThemeData,
   }) : super(key: key);
 
@@ -62,13 +71,25 @@ class AliyunOssUploader extends HookWidget {
   final DSUploaderProps props;
 
   /// 预览回调
-  final AliyunOssUploadPressCallback? onPress;
+  final AliyunOssUploadOnPressCallback? onPress;
 
   /// 删除回调
-  final AliyunOssUploadRemoveCallback? onRemove;
+  final AliyunOssUploadOnRemoveCallback? onRemove;
 
-  /// 改变回调
-  final AliyunOssUploadChangeCallback? onChange;
+  /// 数据列表改变回调，包含所有状态
+  final AliyunOssUploadOnChangeCallback? onChange;
+
+  /// 数据项改变回调，包含所有状态
+  final AliyunOssUploadOnChangeItemCallback? onChangeItem;
+
+  /// 上传数据列表改变回调
+  final AliyunOssUploadOnChangeCallback? onChangeUploading;
+
+  /// 上传成功数据列表改变回调
+  final AliyunOssUploadOnChangeCallback? onChangeSuccess;
+
+  /// 上传错误数据列表改变回调
+  final AliyunOssUploadOnChangeCallback? onChangeError;
 
   /// 主题
   final DSUploaderThemeData? uploaderThemeData;
@@ -82,16 +103,30 @@ class AliyunOssUploader extends HookWidget {
           ? props.value.getRange(0, props.maxCount)
           : props.value;
       for (final _item in _initValue) {
-        _controller.add(AliyunOssUploadItem.toAliyunOssUploadItem(item: _item));
+        _controller
+            .add(AliyunOssUploaderItem.toAliyunOssUploadItem(item: _item));
       }
       AliyunOssUpload().addUploadListener(_controller);
+      _controller.setCallback(
+        onChange: onChange,
+        onChangeItem: onChangeItem,
+        onChangeUploading: onChangeUploading,
+        onChangeSuccess: onChangeSuccess,
+        onChangeError: onChangeError,
+      );
       return () {
         AliyunOssUpload().removeUploadListener(_controller);
+        _controller.unsetCallback();
       };
     }, [_controller]);
     return DSUploaderTheme.merge(
       data: uploaderThemeData,
-      child: _AliyunOssUploaderCPN(props: props, controller: _controller),
+      child: _AliyunOssUploaderCPN(
+        controller: _controller,
+        props: props,
+        onPress: onPress,
+        onRemove: onRemove,
+      ),
     );
   }
 }
@@ -105,7 +140,6 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
     required this.props,
     this.onPress,
     this.onRemove,
-    this.onChange,
   }) : super(key: key);
 
   /// 控制器
@@ -115,35 +149,13 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
   final DSUploaderProps props;
 
   /// 预览回调
-  final AliyunOssUploadPressCallback? onPress;
+  final AliyunOssUploadOnPressCallback? onPress;
 
   /// 删除回调
-  final AliyunOssUploadRemoveCallback? onRemove;
-
-  /// 改变回调
-  final AliyunOssUploadChangeCallback? onChange;
+  final AliyunOssUploadOnRemoveCallback? onRemove;
 
   @override
   Widget build(BuildContext context) {
-    print('print 20:30: ${props.merge(DSUploaderProps(
-          value: [
-            for (var _item in controller.value)
-              DSUploaderItem(
-                url: _item.url,
-                path: _item.path,
-                data: _item.data,
-                isAudio: _item.isAudio,
-                isVideo: _item.isVideo,
-                status: _item.status,
-                progress: _item.progress,
-              ),
-            // _getAddButton(),
-          ],
-          disabled: props.disabled || !controller.canAdd,
-          onChoice: () => controller.showActionSheet(onChange),
-          onDelete: _handleRemove,
-          onPreview: _handlePreview,
-        )).uploadWidget}');
     return Obx(
       () => DSUploader(
         props: props.copyWith(
@@ -161,7 +173,7 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
             // _getAddButton(),
           ],
           disabled: props.disabled || !controller.canAdd,
-          onChoice: () => controller.showActionSheet(onChange),
+          onChoice: () => controller.showActionSheet(),
           onDelete: _handleRemove,
           onPreview: _handlePreview,
         ),
@@ -172,11 +184,11 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
   void _handleRemove(DSUploaderItem item, int index) {
     final _item = controller.removeByIndex(index);
     props.onDelete?.call(item, index);
-    onRemove?.call(_item);
+    onRemove?.call(controller._value, _item);
   }
 
   void _handlePreview(DSUploaderItem item, int index) {
     props.onPreview?.call(item, index);
-    onPress?.call(item, index);
+    onPress?.call(controller.value, controller.value[index], index);
   }
 }
