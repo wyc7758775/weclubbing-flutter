@@ -93,8 +93,30 @@ class _HomeTabIconfontPageState extends State<HomeTabIconfontPage>
       ),
       body: Column(
         children: [
-          const AliyunOssUploader(
-              props: DSUploaderProps(value: [], maxCount: 2)),
+          AliyunOssUploader(
+            props: const DSUploaderProps(value: [], maxCount: 2),
+            onPress: (value, item, index) {
+              print('onPress: $value $item $index');
+            },
+            onRemove: (value, item) {
+              print('onRemove: $value $item');
+            },
+            onChange: (value) {
+              print('onChange: $value');
+            },
+            onChangeItem: (value, index) {
+              print('onChangeItem: $value $index');
+            },
+            onChangeUploading: (value) {
+              print('onChangeUploading: $value');
+            },
+            onChangeSuccess: (value) {
+              print('onChangeSuccess: $value');
+            },
+            onChangeError: (value) {
+              print('onChangeError: $value');
+            },
+          ),
           Expanded(
             child: GridView.count(
               crossAxisCount: crossAxisCount,

@@ -4,11 +4,11 @@ part of 'aliyun_oss_uploader.dart';
 
 /// 上传回调函数类型
 typedef AliyunOssUploaderRenameForObjectKey = String Function(
-    AliyunOssUploadItem value);
+    AliyunOssUploaderItem value);
 
 /// 上传回调函数类型
 typedef AliyunOssUploaderUploadCallback = void Function(
-    AliyunOssUploadItem value);
+    AliyunOssUploaderItem value);
 
 /// 控制器
 class AliyunOssUploaderController extends GetxController
@@ -45,12 +45,15 @@ class AliyunOssUploaderController extends GetxController
   /// 上传中回调
   final AliyunOssUploaderUploadCallback? onAliyunUploading;
 
-  /// 数据源
-  List<AliyunOssUploadItem> get value => _value.value;
-  final _value = <AliyunOssUploadItem>[].obs;
-
   /// 唯一id
   final _uuid = const Uuid().v4;
+
+  /// 改变项
+  final _changedItem = AliyunOssUploaderItem().obs;
+
+  /// 数据源
+  List<AliyunOssUploaderItem> get value => _value;
+  final _value = <AliyunOssUploaderItem>[].obs;
 
   /// 总数
   int maxCount = 0;
@@ -75,8 +78,79 @@ class AliyunOssUploaderController extends GetxController
   /// 验证通过，全部成功上传
   bool get isValid => allUploaded && !hasFailed;
 
+  /// 监听器
+  Worker? _workerForChangedItem;
+  Worker? _workerForChangedList;
+
+  ///
+  @override
+  void onInit() {
+    super.onInit();
+  }
+
+  ///
+  @override
+  void dispose() {
+    unsetCallback();
+    clear();
+    super.dispose();
+  }
+
+  /// 设置回调监听
+  void setCallback({
+    AliyunOssUploadOnChangeCallback? onChange,
+    AliyunOssUploadOnChangeItemCallback? onChangeItem,
+    AliyunOssUploadOnChangeCallback? onChangeUploading,
+    AliyunOssUploadOnChangeCallback? onChangeSuccess,
+    AliyunOssUploadOnChangeCallback? onChangeError,
+  }) {
+    unsetCallback();
+    _workerForChangedList = ever<List<AliyunOssUploaderItem>>(_value, (_) {
+      onChange?.call(value);
+      if (onChangeUploading != null) {
+        final _result =
+            value.where((e) => e.status == DSUploaderStatus.uploading).toList();
+        if (_result.isNotEmpty) {
+          onChangeUploading(_result);
+        }
+      }
+      if (onChangeSuccess != null) {
+        final _result =
+            value.where((e) => e.status == DSUploaderStatus.successed).toList();
+        if (_result.isNotEmpty) {
+          onChangeSuccess(_result);
+        }
+      }
+      if (onChangeError != null) {
+        final _result =
+            value.where((e) => e.status == DSUploaderStatus.failed).toList();
+        if (_result.isNotEmpty) {
+          onChangeError(_result);
+        }
+      }
+    });
+    _workerForChangedItem = ever<AliyunOssUploaderItem>(_changedItem, (item) {
+      final _index = value.indexWhere((e) => e.uploadId == item.uploadId);
+      if (_index >= 0) {
+        onChangeItem?.call(item, _index);
+      }
+    });
+  }
+
+  /// 移除回调监听
+  void unsetCallback() {
+    if (_workerForChangedItem != null) {
+      _workerForChangedItem!.dispose();
+      _workerForChangedItem = null;
+    }
+    if (_workerForChangedList != null) {
+      _workerForChangedList!.dispose();
+      _workerForChangedList = null;
+    }
+  }
+
   /// 显示添加选项
-  void showActionSheet(AliyunOssUploadChangeCallback? callback) {
+  void showActionSheet() {
     DebounceHelper.debounce(
       'AliyunOssUploader showActionSheet',
       () {
@@ -180,7 +254,7 @@ class AliyunOssUploaderController extends GetxController
             }
             if (_assets.isNotEmpty) {
               final _oldValue = [...value];
-              final _list = <AliyunOssUploadItem>[];
+              final _list = <AliyunOssUploaderItem>[];
               for (final _asset in _assets) {
                 final _thumbData = await _asset.thumbData;
                 final _value = await _asset.originFile;
@@ -194,7 +268,7 @@ class AliyunOssUploaderController extends GetxController
                     _oldValue.removeWhere((e) => e.uploadId == _item.uploadId);
                   }
                   _list.add(_item ??
-                      AliyunOssUploadItem(
+                      AliyunOssUploaderItem(
                         objectKey: uploadPath,
                         data: _isImage || _isVideo ? _thumbData : null,
                         path: _value.path,
@@ -206,7 +280,6 @@ class AliyunOssUploaderController extends GetxController
                 }
               }
               final _newValue = [..._oldValue, ..._list];
-              callback?.call(_newValue);
               assignAll(_newValue);
             }
           },
@@ -216,7 +289,7 @@ class AliyunOssUploaderController extends GetxController
   }
 
   /// 清除，添加一个
-  void assign(AliyunOssUploadItem target) {
+  void assign(AliyunOssUploaderItem target) {
     for (final _item in value) {
       cancelUploadByUploadId(_item.uploadId);
     }
@@ -225,7 +298,7 @@ class AliyunOssUploaderController extends GetxController
   }
 
   /// 清除，添加数组
-  void assignAll(List<AliyunOssUploadItem> targets) {
+  void assignAll(List<AliyunOssUploaderItem> targets) {
     for (final _item in value) {
       final _isUploading = _item.status == DSUploaderStatus.uploading;
       final isOld =
@@ -234,18 +307,18 @@ class AliyunOssUploaderController extends GetxController
         cancelUploadByUploadId(_item.uploadId);
       }
     }
-    _value.assignAll(targets);
+    _value(targets);
     _upload();
   }
 
   /// 添加
-  void add(AliyunOssUploadItem target) {
+  void add(AliyunOssUploaderItem target) {
     _value.add(target);
     _upload();
   }
 
   /// 添加数据
-  void addAll(List<AliyunOssUploadItem> targets) {
+  void addAll(List<AliyunOssUploaderItem> targets) {
     _value.addAll(targets);
     _upload();
   }
@@ -257,7 +330,7 @@ class AliyunOssUploaderController extends GetxController
   }
 
   /// 通过下标删除
-  AliyunOssUploadItem removeByIndex(int index) {
+  AliyunOssUploaderItem removeByIndex(int index) {
     final _item = _value.removeAt(index);
     cancelUploadByUploadId(_item.uploadId);
     return _item;
@@ -276,35 +349,38 @@ class AliyunOssUploaderController extends GetxController
   }
 
   /// 通过uploadId设置上传完成后阿里云链接
-  AliyunOssUploadItem? setUploadSuccessByUploadId(
+  AliyunOssUploaderItem? setUploadSuccessByUploadId(
       String uploadId, String remoteUrl) {
     final index = _value.indexWhere((element) => element.uploadId == uploadId);
     if (index >= 0) {
       final item = _value[index]
           .copyWith(url: remoteUrl, status: DSUploaderStatus.successed);
       _value[index] = item;
+      _setChangedItem(item);
       return item;
     }
   }
 
   /// 通过uploadId设置上传状态
-  AliyunOssUploadItem? setUploadStatusByUploadId(
+  AliyunOssUploaderItem? setUploadStatusByUploadId(
       String uploadId, DSUploaderStatus status) {
     final index = _value.indexWhere((element) => element.uploadId == uploadId);
     if (index >= 0) {
       final item = _value[index].copyWith(status: status);
       _value[index] = item;
+      _setChangedItem(item);
       return item;
     }
   }
 
   /// 通过uploadId设置上传进度
-  AliyunOssUploadItem? setUploadProgressByUploadId(
+  AliyunOssUploaderItem? setUploadProgressByUploadId(
       String uploadId, double progress) {
     final index = _value.indexWhere((element) => element.uploadId == uploadId);
     if (index >= 0) {
       final item = _value[index].copyWith(progress: progress);
       _value[index] = item;
+      _setChangedItem(item);
       return item;
     }
   }
@@ -316,8 +392,13 @@ class AliyunOssUploaderController extends GetxController
 
   /// 上传
   void _upload() {
+    bool _hasUpload = false;
+    final _newValue = <AliyunOssUploaderItem>[];
     for (final _item in value) {
+      AliyunOssUploaderItem _newItem = _item;
       if (_item.status == DSUploaderStatus.prepare) {
+        _hasUpload = true;
+        _newItem = _item.copyWith(status: DSUploaderStatus.uploading);
         try {
           AliyunOssUpload().upload(
             AliyunOssUploadRequest(
@@ -329,9 +410,12 @@ class AliyunOssUploaderController extends GetxController
               filePath: _item.path!,
             ),
           );
-          setUploadStatusByUploadId(_item.uploadId, DSUploaderStatus.uploading);
         } catch (_) {}
       }
+      _newValue.add(_newItem);
+    }
+    if (_hasUpload) {
+      assignAll(_newValue);
     }
   }
 
@@ -386,10 +470,8 @@ class AliyunOssUploaderController extends GetxController
     return hashList(values);
   }
 
-  ///
-  @override
-  void dispose() {
-    super.dispose();
-    clear();
+  /// 设置改变项
+  void _setChangedItem(AliyunOssUploaderItem value) {
+    _changedItem(value);
   }
 }
