@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
@@ -59,7 +58,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // getWithdrawalSum();
 
     /// 获取认证状态
-    // getUserIDState();
+    getUserIDState();
 
     // /// 结算提现页列表
     // getSettlementList(
@@ -86,16 +85,23 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // userPayAll('430');
 
     /// 提交身份认证
-    saveCert(
-      name: '韦全蛋',
-      url: '123456789012345678',
-      urls: [
-        CardCommon.longImage,
-        CardCommon.squareImage,
-      ],
-      validST: '2016-10-21',
-      validET: '2026-10-21',
-    );
+    // saveCert(
+    //   name: '韦全蛋',
+    //   url: '123456789012345678',
+    //   urls: [
+    //     CardCommon.longImage,
+    //     CardCommon.squareImage,
+    //   ],
+    //   validST: '2016-10-21',
+    //   validET: '2026-10-21',
+    // );
+    //
+
+    // scanBankcard(url: CardCommon.longImage);
+
+    // configure 正面（人像面）传0或者不传  背面（国徽面）传1
+    // scanIdCard(
+    //     url: 'https://oss.vicpalm.com/upload/merchant/bank/2021/09/02/11/15/00/20060_6YAsce.jpg',configure: 0);
   }
 
   /// 结算提现列表
