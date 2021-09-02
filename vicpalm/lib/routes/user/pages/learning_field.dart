@@ -53,8 +53,6 @@ class LearningField extends GetView<StudyController> {
     mContext ??= context;
     return PageWidget(
       titleLabel: '学习园地',
-      titleStyle: TextStyle(color: DSColors.black),
-      leadingColor: DSColors.black,
       appBarColor: DSColors.color_F8,
       action: [
         DSTouchable(

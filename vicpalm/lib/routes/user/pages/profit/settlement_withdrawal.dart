@@ -68,11 +68,8 @@ class SettlementWithdrawal extends GetView<ProfitController> {
       getData(isRefresh: true);
     }
     return PageWidget(
-        leadingColor: DSColors.black,
         titleLabel: "结算提现",
-        appBarColor: DSColors.white,
         backgroundColor: DSColors.white,
-        titleStyle: TextStyle(color: DSColors.black),
         action: [
           DSTouchable(
               onPress: () {

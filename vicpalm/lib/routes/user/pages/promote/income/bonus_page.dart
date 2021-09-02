@@ -383,13 +383,6 @@ class _BonusPageState extends State<BonusPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "奖励金",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.color_F8,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: Column(
         children: [
           Row(

@@ -14,21 +14,6 @@ class _AddressApis implements AddressApis {
   String? baseUrl;
 
   @override
-  Future<ApiClientResult<List<CityEntity>>> getCityList() async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<List<CityEntity>>>(
-            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/city/children',
-                    queryParameters: queryParameters, data: _data)
-                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<List<CityEntity>>.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
   Future<AddressListResponse> getAddressList(_spi) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'_spi': _spi};
@@ -133,6 +118,22 @@ class _AddressApis implements AddressApis {
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = CustomerAddressResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<List<City>>> getCityList({pcode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'pcode': pcode};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<City>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/city/list',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<List<City>>.fromJson(_result.data!);
     return value;
   }
 

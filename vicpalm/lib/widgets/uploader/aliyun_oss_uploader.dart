@@ -158,26 +158,24 @@ class _AliyunOssUploaderCPN extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => DSUploader(
-        props: props.merge(
-          DSUploaderProps(
-            value: [
-              for (var _item in controller.value)
-                DSUploaderItem(
-                  url: _item.url,
-                  path: _item.path,
-                  data: _item.data,
-                  isAudio: _item.isAudio,
-                  isVideo: _item.isVideo,
-                  status: _item.status,
-                  progress: _item.progress,
-                ),
-              // _getAddButton(),
-            ],
-            disabled: props.disabled || !controller.canAdd,
-            onChoice: () => controller.showActionSheet(),
-            onDelete: _handleRemove,
-            onPreview: _handlePreview,
-          ),
+        props: props.copyWith(
+          value: [
+            for (var _item in controller.value)
+              DSUploaderItem(
+                url: _item.url,
+                path: _item.path,
+                data: _item.data,
+                isAudio: _item.isAudio,
+                isVideo: _item.isVideo,
+                status: _item.status,
+                progress: _item.progress,
+              ),
+            // _getAddButton(),
+          ],
+          disabled: props.disabled || !controller.canAdd,
+          onChoice: () => controller.showActionSheet(),
+          onDelete: _handleRemove,
+          onPreview: _handlePreview,
         ),
       ),
     );

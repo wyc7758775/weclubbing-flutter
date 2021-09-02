@@ -807,13 +807,6 @@ class _CertificationPageState extends State<CertificationPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "资质认证",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.color_F8,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: SingleChildScrollView(
         child: Container(
           margin: EdgeInsets.only(

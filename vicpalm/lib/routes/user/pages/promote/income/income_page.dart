@@ -309,7 +309,7 @@ class _IncomePageState extends State<IncomePage> {
   Widget approvalStatusView({
     required int status,
   }) {
-    var text = "";
+    var text = "未认证";
     var textColor = Colors.black;
     var bgColors = DSColors.white;
 
@@ -514,13 +514,6 @@ class _IncomePageState extends State<IncomePage> {
 
     return PageWidget(
       titleLabel: "收益提现",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.color_F8,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: SingleChildScrollView(
         child: Column(
           children: [

@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
@@ -7,8 +8,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/8/16 17:23
 /// 说明: 我的推广-控制器
@@ -324,6 +327,19 @@ class PromoteController extends GetxController with PromoteService {
     return true;
   }
 
+  /// 处理参数问题
+  String? handleParams({
+    int index = 0,
+  }) {
+    if (filterList[index]["dataList"][filterList[index]["index"]]["params"] !=
+        "") {
+      return filterList[index]["dataList"][filterList[index]["index"]]["params"]
+          .toString();
+    }
+
+    return null;
+  }
+
   /// 获取用户推广企业列表
   Future<void> getData({bool isRefresh = false}) async {
     if (userId == null) {
@@ -336,14 +352,68 @@ class PromoteController extends GetxController with PromoteService {
       pageIndex++;
     }
 
+    print(
+        'print 18:02: ${startDT.isNotEmpty ? DateTime.parse(startDT).format(format: "yyyyMMdd") : ""}');
+
+    const int limit = 20;
+    final int skip = (pageIndex - 1) * limit;
+
     getPromoterRelationMerchantList(
-      limit: 20,
-      skip: 0,
+      limit: limit,
+      skip: skip,
       userId: userId!,
+      startDT: startDT.isNotEmpty
+          ? DateTime.parse(startDT).format(format: "yyyyMMdd")
+          : "",
+      endDT: endDT.isNotEmpty
+          ? DateTime.parse(endDT).format(format: "yyyyMMdd")
+          : "",
+      // merchantCityId: handleParams(index: 0),
+      // tagCode: handleParams(index: 1),
     ).then((value) {
       if (value != null) {
         _merchantList.addAll(value);
       }
     });
+  }
+
+  /// 审核状态
+  Widget approvalStatusView({
+    required int status,
+  }) {
+    var text = "未认证";
+    var textColor = Colors.black;
+    var bgColors = DSColors.white;
+
+    if (status == 0) {
+      text = '审核不通过';
+      textColor = DSColors.color_FF3B30;
+      bgColors = const Color(0xE0EFFF);
+    } else if (status == 1) {
+      text = '审核中';
+      textColor = DSColors.color_FF3B30;
+      bgColors = DSColors.white;
+    } else if (status == 2) {
+      text = "已认证";
+      textColor = DSColors.color_2F95FB;
+      bgColors = DSColors.white;
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 5,
+      ),
+      decoration: BoxDecoration(
+        color: bgColors,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: DSText(
+        data: text,
+        style: TextStyle(
+          fontSize: 10,
+          color: textColor,
+        ),
+      ),
+    );
   }
 }

@@ -94,7 +94,18 @@ class _HomeTabIconfontPageState extends State<HomeTabIconfontPage>
       body: Column(
         children: [
           AliyunOssUploader(
-            props: const DSUploaderProps(value: [], maxCount: 2),
+            props: DSUploaderProps(
+              columnNum: 1,
+              showUploadWhenMaxCount: false,
+              value: [],
+              maxCount: 1,
+              uploadWidget: Container(
+                width: 100,
+                height: 100,
+                color: Colors.red,
+              ),
+              gridThemeData: const DSGridThemeData(itemHeight: 100),
+            ),
             onPress: (value, item, index) {
               print('onPress: $value $item $index');
             },

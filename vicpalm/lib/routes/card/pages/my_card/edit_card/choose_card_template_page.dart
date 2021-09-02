@@ -305,14 +305,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "选择名片模板",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
       backgroundColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(

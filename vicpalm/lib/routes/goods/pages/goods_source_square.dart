@@ -68,10 +68,10 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
-      titleStyle: TextStyle(color: DSColors.black),
       titleLabel: "企业货源广场",
+      onWillPop: () {
+        print("aa");
+      },
       action: [
         DSTouchable(
           onPress: () {},

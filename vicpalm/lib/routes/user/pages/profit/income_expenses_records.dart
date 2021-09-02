@@ -127,11 +127,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
     }
 
     return PageWidget(
-        appBarColor: DSColors.white,
         titleLabel: "收支记录",
-        titleStyle: TextStyle(color: DSColors.black),
         backgroundColor: DSColors.white,
-        leadingColor: DSColors.black,
         body: Column(
           children: [
             getDropDownMenu(),

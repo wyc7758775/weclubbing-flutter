@@ -37,9 +37,7 @@ class _DelegateManageListState extends State<DelegateManageList>
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        leadingColor: DSColors.black,
         titleLabel: "代理管理",
-        titleStyle: TextStyle(color: DSColors.black),
         body: Column(
           children: [
             getTabBar(),

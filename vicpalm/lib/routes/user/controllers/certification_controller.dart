@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -16,6 +17,9 @@ class CertificationController extends GetxController with PromoteService {
   /// 初始化
   CertificationController();
 
+  /// 阿里云控制器
+  late AliyunOssUploaderController _aliyunOssUploaderController;
+
   /// 初始化
   @override
   void onInit() {
@@ -25,12 +29,28 @@ class CertificationController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
+    _aliyunOssUploaderController = AliyunOssUploaderController(
+      onAliyunUploadSuccess: (success) {
+        if (success.url != null) {
+          _license(success.url);
+        }
+      },
+      onAliyunUploading: (value) {},
+    );
+    AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
     getCertLists();
   }
 
-  /// 阿里云控制器
-  final AliyunOssUploaderController _aliyunOssUploaderController =
-      AliyunOssUploaderController();
+  /// 营业执照
+  final _license = "".obs;
+
+  /// 获取营业执照
+  String get license => _license.value;
+
+  /// 设置营业执照
+  set license(String value) {
+    _license(value);
+  }
 
   /// ----------
   /// 营业执照
@@ -45,17 +65,6 @@ class CertificationController extends GetxController with PromoteService {
   /// 设置营业执照统一信用码
   set licenseNum(String value) {
     _licenseNum(value);
-  }
-
-  /// 营业执照
-  final _license = "".obs;
-
-  /// 获取营业执照
-  String get license => _license.value;
-
-  /// 设置营业执照
-  set license(String value) {
-    _license(value);
   }
 
   /// ----------
@@ -432,7 +441,12 @@ class CertificationController extends GetxController with PromoteService {
           _list.add(
             AliyunOssUploadItem(
               bucketName: 'weclubbing',
-              objectKey: value!.path.split('/').last,
+              // data: entity.thumbData,
+              path: value!.path,
+              // isImage: _isImage,
+              // isAudio: _isAudio,
+              // isVideo: _isVideo,
+              objectKey: value.path.split('/').last,
               asset: entity,
             ),
           );
@@ -444,6 +458,7 @@ class CertificationController extends GetxController with PromoteService {
 
   @override
   void dispose() {
+    AliyunOssUpload().removeUploadListener(_aliyunOssUploaderController);
     _aliyunOssUploaderController.dispose();
     super.dispose();
   }

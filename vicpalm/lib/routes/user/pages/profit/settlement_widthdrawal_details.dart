@@ -30,11 +30,6 @@ class SettlementWithdrawalDetails extends GetView<ProfitController> {
 
     return PageWidget(
       titleLabel: "全部交易详情",
-      titleStyle: TextStyle(
-        color: DSColors.black,
-      ),
-      leadingColor: DSColors.black,
-      appBarColor: DSColors.white,
       body: Container(
         padding: const EdgeInsets.all(12),
         child: Column(

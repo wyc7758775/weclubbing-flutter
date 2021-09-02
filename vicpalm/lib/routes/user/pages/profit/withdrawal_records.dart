@@ -73,10 +73,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
       getData(isRefresh: true);
     }
     return PageWidget(
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(color: DSColors.black),
       titleLabel: "提现记录",
-      leadingColor: DSColors.black,
       body: Column(
         children: [
           Container(

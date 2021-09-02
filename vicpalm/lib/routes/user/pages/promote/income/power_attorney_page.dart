@@ -22,13 +22,6 @@ class _PowerAttorneyPageState extends State<PowerAttorneyPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "委托收款授权书",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: Column(
         children: [
           Expanded(

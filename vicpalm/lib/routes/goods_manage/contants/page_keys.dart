@@ -31,7 +31,7 @@ class GoodsManagePageKeys {
   static const String goodsSourceEdit = "/goodsSourceEdit";
 
   /// 货源编辑详情
-  static const String goodsSourceDetails = "/goodsSourceDetails";
+  static const String goodsSourceEditDetails = "/goodsSourceEditDetails";
 
   /// 货源玩法
   static const String goodsSourcePlay = "/goodsSourcePlay";
