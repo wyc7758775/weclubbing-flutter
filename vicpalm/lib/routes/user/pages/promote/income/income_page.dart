@@ -309,7 +309,7 @@ class _IncomePageState extends State<IncomePage> {
   Widget approvalStatusView({
     required int status,
   }) {
-    var text = "";
+    var text = "未认证";
     var textColor = Colors.black;
     var bgColors = DSColors.white;
 

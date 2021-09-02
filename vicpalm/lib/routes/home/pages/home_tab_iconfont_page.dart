@@ -104,7 +104,7 @@ class _HomeTabIconfontPageState extends State<HomeTabIconfontPage>
                   height: 100,
                   color: Colors.red,
                 ),
-                gridThemeData: DSGridThemeData(itemHeight: 300)),
+                gridThemeData: DSGridThemeData(itemHeight: 100)),
           ),
           Expanded(
             child: GridView.count(
