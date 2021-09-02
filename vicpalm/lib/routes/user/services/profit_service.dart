@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
@@ -547,5 +548,34 @@ mixin ProfitService {
       );
     }
     return map;
+  }
+
+  /// 扫描身份证  configure  0正面 1背面
+  Future<IdCardInfo> scanIdCard(
+      {required String url, int? configure = 0}) async {
+    IdCardInfo idCardInfo = IdCardInfo();
+    try {
+      final _result = await _profitRepository.scanIdCard(
+          imageUrl: url, configure: configure == 0 ? "face" : "back");
+      if (_result.result && _result.data != null) {
+        idCardInfo = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('scanIdCard', error: e);
+    }
+    return idCardInfo;
+  }
+
+  /// 扫描身份证  configure  0正面 1背面
+  Future<Map<dynamic, dynamic>> scanBankcard({required String url}) async {
+    try {
+      final _result = await _profitRepository.scanBankcard(imageUrl: url);
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('scanBankcard', error: e);
+    }
+    return <dynamic, dynamic>{};
   }
 }

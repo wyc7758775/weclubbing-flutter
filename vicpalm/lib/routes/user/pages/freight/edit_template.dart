@@ -8,8 +8,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/pages/freight/widgets/city_he
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 /// 新增/编辑/复制新建地址页
@@ -23,6 +25,9 @@ class EditTemplatePage extends GetView<FreightController> {
 
   /// 详细地址
   final address = ''.obs;
+
+  ///  买家付邮费计费方式 0按件收费  1按重量收费
+  final way = 0;
 
   /// 标题样式
   TextStyle get _titleStyle => TextStyle(color: DSColors.black, fontSize: 16);
@@ -63,6 +68,10 @@ class EditTemplatePage extends GetView<FreightController> {
             _getHead(context),
             const SizedBox(height: 10),
             _getFree(),
+            const SizedBox(height: 10),
+            _getPay(),
+            const SizedBox(height: 10),
+            _getSubButton(context),
           ],
         ),
       ),
@@ -176,7 +185,7 @@ class EditTemplatePage extends GetView<FreightController> {
     }
   }
 
-  ///  包邮区域
+  ///  包邮配送区域
   Widget _getFree() {
     return Container(
       color: DSColors.white,
@@ -272,5 +281,93 @@ class EditTemplatePage extends GetView<FreightController> {
         ],
       ),
     );
+  }
+
+  /// 买家付邮费区域
+  Widget _getPay() {
+    return Container(
+      color: DSColors.white,
+      padding: const EdgeInsets.only(left: 12, top: 12, bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DSText(data: '买家付费区域', style: _titleBoldStyle),
+          DSText(
+            data: '当买家收货地址为包邮配送区域时，您将承担所有运费，买家不承担运费',
+            style: _redStyle,
+          ),
+          Obx(
+            () => Container(
+              color: DSColors.black12,
+              height: controller.payCity.isNotEmpty ? 0.5 : 0,
+              margin: const EdgeInsets.only(top: 5, bottom: 15),
+            ),
+          ),
+          Obx(() {
+            if (controller.payCity.isNotEmpty) {
+              return Container(
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 150,
+                          child: DSCheckbox(
+                            title: const DSText(
+                              data: '按件数计费',
+                            ),
+                          ),
+                        ),
+                        Container(
+                          width: 150,
+                          child: DSCheckbox(
+                            title: const DSText(
+                              data: '按重量计费',
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            } else {
+              return DSText(data: '无', style: _contentBlue14);
+            }
+          }),
+        ],
+      ),
+    );
+  }
+
+  /// 不配送区域
+  Widget _getNoSend() {
+    return Container();
+  }
+
+  /// 保存按钮区域
+  Widget _getSubButton(BuildContext context) {
+    return Container(
+        alignment: Alignment.center,
+        height: 150,
+        color: DSColors.white,
+        child: DSTouchable(
+          onPress: () {
+            DSToast.show(text: 'save');
+          },
+          child: Container(
+            width: MediaQuery.of(context).size.width - 24,
+            height: 50,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: DSColors.color_3970f7,
+              borderRadius: const BorderRadius.all(Radius.circular(25)),
+            ),
+            child: DSText(
+              data: '保存',
+              style: TextStyle(color: DSColors.white),
+            ),
+          ),
+        ));
   }
 }
