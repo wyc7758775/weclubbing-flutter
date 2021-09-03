@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
-import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
-import 'package:get/get.dart' as getX;
+import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 请求类型
 enum HttpMethod {
@@ -41,12 +42,16 @@ class HttpControl {
     dio = Dio();
     dio!.options.connectTimeout = 50000;
     dio!.options.receiveTimeout = 20000;
+
+    httpLog();
   }
 
+  ///
   Future<T?> get<T>(
     String action, {
     Map<String, Object>? data,
     bool? loading,
+    bool? showTips,
     Function? success,
     Function? fail,
   }) async {
@@ -55,6 +60,7 @@ class HttpControl {
       data: data,
       method: HttpMethod.get,
       loading: loading,
+      showTips: showTips,
       success: success,
       fail: fail,
     );
@@ -65,6 +71,7 @@ class HttpControl {
     String action, {
     Map<String, Object>? data,
     bool? loading,
+    bool? showTips,
     Function? success,
     Function? fail,
   }) async {
@@ -73,24 +80,7 @@ class HttpControl {
       data: data,
       method: HttpMethod.post,
       loading: loading,
-      success: success,
-      fail: fail,
-    );
-  }
-
-  /// patch
-  Future<T?> patch<T>(
-    String action, {
-    Map<String, Object>? data,
-    bool? loading,
-    Function? success,
-    Function? fail,
-  }) async {
-    return call<T>(
-      action,
-      data: data,
-      method: HttpMethod.patch,
-      loading: loading,
+      showTips: showTips,
       success: success,
       fail: fail,
     );
@@ -182,7 +172,7 @@ class HttpControl {
 //   }
 
   ///
-  Future<T?> requit<T>(String url) async {
+  Future<T> requit<T>(String url) async {
     final response = await dio!.get<dynamic>(url);
     final _map = Map<String, dynamic>.from(response.data as Map);
     return _map as T;
@@ -191,9 +181,10 @@ class HttpControl {
   /// 网络请求
   Future<T?> call<T>(
     String action, {
-    Map<String, Object>? data,
+    Map<String, dynamic>? data,
     HttpMethod method = HttpMethod.get,
     bool? loading,
+    bool? showTips,
     Function? success,
     Function? fail,
   }) async {
@@ -216,7 +207,7 @@ class HttpControl {
       url += action;
     }
 
-    data ??= {};
+    data ??= <String, dynamic>{};
 
     // if (Global.token != null) {
     //   Map<String, String> head = Map();
@@ -229,27 +220,17 @@ class HttpControl {
     //   dio = new Dio(options);
     // }
 
-    // httpLog();
-
     late Response response;
 
     try {
       if (method == HttpMethod.get) {
         response = await dio!.get<dynamic>(url, queryParameters: data);
-
-        dynamic temp = response.data;
       } else if (method == HttpMethod.post) {
-//      FormData formData = FormData.fromMap(data);
         response = await dio!.post<dynamic>(url, data: data);
-      } else if (method == HttpMethod.patch) {
-        // FormData formData = FormData.fromMap(data);
-        response = await dio!.patch<dynamic>(url, data: data);
       }
     } on DioError catch (error) {
       String errorStr = "";
-
       hideLoading();
-
       if (error.toString().contains("400001") ||
           error.toString().contains("403111")) {
         errorStr = "请先登录";
@@ -267,9 +248,7 @@ class HttpControl {
       } else {
         errorStr = error.toString();
       }
-      if (fail != null) {
-        fail(errorStr);
-      }
+      onError(msg: errorStr, fail: fail, showTips: showTips);
 
       return null;
     }
@@ -277,45 +256,65 @@ class HttpControl {
     hideLoading();
 
     if (response.data is DioError) {
-      if (fail != null) {
-        fail(response.data['message'] as String);
-      }
+      onError(
+          msg: response.data['message'] as String,
+          fail: fail,
+          showTips: showTips);
       return null;
     }
 
+    /// 如果不是咱配置的域名，因为格式不合适，所以不解析，直接就返回了
     if (!isNormal) {
       final _map = Map<String, dynamic>.from(response.data as Map);
       return _map as T;
     }
 
     final bool result = response.data["result"] as bool;
-    T? t;
     if (result) {
+      dynamic temp;
       try {
-        if (<T>[] is List<Map>) {
-          final _map = Map<String, dynamic>.from(response.data["data"] as Map);
-          if (success != null) {
-            success(_map);
-          }
-          return _map as T;
+        if (T is int) {
+          temp = response.data["data"] as int;
+        } else if (T is double) {
+          temp = response.data["data"] as double;
+        } else if (T is String) {
+          temp = response.data["data"] as String;
+        } else if (T is bool) {
+          temp = response.data["data"] as bool;
+        } else if (<T>[] is List<Map>) {
+          temp = Map<String, dynamic>.from(response.data["data"] as Map);
         } else {
-          t = JsonConvert.fromJsonAsT(response.data["data"]);
-          if (success != null) {
-            success(t);
-          }
+          temp = JsonConvert.fromJsonAsT<T>(response.data["data"]);
         }
+        onSuccess<T>(success, temp);
       } catch (error) {
-        if (fail != null) {
-          fail(response.data['message'] as String);
-        }
-        t = null;
+        onError(msg: "数据解析失败", fail: fail, showTips: showTips);
       }
-      return t;
+
+      return temp as T;
     } else {
-      if (fail != null) {
-        fail(response.data['message'] as String);
-      }
+      onError(
+          msg: response.data['message'] as String,
+          fail: fail,
+          showTips: showTips);
       return null;
+    }
+  }
+
+  ///
+  void onSuccess<T>(Function? success, dynamic t) {
+    if (success != null) {
+      success(t as T);
+    }
+  }
+
+  ///
+  void onError({required String msg, Function? fail, bool? showTips}) {
+    if (showTips ?? true) {
+      DSToast.show(text: msg);
+    }
+    if (fail != null) {
+      fail(msg);
     }
   }
 
@@ -330,15 +329,14 @@ class HttpControl {
     dio!.interceptors.add(
       InterceptorsWrapper(
         onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
-          print(
-              "\n================================= 请求数据 =================================");
-          print("method = ${options.method.toString()}");
-          print("url = ${options.uri.toString()}");
-          print("headers = ${options.headers}");
+          log("\n================================= 请求数据 =================================");
+          log("method = ${options.method.toString()}");
+          log("url = ${options.uri.toString()}");
+          log("headers = ${options.headers}");
           if (options.method.toString() == "GET") {
-            print("data = ${options.queryParameters}");
+            log("data = ${options.queryParameters}");
           } else {
-            print("data = ${options.data}");
+            log("data = ${options.data}");
           }
           return handler.next(options);
         },
@@ -346,24 +344,69 @@ class HttpControl {
           Response response,
           ResponseInterceptorHandler handler,
         ) {
-          print(
-              "\n================================= 响应数据开始 =================================");
-          print("code = ${response.statusCode}");
-          print("data = ${response.data}");
-          print(
-              "================================= 响应数据结束 =================================\n");
+          log("\n================================= 响应数据开始 =================================");
+          log("code = ${response.statusCode}");
+          log("data = ${response.data}");
+          log("================================= 响应数据结束 =================================\n");
           return handler.next(response);
         },
         onError: (DioError e, ErrorInterceptorHandler handler) {
-          print(
-              "\n=================================错误响应数据 =================================");
-          print("type = ${e.type}");
-          print("message = ${e.message}");
-          print("stackTrace = ${e.error}");
-          print("\n");
+          log("\n=================================错误响应数据 =================================");
+          log("type = ${e.type}");
+          log("message = ${e.message}");
+          log("stackTrace = ${e.error}");
+          log("\n");
           return handler.next(e);
         },
+        /*
+        onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
+          final str = """
+          ================================= 请求数据 =================================
+          method = ${options.method.toString()}
+          url = ${options.uri.toString()}
+          headers = ${options.headers}
+          data = ${options.method.toString() == "GET" ? options.queryParameters : options.data}
+          """;
+          log(str);
+          return handler.next(options);
+        },
+        onResponse: (
+          Response response,
+          ResponseInterceptorHandler handler,
+        ) {
+          final str = """
+          ================================= 响应数据开始 =================================
+          code = ${response.statusCode}
+          data = ${response.data}
+          ================================= 响应数据结束 =================================
+          """;
+          printJson(str);
+          return handler.next(response);
+        },
+        onError: (DioError e, ErrorInterceptorHandler handler) {
+          final str = """
+          =================================错误响应数据 =================================
+          type = ${e.type}
+          message = ${e.message}
+          stackTrace = ${e.error}
+          """;
+          printJson(str);
+          return handler.next(e);
+        },
+
+         */
       ),
     );
+  }
+
+  /// 单纯的Json格式输出打印
+  void printJson(Object object) {
+    const encoder = JsonEncoder.withIndent('  ');
+    try {
+      final encoderString = encoder.convert(object);
+      debugPrint(encoderString);
+    } catch (e) {
+      log(e.toString());
+    }
   }
 }

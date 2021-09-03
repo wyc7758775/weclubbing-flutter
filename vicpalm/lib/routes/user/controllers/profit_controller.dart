@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
@@ -194,7 +195,20 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户当前身份认证状态
   Future<void> getUserIDState() async {
-    userIdState(await getUserCert());
+    // userIdState(await getUserCert());
+    // HttpControl.getInstance().get<PersonalCert>(
+    //   "/remote/personal/cert/find",
+    //   data: {"type": "idCard"},
+    // ).then((value) {
+    //   userIdState(value);
+    // });
+
+    final result = await HttpControl.getInstance().get<PersonalCert>(
+      "/remote/personal/cert/find",
+      data: {"type": "idCard"},
+    );
+    userIdState(result);
+    print(result);
   }
 
   /// 获取收支记录总计
