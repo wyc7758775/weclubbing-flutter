@@ -181,6 +181,7 @@ class _CertificationPageState extends State<CertificationPage> {
             }),
           ),
           AliyunOssUploader(
+            controller: _certificationController.controller[0],
             props: DSUploaderProps(
               gutter: 0,
               columnNum: 1,
@@ -265,36 +266,37 @@ class _CertificationPageState extends State<CertificationPage> {
                         ),
                         Padding(
                           padding: const EdgeInsets.only(top: 10),
-                          child: Obx(() {
-                            return AliyunOssUploader(
-                              props: DSUploaderProps(
-                                gutter: 0,
-                                columnNum: 1,
-                                showUploadWhenMaxCount: false,
-                                value: [
-                                  DSUploaderItem(
-                                    url: _certificationController.idCardFront,
-                                  )
-                                ],
-                                maxCount: 1,
-                                uploadWidget: selectPromptBoxItem(height: 100),
-                                gridThemeData: const DSGridThemeData(
-                                  itemHeight: 100,
-                                  itemContentPadding: EdgeInsets.zero,
-                                  itemContentSpacer: 0,
-                                ),
+                          child: AliyunOssUploader(
+                            controller: _certificationController.controller[1],
+                            props: DSUploaderProps(
+                              gutter: 0,
+                              columnNum: 1,
+                              showUploadWhenMaxCount: false,
+                              value: [],
+                              maxCount: 1,
+                              uploadWidget: selectPromptBoxItem(height: 100),
+                              gridThemeData: const DSGridThemeData(
+                                itemHeight: 100,
+                                itemContentPadding: EdgeInsets.zero,
+                                itemContentSpacer: 0,
                               ),
-                              onRemove: (value, item) {
-                                _certificationController.idCardFront = "";
-                              },
-                              onChangeItem: (value, index) {
-                                if (value.url != null) {
-                                  _certificationController.idCardFront =
-                                      value.url!;
-                                }
-                              },
-                            );
-                          }),
+                            ),
+                            onRemove: (value, item) {
+                              _certificationController.idCardFront = "";
+                              _certificationController.validST = "";
+                              _certificationController.validET = "";
+                            },
+                            onChangeItem: (value, index) {
+                              if (value.url != null) {
+                                _certificationController.idCardFront =
+                                    value.url!;
+                                _certificationController.handleScanIdCard(
+                                  url: value.url!,
+                                  configure: 1,
+                                );
+                              }
+                            },
+                          ),
                         ),
                       ],
                     ),
@@ -314,15 +316,12 @@ class _CertificationPageState extends State<CertificationPage> {
                         Padding(
                           padding: const EdgeInsets.only(top: 10),
                           child: AliyunOssUploader(
+                            controller: _certificationController.controller[2],
                             props: DSUploaderProps(
                               gutter: 0,
                               columnNum: 1,
                               showUploadWhenMaxCount: false,
-                              value: [
-                                DSUploaderItem(
-                                  url: _certificationController.idCardBack,
-                                )
-                              ],
+                              value: [],
                               maxCount: 1,
                               uploadWidget: selectPromptBoxItem(height: 100),
                               gridThemeData: const DSGridThemeData(
@@ -333,11 +332,17 @@ class _CertificationPageState extends State<CertificationPage> {
                             ),
                             onRemove: (value, item) {
                               _certificationController.idCardBack = "";
+                              _certificationController.idCardName = "";
+                              _certificationController.idCardNumber = "";
                             },
                             onChangeItem: (value, index) {
                               if (value.url != null) {
                                 _certificationController.idCardBack =
                                     value.url!;
+                                _certificationController.handleScanIdCard(
+                                  url: value.url!,
+                                  configure: 0,
+                                );
                               }
                             },
                           ),
@@ -514,6 +519,22 @@ class _CertificationPageState extends State<CertificationPage> {
                     title: "银行卡卡号",
                     hint: "持卡人银行卡卡号",
                     keyboarType: TextInputType.number,
+                    rightWidget: GestureDetector(
+                      onTap: () {
+                        CameraPage.normal(
+                          context: context,
+                          callback: (value) {
+                            _certificationController.handleOssUpload(
+                              entityList: value,
+                            );
+                          },
+                        );
+                      },
+                      child: Icon(
+                        Icons.fullscreen,
+                        color: DSColors.black9,
+                      ),
+                    ),
                     value: _certificationController.bankCardNum,
                     change: (value) {
                       _certificationController.bankCardNum = value;
@@ -575,6 +596,7 @@ class _CertificationPageState extends State<CertificationPage> {
             child: Stack(
               children: [
                 AliyunOssUploader(
+                  controller: _certificationController.controller[3],
                   props: DSUploaderProps(
                     gutter: 0,
                     columnNum: 1,

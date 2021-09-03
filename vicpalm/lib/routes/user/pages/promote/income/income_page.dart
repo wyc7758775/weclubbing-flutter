@@ -213,7 +213,7 @@ class _IncomePageState extends State<IncomePage> {
                     onPress: () {
                       Get.toNamed<dynamic>(
                         UserPageKeys.unExamineUnArrival,
-                        arguments: 0,
+                        arguments: 2,
                       );
                     },
                   );
