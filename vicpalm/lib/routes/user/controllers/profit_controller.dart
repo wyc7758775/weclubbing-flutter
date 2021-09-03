@@ -195,20 +195,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户当前身份认证状态
   Future<void> getUserIDState() async {
-    // userIdState(await getUserCert());
-    // HttpControl.getInstance().get<PersonalCert>(
-    //   "/remote/personal/cert/find",
-    //   data: {"type": "idCard"},
-    // ).then((value) {
-    //   userIdState(value);
-    // });
-
-    final result = await HttpControl.getInstance().get<PersonalCert>(
-      "/remote/personal/cert/find",
-      data: {"type": "idCard"},
-    );
-    userIdState(result);
-    print(result);
+    userIdState(await getUserCert());
   }
 
   /// 获取收支记录总计
