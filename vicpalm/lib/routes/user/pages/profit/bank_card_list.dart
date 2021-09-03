@@ -188,7 +188,7 @@ class BankCardItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String cardNo = item.bankCard;
+    final String cardNo = item.bankCard ?? "";
     final int count = cardNo.length ~/ 4;
     final String last =
         cardNo.substring(cardNo.length - cardNo.length % 4, cardNo.length);

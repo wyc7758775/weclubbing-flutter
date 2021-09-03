@@ -46,7 +46,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     super.onInit();
 
     // ///用户收益金额 银行卡数量
-    // getUserMoney();
+    getUserMoney();
 
     // /// 收支记录列表  参数为item下标 有子选项的要传子选项的下标
     // getIncomeAndPay(typeIndex: 4, secondTypeIndex: 3);
@@ -132,9 +132,9 @@ class ProfitController extends GetxController with UserService, ProfitService {
     _settlementEntity(_result);
   }
 
-  /// 获取未审核金额数据
-  Future<UnExamineInfo> getUnExamineData(int pageIndex) async {
-    final unExamineInfo = await getUnreviewedList(pageIndex, 10);
+  /// 获取未审核金额数据,type = 0：收益未审核，2：推广收益未审核
+  Future<UnExamineInfo> getUnExamineData(int pageIndex, int type) async {
+    final unExamineInfo = await getUnreviewedList(pageIndex, type);
     return unExamineInfo;
   }
 

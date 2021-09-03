@@ -1,4 +1,3 @@
-
 import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
@@ -440,7 +439,7 @@ class MerchantMapController {
     final String url =
         "https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=${code ?? 100000}_full";
     HttpControl.getInstance().requit<Map<String, dynamic>>(url).then((value) {
-      success(value!);
+      success(value);
     });
   }
 }

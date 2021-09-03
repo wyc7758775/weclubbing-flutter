@@ -18,10 +18,15 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 /// 身份验证
 @GetXRouteGetPage(
     name: UserPageKeys.identityAuthentication, binding: ProfitBinding)
-class IdConfirm extends GetView<ProfitController> {
+class IdConfirm extends StatefulWidget {
   ///
-  IdConfirm({Key? key}) : super(key: key);
+  const IdConfirm({Key? key}) : super(key: key);
 
+  @override
+  _IdConfirmState createState() => _IdConfirmState();
+}
+
+class _IdConfirmState extends State<IdConfirm> {
   /// 正面
   final front = "".obs;
 
@@ -40,12 +45,18 @@ class IdConfirm extends GetView<ProfitController> {
   /// 证件有效期结束
   final validET = "".obs;
 
-  ///
-  late BuildContext context;
+  final controller = Get.find<ProfitController>();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.getUserIDState().then((value) {
+      setState(() {});
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    this.context = context;
     return PageWidget(
       titleLabel: "身份认证",
       body: SingleChildScrollView(
@@ -60,6 +71,10 @@ class IdConfirm extends GetView<ProfitController> {
   Widget getPicture() {
     final temp = controller.userIdState.value.urls ?? "";
     final urls = json.decode(temp) as List;
+    if (urls.isNotEmpty) {
+      front(urls[0].toString());
+      back(urls[1].toString());
+    }
     return Container(
       color: DSColors.white,
       margin: const EdgeInsets.only(bottom: 10),
