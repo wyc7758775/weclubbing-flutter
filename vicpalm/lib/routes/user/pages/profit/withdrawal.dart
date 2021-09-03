@@ -195,7 +195,7 @@ class _WithdrawalState extends State<Withdrawal> {
                   Expanded(child: Obx(() {
                     return DSText(
                       data:
-                          "￥${Util.getPriceInFen2yuan(sum.value.totalAmount.toString())}",
+                          "￥${Util.getPriceInFen2yuan((sum.value.totalAmount ?? 0).toString())}",
                       style: TextStyle(
                         color: DSColors.black,
                         fontSize: 20,
