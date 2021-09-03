@@ -106,9 +106,14 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                 statusString = item.memo;
               } else {
                 final item = unExamineInfoList[index];
-                image = item.memo == '红包收益'
-                    ? item.picture
-                    : Commons.getGoodsImg(item.picture)[0] as String;
+                if (item.picture.startsWith("http")) {
+                  image = item.picture;
+                } else {
+                  image = Commons.getGoodsImg(item.picture)[0] as String;
+                }
+                // image = item.memo == '红包收益'
+                //     ? item.picture
+                //     : Commons.getGoodsImg(item.picture)[0] as String;
                 title = item.summary;
                 money = item.amountYuan;
                 time = DateTime.fromMillisecondsSinceEpoch(item.createdTime)
