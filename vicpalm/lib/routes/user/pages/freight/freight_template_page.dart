@@ -4,14 +4,13 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.freightFemplatePage, binding: ProfitBinding)
+@GetXRouteGetPage(
+    name: UserPageKeys.freightTemplatePage, binding: ProfitBinding)
+
 ///运费模板页
 class FreightTemplatePage extends GetView<ProfitController> {
   late EasyRefreshController _controller;
@@ -25,44 +24,44 @@ class FreightTemplatePage extends GetView<ProfitController> {
     initState();
     _controller = EasyRefreshController();
   }
+
   @override
   void dispose() {
     _controller.dispose();
     dispose();
   }
+
   @override
   Widget build(BuildContext context) {
-
     return PageWidget(
-         titleLabel: "运费模板",
-       // title: Text("运费模板",style: TextStyle(color: Colors.black),),
+        titleLabel: "运费模板",
+        // title: Text("运费模板",style: TextStyle(color: Colors.black),),
         appBarColor: DSColors.white,
-        titleStyle:  TextStyle(color: DSColors.black),
-
+        titleStyle: TextStyle(color: DSColors.black),
         leadingColor: DSColors.black,
         action: [
-
-            TextButton(
-              onPressed: () {
-                DSToast.show(text: "aaaa");
-
-              },
-              child: const Text(
-                "新增模板",
-                style: TextStyle(
-                  //color: Colors.black87,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w400,
-                ),
+          TextButton(
+            onPressed: () {
+              Get.toNamed<dynamic>(
+                UserPageKeys.editTemplatePage,
+                arguments: {"name": "新增运费模板"},
+              );
+            },
+            child: const Text(
+              "新增模板",
+              style: TextStyle(
+                //color: Colors.black87,
+                fontSize: 11,
+                fontWeight: FontWeight.w400,
               ),
             ),
+          ),
 
           // const SizedBox(width: 5,)
         ],
-        body:SizedBox(
+        body: SizedBox(
           height: MediaQuery.of(context).size.height,
-
-          child: Obx((){
+          child: Obx(() {
             return EasyRefresh(
               header: ClassicalHeader(
                 infoText: '下拉刷新',
@@ -71,14 +70,14 @@ class FreightTemplatePage extends GetView<ProfitController> {
                 refreshReadyText: '刷新完毕',
                 noMoreText: '',
                 textColor: Colors.pink,
-                bgColor:Colors.white,
+                bgColor: Colors.white,
               ),
               footer: ClassicalFooter(
                 infoText: '上拉加载',
                 loadingText: '加载中....',
                 noMoreText: '',
                 textColor: Colors.pink,
-                bgColor:Colors.white,
+                bgColor: Colors.white,
               ),
               /*
               onRefresh: () async {
@@ -336,13 +335,13 @@ class FreightTemplatePage extends GetView<ProfitController> {
                 });
               },
                */
-              onRefresh: refresh,//下拉刷新
+              onRefresh: refresh, //下拉刷新
               onLoad: getData, //加载更多
-              child:  ListView.builder(
+              child: ListView.builder(
                   itemCount: dataList.length,
-                  itemBuilder: (BuildContext context, int index){
-                    return  Container(
-                      margin:  const EdgeInsets.only(top:10),
+                  itemBuilder: (BuildContext context, int index) {
+                    return Container(
+                      margin: const EdgeInsets.only(top: 10),
                       // width: MediaQuery.of(context).size.width,
                       height: 165,
                       color: Colors.white,
@@ -353,9 +352,9 @@ class FreightTemplatePage extends GetView<ProfitController> {
                               width: MediaQuery.of(context).size.width,
                               height: 20,
                               margin: EdgeInsets.fromLTRB(0, 10, 0, 0),
-                              child:const Padding(
+                              child: const Padding(
                                 padding: EdgeInsets.fromLTRB(12, 0, 0, 0),
-                                child:Text(
+                                child: Text(
                                   "包邮",
                                   style: TextStyle(
                                     color: Colors.black87,
@@ -363,28 +362,27 @@ class FreightTemplatePage extends GetView<ProfitController> {
                                     fontWeight: FontWeight.w400,
                                   ),
                                 ),
-                              )
-                          ),
+                              )),
                           Container(
                             color: Colors.white,
                             width: MediaQuery.of(context).size.width,
-                            margin: const EdgeInsets.only(top:2),
+                            margin: const EdgeInsets.only(top: 2),
                             // ignore: avoid_unnecessary_containers
-                            child:  Container(
+                            child: Container(
                               color: Colors.white,
                               height: 33,
                               child: Row(
                                 children: [
                                   Padding(
-                                    padding: const EdgeInsets.fromLTRB(5, 0, 0, 0),
-                                    child:Container(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(5, 0, 0, 0),
+                                    child: Container(
                                       height: 33,
                                       child: TextButton(
-                                        onPressed: () {
-                                        },
-                                        child:const Text(
+                                        onPressed: () {},
+                                        child: const Text(
                                           "按件数计费",
-                                          style:TextStyle (
+                                          style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w400,
                                           ),
@@ -392,9 +390,7 @@ class FreightTemplatePage extends GetView<ProfitController> {
                                         ),
                                       ),
                                     ),
-
                                   ),
-
                                   Container(
                                     margin: const EdgeInsets.only(top: 2),
                                     width: 1.2,
@@ -402,23 +398,23 @@ class FreightTemplatePage extends GetView<ProfitController> {
                                     color: Colors.black12,
                                   ),
                                   Expanded(
-                                    child:  Container(
+                                    child: Container(
                                         height: 35,
                                         width: 100,
                                         margin: const EdgeInsets.only(left: 8),
                                         color: Colors.white,
-                                        child:const Padding(
-                                          padding: EdgeInsets.fromLTRB(0, 9, 0, 0),
-                                          child:Text(
+                                        child: const Padding(
+                                          padding:
+                                              EdgeInsets.fromLTRB(0, 9, 0, 0),
+                                          child: Text(
                                             "最后编辑日期：2021年04月09日",
                                             style: TextStyle(
                                               color: Colors.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.w400,
                                             ),
-
-                                          ) ,)
-                                    ),
+                                          ),
+                                        )),
                                   ),
                                 ],
                               ),
@@ -457,7 +453,6 @@ class FreightTemplatePage extends GetView<ProfitController> {
                                   fontSize: 10,
                                   fontWeight: FontWeight.w400,
                                 ),
-
                               ),
                             ),
                           ),
@@ -469,53 +464,53 @@ class FreightTemplatePage extends GetView<ProfitController> {
                             child: Row(
                               children: [
                                 Container(
-                                  width:86,
+                                  width: 86,
                                   height: 28,
                                   margin: const EdgeInsets.only(left: 125),
                                   decoration: BoxDecoration(
                                     //容器内的方框
-                                    borderRadius: const BorderRadius.all(Radius.circular(17.0)),
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(17.0)),
                                     border: Border.all(
                                       color: Colors.blue, //边框粗细
                                     ),
                                   ),
                                   child: FlatButton(
-                                    color:Colors.white,
-                                    textColor:Colors.blue,
+                                    color: Colors.white,
+                                    textColor: Colors.blue,
                                     shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.all(Radius.circular(17))
-                                    ),
-                                    onPressed: () {
-                                    },
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(17))),
+                                    onPressed: () {},
                                     child: const Text(
                                       "使用情况",
                                       style: TextStyle(
-                                        fontSize:13 ,
+                                        fontSize: 13,
                                         fontWeight: FontWeight.w400,
                                       ),
                                     ),
                                   ),
                                 ),
                                 Container(
-                                  width:86,
+                                  width: 86,
                                   height: 28,
                                   margin: const EdgeInsets.only(left: 10),
                                   decoration: BoxDecoration(
                                     //容器内的方框
-                                    borderRadius: const BorderRadius.all(Radius.circular(17.0)),
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(17.0)),
                                     border: Border.all(
                                       color: Colors.grey,
                                       width: 1.0, //边框粗细
                                     ),
                                   ),
                                   child: FlatButton(
-                                    color:Colors.white,
-                                    textColor:Colors.grey,
+                                    color: Colors.white,
+                                    textColor: Colors.grey,
                                     shape: const RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.all(Radius.circular(17))
-                                    ),
-                                    onPressed: () {
-                                    },
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(17))),
+                                    onPressed: () {},
                                     child: const Text(
                                       "复制新建",
                                       style: TextStyle(
@@ -530,48 +525,46 @@ class FreightTemplatePage extends GetView<ProfitController> {
                                         color: Colors.white,
                                         margin: EdgeInsets.only(left: 0),
                                         child: PopupMenuButton<String>(
-                                            onSelected: (String value) {
-
-                                            },
-                                            itemBuilder: (BuildContext context) => <PopupMenuItem<String>>[
-                                              const PopupMenuItem<String>(
-                                                value: '选项一的值',
-                                                child: Text('删除模板'),
-                                              ),
-                                              const PopupMenuItem<String>(
-                                                value: '选项二的值',
-                                                child: Text('编辑模板'),
-                                              )
-                                            ],
+                                            onSelected: (String value) {},
+                                            itemBuilder: (BuildContext
+                                                    context) =>
+                                                <PopupMenuItem<String>>[
+                                                  const PopupMenuItem<String>(
+                                                    value: '选项一的值',
+                                                    child: Text('删除模板'),
+                                                  ),
+                                                  const PopupMenuItem<String>(
+                                                    value: '选项二的值',
+                                                    child: Text('编辑模板'),
+                                                  )
+                                                ],
                                             child: const Padding(
-                                              padding: EdgeInsets.only(left: 17),
-                                              child:Text(
+                                              padding:
+                                                  EdgeInsets.only(left: 17),
+                                              child: Text(
                                                 "更多",
-                                                style:TextStyle(
+                                                style: TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.black,
-                                                ) ,
+                                                ),
                                               ),
-                                            )
-                                        )
+                                            ))
 
-
-                                      // child: FlatButton(
-                                      //   color:Colors.white,
-                                      //   textColor:Colors.grey,
-                                      //   onPressed: () {
-                                      //
-                                      //   },
-                                      //   child: const Text(
-                                      //     "更多",
-                                      //     style: TextStyle(
-                                      //       color: Colors.black,
-                                      //       fontWeight: FontWeight.w400,
-                                      //     ),
-                                      //   ),
-                                      // ),
-                                    )
-                                ),
+                                        // child: FlatButton(
+                                        //   color:Colors.white,
+                                        //   textColor:Colors.grey,
+                                        //   onPressed: () {
+                                        //
+                                        //   },
+                                        //   child: const Text(
+                                        //     "更多",
+                                        //     style: TextStyle(
+                                        //       color: Colors.black,
+                                        //       fontWeight: FontWeight.w400,
+                                        //     ),
+                                        //   ),
+                                        // ),
+                                        )),
                               ],
                             ),
                           ),
@@ -579,39 +572,29 @@ class FreightTemplatePage extends GetView<ProfitController> {
                       ),
                     );
                   }),
-
-
-
             );
           }),
-        )
-
-
-    );
+        ));
   }
 
-  Future<bool> refresh() async{
+  Future<bool> refresh() async {
     await getData(isRefresh: true);
     return true;
   }
 
-  Future<void> getData({bool isRefresh = false}) async{
-
-    if(isRefresh){
+  Future<void> getData({bool isRefresh = false}) async {
+    if (isRefresh) {
       pageIndex = 1;
 
       dataList.clear();
-
-    }else{
-      pageIndex ++;
+    } else {
+      pageIndex++;
     }
 
     await Future<dynamic>.delayed(Duration(seconds: 2));
 
-    for(var i=0;i<10;i++){
+    for (var i = 0; i < 10; i++) {
       dataList.add(i.toString());
     }
-
   }
 }
-
