@@ -108,8 +108,11 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                 final item = unExamineInfoList[index];
                 if (item.picture.startsWith("http")) {
                   image = item.picture;
-                } else {
+                } else if (Commons.getGoodsImg(item.picture).isNotEmpty) {
                   image = Commons.getGoodsImg(item.picture)[0] as String;
+                } else {
+                  image =
+                      "https://oss.vicpalm.com//upload/merchant/messages/2021/08/05/11/04/45/952335.png";
                 }
                 // image = item.memo == '红包收益'
                 //     ? item.picture
