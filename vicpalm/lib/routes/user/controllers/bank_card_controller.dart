@@ -77,7 +77,7 @@ class BankCardController extends GetxController with ProfitService {
 
   /// 解绑银行卡
   Future<void> unBindBankCard() async {
-    final ApiClientResult<bool> result = await delBandCard(bankCard.id);
+    final ApiClientResult<bool> result = await delBandCard(bankCard.id ?? "");
     if (result.result) {
       DSToast.show(text: "操作成功");
       Get.back<dynamic>();

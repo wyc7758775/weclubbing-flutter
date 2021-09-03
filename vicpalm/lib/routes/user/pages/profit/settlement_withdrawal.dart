@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -179,6 +180,7 @@ class SettlementItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final images = Commons.getGoodsImg(info.picture);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12),
       padding: const EdgeInsets.symmetric(vertical: 15),
@@ -189,7 +191,7 @@ class SettlementItem extends StatelessWidget {
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(15)),
             child: Image.network(
-              CardCommon.squareImage,
+              images.isEmpty ? "" : images[0].toString(),
               width: 30,
               height: 30,
               fit: BoxFit.cover,

@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
@@ -21,19 +22,29 @@ class MyProfit extends GetView<ProfitController> {
   ///
   const MyProfit({Key? key}) : super(key: key);
 
-  ///
+  /// 刷新
+  Future<bool> refresh() async {
+    await Future.wait([
+      controller.getUserMoney(),
+      controller.getUserCert(),
+    ]);
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "我的收益",
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // Container(color: Colors.blue, child: const MerchantMap()),
-            getPanel(),
-            getAction(),
-          ],
+      body: EasyRefresh(
+        onRefresh: refresh,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              // Container(color: Colors.blue, child: const MerchantMap()),
+              getPanel(),
+              getAction(),
+            ],
+          ),
         ),
       ),
     );

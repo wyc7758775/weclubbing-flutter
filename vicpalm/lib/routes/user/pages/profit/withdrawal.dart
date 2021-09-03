@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -16,16 +15,20 @@ import 'package:get/get.dart';
 
 /// 提现
 @GetXRouteGetPage(name: UserPageKeys.withdrawal, binding: ProfitBinding)
-// ignore: must_be_immutable
-class Withdrawal extends GetView<ProfitController> {
+class Withdrawal extends StatefulWidget {
   ///
-  Withdrawal({Key? key}) : super(key: key);
+  const Withdrawal({Key? key}) : super(key: key);
+
+  @override
+  _WithdrawalState createState() => _WithdrawalState();
+}
+
+class _WithdrawalState extends State<Withdrawal> {
+  /// 收益控制器
+  final controller = Get.find<ProfitController>();
 
   /// 银行卡控制器
   final bankCardController = Get.find<BankCardController>();
-
-  ///
-  late BuildContext context;
 
   /// 提现金额
   final sum = UserPayAllSum().obs;
@@ -33,18 +36,44 @@ class Withdrawal extends GetView<ProfitController> {
   /// 银行卡选中
   final selectIndex = RxInt(-1);
 
+  final chooseBankCard = BankcardEntity().obs;
+
+  @override
+  void initState() {
+    super.initState();
+
+    getData();
+  }
+
   ///
   void getData() {
     controller.getUserPayAllSumForSettlement().then((value) {
       sum(value);
     });
 
-    bankCardController.getBankCard();
+    bankCardController.getBankCard().then((value) {
+      if (bankCardController.dataList.isEmpty) {
+        showAlert();
+        return;
+      }
+
+      for (int i = 0; i < bankCardController.dataList.length; i++) {
+        if (bankCardController.dataList[i].isDefault == 1) {
+          chooseBankCard(bankCardController.dataList[i]);
+          selectIndex(i);
+          break;
+        }
+      }
+      if (chooseBankCard.value.id == null &&
+          bankCardController.dataList.isNotEmpty) {
+        chooseBankCard(bankCardController.dataList[0]);
+        selectIndex(0);
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    this.context = context;
     return PageWidget(
       titleLabel: "提现",
       backgroundColor: DSColors.white,
@@ -60,68 +89,94 @@ class Withdrawal extends GetView<ProfitController> {
               data: "提现至银行卡",
               style: TextStyle(color: DSColors.black3, fontSize: 14),
             ),
-            DSTouchable(
-              onPress: showCardPicker,
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Obx(() {
-                  final BankcardEntity entity = selectIndex.value >= 0
-                      ? bankCardController.dataList[selectIndex.value]
-                      : bankCardController.defaultCard;
-                  final int count = entity.bankCard.length % 4;
-                  final String codeNo = entity.bankCard.substring(
-                      entity.bankCard.length - count, entity.bankCard.length);
-                  final String card = "${entity.bank}($codeNo)";
-                  return Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(17.5)),
-                        child: Image.asset(
-                          getBankLogo(entity.bank),
-                          width: 35,
-                          height: 35,
-                          fit: BoxFit.cover,
-                        ),
+            Obx(() {
+              if (bankCardController.dataList.isEmpty) {
+                return DSTouchable(
+                    onPress: () async {
+                      await Get.toNamed<dynamic>(UserPageKeys.editBankCard);
+                      getData();
+                    },
+                    child: SizedBox(
+                      height: 40,
+                      child: Row(
+                        children: [
+                          DSText(
+                            data: "未获取到银行卡，点添加银行卡号后进行提现",
+                            style:
+                                TextStyle(fontSize: 12, color: DSColors.black3),
+                          )
+                        ],
                       ),
-                      const SizedBox(
-                        width: 15,
-                      ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            DSText(
-                              data: card,
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.black3),
+                    ));
+              } else {
+                return DSTouchable(
+                  onPress: showCardPicker,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Obx(() {
+                      String codeNo = "";
+                      if (chooseBankCard.value.bankCard != null) {
+                        final bankCard = chooseBankCard.value.bankCard!;
+                        final int count = bankCard.length % 4;
+                        codeNo = bankCard.substring(
+                            bankCard.length - count, bankCard.length);
+                      }
+                      final String card =
+                          "${chooseBankCard.value.bank}($codeNo)";
+                      final bank = chooseBankCard.value.bank ?? "";
+                      return Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(17.5)),
+                            child: Image.asset(
+                              getBankLogo(bank),
+                              width: 35,
+                              height: 35,
+                              fit: BoxFit.cover,
                             ),
-                            DSText(
-                              data: "个人储户",
-                              style: TextStyle(
-                                  fontSize: 12, color: DSColors.black9),
+                          ),
+                          const SizedBox(
+                            width: 15,
+                          ),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                DSText(
+                                  data: card,
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.black3),
+                                ),
+                                DSText(
+                                  data: "个人储户",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black9),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
-                      DSText(
-                        data: "24小时内到账",
-                        style: TextStyle(fontSize: 12, color: DSColors.black9),
-                      ),
-                      const SizedBox(
-                        width: 12,
-                      ),
-                      Icon(
-                        Icons.keyboard_arrow_right,
-                        color: DSColors.black9,
-                        size: 20,
-                      ),
-                    ],
-                  );
-                }),
-              ),
-            ),
+                          ),
+                          DSText(
+                            data: "24小时内到账",
+                            style:
+                                TextStyle(fontSize: 12, color: DSColors.black9),
+                          ),
+                          const SizedBox(
+                            width: 12,
+                          ),
+                          Icon(
+                            Icons.keyboard_arrow_right,
+                            color: DSColors.black9,
+                            size: 20,
+                          ),
+                        ],
+                      );
+                    }),
+                  ),
+                );
+              }
+            }),
             Container(
               padding: const EdgeInsets.only(top: 10),
               child: Row(
@@ -241,10 +296,13 @@ class Withdrawal extends GetView<ProfitController> {
                           itemBuilder: (BuildContext context, int index) {
                             final BankcardEntity entity =
                                 bankCardController.dataList[index];
-                            final int count = entity.bankCard.length % 4;
-                            final String codeNo = entity.bankCard.substring(
-                                entity.bankCard.length - count,
-                                entity.bankCard.length);
+                            String codeNo = "";
+                            if (entity.bankCard != null) {
+                              final int count = entity.bankCard!.length % 4;
+                              codeNo = entity.bankCard!.substring(
+                                  entity.bankCard!.length - count,
+                                  entity.bankCard!.length);
+                            }
                             final String card = "${entity.bank}($codeNo)";
 
                             bool isCheck = index == selectIndex.value;
@@ -273,7 +331,7 @@ class Withdrawal extends GetView<ProfitController> {
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(17.5)),
                                       child: Image.asset(
-                                        getBankLogo(entity.bank),
+                                        getBankLogo(entity.bank ?? ""),
                                         width: 35,
                                         height: 35,
                                         fit: BoxFit.cover,
@@ -451,17 +509,27 @@ class Withdrawal extends GetView<ProfitController> {
     return bankCardImage[key]?[1] ?? bankCardImage["default"]![1];
   }
 
+  void showAlert() {
+    DSDialog.show(
+        titleText: "提示",
+        messageText: "您还未绑定银行卡，请添加要提现的银行卡",
+        confirmText: "前往添加",
+        onConfirm: () async {
+          await Get.toNamed<dynamic>(UserPageKeys.editBankCard);
+          getData();
+        });
+  }
+
   /// 提交
   void submit() {
-    final BankcardEntity entity = selectIndex.value >= 0
-        ? bankCardController.dataList[selectIndex.value]
-        : bankCardController.defaultCard;
-    if (entity.bankCard.isNotEmpty) {
-      controller.withdrawalSubmit(entity.id).then((value) {
+    if ((chooseBankCard.value.bankCard ?? "").isNotEmpty) {
+      controller.withdrawalSubmit(chooseBankCard.value.id!).then((value) {
         if (value) {
           Get.toNamed<dynamic>(UserPageKeys.withdrawalResult);
         }
       });
+    } else {
+      DSToast.show(text: "您还未绑定银行卡，请添加要提现的银行卡");
     }
   }
 }

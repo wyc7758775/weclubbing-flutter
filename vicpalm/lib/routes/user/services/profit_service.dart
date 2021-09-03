@@ -108,14 +108,14 @@ mixin ProfitService {
   }
 
   /// 获取未审核金额
-  Future<UnExamineInfo> getUnreviewedList(int index, int limit) async {
+  Future<UnExamineInfo> getUnreviewedList(int index, int type) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
     try {
       final _result = await _profitRepository.getUnreviewedList(
         index: index,
-        limit: limit,
+        limit: 10,
         pendingStatus: true,
-        mode: 'order',
+        mode: type == 0 ? 'order' : "merchant",
       );
       if (_result.result && _result.data != null) {
         _responseEntity = _result.data!;
