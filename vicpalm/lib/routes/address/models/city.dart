@@ -35,6 +35,24 @@ class City with JsonConvert<City> {
   ///
   String? pcodeStr;
 
-  ///
+  /// 是否选择  运费模板使用
   bool isSelect = true;
+
+  ///  是否到付0/1
+  int? isArrival;
+
+  ///  基础数量
+  int? proBasicNum;
+
+  ///  基础价格
+  int? basicPrice;
+
+  ///  递增数量
+  int? increaseNum;
+
+  ///  递增价格
+  int? increasePrice;
+
+  ///  满额包邮起始数量
+  String? freePostageNum;
 }

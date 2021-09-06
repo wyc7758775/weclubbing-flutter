@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -26,7 +27,16 @@ class EditTemplatePage extends GetView<FreightController> {
   /// 详细地址
   final address = ''.obs;
 
-  ///  买家付邮费计费方式 0按件收费  1按重量收费
+  /// 发货地址省份Code
+  final sourceProvinceCode = ''.obs;
+
+  ///  发货地址城市Code
+  final sourceCityCode = ''.obs;
+
+  /// 发货地址地区code
+  final sourceAreaCode = ''.obs;
+
+  ///  买家付邮费计费方式 true按件收费  false按重量收费
   final chargeByPiece = true.obs;
 
   /// 标题样式
@@ -130,8 +140,9 @@ class EditTemplatePage extends GetView<FreightController> {
                         data: controller.cityData,
                         defaultIndexes: const [0, 0, 0],
                         onConfirm: (code, index) {
-                          print(code);
-                          print(index);
+                          // print(code);
+                          // print(controller.cityData[index[0]]
+                          //     .children![index[1]].children![index[2]].name);
                         },
                       );
                     }
@@ -217,7 +228,14 @@ class EditTemplatePage extends GetView<FreightController> {
             children: [
               DSTouchable(
                 onPress: () {
-                  DSToast.show(text: '全选');
+                  int i = 0;
+                  for (final list in controller.freeCity) {
+                    list.isSelect = true;
+                    controller.freeCity[i] = list;
+                    i++;
+                  }
+                  controller.payCity.clear();
+                  controller.noSendCity.clear();
                 },
                 child: DSText(
                   data: '全选',
@@ -228,6 +246,18 @@ class EditTemplatePage extends GetView<FreightController> {
               DSTouchable(
                 onPress: () {
                   DSToast.show(text: '反选');
+                  controller.payCity.clear();
+                  controller.noSendCity.clear();
+                  final temp = <City>[];
+                  for (final list in controller.freeCity) {
+                    list.isSelect = !list.isSelect;
+                    temp.add(list);
+                    if (!list.isSelect) {
+                      controller.payCity.add(list);
+                    }
+                  }
+                  controller.freeCity.clear();
+                  controller.freeCity.addAll(temp);
                 },
                 child: DSText(
                   data: '反选',

@@ -64,20 +64,7 @@ class FreightController extends GetxController with AddressService {
     //初始化城市列表
     await getCityList();
     _freeCity(cityList);
-
+    //获取城市级联列表
     cityData = await getCityChildren();
-
-    // for (final list in cityList) {
-    //   cityData.add(DSPickerCascadeDataItem(
-    //       name: list.name ?? '', value: list.code ?? ''));
-    // }
-    // for (var list in cityData) {
-    //   if (list.name == "广西") {
-    //     // print(list.name);
-    //     // print(list.value);
-    //
-    //     // getCityChildren(pcode: list.value);
-    //   }
-    // }
   }
 }
