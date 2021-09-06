@@ -124,7 +124,17 @@ class EditTemplatePage extends GetView<FreightController> {
                 const SizedBox(height: 10),
                 DSTouchable(
                   onPress: () {
-                    DSToast.show(text: '请选择省/市/区');
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        data: controller.cityData,
+                        defaultIndexes: const [0, 0, 0],
+                        onConfirm: (code, index) {
+                          print(code);
+                          print(index);
+                        },
+                      );
+                    }
                   },
                   child: Row(
                     children: [
@@ -229,7 +239,8 @@ class EditTemplatePage extends GetView<FreightController> {
                     text: TextSpan(style: _hintStyle, children: <InlineSpan>[
                       const TextSpan(text: '已选择 '),
                       TextSpan(
-                          text: controller.freeCity.length.toString(),
+                          text:
+                              "${controller.freeCity.length - controller.payCity.length - controller.noSendCity.length}",
                           style: _contentBlue12),
                       const TextSpan(text: ' 个区域包邮'),
                     ]),
@@ -267,14 +278,12 @@ class EditTemplatePage extends GetView<FreightController> {
                                 int j = 0;
                                 for (final list in controller.noSendCity) {
                                   if (list.name ==
-                                      controller.noSendCity[index].name) {
+                                      controller.freeCity[index].name) {
                                     controller.noSendCity.removeAt(j);
                                     break;
                                   }
                                   j++;
                                 }
-
-                                print("$i $j");
                               } else {
                                 //  如果未选中把数据加到用户付费列表
                                 controller.payCity
@@ -556,7 +565,17 @@ class EditTemplatePage extends GetView<FreightController> {
                               Expanded(child: Container()),
                               DSTouchable(
                                 onPress: () {
-                                  DSToast.show(text: '变为包邮');
+                                  // 遍历包邮列表 属性isSelect变为true
+                                  int i = 0;
+                                  for (final list in controller.freeCity) {
+                                    if (list.name ==
+                                        controller.noSendCity[index].name) {
+                                      list.isSelect = true;
+                                      controller.freeCity[i] = list;
+                                    }
+                                    i++;
+                                  }
+                                  controller.noSendCity.removeAt(index);
                                 },
                                 child: DSText(
                                   data: '变为包邮',
@@ -572,7 +591,10 @@ class EditTemplatePage extends GetView<FreightController> {
                               ),
                               DSTouchable(
                                 onPress: () {
-                                  DSToast.show(text: '变为买家付款');
+                                  //把不配送区域 移动到买家付费列表
+                                  controller.payCity
+                                      .add(controller.noSendCity[index]);
+                                  controller.noSendCity.removeAt(index);
                                 },
                                 child: DSText(
                                   data: '变为买家付款',
