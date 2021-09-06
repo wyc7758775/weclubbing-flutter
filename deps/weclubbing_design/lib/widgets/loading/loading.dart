@@ -31,6 +31,9 @@ class DSLoading extends StatelessWidget {
     Key? key,
     this.type = DSLoadingType.spinner,
     this.value,
+    this.size,
+    this.color,
+    this.circularBackgroundColor,
     this.text,
     this.textWidget,
     this.vertical = false,
@@ -50,8 +53,17 @@ class DSLoading extends StatelessWidget {
   /// 进度(0-1)
   final double? value;
 
+  /// 尺寸
+  final double? size;
+
   /// 加载描述
   final String? text;
+
+  /// 颜色
+  final Color? color;
+
+  /// 转圈圈背景颜色
+  final Color? circularBackgroundColor;
 
   /// 加载描述组件
   final Widget? textWidget;
@@ -87,9 +99,9 @@ class DSLoading extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeData = DSTheme.of(context);
     final _loadingThemeData = DSLoadingTheme.of(context);
-    final loadingSize = _loadingThemeData.loadingSize ?? 10;
-    final loadingColor = _loadingThemeData.loadingColor;
-    final loadingCircularBackgroundColor =
+    final loadingSize = size ?? _loadingThemeData.loadingSize ?? 10;
+    final loadingColor = color ?? _loadingThemeData.loadingColor;
+    final loadingCircularBackgroundColor = circularBackgroundColor ??
         _loadingThemeData.loadingCircularBackgroundColor;
     final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
         .copyWith(
@@ -100,13 +112,19 @@ class DSLoading extends StatelessWidget {
     if (type == DSLoadingType.circular) {
       children.add(
         DSLoadingCircular(
-            size: loadingSize,
-            valueColor: loadingColor,
-            backgroundColor: loadingCircularBackgroundColor),
+          value: value,
+          size: loadingSize,
+          valueColor: loadingColor,
+          backgroundColor: loadingCircularBackgroundColor,
+        ),
       );
     } else {
       children.add(
-        DSLoadingSpinner(size: loadingSize / 2, valueColor: loadingColor),
+        DSLoadingSpinner(
+          value: value,
+          size: loadingSize / 2,
+          valueColor: loadingColor,
+        ),
       );
     }
     if (textWidget != null) {

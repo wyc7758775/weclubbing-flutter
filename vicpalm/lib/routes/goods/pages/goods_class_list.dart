@@ -19,51 +19,48 @@ class GoodsClassList extends GetView<GoodsRecommendController> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        appBarColor: DSColors.white,
-        leadingColor: DSColors.black,
-        titleStyle: TextStyle(color: DSColors.black),
         body: Container(
-          padding: const EdgeInsets.all(12),
-          child: ListView.builder(
-            itemCount: controller.tabList.length,
-            itemBuilder: (BuildContext context, int index) {
-              return DSTouchable(
-                onPress: () {
-                  Get.back(result: index);
-                },
-                child: Container(
-                  height: 45,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  margin: const EdgeInsets.only(bottom: 10),
-                  decoration: BoxDecoration(
-                    color: DSColors.white,
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                          child: DSText(
-                        data: "",
-                        style: TextStyle(color: DSColors.black, fontSize: 14),
-                      )),
-                      DSText(
-                        data: "",
-                        style: TextStyle(fontSize: 12, color: DSColors.black9),
-                      ),
-                      const SizedBox(
-                        width: 16,
-                      ),
-                      Icon(
-                        Icons.keyboard_arrow_right,
-                        size: 20,
-                        color: DSColors.black6,
-                      )
-                    ],
-                  ),
-                ),
-              );
+      padding: const EdgeInsets.all(12),
+      child: ListView.builder(
+        itemCount: controller.tabList.length,
+        itemBuilder: (BuildContext context, int index) {
+          return DSTouchable(
+            onPress: () {
+              Get.back(result: index);
             },
-          ),
-        ));
+            child: Container(
+              height: 45,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                color: DSColors.white,
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                      child: DSText(
+                    data: "",
+                    style: TextStyle(color: DSColors.black, fontSize: 14),
+                  )),
+                  DSText(
+                    data: "",
+                    style: TextStyle(fontSize: 12, color: DSColors.black9),
+                  ),
+                  const SizedBox(
+                    width: 16,
+                  ),
+                  Icon(
+                    Icons.keyboard_arrow_right,
+                    size: 20,
+                    color: DSColors.black6,
+                  )
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    ));
   }
 }

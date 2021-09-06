@@ -9,7 +9,7 @@ class UnExamineInfo with JsonConvert<UnExamineInfo> {
   // late dynamic filterKey;
   // late dynamic filter;
   // late dynamic extend;
-  late int count;
+  int? count;
   @JSONField(name: "list")
   late List<UnExamineInfoList> xList;
   late int index;

@@ -1,27 +1,58 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/8/16 17:23
 /// 说明: 我的推广-控制器
-class PromoteController extends GetxController {
+class PromoteController extends GetxController with PromoteService {
   /// 初始化
   PromoteController();
 
   ///
   final info = (Get.arguments as Map<String, String>).obs;
 
+  /// 用户id
+  final userId = Get.find<UserController>().userId;
+
+  /// 刷新控制器
+  EasyRefreshController easyRefreshController = EasyRefreshController();
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-    init();
 
     if (info["currentIndex"] != null) {
       _currentIndex(int.parse(info["currentIndex"]!));
     }
+    init();
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    if (info["currentIndex"] != null &&
+        (int.parse(info["currentIndex"]!)) == 0) {
+      getSettlementSums();
+      getCertification();
+    } else {
+      getManageAllDatas();
+    }
+    // getSettlementSums();
+    // getCertification();
+    // getManageAllDatas();
+    await getData(isRefresh: true);
+  }
 
   /// 下标
   final _currentIndex = 0.obs;
@@ -43,5 +74,346 @@ class PromoteController extends GetxController {
   ///
   set manageCurrentIndex(int value) {
     _manageCurrentIndex(value);
+  }
+
+  /// 认证数据
+  final _certification =
+      GetQualificationAndIdentityCertificationResponseEntity().obs;
+
+  /// 获取认证数据
+  GetQualificationAndIdentityCertificationResponseEntity get certification =>
+      _certification.value;
+
+  /// 设置认证数据
+  set certification(
+      GetQualificationAndIdentityCertificationResponseEntity value) {
+    _certification(value);
+  }
+
+  /// 结算金额
+  final _settlementSum = GetSettlementSumResponseData().obs;
+
+  /// 获取结算金额
+  GetSettlementSumResponseData get settlementSum => _settlementSum.value;
+
+  /// 设置结算金额
+  set settlementSum(GetSettlementSumResponseData value) {
+    _settlementSum(value);
+  }
+
+  /// 对公银行卡数据
+  final _merchantBankCard = GetMerchantBankCardResponseData().obs;
+
+  /// 获取对公银行卡数据
+  GetMerchantBankCardResponseData get merchantBankCard =>
+      _merchantBankCard.value;
+
+  /// 设置对公银行卡数据
+  set merchantBankCard(GetMerchantBankCardResponseData value) {
+    _merchantBankCard(value);
+  }
+
+  /// 推广管理总数据
+  final _manageAllData = GetManageAllDataResponseEntity().obs;
+
+  /// 获取推广管理总数据
+  GetManageAllDataResponseEntity get manageAllData => _manageAllData.value;
+
+  /// 设置推广管理总数据
+  set manageAllData(GetManageAllDataResponseEntity value) {
+    _manageAllData(value);
+  }
+
+  /// 用户推广企业列表
+  final _merchantList = <GetPromoterRelationMerchantListResponseData>[].obs;
+
+  /// 获取用户推广企业列表
+  List<GetPromoterRelationMerchantListResponseData> get merchantList =>
+      _merchantList;
+
+  /// 设置用户推广企业列表
+  set merchantList(List<GetPromoterRelationMerchantListResponseData> value) {
+    _merchantList(value);
+  }
+
+  /// 是否显示筛选栏
+  final _isShowFilterBar = false.obs;
+
+  /// 获取是否显示筛选栏
+  bool get isShowFilterBar => _isShowFilterBar.value;
+
+  /// 设置是否显示筛选栏
+  set isShowFilterBar(bool value) {
+    _isShowFilterBar(value);
+  }
+
+  /// 筛选开始时间
+  final _startDT = "".obs;
+
+  /// 获取筛选开始时间
+  String get startDT => _startDT.value;
+
+  /// 设置开始时间
+  set startDT(String value) {
+    _startDT(value);
+  }
+
+  /// 筛选筛选结束时间
+  final _endDT = "".obs;
+
+  /// 获取筛选结束时间
+  String get endDT => _endDT.value;
+
+  /// 设置筛选结束时间
+  set endDT(String value) {
+    _endDT(value);
+  }
+
+  /// 筛选是否已经更改
+  final _isFilterChange = false.obs;
+
+  /// 获取筛选是否已经更改
+  bool get isFilterChange => _isFilterChange.value;
+
+  /// 设置筛选是否已经更改
+  set isFilterChange(bool value) {
+    _isFilterChange(value);
+  }
+
+  /// 筛选类型
+  final filterList = <dynamic>[
+    {
+      "dataList": [
+        {
+          "value": "",
+          "params": "",
+        },
+      ],
+      "index": -1,
+      "title": "推广的城市"
+    },
+    {
+      "dataList": [
+        {
+          "value": "",
+          "params": "",
+        },
+      ],
+      "index": -1,
+      "title": "推广的分类"
+    }
+  ].obs;
+
+  /// 处理重置
+  void handleReset() {
+    for (int i = 0; i < filterList.length; i++) {
+      filterList[i]["index"] = -1;
+      filterList.assignAll(filterList.toList());
+    }
+  }
+
+  /// 修改数组下标
+  void changeFilterTitle(int index, int sort) {
+    filterList[index]["index"] = sort;
+    filterList.assignAll(filterList.toList());
+  }
+
+  /// 获取认证数据
+  Future<void> getCertification() async {
+    try {
+      final result = await getQualificationAndIdentityCertification();
+
+      if (result != null) {
+        _certification(result);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCertification',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 获取用户金额
+  Future<void> getSettlementSums() async {
+    try {
+      final result = await getSettlementSum();
+
+      if (result != null) {
+        _settlementSum(result);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getSettlementSums',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 获取对公银行卡
+  Future<void> getMerchantBankCards() async {
+    try {
+      final result = await getMerchantBankCard();
+
+      if (result != null) {
+        _merchantBankCard(result);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMerchantBankCards',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 获取管理总数据
+  Future<void> getManageAllDatas() async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+
+    final List<Map<String, String>> cityList = [];
+    final List<Map<String, String>> tagList = [];
+
+    try {
+      final result = await getManageAllData(userId: userId!);
+
+      if (result != null) {
+        _manageAllData(result);
+
+        /// 推广的城市
+        if (result.promoterRelationCityList != null) {
+          final Map<String, String> cityMap = {};
+          result.promoterRelationCityList?.map((e) {
+            cityMap["value"] = e.name!;
+            cityMap["params"] = e.id!;
+          }).toList();
+          cityList.add(cityMap);
+        }
+
+        /// 推广分类
+        if (result.promoterRelationTagList != null) {
+          final Map<String, String> tagMap = {};
+          result.promoterRelationTagList?.map((e) {
+            tagMap["value"] = e.name!;
+            tagMap["params"] = e.code!;
+          }).toList();
+          tagList.add(tagMap);
+        }
+        filterList[0]["dataList"] = cityList;
+        filterList[1]["dataList"] = tagList;
+        filterList.assignAll(filterList.toList());
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getManageAllDatas',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 页码
+  int pageIndex = 1;
+
+  /// 刷新
+  Future<bool> refreshs() async {
+    await getData(isRefresh: true);
+    _merchantList.clear();
+    return true;
+  }
+
+  /// 处理参数问题
+  String? handleParams({
+    int index = 0,
+  }) {
+    if (filterList[index]["dataList"][filterList[index]["index"]]["params"] !=
+        "") {
+      return filterList[index]["dataList"][filterList[index]["index"]]["params"]
+          .toString();
+    }
+
+    return null;
+  }
+
+  /// 获取用户推广企业列表
+  Future<void> getData({bool isRefresh = false}) async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+    if (isRefresh) {
+      pageIndex = 1;
+    } else {
+      pageIndex++;
+    }
+
+    print(
+        'print 18:02: ${startDT.isNotEmpty ? DateTime.parse(startDT).format(format: "yyyyMMdd") : ""}');
+
+    const int limit = 20;
+    final int skip = (pageIndex - 1) * limit;
+
+    getPromoterRelationMerchantList(
+      limit: limit,
+      skip: skip,
+      userId: userId!,
+      startDT: startDT.isNotEmpty
+          ? DateTime.parse(startDT).format(format: "yyyyMMdd")
+          : "",
+      endDT: endDT.isNotEmpty
+          ? DateTime.parse(endDT).format(format: "yyyyMMdd")
+          : "",
+      // merchantCityId: handleParams(index: 0),
+      // tagCode: handleParams(index: 1),
+    ).then((value) {
+      if (value != null) {
+        _merchantList.addAll(value);
+      }
+    });
+  }
+
+  /// 审核状态
+  Widget approvalStatusView({
+    required int status,
+  }) {
+    var text = "未认证";
+    var textColor = Colors.black;
+    var bgColors = DSColors.white;
+
+    if (status == 0) {
+      text = '审核不通过';
+      textColor = DSColors.color_FF3B30;
+      bgColors = const Color(0xE0EFFF);
+    } else if (status == 1) {
+      text = '审核中';
+      textColor = DSColors.color_FF3B30;
+      bgColors = DSColors.white;
+    } else if (status == 2) {
+      text = "已认证";
+      textColor = DSColors.color_2F95FB;
+      bgColors = DSColors.white;
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 5,
+      ),
+      decoration: BoxDecoration(
+        color: bgColors,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: DSText(
+        data: text,
+        style: TextStyle(
+          fontSize: 10,
+          color: textColor,
+        ),
+      ),
+    );
   }
 }

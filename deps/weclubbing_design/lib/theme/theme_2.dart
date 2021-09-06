@@ -36,6 +36,7 @@ import '../widgets/switch/switch.dart';
 import '../widgets/text/text.dart';
 import '../widgets/toast/toast.dart';
 import '../widgets/touchable/touchable.dart';
+import '../widgets/uploader/uploader.dart';
 
 part 'theme_data.dart';
 

@@ -62,10 +62,13 @@ class UserController extends GetxController with UserService {
   ScrollController get scrollController => _scrollController;
 
   /// 初始化切换企业位置的坐标点Y
-  late double _switchMerchantDy;
+  final _switchMerchantDy = 0.0.obs;
 
-  /// 切换企业部分的Y坐标点
-  static final _keyBySwitchMerchant = GlobalKey();
+  ///
+  double get switchMerchantDy => _switchMerchantDy.value;
+  set switchMerchantDy(double value) {
+    _switchMerchantDy(value);
+  }
 
   /// 获取苹果刘海屏幕的高度
   final _hairBigLakeHeight = 30.0.obs;
@@ -78,8 +81,15 @@ class UserController extends GetxController with UserService {
     _hairBigLakeHeight(value);
   }
 
+  /// 切换企业部分的Y坐标点
+  static final _keyBySwitchMerchant = GlobalKey().obs;
+
   ///
-  GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
+  GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant.value;
+
+  set keyBySwitchMerchant(GlobalKey value) {
+    _keyBySwitchMerchant(value);
+  }
 
   /// 是否展示切换企业控件
   final _isShowSwitchMerchantList = false.obs;
@@ -133,16 +143,18 @@ class UserController extends GetxController with UserService {
 
   /// 初始化企业切换的坐标点
   void initScrollController() {
-    final RenderBox renderBox =
-        // ignore: cast_nullable_to_non_nullable
-        _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
-    _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
+    if (_keyBySwitchMerchant.value.currentContext!.findRenderObject() != null) {
+      // ignore: cast_nullable_to_non_nullable
+      final RenderBox renderBox = _keyBySwitchMerchant.value.currentContext!
+          .findRenderObject() as RenderBox;
+      _switchMerchantDy(renderBox.localToGlobal(Offset.zero).dy);
+    }
   }
 
   /// 滑动到企业切换位置
   Future<void> onPressScrollToSwitchMerchant() async {
     final double earthierHeight = 44 + _hairBigLakeHeight.value;
-    await _scrollController.animateTo(_switchMerchantDy - earthierHeight,
+    await _scrollController.animateTo(_switchMerchantDy.value - earthierHeight,
         duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
   }
 

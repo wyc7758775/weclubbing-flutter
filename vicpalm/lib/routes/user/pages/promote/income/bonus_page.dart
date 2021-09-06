@@ -1,0 +1,399 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/bonus_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/bonus_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:get/get.dart' as getx;
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/tag/tag.dart';
+import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+/// create by 韦斌 on 2021/8/20 16:51
+/// 说明: 奖励金
+@GetXRouteGetPage(
+  name: UserPageKeys.bonusPage,
+  binding: BonusBinding,
+)
+class BonusPage extends StatefulWidget {
+  /// 构造函数
+  const BonusPage({Key? key}) : super(key: key);
+
+  @override
+  _BonusPageState createState() => _BonusPageState();
+}
+
+class _BonusPageState extends State<BonusPage> {
+  /// 控制器
+  final _bonusController = Get.find<BonusController>();
+
+  Future<void> Function()? cancels;
+
+  /// 筛选菜单栏
+  List<Widget> filterMenuBarView() {
+    final List<Widget> listView = _bonusController.filterList.asMap().keys.map(
+      (index) {
+        return DSDropdownMenuTheme.merge(
+          data: DSDropdownMenuThemeData(
+            dropdownMenuBackgroundColor: Colors.transparent,
+          ),
+          child: DSDropdownMenuButton(
+            // allowClick: true,
+            // clickClose: true,
+            dropdownMenuBuilder: (_, cancel) {
+              cancels = cancel;
+              return getFilter();
+            },
+            builder: (_, show) {
+              return SizedBox(
+                width: (MediaQuery.of(context).size.width - 32) / 3,
+                child: GestureDetector(
+                  onTap: () {
+                    show();
+                    _bonusController.currentIndex = index;
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: DSText(
+                          data: _bonusController.filterList[index]["dataList"]
+                                  [_bonusController.filterList[index]["index"]]
+                                  ["value"]
+                              .toString(),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.arrow_drop_down_outlined,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+            activeBuilder: (_, show) {
+              return SizedBox(
+                width: (MediaQuery.of(context).size.width - 32) / 3,
+                child: GestureDetector(
+                  onTap: () {
+                    show();
+                    _bonusController.currentIndex = index;
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: DSText(
+                          data: _bonusController.filterList[index]["dataList"]
+                                  [_bonusController.filterList[index]["index"]]
+                                  ["value"]
+                              .toString(),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const Icon(
+                        Icons.arrow_drop_up,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    ).toList();
+
+    return listView;
+  }
+
+  /// 弹出菜单列表视图
+  Widget getFilter() {
+    final List<Widget> viewList =
+        _bonusController.filterList.asMap().keys.map((i) {
+      final List<Map<String, dynamic>> dataList = _bonusController.filterList[i]
+          ["dataList"] as List<Map<String, dynamic>>;
+
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.only(
+            bottomRight: Radius.circular(12),
+            bottomLeft: Radius.circular(12),
+          ),
+          color: DSColors.white,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DSText(
+              data: _bonusController.filterList[i]["hint"].toString(),
+              style: TextStyle(
+                fontSize: 14,
+                color: DSColors.black3,
+              ),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: dataList.asMap().keys.map((index) {
+                return DSTagTheme(
+                  data: DSTagThemeData(
+                      minWidth: 80,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 6),
+                      color: _bonusController.filterList[i]["index"] as int ==
+                              index
+                          ? DSColors.primaryColor.withOpacity(0.2)
+                          : DSColors.color_EE,
+                      titleStyle: TextStyle(
+                        fontSize: 12,
+                        color: _bonusController.filterList[i]["index"] as int ==
+                                index
+                            ? DSColors.primaryColor
+                            : DSColors.black9,
+                      )),
+                  child: DSTag(
+                    title: dataList[index]["value"].toString(),
+                    click: () {
+                      _bonusController.changeFilterTitle(
+                        _bonusController.currentIndex,
+                        index,
+                      );
+
+                      if (cancels != null) {
+                        cancels!();
+                      }
+                    },
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ),
+      );
+    }).toList();
+
+    return Obx(() {
+      return viewList[_bonusController.currentIndex];
+    });
+  }
+
+  /// 时间筛选
+  Widget getDateTime() {
+    return Container(
+      height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            constraints: const BoxConstraints(
+              minWidth: 65,
+            ),
+            child: Obx(() {
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DSTouchable(
+                    onPress: () {
+                      final DateTime? maxDate =
+                          _bonusController.endTime.value.isEmpty
+                              ? null
+                              : DateTime.parse(_bonusController.endTime.value);
+                      DSDatetimePicker.show(
+                          type: DSDatetimePickerType.date,
+                          maxDate: maxDate,
+                          onConfirm: (value) {
+                            _bonusController
+                                .startTime(value.format(format: "yyyy-MM-dd"));
+                            // getData(isRefresh: true);
+                          });
+                    },
+                    child: DSText(
+                      data: _bonusController.startTime.value.isEmpty
+                          ? "起始日期"
+                          : _bonusController.startTime.value,
+                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    ),
+                  ),
+                  DSTouchable(
+                    onPress: () {
+                      final DateTime? minDate = _bonusController
+                              .startTime.value.isEmpty
+                          ? null
+                          : DateTime.parse(_bonusController.startTime.value);
+                      DSDatetimePicker.show(
+                          type: DSDatetimePickerType.date,
+                          minDate: minDate,
+                          onConfirm: (value) {
+                            _bonusController
+                                .endTime(value.format(format: "yyyy-MM-dd"));
+                            // getData(isRefresh: true);
+                          });
+                    },
+                    child: DSText(
+                      data: _bonusController.endTime.value.isEmpty
+                          ? "结束日期"
+                          : _bonusController.endTime.value,
+                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    ),
+                  ),
+                ],
+              );
+            }),
+          ),
+          Icon(
+            Icons.keyboard_arrow_down,
+            size: 20,
+            color: DSColors.black9,
+          ),
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Flexible(
+                  child: Obx(() {
+                    return DSText(
+                      data:
+                          "限时奖励金￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.incomeWait ?? 0.0).toString())}",
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      textAlign: TextAlign.end,
+                    );
+                  }),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Flexible(
+                  child: Obx(() {
+                    return DSText(
+                      data:
+                          "已获得￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.income ?? 0.0).toString())}",
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      textAlign: TextAlign.end,
+                    );
+                  }),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  /// 数据列表
+  Widget getRecords() {
+    return Expanded(
+      child: EasyRefresh(
+        onLoad: _bonusController.getData,
+        onRefresh: _bonusController.refreshs,
+        controller: _bonusController.easyRefreshController,
+        child: ListView.builder(
+          itemCount: _bonusController.incomePage.length,
+          itemBuilder: (BuildContext context, int index) {
+            final item = _bonusController.incomePage[index];
+            return DSTouchable(
+              onPress: () {},
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 12),
+                decoration: BoxDecoration(
+                  border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+                ),
+                height: 85,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: DSText(
+                                  data: item.name,
+                                  style: TextStyle(
+                                    color: DSColors.black3,
+                                    fontSize: 14,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              DSText(
+                                data:
+                                    "￥${Util.getPriceInFen2yuan((item.income ?? 0).toString())}",
+                                style: TextStyle(
+                                    fontSize: 16, color: DSColors.color_d60048),
+                              )
+                            ],
+                          ),
+                          DSText(
+                            data: DateTime.fromMillisecondsSinceEpoch(
+                                    item.timeST ?? 0)
+                                .format(format: "yyyy年MM月dd日 HH:mm:ss"),
+                            style:
+                                TextStyle(color: DSColors.black9, fontSize: 12),
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: DSText(
+                                  data: item.statusName,
+                                  style: TextStyle(
+                                    color: DSColors.primaryColor,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+      titleLabel: "奖励金",
+      body: Column(
+        children: [
+          Row(
+            children: filterMenuBarView(),
+          ),
+          getDateTime(),
+          Obx(() {
+            return getRecords();
+          }),
+        ],
+      ),
+    );
+  }
+}

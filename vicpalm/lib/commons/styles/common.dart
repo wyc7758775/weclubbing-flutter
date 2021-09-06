@@ -6,10 +6,13 @@ class DSCommonStyles {
   /// font size tabs text tab标题默认大小
   static double fontSizeTabs = 16;
 
+  /// sapce betwwen
+  static double spacingXs = 8;
+
   /// space between
   static double spacingSm = 12;
 
-  /// space between 一般来说是item的上下左右间距
+  /// space between 一般来说是item位于可视窗的左右间距
   static double spacingMd = 16;
 
   /// space betwee

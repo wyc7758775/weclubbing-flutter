@@ -72,6 +72,6 @@ Future<void> run() async {
   //     appRunner: () => runApp(App()),
   //   );
   // } else {
-  runApp(App());
+  runApp(const App());
   // }
 }

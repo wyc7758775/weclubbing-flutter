@@ -19,9 +19,6 @@ class GoodsSourceTagTree extends GetView<GoodsSourceSquareController> {
   Widget build(BuildContext context) {
     return PageWidget(
         titleLabel: "企业分类选择",
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
-        appBarColor: DSColors.white,
         backgroundColor: DSColors.white,
         body: Container(
           padding: const EdgeInsets.all(25),
@@ -35,10 +32,11 @@ class GoodsSourceTagTree extends GetView<GoodsSourceSquareController> {
                 },
                 child: Column(
                   children: [
-                    Image.network(
-                      controller.tabList[index + 1].icon,
-                      fit: BoxFit.fitWidth,
-                    ),
+                    if (controller.tabList[index + 1].icon != null)
+                      Image.network(
+                        controller.tabList[index + 1].icon!,
+                        fit: BoxFit.fitWidth,
+                      ),
                     const SizedBox(
                       height: 5,
                     ),

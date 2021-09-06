@@ -18,7 +18,7 @@ class Commons {
   ///获取图片地址
   static List<dynamic> getGoodsImg(String jsonStr,
       {String $mapName = 'illustration'}) {
-    late List<dynamic> _result;
+    List<dynamic> _result = <dynamic>[];
     try {
       final map = json.decode(jsonStr) as Map<String, dynamic>;
       _result = map[$mapName] as List<dynamic>;

@@ -81,10 +81,7 @@ class _BrowseRecordsState extends State<BrowseRecords>
               style: TextStyle(fontSize: 12, color: DSColors.black3),
             ))
       ],
-      appBarColor: DSColors.white,
       titleLabel: "浏览记录",
-      titleStyle: TextStyle(color: DSColors.black),
-      leadingColor: DSColors.black,
       brightness: Brightness.light,
       body: SafeArea(
         child: Column(

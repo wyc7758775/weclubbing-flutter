@@ -172,7 +172,9 @@ class _GoodsFormState extends State<GoodsForm> {
               value: '更多规格和库存',
               valueTextStyle: TextStyle(color: DSColors.color_FF6300),
               arrowDirection: DSCellArrowDirection.right,
-              onPress: () {}),
+              onPress: () {
+                _goodsFormController.navRoute('自定义sku');
+              }),
           Container(
               width: MediaQuery.of(context).size.width,
               color: Colors.white,
@@ -190,6 +192,9 @@ class _GoodsFormState extends State<GoodsForm> {
                   SkuBox(
                     children: leftRights,
                   ),
+                  const SizedBox(
+                    height: 8,
+                  ),
                   SkuBox(
                     children: inrewardFields,
                   ),
@@ -206,7 +211,9 @@ class _GoodsFormState extends State<GoodsForm> {
 
   /// 5. 其他各种属性配置
   Widget _buildPropertyConfig() {
-    return Obx(() => Column(
+    return Obx(() => Container(
+        color: DSColors.white,
+        child: Column(
           children: [
             DSCell(
               title: "分享优惠",
@@ -235,7 +242,7 @@ class _GoodsFormState extends State<GoodsForm> {
             DSCell(
               title: '设置截止时间',
               value: _goodsFormController.deadline
-                  .format(format: "yyyy-MM-dd – kk:mm")
+                  .format(format: "yyyy-MM-dd – HH:mm")
                   .toString(),
               arrowDirection: DSCellArrowDirection.right,
               onPress: () {
@@ -262,17 +269,16 @@ class _GoodsFormState extends State<GoodsForm> {
                   valueTextStyle: TextStyle(color: DSColors.color_FF6300),
                   arrowDirection: DSCellArrowDirection.right,
                   onPress: () {}),
-            DSField(
-              leftWidget: const DSText(
-                data: '支付后自动核销期限',
-                style: TextStyle(fontSize: 15),
-              ),
+            DSField.input(
+              title: '支付后自动核销期限',
               value: '',
-              maxLine: 1,
-              maxLength: 10,
-              rightWidget: DSText(data: '天'.tr),
+              isRequired: true,
+              textAlign: TextAlign.right,
+              maxLength: 6,
+              rightWidget: Center(child: DSText(data: '天'.tr)),
               change: (text) {},
             ),
+            const DSDivider(),
             DSCell(
               title: "支持退款",
               border: false,
@@ -286,7 +292,7 @@ class _GoodsFormState extends State<GoodsForm> {
               ),
             ),
           ],
-        ));
+        )));
   }
 
   /// 6. 发布新建 保存草稿箱

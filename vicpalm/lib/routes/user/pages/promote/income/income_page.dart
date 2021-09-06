@@ -1,0 +1,547 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// create by 韦斌 on 2021/8/16 16:42
+/// 说明: 收益提现
+class IncomePage extends StatefulWidget {
+  /// 构造函数
+  const IncomePage({Key? key}) : super(key: key);
+
+  @override
+  _IncomePageState createState() => _IncomePageState();
+}
+
+class _IncomePageState extends State<IncomePage> {
+  /// 控制器
+  final _promoteController = Get.find<PromoteController>();
+
+  /// 未审核和待收入模板
+  Widget unreviewedAndPendingIncomeItem({
+    Color? color,
+    String? hint,
+    String? text,
+    Function()? onPress,
+  }) {
+    return Expanded(
+      child: DSTouchable(
+        onPress: onPress,
+        child: SizedBox(
+          // color: Colors.orange,
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.grey.withAlpha(50),
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: DSText(
+                  data: hint,
+                  style: const TextStyle(
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 10,
+                  left: 10,
+                  right: 10,
+                ),
+                child: DSText(
+                  data: text != null
+                      ? "¥ ${Util.getPriceInFen2yuan(text)}"
+                      : "0.00",
+                  // data: "¥ 0.00",
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: color ?? DSColors.primaryColor,
+                    fontSize: 18,
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 金额显示区
+  Widget amountDisplayAreaView() {
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.symmetric(
+        vertical: 10,
+        horizontal: 12,
+      ),
+      child: Column(
+        children: [
+          Container(
+            height: 160,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  DSColors.color_5ABDFF,
+                  DSColors.main_color_blue,
+                ],
+              ),
+            ),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const DSText(
+                        data: "可提现推广收益(元)",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                        ),
+                      ),
+                      DSTouchable(
+                        onPress: () {
+                          Get.toNamed<dynamic>(
+                            ProtocolPageKeys.protocolPage,
+                            arguments: {
+                              "title": "金额问题", // 标题
+                              "url":
+                                  IndustryConstant.promoter_wallet_money // url
+                            },
+                          );
+                        },
+                        child: Row(
+                          children: const [
+                            Icon(
+                              Icons.help_outline,
+                              color: Colors.white,
+                              size: 15,
+                            ),
+                            DSText(
+                              data: "金额问题",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 1,
+                  color: Colors.white,
+                ),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        child: Obx(() {
+                          return DSText(
+                            data: _promoteController
+                                        .settlementSum.merchantWaiting !=
+                                    null
+                                ? Util.getPriceInFen2yuan(_promoteController
+                                    .settlementSum.merchantWaiting!
+                                    .toString())
+                                : "0.0",
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 160 / 4,
+                              color: Colors.white,
+                            ),
+                          );
+                        }),
+                      ),
+                      DSButtonTheme(
+                        data: const DSButtonThemeData(
+                          buttonLargeSizeHeight: 32,
+                          buttonPrimaryTypeBackgroundColor: Colors.white,
+                          buttonPrimaryTypeColor: Colors.blue,
+                          buttonLargeSizePaddingHorizontal: 29,
+                        ),
+                        child: DSButton(
+                          type: DSButtonType.primary,
+                          size: DSButtonSize.large,
+                          onPress: () {
+                            Get.toNamed<dynamic>(UserPageKeys.settlement);
+                          },
+                          text: "结算提现",
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+              top: 29,
+            ),
+            child: Row(
+              children: [
+                Obx(() {
+                  return unreviewedAndPendingIncomeItem(
+                    hint: "未审核金额",
+                    text:
+                        (_promoteController.settlementSum.merchantPending ?? 0)
+                            .toString(),
+                    onPress: () {
+                      Get.toNamed<dynamic>(
+                        UserPageKeys.unExamineUnArrival,
+                        arguments: 2,
+                      );
+                    },
+                  );
+                }),
+                Container(
+                  width: 1,
+                  height: 30,
+                  color: Colors.grey,
+                ),
+                Obx(() {
+                  return unreviewedAndPendingIncomeItem(
+                    hint: "待收入",
+                    text: (_promoteController.settlementSum.incomeWait ?? 0)
+                        .toString(),
+                    color: Colors.black,
+                    onPress: () {
+                      Get.toNamed<dynamic>(UserPageKeys.bonusPage);
+                    },
+                  );
+                }),
+              ],
+            ),
+          ),
+          DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(UserPageKeys.corporateBankCardPage);
+            },
+            child: Container(
+              height: 35,
+              margin: const EdgeInsets.only(
+                top: 16,
+              ),
+              padding: const EdgeInsets.only(
+                right: 16,
+              ),
+              decoration: BoxDecoration(
+                color: DSColors.color_F8,
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  ClipPath(
+                    clipper: Tailoring(),
+                    child: Container(
+                      height: 35,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                      ),
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(5),
+                          bottomLeft: Radius.circular(5),
+                        ),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0xFFFFCF58),
+                            Color(0xFFFFE194),
+                          ],
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: const DSText(
+                        data: "企业银行卡",
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Flexible(
+                    child: DSText(
+                      data: "1",
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 20,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // /// 审核状态
+  // Widget approvalStatusView({
+  //   required int status,
+  // }) {
+  //   var text = "未认证";
+  //   var textColor = Colors.black;
+  //   var bgColors = DSColors.white;
+  //
+  //   if (status == 0) {
+  //     text = '审核不通过';
+  //     textColor = DSColors.color_FF3B30;
+  //     bgColors = const Color(0xE0EFFF);
+  //   } else if (status == 1) {
+  //     text = '审核中';
+  //     textColor = DSColors.color_FF3B30;
+  //     bgColors = DSColors.white;
+  //   } else if (status == 2) {
+  //     text = "已认证";
+  //     textColor = DSColors.color_2F95FB;
+  //     bgColors = DSColors.white;
+  //   }
+  //
+  //   return Container(
+  //     padding: const EdgeInsets.symmetric(
+  //       horizontal: 5,
+  //     ),
+  //     decoration: BoxDecoration(
+  //       color: bgColors,
+  //       borderRadius: BorderRadius.circular(10),
+  //     ),
+  //     child: DSText(
+  //       data: text,
+  //       style: TextStyle(
+  //         fontSize: 10,
+  //         color: textColor,
+  //       ),
+  //     ),
+  //   );
+  // }
+
+  /// 条目-item
+  Widget itemView({
+    IconData? icon = Icons.help_outline,
+    String? labelLeft = "标签",
+    Widget? labelRight,
+    bool isShowBorder = true,
+    Function()? onPress,
+  }) {
+    return Container(
+      color: DSColors.white,
+      child: DSTouchable(
+        onPress: onPress,
+        child: Container(
+          height: 45,
+          margin: const EdgeInsets.symmetric(
+            horizontal: 12,
+          ),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: isShowBorder
+                  ? BorderSide(
+                      // width: 1,
+                      color: DSColors.color_E5,
+                    )
+                  : BorderSide.none,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    Icon(
+                      icon,
+                      color: const Color(0xFF2E6DFF),
+                      size: 20,
+                    ),
+                    const SizedBox(
+                      width: 8,
+                    ),
+                    Flexible(
+                      child: DSText(
+                        data: labelLeft,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Flexible(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                        ),
+                        // color: Colors.red,
+                        alignment: Alignment.centerRight,
+                        child: labelRight ?? Container(),
+                      ),
+                    ),
+                    Icon(
+                      Icons.arrow_forward_ios_outlined,
+                      color: DSColors.black9,
+                      size: 15,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 条目显示区
+  Widget itemDisplayAreaView() {
+    return Column(
+      children: [
+        itemView(
+            labelLeft: "提现记录",
+            onPress: () {
+              Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+            }),
+        itemView(
+            labelLeft: "奖励金",
+            onPress: () {
+              Get.toNamed<dynamic>(UserPageKeys.bonusPage);
+            }),
+        Obx(() {
+          return itemView(
+              labelLeft: "实名认证",
+              labelRight: _promoteController
+                          .certification.idCardCertification?.status !=
+                      null
+                  ? _promoteController.approvalStatusView(
+                      status: _promoteController
+                          .certification.idCardCertification!.status!,
+                    )
+                  : Container(),
+              onPress: () {
+                Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
+              });
+        }),
+        Obx(() {
+          return itemView(
+            labelLeft: "资质认证",
+            labelRight:
+                _promoteController.certification.licenseCertification?.status !=
+                        null
+                    ? _promoteController.approvalStatusView(
+                        status: _promoteController
+                            .certification.licenseCertification!.status!,
+                      )
+                    : Container(),
+            isShowBorder: false,
+            onPress: () {
+              Get.toNamed<dynamic>(
+                UserPageKeys.certificationPage,
+              );
+            },
+          );
+        }),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // return Scaffold(
+    //   backgroundColor: const Color(0xFFF8F8F8),
+    //   appBar: AppBar(
+    //     elevation: 0.0,
+    //     backgroundColor: Colors.white,
+    //     iconTheme: const IconThemeData(
+    //       color: Colors.black, //修改颜色
+    //     ),
+    //     title: DSText(
+    //       data: "收益提现",
+    //       style: TextStyle(
+    //         color: DSColors.black,
+    //         fontSize: 16,
+    //         fontWeight: FontWeight.normal,
+    //       ),
+    //     ),
+    //     centerTitle: true,
+    //   ),
+    //   body: SingleChildScrollView(
+    //     child: Column(
+    //       children: [
+    //         amountDisplayAreaView(),
+    //         const SizedBox(
+    //           height: 12,
+    //         ),
+    //         itemDisplayAreaView(),
+    //       ],
+    //     ),
+    //   ),
+    // );
+
+    return PageWidget(
+      titleLabel: "收益提现",
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            amountDisplayAreaView(),
+            const SizedBox(
+              height: 12,
+            ),
+            itemDisplayAreaView(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 剪裁类
+class Tailoring extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final Path path = Path();
+    path.moveTo(0, 0);
+    path.lineTo(size.width - 10, 0);
+    path.lineTo(size.width, size.height);
+    path.lineTo(0, size.height);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => true;
+}

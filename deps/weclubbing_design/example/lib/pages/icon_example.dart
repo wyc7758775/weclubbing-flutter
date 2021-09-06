@@ -24,15 +24,20 @@ class IconExample extends StatelessWidget {
               Container(
                 width: size,
                 height: size,
-                padding: const EdgeInsets.all(20),
-                child: DSIcon(
-                  icon: value[i],
-                  color: Colors.blue,
-                  size: 40,
-                  dot: (i + 1) % 3 == 0,
-                  badge: (i + 1) % 5 == 0 ? (i + 1).toString() : null,
-                  onPress: (i + 1) % 2 == 0 ? () {} : null,
-                  onLongPress: (i + 1) % 2 == 0 ? () {} : null,
+                padding: const EdgeInsets.only(top: 10),
+                child: Column(
+                  children: [
+                    DSIcon(
+                      icon: value[i],
+                      color: Colors.blue,
+                      size: 40,
+                      dot: (i + 1) % 3 == 0,
+                      badge: (i + 1) % 5 == 0 ? (i + 1).toString() : null,
+                      onPress: (i + 1) % 2 == 0 ? () {} : null,
+                      onLongPress: (i + 1) % 2 == 0 ? () {} : null,
+                    ),
+                    DSText(data: (value[i] as DSIconData).name),
+                  ],
                 ),
               ),
             );

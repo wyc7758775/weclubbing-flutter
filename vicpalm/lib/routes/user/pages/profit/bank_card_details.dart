@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dail
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:get/get.dart';
 
 import 'bank_card_list.dart';
 
@@ -22,10 +23,14 @@ class BankCardDetails extends GetView<BankCardController> {
     return PageWidget(
       body: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-            child: const BankCardItem(),
-          ),
+          Obx(() {
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+              child: BankCardItem(
+                item: controller.bankCard,
+              ),
+            );
+          }),
           const SizedBox(
             height: 20,
           ),
@@ -63,7 +68,7 @@ class BankCardDetails extends GetView<BankCardController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   DSText(
-                    data: "接触绑定",
+                    data: "解除绑定",
                     style: TextStyle(color: DSColors.red, fontSize: 14),
                   ),
                   Icon(
@@ -82,7 +87,8 @@ class BankCardDetails extends GetView<BankCardController> {
 
   /// 修改持卡信息
   void toCardEdit() {
-    Get.toNamed<dynamic>(UserPageKeys.editBankCard);
+    Get.toNamed<dynamic>(UserPageKeys.editBankCard,
+        arguments: controller.bankCard.id);
   }
 
   /// 解除绑定

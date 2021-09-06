@@ -29,13 +29,6 @@ class _ExchangeBusinessCardsPageState extends State<ExchangeBusinessCardsPage> {
       //   color: Colors.black,
       //   size: 18,
       // ),
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: ListView.builder(
         itemCount: 100,
         itemBuilder: (BuildContext context, int index) {

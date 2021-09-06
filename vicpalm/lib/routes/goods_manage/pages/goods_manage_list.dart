@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -90,14 +91,23 @@ class _GoodsManageListState extends State<GoodsManageList>
     return Obx(() {
       final List<Widget> tempTag = [];
 
-      final currentTagList = widget.goodsListType == '自卖列表'
-          ? _goodsManageController.shelfTagList
-          : _goodsManageController.agentTagList;
-      final currentTagType = widget.goodsListType == '自卖列表'
-          ? _goodsManageController.shelfGoodsType
-          : _goodsManageController.agentGoodsTyep;
+      final tags = {
+        '自卖列表': _goodsManageController.shelfTagList,
+        '代理列表': _goodsManageController.agentTagList,
+        '货源管理': _goodsManageController.productTagList,
+      };
 
-      for (final tag in currentTagList) {
+      final tagType = {
+        '自卖列表': _goodsManageController.shelfGoodsType,
+        '代理列表': _goodsManageController.agentGoodsTyep,
+        '货源管理': _goodsManageController.productType,
+      };
+
+      final currentTagList = tags[widget.goodsListType];
+
+      final currentTagType = tagType[widget.goodsListType];
+
+      for (final tag in currentTagList!) {
         tempTag.add(DSTouchable(
             onPress: () {
               _goodsManageController.getTestGoodsList(key: tag['key']);
@@ -144,11 +154,13 @@ class _GoodsManageListState extends State<GoodsManageList>
   /// 商品列表
   // todo: 这里处理得是在太糟糕了。但是对于Obx运用还不够明白，一时间不知道怎么处理好一些。这里最大的问题是类型变化，在这里怎么让DSList的<>中类型能够自动变化
   Widget _buildList(BuildContext context) {
-    if (widget.goodsListType == '自卖列表') {
-      return _buildListOfShlef(context);
-    } else {
-      return _buildListOfAgent(context);
-    }
+    final buildList = {
+      '自卖列表': _buildListOfShlef(context),
+      '代理列表': _buildListOfAgent(context),
+      '货源管理': _buildListOfProduct(context)
+    };
+
+    return buildList[widget.goodsListType] ?? const SizedBox.shrink();
   }
 
   /// 自卖商品列表
@@ -168,7 +180,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                 borderRadius: BorderRadius.circular(16)),
             height: 226,
           ),
-          child: GoodsManageItem(goodsItem: item, type: 'shelf'),
+          child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf),
         ),
       ),
     );
@@ -192,7 +204,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                   borderRadius: BorderRadius.circular(16)),
               height: 226,
             ),
-            child: GoodsManageItem(goodsItem: item, type: 'shelf'),
+            child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf),
           ),
         ),
       ),
@@ -211,7 +223,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                 borderRadius: BorderRadius.circular(16)),
             height: 226,
           ),
-          child: GoodsManageItem(agentItem: item, type: 'agent'),
+          child: GoodsManageItem(agentItem: item, type: GoodsItemType.agent),
         ),
       ))
     };
@@ -219,6 +231,28 @@ class _GoodsManageListState extends State<GoodsManageList>
       return agentListMap[_goodsManageController.currentTagName.toString()] ??
           Container();
     });
+  }
+
+  /// 货源商品列表
+  Widget _buildListOfProduct(BuildContext context) {
+    return SizeCacheWidget(
+        child: DSList<ProductManageReponseList>.list(
+      listController: _goodsManageController.productListContoller,
+      frameRendering: false,
+      cacheable: false,
+      requestNetworkData: (int index) =>
+          _goodsManageController.getStoreProductList(index),
+      itemBuilder: (item, index) => FrameSeparateWidget(
+        index: index,
+        placeHolder: Container(
+          decoration: BoxDecoration(
+              color: DSColors.lightBlue50,
+              borderRadius: BorderRadius.circular(16)),
+          height: 226,
+        ),
+        child: GoodsManageItem(productItem: item, type: GoodsItemType.product),
+      ),
+    ));
   }
 
   /// 新增自卖商品或者从货源中选择
@@ -251,6 +285,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                           },
                           onLongPress: () {
                             cancel();
+                            _goodsManageController.navRouters('新增实体商品');
                           },
                         ),
                         DSGridItem(
@@ -262,6 +297,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                           },
                           onLongPress: () {
                             cancel();
+                            _goodsManageController.navRouters('新增虚拟商品');
                           },
                         )
                       ],

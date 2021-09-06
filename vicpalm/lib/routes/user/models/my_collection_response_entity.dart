@@ -3,48 +3,49 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
 ///个人收藏response
 class MyCollectionResponseEntity with JsonConvert<MyCollectionResponseEntity> {
-  // late dynamic orderKey;
-  // late dynamic orderSort;
+  // dynamic? orderKey;
+  // dynamic? orderSort;
   ///状况??
-  late String condition;
-  // late dynamic filterKey;
-  // late dynamic filter;
-  // late dynamic extend;
+  String? condition;
+
+  // dynamic? filterKey;
+  // dynamic? filter;
+  // dynamic? extend;
 
   ///行数
-  late int count;
+  int? count;
 
   ///列表
   @JSONField(name: "list")
   List<MyCollectionResponseList>? xList;
 
   ///页码
-  late int index;
+  int? index;
 
   ///页码
-  late int limit;
+  int? limit;
 
   ///页码
-  late int page;
+  int? page;
 
   ///首先禁用
-  late bool firstDisable;
+  bool? firstDisable;
 
   ///上一页 禁用
-  late bool prevDisable;
+  bool? prevDisable;
 
   ///下一页 禁用
-  late bool nextDisable;
+  bool? nextDisable;
 
   ///最后禁用
-  late bool lastDisable;
+  bool? lastDisable;
 
   ///跳转使能
-  late bool jumpEnable;
+  bool? jumpEnable;
 
   ///跳转禁用
-  late bool jumpDisable;
-  // late dynamic searchValue;
+  bool? jumpDisable;
+// dynamic? searchValue;
 }
 
 ///内容列表
@@ -52,7 +53,7 @@ class MyCollectionResponseList with JsonConvert<MyCollectionResponseList> {
   ///是否选中
   bool isChoose = false;
 
-  // late dynamic id;
+  // dynamic? id;
   ///code
   String? code;
 
@@ -185,107 +186,110 @@ class MyCollectionResponseListInfo
 class MyCollectionResponseListInfoEventInfo
     with JsonConvert<MyCollectionResponseListInfoEventInfo> {
   ///id
-  late int id;
+  int? id;
 
   ///code
-  late String code;
+  String? code;
 
   ///标题
-  late String title;
-  // late dynamic description;
-  // late dynamic tagCode;
-  // late dynamic tagName;
+  String? title;
+
+  // dynamic? description;
+  // dynamic? tagCode;
+  // dynamic? tagName;
 
   ///类型code
-  late String typeCode;
+  String? typeCode;
 
   ///地址类型
-  late String addressType;
+  String? addressType;
 
   ///文件json
-  late String fileJson;
+  String? fileJson;
 
   ///经纬度
-  late double lng;
+  double? lng;
 
   ///经纬度
-  late double lat;
+  double? lat;
 
   ///最大价格
-  late int maxPrice;
+  int? maxPrice;
 
   ///最小价格
-  late int minPrice;
+  int? minPrice;
 
   ///全部的？
-  late int total;
+  int? total;
 
   ///总数
-  late int totalNum;
+  int? totalNum;
 
   ///状态
-  late int status;
-  // late dynamic startTime;
-  // late dynamic endTime;
+  int? status;
+
+  // dynamic? startTime;
+  // dynamic? endTime;
 
   ///商品信息
-  late MyCollectionResponseListInfoEventInfoProduct product;
+  MyCollectionResponseListInfoEventInfoProduct? product;
 
   ///商家信息
-  late MyCollectionResponseListInfoEventInfoMerchant merchant;
-  // late dynamic onshelf;
-  // late dynamic modifiedTime;
+  MyCollectionResponseListInfoEventInfoMerchant? merchant;
+
+  // dynamic? onshelf;
+  // dynamic? modifiedTime;
 
   ///状态名称
-  late String statusName;
+  String? statusName;
 
   ///类型名  （全民赚佣）
-  late String typeCodeName;
+  String? typeCodeName;
 
   ///状态String
-  late String statusStr;
+  String? statusStr;
 
   ///最大价格单位元
-  late String maxPriceYuan;
+  String? maxPriceYuan;
 
   ///最小价格单位元
-  late String minPriceYuan;
+  String? minPriceYuan;
 }
 
 ///商品信息
 class MyCollectionResponseListInfoEventInfoProduct
     with JsonConvert<MyCollectionResponseListInfoEventInfoProduct> {
   ///商品code
-  late String code;
+  String? code;
 
   ///商品id
-  late int id;
+  int? id;
 
   ///商品类型
-  late String typeCode;
+  String? typeCode;
 }
 
 ///商家信息
 class MyCollectionResponseListInfoEventInfoMerchant
     with JsonConvert<MyCollectionResponseListInfoEventInfoMerchant> {
   ///商家code
-  late String code;
+  String? code;
 
   ///经纬度
-  late double lng;
+  double? lng;
 
   ///背景图片列表
-  late List<String> bgUrls;
+  List<String>? bgUrls;
 
   ///名字
-  late String name;
+  String? name;
 
   ///id
-  late int id;
+  int? id;
 
   ///用户id
-  late int userId;
+  int? userId;
 
   ///经纬度
-  late double lat;
+  double? lat;
 }

@@ -26,12 +26,13 @@
 
 - (void)wrapperCallBack:(FlutterResult)result
         channelName:(NSString *)aChannelName
+        uploadId:(NSString *)uploadId
         error:(NSError *)error
         object:(NSObject *)aObj
 {
 	if (result) {
 		NSMutableDictionary *dic = [NSMutableDictionary dictionary];
-		dic[@"error"] = [error toJson];
+		dic[@"error"] = [error toJson:uploadId];
 		if (aObj) {
 			dic[aChannelName] = aObj;
 		}
@@ -43,11 +44,12 @@
 }
 
 - (void)wrapperInvokeMethod:(NSString *)method
+        uploadId:(NSString *)uploadId
         error:(NSError *)error
         object:(NSObject *)aObj
 {
 	NSMutableDictionary *dic = [NSMutableDictionary dictionary];
-	dic[@"error"] = [error toJson];
+	dic[@"error"] = [error toJson:uploadId];
 	if (aObj) {
 		dic[method] = aObj;
 	}

@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 页面组件
 class PageWidget extends StatelessWidget {
@@ -11,8 +10,12 @@ class PageWidget extends StatelessWidget {
     Key? key,
     required this.body,
     this.appBar,
-    this.showAppBar,
+    this.elevation = 0,
+    this.showLeading = true,
+    this.showAppBar = true,
     this.title,
+    this.leadingWidth,
+    this.titleSpacing,
     this.titleStyle,
     this.titleLabel,
     this.leading,
@@ -32,6 +35,18 @@ class PageWidget extends StatelessWidget {
 
   /// 上下文
   BuildContext? mContext;
+
+  /// 标题栏下阴影线粗细
+  final double elevation;
+
+  /// 是否显示leading
+  final bool showLeading;
+
+  /// leading宽
+  final double? leadingWidth;
+
+  /// 标题和leading间距
+  final double? titleSpacing;
 
   /// 自定义Appbar
   AppBar? appBar;
@@ -99,55 +114,7 @@ class PageWidget extends StatelessWidget {
       child: Scaffold(
         backgroundColor: backgroundColor ?? DSColors.color_F8,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset ?? false,
-        appBar: appBar ??
-            ((showAppBar ?? true)
-                ? AppBar(
-                    elevation: 0,
-                    automaticallyImplyLeading: false,
-                    backgroundColor: appBarColor ?? DSColors.primaryColor,
-                    // Theme.of(context).appBarTheme.backgroundColor,
-                    brightness: brightness ??
-                        ((Theme.of(context).brightness != Brightness.dark)
-                            ? Brightness.light
-                            : Brightness.dark),
-                    title: Row(children: <Widget>[
-                      DSTouchable(
-                        onPress: () {
-                          willPop();
-                        },
-                        child: SizedBox(
-                          width: 60,
-                          height: 50,
-                          child: leading ??
-                              Row(
-                                children: [
-                                  Icon(Icons.keyboard_arrow_left,
-                                      color: leadingColor ?? Colors.white,
-                                      size: 35)
-                                ],
-                              ),
-                        ),
-                      ),
-                      if (title == null)
-                        Expanded(
-                            child: Text(titleLabel ?? "",
-                                style: titleStyle ??
-                                    Theme.of(context)
-                                        .appBarTheme
-                                        .titleTextStyle
-                                        ?.copyWith(fontSize: 18),
-                                textAlign: TextAlign.center))
-                      else
-                        Expanded(child: title!),
-                      SizedBox(
-                        width: 60,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: action ?? [],
-                        ),
-                      ),
-                    ]))
-                : null),
+        appBar: appBar ?? getAppBar(context),
         body: GestureDetector(
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
@@ -159,6 +126,37 @@ class PageWidget extends StatelessWidget {
         floatingActionButtonAnimator: floatingActionButtonAnimator,
         floatingActionButtonLocation: floatingActionButtonLocation,
       ),
+    );
+  }
+
+  ///
+  AppBar? getAppBar(BuildContext context) {
+    if (!(showAppBar ?? true)) {
+      return null;
+    }
+    return AppBar(
+      elevation: elevation,
+      automaticallyImplyLeading: showLeading,
+      backgroundColor: appBarColor ?? DSColors.white,
+      brightness: brightness ??
+          ((Theme.of(context).brightness != Brightness.dark)
+              ? Brightness.light
+              : Brightness.dark),
+      centerTitle: true,
+      titleSpacing: titleSpacing,
+      title: title ??
+          Text(
+            titleLabel ?? "",
+            style: TextStyle(
+                    fontWeight: FontWeight.normal,
+                    fontSize: 16,
+                    color: DSColors.black)
+                .merge(titleStyle),
+          ),
+      leadingWidth: leadingWidth,
+      leading: leading,
+      iconTheme: IconThemeData(color: leadingColor),
+      actions: action,
     );
   }
 

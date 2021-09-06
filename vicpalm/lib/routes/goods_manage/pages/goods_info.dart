@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+import 'goods_manage_list_item.dart';
+
 /// 订单管理中商品主要信息
 // ignore: must_be_immutable
 class GoodsInfoWidget extends StatelessWidget {
@@ -24,7 +26,7 @@ class GoodsInfoWidget extends StatelessWidget {
       this.typeCode,
       this.addressType,
       this.goodsPay,
-      this.goodsType = 'shelf'})
+      this.goodsType = GoodsItemType.shelf})
       : super(key: key);
 
   /// 商品默认预览图
@@ -49,14 +51,14 @@ class GoodsInfoWidget extends StatelessWidget {
   String? goodsPay;
 
   /// 商品类别：自卖还是代理 shelf - agent
-  String? goodsType;
+  GoodsItemType? goodsType;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         ProfileImage(
-          goodsHeadImg,
+          src: goodsHeadImg,
           width: 90,
           height: 90,
         ),
@@ -90,7 +92,7 @@ class GoodsInfoWidget extends StatelessWidget {
                         children: [
                           _buildVaild(),
                           _buildAgentTags(),
-                          if (goodsType == 'shelf')
+                          if (goodsType == GoodsItemType.shelf)
                             TagTypeGoods(
                               typeCode: typeCode,
                               addressType: addressType,
@@ -114,7 +116,7 @@ class GoodsInfoWidget extends StatelessWidget {
         const SizedBox(
           width: 4,
         ),
-        if (goodsType == 'agent')
+        if (goodsType == GoodsItemType.agent)
           const DSText(
             data: '出厂价：',
           ),
@@ -132,7 +134,9 @@ class GoodsInfoWidget extends StatelessWidget {
 
   /// 自卖商品的有效期
   Widget _buildVaild() {
-    if (goodsType != 'shelf' && endTime != '') return const SizedBox();
+    if (goodsType != GoodsItemType.shelf && endTime != '') {
+      return const SizedBox();
+    }
     return DSText(
       data: endTime ?? '',
     );
@@ -140,7 +144,7 @@ class GoodsInfoWidget extends StatelessWidget {
 
   /// 代理商品代发布和审核中tag样式
   Widget _buildAgentTags() {
-    if (goodsType != 'agent') return const SizedBox();
+    if (goodsType != GoodsItemType.agent) return const SizedBox();
 
     final Map<String, String> contents = {'代理待发布': '待发布', '代理待审核': '待审核'};
     final String? currentContent =

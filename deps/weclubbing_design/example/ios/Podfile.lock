@@ -5,7 +5,7 @@ PODS:
   - FMDB/standard (2.7.5)
   - MMKV (1.2.10):
     - MMKVCore (~> 1.2.10)
-  - mmkv_plugin (1.2.11):
+  - mmkv_plugin (1.2.12):
     - Flutter
     - MMKV (>= 1.2.10)
   - MMKVCore (1.2.10)
@@ -46,7 +46,7 @@ SPEC CHECKSUMS:
   Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
-  mmkv_plugin: de9757d8ff4e0bb20b75e2d8e956d3332f06eb3a
+  mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
   MMKVCore: b00e7a09ec77a1b916aef336eedd3b99ec249978
   path_provider: abfe2b5c733d04e238b0d8691db0cfd63a27a93c
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
@@ -54,4 +54,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: aafe91acc616949ddb318b77800a7f51bffa2a4c
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.10.2

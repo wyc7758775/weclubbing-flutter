@@ -54,16 +54,18 @@ public class AliyunOssWrapper implements MethodCallHandler {
         });
   }
 
-  public void onError(MethodChannel.Result result, Exception e) {
+  public void onError(MethodChannel.Result result, String uploadId, Exception e) {
     post(
         () -> {
           Map<String, Object> data = new HashMap<>();
           if (e instanceof ClientException) {
-            data = AliyunOssErrorHelper.toJson(-500, e.getMessage());
+            data = AliyunOssErrorHelper.toJson(uploadId, -500, e.getMessage());
           } else if (e instanceof ServiceException) {
             data =
                 AliyunOssErrorHelper.toJson(
-                    Integer.parseInt(((ServiceException) e).getErrorCode()), e.getMessage());
+                    uploadId,
+                    Integer.parseInt(((ServiceException) e).getErrorCode()),
+                    e.getMessage());
           }
           result.success(data);
         });

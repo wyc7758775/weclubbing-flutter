@@ -108,11 +108,26 @@ class UserGripController {
       case '收获地址':
         Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
         break;
+      case '学习园地':
+        Get.toNamed<dynamic>(UserPageKeys.learningFieldPage);
+        break;
+      case "版本更新":
+        Get.toNamed<dynamic>(UserPageKeys.versionUpdate);
+        break;
+      case "优惠券":
+        Get.toNamed<dynamic>(UserPageKeys.couponList);
+        break;
+      case '运费模板':
+        Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage);
+        break;
+      case "代理管理":
+        Get.toNamed<dynamic>(GoodsManagePageKeys.delegateManageList);
+        break;
       default:
     }
   }
 
-  ///
+  /// 获取跳转订单的参数，暂时只用传数字
   int? getOrderListIndex(String name) {
     final Map<String, int> listIndexMap = {
       '全部订单': 0,
@@ -185,7 +200,7 @@ class UserGripController {
         text: "代理管理",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('沙雕');
+          _navRoutersPress('代理管理');
         },
       ),
       DSGridItem(
@@ -216,10 +231,11 @@ class UserGripController {
         onPress: _navRoutersPress,
       ),
       DSGridItem(
-        text: "运费模版",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
+          text: "运费模版",
+          icon: DSIcons.photoO,
+          onPress: () {
+            _navRoutersPress('运费模板');
+          }),
       DSGridItem(
         text: "订单核销",
         icon: DSIcons.photoO,

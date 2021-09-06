@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
@@ -126,4 +127,26 @@ abstract class UserApis {
   /// 获取用户金额
   @GET("/remote/settlement/sum")
   Future<ApiClientResult<SettlementEntity>> getSettlementSum();
+
+  /// 获取认证状态
+  @GET("/remote/personal/cert/find")
+  Future<ApiClientResult<PersonalCert>> getUserCert(
+    @Query("type") String? type,
+  );
+
+  /// 上传认证信息
+  @POST("/remote/personal/cert/saves")
+  Future<ApiClientResult> saveCert({
+    // 修改字段  idCard身份证
+    @Query("items") String? items,
+
+    // 身份证json{}
+    @Query("idCard") String? idCard,
+
+    // 营业执照
+    @Query("license") String? license,
+
+    // 营业执照与对公银行卡
+    @Query("licenseAndBank") String? licenseAndBank,
+  });
 }

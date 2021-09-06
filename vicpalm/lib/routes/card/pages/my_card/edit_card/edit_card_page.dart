@@ -256,8 +256,6 @@ class EditCardPage extends GetView<EditCardController> {
     return PageWidget(
       // titleLabel: "${info['title'] ?? ''}名片编辑",
       titleLabel: "名片编辑",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
       backgroundColor: DSColors.white,
       titleStyle: TextStyle(
         color: DSColors.black,

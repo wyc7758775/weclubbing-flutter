@@ -1,10 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -12,91 +12,118 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 银行卡列表
 @GetXRouteGetPage(name: UserPageKeys.bankCardList, binding: BankCardBinding)
-class BankCardList extends GetView<BankCardController> {
-  ///
+class BankCardList extends StatefulWidget {
   const BankCardList({Key? key}) : super(key: key);
 
   @override
+  _BankCardListState createState() => _BankCardListState();
+}
+
+class _BankCardListState extends State<BankCardList> {
+  ///
+  final controller = Get.find<BankCardController>();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.getBankCard();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    controller.onInit();
     return PageWidget(
         titleLabel: "银行卡",
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
-        appBarColor: DSColors.white,
         body: SafeArea(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-            child: EasyRefresh(
-              onRefresh: refresh,
-              child: ListView.builder(
-                itemCount: 10,
-                itemBuilder: (BuildContext context, int index) {
-                  return Column(
-                    children: [
-                      const BankCardItem(),
-                      if (index == 10 - 1)
+            child: Obx(() {
+              return EasyRefresh(
+                onRefresh: refresh,
+                child: ListView.builder(
+                  itemCount: controller.dataList.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return Column(
+                      children: [
                         DSTouchable(
-                          onPress: toAddBankCard,
-                          child: Container(
-                            height: 60,
-                            margin: const EdgeInsets.only(top: 10),
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(12)),
-                                color: DSColors.white),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: DSColors.white,
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(10)),
-                                    border:
-                                        Border.all(color: DSColors.color_EE),
-                                  ),
-                                  child: Center(
-                                    child: Icon(
-                                      Icons.add,
-                                      size: 25,
-                                      color: DSColors.primaryColor,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(
-                                  width: 12,
-                                ),
-                                Row(
-                                  children: [
-                                    DSText(
-                                      data: "添加银行卡",
-                                      style: TextStyle(
-                                          color: DSColors.black3, fontSize: 12),
-                                    ),
-                                    const SizedBox(
-                                      width: 12,
-                                    ),
-                                    DSText(
-                                      data: "个人储蓄",
-                                      style: TextStyle(
-                                          fontSize: 12, color: DSColors.black9),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
+                          onPress: () {
+                            toCardDetails(index);
+                          },
+                          child: BankCardItem(
+                            item: controller.dataList[index],
                           ),
-                        )
-                    ],
-                  );
-                },
-              ),
-            ),
+                        ),
+                        if (index == controller.dataList.length - 1)
+                          DSTouchable(
+                            onPress: toAddBankCard,
+                            child: Container(
+                              height: 60,
+                              margin: const EdgeInsets.only(top: 10),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
+                              decoration: BoxDecoration(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(12)),
+                                  color: DSColors.white),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      color: DSColors.white,
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(10)),
+                                      border:
+                                          Border.all(color: DSColors.color_EE),
+                                    ),
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.add,
+                                        size: 25,
+                                        color: DSColors.primaryColor,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 12,
+                                  ),
+                                  Row(
+                                    children: [
+                                      DSText(
+                                        data: "添加银行卡",
+                                        style: TextStyle(
+                                            color: DSColors.black3,
+                                            fontSize: 14),
+                                      ),
+                                      const SizedBox(
+                                        width: 12,
+                                      ),
+                                      DSText(
+                                        data: "个人储蓄",
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            color: DSColors.black9),
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ),
+                          )
+                      ],
+                    );
+                  },
+                ),
+              );
+            }),
           ),
         ));
+  }
+
+  /// 跳转详情
+  void toCardDetails(int index) {
+    controller.bankCard = controller.dataList[index];
+    Get.toNamed<dynamic>(UserPageKeys.bankCardDetails);
   }
 
   /// 刷新
@@ -114,27 +141,95 @@ class BankCardList extends GetView<BankCardController> {
 /// 银行卡项
 class BankCardItem extends StatelessWidget {
   ///
-  const BankCardItem({Key? key}) : super(key: key);
+  BankCardItem({Key? key, required this.item}) : super(key: key);
+
+  /// 银行卡数据
+  final BankcardEntity item;
+
+  /// 银行卡图片
+  final bankCardImage = <String, List<String>>{
+    "default": [
+      "assets/images/wallet/bankCard/defaults.png",
+      "assets/images/wallet/bankCard/icon/default.png"
+    ],
+    '华夏银行': [
+      "assets/images/wallet/bankCard/HXYHs.png",
+      "assets/images/wallet/bankCard/icon/HXYH.png"
+    ],
+    '交通银行': [
+      "assets/images/wallet/bankCard/JTYHs.png",
+      "assets/images/wallet/bankCard/icon/JTYH.png"
+    ],
+    '上海浦东发展银行': [
+      "assets/images/wallet/bankCard/SHPDFZYHs.png",
+      "assets/images/wallet/bankCard/icon/SHPDFZYH.png"
+    ],
+    '兴业银行': [
+      "assets/images/wallet/bankCard/XYYHs.png",
+      "assets/images/wallet/bankCard/icon/XYYH.png"
+    ],
+    '中国工商银行': [
+      "assets/images/wallet/bankCard/ZGGSYHs.png",
+      "assets/images/wallet/bankCard/icon/ZGGSYH.png"
+    ],
+    '中国建设银行': [
+      "assets/images/wallet/bankCard/ZGJSYHs.png",
+      "assets/images/wallet/bankCard/icon/ZGJSYH.png"
+    ],
+    '中国民生银行': [
+      "assets/images/wallet/bankCard/ZGMSYHs.png",
+      "assets/images/wallet/bankCard/icon/ZGMSYH.png"
+    ],
+    '中国农业银行': [
+      "assets/images/wallet/bankCard/ZGNYYHs.png",
+      "assets/images/wallet/bankCard/icon/ZGNYYH.png"
+    ],
+    '中国银行': [
+      "assets/images/wallet/bankCard/ZGYHs.png",
+      "assets/images/wallet/bankCard/icon/ZGYH.png"
+    ],
+    '招商银行': [
+      "assets/images/wallet/bankCard/ZSYHs.png",
+      "assets/images/wallet/bankCard/icon/ZSYH.png"
+    ],
+    '中信银行': [
+      "assets/images/wallet/bankCard/ZXYHs.png",
+      "assets/images/wallet/bankCard/icon/ZXYH.png"
+    ],
+  };
 
   @override
   Widget build(BuildContext context) {
-    final Widget dian = Container(
-      margin: const EdgeInsets.only(right: 15),
-      child: Wrap(
-        spacing: 3,
-        children: <String>["", "", "", ""]
-            .map((e) => Container(
-                  width: 5,
-                  height: 5,
-                  decoration: BoxDecoration(
-                      borderRadius:
-                          const BorderRadius.all(Radius.circular(2.5)),
-                      color: DSColors.white),
-                ))
-            .toList(),
-      ),
+    final String cardNo = item.bankCard ?? "";
+    final int count = cardNo.length ~/ 4;
+    final String last =
+        cardNo.substring(cardNo.length - cardNo.length % 4, cardNo.length);
+
+    final Widget dian = Wrap(
+      children: List.filled(count, 1).map((e) {
+        return Container(
+          margin: const EdgeInsets.only(right: 15),
+          child: Wrap(
+            spacing: 3,
+            children: List.filled(4, 1)
+                .map((e) => Container(
+                      width: 5,
+                      height: 5,
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(2.5)),
+                          color: DSColors.white),
+                    ))
+                .toList(),
+          ),
+        );
+      }).toList(),
     );
 
+    final String bg =
+        bankCardImage[item.bank]?[0] ?? bankCardImage["default"]![0];
+    final String icon =
+        bankCardImage[item.bank]?[1] ?? bankCardImage["default"]![1];
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       child: AspectRatio(
@@ -146,15 +241,9 @@ class BankCardItem extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Image.network(
-                      CardCommon.longImage,
-                      fit: BoxFit.cover,
-                    ),
+                    child: Image.asset(bg, fit: BoxFit.cover),
                   )
                 ],
-              ),
-              Container(
-                color: Colors.blue,
               ),
               Column(
                 children: [
@@ -164,48 +253,61 @@ class BankCardItem extends StatelessWidget {
                     child: IntrinsicHeight(
                       child: Row(
                         children: [
-                          ClipRRect(
+                          Container(
+                            width: 35,
+                            height: 35,
+                            decoration: BoxDecoration(
                               borderRadius:
-                                  const BorderRadius.all(Radius.circular(15)),
-                              child: Image.network(
-                                CardCommon.squareImage,
-                                width: 30,
-                                height: 30,
-                              )),
+                                  const BorderRadius.all(Radius.circular(20)),
+                              color: DSColors.white,
+                            ),
+                            child: ClipRRect(
+                                borderRadius:
+                                    const BorderRadius.all(Radius.circular(15)),
+                                child:
+                                    Image.asset(icon, width: 30, height: 30)),
+                          ),
                           const SizedBox(
                             width: 6,
                           ),
                           Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    DSText(
-                                      data: "招商银行",
-                                      style: TextStyle(
-                                          color: DSColors.white, fontSize: 10),
-                                    ),
-                                    DSText(
-                                      data: "默认银行卡",
-                                      style: TextStyle(
-                                          fontSize: 8, color: DSColors.white),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    DSText(
-                                      data: "储蓄卡",
-                                      style: TextStyle(
-                                          color: DSColors.white, fontSize: 8),
-                                    )
-                                  ],
-                                ),
-                              ],
+                            child: SizedBox(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      DSText(
+                                        data: item.bank,
+                                        style: TextStyle(
+                                            color: DSColors.white,
+                                            fontSize: 14),
+                                      ),
+                                      DSText(
+                                        data:
+                                            item.isDefault == 1 ? "默认银行卡" : "",
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            color: DSColors.white),
+                                      ),
+                                    ],
+                                  ),
+                                  Row(
+                                    children: [
+                                      DSText(
+                                        data: "储蓄卡",
+                                        style: TextStyle(
+                                            color: DSColors.white,
+                                            fontSize: 12),
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           )
                         ],
@@ -218,11 +320,9 @@ class BankCardItem extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         dian,
-                        dian,
-                        dian,
                         DSText(
-                          data: "5828",
-                          style: TextStyle(color: DSColors.white, fontSize: 16),
+                          data: last,
+                          style: TextStyle(color: DSColors.white, fontSize: 20),
                         ),
                       ],
                     ),

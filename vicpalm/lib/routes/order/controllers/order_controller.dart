@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -16,14 +17,6 @@ class OrderController extends GetxController with OrderService {
   @override
   void onInit() {
     super.onInit();
-    init();
-  }
-
-  /// 初始化控制器
-  Future<void> init() async {
-    ///初始化列表
-    // await getAllList();
-    // Logger().debug(_orderList.length);
   }
 
   /// 订单详情
@@ -99,8 +92,6 @@ class OrderController extends GetxController with OrderService {
     } else {
       DSToast.show(text: '用户ID为空，请先登录');
     }
-    //刷新列表
-    getAllList();
   }
 
   ///客户完成订单
@@ -110,76 +101,57 @@ class OrderController extends GetxController with OrderService {
     } else {
       DSToast.show(text: '用户ID为空，请先登录');
     }
-    //刷新列表
-    getAllList();
   }
 
-  /// 获取订单列表
-  Future<void> getAllList() async {
+  /// 下拉刷新
+  Future<void> onRefresh() async {
+    await Future.delayed(const Duration(seconds: 2), () {
+      return true;
+    });
+  }
 
-    if (_userController.userInfo.id != null) {
-      // final List<OrderInfoEntity> temp = await getAllOrderList(_userController.userInfo.id!,
-      //     "${tabIndex + 1}", keyword, "[1,2,3,4,5]");
-      // _orderList.addAll(temp);
-      // return;
-      switch (tabIndex) {
+  ///
+  Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
+      int index, int orderTagIndex) async {
+    try {
+      String statuses = '[1, 2, 3, 4, 5]';
+      String? status;
+      String? statusCode;
+      print('当前的tagIndex:$orderTagIndex');
+      switch (orderTagIndex) {
         case 0:
-          {
-            _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "$pageIndex", keyword, "[1,2,3,4,5]"));
-          }
+          statuses = '[1, 2, 3, 4, 5]';
           break;
         case 1:
-          {
-            _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "$pageIndex", keyword, "[1]"));
-          }
+          statuses = '[1]';
           break;
         case 2:
-          {
-            _orderList(await getAllOrderList(
-              _userController.userInfo.id!,
-              "$pageIndex",
-              keyword,
-              null,
-              "2",
-              "waiting",
-            ));
-          }
+          status = '2';
+          statusCode = 'waiting';
           break;
         case 3:
-          {
-            _orderList(await getAllOrderList(
-              _userController.userInfo.id!,
-              "$pageIndex",
-              keyword,
-              null,
-              "2",
-              "tracking",
-            ));
-          }
+          status = '2';
+          statusCode = 'tracking';
           break;
         case 4:
-          {
-            _orderList(await getAllOrderList(
-              _userController.userInfo.id!,
-              "$pageIndex",
-              keyword,
-              null,
-              "2",
-              "receiving",
-            ));
-          }
-          break;
-        case 5:
-          {
-            _orderList(await getAllOrderList(_userController.userInfo.id!,
-                "$pageIndex", keyword, "[4,5]"));
-          }
+          status = '2';
+          statusCode = 'receiving';
           break;
       }
-    } else {
-      DSToast.show(text: '用户ID为空，请先登录');
+
+      final result = await getAllOrderList(_userController.userInfo.id!,
+          "$index", keyword, statuses, status, statusCode);
+
+      return DSListRequestNetworkResult<OrderInfoEntity>(data: result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
+    return DSListRequestNetworkResult<OrderInfoEntity>(
+      noMore: true,
+    );
   }
 }

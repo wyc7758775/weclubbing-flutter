@@ -33,10 +33,7 @@ class ResetPaymentPassword extends GetView<PaymentPasswordController> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        appBarColor: DSColors.white,
         titleLabel: "重置支付密码",
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
         backgroundColor: DSColors.white,
         body: Column(
           children: [

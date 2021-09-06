@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -8,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
@@ -307,5 +310,47 @@ mixin UserService {
       Logger().debug(e);
     }
     return settlementEntity;
+  }
+
+  ///  获取用户认证状态
+  Future<PersonalCert> getUserCert() async {
+    PersonalCert personalCert = PersonalCert();
+    try {
+      final _result = await _userRepository.getUserCert('idCard');
+      if (_result.result && _result.data != null) {
+        personalCert = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return personalCert;
+  }
+
+  /// 上传认证信息 saveCert
+  Future<ApiClientResult> saveCert({
+    required String name,
+    required String url,
+    required List<String> urls,
+    String? validST,
+    String? validET,
+  }) async {
+    ApiClientResult result = const ApiClientResult<dynamic>();
+
+    final map = {
+      'name': name,
+      'url': url,
+      'urls': json.encode(urls),
+      'validST': validST,
+      'validET': validET,
+    };
+    final idCard = json.encode(map);
+    try {
+      final _result =
+          await _userRepository.saveCert(items: 'idCard', idCard: idCard);
+      result = _result;
+    } catch (e) {
+      Logger().debug("上传认证信息 saveCert", error: e);
+    }
+    return result;
   }
 }
