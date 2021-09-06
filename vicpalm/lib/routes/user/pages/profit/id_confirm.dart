@@ -61,7 +61,11 @@ class _IdConfirmState extends State<IdConfirm> {
       titleLabel: "身份认证",
       body: SingleChildScrollView(
         child: Column(
-          children: [getPicture(), getMessage(), getAction()],
+          children: [
+            getPicture(),
+            getMessage(),
+            getAction(),
+          ],
         ),
       ),
     );
@@ -129,6 +133,7 @@ class _IdConfirmState extends State<IdConfirm> {
                     const SizedBox(
                       height: 6,
                     ),
+                    /*
                     AliyunOssUploader(
                       props: DSUploaderProps(
                         gutter: 0,
@@ -184,7 +189,9 @@ class _IdConfirmState extends State<IdConfirm> {
                           submitIdFront(1);
                         }
                       },
-                    ),
+                    ),s
+
+                     */
                   ],
                 ),
               ),
@@ -201,6 +208,7 @@ class _IdConfirmState extends State<IdConfirm> {
                     const SizedBox(
                       height: 6,
                     ),
+                    /*
                     AliyunOssUploader(
                       props: DSUploaderProps(
                         gutter: 0,
@@ -257,6 +265,8 @@ class _IdConfirmState extends State<IdConfirm> {
                         }
                       },
                     )
+
+                     */
                   ],
                 ),
               ),

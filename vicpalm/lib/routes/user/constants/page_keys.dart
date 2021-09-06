@@ -52,6 +52,14 @@ class UserPageKeys {
   /// 说明: 奖励金
   static const String bonusPage = "/bonusPage";
 
+  /// create by 韦斌 on 2021/9/6 14:50
+  /// 说明: 过期企业管理
+  static const String promoterOverduePage = "/promoterOverduePage";
+
+  /// create by 韦斌 on 2021/9/6 14:55
+  /// 说明: 代理团队
+  static const String promoterTeamPage = "/promoterTeamPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 

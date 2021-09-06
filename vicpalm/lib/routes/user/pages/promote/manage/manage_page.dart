@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_list_item.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
@@ -522,20 +523,30 @@ class _ManagePageState extends State<ManagePage>
   Widget expiredBusinessView() {
     final viewDataList = <Map<String, Object>>[
       {
-        "title": "代理团队",
-        "hint": "新功能",
-        "onTap": () {
-          print('print 11:11: }');
-        },
-      },
-      {
         "title": "过期企业管理",
         "hint": "",
         "onTap": () {
-          print('print 11:11:}');
+          Get.toNamed<dynamic>(UserPageKeys.promoterOverduePage);
         },
       },
     ];
+
+    /// 是否显示代理团队
+    if (_promoteController.manageAllData.agentPartnerStatus != null &&
+        _promoteController.manageAllData.agentPartnerStatus?.relationAble !=
+            null &&
+        _promoteController.manageAllData.agentPartnerStatus!.relationAble!) {
+      viewDataList.insert(
+        0,
+        {
+          "title": "代理团队",
+          "hint": "新功能",
+          "onTap": () {
+            Get.toNamed<dynamic>(UserPageKeys.promoterTeamPage);
+          },
+        },
+      );
+    }
 
     final List<Widget> viewList = [];
 

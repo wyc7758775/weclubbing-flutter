@@ -46,7 +46,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     super.onInit();
 
     // ///用户收益金额 银行卡数量
-    getUserMoney();
+    // getUserMoney();
 
     // /// 收支记录列表  参数为item下标 有子选项的要传子选项的下标
     // getIncomeAndPay(typeIndex: 4, secondTypeIndex: 3);
@@ -59,7 +59,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // getWithdrawalSum();
 
     /// 获取认证状态
-    getUserIDState();
+    // getUserIDState();
 
     // /// 结算提现页列表
     // getSettlementList(
