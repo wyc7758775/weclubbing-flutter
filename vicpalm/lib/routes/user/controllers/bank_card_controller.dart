@@ -56,13 +56,12 @@ class BankCardController extends GetxController with ProfitService {
     // );
     // /// 解除绑定 参数 BankcardEntity.id
     // delBandCard("421");
-    getBankCard();
   }
 
   /// 获取卡列表
   Future<void> getBankCard() async {
     dataList.clear();
-    getBankcardList().then((value) {
+    await getBankcardList().then((value) {
       dataList.addAll(value);
       for (final temp in dataList) {
         if (temp.isDefault == 1) {

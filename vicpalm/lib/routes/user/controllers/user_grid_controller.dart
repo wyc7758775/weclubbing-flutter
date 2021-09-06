@@ -118,7 +118,7 @@ class UserGripController {
         Get.toNamed<dynamic>(UserPageKeys.couponList);
         break;
       case '运费模板':
-        Get.toNamed<dynamic>(UserPageKeys.freightFemplatePage);
+        Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage);
         break;
       case "代理管理":
         Get.toNamed<dynamic>(GoodsManagePageKeys.delegateManageList);

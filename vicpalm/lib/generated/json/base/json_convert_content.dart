@@ -139,6 +139,8 @@ import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_type_m
 import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_type_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/my_collection_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/feright_ebtity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_signature_list_response_entity.dart';
@@ -601,6 +603,14 @@ class JsonConvert<T> {
 				return myCollectionResponseListInfoEventInfoProductFromJson(data as MyCollectionResponseListInfoEventInfoProduct, json) as T;
 			case MyCollectionResponseListInfoEventInfoMerchant:
 				return myCollectionResponseListInfoEventInfoMerchantFromJson(data as MyCollectionResponseListInfoEventInfoMerchant, json) as T;
+			case FerightEbtity:
+				return ferightEbtityFromJson(data as FerightEbtity, json) as T;
+			case FerightEbtityList:
+				return ferightEbtityListFromJson(data as FerightEbtityList, json) as T;
+			case FerightEbtityListFreeShippAreaList:
+				return ferightEbtityListFreeShippAreaListFromJson(data as FerightEbtityListFreeShippAreaList, json) as T;
+			case FerightEbtityListNotlogisticAreaList:
+				return ferightEbtityListNotlogisticAreaListFromJson(data as FerightEbtityListNotlogisticAreaList, json) as T;
 			case GetAdvertListRequestEntity:
 				return getAdvertListRequestEntityFromJson(data as GetAdvertListRequestEntity, json) as T;
 			case GetCardSignatureListResponseData:
@@ -1184,6 +1194,14 @@ class JsonConvert<T> {
 				return myCollectionResponseListInfoEventInfoProductToJson(data as MyCollectionResponseListInfoEventInfoProduct);
 			case MyCollectionResponseListInfoEventInfoMerchant:
 				return myCollectionResponseListInfoEventInfoMerchantToJson(data as MyCollectionResponseListInfoEventInfoMerchant);
+			case FerightEbtity:
+				return ferightEbtityToJson(data as FerightEbtity);
+			case FerightEbtityList:
+				return ferightEbtityListToJson(data as FerightEbtityList);
+			case FerightEbtityListFreeShippAreaList:
+				return ferightEbtityListFreeShippAreaListToJson(data as FerightEbtityListFreeShippAreaList);
+			case FerightEbtityListNotlogisticAreaList:
+				return ferightEbtityListNotlogisticAreaListToJson(data as FerightEbtityListNotlogisticAreaList);
 			case GetAdvertListRequestEntity:
 				return getAdvertListRequestEntityToJson(data as GetAdvertListRequestEntity);
 			case GetCardSignatureListResponseData:
@@ -1960,6 +1978,18 @@ class JsonConvert<T> {
 		}
 		if(type == (MyCollectionResponseListInfoEventInfoMerchant).toString()){
 			return MyCollectionResponseListInfoEventInfoMerchant().fromJson(json);
+		}
+		if(type == (FerightEbtity).toString()){
+			return FerightEbtity().fromJson(json);
+		}
+		if(type == (FerightEbtityList).toString()){
+			return FerightEbtityList().fromJson(json);
+		}
+		if(type == (FerightEbtityListFreeShippAreaList).toString()){
+			return FerightEbtityListFreeShippAreaList().fromJson(json);
+		}
+		if(type == (FerightEbtityListNotlogisticAreaList).toString()){
+			return FerightEbtityListNotlogisticAreaList().fromJson(json);
 		}
 		if(type == (GetAdvertListRequestEntity).toString()){
 			return GetAdvertListRequestEntity().fromJson(json);
@@ -2833,6 +2863,18 @@ class JsonConvert<T> {
 		}
 		if(<MyCollectionResponseListInfoEventInfoMerchant>[] is M){
 			return data.map<MyCollectionResponseListInfoEventInfoMerchant>((e) => MyCollectionResponseListInfoEventInfoMerchant().fromJson(e)).toList() as M;
+		}
+		if(<FerightEbtity>[] is M){
+			return data.map<FerightEbtity>((e) => FerightEbtity().fromJson(e)).toList() as M;
+		}
+		if(<FerightEbtityList>[] is M){
+			return data.map<FerightEbtityList>((e) => FerightEbtityList().fromJson(e)).toList() as M;
+		}
+		if(<FerightEbtityListFreeShippAreaList>[] is M){
+			return data.map<FerightEbtityListFreeShippAreaList>((e) => FerightEbtityListFreeShippAreaList().fromJson(e)).toList() as M;
+		}
+		if(<FerightEbtityListNotlogisticAreaList>[] is M){
+			return data.map<FerightEbtityListNotlogisticAreaList>((e) => FerightEbtityListNotlogisticAreaList().fromJson(e)).toList() as M;
 		}
 		if(<GetAdvertListRequestEntity>[] is M){
 			return data.map<GetAdvertListRequestEntity>((e) => GetAdvertListRequestEntity().fromJson(e)).toList() as M;

@@ -64,7 +64,7 @@ class UserPageKeys {
   static const String myProfit = "/myProfit";
 
   ///  运费模板
-  static const String freightFemplatePage = "/freightFemplatePage";
+  static const String freightTemplatePage = "/freightTemplatePage";
 
   /// 运费模板编辑页
   static const String editTemplatePage = "/editTemplatePage";

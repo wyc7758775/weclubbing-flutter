@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
@@ -106,17 +107,20 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                 statusString = item.memo;
               } else {
                 final item = unExamineInfoList[index];
+
                 if (item.picture.startsWith("http")) {
-                  image = item.picture;
-                } else if (Commons.getGoodsImg(item.picture).isNotEmpty) {
-                  image = Commons.getGoodsImg(item.picture)[0] as String;
-                } else {
-                  image =
-                      "https://oss.vicpalm.com//upload/merchant/messages/2021/08/05/11/04/45/952335.png";
+                  image = item.picture.toString();
+                } else if (item.picture.contains("illustration")) {
+                  final images = Commons.getGoodsImg(item.picture);
+                  if (images.isNotEmpty) {
+                    image = images[0].toString();
+                  }
+                } else if (item.picture.startsWith("/")) {
+                  final count = Env().data.apiBaseUrl.lastIndexOf("/");
+                  final url = Env().data.apiBaseUrl.substring(0, count);
+
+                  image = url + item.picture.toString();
                 }
-                // image = item.memo == '红包收益'
-                //     ? item.picture
-                //     : Commons.getGoodsImg(item.picture)[0] as String;
                 title = item.summary;
                 money = item.amountYuan;
                 time = DateTime.fromMillisecondsSinceEpoch(item.createdTime)
