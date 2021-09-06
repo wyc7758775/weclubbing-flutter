@@ -264,7 +264,7 @@ class SubbranchSearchPage extends GetView<dynamic> with WidgetsBindingObserver {
                         : 0,
                     separatorBuilder: (context, index) {
                       return Container(
-                        color: const Color(0xfff5f5f5),
+                        // color: const Color(0xfff5f5f5),
                         height: 10,
                       );
                     },
