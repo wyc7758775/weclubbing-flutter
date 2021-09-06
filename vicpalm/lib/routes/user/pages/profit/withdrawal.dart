@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_control
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -37,6 +38,9 @@ class _WithdrawalState extends State<Withdrawal> {
   final selectIndex = RxInt(-1);
 
   final chooseBankCard = BankcardEntity().obs;
+
+  /// 银行卡列表
+  final dataList = <BankcardEntity>[].obs;
 
   @override
   void initState() {
@@ -90,7 +94,7 @@ class _WithdrawalState extends State<Withdrawal> {
               style: TextStyle(color: DSColors.black3, fontSize: 14),
             ),
             Obx(() {
-              if (bankCardController.dataList.isEmpty) {
+              if (chooseBankCard.value.id == null) {
                 return DSTouchable(
                     onPress: () async {
                       await Get.toNamed<dynamic>(UserPageKeys.editBankCard);
@@ -515,6 +519,7 @@ class _WithdrawalState extends State<Withdrawal> {
         messageText: "您还未绑定银行卡，请添加要提现的银行卡",
         confirmText: "前往添加",
         onConfirm: () async {
+          Navigator.pop(context);
           await Get.toNamed<dynamic>(UserPageKeys.editBankCard);
           getData();
         });
@@ -523,11 +528,15 @@ class _WithdrawalState extends State<Withdrawal> {
   /// 提交
   void submit() {
     if ((chooseBankCard.value.bankCard ?? "").isNotEmpty) {
-      controller.withdrawalSubmit(chooseBankCard.value.id!).then((value) {
-        if (value) {
-          Get.toNamed<dynamic>(UserPageKeys.withdrawalResult);
-        }
-      });
+      PaymentPassword.show(
+          message: "message",
+          result: (value) {
+            controller.withdrawalSubmit(chooseBankCard.value.id!).then((value) {
+              if (value) {
+                Get.toNamed<dynamic>(UserPageKeys.withdrawalResult);
+              }
+            });
+          });
     } else {
       DSToast.show(text: "您还未绑定银行卡，请添加要提现的银行卡");
     }

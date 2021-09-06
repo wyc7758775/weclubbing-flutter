@@ -47,11 +47,23 @@ class _IdConfirmState extends State<IdConfirm> {
 
   final controller = Get.find<ProfitController>();
 
+  final frontController = AliyunOssUploaderController();
+  final backController = AliyunOssUploaderController();
+
   @override
   void initState() {
     super.initState();
     controller.getUserIDState().then((value) {
-      setState(() {});
+      if (controller.userIdState.value.id != null) {
+        final temp = controller.userIdState.value.urls ?? "";
+        final urls = json.decode(temp) as List;
+        if (urls.isNotEmpty) {
+          frontController
+              .assignAll([AliyunOssUploaderItem(url: urls[0].toString())]);
+          backController
+              .assignAll([AliyunOssUploaderItem(url: urls[1].toString())]);
+        }
+      }
     });
   }
 
@@ -75,6 +87,7 @@ class _IdConfirmState extends State<IdConfirm> {
       front(urls[0].toString());
       back(urls[1].toString());
     }
+
     return Container(
       color: DSColors.white,
       margin: const EdgeInsets.only(bottom: 10),
@@ -130,14 +143,12 @@ class _IdConfirmState extends State<IdConfirm> {
                       height: 6,
                     ),
                     AliyunOssUploader(
+                      controller: frontController,
                       props: DSUploaderProps(
                         gutter: 0,
                         columnNum: 1,
                         showUploadWhenMaxCount: false,
-                        value: [
-                          DSUploaderItem(
-                              url: urls.isNotEmpty ? urls[0].toString() : "")
-                        ],
+                        value: [],
                         maxCount: 1,
                         uploadWidget: ClipRRect(
                           borderRadius:
@@ -202,14 +213,12 @@ class _IdConfirmState extends State<IdConfirm> {
                       height: 6,
                     ),
                     AliyunOssUploader(
+                      controller: backController,
                       props: DSUploaderProps(
                         gutter: 0,
                         columnNum: 1,
                         showUploadWhenMaxCount: false,
-                        value: [
-                          DSUploaderItem(
-                              url: urls.length > 1 ? urls[1].toString() : "")
-                        ],
+                        value: [],
                         maxCount: 1,
                         uploadWidget: ClipRRect(
                           borderRadius:
