@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
@@ -88,6 +90,60 @@ class FreightController extends GetxController
       DSToast.show(text: '请选择省市区');
       return;
     }
-    print(map);
+    //封装格式与后台数据一致
+    final payAreaList = <Map<String, dynamic>>[];
+    final freeShippAreaList = <Map<String, dynamic>>[];
+    final notlogisticAreaList = <Map<String, dynamic>>[];
+    for (final list in payCity) {
+      if (list.proBasicNum == null ||
+          list.basicPrice == null ||
+          list.increaseNum == null ||
+          list.increasePrice == null) {
+        DSToast.show(text: "请输入买家付费");
+        return;
+      }
+      final temp = {
+        "provinceCode": list.code,
+        "provinceName": list.name,
+        "isArrival": 0,
+        "proBasicNum": list.proBasicNum,
+        "basicPrice": list.basicPrice,
+        "increaseNum": list.increaseNum,
+        "increasePrice": list.increasePrice,
+        "freePostageNum": list.freePostageNum
+      };
+      if (map['chargeType'] == "1") {
+        temp['proBasicNum'] = list.proBasicNum! * 1000;
+        temp['increaseNum'] = list.increaseNum! * 1000;
+      }
+      payAreaList.add(temp);
+    }
+    for (final list in freeCity) {
+      if (list.isSelect) {
+        final temp = {
+          "provinceCode": list.code,
+          "provinceName": list.name,
+        };
+        freeShippAreaList.add(temp);
+      }
+    }
+    for (final list in noSendCity) {
+      final temp = {
+        "provinceCode": list.code,
+        "provinceName": list.name,
+      };
+      notlogisticAreaList.add(temp);
+    }
+    addTemplate(
+      name: map['name']!,
+      sourceProvinceCode: map['sourceProvinceCode']!,
+      sourceAddress: map['sourceAddress'],
+      sourceCityCode: map['sourceCityCode']!,
+      sourceAreaCode: map['sourceAreaCode']!,
+      chargeType: map['chargeType']!,
+      freeShippAreaList: json.encode(freeShippAreaList),
+      payAreaList: json.encode(payAreaList),
+      notlogisticAreaList: json.encode(notlogisticAreaList),
+    );
   }
 }

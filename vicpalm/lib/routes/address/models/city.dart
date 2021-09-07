@@ -39,19 +39,19 @@ class City with JsonConvert<City> {
   bool isSelect = true;
 
   ///  是否到付0/1
-  int? isArrival;
+  int? isArrival = 0;
 
   ///  基础数量
-  int? proBasicNum;
+  double? proBasicNum;
 
   ///  基础价格
-  int? basicPrice;
+  double? basicPrice;
 
   ///  递增数量
-  int? increaseNum;
+  double? increaseNum;
 
   ///  递增价格
-  int? increasePrice;
+  double? increasePrice;
 
   ///  满额包邮起始数量
   String? freePostageNum;
