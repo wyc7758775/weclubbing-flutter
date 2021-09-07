@@ -187,7 +187,10 @@ class _IncomePageState extends State<IncomePage> {
                           type: DSButtonType.primary,
                           size: DSButtonSize.large,
                           onPress: () {
-                            Get.toNamed<dynamic>(UserPageKeys.settlement);
+                            Get.toNamed<dynamic>(
+                              UserPageKeys.settlement,
+                              arguments: "merchant",
+                            );
                           },
                           text: "结算提现",
                         ),

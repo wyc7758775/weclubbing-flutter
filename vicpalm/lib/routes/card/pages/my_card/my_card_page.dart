@@ -67,6 +67,33 @@ class _MyCartPageState extends State<MyCartPage>
 
   /// 获取直播列表
   Widget _getLiveBroadcastList() {
+    // return Container(
+    //   height: 105,
+    //   margin: const EdgeInsets.only(
+    //     left: 16,
+    //     right: 16,
+    //     top: 12,
+    //   ),
+    //   decoration: BoxDecoration(
+    //     color: Colors.white,
+    //     // color: Colors.orange,
+    //     borderRadius: BorderRadius.circular(12),
+    //   ),
+    //   child: ListView.builder(
+    //     // itemCount: _myCardController.cardLiveList.length,
+    //     itemCount: 1,
+    //     scrollDirection: Axis.horizontal,
+    //     itemBuilder: (BuildContext context, int index) {
+    //       return Obx(
+    //         () {
+    //           return LiveItemPage(
+    //             item: _myCardController.cardLiveList[index],
+    //           );
+    //         },
+    //       );
+    //     },
+    //   ),
+    // );
     return Container(
       height: 105,
       margin: const EdgeInsets.only(
@@ -79,18 +106,8 @@ class _MyCartPageState extends State<MyCartPage>
         // color: Colors.orange,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: ListView.builder(
-        itemCount: _myCardController.cardLiveList.length,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (BuildContext context, int index) {
-          return Obx(
-            () {
-              return LiveItemPage(
-                item: _myCardController.cardLiveList[index],
-              );
-            },
-          );
-        },
+      child: LiveItemPage(
+        itemList: _myCardController.cardLiveList,
       ),
     );
   }
