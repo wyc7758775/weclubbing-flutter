@@ -260,7 +260,7 @@ mixin ProfitService {
   }
 
   /// 用户提现
-  Future<ApiClientResult> userPayAll(String bankCardId, String mode) async {
+  Future<ApiClientResult> userPayAll(String bankCardId) async {
     ApiClientResult apiClientResult =
         const ApiClientResult<Map<dynamic, dynamic>>();
     //创建时间对象，获取当前时间
@@ -269,8 +269,29 @@ mixin ProfitService {
         .format(format: "yyyy-MM-dd HH:mm:ss");
     try {
       apiClientResult = await _profitRepository.userPayAll(
-        mode: mode,
+        mode: "order",
         memo: '掌创人生个人提现',
+        bankCardId: bankCardId,
+        time: time,
+      );
+    } catch (e) {
+      Logger().debug('userPayAll', error: e);
+    }
+    return apiClientResult;
+  }
+
+  /// 用户提现
+  Future<ApiClientResult> merchantPayAll(String bankCardId) async {
+    ApiClientResult apiClientResult =
+        const ApiClientResult<Map<dynamic, dynamic>>();
+    //创建时间对象，获取当前时间
+    final now = DateTime.now();
+    final time = DateTime.fromMillisecondsSinceEpoch(now.millisecondsSinceEpoch)
+        .format(format: "yyyy-MM-dd HH:mm:ss");
+    try {
+      apiClientResult = await _profitRepository.merchantPayAll(
+        mode: "merchant",
+        memo: '掌创人生企业提现',
         bankCardId: bankCardId,
         time: time,
       );

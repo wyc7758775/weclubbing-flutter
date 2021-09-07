@@ -172,6 +172,19 @@ abstract class ProfitApis {
     @Query("time") required String time,
   });
 
+  /// 企业提现
+  @POST("/remote/atest/billout/merchantPayAll")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> merchantPayAll({
+    // 银行卡ID
+    @Query("bankCardId") required String bankCardId,
+    //  备注
+    @Query("memo") required String memo,
+    //  模式 order/merchant
+    @Query("mode") required String mode,
+    //  时间
+    @Query("time") required String time,
+  });
+
   ///  身份证识别  IdCardInfo  POST
   @POST("/remote/aliyun/scanIdcard")
   Future<ApiClientResult<IdCardInfo>> scanIdCard({

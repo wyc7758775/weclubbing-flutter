@@ -361,8 +361,12 @@ class _MyProfitState extends State<MyProfit> {
   }
 
   /// 提现
-  void toSettlement() {
-    Get.toNamed<dynamic>(UserPageKeys.settlement);
+  Future<void> toSettlement() async {
+    final dynamic result =
+        await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
+    if (result == "refresh") {
+      refresh();
+    }
   }
 
   /// 操作

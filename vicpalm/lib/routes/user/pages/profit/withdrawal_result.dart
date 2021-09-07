@@ -18,9 +18,9 @@ class WithdrawalResult extends StatelessWidget {
         titleLabel: "提现结果",
         backgroundColor: DSColors.white,
         onWillPop: () {
-          Get.back<dynamic>();
-          Get.back<dynamic>();
-          Get.back<dynamic>();
+          Get.back<dynamic>(result: "refresh");
+          Get.back<dynamic>(result: "refresh");
+          Get.back<dynamic>(result: "refresh");
         },
         body: Container(
           padding: const EdgeInsets.all(22),
