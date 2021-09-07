@@ -52,13 +52,15 @@ class SettlementWithdrawal extends GetView<ProfitController> {
     if (isRefresh) {
       pageIndex = 1;
       dataList.clear();
-      controller.getUserPayAllSumForSettlement().then((value) {
+      controller.getUserPayAllSumForSettlement(mode: mode).then((value) {
         sum(value);
       });
     } else {
       pageIndex++;
     }
-    controller.getSettlementByPage(pageIndex: pageIndex).then((value) {
+    controller
+        .getSettlementByPage(pageIndex: pageIndex, type: mode)
+        .then((value) {
       dataList.addAll(value.xList);
       if (dataList.length == value.count) {
         easyRefreshController.finishLoad(noMore: true);
@@ -191,7 +193,7 @@ class SettlementWithdrawal extends GetView<ProfitController> {
           DSToast.show(text: "身份认证未通过，当前提现金额需要认证身份证");
           return;
         }
-        Get.toNamed<dynamic>(UserPageKeys.withdrawal);
+        Get.toNamed<dynamic>(UserPageKeys.withdrawal, arguments: type);
       } else {
         DSToast.show(text: "提现金额不小于5元");
       }

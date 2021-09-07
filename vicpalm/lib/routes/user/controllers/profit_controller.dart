@@ -1,4 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
@@ -116,11 +118,12 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }
 
   /// 结算提现列表
-  Future<UnExamineInfo> getSettlementByPage({required int pageIndex}) async {
+  Future<UnExamineInfo> getSettlementByPage(
+      {required int pageIndex, required String type}) async {
     return getSettlementList(
       index: 1,
       limit: 20,
-      mode: 'order',
+      mode: type == "merchant" ? type : 'order',
       type: 'type_income',
       waitingStatus: true,
     );
@@ -128,7 +131,9 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
-    final _result = await getSettlementSum();
+    // final _result = await getSettlementSum();
+    final _result = await HttpControl.getInstance()
+        .get<SettlementEntity>("/remote/settlement/sum");
     _settlementEntity(_result);
   }
 
@@ -179,13 +184,21 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }
 
   /// 结算提现页总计
-  Future<UserPayAllSum> getUserPayAllSumForSettlement() {
-    return getUserPayAllSum();
+  Future<UserPayAllSum> getUserPayAllSumForSettlement({String? mode}) {
+    return getUserPayAllSum(mode: mode == "merchant" ? "merchant" : "order");
   }
 
   /// 结算提交
-  Future<bool> withdrawalSubmit(String cardId) async {
-    final result = await userPayAll(cardId);
+  Future<bool> withdrawalSubmit({required String cardId, String? mode}) async {
+    late ApiClientResult result;
+
+    if (mode == null) {
+      result = await userPayAll(cardId);
+    } else {
+      result = await merchantPayAll(
+        cardId,
+      );
+    }
     if (!result.success) {
       DSToast.show(text: result.message);
     }
@@ -194,7 +207,10 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户当前身份认证状态
   Future<void> getUserIDState() async {
-    userIdState(await getUserCert());
+    final _result = await HttpControl.getInstance().get<PersonalCert>(
+        "/remote/personal/cert/find",
+        data: {"type": "idCard"});
+    userIdState(_result);
   }
 
   /// 获取收支记录总计
@@ -234,14 +250,19 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }
 
   /// 提交身份证识别
-  Future<IdCardInfo> getIdMsgByImage(String url, int configure) async {
+  Future<IdCardInfo?> getIdMsgByImage(String url, int configure) async {
     // configure 正面（人像面）传0或者不传  背面（国徽面）传1
-    final result = await scanIdCard(url: url, configure: configure);
-    if (result.result) {
-      return result.data!;
-    } else {
-      DSToast.show(text: result.message);
-      return IdCardInfo();
-    }
+    // final result = await scanIdCard(url: url, configure: configure);
+    // if (result.result) {
+    //   return result.data!;
+    // } else {
+    //   DSToast.show(text: result.message);
+    //   return IdCardInfo();
+    // }
+
+    final result = await HttpControl.getInstance().get<IdCardInfo>(
+        "/remote/aliyun/scanIdcard",
+        data: {"imageUrl": url, "configure": configure == 0 ? "face" : "back"});
+    return result;
   }
 }

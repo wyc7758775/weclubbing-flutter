@@ -1,10 +1,21 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/widgets/loading/loading.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:get/get.dart' as Get;
+import 'package:hex/hex.dart';
+import 'package:pointycastle/api.dart';
+import 'package:pointycastle/digests/sha256.dart';
+import 'package:pointycastle/macs/hmac.dart';
+import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 请求类型
 enum HttpMethod {
@@ -30,6 +41,9 @@ class HttpControl {
 
   ///
   Options? options;
+
+  ///
+  Loading? loading;
 
   ///
   static HttpControl getInstance() {
@@ -189,7 +203,7 @@ class HttpControl {
     Function? fail,
   }) async {
     /// 是否显示loading
-    if (loading ?? false) {
+    if (loading ?? true) {
       showLoading();
     }
 
@@ -319,16 +333,85 @@ class HttpControl {
   }
 
   /// 显示loading
-  void showLoading() {}
+  void showLoading() {
+    if (Get.Get.context != null) {
+      if (loading == null) {
+        loading = Loading();
+        showDialog<dynamic>(
+          context: Get.Get.context!,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return loading!;
+          },
+        );
+      }
+    }
+  }
 
   /// 隐藏loading
-  void hideLoading() {}
+  void hideLoading() {
+    if (Get.Get.context != null && loading != null) {
+      loading!.hide(Get.Get.context!);
+      loading = null;
+    }
+  }
 
   /// 拦截器
   void httpLog() {
     dio!.interceptors.add(
       InterceptorsWrapper(
         onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
+          final _isSignRegistered = Get.Get.isRegistered<SignController>();
+          SignController? _signController;
+          SignInResponseData? _sign;
+          if (_isSignRegistered) {
+            _signController = Get.Get.find<SignController>();
+            _sign = _signController.signInData;
+          }
+
+          options.queryParameters["_app"] = AppConfig.industry;
+          options.queryParameters["_client"] = AppConfig.client;
+          options.queryParameters["_platform"] = AppConfig.platform;
+          options.queryParameters["ssdid"] = randomNumeric(16);
+          if (!options.path.contains('login') &&
+              _sign != null &&
+              _sign.principal != null) {
+            // 参数
+            options.queryParameters["nonce"] = randomNumeric(32);
+            options.queryParameters["principalId"] = _sign.principalId;
+            options.queryParameters["principal"] = _sign.principal;
+            options.queryParameters["safety"] = _sign.safety ?? 'safety';
+            options.queryParameters["timestamp"] =
+                DateTime.now().millisecondsSinceEpoch.toString();
+
+            // 排序
+            final queryParametersSortedKeys = options.queryParameters.keys
+                .toList()
+                  ..sort((a, b) => a.compareTo(b));
+            final finalQueryParameters = <String, dynamic>{};
+            String digestString = '';
+            for (final key in queryParametersSortedKeys) {
+              if (options.queryParameters[key] != null) {
+                finalQueryParameters[key] = options.queryParameters[key];
+                digestString += '$key${finalQueryParameters[key]}';
+              }
+            }
+            options.queryParameters = finalQueryParameters;
+            if (_signController!.decryptedSalt != null) {
+              // 摘要
+              final hmac = HMac(SHA256Digest(),
+                  64) // for HMAC SHA-256, block length must be 64
+                ..init(
+                  KeyParameter(
+                    UtilHelper.stringToBytes(_signController.decryptedSalt!),
+                  ),
+                );
+              options.queryParameters["digest"] = HEX.encode(
+                hmac.process(UtilHelper.stringToBytes(digestString)),
+              );
+            }
+          }
+
           log("\n================================= 请求数据 =================================");
           log("method = ${options.method.toString()}");
           log("url = ${options.uri.toString()}");
