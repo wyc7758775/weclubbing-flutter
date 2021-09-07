@@ -25,7 +25,11 @@ class CertificationController extends GetxController
   /// oss上传控制器
   final List<AliyunOssUploaderController> controller =
       List.generate(4, (index) {
-    return AliyunOssUploaderController();
+    return AliyunOssUploaderController(
+      pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
+        requestType: RequestType.image,
+      ),
+    );
   });
 
   /// 初始化

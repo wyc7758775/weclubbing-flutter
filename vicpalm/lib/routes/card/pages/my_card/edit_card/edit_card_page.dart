@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/placa
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/video_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -176,6 +177,22 @@ class EditCardPage extends GetView<EditCardController> {
                     },
                   ),
                 ),
+                // AliyunOssUploader(
+                //   props: DSUploaderProps(
+                //     // gutter: 0,
+                //     columnNum: 1,
+                //     showUploadWhenMaxCount: false,
+                //     value: [],
+                //     maxCount: 1,
+                //     // uploadWidget: imageOrVideoPlaceholderView(),
+                //     gridThemeData: const DSGridThemeData(
+                //       itemHeight: 100,
+                //       itemContentSpacer: 10,
+                //     ),
+                //   ),
+                //   onRemove: (value, item) {},
+                //   onChangeItem: (value, index) {},
+                // ),
                 const Padding(
                   padding: EdgeInsets.only(left: 10),
                   child: DSText(

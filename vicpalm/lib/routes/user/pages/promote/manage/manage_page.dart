@@ -1161,7 +1161,7 @@ class _ManagePageState extends State<ManagePage>
       body: EasyRefresh(
         onRefresh: _promoteController.refreshs,
         onLoad: _promoteController.getData,
-        controller: _promoteController.easyRefreshController,
+        controller: _promoteController.manageEasyRefresh,
         child: CustomScrollView(
           controller: _scrollController,
           slivers: <Widget>[
