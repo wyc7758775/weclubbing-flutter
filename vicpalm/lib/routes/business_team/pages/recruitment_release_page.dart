@@ -14,7 +14,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.businessTeamRecruitmentReleasePage)
@@ -131,7 +132,8 @@ class RecruitmentReleasePage extends GetView<dynamic> {
       body: Column(
         children: [Expanded(
           child: Container(
-            padding: EdgeInsets.only(left: 12, right: 12, top: 10),
+            // padding: EdgeInsets.only(left: 12, right: 12, top: 10),
+            padding: EdgeInsets.only(top: 10),
             child: EasyRefresh(
               onRefresh: () async {
                 getDataFromService();
@@ -140,12 +142,13 @@ class RecruitmentReleasePage extends GetView<dynamic> {
                 slivers: <Widget>[
                    SliverToBoxAdapter(
                       child: Container(
+                        padding: EdgeInsets.only(left: 12,right: 12),
                         decoration: BoxDecoration(
                             color: Colors.white, // 底色
                             // borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
                             borderRadius: BorderRadius.only(
-                                topRight: Radius.circular(10),
-                                topLeft: Radius.circular(10)), //单独加某一边圆角
+                                topRight: Radius.circular(0),
+                                topLeft: Radius.circular(0)), //单独加某一边圆角
                             ),
                         height:60,
                         // color: Colors.white,
@@ -205,16 +208,10 @@ class RecruitmentReleasePage extends GetView<dynamic> {
                           childCount:1),
                       itemExtent: 80.0),
 
-                  Obx(() {
-                    return SliverPadding(
-                      padding: EdgeInsets.all(
-                          _memberManagerController.customerMerchantList.length > 0
-                              ? 5
-                              : 0),
-                    );
-                  }),
-                  Obx(() {
-                    return SliverToBoxAdapter(
+                  SliverPadding(
+                      padding: EdgeInsets.all(5),
+                    ),
+                  SliverToBoxAdapter(
                       child: Container(
                         decoration: BoxDecoration(
                             color: Colors.white, // 底色
@@ -224,8 +221,8 @@ class RecruitmentReleasePage extends GetView<dynamic> {
                             ), // 边色与边宽度
                             // borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
                             borderRadius: BorderRadius.only(
-                                topRight: Radius.circular(10),
-                                topLeft: Radius.circular(10)), //单独加某一边圆角
+                                topRight: Radius.circular(0),
+                                topLeft: Radius.circular(0)), //单独加某一边圆角
                             boxShadow: const [
                               BoxShadow(
                                 color: Color(0xfff0f0f0), //阴影颜色
@@ -233,14 +230,11 @@ class RecruitmentReleasePage extends GetView<dynamic> {
                                 spreadRadius: 0, //阴影浓度
                               ),
                             ]),
-                        height:
-                        (_memberManagerController.customerMerchantList.length > 0||_memberManagerController.customerClerkList.length > 0)
-                            ? 50
-                            : 0,
+                        height:50,
                         // color: Colors.white,
                         child: ListTitleHeader(
-                            title: "客户概况",
-                            subTitle: "查看更多",
+                            title: "内部提成商品列表(共0件产品)",
+                            subTitle: "发布产品",
                             rightCpnHidden: false,
                             tapAction: () {
                               Get.toNamed<dynamic>(
@@ -248,8 +242,12 @@ class RecruitmentReleasePage extends GetView<dynamic> {
                                   parameters: {"memberType": memberType==MemberType.Merchant?"CustomerMerchant":"CustomerClerk","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
                             }),
                       ),
-                    );
-                  }),
+                    ),
+                  SliverFixedExtentList(
+                      delegate: SliverChildBuilderDelegate(_buildAddgoodsCell,
+                          childCount:1),
+                      itemExtent:120.0),
+
                   Obx(() {
                     return SliverFixedExtentList(
                         delegate: SliverChildBuilderDelegate(_buildListItemCustomer,
@@ -272,14 +270,19 @@ class RecruitmentReleasePage extends GetView<dynamic> {
             ),
           ),
         ),
-          ClipRRect(
-              borderRadius:BorderRadius.circular(8) ,
-              child: Container(width: MediaQuery.of(context).size.width-24,height: 40,color: Colors.blue,alignment: Alignment.center,
-                child: Text(
-                  '确定发布',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
-                ),
-              )),
+          GestureDetector(
+            onTap: (){
+              Get.back<dynamic>();
+            },
+            child: ClipRRect(
+                borderRadius:BorderRadius.circular(8) ,
+                child: Container(width: MediaQuery.of(context).size.width-24,height: 40,color: Colors.blue,alignment: Alignment.center,
+                  child: Text(
+                    '确定发布',
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                )),
+          ),
           SizedBox(height: 15,)
         ],
       ),
@@ -330,41 +333,89 @@ class RecruitmentReleasePage extends GetView<dynamic> {
 
   // 列表项1
   Widget _buildImagePicker(BuildContext context, int index) {
-    return Container(
-      color: Colors.white,
-      width: MediaQuery.of(context).size.width-50,
-      height: 60,
-      child: Container(color: Colors.red,
-        width: 60,
-        height: 60,),
-      // child: GestureDetector(
-      //   child: Container(
-      //     child: Container(
-      //       // alignment: Alignment.center,
-      //           width: 60,
-      //           height: 60,
-      //
-      //           decoration: BoxDecoration(
-      //               color: Colors.red, // 底色
-      //               border: Border.all(
-      //                 color: Color(0xff999999), //边框颜色
-      //                 width: 1, //边框宽度
-      //               ), // 边色与边宽度
-      //               borderRadius: BorderRadius.circular(6), //单独加某一边圆角
-      //           ),
-      //           child: Column(
-      //             crossAxisAlignment: CrossAxisAlignment.center,
-      //             children: [
-      //               Image.asset('assets/images/channel_check_in_process_bg.png', width: 25, height:25,fit: BoxFit.fill,),
-      //               Text(
-      //                 '图片',
-      //                 style: TextStyle(color: Color(0xff999999), fontSize: 12),
-      //               )
-      //             ],
-      //           ),
-      //         ),
-      //   ),
-      // ),
+    return  GestureDetector(
+      onTap: () async {
+        final List<AssetEntity>? assets = await AssetPicker.pickAssets(
+          context,
+          maxAssets: 1,
+        );
+        if (assets != null) {
+          // _userInfoController.image(assets.first);
+          // _liveRoomSettingsController
+          //     .createOssStsUploadWithFile(assets);
+        }
+      },
+            child: Container(
+              color: Colors.white,
+                 padding: EdgeInsets.only(left: 12),
+                  child: Row(
+                    children: [Container(
+                      decoration: BoxDecoration(
+                        // color: Colors.red, // 底色
+                        border: Border.all(
+                          color: Color(0xff999999), //边框颜色
+                          width: 1, //边框宽度
+                        ), // 边色与边宽度
+                        borderRadius: BorderRadius.circular(6), //单独加某一边圆角
+                      ),
+                      width: 60,
+                      height: 60,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Icon(Icons.add_a_photo),
+                          // Image.asset('assets/images/channel_check_in_process_bg.png', width: 25, height:25,fit: BoxFit.fill,),
+                          SizedBox(height: 4,),
+                          Text(
+                            '图片',
+                            style: TextStyle(color: Color(0xff999999), fontSize: 12),
+                          )
+                        ],
+                      ),
+                    )],
+                  ),
+                ),
+
+    );
+  }
+
+
+  // 列表项1
+  Widget _buildAddgoodsCell(BuildContext context, int index) {
+    return  GestureDetector(
+      child: Container(
+        color: Colors.white,
+        padding: EdgeInsets.only(left: 12),
+        child: Row(
+          children: [Container(
+            decoration: BoxDecoration(
+              // color: Colors.red, // 底色
+              border: Border.all(
+                color: Color(0xff999999), //边框颜色
+                width: 1, //边框宽度
+              ), // 边色与边宽度
+              borderRadius: BorderRadius.circular(6), //单独加某一边圆角
+            ),
+            width: MediaQuery.of(context).size.width-24,
+            height: 110,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(Icons.add),
+                // Image.asset('assets/images/channel_check_in_process_bg.png', width: 25, height:25,fit: BoxFit.fill,),
+                SizedBox(height: 4,),
+                Text(
+                  '您的企业还未添加任何商品',
+                  style: TextStyle(color: Color(0xff999999), fontSize: 12),
+                )
+              ],
+            ),
+          )],
+        ),
+      ),
+
     );
   }
 

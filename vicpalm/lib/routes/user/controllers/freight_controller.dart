@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
+import 'package:weclubbing_design/widgets/picker/picker.dart';
 
 /// 运费模板控制器
 class FreightController extends GetxController with AddressService {
@@ -40,6 +41,17 @@ class FreightController extends GetxController with AddressService {
     _noSendCity.addAll(list);
   }
 
+  /// 城市选择器数据
+  final _cityData = <DSPickerCascadeDataItem>[].obs;
+
+  ///
+  List<DSPickerCascadeDataItem> get cityData => _cityData;
+
+  ///
+  set cityData(List<DSPickerCascadeDataItem> data) {
+    _cityData.addAll(data);
+  }
+
   @override
   void onInit() {
     // TODO: implement onInit
@@ -52,5 +64,7 @@ class FreightController extends GetxController with AddressService {
     //初始化城市列表
     await getCityList();
     _freeCity(cityList);
+    //获取城市级联列表
+    cityData = await getCityChildren();
   }
 }

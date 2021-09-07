@@ -74,8 +74,22 @@ class BusinessTeamManagerPage extends GetView<dynamic>
 
   void tapAction(int index, BuildContext context) {}
 
+
+  Future<void> getRegisterValidCaptcha(
+      // 手机号码
+      String phone,
+      // 获取验证码之前要校验返回的值 captcha
+      String captcha) async {
+
+
+      final cancel = DSToast.show(type: DSToastType.loading,duration:Duration(seconds: 3), text: '加载中');
+      await cancel();
+
+  }
   void getDataFromService() {
-    // _subbranchController.addData(searchStr.value);
+
+   getRegisterValidCaptcha("phone", "captcha");
+
 
     print("页面传值" + dic.toString());
     String merchantCode = "664726589724102245";
@@ -566,7 +580,12 @@ class BusinessTeamManagerPage extends GetView<dynamic>
           ],
         ),
       );
-      widgetList.add(c);
+
+      widgetList.add(GestureDetector(
+        child: c,
+        onTap: (){
+          Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.invitePosterPage);
+        },));
     }
     return widgetList;
   }

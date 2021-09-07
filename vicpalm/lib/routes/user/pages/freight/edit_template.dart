@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -26,7 +27,16 @@ class EditTemplatePage extends GetView<FreightController> {
   /// 详细地址
   final address = ''.obs;
 
-  ///  买家付邮费计费方式 0按件收费  1按重量收费
+  /// 发货地址省份Code
+  final sourceProvinceCode = ''.obs;
+
+  ///  发货地址城市Code
+  final sourceCityCode = ''.obs;
+
+  /// 发货地址地区code
+  final sourceAreaCode = ''.obs;
+
+  ///  买家付邮费计费方式 true按件收费  false按重量收费
   final chargeByPiece = true.obs;
 
   /// 标题样式
@@ -124,7 +134,18 @@ class EditTemplatePage extends GetView<FreightController> {
                 const SizedBox(height: 10),
                 DSTouchable(
                   onPress: () {
-                    DSToast.show(text: '请选择省/市/区');
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        data: controller.cityData,
+                        defaultIndexes: const [0, 0, 0],
+                        onConfirm: (code, index) {
+                          // print(code);
+                          // print(controller.cityData[index[0]]
+                          //     .children![index[1]].children![index[2]].name);
+                        },
+                      );
+                    }
                   },
                   child: Row(
                     children: [
@@ -207,7 +228,14 @@ class EditTemplatePage extends GetView<FreightController> {
             children: [
               DSTouchable(
                 onPress: () {
-                  DSToast.show(text: '全选');
+                  int i = 0;
+                  for (final list in controller.freeCity) {
+                    list.isSelect = true;
+                    controller.freeCity[i] = list;
+                    i++;
+                  }
+                  controller.payCity.clear();
+                  controller.noSendCity.clear();
                 },
                 child: DSText(
                   data: '全选',
@@ -218,6 +246,18 @@ class EditTemplatePage extends GetView<FreightController> {
               DSTouchable(
                 onPress: () {
                   DSToast.show(text: '反选');
+                  controller.payCity.clear();
+                  controller.noSendCity.clear();
+                  final temp = <City>[];
+                  for (final list in controller.freeCity) {
+                    list.isSelect = !list.isSelect;
+                    temp.add(list);
+                    if (!list.isSelect) {
+                      controller.payCity.add(list);
+                    }
+                  }
+                  controller.freeCity.clear();
+                  controller.freeCity.addAll(temp);
                 },
                 child: DSText(
                   data: '反选',
@@ -229,7 +269,8 @@ class EditTemplatePage extends GetView<FreightController> {
                     text: TextSpan(style: _hintStyle, children: <InlineSpan>[
                       const TextSpan(text: '已选择 '),
                       TextSpan(
-                          text: controller.freeCity.length.toString(),
+                          text:
+                              "${controller.freeCity.length - controller.payCity.length - controller.noSendCity.length}",
                           style: _contentBlue12),
                       const TextSpan(text: ' 个区域包邮'),
                     ]),
@@ -267,14 +308,12 @@ class EditTemplatePage extends GetView<FreightController> {
                                 int j = 0;
                                 for (final list in controller.noSendCity) {
                                   if (list.name ==
-                                      controller.noSendCity[index].name) {
+                                      controller.freeCity[index].name) {
                                     controller.noSendCity.removeAt(j);
                                     break;
                                   }
                                   j++;
                                 }
-
-                                print("$i $j");
                               } else {
                                 //  如果未选中把数据加到用户付费列表
                                 controller.payCity
@@ -556,7 +595,17 @@ class EditTemplatePage extends GetView<FreightController> {
                               Expanded(child: Container()),
                               DSTouchable(
                                 onPress: () {
-                                  DSToast.show(text: '变为包邮');
+                                  // 遍历包邮列表 属性isSelect变为true
+                                  int i = 0;
+                                  for (final list in controller.freeCity) {
+                                    if (list.name ==
+                                        controller.noSendCity[index].name) {
+                                      list.isSelect = true;
+                                      controller.freeCity[i] = list;
+                                    }
+                                    i++;
+                                  }
+                                  controller.noSendCity.removeAt(index);
                                 },
                                 child: DSText(
                                   data: '变为包邮',
@@ -572,7 +621,10 @@ class EditTemplatePage extends GetView<FreightController> {
                               ),
                               DSTouchable(
                                 onPress: () {
-                                  DSToast.show(text: '变为买家付款');
+                                  //把不配送区域 移动到买家付费列表
+                                  controller.payCity
+                                      .add(controller.noSendCity[index]);
+                                  controller.noSendCity.removeAt(index);
                                 },
                                 child: DSText(
                                   data: '变为买家付款',
