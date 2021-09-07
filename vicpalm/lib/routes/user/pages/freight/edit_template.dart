@@ -137,12 +137,15 @@ class EditTemplatePage extends GetView<FreightController> {
                     if (controller.cityData.isNotEmpty) {
                       DSPickerCascade.show(
                         level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
                         data: controller.cityData,
                         defaultIndexes: const [0, 0, 0],
                         onConfirm: (code, index) {
-                          // print(code);
-                          // print(controller.cityData[index[0]]
-                          //     .children![index[1]].children![index[2]].name);
+                          if (code.length == 3) {
+                            sourceProvinceCode(code[0]);
+                            sourceCityCode(code[1]);
+                            sourceAreaCode(code[2]);
+                          }
                         },
                       );
                     }
@@ -657,7 +660,14 @@ class EditTemplatePage extends GetView<FreightController> {
         color: DSColors.white,
         child: DSTouchable(
           onPress: () {
-            DSToast.show(text: 'save');
+            controller.submit({
+              'name': modeName.value,
+              'sourceAddress': address.value,
+              'sourceProvinceCode': sourceProvinceCode.value,
+              'sourceCityCode': sourceCityCode.value,
+              'sourceAreaCode': sourceAreaCode.value,
+              'chargeType': chargeByPiece.value ? "按件收费" : "按重量收费",
+            });
           },
           child: Container(
             width: MediaQuery.of(context).size.width - 24,
@@ -675,7 +685,7 @@ class EditTemplatePage extends GetView<FreightController> {
         ));
   }
 
-  /// 收费list
+  /// 买家付费列表
   Widget _getSumList() {
     return ListView.builder(
         shrinkWrap: true,

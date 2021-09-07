@@ -123,13 +123,6 @@ abstract class AddressApis {
     @Query("pcode") String? pcode,
   });
 
-  /// 获取34省全称
-  @GET("/order/city/list")
-  Future<ApiClientResult<List<City>>> getProvince({
-    // 传01
-    @Query("pcode") String? pcode,
-  });
-
   /// 通过省code 获取子项
   @GET("/order/city/childrenAll")
   Future<ApiClientResult<List<City>>> getProvinceChildren({

@@ -1,10 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/freight_service.dart';
 import 'package:weclubbing_design/widgets/picker/picker.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 运费模板控制器
-class FreightController extends GetxController with AddressService {
+class FreightController extends GetxController
+    with AddressService, FreightService {
   /// 构造
   FreightController();
 
@@ -66,5 +69,25 @@ class FreightController extends GetxController with AddressService {
     _freeCity(cityList);
     //获取城市级联列表
     cityData = await getCityChildren();
+  }
+
+  ///  wzj 2021/9/7 11:18
+  ///  数据提交
+  Future<void> submit(Map<String, String> map) async {
+    if (map['name'] == '') {
+      DSToast.show(text: '请输入模板名称');
+      return;
+    }
+    if (map['sourceAddress'] == '') {
+      DSToast.show(text: '请输入详细地址');
+      return;
+    }
+    if (map['sourceProvinceCode'] == '' ||
+        map['sourceCityCode'] == '' ||
+        map['sourceAreaCode'] == '') {
+      DSToast.show(text: '请选择省市区');
+      return;
+    }
+    print(map);
   }
 }

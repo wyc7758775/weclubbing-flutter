@@ -170,44 +170,40 @@ mixin AddressService {
   ///  wzj 2021/9/6 15:47
   ///  获取城市选择器三级列表
   Future<List<DSPickerCascadeDataItem>> getCityChildren() async {
-    //获取34省
     final List<DSPickerCascadeDataItem> date = <DSPickerCascadeDataItem>[];
     try {
-      final _result = await _addressService.getProvince(pcode: '01');
+      final _result = await _addressService.getProvinceChildren(pcode: '01');
       if (_result.data != null && _result.result) {
+        //  1级目录 省 如果pcodeStr==01则是省
         for (final list in _result.data!) {
-          date.add(DSPickerCascadeDataItem(
-              name: list.name ?? "", value: list.code ?? ""));
+          if (list.pcodeStr == "01") {
+            date.add(DSPickerCascadeDataItem(
+                name: list.name ?? "", value: list.code ?? ""));
+          }
         }
-      }
-    } catch (e) {
-      e.printError();
-    }
-    //读34次接口
-    int i = 0;
-    for (final list in date) {
-      try {
-        final _result =
-            await _addressService.getProvinceChildren(pcode: list.value);
-        if (_result.result && _result.data != null) {
+        //  二级目录  市 如果pcodeStr==省的code则是市
+        for (int i = 0; i < date.length; i++) {
           List<DSPickerCascadeDataItem> temp = <DSPickerCascadeDataItem>[];
-          //遍历返回值 获取市并塞到date里
-          for (final city in _result.data!) {
-            if (city.pcodeStr == list.value) {
+          for (final list in _result.data!) {
+            if (list.pcodeStr == date[i].value) {
               temp.add(DSPickerCascadeDataItem(
-                  name: city.name ?? "", value: city.code ?? ""));
+                  name: list.name ?? "", value: list.code ?? ""));
             }
           }
           if (temp.isNotEmpty) {
             date[i].children = temp;
             temp = [];
-            //再遍历N次返回值（N为市区的数量） 获取县并塞到date里
+          }
+        }
+        //  三级目录  区、县 如果pcodeStr==市的code则是区、县
+        for (int i = 0; i < date.length; i++) {
+          if (date[i].children != null) {
             for (int j = 0; j < date[i].children!.length; j++) {
-              //遍历返回值
-              for (final city in _result.data!) {
-                if (city.pcodeStr == date[i].children![j].value) {
+              List<DSPickerCascadeDataItem> temp = <DSPickerCascadeDataItem>[];
+              for (final list in _result.data!) {
+                if (list.pcodeStr == date[i].children![j].value) {
                   temp.add(DSPickerCascadeDataItem(
-                      name: city.name ?? "", value: city.code ?? ""));
+                      name: list.name ?? "", value: list.code ?? ""));
                 }
               }
               if (temp.isNotEmpty) {
@@ -217,10 +213,9 @@ mixin AddressService {
             }
           }
         }
-      } catch (e) {
-        e.printError();
       }
-      i++;
+    } catch (e) {
+      e.printError();
     }
     return date;
   }
