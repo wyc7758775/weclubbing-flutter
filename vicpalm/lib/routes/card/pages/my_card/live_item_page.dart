@@ -83,7 +83,7 @@ class _LiveItemPageState extends State<LiveItemPage>
                       child: CircleAvatar(
                         radius: 20,
                         backgroundImage: NetworkImage(
-                          item.merchantHeadimgUrl[0] ?? CardCommon.squareImage,
+                          item.merchantHeadimgUrl[0],
                         ),
                       ),
                     ),

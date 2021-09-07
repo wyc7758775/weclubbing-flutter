@@ -25,8 +25,11 @@ class PromoteController extends GetxController with PromoteService {
   /// 用户id
   final userId = Get.find<UserController>().userId;
 
-  /// 刷新控制器
-  EasyRefreshController easyRefreshController = EasyRefreshController();
+  /// 收益提现刷新控制器
+  EasyRefreshController incomeEasyRefresh = EasyRefreshController();
+
+  /// 管理刷新控制器
+  EasyRefreshController manageEasyRefresh = EasyRefreshController();
 
   /// 初始化
   @override
@@ -41,16 +44,36 @@ class PromoteController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
-    if (info["currentIndex"] != null &&
-        (int.parse(info["currentIndex"]!)) == 0) {
-      getSettlementSums();
-      getCertification();
-    } else {
-      getManageAllDatas();
-    }
-    // getSettlementSums();
-    // getCertification();
-    // getManageAllDatas();
+    // if (info["currentIndex"] != null &&
+    //     (int.parse(info["currentIndex"]!)) == 0) {
+    //   getSettlementSums();
+    //   getCertification();
+    // } else {
+    //   getManageAllDatas();
+    // }
+    // // getSettlementSums();
+    // // getCertification();
+    // // getManageAllDatas();
+    // await getData(isRefresh: true);
+    incomeRequest();
+    getCertification();
+  }
+
+  /// 收益提现请求数据
+  Future<void> incomeRequest() async {
+    /// 获取用户金额
+    getSettlementSums();
+
+    /// 获取认证数据
+    getCertification();
+  }
+
+  /// 推广管理请求数据
+  Future<void> manageRequest() async {
+    /// 获取推广管理的所有数据
+    getManageAllDatas();
+
+    /// 获取列表
     await getData(isRefresh: true);
   }
 

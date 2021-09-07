@@ -54,18 +54,20 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
   @override
   void initState() {
     super.initState();
-    controller.getUserIDState().then((value) {
-      if (controller.userIdState.value.id != null) {
-        final temp = controller.userIdState.value.urls ?? "";
-        final urls = json.decode(temp) as List;
-        // if (urls.isNotEmpty) {
-        //   frontController
-        //       .assignAll([AliyunOssUploaderItem(url: urls[0].toString())]);
-        //   backController
-        //       .assignAll([AliyunOssUploaderItem(url: urls[1].toString())]);
-        // }
-        setState(() {});
-      }
+    Future.delayed(Duration.zero, () {
+      controller.getUserIDState().then((value) {
+        if (controller.userIdState.value.id != null) {
+          final temp = controller.userIdState.value.urls ?? "";
+          final urls = json.decode(temp) as List;
+          // if (urls.isNotEmpty) {
+          //   frontController
+          //       .assignAll([AliyunOssUploaderItem(url: urls[0].toString())]);
+          //   backController
+          //       .assignAll([AliyunOssUploaderItem(url: urls[1].toString())]);
+          // }
+          setState(() {});
+        }
+      });
     });
   }
 

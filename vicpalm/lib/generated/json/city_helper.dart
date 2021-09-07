@@ -37,6 +37,34 @@ cityFromJson(City data, Map<String, dynamic> json) {
 	if (json['isSelect'] != null) {
 		data.isSelect = json['isSelect'];
 	}
+	if (json['isArrival'] != null) {
+		data.isArrival = json['isArrival'] is String
+				? int.tryParse(json['isArrival'])
+				: json['isArrival'].toInt();
+	}
+	if (json['proBasicNum'] != null) {
+		data.proBasicNum = json['proBasicNum'] is String
+				? int.tryParse(json['proBasicNum'])
+				: json['proBasicNum'].toInt();
+	}
+	if (json['basicPrice'] != null) {
+		data.basicPrice = json['basicPrice'] is String
+				? int.tryParse(json['basicPrice'])
+				: json['basicPrice'].toInt();
+	}
+	if (json['increaseNum'] != null) {
+		data.increaseNum = json['increaseNum'] is String
+				? int.tryParse(json['increaseNum'])
+				: json['increaseNum'].toInt();
+	}
+	if (json['increasePrice'] != null) {
+		data.increasePrice = json['increasePrice'] is String
+				? int.tryParse(json['increasePrice'])
+				: json['increasePrice'].toInt();
+	}
+	if (json['freePostageNum'] != null) {
+		data.freePostageNum = json['freePostageNum'].toString();
+	}
 	return data;
 }
 
@@ -52,5 +80,11 @@ Map<String, dynamic> cityToJson(City entity) {
 	data['txCode'] = entity.txCode;
 	data['pcodeStr'] = entity.pcodeStr;
 	data['isSelect'] = entity.isSelect;
+	data['isArrival'] = entity.isArrival;
+	data['proBasicNum'] = entity.proBasicNum;
+	data['basicPrice'] = entity.basicPrice;
+	data['increaseNum'] = entity.increaseNum;
+	data['increasePrice'] = entity.increasePrice;
+	data['freePostageNum'] = entity.freePostageNum;
 	return data;
 }

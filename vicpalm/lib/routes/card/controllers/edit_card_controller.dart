@@ -1,14 +1,16 @@
+import 'dart:convert';
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter_plugin_record/const/response.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class EditCardController extends GetxController
-    implements AliyunOssUploadListener {
+class EditCardController extends GetxController {
   /// 初始化
   EditCardController();
 
@@ -19,6 +21,30 @@ class EditCardController extends GetxController
 
   ///
   final info = (Get.arguments as Map).obs;
+
+  /// oss上传控制器
+  final List<AliyunOssUploaderController> controller =
+      List.generate(2, (index) {
+    if (index == 0) {
+      /// 视频介绍
+      return AliyunOssUploaderController(
+        pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
+          requestType: RequestType.video,
+        ),
+        pickFromCameraProps: const AliyunOssUploaderPickFromCameraProps(
+          enableRecording: true,
+          onlyEnableRecording: true,
+        ),
+      );
+    } else {
+      /// 图片介绍
+      return AliyunOssUploaderController(
+        pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
+          requestType: RequestType.image,
+        ),
+      );
+    }
+  });
 
   /// 初始化
   @override
@@ -38,7 +64,33 @@ class EditCardController extends GetxController
     weChat = _otherCardDetailsController.otherCardDetails.cardDetails?.wx ?? "";
     avatar =
         _otherCardDetailsController.otherCardDetails.cardDetails?.headimg ?? "";
-    AliyunOssUpload().addUploadListener(this);
+
+    final albumUrlList =
+        _otherCardDetailsController.otherCardDetails.cardDetails?.albumUrlList;
+
+    if ((albumUrlList ?? []).isNotEmpty) {
+      try {
+        final List imgList = json.decode(albumUrlList![0]) as List;
+
+        final List<AliyunOssUploaderItem> temp = [];
+
+        if (imgList.isNotEmpty) {
+          imgList.asMap().keys.map((index) {
+            temp.add(AliyunOssUploaderItem(
+              url: imgList[index].toString(),
+              status: DSUploaderStatus.successed,
+            ));
+          }).toList();
+          controller[1].assignAll(temp);
+        }
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'albumUrlList转化失败!',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
   }
 
   /// 后台返回的头像oss链接
@@ -274,20 +326,5 @@ class EditCardController extends GetxController
       );
     }
     // await cancel();
-  }
-
-  @override
-  void onUploadError(AliyunOssError error) {
-    print('print 15:39: 上传失败: ${error}');
-  }
-
-  @override
-  void onUploadSuccess(AliyunOssOnUploadedResponse data) {
-    print('print 15:39: 上传成功: ${data}');
-  }
-
-  @override
-  void onUploading(AliyunOssOnUploadingResponse data) {
-    print('print 15:39: 上传中: ${data}');
   }
 }

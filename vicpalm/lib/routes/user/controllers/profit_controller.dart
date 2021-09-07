@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
@@ -184,12 +185,20 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 结算提现页总计
   Future<UserPayAllSum> getUserPayAllSumForSettlement({String? mode}) {
-    return getUserPayAllSum(mode: mode ?? "order");
+    return getUserPayAllSum(mode: mode == "merchant" ? "merchant" : "order");
   }
 
   /// 结算提交
   Future<bool> withdrawalSubmit({required String cardId, String? mode}) async {
-    final result = await userPayAll(cardId, mode ?? "order");
+    late ApiClientResult result;
+
+    if (mode == null) {
+      result = await userPayAll(cardId);
+    } else {
+      result = await merchantPayAll(
+        cardId,
+      );
+    }
     if (!result.success) {
       DSToast.show(text: result.message);
     }
