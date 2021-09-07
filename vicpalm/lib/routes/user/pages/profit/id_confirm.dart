@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/services/app_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
@@ -26,7 +27,7 @@ class IdConfirm extends StatefulWidget {
   _IdConfirmState createState() => _IdConfirmState();
 }
 
-class _IdConfirmState extends State<IdConfirm> {
+class _IdConfirmState extends State<IdConfirm> with AppService {
   /// 正面
   final front = "".obs;
 
@@ -57,12 +58,13 @@ class _IdConfirmState extends State<IdConfirm> {
       if (controller.userIdState.value.id != null) {
         final temp = controller.userIdState.value.urls ?? "";
         final urls = json.decode(temp) as List;
-        if (urls.isNotEmpty) {
-          frontController
-              .assignAll([AliyunOssUploaderItem(url: urls[0].toString())]);
-          backController
-              .assignAll([AliyunOssUploaderItem(url: urls[1].toString())]);
-        }
+        // if (urls.isNotEmpty) {
+        //   frontController
+        //       .assignAll([AliyunOssUploaderItem(url: urls[0].toString())]);
+        //   backController
+        //       .assignAll([AliyunOssUploaderItem(url: urls[1].toString())]);
+        // }
+        setState(() {});
       }
     });
   }
@@ -146,7 +148,6 @@ class _IdConfirmState extends State<IdConfirm> {
                     const SizedBox(
                       height: 6,
                     ),
-                    /*
                     AliyunOssUploader(
                       controller: frontController,
                       props: DSUploaderProps(
@@ -200,9 +201,7 @@ class _IdConfirmState extends State<IdConfirm> {
                           submitIdFront(1);
                         }
                       },
-                    ),s
-
-                     */
+                    ),
                   ],
                 ),
               ),
@@ -219,7 +218,6 @@ class _IdConfirmState extends State<IdConfirm> {
                     const SizedBox(
                       height: 6,
                     ),
-                    /*
                     AliyunOssUploader(
                       controller: backController,
                       props: DSUploaderProps(
@@ -273,9 +271,7 @@ class _IdConfirmState extends State<IdConfirm> {
                           submitIdFront(0);
                         }
                       },
-                    )
-
-                     */
+                    ),
                   ],
                 ),
               ),
@@ -416,14 +412,17 @@ class _IdConfirmState extends State<IdConfirm> {
     controller
         .getIdMsgByImage(type == 0 ? back.value : front.value, type)
         .then((value) {
-      if (type == 0) {
-        name(value.name);
-        idNo(value.num);
-      } else {
-        if (value.startDate != null) {
-          validST(
-              DateTime.parse(value.startDate!).format(format: "yyyy.MM.dd"));
-          validET(DateTime.parse(value.endDate!).format(format: "yyyy.MM.dd"));
+      if (value != null) {
+        if (type == 0) {
+          name(value.name);
+          idNo(value.num);
+        } else {
+          if (value.startDate != null) {
+            validST(
+                DateTime.parse(value.startDate!).format(format: "yyyy.MM.dd"));
+            validET(
+                DateTime.parse(value.endDate!).format(format: "yyyy.MM.dd"));
+          }
         }
       }
     });

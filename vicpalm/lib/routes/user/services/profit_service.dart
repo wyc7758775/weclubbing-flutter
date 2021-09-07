@@ -167,10 +167,10 @@ mixin ProfitService {
   }
 
   /// 获取出账金额、手续费
-  Future<UserPayAllSum> getUserPayAllSum() async {
+  Future<UserPayAllSum> getUserPayAllSum({required String mode}) async {
     UserPayAllSum _userPayALLSum = UserPayAllSum();
     try {
-      final _result = await _profitRepository.getUserPayAllSum('order');
+      final _result = await _profitRepository.getUserPayAllSum(mode);
       if (_result.result && _result.data != null) {
         _userPayALLSum = _result.data!;
       }
@@ -260,7 +260,7 @@ mixin ProfitService {
   }
 
   /// 用户提现
-  Future<ApiClientResult> userPayAll(String bankCardId) async {
+  Future<ApiClientResult> userPayAll(String bankCardId, String mode) async {
     ApiClientResult apiClientResult =
         const ApiClientResult<Map<dynamic, dynamic>>();
     //创建时间对象，获取当前时间
@@ -269,7 +269,7 @@ mixin ProfitService {
         .format(format: "yyyy-MM-dd HH:mm:ss");
     try {
       apiClientResult = await _profitRepository.userPayAll(
-        mode: 'order',
+        mode: mode,
         memo: '掌创人生个人提现',
         bankCardId: bankCardId,
         time: time,

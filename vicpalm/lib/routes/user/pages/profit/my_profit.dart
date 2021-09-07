@@ -1,9 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
@@ -18,17 +16,33 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 @GetXRouteGetPage(name: UserPageKeys.myProfit, binding: ProfitBinding)
 
 /// 我的收益
-class MyProfit extends GetView<ProfitController> {
+class MyProfit extends StatefulWidget {
   ///
   const MyProfit({Key? key}) : super(key: key);
+
+  @override
+  _MyProfitState createState() => _MyProfitState();
+}
+
+class _MyProfitState extends State<MyProfit> {
+  final controller = Get.find<ProfitController>();
 
   /// 刷新
   Future<bool> refresh() async {
     await Future.wait([
       controller.getUserMoney(),
-      controller.getUserCert(),
+      controller.getUserIDState(),
     ]);
     return true;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    Future.delayed(Duration.zero, () {
+      refresh();
+    });
   }
 
   @override
