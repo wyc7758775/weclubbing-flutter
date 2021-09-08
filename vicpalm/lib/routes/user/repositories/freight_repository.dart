@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -10,7 +10,6 @@ part 'freight_repository.g.dart';
 class FreightRepository extends _FreightApis {
   /// 构造
   FreightRepository() : super(ApiClient());
-
 }
 
 /// 请求
@@ -19,13 +18,15 @@ abstract class FreightApis {
   ///构造
   factory FreightApis(Dio dio) = _FreightApis;
 
-  ///  新增物流模板
+  ///  新增物流模板 编辑物流模板需要传code
   @POST("/order/logisticstemple/addTemplate")
   Future<ApiClientResult> addTemplate({
     //  物流模板名称
     @Query("name") required String name,
-    //  企业code
+    //  企业code code
     @Query("storeCode") required String storeCode,
+    //  编辑用code
+    @Query("code") String? code,
     // 发货地址省份Code
     @Query("sourceProvinceCode") required String sourceProvinceCode,
     // 发货地址城市Code
@@ -48,13 +49,13 @@ abstract class FreightApis {
   });
 
   ///获取物流模板列表
- @GET("/order/logisticstemple/page")
-   Future<ApiClientResult<List<FerightEntity>>> getFreightList({
-   //  分页
-   @Query("index") required int index,
-  // 回话id
-   @Query("ssdid") required int ssdid,
-   //用户企业编号
-   @Query("storeCode ") required int storeCode,
-});
+  @GET("/order/logisticstemple/page")
+  Future<ApiClientResult<List<FerightEntity>>> getFreightList({
+    //  分页
+    @Query("index") required int index,
+    // 回话id
+    @Query("ssdid") required int ssdid,
+    //用户企业编号
+    @Query("storeCode ") required int storeCode,
+  });
 }

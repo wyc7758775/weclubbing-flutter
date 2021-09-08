@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/freight_service.dart';
 import 'package:weclubbing_design/widgets/picker/picker.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 运费模板控制器
-class FreightController extends GetxController with AddressService ,FreightService{
+class FreightController extends GetxController
+    with AddressService, FreightService {
   /// 构造
   FreightController();
 
@@ -25,13 +26,13 @@ class FreightController extends GetxController with AddressService ,FreightServi
   }
 
   /// 用户付费列表
-  final _payCity = <City>[].obs;
+  final _payCity = <UserPay>[].obs;
 
   /// 用户付费列表
-  List<City> get payCity => _payCity;
+  List<UserPay> get payCity => _payCity;
 
   /// 用户付费列表
-  set payCity(List<City> list) {
+  set payCity(List<UserPay> list) {
     _payCity.addAll(list);
   }
 
@@ -79,7 +80,7 @@ class FreightController extends GetxController with AddressService ,FreightServi
     int? ssdid,
     int? index,
   }) async {
-    final temp = await getFreightList(storeCode!,1,index!);
+    final temp = await getFreightList(storeCode!, 1, index!);
     return temp;
   }
 
@@ -105,26 +106,28 @@ class FreightController extends GetxController with AddressService ,FreightServi
     final freeShippAreaList = <Map<String, dynamic>>[];
     final notlogisticAreaList = <Map<String, dynamic>>[];
     for (final list in payCity) {
-      if (list.proBasicNum == null ||
-          list.basicPrice == null ||
-          list.increaseNum == null ||
-          list.increasePrice == null) {
+      if (list.basicNumController?.text == "" ||
+          list.basicPriceController?.text == "" ||
+          list.increaseNumController?.text == "" ||
+          list.increasePriceController?.text == "") {
         DSToast.show(text: "请输入买家付费");
         return;
       }
       final temp = {
-        "provinceCode": list.code,
-        "provinceName": list.name,
+        "provinceCode": list.city?.code,
+        "provinceName": list.city?.name,
         "isArrival": 0,
-        "proBasicNum": list.proBasicNum,
-        "basicPrice": list.basicPrice,
-        "increaseNum": list.increaseNum,
-        "increasePrice": list.increasePrice,
-        "freePostageNum": list.freePostageNum
+        "proBasicNum": list.basicNumController?.text,
+        "basicPrice": double.parse(list.basicPriceController!.text) * 100,
+        "increaseNum": list.increaseNumController?.text,
+        "increasePrice": double.parse(list.increasePriceController!.text) * 100,
+        "freePostageNum": list.freePostageNumController?.text,
       };
       if (map['chargeType'] == "1") {
-        temp['proBasicNum'] = list.proBasicNum! * 1000;
-        temp['increaseNum'] = list.increaseNum! * 1000;
+        temp['proBasicNum'] =
+            double.parse(list.basicNumController!.text) * 1000;
+        temp['increaseNum'] =
+            double.parse(list.increaseNumController!.text) * 1000;
       }
       payAreaList.add(temp);
     }

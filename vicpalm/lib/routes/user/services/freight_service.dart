@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/freight_repository.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -47,14 +47,12 @@ mixin FreightService {
     }
   }
 
-
-
   // ignore: public_member_api_docs
   Future<FerightEntity> getFreightList(
-      int index,
-      int ssdid,
-      int storeCode,
-      ) async {
+    int index,
+    int ssdid,
+    int storeCode,
+  ) async {
     FerightEntity _ferightEntity = FerightEntity();
     try {
       // final _result = await _freightRepository.getFreightList(

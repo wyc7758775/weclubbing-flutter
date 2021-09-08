@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 
-ferightEbtityFromJson(FerightEbtity data, Map<String, dynamic> json) {
+ferightEntityFromJson(FerightEntity data, Map<String, dynamic> json) {
 	if (json['condition'] != null) {
 		data.condition = json['condition'].toString();
 	}
@@ -48,7 +48,7 @@ ferightEbtityFromJson(FerightEbtity data, Map<String, dynamic> json) {
 	return data;
 }
 
-Map<String, dynamic> ferightEbtityToJson(FerightEbtity entity) {
+Map<String, dynamic> ferightEntityToJson(FerightEntity entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['condition'] = entity.condition;
 	data['count'] = entity.count;
