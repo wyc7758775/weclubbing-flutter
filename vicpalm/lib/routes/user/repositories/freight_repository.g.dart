@@ -13,6 +13,43 @@ class _FreightApis implements FreightApis {
 
   String? baseUrl;
 
+  @override
+  Future<ApiClientResult<dynamic>> addTemplate(
+      {required name,
+      required storeCode,
+      required sourceProvinceCode,
+      required sourceCityCode,
+      required sourceAreaCode,
+      sourceAddress,
+      required chargeType,
+      freeShippAreaList,
+      notlogisticAreaList,
+      payAreaList}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'name': name,
+      r'storeCode': storeCode,
+      r'sourceProvinceCode': sourceProvinceCode,
+      r'sourceCityCode': sourceCityCode,
+      r'sourceAreaCode': sourceAreaCode,
+      r'sourceAddress': sourceAddress,
+      r'chargeType': chargeType,
+      r'freeShippAreaList': freeShippAreaList,
+      r'notlogisticAreaList': notlogisticAreaList,
+      r'payAreaList': payAreaList
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/logisticstemple/addTemplate',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
