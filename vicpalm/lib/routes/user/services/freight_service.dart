@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/freight_repository.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -44,5 +45,32 @@ mixin FreightService {
     } catch (e) {
       Logger().debug("addTemplate", error: e);
     }
+  }
+
+
+
+  // ignore: public_member_api_docs
+  Future<FerightEntity> getFreightList(
+      int index,
+      int ssdid,
+      int storeCode,
+      ) async {
+    FerightEntity _ferightEntity = FerightEntity();
+    try {
+      // final _result = await _freightRepository.getFreightList(
+      //     index: index,
+      //     ssdid: ssdid,
+      //     storeCode:storeCode,
+      // );
+      // if (_result.result && _result.data != null) {
+      //   _ferightEntity = _result.data! as FreightEntity  ;
+      // }
+    } catch (e) {
+      Logger().debug(
+        'FerightEbtity',
+        error: e,
+      );
+    }
+    return _ferightEntity;
   }
 }

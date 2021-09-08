@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/freight_service.dart';
 import 'package:weclubbing_design/widgets/picker/picker.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 运费模板控制器
-class FreightController extends GetxController
-    with AddressService, FreightService {
+class FreightController extends GetxController with AddressService ,FreightService{
   /// 构造
   FreightController();
 
@@ -71,6 +71,16 @@ class FreightController extends GetxController
     _freeCity(cityList);
     //获取城市级联列表
     cityData = await getCityChildren();
+  }
+
+  ///物流模板列表
+  Future<FerightEntity> getfreightList({
+    int? storeCode,
+    int? ssdid,
+    int? index,
+  }) async {
+    final temp = await getFreightList(storeCode!,1,index!);
+    return temp;
   }
 
   ///  wzj 2021/9/7 11:18

@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -9,6 +10,7 @@ part 'freight_repository.g.dart';
 class FreightRepository extends _FreightApis {
   /// 构造
   FreightRepository() : super(ApiClient());
+
 }
 
 /// 请求
@@ -44,4 +46,15 @@ abstract class FreightApis {
     // isArrival:是否到付0/1},{...}]）
     @Query("payAreaList") String? payAreaList,
   });
+
+  ///获取物流模板列表
+ @GET("/order/logisticstemple/page")
+   Future<ApiClientResult<List<FerightEntity>>> getFreightList({
+   //  分页
+   @Query("index") required int index,
+  // 回话id
+   @Query("ssdid") required int ssdid,
+   //用户企业编号
+   @Query("storeCode ") required int storeCode,
+});
 }
