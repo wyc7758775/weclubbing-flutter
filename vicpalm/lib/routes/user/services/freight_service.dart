@@ -23,10 +23,12 @@ mixin FreightService {
     String? notlogisticAreaList,
     String? payAreaList,
     String? sourceAddress,
+    String? code,
   }) async {
     try {
       if (_userInfo.userInfo.merchantCode != null) {
         final _result = await _freightRepository.addTemplate(
+          code: code,
           name: name,
           storeCode: _userInfo.userInfo.merchantCode!,
           sourceProvinceCode: sourceProvinceCode,

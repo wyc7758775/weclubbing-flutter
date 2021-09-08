@@ -148,6 +148,7 @@ class FreightController extends GetxController
       notlogisticAreaList.add(temp);
     }
     addTemplate(
+      code: map['code'],
       name: map['name']!,
       sourceProvinceCode: map['sourceProvinceCode']!,
       sourceAddress: map['sourceAddress'],

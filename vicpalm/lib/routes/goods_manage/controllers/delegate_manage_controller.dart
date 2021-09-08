@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_agent
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_supplier_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
-/// 商品管理商品item控制器
+/// 代理管理控制器
 class DelegateManageController extends GetxController with UserService {
   /// 初始化控制器
   DelegateManageController();
