@@ -207,10 +207,201 @@ class EditTemplatePage extends GetView<FreightController> {
             ),
           );
         }
-
-      case '更新运费模板':
+      case '编辑模板':
         {
-          return Container();
+          return Container(
+            padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
+            color: DSColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DSText(data: '模板名称', style: _titleStyle),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextField(
+                        maxLength: 15,
+                        onChanged: (val) {
+                          modeName(val);
+                        },
+                        decoration: InputDecoration(
+                          counterText: '',
+                          border: InputBorder.none,
+                          hintText: '例如：不包邮默认模板',
+                          hintStyle: _contentStyle,
+                        ),
+                      ),
+                    ),
+                    Obx(
+                      () => DSText(
+                        data: "${modeName.value.length}/15",
+                        style: _hintStyle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10),
+                ),
+                DSText(data: '发货地', style: _titleStyle),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: TextField(
+                    maxLength: 20,
+                    maxLines: 3,
+                    onChanged: (val) {
+                      address(val);
+                    },
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: '例如：街道号、单元门牌',
+                      hintStyle: _contentStyle,
+                      counterStyle: _hintStyle,
+                    ),
+                  ),
+                ),
+                DSTouchable(
+                  onPress: () {
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
+                        data: controller.cityData,
+                        defaultIndexes: const [0, 0, 0],
+                        onConfirm: (code, index) {
+                          if (code.length == 3) {
+                            sourceProvinceCode(code[0]);
+                            sourceCityCode(code[1]);
+                            sourceAreaCode(code[2]);
+                          }
+                          text("${controller.cityData[index[0]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+                        },
+                      );
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      Obx(
+                        () => DSText(data: text.value, style: _titleStyle),
+                      ),
+                      Expanded(child: Container()),
+                      DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
+                      const SizedBox(width: 12),
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10, top: 10),
+                ),
+              ],
+            ),
+          );
+        }
+      case '复制发布':
+        {
+          return Container(
+            padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
+            color: DSColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DSText(data: '模板名称', style: _titleStyle),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextField(
+                        maxLength: 15,
+                        onChanged: (val) {
+                          modeName(val);
+                        },
+                        decoration: InputDecoration(
+                          counterText: '',
+                          border: InputBorder.none,
+                          hintText: '例如：不包邮默认模板',
+                          hintStyle: _contentStyle,
+                        ),
+                      ),
+                    ),
+                    Obx(
+                      () => DSText(
+                        data: "${modeName.value.length}/15",
+                        style: _hintStyle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10),
+                ),
+                DSText(data: '发货地', style: _titleStyle),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: TextField(
+                    maxLength: 20,
+                    maxLines: 3,
+                    onChanged: (val) {
+                      address(val);
+                    },
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: '例如：街道号、单元门牌',
+                      hintStyle: _contentStyle,
+                      counterStyle: _hintStyle,
+                    ),
+                  ),
+                ),
+                DSTouchable(
+                  onPress: () {
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
+                        data: controller.cityData,
+                        defaultIndexes: const [0, 0, 0],
+                        onConfirm: (code, index) {
+                          if (code.length == 3) {
+                            sourceProvinceCode(code[0]);
+                            sourceCityCode(code[1]);
+                            sourceAreaCode(code[2]);
+                          }
+                          text("${controller.cityData[index[0]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+                        },
+                      );
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      Obx(
+                        () => DSText(data: text.value, style: _titleStyle),
+                      ),
+                      Expanded(child: Container()),
+                      DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
+                      const SizedBox(width: 12),
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10, top: 10),
+                ),
+              ],
+            ),
+          );
         }
       default:
         {
@@ -678,6 +869,7 @@ class EditTemplatePage extends GetView<FreightController> {
               'sourceAreaCode': sourceAreaCode.value,
               'chargeType': chargeByPiece.value ? "2" : "1",
             });
+            Get.back<dynamic>();
           },
           child: Container(
             width: MediaQuery.of(context).size.width - 24,
