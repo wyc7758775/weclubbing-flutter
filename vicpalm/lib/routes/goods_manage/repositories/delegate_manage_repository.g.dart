@@ -14,12 +14,12 @@ class _DelegateManageApis implements DelegateManageApis {
   String? baseUrl;
 
   @override
-  Future<ApiClientResult<dynamic>> getStorePage(
+  Future<ApiClientResult<DelegateResponse>> getStorePage(
       {required pageIndex,
       required pageLimit,
       required agentCode,
-      required notOnshelf,
-      required statuses}) async {
+      notOnshelf,
+      statuses}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'pageIndex': pageIndex,
@@ -28,19 +28,20 @@ class _DelegateManageApis implements DelegateManageApis {
       r'notOnshelf': notOnshelf,
       r'statuses': statuses
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<dynamic>>(
+        _setStreamType<ApiClientResult<DelegateResponse>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/order/product/agent/myStorePage',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    final value = ApiClientResult<DelegateResponse>.fromJson(_result.data!);
     return value;
   }
 
   @override
-  Future<ApiClientResult<dynamic>> getAgentStorePage(
+  Future<ApiClientResult<DelegateResponse>> getAgentStorePage(
       {required pageIndex,
       required pageLimit,
       required storeCode,
@@ -55,12 +56,72 @@ class _DelegateManageApis implements DelegateManageApis {
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<dynamic>>(
+        _setStreamType<ApiClientResult<DelegateResponse>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/order/product/agent/agentStorePage',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    final value = ApiClientResult<DelegateResponse>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<ProxyRecord>> getMyPage(
+      {required pageIndex,
+      required pageLimit,
+      storeCode,
+      agentCode,
+      statuses,
+      productStatuses}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pageIndex': pageIndex,
+      r'pageLimit': pageLimit,
+      r'storeCode': storeCode,
+      r'agentCode': agentCode,
+      r'statuses': statuses,
+      r'productStatuses': productStatuses
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<ProxyRecord>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/agent/myPage',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<ProxyRecord>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<ProxyRecord>> getAgentPage(
+      {required pageIndex,
+      required pageLimit,
+      productCode,
+      storeCode,
+      agentCode,
+      statuses,
+      productStatuses}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pageIndex': pageIndex,
+      r'pageLimit': pageLimit,
+      r'productCode': productCode,
+      r'storeCode': storeCode,
+      r'agentCode': agentCode,
+      r'statuses': statuses,
+      r'productStatuses': productStatuses
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<ProxyRecord>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/agent/agentPage',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<ProxyRecord>.fromJson(_result.data!);
     return value;
   }
 
