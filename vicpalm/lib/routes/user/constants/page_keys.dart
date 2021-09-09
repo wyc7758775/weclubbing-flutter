@@ -123,4 +123,10 @@ class UserPageKeys {
 
   /// 优惠券列表
   static const String couponList = "/couponList";
+
+  /// 发布动态
+  static const String merchantNewsEdit = "/merchantNewsEdit";
+
+  /// 动态分类编辑
+  static const String merchantNewsType = "/merchantNewsType";
 }

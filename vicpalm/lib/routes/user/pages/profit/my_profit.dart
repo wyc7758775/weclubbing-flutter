@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -10,7 +9,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
@@ -378,17 +376,17 @@ class _MyProfitState extends State<MyProfit> {
 
   /// 提现
   Future<void> toSettlement() async {
-    bool temp = await checkPermission();
-    if (temp) {
-      final path = await getTemporaryDirectory();
-      HttpControl.getInstance().downloadFile(path?.path ?? "");
-    }
-
-    // final dynamic result =
-    //     await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
-    // if (result == "refresh") {
-    //   refresh();
+    // bool temp = await checkPermission();
+    // if (temp) {
+    //   final path = await getTemporaryDirectory();
+    //   HttpControl.getInstance().downloadFile(path.path);
     // }
+
+    final dynamic result =
+        await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
+    if (result == "refresh") {
+      refresh();
+    }
   }
 
   /// 操作

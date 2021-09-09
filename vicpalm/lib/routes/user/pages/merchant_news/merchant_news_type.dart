@@ -1,0 +1,236 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:get/get.dart';
+import 'package:weclubbing_design/widgets/tag/tag.dart';
+import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+
+/// 动态分类
+@GetXRouteGetPage(
+    name: UserPageKeys.merchantNewsType, binding: MerchantNewsBinding)
+class MerchantNewsType extends StatefulWidget {
+  ///
+  const MerchantNewsType({Key? key}) : super(key: key);
+
+  @override
+  _MerchantNewsTypeState createState() => _MerchantNewsTypeState();
+}
+
+class _MerchantNewsTypeState extends State<MerchantNewsType> {
+  final dataList = <String>[].obs;
+  final defaultList = <String>[].obs;
+  final movingValue = "".obs;
+
+  final isEdit = false.obs;
+
+  @override
+  void initState() {
+    super.initState();
+
+    for (int i = 0; i < 10; i++) {
+      dataList.add(i.toString());
+    }
+    for (int i = 0; i < 10; i++) {
+      defaultList.add(i.toString());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+        titleLabel: "动态分类",
+        backgroundColor: DSColors.white,
+        action: [
+          DSTouchable(
+            onPress: () {
+              isEdit(!isEdit.value);
+            },
+            child: Obx(() {
+              return DSText(
+                data: isEdit.value ? "完成" : "编辑",
+                style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
+              );
+            }),
+          ),
+        ],
+        body: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [getCustomType(), getDefault()],
+          ),
+        ));
+  }
+
+  Widget getDefault() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            DSText(
+              data: "平台默认分类",
+              style: TextStyle(color: DSColors.black3, fontSize: 16),
+            ),
+            const SizedBox(width: 6),
+            DSText(
+              data: "不可编辑",
+              style: TextStyle(color: DSColors.black9, fontSize: 12),
+            ),
+          ],
+        ),
+        const SizedBox(
+          height: 20,
+        ),
+        Obx(() {
+          return Row(
+            children: [
+              Expanded(
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: defaultList
+                      .map(
+                        (data) => DSTagTheme(
+                          data: DSTagThemeData(
+                              minWidth: 70,
+                              color: DSColors.color_F5,
+                              titleStyle: TextStyle(color: DSColors.black3)),
+                          child: DSTag(
+                            title: data,
+                            isFold: false,
+                          ),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+            ],
+          );
+        })
+      ],
+    );
+  }
+
+  Widget getCustomType() {
+    return Container(
+      constraints: const BoxConstraints(minHeight: 80),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 20),
+          Obx(() {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                DSText(
+                  data: "自定义分类${isEdit.value ? "(长按可拖动排序)" : ""}",
+                  style: TextStyle(fontSize: 16, color: DSColors.black3),
+                ),
+                DSTouchable(
+                  onPress: showAdd,
+                  child: DSText(
+                    data: "新增",
+                    style:
+                        TextStyle(fontSize: 12, color: DSColors.primaryColor),
+                  ),
+                ),
+              ],
+            );
+          }),
+          const SizedBox(height: 12),
+          Obx(() {
+            return Row(
+              children: [
+                Expanded(
+                  child: Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children:
+                        dataList.map((data) => draggableItem(data)).toList(),
+                  ),
+                ),
+              ],
+            );
+          })
+        ],
+      ),
+    );
+  }
+
+  Widget draggableItem(String data) {
+    return Draggable(
+      data: data,
+      feedback: getBaseItem(data: data, isDrag: true),
+      onDragStarted: () {
+        movingValue(data);
+      },
+      onDraggableCanceled: (Velocity velocity, Offset offset) {
+        movingValue("-1");
+      },
+      onDragCompleted: () {
+        movingValue("-1");
+      },
+      child: DragTarget(
+        builder: (BuildContext context, List<Object?> candidateData,
+            List<dynamic> rejectedData) {
+          return getBaseItem(data: data);
+        },
+        onWillAccept: (moveData) {
+          final accept = moveData != null;
+          if (accept) {
+            exchangeItem(moveData.toString(), data);
+          }
+          return accept;
+        },
+        onAccept: (moveData) {
+          exchangeItem(moveData.toString(), data, onAccept: true);
+        },
+        onLeave: (moveData) {},
+      ),
+    );
+  }
+
+  // 重新排序
+  void exchangeItem(String moveData, String toData, {bool onAccept = false}) {
+    final toIndex = dataList.indexOf(toData);
+
+    dataList.remove(moveData);
+    dataList.insert(toIndex, moveData);
+
+    if (onAccept) {
+      movingValue(null);
+    }
+  }
+
+  Widget getBaseItem({required String data, bool isDrag = false}) {
+    if (movingValue.value == data) {
+      return Container();
+    }
+    return Obx(() {
+      return DSTagTheme(
+        data: DSTagThemeData(
+            minWidth: 70,
+            color: isDrag ? DSColors.primaryColor : DSColors.color_F5,
+            titleStyle:
+                TextStyle(color: isDrag ? DSColors.white : DSColors.black3)),
+        child: DSTag(
+          showDel: isEdit.value,
+          delClick: () {
+            dataList.remove(data);
+          },
+          title: data,
+          isFold: false,
+        ),
+      );
+    });
+  }
+
+  void showAdd() {
+    DSDialog.show(titleText: "分类名称");
+  }
+}
