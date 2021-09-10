@@ -28,11 +28,14 @@ class DelegateManageController extends GetxController
     //代理商tab下的代理记录
     // storeCode 传自己的商家code
     // agentCode 代理商的商家code,
-    getMyPage(
-        pageIndex: 1,
-        agentCode: "1631927096982109398",
-        storeCode: _userController.userInfo.merchantCode,
-        statuses: json.encode([1, 2, 3]));
+    // getMyPage(
+    //     pageIndex: 1,
+    //     agentCode: "1631927096982109398",
+    //     storeCode: _userController.userInfo.merchantCode,
+    //     statuses: json.encode([1, 2, 3]));
+
+    //  取消代理权
+    rejectAll(agentCode: '1631927096982109398');
   }
 
   /// 获取供应商列表
@@ -45,18 +48,23 @@ class DelegateManageController extends GetxController
     getAgentStorePage(pageIndex);
   }
 
-  /// 退出厂商所有代理
+  /// 退出厂商所有代理  renderContentView
   Future<bool> quitSupplierDelegate(int id) async {
+    cancelAll(storeCode: '1631727062519104758');
     return true;
   }
 
   /// 开启一键代理
   Future<bool> delegateAll(int id) async {
+    //  storeCode传当前item的商家code
+    await agentAllSave(storeCode: '1631727062519104758');
     return true;
   }
 
   /// 取消一键代理
   Future<bool> cancelSupplierDelegate(int id) async {
+    //  storeCode传当前item的商家code
+    await agentAllCancel(storeCode: '1631727062519104758');
     return true;
   }
 

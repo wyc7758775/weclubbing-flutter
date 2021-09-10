@@ -125,6 +125,83 @@ class _DelegateManageApis implements DelegateManageApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<dynamic>> agentAllCancel(
+      {required storeCode, required agentCode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'storeCode': storeCode,
+      r'agentCode': agentCode
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/agentall/cancel',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> agentAllSave(
+      {required storeCode, required agentCode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'storeCode': storeCode,
+      r'agentCode': agentCode
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/agentall/save',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> cancelAll(
+      {required storeCode, required agentCode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'storeCode': storeCode,
+      r'agentCode': agentCode
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/agent/cancelAll',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> rejectAll(
+      {required storeCode, required agentCode, required cancelAll}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'storeCode': storeCode,
+      r'agentCode': agentCode,
+      r'cancelAll': cancelAll
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/product/agent/rejectAll',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
