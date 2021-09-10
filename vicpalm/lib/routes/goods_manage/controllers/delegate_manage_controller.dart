@@ -59,18 +59,23 @@ class DelegateManageController extends GetxController
     });
   }
 
-  /// 退出厂商所有代理
+  /// 退出厂商所有代理  renderContentView
   Future<bool> quitSupplierDelegate(int id) async {
+    cancelAll(storeCode: '1631727062519104758');
     return true;
   }
 
   /// 开启一键代理
   Future<bool> delegateAll(int id) async {
+    //  storeCode传当前item的商家code
+    await agentAllSave(storeCode: '1631727062519104758');
     return true;
   }
 
   /// 取消一键代理
   Future<bool> cancelSupplierDelegate(int id) async {
+    //  storeCode传当前item的商家code
+    await agentAllCancel(storeCode: '1631727062519104758');
     return true;
   }
 

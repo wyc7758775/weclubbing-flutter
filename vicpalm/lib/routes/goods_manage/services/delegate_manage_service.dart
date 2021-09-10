@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/proxy_record.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/repositories/delegate_manage_repository.dart';
@@ -93,5 +95,68 @@ mixin DelegateManageService {
       return _result.data!;
     }
     return ProxyRecord();
+  }
+
+  ///  开启一键代理  storeCode传当前item的商家code
+  Future<ApiClientResult> agentAllSave({required String storeCode}) async {
+    if (_userController.userInfo.merchantCode != null) {
+      try {
+        final _result = await _delegateManageRepository.agentAllSave(
+            storeCode: storeCode,
+            agentCode: _userController.userInfo.merchantCode!);
+        return _result;
+      } catch (e) {
+        Logger().debug("agentAllSave", error: e);
+      }
+    }
+    return const ApiClientResult<dynamic>();
+  }
+
+  ///  关闭一键代理  storeCode传当前item的商家code
+  Future<ApiClientResult> agentAllCancel({required String storeCode}) async {
+    if (_userController.userInfo.merchantCode != null) {
+      try {
+        final _result = await _delegateManageRepository.agentAllCancel(
+            storeCode: storeCode,
+            agentCode: _userController.userInfo.merchantCode!);
+        return _result;
+      } catch (e) {
+        Logger().debug("agentAllCancel", error: e);
+      }
+    }
+    return const ApiClientResult<dynamic>();
+  }
+
+  ///  全部取消代理
+  //  供应商tab下 storeCode传当前item的商家code
+  Future<ApiClientResult> cancelAll({required String storeCode}) async {
+    if (_userController.userInfo.merchantCode != null) {
+      try {
+        final _result = await _delegateManageRepository.cancelAll(
+            storeCode: storeCode,
+            agentCode: _userController.userInfo.merchantCode!);
+        return _result;
+      } catch (e) {
+        Logger().debug("agentAllCancel", error: e);
+      }
+    }
+    return const ApiClientResult<dynamic>();
+  }
+
+  ///  取消代理权
+  //  供应商tab下  agentCode传当前item的商家code
+  Future<ApiClientResult> rejectAll({required String agentCode}) async {
+    if (_userController.userInfo.merchantCode != null) {
+      try {
+        final _result = await _delegateManageRepository.rejectAll(
+            storeCode: _userController.userInfo.merchantCode!,
+            cancelAll: '1',
+            agentCode: agentCode);
+        return _result;
+      } catch (e) {
+        Logger().debug("rejectAll", error: e);
+      }
+    }
+    return const ApiClientResult<dynamic>();
   }
 }

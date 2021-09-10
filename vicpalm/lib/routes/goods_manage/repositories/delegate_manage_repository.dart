@@ -101,4 +101,47 @@ abstract class DelegateManageApis {
     /// 商品状态 JSON.stringify([1,2]),
     @Query("productStatuses") String? productStatuses,
   });
+
+  /// 取消一键代理
+  @POST("/order/product/agentall/cancel")
+  Future<ApiClientResult> agentAllCancel({
+    /// 品牌厂商code
+    @Query("storeCode") required String storeCode,
+
+    /// 代理商code
+    @Query("agentCode") required String agentCode,
+  });
+
+  /// 开启一键代理
+  @POST("/order/product/agentall/save")
+  Future<ApiClientResult> agentAllSave({
+    /// 品牌厂商code
+    @Query("storeCode") required String storeCode,
+
+    /// 代理商code
+    @Query("agentCode") required String agentCode,
+  });
+
+  ///  全部取消代理
+  @POST("/order/product/agent/cancelAll")
+  Future<ApiClientResult> cancelAll({
+    /// 品牌厂商code
+    @Query("storeCode") required String storeCode,
+
+    /// 代理商code
+    @Query("agentCode") required String agentCode,
+  });
+
+  ///  取消代理权
+  @POST("/order/product/agent/rejectAll")
+  Future<ApiClientResult> rejectAll({
+    /// 品牌厂商code
+    @Query("storeCode") required String storeCode,
+
+    /// 代理商code
+    @Query("agentCode") required String agentCode,
+
+    /// 全部取消
+    @Query("cancelAll") required String cancelAll,
+  });
 }
