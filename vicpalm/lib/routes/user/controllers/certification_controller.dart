@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/profit_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:photo_manager/photo_manager.dart';
@@ -13,12 +14,23 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/8/16 17:20
 /// 说明: 资质认证控制器
-class CertificationController extends GetxController with PromoteService {
+class CertificationController extends GetxController
+    with PromoteService, ProfitService {
   /// 初始化
   CertificationController();
 
   /// 阿里云控制器
   late AliyunOssUploaderController _aliyunOssUploaderController;
+
+  /// oss上传控制器
+  final List<AliyunOssUploaderController> controller =
+      List.generate(4, (index) {
+    return AliyunOssUploaderController(
+      pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
+        requestType: RequestType.image,
+      ),
+    );
+  });
 
   /// 初始化
   @override
@@ -32,10 +44,12 @@ class CertificationController extends GetxController with PromoteService {
     _aliyunOssUploaderController = AliyunOssUploaderController(
       onAliyunUploadSuccess: (success) {
         if (success.url != null) {
-          _license(success.url);
+          handleScanBankcard(url: success.url!);
         }
       },
-      onAliyunUploading: (value) {},
+      onAliyunUploading: (value) {
+        print('print 16:21: ${value.progress}');
+      },
     );
     AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
     getCertLists();
@@ -174,6 +188,17 @@ class CertificationController extends GetxController with PromoteService {
     _bankCardNum(value);
   }
 
+  /// 银行卡识别oss链接
+  final _bankCardNumOssLink = "".obs;
+
+  /// 获取银行卡识别oss链接
+  String get bankCardNumOssLink => _bankCardNumOssLink.value;
+
+  /// 设置银行卡识别oss链接
+  set bankCardNumOssLink(String value) {
+    _bankCardNumOssLink(value);
+  }
+
   /// 银行预留手机号
   final _bankCardPhone = "".obs;
 
@@ -271,20 +296,53 @@ class CertificationController extends GetxController with PromoteService {
             final List temp = json.decode(result[index].corpIdCardPic!) as List;
             if (temp.isNotEmpty && temp[0] != null) {
               _idCardFront(temp[0].toString());
+              controller[1].assignAll([
+                AliyunOssUploaderItem(
+                  url: temp[0].toString(),
+                  status: DSUploaderStatus.successed,
+                )
+              ]);
             }
             if (temp.isNotEmpty && temp[1] != null) {
               _idCardBack(temp[1].toString());
+              controller[2].assignAll([
+                AliyunOssUploaderItem(
+                  url: temp[0].toString(),
+                  status: DSUploaderStatus.successed,
+                )
+              ]);
             }
           }
 
           /// 营业执照和授权委托书
           if (result[index].urls != null) {
-            final List temp = json.decode(result[index].urls!) as List;
-            if (temp.isNotEmpty && temp[0] != null) {
-              _license(temp[0].toString());
-            }
-            if (temp.isNotEmpty && temp[1] != null) {
-              _authorization(temp[1].toString());
+            try {
+              print('print 10:04: ${result[index].urls}');
+              final List temp = json.decode(result[index].urls!) as List;
+              if (temp.isNotEmpty && temp[0] != null) {
+                _license(temp[0].toString());
+                controller[0].assignAll([
+                  AliyunOssUploaderItem(
+                    url: temp[0].toString(),
+                    status: DSUploaderStatus.successed,
+                  )
+                ]);
+              }
+              if (temp.isNotEmpty && temp[1] != null) {
+                _authorization(temp[1].toString());
+                controller[3].assignAll([
+                  AliyunOssUploaderItem(
+                    url: temp[1].toString(),
+                    status: DSUploaderStatus.successed,
+                  )
+                ]);
+              }
+            } catch (error, stackTrace) {
+              Logger().debug(
+                '转化营业执照和授权委托书错误',
+                error: error,
+                stackTrace: stackTrace,
+              );
             }
           }
         }
@@ -375,11 +433,11 @@ class CertificationController extends GetxController with PromoteService {
       DSToast.show(text: "请输入手机号码");
       return false;
     }
-    const String num = "185939977899";
-    if (!Regular.isChinaPhoneLegal(num)) {
-      DSToast.show(text: "银行预留手机号码不合法");
-      return false;
-    }
+    // const String num = "185939977899";
+    // if (!Regular.isChinaPhoneLegal(num)) {
+    //   DSToast.show(text: "银行预留手机号码不合法");
+    //   return false;
+    // }
     if (!Regular.isChinaPhoneLegal(bankCardPhone)) {
       DSToast.show(text: "银行预留手机号码不合法");
       return false;
@@ -405,7 +463,7 @@ class CertificationController extends GetxController with PromoteService {
     params["authorizationDate"] =
         authorizationDate.format(format: "yyyy-MM-dd");
     params["url"] = licenseNum;
-    params["urls"] = licenseUrls.toString();
+    params["urls"] = json.encode(licenseUrls);
     params["name"] = bankCardName;
     params["idCard"] = bankCardIdCardNum;
     params["bankCard"] = bankCardNum;
@@ -432,21 +490,54 @@ class CertificationController extends GetxController with PromoteService {
     return false;
   }
 
+  /// 处理银行卡识别 0: 人像面 1: 国徽面
+  Future<void> handleScanIdCard({
+    required String url,
+    int configure = 0,
+  }) async {
+    if (configure == 1) {
+      _validST("");
+      _validET("");
+    } else if (configure == 0) {
+      _idCardName("");
+      _idCardNumber("");
+    }
+    final _result = await scanIdCard(url: url, configure: configure);
+
+    if (_result.result && _result.data != null) {
+      if (configure == 1) {
+        _validST(DateTime.parse(_result.data!.startDate ?? "")
+            .format(format: "yyyy-MM-dd"));
+        _validET(DateTime.parse(_result.data!.endDate ?? "")
+            .format(format: "yyyy-MM-dd"));
+      } else {
+        _idCardName(_result.data!.name ?? "");
+        _idCardNumber(_result.data!.num ?? "");
+      }
+    }
+  }
+
+  /// 处理银行卡识别
+  Future<void> handleScanBankcard({
+    required String url,
+  }) async {
+    final _result = await scanBankcard(url: url);
+  }
+
   /// 处理阿里云上传
-  void handleOssUpload({required List<AssetEntity> entityList}) async {
+  Future<void> handleOssUpload({required List<AssetEntity> entityList}) async {
     final _list = <AliyunOssUploaderItem>[];
     if (entityList.isNotEmpty) {
       for (final AssetEntity entity in entityList) {
         await entity.originFile.then((value) {
           _list.add(
             AliyunOssUploaderItem(
-              bucketName: 'weclubbing',
               // data: entity.thumbData,
               path: value!.path,
               // isImage: _isImage,
               // isAudio: _isAudio,
               // isVideo: _isVideo,
-              objectKey: value.path.split('/').last,
+              // objectKey: value.path.split('/').last,
               asset: entity,
             ),
           );

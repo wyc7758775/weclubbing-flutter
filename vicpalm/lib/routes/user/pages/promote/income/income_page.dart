@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/8/16 16:42
@@ -186,8 +187,14 @@ class _IncomePageState extends State<IncomePage> {
                         child: DSButton(
                           type: DSButtonType.primary,
                           size: DSButtonSize.large,
-                          onPress: () {
-                            Get.toNamed<dynamic>(UserPageKeys.settlement);
+                          onPress: () async {
+                            final dynamic result = await Get.toNamed<dynamic>(
+                              UserPageKeys.settlement,
+                              arguments: "merchant",
+                            );
+                            if (result == "refresh") {
+                              _promoteController.incomeRequest();
+                            }
                           },
                           text: "结算提现",
                         ),
@@ -213,7 +220,7 @@ class _IncomePageState extends State<IncomePage> {
                     onPress: () {
                       Get.toNamed<dynamic>(
                         UserPageKeys.unExamineUnArrival,
-                        arguments: 0,
+                        arguments: 2,
                       );
                     },
                   );
@@ -287,15 +294,18 @@ class _IncomePageState extends State<IncomePage> {
                       ),
                     ),
                   ),
-                  const Flexible(
-                    child: DSText(
-                      data: "1",
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 20,
+                  Obx(() {
+                    return Flexible(
+                      child: DSText(
+                        data:
+                            "${_promoteController.settlementSum.merchantBankCard ?? "0"}",
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 20,
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -305,45 +315,45 @@ class _IncomePageState extends State<IncomePage> {
     );
   }
 
-  /// 审核状态
-  Widget approvalStatusView({
-    required int status,
-  }) {
-    var text = "未认证";
-    var textColor = Colors.black;
-    var bgColors = DSColors.white;
-
-    if (status == 0) {
-      text = '审核不通过';
-      textColor = DSColors.color_FF3B30;
-      bgColors = const Color(0xE0EFFF);
-    } else if (status == 1) {
-      text = '审核中';
-      textColor = DSColors.color_FF3B30;
-      bgColors = DSColors.white;
-    } else if (status == 2) {
-      text = "已认证";
-      textColor = DSColors.color_2F95FB;
-      bgColors = DSColors.white;
-    }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 5,
-      ),
-      decoration: BoxDecoration(
-        color: bgColors,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: DSText(
-        data: text,
-        style: TextStyle(
-          fontSize: 10,
-          color: textColor,
-        ),
-      ),
-    );
-  }
+  // /// 审核状态
+  // Widget approvalStatusView({
+  //   required int status,
+  // }) {
+  //   var text = "未认证";
+  //   var textColor = Colors.black;
+  //   var bgColors = DSColors.white;
+  //
+  //   if (status == 0) {
+  //     text = '审核不通过';
+  //     textColor = DSColors.color_FF3B30;
+  //     bgColors = const Color(0xE0EFFF);
+  //   } else if (status == 1) {
+  //     text = '审核中';
+  //     textColor = DSColors.color_FF3B30;
+  //     bgColors = DSColors.white;
+  //   } else if (status == 2) {
+  //     text = "已认证";
+  //     textColor = DSColors.color_2F95FB;
+  //     bgColors = DSColors.white;
+  //   }
+  //
+  //   return Container(
+  //     padding: const EdgeInsets.symmetric(
+  //       horizontal: 5,
+  //     ),
+  //     decoration: BoxDecoration(
+  //       color: bgColors,
+  //       borderRadius: BorderRadius.circular(10),
+  //     ),
+  //     child: DSText(
+  //       data: text,
+  //       style: TextStyle(
+  //         fontSize: 10,
+  //         color: textColor,
+  //       ),
+  //     ),
+  //   );
+  // }
 
   /// 条目-item
   Widget itemView({
@@ -447,7 +457,7 @@ class _IncomePageState extends State<IncomePage> {
               labelRight: _promoteController
                           .certification.idCardCertification?.status !=
                       null
-                  ? approvalStatusView(
+                  ? _promoteController.approvalStatusView(
                       status: _promoteController
                           .certification.idCardCertification!.status!,
                     )
@@ -462,7 +472,7 @@ class _IncomePageState extends State<IncomePage> {
             labelRight:
                 _promoteController.certification.licenseCertification?.status !=
                         null
-                    ? approvalStatusView(
+                    ? _promoteController.approvalStatusView(
                         status: _promoteController
                             .certification.licenseCertification!.status!,
                       )
@@ -514,7 +524,12 @@ class _IncomePageState extends State<IncomePage> {
 
     return PageWidget(
       titleLabel: "收益提现",
-      body: SingleChildScrollView(
+      body: EasyRefresh(
+        onRefresh: () async {
+          _promoteController.incomeRequest();
+        },
+        // onLoad: () async {},
+        controller: _promoteController.incomeEasyRefresh,
         child: Column(
           children: [
             amountDisplayAreaView(),
@@ -527,6 +542,11 @@ class _IncomePageState extends State<IncomePage> {
       ),
     );
   }
+
+  // Future<bool> refresh() async{
+  //   await function();
+  //   return ture;
+  // }
 }
 
 /// 剪裁类

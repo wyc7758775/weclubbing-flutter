@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
-/// 商品管理商品item控制器
+/// 经营行业
 class BusinessIndustryController extends GetxController with UserService {
   /// 初始化控制器
   BusinessIndustryController();

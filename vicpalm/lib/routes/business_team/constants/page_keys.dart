@@ -11,6 +11,9 @@ class BusinessTeamManagerPageKeys {
   static const String businessTeamRecruitmentManagementPage = '/BusinessTeamRecruitmentManagementPage';
   /// 发布合伙人
   static const String businessTeamRecruitmentReleasePage = '/BusinessTeamRecruitmentReleasePage';
-
+  /// 查看更多
+  static const String recruitmentGoodsOrderMorePage = '/RecruitmentGoodsOrderMorePage';
+///邀请海报页面
+  static const String invitePosterPage = '/InvitePosterPage';
 
 }

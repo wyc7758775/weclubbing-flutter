@@ -1,14 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -16,16 +17,23 @@ import 'package:get/get.dart';
 
 /// 提现
 @GetXRouteGetPage(name: UserPageKeys.withdrawal, binding: ProfitBinding)
-// ignore: must_be_immutable
-class Withdrawal extends GetView<ProfitController> {
+class Withdrawal extends StatefulWidget {
   ///
-  Withdrawal({Key? key}) : super(key: key);
+  const Withdrawal({Key? key}) : super(key: key);
+
+  @override
+  _WithdrawalState createState() => _WithdrawalState();
+}
+
+class _WithdrawalState extends State<Withdrawal> {
+  /// 收益控制器
+  final controller = Get.find<ProfitController>();
 
   /// 银行卡控制器
   final bankCardController = Get.find<BankCardController>();
 
-  ///
-  late BuildContext context;
+  /// 推广收益控制器
+  final promoteController = Get.find<PromoteController>();
 
   /// 提现金额
   final sum = UserPayAllSum().obs;
@@ -33,18 +41,62 @@ class Withdrawal extends GetView<ProfitController> {
   /// 银行卡选中
   final selectIndex = RxInt(-1);
 
+  final chooseBankCard = BankcardEntity().obs;
+
+  /// 银行卡列表
+  final dataList = <BankcardEntity>[].obs;
+
+  /// user用户提现，merchant企业提现
+  final String? type = Get.arguments == null ? null : Get.arguments as String;
+
+  @override
+  void initState() {
+    super.initState();
+
+    getData();
+  }
+
   ///
   void getData() {
-    controller.getUserPayAllSumForSettlement().then((value) {
+    controller.getUserPayAllSumForSettlement(mode: type).then((value) {
       sum(value);
     });
 
-    bankCardController.getBankCard();
+    /// 如果是企业，调用企业银行卡，如果是用户，调银行卡列表可选
+    if (type == "merchant") {
+      promoteController.getMerchantBankCards().then((value) {
+        final map = {
+          "id": promoteController.merchantBankCard.id,
+          "bank": promoteController.merchantBankCard.bank,
+          "bankCard": promoteController.merchantBankCard.bankCard
+        };
+        chooseBankCard(BankcardEntity().fromJson(map));
+      });
+    } else {
+      bankCardController.getBankCard().then((value) {
+        if (bankCardController.dataList.isEmpty) {
+          showAlert();
+          return;
+        }
+
+        for (int i = 0; i < bankCardController.dataList.length; i++) {
+          if (bankCardController.dataList[i].isDefault == 1) {
+            chooseBankCard(bankCardController.dataList[i]);
+            selectIndex(i);
+            break;
+          }
+        }
+        if (chooseBankCard.value.id == null &&
+            bankCardController.dataList.isNotEmpty) {
+          chooseBankCard(bankCardController.dataList[0]);
+          selectIndex(0);
+        }
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    this.context = context;
     return PageWidget(
       titleLabel: "提现",
       backgroundColor: DSColors.white,
@@ -52,148 +104,241 @@ class Withdrawal extends GetView<ProfitController> {
         decoration: BoxDecoration(
             border:
                 Border(top: BorderSide(width: 6, color: DSColors.color_F8))),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DSText(
-              data: "提现至银行卡",
-              style: TextStyle(color: DSColors.black3, fontSize: 14),
-            ),
-            DSTouchable(
-              onPress: showCardPicker,
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Obx(() {
-                  final BankcardEntity entity = selectIndex.value >= 0
-                      ? bankCardController.dataList[selectIndex.value]
-                      : bankCardController.defaultCard;
-                  final int count = entity.bankCard.length % 4;
-                  final String codeNo = entity.bankCard.substring(
-                      entity.bankCard.length - count, entity.bankCard.length);
-                  final String card = "${entity.bank}($codeNo)";
-                  return Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(17.5)),
-                        child: Image.asset(
-                          getBankLogo(entity.bank),
-                          width: 35,
-                          height: 35,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 15,
-                      ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            DSText(
-                              data: card,
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.black3),
-                            ),
-                            DSText(
-                              data: "个人储户",
-                              style: TextStyle(
-                                  fontSize: 12, color: DSColors.black9),
-                            ),
-                          ],
-                        ),
-                      ),
-                      DSText(
-                        data: "24小时内到账",
-                        style: TextStyle(fontSize: 12, color: DSColors.black9),
-                      ),
-                      const SizedBox(
-                        width: 12,
-                      ),
-                      Icon(
-                        Icons.keyboard_arrow_right,
-                        color: DSColors.black9,
-                        size: 20,
-                      ),
-                    ],
-                  );
-                }),
+            if (type == "merchant")
+              Container(
+                height: 45,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                    border: Border(
+                  bottom: BorderSide(width: 8, color: DSColors.color_F8),
+                )),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSText(
+                      data: "提现方式",
+                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    ),
+                    DSText(
+                        data: "对公转账",
+                        style: TextStyle(color: DSColors.black3, fontSize: 12))
+                  ],
+                ),
               ),
-            ),
             Container(
-              padding: const EdgeInsets.only(top: 10),
-              child: Row(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DSText(
-                    data: "结算提现到账金额",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                    data: "提现至银行卡",
+                    style: TextStyle(color: DSColors.black3, fontSize: 14),
                   ),
-                ],
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.only(top: 15, bottom: 25),
-              child: Row(
-                children: [
-                  Expanded(child: Obx(() {
+                  Obx(() {
+                    if (chooseBankCard.value.id == null) {
+                      return DSTouchable(
+                          onPress: () async {
+                            await Get.toNamed<dynamic>(
+                                UserPageKeys.editBankCard);
+                            getData();
+                          },
+                          child: SizedBox(
+                            height: 40,
+                            child: Row(
+                              children: [
+                                DSText(
+                                  data: "未获取到银行卡，点添加银行卡号后进行提现",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black3),
+                                )
+                              ],
+                            ),
+                          ));
+                    } else {
+                      return DSTouchable(
+                        onPress: showCardPicker,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          child: Obx(() {
+                            String codeNo = "";
+                            if (chooseBankCard.value.bankCard != null &&
+                                chooseBankCard.value.bankCard!.length > 4) {
+                              codeNo = chooseBankCard.value.bankCard!.substring(
+                                  chooseBankCard.value.bankCard!.length - 4,
+                                  chooseBankCard.value.bankCard!.length);
+                            }
+                            final String card =
+                                "${chooseBankCard.value.bank}($codeNo)";
+                            final bank = chooseBankCard.value.bank ?? "";
+                            return Row(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(17.5)),
+                                  child: Image.asset(
+                                    getBankLogo(bank),
+                                    width: 35,
+                                    height: 35,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 15,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      DSText(
+                                        data: card,
+                                        style: TextStyle(
+                                            fontSize: 14,
+                                            color: DSColors.black3),
+                                      ),
+                                      DSText(
+                                        data: type == "user" ? "个人储户" : "对公账户",
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            color: DSColors.black9),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                DSText(
+                                  data: "24小时内到账",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black9),
+                                ),
+                                const SizedBox(
+                                  width: 12,
+                                ),
+                                Icon(
+                                  Icons.keyboard_arrow_right,
+                                  color: DSColors.black9,
+                                  size: 20,
+                                ),
+                              ],
+                            );
+                          }),
+                        ),
+                      );
+                    }
+                  }),
+                  Container(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Row(
+                      children: [
+                        DSText(
+                          data: "结算提现到账金额",
+                          style:
+                              TextStyle(fontSize: 14, color: DSColors.black3),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.only(top: 15, bottom: 25),
+                    child: Row(
+                      children: [
+                        Expanded(child: Obx(() {
+                          return DSText(
+                            data: "￥${getTotalAmount()}",
+                            style: TextStyle(
+                              color: DSColors.black,
+                              fontSize: 20,
+                            ),
+                          );
+                        })),
+                        Icon(
+                          Icons.error_outline,
+                          color: DSColors.primaryColor,
+                          size: 15,
+                        ),
+                        const SizedBox(
+                          width: 6,
+                        ),
+                        DSText(
+                          data: "不可修改",
+                          style: TextStyle(
+                              color: DSColors.primaryColor, fontSize: 10),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Obx(() {
                     return DSText(
                       data:
-                          "￥${Util.getPriceInFen2yuan(sum.value.totalAmount.toString())}",
-                      style: TextStyle(
-                        color: DSColors.black,
-                        fontSize: 20,
-                      ),
+                          "提现金额平台收取每笔1%+2元金额手续费，已扣除${Util.getPriceInFen2yuan((sum.value.serviceAmount ?? 0).toString())}",
+                      style: TextStyle(color: DSColors.black9, fontSize: 10),
                     );
-                  })),
-                  Icon(
-                    Icons.error_outline,
-                    color: DSColors.primaryColor,
-                    size: 15,
-                  ),
-                  const SizedBox(
-                    width: 6,
-                  ),
-                  DSText(
-                    data: "不可修改",
-                    style:
-                        TextStyle(color: DSColors.primaryColor, fontSize: 10),
+                  }),
+                  Obx(() {
+                    if ((sum.value.taxAmount ?? 0) > 0) {
+                      return Container(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: DSText(
+                            data:
+                                "扣除税费金额：${Util.getPriceInFen2yuan(sum.value.taxAmount.toString())}",
+                            style: TextStyle(
+                                color: DSColors.black9, fontSize: 10)),
+                      );
+                    } else {
+                      return Container();
+                    }
+                  }),
+                  DSTouchable(
+                    onPress: submit,
+                    child: Container(
+                      height: 40,
+                      margin: const EdgeInsets.only(top: 40),
+                      decoration: BoxDecoration(
+                        color: DSColors.primaryColor,
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(20)),
+                      ),
+                      child: Center(
+                        child: DSText(
+                          data: "提现",
+                          style: TextStyle(fontSize: 14, color: DSColors.white),
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
-            ),
-            Obx(() {
-              return DSText(
-                data: "提现金额平台收取每笔1%+2元金额手续费，已扣除${sum.value.serviceAmount}",
-                style: TextStyle(color: DSColors.black9, fontSize: 10),
-              );
-            }),
-            DSTouchable(
-              onPress: submit,
-              child: Container(
-                height: 40,
-                margin: const EdgeInsets.only(top: 40),
-                decoration: BoxDecoration(
-                  color: DSColors.primaryColor,
-                  borderRadius: const BorderRadius.all(Radius.circular(20)),
-                ),
-                child: Center(
-                  child: DSText(
-                    data: "提现",
-                    style: TextStyle(fontSize: 14, color: DSColors.white),
-                  ),
-                ),
-              ),
-            ),
+            )
           ],
         ),
       ),
     );
   }
 
+  /// 计算提现金额
+  String getTotalAmount() {
+    var total = 0;
+    if (sum.value.packageAmount != null) {
+      final as = sum.value.packageAmount!;
+      final sa = sum.value.serviceAmount ?? 0;
+      total = as - sa;
+      if (sum.value.taxAmount != null) {
+        total -= sum.value.taxAmount!;
+      }
+    }
+    return Util.getPriceInFen2yuan(total.toString());
+  }
+
   /// 选择提现银行卡
   void showCardPicker() {
+    if (type == "merchant") {
+      /// 对公不能点击
+      return;
+    }
     bankCardController.getBankCard().then((value) {
       final Widget content = Container(
         height: 311 + MediaQuery.of(context).padding.bottom,
@@ -241,10 +386,13 @@ class Withdrawal extends GetView<ProfitController> {
                           itemBuilder: (BuildContext context, int index) {
                             final BankcardEntity entity =
                                 bankCardController.dataList[index];
-                            final int count = entity.bankCard.length % 4;
-                            final String codeNo = entity.bankCard.substring(
-                                entity.bankCard.length - count,
-                                entity.bankCard.length);
+                            String codeNo = "";
+                            if (entity.bankCard != null) {
+                              final int count = entity.bankCard!.length % 4;
+                              codeNo = entity.bankCard!.substring(
+                                  entity.bankCard!.length - count,
+                                  entity.bankCard!.length);
+                            }
                             final String card = "${entity.bank}($codeNo)";
 
                             bool isCheck = index == selectIndex.value;
@@ -273,7 +421,7 @@ class Withdrawal extends GetView<ProfitController> {
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(17.5)),
                                       child: Image.asset(
-                                        getBankLogo(entity.bank),
+                                        getBankLogo(entity.bank ?? ""),
                                         width: 35,
                                         height: 35,
                                         fit: BoxFit.cover,
@@ -451,17 +599,34 @@ class Withdrawal extends GetView<ProfitController> {
     return bankCardImage[key]?[1] ?? bankCardImage["default"]![1];
   }
 
+  void showAlert() {
+    DSDialog.show(
+        titleText: "提示",
+        messageText: "您还未绑定银行卡，请添加要提现的银行卡",
+        confirmText: "前往添加",
+        onConfirm: () async {
+          Navigator.pop(context);
+          await Get.toNamed<dynamic>(UserPageKeys.editBankCard);
+          getData();
+        });
+  }
+
   /// 提交
   void submit() {
-    final BankcardEntity entity = selectIndex.value >= 0
-        ? bankCardController.dataList[selectIndex.value]
-        : bankCardController.defaultCard;
-    if (entity.bankCard.isNotEmpty) {
-      controller.withdrawalSubmit(entity.id).then((value) {
-        if (value) {
-          Get.toNamed<dynamic>(UserPageKeys.withdrawalResult);
-        }
-      });
+    if ((chooseBankCard.value.bankCard ?? "").isNotEmpty) {
+      PaymentPassword.show(
+          message: "message",
+          result: (value) {
+            controller
+                .withdrawalSubmit(cardId: chooseBankCard.value.id!, mode: type)
+                .then((value) {
+              if (value) {
+                Get.toNamed<dynamic>(UserPageKeys.withdrawalResult);
+              }
+            });
+          });
+    } else {
+      DSToast.show(text: "您还未绑定银行卡，请添加要提现的银行卡");
     }
   }
 }

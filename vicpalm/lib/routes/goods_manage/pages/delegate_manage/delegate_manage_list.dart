@@ -1,9 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/delegate_manage_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/delegate_manage_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
@@ -95,7 +95,15 @@ class _SupplierPageState extends State<SupplierPage>
     } else {
       supplierPageIndex++;
     }
-    controller.getSupplierList(pageIndex: supplierPageIndex);
+    controller.getSupplierList(
+        pageIndex: supplierPageIndex, controller: supplierEasyController);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    getData(isRefresh: true);
   }
 
   @override
@@ -106,17 +114,24 @@ class _SupplierPageState extends State<SupplierPage>
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 23),
-      child: EasyRefresh(
-        onRefresh: refresh,
-        onLoad: getData,
-        child: ListView.builder(
-          // itemCount: controller.supplierList.length,
-          itemCount: 10,
-          itemBuilder: (BuildContext context, int index) {
-            return DelegateItem(type: 0);
-          },
-        ),
-      ),
+      child: Obx(() {
+        return EasyRefresh(
+          onRefresh: refresh,
+          onLoad: getData,
+          controller: supplierEasyController,
+          child: ListView.builder(
+            itemCount: controller.supplierList.length,
+            itemBuilder: (BuildContext context, int index) {
+              return DelegateItem(
+                  type: 0,
+                  data: controller.supplierList[index],
+                  refreshBack: () {
+                    refresh();
+                  });
+            },
+          ),
+        );
+      }),
     );
   }
 }
@@ -147,28 +162,42 @@ class _AgentPageState extends State<AgentPage>
     } else {
       agentPageIndex++;
     }
-    controller.getAgentList(pageIndex: agentPageIndex);
+    controller.getAgentList(
+        pageIndex: agentPageIndex, controller: agentEasyController);
   }
 
   @override
   bool get wantKeepAlive => true;
 
   @override
+  void initState() {
+    super.initState();
+    refresh();
+  }
+
+  @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 23),
-      child: EasyRefresh(
-        onRefresh: refresh,
-        onLoad: getData,
-        child: ListView.builder(
-          // itemCount: controller.agentList.length,
-          itemCount: 10,
-          itemBuilder: (BuildContext context, int index) {
-            return DelegateItem(type: 1);
-          },
-        ),
-      ),
+      child: Obx(() {
+        return EasyRefresh(
+          onRefresh: refresh,
+          onLoad: getData,
+          controller: agentEasyController,
+          child: ListView.builder(
+            itemCount: controller.agentList.length,
+            itemBuilder: (BuildContext context, int index) {
+              return DelegateItem(
+                  type: 1,
+                  data: controller.agentList[index],
+                  refreshBack: () {
+                    refresh();
+                  });
+            },
+          ),
+        );
+      }),
     );
   }
 }
@@ -176,16 +205,43 @@ class _AgentPageState extends State<AgentPage>
 ///
 class DelegateItem extends StatelessWidget {
   ///
-  DelegateItem({Key? key, required this.type}) : super(key: key);
+  DelegateItem({
+    Key? key,
+    required this.type,
+    required this.data,
+    required this.refreshBack,
+  }) : super(key: key);
 
   ///
   final int type;
+
+  ///
+  final DelegateResponseList data;
+
+  /// 触发刷新
+  final Function refreshBack;
 
   ///
   final controller = Get.find<DelegateManageController>();
 
   @override
   Widget build(BuildContext context) {
+    final title = type == 0 ? data.store?.name ?? "" : data.agent?.name ?? "";
+    final image = type == 0
+        ? ((data.store?.bgUrls ?? []).isNotEmpty ? data.store?.bgUrls![0] : "")
+        : ((data.agent?.bgUrls ?? []).isNotEmpty ? data.agent?.bgUrls![0] : "");
+    final hot = type == 0 ? data.store?.hot ?? 0 : data.agent?.hot ?? 0;
+    final distance =
+        type == 0 ? data.store?.distance ?? 0 : data.agent?.distance ?? 0;
+    final locOrder = type == 0
+        ? data.store?.hotRankLocal ?? 0
+        : data.agent?.hotRankLocal ?? 0;
+    final order = type == 0
+        ? data.store?.tagRankLocal ?? 0
+        : data.agent?.tagRankLocal ?? 0;
+    final goodsNum = data.onshelfProductNum ?? 0;
+    final tagName =
+        type == 0 ? data.store?.tagName ?? "" : data.agent?.tagName ?? "";
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       margin: const EdgeInsets.only(bottom: 18),
@@ -208,7 +264,7 @@ class DelegateItem extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(6),
                       child: Image.network(
-                        CardCommon.squareImage,
+                        image!,
                         width: 70,
                         height: 70,
                         fit: BoxFit.cover,
@@ -225,7 +281,7 @@ class DelegateItem extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: DSText(
-                                  data: "二心果蔬店二心果蔬店二心果蔬店二心果蔬店",
+                                  data: title,
                                   style: TextStyle(
                                       color: DSColors.black,
                                       fontSize: 16,
@@ -251,9 +307,9 @@ class DelegateItem extends StatelessWidget {
                                 width: 3,
                               ),
                               DSText(
-                                data: "70",
+                                data: hot.toString(),
                                 style: TextStyle(
-                                    color: DSColors.black9, fontSize: 8),
+                                    color: DSColors.black9, fontSize: 10),
                               ),
                               const SizedBox(
                                 width: 5,
@@ -267,15 +323,15 @@ class DelegateItem extends StatelessWidget {
                                 width: 3,
                               ),
                               DSText(
-                                data: "70",
+                                data: "${distance}m",
                                 style: TextStyle(
-                                    color: DSColors.black9, fontSize: 8),
+                                    color: DSColors.black9, fontSize: 10),
                               ),
                             ],
                           ),
                           const SizedBox(height: 12),
                           DSText(
-                            data: "本地排名234 本地行业排名5  在售货员0",
+                            data: "本地排名$locOrder 本地行业排名$order  在售货源$goodsNum",
                             style:
                                 TextStyle(fontSize: 10, color: DSColors.black9),
                           ),
@@ -285,7 +341,8 @@ class DelegateItem extends StatelessWidget {
                   ],
                 ),
               ),
-              Positioned(
+              if (tagName.isNotEmpty)
+                Positioned(
                   right: 8,
                   top: 0,
                   child: Container(
@@ -301,11 +358,12 @@ class DelegateItem extends StatelessWidget {
                     ),
                     child: Center(
                       child: DSText(
-                        data: "家具软装",
+                        data: tagName,
                         style: TextStyle(fontSize: 10, color: DSColors.white),
                       ),
                     ),
-                  ))
+                  ),
+                ),
             ],
           ),
           if (type == 0) getSupplierAction() else getAgentAction()
@@ -363,7 +421,9 @@ class DelegateItem extends StatelessWidget {
               DSTouchable(
                 onPress: supplierDelegate,
                 child: DSText(
-                  data: "一键代理",
+                  data: (data.product?.autoAgentEnum ?? "") == "yes"
+                      ? "常规代理"
+                      : "一键代理",
                   style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
                 ),
               ),
@@ -393,8 +453,11 @@ class DelegateItem extends StatelessWidget {
           return DSPopoverActions(
             children: <Widget>[
               DSPopoverAction(
-                text: '取消一键代理',
-                onPress: () => showTips(0),
+                text: (data.product?.autoAgentEnum ?? "") == "yes"
+                    ? "开启一键代理"
+                    : '取消一键代理',
+                onPress: () => showTips(
+                    (data.product?.autoAgentEnum ?? "") == "yes" ? 0 : 1),
               ),
               DSPopoverAction(
                 text: '退出代理',
@@ -419,7 +482,13 @@ class DelegateItem extends StatelessWidget {
   void showTips(int type) {
     ///  type 0,开启，1，关闭，2，退出代理
 
-    final msg = type == 0 ? "开启一键代理后供应商上架新货源时将由系统自动发起代理申请" : "是否退出该品牌厂商的所有代理";
+    final msg = type == 0
+        ? "开启一键代理后供应商上架新货源时将由系统自动发起代理申请"
+        : type == 1
+            ? "取消一键代理后供应商上架新货源时系统不会自动发起代理申请"
+            : type == 2
+                ? "是否退出该品牌厂商的所有代理"
+                : "是否取消该代理的所有权";
 
     DSDialog.show(
         titleText: type == 0
@@ -435,26 +504,59 @@ class DelegateItem extends StatelessWidget {
                 : "确认",
         onConfirm: () {
           if (type == 0) {
-            controller.delegateAll(0);
+            controller.delegateAll(data.storeCode ?? "").then((value) {
+              if (value) {
+                DSToast.show(text: "开启成功");
+                refreshBack();
+              }
+            });
           }
           if (type == 1) {
-            controller.cancelSupplierDelegate(0);
-          } else {
-            controller.quitSupplierDelegate(0);
+            controller
+                .cancelSupplierDelegate(data.storeCode ?? "")
+                .then((value) {
+              if (value) {
+                DSToast.show(text: "关闭成功");
+                refreshBack();
+              }
+            });
+          } else if (type == 2) {
+            controller.quitSupplierDelegate(data.storeCode ?? "").then((value) {
+              if (value) {
+                DSToast.show(text: "退出成功");
+                refreshBack();
+              }
+            });
+          } else if (type == 3) {
+            controller.cancelAgentDelegate(data.agentCode ?? "").then((value) {
+              if (value) {
+                DSToast.show(text: "取消成功");
+                refreshBack();
+              }
+            });
           }
         });
   }
 
   /// 供应商代理记录
   void supplierDelegateRecords() {
-    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsSourceEdit);
+    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsSourceEdit, parameters: {
+      "action": "supplier",
+      "code": type == 0 ? data.storeCode ?? "" : data.agentCode ?? ""
+    });
   }
 
   /// 供应商发送信息
   void supplierSendMsg() {}
 
   /// 一键代理
-  void supplierDelegate() {}
+  void supplierDelegate() {
+    if ((data.product?.autoAgentEnum ?? "") == "yes") {
+      showTips(1);
+    } else {
+      showTips(0);
+    }
+  }
 
   /// 代理商操作
   Widget getAgentAction() {
@@ -523,10 +625,17 @@ class DelegateItem extends StatelessWidget {
   }
 
   /// 取消代理
-  void cancelDelegate() {}
+  void cancelDelegate() {
+    showTips(3);
+  }
 
   /// 代理商代理记录
-  void agentDelegateRecords() {}
+  void agentDelegateRecords() {
+    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsSourceEdit, parameters: {
+      "action": "agent",
+      "code": type == 0 ? data.storeCode ?? "" : data.agentCode ?? ""
+    });
+  }
 
   /// 代理商发消息
   void agentSendMsg() {}

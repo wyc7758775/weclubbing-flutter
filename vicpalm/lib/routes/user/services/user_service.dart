@@ -334,6 +334,8 @@ mixin UserService {
     String? validST,
     String? validET,
   }) async {
+    ApiClientResult result = const ApiClientResult<dynamic>();
+
     final map = {
       'name': name,
       'url': url,
@@ -345,12 +347,10 @@ mixin UserService {
     try {
       final _result =
           await _userRepository.saveCert(items: 'idCard', idCard: idCard);
-      if (_result.hasData) {
-        return _result;
-      }
+      result = _result;
     } catch (e) {
       Logger().debug("上传认证信息 saveCert", error: e);
     }
-    return const ApiClientResult<String>();
+    return result;
   }
 }

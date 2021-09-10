@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
@@ -86,24 +88,42 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // userPayAll('430');
 
     /// 提交身份认证
-    saveCert(
-      name: '韦全蛋',
-      url: '123456789012345678',
-      urls: [
-        CardCommon.longImage,
-        CardCommon.squareImage,
-      ],
-      validST: '2016-10-21',
-      validET: '2026-10-21',
-    );
+    // saveCert(
+    //   name: '韦全蛋',
+    //   url: '123456789012345678',
+    //   urls: [
+    //     CardCommon.longImage,
+    //     CardCommon.squareImage,
+    //   ],
+    //   validST: '2016-10-21',
+    //   validET: '2026-10-21',
+    // );
+    // saveCert(
+    //   name: '韦全蛋',
+    //   url: '123456789012345678',
+    //   urls: [
+    //     CardCommon.longImage,
+    //     CardCommon.squareImage,
+    //   ],
+    //   validST: '2016-10-21',
+    //   validET: '2026-10-21',
+    // );
+    //
+
+    // 银行卡识别
+    // scanBankcard(url: "");
+    // 身份证识别 configure 正面（人像面）传0或者不传  背面（国徽面）传1
+    // scanIdCard(
+    //     url: 'https://oss.vicpalm.com/upload/merchant/bank/2021/09/02/11/15/00/20060_6YAsce.jpg',configure: 0);
   }
 
   /// 结算提现列表
-  Future<UnExamineInfo> getSettlementByPage({required int pageIndex}) async {
+  Future<UnExamineInfo> getSettlementByPage(
+      {required int pageIndex, required String type}) async {
     return getSettlementList(
       index: 1,
       limit: 20,
-      mode: 'order',
+      mode: type == "merchant" ? type : 'order',
       type: 'type_income',
       waitingStatus: true,
     );
@@ -111,13 +131,15 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
-    final _result = await getSettlementSum();
+    // final _result = await getSettlementSum();
+    final _result = await HttpControl.getInstance()
+        .get<SettlementEntity>("/remote/settlement/sum");
     _settlementEntity(_result);
   }
 
-  /// 获取未审核金额数据
-  Future<UnExamineInfo> getUnExamineData(int pageIndex) async {
-    final unExamineInfo = await getUnreviewedList(pageIndex, 10);
+  /// 获取未审核金额数据,type = 0：收益未审核，2：推广收益未审核
+  Future<UnExamineInfo> getUnExamineData(int pageIndex, int type) async {
+    final unExamineInfo = await getUnreviewedList(pageIndex, type);
     return unExamineInfo;
   }
 
@@ -162,13 +184,21 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }
 
   /// 结算提现页总计
-  Future<UserPayAllSum> getUserPayAllSumForSettlement() {
-    return getUserPayAllSum();
+  Future<UserPayAllSum> getUserPayAllSumForSettlement({String? mode}) {
+    return getUserPayAllSum(mode: mode == "merchant" ? "merchant" : "order");
   }
 
   /// 结算提交
-  Future<bool> withdrawalSubmit(String cardId) async {
-    final result = await userPayAll(cardId);
+  Future<bool> withdrawalSubmit({required String cardId, String? mode}) async {
+    late ApiClientResult result;
+
+    if (mode == null) {
+      result = await userPayAll(cardId);
+    } else {
+      result = await merchantPayAll(
+        cardId,
+      );
+    }
     if (!result.success) {
       DSToast.show(text: result.message);
     }
@@ -177,7 +207,10 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户当前身份认证状态
   Future<void> getUserIDState() async {
-    userIdState(await getUserCert());
+    final _result = await HttpControl.getInstance().get<PersonalCert>(
+        "/remote/personal/cert/find",
+        data: {"type": "idCard"});
+    userIdState(_result);
   }
 
   /// 获取收支记录总计
@@ -194,22 +227,42 @@ class ProfitController extends GetxController with UserService, ProfitService {
         endTime: endTime);
   }
 
-  // Future<bool> submitIdConfirm({String name,String url,List<String> urls,String validST,String validET}) async{
-  //
-  //   final result = await saveCert(
-  //     name: '韦全蛋',
-  //     url: '123456789012345678',
-  //     urls: [
-  //       CardCommon.longImage,
-  //       CardCommon.squareImage,
-  //     ],
-  //     validST: '2016-10-21',
-  //     validET: '2026-10-21',
-  //   );
-  //   if(result.success){
-  //     return true;
-  //   }else{
-  //     DSToast.show(text: result.message);
-  //   }
-  // }
+  /// 提交身份认证
+  Future<bool> submitIdConfirm(
+      {required String name,
+      required String url,
+      required List<String> urls,
+      required String validST,
+      required String validET}) async {
+    final result = await saveCert(
+      name: name,
+      url: url,
+      urls: urls,
+      validST: validST,
+      validET: validET,
+    );
+    if (result.success) {
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+    }
+    return false;
+  }
+
+  /// 提交身份证识别
+  Future<IdCardInfo?> getIdMsgByImage(String url, int configure) async {
+    // configure 正面（人像面）传0或者不传  背面（国徽面）传1
+    // final result = await scanIdCard(url: url, configure: configure);
+    // if (result.result) {
+    //   return result.data!;
+    // } else {
+    //   DSToast.show(text: result.message);
+    //   return IdCardInfo();
+    // }
+
+    final result = await HttpControl.getInstance().get<IdCardInfo>(
+        "/remote/aliyun/scanIdcard",
+        data: {"imageUrl": url, "configure": configure == 0 ? "face" : "back"});
+    return result;
+  }
 }

@@ -12,13 +12,25 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 银行卡列表
 @GetXRouteGetPage(name: UserPageKeys.bankCardList, binding: BankCardBinding)
-class BankCardList extends GetView<BankCardController> {
-  ///
+class BankCardList extends StatefulWidget {
   const BankCardList({Key? key}) : super(key: key);
 
   @override
+  _BankCardListState createState() => _BankCardListState();
+}
+
+class _BankCardListState extends State<BankCardList> {
+  ///
+  final controller = Get.find<BankCardController>();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.getBankCard();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // controller.onInit();
     return PageWidget(
         titleLabel: "银行卡",
         body: SafeArea(
@@ -188,7 +200,7 @@ class BankCardItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String cardNo = item.bankCard;
+    final String cardNo = item.bankCard ?? "";
     final int count = cardNo.length ~/ 4;
     final String last =
         cardNo.substring(cardNo.length - cardNo.length % 4, cardNo.length);

@@ -56,13 +56,12 @@ class BankCardController extends GetxController with ProfitService {
     // );
     // /// 解除绑定 参数 BankcardEntity.id
     // delBandCard("421");
-    getBankCard();
   }
 
   /// 获取卡列表
   Future<void> getBankCard() async {
     dataList.clear();
-    getBankcardList().then((value) {
+    await getBankcardList().then((value) {
       dataList.addAll(value);
       for (final temp in dataList) {
         if (temp.isDefault == 1) {
@@ -77,7 +76,7 @@ class BankCardController extends GetxController with ProfitService {
 
   /// 解绑银行卡
   Future<void> unBindBankCard() async {
-    final ApiClientResult<bool> result = await delBandCard(bankCard.id);
+    final ApiClientResult<bool> result = await delBandCard(bankCard.id ?? "");
     if (result.result) {
       DSToast.show(text: "操作成功");
       Get.back<dynamic>();

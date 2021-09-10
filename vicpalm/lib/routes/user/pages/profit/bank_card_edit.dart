@@ -47,7 +47,7 @@ class _BankCardEditState extends State<BankCardEdit> {
 
     if (Get.arguments != null) {
       cardId = Get.arguments.toString();
-      cardNo.text = controller.bankCard.bankCard;
+      cardNo.text = controller.bankCard.bankCard ?? "";
       id.text = controller.bankCard.idCard;
       name.text = controller.bankCard.name;
       phone.text = controller.bankCard.phone;

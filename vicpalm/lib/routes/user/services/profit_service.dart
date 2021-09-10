@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
@@ -107,14 +108,14 @@ mixin ProfitService {
   }
 
   /// 获取未审核金额
-  Future<UnExamineInfo> getUnreviewedList(int index, int limit) async {
+  Future<UnExamineInfo> getUnreviewedList(int index, int type) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
     try {
       final _result = await _profitRepository.getUnreviewedList(
         index: index,
-        limit: limit,
+        limit: 10,
         pendingStatus: true,
-        mode: 'order',
+        mode: type == 0 ? 'order' : "merchant",
       );
       if (_result.result && _result.data != null) {
         _responseEntity = _result.data!;
@@ -166,10 +167,10 @@ mixin ProfitService {
   }
 
   /// 获取出账金额、手续费
-  Future<UserPayAllSum> getUserPayAllSum() async {
+  Future<UserPayAllSum> getUserPayAllSum({required String mode}) async {
     UserPayAllSum _userPayALLSum = UserPayAllSum();
     try {
-      final _result = await _profitRepository.getUserPayAllSum('order');
+      final _result = await _profitRepository.getUserPayAllSum(mode);
       if (_result.result && _result.data != null) {
         _userPayALLSum = _result.data!;
       }
@@ -268,8 +269,29 @@ mixin ProfitService {
         .format(format: "yyyy-MM-dd HH:mm:ss");
     try {
       apiClientResult = await _profitRepository.userPayAll(
-        mode: 'order',
+        mode: "order",
         memo: '掌创人生个人提现',
+        bankCardId: bankCardId,
+        time: time,
+      );
+    } catch (e) {
+      Logger().debug('userPayAll', error: e);
+    }
+    return apiClientResult;
+  }
+
+  /// 用户提现
+  Future<ApiClientResult> merchantPayAll(String bankCardId) async {
+    ApiClientResult apiClientResult =
+        const ApiClientResult<Map<dynamic, dynamic>>();
+    //创建时间对象，获取当前时间
+    final now = DateTime.now();
+    final time = DateTime.fromMillisecondsSinceEpoch(now.millisecondsSinceEpoch)
+        .format(format: "yyyy-MM-dd HH:mm:ss");
+    try {
+      apiClientResult = await _profitRepository.merchantPayAll(
+        mode: "merchant",
+        memo: '掌创人生企业提现',
         bankCardId: bankCardId,
         time: time,
       );
@@ -547,5 +569,35 @@ mixin ProfitService {
       );
     }
     return map;
+  }
+
+  /// 扫描身份证  configure  0正面 1背面
+  Future<ApiClientResult<IdCardInfo>> scanIdCard(
+      {required String url, int? configure = 0}) async {
+    ApiClientResult<IdCardInfo> idCardInfo =
+        const ApiClientResult<IdCardInfo>();
+    try {
+      final _result = await _profitRepository.scanIdCard(
+          imageUrl: url, configure: configure == 0 ? "face" : "back");
+      if (_result.result && _result.data != null) {
+        idCardInfo = _result;
+      }
+    } catch (e) {
+      Logger().debug('scanIdCard', error: e);
+    }
+    return idCardInfo;
+  }
+
+  /// 扫描身份证  configure  0正面 1背面
+  Future<Map<dynamic, dynamic>> scanBankcard({required String url}) async {
+    try {
+      final _result = await _profitRepository.scanBankcard(imageUrl: url);
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('scanBankcard', error: e);
+    }
+    return <dynamic, dynamic>{};
   }
 }

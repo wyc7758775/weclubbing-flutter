@@ -166,4 +166,57 @@ mixin AddressService {
     }
     return _result.result!;
   }
+
+  ///  wzj 2021/9/6 15:47
+  ///  获取城市选择器三级列表
+  Future<List<DSPickerCascadeDataItem>> getCityChildren() async {
+    final List<DSPickerCascadeDataItem> date = <DSPickerCascadeDataItem>[];
+    try {
+      final _result = await _addressService.getProvinceChildren(pcode: '01');
+      if (_result.data != null && _result.result) {
+        //  1级目录 省 如果pcodeStr==01则是省
+        for (final list in _result.data!) {
+          if (list.pcodeStr == "01") {
+            date.add(DSPickerCascadeDataItem(
+                name: list.name ?? "", value: list.code ?? ""));
+          }
+        }
+        //  二级目录  市 如果pcodeStr==省的code则是市
+        for (int i = 0; i < date.length; i++) {
+          List<DSPickerCascadeDataItem> temp = <DSPickerCascadeDataItem>[];
+          for (final list in _result.data!) {
+            if (list.pcodeStr == date[i].value) {
+              temp.add(DSPickerCascadeDataItem(
+                  name: list.name ?? "", value: list.code ?? ""));
+            }
+          }
+          if (temp.isNotEmpty) {
+            date[i].children = temp;
+            temp = [];
+          }
+        }
+        //  三级目录  区、县 如果pcodeStr==市的code则是区、县
+        for (int i = 0; i < date.length; i++) {
+          if (date[i].children != null) {
+            for (int j = 0; j < date[i].children!.length; j++) {
+              List<DSPickerCascadeDataItem> temp = <DSPickerCascadeDataItem>[];
+              for (final list in _result.data!) {
+                if (list.pcodeStr == date[i].children![j].value) {
+                  temp.add(DSPickerCascadeDataItem(
+                      name: list.name ?? "", value: list.code ?? ""));
+                }
+              }
+              if (temp.isNotEmpty) {
+                date[i].children![j].children = temp;
+                temp = [];
+              }
+            }
+          }
+        }
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return date;
+  }
 }
