@@ -1,13 +1,12 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_agent_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_supplier_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/proxy_record.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/delegate_manage_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 代理管理控制器
 class DelegateManageController extends GetxController
@@ -60,23 +59,49 @@ class DelegateManageController extends GetxController
   }
 
   /// 退出厂商所有代理  renderContentView
-  Future<bool> quitSupplierDelegate(int id) async {
-    cancelAll(storeCode: '1631727062519104758');
-    return true;
+  Future<bool> quitSupplierDelegate(String storeCode) async {
+    final result = await cancelAll(storeCode: storeCode);
+    if (result.result) {
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+      return false;
+    }
+  }
+
+  /// 取消代理商代理
+  Future<bool> cancelAgentDelegate(String agentCode) async {
+    final result = await rejectAll(agentCode: agentCode);
+    if (result.result) {
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+      return false;
+    }
   }
 
   /// 开启一键代理
-  Future<bool> delegateAll(int id) async {
+  Future<bool> delegateAll(String storeCode) async {
     //  storeCode传当前item的商家code
-    await agentAllSave(storeCode: '1631727062519104758');
-    return true;
+    final result = await agentAllSave(storeCode: storeCode);
+    if (result.result) {
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+      return false;
+    }
   }
 
   /// 取消一键代理
-  Future<bool> cancelSupplierDelegate(int id) async {
+  Future<bool> cancelSupplierDelegate(String storeCode) async {
     //  storeCode传当前item的商家code
-    await agentAllCancel(storeCode: '1631727062519104758');
-    return true;
+    final result = await agentAllCancel(storeCode: storeCode);
+    if (result.result) {
+      return true;
+    } else {
+      DSToast.show(text: result.message);
+      return false;
+    }
   }
 
   /// 获取货源待编辑列表    供应商代理记录

@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/delegate_manage_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
@@ -124,9 +123,11 @@ class _SupplierPageState extends State<SupplierPage>
             itemCount: controller.supplierList.length,
             itemBuilder: (BuildContext context, int index) {
               return DelegateItem(
-                type: 0,
-                data: controller.supplierList[index],
-              );
+                  type: 0,
+                  data: controller.supplierList[index],
+                  refreshBack: () {
+                    refresh();
+                  });
             },
           ),
         );
@@ -188,9 +189,11 @@ class _AgentPageState extends State<AgentPage>
             itemCount: controller.agentList.length,
             itemBuilder: (BuildContext context, int index) {
               return DelegateItem(
-                type: 1,
-                data: controller.agentList[index],
-              );
+                  type: 1,
+                  data: controller.agentList[index],
+                  refreshBack: () {
+                    refresh();
+                  });
             },
           ),
         );
@@ -206,6 +209,7 @@ class DelegateItem extends StatelessWidget {
     Key? key,
     required this.type,
     required this.data,
+    required this.refreshBack,
   }) : super(key: key);
 
   ///
@@ -213,6 +217,9 @@ class DelegateItem extends StatelessWidget {
 
   ///
   final DelegateResponseList data;
+
+  /// 触发刷新
+  final Function refreshBack;
 
   ///
   final controller = Get.find<DelegateManageController>();
@@ -446,8 +453,11 @@ class DelegateItem extends StatelessWidget {
           return DSPopoverActions(
             children: <Widget>[
               DSPopoverAction(
-                text: '取消一键代理',
-                onPress: () => showTips(0),
+                text: (data.product?.autoAgentEnum ?? "") == "yes"
+                    ? "开启一键代理"
+                    : '取消一键代理',
+                onPress: () => showTips(
+                    (data.product?.autoAgentEnum ?? "") == "yes" ? 0 : 1),
               ),
               DSPopoverAction(
                 text: '退出代理',
@@ -472,7 +482,13 @@ class DelegateItem extends StatelessWidget {
   void showTips(int type) {
     ///  type 0,开启，1，关闭，2，退出代理
 
-    final msg = type == 0 ? "开启一键代理后供应商上架新货源时将由系统自动发起代理申请" : "是否退出该品牌厂商的所有代理";
+    final msg = type == 0
+        ? "开启一键代理后供应商上架新货源时将由系统自动发起代理申请"
+        : type == 1
+            ? "取消一键代理后供应商上架新货源时系统不会自动发起代理申请"
+            : type == 2
+                ? "是否退出该品牌厂商的所有代理"
+                : "是否取消该代理的所有权";
 
     DSDialog.show(
         titleText: type == 0
@@ -488,12 +504,36 @@ class DelegateItem extends StatelessWidget {
                 : "确认",
         onConfirm: () {
           if (type == 0) {
-            controller.delegateAll(0);
+            controller.delegateAll(data.storeCode ?? "").then((value) {
+              if (value) {
+                DSToast.show(text: "开启成功");
+                refreshBack();
+              }
+            });
           }
           if (type == 1) {
-            controller.cancelSupplierDelegate(0);
-          } else {
-            controller.quitSupplierDelegate(0);
+            controller
+                .cancelSupplierDelegate(data.storeCode ?? "")
+                .then((value) {
+              if (value) {
+                DSToast.show(text: "关闭成功");
+                refreshBack();
+              }
+            });
+          } else if (type == 2) {
+            controller.quitSupplierDelegate(data.storeCode ?? "").then((value) {
+              if (value) {
+                DSToast.show(text: "退出成功");
+                refreshBack();
+              }
+            });
+          } else if (type == 3) {
+            controller.cancelAgentDelegate(data.agentCode ?? "").then((value) {
+              if (value) {
+                DSToast.show(text: "取消成功");
+                refreshBack();
+              }
+            });
           }
         });
   }
@@ -510,7 +550,13 @@ class DelegateItem extends StatelessWidget {
   void supplierSendMsg() {}
 
   /// 一键代理
-  void supplierDelegate() {}
+  void supplierDelegate() {
+    if ((data.product?.autoAgentEnum ?? "") == "yes") {
+      showTips(1);
+    } else {
+      showTips(0);
+    }
+  }
 
   /// 代理商操作
   Widget getAgentAction() {
@@ -579,7 +625,9 @@ class DelegateItem extends StatelessWidget {
   }
 
   /// 取消代理
-  void cancelDelegate() {}
+  void cancelDelegate() {
+    showTips(3);
+  }
 
   /// 代理商代理记录
   void agentDelegateRecords() {
