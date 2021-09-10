@@ -637,7 +637,7 @@ class _LiveGoodsListState extends State<LiveGoodsList>
             itemBuilder: (BuildContext context, int index) {
               final GetChatroomListResponseData live =
                   _homeController.liveList[index];
-
+              // print(live.toJson());
               return LiveGoodsView(
                 liveTitle: live.description ?? "",
                 name: live.name ?? "",

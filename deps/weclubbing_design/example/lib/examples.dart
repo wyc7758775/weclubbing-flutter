@@ -87,10 +87,10 @@ const List<ExampleModel> examples = [
     'Stepper 步进器',
     DesignWidgetExamplePageKeys.designWidgetStepperExample,
   ),
-  // ExampleModel(
-  //   'Slider 滑块',
-  //   DesignWidgetExamplePageKeys.designWidgetSliderExample,
-  // ),
+  ExampleModel(
+    'Slider 滑块',
+    DesignWidgetExamplePageKeys.designWidgetSliderExample,
+  ),
   ExampleModel(
     'Switch 开关',
     DesignWidgetExamplePageKeys.designWidgetSwitchExample,
