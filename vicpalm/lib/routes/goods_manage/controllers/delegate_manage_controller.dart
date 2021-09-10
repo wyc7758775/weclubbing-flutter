@@ -2,9 +2,12 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_agent_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_supplier_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/proxy_record.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/delegate_manage_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 /// 代理管理控制器
 class DelegateManageController extends GetxController
@@ -15,34 +18,45 @@ class DelegateManageController extends GetxController
   final _userController = UserController();
 
   /// 供应商列表
-  final supplierList = <DelegateSupplierInfo>[].obs;
+  final supplierList = <DelegateResponseList>[].obs;
+
+  /// 供应商代理记录
+  final supplierDelegateRecord = <ProxyRecordList>[].obs;
 
   /// 代理商列表
-  final agentList = <DelegateAgentInfo>[].obs;
+  final agentList = <DelegateResponseList>[].obs;
+
+  /// 代理商代理记录
+  final agentDelegateRecord = <ProxyRecordList>[].obs;
 
   /// 初始化
   @override
   void onInit() {
     super.onInit();
-
-    //代理商tab下的代理记录
-    // storeCode 传自己的商家code
-    // agentCode 代理商的商家code,
-    getMyPage(
-        pageIndex: 1,
-        agentCode: "1631927096982109398",
-        storeCode: _userController.userInfo.merchantCode,
-        statuses: json.encode([1, 2, 3]));
   }
 
   /// 获取供应商列表
-  Future<void> getSupplierList({required int pageIndex}) async {
-    getStorePage(pageIndex);
+  Future<void> getSupplierList(
+      {required int pageIndex,
+      required EasyRefreshController controller}) async {
+    getStorePage(pageIndex).then((value) {
+      supplierList.addAll(value.xList ?? []);
+      if (supplierList.length == value.count) {
+        controller.finishLoad(noMore: true);
+      }
+    });
   }
 
   /// 获取代理商列表
-  Future<void> getAgentList({required int pageIndex}) async {
-    getAgentStorePage(pageIndex);
+  Future<void> getAgentList(
+      {required int pageIndex,
+      required EasyRefreshController controller}) async {
+    getAgentStorePage(pageIndex).then((value) {
+      agentList.addAll(value.xList ?? []);
+      if (agentList.length == value.count) {
+        controller.finishLoad(noMore: true);
+      }
+    });
   }
 
   /// 退出厂商所有代理
@@ -60,16 +74,44 @@ class DelegateManageController extends GetxController
     return true;
   }
 
-  /// 获取货源待编辑列表
-  Future<void> getGoodsSourceList({required int pageIndex}) async {
+  /// 获取货源待编辑列表    供应商代理记录
+  Future<void> getGoodsSourceList(
+      {required int pageIndex,
+      required String storeCode,
+      required EasyRefreshController controller}) async {
     //供应商tab下的代理记录
     // agentCode  自己的商家code
     // storeCode  供应商的商家code
     getMyPage(
         pageIndex: pageIndex,
         agentCode: _userController.userInfo.merchantCode!,
-        storeCode: "1631727062519104758",
-        statuses: json.encode([2]));
+        storeCode: storeCode,
+        statuses: json.encode([2])).then((value) {
+      supplierDelegateRecord.addAll(value.xList ?? []);
+      if (supplierDelegateRecord.length == value.count) {
+        controller.finishLoad(noMore: true);
+      }
+    });
+  }
+
+  /// 代理商代理记录
+  Future<void> getAgentDelegateList(
+      {required int pageIndex,
+      required String agentCode,
+      required EasyRefreshController controller}) async {
+    //代理商tab下的代理记录
+    // storeCode 传自己的商家code
+    // agentCode 代理商的商家code,
+    getMyPage(
+        pageIndex: 1,
+        agentCode: agentCode,
+        storeCode: _userController.userInfo.merchantCode,
+        statuses: json.encode([1, 2, 3])).then((value) {
+      agentDelegateRecord.addAll(value.xList ?? []);
+      if (agentDelegateRecord.length == value.count) {
+        controller.finishLoad(noMore: true);
+      }
+    });
   }
 
   /// 获取货源代理详情
