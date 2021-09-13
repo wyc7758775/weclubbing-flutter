@@ -45,6 +45,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/proxy_record.d
 import 'package:com_weclubbing_vicpalm/generated/json/proxy_record_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/id_card_info_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/tag_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/overview_user_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
@@ -349,6 +351,8 @@ class JsonConvert<T> {
 				return idCardInfoFaceRectSizeFromJson(data as IdCardInfoFaceRectSize, json) as T;
 			case IdCardInfoFaceRectVertices:
 				return idCardInfoFaceRectVerticesFromJson(data as IdCardInfoFaceRectVertices, json) as T;
+			case TagResponse:
+				return tagResponseFromJson(data as TagResponse, json) as T;
 			case OverviewUserResponseEntity:
 				return overviewUserResponseEntityFromJson(data as OverviewUserResponseEntity, json) as T;
 			case MemberListModelEntity:
@@ -974,6 +978,8 @@ class JsonConvert<T> {
 				return idCardInfoFaceRectSizeToJson(data as IdCardInfoFaceRectSize);
 			case IdCardInfoFaceRectVertices:
 				return idCardInfoFaceRectVerticesToJson(data as IdCardInfoFaceRectVertices);
+			case TagResponse:
+				return tagResponseToJson(data as TagResponse);
 			case OverviewUserResponseEntity:
 				return overviewUserResponseEntityToJson(data as OverviewUserResponseEntity);
 			case MemberListModelEntity:
@@ -1663,6 +1669,9 @@ class JsonConvert<T> {
 		}
 		if(type == (IdCardInfoFaceRectVertices).toString()){
 			return IdCardInfoFaceRectVertices().fromJson(json);
+		}
+		if(type == (TagResponse).toString()){
+			return TagResponse().fromJson(json);
 		}
 		if(type == (OverviewUserResponseEntity).toString()){
 			return OverviewUserResponseEntity().fromJson(json);
@@ -2599,6 +2608,9 @@ class JsonConvert<T> {
 		}
 		if(<IdCardInfoFaceRectVertices>[] is M){
 			return data.map<IdCardInfoFaceRectVertices>((e) => IdCardInfoFaceRectVertices().fromJson(e)).toList() as M;
+		}
+		if(<TagResponse>[] is M){
+			return data.map<TagResponse>((e) => TagResponse().fromJson(e)).toList() as M;
 		}
 		if(<OverviewUserResponseEntity>[] is M){
 			return data.map<OverviewUserResponseEntity>((e) => OverviewUserResponseEntity().fromJson(e)).toList() as M;
