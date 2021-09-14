@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -64,5 +65,55 @@ abstract class MerchantNewsApis {
 
     /// 排序
     @Query("sort") required int sort,
+  });
+
+  /// 获取附带商品列表
+  @GET("/order/fastevent/storePage")
+  Future<ApiClientResult<GoodsManageReponseData>> getStorePage({
+    /// 页码
+    @Query("pageIndex") required int pageIndex,
+
+    /// 每页总数
+    @Query("pageLimit") required int pageLimit,
+
+    /// 商品状态
+    @Query("statuses") required String statuses,
+
+    /// 自己的企业Code，但是如果是授权的小伙子的话，就用permissionCode
+    @Query("storeCode") required String storeCode,
+
+    /// 产品状态
+    @Query("productStatus") required String productStatus,
+
+    /// 排除名片商城
+    @Query("excludedTypeCodes") required String excludedTypeCodes,
+  });
+
+  /// 商家动态添加
+  @POST("/remote/biz/user/merchant/news/add")
+  Future<ApiClientResult> addNews({
+    /// 标签类型
+    @Query("type") required String type,
+
+    /// 标签名
+    @Query("typeName") required String typeName,
+
+    /// 内容
+    @Query("description") required String description,
+
+    /// 是否展示在名片 0 1
+    @Query("clerk") required int clerk,
+
+    ///  商家code 或者授权code permissionCode
+    @Query("merchantCode") required String merchantCode,
+
+    /// json
+    @Query("json") required String json,
+
+    /// 附带的商品列表
+    @Query("eventList") String? eventList,
+
+    /// 同步到分店（true/false,默认false）
+    @Query("syncToBranch") String? syncToBranch,
   });
 }
