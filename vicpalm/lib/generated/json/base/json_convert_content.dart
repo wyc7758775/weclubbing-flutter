@@ -131,6 +131,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_ent
 import 'package:com_weclubbing_vicpalm/generated/json/user_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_chatroom_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/tag_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_chat_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_response_entity.dart';
@@ -657,6 +659,8 @@ class JsonConvert<T> {
 				return userInfoResponseDataMerchantsFromJson(data as UserInfoResponseDataMerchants, json) as T;
 			case GetChatroomListResponseData:
 				return getChatroomListResponseDataFromJson(data as GetChatroomListResponseData, json) as T;
+			case TagResponse:
+				return tagResponseFromJson(data as TagResponse, json) as T;
 			case GetImChatListResponseData:
 				return getImChatListResponseDataFromJson(data as GetImChatListResponseData, json) as T;
 			case AddCardSignatureResponseEntity:
@@ -1286,6 +1290,8 @@ class JsonConvert<T> {
 				return userInfoResponseDataMerchantsToJson(data as UserInfoResponseDataMerchants);
 			case GetChatroomListResponseData:
 				return getChatroomListResponseDataToJson(data as GetChatroomListResponseData);
+			case TagResponse:
+				return tagResponseToJson(data as TagResponse);
 			case GetImChatListResponseData:
 				return getImChatListResponseDataToJson(data as GetImChatListResponseData);
 			case AddCardSignatureResponseEntity:
@@ -2131,6 +2137,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetChatroomListResponseData).toString()){
 			return GetChatroomListResponseData().fromJson(json);
+		}
+		if(type == (TagResponse).toString()){
+			return TagResponse().fromJson(json);
 		}
 		if(type == (GetImChatListResponseData).toString()){
 			return GetImChatListResponseData().fromJson(json);
@@ -3073,6 +3082,9 @@ class JsonConvert<T> {
 		}
 		if(<GetChatroomListResponseData>[] is M){
 			return data.map<GetChatroomListResponseData>((e) => GetChatroomListResponseData().fromJson(e)).toList() as M;
+		}
+		if(<TagResponse>[] is M){
+			return data.map<TagResponse>((e) => TagResponse().fromJson(e)).toList() as M;
 		}
 		if(<GetImChatListResponseData>[] is M){
 			return data.map<GetImChatListResponseData>((e) => GetImChatListResponseData().fromJson(e)).toList() as M;

@@ -2,10 +2,11 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:get/get.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
@@ -27,10 +28,11 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
 
   final isEdit = false.obs;
 
+  final _controller = Get.put(MerchantNewsController());
+
   @override
   void initState() {
     super.initState();
-
     for (int i = 0; i < 10; i++) {
       dataList.add(i.toString());
     }
