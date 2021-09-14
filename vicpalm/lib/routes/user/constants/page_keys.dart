@@ -129,4 +129,7 @@ class UserPageKeys {
 
   /// 动态分类编辑
   static const String merchantNewsType = "/merchantNewsType";
+
+  /// 企业动态展示
+  static const String merchantNewsList = "/merchantNewsList";
 }

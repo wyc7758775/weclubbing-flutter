@@ -30,6 +30,8 @@ PODS:
     - UMCCommon
     - UMDevice
   - Flutter (1.0.0)
+  - flutter_filereader (0.0.1):
+    - Flutter
   - flutter_plugin_record (0.0.1):
     - Flutter
   - fluwx (0.0.1):
@@ -106,6 +108,7 @@ DEPENDENCIES:
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - fl_umeng (from `.symlinks/plugins/fl_umeng/ios`)
   - Flutter (from `Flutter`)
+  - flutter_filereader (from `.symlinks/plugins/flutter_filereader/ios`)
   - flutter_plugin_record (from `.symlinks/plugins/flutter_plugin_record/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
@@ -163,6 +166,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/fl_umeng/ios"
   Flutter:
     :path: Flutter
+  flutter_filereader:
+    :path: ".symlinks/plugins/flutter_filereader/ios"
   flutter_plugin_record:
     :path: ".symlinks/plugins/flutter_plugin_record/ios"
   fluwx:
@@ -219,6 +224,7 @@ SPEC CHECKSUMS:
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   fl_umeng: 7aff15240546f4c7425aea9bc2c8edee8be5544d
   Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
+  flutter_filereader: 0caefb23b8c96deca7c3679d3e61bfd8111a7d11
   flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
   fluwx: c64c2b84b965279aaa251a80b5b6a1cd0ef7bd45
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
