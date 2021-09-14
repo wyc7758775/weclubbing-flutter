@@ -1,143 +1,139 @@
-// import 'package:flutter/material.dart';
-// import '../../../../deps/weclubbing_design/lib/design_widgets.dart';
-// import 'package:weclubbing/design_widgets/slider/slider.dart';
-// import 'package:weclubbing/design_widgets/slider/slider_styles.dart';
-// import 'package:weclubbing/design_widgets/slider/slider_theme.dart';
-// import 'package:weclubbing/design_widgets/text_view/text_view.dart';
-// import 'package:weclubbing/design_widgets/text_view/text_view_styles.dart';
-// import 'package:weclubbing/design_widgets/view/view.dart';
-// import 'package:weclubbing/design_widgets/view/view_styles.dart';
-// import 'package:weclubbing/design_widgets/view/view_styles_types.dart';
-// import 'package:get/get.dart';
-// import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-// import 'package:weclubbing/routes/design_widget_example/constants/page_keys.dart';
-//
-// ///slider示例样式
-// mixin SliderExampleStyles {
-//   ///标题容器样式
-//   DSViewStyles get titleContainerStyle => DSViewStyles(
-//         height: 50,
-//         flexDirection: DSViewStylesFlexDirection.row,
-//         alignItems: DSViewStylesAlignItems.center,
-//       );
-//
-//   ///标题文字样式
-//   DSTextViewStyles get titleStyle => DSTextViewStyles(color: Color(0xff999999));
-// }
-//
-// @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetSliderExample)
-//
-// ///slider
-// class SliderExample extends GetView<dynamic> with SliderExampleStyles {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: const DSNavBar(
-//         title: 'slider 滑块',
-//         leftArrow: true,
-//         safeAreaInsetTop: true,
-//       ),
-//       body: SingleChildScrollView(
-//         padding: const EdgeInsets.all(20),
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "基础用法",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSSlider(
-//               value: 10,
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "指定范围",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSSlider(
-//               value: 0,
-//               min: -50,
-//               max: 50,
-//               dragEnd: (pro) {
-//                 DSToast.showmessage(pro.toString());
-//               },
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "禁用",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSSlider(
-//               value: 30,
-//               disabled: false,
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "指定步长",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSSlider(
-//               value: 30,
-//               step: 10,
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "自定义样式",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSSlider(
-//               value: 30,
-//               styles: DSSliderStyles(
-//                   sliderStyles: DSViewStyles(backgroundColor: Colors.red)),
-//             ),
-//             DSView(
-//               styles: super.titleContainerStyle,
-//               children: [
-//                 DSTextView(
-//                   text: "自定义按钮",
-//                   styles: super.titleStyle,
-//                 )
-//               ],
-//             ),
-//             DSSlider(
-//               max: 1,
-//               min: 0,
-//               value: 0.5,
-//               styles: DSSliderStyles(
-//                   containerStyles: DSViewStyles(
-//                     backgroundColor: Colors.red,
-//                   ),
-//                   sliderStyles: DSViewStyles(
-//                       width: 40, height: 20, backgroundColor: Colors.yellow)),
-//               showLabel: true,
-//               change: (pro) {
-//                 DSToast.showmessage(pro.toString());
-//               },
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+///
+@GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetSliderExample)
+class SliderExample extends StatefulWidget {
+  @override
+  _SliderExampleState createState() => _SliderExampleState();
+}
+
+///
+class _SliderExampleState extends State<SliderExample> {
+  double _min = 1;
+  double _max = 100;
+  int _divisions = 20;
+  double _sliderValue = 50;
+
+  DSSliderRangeValues _rangeValues = DSSliderRangeValues(1, 50);
+
+  @override
+  Widget build(BuildContext context) {
+    final _label = _sliderValue.toInt().toString();
+    final _labels = DSSliderRangeLabels(
+      _rangeValues.start.toInt().toString(),
+      _rangeValues.end.toInt().toString(),
+    );
+    return Scaffold(
+      appBar: const DSNavBar(titleText: 'slider 滑块'),
+      body: SingleChildScrollView(
+        // padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DSSlider(
+              value: _sliderValue,
+              min: _min,
+              max: _max,
+              label: _label,
+              onChangeStart: _onChangeStart,
+              onChanged: _onChanged,
+              onChangeEnd: _onChangeEnd,
+            ),
+            const SizedBox(height: 20),
+            DSSlider(
+              value: _sliderValue,
+              min: _min,
+              max: _max,
+              activeColor: Colors.red,
+              inactiveColor: Colors.green,
+              label: _label,
+              onChangeStart: _onChangeStart,
+              onChanged: _onChanged,
+              onChangeEnd: _onChangeEnd,
+            ),
+            const SizedBox(height: 20),
+            DSSlider(
+              value: _sliderValue,
+              min: _min,
+              max: _max,
+              divisions: _divisions,
+              label: _label,
+              onChangeStart: _onChangeStart,
+              onChanged: _onChanged,
+              onChangeEnd: _onChangeEnd,
+            ),
+            const SizedBox(height: 20),
+            DSRangeSlider(
+              values: _rangeValues,
+              min: _min,
+              max: _max,
+              labels: _labels,
+              onChangeStart: _onRangeChangeStart,
+              onChanged: _onRangeChanged,
+              onChangeEnd: _onRangeChangeEnd,
+            ),
+            const SizedBox(height: 20),
+            DSRangeSlider(
+              values: _rangeValues,
+              min: _min,
+              max: _max,
+              divisions: _divisions,
+              labels: _labels,
+              onChangeStart: _onRangeChangeStart,
+              onChanged: _onRangeChanged,
+              onChangeEnd: _onRangeChangeEnd,
+            ),
+            // const SizedBox(height: 1000),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _onChangeStart(double value) {
+    // debugPrint('onChangeStart');
+    setState(() {
+      _sliderValue = value;
+    });
+  }
+
+  void _onChanged(double value) {
+    // debugPrint('onChanged');
+    setState(() {
+      _sliderValue = value;
+    });
+  }
+
+  void _onChangeEnd(double value) {
+    // debugPrint('onChangeEnd');
+    setState(() {
+      _sliderValue = value;
+    });
+  }
+
+  void _onRangeChangeStart(DSSliderRangeValues value) {
+    // debugPrint('onRangeChangeStart');
+    setState(() {
+      _rangeValues = value;
+    });
+  }
+
+  void _onRangeChanged(DSSliderRangeValues value) {
+    // debugPrint('onRangeChanged');
+    setState(() {
+      _rangeValues = value;
+    });
+  }
+
+  void _onRangeChangeEnd(DSSliderRangeValues value) {
+    // debugPrint('onRangeChangeEnd');
+    setState(() {
+      _rangeValues = value;
+    });
+  }
+}

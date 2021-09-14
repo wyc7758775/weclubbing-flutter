@@ -32,6 +32,7 @@ import '../widgets/nav_bar/nav_bar.dart';
 import '../widgets/overlay/overlay.dart';
 import '../widgets/picker/picker.dart';
 import '../widgets/popover/popover.dart';
+import '../widgets/slider/slider.dart';
 import '../widgets/switch/switch.dart';
 import '../widgets/text/text.dart';
 import '../widgets/toast/toast.dart';

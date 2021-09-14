@@ -482,6 +482,13 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_aliplayer:
+    dependency: "direct main"
+    description:
+      path: "../deps/flutter_aliplayer"
+      relative: true
+    source: path
+    version: "5.4.0"
   flutter_blurhash:
     dependency: transitive
     description:
@@ -975,7 +982,7 @@ packages:
       name: provider
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "6.0.0"
+    version: "5.0.0"
   pub_semver:
     dependency: transitive
     description:
@@ -1484,7 +1491,7 @@ packages:
       name: wechat_assets_picker
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "6.0.5"
+    version: "6.0.4"
   wechat_camera_picker:
     dependency: "direct main"
     description:

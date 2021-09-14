@@ -21,6 +21,7 @@ class DSThemeData with Diagnosticable {
     DSFieldThemeData? fieldThemeData,
     DSDialogThemeData? dialogThemeData,
     DSActionSheetThemeData? actionSheetThemeData,
+    DSSliderThemeData? sliderThemeData,
     DSSwitchThemeData? switchThemeData,
     DSUploaderThemeData? uploaderThemeData,
     DSDividerThemeData? dividerThemeData,
@@ -62,6 +63,7 @@ class DSThemeData with Diagnosticable {
       dialogThemeData: dialogThemeData ?? DSThemeData.light().dialogThemeData,
       actionSheetThemeData:
           actionSheetThemeData ?? DSThemeData.light().actionSheetThemeData,
+      sliderThemeData: sliderThemeData ?? DSThemeData.light().sliderThemeData,
       switchThemeData: switchThemeData ?? DSThemeData.light().switchThemeData,
       uploaderThemeData:
           uploaderThemeData ?? DSThemeData.light().uploaderThemeData,
@@ -109,6 +111,7 @@ class DSThemeData with Diagnosticable {
     required this.fieldThemeData,
     required this.dialogThemeData,
     required this.actionSheetThemeData,
+    required this.sliderThemeData,
     required this.switchThemeData,
     required this.uploaderThemeData,
     required this.dividerThemeData,
@@ -181,6 +184,9 @@ class DSThemeData with Diagnosticable {
   /// 动作面板主题
   final DSActionSheetThemeData actionSheetThemeData;
 
+  /// 滑块主题
+  final DSSliderThemeData sliderThemeData;
+
   /// 开关主题
   final DSSwitchThemeData switchThemeData;
 
@@ -244,6 +250,7 @@ class DSThemeData with Diagnosticable {
         fieldThemeData: const DSFieldThemeData.light(),
         dialogThemeData: const DSDialogThemeData.light(),
         actionSheetThemeData: const DSActionSheetThemeData.light(),
+        sliderThemeData: const DSSliderThemeData.light(),
         switchThemeData: const DSSwitchThemeData.light(),
         uploaderThemeData: const DSUploaderThemeData.light(),
         dividerThemeData: const DSDividerThemeData.light(),
@@ -281,6 +288,7 @@ class DSThemeData with Diagnosticable {
         fieldThemeData: const DSFieldThemeData.dark(),
         dialogThemeData: const DSDialogThemeData.dark(),
         actionSheetThemeData: const DSActionSheetThemeData.dark(),
+        sliderThemeData: const DSSliderThemeData.dark(),
         switchThemeData: const DSSwitchThemeData.dark(),
         uploaderThemeData: const DSUploaderThemeData.dark(),
         dividerThemeData: const DSDividerThemeData.dark(),
@@ -322,6 +330,7 @@ class DSThemeData with Diagnosticable {
     DSFieldThemeData? fieldThemeData,
     DSDialogThemeData? dialogThemeData,
     DSActionSheetThemeData? actionSheetThemeData,
+    DSSliderThemeData? sliderThemeData,
     DSSwitchThemeData? switchThemeData,
     DSUploaderThemeData? uploaderThemeData,
     DSDividerThemeData? dividerThemeData,
@@ -358,6 +367,7 @@ class DSThemeData with Diagnosticable {
       fieldThemeData: fieldThemeData ?? this.fieldThemeData,
       dialogThemeData: dialogThemeData ?? this.dialogThemeData,
       actionSheetThemeData: actionSheetThemeData ?? this.actionSheetThemeData,
+      sliderThemeData: sliderThemeData ?? this.sliderThemeData,
       switchThemeData: switchThemeData ?? this.switchThemeData,
       uploaderThemeData: uploaderThemeData ?? this.uploaderThemeData,
       dividerThemeData: dividerThemeData ?? this.dividerThemeData,
@@ -410,6 +420,8 @@ class DSThemeData with Diagnosticable {
           DSDialogThemeData.lerp(a.dialogThemeData, b.dialogThemeData, t),
       actionSheetThemeData: DSActionSheetThemeData.lerp(
           a.actionSheetThemeData, b.actionSheetThemeData, t),
+      sliderThemeData:
+          DSSliderThemeData.lerp(a.sliderThemeData, b.sliderThemeData, t),
       switchThemeData:
           DSSwitchThemeData.lerp(a.switchThemeData, b.switchThemeData, t),
       uploaderThemeData:
@@ -468,6 +480,7 @@ class DSThemeData with Diagnosticable {
         other.fieldThemeData == fieldThemeData &&
         other.dialogThemeData == dialogThemeData &&
         other.actionSheetThemeData == actionSheetThemeData &&
+        other.sliderThemeData == sliderThemeData &&
         other.switchThemeData == switchThemeData &&
         other.uploaderThemeData == uploaderThemeData &&
         other.dividerThemeData == dividerThemeData &&
@@ -505,6 +518,9 @@ class DSThemeData with Diagnosticable {
       fieldThemeData,
       dialogThemeData,
       actionSheetThemeData,
+      sliderThemeData,
+      switchThemeData,
+      uploaderThemeData,
       dividerThemeData,
       indexBarThemeData,
       searchThemeData,
@@ -525,117 +541,117 @@ class DSThemeData with Diagnosticable {
   }
 
   /// 调试填充属性
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    final DSThemeData defaultData = DSThemeData.fallback();
-    properties.add(EnumProperty<ThemeData>('systemThemeData', systemThemeData,
-        defaultValue: defaultData.systemThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSColorSchemeData>(
-        'colorSchemeData', colorSchemeData,
-        defaultValue: defaultData.colorSchemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSTextThemeData>('textThemeData', textThemeData,
-        defaultValue: defaultData.textThemeData, level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSIconThemeData>('textThemeData', iconThemeData,
-        defaultValue: defaultData.iconThemeData, level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSImageThemeData>(
-        'imageThemeData', imageThemeData,
-        defaultValue: defaultData.imageThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSTouchableThemeData>(
-        'touchableThemeData', touchableThemeData,
-        defaultValue: defaultData.touchableThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSButtonThemeData>(
-        'buttonThemeData', buttonThemeData,
-        defaultValue: defaultData.buttonThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSCellGroupThemeData>(
-        'cellGroupThemeData', cellGroupThemeData,
-        defaultValue: defaultData.cellGroupThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSCellThemeData>('cellThemeData', cellThemeData,
-        defaultValue: defaultData.cellThemeData, level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSLoadingThemeData>(
-        'loadingThemeData', loadingThemeData,
-        defaultValue: defaultData.loadingThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSNavBarThemeData>(
-        'navBarThemeData', navBarThemeData,
-        defaultValue: defaultData.navBarThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSToastThemeData>(
-        'toastThemeData', toastThemeData,
-        defaultValue: defaultData.toastThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSPickerThemeData>(
-        'pickerThemeData', pickerThemeData,
-        defaultValue: defaultData.pickerThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSFieldThemeData>(
-        'fieldThemeData', fieldThemeData,
-        defaultValue: defaultData.fieldThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSDialogThemeData>(
-        'dialogThemeData', dialogThemeData,
-        defaultValue: defaultData.dialogThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSActionSheetThemeData>(
-        'actionSheetThemeData', actionSheetThemeData,
-        defaultValue: defaultData.actionSheetThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSDividerThemeData>(
-        'dividerThemeData', dividerThemeData,
-        defaultValue: defaultData.dividerThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSIndexBarThemeData>(
-        'indexBarThemeData', indexBarThemeData,
-        defaultValue: defaultData.indexBarThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSSearchThemeData>(
-        'searchThemeData', searchThemeData,
-        defaultValue: defaultData.searchThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSBadgeThemeData>(
-        'badgeThemeData', badgeThemeData,
-        defaultValue: defaultData.badgeThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSBubbleThemeData>(
-        'bubbleThemeData', bubbleThemeData,
-        defaultValue: defaultData.bubbleThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSGridThemeData>('gridThemeData', gridThemeData,
-        defaultValue: defaultData.gridThemeData, level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSTagThemeData>('tagThemeData', tagThemeData,
-        defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSDropdownMenuThemeData>(
-        'dropdownMenuThemeData', dropdownMenuThemeData,
-        defaultValue: defaultData.dropdownMenuThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSPopoverThemeData>(
-        'popoverThemeData', popoverThemeData,
-        defaultValue: defaultData.popoverThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSCollapseThemeData>(
-        'collapseThemeData', collapseThemeData,
-        defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSStepperThemeData>(
-        'stepperThemeData', stepperThemeData,
-        defaultValue: defaultData.stepperThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSTabViewThemeData>(
-        'tabViewThemeData', tabViewThemeData,
-        defaultValue: defaultData.tabViewThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSTabBarThemeData>(
-        'tabBarThemeData', tabBarThemeData,
-        defaultValue: defaultData.tabBarThemeData,
-        level: DiagnosticLevel.debug));
-    properties.add(EnumProperty<DSSidebarThemeData>(
-        'sidebarThemeData', sidebarThemeData,
-        defaultValue: defaultData.sidebarThemeData,
-        level: DiagnosticLevel.debug));
-  }
+  // @override
+  // void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  //   super.debugFillProperties(properties);
+  //   final DSThemeData defaultData = DSThemeData.fallback();
+  //   properties.add(EnumProperty<ThemeData>('systemThemeData', systemThemeData,
+  //       defaultValue: defaultData.systemThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSColorSchemeData>(
+  //       'colorSchemeData', colorSchemeData,
+  //       defaultValue: defaultData.colorSchemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSTextThemeData>('textThemeData', textThemeData,
+  //       defaultValue: defaultData.textThemeData, level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSIconThemeData>('textThemeData', iconThemeData,
+  //       defaultValue: defaultData.iconThemeData, level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSImageThemeData>(
+  //       'imageThemeData', imageThemeData,
+  //       defaultValue: defaultData.imageThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSTouchableThemeData>(
+  //       'touchableThemeData', touchableThemeData,
+  //       defaultValue: defaultData.touchableThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSButtonThemeData>(
+  //       'buttonThemeData', buttonThemeData,
+  //       defaultValue: defaultData.buttonThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSCellGroupThemeData>(
+  //       'cellGroupThemeData', cellGroupThemeData,
+  //       defaultValue: defaultData.cellGroupThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSCellThemeData>('cellThemeData', cellThemeData,
+  //       defaultValue: defaultData.cellThemeData, level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSLoadingThemeData>(
+  //       'loadingThemeData', loadingThemeData,
+  //       defaultValue: defaultData.loadingThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSNavBarThemeData>(
+  //       'navBarThemeData', navBarThemeData,
+  //       defaultValue: defaultData.navBarThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSToastThemeData>(
+  //       'toastThemeData', toastThemeData,
+  //       defaultValue: defaultData.toastThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSPickerThemeData>(
+  //       'pickerThemeData', pickerThemeData,
+  //       defaultValue: defaultData.pickerThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSFieldThemeData>(
+  //       'fieldThemeData', fieldThemeData,
+  //       defaultValue: defaultData.fieldThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSDialogThemeData>(
+  //       'dialogThemeData', dialogThemeData,
+  //       defaultValue: defaultData.dialogThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSActionSheetThemeData>(
+  //       'actionSheetThemeData', actionSheetThemeData,
+  //       defaultValue: defaultData.actionSheetThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSDividerThemeData>(
+  //       'dividerThemeData', dividerThemeData,
+  //       defaultValue: defaultData.dividerThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSIndexBarThemeData>(
+  //       'indexBarThemeData', indexBarThemeData,
+  //       defaultValue: defaultData.indexBarThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSSearchThemeData>(
+  //       'searchThemeData', searchThemeData,
+  //       defaultValue: defaultData.searchThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSBadgeThemeData>(
+  //       'badgeThemeData', badgeThemeData,
+  //       defaultValue: defaultData.badgeThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSBubbleThemeData>(
+  //       'bubbleThemeData', bubbleThemeData,
+  //       defaultValue: defaultData.bubbleThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSGridThemeData>('gridThemeData', gridThemeData,
+  //       defaultValue: defaultData.gridThemeData, level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSTagThemeData>('tagThemeData', tagThemeData,
+  //       defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSDropdownMenuThemeData>(
+  //       'dropdownMenuThemeData', dropdownMenuThemeData,
+  //       defaultValue: defaultData.dropdownMenuThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSPopoverThemeData>(
+  //       'popoverThemeData', popoverThemeData,
+  //       defaultValue: defaultData.popoverThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSCollapseThemeData>(
+  //       'collapseThemeData', collapseThemeData,
+  //       defaultValue: defaultData.tagThemeData, level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSStepperThemeData>(
+  //       'stepperThemeData', stepperThemeData,
+  //       defaultValue: defaultData.stepperThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSTabViewThemeData>(
+  //       'tabViewThemeData', tabViewThemeData,
+  //       defaultValue: defaultData.tabViewThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSTabBarThemeData>(
+  //       'tabBarThemeData', tabBarThemeData,
+  //       defaultValue: defaultData.tabBarThemeData,
+  //       level: DiagnosticLevel.debug));
+  //   properties.add(EnumProperty<DSSidebarThemeData>(
+  //       'sidebarThemeData', sidebarThemeData,
+  //       defaultValue: defaultData.sidebarThemeData,
+  //       level: DiagnosticLevel.debug));
+  // }
 }

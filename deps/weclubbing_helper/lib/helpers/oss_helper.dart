@@ -15,8 +15,8 @@ class OssHelper {
   OssHelper._();
 
   /// 图片缩放
-  static String resizeImage(
-    String url, {
+  static String resizeImage(String url, {
+// 图片缩放模式
     OssResizeImageMode mode = OssResizeImageMode.lfit,
     int width = 100,
     int height = 100,
@@ -26,8 +26,8 @@ class OssHelper {
     Color color = Colors.white,
   }) {
     if (url == '' ||
-        !url.startsWith('http://') ||
-        !url.startsWith('https://')) {
+        !(url.startsWith('http://') ||
+            url.startsWith('https://'))) {
       return url;
     }
     assert(width >= 1 && width <= 4096);
@@ -43,7 +43,49 @@ class OssHelper {
     }
     uriHelper.updateQuery(<String, dynamic>{
       'x-oss-process':
-          '${uriHelper.queryParameters['x-oss-process']},m_${enumStringValue(mode)},w_$width,h_$height,l_$long,s_$small,limit_$limit,color_${color.red.toRadixString(16)}${color.green.toRadixString(16)}${color.blue.toRadixString(16)}',
+      '${uriHelper.queryParameters['x-oss-process']},m_${enumStringValue(
+          mode)},w_$width,h_$height,l_$long,s_$small,limit_$limit,color_${color
+          .red.toRadixString(16)}${color.green.toRadixString(16)}${color.blue
+          .toRadixString(16)}',
+    });
+    return uriHelper.toString();
+  }
+
+  static String snapshotVideo(String url, {
+    // 指定截图时间，[0,视频时长]单位：ms
+    int t = 1000,
+    // 指定截图宽度，如果指定为0，则自动计算，[0,视频宽度]单位：像素（px）
+    int w = 0,
+    // 指定截图高度，如果指定为0，则自动计算；如果w和h都为0，则输出为原视频宽高，[0,视频高度]单位：像素（px）
+    int h = 0,
+    // 指定截图模式，不指定则为默认模式，根据时间精确截图。如果指定为fast，则截取该时间点之前的最近的一个关键帧，枚举值：fast
+    String? m = 'fast',
+    // 指定输出图片的格式，指定输出图片的格式，枚举值：jpg、png
+    String f = 'png',
+    // 指定是否根据视频信息自动旋转图片。如果指定为auto，则在截图生成之后根据视频信息进行自动旋转，枚举值：auto
+    String? ar = 'auto',
+  }) {
+    assert(t >= 0);
+    assert(w >= 0);
+    assert(h >= 0);
+    assert(m == null || m == '' || m == 'fast');
+    assert(f == 'jpg' || f == 'png');
+    assert(ar == null || ar == '' || ar == 'auto');
+    if (url == '' ||
+        !(url.startsWith('http://') ||
+            url.startsWith('https://'))) {
+      return url;
+    }
+    final uriHelper = UriHelper(url);
+    if (uriHelper.queryParameters['x-oss-process'] == null) {
+      uriHelper.updateQuery(<String, dynamic>{
+        'x-oss-process': 'video/snapshot',
+      });
+    }
+    uriHelper.updateQuery(<String, dynamic>{
+      'x-oss-process':
+      '${uriHelper
+          .queryParameters['x-oss-process']},t_$t,w_$w,h_$h,m_$m,f_$f,ar_$ar',
     });
     return uriHelper.toString();
   }
@@ -91,7 +133,9 @@ extension OssHelperExtension on String {
     final uriHelper = UriHelper(resize);
     uriHelper.updateQuery(<String, dynamic>{
       'x-oss-process':
-          '${uriHelper.queryParameters['x-oss-process']},m_${(m ?? OssResizeImageMode.lfit).toString().replaceFirst('OssResizeImageMode.', '')}',
+      '${uriHelper.queryParameters['x-oss-process']},m_${(m ??
+          OssResizeImageMode.lfit).toString().replaceFirst(
+          'OssResizeImageMode.', '')}',
     });
     return uriHelper.toString();
   }
@@ -164,7 +208,9 @@ extension OssHelperExtension on String {
     final uriHelper = UriHelper(resize);
     uriHelper.updateQuery(<String, dynamic>{
       'x-oss-process':
-          '${uriHelper.queryParameters['x-oss-process']},color_${v.red.toRadixString(16)}${v.green.toRadixString(16)}${v.blue.toRadixString(16)}',
+      '${uriHelper.queryParameters['x-oss-process']},color_${v.red
+          .toRadixString(16)}${v.green.toRadixString(16)}${v.blue.toRadixString(
+          16)}',
     });
     return uriHelper.toString();
   }

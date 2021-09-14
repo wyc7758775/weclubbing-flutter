@@ -27,7 +27,11 @@ dependencies:
   fl_umeng: ^1.1.8
   flutter:
     sdk: flutter
+  flutter_aliplayer:
+    path: ../deps/flutter_aliplayer
   flutter_cache_manager: ^3.0.1
+  #  flutter_code_push_next:
+  #    path: ../../chimera_flutter_code_push/flutter_code_push_next
   flutter_easyrefresh: ^2.2.1
   flutter_hooks: ^0.18.0
   flutter_plugin_record: ^1.0.1
@@ -76,6 +80,8 @@ dependencies:
     path: ../deps/weclubbing_helper
   weclubbing_storage:
     path: ../deps/weclubbing_storage
+#  wtbase:
+#    path: ./wtbase
 description: com.weclubbing.vicpalm
 dev_dependencies:
   build_runner: ^1.10.13
