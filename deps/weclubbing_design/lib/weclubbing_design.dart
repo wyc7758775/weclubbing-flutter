@@ -24,6 +24,7 @@ export 'widgets/popover/popover.dart';
 export 'widgets/refresher/refresher.dart';
 export 'widgets/slider/slider.dart';
 export 'widgets/switch/switch.dart';
+export 'widgets/tabs/tabs.dart';
 export 'widgets/text/text.dart';
 export 'widgets/toast/toast.dart';
 export 'widgets/touchable/touchable.dart';

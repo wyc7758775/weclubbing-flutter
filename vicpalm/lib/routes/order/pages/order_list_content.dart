@@ -52,7 +52,7 @@ class _OrderListContentState extends State<OrderListContent>
           onPress: () {
             Get.to<dynamic>(OrderDetails());
           },
-          child: OrderItem(order: item!),
+          child: OrderItem(order: item),
         ),
       ),
     ));

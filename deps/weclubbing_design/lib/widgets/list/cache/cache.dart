@@ -372,7 +372,7 @@ class DSListItemCacheBuilder<ItemType> extends StatefulWidget {
   final int index;
 
   /// 列表子元素
-  final ItemType? item;
+  final ItemType item;
 
   /// 挂载回调
   final DSListItemMount<ItemType> onMount;
@@ -413,7 +413,7 @@ class _DSListCacheElement<ItemType> extends StatefulElement {
   final int index;
 
   /// 列表子元素
-  final ItemType? item;
+  final ItemType item;
 
   /// 挂载回调
   final DSListItemMount<ItemType> onMount;

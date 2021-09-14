@@ -54,7 +54,7 @@ class LiveGoodsView extends StatelessWidget {
               child: Column(
                 children: [
                   Expanded(
-                    child: Image.network(
+                    child: DSImage.network(
                       bg,
                       fit: BoxFit.fitHeight,
                     ),
@@ -186,7 +186,7 @@ class LiveGoodsView extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius:
                               const BorderRadius.all(Radius.circular(8)),
-                          child: Image.network(
+                          child: DSImage.network(
                             headImg,
                             fit: BoxFit.cover,
                           ),
