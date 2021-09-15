@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
 /// 运费模板实体
-class FerightEbtity with JsonConvert<FerightEbtity> {
+class FerightEntity with JsonConvert<FerightEntity> {
   // dynamic? orderKey;
   // dynamic? orderSort;
   String? condition;

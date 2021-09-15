@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
+import 'package:flutter/material.dart';
 
 cityFromJson(City data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
@@ -44,23 +45,23 @@ cityFromJson(City data, Map<String, dynamic> json) {
 	}
 	if (json['proBasicNum'] != null) {
 		data.proBasicNum = json['proBasicNum'] is String
-				? int.tryParse(json['proBasicNum'])
-				: json['proBasicNum'].toInt();
+				? double.tryParse(json['proBasicNum'])
+				: json['proBasicNum'].toDouble();
 	}
 	if (json['basicPrice'] != null) {
 		data.basicPrice = json['basicPrice'] is String
-				? int.tryParse(json['basicPrice'])
-				: json['basicPrice'].toInt();
+				? double.tryParse(json['basicPrice'])
+				: json['basicPrice'].toDouble();
 	}
 	if (json['increaseNum'] != null) {
 		data.increaseNum = json['increaseNum'] is String
-				? int.tryParse(json['increaseNum'])
-				: json['increaseNum'].toInt();
+				? double.tryParse(json['increaseNum'])
+				: json['increaseNum'].toDouble();
 	}
 	if (json['increasePrice'] != null) {
 		data.increasePrice = json['increasePrice'] is String
-				? int.tryParse(json['increasePrice'])
-				: json['increasePrice'].toInt();
+				? double.tryParse(json['increasePrice'])
+				: json['increasePrice'].toDouble();
 	}
 	if (json['freePostageNum'] != null) {
 		data.freePostageNum = json['freePostageNum'].toString();

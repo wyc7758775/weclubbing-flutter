@@ -74,7 +74,7 @@ class VideoGoodsView extends StatelessWidget {
                       topRight: Radius.circular(12)),
                   child: Hero(
                     tag: goodsImage!,
-                    child: Image.network(
+                    child: DSImage.network(
                       goodsImage ?? "",
                       fit: BoxFit.cover,
                     ),
@@ -131,7 +131,7 @@ class VideoGoodsView extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius:
                             const BorderRadius.all(Radius.circular(9)),
-                        child: Image.network(
+                        child: DSImage.network(
                           companyImage ?? "",
                           width: 18,
                           height: 18,

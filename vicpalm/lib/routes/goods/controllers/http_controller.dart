@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -154,36 +155,44 @@ class HttpControl {
   //   });
   // }
 
-//   //下载文件
-//   Future<String> downloadFile(String url, String path,
-//       {Function? onProgress, Function? onSuccess, var token}) async {
-//     Dio dio = Dio();
-// //    dio.options.connectTimeout = 10000;
-// //    dio.options.receiveTimeout = 10000;
-// //    await dio.download(
-// //        "https://raw.githubusercontent.com/xuelongqy/flutter_easyrefresh/master/art/pkg/EasyRefresh.apk",
-// //        "/storage/emulated/0/AAAAAA.apk");
-//
-//     Response response =
-//         await dio.download(url, path, onReceiveProgress: (received, total) {
-//       if (total != -1) {
-//         ///当前下载的百分比例
-//         print((received / total * 100).toStringAsFixed(0) + "%");
-//         if (onProgress != null) {
-//           onProgress(received, total);
-//         }
-//       }
-//     }, cancelToken: token);
-//     if (response.statusCode == 200) {
-//       print('下载请求成功');
-//       if (onSuccess != null) {
-//         onSuccess();
-//       }
-//       return path;
-//     } else {
-//       return "";
-//     }
-//   }
+  //下载文件
+  Future<String> downloadFile(String path,
+      {Function? onProgress, Function? onSuccess}) async {
+    Dio dio = Dio();
+//    dio.options.connectTimeout = 10000;
+//    dio.options.receiveTimeout = 10000;
+//    await dio.download(
+//        "https://raw.githubusercontent.com/xuelongqy/flutter_easyrefresh/master/art/pkg/EasyRefresh.apk",
+//        "/storage/emulated/0/AAAAAA.apk");
+    String url =
+        "https://oss.vicpalm.com/upload/merchant/audio/2021/09/08/11/21/00/99_sfA6wm.aac";
+    final temp = url.split("/");
+    // ignore: parameter_assignments
+    path += "/${temp[temp.length - 1]}";
+    File file = File(path);
+
+    file.createSync();
+
+    Response response =
+        await dio.download(url, path, onReceiveProgress: (received, total) {
+      if (total != -1) {
+        ///当前下载的百分比例
+        print((received / total * 100).toStringAsFixed(0) + "%");
+        if (onProgress != null) {
+          onProgress(received, total);
+        }
+      }
+    });
+    if (response.statusCode == 200) {
+      print('下载请求成功');
+      if (onSuccess != null) {
+        onSuccess();
+      }
+      return path;
+    } else {
+      return "";
+    }
+  }
 
   ///
   Future<T> requit<T>(String url) async {

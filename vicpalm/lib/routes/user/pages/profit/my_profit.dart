@@ -9,6 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
@@ -360,8 +361,27 @@ class _MyProfitState extends State<MyProfit> {
     Get.toNamed<dynamic>(UserPageKeys.amountProblem);
   }
 
+  Future<bool> checkPermission() async {
+    final Map<Permission, PermissionStatus> statuses = await [
+      Permission.storage,
+    ].request();
+
+    if (statuses[Permission.storage]!.isGranted) {
+      return true;
+    } else {
+      DSToast.show(text: "定位失败，尚未允许使用定位权限，请设置");
+      return false;
+    }
+  }
+
   /// 提现
   Future<void> toSettlement() async {
+    // bool temp = await checkPermission();
+    // if (temp) {
+    //   final path = await getTemporaryDirectory();
+    //   HttpControl.getInstance().downloadFile(path.path);
+    // }
+
     final dynamic result =
         await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
     if (result == "refresh") {
