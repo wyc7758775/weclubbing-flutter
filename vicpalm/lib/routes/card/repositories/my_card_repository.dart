@@ -7,7 +7,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_li
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_signature_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:dio/dio.dart';
@@ -31,7 +30,7 @@ abstract class MyCardApis {
 
   /// 获取我的名片列表
   @GET("/remote/biz/user/merchant/clerk/mine/listByFilter")
-  Future<ApiClientResult<List<GetMyCardResponseData>>> getMyCardList({
+  Future<ApiClientResult<List<CardInfoResponseData>>> getMyCardList({
     /// 行业
     @Query("tagCode") required String tagCode,
 
@@ -81,9 +80,89 @@ abstract class MyCardApis {
     @Query("merchantCode") required String merchantCode,
   });
 
+  /// 编辑我的名片信息
+  /// 后台返回信息: {"result":true,"resultCode":"biz.user.merchant.clerk.info.post.success","message":"编辑职员信息成功!","data":"51644"}
+  @POST("/remote/biz/user/merchant/clerk/mine/info")
+  Future<ApiClientResult> editMyCardInfo({
+    /// 商家编码
+    @Query("merchantCode") required String merchantCode,
+
+    /// 姓名
+    @Query("name") required String name,
+
+    /// 电话
+    @Query("phone") String? phone,
+
+    /// 邮箱
+    @Query("email") String? email,
+
+    /// 地址
+    @Query("addr") String? addr,
+
+    /// 性别
+    @Query("sex") String? sex,
+
+    /// 头像
+    @Query("headimg") String? headimg,
+
+    /// 职位
+    @Query("position") String? position,
+
+    /// 微信
+    @Query("qq") String? qq,
+
+    /// 微信
+    @Query("wx") String? wx,
+
+    /// 测试用userId
+    @Query("userId") String? userId,
+
+    /// 视频地址url
+    @Query("videoUrl") String? videoUrl,
+
+    /// 音频url
+    @Query("voiceUrl") String? voiceUrl,
+
+    /// 相册url
+    @Query("albumUrl") String? albumUrl,
+
+    /// 个性签名
+    @Query("signature") String? signature,
+
+    /// 模板id
+    @Query("styleId") String? styleId,
+
+    /// 模板值
+    @Query("styleType") String? styleType,
+
+    /// 挂件url
+    @Query("pendantUrl") String? pendantUrl,
+
+    /// 主题大背景url
+    @Query("bgskinUrl") String? bgskinUrl,
+
+    /// 名片背景url
+    @Query("clerkskinUrl") String? clerkskinUrl,
+
+    /// 主题框url
+    @Query("boxUrl") String? boxUrl,
+
+    /// 主题图片url
+    @Query("imgUrl") String? imgUrl,
+
+    /// 主题背景音乐url
+    @Query("bgmUrl") String? bgmUrl,
+
+    /// 视频描述
+    @Query("videoDesc") String? videoDesc,
+
+    /// 是否使用模板，专门针对元旦节
+    @Query("useStyle") String? useStyle,
+  });
+
   /// 其他名片详情 664726862303105221
   @GET("/remote/biz/user/merchant/clerk/info")
-  Future<ApiClientResult<GetOtherCardInfoResponseData>> getOtherCardInfo({
+  Future<ApiClientResult<CardInfoResponseData>> getOtherCardInfo({
     /// 名片id
     @Query("id") required String id,
   });

@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -22,8 +23,8 @@ class MerchantNewsType extends StatefulWidget {
 }
 
 class _MerchantNewsTypeState extends State<MerchantNewsType> {
-  final dataList = <String>[].obs;
-  final defaultList = <String>[].obs;
+  final dataList = <TagResponse>[].obs;
+  final defaultList = <TagResponse>[].obs;
   final movingValue = "".obs;
 
   final isEdit = false.obs;
@@ -31,13 +32,15 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
   final _controller = Get.put(MerchantNewsController());
 
   @override
-  void initState() {
+  void initState() async {
     super.initState();
-    for (int i = 0; i < 10; i++) {
-      dataList.add(i.toString());
-    }
-    for (int i = 0; i < 10; i++) {
-      defaultList.add(i.toString());
+    final result = await _controller.getTypeList();
+    for (final list in result) {
+      if (list.sort! >= 0) {
+        dataList.add(list);
+      } else {
+        defaultList.add(list);
+      }
     }
   }
 
@@ -103,7 +106,7 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
                               color: DSColors.color_F5,
                               titleStyle: TextStyle(color: DSColors.black3)),
                           child: DSTag(
-                            title: data,
+                            title: data.tagName ?? '',
                             isFold: false,
                           ),
                         ),
@@ -152,8 +155,9 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
                   child: Wrap(
                     spacing: 12,
                     runSpacing: 12,
-                    children:
-                        dataList.map((data) => draggableItem(data)).toList(),
+                    children: dataList
+                        .map((data) => draggableItem(data.tagName ?? ''))
+                        .toList(),
                   ),
                 ),
               ],
@@ -202,7 +206,7 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
     final toIndex = dataList.indexOf(toData);
 
     dataList.remove(moveData);
-    dataList.insert(toIndex, moveData);
+    // dataList.insert(toIndex, moveData);
 
     if (onAccept) {
       movingValue(null);

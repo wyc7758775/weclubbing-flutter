@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -31,7 +31,7 @@ class CardItemPage extends StatefulWidget {
   }) : super(key: key);
 
   /// 数据模型
-  GetMyCardResponseData? item;
+  CardInfoResponseData? item;
 
   /// 分享列表
   List<shareListType>? shareList;
@@ -58,7 +58,7 @@ class CardItemPage extends StatefulWidget {
   Function(int)? onShareItem;
 
   /// item点击事件
-  Function(GetMyCardResponseData? item)? onItem;
+  Function(CardInfoResponseData? item)? onItem;
 
   @override
   _CardItemPageState createState() => _CardItemPageState();

@@ -1,3 +1,4 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter_plugin_record/const/response.dart';
@@ -8,6 +9,9 @@ class BusinessPartController extends GetxController {
   /// 初始化
   BusinessPartController();
 
+  /// 阿里云控制器
+  late AliyunOssUploaderController _aliyunOssUploaderController;
+
   /// 初始化
   @override
   void onInit() {
@@ -16,7 +20,15 @@ class BusinessPartController extends GetxController {
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    _aliyunOssUploaderController = AliyunOssUploaderController(
+      onAliyunUploadSuccess: (success) {
+        if (success.url != null) {}
+      },
+      onAliyunUploading: (value) {},
+    );
+    AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
+  }
 
   /// -------
   /// 属性
@@ -53,5 +65,15 @@ class BusinessPartController extends GetxController {
   ///
   set amplitude(String value) {
     _amplitude(value);
+  }
+
+  /// 处理阿里云上传
+  Future<void> handleOssUpload() async {}
+
+  @override
+  void dispose() {
+    AliyunOssUpload().removeUploadListener(_aliyunOssUploaderController);
+    _aliyunOssUploaderController.dispose();
+    super.dispose();
   }
 }

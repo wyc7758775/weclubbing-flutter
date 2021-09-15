@@ -106,6 +106,68 @@ class _MerchantNewsApis implements MerchantNewsApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<GoodsManageReponseData>> getStorePage(
+      {required pageIndex,
+      required pageLimit,
+      required statuses,
+      required storeCode,
+      required productStatus,
+      required excludedTypeCodes}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pageIndex': pageIndex,
+      r'pageLimit': pageLimit,
+      r'statuses': statuses,
+      r'storeCode': storeCode,
+      r'productStatus': productStatus,
+      r'excludedTypeCodes': excludedTypeCodes
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GoodsManageReponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/fastevent/storePage',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<GoodsManageReponseData>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<dynamic>> addNews(
+      {required type,
+      required typeName,
+      required description,
+      required clerk,
+      required merchantCode,
+      required json,
+      eventList,
+      syncToBranch}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'type': type,
+      r'typeName': typeName,
+      r'description': description,
+      r'clerk': clerk,
+      r'merchantCode': merchantCode,
+      r'json': json,
+      r'eventList': eventList,
+      r'syncToBranch': syncToBranch
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<dynamic>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/biz/user/merchant/news/add',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

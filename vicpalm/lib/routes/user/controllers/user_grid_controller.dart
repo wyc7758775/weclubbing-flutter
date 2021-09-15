@@ -126,6 +126,9 @@ class UserGripController {
       case "发布动态":
         Get.toNamed<dynamic>(UserPageKeys.merchantNewsEdit);
         break;
+      case "企业展示":
+        Get.toNamed<dynamic>(UserPageKeys.merchantNewsList);
+        break;
       default:
     }
   }
@@ -219,7 +222,7 @@ class UserGripController {
       DSGridItem(
         text: "企业展示",
         icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
+        onPress: () => _navRoutersPress("企业展示"),
       ),
       DSGridItem(
         text: "发布动态",
