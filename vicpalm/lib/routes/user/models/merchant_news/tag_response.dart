@@ -7,4 +7,8 @@ class TagResponse with JsonConvert<TagResponse> {
   String? tagName;
   String? type;
   int? sort;
+  String? typeName;
+
+  ///  是否选中   分布动态页面用到
+  bool? isSelect = false;
 }
