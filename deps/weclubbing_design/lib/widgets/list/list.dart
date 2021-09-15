@@ -578,7 +578,8 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       footer: widget.footer ?? _defaultFooter,
       firstRefresh: widget.firstRefresh && widget.refreshable,
       firstRefreshWidget: widget.firstRefreshWidget,
-      emptyWidget: _itemCount > 0 ? null : widget.emptyWidget,
+      emptyWidget: _itemCount > 0 ? null : (widget.emptyWidget ??
+          const SizedBox.expand()),
       topBouncing: widget.topBouncing,
       bottomBouncing: widget.bottomBouncing,
       onRefresh: widget.refreshable ? () => requestNetwork(1) : null,

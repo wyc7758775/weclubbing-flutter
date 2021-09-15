@@ -13,6 +13,9 @@ class HomeController extends GetxController with HomeService {
   /// 构造
   HomeController();
 
+  /// 首页刷新
+  final refreshHomeTabPageCount = 1.obs;
+
   /// 初始化
   Future<void> init() async {
     await Future.wait([
@@ -29,7 +32,10 @@ class HomeController extends GetxController with HomeService {
   }
 
   /// 刷新首页标签页
-  Future<void> refreshHomeTabPage() async {}
+  Future<void> refreshHomeTabPage() async {
+    await init();
+    refreshHomeTabPageCount(refreshHomeTabPageCount.value + 1);
+  }
 
   /// 获取商品列表
   Future<DSListRequestNetworkResult<HomeProductModel>>

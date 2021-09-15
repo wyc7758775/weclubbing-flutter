@@ -24,12 +24,34 @@ class _HomeTabProductListState extends State<HomeTabProductList>
 
   final _controller = Get.find<HomeController>();
 
+  final _listController = DSListController<HomeProductModel>();
+
+  late Worker _refreshWorker;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshWorker = ever(_controller.refreshHomeTabPageCount, (_) {
+      if (mounted) {
+        _listController.silentRefresh();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _refreshWorker.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final _safe = MediaQuery.of(context).padding.bottom;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: DSList<HomeProductModel>.waterfallFlow(
+        listController: _listController,
         primary: true,
         refreshable: false,
         waterfallFlowCrossAxisCount: 2,
@@ -41,12 +63,23 @@ class _HomeTabProductListState extends State<HomeTabProductList>
         requestNetworkData: _controller.getProductListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
+        footer: DSRefresherClassicalFooter(
+          padding: EdgeInsets.only(bottom: _safe + 88),
+        ),
       ),
     );
   }
 
   Widget _placeholderBuilder(HomeProductModel item, int index) {
-    return const SizedBox.shrink();
+    final _company = item.merchant;
+    return VideoGoodsView(
+      companyName: _company?.name,
+      goodsName: item.title,
+      price: item.minPriceYuan,
+      logistics: item.product?.typeCode,
+      typeCode: item.typeCode,
+      typeCodeName: item.typeCodeName,
+    );
   }
 
   Widget _itemBuilder(HomeProductModel item, int index) {
@@ -61,7 +94,6 @@ class _HomeTabProductListState extends State<HomeTabProductList>
             parameters: {"code": item.code!, "image": images[0].toString()});
       },
       child: VideoGoodsView(
-        // id: item.id!,
         companyName: _company?.name,
         goodsName: item.title,
         companyImage: _company?.bgUrls?[0] ?? "",

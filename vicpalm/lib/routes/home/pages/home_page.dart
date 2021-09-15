@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -10,8 +11,8 @@ import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_text_font_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/pages/sign_in_wechat.dart';
+// import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_text_font_page.dart';
+// import 'package:com_weclubbing_vicpalm/routes/sign/pages/sign_in_wechat.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_iconfont_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
@@ -42,7 +43,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     const CardHomeTabPage(),
     const IMHomeTabPage(),
     const UserHomeTabPage(),
-    // const HomeTabIconfontPage(),
+    const HomeTabIconfontPage(),
     // const HomeTabTextFontPage(),
     // const SignInWechatPage(),
   ];
@@ -50,33 +51,36 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   /// 标签栏列表
   final _tabBarList = <DSTabBarTab>[
     const DSTabBarTab(
-        text: '首页',
-        icon: DSIcon(
-          icon: Icons.home,
-          size: 24,
-        )),
+      text: '首页',
+      icon: DSIcon(icon: Iconfont.iconHome, size: 24),
+      iconMargin: EdgeInsets.only(bottom: 2.0),
+    ),
     const DSTabBarTab(
-        text: '名片',
-        icon: DSIcon(
-          icon: Icons.home,
-          size: 24,
-        )),
+      text: '名片',
+      icon: DSIcon(icon: Iconfont.iconIDcar, size: 24),
+      iconMargin: EdgeInsets.only(bottom: 2.0),
+    ),
     const DSTabBarTab(
-        text: '消息',
-        icon: DSIcon(
-          icon: Icons.home,
-          size: 24,
-        )),
+      text: '消息',
+      icon: DSIcon(icon: Iconfont.iconMessage, size: 24),
+      iconMargin: EdgeInsets.only(bottom: 2.0),
+    ),
     const DSTabBarTab(
-        text: '我的',
-        icon: DSIcon(
-          icon: Icons.home,
-          size: 24,
-        )),
-    // const DSTabBarTab(text: '图标集', icon: Icon(Icons.home)),
+      text: '我的',
+      icon: DSIcon(icon: Iconfont.iconMine, size: 24),
+      iconMargin: EdgeInsets.only(bottom: 2.0),
+    ),
+    const DSTabBarTab(
+      text: '图标',
+      icon: DSIcon(icon: Iconfont.iconWorkbench, size: 24),
+      iconMargin: EdgeInsets.only(bottom: 2.0),
+    ),
     // const DSTabBarTab(text: '字体', icon: Icon(Icons.home)),
     // const DSTabBarTab(text: '登录', icon: Icon(Icons.home)),
   ];
+
+  ///
+  int _index = 0;
 
   @override
   void initState() {
@@ -101,25 +105,35 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
             physics: const NeverScrollableScrollPhysics(),
             children: _tabBarViewList,
           ),
-          SafeArea(
-            left: false,
-            top: false,
-            right: false,
-            bottom: true,
-            child: Container(
-              margin: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(32),
-                color: CustomTheme.white,
-              ),
-              clipBehavior: Clip.hardEdge,
-              child: DSTabBarTheme.merge(
-                data: DSTabBarThemeData(),
-                child: DSTabBar(
-                  controller: _tabController,
-                  tabs: _tabBarList,
-                  onTap: _handleBottomNavigationBarTap,
+          Container(
+            margin: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
+            decoration: BoxDecoration(
+              color: CustomTheme.white,
+              borderRadius: BorderRadius.circular(32),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x29000000),
+                  blurRadius: 6,
+                  offset: Offset(0, 3),
                 ),
+              ],
+            ),
+            clipBehavior: Clip.hardEdge,
+            child: DSTabBarTheme.merge(
+              data: DSTabBarThemeData(
+                indicatorColor: CustomTheme.white,
+                labelColor: CustomTheme.primary,
+                labelStyle: CustomTheme.subheadline
+                    .copyWith(color: CustomTheme.primary),
+                unselectedLabelColor: CustomTheme.black2,
+                unselectedLabelStyle:
+                    CustomTheme.subheadline.copyWith(color: CustomTheme.black2),
+              ),
+              child: DSTabBar(
+                controller: _tabController,
+                tabs: _tabBarList,
+                indicatorWeight: 0,
+                onTap: _handleTabBarTap,
               ),
             ),
           ),
@@ -132,7 +146,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       //     selectedItemColor: Theme.of(context).primaryColor,
       //     unselectedItemColor: Colors.black,
       //     items: tabBarList,
-      //     onTap: _handleBottomNavigationBarTap,
+      //     onTap: _handleTabBarTap,
       //   ),
       // ),
       // floatingActionButtonLocation: CustomFloatingActionButtonLocation(
@@ -187,8 +201,10 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   ///
-  void _handleBottomNavigationBarTap(int index) {
-    _tabController.animateTo(index);
+  void _handleTabBarTap(int index) {
+    if (index != _index) {
+      _index = index;
+    }
   }
 }
 
