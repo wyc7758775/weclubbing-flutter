@@ -62,10 +62,10 @@ class _ExtendedNestedScrollCoordinator extends _NestedScrollCoordinator {
   @override
   Iterable<_ExtendedNestedScrollPosition> get _innerPositions {
     if (_innerController.nestedPositions.length > 1 && onlyOneScrollInBody) {
-      final Iterable<_ExtendedNestedScrollPosition> actived = _innerController
+      final Iterable<_ExtendedNestedScrollPosition> active = _innerController
           .nestedPositions
-          .where((_ExtendedNestedScrollPosition element) => element.isActived);
-      if (actived.isEmpty) {
+          .where((_ExtendedNestedScrollPosition element) => element.isActive);
+      if (active.isEmpty) {
         for (final _ExtendedNestedScrollPosition scrollPosition
             in _innerController.nestedPositions) {
           // TODO(zhoumaotuo): throw exception even mounted is true
@@ -93,7 +93,7 @@ class _ExtendedNestedScrollCoordinator extends _NestedScrollCoordinator {
         return _innerController.nestedPositions;
       }
 
-      return actived;
+      return active;
     } else {
       return _innerController.nestedPositions;
     }
@@ -191,6 +191,7 @@ class _ExtendedNestedScrollController extends _NestedScrollController {
           initialScrollOffset: initialScrollOffset,
           debugLabel: debugLabel,
         );
+
   @override
   _ExtendedNestedScrollCoordinator get coordinator =>
       super.coordinator as _ExtendedNestedScrollCoordinator;
@@ -252,6 +253,7 @@ class _ExtendedNestedScrollPosition extends _NestedScrollPosition {
           coordinator: coordinator,
           initialPixels: initialPixels,
         );
+
   @override
   _ExtendedNestedScrollCoordinator get coordinator =>
       super.coordinator as _ExtendedNestedScrollCoordinator;
@@ -273,21 +275,22 @@ class _ExtendedNestedScrollPosition extends _NestedScrollPosition {
     return super.applyContentDimensions(minScrollExtent, maxScrollExtent);
   }
 
-  bool _isActived = false;
+  bool _isActive = false;
+
   @override
   Drag drag(DragStartDetails details, VoidCallback dragCancelCallback) {
     //print('drag--$debugLabel');
-    _isActived = true;
+    _isActive = true;
     return coordinator.drag(details, () {
       dragCancelCallback();
-      _isActived = false;
+      _isActive = false;
       //print('dragCancel--$debugLabel');
     });
   }
 
-  /// Whether is actived now
-  bool get isActived {
-    return _isActived;
+  /// Whether is active now
+  bool get isActive {
+    return _isActive;
   }
 }
 
@@ -317,8 +320,12 @@ class _ExtendedRenderSliverFillRemainingWithScrollable
 // I/flutter (14963): -5.684341886080802e-14
 // I/flutter (14963): -5.684341886080802e-14
 // I/flutter (14963): -5.684341886080802e-14
+///
 extension DoubleEx on double {
+  ///
   bool get notZero => abs() > precisionErrorTolerance;
+
+  ///
   bool get isZero => abs() < precisionErrorTolerance;
 }
 
@@ -330,6 +337,7 @@ class _ExtendedNestedInnerBallisticScrollActivity
       Simulation simulation,
       TickerProvider vsync)
       : super(coordinator, position, simulation, vsync);
+
   @override
   bool applyMoveTo(double value) {
     // https://github.com/flutter/flutter/pull/87801

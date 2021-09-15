@@ -9,15 +9,15 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 视频商品
-class HomeTagProductList extends StatefulWidget {
+class HomeTabProductList extends StatefulWidget {
   /// 构造
-  const HomeTagProductList({Key? key}) : super(key: key);
+  const HomeTabProductList({Key? key}) : super(key: key);
 
   @override
-  _HomeTagProductListState createState() => _HomeTagProductListState();
+  _HomeTabProductListState createState() => _HomeTabProductListState();
 }
 
-class _HomeTagProductListState extends State<HomeTagProductList>
+class _HomeTabProductListState extends State<HomeTabProductList>
     with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
@@ -28,25 +28,19 @@ class _HomeTagProductListState extends State<HomeTagProductList>
   Widget build(BuildContext context) {
     super.build(context);
     return Container(
-      margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        removeBottom: true,
-        child: DSList<HomeProductModel>.waterfallFlow(
-          primary: true,
-          refreshable: false,
-          waterfallFlowCrossAxisCount: 2,
-          waterfallFlowMainAxisSpacing: 10,
-          waterfallFlowCrossAxisSpacing: 10,
-          firstRefreshWidget: const SizedBox.shrink(),
-          dataToJson: (item) => item.toJson(),
-          dataFromJson: (item) => HomeProductModel().fromJson(item),
-          requestNetworkData: _controller.getProductListByPageIndex,
-          frameRenderingPlaceholderBuilder: _placeholderBuilder,
-          itemBuilder: _itemBuilder,
-        ),
+      child: DSList<HomeProductModel>.waterfallFlow(
+        primary: true,
+        refreshable: false,
+        waterfallFlowCrossAxisCount: 2,
+        waterfallFlowMainAxisSpacing: 10,
+        waterfallFlowCrossAxisSpacing: 10,
+        firstRefreshWidget: const SizedBox.shrink(),
+        dataToJson: (item) => item.toJson(),
+        dataFromJson: (item) => HomeProductModel().fromJson(item),
+        requestNetworkData: _controller.getProductListByPageIndex,
+        frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        itemBuilder: _itemBuilder,
       ),
     );
   }

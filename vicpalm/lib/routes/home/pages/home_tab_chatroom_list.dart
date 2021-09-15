@@ -25,25 +25,19 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
   Widget build(BuildContext context) {
     super.build(context);
     return Container(
-      margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        removeBottom: true,
-        child: DSList<GetChatroomListResponseData>.grid(
-          primary: true,
-          refreshable: false,
-          gridCrossAxisCount: 2,
-          gridCrossAxisSpacing: 6,
-          gridMainAxisSpacing: 10,
-          firstRefreshWidget: const SizedBox.shrink(),
-          dataToJson: (item) => item.toJson(),
-          dataFromJson: (item) => GetChatroomListResponseData().fromJson(item),
-          requestNetworkData: _controller.getChatroomListByPageIndex,
-          frameRenderingPlaceholderBuilder: _placeholderBuilder,
-          itemBuilder: _itemBuilder,
-        ),
+      child: DSList<GetChatroomListResponseData>.grid(
+        primary: true,
+        refreshable: false,
+        gridCrossAxisCount: 2,
+        gridCrossAxisSpacing: 6,
+        gridMainAxisSpacing: 10,
+        firstRefreshWidget: const SizedBox.shrink(),
+        dataToJson: (item) => item.toJson(),
+        dataFromJson: (item) => GetChatroomListResponseData().fromJson(item),
+        requestNetworkData: _controller.getChatroomListByPageIndex,
+        frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        itemBuilder: _itemBuilder,
       ),
     );
   }

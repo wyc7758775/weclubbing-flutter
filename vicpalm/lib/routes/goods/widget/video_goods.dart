@@ -72,13 +72,17 @@ class VideoGoodsView extends StatelessWidget {
                   borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(12),
                       topRight: Radius.circular(12)),
-                  child: Hero(
-                    tag: goodsImage!,
-                    child: DSImage.network(
-                      goodsImage ?? "",
-                      fit: BoxFit.cover,
-                    ),
+                  child: DSImage.network(
+                    goodsImage ?? "",
+                    fit: BoxFit.cover,
                   ),
+                  // Hero(
+                  //   tag: goodsImage!,
+                  //   child: DSImage.network(
+                  //     goodsImage ?? "",
+                  //     fit: BoxFit.cover,
+                  //   ),
+                  // ),
                 ),
               ))
             ],

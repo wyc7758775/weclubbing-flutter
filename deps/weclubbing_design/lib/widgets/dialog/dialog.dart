@@ -22,6 +22,7 @@ class DSDialog extends StatelessWidget {
     String? titleText,
     String? messageText,
     String? labelText,
+    Widget? contentWidget,
     String cancelText = '取消',
     String confirmText = '确定',
     VoidCallback? onCancel,
@@ -68,6 +69,7 @@ class DSDialog extends StatelessWidget {
           titleText: titleText,
           messageText: messageText,
           labelText: labelText,
+          contentWidget: contentWidget,
           cancelText: cancelText,
           confirmText: confirmText,
           onCancel: _onCancel,
@@ -140,6 +142,7 @@ class DSDialog extends StatelessWidget {
     this.titleText,
     this.messageText,
     this.labelText,
+    this.contentWidget,
     this.cancelText = '取消',
     this.confirmText = '确定',
     this.onCancel,
@@ -161,6 +164,9 @@ class DSDialog extends StatelessWidget {
 
   /// 说明文本文本
   final String? labelText;
+
+  /// 内容组件
+  final Widget? contentWidget;
 
   /// 取消按钮文本
   final String cancelText;
@@ -196,7 +202,8 @@ class DSDialog extends StatelessWidget {
   final DSDividerThemeData? dividerThemeData;
 
   /// 是否含有内容
-  bool get hasContent => messageText != null || labelText != null;
+  bool get hasContent =>
+      messageText != null || labelText != null || contentWidget != null;
 
   @override
   Widget build(BuildContext context) {
@@ -289,6 +296,7 @@ class DSDialog extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      if (contentWidget != null) contentWidget!,
                       if (messageText != null)
                         DSText(
                           data: messageText,
