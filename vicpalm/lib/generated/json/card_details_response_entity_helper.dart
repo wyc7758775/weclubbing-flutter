@@ -60,13 +60,13 @@ cardInfoResponseDataFromJson(
     data.phone = json['phone'].toString();
   }
   if (json['email'] != null) {
-    data.email = json['email'];
+    data.email = json['email'].toString();
   }
   if (json['addr'] != null) {
     data.addr = json['addr'].toString();
   }
   if (json['sex'] != null) {
-    data.sex = json['sex'];
+    data.sex = json['sex'].toString();
   }
   if (json['headimg'] != null) {
     data.headimg = json['headimg'].toString();
