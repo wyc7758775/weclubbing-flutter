@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/merchant_news_service.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 /// 控制器
 class MerchantNewsController extends GetxController with MerchantNewService {
@@ -34,4 +35,9 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   Future<void> editType({required String id, required String typeName}) async {
     editNewsType(id: id, typeName: typeName);
   }
+
+  /// 企业展示列表
+  Future<void> getMerchantNewsList(
+      {required int pageIndex,
+      required EasyRefreshController controller}) async {}
 }
