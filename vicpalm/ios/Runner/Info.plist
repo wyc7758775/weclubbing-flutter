@@ -35,6 +35,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>LSApplicationCategoryType</key>
+	<string></string>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>是否允许打开媒体库？需要您的允许才能选择系统里的媒体文件，为您提供视频上传，文件上传等功能。</string>
 	<key>NSCameraUsageDescription</key>
