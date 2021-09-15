@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
@@ -16,7 +15,7 @@ class OtherCardDetailsController extends GetxController with CardService {
   // final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   /// 路由参数
-  final info = (Get.arguments as GetMyCardResponseData).obs;
+  final info = (Get.arguments as Map<String, dynamic>).obs;
 
   /// 其他名片详情
   final _otherCardDetails = CardDetailsResponseEntity().obs;
@@ -64,21 +63,23 @@ class OtherCardDetailsController extends GetxController with CardService {
   }
 
   /// 获取名片详情
-  Future<void> getCardDetails() async {
-    if (info.value.id == null) {
-      return;
+  Future<CardDetailsResponseEntity?> getCardDetails() async {
+    if (info["params"].id == null) {
+      return null;
     }
-    try {
-      final result = await getOtherCardInfo(id: info.value.id!);
 
-      if (info.value.merchantCode != null) {
+    try {
+      final result = await getOtherCardInfo(id: info["params"].id.toString());
+
+      if (info["params"].merchantCode != null) {
         await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
-          storeCode: info.value.merchantCode,
+          storeCode: info["params"].merchantCode.toString(),
         );
       }
 
       if (result != null) {
         _otherCardDetails(result);
+        return result;
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -92,7 +93,12 @@ class OtherCardDetailsController extends GetxController with CardService {
   /// 获取名片商城商品
   Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
       getCardMallGoodsLists(int index) async {
-    if (info.value.merchantCode == null) {
+    CardInfoResponseData itemData = CardInfoResponseData();
+    if (info["params"] != null) {
+      itemData = info["params"] as CardInfoResponseData;
+    }
+
+    if (itemData.merchantCode == null) {
       DSToast.show(text: '商品id为空!');
       return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
         success: false,
@@ -101,7 +107,7 @@ class OtherCardDetailsController extends GetxController with CardService {
 
     try {
       final result = await getCardMallGoodsList(
-        storeCode: info.value.merchantCode!,
+        storeCode: itemData.merchantCode!,
         page: index.toString(),
       );
 

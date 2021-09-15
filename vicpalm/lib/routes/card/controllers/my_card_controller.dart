@@ -1,8 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -20,12 +20,12 @@ class MyCardController extends GetxController with CardService {
   final _myCardRepository = MyCardRepository();
 
   /// 名片列表DSList控制器
-  final getMyCardDsListController = DSListController<GetMyCardResponseData>();
+  final getMyCardDsListController = DSListController<CardInfoResponseData>();
 
-  final _cardDataList = <GetMyCardResponseData>[].obs;
+  final _cardDataList = <CardInfoResponseData>[].obs;
 
   ///
-  List<GetMyCardResponseData> get cardDataList => _cardDataList;
+  List<CardInfoResponseData> get cardDataList => _cardDataList;
 
   /// 翻页状态  0,正在加载,1,加载完毕,2,没有数据
   final _loadingState = 0.obs;
@@ -189,19 +189,31 @@ class MyCardController extends GetxController with CardService {
   }
 
   /// 跳转到名片详情
-  void jumpCardDetails({GetMyCardResponseData? item}) {
+  void jumpCardDetails({CardInfoResponseData? item}) {
     switch (item?.styleType) {
       case "business":
-        Get.toNamed<dynamic>(CardPageKeys.business, arguments: item);
+        Get.toNamed<dynamic>(
+          CardPageKeys.business,
+          arguments: {"type": "card", "params": item},
+        );
         break;
       case "festival":
-        Get.toNamed<dynamic>(CardPageKeys.festival, arguments: item);
+        Get.toNamed<dynamic>(
+          CardPageKeys.festival,
+          arguments: {"type": "card", "params": item},
+        );
         break;
       case "video":
-        Get.toNamed<dynamic>(CardPageKeys.video, arguments: item);
+        Get.toNamed<dynamic>(
+          CardPageKeys.video,
+          arguments: {"type": "card", "params": item},
+        );
         break;
       case "placard":
-        Get.toNamed<dynamic>(CardPageKeys.placard, arguments: item);
+        Get.toNamed<dynamic>(
+          CardPageKeys.placard,
+          arguments: {"type": "card", "params": item},
+        );
         break;
       default:
     }
@@ -226,7 +238,7 @@ class MyCardController extends GetxController with CardService {
   }
 
   /// 获取名片列表
-  Future<DSListRequestNetworkResult<GetMyCardResponseData>> getMyCards(
+  Future<DSListRequestNetworkResult<CardInfoResponseData>> getMyCards(
     int index,
   ) async {
     const int limit = 20;
@@ -273,7 +285,7 @@ class MyCardController extends GetxController with CardService {
 
       _cardDataList.addAll(result);
 
-      return DSListRequestNetworkResult<GetMyCardResponseData>(data: result);
+      return DSListRequestNetworkResult<CardInfoResponseData>(data: result);
     } catch (error, stackTrace) {
       Logger().debug(
         'getMyCards',
@@ -282,7 +294,7 @@ class MyCardController extends GetxController with CardService {
       );
     }
 
-    return DSListRequestNetworkResult<GetMyCardResponseData>(
+    return DSListRequestNetworkResult<CardInfoResponseData>(
       noMore: true,
     );
   }

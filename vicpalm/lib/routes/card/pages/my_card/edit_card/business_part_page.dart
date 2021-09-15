@@ -63,6 +63,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
 
         // _businessPartController.filePath = data.path!;
         _businessPartController.fileData = data;
+        _editCardController.voiceResources = data;
         // print("onStop  时长 " + data.audioTimeLength.toString());
       } else if (data.msg == "onStart") {
         print("onStart --");
@@ -112,8 +113,6 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
       //     overlayEntry.markNeedsBuild();
       //   }
       // });
-
-      // print("振幅大小   " + voiceData.toString() + "  ");
     });
   }
 
@@ -163,8 +162,10 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                   )
                 else
                   Container(),
-                if (_businessPartController.fileData.path != null &&
-                    _businessPartController.fileData.audioTimeLength != 0)
+                if ((_businessPartController.fileData.path != null &&
+                        _businessPartController.fileData.audioTimeLength !=
+                            0) ||
+                    _editCardController.voiceUrl.isNotEmpty)
                   Row(
                     children: [
                       Padding(
@@ -175,7 +176,18 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                               recordPlugin.stopPlay();
                               _businessPartController.isPlay = false;
                             } else {
-                              recordPlugin.play();
+                              if (_editCardController.voiceUrl.isNotEmpty) {
+                                recordPlugin.playByPath(
+                                  _editCardController.voiceUrl,
+                                  "url",
+                                );
+                              } else {
+                                recordPlugin.playByPath(
+                                  _editCardController.voiceResources.path ?? "",
+                                  "file",
+                                );
+                              }
+                              // recordPlugin.play();
                               _businessPartController.isPlay = true;
                             }
                           },
@@ -188,16 +200,23 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                               ),
                               child: Row(
                                 children: [
+                                  /// 播放效果
                                   PlayVoiceLoading(
                                     isPlays: _businessPartController.isPlay,
                                     size: const Size(15, 15),
                                   ),
+                                  // DSText(
+                                  //   data: "${_editCardController.voiceUrl}",
+                                  // ),
                                   Padding(
                                     padding: const EdgeInsets.only(left: 5),
                                     child: DSText(
-                                      data: _businessPartController
-                                          .fileData.audioTimeLength!
-                                          .toStringAsFixed(1),
+                                      data: _editCardController
+                                              .voiceUrl.isNotEmpty
+                                          ? '网络链接'
+                                          : _businessPartController
+                                              .fileData.audioTimeLength!
+                                              .toStringAsFixed(1),
                                     ),
                                   ),
                                 ],
@@ -209,6 +228,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                       DSTouchable(
                         onPress: () {
                           _businessPartController.fileData = RecordResponse();
+                          _editCardController.voiceResources = RecordResponse();
+                          _editCardController.voiceUrl = "";
                         },
                         child: DSText(
                           data: "重新录音",
@@ -449,8 +470,15 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                 itemContentSpacer: 10,
               ),
             ),
-            onRemove: (value, item) {},
-            onChangeItem: (value, index) {},
+            onRemove: (value, item) {
+              _editCardController.videoUrl = "";
+            },
+            onChangeItem: (value, index) {
+              if (value.url != null) {
+                _editCardController.videoUrl = value.url!;
+                print('print 15:50: ${value.url}');
+              }
+            },
           ),
           Obx(
             () => DSFieldTheme(
@@ -465,9 +493,9 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                 type: DSFieldType.area,
                 maxLength: 140,
                 showMax: true,
-                value: _editCardController.videoIntroduction,
+                value: _editCardController.videoDesc,
                 change: (value) {
-                  _editCardController.videoIntroduction = value;
+                  _editCardController.videoDesc = value;
                 },
               ),
             ),
@@ -697,7 +725,18 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
               ),
             ),
             onRemove: (value, item) {},
-            onChangeItem: (value, index) {},
+            onChangeItem: (value, index) {
+              // print('print 15:58: ${value}');
+            },
+            onChangeSuccess: (itemList) {
+              final List<String> imgList = [];
+              itemList.asMap().keys.map((index) {
+                if ((itemList[index].url ?? "").isNotEmpty) {
+                  imgList.add(itemList[index].url!);
+                }
+              }).toList();
+              _editCardController.albumUrlList = imgList;
+            },
           ),
         ],
       ),
