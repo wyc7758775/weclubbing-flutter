@@ -10,7 +10,7 @@ getProductListResponseDataFromJson(GetProductListResponseData data, Map<String, 
 				: json['count'].toInt();
 	}
 	if (json['list'] != null) {
-		data.xList = (json['list'] as List).map((v) => GetProductListResponseDataList().fromJson(v)).toList();
+		data.xList = (json['list'] as List).map((v) => HomeProductModel().fromJson(v)).toList();
 	}
 	if (json['index'] != null) {
 		data.index = json['index'] is String
@@ -65,7 +65,7 @@ Map<String, dynamic> getProductListResponseDataToJson(GetProductListResponseData
 	return data;
 }
 
-getProductListResponseDataListFromJson(GetProductListResponseDataList data, Map<String, dynamic> json) {
+homeProductModelFromJson(HomeProductModel data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
 		data.id = json['id'] is String
 				? int.tryParse(json['id'])
@@ -231,7 +231,7 @@ getProductListResponseDataListFromJson(GetProductListResponseDataList data, Map<
 	return data;
 }
 
-Map<String, dynamic> getProductListResponseDataListToJson(GetProductListResponseDataList entity) {
+Map<String, dynamic> homeProductModelToJson(HomeProductModel entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['id'] = entity.id;
 	data['code'] = entity.code;

@@ -94,21 +94,32 @@ mixin HomeService {
   Future<ApiClientResult<GetProductListResponseData>> getProductList(
       {GetProductListRequestEntity? request}) async {
     final _getProductListRequest = GetProductListRequestEntity().merge(request);
-    return _homeRepository.getProductList(
-      _getProductListRequest.pageIndex,
-      _getProductListRequest.pageLimit,
-      _getProductListRequest.productTypeCode,
-      _getProductListRequest.addressType,
-      _getProductListRequest.sortType,
-      _getProductListRequest.sortOrder,
-      _getProductListRequest.tagCodes,
-      _getProductListRequest.lng,
-      _getProductListRequest.lat,
-      _getProductListRequest.typeCodes,
-      _getProductListRequest.excludedProductTypeCodes,
-      _getProductListRequest.hidden,
-      _getProductListRequest.locationCityId,
-    );
+    ApiClientResult<GetProductListResponseData> _data =
+        const ApiClientResult<GetProductListResponseData>();
+    try {
+      _data = await _homeRepository.getProductList(
+        _getProductListRequest.pageIndex,
+        _getProductListRequest.pageLimit,
+        _getProductListRequest.productTypeCode,
+        _getProductListRequest.addressType,
+        _getProductListRequest.sortType,
+        _getProductListRequest.sortOrder,
+        _getProductListRequest.tagCodes,
+        _getProductListRequest.lng,
+        _getProductListRequest.lat,
+        _getProductListRequest.typeCodes,
+        _getProductListRequest.excludedProductTypeCodes,
+        _getProductListRequest.hidden,
+        _getProductListRequest.locationCityId,
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getProductList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _data;
   }
 
   /// 获取首页直播间列表
@@ -116,15 +127,26 @@ mixin HomeService {
       {GetChatroomListRequestEntity? request}) async {
     final _getChatroomListRequest =
         GetChatroomListRequestEntity().merge(request);
-    return _homeRepository.getChatroomList(
-      _getChatroomListRequest.type,
-      _getChatroomListRequest.tagCode,
-      _getChatroomListRequest.skip,
-      _getChatroomListRequest.limit,
-      _getChatroomListRequest.orderBy,
-      _getChatroomListRequest.lng,
-      _getChatroomListRequest.lat,
-      _getChatroomListRequest.firstTime,
-    );
+    ApiClientResult<List<GetChatroomListResponseData>> _data =
+        const ApiClientResult<List<GetChatroomListResponseData>>();
+    try {
+      _data = await _homeRepository.getChatroomList(
+        _getChatroomListRequest.type,
+        _getChatroomListRequest.tagCode,
+        _getChatroomListRequest.skip,
+        _getChatroomListRequest.limit,
+        _getChatroomListRequest.orderBy,
+        _getChatroomListRequest.lng,
+        _getChatroomListRequest.lat,
+        _getChatroomListRequest.firstTime,
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getChatroomList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _data;
   }
 }

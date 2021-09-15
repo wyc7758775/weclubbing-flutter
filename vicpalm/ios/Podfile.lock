@@ -232,7 +232,7 @@ SPEC CHECKSUMS:
   connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   fl_umeng: 7aff15240546f4c7425aea9bc2c8edee8be5544d
-  Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
+  Flutter: 50d75fe2f02b26cc09d224853bb45737f8b3214a
   flutter_aliplayer: ceb07021f2af6498550bd2726d1e1bfeda36627a
   flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
   fluwx: c64c2b84b965279aaa251a80b5b6a1cd0ef7bd45
@@ -241,7 +241,7 @@ SPEC CHECKSUMS:
   HyphenateChat: dc9bedc84c610b9031c86a36b3231604d01026b4
   im_flutter_sdk: 5c18ea8a555c109660c3f172e3df0cb3d13fea2f
   image_picker: e06f7a68f000bd36f552c1847e33cda96ed31f1f
-  integration_test: 6eb66a19f7104200dcfdd62bc0077e1b09686e4f
+  integration_test: 7db6d89f336f671dcbc7563ee27a5b08f6f8aee1
   MJExtension: 01704cca2b60a214c10761b6491eab74069d68a9
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce

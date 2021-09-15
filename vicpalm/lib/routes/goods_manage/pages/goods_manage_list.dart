@@ -11,8 +11,6 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/tab_view/tab_view.dart';
-import 'package:weclubbing_design/widgets/tab_view/tab_view_item.dart';
 
 /// 商品列表
 class GoodsManageList extends StatefulWidget {
@@ -35,21 +33,21 @@ class _GoodsManageListState extends State<GoodsManageList>
   final _goodsManageController = Get.put(GoodsManageController());
 
   static const _tabs1 = [
-    DSTabViewItem(
+    DSTabBarTab(
       text: '水产品',
-      textStyle: TextStyle(color: Colors.white, fontSize: 13),
+      // textStyle: TextStyle(color: Colors.white, fontSize: 13),
     ),
-    DSTabViewItem(
+    DSTabBarTab(
       text: '智能科技',
-      textStyle: TextStyle(color: Colors.black, fontSize: 13),
+      // textStyle: TextStyle(color: Colors.black, fontSize: 13),
     ),
-    DSTabViewItem(
+    DSTabBarTab(
       text: '智能科技',
-      textStyle: TextStyle(color: Colors.black, fontSize: 13),
+      // textStyle: TextStyle(color: Colors.black, fontSize: 13),
     ),
-    DSTabViewItem(
+    DSTabBarTab(
       text: '其他',
-      textStyle: TextStyle(color: Colors.black, fontSize: 13),
+      // textStyle: TextStyle(color: Colors.black, fontSize: 13),
     ),
   ];
 
@@ -137,16 +135,16 @@ class _GoodsManageListState extends State<GoodsManageList>
   Widget _buildGoodsTypeTag() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: DSTabView(
+      child: DSTabBar(
         controller: _tabController,
-        scroll: true,
-        indicatorHeight: 28,
-        bubble: true,
-        // rightText: '更多',
-        rightOnPress: () {
-          // print('右侧被点击');
-        },
-        children: _tabs1,
+        isScrollable: true,
+        // indicatorHeight: 28,
+        // bubble: true,
+        // // rightText: '更多',
+        // rightOnPress: () {
+        //   // print('右侧被点击');
+        // },
+        tabs: _tabs1,
       ),
     );
   }

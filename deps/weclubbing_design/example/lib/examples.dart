@@ -212,12 +212,8 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetSidebarExample,
   ),
   ExampleModel(
-    'TabView 标签页',
-    DesignWidgetExamplePageKeys.designWidgetTabViewExample,
-  ),
-  ExampleModel(
-    'TabBar 标签栏',
-    DesignWidgetExamplePageKeys.designWidgetTabBarExample,
+    'Tabs 标签页',
+    DesignWidgetExamplePageKeys.designWidgetTabsExample,
   ),
   // ExampleModel(
   //   'TreeSelect 分类选择',

@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/merchant_news_repository.dart';
@@ -86,5 +89,62 @@ mixin MerchantNewService {
       Logger().debug("message", error: e);
     }
     return TagResponse();
+  }
+
+  ///  获取商品列表
+  Future<GoodsManageReponseData> getStorePage({
+    int? pageIndex,
+    int? pageLimit,
+  }) async {
+    try {
+      if (_userInfo.userInfo.merchantCode != null) {
+        final _result = await _merchantNewsRepository.getStorePage(
+          pageIndex: pageIndex ?? 0,
+          pageLimit: pageLimit ?? 10,
+          statuses: json.encode([1]),
+          storeCode: _userInfo.userInfo.merchantCode!,
+          productStatus: json.encode([1]),
+          excludedTypeCodes: json.encode(["inreward"]),
+        );
+        if (_result.result && _result.data != null) {
+          return _result.data!;
+        }
+      }
+    } catch (e) {
+      Logger().debug("getStorePage", error: e);
+    }
+    return GoodsManageReponseData();
+  }
+
+  ///  发布动态
+  Future<void> addNews({
+    required String type,
+    required String typeName,
+    required String description,
+    List? jsonMap,
+    int? clerk,
+    List<String>? evenList,
+    String? syncToBranch,
+  }) async {
+    try {
+      if (_userInfo.userInfo.merchantCode != null) {
+        final _result = await _merchantNewsRepository.addNews(
+          type: type,
+          typeName: typeName,
+          description: description,
+          clerk: clerk ?? 1,
+          merchantCode: _userInfo.userInfo.merchantCode!,
+          json: json.encode(jsonMap ?? <Map<String, String>>[]),
+          eventList: json.encode(evenList ?? <String>[]),
+          syncToBranch: syncToBranch,
+        );
+
+        if (_result.result && _result.data != null) {
+          // return _result.data!;
+        }
+      }
+    } catch (e) {
+      Logger().debug("addNews", error: e);
+    }
   }
 }
