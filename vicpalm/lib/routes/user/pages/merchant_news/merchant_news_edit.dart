@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 企业动态发布
@@ -27,7 +28,15 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
 
   final _controller = Get.put(MerchantNewsController());
 
+  late AliyunOssUploaderController aliYunController;
+
   TabController? tabController;
+
+  ///  图片、视频列表
+  final uploaderList = <AliyunOssUploaderItem>[];
+
+  ///  3D内容
+  final threeDList = <AliyunOssUploaderItem>[];
 
   /// 是否展示名片
   final isShowCard = true.obs;
@@ -42,6 +51,12 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   void initState() {
     // TODO: implement initState
     super.initState();
+    aliYunController = AliyunOssUploaderController(
+      pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
+        requestType: RequestType.image,
+        specialPickerType: SpecialPickerType.wechatMoment,
+      ),
+    );
     getTabList();
   }
 
@@ -210,6 +225,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
           height: 12,
         ),
         AliyunOssUploader(
+          controller: aliYunController,
           props: DSUploaderProps(
               gutter: 0,
               columnNum: 3,
@@ -250,7 +266,10 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
               ),
               gridThemeData: const DSGridThemeData(itemHeight: 70)),
           onChangeSuccess: (value) {
-            if (value.isNotEmpty) {}
+            if (value.isNotEmpty) {
+              uploaderList.clear();
+              uploaderList.addAll(value);
+            }
           },
         )
       ],
@@ -318,7 +337,10 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                 itemColor: DSColors.white,
               )),
           onChangeSuccess: (value) {
-            if (value.isNotEmpty) {}
+            if (value.isNotEmpty) {
+              threeDList.clear();
+              threeDList.addAll(value);
+            }
           },
         )
       ],
@@ -472,15 +494,24 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   }
 
   void submit() {
-    // _controller.addNews(type: type, typeName: typeName, description: description)
     String type = '';
     String typeName = '';
+    String description = message.text.trim();
     for (final list in tabList) {
       if (list.isSelect!) {
         type = list.type!;
         typeName = list.typeName!;
       }
     }
+    _controller.publishNews(
+      type: type,
+      typeName: typeName,
+      description: description,
+      uploaderList: uploaderList,
+      threeDList: threeDList,
+      clerk: isShowCard.value ? 1 : 0,
+      syncToBranch: isShowShop.value.toString(),
+    );
   }
 
   void typeEdit() {

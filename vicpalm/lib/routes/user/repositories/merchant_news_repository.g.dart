@@ -168,6 +168,38 @@ class _MerchantNewsApis implements MerchantNewsApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<ConvertImage>> convertImageInfo(
+      {required srcUri}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'srcUri': srcUri};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<ConvertImage>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/convert/image/info',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<ConvertImage>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<bool>> scanImageFlag(
+      {required imageUrl, required lv}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'imageUrl': imageUrl, r'lv': lv};
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<bool>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/aliyun/scanImageFlag',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<bool>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
