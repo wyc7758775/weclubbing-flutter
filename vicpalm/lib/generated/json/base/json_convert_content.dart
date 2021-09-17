@@ -189,6 +189,8 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_
 import 'package:com_weclubbing_vicpalm/generated/json/member_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/wb_get_merchant_clerk_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/convert_image.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/convert_image_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_promoter_relation_merchant_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/benchmark_entity.dart';
@@ -823,6 +825,8 @@ class JsonConvert<T> {
 				return memberListModelListFromJson(data as MemberListModelList, json) as T;
 			case WbGetMerchantClerkListResponseData:
 				return wbGetMerchantClerkListResponseDataFromJson(data as WbGetMerchantClerkListResponseData, json) as T;
+			case ConvertImage:
+				return convertImageFromJson(data as ConvertImage, json) as T;
 			case GetPromoterRelationMerchantListResponseEntity:
 				return getPromoterRelationMerchantListResponseEntityFromJson(data as GetPromoterRelationMerchantListResponseEntity, json) as T;
 			case GetPromoterRelationMerchantListResponseData:
@@ -1468,6 +1472,8 @@ class JsonConvert<T> {
 				return memberListModelListToJson(data as MemberListModelList);
 			case WbGetMerchantClerkListResponseData:
 				return wbGetMerchantClerkListResponseDataToJson(data as WbGetMerchantClerkListResponseData);
+			case ConvertImage:
+				return convertImageToJson(data as ConvertImage);
 			case GetPromoterRelationMerchantListResponseEntity:
 				return getPromoterRelationMerchantListResponseEntityToJson(data as GetPromoterRelationMerchantListResponseEntity);
 			case GetPromoterRelationMerchantListResponseData:
@@ -2409,6 +2415,9 @@ class JsonConvert<T> {
 		}
 		if(type == (WbGetMerchantClerkListResponseData).toString()){
 			return WbGetMerchantClerkListResponseData().fromJson(json);
+		}
+		if(type == (ConvertImage).toString()){
+			return ConvertImage().fromJson(json);
 		}
 		if(type == (GetPromoterRelationMerchantListResponseEntity).toString()){
 			return GetPromoterRelationMerchantListResponseEntity().fromJson(json);
@@ -3375,6 +3384,9 @@ class JsonConvert<T> {
 		}
 		if(<WbGetMerchantClerkListResponseData>[] is M){
 			return data.map<WbGetMerchantClerkListResponseData>((e) => WbGetMerchantClerkListResponseData().fromJson(e)).toList() as M;
+		}
+		if(<ConvertImage>[] is M){
+			return data.map<ConvertImage>((e) => ConvertImage().fromJson(e)).toList() as M;
 		}
 		if(<GetPromoterRelationMerchantListResponseEntity>[] is M){
 			return data.map<GetPromoterRelationMerchantListResponseEntity>((e) => GetPromoterRelationMerchantListResponseEntity().fromJson(e)).toList() as M;
