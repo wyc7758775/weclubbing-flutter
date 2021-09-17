@@ -396,7 +396,7 @@ class HttpControl {
             // 排序
             final queryParametersSortedKeys = options.queryParameters.keys
                 .toList()
-                  ..sort((a, b) => a.compareTo(b));
+              ..sort((a, b) => a.compareTo(b));
             final finalQueryParameters = <String, dynamic>{};
             String digestString = '';
             for (final key in queryParametersSortedKeys) {
@@ -438,7 +438,7 @@ class HttpControl {
         ) {
           log("\n================================= 响应数据开始 =================================");
           log("code = ${response.statusCode}");
-          log("data = ${response.data}");
+          log("data = ${json.encode(response.data)}");
           log("================================= 响应数据结束 =================================\n");
           return handler.next(response);
         },

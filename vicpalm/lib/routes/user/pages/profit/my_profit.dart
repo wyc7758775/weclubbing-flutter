@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -42,12 +44,19 @@ class _MyProfitState extends State<MyProfit> {
     super.initState();
 
     Future.delayed(Duration.zero, () {
-      refresh();
+      // refresh();
+
+      HttpControl.getInstance().get<Map>("/remote/oss/sts",
+          success: (dynamic value) {
+        print(value);
+      });
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    Alert.show(view: TextField());
+
     return PageWidget(
       titleLabel: "我的收益",
       body: EasyRefresh(
