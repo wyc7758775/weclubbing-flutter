@@ -301,11 +301,11 @@ class _DSTabBarState extends State<DSTabBar> {
     } else if (value < index) {
       offset = leadingPosition == null
           ? middlePosition
-          : lerpDouble(middlePosition, leadingPosition, index - value);
+          : ui.lerpDouble(middlePosition, leadingPosition, index - value);
     } else {
       offset = trailingPosition == null
           ? middlePosition
-          : lerpDouble(middlePosition, trailingPosition, value - index);
+          : ui.lerpDouble(middlePosition, trailingPosition, value - index);
     }
 
     _scrollController!.jumpTo(offset!);

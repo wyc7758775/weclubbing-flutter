@@ -1,4 +1,5 @@
-import 'dart:ui';
+import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -12,6 +13,8 @@ import '../text/text.dart';
 import '../touchable/touchable.dart';
 
 part 'tab_bar.dart';
+
+part 'tab_bar_box_indicator.dart';
 
 part 'tab_bar_bubble_indicator.dart';
 

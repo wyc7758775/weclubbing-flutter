@@ -269,13 +269,23 @@ class _HomeTabPageState extends State<HomeTabPage>
       margin: const EdgeInsets.only(bottom: 12),
       child: DSTabBar(
         controller: _tabController,
-        indicator: const DSTabBarLineIndicator(
-          insets: EdgeInsets.only(bottom: 8),
-          borderSide: BorderSide(
-            width: 10.0,
-            color: Color(0x802E6DFF),
+        indicator: DSTabBarBoxIndicator(
+          margin: const EdgeInsets.only(bottom: 4),
+          borderSide: const BorderSide(width: 10.0),
+          size: 50,
+          boxShadow: [
+            BoxShadow(
+              color: DSColors.color_7EA4FC.withOpacity(0.6),
+              offset: const Offset(0, 2),
+              blurRadius: 4,
+            ),
+          ],
+          gradient: LinearGradient(
+            colors: [
+              DSColors.color_5ABDFF,
+              DSColors.color_5ABDFF.withOpacity(0.4),
+            ],
           ),
-          size: 48,
         ),
         tabs: const [
           DSTabBarTab(text: '商品列表'),

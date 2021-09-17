@@ -55,6 +55,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/study_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_settlement_sum_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_product_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_product_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/agent_details_data_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
@@ -117,6 +119,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity
 import 'package:com_weclubbing_vicpalm/generated/json/feright_ebtity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_chart_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_details_chart_entity_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_video_plaza_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
@@ -415,6 +419,14 @@ class JsonConvert<T> {
 				return studyResponseDataListCreatedTimeFromJson(data as StudyResponseDataListCreatedTime, json) as T;
 			case GetSettlementSumResponseData:
 				return getSettlementSumResponseDataFromJson(data as GetSettlementSumResponseData, json) as T;
+			case GetRecommendProductListResponseData:
+				return getRecommendProductListResponseDataFromJson(data as GetRecommendProductListResponseData, json) as T;
+			case GetRecommendProductListItem:
+				return getRecommendProductListItemFromJson(data as GetRecommendProductListItem, json) as T;
+			case GetRecommendProductListItemProduct:
+				return getRecommendProductListItemProductFromJson(data as GetRecommendProductListItemProduct, json) as T;
+			case GetRecommendProductListItemMerchant:
+				return getRecommendProductListItemMerchantFromJson(data as GetRecommendProductListItemMerchant, json) as T;
 			case AgentDetailsDataEntity:
 				return agentDetailsDataEntityFromJson(data as AgentDetailsDataEntity, json) as T;
 			case AgentDetailsDataIncomelist7:
@@ -621,6 +633,14 @@ class JsonConvert<T> {
 				return customerDetailsChartEntityCustomerPayListFromJson(data as CustomerDetailsChartEntityCustomerPayList, json) as T;
 			case CustomerDetailsChartEntityShareList:
 				return customerDetailsChartEntityShareListFromJson(data as CustomerDetailsChartEntityShareList, json) as T;
+			case GetVideoPlazaListResponseData:
+				return getVideoPlazaListResponseDataFromJson(data as GetVideoPlazaListResponseData, json) as T;
+			case GetVideoPlazaListItem:
+				return getVideoPlazaListItemFromJson(data as GetVideoPlazaListItem, json) as T;
+			case GetVideoPlazaListItemJsonUrlItem:
+				return getVideoPlazaListItemJsonUrlItemFromJson(data as GetVideoPlazaListItemJsonUrlItem, json) as T;
+			case GetVideoPlazaListItemOrderEvent:
+				return getVideoPlazaListItemOrderEventFromJson(data as GetVideoPlazaListItemOrderEvent, json) as T;
 			case OrderListResponseEntity:
 				return orderListResponseEntityFromJson(data as OrderListResponseEntity, json) as T;
 			case GetGoodsSpecListResponseData:
@@ -1044,6 +1064,14 @@ class JsonConvert<T> {
 				return studyResponseDataListCreatedTimeToJson(data as StudyResponseDataListCreatedTime);
 			case GetSettlementSumResponseData:
 				return getSettlementSumResponseDataToJson(data as GetSettlementSumResponseData);
+			case GetRecommendProductListResponseData:
+				return getRecommendProductListResponseDataToJson(data as GetRecommendProductListResponseData);
+			case GetRecommendProductListItem:
+				return getRecommendProductListItemToJson(data as GetRecommendProductListItem);
+			case GetRecommendProductListItemProduct:
+				return getRecommendProductListItemProductToJson(data as GetRecommendProductListItemProduct);
+			case GetRecommendProductListItemMerchant:
+				return getRecommendProductListItemMerchantToJson(data as GetRecommendProductListItemMerchant);
 			case AgentDetailsDataEntity:
 				return agentDetailsDataEntityToJson(data as AgentDetailsDataEntity);
 			case AgentDetailsDataIncomelist7:
@@ -1250,6 +1278,14 @@ class JsonConvert<T> {
 				return customerDetailsChartEntityCustomerPayListToJson(data as CustomerDetailsChartEntityCustomerPayList);
 			case CustomerDetailsChartEntityShareList:
 				return customerDetailsChartEntityShareListToJson(data as CustomerDetailsChartEntityShareList);
+			case GetVideoPlazaListResponseData:
+				return getVideoPlazaListResponseDataToJson(data as GetVideoPlazaListResponseData);
+			case GetVideoPlazaListItem:
+				return getVideoPlazaListItemToJson(data as GetVideoPlazaListItem);
+			case GetVideoPlazaListItemJsonUrlItem:
+				return getVideoPlazaListItemJsonUrlItemToJson(data as GetVideoPlazaListItemJsonUrlItem);
+			case GetVideoPlazaListItemOrderEvent:
+				return getVideoPlazaListItemOrderEventToJson(data as GetVideoPlazaListItemOrderEvent);
 			case OrderListResponseEntity:
 				return orderListResponseEntityToJson(data as OrderListResponseEntity);
 			case GetGoodsSpecListResponseData:
@@ -1768,6 +1804,18 @@ class JsonConvert<T> {
 		if(type == (GetSettlementSumResponseData).toString()){
 			return GetSettlementSumResponseData().fromJson(json);
 		}
+		if(type == (GetRecommendProductListResponseData).toString()){
+			return GetRecommendProductListResponseData().fromJson(json);
+		}
+		if(type == (GetRecommendProductListItem).toString()){
+			return GetRecommendProductListItem().fromJson(json);
+		}
+		if(type == (GetRecommendProductListItemProduct).toString()){
+			return GetRecommendProductListItemProduct().fromJson(json);
+		}
+		if(type == (GetRecommendProductListItemMerchant).toString()){
+			return GetRecommendProductListItemMerchant().fromJson(json);
+		}
 		if(type == (AgentDetailsDataEntity).toString()){
 			return AgentDetailsDataEntity().fromJson(json);
 		}
@@ -2076,6 +2124,18 @@ class JsonConvert<T> {
 		}
 		if(type == (CustomerDetailsChartEntityShareList).toString()){
 			return CustomerDetailsChartEntityShareList().fromJson(json);
+		}
+		if(type == (GetVideoPlazaListResponseData).toString()){
+			return GetVideoPlazaListResponseData().fromJson(json);
+		}
+		if(type == (GetVideoPlazaListItem).toString()){
+			return GetVideoPlazaListItem().fromJson(json);
+		}
+		if(type == (GetVideoPlazaListItemJsonUrlItem).toString()){
+			return GetVideoPlazaListItemJsonUrlItem().fromJson(json);
+		}
+		if(type == (GetVideoPlazaListItemOrderEvent).toString()){
+			return GetVideoPlazaListItemOrderEvent().fromJson(json);
 		}
 		if(type == (OrderListResponseEntity).toString()){
 			return OrderListResponseEntity().fromJson(json);
@@ -2710,6 +2770,18 @@ class JsonConvert<T> {
 		if(<GetSettlementSumResponseData>[] is M){
 			return data.map<GetSettlementSumResponseData>((e) => GetSettlementSumResponseData().fromJson(e)).toList() as M;
 		}
+		if(<GetRecommendProductListResponseData>[] is M){
+			return data.map<GetRecommendProductListResponseData>((e) => GetRecommendProductListResponseData().fromJson(e)).toList() as M;
+		}
+		if(<GetRecommendProductListItem>[] is M){
+			return data.map<GetRecommendProductListItem>((e) => GetRecommendProductListItem().fromJson(e)).toList() as M;
+		}
+		if(<GetRecommendProductListItemProduct>[] is M){
+			return data.map<GetRecommendProductListItemProduct>((e) => GetRecommendProductListItemProduct().fromJson(e)).toList() as M;
+		}
+		if(<GetRecommendProductListItemMerchant>[] is M){
+			return data.map<GetRecommendProductListItemMerchant>((e) => GetRecommendProductListItemMerchant().fromJson(e)).toList() as M;
+		}
 		if(<AgentDetailsDataEntity>[] is M){
 			return data.map<AgentDetailsDataEntity>((e) => AgentDetailsDataEntity().fromJson(e)).toList() as M;
 		}
@@ -3018,6 +3090,18 @@ class JsonConvert<T> {
 		}
 		if(<CustomerDetailsChartEntityShareList>[] is M){
 			return data.map<CustomerDetailsChartEntityShareList>((e) => CustomerDetailsChartEntityShareList().fromJson(e)).toList() as M;
+		}
+		if(<GetVideoPlazaListResponseData>[] is M){
+			return data.map<GetVideoPlazaListResponseData>((e) => GetVideoPlazaListResponseData().fromJson(e)).toList() as M;
+		}
+		if(<GetVideoPlazaListItem>[] is M){
+			return data.map<GetVideoPlazaListItem>((e) => GetVideoPlazaListItem().fromJson(e)).toList() as M;
+		}
+		if(<GetVideoPlazaListItemJsonUrlItem>[] is M){
+			return data.map<GetVideoPlazaListItemJsonUrlItem>((e) => GetVideoPlazaListItemJsonUrlItem().fromJson(e)).toList() as M;
+		}
+		if(<GetVideoPlazaListItemOrderEvent>[] is M){
+			return data.map<GetVideoPlazaListItemOrderEvent>((e) => GetVideoPlazaListItemOrderEvent().fromJson(e)).toList() as M;
 		}
 		if(<OrderListResponseEntity>[] is M){
 			return data.map<OrderListResponseEntity>((e) => OrderListResponseEntity().fromJson(e)).toList() as M;

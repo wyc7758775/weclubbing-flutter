@@ -54,10 +54,12 @@ class LiveGoodsView extends StatelessWidget {
               child: Column(
                 children: [
                   Expanded(
-                    child: DSImage.network(
-                      bg,
-                      fit: BoxFit.fitHeight,
-                    ),
+                    child: bg.isNotEmpty
+                        ? DSImage.network(
+                            bg,
+                            fit: BoxFit.cover,
+                          )
+                        : const SizedBox.shrink(),
                   )
                 ],
               ),

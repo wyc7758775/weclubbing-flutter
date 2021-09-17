@@ -100,7 +100,7 @@ class VideoGoodsView extends StatelessWidget {
                         child: DSText(
                       data: goodsName,
                       style:
-                          TextStyle(fontSize: 14, color: DSColors.color_27292B),
+                          TextStyle(fontSize: 15, color: DSColors.color_27292B),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ))
@@ -112,12 +112,12 @@ class VideoGoodsView extends StatelessWidget {
                     DSText(
                       data: "￥",
                       style:
-                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
+                          TextStyle(color: DSColors.color_FF3B30, fontSize: 13),
                     ),
                     DSText(
                       data: price,
                       style:
-                          TextStyle(color: DSColors.color_FF6300, fontSize: 14),
+                          TextStyle(color: DSColors.color_FF3B30, fontSize: 18),
                     ),
                   ],
                 ),
@@ -172,7 +172,7 @@ class VideoGoodsView extends StatelessWidget {
     Color color = Colors.white;
 
     if (logistics == null) {
-      return Container();
+      return const SizedBox.shrink();
     }
 
     if (logistics == "virtual") {
@@ -192,6 +192,10 @@ class VideoGoodsView extends StatelessWidget {
       color = const Color(0xff2E6DFF);
     }
 
+    if (title.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5),
       decoration: BoxDecoration(
@@ -207,7 +211,7 @@ class VideoGoodsView extends StatelessWidget {
   /// 活动标签
   Widget getActivity() {
     if (typeCode == null) {
-      return Container();
+      return const SizedBox.shrink();
     }
 
     Color bgColor = Colors.white;
@@ -222,6 +226,10 @@ class VideoGoodsView extends StatelessWidget {
       bgColor = const Color(0x0DFF6F00);
       titleColor = const Color(0xffFF6F00);
       title = typeCodeName ?? "";
+    }
+
+    if (title.isEmpty) {
+      return const SizedBox.shrink();
     }
 
     return Container(
