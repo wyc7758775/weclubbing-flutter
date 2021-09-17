@@ -2,11 +2,14 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 企业动态发布
 @GetXRouteGetPage(
@@ -21,9 +24,19 @@ class MerchantNewsEdit extends StatefulWidget {
 
 class _MerchantNewsEditState extends State<MerchantNewsEdit>
     with SingleTickerProviderStateMixin {
-  final tabList = <Tab>[];
+  final tabList = <TagResponse>[].obs;
+
+  final _controller = Get.put(MerchantNewsController());
+
+  late AliyunOssUploaderController aliYunController;
 
   TabController? tabController;
+
+  ///  图片、视频列表
+  final uploaderList = <AliyunOssUploaderItem>[];
+
+  ///  3D内容
+  final threeDList = <AliyunOssUploaderItem>[];
 
   /// 是否展示名片
   final isShowCard = true.obs;
@@ -33,6 +46,27 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
 
   /// 描述
   final message = TextEditingController();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    aliYunController = AliyunOssUploaderController(
+      pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
+        requestType: RequestType.image,
+        specialPickerType: SpecialPickerType.wechatMoment,
+      ),
+    );
+    getTabList();
+  }
+
+  Future<void> getTabList() async {
+    _controller.getTypeList().then((value) {
+      tabController = TabController(length: value.length, vsync: this);
+      value[0].isSelect = true;
+      tabList.addAll(value);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,12 +128,39 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
           child: Row(
             children: [
               Expanded(
-                  child: tabController == null
+                  child: Obx(() => tabList.isEmpty
                       ? Container()
-                      : TabBar(
+                      : DSTabBar(
                           controller: tabController,
-                          tabs: tabList,
-                        )),
+                          isScrollable: true,
+                          indicatorColor: Colors.white,
+                          tabs: tabList
+                              .map((element) => DSTabBarTab(
+                                    icon: Container(
+                                        decoration: BoxDecoration(
+                                            color: element.isSelect!
+                                                ? const Color.fromARGB(
+                                                    100, 199, 223, 241)
+                                                : Colors.white,
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(13))),
+                                        padding: const EdgeInsets.fromLTRB(
+                                            10, 5, 10, 5),
+                                        child: DSText(data: element.typeName)),
+                                  ))
+                              .toList(),
+                          onTap: (index) {
+                            final temp = <TagResponse>[];
+                            for (final list in tabList) {
+                              list.isSelect = false;
+                              temp.add(list);
+                            }
+                            temp[index].isSelect = true;
+                            tabList.clear();
+                            tabList.addAll(temp);
+                          },
+                        ))),
               DSTouchable(
                 onPress: typeEdit,
                 child: Container(
@@ -164,6 +225,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
           height: 12,
         ),
         AliyunOssUploader(
+          controller: aliYunController,
           props: DSUploaderProps(
               gutter: 0,
               columnNum: 3,
@@ -204,7 +266,10 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
               ),
               gridThemeData: const DSGridThemeData(itemHeight: 70)),
           onChangeSuccess: (value) {
-            if (value.isNotEmpty) {}
+            if (value.isNotEmpty) {
+              uploaderList.clear();
+              uploaderList.addAll(value);
+            }
           },
         )
       ],
@@ -272,7 +337,10 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                 itemColor: DSColors.white,
               )),
           onChangeSuccess: (value) {
-            if (value.isNotEmpty) {}
+            if (value.isNotEmpty) {
+              threeDList.clear();
+              threeDList.addAll(value);
+            }
           },
         )
       ],
@@ -425,7 +493,26 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
     );
   }
 
-  void submit() {}
+  void submit() {
+    String type = '';
+    String typeName = '';
+    String description = message.text.trim();
+    for (final list in tabList) {
+      if (list.isSelect!) {
+        type = list.type!;
+        typeName = list.typeName!;
+      }
+    }
+    _controller.publishNews(
+      type: type,
+      typeName: typeName,
+      description: description,
+      uploaderList: uploaderList,
+      threeDList: threeDList,
+      clerk: isShowCard.value ? 1 : 0,
+      syncToBranch: isShowShop.value.toString(),
+    );
+  }
 
   void typeEdit() {
     Get.toNamed<dynamic>(UserPageKeys.merchantNewsType);

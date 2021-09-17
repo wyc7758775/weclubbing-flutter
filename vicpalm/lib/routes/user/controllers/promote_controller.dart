@@ -20,7 +20,7 @@ class PromoteController extends GetxController with PromoteService {
   PromoteController();
 
   ///
-  final info = (Get.arguments as Map<String, String>).obs;
+  late RxMap<String, String> info;
 
   /// 用户id
   final userId = Get.find<UserController>().userId;
@@ -36,9 +36,14 @@ class PromoteController extends GetxController with PromoteService {
   void onInit() {
     super.onInit();
 
-    if (info["currentIndex"] != null) {
-      _currentIndex(int.parse(info["currentIndex"]!));
+    if (Get.arguments is Map) {
+      info = (Get.arguments as Map<String, String>).obs;
+
+      if (info["currentIndex"] != null) {
+        _currentIndex(int.parse(info["currentIndex"]!));
+      }
     }
+
     init();
   }
 
@@ -56,7 +61,7 @@ class PromoteController extends GetxController with PromoteService {
     // // getManageAllDatas();
     // await getData(isRefresh: true);
     incomeRequest();
-    getCertification();
+    manageRequest();
   }
 
   /// 收益提现请求数据

@@ -23,6 +23,8 @@ part 'tab_bar_line_indicator.dart';
 
 part 'tab_bar_page_view.dart';
 
+part 'tab_bar_part.dart';
+
 part 'tab_bar_tab.dart';
 
 part 'tab_bar_theme.dart';

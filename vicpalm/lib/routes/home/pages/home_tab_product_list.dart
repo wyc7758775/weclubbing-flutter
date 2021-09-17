@@ -9,50 +9,77 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 视频商品
-class HomeTagProductList extends StatefulWidget {
+class HomeTabProductList extends StatefulWidget {
   /// 构造
-  const HomeTagProductList({Key? key}) : super(key: key);
+  const HomeTabProductList({Key? key}) : super(key: key);
 
   @override
-  _HomeTagProductListState createState() => _HomeTagProductListState();
+  _HomeTabProductListState createState() => _HomeTabProductListState();
 }
 
-class _HomeTagProductListState extends State<HomeTagProductList>
+class _HomeTabProductListState extends State<HomeTabProductList>
     with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
   final _controller = Get.find<HomeController>();
 
+  final _listController = DSListController<HomeProductModel>();
+
+  late Worker _refreshWorker;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshWorker = ever(_controller.refreshHomeTabPageCount, (_) {
+      if (mounted) {
+        _listController.silentRefresh();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _refreshWorker.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final _safe = MediaQuery.of(context).padding.bottom;
     return Container(
-      margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        removeBottom: true,
-        child: DSList<HomeProductModel>.waterfallFlow(
-          primary: true,
-          refreshable: false,
-          waterfallFlowCrossAxisCount: 2,
-          waterfallFlowMainAxisSpacing: 10,
-          waterfallFlowCrossAxisSpacing: 10,
-          firstRefreshWidget: const SizedBox.shrink(),
-          dataToJson: (item) => item.toJson(),
-          dataFromJson: (item) => HomeProductModel().fromJson(item),
-          requestNetworkData: _controller.getProductListByPageIndex,
-          frameRenderingPlaceholderBuilder: _placeholderBuilder,
-          itemBuilder: _itemBuilder,
+      child: DSList<HomeProductModel>.waterfallFlow(
+        listController: _listController,
+        primary: true,
+        refreshable: false,
+        waterfallFlowCrossAxisCount: 2,
+        waterfallFlowMainAxisSpacing: 10,
+        waterfallFlowCrossAxisSpacing: 10,
+        firstRefreshWidget: const SizedBox.shrink(),
+        dataToJson: (item) => item.toJson(),
+        dataFromJson: (item) => HomeProductModel().fromJson(item),
+        requestNetworkData: _controller.getProductListByPageIndex,
+        frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        itemBuilder: _itemBuilder,
+        footer: DSRefresherClassicalFooter(
+          padding: EdgeInsets.only(bottom: _safe + 88),
         ),
       ),
     );
   }
 
   Widget _placeholderBuilder(HomeProductModel item, int index) {
-    return const SizedBox.shrink();
+    final _company = item.merchant;
+    return VideoGoodsView(
+      companyName: _company?.name,
+      goodsName: item.title,
+      price: item.minPriceYuan,
+      logistics: item.product?.typeCode,
+      typeCode: item.typeCode,
+      typeCodeName: item.typeCodeName,
+    );
   }
 
   Widget _itemBuilder(HomeProductModel item, int index) {
@@ -67,7 +94,6 @@ class _HomeTagProductListState extends State<HomeTagProductList>
             parameters: {"code": item.code!, "image": images[0].toString()});
       },
       child: VideoGoodsView(
-        // id: item.id!,
         companyName: _company?.name,
         goodsName: item.title,
         companyImage: _company?.bgUrls?[0] ?? "",

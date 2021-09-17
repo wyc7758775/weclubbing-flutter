@@ -108,8 +108,9 @@ class DSTag extends StatelessWidget {
                 ),
                 constraints: BoxConstraints(
                   minWidth: tagThemeData.minWidth!,
+                  minHeight: tagThemeData.minHeight!,
                 ),
-                child: Center(child: Container(
+                child: title=="" ? child : Center(child: Container(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,

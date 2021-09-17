@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/convert_image.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -115,5 +116,22 @@ abstract class MerchantNewsApis {
 
     /// 同步到分店（true/false,默认false）
     @Query("syncToBranch") String? syncToBranch,
+  });
+
+  /// 获取转换信息
+  @GET("/remote/convert/image/info")
+  Future<ApiClientResult<ConvertImage>> convertImageInfo({
+    /// 源文件地址
+    @Query("srcUri") required String srcUri,
+  });
+
+  /// 图片安全检测
+  @GET("/remote/aliyun/scanImageFlag")
+  Future<ApiClientResult<bool>> scanImageFlag({
+    /// 源文件地址
+    @Query("imageUrl") required String imageUrl,
+
+    /// 审查等级(1：最高限制; 2：商家上传限制，不检测广告、logo)
+    @Query("lv") required String lv,
   });
 }

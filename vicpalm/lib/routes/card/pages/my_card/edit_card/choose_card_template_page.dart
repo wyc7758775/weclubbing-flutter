@@ -118,7 +118,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
                             Image.network(
                               _chooseCardTemplateController
                                       .businessAndFestivalBgImg['businessBg']![
-                                  index],
+                                  index]["clerkskin"]!,
                               width:
                                   (MediaQuery.of(context).size.width - 16 * 3) /
                                       2,
@@ -195,7 +195,8 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
                         children: [
                           Image.network(
                             _chooseCardTemplateController
-                                .businessAndFestivalBgImg['festivalBg']![index],
+                                    .businessAndFestivalBgImg['festivalBg']![
+                                index]["imgUrl"]!,
                             width:
                                 (MediaQuery.of(context).size.width - 16 * 3) /
                                     3,
@@ -312,7 +313,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             businessCardView(),
-            // festivalCardView(),
+            festivalCardView(),
             placardCardView(),
             videoCardView(),
           ],

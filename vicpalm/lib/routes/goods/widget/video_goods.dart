@@ -72,13 +72,19 @@ class VideoGoodsView extends StatelessWidget {
                   borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(12),
                       topRight: Radius.circular(12)),
-                  child: Hero(
-                    tag: goodsImage!,
-                    child: DSImage.network(
-                      goodsImage ?? "",
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                  child: goodsImage != null && goodsImage!.isNotEmpty
+                      ? DSImage.network(
+                          goodsImage!,
+                          fit: BoxFit.cover,
+                        )
+                      : const SizedBox.shrink(),
+                  // Hero(
+                  //   tag: goodsImage!,
+                  //   child: DSImage.network(
+                  //     goodsImage ?? "",
+                  //     fit: BoxFit.cover,
+                  //   ),
+                  // ),
                 ),
               ))
             ],
@@ -131,12 +137,14 @@ class VideoGoodsView extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius:
                             const BorderRadius.all(Radius.circular(9)),
-                        child: DSImage.network(
-                          companyImage ?? "",
-                          width: 18,
-                          height: 18,
-                          fit: BoxFit.cover,
-                        ),
+                        child: companyImage != null && companyImage!.isNotEmpty
+                            ? DSImage.network(
+                                companyImage!,
+                                width: 18,
+                                height: 18,
+                                fit: BoxFit.cover,
+                              )
+                            : const SizedBox.shrink(),
                       ),
                     ),
                     Expanded(

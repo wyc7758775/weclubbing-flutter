@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 
 cardDetailsResponseEntityFromJson(CardDetailsResponseEntity data, Map<String, dynamic> json) {
 	if (json['cardDetails'] != null) {
-		data.cardDetails = GetOtherCardInfoResponseData().fromJson(json['cardDetails']);
+		data.cardDetails = CardInfoResponseData().fromJson(json['cardDetails']);
 	}
 	if (json['browseRecord'] != null) {
 		data.browseRecord = (json['browseRecord'] as List).map((v) => GetBrowseByClerkIdResponseData().fromJson(v)).toList();
@@ -17,7 +17,7 @@ Map<String, dynamic> cardDetailsResponseEntityToJson(CardDetailsResponseEntity e
 	return data;
 }
 
-getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<String, dynamic> json) {
+cardInfoResponseDataFromJson(CardInfoResponseData data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
 		data.id = json['id'].toString();
 	}
@@ -55,13 +55,13 @@ getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<Stri
 		data.phone = json['phone'].toString();
 	}
 	if (json['email'] != null) {
-		data.email = json['email'];
+		data.email = json['email'].toString();
 	}
 	if (json['addr'] != null) {
 		data.addr = json['addr'].toString();
 	}
 	if (json['sex'] != null) {
-		data.sex = json['sex'];
+		data.sex = json['sex'].toString();
 	}
 	if (json['headimg'] != null) {
 		data.headimg = json['headimg'].toString();
@@ -90,7 +90,7 @@ getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<Stri
 		data.position = json['position'].toString();
 	}
 	if (json['qq'] != null) {
-		data.qq = json['qq'];
+		data.qq = json['qq'].toString();
 	}
 	if (json['wx'] != null) {
 		data.wx = json['wx'].toString();
@@ -112,7 +112,7 @@ getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<Stri
 		data.tagCode = json['tagCode'].toString();
 	}
 	if (json['tagName'] != null) {
-		data.tagName = json['tagName'];
+		data.tagName = json['tagName'].toString();
 	}
 	if (json['merchantStatus'] != null) {
 		data.merchantStatus = json['merchantStatus'].toString();
@@ -152,7 +152,7 @@ getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<Stri
 		data.videoUrl = json['videoUrl'].toString();
 	}
 	if (json['voiceUrl'] != null) {
-		data.voiceUrl = json['voiceUrl'];
+		data.voiceUrl = json['voiceUrl'].toString();
 	}
 	if (json['albumUrl'] != null) {
 		data.albumUrl = json['albumUrl'].toString();
@@ -170,13 +170,13 @@ getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<Stri
 		data.styleType = json['styleType'].toString();
 	}
 	if (json['pendantUrl'] != null) {
-		data.pendantUrl = json['pendantUrl'];
+		data.pendantUrl = json['pendantUrl'].toString();
 	}
 	if (json['bgskinUrl'] != null) {
 		data.bgskinUrl = json['bgskinUrl'].toString();
 	}
 	if (json['clerkskinUrl'] != null) {
-		data.clerkskinUrl = json['clerkskinUrl'];
+		data.clerkskinUrl = json['clerkskinUrl'].toString();
 	}
 	if (json['boxUrl'] != null) {
 		data.boxUrl = json['boxUrl'].toString();
@@ -185,10 +185,10 @@ getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<Stri
 		data.imgUrl = json['imgUrl'].toString();
 	}
 	if (json['bgmUrl'] != null) {
-		data.bgmUrl = json['bgmUrl'];
+		data.bgmUrl = json['bgmUrl'].toString();
 	}
 	if (json['videoDesc'] != null) {
-		data.videoDesc = json['videoDesc'];
+		data.videoDesc = json['videoDesc'].toString();
 	}
 	if (json['live'] != null) {
 		data.live = json['live'].toString();
@@ -282,7 +282,7 @@ getOtherCardInfoResponseDataFromJson(GetOtherCardInfoResponseData data, Map<Stri
 	return data;
 }
 
-Map<String, dynamic> getOtherCardInfoResponseDataToJson(GetOtherCardInfoResponseData entity) {
+Map<String, dynamic> cardInfoResponseDataToJson(CardInfoResponseData entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['id'] = entity.id;
 	data['createdTime'] = entity.createdTime;

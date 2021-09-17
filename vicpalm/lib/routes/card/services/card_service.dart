@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
 
@@ -45,7 +44,7 @@ mixin CardService {
   }
 
   /// 获取名片列表
-  Future<List<GetMyCardResponseData>> getMyCardsByFilter({
+  Future<List<CardInfoResponseData>> getMyCardsByFilter({
     String? tagCode,
     String? orderBy,
     String? styleType,
@@ -126,8 +125,7 @@ mixin CardService {
         _myCardRepository.getOtherCardInfo(id: id),
         _myCardRepository.getBrowseByClerkId(clerkId: id),
       ]).then((value) {
-        final _cardDetails =
-            value[0] as ApiClientResult<GetOtherCardInfoResponseData>;
+        final _cardDetails = value[0] as ApiClientResult<CardInfoResponseData>;
         final _browseRecord =
             value[1] as ApiClientResult<List<GetBrowseByClerkIdResponseData>>;
 
@@ -200,6 +198,77 @@ mixin CardService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getStyleAll',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 编辑名片信息
+  Future<String?> editMyCardInfo({
+    required String merchantCode,
+    required String name,
+    String? phone,
+    String? email,
+    String? addr,
+    String? sex,
+    String? headimg,
+    String? position,
+    String? qq,
+    String? wx,
+    String? userId,
+    String? videoUrl,
+    String? voiceUrl,
+    String? albumUrl,
+    String? signature,
+    String? styleId,
+    String? styleType,
+    String? pendantUrl,
+    String? bgskinUrl,
+    String? clerkskinUrl,
+    String? boxUrl,
+    String? imgUrl,
+    String? bgmUrl,
+    String? videoDesc,
+    String? useStyle,
+  }) async {
+    try {
+      final _result = await _myCardRepository.editMyCardInfo(
+        merchantCode: merchantCode,
+        name: name,
+        phone: phone,
+        email: email,
+        addr: addr,
+        sex: sex,
+        headimg: headimg,
+        position: position,
+        qq: qq,
+        wx: wx,
+        userId: userId,
+        videoUrl: videoUrl,
+        voiceUrl: voiceUrl,
+        albumUrl: albumUrl,
+        signature: signature,
+        styleId: styleId,
+        styleType: styleType,
+        pendantUrl: pendantUrl,
+        bgskinUrl: bgskinUrl,
+        clerkskinUrl: clerkskinUrl,
+        boxUrl: boxUrl,
+        imgUrl: imgUrl,
+        bgmUrl: bgmUrl,
+        videoDesc: videoDesc,
+        useStyle: useStyle,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data.toString();
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'editMyCardInfo',
         error: error,
         stackTrace: stackTrace,
       );

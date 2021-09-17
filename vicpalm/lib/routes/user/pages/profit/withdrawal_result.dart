@@ -152,9 +152,9 @@ class WithdrawalResult extends StatelessWidget {
               ),
               DSTouchable(
                 onPress: () {
-                  Get.back<dynamic>();
-                  Get.back<dynamic>();
-                  Get.back<dynamic>();
+                  Get.back<dynamic>(result: "refresh");
+                  Get.back<dynamic>(result: "refresh");
+                  Get.back<dynamic>(result: "refresh");
                 },
                 child: Container(
                   width: 95,
