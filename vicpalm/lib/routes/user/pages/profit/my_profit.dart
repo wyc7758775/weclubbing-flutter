@@ -55,8 +55,6 @@ class _MyProfitState extends State<MyProfit> {
 
   @override
   Widget build(BuildContext context) {
-    Alert.show(view: TextField());
-
     return PageWidget(
       titleLabel: "我的收益",
       body: EasyRefresh(
@@ -391,11 +389,13 @@ class _MyProfitState extends State<MyProfit> {
     //   HttpControl.getInstance().downloadFile(path.path);
     // }
 
-    final dynamic result =
-        await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
-    if (result == "refresh") {
-      refresh();
-    }
+    Alert.show(view: TextField());
+
+    // final dynamic result =
+    //     await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
+    // if (result == "refresh") {
+    //   refresh();
+    // }
   }
 
   /// 操作

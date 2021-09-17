@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 /// 弹出窗
 class Alert {
@@ -10,7 +11,21 @@ class Alert {
       String? rightText,
       Function? leftAction,
       Function? rightAction,
-      bool? actionHidden}) {}
+      bool? actionHidden}) {
+    showDialog<dynamic>(
+        context: Get.context!,
+        builder: (BuildContext context) {
+          return AlertDialogs(
+            view: view,
+            title: title,
+            leftText: leftText,
+            leftAction: leftAction,
+            rightText: rightText,
+            rightAction: rightAction,
+            actionHidden: actionHidden,
+          );
+        });
+  }
 }
 
 ///
@@ -22,24 +37,24 @@ class AlertDialogs extends Dialog {
   final Function? leftAction, rightAction;
 
   /// 左右标题，对话框标题
-  final String leftText, rightText;
+  final String? leftText, rightText;
 
   /// 标题
   final String? title;
 
   /// 是否隐藏操作按钮
-  final bool actionHidden;
+  final bool? actionHidden;
 
   ///
   const AlertDialogs({
     Key? key,
     this.view,
     this.title,
-    this.leftText = "取消",
-    this.rightText = "确定",
+    this.leftText,
+    this.rightText,
     this.leftAction,
     this.rightAction,
-    this.actionHidden = false,
+    this.actionHidden,
   }) : super(key: key);
 
   @override
@@ -83,8 +98,8 @@ class AlertDialogs extends Dialog {
                           constraints: const BoxConstraints(minHeight: 90),
                           color: Colors.white,
                           padding: EdgeInsets.only(
-                              left: actionHidden ? 0 : 20,
-                              right: actionHidden ? 0 : 20),
+                              left: (actionHidden ?? false) ? 0 : 20,
+                              right: (actionHidden ?? false) ? 0 : 20),
                           child: Row(
                             children: <Widget>[
                               Expanded(
@@ -93,7 +108,7 @@ class AlertDialogs extends Dialog {
                             ],
                           ),
                         ),
-                      actionHidden
+                      (actionHidden ?? false)
                           ? Container()
                           : Container(
                               height: 50,
@@ -117,7 +132,7 @@ class AlertDialogs extends Dialog {
                                         ),
                                         child: Center(
                                           child: Text(
-                                            leftText,
+                                            leftText ?? "取消",
                                             style: TextStyle(
                                                 color: DSColors.primaryColor),
                                           ),
@@ -143,7 +158,7 @@ class AlertDialogs extends Dialog {
                                                     Radius.circular(17.5)),
                                             color: DSColors.primaryColor),
                                         child: Center(
-                                            child: Text(rightText,
+                                            child: Text(rightText ?? "确认",
                                                 style: TextStyle(
                                                     color: DSColors.white))),
                                       ),
