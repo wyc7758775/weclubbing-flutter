@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/freight_service.dart';
 import 'package:weclubbing_design/widgets/picker/picker.dart';
@@ -14,6 +15,8 @@ class FreightController extends GetxController
   /// 构造
   FreightController();
 
+   final _userInfo = UserController();
+
   /// 包邮列表
   final _freeCity = <City>[].obs;
 
@@ -22,6 +25,7 @@ class FreightController extends GetxController
 
   /// 包邮列表
   set freeCity(List<City> list) {
+
     _freeCity.addAll(list);
   }
 
@@ -75,12 +79,13 @@ class FreightController extends GetxController
   }
 
   ///物流模板列表
-  Future<FerightEntity> getfreightList({
+  Future<FerightEntity> getfreightList( {
+    int? PageIndex,
+    int? PageLimit,
     int? storeCode,
-    int? ssdid,
-    int? index,
   }) async {
-    final temp = await getFreightList(storeCode!, 1, index!);
+    final temp = await getFreightList(1, 10, 664726862303105221);
+    print(temp.count);
     return temp;
   }
 

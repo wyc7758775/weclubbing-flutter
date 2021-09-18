@@ -51,20 +51,20 @@ mixin FreightService {
 
   // ignore: public_member_api_docs
   Future<FerightEntity> getFreightList(
-    int index,
-    int ssdid,
+    int Index,
+    int PageLimit,
     int storeCode,
   ) async {
     FerightEntity _ferightEntity = FerightEntity();
     try {
-      // final _result = await _freightRepository.getFreightList(
-      //     index: index,
-      //     ssdid: ssdid,
-      //     storeCode:storeCode,
-      // );
-      // if (_result.result && _result.data != null) {
-      //   _ferightEntity = _result.data! as FreightEntity  ;
-      // }
+      final _result = await _freightRepository.getFreightList(
+        PageIndex: Index,
+        PageLimit: PageLimit,
+          storeCode:storeCode,
+      );
+      if (_result.result && _result.data != null) {
+        _ferightEntity = _result.data! as FerightEntity  ;
+      }
     } catch (e) {
       Logger().debug(
         'FerightEbtity',
