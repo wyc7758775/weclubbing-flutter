@@ -50,20 +50,17 @@ mixin FreightService {
   }
 
   // ignore: public_member_api_docs
-  Future<FerightEntity> getFreightList(
-    int Index,
-    int PageLimit,
-    int storeCode,
-  ) async {
+  Future<FerightEntity> getFreightList({
+    int? index,
+  }) async {
     FerightEntity _ferightEntity = FerightEntity();
     try {
       final _result = await _freightRepository.getFreightList(
-        PageIndex: Index,
-        PageLimit: PageLimit,
-          storeCode:storeCode,
+        index: index ?? 1,
+        storeCode: _userInfo.userInfo.merchantCode!,
       );
       if (_result.result && _result.data != null) {
-        _ferightEntity = _result.data! as FerightEntity  ;
+        _ferightEntity = _result.data!;
       }
     } catch (e) {
       Logger().debug(

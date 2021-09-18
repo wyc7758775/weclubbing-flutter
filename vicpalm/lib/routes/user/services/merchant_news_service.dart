@@ -139,7 +139,6 @@ mixin MerchantNewService {
           eventList: json.encode(evenList ?? <String>[]),
           syncToBranch: syncToBranch,
         );
-
         if (_result.result && _result.data != null) {
           // return _result.data!;
         }

@@ -54,11 +54,10 @@ class _FreightApis implements FreightApis {
 
   @override
   Future<ApiClientResult<FerightEntity>> getFreightList(
-      {required PageIndex, required PageLimit, required storeCode}) async {
+      {required index, required storeCode}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'PageIndex': PageIndex,
-      r'PageLimit': PageLimit,
+      r'index': index,
       r'storeCode': storeCode
     };
     final _data = <String, dynamic>{};

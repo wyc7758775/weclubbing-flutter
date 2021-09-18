@@ -132,4 +132,7 @@ class UserPageKeys {
 
   /// 企业动态展示
   static const String merchantNewsList = "/merchantNewsList";
+
+  /// 发布动态选择商品
+  static const String chooseGoodsPage = "/chooseGoodsPage";
 }

@@ -10,6 +10,12 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   /// 构造
   MerchantNewsController();
 
+  ///  商品列表
+  final _goodsList = <GoodsManageReponseList>[].obs;
+
+  ///  商品列表
+  List<GoodsManageReponseList> get goodsList => _goodsList;
+
   /// 初始化
   @override
   void onInit() {
@@ -34,16 +40,19 @@ class MerchantNewsController extends GetxController with MerchantNewService {
     return data.result;
   }
 
-  ///  添加分类
+  ///  编辑分类
   Future<TagResponse> editType(
       {required String id, required String typeName}) async {
     return editNewsType(id: id, typeName: typeName);
   }
 
   ///  获取商品列表
-  Future<GoodsManageReponseData> getGoodsList() async {
+  Future<void> getGoodsList() async {
     ///  获取商品列表
-    return getStorePage();
+    final _result = await getStorePage();
+    if (_result.xList != null) {
+      _goodsList.addAll(_result.xList!);
+    }
   }
 
   ///  发布动态

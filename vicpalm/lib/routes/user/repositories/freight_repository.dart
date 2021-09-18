@@ -52,10 +52,9 @@ abstract class FreightApis {
   @GET("/order/logisticstemple/page")
   Future<ApiClientResult<FerightEntity>> getFreightList({
     //  分页
-    @Query("PageIndex") required int PageIndex,
-    // 回话id
-    @Query("PageLimit") required int PageLimit,
+    @Query("index") required int index,
+
     //用户企业编号
-    @Query("storeCode") required int storeCode,
+    @Query("storeCode") required String storeCode,
   });
 }

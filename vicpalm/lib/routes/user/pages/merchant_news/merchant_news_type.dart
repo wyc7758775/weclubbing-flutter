@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -26,9 +27,8 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
   final dataList = <TagResponse>[].obs;
   final defaultList = <TagResponse>[].obs;
   final movingValue = TagResponse().obs;
-
   final isEdit = false.obs;
-
+  final text = "".obs;
   final _controller = Get.put(MerchantNewsController());
 
   @override
@@ -244,12 +244,65 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
   }
 
   void showAdd() {
-    DSDialog.show(
-        titleText: "分类名称",
-        contentWidget: Container(
-          width: 100,
-          height: 100,
-          color: Colors.blue,
-        ));
+    // DSDialog.show(
+    //     titleText: "分类名称",
+    //     contentWidget: Container(
+    //       width: 200,
+    //       height: 50,
+    //       color: Colors.blue[100],
+    //       child: Scaffold(
+    //         body: TextField(
+    //           controller: editController,
+    //           decoration: const InputDecoration(border: InputBorder.none),
+    //         ),
+    //       ),
+    //     ));
+    if (dataList.length < 30) {
+      Alert.show(
+          title: "新增",
+          view: Container(
+            height: 45,
+            width: 250,
+            padding: const EdgeInsets.fromLTRB(5, 0, 15, 0),
+            decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                border: Border.all(width: 1, color: DSColors.black12)),
+            child: Row(
+              children: [
+                Flexible(
+                  child: TextField(
+                    maxLength: 4,
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: '填写分类名称',
+                        hintStyle: TextStyle(color: DSColors.black12),
+                        counterText: ''),
+                    onChanged: (val) {
+                      text(val);
+                    },
+                  ),
+                ),
+                Obx(() => DSText(
+                      data: "${text.value.length}/4",
+                      style: TextStyle(color: DSColors.black12),
+                    ))
+              ],
+            ),
+          ),
+          rightAction: () async {
+            if (text.value.isNotEmpty) {
+              final result = await _controller.addType(text.value);
+              Navigator.pop(context);
+              if (result.typeName != null) {
+                DSToast.show(text: '添加标签成功');
+                getList();
+              } else {
+                DSToast.show(text: '添加标签失败');
+              }
+            }
+          });
+    } else {
+      DSToast.show(text: '自定义最多30个分类');
+    }
   }
 }
