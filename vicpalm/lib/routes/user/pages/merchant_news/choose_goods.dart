@@ -24,8 +24,10 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
   TextStyle get _moneyStyle =>
       TextStyle(fontSize: 14, color: DSColors.color_FF6300);
   TextStyle get _youStyle => TextStyle(fontSize: 12, color: DSColors.white);
-  TextStyle get _tagStyle =>
-      TextStyle(fontSize: 12, color: DSColors.color_FF6300);
+  TextStyle get _tagStyle => TextStyle(
+      fontSize: 12,
+      color: DSColors.color_FF6300,
+      backgroundColor: DSColors.white);
   TextStyle get _peopleStyle => TextStyle(fontSize: 12, color: DSColors.black9);
 
   @override
@@ -83,7 +85,7 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
           DSText(data: '  ￥123', style: _moneyStyle),
           const SizedBox(height: 5),
           Row(
-            children: [_myTag(data: '原价')],
+            children: [_baoYouTag(data: '物流商品'), _myTag(data: '原价')],
           ),
           const SizedBox(height: 2),
           Row(
@@ -102,13 +104,35 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
   ///  标签
   Widget _myTag({String? data}) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
+      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(3)),
+        borderRadius: const BorderRadius.all(Radius.circular(5)),
         color: DSColors.white,
         border: Border.all(width: 1.5, color: DSColors.color_FF6300),
       ),
       child: DSText(data: data, style: _tagStyle),
     );
+  }
+
+  ///  标签
+  Widget _baoYouTag({String? data}) {
+    return Container(
+        width: 80,
+        padding: const EdgeInsets.fromLTRB(5, 0, 0, 0),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(5)),
+          color: DSColors.color_FF6300,
+          border: Border.all(width: 1.5, color: DSColors.color_FF6300),
+        ),
+        child: Row(
+          children: [
+            DSText(data: '邮', style: TextStyle(color: DSColors.white)),
+            Expanded(
+                child: Container(
+              color: DSColors.white,
+            ))
+            // child: Text(data ?? '物流商品', style: _tagStyle))),
+          ],
+        ));
   }
 }
