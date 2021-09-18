@@ -1,11 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_chatroom_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_recommend_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_video_plaza_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/cupertino.dart';
@@ -33,11 +35,13 @@ class _HomeTabPageState extends State<HomeTabPage>
   @override
   bool get wantKeepAlive => true;
 
+  final _homeController = Get.find<HomeController>();
+
+  final _userController = Get.find<UserController>();
+
   final _scrollController = ScrollController();
 
   late TabController _tabController;
-
-  final _controller = Get.find<HomeController>();
 
   final _pinnedHeaderSliverHeight = 36.0;
   final _swipeHeight = 120.0;
@@ -55,11 +59,36 @@ class _HomeTabPageState extends State<HomeTabPage>
     super.dispose();
   }
 
+  final _cacheHomePageKey = UniqueKey();
+  Widget? _cacheHomePage;
+  Widget? _cacheCardPage;
+
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    return Obx(() {
+      final _index = _userController.isMerchantMode ? 1 : 0;
+      if (_index == 0 && _cacheHomePage == null) {
+        _cacheHomePage = _buildHomePage();
+      }
+      if (_index == 1 && _cacheCardPage == null) {
+        _cacheCardPage = _buildCardPage();
+      }
+      return IndexedStack(
+        index: _index,
+        children: [
+          _cacheHomePage ?? const SizedBox.shrink(),
+          _cacheCardPage ?? const SizedBox.shrink(),
+        ],
+      );
+    });
+  }
+
+  /// 首页
+  Widget _buildHomePage() {
     return DSNavBarTheme.merge(
+      key: _cacheHomePageKey,
       data: const DSNavBarThemeData(
         navBarBackgroundColor: Color(0xfff6f6f6),
       ),
@@ -68,11 +97,16 @@ class _HomeTabPageState extends State<HomeTabPage>
         appBar: _buildNavBar(),
         body: DSRefresher.builder(
           scrollController: _scrollController,
-          onRefresh: _controller.refreshHomeTabPage,
+          onRefresh: _homeController.refreshHomeTabPage,
           builder: _buildContent,
         ),
       ),
     );
+  }
+
+  /// 名片
+  Widget _buildCardPage() {
+    return const CardHomeTabPage();
   }
 
   /// 搜索
@@ -182,8 +216,8 @@ class _HomeTabPageState extends State<HomeTabPage>
                   height: 4,
                 ),
               ),
-              children: _controller.advertList.asMap().keys.map((index) {
-                final String? url = _controller.advertList[index].url;
+              children: _homeController.advertList.asMap().keys.map((index) {
+                final String? url = _homeController.advertList[index].url;
                 return DSImage.network(
                   url ?? "",
                   height: _swipeHeight,

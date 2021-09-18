@@ -44,31 +44,27 @@ class _UserWrapState extends State<UserWrap> {
     _userController.getFilterMerchantList();
 
     return SizeCacheWidget(
-      child: Stack(
-        children: [
-          EasyRefresh.custom(
-            onRefresh: _userController.onRefresh,
-            scrollController: _userController.scrollController,
-            slivers: [
-              DSSliverNavBar(
-                transparencyFactor: 4,
-                showSafeArea: true,
-                toolbarInactiveTextColor: Colors.transparent,
-                toolbarInactiveIconColor: Colors.transparent,
-                toolbarActiveIconColor: Colors.transparent,
-                title: Obx(() => DSText(
-                      data: _userController.currentMerchantInfo.name,
-                    )),
-                actions: [_buildAction()],
-                background: Stack(
-                  children: [_buildTopBackgroundImage(), _buildHeader()],
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _buildContainer(),
-              )
-            ],
+      child: DSRefresher.custom(
+        onRefresh: _userController.onRefresh,
+        scrollController: _userController.scrollController,
+        slivers: [
+          DSSliverNavBar(
+            transparencyFactor: 4,
+            showSafeArea: true,
+            toolbarInactiveTextColor: Colors.transparent,
+            toolbarInactiveIconColor: Colors.transparent,
+            toolbarActiveIconColor: Colors.transparent,
+            title: Obx(() => DSText(
+                  data: _userController.currentMerchantInfo.name,
+                )),
+            actions: [_buildAction()],
+            background: Stack(
+              children: [_buildTopBackgroundImage(), _buildHeader()],
+            ),
           ),
+          SliverToBoxAdapter(
+            child: _buildContainer(context),
+          )
         ],
       ),
     );
@@ -93,12 +89,13 @@ class _UserWrapState extends State<UserWrap> {
     };
 
     return Obx(() =>
-        headerMap[Get.find<UserController>().userRole] ??
+        headerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
         const SizedBox.shrink());
   }
 
   /// 工作台和用户信息界面的切换 下面的主要区域
-  Widget _buildContainer() {
+  Widget _buildContainer(BuildContext context) {
+    final _safe = MediaQuery.of(context).padding.bottom;
     final Map<int, Widget> containerMap = {
       0: Column(
         children: [
@@ -124,9 +121,12 @@ class _UserWrapState extends State<UserWrap> {
       )
     };
 
-    return Obx(() =>
-        containerMap[Get.find<UserController>().userRole] ??
-        const SizedBox.shrink());
+    return Padding(
+      padding: EdgeInsets.only(bottom: _safe + 88),
+      child: Obx(() =>
+          containerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
+          const SizedBox.shrink()),
+    );
   }
 
   /// 悬浮的目录
@@ -150,11 +150,11 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildTopBackgroundImage() {
     return Obx(() => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        height: Get.find<UserController>().userRole == 0 ? 190 : 270,
+        height: Get.find<UserController>().isMerchantMode ? 190 : 270,
         decoration: BoxDecoration(
           image: DecorationImage(
             image: NetworkImage(
-              Get.find<UserController>().userRole == 0
+              Get.find<UserController>().isMerchantMode
                   ? 'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg'
                   : 'https://mmbiz.qpic.cn/mmbiz_jpg/FQr9XGdo463ryvHIkickKsUpybqXyTKvEjrMGFyjVCUhstdHLicWttLKLL5EIvzoMXURlJicJjMMKtKoEXSicRXk3Q/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1',
             ),
