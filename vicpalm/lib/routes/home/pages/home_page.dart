@@ -14,7 +14,6 @@ import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.d
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_iconfont_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_tab_page.dart';
 
@@ -46,7 +45,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     const HomeTabPage(),
     const IMHomeTabPage(),
     const UserHomeTabPage(),
-    const HomeTabIconfontPage(),
   ];
 
   /// 标签栏列表
@@ -86,11 +84,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       );
       return _isMerchantMode ? _workbenchTab : _userTab;
     }),
-    const DSTabBarTab(
-      text: '图标',
-      icon: DSIcon(icon: Iconfont.iconWorkbench, size: 24),
-      iconMargin: EdgeInsets.only(bottom: 2.0),
-    ),
   ];
 
   ///
