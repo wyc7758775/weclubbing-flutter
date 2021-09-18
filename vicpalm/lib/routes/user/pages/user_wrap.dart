@@ -93,7 +93,7 @@ class _UserWrapState extends State<UserWrap> {
     };
 
     return Obx(() =>
-        headerMap[Get.find<UserController>().userRole] ??
+        headerMap[Get.find<UserController>().isMerchantMode] ??
         const SizedBox.shrink());
   }
 
@@ -125,7 +125,7 @@ class _UserWrapState extends State<UserWrap> {
     };
 
     return Obx(() =>
-        containerMap[Get.find<UserController>().userRole] ??
+        containerMap[Get.find<UserController>().isMerchantMode] ??
         const SizedBox.shrink());
   }
 
@@ -150,11 +150,11 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildTopBackgroundImage() {
     return Obx(() => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        height: Get.find<UserController>().userRole == 0 ? 190 : 270,
+        height: Get.find<UserController>().isMerchantMode ? 190 : 270,
         decoration: BoxDecoration(
           image: DecorationImage(
             image: NetworkImage(
-              Get.find<UserController>().userRole == 0
+              Get.find<UserController>().isMerchantMode
                   ? 'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg'
                   : 'https://mmbiz.qpic.cn/mmbiz_jpg/FQr9XGdo463ryvHIkickKsUpybqXyTKvEjrMGFyjVCUhstdHLicWttLKLL5EIvzoMXURlJicJjMMKtKoEXSicRXk3Q/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1',
             ),

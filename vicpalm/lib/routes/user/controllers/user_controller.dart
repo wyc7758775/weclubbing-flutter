@@ -33,15 +33,23 @@ class UserController extends GetxController with UserService {
     }
   }
 
-  /// 0：工作台，1：购物环境
-  final _userRole = 0.obs;
+  /// 是否企业
+  bool get isMerchant => _isMerchant.value;
+  final _isMerchant = false.obs;
 
-  /// 0：工作台，1：购物环境
-  int get userRole => _userRole.value;
+  /// 设置是否企业
+  set isMerchant(bool value) => _isMerchant(value);
 
-  /// 0：工作台，1：购物环境
-  set userRole(int value) {
-    _userRole(value);
+  /// 环境（购物、经营模式）
+  bool get isMerchantMode => _isMerchantMode.value;
+  final _isMerchantMode = false.obs;
+
+  /// 设置是否企业
+  set isMerchantMode(bool value) => _isMerchantMode(value);
+
+  /// 设置是否企业监听器
+  Worker setIsMerchantModeListener(ValueChanged<bool> callback) {
+    return ever(_isMerchantMode, callback);
   }
 
   /// 我的收益实体
@@ -66,6 +74,7 @@ class UserController extends GetxController with UserService {
 
   ///
   double get switchMerchantDy => _switchMerchantDy.value;
+
   set switchMerchantDy(double value) {
     _switchMerchantDy(value);
   }
