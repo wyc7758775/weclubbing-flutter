@@ -518,5 +518,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
     Get.toNamed<dynamic>(UserPageKeys.merchantNewsType);
   }
 
-  void chooseGoods() {}
+  void chooseGoods() {
+    Get.toNamed<dynamic>(UserPageKeys.chooseGoodsPage);
+  }
 }

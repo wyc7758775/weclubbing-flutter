@@ -67,6 +67,10 @@ class GoodsManageReponseList with JsonConvert<GoodsManageReponseList> {
   String? typeCodeName;
   String? maxPriceYuan;
   String? minPriceYuan;
+
+  ///  wzj 2021/9/17 17:05
+  ///  是否选择,发布动态选择商品用
+  bool? isChoose;
 }
 
 class GoodsManageReponseListProduct

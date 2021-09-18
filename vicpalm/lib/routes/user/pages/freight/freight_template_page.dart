@@ -1,28 +1,32 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 @GetXRouteGetPage(
-    name: UserPageKeys.freightTemplatePage, binding: ProfitBinding)
+    name: UserPageKeys.freightTemplatePage, binding: FreightBinding)
 
 ///运费模板页
-class FreightTemplatePage extends GetView<ProfitController> {
+class FreightTemplatePage extends GetView<FreightController> {
   late EasyRefreshController _controller;
 
+  ///
   int pageIndex = 1;
 
-  List dataList = <FerightEbtityList>[].obs;
+  final dataList = <FerightEbtityList>[].obs;
+  //数据
+  //final freightList = <FerightEbtityList>[].obs;
 
   @override
   void initState() {
-    initState();
     _controller = EasyRefreshController();
   }
 
@@ -34,6 +38,7 @@ class FreightTemplatePage extends GetView<ProfitController> {
 
   @override
   Widget build(BuildContext context) {
+    getData(isRefresh: true);
     return PageWidget(
         titleLabel: "运费模板",
         // title: Text("运费模板",style: TextStyle(color: Colors.black),),
@@ -84,7 +89,14 @@ class FreightTemplatePage extends GetView<ProfitController> {
               child: ListView.builder(
                   itemCount: dataList.length,
                   itemBuilder: (BuildContext context, int index) {
-                    // item = dataList[index];
+                    //print(dataList[index].id+index.toString());
+                    final item = dataList[index];
+                    final arr =
+                        item.freeShippAreaList!.map((i) => i.provinceName);
+                    var str = '';
+                    for (final list in arr) {
+                      str = str + list.toString() + ",";
+                    }
                     return Container(
                       margin: const EdgeInsets.only(top: 10),
                       // width: MediaQuery.of(context).size.width,
@@ -96,12 +108,12 @@ class FreightTemplatePage extends GetView<ProfitController> {
                               color: Colors.white,
                               width: MediaQuery.of(context).size.width,
                               height: 20,
-                              margin: EdgeInsets.fromLTRB(0, 10, 0, 0),
-                              child: const Padding(
-                                padding: EdgeInsets.fromLTRB(12, 0, 0, 0),
+                              margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(12, 0, 0, 0),
                                 child: Text(
-                                  "包邮",
-                                  style: TextStyle(
+                                  "${item.name}",
+                                  style: const TextStyle(
                                     color: Colors.black87,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -148,11 +160,11 @@ class FreightTemplatePage extends GetView<ProfitController> {
                                         width: 100,
                                         margin: const EdgeInsets.only(left: 8),
                                         color: Colors.white,
-                                        child: const Padding(
+                                        child: Padding(
                                           padding:
                                               EdgeInsets.fromLTRB(0, 9, 0, 0),
                                           child: Text(
-                                            "最后编辑日期：2021年04月09日",
+                                            "最后编辑日期:${DateTime.fromMillisecondsSinceEpoch(item.modifiedTime!).format(format: "yyyy-MM-dd HH:mm:ss")}",
                                             style: TextStyle(
                                               color: Colors.grey,
                                               fontSize: 12,
@@ -171,15 +183,31 @@ class FreightTemplatePage extends GetView<ProfitController> {
                             height: 15,
                             color: Colors.white,
                             margin: const EdgeInsets.only(top: 1),
-                            child: const Padding(
+                            child: Padding(
                               padding: EdgeInsets.fromLTRB(14, 2, 0, 0),
-                              child: Text(
-                                "包邮配送:吉林,黑龙江,上海市,江苏,浙江等34个区域包邮",
-                                style: TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w400,
-                                ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 150,
+                                    child: Text(
+                                      "包邮配送:$str",
+                                      style: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  Text(
+                                    "等${item.freeShippAreaList!.length}个地区包邮",
+                                    style: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -187,11 +215,11 @@ class FreightTemplatePage extends GetView<ProfitController> {
                             width: MediaQuery.of(context).size.width,
                             height: 15,
                             color: Colors.white,
-                            margin: const EdgeInsets.only(top: 1),
-                            child: const Padding(
+                            margin: EdgeInsets.only(top: 1),
+                            child: Padding(
                               padding: EdgeInsets.fromLTRB(14, 1, 0, 0),
-                              child: Text(
-                                "卖家付费：",
+                              child: DSText(
+                                data: "卖家付费:${item.payAreaList}",
                                 style: TextStyle(
                                   color: Colors.grey,
                                   fontSize: 10,
@@ -329,16 +357,41 @@ class FreightTemplatePage extends GetView<ProfitController> {
   Future<void> getData({bool isRefresh = false}) async {
     if (isRefresh) {
       pageIndex = 1;
-
-      dataList.clear();
     } else {
       pageIndex++;
     }
-
-    await Future<dynamic>.delayed(Duration(seconds: 2));
-
-    for (var i = 0; i < 10; i++) {
-      dataList.add(i.toString());
+    if (pageIndex == 1) {
+      dataList.clear();
     }
+    final data = await controller.getfreightList(index: pageIndex);
+    if (data.xList != null) {
+      dataList.addAll(data.xList!);
+      // print("+++++++++++++++++++++++++++++===================++++========**");
+      // print(dataList[1].freeShippAreaList![0].provinceName);
+      // print( DateTime.now());
+      // var city = <dynamic>{};
+      // city.addAll(dataList[1].freeShippAreaList!);
+      //print(dataList[1].freeShippAreaList!.map((i) => i.provinceName).toList().toString());
+    }
+
+    // Get.put(FreightController().getfreightList());
+    // controller
+    //     .getfreightList()
+    //     .then((value) {
+    //   if (pageIndex == 1) {
+    //     dataList.clear();
+    //   }
+    //   if (value.xList!.isNotEmpty) {
+    //     // dataList.addAll(value.xList);
+    //   }
+    //
+    //   if (value.count == dataList.length) {
+    //     _controller.finishLoad(noMore: true);
+    //   }
+    // });
+    //
+    // await Future<dynamic>.delayed(Duration(seconds: 2));
+    // for (var i = 0; i < 10; i++) {
+    //   dataList.add(i.toString());
   }
 }

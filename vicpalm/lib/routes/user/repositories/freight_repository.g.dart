@@ -53,22 +53,21 @@ class _FreightApis implements FreightApis {
   }
 
   @override
-  Future<ApiClientResult<List<FerightEntity>>> getFreightList(
-      {required index, required ssdid, required storeCode}) async {
+  Future<ApiClientResult<FerightEntity>> getFreightList(
+      {required index, required storeCode}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'index': index,
-      r'ssdid': ssdid,
-      r'storeCode ': storeCode
+      r'storeCode': storeCode
     };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<List<FerightEntity>>>(
+        _setStreamType<ApiClientResult<FerightEntity>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/order/logisticstemple/page',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<List<FerightEntity>>.fromJson(_result.data!);
+    final value = ApiClientResult<FerightEntity>.fromJson(_result.data!);
     return value;
   }
 
