@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -189,6 +190,17 @@ class _UserWrapState extends State<UserWrap> {
                 )),
             Row(
               children: [
+                DSIcon(
+                  color: DSColors.white,
+                  sizeType: DSIconSizeTypes.size24,
+                  icon: Iconfont.iconApp,
+                  onPress: () {
+                    _userGripController.handlePress('登录');
+                  },
+                ),
+                const SizedBox(
+                  width: 16,
+                ),
                 DSIcon(
                   color: DSColors.white,
                   sizeType: DSIconSizeTypes.size24,

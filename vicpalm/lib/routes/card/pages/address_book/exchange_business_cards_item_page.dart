@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_apply_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -8,7 +9,21 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 名片交换记录-item
 class ExchangeBusinessCardsItemPage extends StatelessWidget {
   /// 构造函数
-  const ExchangeBusinessCardsItemPage({Key? key}) : super(key: key);
+  ExchangeBusinessCardsItemPage({
+    this.isShowBorder = true,
+    this.item,
+    this.onItem,
+    Key? key,
+  }) : super(key: key);
+
+  /// 是否显示下划线
+  final bool isShowBorder;
+
+  /// item
+  GetApplyListResponseData? item;
+
+  /// 点击回调
+  Function(GetApplyListResponseData? item)? onItem;
 
   /// 按钮
   Widget buttonView() {
@@ -34,8 +49,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  /// 旧代码
+  Widget oldItemView() {
     return Container(
       padding: const EdgeInsets.all(12),
       child: Row(
@@ -129,6 +144,60 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DSTouchable(
+      onPress: () {
+        if (onItem != null) {
+          onItem!(item);
+        }
+      },
+      child: Container(
+        color: Colors.white,
+        child: Container(
+          margin: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingSm),
+          padding: EdgeInsets.symmetric(vertical: DSCommonStyles.spacingSm),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border(
+              bottom: isShowBorder
+                  ? BorderSide(color: DSColors.color_E5)
+                  : BorderSide.none,
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    DSImage.network(
+                      item?.headimg ?? "",
+                      width: 40,
+                      height: 40,
+                      // fit: BoxFit.cover,
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: DSText(
+                          data: item?.name,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              buttonView(),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -16,6 +16,23 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   ///  商品列表
   List<GoodsManageReponseList> get goodsList => _goodsList;
 
+  ///  选择列表
+  final _chooseList = <GoodsManageReponseList>[].obs;
+
+  ///  选择列表
+  List<GoodsManageReponseList> get chooseList => _chooseList;
+
+  ///   是否可以加载
+  final _loadingDisable = true.obs;
+
+  ///
+  set loadingDisable(bool val) {
+    _loadingDisable(val);
+  }
+
+  ///
+  bool get loadingDisable => _loadingDisable.value;
+
   /// 初始化
   @override
   void onInit() {
@@ -47,12 +64,15 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   }
 
   ///  获取商品列表
-  Future<void> getGoodsList() async {
-    ///  获取商品列表
-    final _result = await getStorePage();
+  Future<void> getGoodsList({int? index}) async {
+    if (index == 1) {
+      _goodsList.clear();
+    }
+    final _result = await getStorePage(pageIndex: index);
     if (_result.xList != null) {
       _goodsList.addAll(_result.xList!);
     }
+    loadingDisable = _result.lastDisable!;
   }
 
   ///  发布动态
@@ -66,6 +86,10 @@ class MerchantNewsController extends GetxController with MerchantNewService {
     List<AliyunOssUploaderItem>? uploaderList,
     List<AliyunOssUploaderItem>? threeDList,
   }) async {
+    chooseList.forEach((element) {
+      print(element.toJson());
+    });
+
     ///  json  数据格式
     final map = [
       {"type": "text", "value": description},

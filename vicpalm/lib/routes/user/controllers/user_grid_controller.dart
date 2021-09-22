@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -35,6 +36,9 @@ class UserGripController {
     switch (e) {
       case '设置':
         Get.toNamed<dynamic>(SettingPageKeys.setting);
+        break;
+      case '登录':
+        Get.toNamed<dynamic>(SignPageKeys.signInPhone);
         break;
       case '我的收藏':
         Get.toNamed<dynamic>(UserPageKeys.collectionPage);

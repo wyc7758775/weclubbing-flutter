@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book_controller.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
 
@@ -10,6 +11,9 @@ class MyCardBinding implements Bindings {
   void dependencies() {
     Get.lazyPut<MyCardController>(() {
       return MyCardController();
+    });
+    Get.lazyPut<AddressBookController>(() {
+      return AddressBookController();
     });
   }
 }
