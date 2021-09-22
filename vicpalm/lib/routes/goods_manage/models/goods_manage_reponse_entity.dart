@@ -70,7 +70,7 @@ class GoodsManageReponseList with JsonConvert<GoodsManageReponseList> {
 
   ///  wzj 2021/9/17 17:05
   ///  是否选择,发布动态选择商品用
-  bool? isChoose;
+  bool? isChoose = false;
 }
 
 class GoodsManageReponseListProduct
