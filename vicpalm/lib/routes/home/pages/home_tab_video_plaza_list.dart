@@ -1,12 +1,14 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_plaza_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart' show OssHelper;
 
 /// 视频商品
 class HomeTabVideoPlazaList extends StatefulWidget {
@@ -25,53 +27,118 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
 
   final _controller = Get.find<HomeController>();
 
+  final _listController = DSListController<GetVideoPlazaListItem>();
+
+  late Worker _refreshWorker;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshWorker = ever(_controller.refreshHomeTabPageCount, (_) {
+      if (mounted) {
+        _listController.silentRefresh();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _refreshWorker.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final _safe = MediaQuery.of(context).padding.bottom;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: DSList<HomeProductModel>.waterfallFlow(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: DSList<GetVideoPlazaListItem>.list(
+        listController: _listController,
         primary: true,
         refreshable: false,
-        waterfallFlowCrossAxisCount: 2,
-        waterfallFlowMainAxisSpacing: 10,
-        waterfallFlowCrossAxisSpacing: 10,
         firstRefreshWidget: const SizedBox.shrink(),
         dataToJson: (item) => item.toJson(),
-        dataFromJson: (item) => HomeProductModel().fromJson(item),
-        requestNetworkData: _controller.getProductListByPageIndex,
+        dataFromJson: (item) => GetVideoPlazaListItem().fromJson(item),
+        requestNetworkData: _controller.getVideoPlazaListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
+        footer: DSRefresherClassicalFooter(
+          padding: EdgeInsets.only(bottom: _safe + 88),
+        ),
       ),
     );
   }
 
-  Widget _placeholderBuilder(HomeProductModel item, int index) {
-    return const SizedBox.shrink();
+  Widget _placeholderBuilder(GetVideoPlazaListItem item, int index) {
+    final order = item.orderEvent;
+    return VideoPlazaGoodsView(
+      goodsName: item.title,
+      price: order?.minPrice.toString(),
+      logistics: order?.typeCode,
+      typeCode: order?.typeCode,
+      typeCodeName: order?.eventTypeName,
+    );
   }
 
-  Widget _itemBuilder(HomeProductModel item, int index) {
-    final _company = item.merchant;
-    final Map _goodsImages = json.decode(
-      item.fileJson.toString(),
-    ) as Map;
-    final List images = _goodsImages["illustration"] as List;
+  Widget _itemBuilder(GetVideoPlazaListItem item, int index) {
+    final _order = item.orderEvent;
+    final _jsonUrl = _getJsonUrl(item);
+    final _video = _jsonUrl.firstWhereOrNull((e) => e.type == 'video');
+    final _text = _jsonUrl.firstWhereOrNull((e) => e.type == 'text');
+    final image = _video?.image ?? _video?.value ?? item.url ?? "";
+    final title = _text?.value ?? "";
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-            parameters: {"code": item.code!, "image": images[0].toString()});
+            parameters: {"code": item.merchantCode!, "image": image});
       },
-      child: VideoGoodsView(
-        // id: item.id!,
-        companyName: _company?.name,
+      child: VideoPlazaGoodsView(
+        title: title,
+        videoUrl: OssHelper.snapshotVideo(image, w: 200, h: 0, force: true),
         goodsName: item.title,
-        companyImage: _company?.bgUrls?[0] ?? "",
-        price: item.minPriceYuan,
-        goodsImage: images.isNotEmpty ? images[0].toString() : "",
-        logistics: item.product?.typeCode,
-        typeCode: item.typeCode,
-        typeCodeName: item.typeCodeName,
+        goodsImage: OssHelper.resizeImage(_getGoodsImage(item)),
+        price: _order?.minPrice.toString(),
+        logistics: _order?.typeCode,
+        typeCode: _order?.typeCode,
+        typeCodeName: _order?.eventTypeName,
       ),
     );
+  }
+
+  List<GetVideoPlazaListItemJsonUrlItem> _getJsonUrl(
+      GetVideoPlazaListItem item) {
+    List<dynamic> _urls = <dynamic>[];
+    try {
+      _urls =
+          (json.decode(item.jsonUrl ?? '') as List<dynamic>?) ?? <dynamic>[];
+    } catch (_) {}
+    final _arr = <GetVideoPlazaListItemJsonUrlItem>[];
+    if (_urls.isNotEmpty) {
+      for (final _map in _urls) {
+        if (_map != null && _map is Map) {
+          _arr.add(GetVideoPlazaListItemJsonUrlItem()
+              .fromJson(_map as Map<String, dynamic>));
+        }
+      }
+    }
+    return _arr;
+  }
+
+  String _getGoodsImage(GetVideoPlazaListItem item) {
+    final _order = item.orderEvent;
+    String _image = '';
+    if (_order == null) {
+      return _image;
+    }
+    try {
+      final Map _goodsImages = json.decode(
+        _order.image.toString(),
+      ) as Map;
+      final images = (_goodsImages["illustration"] ??
+          _goodsImages["longPicture"]) as List?;
+      _image = images != null && images.isNotEmpty ? images[0].toString() : "";
+    } catch (_) {}
+    return _image;
   }
 }

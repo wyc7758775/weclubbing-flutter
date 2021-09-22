@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/convert_image.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/merchant_news_repository.dart';
 
@@ -138,7 +139,6 @@ mixin MerchantNewService {
           eventList: json.encode(evenList ?? <String>[]),
           syncToBranch: syncToBranch,
         );
-
         if (_result.result && _result.data != null) {
           // return _result.data!;
         }
@@ -146,5 +146,33 @@ mixin MerchantNewService {
     } catch (e) {
       Logger().debug("addNews", error: e);
     }
+  }
+
+  ///  获取转换信息
+  Future<ConvertImage> convertImageInfo({String? url}) async {
+    try {
+      final _result =
+          await _merchantNewsRepository.convertImageInfo(srcUri: url ?? '');
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getStorePage", error: e);
+    }
+    return ConvertImage();
+  }
+
+  ///  获取转换信息
+  Future<ApiClientResult> scanImageFlag({String? url}) async {
+    try {
+      final _result = await _merchantNewsRepository.scanImageFlag(
+          imageUrl: url ?? '', lv: '2');
+      if (_result.result && _result.data != null) {
+        return _result;
+      }
+    } catch (e) {
+      Logger().debug("getStorePage", error: e);
+    }
+    return const ApiClientResult<bool>();
   }
 }

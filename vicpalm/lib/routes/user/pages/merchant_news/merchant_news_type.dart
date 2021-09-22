@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -25,16 +26,21 @@ class MerchantNewsType extends StatefulWidget {
 class _MerchantNewsTypeState extends State<MerchantNewsType> {
   final dataList = <TagResponse>[].obs;
   final defaultList = <TagResponse>[].obs;
-  final movingValue = "".obs;
-
+  final movingValue = TagResponse().obs;
   final isEdit = false.obs;
-
+  final text = "".obs;
   final _controller = Get.put(MerchantNewsController());
 
   @override
-  void initState() async {
+  void initState() {
     super.initState();
+    getList();
+  }
+
+  void getList() async {
     final result = await _controller.getTypeList();
+    dataList.clear();
+    defaultList.clear();
     for (final list in result) {
       if (list.sort! >= 0) {
         dataList.add(list);
@@ -103,6 +109,7 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
                         (data) => DSTagTheme(
                           data: DSTagThemeData(
                               minWidth: 70,
+                              minHeight: 25,
                               color: DSColors.color_F5,
                               titleStyle: TextStyle(color: DSColors.black3)),
                           child: DSTag(
@@ -155,9 +162,8 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
                   child: Wrap(
                     spacing: 12,
                     runSpacing: 12,
-                    children: dataList
-                        .map((data) => draggableItem(data.tagName ?? ''))
-                        .toList(),
+                    children:
+                        dataList.map((data) => draggableItem(data)).toList(),
                   ),
                 ),
               ],
@@ -168,7 +174,7 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
     );
   }
 
-  Widget draggableItem(String data) {
+  Widget draggableItem(TagResponse data) {
     return Draggable(
       data: data,
       feedback: getBaseItem(data: data, isDrag: true),
@@ -176,10 +182,10 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
         movingValue(data);
       },
       onDraggableCanceled: (Velocity velocity, Offset offset) {
-        movingValue("-1");
+        movingValue(TagResponse());
       },
       onDragCompleted: () {
-        movingValue("-1");
+        movingValue(TagResponse());
       },
       child: DragTarget(
         builder: (BuildContext context, List<Object?> candidateData,
@@ -189,12 +195,12 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
         onWillAccept: (moveData) {
           final accept = moveData != null;
           if (accept) {
-            exchangeItem(moveData.toString(), data);
+            exchangeItem(moveData as TagResponse, data);
           }
           return accept;
         },
         onAccept: (moveData) {
-          exchangeItem(moveData.toString(), data, onAccept: true);
+          exchangeItem(moveData as TagResponse, data, onAccept: true);
         },
         onLeave: (moveData) {},
       ),
@@ -202,18 +208,19 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
   }
 
   // 重新排序
-  void exchangeItem(String moveData, String toData, {bool onAccept = false}) {
+  void exchangeItem(TagResponse moveData, TagResponse toData,
+      {bool onAccept = false}) {
     final toIndex = dataList.indexOf(toData);
 
     dataList.remove(moveData);
-    // dataList.insert(toIndex, moveData);
+    dataList.insert(toIndex, moveData);
 
     if (onAccept) {
       movingValue(null);
     }
   }
 
-  Widget getBaseItem({required String data, bool isDrag = false}) {
+  Widget getBaseItem({required TagResponse data, bool isDrag = false}) {
     if (movingValue.value == data) {
       return Container();
     }
@@ -229,14 +236,73 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
           delClick: () {
             dataList.remove(data);
           },
-          title: data,
           isFold: false,
+          title: data.typeName ?? "",
         ),
       );
     });
   }
 
   void showAdd() {
-    DSDialog.show(titleText: "分类名称");
+    // DSDialog.show(
+    //     titleText: "分类名称",
+    //     contentWidget: Container(
+    //       width: 200,
+    //       height: 50,
+    //       color: Colors.blue[100],
+    //       child: Scaffold(
+    //         body: TextField(
+    //           controller: editController,
+    //           decoration: const InputDecoration(border: InputBorder.none),
+    //         ),
+    //       ),
+    //     ));
+    if (dataList.length < 30) {
+      Alert.show(
+          title: "新增",
+          view: Container(
+            height: 45,
+            width: 250,
+            padding: const EdgeInsets.fromLTRB(5, 0, 15, 0),
+            decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                border: Border.all(width: 1, color: DSColors.black12)),
+            child: Row(
+              children: [
+                Flexible(
+                  child: TextField(
+                    maxLength: 4,
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: '填写分类名称',
+                        hintStyle: TextStyle(color: DSColors.black12),
+                        counterText: ''),
+                    onChanged: (val) {
+                      text(val);
+                    },
+                  ),
+                ),
+                Obx(() => DSText(
+                      data: "${text.value.length}/4",
+                      style: TextStyle(color: DSColors.black12),
+                    ))
+              ],
+            ),
+          ),
+          rightAction: () async {
+            if (text.value.isNotEmpty) {
+              final result = await _controller.addType(text.value);
+              Navigator.pop(context);
+              if (result.typeName != null) {
+                DSToast.show(text: '添加标签成功');
+                getList();
+              } else {
+                DSToast.show(text: '添加标签失败');
+              }
+            }
+          });
+    } else {
+      DSToast.show(text: '自定义最多30个分类');
+    }
   }
 }

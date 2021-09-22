@@ -21,6 +21,12 @@ tagResponseFromJson(TagResponse data, Map<String, dynamic> json) {
 				? int.tryParse(json['sort'])
 				: json['sort'].toInt();
 	}
+	if (json['typeName'] != null) {
+		data.typeName = json['typeName'].toString();
+	}
+	if (json['isSelect'] != null) {
+		data.isSelect = json['isSelect'];
+	}
 	return data;
 }
 
@@ -32,5 +38,7 @@ Map<String, dynamic> tagResponseToJson(TagResponse entity) {
 	data['tagName'] = entity.tagName;
 	data['type'] = entity.type;
 	data['sort'] = entity.sort;
+	data['typeName'] = entity.typeName;
+	data['isSelect'] = entity.isSelect;
 	return data;
 }

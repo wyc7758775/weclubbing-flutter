@@ -2,12 +2,19 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/merchant_news_service.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 /// 控制器
 class MerchantNewsController extends GetxController with MerchantNewService {
   /// 构造
   MerchantNewsController();
+
+  ///  商品列表
+  final _goodsList = <GoodsManageReponseList>[].obs;
+
+  ///  商品列表
+  List<GoodsManageReponseList> get goodsList => _goodsList;
 
   /// 初始化
   @override
@@ -33,16 +40,19 @@ class MerchantNewsController extends GetxController with MerchantNewService {
     return data.result;
   }
 
-  ///  添加分类
+  ///  编辑分类
   Future<TagResponse> editType(
       {required String id, required String typeName}) async {
     return editNewsType(id: id, typeName: typeName);
   }
 
   ///  获取商品列表
-  Future<GoodsManageReponseData> getGoodsList() async {
+  Future<void> getGoodsList() async {
     ///  获取商品列表
-    return getStorePage();
+    final _result = await getStorePage();
+    if (_result.xList != null) {
+      _goodsList.addAll(_result.xList!);
+    }
   }
 
   ///  发布动态
@@ -53,10 +63,12 @@ class MerchantNewsController extends GetxController with MerchantNewService {
     List<String>? evenList,
     int? clerk,
     String? syncToBranch,
+    List<AliyunOssUploaderItem>? uploaderList,
+    List<AliyunOssUploaderItem>? threeDList,
   }) async {
     ///  json  数据格式
     final map = [
-      {"type": "text", "value": "破女人"},
+      {"type": "text", "value": description},
       {
         "type": "image",
         "value":
@@ -78,15 +90,15 @@ class MerchantNewsController extends GetxController with MerchantNewService {
         "is3D": true
       }
     ];
-    addNews(
-      type: type,
-      typeName: typeName,
-      description: description,
-      evenList: evenList, //商品code列表
-      jsonMap: map,
-      clerk: clerk, //是否展示在名片
-      syncToBranch: syncToBranch, //是否同步到分店
-    );
+    // addNews(
+    //   type: type,
+    //   typeName: typeName,
+    //   description: description,
+    //   evenList: evenList, //商品code列表
+    //   jsonMap: map,
+    //   clerk: clerk, //是否展示在名片
+    //   syncToBranch: syncToBranch, //是否同步到分店
+    // );
   }
 
   /// 企业展示列表

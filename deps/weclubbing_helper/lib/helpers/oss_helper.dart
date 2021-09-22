@@ -16,7 +16,7 @@ class OssHelper {
 
   /// 图片缩放
   static String resizeImage(String url, {
-// 图片缩放模式
+    // 图片缩放模式
     OssResizeImageMode mode = OssResizeImageMode.lfit,
     int width = 100,
     int height = 100,
@@ -24,6 +24,7 @@ class OssHelper {
     int small = 100,
     int limit = 1,
     Color color = Colors.white,
+    bool force = false,
   }) {
     if (url == '' ||
         !(url.startsWith('http://') ||
@@ -36,11 +37,12 @@ class OssHelper {
     assert(small >= 1 && small <= 4096);
     assert(limit == 0 || limit == 1);
     final uriHelper = UriHelper(url);
-    if (uriHelper.queryParameters['x-oss-process'] == null) {
-      uriHelper.updateQuery(<String, dynamic>{
-        'x-oss-process': 'image/resize',
-      });
+    if (!force && uriHelper.queryParameters['x-oss-process'] != null) {
+      return url;
     }
+    uriHelper.updateQuery(<String, dynamic>{
+      'x-oss-process': 'image/resize',
+    });
     uriHelper.updateQuery(<String, dynamic>{
       'x-oss-process':
       '${uriHelper.queryParameters['x-oss-process']},m_${enumStringValue(
@@ -64,6 +66,7 @@ class OssHelper {
     String f = 'png',
     // 指定是否根据视频信息自动旋转图片。如果指定为auto，则在截图生成之后根据视频信息进行自动旋转，枚举值：auto
     String? ar = 'auto',
+    bool force = false,
   }) {
     assert(t >= 0);
     assert(w >= 0);
@@ -77,11 +80,12 @@ class OssHelper {
       return url;
     }
     final uriHelper = UriHelper(url);
-    if (uriHelper.queryParameters['x-oss-process'] == null) {
-      uriHelper.updateQuery(<String, dynamic>{
-        'x-oss-process': 'video/snapshot',
-      });
+    if (!force && uriHelper.queryParameters['x-oss-process'] != null) {
+      return url;
     }
+    uriHelper.updateQuery(<String, dynamic>{
+      'x-oss-process': 'video/snapshot',
+    });
     uriHelper.updateQuery(<String, dynamic>{
       'x-oss-process':
       '${uriHelper

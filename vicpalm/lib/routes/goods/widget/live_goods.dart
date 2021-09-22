@@ -14,7 +14,7 @@ class LiveGoodsView extends StatelessWidget {
       required this.hot,
       required this.liveTitle,
       required this.name,
-      required this.headImg,
+      this.headImg,
       required this.bg})
       : super(key: key);
 
@@ -31,7 +31,7 @@ class LiveGoodsView extends StatelessWidget {
   final String liveTitle;
 
   /// 头像
-  final String headImg;
+  final String? headImg;
 
   /// 企业名称
   final String name;
@@ -54,10 +54,12 @@ class LiveGoodsView extends StatelessWidget {
               child: Column(
                 children: [
                   Expanded(
-                    child: DSImage.network(
-                      bg,
-                      fit: BoxFit.fitHeight,
-                    ),
+                    child: bg.isNotEmpty
+                        ? DSImage.network(
+                            bg,
+                            fit: BoxFit.cover,
+                          )
+                        : const SizedBox.shrink(),
                   )
                 ],
               ),
@@ -186,10 +188,12 @@ class LiveGoodsView extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius:
                               const BorderRadius.all(Radius.circular(8)),
-                          child: DSImage.network(
-                            headImg,
-                            fit: BoxFit.cover,
-                          ),
+                          child: headImg != null && headImg!.isNotEmpty
+                              ? DSImage.network(
+                                  headImg!,
+                                  fit: BoxFit.cover,
+                                )
+                              : const SizedBox.shrink(),
                         ),
                       ),
                       const SizedBox(

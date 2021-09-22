@@ -58,13 +58,19 @@ class _TabsExampleState extends State<TabsExample>
                   children: <Widget>[
                     DSTabBar(
                       controller: tabController1,
-                      indicator: const DSTabBarLineIndicator(
-                        insets: EdgeInsets.only(bottom: 8),
-                        borderSide: const BorderSide(
-                          width: 10.0,
-                          color: Color(0x802E6DFF),
+                      indicator: DSTabBarBoxIndicator(
+                        borderSide:
+                            BorderSide(width: 10.0, color: Color(0xFF2E6DFF)),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment(0.8, 0.0),
+                          colors: [Colors.red, Colors.green],
                         ),
-                        size: 36,
+                        boxShadow: [
+                          BoxShadow(color: Colors.black, blurRadius: 2)
+                        ],
+                        size: 100,
+                        margin: EdgeInsets.only(bottom: 10),
                       ),
                       tabs: const [
                         DSTabBarTab(text: '标签01'),
@@ -153,7 +159,6 @@ class _ListWidget extends StatelessWidget {
     return ListView.builder(
       itemBuilder: (BuildContext c, int i) {
         return Container(
-            //decoration: BoxDecoration(border: Border.all(color: Colors.orange,width: 1.0)),
             alignment: Alignment.center,
             height: 60.0,
             child: Text('$tabKey : List$i'));
