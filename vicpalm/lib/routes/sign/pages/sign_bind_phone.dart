@@ -12,8 +12,8 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
 ///新用户绑定手机页面
-@GetXRouteGetPage(name: SignPageKeys.signInBindingPhone, binding: SignBinding)
-class SignInBindingPhone extends GetView<SignController> {
+@GetXRouteGetPage(name: SignPageKeys.signBindPhone, binding: SignBinding)
+class SignBindPhone extends GetView<SignController> {
   /// 登录控制器
   final _signController = Get.find<SignController>();
 

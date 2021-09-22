@@ -111,6 +111,7 @@ flutter:
     - assets/images/ground/
     - assets/images/home/
     - assets/images/mainhome/
+    - assets/images/sign/
     - assets/images/wallet/
     - assets/images/wallet/bankCard/
     - assets/images/wallet/bankCard/icon/

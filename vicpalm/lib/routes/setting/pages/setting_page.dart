@@ -8,15 +8,19 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/setting_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/setting_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.setting, binding: SettingPageBinding)
-class SettingPage extends GetView<dynamic> {
-  /// 设置控制器
-  final _settingController = Get.find<SettingController>();
-
+@GetXRouteGetPage(
+  name: SettingPageKeys.setting,
+  binding: SettingPageBinding,
+  middlewares: [
+    MustSignIn,
+  ],
+)
+class SettingPage extends GetView<SettingController> {
   // final _login = Get.put(SignController);
 
   var list = [
@@ -44,7 +48,7 @@ class SettingPage extends GetView<dynamic> {
   }
 
   void tapAction(int index, BuildContext context) {
-    _settingController.age(_settingController.age.value == 2 ? 1 : 2);
+    controller.age(controller.age.value == 2 ? 1 : 2);
     print(index);
 
     if (index == 0) {
@@ -78,11 +82,9 @@ class SettingPage extends GetView<dynamic> {
       Get.toNamed<dynamic>(SettingPageKeys.authenticationCenter);
     } else if (index == 4) {
       Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
-    }else if (index == 5) {
-
-    }else if (index == 6) {
-
-    }else if (index == 7) {
+    } else if (index == 5) {
+    } else if (index == 6) {
+    } else if (index == 7) {
       Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
     }
   }
@@ -187,21 +189,26 @@ class SettingPage extends GetView<dynamic> {
                                   //     borderRadius:
                                   //     BorderRadius.all(Radius.circular(20))),
                                   style: ButtonStyle(
-                                    backgroundColor: MaterialStateProperty.all(
-                                        Colors.blue), //背景颜色
-                                    foregroundColor: MaterialStateProperty.all(
-                                        Colors.black), //字体颜色
+                                    backgroundColor:
+                                        MaterialStateProperty.all(Colors.blue),
+                                    //背景颜色
+                                    foregroundColor:
+                                        MaterialStateProperty.all(Colors.black),
+                                    //字体颜色
                                     overlayColor: MaterialStateProperty.all(
-                                        Color(0xffffffff)), // 高亮色
+                                        Color(0xffffffff)),
+                                    // 高亮色
                                     shadowColor: MaterialStateProperty.all(
-                                        Color(0xffffffff)), //阴影颜色
-                                    elevation:
-                                        MaterialStateProperty.all(0), //阴影值
+                                        Color(0xffffffff)),
+                                    //阴影颜色
+                                    elevation: MaterialStateProperty.all(0),
+                                    //阴影值
                                     textStyle: MaterialStateProperty.all(
-                                        TextStyle(fontSize: 12)), //字体
+                                        TextStyle(fontSize: 12)),
+                                    //字体
                                     side: MaterialStateProperty.all(BorderSide(
-                                        width: 1,
-                                        color: Color(0xffCAD0DB))), //边框
+                                        width: 1, color: Color(0xffCAD0DB))),
+                                    //边框
                                     shape: MaterialStateProperty.all(
                                         const StadiumBorder(
                                             side: BorderSide(
@@ -216,7 +223,7 @@ class SettingPage extends GetView<dynamic> {
                             onTap: () => tapAction(index, context),
 
                             // (){
-                            //    _settingController.age(_settingController.age.value == 2?1:2);
+                            //    controller.age(controller.age.value == 2?1:2);
                             //  },
                             child: Container(
                               color: Colors.white,
@@ -265,7 +272,7 @@ class SettingPage extends GetView<dynamic> {
           // InkWell(
           //
           //   onTap: (){
-          //     _settingController.age(_settingController.age.value == 2?1:2);
+          //     controller.age(controller.age.value == 2?1:2);
           //   },
           //   child: Text("change color"),
           // ),
@@ -276,7 +283,7 @@ class SettingPage extends GetView<dynamic> {
           // Obx((){
           //   return
           //     Container(
-          //       width: 100,height: 100,color: _settingController.age.value == 2 ? Colors.yellow : Colors.blue,
+          //       width: 100,height: 100,color: controller.age.value == 2 ? Colors.yellow : Colors.blue,
           //     );
           // })
         ],

@@ -66,7 +66,7 @@ abstract class SignApis {
 
   /// 微信登录新用户手机绑定
   @POST("/remote/valid/phone/wechat")
-  Future<ApiClientResult<dynamic>> signBindingPhone(
+  Future<ApiClientResult<dynamic>> signBindPhone(
     /// 手机号码
     @Query("phone") String phone,
 

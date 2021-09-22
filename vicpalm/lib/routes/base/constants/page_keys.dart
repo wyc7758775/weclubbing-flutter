@@ -1,0 +1,8 @@
+/// 路由字段
+class BasePageKeys {
+  /// 简单浏览器
+  static const String simpleWebview = '/simpleWebview';
+
+  /// 简单播放器
+  static const String simpleVideo = '/simpleVideo';
+}

@@ -12,13 +12,13 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
 ///手机注册页面
-@GetXRouteGetPage(name: SignPageKeys.signInPhoneRegister, binding: SignBinding)
-class SignInPhoneRegister extends StatefulWidget {
+@GetXRouteGetPage(name: SignPageKeys.signUpPhone, binding: SignBinding)
+class SignUpPhone extends StatefulWidget {
   @override
   _SignInPhoneRegister createState() => _SignInPhoneRegister();
 }
 
-class _SignInPhoneRegister extends State<SignInPhoneRegister> {
+class _SignInPhoneRegister extends State<SignUpPhone> {
   /// 登录控制器
   final _signController = Get.find<SignController>();
 
@@ -35,7 +35,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
   @override
   void initState() {
     super.initState();
-    _signController.registerOrPassword = false;
+    // _signController.registerOrPassword = false;
   }
 
   /// 获取验证码
@@ -144,7 +144,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
                           )
                         ]),
                         Obx(() => Offstage(
-                              offstage: _signController.registerOrPassword,
+                              // offstage: _signController.registerOrPassword,
                               child: Padding(
                                 padding:
                                     const EdgeInsets.only(left: 16, right: 16),
@@ -160,7 +160,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
                               ),
                             )),
                         Obx(() => Offstage(
-                              offstage: _signController.registerOrPassword,
+                              // offstage: _signController.registerOrPassword,
                               child: Padding(
                                 padding: const EdgeInsets.all(16),
                                 child: DSFieldTheme(
@@ -177,7 +177,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
                               ),
                             )),
                         Obx(() => Offstage(
-                              offstage: !_signController.registerOrPassword,
+                              // offstage: !_signController.registerOrPassword,
                               child: Padding(
                                 padding:
                                     const EdgeInsets.only(left: 16, right: 16),
@@ -193,7 +193,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
                               ),
                             )),
                         Obx(() => Offstage(
-                              offstage: !_signController.registerOrPassword,
+                              // offstage: !_signController.registerOrPassword,
                               child: Padding(
                                 padding: const EdgeInsets.all(16),
                                 child: DSFieldTheme(
@@ -208,7 +208,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
                               ),
                             )),
                         Obx(() => Offstage(
-                              offstage: _signController.registerOrPassword,
+                              // offstage: _signController.registerOrPassword,
                               child: Row(children: <Widget>[
                                 Expanded(
                                   child: Padding(
@@ -239,7 +239,7 @@ class _SignInPhoneRegister extends State<SignInPhoneRegister> {
                               ]),
                             )),
                         Obx(() => Offstage(
-                              offstage: !_signController.registerOrPassword,
+                              // offstage: !_signController.registerOrPassword,
                               child: Row(children: <Widget>[
                                 Expanded(
                                   child: Padding(

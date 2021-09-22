@@ -74,7 +74,7 @@ class _SignApis implements SignApis {
   }
 
   @override
-  Future<ApiClientResult<dynamic>> signBindingPhone(phone, captcha, key) async {
+  Future<ApiClientResult<dynamic>> signBindPhone(phone, captcha, key) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'phone': phone,
