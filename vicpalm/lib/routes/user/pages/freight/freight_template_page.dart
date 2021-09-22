@@ -15,22 +15,26 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
     name: UserPageKeys.freightTemplatePage, binding: FreightBinding)
 
 ///运费模板页
+// ignore: must_be_immutable
 class FreightTemplatePage extends GetView<FreightController> {
   late EasyRefreshController _controller;
 
-  ///
+  ///indx
   int pageIndex = 1;
 
+  //物流数据
+  // ignore: public_member_api_docs
   final dataList = <FerightEbtityList>[].obs;
-  //数据
-  //final freightList = <FerightEbtityList>[].obs;
+
+  // ignore: public_member_api_docs
+  FreightTemplatePage({Key? key}) : super(key: key);
+
 
   @override
   void initState() {
     _controller = EasyRefreshController();
   }
 
-  @override
   void dispose() {
     _controller.dispose();
     dispose();
@@ -41,7 +45,6 @@ class FreightTemplatePage extends GetView<FreightController> {
     getData(isRefresh: true);
     return PageWidget(
         titleLabel: "运费模板",
-        // title: Text("运费模板",style: TextStyle(color: Colors.black),),
         appBarColor: DSColors.white,
         titleStyle: TextStyle(color: DSColors.black),
         leadingColor: DSColors.black,
@@ -133,7 +136,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                   Padding(
                                     padding:
                                         const EdgeInsets.fromLTRB(5, 0, 0, 0),
-                                    child: Container(
+                                    child: SizedBox(
                                       height: 33,
                                       child: TextButton(
                                         onPressed: () {},
@@ -162,10 +165,10 @@ class FreightTemplatePage extends GetView<FreightController> {
                                         color: Colors.white,
                                         child: Padding(
                                           padding:
-                                              EdgeInsets.fromLTRB(0, 9, 0, 0),
+                                              const EdgeInsets.fromLTRB(0, 9, 0, 0),
                                           child: Text(
                                             "最后编辑日期:${DateTime.fromMillisecondsSinceEpoch(item.modifiedTime!).format(format: "yyyy-MM-dd HH:mm:ss")}",
-                                            style: TextStyle(
+                                            style: const TextStyle(
                                               color: Colors.grey,
                                               fontSize: 12,
                                               fontWeight: FontWeight.w400,
@@ -184,14 +187,14 @@ class FreightTemplatePage extends GetView<FreightController> {
                             color: Colors.white,
                             margin: const EdgeInsets.only(top: 1),
                             child: Padding(
-                              padding: EdgeInsets.fromLTRB(14, 2, 0, 0),
+                              padding: const EdgeInsets.fromLTRB(14, 2, 0, 0),
                               child: Row(
                                 children: [
-                                  Container(
+                                  SizedBox(
                                     width: 150,
                                     child: Text(
                                       "包邮配送:$str",
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         color: Colors.grey,
                                         fontSize: 10,
                                         fontWeight: FontWeight.w400,
@@ -201,7 +204,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                   ),
                                   Text(
                                     "等${item.freeShippAreaList!.length}个地区包邮",
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       color: Colors.grey,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w400,
@@ -215,12 +218,12 @@ class FreightTemplatePage extends GetView<FreightController> {
                             width: MediaQuery.of(context).size.width,
                             height: 15,
                             color: Colors.white,
-                            margin: EdgeInsets.only(top: 1),
+                            margin: const EdgeInsets.only(top: 1),
                             child: Padding(
-                              padding: EdgeInsets.fromLTRB(14, 1, 0, 0),
+                              padding: const EdgeInsets.fromLTRB(14, 1, 0, 0),
                               child: DSText(
                                 data: "卖家付费:${item.payAreaList}",
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colors.grey,
                                   fontSize: 10,
                                   fontWeight: FontWeight.w400,
@@ -247,6 +250,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                       color: Colors.blue, //边框粗细
                                     ),
                                   ),
+                                  // ignore: deprecated_member_use
                                   child: FlatButton(
                                     color: Colors.white,
                                     textColor: Colors.blue,
@@ -276,6 +280,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                       width: 1.0, //边框粗细
                                     ),
                                   ),
+                                  // ignore: deprecated_member_use
                                   child: FlatButton(
                                     color: Colors.white,
                                     textColor: Colors.grey,
@@ -295,7 +300,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                 Expanded(
                                     child: Container(
                                         color: Colors.white,
-                                        margin: EdgeInsets.only(left: 0),
+                                        margin: const EdgeInsets.only(left: 0),
                                         child: PopupMenuButton<String>(
                                             onSelected: (String value) {},
                                             itemBuilder: (BuildContext
@@ -322,20 +327,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                               ),
                                             ))
 
-                                        // child: FlatButton(
-                                        //   color:Colors.white,
-                                        //   textColor:Colors.grey,
-                                        //   onPressed: () {
-                                        //
-                                        //   },
-                                        //   child: const Text(
-                                        //     "更多",
-                                        //     style: TextStyle(
-                                        //       color: Colors.black,
-                                        //       fontWeight: FontWeight.w400,
-                                        //     ),
-                                        //   ),
-                                        // ),
+
                                         )),
                               ],
                             ),
@@ -349,11 +341,12 @@ class FreightTemplatePage extends GetView<FreightController> {
         ));
   }
 
+  ///下拉刷新
   Future<bool> refresh() async {
     await getData(isRefresh: true);
     return true;
   }
-
+  ///上拉加载
   Future<void> getData({bool isRefresh = false}) async {
     if (isRefresh) {
       pageIndex = 1;
@@ -366,32 +359,9 @@ class FreightTemplatePage extends GetView<FreightController> {
     final data = await controller.getfreightList(index: pageIndex);
     if (data.xList != null) {
       dataList.addAll(data.xList!);
-      // print("+++++++++++++++++++++++++++++===================++++========**");
-      // print(dataList[1].freeShippAreaList![0].provinceName);
-      // print( DateTime.now());
-      // var city = <dynamic>{};
-      // city.addAll(dataList[1].freeShippAreaList!);
-      //print(dataList[1].freeShippAreaList!.map((i) => i.provinceName).toList().toString());
+
     }
 
-    // Get.put(FreightController().getfreightList());
-    // controller
-    //     .getfreightList()
-    //     .then((value) {
-    //   if (pageIndex == 1) {
-    //     dataList.clear();
-    //   }
-    //   if (value.xList!.isNotEmpty) {
-    //     // dataList.addAll(value.xList);
-    //   }
-    //
-    //   if (value.count == dataList.length) {
-    //     _controller.finishLoad(noMore: true);
-    //   }
-    // });
-    //
-    // await Future<dynamic>.delayed(Duration(seconds: 2));
-    // for (var i = 0; i < 10; i++) {
-    //   dataList.add(i.toString());
+
   }
 }

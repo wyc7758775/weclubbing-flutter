@@ -120,6 +120,7 @@ class UserGripController {
       case '运费模板':
         Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage);
         break;
+
       case "代理管理":
         Get.toNamed<dynamic>(GoodsManagePageKeys.delegateManageList);
         break;
@@ -128,6 +129,9 @@ class UserGripController {
         break;
       case "企业展示":
         Get.toNamed<dynamic>(UserPageKeys.merchantNewsList);
+        break;
+      case '企业排名':
+        Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
         break;
       default:
     }
@@ -395,7 +399,9 @@ class UserGripController {
       DSGridItem(
         text: "企业排名",
         icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
+        onPress: (){
+      _navRoutersPress("企业排名");
+      },
       ),
       DSGridItem(
         text: "版本更新",

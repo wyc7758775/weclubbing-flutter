@@ -135,4 +135,7 @@ class UserPageKeys {
 
   /// 发布动态选择商品
   static const String chooseGoodsPage = "/chooseGoodsPage";
+
+  ///  企业排名
+  static const String corporateRankings = "/corporateRankings";
 }
