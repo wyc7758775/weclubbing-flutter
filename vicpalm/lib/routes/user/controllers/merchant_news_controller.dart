@@ -76,28 +76,18 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   }
 
   ///  发布动态
-  Future<void> publishNews({
-    required String type,
-    required String typeName,
-    required String description,
-    List<String>? evenList,
-    int? clerk,
-    String? syncToBranch,
-    List<AliyunOssUploaderItem>? uploaderList,
-    List<AliyunOssUploaderItem>? threeDList,
-  }) async {
-    chooseList.forEach((element) {
-      print(element.toJson());
-    });
-
+  Future<void> publishNews(
+      {required String type,
+      required String typeName,
+      required String description,
+      List<String>? evenList,
+      int? clerk,
+      String? syncToBranch,
+      List<AliyunOssUploaderItem>? uploaderList,
+      Map<String, Object>? threeDList}) async {
     ///  json  数据格式
-    final map = [
+    final map = <Map<String, Object>>[
       {"type": "text", "value": description},
-      {
-        "type": "image",
-        "value":
-            "https://oss.vicpalm.com/upload/merchant/dynamic/2021/09/13/15/38/30/20060_GpuraJ.jpg"
-      },
       // {
       //   "type": "video",
       //   "value":
@@ -105,15 +95,33 @@ class MerchantNewsController extends GetxController with MerchantNewService {
       //   "image":
       //   "https://oss.vicpalm.com/upload/merchant/dynamic/2021/09/13/15/39/45/20060_GAEdpg.mp4?x-oss-process=video/snapshot,t_1000,f_jpg"
       // },
-      {
-        "type": "link",
-        "value":
-            "https://oss.vicpalm.com/upload/3d/2021/09/14/15/21/1631604082282973649/index.html",
-        "image":
-            "https://oss.vicpalm.com/upload/merchant/Image3D_lv0/2021/09/14/15/21/14/98451_ZQ6NbX.jpg",
-        "is3D": true
-      }
     ];
+    if (threeDList != null) {
+      map.add(threeDList);
+    }
+
+    ///  wzj 2021/9/22 17:53
+    ///  处理数据 拼接选中商品的编号
+    final eventList = <String>[];
+    for (var list in chooseList) {
+      if (list.code != null) {
+        eventList.add(list.code!);
+      }
+    }
+
+    if (uploaderList != null) {
+      for (var list in uploaderList) {
+        if (await scanImageFlag(url: list.url)) {
+          var temp = <String, Object>{
+            "type": "image",
+            "value": list.url as Object
+          };
+          map.add(temp);
+        }
+      }
+    }
+
+    print(map);
     // addNews(
     //   type: type,
     //   typeName: typeName,

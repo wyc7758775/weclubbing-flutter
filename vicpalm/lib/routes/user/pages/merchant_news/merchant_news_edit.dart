@@ -38,6 +38,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   ///  3D内容
   final threeDList = <AliyunOssUploaderItem>[];
 
+  ///  3D
+  late var temp = <String, Object>{};
+
   /// 是否展示名片
   final isShowCard = true.obs;
 
@@ -336,10 +339,22 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                 itemHeight: 50,
                 itemColor: DSColors.white,
               )),
-          onChangeSuccess: (value) {
+          onChangeSuccess: (value) async {
             if (value.isNotEmpty) {
               threeDList.clear();
               threeDList.addAll(value);
+              for (var list in threeDList) {
+                final _result =
+                    await _controller.convertImageInfo(url: list.url);
+                if (_result.desUri != null) {
+                  temp = <String, Object>{
+                    "type": "link",
+                    "value": _result.desUri!,
+                    "image": _result.srcUri!,
+                    "is3D": true
+                  };
+                }
+              }
             }
           },
         )
@@ -508,7 +523,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
       typeName: typeName,
       description: description,
       uploaderList: uploaderList,
-      threeDList: threeDList,
+      threeDList: temp,
       clerk: isShowCard.value ? 1 : 0,
       syncToBranch: isShowShop.value.toString(),
     );
