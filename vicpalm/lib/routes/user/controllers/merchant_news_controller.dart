@@ -2,7 +2,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/merchant_news_service.dart';
-import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 /// 控制器
@@ -80,57 +79,36 @@ class MerchantNewsController extends GetxController with MerchantNewService {
       {required String type,
       required String typeName,
       required String description,
-      List<String>? evenList,
       int? clerk,
       String? syncToBranch,
-      List<AliyunOssUploaderItem>? uploaderList,
-      Map<String, Object>? threeDList}) async {
-    ///  json  数据格式
+      List<Map<String, Object>>? uploaderData,
+      Map<String, Object>? threeData}) async {
+    // json  数据格式
     final map = <Map<String, Object>>[
       {"type": "text", "value": description},
-      // {
-      //   "type": "video",
-      //   "value":
-      //   "https://oss.vicpalm.com/upload/merchant/dynamic/2021/09/13/15/39/45/20060_GAEdpg.mp4",
-      //   "image":
-      //   "https://oss.vicpalm.com/upload/merchant/dynamic/2021/09/13/15/39/45/20060_GAEdpg.mp4?x-oss-process=video/snapshot,t_1000,f_jpg"
-      // },
     ];
-    if (threeDList != null) {
-      map.add(threeDList);
+    if (threeData != null && threeData.isNotEmpty) {
+      map.add(threeData);
     }
-
-    ///  wzj 2021/9/22 17:53
-    ///  处理数据 拼接选中商品的编号
+    if (uploaderData != null && uploaderData.isNotEmpty) {
+      map.addAll(uploaderData);
+    }
+    // 处理数据 拼接选中商品的编号
     final eventList = <String>[];
     for (var list in chooseList) {
       if (list.code != null) {
         eventList.add(list.code!);
       }
     }
-
-    if (uploaderList != null) {
-      for (var list in uploaderList) {
-        if (await scanImageFlag(url: list.url)) {
-          var temp = <String, Object>{
-            "type": "image",
-            "value": list.url as Object
-          };
-          map.add(temp);
-        }
-      }
-    }
-
-    print(map);
-    // addNews(
-    //   type: type,
-    //   typeName: typeName,
-    //   description: description,
-    //   evenList: evenList, //商品code列表
-    //   jsonMap: map,
-    //   clerk: clerk, //是否展示在名片
-    //   syncToBranch: syncToBranch, //是否同步到分店
-    // );
+    addNews(
+      type: type,
+      typeName: typeName,
+      description: description,
+      evenList: eventList, //商品code列表
+      jsonMap: map,
+      clerk: clerk, //是否展示在名片
+      syncToBranch: syncToBranch, //是否同步到分店
+    );
   }
 
   /// 企业展示列表

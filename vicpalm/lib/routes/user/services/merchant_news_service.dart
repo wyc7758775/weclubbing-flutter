@@ -125,7 +125,7 @@ mixin MerchantNewService {
     required String description,
     List? jsonMap,
     int? clerk,
-    List<String>? evenList,
+    required List<String> evenList,
     String? syncToBranch,
   }) async {
     try {
@@ -137,7 +137,7 @@ mixin MerchantNewService {
           clerk: clerk ?? 1,
           merchantCode: _userInfo.userInfo.merchantCode!,
           json: json.encode(jsonMap ?? <Map<String, String>>[]),
-          eventList: json.encode(evenList ?? <String>[]),
+          eventList: json.encode(evenList),
           syncToBranch: syncToBranch,
         );
         if (_result.result && _result.data != null) {
@@ -177,9 +177,12 @@ mixin MerchantNewService {
           imageUrl: url ?? '', lv: '2');
       if (_result.result && _result.data != null) {
         return _result.data!;
+      } else {
+        DSToast.show(text: _result.message);
       }
     } catch (e) {
-      Logger().debug("getStorePage", error: e);
+      Logger().debug("scanImageFlag", error: e);
+      DSToast.show(text: e.toString());
     }
     return false;
   }

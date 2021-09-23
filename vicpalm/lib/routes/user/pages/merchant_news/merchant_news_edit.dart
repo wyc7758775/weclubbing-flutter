@@ -33,19 +33,19 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   TabController? tabController;
 
   ///  图片、视频列表
-  final uploaderList = <AliyunOssUploaderItem>[];
-
-  ///  3D内容
-  final threeDList = <AliyunOssUploaderItem>[];
+  final uploaderList = <Map<String, Object>>[];
 
   ///  3D
-  late var temp = <String, Object>{};
+  late var threeD = <String, Object>{};
 
   /// 是否展示名片
   final isShowCard = true.obs;
 
   /// 是否同步分店
   final isShowShop = true.obs;
+
+  ///  视频封面时间
+  final _videoImageFrame = 1000.obs;
 
   /// 描述
   final message = TextEditingController();
@@ -54,13 +54,13 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   void initState() {
     // TODO: implement initState
     super.initState();
+    getTabList();
     aliYunController = AliyunOssUploaderController(
       pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
         requestType: RequestType.image,
         specialPickerType: SpecialPickerType.wechatMoment,
       ),
     );
-    getTabList();
   }
 
   Future<void> getTabList() async {
@@ -268,10 +268,35 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                 ),
               ),
               gridThemeData: const DSGridThemeData(itemHeight: 70)),
-          onChangeSuccess: (value) {
+          onChangeSuccess: (value) async {
             if (value.isNotEmpty) {
               uploaderList.clear();
-              uploaderList.addAll(value);
+              for (var list in value) {
+                if (list.isImage) {
+                  if (await _controller.scanImageFlag(url: list.url)) {
+                    var t = <String, Object>{
+                      "type": "image",
+                      "value": list.url as Object
+                    };
+                    uploaderList.add(t);
+                  } else {
+                    DSToast.show(text: '图片违规');
+                  }
+                }
+                if (list.isVideo) {
+                  if (await _controller.scanImageFlag(url: list.url)) {
+                    var t = <String, Object>{
+                      "type": "video",
+                      "value": list.url!,
+                      "image":
+                          "${list.url}?x-oss-process=video/snapshot,t_${_videoImageFrame.value},f_jpg"
+                    };
+                    uploaderList.add(t);
+                  } else {
+                    DSToast.show(text: '视频封面违规');
+                  }
+                }
+              }
             }
           },
         )
@@ -341,13 +366,11 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
               )),
           onChangeSuccess: (value) async {
             if (value.isNotEmpty) {
-              threeDList.clear();
-              threeDList.addAll(value);
-              for (var list in threeDList) {
+              for (var list in value) {
                 final _result =
                     await _controller.convertImageInfo(url: list.url);
                 if (_result.desUri != null) {
-                  temp = <String, Object>{
+                  threeD = <String, Object>{
                     "type": "link",
                     "value": _result.desUri!,
                     "image": _result.srcUri!,
@@ -522,8 +545,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
       type: type,
       typeName: typeName,
       description: description,
-      uploaderList: uploaderList,
-      threeDList: temp,
+      uploaderData: uploaderList,
+      threeData: threeD,
       clerk: isShowCard.value ? 1 : 0,
       syncToBranch: isShowShop.value.toString(),
     );
