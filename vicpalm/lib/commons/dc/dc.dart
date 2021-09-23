@@ -1,12 +1,7 @@
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-
 /// 数据通道
 class DC<Error, Data> {
   /// 构造
-  DC({
-    this.error,
-    this.data,
-  });
+  DC({this.error, this.data});
 
   /// 错误
   Error? error;
@@ -22,7 +17,6 @@ class DC<Error, Data> {
 
   /// 返回错误
   factory DC.error(Error error) {
-    Logger().verbose('DC.error', error: error);
     return DC<Error, Data>(
       error: error,
     );
@@ -35,7 +29,7 @@ class DC<Error, Data> {
     );
   }
 
-  /// 返回
+  /// 向前返回（错误，数据）
   factory DC.forward(DC<Error, Data> _dc, Data data) {
     // 出错返回
     if (_dc.hasError) {
@@ -43,6 +37,18 @@ class DC<Error, Data> {
     }
     // 返回
     return DC.data(data);
+  }
+
+  /// 提取
+  Future<Data?> pickAsync() async {
+    // 出错返回
+    if (hasError) {
+      throw error!;
+    }
+    // 返回
+    if (hasData) {
+      return data!;
+    }
   }
 
   /// 提取
