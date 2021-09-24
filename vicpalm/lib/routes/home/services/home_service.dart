@@ -11,6 +11,8 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_reque
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_product_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/home/repositories/home_repository.dart';
 
@@ -115,6 +117,40 @@ mixin HomeService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getProductList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _data;
+  }
+
+  /// 获取推荐好物列表
+  Future<ApiClientResult<GetRecommendProductListResponseData>>
+      getRecommendProductList(int index, int limit) async {
+    ApiClientResult<GetRecommendProductListResponseData> _data =
+        const ApiClientResult<GetRecommendProductListResponseData>();
+    try {
+      _data = await _homeRepository.getRecommendProductList(index, limit);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getRecommendProductList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return _data;
+  }
+
+  /// 获取视频广场列表
+  Future<ApiClientResult<GetVideoPlazaListResponseData>> getVideoPlazaList(
+      int index, int limit) async {
+    ApiClientResult<GetVideoPlazaListResponseData> _data =
+        const ApiClientResult<GetVideoPlazaListResponseData>();
+    try {
+      _data = await _homeRepository.getVideoPlazaList(index, limit);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getVideoPlazaList',
         error: error,
         stackTrace: stackTrace,
       );

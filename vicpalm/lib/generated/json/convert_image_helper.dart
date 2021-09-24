@@ -26,7 +26,7 @@ convertImageFromJson(ConvertImage data, Map<String, dynamic> json) {
     data.type = json['type'].toString();
   }
   if (json['desUri'] != null) {
-    data.desUri = json['desUri'];
+    data.desUri = json['desUri'].toString();
   }
   return data;
 }

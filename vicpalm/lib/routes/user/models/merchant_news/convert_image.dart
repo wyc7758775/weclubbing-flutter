@@ -7,5 +7,5 @@ class ConvertImage with JsonConvert<ConvertImage> {
   int? status;
   String? srcUri;
   String? type;
-  dynamic? desUri;
+  String? desUri;
 }

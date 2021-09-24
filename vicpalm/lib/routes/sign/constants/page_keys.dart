@@ -6,12 +6,9 @@ class SignPageKeys {
   /// 手机登录
   static const String signInPhone = '/signInPhone';
 
-  /// 微信登录
-  static const String signInWechat = '/signInWechat';
-
   /// 新用户绑定手机
-  static const String signInBindingPhone = '/signInBindingPhone';
+  static const String signBindPhone = '/signBindPhone';
 
-  /// 手机注册s
-  static const String signInPhoneRegister = '/signInPhoneRegister';
+  /// 手机注册
+  static const String signUpPhone = '/signUpPhone';
 }

@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.d
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart' show OssHelper;
 
 /// 视频商品
 class HomeTabProductList extends StatefulWidget {
@@ -84,25 +85,35 @@ class _HomeTabProductListState extends State<HomeTabProductList>
 
   Widget _itemBuilder(HomeProductModel item, int index) {
     final _company = item.merchant;
-    final Map _goodsImages = json.decode(
-      item.fileJson.toString(),
-    ) as Map;
-    final List images = _goodsImages["illustration"] as List;
+    final _image = OssHelper.resizeImage(_getGoodsImage(item));
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-            parameters: {"code": item.code!, "image": images[0].toString()});
+            parameters: {"code": item.code!, "image": _image});
       },
       child: VideoGoodsView(
         companyName: _company?.name,
         goodsName: item.title,
-        companyImage: _company?.bgUrls?[0] ?? "",
+        companyImage: OssHelper.resizeImage(_company?.bgUrls?[0] ?? ""),
         price: item.minPriceYuan,
-        goodsImage: images.isNotEmpty ? images[0].toString() : "",
+        goodsImage: _image,
         logistics: item.product?.typeCode,
         typeCode: item.typeCode,
         typeCodeName: item.typeCodeName,
       ),
     );
+  }
+
+  String _getGoodsImage(HomeProductModel item) {
+    String _image = '';
+    try {
+      final Map _goodsImages = json.decode(
+        item.fileJson.toString(),
+      ) as Map;
+      final images = (_goodsImages["illustration"] ??
+          _goodsImages["longPicture"]) as List?;
+      _image = images != null && images.isNotEmpty ? images[0].toString() : "";
+    } catch (_) {}
+    return _image;
   }
 }

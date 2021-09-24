@@ -8,7 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/setting/controller/real_name_ac_co
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/setting_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/setting_controller.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';

@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -35,6 +36,9 @@ class UserGripController {
     switch (e) {
       case '设置':
         Get.toNamed<dynamic>(SettingPageKeys.setting);
+        break;
+      case '登录':
+        Get.toNamed<dynamic>(SignPageKeys.signInPhone);
         break;
       case '我的收藏':
         Get.toNamed<dynamic>(UserPageKeys.collectionPage);
@@ -120,6 +124,7 @@ class UserGripController {
       case '运费模板':
         Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage);
         break;
+
       case "代理管理":
         Get.toNamed<dynamic>(GoodsManagePageKeys.delegateManageList);
         break;
@@ -128,6 +133,9 @@ class UserGripController {
         break;
       case "企业展示":
         Get.toNamed<dynamic>(UserPageKeys.merchantNewsList);
+        break;
+      case '企业排名':
+        Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
         break;
       default:
     }
@@ -395,7 +403,9 @@ class UserGripController {
       DSGridItem(
         text: "企业排名",
         icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
+        onPress: (){
+      _navRoutersPress("企业排名");
+      },
       ),
       DSGridItem(
         text: "版本更新",

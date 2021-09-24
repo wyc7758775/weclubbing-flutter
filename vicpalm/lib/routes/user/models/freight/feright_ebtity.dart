@@ -47,7 +47,7 @@ class FerightEbtityList with JsonConvert<FerightEbtityList> {
   // dynamic? productCode;
   int? chargeType;
   List<FerightEbtityListFreeShippAreaList>? freeShippAreaList;
-  // List<dynamic>? payAreaList;
+  List<FerightEbtityListNotlogisticAreaList>? payAreaList;
   List<FerightEbtityListNotlogisticAreaList>? notlogisticAreaList;
   // dynamic? chargerDetailList;
   int? isAllFreeShipp;

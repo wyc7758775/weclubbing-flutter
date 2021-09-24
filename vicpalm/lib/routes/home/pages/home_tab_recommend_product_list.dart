@@ -2,11 +2,12 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/simple_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_product_list_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart' show OssHelper;
 
 /// 视频商品
 class HomeTabRecommendProductList extends StatefulWidget {
@@ -26,7 +27,7 @@ class _HomeTabRecommendProductListState
 
   final _controller = Get.find<HomeController>();
 
-  final _listController = DSListController<HomeProductModel>();
+  final _listController = DSListController<GetRecommendProductListItem>();
 
   late Worker _refreshWorker;
 
@@ -52,7 +53,7 @@ class _HomeTabRecommendProductListState
     final _safe = MediaQuery.of(context).padding.bottom;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: DSList<HomeProductModel>.waterfallFlow(
+      child: DSList<GetRecommendProductListItem>.waterfallFlow(
         listController: _listController,
         primary: true,
         refreshable: false,
@@ -61,8 +62,8 @@ class _HomeTabRecommendProductListState
         waterfallFlowCrossAxisSpacing: 10,
         firstRefreshWidget: const SizedBox.shrink(),
         dataToJson: (item) => item.toJson(),
-        dataFromJson: (item) => HomeProductModel().fromJson(item),
-        requestNetworkData: _controller.getProductListByPageIndex,
+        dataFromJson: (item) => GetRecommendProductListItem().fromJson(item),
+        requestNetworkData: _controller.getRecommendProductListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
         footer: DSRefresherClassicalFooter(
@@ -72,39 +73,39 @@ class _HomeTabRecommendProductListState
     );
   }
 
-  Widget _placeholderBuilder(HomeProductModel item, int index) {
-    final _company = item.merchant;
-    return VideoGoodsView(
-      companyName: _company?.name,
+  Widget _placeholderBuilder(GetRecommendProductListItem item, int index) {
+    return SimpleGoodsView(
       goodsName: item.title,
       price: item.minPriceYuan,
-      logistics: item.product?.typeCode,
-      typeCode: item.typeCode,
-      typeCodeName: item.typeCodeName,
     );
   }
 
-  Widget _itemBuilder(HomeProductModel item, int index) {
-    final _company = item.merchant;
-    final Map _goodsImages = json.decode(
-      item.fileJson.toString(),
-    ) as Map;
-    final List images = _goodsImages["illustration"] as List;
+  Widget _itemBuilder(GetRecommendProductListItem item, int index) {
+    final _image =
+        OssHelper.resizeImage(_getGoodsImage(item), width: 500, height: 500);
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-            parameters: {"code": item.code!, "image": images[0].toString()});
+            parameters: {"code": item.code!, "image": _image});
       },
-      child: VideoGoodsView(
-        companyName: _company?.name,
+      child: SimpleGoodsView(
         goodsName: item.title,
-        companyImage: _company?.bgUrls?[0] ?? "",
         price: item.minPriceYuan,
-        goodsImage: images.isNotEmpty ? images[0].toString() : "",
-        logistics: item.product?.typeCode,
-        typeCode: item.typeCode,
-        typeCodeName: item.typeCodeName,
+        goodsImage: _image,
       ),
     );
+  }
+
+  String _getGoodsImage(GetRecommendProductListItem item) {
+    String _image = '';
+    try {
+      final Map _goodsImages = json.decode(
+        item.fileJson.toString(),
+      ) as Map;
+      final images = (_goodsImages["illustration"] ??
+          _goodsImages["longPicture"]) as List?;
+      _image = images != null && images.isNotEmpty ? images[0].toString() : "";
+    } catch (_) {}
+    return _image;
   }
 }

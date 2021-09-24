@@ -76,11 +76,9 @@ class FreightController extends GetxController
 
   ///物流模板列表
   Future<FerightEntity> getfreightList({
-    int? storeCode,
-    int? ssdid,
     int? index,
   }) async {
-    final temp = await getFreightList(storeCode!, 1, index!);
+    final temp = await getFreightList(index: index);
     return temp;
   }
 

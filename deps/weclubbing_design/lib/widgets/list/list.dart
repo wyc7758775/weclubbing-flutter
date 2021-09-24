@@ -441,10 +441,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   final _defaultScrollController = ScrollController();
 
   /// 滚动控制器
-  ScrollController get scrollController =>
-      widget.scrollController ??
-          (widget.primary ? PrimaryScrollController.of(context) : null) ??
-          _defaultScrollController;
+  ScrollController? get scrollController =>
+      widget.primary ? null :
+      (widget.scrollController ?? _defaultScrollController);
 
   /// 默认滚动控制器
   final _defaultRefreshController = DSRefresherController();
@@ -571,7 +570,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   Widget build(BuildContext context) {
     final _buildWidget = DSRefresher(
       controller: refreshController,
-      // scrollController: scrollController,
+      scrollController: scrollController,
       taskIndependence: widget.taskIndependence,
       header: widget.header ?? _defaultHeader,
       headerIndex: widget.headerIndex,
@@ -612,7 +611,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         _listWidget = DSListView.builder(
           scrollDirection: widget.scrollDirection,
           reverse: widget.reverse,
-          // controller: scrollController,
+          controller: scrollController,
           primary: widget.primary,
           padding: widget.padding,
           itemExtent: widget.itemExtent,
@@ -639,7 +638,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         _listWidget = DSGridView.builder(
           scrollDirection: widget.scrollDirection,
           reverse: widget.reverse,
-          // controller: scrollController,
+          controller: scrollController,
           primary: widget.primary,
           padding: widget.padding,
           addAutomaticKeepAlives: widget.addAutomaticKeepAlives,
@@ -671,7 +670,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         _listWidget = DSWaterfallFlow.builder(
           scrollDirection: widget.scrollDirection,
           reverse: widget.reverse,
-          // controller: scrollController,
+          controller: scrollController,
           primary: widget.primary,
           padding: widget.padding,
           addAutomaticKeepAlives: widget.addAutomaticKeepAlives,

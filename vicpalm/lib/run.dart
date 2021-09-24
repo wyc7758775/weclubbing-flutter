@@ -1,19 +1,15 @@
+import 'package:fl_umeng/fl_umeng.dart';
 import 'package:aliyun_oos_pro/aliyun_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:aliyun_oss/aliyun_oss.dart';
-
-// import 'package:fl_umeng/fl_umeng.dart';
-// import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
-
-import 'commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
 /// app入口
 Future<void> run() async {
@@ -27,15 +23,19 @@ Future<void> run() async {
 
   /// TODO: 注册友盟
   if (kReleaseMode) {
-    // initWithUM(
-    //   androidAppKey: '60bbafb24d0228352bbd14f0',
-    //   iosAppKey: '60bbaf1b799cce47f936317c',
-    //   channel: 'main',
-    // );
+    initWithUM(
+      androidAppKey: '60bbafb24d0228352bbd14f0',
+      iosAppKey: '60bbaf1b799cce47f936317c',
+      channel: 'main',
+    );
   }
 
   try {
-    await MMKVStorage().initInstance();
+    String cryptKey = 'weclubbing_storage';
+    if (!kReleaseMode) {
+      cryptKey += '_debug';
+    }
+    await MMKVStorage(cryptKey: cryptKey).initInstance();
   } catch (error, stackTrace) {
     Logger().debug(
       'init mmkv',
@@ -67,16 +67,16 @@ Future<void> run() async {
   /// 初始化GetX依赖
   await GetX.init();
 
-  /// TODO: 启动app
-  // if (kReleaseMode) {
-  //   SentryFlutter.init(
-  //         (options) {
-  //       options.dsn =
-  //       'https://32984e6c498b442bb145b99689982e58@o316621.ingest.sentry.io/5781178';
-  //     },
-  //     appRunner: () => runApp(App()),
-  //   );
-  // } else {
-  runApp(const App());
-  // }
+  /// 崩溃反馈
+  if (kReleaseMode) {
+    SentryFlutter.init(
+      (options) {
+        options.dsn =
+            'https://32984e6c498b442bb145b99689982e58@o316621.ingest.sentry.io/5781178';
+      },
+      appRunner: () => runApp(const App()),
+    );
+  } else {
+    runApp(const App());
+  }
 }
