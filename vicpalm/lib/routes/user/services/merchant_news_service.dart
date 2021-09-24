@@ -119,7 +119,7 @@ mixin MerchantNewService {
   }
 
   ///  发布动态
-  Future<void> addNews({
+  Future<bool> addNews({
     required String type,
     required String typeName,
     required String description,
@@ -141,12 +141,14 @@ mixin MerchantNewService {
           syncToBranch: syncToBranch,
         );
         if (_result.result && _result.data != null) {
-          // return _result.data!;
+          DSToast.show(text: _result.message);
+          return _result.data!;
         }
       }
     } catch (e) {
       Logger().debug("addNews", error: e);
     }
+    return false;
   }
 
   ///  获取转换信息
