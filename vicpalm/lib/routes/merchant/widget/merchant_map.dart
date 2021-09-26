@@ -438,7 +438,7 @@ class MerchantMapController {
       {int? code, required Function(Map<String, dynamic>) success}) {
     final String url =
         "https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=${code ?? 100000}_full";
-    HttpControl.getInstance().requit<Map<String, dynamic>>(url).then((value) {
+    HttpControl().requit<Map<String, dynamic>>(url).then((value) {
       success(value);
     });
   }

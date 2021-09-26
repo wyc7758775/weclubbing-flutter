@@ -44,12 +44,12 @@ class _MyProfitState extends State<MyProfit> {
     super.initState();
 
     Future.delayed(Duration.zero, () {
-      // refresh();
+      refresh();
 
-      HttpControl.getInstance().get<Map>("/remote/oss/sts",
-          success: (dynamic value) {
-        print(value);
-      });
+      // HttpControl.getInstance().get<Map>("/remote/oss/sts",
+      //     success: (dynamic value) {
+      //   print(value);
+      // });
     });
   }
 

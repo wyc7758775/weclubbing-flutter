@@ -125,9 +125,9 @@ class EditAddressController extends GetxController with AddressService {
         _userController.userInfo.id != null) {
       delCustomerAddress(_customerAddress.value.id!);
       //刷新地址列表
-      // _addressController.refreshAddress();
-      // DSToast.show(text: '删除成功');
-      // Get.back<dynamic>();
+      _addressController.refreshAddress();
+      DSToast.show(text: '删除成功');
+      Get.back<dynamic>();
     } else {
       DSToast.show(text: '地址ID为空请登录后重试');
       Get.back<dynamic>();

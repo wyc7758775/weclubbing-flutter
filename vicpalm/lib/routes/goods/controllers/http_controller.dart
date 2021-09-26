@@ -36,7 +36,7 @@ enum HttpMethod {
 
 /// 网络请求
 class HttpControl {
-  static HttpControl? _httpControl;
+  static final HttpControl _instance = HttpControl._internal();
 
   ///
   Dio? dio;
@@ -50,18 +50,23 @@ class HttpControl {
   /// 请求任务栈
   List<String> taskList = [];
 
-  ///
-  static HttpControl getInstance() {
-    _httpControl ??= HttpControl();
-    return _httpControl!;
+  /// 提供了一个工厂方法来获取该类的实例
+  factory HttpControl() {
+    return _instance;
   }
 
-  /// 构造
-  HttpControl() {
+  /// 通过私有方法_internal()隐藏了构造方法，防止被误创建
+  HttpControl._internal() {
+    // 初始化
+    init();
+  }
+  // Singleton._internal(); // 不需要初始化
+
+  /// 初始化
+  void init() {
     dio = Dio();
     dio!.options.connectTimeout = 50000;
     dio!.options.receiveTimeout = 20000;
-
     httpLog();
   }
 
@@ -104,60 +109,6 @@ class HttpControl {
       fail: fail,
     );
   }
-
-  // //上传文件
-  // postFile<T>(String action,
-  //     {Map<String, Object>? data,
-  //     String? file,
-  //     List<String>? files,
-  //     bool? showLoading,
-  //     CallBack? callBack}) async {
-  //   if (showLoading ?? false) {
-  //     Loading.show();
-  //   }
-  //   if (data == null) {
-  //     data = Map();
-  //   }
-  //   if (file != null) {
-  //     List<String> temp = file.split("/");
-  //     String fileName = temp[temp.length - 1];
-  //     data["file"] = await MultipartFile.fromFile(file, filename: fileName);
-  //   } else if (files != null) {
-  //     data["files"] = files.map((file) async {
-  //       List<String> temp = file.split(".");
-  //       String fileName = temp[temp.length - 2] + temp[temp.length - 1];
-  //       var tempFile = await MultipartFile.fromFile(file, filename: fileName);
-  //       return tempFile;
-  //     }).toList();
-  //   }
-  //
-  //   FormData formData = new FormData.fromMap(data);
-  //
-  //   String url = BASE_URL;
-  //   if (action.startsWith("http")) {
-  //     url = action;
-  //   } else {
-  //     url += action;
-  //   }
-  //
-  //   await dio!.post(url, data: formData).then((res) {
-  //     var obj = res.data;
-  //
-  //     if (callBack != null && callBack.success != null) {
-  //       callBack.success!(obj);
-  //     }
-  //
-  //     if (showLoading ?? false) {
-  //       Loading.hide();
-  //     }
-  //   }).catchError((error) {
-  //     if (showLoading ?? false) {
-  //       Loading.hide();
-  //     }
-  //
-  //     print("error  " + error.toString());
-  //   });
-  // }
 
   /// 下载文件
   Future<String> downloadFile(String path,
@@ -250,8 +201,8 @@ class HttpControl {
         response = await dio!
             .get<dynamic>(url, queryParameters: data, options: callOptions);
       } else if (method == HttpMethod.post) {
-        response =
-            await dio!.post<dynamic>(url, data: data, options: callOptions);
+        response = await dio!
+            .post<dynamic>(url, queryParameters: data, options: callOptions);
       }
     } on DioError catch (error) {
       String errorStr = "";
@@ -296,6 +247,14 @@ class HttpControl {
     if (!isNormal) {
       final _map = Map<String, dynamic>.from(response.data as Map);
       return _map as T;
+    }
+
+    if (T.toString() == (ResultInfo).toString()) {
+      ResultInfo info = ResultInfo();
+      info.data = response.data["data"];
+      info.result = response.data["result"] as bool;
+      info.message = response.data['message'] as String;
+      return info as T;
     }
 
     final bool result = response.data["result"] as bool;
@@ -509,4 +468,10 @@ class HttpControl {
       log(e.toString());
     }
   }
+}
+
+class ResultInfo {
+  bool? result;
+  String? message;
+  Object? data;
 }

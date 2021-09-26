@@ -36,8 +36,8 @@ mixin ProfitService {
     //   Logger().debug(e);
     // }
 
-    final result = await HttpControl.getInstance()
-        .get<List<BankcardEntity>>('/remote/bankcard/list');
+    final result =
+        await HttpControl().get<List<BankcardEntity>>('/remote/bankcard/list');
 
     if (result != null) {
       _bankcardEntity = result;

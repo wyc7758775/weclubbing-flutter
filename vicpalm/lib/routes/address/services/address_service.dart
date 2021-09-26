@@ -103,8 +103,8 @@ mixin AddressService {
     // } catch (e) {
     //   e.printError();
     // }
-    final result = await HttpControl.getInstance()
-        .get<List<CustomerAddress>>(AddressApi.addressList);
+    final result =
+        await HttpControl().get<List<CustomerAddress>>(AddressApi.addressList);
     if (result != null) {
       addressList.addAll(result);
     }
@@ -113,17 +113,17 @@ mixin AddressService {
 
   ///删除客户地址
   Future<bool> delCustomerAddress(String id) async {
-    late ApiClientResult _result;
-    try {
-      _result = await _addressService.delAddress(id);
-    } catch (e) {
-      e.printError();
-    }
-    return _result.result;
-    // final result = await HttpControl.getInstance()
-    //     .post<bool>(AddressApi.addressDel, data: {"id": id});
-    //
-    // return result ?? false;
+    // late ApiClientResult _result;
+    // try {
+    //   _result = await _addressService.delAddress(id);
+    // } catch (e) {
+    //   e.printError();
+    // }
+    // return _result.result;
+    final result = await HttpControl()
+        .post<ResultInfo>(AddressApi.addressDel, data: {"id": id});
+
+    return result == null ? false : result.result ?? false;
   }
 
   ///添加客户地址
