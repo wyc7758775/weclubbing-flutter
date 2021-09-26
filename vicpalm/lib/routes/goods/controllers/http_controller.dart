@@ -1,10 +1,22 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/widgets/loading/loading.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:get/get.dart' as Get;
+import 'package:hex/hex.dart';
+import 'package:pointycastle/api.dart';
+import 'package:pointycastle/digests/sha256.dart';
+import 'package:pointycastle/macs/hmac.dart';
+import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 请求类型
 enum HttpMethod {
@@ -30,6 +42,9 @@ class HttpControl {
 
   ///
   Options? options;
+
+  ///
+  Loading? loading;
 
   ///
   static HttpControl getInstance() {
@@ -140,36 +155,44 @@ class HttpControl {
   //   });
   // }
 
-//   //下载文件
-//   Future<String> downloadFile(String url, String path,
-//       {Function? onProgress, Function? onSuccess, var token}) async {
-//     Dio dio = Dio();
-// //    dio.options.connectTimeout = 10000;
-// //    dio.options.receiveTimeout = 10000;
-// //    await dio.download(
-// //        "https://raw.githubusercontent.com/xuelongqy/flutter_easyrefresh/master/art/pkg/EasyRefresh.apk",
-// //        "/storage/emulated/0/AAAAAA.apk");
-//
-//     Response response =
-//         await dio.download(url, path, onReceiveProgress: (received, total) {
-//       if (total != -1) {
-//         ///当前下载的百分比例
-//         print((received / total * 100).toStringAsFixed(0) + "%");
-//         if (onProgress != null) {
-//           onProgress(received, total);
-//         }
-//       }
-//     }, cancelToken: token);
-//     if (response.statusCode == 200) {
-//       print('下载请求成功');
-//       if (onSuccess != null) {
-//         onSuccess();
-//       }
-//       return path;
-//     } else {
-//       return "";
-//     }
-//   }
+  //下载文件
+  Future<String> downloadFile(String path,
+      {Function? onProgress, Function? onSuccess}) async {
+    Dio dio = Dio();
+//    dio.options.connectTimeout = 10000;
+//    dio.options.receiveTimeout = 10000;
+//    await dio.download(
+//        "https://raw.githubusercontent.com/xuelongqy/flutter_easyrefresh/master/art/pkg/EasyRefresh.apk",
+//        "/storage/emulated/0/AAAAAA.apk");
+    String url =
+        "https://oss.vicpalm.com/upload/merchant/audio/2021/09/08/11/21/00/99_sfA6wm.aac";
+    final temp = url.split("/");
+    // ignore: parameter_assignments
+    path += "/${temp[temp.length - 1]}";
+    File file = File(path);
+
+    file.createSync();
+
+    Response response =
+        await dio.download(url, path, onReceiveProgress: (received, total) {
+      if (total != -1) {
+        ///当前下载的百分比例
+        print((received / total * 100).toStringAsFixed(0) + "%");
+        if (onProgress != null) {
+          onProgress(received, total);
+        }
+      }
+    });
+    if (response.statusCode == 200) {
+      print('下载请求成功');
+      if (onSuccess != null) {
+        onSuccess();
+      }
+      return path;
+    } else {
+      return "";
+    }
+  }
 
   ///
   Future<T> requit<T>(String url) async {
@@ -189,7 +212,7 @@ class HttpControl {
     Function? fail,
   }) async {
     /// 是否显示loading
-    if (loading ?? false) {
+    if (loading ?? true) {
       showLoading();
     }
 
@@ -319,16 +342,85 @@ class HttpControl {
   }
 
   /// 显示loading
-  void showLoading() {}
+  void showLoading() {
+    if (Get.Get.context != null) {
+      if (loading == null) {
+        loading = Loading();
+        showDialog<dynamic>(
+          context: Get.Get.context!,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return loading!;
+          },
+        );
+      }
+    }
+  }
 
   /// 隐藏loading
-  void hideLoading() {}
+  void hideLoading() {
+    if (Get.Get.context != null && loading != null) {
+      loading!.hide(Get.Get.context!);
+      loading = null;
+    }
+  }
 
   /// 拦截器
   void httpLog() {
     dio!.interceptors.add(
       InterceptorsWrapper(
         onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
+          final _isSignRegistered = Get.Get.isRegistered<SignController>();
+          SignController? _signController;
+          SignInResponseData? _sign;
+          if (_isSignRegistered) {
+            _signController = Get.Get.find<SignController>();
+            _sign = _signController.signInData;
+          }
+
+          options.queryParameters["_app"] = AppConfig.industry;
+          options.queryParameters["_client"] = AppConfig.client;
+          options.queryParameters["_platform"] = AppConfig.platform;
+          options.queryParameters["ssdid"] = randomNumeric(16);
+          if (!options.path.contains('login') &&
+              _sign != null &&
+              _sign.principal != null) {
+            // 参数
+            options.queryParameters["nonce"] = randomNumeric(32);
+            options.queryParameters["principalId"] = _sign.principalId;
+            options.queryParameters["principal"] = _sign.principal;
+            options.queryParameters["safety"] = _sign.safety ?? 'safety';
+            options.queryParameters["timestamp"] =
+                DateTime.now().millisecondsSinceEpoch.toString();
+
+            // 排序
+            final queryParametersSortedKeys = options.queryParameters.keys
+                .toList()
+              ..sort((a, b) => a.compareTo(b));
+            final finalQueryParameters = <String, dynamic>{};
+            String digestString = '';
+            for (final key in queryParametersSortedKeys) {
+              if (options.queryParameters[key] != null) {
+                finalQueryParameters[key] = options.queryParameters[key];
+                digestString += '$key${finalQueryParameters[key]}';
+              }
+            }
+            options.queryParameters = finalQueryParameters;
+            if (_signController!.decryptedSalt != null) {
+              // 摘要
+              final hmac = HMac(SHA256Digest(),
+                  64) // for HMAC SHA-256, block length must be 64
+                ..init(
+                  KeyParameter(
+                    UtilHelper.stringToBytes(_signController.decryptedSalt!),
+                  ),
+                );
+              options.queryParameters["digest"] = HEX.encode(
+                hmac.process(UtilHelper.stringToBytes(digestString)),
+              );
+            }
+          }
+
           log("\n================================= 请求数据 =================================");
           log("method = ${options.method.toString()}");
           log("url = ${options.uri.toString()}");
@@ -346,7 +438,7 @@ class HttpControl {
         ) {
           log("\n================================= 响应数据开始 =================================");
           log("code = ${response.statusCode}");
-          log("data = ${response.data}");
+          log("data = ${json.encode(response.data)}");
           log("================================= 响应数据结束 =================================\n");
           return handler.next(response);
         },

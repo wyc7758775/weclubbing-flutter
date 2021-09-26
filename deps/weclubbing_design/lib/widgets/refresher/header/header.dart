@@ -355,7 +355,7 @@ class DSRefresherClassicalHeader extends DSRefresherHeader {
     bool float = false,
     Duration? completeDuration = const Duration(seconds: 1),
     bool enableInfiniteRefresh = false,
-    bool enableHapticFeedback = true,
+    bool enableHapticFeedback = false,
     bool overScroll = true,
     this.key,
     this.alignment,

@@ -1,9 +1,16 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/freight_service.dart';
+import 'package:weclubbing_design/widgets/picker/picker.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 运费模板控制器
-class FreightController extends GetxController with AddressService {
+class FreightController extends GetxController
+    with AddressService, FreightService {
   /// 构造
   FreightController();
 
@@ -19,13 +26,13 @@ class FreightController extends GetxController with AddressService {
   }
 
   /// 用户付费列表
-  final _payCity = <City>[].obs;
+  final _payCity = <UserPay>[].obs;
 
   /// 用户付费列表
-  List<City> get payCity => _payCity;
+  List<UserPay> get payCity => _payCity;
 
   /// 用户付费列表
-  set payCity(List<City> list) {
+  set payCity(List<UserPay> list) {
     _payCity.addAll(list);
   }
 
@@ -40,6 +47,17 @@ class FreightController extends GetxController with AddressService {
     _noSendCity.addAll(list);
   }
 
+  /// 城市选择器数据
+  final _cityData = <DSPickerCascadeDataItem>[].obs;
+
+  ///
+  List<DSPickerCascadeDataItem> get cityData => _cityData;
+
+  ///
+  set cityData(List<DSPickerCascadeDataItem> data) {
+    _cityData.addAll(data);
+  }
+
   @override
   void onInit() {
     // TODO: implement onInit
@@ -52,5 +70,92 @@ class FreightController extends GetxController with AddressService {
     //初始化城市列表
     await getCityList();
     _freeCity(cityList);
+    //获取城市级联列表
+    cityData = await getCityChildren();
+  }
+
+  ///物流模板列表
+  Future<FerightEntity> getfreightList({
+    int? index,
+  }) async {
+    final temp = await getFreightList(index: index);
+    return temp;
+  }
+
+  ///  wzj 2021/9/7 11:18
+  ///  数据提交
+  Future<void> submit(Map<String, String> map) async {
+    if (map['name'] == '') {
+      DSToast.show(text: '请输入模板名称');
+      return;
+    }
+    if (map['sourceAddress'] == '') {
+      DSToast.show(text: '请输入详细地址');
+      return;
+    }
+    if (map['sourceProvinceCode'] == '' ||
+        map['sourceCityCode'] == '' ||
+        map['sourceAreaCode'] == '') {
+      DSToast.show(text: '请选择省市区');
+      return;
+    }
+    //封装格式与后台数据一致
+    final payAreaList = <Map<String, dynamic>>[];
+    final freeShippAreaList = <Map<String, dynamic>>[];
+    final notlogisticAreaList = <Map<String, dynamic>>[];
+    for (final list in payCity) {
+      if (list.basicNumController?.text == "" ||
+          list.basicPriceController?.text == "" ||
+          list.increaseNumController?.text == "" ||
+          list.increasePriceController?.text == "") {
+        DSToast.show(text: "请输入买家付费");
+        return;
+      }
+      final temp = {
+        "provinceCode": list.city?.code,
+        "provinceName": list.city?.name,
+        "isArrival": 0,
+        "proBasicNum": list.basicNumController?.text,
+        "basicPrice": double.parse(list.basicPriceController!.text) * 100,
+        "increaseNum": list.increaseNumController?.text,
+        "increasePrice": double.parse(list.increasePriceController!.text) * 100,
+        "freePostageNum": list.freePostageNumController?.text,
+      };
+      if (map['chargeType'] == "1") {
+        temp['proBasicNum'] =
+            double.parse(list.basicNumController!.text) * 1000;
+        temp['increaseNum'] =
+            double.parse(list.increaseNumController!.text) * 1000;
+      }
+      payAreaList.add(temp);
+    }
+    for (final list in freeCity) {
+      if (list.isSelect) {
+        final temp = {
+          "provinceCode": list.code,
+          "provinceName": list.name,
+        };
+        freeShippAreaList.add(temp);
+      }
+    }
+    for (final list in noSendCity) {
+      final temp = {
+        "provinceCode": list.code,
+        "provinceName": list.name,
+      };
+      notlogisticAreaList.add(temp);
+    }
+    addTemplate(
+      code: map['code'],
+      name: map['name']!,
+      sourceProvinceCode: map['sourceProvinceCode']!,
+      sourceAddress: map['sourceAddress'],
+      sourceCityCode: map['sourceCityCode']!,
+      sourceAreaCode: map['sourceAreaCode']!,
+      chargeType: map['chargeType']!,
+      freeShippAreaList: json.encode(freeShippAreaList),
+      payAreaList: json.encode(payAreaList),
+      notlogisticAreaList: json.encode(notlogisticAreaList),
+    );
   }
 }

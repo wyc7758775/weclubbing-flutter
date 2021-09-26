@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 
-ferightEbtityFromJson(FerightEbtity data, Map<String, dynamic> json) {
+ferightEntityFromJson(FerightEntity data, Map<String, dynamic> json) {
 	if (json['condition'] != null) {
 		data.condition = json['condition'].toString();
 	}
@@ -48,7 +48,7 @@ ferightEbtityFromJson(FerightEbtity data, Map<String, dynamic> json) {
 	return data;
 }
 
-Map<String, dynamic> ferightEbtityToJson(FerightEbtity entity) {
+Map<String, dynamic> ferightEntityToJson(FerightEntity entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['condition'] = entity.condition;
 	data['count'] = entity.count;
@@ -131,6 +131,9 @@ ferightEbtityListFromJson(FerightEbtityList data, Map<String, dynamic> json) {
 	if (json['freeShippAreaList'] != null) {
 		data.freeShippAreaList = (json['freeShippAreaList'] as List).map((v) => FerightEbtityListFreeShippAreaList().fromJson(v)).toList();
 	}
+	if (json['payAreaList'] != null) {
+		data.payAreaList = (json['payAreaList'] as List).map((v) => FerightEbtityListNotlogisticAreaList().fromJson(v)).toList();
+	}
 	if (json['notlogisticAreaList'] != null) {
 		data.notlogisticAreaList = (json['notlogisticAreaList'] as List).map((v) => FerightEbtityListNotlogisticAreaList().fromJson(v)).toList();
 	}
@@ -163,6 +166,7 @@ Map<String, dynamic> ferightEbtityListToJson(FerightEbtityList entity) {
 	data['createdUserName'] = entity.createdUserName;
 	data['chargeType'] = entity.chargeType;
 	data['freeShippAreaList'] =  entity.freeShippAreaList?.map((v) => v.toJson())?.toList();
+	data['payAreaList'] =  entity.payAreaList?.map((v) => v.toJson())?.toList();
 	data['notlogisticAreaList'] =  entity.notlogisticAreaList?.map((v) => v.toJson())?.toList();
 	data['isAllFreeShipp'] = entity.isAllFreeShipp;
 	return data;

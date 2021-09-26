@@ -297,6 +297,31 @@ class _ProfitApis implements ProfitApis {
   }
 
   @override
+  Future<ApiClientResult<Map<dynamic, dynamic>>> merchantPayAll(
+      {required bankCardId,
+      required memo,
+      required mode,
+      required time}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'bankCardId': bankCardId,
+      r'memo': memo,
+      r'mode': mode,
+      r'time': time
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<Map<dynamic, dynamic>>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/atest/billout/merchantPayAll',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<Map<dynamic, dynamic>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ApiClientResult<IdCardInfo>> scanIdCard(
       {required imageUrl, required configure}) async {
     const _extra = <String, dynamic>{};

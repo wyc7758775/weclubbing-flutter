@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 
 /// 控制器
 class VideoController extends GetxController {
@@ -8,16 +7,16 @@ class VideoController extends GetxController {
   VideoController();
 
   /// 路由参数
-  final info = (Get.arguments as GetMyCardResponseData).obs;
+  final info = (Get.arguments as CardInfoResponseData).obs;
 
   /// 其他名片详情
-  final _otherCardDetails = GetOtherCardInfoResponseData().obs;
+  final _otherCardDetails = CardInfoResponseData().obs;
 
   /// 外界获取其他名片详情
-  GetOtherCardInfoResponseData get otherCardDetails => _otherCardDetails.value;
+  CardInfoResponseData get otherCardDetails => _otherCardDetails.value;
 
   /// 外界设置其他名片详情
-  set otherCardDetails(GetOtherCardInfoResponseData value) {
+  set otherCardDetails(CardInfoResponseData value) {
     _otherCardDetails(value);
   }
 

@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/management_card_page.dart';
@@ -18,7 +18,10 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 /// 我的名片-item
-@GetXRouteGetPage(name: CardPageKeys.myCard, binding: MyCardBinding)
+@GetXRouteGetPage(
+  name: CardPageKeys.myCard,
+  binding: MyCardBinding,
+)
 class MyCartPage extends StatefulWidget {
   @override
   _MyCartPageState createState() => _MyCartPageState();
@@ -67,6 +70,33 @@ class _MyCartPageState extends State<MyCartPage>
 
   /// 获取直播列表
   Widget _getLiveBroadcastList() {
+    // return Container(
+    //   height: 105,
+    //   margin: const EdgeInsets.only(
+    //     left: 16,
+    //     right: 16,
+    //     top: 12,
+    //   ),
+    //   decoration: BoxDecoration(
+    //     color: Colors.white,
+    //     // color: Colors.orange,
+    //     borderRadius: BorderRadius.circular(12),
+    //   ),
+    //   child: ListView.builder(
+    //     // itemCount: _myCardController.cardLiveList.length,
+    //     itemCount: 1,
+    //     scrollDirection: Axis.horizontal,
+    //     itemBuilder: (BuildContext context, int index) {
+    //       return Obx(
+    //         () {
+    //           return LiveItemPage(
+    //             item: _myCardController.cardLiveList[index],
+    //           );
+    //         },
+    //       );
+    //     },
+    //   ),
+    // );
     return Container(
       height: 105,
       margin: const EdgeInsets.only(
@@ -79,18 +109,8 @@ class _MyCartPageState extends State<MyCartPage>
         // color: Colors.orange,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: ListView.builder(
-        itemCount: _myCardController.cardLiveList.length,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (BuildContext context, int index) {
-          return Obx(
-            () {
-              return LiveItemPage(
-                item: _myCardController.cardLiveList[index],
-              );
-            },
-          );
-        },
+      child: LiveItemPage(
+        itemList: _myCardController.cardLiveList,
       ),
     );
   }
@@ -393,7 +413,7 @@ class _MyCartPageState extends State<MyCartPage>
     );
   }
 
-  Widget _itemBuilder(GetMyCardResponseData? item, int index) {
+  Widget _itemBuilder(CardInfoResponseData? item, int index) {
     return Container(
       margin: const EdgeInsets.only(
         top: 12,
@@ -512,7 +532,7 @@ class _MyCartPageState extends State<MyCartPage>
                         },
                       );
                     } else {
-                      final GetMyCardResponseData item =
+                      final CardInfoResponseData item =
                           _myCardController.cardDataList[index - 2];
                       return _itemBuilder(item, index);
                     }

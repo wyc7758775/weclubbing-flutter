@@ -20,21 +20,24 @@ class ApiClient extends DioForNative {
   static ApiClient? _singleton;
 
   /// 单例
-  factory ApiClient({BaseOptions? baseOptions}) {
-    _singleton ??= ApiClient._(baseOptions: baseOptions);
+  factory ApiClient({BaseOptions? options}) {
+    if (options != null) {
+      return ApiClient._(baseOptions: options);
+    }
+    _singleton ??= ApiClient._();
     return _singleton!;
   }
 
   /// 构造
   ApiClient._({BaseOptions? baseOptions}) {
-    /// 初始化参数
-    options = baseOptions ?? BaseOptions();
-
     /// 初始化适配器
     httpClientAdapter = DefaultHttpClientAdapter();
 
     /// 设置适配器
     transformer = IsolateTransformer();
+
+    /// 初始化参数
+    options = BaseOptions();
 
     /// 设置基础 url
     options.baseUrl = Env().data.apiBaseUrl;
@@ -44,6 +47,30 @@ class ApiClient extends DioForNative {
 
     /// 设置返回失效时间
     options.receiveTimeout = const Duration(seconds: 10).inMilliseconds;
+
+    if (baseOptions != null) {
+      options = options.copyWith(
+        method: baseOptions.method,
+        baseUrl: baseOptions.baseUrl,
+        queryParameters: baseOptions.queryParameters,
+        connectTimeout: baseOptions.connectTimeout,
+        receiveTimeout: baseOptions.receiveTimeout,
+        sendTimeout: baseOptions.sendTimeout,
+        extra: baseOptions.extra,
+        headers: baseOptions.headers,
+        responseType: baseOptions.responseType,
+        contentType: baseOptions.contentType,
+        validateStatus: baseOptions.validateStatus,
+        receiveDataWhenStatusError: baseOptions.receiveDataWhenStatusError,
+        followRedirects: baseOptions.followRedirects,
+        maxRedirects: baseOptions.maxRedirects,
+        requestEncoder: baseOptions.requestEncoder,
+        responseDecoder: baseOptions.responseDecoder,
+        listFormat: baseOptions.listFormat,
+        setRequestContentTypeWhenNoPayload:
+            baseOptions.setRequestContentTypeWhenNoPayload,
+      );
+    }
 
     /// 设置 request 拦截器(请注意顺序)
     interceptors.add(RequestCommonHeadersInterceptor());

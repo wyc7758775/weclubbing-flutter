@@ -9,11 +9,15 @@ class PlayVoiceLoading extends StatefulWidget {
   PlayVoiceLoading({
     Key? key,
     required this.size,
+    this.isPlays = false,
     this.callback,
   }) : super(key: key);
 
   /// 尺寸
   final Size size;
+
+  /// 是否是播放状态
+  final bool isPlays;
 
   /// 回调函数
   Function(bool isPlays)? callback;
@@ -26,30 +30,25 @@ class PlayVoiceLoadingState extends State<PlayVoiceLoading>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
 
-  /// 是否在播放
-  bool isPlay = false;
-
   @override
   void initState() {
     super.initState();
     _animationController = AnimationController(
       vsync: this,
-      duration: Duration(seconds: 1),
+      duration: const Duration(seconds: 1),
     );
   }
 
-  /// 处理点击事件
-  void handlePress() {
-    if (isPlay) {
-      _animationController.reset();
-    } else {
-      _animationController.repeat();
-    }
-
-    isPlay = !isPlay;
-
-    if (widget.callback != null) {
-      widget.callback!(isPlay);
+  @override
+  void didUpdateWidget(PlayVoiceLoading oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isPlays != oldWidget.isPlays) {
+      if (widget.isPlays) {
+        _animationController.repeat();
+      } else {
+        _animationController.stop();
+        _animationController.reverse(from: 0);
+      }
     }
   }
 
@@ -74,6 +73,7 @@ class PaperPainter extends CustomPainter {
   /// 圆半径
   double radius = 0;
 
+  /// 构造函数
   PaperPainter({
     required this.repaint,
   }) : super(repaint: repaint);

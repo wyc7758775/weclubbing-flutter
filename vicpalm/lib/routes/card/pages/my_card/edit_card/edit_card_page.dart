@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
@@ -11,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/placa
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/video_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -176,6 +178,22 @@ class EditCardPage extends GetView<EditCardController> {
                     },
                   ),
                 ),
+                // AliyunOssUploader(
+                //   props: DSUploaderProps(
+                //     // gutter: 0,
+                //     columnNum: 1,
+                //     showUploadWhenMaxCount: false,
+                //     value: [],
+                //     maxCount: 1,
+                //     // uploadWidget: imageOrVideoPlaceholderView(),
+                //     gridThemeData: const DSGridThemeData(
+                //       itemHeight: 100,
+                //       itemContentSpacer: 10,
+                //     ),
+                //   ),
+                //   onRemove: (value, item) {},
+                //   onChangeItem: (value, index) {},
+                // ),
                 const Padding(
                   padding: EdgeInsets.only(left: 10),
                   child: DSText(
@@ -247,6 +265,93 @@ class EditCardPage extends GetView<EditCardController> {
     }
   }
 
+  /// 底部按钮展示
+  Widget bottomBtnView([BuildContext? context]) {
+    if (_editCardController.info["type"] == "business" ||
+        _editCardController.info["type"] == "festival") {
+      return Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: DSCommonStyles.spacingMd,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: DSTouchable(
+                onPress: () {
+                  _editCardController.handleData();
+                },
+                child: Container(
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: DSColors.primaryColor,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  alignment: Alignment.center,
+                  child: const DSText(
+                    data: "保存",
+                    style: TextStyle(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: DSCommonStyles.spacingMd,
+            ),
+            GestureDetector(
+              onTap: () {
+                _editCardController.handleData(type: "preview");
+              },
+              child: Container(
+                height: 40,
+                padding: EdgeInsets.symmetric(
+                  horizontal: DSCommonStyles.spacingMd * 3,
+                ),
+                decoration: BoxDecoration(
+                  color: DSColors.primaryColor.withAlpha(150),
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                alignment: Alignment.center,
+                child: const DSText(
+                  data: "预览",
+                  style: TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    } else if (_editCardController.info["type"] == "video" ||
+        _editCardController.info["type"] == "placard") {
+      return Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: DSCommonStyles.spacingSm,
+        ),
+        child: DSButtonTheme(
+          data: DSButtonThemeData(
+            buttonLargeSizeHeight: 40,
+            buttonPrimaryTypeBackgroundColor: DSColors.blue,
+            buttonPrimaryTypeColor: DSColors.white,
+          ),
+          child: DSButton(
+            type: DSButtonType.primary,
+            size: DSButtonSize.large,
+            text: "保存并预览",
+            mainAxisSize: MainAxisSize.max,
+            onPress: () {
+              _editCardController.handleData();
+            },
+          ),
+        ),
+      );
+    }
+
+    return const SizedBox();
+  }
+
   @override
   Widget build(BuildContext context) {
     if (this.context == null) {
@@ -276,36 +381,7 @@ class EditCardPage extends GetView<EditCardController> {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: DSButtonTheme(
-                data: DSButtonThemeData(
-                  buttonLargeSizeHeight: 40,
-                  buttonPrimaryTypeBackgroundColor: DSColors.blue,
-                  buttonPrimaryTypeColor: DSColors.white,
-                ),
-                child: DSButton(
-                  type: DSButtonType.primary,
-                  size: DSButtonSize.large,
-                  text: "保存并预览",
-                  mainAxisSize: MainAxisSize.max,
-                  onPress: () {
-                    CustomizePopUpsPage.popUps(
-                      builder: (DSOverlayFutureFunc cancel) {
-                        return SafeArea(
-                          bottom: false,
-                          child: Container(
-                            width: MediaQuery.of(context).size.width,
-                            height: 300,
-                            color: Colors.cyanAccent,
-                          ),
-                        );
-                      },
-                    );
-                  },
-                ),
-              ),
-            ),
+            bottomBtnView(context),
           ],
         ),
       ),

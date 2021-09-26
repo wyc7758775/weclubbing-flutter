@@ -26,6 +26,9 @@ class AppConfig {
   /// 应用描述
   static const String appDescription = 'weclubbing';
 
+  /// 应用版本
+  static const appVersion = '1.0.0';
+
   /// 区分app和小程序标识
   static const client = 'dart.flutter';
 
@@ -44,7 +47,7 @@ class AppConfig {
 
   /// 环信 appKey
   ///  正式服：1138190715085099#zstalk 测试服：1138190715085099#test
-  static final easeMobAppKey =
+  static const easeMobAppKey =
       kReleaseMode ? '1138190715085099#zstalk' : '1138190715085099#test';
 
   /// 微信appid

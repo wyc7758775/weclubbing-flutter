@@ -21,7 +21,7 @@ class GetProductListResponseData with JsonConvert<GetProductListResponseData> {
 
   ///
   @JSONField(name: "list")
-  List<GetProductListResponseDataList>? xList;
+  List<HomeProductModel>? xList;
 
   ///
   int? index;
@@ -55,8 +55,8 @@ class GetProductListResponseData with JsonConvert<GetProductListResponseData> {
 }
 
 ///
-class GetProductListResponseDataList
-    with JsonConvert<GetProductListResponseDataList> {
+class HomeProductModel
+    with JsonConvert<HomeProductModel> {
   ///
   int? id;
 

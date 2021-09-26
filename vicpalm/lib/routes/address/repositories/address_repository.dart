@@ -122,4 +122,11 @@ abstract class AddressApis {
     // 省份编号
     @Query("pcode") String? pcode,
   });
+
+  /// 通过省code 获取子项
+  @GET("/order/city/childrenAll")
+  Future<ApiClientResult<List<City>>> getProvinceChildren({
+    // 省份编号
+    @Query("pcode") String? pcode,
+  });
 }

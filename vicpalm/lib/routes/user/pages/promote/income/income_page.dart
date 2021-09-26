@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/8/16 16:42
@@ -186,8 +187,14 @@ class _IncomePageState extends State<IncomePage> {
                         child: DSButton(
                           type: DSButtonType.primary,
                           size: DSButtonSize.large,
-                          onPress: () {
-                            Get.toNamed<dynamic>(UserPageKeys.settlement);
+                          onPress: () async {
+                            final dynamic result = await Get.toNamed<dynamic>(
+                              UserPageKeys.settlement,
+                              arguments: "merchant",
+                            );
+                            if (result == "refresh") {
+                              _promoteController.incomeRequest();
+                            }
                           },
                           text: "结算提现",
                         ),
@@ -287,15 +294,18 @@ class _IncomePageState extends State<IncomePage> {
                       ),
                     ),
                   ),
-                  const Flexible(
-                    child: DSText(
-                      data: "1",
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 20,
+                  Obx(() {
+                    return Flexible(
+                      child: DSText(
+                        data:
+                            "${_promoteController.settlementSum.merchantBankCard ?? "0"}",
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 20,
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -514,7 +524,12 @@ class _IncomePageState extends State<IncomePage> {
 
     return PageWidget(
       titleLabel: "收益提现",
-      body: SingleChildScrollView(
+      body: EasyRefresh(
+        onRefresh: () async {
+          _promoteController.incomeRequest();
+        },
+        // onLoad: () async {},
+        controller: _promoteController.incomeEasyRefresh,
         child: Column(
           children: [
             amountDisplayAreaView(),
@@ -527,6 +542,11 @@ class _IncomePageState extends State<IncomePage> {
       ),
     );
   }
+
+  // Future<bool> refresh() async{
+  //   await function();
+  //   return ture;
+  // }
 }
 
 /// 剪裁类

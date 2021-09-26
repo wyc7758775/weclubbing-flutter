@@ -137,6 +137,22 @@ class _AddressApis implements AddressApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<List<City>>> getProvinceChildren({pcode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'pcode': pcode};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<City>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/city/childrenAll',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<List<City>>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

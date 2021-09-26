@@ -1,12 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/freight/widgets/city_heck_box.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/freight/widgets/precision_limit_formatter.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -26,7 +29,19 @@ class EditTemplatePage extends GetView<FreightController> {
   /// 详细地址
   final address = ''.obs;
 
-  ///  买家付邮费计费方式 0按件收费  1按重量收费
+  /// 发货地址省份Code
+  final sourceProvinceCode = ''.obs;
+
+  ///  发货地址城市Code
+  final sourceCityCode = ''.obs;
+
+  /// 发货地址地区code
+  final sourceAreaCode = ''.obs;
+
+  ///  请选择省/市/区
+  final text = '请选择省/市/区'.obs;
+
+  ///  买家付邮费计费方式 true按件收费  false按重量收费
   final chargeByPiece = true.obs;
 
   /// 标题样式
@@ -124,11 +139,30 @@ class EditTemplatePage extends GetView<FreightController> {
                 const SizedBox(height: 10),
                 DSTouchable(
                   onPress: () {
-                    DSToast.show(text: '请选择省/市/区');
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
+                        data: controller.cityData,
+                        defaultIndexes: const [0, 0, 0],
+                        onConfirm: (code, index) {
+                          if (code.length == 3) {
+                            sourceProvinceCode(code[0]);
+                            sourceCityCode(code[1]);
+                            sourceAreaCode(code[2]);
+                          }
+                          text("${controller.cityData[index[0]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+                        },
+                      );
+                    }
                   },
                   child: Row(
                     children: [
-                      DSText(data: '请选择省/市/区', style: _titleStyle),
+                      Obx(
+                        () => DSText(data: text.value, style: _titleStyle),
+                      ),
                       Expanded(child: Container()),
                       DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
                       const SizedBox(width: 12),
@@ -173,10 +207,201 @@ class EditTemplatePage extends GetView<FreightController> {
             ),
           );
         }
-
-      case '更新运费模板':
+      case '编辑模板':
         {
-          return Container();
+          return Container(
+            padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
+            color: DSColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DSText(data: '模板名称', style: _titleStyle),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextField(
+                        maxLength: 15,
+                        onChanged: (val) {
+                          modeName(val);
+                        },
+                        decoration: InputDecoration(
+                          counterText: '',
+                          border: InputBorder.none,
+                          hintText: '例如：不包邮默认模板',
+                          hintStyle: _contentStyle,
+                        ),
+                      ),
+                    ),
+                    Obx(
+                      () => DSText(
+                        data: "${modeName.value.length}/15",
+                        style: _hintStyle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10),
+                ),
+                DSText(data: '发货地', style: _titleStyle),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: TextField(
+                    maxLength: 20,
+                    maxLines: 3,
+                    onChanged: (val) {
+                      address(val);
+                    },
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: '例如：街道号、单元门牌',
+                      hintStyle: _contentStyle,
+                      counterStyle: _hintStyle,
+                    ),
+                  ),
+                ),
+                DSTouchable(
+                  onPress: () {
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
+                        data: controller.cityData,
+                        defaultIndexes: const [0, 0, 0],
+                        onConfirm: (code, index) {
+                          if (code.length == 3) {
+                            sourceProvinceCode(code[0]);
+                            sourceCityCode(code[1]);
+                            sourceAreaCode(code[2]);
+                          }
+                          text("${controller.cityData[index[0]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+                        },
+                      );
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      Obx(
+                        () => DSText(data: text.value, style: _titleStyle),
+                      ),
+                      Expanded(child: Container()),
+                      DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
+                      const SizedBox(width: 12),
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10, top: 10),
+                ),
+              ],
+            ),
+          );
+        }
+      case '复制发布':
+        {
+          return Container(
+            padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
+            color: DSColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DSText(data: '模板名称', style: _titleStyle),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextField(
+                        maxLength: 15,
+                        onChanged: (val) {
+                          modeName(val);
+                        },
+                        decoration: InputDecoration(
+                          counterText: '',
+                          border: InputBorder.none,
+                          hintText: '例如：不包邮默认模板',
+                          hintStyle: _contentStyle,
+                        ),
+                      ),
+                    ),
+                    Obx(
+                      () => DSText(
+                        data: "${modeName.value.length}/15",
+                        style: _hintStyle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10),
+                ),
+                DSText(data: '发货地', style: _titleStyle),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: TextField(
+                    maxLength: 20,
+                    maxLines: 3,
+                    onChanged: (val) {
+                      address(val);
+                    },
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: '例如：街道号、单元门牌',
+                      hintStyle: _contentStyle,
+                      counterStyle: _hintStyle,
+                    ),
+                  ),
+                ),
+                DSTouchable(
+                  onPress: () {
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
+                        data: controller.cityData,
+                        defaultIndexes: const [0, 0, 0],
+                        onConfirm: (code, index) {
+                          if (code.length == 3) {
+                            sourceProvinceCode(code[0]);
+                            sourceCityCode(code[1]);
+                            sourceAreaCode(code[2]);
+                          }
+                          text("${controller.cityData[index[0]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+                        },
+                      );
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      Obx(
+                        () => DSText(data: text.value, style: _titleStyle),
+                      ),
+                      Expanded(child: Container()),
+                      DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
+                      const SizedBox(width: 12),
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10, top: 10),
+                ),
+              ],
+            ),
+          );
         }
       default:
         {
@@ -207,7 +432,14 @@ class EditTemplatePage extends GetView<FreightController> {
             children: [
               DSTouchable(
                 onPress: () {
-                  DSToast.show(text: '全选');
+                  int i = 0;
+                  for (final list in controller.freeCity) {
+                    list.isSelect = true;
+                    controller.freeCity[i] = list;
+                    i++;
+                  }
+                  controller.payCity.clear();
+                  controller.noSendCity.clear();
                 },
                 child: DSText(
                   data: '全选',
@@ -218,6 +450,18 @@ class EditTemplatePage extends GetView<FreightController> {
               DSTouchable(
                 onPress: () {
                   DSToast.show(text: '反选');
+                  controller.payCity.clear();
+                  controller.noSendCity.clear();
+                  final temp = <City>[];
+                  for (final list in controller.freeCity) {
+                    list.isSelect = !list.isSelect;
+                    temp.add(list);
+                    if (!list.isSelect) {
+                      controller.payCity.add(UserPay()..city = list);
+                    }
+                  }
+                  controller.freeCity.clear();
+                  controller.freeCity.addAll(temp);
                 },
                 child: DSText(
                   data: '反选',
@@ -229,7 +473,8 @@ class EditTemplatePage extends GetView<FreightController> {
                     text: TextSpan(style: _hintStyle, children: <InlineSpan>[
                       const TextSpan(text: '已选择 '),
                       TextSpan(
-                          text: controller.freeCity.length.toString(),
+                          text:
+                              "${controller.freeCity.length - controller.payCity.length - controller.noSendCity.length}",
                           style: _contentBlue12),
                       const TextSpan(text: ' 个区域包邮'),
                     ]),
@@ -256,7 +501,7 @@ class EditTemplatePage extends GetView<FreightController> {
                               if (val) {
                                 int i = 0;
                                 for (final list in controller.payCity) {
-                                  if (list.name ==
+                                  if (list.city?.name ==
                                       controller.freeCity[index].name) {
                                     controller.payCity.removeAt(i);
                                     break;
@@ -267,18 +512,16 @@ class EditTemplatePage extends GetView<FreightController> {
                                 int j = 0;
                                 for (final list in controller.noSendCity) {
                                   if (list.name ==
-                                      controller.noSendCity[index].name) {
+                                      controller.freeCity[index].name) {
                                     controller.noSendCity.removeAt(j);
                                     break;
                                   }
                                   j++;
                                 }
-
-                                print("$i $j");
                               } else {
                                 //  如果未选中把数据加到用户付费列表
-                                controller.payCity
-                                    .add(controller.freeCity[index]);
+                                controller.payCity.add(UserPay()
+                                  ..city = controller.freeCity[index]);
                               }
                             }
                           }))
@@ -556,7 +799,17 @@ class EditTemplatePage extends GetView<FreightController> {
                               Expanded(child: Container()),
                               DSTouchable(
                                 onPress: () {
-                                  DSToast.show(text: '变为包邮');
+                                  // 遍历包邮列表 属性isSelect变为true
+                                  int i = 0;
+                                  for (final list in controller.freeCity) {
+                                    if (list.name ==
+                                        controller.noSendCity[index].name) {
+                                      list.isSelect = true;
+                                      controller.freeCity[i] = list;
+                                    }
+                                    i++;
+                                  }
+                                  controller.noSendCity.removeAt(index);
                                 },
                                 child: DSText(
                                   data: '变为包邮',
@@ -572,7 +825,10 @@ class EditTemplatePage extends GetView<FreightController> {
                               ),
                               DSTouchable(
                                 onPress: () {
-                                  DSToast.show(text: '变为买家付款');
+                                  //把不配送区域 移动到买家付费列表
+                                  controller.payCity.add(UserPay()
+                                    ..city = controller.noSendCity[index]);
+                                  controller.noSendCity.removeAt(index);
                                 },
                                 child: DSText(
                                   data: '变为买家付款',
@@ -605,7 +861,15 @@ class EditTemplatePage extends GetView<FreightController> {
         color: DSColors.white,
         child: DSTouchable(
           onPress: () {
-            DSToast.show(text: 'save');
+            controller.submit({
+              'name': modeName.value,
+              'sourceAddress': address.value,
+              'sourceProvinceCode': sourceProvinceCode.value,
+              'sourceCityCode': sourceCityCode.value,
+              'sourceAreaCode': sourceAreaCode.value,
+              'chargeType': chargeByPiece.value ? "2" : "1",
+            });
+            // Get.back<dynamic>();
           },
           child: Container(
             width: MediaQuery.of(context).size.width - 24,
@@ -623,7 +887,7 @@ class EditTemplatePage extends GetView<FreightController> {
         ));
   }
 
-  /// 收费list
+  /// 买家付费列表
   Widget _getSumList() {
     return ListView.builder(
         shrinkWrap: true,
@@ -643,14 +907,14 @@ class EditTemplatePage extends GetView<FreightController> {
                       Row(
                         children: [
                           DSText(
-                            data: controller.payCity[index].name,
+                            data: controller.payCity[index].city?.name,
                             style: _contentBlue14,
                           ),
                           Expanded(child: Container()),
                           DSTouchable(
                               onPress: () {
                                 controller.noSendCity
-                                    .add(controller.payCity[index]);
+                                    .add(controller.payCity[index].city!);
                                 controller.payCity.removeAt(index);
                               },
                               child: Row(
@@ -673,52 +937,15 @@ class EditTemplatePage extends GetView<FreightController> {
                       Row(
                         children: [
                           const DSText(data: "商品在"),
-                          Container(
-                            height: 40,
-                            width: 80,
-                            margin: const EdgeInsets.only(left: 5, right: 5),
-                            child: TextField(
-                              decoration: InputDecoration(
-                                border: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
+                          inputText(
+                              editController:
+                                  controller.payCity[index].basicNumController!,
+                              isNum: chargeByPiece.value),
                           DSText(data: chargeByPiece.value ? "件内" : "公斤内"),
-                          Container(
-                            height: 40,
-                            width: 80,
-                            margin: const EdgeInsets.only(left: 5, right: 5),
-                            child: TextField(
-                              decoration: InputDecoration(
-                                border: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                              ),
-                            ),
+                          inputText(
+                            editController:
+                                controller.payCity[index].basicPriceController!,
+                            isNum: false,
                           ),
                           const DSText(data: "元"),
                         ],
@@ -727,54 +954,17 @@ class EditTemplatePage extends GetView<FreightController> {
                       Row(
                         children: [
                           const DSText(data: "每增加"),
-                          Container(
-                            height: 40,
-                            width: 80,
-                            margin: const EdgeInsets.only(left: 5, right: 5),
-                            child: TextField(
-                              decoration: InputDecoration(
-                                border: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                              ),
-                            ),
+                          inputText(
+                            editController: controller
+                                .payCity[index].increaseNumController!,
+                            isNum: chargeByPiece.value,
                           ),
                           DSText(
                               data: chargeByPiece.value ? "件，增加运费" : "公斤，增加运费"),
-                          Container(
-                            height: 40,
-                            width: 80,
-                            margin: const EdgeInsets.only(left: 5, right: 5),
-                            child: TextField(
-                              decoration: InputDecoration(
-                                border: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(5)),
-                                  borderSide: BorderSide(
-                                    color: DSColors.black12,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
+                          inputText(
+                              editController: controller
+                                  .payCity[index].increasePriceController!,
+                              isNum: false),
                           const DSText(data: "元"),
                         ],
                       ),
@@ -790,29 +980,9 @@ class EditTemplatePage extends GetView<FreightController> {
                         Row(
                           children: [
                             const DSText(data: "单次满"),
-                            Container(
-                              height: 40,
-                              width: 80,
-                              margin: const EdgeInsets.only(left: 5, right: 5),
-                              child: TextField(
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(5)),
-                                    borderSide: BorderSide(
-                                      color: DSColors.black12,
-                                    ),
-                                  ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(5)),
-                                    borderSide: BorderSide(
-                                      color: DSColors.black12,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
+                            inputText(
+                                editController: controller
+                                    .payCity[index].freePostageNumController!),
                             const DSText(data: "件，变为包邮 "),
                             DSText(data: " (选填)", style: _hintStyle),
                           ],
@@ -831,5 +1001,40 @@ class EditTemplatePage extends GetView<FreightController> {
             ),
           );
         });
+  }
+
+  ///   controller控制器  num，true数字 false小数 index
+  Widget inputText({
+    required TextEditingController editController,
+    bool? isNum = true,
+  }) {
+    return Container(
+      height: 40,
+      width: 90,
+      margin: const EdgeInsets.only(left: 5, right: 5),
+      child: TextField(
+        controller: editController,
+        maxLength: 6,
+        inputFormatters: isNum!
+            ? [FilteringTextInputFormatter.allow(RegExp("[0-9]"))]
+            : [PrecisionLimitFormatter(2)],
+        decoration: InputDecoration(
+          counterText: '',
+          contentPadding: const EdgeInsets.only(left: 5),
+          border: OutlineInputBorder(
+            borderRadius: const BorderRadius.all(Radius.circular(5)),
+            borderSide: BorderSide(
+              color: DSColors.black12,
+            ),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: const BorderRadius.all(Radius.circular(5)),
+            borderSide: BorderSide(
+              color: DSColors.black12,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

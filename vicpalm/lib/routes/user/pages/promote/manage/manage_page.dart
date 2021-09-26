@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_list_item.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,9 @@ class _ManagePageState extends State<ManagePage>
     with SingleTickerProviderStateMixin {
   /// 控制器
   final _promoteController = Get.find<PromoteController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
   /// tab列表配置
   final List<String> _incomeAndEnterpriseItemList = ["收入", "企业数"];
@@ -84,9 +88,9 @@ class _ManagePageState extends State<ManagePage>
                   width: 45,
                   height: 45,
                   decoration: BoxDecoration(
-                    image: const DecorationImage(
+                    image: DecorationImage(
                       image: NetworkImage(
-                        CardCommon.imgUrlOne,
+                        _userController.userInfo.headimg ?? "",
                       ),
                       fit: BoxFit.fill,
                     ),
@@ -101,15 +105,16 @@ class _ManagePageState extends State<ManagePage>
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         DSText(
-                          data: "这是名字十之二这是名字十之二这是名字十之二这是名字十之二",
+                          data: _userController.userInfo.nickname,
                           overflow: TextOverflow.ellipsis,
                         ),
                         DSText(
-                          data: "代理号: 这是名字十之二这是名字十之二这是名字十之二这是名字十之二",
+                          data:
+                              "代理号: ${_userController.userInfo.promoterCode ?? ""}",
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             color: Colors.grey,
                           ),
@@ -131,22 +136,27 @@ class _ManagePageState extends State<ManagePage>
                 size: 20,
                 color: Colors.grey,
               ),
-              Expanded(
+              Flexible(
                 child: Padding(
                   padding: EdgeInsets.only(left: 10),
                   child: DSText(
-                    data: "推广员推广员推广员推广员推广员推广员推广员推广员推广员推广员推广员推广员",
+                    data: _promoteController
+                                .manageAllData.agentPartnerStatus?.status ==
+                            1
+                        ? "个人代理"
+                        : "推广员",
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.grey,
                     ),
                   ),
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 8,
                 ),
+                margin: const EdgeInsets.only(left: 8),
                 decoration: BoxDecoration(
                   color: DSColors.primaryColor,
                   borderRadius: BorderRadius.circular(10),
@@ -167,7 +177,7 @@ class _ManagePageState extends State<ManagePage>
             ),
             child: Row(
               children: [
-                DSText(
+                const DSText(
                   data: "0",
                   style: TextStyle(
                     color: Colors.grey,
@@ -184,8 +194,9 @@ class _ManagePageState extends State<ManagePage>
                   ),
                 ),
                 DSText(
-                  data: "0/999999",
-                  style: TextStyle(
+                  data:
+                      "${_promoteController.manageAllData.agentPartnerStatus?.yearCount ?? 0}/${_promoteController.manageAllData.agentPartnerStatus?.minYearCount ?? 0}",
+                  style: const TextStyle(
                     color: Colors.grey,
                   ),
                 ),
@@ -1150,7 +1161,7 @@ class _ManagePageState extends State<ManagePage>
       body: EasyRefresh(
         onRefresh: _promoteController.refreshs,
         onLoad: _promoteController.getData,
-        controller: _promoteController.easyRefreshController,
+        controller: _promoteController.manageEasyRefresh,
         child: CustomScrollView(
           controller: _scrollController,
           slivers: <Widget>[

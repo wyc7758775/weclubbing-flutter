@@ -27,4 +27,10 @@ class Urls {
   /// 开发环境媒体资源前缀
   static const String developmentMediaPrefix =
       'https://test.vicpalm.com$apiSuffix';
+
+  /// 协议
+
+  /// 用户协议
+  static const String userAgreementUrl =
+      'https://oss.vicpalm.com/static/weclubbing/protocol-zcrs/user_agreement.html?id=allShow';
 }

@@ -87,10 +87,10 @@ const List<ExampleModel> examples = [
     'Stepper 步进器',
     DesignWidgetExamplePageKeys.designWidgetStepperExample,
   ),
-  // ExampleModel(
-  //   'Slider 滑块',
-  //   DesignWidgetExamplePageKeys.designWidgetSliderExample,
-  // ),
+  ExampleModel(
+    'Slider 滑块',
+    DesignWidgetExamplePageKeys.designWidgetSliderExample,
+  ),
   ExampleModel(
     'Switch 开关',
     DesignWidgetExamplePageKeys.designWidgetSwitchExample,
@@ -212,12 +212,8 @@ const List<ExampleModel> examples = [
     DesignWidgetExamplePageKeys.designWidgetSidebarExample,
   ),
   ExampleModel(
-    'TabView 标签页',
-    DesignWidgetExamplePageKeys.designWidgetTabViewExample,
-  ),
-  ExampleModel(
-    'TabBar 标签栏',
-    DesignWidgetExamplePageKeys.designWidgetTabBarExample,
+    'Tabs 标签页',
+    DesignWidgetExamplePageKeys.designWidgetTabsExample,
   ),
   // ExampleModel(
   //   'TreeSelect 分类选择',

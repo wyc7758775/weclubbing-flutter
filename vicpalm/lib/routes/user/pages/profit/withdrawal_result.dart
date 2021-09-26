@@ -18,9 +18,9 @@ class WithdrawalResult extends StatelessWidget {
         titleLabel: "提现结果",
         backgroundColor: DSColors.white,
         onWillPop: () {
-          Get.back<dynamic>();
-          Get.back<dynamic>();
-          Get.back<dynamic>();
+          Get.back<dynamic>(result: "refresh");
+          Get.back<dynamic>(result: "refresh");
+          Get.back<dynamic>(result: "refresh");
         },
         body: Container(
           padding: const EdgeInsets.all(22),
@@ -152,9 +152,9 @@ class WithdrawalResult extends StatelessWidget {
               ),
               DSTouchable(
                 onPress: () {
-                  Get.back<dynamic>();
-                  Get.back<dynamic>();
-                  Get.back<dynamic>();
+                  Get.back<dynamic>(result: "refresh");
+                  Get.back<dynamic>(result: "refresh");
+                  Get.back<dynamic>(result: "refresh");
                 },
                 child: Container(
                   width: 95,
