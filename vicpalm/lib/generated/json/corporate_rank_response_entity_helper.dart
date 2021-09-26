@@ -1,6 +1,6 @@
-import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_rank_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_rank_response_entity.dart';
 
-corporateRankResponseFromJson(CorporateRankResponse data, Map<String, dynamic> json) {
+corporateRankResponseEntityFromJson(CorporateRankResponseEntity data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
 		data.id = json['id'].toString();
 	}
@@ -67,9 +67,6 @@ corporateRankResponseFromJson(CorporateRankResponse data, Map<String, dynamic> j
 				? double.tryParse(json['tagRankLocal'])
 				: json['tagRankLocal'].toDouble();
 	}
-	if (json['bg'] != null) {
-		data.bg = json['bg'];
-	}
 	if (json['bgUrls'] != null) {
 		data.bgUrls = (json['bgUrls'] as List).map((v) => v.toString()).toList().cast<String>();
 	}
@@ -87,20 +84,8 @@ corporateRankResponseFromJson(CorporateRankResponse data, Map<String, dynamic> j
 				? double.tryParse(json['distance'])
 				: json['distance'].toDouble();
 	}
-	if (json['chatroomId'] != null) {
-		data.chatroomId = json['chatroomId'];
-	}
-	if (json['t'] != null) {
-		data.t = json['t'];
-	}
 	if (json['event_time'] != null) {
-		data.eventTime = json['event_time'];
-	}
-	if (json['duration'] != null) {
-		data.duration = json['duration'];
-	}
-	if (json['base'] != null) {
-		data.base = json['base'];
+		data.addr = json['event_time'].toString();
 	}
 	if (json['headimg'] != null) {
 		data.headimg = json['headimg'].toString();
@@ -118,13 +103,10 @@ corporateRankResponseFromJson(CorporateRankResponse data, Map<String, dynamic> j
 				? double.tryParse(json['merchantTypeStatus'])
 				: json['merchantTypeStatus'].toDouble();
 	}
-	if (json['merchantTypeAudit'] != null) {
-		data.merchantTypeAudit = json['merchantTypeAudit'];
-	}
 	return data;
 }
 
-Map<String, dynamic> corporateRankResponseToJson(CorporateRankResponse entity) {
+Map<String, dynamic> corporateRankResponseEntityToJson(CorporateRankResponseEntity entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['id'] = entity.id;
 	data['code'] = entity.code;
@@ -142,21 +124,15 @@ Map<String, dynamic> corporateRankResponseToJson(CorporateRankResponse entity) {
 	data['tagRankCountry'] = entity.tagRankCountry;
 	data['tagRankProvince'] = entity.tagRankProvince;
 	data['tagRankLocal'] = entity.tagRankLocal;
-	data['bg'] = entity.bg;
 	data['bgUrls'] = entity.bgUrls;
 	data['userNickname'] = entity.userNickname;
 	data['userName'] = entity.userName;
 	data['userHeadimg'] = entity.userHeadimg;
 	data['distance'] = entity.distance;
-	data['chatroomId'] = entity.chatroomId;
-	data['t'] = entity.t;
-	data['event_time'] = entity.eventTime;
-	data['duration'] = entity.duration;
-	data['base'] = entity.base;
+	data['event_time'] = entity.addr;
 	data['headimg'] = entity.headimg;
 	data['certified'] = entity.certified;
 	data['merchantType'] = entity.merchantType;
 	data['merchantTypeStatus'] = entity.merchantTypeStatus;
-	data['merchantTypeAudit'] = entity.merchantTypeAudit;
 	return data;
 }
