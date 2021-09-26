@@ -454,6 +454,8 @@ class HttpControl {
           log("message = ${e.message}");
           log("stackTrace = ${e.error}");
           log("\n");
+
+          // hideLoading();
           return handler.next(e);
         },
         /*
