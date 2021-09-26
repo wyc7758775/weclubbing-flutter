@@ -17,8 +17,7 @@ class AddressController extends GetxController with AddressService {
   final cityChooseKeyword = "".obs;
 
   /// 客户默认地址
-  final _customerAddress =
-      CustomerAddress('', 0, '', '', '', '', '', '', '', '', '', '', 0, '').obs;
+  final _customerAddress = CustomerAddress().obs;
 
   ///取值
   CustomerAddress get customerAddress => _customerAddress.value;
@@ -29,8 +28,7 @@ class AddressController extends GetxController with AddressService {
   }
 
   /// 客户选择地址
-  final _customerChooseAddress =
-      CustomerAddress('', 0, '', '', '', '', '', '', '', '', '', '', 0, '').obs;
+  final _customerChooseAddress = CustomerAddress().obs;
 
   ///取值
   CustomerAddress get customerChooseAddress => _customerChooseAddress.value;
@@ -67,8 +65,7 @@ class AddressController extends GetxController with AddressService {
     ]);
     //初始用户地址列表并遍历获取默认地址
     if (_userController.userInfo.id != null) {
-      _customerAddressList(
-          await getCustomerAddressList(_userController.userInfo.id!));
+      _customerAddressList(await getCustomerAddressList());
       var tag = 0;
       if (_customerAddressList.isNotEmpty) {
         // ignore: avoid_function_literals_in_foreach_calls
@@ -116,31 +113,28 @@ class AddressController extends GetxController with AddressService {
   ///刷新客户地址列表
   Future<void> refreshAddress() async {
     List<CustomerAddress> newList = _customerAddressList;
-    if (_userController.userInfo.id != null) {
-      newList = (await getCustomerAddressList(_userController.userInfo.id!))!;
-      _customerAddressList.assignAll(newList);
-      var tag = 0;
-      if (_customerAddressList.isNotEmpty) {
-        // ignore: avoid_function_literals_in_foreach_calls
-        _customerAddressList.forEach((element) {
-          if (element.isDefault == 1) {
-            tag++;
-            _customerAddress(element);
-            _customerChooseAddress(element);
-          }
-        });
-        if (tag == 0) {
-          //用户没有默认地址的情况下给定列表第一个
-          _customerAddress(_customerAddressList[0]);
-          _customerChooseAddress(_customerAddressList[0]);
-          tag = 0;
+
+    newList = (await getCustomerAddressList());
+    _customerAddressList.assignAll(newList);
+    var tag = 0;
+    if (_customerAddressList.isNotEmpty) {
+      // ignore: avoid_function_literals_in_foreach_calls
+      _customerAddressList.forEach((element) {
+        if (element.isDefault == 1) {
+          tag++;
+          _customerAddress(element);
+          _customerChooseAddress(element);
         }
-      } else {
-        DSToast.show(text: '无收货地址，请先添加');
-        toAddAdder();
+      });
+      if (tag == 0) {
+        //用户没有默认地址的情况下给定列表第一个
+        _customerAddress(_customerAddressList[0]);
+        _customerChooseAddress(_customerAddressList[0]);
+        tag = 0;
       }
     } else {
-      DSToast.show(text: 'ID为空，请先登录');
+      DSToast.show(text: '无收货地址，请先添加');
+      toAddAdder();
     }
   }
 }
