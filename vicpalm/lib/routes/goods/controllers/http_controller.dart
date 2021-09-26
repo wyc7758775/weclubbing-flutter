@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'dart:math' as math;
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -45,6 +46,9 @@ class HttpControl {
 
   ///
   Loading? loading;
+
+  /// 请求任务栈
+  List<String> taskList = [];
 
   ///
   static HttpControl getInstance() {
@@ -155,7 +159,7 @@ class HttpControl {
   //   });
   // }
 
-  //下载文件
+  /// 下载文件
   Future<String> downloadFile(String path,
       {Function? onProgress, Function? onSuccess}) async {
     Dio dio = Dio();
@@ -177,14 +181,14 @@ class HttpControl {
         await dio.download(url, path, onReceiveProgress: (received, total) {
       if (total != -1) {
         ///当前下载的百分比例
-        print((received / total * 100).toStringAsFixed(0) + "%");
+        log((received / total * 100).toStringAsFixed(0) + "%");
         if (onProgress != null) {
           onProgress(received, total);
         }
       }
     });
     if (response.statusCode == 200) {
-      print('下载请求成功');
+      log('下载请求成功');
       if (onSuccess != null) {
         onSuccess();
       }
@@ -211,8 +215,15 @@ class HttpControl {
     Function? success,
     Function? fail,
   }) async {
+    String taskId = DateTime.now().millisecondsSinceEpoch.toString() +
+        math.Random().nextInt(1000).toString();
+    final extra = <String, dynamic>{};
+    extra["taskId"] = taskId;
+    Options callOptions = Options(extra: extra);
+
     /// 是否显示loading
     if (loading ?? true) {
+      taskList.add(taskId);
       showLoading();
     }
 
@@ -232,24 +243,15 @@ class HttpControl {
 
     data ??= <String, dynamic>{};
 
-    // if (Global.token != null) {
-    //   Map<String, String> head = Map();
-    //   head["token"] = Global.token!;
-    //   BaseOptions options = dio!.options;
-    //   options.headers = head;
-    //   options.connectTimeout = 1200000;
-    //   options.receiveTimeout = 1200000;
-    //   options.sendTimeout = 1200000;
-    //   dio = new Dio(options);
-    // }
-
     late Response response;
 
     try {
       if (method == HttpMethod.get) {
-        response = await dio!.get<dynamic>(url, queryParameters: data);
+        response = await dio!
+            .get<dynamic>(url, queryParameters: data, options: callOptions);
       } else if (method == HttpMethod.post) {
-        response = await dio!.post<dynamic>(url, data: data);
+        response =
+            await dio!.post<dynamic>(url, data: data, options: callOptions);
       }
     } on DioError catch (error) {
       String errorStr = "";
@@ -274,6 +276,10 @@ class HttpControl {
       onError(msg: errorStr, fail: fail, showTips: showTips);
 
       return null;
+    }
+
+    if (taskList.contains(response.requestOptions.extra["taskId"].toString())) {
+      taskList.remove(response.requestOptions.extra["taskId"].toString());
     }
 
     hideLoading();
@@ -359,7 +365,7 @@ class HttpControl {
 
   /// 隐藏loading
   void hideLoading() {
-    if (Get.Get.context != null && loading != null) {
+    if (Get.Get.context != null && loading != null && taskList.isEmpty) {
       loading!.hide(Get.Get.context!);
       loading = null;
     }
