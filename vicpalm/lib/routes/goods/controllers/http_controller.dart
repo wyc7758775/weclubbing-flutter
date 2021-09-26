@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'dart:math' as math;
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -35,7 +36,7 @@ enum HttpMethod {
 
 /// 网络请求
 class HttpControl {
-  static HttpControl? _httpControl;
+  static final HttpControl _instance = HttpControl._internal();
 
   ///
   Dio? dio;
@@ -46,18 +47,26 @@ class HttpControl {
   ///
   Loading? loading;
 
-  ///
-  static HttpControl getInstance() {
-    _httpControl ??= HttpControl();
-    return _httpControl!;
+  /// 请求任务栈
+  List<String> taskList = [];
+
+  /// 提供了一个工厂方法来获取该类的实例
+  factory HttpControl() {
+    return _instance;
   }
 
-  /// 构造
-  HttpControl() {
+  /// 通过私有方法_internal()隐藏了构造方法，防止被误创建
+  HttpControl._internal() {
+    // 初始化
+    init();
+  }
+  // Singleton._internal(); // 不需要初始化
+
+  /// 初始化
+  void init() {
     dio = Dio();
     dio!.options.connectTimeout = 50000;
     dio!.options.receiveTimeout = 20000;
-
     httpLog();
   }
 
@@ -101,61 +110,7 @@ class HttpControl {
     );
   }
 
-  // //上传文件
-  // postFile<T>(String action,
-  //     {Map<String, Object>? data,
-  //     String? file,
-  //     List<String>? files,
-  //     bool? showLoading,
-  //     CallBack? callBack}) async {
-  //   if (showLoading ?? false) {
-  //     Loading.show();
-  //   }
-  //   if (data == null) {
-  //     data = Map();
-  //   }
-  //   if (file != null) {
-  //     List<String> temp = file.split("/");
-  //     String fileName = temp[temp.length - 1];
-  //     data["file"] = await MultipartFile.fromFile(file, filename: fileName);
-  //   } else if (files != null) {
-  //     data["files"] = files.map((file) async {
-  //       List<String> temp = file.split(".");
-  //       String fileName = temp[temp.length - 2] + temp[temp.length - 1];
-  //       var tempFile = await MultipartFile.fromFile(file, filename: fileName);
-  //       return tempFile;
-  //     }).toList();
-  //   }
-  //
-  //   FormData formData = new FormData.fromMap(data);
-  //
-  //   String url = BASE_URL;
-  //   if (action.startsWith("http")) {
-  //     url = action;
-  //   } else {
-  //     url += action;
-  //   }
-  //
-  //   await dio!.post(url, data: formData).then((res) {
-  //     var obj = res.data;
-  //
-  //     if (callBack != null && callBack.success != null) {
-  //       callBack.success!(obj);
-  //     }
-  //
-  //     if (showLoading ?? false) {
-  //       Loading.hide();
-  //     }
-  //   }).catchError((error) {
-  //     if (showLoading ?? false) {
-  //       Loading.hide();
-  //     }
-  //
-  //     print("error  " + error.toString());
-  //   });
-  // }
-
-  //下载文件
+  /// 下载文件
   Future<String> downloadFile(String path,
       {Function? onProgress, Function? onSuccess}) async {
     Dio dio = Dio();
@@ -177,14 +132,14 @@ class HttpControl {
         await dio.download(url, path, onReceiveProgress: (received, total) {
       if (total != -1) {
         ///当前下载的百分比例
-        print((received / total * 100).toStringAsFixed(0) + "%");
+        log((received / total * 100).toStringAsFixed(0) + "%");
         if (onProgress != null) {
           onProgress(received, total);
         }
       }
     });
     if (response.statusCode == 200) {
-      print('下载请求成功');
+      log('下载请求成功');
       if (onSuccess != null) {
         onSuccess();
       }
@@ -211,8 +166,15 @@ class HttpControl {
     Function? success,
     Function? fail,
   }) async {
+    String taskId = DateTime.now().millisecondsSinceEpoch.toString() +
+        math.Random().nextInt(1000).toString();
+    final extra = <String, dynamic>{};
+    extra["taskId"] = taskId;
+    Options callOptions = Options(extra: extra);
+
     /// 是否显示loading
     if (loading ?? true) {
+      taskList.add(taskId);
       showLoading();
     }
 
@@ -232,24 +194,15 @@ class HttpControl {
 
     data ??= <String, dynamic>{};
 
-    // if (Global.token != null) {
-    //   Map<String, String> head = Map();
-    //   head["token"] = Global.token!;
-    //   BaseOptions options = dio!.options;
-    //   options.headers = head;
-    //   options.connectTimeout = 1200000;
-    //   options.receiveTimeout = 1200000;
-    //   options.sendTimeout = 1200000;
-    //   dio = new Dio(options);
-    // }
-
     late Response response;
 
     try {
       if (method == HttpMethod.get) {
-        response = await dio!.get<dynamic>(url, queryParameters: data);
+        response = await dio!
+            .get<dynamic>(url, queryParameters: data, options: callOptions);
       } else if (method == HttpMethod.post) {
-        response = await dio!.post<dynamic>(url, data: data);
+        response = await dio!
+            .post<dynamic>(url, queryParameters: data, options: callOptions);
       }
     } on DioError catch (error) {
       String errorStr = "";
@@ -276,6 +229,10 @@ class HttpControl {
       return null;
     }
 
+    if (taskList.contains(response.requestOptions.extra["taskId"].toString())) {
+      taskList.remove(response.requestOptions.extra["taskId"].toString());
+    }
+
     hideLoading();
 
     if (response.data is DioError) {
@@ -290,6 +247,14 @@ class HttpControl {
     if (!isNormal) {
       final _map = Map<String, dynamic>.from(response.data as Map);
       return _map as T;
+    }
+
+    if (T.toString() == (ResultInfo).toString()) {
+      ResultInfo info = ResultInfo();
+      info.data = response.data["data"];
+      info.result = response.data["result"] as bool;
+      info.message = response.data['message'] as String;
+      return info as T;
     }
 
     final bool result = response.data["result"] as bool;
@@ -359,7 +324,7 @@ class HttpControl {
 
   /// 隐藏loading
   void hideLoading() {
-    if (Get.Get.context != null && loading != null) {
+    if (Get.Get.context != null && loading != null && taskList.isEmpty) {
       loading!.hide(Get.Get.context!);
       loading = null;
     }
@@ -448,6 +413,8 @@ class HttpControl {
           log("message = ${e.message}");
           log("stackTrace = ${e.error}");
           log("\n");
+
+          // hideLoading();
           return handler.next(e);
         },
         /*
@@ -501,4 +468,10 @@ class HttpControl {
       log(e.toString());
     }
   }
+}
+
+class ResultInfo {
+  bool? result;
+  String? message;
+  Object? data;
 }

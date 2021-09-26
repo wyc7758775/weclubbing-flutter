@@ -44,12 +44,12 @@ class _MyProfitState extends State<MyProfit> {
     super.initState();
 
     Future.delayed(Duration.zero, () {
-      // refresh();
+      refresh();
 
-      HttpControl.getInstance().get<Map>("/remote/oss/sts",
-          success: (dynamic value) {
-        print(value);
-      });
+      // HttpControl.getInstance().get<Map>("/remote/oss/sts",
+      //     success: (dynamic value) {
+      //   print(value);
+      // });
     });
   }
 
@@ -383,19 +383,11 @@ class _MyProfitState extends State<MyProfit> {
 
   /// 提现
   Future<void> toSettlement() async {
-    // bool temp = await checkPermission();
-    // if (temp) {
-    //   final path = await getTemporaryDirectory();
-    //   HttpControl.getInstance().downloadFile(path.path);
-    // }
-
-    Alert.show(view: TextField());
-
-    // final dynamic result =
-    //     await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
-    // if (result == "refresh") {
-    //   refresh();
-    // }
+    final dynamic result =
+        await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
+    if (result == "refresh") {
+      refresh();
+    }
   }
 
   /// 操作

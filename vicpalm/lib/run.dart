@@ -1,4 +1,5 @@
 import 'package:fl_umeng/fl_umeng.dart';
+import 'package:aliyun_oos_pro/aliyun_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:aliyun_oss/aliyun_oss.dart';
@@ -55,6 +56,10 @@ Future<void> run() async {
         serverUrl: 'https://test.vicpalm.com/weclubbing/remote/oss/sts/url',
         endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
       ),
+    );
+    AliyunController().init(
+      serviceUrl: 'https://test.vicpalm.com/weclubbing/remote/oss/sts/url',
+      endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
     );
   } catch (error, stackTrace) {
     Logger().debug(

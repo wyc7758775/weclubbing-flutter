@@ -131,9 +131,9 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
-    // final _result = await getSettlementSum();
-    final _result = await HttpControl.getInstance()
-        .get<SettlementEntity>("/remote/settlement/sum");
+    final _result = await getSettlementSum();
+    // final _result = await HttpControl.getInstance()
+    //     .get<SettlementEntity>("/remote/settlement/sum");
     _settlementEntity(_result);
   }
 
@@ -207,9 +207,10 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户当前身份认证状态
   Future<void> getUserIDState() async {
-    final _result = await HttpControl.getInstance().get<PersonalCert>(
-        "/remote/personal/cert/find",
-        data: {"type": "idCard"});
+    // final _result = await HttpControl.getInstance().get<PersonalCert>(
+    //     "/remote/personal/cert/find",
+    //     data: {"type": "idCard"});
+    final _result = await getUserCert();
     userIdState(_result);
   }
 
@@ -252,17 +253,17 @@ class ProfitController extends GetxController with UserService, ProfitService {
   /// 提交身份证识别
   Future<IdCardInfo?> getIdMsgByImage(String url, int configure) async {
     // configure 正面（人像面）传0或者不传  背面（国徽面）传1
-    // final result = await scanIdCard(url: url, configure: configure);
-    // if (result.result) {
-    //   return result.data!;
-    // } else {
-    //   DSToast.show(text: result.message);
-    //   return IdCardInfo();
-    // }
+    final result = await scanIdCard(url: url, configure: configure);
+    if (result.result) {
+      return result.data!;
+    } else {
+      DSToast.show(text: result.message);
+      return IdCardInfo();
+    }
 
-    final result = await HttpControl.getInstance().get<IdCardInfo>(
-        "/remote/aliyun/scanIdcard",
-        data: {"imageUrl": url, "configure": configure == 0 ? "face" : "back"});
-    return result;
+    // final result = await HttpControl.getInstance().get<IdCardInfo>(
+    //     "/remote/aliyun/scanIdcard",
+    //     data: {"imageUrl": url, "configure": configure == 0 ? "face" : "back"});
+    // return result;
   }
 }

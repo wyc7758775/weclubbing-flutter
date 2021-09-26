@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/ds_listview.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
@@ -47,6 +48,14 @@ class _BrowseRecordsState extends State<BrowseRecords>
 
         setState(() {});
       });
+
+      _controller.getData();
+      _controller.getData();
+      _controller.getData();
+      _controller.getData();
+      _controller.getData();
+      _controller.getData();
+      _controller.getData();
     });
   }
 
@@ -95,62 +104,115 @@ class _BrowseRecordsState extends State<BrowseRecords>
                     removeTop: true,
                     removeBottom: true,
                     context: context,
-                    child: EasyRefresh(
-                      controller: _controller.easyRefreshController,
-                      onRefresh: _refresh,
-                      onLoad: _loadData,
-                      child: DSWaterfallFlow.builder(
-                        itemCount: _controller.dataList.length,
-                        gridDelegate:
-                            const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          mainAxisSpacing: 10,
-                          crossAxisSpacing: 10,
-                        ),
-                        itemBuilder: (BuildContext context, int index) {
-                          final _goods = _controller.dataList[index].orderEvent;
-                          final _company = _goods.merchant;
-
-                          final image = Commons.getGoodsPoster(
-                              _goods.fileJson.toString());
-
-                          int? _price = _goods.priceYuan;
-                          for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
-                              in _goods.onshelf?.onshelfSkus ?? []) {
-                            _price ??= sku.price!;
-                            if (sku.price != null && sku.price! <= _price) {
-                              _price = sku.price;
-                            }
-                          }
-                          return DSTouchable(
-                            onPress: () {
-                              Get.toNamed<dynamic>(
-                                  GoodsPageKeys.goodsDetailsPage,
-                                  parameters: {
-                                    "code": _goods.code!,
-                                    "image": image
-                                  });
-                            },
-                            child: VideoGoodsView(
-                              companyName: _company?.name,
-                              goodsName: _goods.title,
-                              companyImage: _company?.bgUrls?[0] ?? "",
-                              price: (_price ?? 0 / 100).toDouble().toString(),
-                              goodsImage: image,
-                              logistics: _goods.product?.typeCode,
-                              typeCode: _goods.typeCode,
-                              typeCodeName: _goods.typeCodeName,
-                            ),
-                          );
-                        },
-                      ),
-                    ),
+                    child: getContent(),
                   );
                 }),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget getTemp() {
+    return Obx(() {
+      // DSListViewState state = DSListViewState.normal;
+      // if(_controller.page == 1 && _controller.dataList.isEmpty){
+      //   state = DSListViewState.loading;
+      // }else if()
+
+      return DSListView(
+        controller: _controller.easyRefreshController,
+        state: DSListViewState.normal,
+        child: DSWaterfallFlow.builder(
+          itemCount: _controller.dataList.length,
+          gridDelegate:
+              const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+          ),
+          itemBuilder: (BuildContext context, int index) {
+            final _goods = _controller.dataList[index].orderEvent;
+            final _company = _goods.merchant;
+
+            final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+
+            int? _price = _goods.priceYuan;
+            for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
+                in _goods.onshelf?.onshelfSkus ?? []) {
+              _price ??= sku.price!;
+              if (sku.price != null && sku.price! <= _price) {
+                _price = sku.price;
+              }
+            }
+            return DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                    parameters: {"code": _goods.code!, "image": image});
+              },
+              child: VideoGoodsView(
+                companyName: _company?.name,
+                goodsName: _goods.title,
+                companyImage: _company?.bgUrls?[0] ?? "",
+                price: (_price ?? 0 / 100).toDouble().toString(),
+                goodsImage: image,
+                logistics: _goods.product?.typeCode,
+                typeCode: _goods.typeCode,
+                typeCodeName: _goods.typeCodeName,
+              ),
+            );
+          },
+        ),
+      );
+    });
+  }
+
+  Widget getContent() {
+    return EasyRefresh(
+      controller: _controller.easyRefreshController,
+      onRefresh: _refresh,
+      onLoad: _loadData,
+      child: DSWaterfallFlow.builder(
+        itemCount: _controller.dataList.length,
+        gridDelegate:
+            const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+        ),
+        itemBuilder: (BuildContext context, int index) {
+          final _goods = _controller.dataList[index].orderEvent;
+          final _company = _goods.merchant;
+
+          final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+
+          int? _price = _goods.priceYuan;
+          for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
+              in _goods.onshelf?.onshelfSkus ?? []) {
+            _price ??= sku.price!;
+            if (sku.price != null && sku.price! <= _price) {
+              _price = sku.price;
+            }
+          }
+          return DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                  parameters: {"code": _goods.code!, "image": image});
+            },
+            child: VideoGoodsView(
+              companyName: _company?.name,
+              goodsName: _goods.title,
+              companyImage: _company?.bgUrls?[0] ?? "",
+              price: (_price ?? 0 / 100).toDouble().toString(),
+              goodsImage: image,
+              logistics: _goods.product?.typeCode,
+              typeCode: _goods.typeCode,
+              typeCodeName: _goods.typeCodeName,
+            ),
+          );
+        },
       ),
     );
   }

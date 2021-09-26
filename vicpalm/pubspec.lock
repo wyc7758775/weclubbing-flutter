@@ -8,6 +8,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "22.0.0"
+  aliyun_oos_pro:
+    dependency: "direct main"
+    description:
+      path: "../deps/aliyun_oos_pro"
+      relative: true
+    source: path
+    version: "0.0.1"
   aliyun_oss:
     dependency: "direct main"
     description:
@@ -716,7 +723,7 @@ packages:
       name: json_annotation
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.1.0"
+    version: "4.0.1"
   json_serializable:
     dependency: "direct dev"
     description:
@@ -744,7 +751,7 @@ packages:
       name: lint
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.7.2"
+    version: "1.6.0"
   lints:
     dependency: transitive
     description:
@@ -961,7 +968,7 @@ packages:
       name: petitparser
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.3.0"
+    version: "4.1.0"
   photo_manager:
     dependency: "direct main"
     description:
@@ -1582,7 +1589,7 @@ packages:
       name: xml
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "5.3.0"
+    version: "5.1.2"
   yaml:
     dependency: transitive
     description:
@@ -1591,5 +1598,5 @@ packages:
     source: hosted
     version: "3.1.0"
 sdks:
-  dart: ">=2.14.0 <3.0.0"
+  dart: ">=2.13.0 <3.0.0"
   flutter: ">=2.2.0"

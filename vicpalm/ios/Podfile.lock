@@ -2,6 +2,9 @@ PODS:
   - AliPlayerSDK_iOS (5.4.0):
     - AliPlayerSDK_iOS/AliPlayerSDK (= 5.4.0)
   - AliPlayerSDK_iOS/AliPlayerSDK (5.4.0)
+  - aliyun_oos_pro (0.0.1):
+    - AliyunOSSiOS
+    - Flutter
   - aliyun_oss (0.0.1):
     - AliyunOSSiOS
     - Flutter
@@ -108,6 +111,7 @@ PODS:
   - WechatOpenSDK_Fuck (1.9.2)
 
 DEPENDENCIES:
+  - aliyun_oos_pro (from `.symlinks/plugins/aliyun_oos_pro/ios`)
   - aliyun_oss (from `.symlinks/plugins/aliyun_oss/ios`)
   - AMap3DMap
   - amap_flutter_location (from `.symlinks/plugins/amap_flutter_location/ios`)
@@ -165,6 +169,8 @@ SPEC REPOS:
     - WechatOpenSDK_Fuck
 
 EXTERNAL SOURCES:
+  aliyun_oos_pro:
+    :path: ".symlinks/plugins/aliyun_oos_pro/ios"
   aliyun_oss:
     :path: ".symlinks/plugins/aliyun_oss/ios"
   amap_flutter_location:
@@ -232,6 +238,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   AliPlayerSDK_iOS: adb99e9427d1ee5357053fe49b9c1dfe25af1ef8
+  aliyun_oos_pro: 3bbb29818bb6339e0beabfd230f607e5d665eacb
   aliyun_oss: 9e0be307eea3f762b3261d7eeb6d73c01906201f
   AliyunOSSiOS: b8f1dfc229cd9abf68c8ee0cb245c2d66e00dd96
   AMap3DMap: 89b82eaad00f9246f59d2a6103eff18be5b9dd4f
@@ -283,4 +290,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: f4870d6ffd536f0f27e7144beb8484e34f67c795
 
-COCOAPODS: 1.10.2
+COCOAPODS: 1.10.1

@@ -17,8 +17,7 @@ class EditAddressController extends GetxController with AddressService {
   final _userController = UserController();
 
   /// 编辑地址
-  final _customerAddress =
-      CustomerAddress('', 0, '', '', '', '', '', '', '', '', '', '', 0, '').obs;
+  final _customerAddress = CustomerAddress().obs;
 
   ///取值
   CustomerAddress get customerAddress => _customerAddress.value;
@@ -84,8 +83,7 @@ class EditAddressController extends GetxController with AddressService {
         customerAddress.address != '' &&
         customerAddress.linkman != '' &&
         _userController.userInfo.id != '') {
-      final b = await addCustomerAddress(
-          _userController.userInfo.id!, customerAddress);
+      final b = await addCustomerAddress(customerAddress);
       if (b) {
         DSToast.show(text: '添加成功');
         Get.back<dynamic>();
@@ -113,8 +111,7 @@ class EditAddressController extends GetxController with AddressService {
         customerAddress.address != '' &&
         customerAddress.linkman != '' &&
         _userController.userInfo.id != '') {
-      final b = await editCustomerAddress(
-          _userController.userInfo.id!, customerAddress);
+      final b = await editCustomerAddress(customerAddress);
       if (b) {
         DSToast.show(text: '编辑成功');
         Get.back<dynamic>();
@@ -126,8 +123,7 @@ class EditAddressController extends GetxController with AddressService {
   Future<void> deleteAddress() async {
     if (_customerAddress.value.id != null &&
         _userController.userInfo.id != null) {
-      delCustomerAddress(
-          _userController.userInfo.id!, _customerAddress.value.id!);
+      delCustomerAddress(_customerAddress.value.id!);
       //刷新地址列表
       _addressController.refreshAddress();
       DSToast.show(text: '删除成功');

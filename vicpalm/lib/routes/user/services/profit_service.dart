@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
@@ -26,14 +27,22 @@ mixin ProfitService {
   /// 获取用户银行卡列表
   Future<List<BankcardEntity>> getBankcardList() async {
     List<BankcardEntity> _bankcardEntity = <BankcardEntity>[];
-    try {
-      final _result = await _profitRepository.getBankcardList();
-      if (_result.result && _result.data != null) {
-        _bankcardEntity = _result.data!;
-      }
-    } catch (e) {
-      Logger().debug(e);
+    // try {
+    //   final _result = await _profitRepository.getBankcardList();
+    //   if (_result.result && _result.data != null) {
+    //     _bankcardEntity = _result.data!;
+    //   }
+    // } catch (e) {
+    //   Logger().debug(e);
+    // }
+
+    final result =
+        await HttpControl().get<List<BankcardEntity>>('/remote/bankcard/list');
+
+    if (result != null) {
+      _bankcardEntity = result;
     }
+
     return _bankcardEntity;
   }
 
