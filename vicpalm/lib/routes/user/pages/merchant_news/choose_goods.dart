@@ -49,18 +49,17 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
         titleLabel: '选择附带商品',
         action: [
           DSTouchable(
-            onPress: (){
-              Get.back<dynamic>();
-            },
+              onPress: () {
+                Get.back<dynamic>();
+              },
               child: DSText(
-            data: '确定',
-            style: TextStyle(color: DSColors.blue),
-          ))
+                data: '确定',
+                style: TextStyle(color: DSColors.blue),
+              ))
         ],
         body: Obx(() {
           return EasyRefresh(
             onRefresh: () async {
-              controller.chooseList.clear();
               getData(isRefresh: true);
             },
             onLoad: () async {

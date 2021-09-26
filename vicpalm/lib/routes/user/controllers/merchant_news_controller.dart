@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_r
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/merchant_news_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
 class MerchantNewsController extends GetxController with MerchantNewService {
@@ -69,7 +70,16 @@ class MerchantNewsController extends GetxController with MerchantNewService {
     }
     final _result = await getStorePage(pageIndex: index);
     if (_result.xList != null) {
-      _goodsList.addAll(_result.xList!);
+      var temp = <GoodsManageReponseList>[];
+      for (var list in _result.xList!) {
+        for (var choose in chooseList) {
+          if (list.id == choose.id) {
+            list.isChoose = true;
+          }
+        }
+        temp.add(list);
+      }
+      _goodsList.addAll(temp);
     }
     loadingDisable = _result.lastDisable!;
   }
@@ -83,6 +93,8 @@ class MerchantNewsController extends GetxController with MerchantNewService {
       String? syncToBranch,
       List<Map<String, Object>>? uploaderData,
       Map<String, Object>? threeData}) async {
+    final cancel = DSToast.show(type: DSToastType.loading, text: '发布动态');
+
     // json  数据格式
     final map = <Map<String, Object>>[
       {"type": "text", "value": description},
@@ -100,7 +112,7 @@ class MerchantNewsController extends GetxController with MerchantNewService {
         eventList.add(list.code!);
       }
     }
-    addNews(
+    if (await addNews(
       type: type,
       typeName: typeName,
       description: description,
@@ -108,7 +120,10 @@ class MerchantNewsController extends GetxController with MerchantNewService {
       jsonMap: map,
       clerk: clerk, //是否展示在名片
       syncToBranch: syncToBranch, //是否同步到分店
-    );
+    )) {
+      Get.back<dynamic>();
+    }
+    await cancel();
   }
 
   /// 企业展示列表

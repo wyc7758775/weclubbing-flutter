@@ -136,7 +136,7 @@ class _MerchantNewsApis implements MerchantNewsApis {
   }
 
   @override
-  Future<ApiClientResult<dynamic>> addNews(
+  Future<ApiClientResult<bool>> addNews(
       {required type,
       required typeName,
       required description,
@@ -159,12 +159,12 @@ class _MerchantNewsApis implements MerchantNewsApis {
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<dynamic>>(
+        _setStreamType<ApiClientResult<bool>>(
             Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/remote/biz/user/merchant/news/add',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    final value = ApiClientResult<bool>.fromJson(_result.data!);
     return value;
   }
 

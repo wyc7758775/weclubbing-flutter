@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -49,6 +50,11 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
 
   /// 描述
   final message = TextEditingController();
+
+  /// 字体样式
+  TextStyle get _titleStyle => const TextStyle(fontSize: 14);
+  TextStyle get _moneyStyle =>
+      TextStyle(fontSize: 12, color: DSColors.color_FF6300);
 
   @override
   void initState() {
@@ -284,17 +290,13 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                   }
                 }
                 if (list.isVideo) {
-                  if (await _controller.scanImageFlag(url: list.url)) {
-                    var t = <String, Object>{
-                      "type": "video",
-                      "value": list.url!,
-                      "image":
-                          "${list.url}?x-oss-process=video/snapshot,t_${_videoImageFrame.value},f_jpg"
-                    };
-                    uploaderList.add(t);
-                  } else {
-                    DSToast.show(text: '视频封面违规');
-                  }
+                  var t = <String, Object>{
+                    "type": "video",
+                    "value": list.url!,
+                    "image":
+                        "${list.url}?x-oss-process=video/snapshot,t_${_videoImageFrame.value},f_jpg"
+                  };
+                  uploaderList.add(t);
                 }
               }
             }
@@ -405,6 +407,45 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         DSText(
           data: "最多上传6个",
           style: TextStyle(color: DSColors.black9, fontSize: 12),
+        ),
+        Obx(
+          () => Column(
+            children: _controller.chooseList
+                .map(
+                  (e) => Container(
+                    height: 60,
+                    margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                    decoration: BoxDecoration(
+                      color: DSColors.color_F8,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      children: [
+                        const SizedBox(width: 10),
+                        Image.network(
+                          Commons.getGoodsImg(e.fileJson!)[0].toString(),
+                          width: 50,
+                          height: 50,
+                        ),
+                        const SizedBox(width: 5),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            DSText(data: e.title, style: _titleStyle),
+                            DSText(
+                              data:
+                                  "￥${e.maxPriceYuan!.substring(0, e.maxPriceYuan!.length - 3)}",
+                              style: _moneyStyle,
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
         ),
         DSTouchable(
           onPress: chooseGoods,
