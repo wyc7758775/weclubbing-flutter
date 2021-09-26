@@ -25,16 +25,16 @@ abstract class AddressApis {
 
   ///获取用户地址列表
   @GET("/order/customeraddress/list")
-  Future<AddressListResponse> getAddressList(
-    //用户标识
-    @Query("_spi") String _spi,
-  );
+  Future<ApiClientResult<AddressListResponse>> getAddressList(
+      //用户标识
+      // @Query("_spi") String _spi,
+      );
 
   ///删除用户地址
   @POST("/order/customeraddress/del")
-  Future<CustomerAddressResponse> delAddress(
+  Future<ApiClientResult<CustomerAddressResponse>> delAddress(
     //用户标识
-    @Query("_spi") String _spi,
+    // @Query("_spi") String _spi,
 
     //地址id
     @Query("id") String id,
@@ -42,9 +42,9 @@ abstract class AddressApis {
 
   ///新增用户地址
   @POST("/order/customeraddress/save")
-  Future<CustomerAddressResponse> saveAddress(
+  Future<ApiClientResult<CustomerAddressResponse>> saveAddress(
     //用户标识
-    @Query("_spi") String _spi,
+    // @Query("_spi") String _spi,
 
     //详细地址
     @Query("address") String address,
@@ -79,9 +79,9 @@ abstract class AddressApis {
 
   ///编辑用户地址
   @POST("/order/customeraddress/save")
-  Future<CustomerAddressResponse> editAddress(
+  Future<ApiClientResult<CustomerAddressResponse>> editAddress(
     //用户标识
-    @Query("_spi") String _spi,
+    // @Query("_spi") String _spi,
 
     //用户标识
     @Query("id") String id,

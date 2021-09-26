@@ -26,7 +26,9 @@ class _BankCardListState extends State<BankCardList> {
   @override
   void initState() {
     super.initState();
-    controller.getBankCard();
+    Future.delayed(Duration.zero, () {
+      controller.getBankCard();
+    });
   }
 
   @override

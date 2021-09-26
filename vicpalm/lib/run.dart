@@ -1,19 +1,25 @@
 import 'package:fl_umeng/fl_umeng.dart';
+import 'package:aliyun_oos_pro/aliyun_controller.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
+import 'package:fluwx/fluwx.dart' as fluwx;
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
+import 'constants/app_config.dart';
+
+import 'widgets/screen_adapter/screen_adapter.dart';
+
 /// app入口
 Future<void> run() async {
   /// 初始化
-  WidgetsFlutterBinding.ensureInitialized();
+  // WidgetsFlutterBinding.ensureInitialized();
+  ScreenAdapterBinding.ensureInitialized();
 
   /// 设备方向，强制竖屏
   SystemChrome.setPreferredOrientations([
@@ -51,9 +57,25 @@ Future<void> run() async {
         endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
       ),
     );
+    AliyunController().init(
+      serviceUrl: 'https://test.vicpalm.com/weclubbing/remote/oss/sts/url',
+      endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
+    );
   } catch (error, stackTrace) {
     Logger().debug(
       'init aliyun oss',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+
+  // 初始化微信
+  try {
+    await fluwx.registerWxApi(
+        appId: AppConfig.wxAppId, universalLink: AppConfig.wxUniversalLink);
+  } catch (error, stackTrace) {
+    Logger().debug(
+      'init wechat',
       error: error,
       stackTrace: stackTrace,
     );
@@ -69,9 +91,9 @@ Future<void> run() async {
         options.dsn =
             'https://32984e6c498b442bb145b99689982e58@o316621.ingest.sentry.io/5781178';
       },
-      appRunner: () => runApp(const App()),
+      appRunner: () => runScreenAdapterApp(const App()),
     );
   } else {
-    runApp(const App());
+    runScreenAdapterApp(const App());
   }
 }

@@ -11,11 +11,12 @@ void lazyPutSignController() {
 
 /// 账号密码登录
 Future<bool> signInWithUsernameAndPassword() async {
-  final _signController = Get.find<SignController>();
-  return _signController.signInWithUsernameAndPassword(
-    '18074927355',
-    'lifehale1993',
-  );
+  // final _signController = Get.find<SignController>();
+  // return _signController.signInUsernamePassword(
+  //   '18074927355',
+  //   'lifehale1993',
+  // );
+  return true;
 }
 
 /// 登录控制器一致性测试

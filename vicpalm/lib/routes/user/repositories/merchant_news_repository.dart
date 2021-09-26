@@ -92,7 +92,7 @@ abstract class MerchantNewsApis {
 
   /// 商家动态添加
   @POST("/remote/biz/user/merchant/news/add")
-  Future<ApiClientResult> addNews({
+  Future<ApiClientResult<bool>> addNews({
     /// 标签类型
     @Query("type") required String type,
 

@@ -28,12 +28,12 @@ class PayController extends GetxController with PayService {
   /// 微信注册
   Future<void> initFluWx() async {
     await registerWxApi(
-        appId: AppConfig.wxAppId, universalLink: AppConfig.universalLink);
+        appId: AppConfig.wxAppId, universalLink: AppConfig.wxUniversalLink);
   }
 
   /// 微信注册
   Future<void> payProduct() async {
     await registerWxApi(
-        appId: AppConfig.wxAppId, universalLink: AppConfig.universalLink);
+        appId: AppConfig.wxAppId, universalLink: AppConfig.wxUniversalLink);
   }
 }

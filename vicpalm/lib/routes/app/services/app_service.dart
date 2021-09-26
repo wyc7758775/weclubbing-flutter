@@ -1,3 +1,4 @@
+import 'package:aliyun_oos_pro/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_oss_sts_response_entity.dart';
 import 'package:crypton/crypton.dart';
@@ -58,6 +59,9 @@ mixin AppService {
     }
     return null;
   }
+
+  /// 根据rsa加密后的salt16
+  String? get rsaEncryptedSalt16 => computedRSAPublicKey?.encrypt(salt16);
 
   /// 配置
   GetConfigResponseData get config => _config.value;
@@ -133,6 +137,7 @@ mixin AppService {
       if (_result.isDataValid) {
         // 更新
         _ossSts(_result.data);
+        AliyunController().setBase(bucket: _result.data?.bucket ?? "");
         // 缓存
         _result.toCache(cacheKey: AppCacheKeys.ossStsCacheKey);
         return true;
