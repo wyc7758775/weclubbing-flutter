@@ -1,4 +1,4 @@
-import 'package:com_weclubbing_vicpalm/routes/card/pages/browding_records/browse_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/browsing_records/browse_item_page.dart';
 import 'package:flutter/material.dart';
 
 /// 浏览视图

@@ -3,10 +3,13 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/address_book_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -34,6 +37,14 @@ class _AddressBookPageState extends State<AddressBookPage> {
   // final _addressBookController = Get.find<AddressBookController>();
   final _addressBookController = Get.put(AddressBookController());
 
+  /// 我的名片控制器
+  final _myCardController = Get.put(MyCardController());
+
+  /// 类型
+  final type = "".obs;
+
+  bool get isShowAppBar => type.value == "cardDetails";
+
   /// 快捷操作列表
   final quickOperationList = <Map<String, Object>>[
     {
@@ -46,7 +57,9 @@ class _AddressBookPageState extends State<AddressBookPage> {
     {
       "icon": Icons.credit_card,
       "title": "临时名片",
-      "onTap": () {},
+      "onTap": () {
+        Get.toNamed<dynamic>(CardPageKeys.temporaryCard);
+      },
     },
   ];
 
@@ -55,6 +68,10 @@ class _AddressBookPageState extends State<AddressBookPage> {
   @override
   void initState() {
     super.initState();
+    if (Get.arguments != null && Get.arguments["type"] != null) {
+      type(Get.arguments["type"]!.toString());
+    }
+
     _loadData(isRefresh: true);
     _addressBookController.getTagCodeLists();
   }
@@ -81,9 +98,6 @@ class _AddressBookPageState extends State<AddressBookPage> {
       children: quickOperationList.asMap().keys.map((index) {
         return Expanded(
           child: DSTouchable(
-            // onPress: () {
-            //   Get.toNamed<dynamic>(CardPageKeys.exchangeBusinessCards);
-            // },
             onPress: quickOperationList[index]['onTap'] as Function(),
             child: Container(
               padding: const EdgeInsets.symmetric(
@@ -106,23 +120,10 @@ class _AddressBookPageState extends State<AddressBookPage> {
                       ),
                       DSText(
                         data: quickOperationList[index]["title"].toString(),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
-                  // Container(
-                  //   padding: const EdgeInsets.all(6),
-                  //   decoration: BoxDecoration(
-                  //     shape: BoxShape.circle,
-                  //     color: DSColors.red,
-                  //   ),
-                  //   child: DSText(
-                  //     data: '99+',
-                  //     style: TextStyle(
-                  //       fontSize: 11,
-                  //       color: DSColors.white,
-                  //     ),
-                  //   ),
-                  // ),
                 ],
               ),
             ),
@@ -157,7 +158,7 @@ class _AddressBookPageState extends State<AddressBookPage> {
       (index) {
         return Expanded(
           child: DSTouchable(
-            onPress: () {
+            onPress: () async {
               if (_addressBookController.currentFilterIndex == index) {
                 if (_addressBookController.filterList[index]["index"] == 0) {
                   _addressBookController.handleFilterListIndex(index, 1);
@@ -167,7 +168,7 @@ class _AddressBookPageState extends State<AddressBookPage> {
               }
 
               _addressBookController.currentFilterIndex = index;
-              _loadData(isRefresh: true);
+              await _loadData(isRefresh: true);
             },
             child: Obx(
               () => Row(
@@ -230,7 +231,14 @@ class _AddressBookPageState extends State<AddressBookPage> {
               ),
               child: SideNavigationItemPage(
                 item: item,
-                onTap: (value) {},
+                onTap: (value) {
+                  if (value?.clerk != null) {
+                    _myCardController.jumpCardDetails(
+                      item: value!.clerk,
+                      type: CardJumpType.addressBook,
+                    );
+                  }
+                },
               ),
             );
           },
@@ -243,6 +251,33 @@ class _AddressBookPageState extends State<AddressBookPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DSColors.color_F8,
+      appBar: isShowAppBar
+          ? AppBar(
+              backgroundColor: DSColors.white,
+              iconTheme: const IconThemeData(color: Colors.black),
+              elevation: 0,
+              centerTitle: true,
+              title: const DSText(
+                data: "通讯录",
+              ),
+              actions: [
+                const Icon(
+                  Icons.search,
+                  color: Colors.black,
+                ),
+                SizedBox(
+                  width: DSCommonStyles.spacingMd,
+                ),
+                const Icon(
+                  Icons.qr_code_scanner,
+                  color: Colors.black,
+                ),
+                SizedBox(
+                  width: DSCommonStyles.spacingMd,
+                ),
+              ],
+            )
+          : null,
       body: SafeArea(
         child: Column(
           children: [

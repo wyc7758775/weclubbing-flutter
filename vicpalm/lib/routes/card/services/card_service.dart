@@ -4,13 +4,40 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_code_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
 
 /// 数据层服务
 mixin CardService {
   final _myCardRepository = MyCardRepository();
 
+  /// 获取我的名片的行业列表
+  ///
+  /// [userId] 用户id, 类型: String
+  Future<List<GetClerkTagCodeListResponseData>> getClerkTagCodeList({
+    required String userId,
+  }) async {
+    try {
+      final _result = await _myCardRepository.getClerkTagCodeList(
+        userId: userId,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getClerkTagCodeList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return [];
+  }
+
   /// 获取名片直播列表
+  ///
+  /// [userId] 用户id, 类型: String, 必填
   Future<List<GetCardLiveResponseData>> getCardLive({
     required String userId,
   }) async {
@@ -44,6 +71,16 @@ mixin CardService {
   }
 
   /// 获取名片列表
+  ///
+  /// * [tagCode] 类型: String, 选填, 行业
+  /// * [orderBy] 类型: String, 选填, 排序（time按时间排序，hot按热度排序，attention按常用频率排序）
+  /// * [styleType] 类型: String, 选填, 名片模板
+  /// * [role] 类型: String, 选填, 名片角色/职位
+  /// * [skip] 类型: String, 选填, 分页页码
+  /// * [limit] 类型: String, 选填, 查询条数
+  /// * [keyword] 类型: String, 选填, 查询关键字
+  /// * [filter] 类型: String, 选填, 过滤条件（旧版app兼容用，五一后删除,理论上跟tagCode的值一样，传tagCode，orderby这些不传）
+  /// * [level] 类型: String, 选填, 商家级别,merchant为基础，channel为品牌，ultimate为旗舰商家级别
   Future<List<CardInfoResponseData>> getMyCardsByFilter({
     String? tagCode,
     String? orderBy,
@@ -275,5 +312,34 @@ mixin CardService {
     }
 
     return null;
+  }
+
+  /// 删除名片
+  /// * [id] 类型: String, 必填, 名片id
+  /// * [merchantCode] 类型: String, 必填, 商家code
+  /// * [userId] 类型: String, 选填, 测试用userId
+  Future<bool> delClerk({
+    required String id,
+    required String merchantCode,
+    String? userId,
+  }) async {
+    try {
+      final _result = await _myCardRepository.delClerk(
+        id: id,
+        merchantCode: merchantCode,
+        userId: userId,
+      );
+
+      if (_result.result) {
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'delClerk',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 }

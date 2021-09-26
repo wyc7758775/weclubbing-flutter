@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/address_list_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
@@ -126,6 +127,23 @@ abstract class AddressApis {
   /// 通过省code 获取子项
   @GET("/order/city/childrenAll")
   Future<ApiClientResult<List<City>>> getProvinceChildren({
+    // 省份编号
+    @Query("pcode") String? pcode,
+  });
+
+  /// create by 韦斌 on 2021/9/24 15:56
+  /// 说明: 获取城市子列表-获取(区或者县)的列表
+  @GET("/order/city/children")
+  Future<ApiClientResult<List<CountyOrAreaClassifyData>>> getCityChildren({
+    // 省份编号
+    @Query("pcode") String? pcode,
+  });
+
+  /// create by 韦斌 on 2021/9/24 15:39
+  /// 说明: 获取城市子列表-包括省市县(区)
+  @GET("/order/city/childrenClassification")
+  Future<ApiClientResult<List<ProvinceClassifyData>>>
+      getCityChildrenClassification({
     // 省份编号
     @Query("pcode") String? pcode,
   });

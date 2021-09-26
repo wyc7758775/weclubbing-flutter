@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
@@ -28,7 +29,7 @@ class _BusinessPageState extends State<BusinessPage> {
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   ///  页面类型,card,名片详情,edit,编辑
-  final type = "".obs;
+  final type = CardJumpType.card.obs;
 
   /// 名片展示数据
   final _cardDetails = CardInfoResponseData().obs;
@@ -37,9 +38,9 @@ class _BusinessPageState extends State<BusinessPage> {
   void initState() {
     super.initState();
 
-    type(Get.arguments["type"]!.toString());
+    type(Get.arguments["type"]! as CardJumpType);
 
-    if (type.value == "card") {
+    if (type.value == CardJumpType.card) {
       _otherCardDetailsController.getCardDetails().then((value) {
         if (value != null) {
           _cardDetails(value.cardDetails);
@@ -67,15 +68,20 @@ class _BusinessPageState extends State<BusinessPage> {
         popoverBuilder: (context) {
           return DSPopoverActions(
             children: <Widget>[
-              // DSPopoverAction(
-              //   icon: Icons.add,
-              //   text: '我的二维码',
-              //   onPress: () {},
-              // ),
               DSPopoverAction(
-                icon: Icons.add,
-                text: '通讯录',
+                icon: Icons.qr_code,
+                text: '二维码',
                 onPress: () {},
+              ),
+              DSPopoverAction(
+                icon: Icons.star_border,
+                text: '通讯录',
+                onPress: () {
+                  Get.toNamed<dynamic>(
+                    CardPageKeys.addressBook,
+                    arguments: {"type": "cardDetails", "params": ""},
+                  );
+                },
               ),
               DSPopoverAction(
                 icon: Icons.edit_road,
@@ -87,7 +93,15 @@ class _BusinessPageState extends State<BusinessPage> {
               DSPopoverAction(
                 icon: Icons.delete_outline,
                 text: '删除名片',
-                onPress: () {},
+                onPress: () {
+                  DSDialog.show(
+                    titleText: '提示',
+                    messageText: '是否要删除该名片',
+                    onConfirm: () {
+                      Navigator.of(context).pop();
+                    },
+                  );
+                },
               ),
             ],
           );
@@ -160,7 +174,7 @@ class _BusinessPageState extends State<BusinessPage> {
       appBar: AppBar(
         title: const Text("商务名片"),
         actions: [
-          if (type.value == "card")
+          if (type.value == CardJumpType.card)
             buildDsPopoverButtonView()
           else
             const SizedBox(),
@@ -176,7 +190,7 @@ class _BusinessPageState extends State<BusinessPage> {
                 ),
               ),
             ),
-            if (type.value == 'edit') editAndSaveView(),
+            if (type.value == CardJumpType.edit) editAndSaveView(),
           ],
         ),
       ),

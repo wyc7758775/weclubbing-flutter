@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
@@ -43,7 +44,7 @@ class _FestivalPageState extends State<FestivalPage>
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   ///  页面类型,card,名片详情,edit,编辑
-  final type = "".obs;
+  final type = CardJumpType.card.obs;
 
   /// 名片展示数据
   final _cardDetails = CardInfoResponseData().obs;
@@ -74,9 +75,9 @@ class _FestivalPageState extends State<FestivalPage>
   @override
   void initState() {
     super.initState();
-    type(Get.arguments["type"]!.toString());
+    type(Get.arguments["type"]! as CardJumpType);
 
-    if (type.value == "card") {
+    if (type.value == CardJumpType.card) {
       _otherCardDetailsController.getCardDetails().then((value) {
         if (value != null) {
           _cardDetails(value.cardDetails);
@@ -252,6 +253,9 @@ class _FestivalPageState extends State<FestivalPage>
           DSDialog.show(
             titleText: '提示',
             messageText: '是否要删除该名片',
+            onConfirm: () {
+              Navigator.of(context).pop();
+            },
           );
         }
       },
@@ -773,7 +777,7 @@ class _FestivalPageState extends State<FestivalPage>
                       ),
                     ),
                     actions: [
-                      if (type.value == "card")
+                      if (type.value == CardJumpType.card)
                         Container(
                           alignment: Alignment.center,
                           padding: const EdgeInsets.only(
@@ -813,7 +817,7 @@ class _FestivalPageState extends State<FestivalPage>
                   ),
 
                   /// 底部预览保存按钮
-                  if (type.value == "edit") editAndSaveView(),
+                  if (type.value == CardJumpType.edit) editAndSaveView(),
                 ],
               ),
             ),

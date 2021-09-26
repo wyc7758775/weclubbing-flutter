@@ -12,6 +12,10 @@ class CardPageKeys {
   /// 交换名片
   static const String exchangeBusinessCards = '/exchangeBusinessCards';
 
+  /// create by 韦斌 on 2021/9/22 19:27
+  /// 说明: 临时名片
+  static const String temporaryCard = '/temporaryCard';
+
   /// 浏览记录
   static const String browsingRecords = '/browsingRecords';
 

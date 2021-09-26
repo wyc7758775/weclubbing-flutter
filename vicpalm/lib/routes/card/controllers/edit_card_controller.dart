@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
@@ -12,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/const/response.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 
 /// 控制器
 class EditCardController extends GetxController with CardService {
@@ -531,12 +533,12 @@ class EditCardController extends GetxController with CardService {
         if (info["type"] == "business") {
           Get.toNamed<dynamic>(
             CardPageKeys.business,
-            arguments: {"type": "edit", "params": modelData},
+            arguments: {"type": CardJumpType.edit, "params": modelData},
           );
         } else if (info["type"] == "festival") {
           Get.toNamed<dynamic>(
             CardPageKeys.festival,
-            arguments: {"type": "edit", "params": modelData},
+            arguments: {"type": CardJumpType.edit, "params": modelData},
           );
         }
       }

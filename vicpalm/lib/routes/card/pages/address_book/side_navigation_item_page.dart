@@ -7,11 +7,17 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 通讯录-item
 class SideNavigationItemPage extends StatelessWidget {
   /// 构造函数
-  const SideNavigationItemPage({
+  SideNavigationItemPage({
     this.item,
     this.onTap,
     Key? key,
   }) : super(key: key);
+
+  /// 收藏表示
+  final textByStatus = ['已收藏', '已申请', '已互相收藏', '已收藏'];
+
+  ///
+  final roleNames = ['共享合伙人', '事业合伙人', '企业管理'];
 
   /// item
   final GetCollectionListResponseData? item;
@@ -52,7 +58,7 @@ class SideNavigationItemPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: DSText(
-                  data: "已收藏",
+                  data: textByStatus[int.parse(item?.status ?? "0") - 1],
                   style: TextStyle(
                     fontSize: 11,
                     color: DSColors.white,
@@ -126,7 +132,7 @@ class SideNavigationItemPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: DSText(
-                      data: "事业合伙人",
+                      data: roleNames[item?.clerk?.role ?? 0],
                       style: TextStyle(
                         fontSize: 12,
                         color: DSColors.color_5ABDFF,

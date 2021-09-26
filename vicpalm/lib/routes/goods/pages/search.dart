@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/search_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/cupertino.dart';
@@ -59,7 +60,9 @@ class Search extends GetView<dynamic> {
         },
         ahead: [
           DSTouchable(
-            onPress: () {},
+            onPress: () {
+              Get.toNamed<dynamic>(AddressPageKeys.cityChoosePage);
+            },
             child: Obx(() {
               return Container(
                 width: 60,
