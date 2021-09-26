@@ -1,6 +1,6 @@
-import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_open_id_response_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 
-signInOpenIdResponseEntityEntityFromJson(SignInOpenIdResponseEntityEntity data, Map<String, dynamic> json) {
+getWechatOpenIdResponseDataFromJson(GetWechatOpenIdResponseData data, Map<String, dynamic> json) {
 	if (json['country'] != null) {
 		data.country = json['country'].toString();
 	}
@@ -34,7 +34,7 @@ signInOpenIdResponseEntityEntityFromJson(SignInOpenIdResponseEntityEntity data, 
 	return data;
 }
 
-Map<String, dynamic> signInOpenIdResponseEntityEntityToJson(SignInOpenIdResponseEntityEntity entity) {
+Map<String, dynamic> getWechatOpenIdResponseDataToJson(GetWechatOpenIdResponseData entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['country'] = entity.country;
 	data['unionid'] = entity.unionid;

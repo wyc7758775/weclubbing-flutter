@@ -17,33 +17,14 @@ class SignBindPhone extends GetView<SignController> {
   /// 登录控制器
   final _signController = Get.find<SignController>();
 
-  /// 用户控制器
-  /// final _userController = Get.find<UserController>();
-
   String _phone = '';
   String _code = '';
 
   /// 绑定手机
-  void bindingPhone() {
-    if (!_signController.isSignIn) {
-      _signController.signBindingPhone(
-        _phone,
-        _code,
-      );
-    } else {
-      Get.toNamed<dynamic>(UserPageKeys.user);
-    }
-  }
+  void signBindPhone() {}
 
   /// 获取验证码
-  void getMessageCode() {
-    _signController.getCaptcha(_phone);
-  }
-
-  /// 返回
-  void back() {
-    Get.back<dynamic>();
-  }
+  void getMessageCode() {}
 
   /// 构建渲染
   @override
@@ -105,7 +86,7 @@ class SignBindPhone extends GetView<SignController> {
                               padding: const EdgeInsets.only(
                                   top: 20, left: 16, right: 16),
                               child: DSButton(
-                                onPress: bindingPhone,
+                                onPress: signBindPhone,
                                 size: DSButtonSize.large,
                                 mainAxisSize: MainAxisSize.max,
                                 type: DSButtonType.primary,

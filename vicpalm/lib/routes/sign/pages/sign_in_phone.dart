@@ -22,6 +22,7 @@ class SignInPhonePage extends GetView<SignController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: const DSNavBar(titleText: '手机登录'),
       backgroundColor: CustomTheme.white,
       body: SafeArea(
@@ -105,7 +106,7 @@ class SignInPhonePage extends GetView<SignController> {
           const SizedBox(height: 20),
           Obx(
             () => TextField(
-              obscureText: controller.signInPasswordVisible,
+              obscureText: !controller.signInPasswordVisible,
               autocorrect: false,
               enableSuggestions: false,
               scrollPadding: EdgeInsets.zero,
@@ -113,7 +114,7 @@ class SignInPhonePage extends GetView<SignController> {
               decoration: InputDecoration(
                 suffixIcon: DSTouchable(
                   onPress: _toggleSignInPasswordVisible,
-                  child: controller.signInPasswordVisible
+                  child: !controller.signInPasswordVisible
                       ? const DSIcon(
                           icon: Icons.visibility_off_outlined,
                           size: 20,
@@ -206,7 +207,8 @@ class SignInPhonePage extends GetView<SignController> {
   }
 
   void _signInWechat() {
-    DebounceHelper.debounce('signInWechat', () {},
-        wait: const Duration(seconds: 1));
+    DebounceHelper.debounce('signInWechat', () {
+      controller.signInWechat();
+    }, wait: const Duration(seconds: 1));
   }
 }
