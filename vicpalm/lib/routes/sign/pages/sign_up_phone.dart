@@ -40,13 +40,13 @@ class _SignInPhoneRegister extends State<SignUpPhone> {
 
   /// 获取验证码
   void getMessageCode() {
-    _signController.getRegisterCaptcha(_phone);
+    // _signController.getRegisterCaptcha(_phone);
   }
 
   /// 下一步
   void nextStep() {
     if (_touchAble.value == true) {
-      _signController.validRegisterCaptcha(_phone, _code);
+      // _signController.validRegisterCaptcha(_phone, _code);
     } else {
       DSToast.show(text: '请填正确写手机和验证码');
     }
@@ -59,7 +59,7 @@ class _SignInPhoneRegister extends State<SignUpPhone> {
         DSToast.show(text: '两次填写密码不一致');
         return;
       }
-      _signController.register(_password1);
+      // _signController.register(_password1);
     } else {
       DSToast.show(text: '请填写账号密码');
     }

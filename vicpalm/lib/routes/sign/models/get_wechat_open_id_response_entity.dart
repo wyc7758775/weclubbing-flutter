@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
-class SignInOpenIdResponseEntityEntity with JsonConvert<SignInOpenIdResponseEntityEntity> {
+class GetWechatOpenIdResponseData with JsonConvert<GetWechatOpenIdResponseData> {
 	String? country;
 	String? unionid;
 	String? province;

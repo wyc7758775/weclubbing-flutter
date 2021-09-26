@@ -128,25 +128,30 @@ mixin AddressService {
 
   ///添加客户地址
   Future<bool> addCustomerAddress(CustomerAddress customerAddress) async {
-    late ApiClientResult _result;
-    try {
-      _result = await _addressService.saveAddress(
-          customerAddress.address!,
-          customerAddress.linkman!,
-          customerAddress.phone!,
-          customerAddress.provinceName!,
-          customerAddress.provinceCode!,
-          customerAddress.cityName!,
-          customerAddress.cityCode!,
-          customerAddress.areaName!,
-          customerAddress.areaCode!,
-          customerAddress.isDefault!.toString());
-      DSToast.show(text: '添加成功');
-    } catch (e) {
-      e.printError();
-      DSToast.show(text: '添加失败，${_result.message}');
-    }
-    return _result.result;
+    // late ApiClientResult _result;
+    // try {
+    //   _result = await _addressService.saveAddress(
+    //       customerAddress.address!,
+    //       customerAddress.linkman!,
+    //       customerAddress.phone!,
+    //       customerAddress.provinceName!,
+    //       customerAddress.provinceCode!,
+    //       customerAddress.cityName!,
+    //       customerAddress.cityCode!,
+    //       customerAddress.areaName!,
+    //       customerAddress.areaCode!,
+    //       customerAddress.isDefault!.toString());
+    //   DSToast.show(text: '添加成功');
+    // } catch (e) {
+    //   e.printError();
+    //   DSToast.show(text: '添加失败，${_result.message}');
+    // }
+    // return _result.result;
+
+    final result = await HttpControl()
+        .post<ResultInfo>(AddressApi.addressDel, data: {"id": 'id'});
+
+    return result == null ? false : result.result ?? false;
   }
 
   ///编辑客户地址

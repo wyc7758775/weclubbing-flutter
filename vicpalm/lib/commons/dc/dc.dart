@@ -1,74 +1,55 @@
-/// 数据通道
-class DC<Error, Data> {
+/// 错误
+class DCResult<Data> implements Exception {
   /// 构造
-  DC({this.error, this.data});
+  const DCResult({this.errorCode, this.errorMessage, this.data});
 
-  /// 错误
-  Error? error;
+  /// 错误代码
+  final String? errorCode;
+
+  /// 错误信息
+  final String? errorMessage;
 
   /// 数据
-  Data? data;
+  final Data? data;
+
+  /// 序列化为字符串
+  @override
+  String toString() {
+    return "Exception: code($errorCode) message($errorMessage) data($data)";
+  }
+}
+
+/// 数据通道
+class DC<Data> {
+  /// 构造
+  DC({this.result});
+
+  /// 数据
+  DCResult<Data>? result;
 
   /// 是否出错
-  bool get hasError => error != null;
+  bool get hasError =>
+      result != null &&
+      (result!.errorCode != null || result!.errorMessage != null);
 
   /// 是否包含数据
-  bool get hasData => data != null;
+  bool get hasData => result != null && result!.data != null;
+
+  /// 是否验证通过
+  bool get isValid => !hasError && hasData;
 
   /// 返回错误
-  factory DC.error(Error error) {
-    return DC<Error, Data>(
-      error: error,
+  factory DC.error({String? errorCode, String? errorMessage}) {
+    return DC<Data>(
+      result: DCResult<Data>(
+        errorCode: errorCode,
+        errorMessage: errorMessage,
+      ),
     );
   }
 
   /// 返回数据
   factory DC.data(Data data) {
-    return DC<Error, Data>(
-      data: data,
-    );
-  }
-
-  /// 向前返回（错误，数据）
-  factory DC.forward(DC<Error, Data> _dc, Data data) {
-    // 出错返回
-    if (_dc.hasError) {
-      return DC.error(_dc.error as Error);
-    }
-    // 返回
-    return DC.data(data);
-  }
-
-  /// 提取
-  Future<Data?> pickAsync() async {
-    // 出错返回
-    if (hasError) {
-      throw error!;
-    }
-    // 返回
-    if (hasData) {
-      return data!;
-    }
-  }
-
-  /// 提取
-  void pick({
-    Function(Error error)? onError,
-    Function(Data data)? onData,
-  }) {
-    // 出错返回
-    if (hasError) {
-      if (onError != null && error != null) {
-        onError(error as Error);
-      }
-      return;
-    }
-    // 返回
-    if (hasData) {
-      if (onData != null) {
-        onData(data as Data);
-      }
-      return;
-    }
+    return DC<Data>(result: DCResult<Data>(data: data));
   }
 }

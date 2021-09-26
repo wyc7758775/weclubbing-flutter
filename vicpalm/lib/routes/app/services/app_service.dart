@@ -60,6 +60,9 @@ mixin AppService {
     return null;
   }
 
+  /// 根据rsa加密后的salt16
+  String? get rsaEncryptedSalt16 => computedRSAPublicKey?.encrypt(salt16);
+
   /// 配置
   GetConfigResponseData get config => _config.value;
   final _config = (const ApiClientResult<GetConfigResponseData>()

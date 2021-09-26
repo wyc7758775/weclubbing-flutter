@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -39,18 +40,19 @@ mixin UserService {
       .obs;
 
   /// 获取登录用户信息
-  Future<void> getUserInfo() async {
+  Future<void> getUserInfoService() async {
     if (userInfo.id != null) {
       // 从服务器获取最新登录用户信息
-      getUserInfoById(userInfo.id!);
+      getUserInfoByIdService(userInfo.id!);
     }
   }
 
   /// 获取登录用户信息
-  Future<UserInfoResponseData?> getUserInfoById(String userId) async {
+  Future<DC<UserInfoResponseData>> getUserInfoByIdService(String userId) async {
+    ApiClientResult<UserInfoResponseData>? _data;
     try {
       // 请求
-      final _data = await _userRepository.getUserInfo(userId);
+      _data = await _userRepository.getUserInfo(userId);
       // 有效判断
       if (_data.isDataValid && _data.data!.id != null) {
         // 更新
@@ -59,7 +61,7 @@ mixin UserService {
         _data.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
         // 获取企业数据
         getMerchantInfo();
-        return _data.data!;
+        return DC.data(_data.data!);
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -68,7 +70,7 @@ mixin UserService {
         stackTrace: stackTrace,
       );
     }
-    return null;
+    return DC.error(errorCode: _data?.resultCode, errorMessage: _data?.message);
   }
 
   /// 删除缓存登录用户信息

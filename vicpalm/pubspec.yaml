@@ -37,7 +37,7 @@ dependencies:
   flutter_easyrefresh: ^2.2.1
   flutter_hooks: ^0.18.0
   flutter_plugin_record: ^1.0.1
-  fluwx: ^3.5.0
+  fluwx: ^3.6.1+2
   gallery_saver:
     path: ../deps/gallery_saver
   get: ^4.1.4
@@ -50,6 +50,7 @@ dependencies:
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
   keframe: ^2.0.1
+  kraken: ^0.8.3+3
   logger: ^1.0.0
   meta: ^1.2.4
   modal_bottom_sheet: ^2.0.0

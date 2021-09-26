@@ -738,6 +738,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.2"
+  kraken:
+    dependency: "direct main"
+    description:
+      name: kraken
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.8.3+3"
   lint:
     dependency: "direct dev"
     description:
@@ -1415,6 +1422,20 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.1.0"
+  vibration:
+    dependency: transitive
+    description:
+      name: vibration
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.7.4-nullsafety.0"
+  vibration_web:
+    dependency: transitive
+    description:
+      name: vibration_web
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.6.3-nullsafety.0"
   video_player:
     dependency: "direct main"
     description:

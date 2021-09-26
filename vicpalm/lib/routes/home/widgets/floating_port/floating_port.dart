@@ -100,7 +100,7 @@ class _HomeFloatingPortState extends State<HomeFloatingPort>
     return Container(
       width: 54 + 12,
       height: 54,
-      padding: const EdgeInsets.only(left: 12),
+      padding: const EdgeInsets.only(left: 12, right: 1, top: 1, bottom: 1),
       decoration: const BoxDecoration(
         borderRadius: BorderRadius.only(
           topRight: Radius.circular(28),
@@ -116,11 +116,10 @@ class _HomeFloatingPortState extends State<HomeFloatingPort>
         ],
       ),
       child: Container(
-        width: 54,
-        height: 54,
-        margin: const EdgeInsets.only(right: 1),
+        width: 52,
+        height: 52,
         decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(28)),
+          borderRadius: BorderRadius.all(Radius.circular(26)),
           color: CustomTheme.primary,
           gradient: LinearGradient(
             colors: [
