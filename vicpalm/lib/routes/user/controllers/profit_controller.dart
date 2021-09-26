@@ -132,8 +132,6 @@ class ProfitController extends GetxController with UserService, ProfitService {
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
     final _result = await getSettlementSum();
-    // final _result = await HttpControl.getInstance()
-    //     .get<SettlementEntity>("/remote/settlement/sum");
     _settlementEntity(_result);
   }
 

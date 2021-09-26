@@ -314,11 +314,18 @@ mixin UserService {
     //   Logger().debug(e);
     // }
 
-    final _result =
-        await HttpControl().get<SettlementEntity>(ApiConstants.settlementSum);
+    // final _result =
+    //     await HttpControl().get<SettlementEntity>(ApiConstants.settlementSum);
+    // if (_result != null) {
+    //   settlementEntity = _result;
+    // }
+
+    final _result = await HttpControl()
+        .get<SettlementEntity>(ApiConstants.userCert, data: {"type": "idCard"});
     if (_result != null) {
       settlementEntity = _result;
     }
+
     return settlementEntity;
   }
 

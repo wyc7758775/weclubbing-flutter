@@ -198,13 +198,13 @@ class HttpControl {
     }
 
     data ??= <String, dynamic>{};
-    if (model != null) {
-      model!.forEach((dynamic key, dynamic value) {
-        if (value != null) {
-          data![key.toString()] = value;
-        }
-      });
-    }
+    // if (model != null) {
+    //   model.forEach((dynamic key, dynamic value) {
+    //     if (value != null) {
+    //       data![key.toString()] = value;
+    //     }
+    //   });
+    // }
 
     late Response response;
 
