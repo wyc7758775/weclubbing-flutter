@@ -36,6 +36,7 @@ class _MyProfitState extends State<MyProfit> {
       controller.getUserMoney(),
       controller.getUserIDState(),
     ]);
+
     return true;
   }
 
@@ -45,11 +46,6 @@ class _MyProfitState extends State<MyProfit> {
 
     Future.delayed(Duration.zero, () {
       refresh();
-
-      // HttpControl.getInstance().get<Map>("/remote/oss/sts",
-      //     success: (dynamic value) {
-      //   print(value);
-      // });
     });
   }
 
@@ -391,7 +387,6 @@ class _MyProfitState extends State<MyProfit> {
   }
 
   /// 操作
-
   void actions(int index) {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);

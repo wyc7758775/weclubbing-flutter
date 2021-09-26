@@ -1,0 +1,8 @@
+///
+class ApiConstants {
+  /// 获取用户结算金额
+  static const String settlementSum = '/remote/settlement/sum';
+
+  /// 获取用户认证状态
+  static const String userCert = '/remote/personal/cert/find';
+}

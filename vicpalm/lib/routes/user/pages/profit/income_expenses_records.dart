@@ -79,6 +79,9 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   /// 刷新
   Future<bool> refresh() async {
     await getData(isRefresh: true);
+
+    easyRefreshController!.finishLoad(noMore: false);
+
     return true;
   }
 

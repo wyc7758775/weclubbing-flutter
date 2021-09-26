@@ -74,6 +74,7 @@ class HttpControl {
   Future<T?> get<T>(
     String action, {
     Map<String, Object>? data,
+    Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
     Function? success,
@@ -82,6 +83,7 @@ class HttpControl {
     return call<T>(
       action,
       data: data,
+      model: model,
       method: HttpMethod.get,
       loading: loading,
       showTips: showTips,
@@ -94,6 +96,7 @@ class HttpControl {
   Future<T?> post<T>(
     String action, {
     Map<String, Object>? data,
+    Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
     Function? success,
@@ -102,6 +105,7 @@ class HttpControl {
     return call<T>(
       action,
       data: data,
+      model: model,
       method: HttpMethod.post,
       loading: loading,
       showTips: showTips,
@@ -160,6 +164,7 @@ class HttpControl {
   Future<T?> call<T>(
     String action, {
     Map<String, dynamic>? data,
+    Map<dynamic, dynamic>? model,
     HttpMethod method = HttpMethod.get,
     bool? loading,
     bool? showTips,
@@ -193,6 +198,13 @@ class HttpControl {
     }
 
     data ??= <String, dynamic>{};
+    if (model != null) {
+      model!.forEach((dynamic key, dynamic value) {
+        if (value != null) {
+          data![key.toString()] = value;
+        }
+      });
+    }
 
     late Response response;
 
