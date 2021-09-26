@@ -232,9 +232,9 @@ class UserController extends GetxController with UserService {
 
     String finalText = '${timerTypeText}xxx年x月x日';
     final int? noEmptyTime = checkInET ?? CheckInSt;
-    final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
-    finalText =
-        '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
+    // final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+    // finalText =
+    //     '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
     _checkInETTime(finalText);
   }
 

@@ -153,6 +153,42 @@ class _AddressApis implements AddressApis {
     return value;
   }
 
+  @override
+  Future<ApiClientResult<List<CountyOrAreaClassifyData>>> getCityChildren(
+      {pcode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'pcode': pcode};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<CountyOrAreaClassifyData>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/city/children',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<List<CountyOrAreaClassifyData>>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<List<ProvinceClassifyData>>>
+      getCityChildrenClassification({pcode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'pcode': pcode};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<ProvinceClassifyData>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/city/childrenClassification',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<List<ProvinceClassifyData>>.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

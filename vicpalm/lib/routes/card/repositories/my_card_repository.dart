@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_resp
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_code_list_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -32,31 +33,31 @@ abstract class MyCardApis {
   @GET("/remote/biz/user/merchant/clerk/mine/listByFilter")
   Future<ApiClientResult<List<CardInfoResponseData>>> getMyCardList({
     /// 行业
-    @Query("tagCode") required String tagCode,
+    @Query("tagCode") String? tagCode,
 
     /// 排序（time按时间排序，hot按热度排序，attention按常用频率排序）
-    @Query("orderBy") required String orderBy,
+    @Query("orderBy") String? orderBy,
 
     /// 名片模板
-    @Query("styleType") required String styleType,
+    @Query("styleType") String? styleType,
 
     /// 名片角色/职位
-    @Query("role") required String role,
+    @Query("role") String? role,
 
     /// 分页页码
-    @Query("skip") required String skip,
+    @Query("skip") String? skip,
 
     /// 查询条数
-    @Query("limit") required String limit,
+    @Query("limit") String? limit,
 
     /// 查询关键字
-    @Query("keyword") required String keyword,
+    @Query("keyword") String? keyword,
 
     /// 过滤条件（旧版app兼容用，五一后删除,理论上跟tagCode的值一样，传tagCode，orderby这些不传）
-    @Query("filter") required String filter,
+    @Query("filter") String? filter,
 
     /// 商家级别,merchant为基础，channel为品牌，ultimate为旗舰商家级别
-    @Query("level") required String level,
+    @Query("level") String? level,
   });
 
   ///  名片直播列表
@@ -73,7 +74,7 @@ abstract class MyCardApis {
     @Query("merchantCode") required String merchantCode,
   });
 
-  /// 自己的名片详情 664726862303105221
+  /// 自己的名片详情 商家code: 664726862303105221
   @GET("/remote/biz/user/merchant/clerk/mine/info")
   Future<ApiClientResult<GetMyCardInfoResponseData>> getMyCardInfo({
     /// 登录拿到的merchantCode
@@ -220,29 +221,53 @@ abstract class MyCardApis {
     /// 店铺编号
     @Query("storeCode") required String storeCode,
 
-    // /// 品牌厂商编号
-    // @Query("productStoreCode") required String productStoreCode,
-    //
-    // /// 排除货源类型码
-    // @Query("excludedProductTypeCodes") required String excludedProductTypeCodes,
-    //
-    // /// 状态
-    // @Query("statuses") required String statuses,
-    //
-    // /// 分组编号
-    // @Query("categoryCode") required String categoryCode,
-    //
-    // /// 隐藏标识
-    // @Query("hidden") required String hidden,
-    //
-    // /// 顺序(desc:降序; asc:升序)
-    // @Query("sortOrder") required String sortOrder,
-    //
-    // /// 排序(id:id排序; time:时间; customize:商家后台自定义排序;
-    // @Query("sortType") required String sortType,
+    /// 品牌厂商编号
+    @Query("productStoreCode") String? productStoreCode,
+
+    /// 排除货源类型码
+    @Query("excludedProductTypeCodes") String? excludedProductTypeCodes,
+
+    /// 状态
+    @Query("statuses") String? statuses,
+
+    /// 分组编号
+    @Query("categoryCode") String? categoryCode,
+
+    /// 隐藏标识
+    @Query("hidden") String? hidden,
+
+    /// 顺序(desc:降序; asc:升序)
+    @Query("sortOrder") String? sortOrder,
+
+    /// 排序(id:id排序; time:时间; customize:商家后台自定义排序;
+    @Query("sortType") String? sortType,
+
+    /// 关键字过滤
+    @Query("keyword") String? keyword,
   });
 
   /// 获取所有名片模板 13687877147
   @GET("/remote/biz/clerk/style/getStyleAll")
   Future<ApiClientResult<List<GetStyleAllResponseData>>> getStyleAll();
+
+  /// 获取我的名片的行业列表 13687877147
+  @GET("/remote/biz/user/merchant/clerk/getClerkTagCodeList")
+  Future<ApiClientResult<List<GetClerkTagCodeListResponseData>>>
+      getClerkTagCodeList({
+    /// 用户id
+    @Query("userId") required String userId,
+  });
+
+  /// 删除名片 13687877147
+  @POST("/remote/biz/user/merchant/clerk/del")
+  Future<ApiClientResult> delClerk({
+    /// 名片id
+    @Query("id") required String id,
+
+    /// 商家code
+    @Query("merchantCode") required String merchantCode,
+
+    /// 测试用userId
+    @Query("userId") String? userId,
+  });
 }

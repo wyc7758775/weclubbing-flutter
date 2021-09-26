@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/browding_records/browse_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/browding_records/visitor_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/browsing_records/browse_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/browsing_records/visitor_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -28,13 +28,21 @@ class _BrowsingRecordsPageState extends State<BrowsingRecordsPage> {
       child: Scaffold(
         appBar: AppBar(
           elevation: 0,
-          // backgroundColor: DSColors.white,
-          title: const DSText(data: "浏览记录"),
-          bottom: const TabBar(
-            // labelColor: DSColors.color_5ABDFF,
-            // indicatorColor: DSColors.color_5ABDFF,
-            // unselectedLabelColor: DSColors.black,
-            tabs: [
+          backgroundColor: DSColors.white,
+          iconTheme: const IconThemeData(
+            color: Colors.black,
+          ),
+          title: const DSText(
+            data: "浏览记录",
+            style: TextStyle(
+              fontSize: 16,
+            ),
+          ),
+          bottom: TabBar(
+            labelColor: DSColors.color_5ABDFF,
+            indicatorColor: DSColors.color_5ABDFF,
+            unselectedLabelColor: DSColors.black,
+            tabs: const [
               Tab(
                 text: "浏览",
               ),
