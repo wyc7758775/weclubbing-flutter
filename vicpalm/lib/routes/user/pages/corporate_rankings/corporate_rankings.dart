@@ -42,7 +42,7 @@ class CorporateRanKings extends StatelessWidget {
         onRefresh: refresh, //下拉刷新
         onLoad: getData, //加载更多
         child: ListView.builder(
-            itemCount: dataList.length,
+            itemCount: 10,
             itemBuilder: (BuildContext context, int index) {
               final item = dataList[index];
               return Column(
@@ -88,24 +88,23 @@ class CorporateRanKings extends StatelessWidget {
                                 child: Row(
                                   //mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Expanded(
-                                      child: Container(
-                                        //mainAxisSize: MainAxisSize.min,
-                                        margin: const EdgeInsets.fromLTRB(
-                                            5, 0, 0, 0),
-                                        //color: Colors.amberAccent,
-                                        height: 20,
-                                        child: Text(
-                                          "${item.name}",
-                                          style: const TextStyle(
-                                            color: Colors.black87,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
+                                    Container(
+                                      //mainAxisSize: MainAxisSize.min,
+                                      margin:
+                                          const EdgeInsets.fromLTRB(5, 0, 0, 0),
+                                      //color: Colors.amberAccent,
+                                      height: 20,
+                                      child: Text(
+                                        "${item.name}",
+                                        style: const TextStyle(
+                                          color: Colors.black87,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
                                         ),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
+                                    const SizedBox(width: 12),
                                     Container(
                                       //mainAxisSize: MainAxisSize.min,
                                       margin:
@@ -137,6 +136,7 @@ class CorporateRanKings extends StatelessWidget {
                                         ),
                                       ),
                                     ),
+                                    const SizedBox(width: 12),
                                   ],
                                 ),
                               ),
@@ -274,7 +274,9 @@ Widget Rank(int a) {
         padding: const EdgeInsets.fromLTRB(0, 0, 35, 55),
         child: Container(
           decoration: const BoxDecoration(
-              borderRadius: BorderRadius.horizontal(right: Radius.circular(8)),
+              // borderRadius: BorderRadius.horizontal(right: Radius.circular(8)),
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(8), bottomRight: Radius.circular(8)),
               color: Colors.deepOrange),
           child: Center(
             child: Text("Top ${a + 1}",
