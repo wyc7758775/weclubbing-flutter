@@ -96,6 +96,7 @@ class BankCardController extends GetxController with ProfitService {
       required String phone,
       required String name,
       bool isDefault = false}) async {
+    /*
     late ApiClientResult<bool> result;
     if (cardId == null) {
       /// 添加
@@ -123,6 +124,33 @@ class BankCardController extends GetxController with ProfitService {
       DSToast.show(text: result.message);
       return false;
     }
+
+     */
+
+    late bool result;
+    if (cardId == null) {
+      /// 添加
+      result = await addBankCard(
+          name: name,
+          idCard: idNo,
+          bankCard: cardNo,
+          phone: phone,
+          isDefault: isDefault ? 1 : 0);
+    } else {
+      /// 编辑
+      result = await addBankCard(
+          id: cardId,
+          name: name,
+          idCard: idNo,
+          bankCard: cardNo,
+          phone: phone,
+          isDefault: isDefault ? 1 : 0);
+    }
+
+    if (result) {
+      DSToast.show(text: "操作成功");
+    }
+    return result;
   }
 
   /// 判断是否有密码
@@ -133,6 +161,7 @@ class BankCardController extends GetxController with ProfitService {
 
   /// 验证支付密码
   Future<bool> checkPassword(String password) async {
+    /*
     final ApiClientResult<bool> result =
         await personalCheckPin(Util.md5(password) ?? "");
 
@@ -142,5 +171,9 @@ class BankCardController extends GetxController with ProfitService {
       DSToast.show(text: result.message);
       return false;
     }
+
+     */
+    final bool result = await personalCheckPin(Util.md5(password) ?? "");
+    return result;
   }
 }

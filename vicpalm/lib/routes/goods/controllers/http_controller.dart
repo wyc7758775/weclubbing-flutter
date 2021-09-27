@@ -74,7 +74,7 @@ class HttpControl {
   ///
   Future<T?> get<T>(
     String action, {
-    Map<String, Object>? data,
+    Map<String, Object?>? data,
     Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
@@ -96,7 +96,7 @@ class HttpControl {
   /// post
   Future<T?> post<T>(
     String action, {
-    Map<String, Object>? data,
+    Map<String, Object?>? data,
     Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
@@ -206,6 +206,11 @@ class HttpControl {
         }
       });
     }
+    data.forEach((key, dynamic value) {
+      if (value == null) {
+        data!.remove(key);
+      }
+    });
 
     late Response response;
 

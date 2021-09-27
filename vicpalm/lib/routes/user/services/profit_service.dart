@@ -38,17 +38,16 @@ mixin ProfitService {
     // }
 
     final result =
-        await HttpControl().get<List<BankcardEntity>>('/remote/bankcard/list');
-
+        await HttpControl().get<List<BankcardEntity>>(ApiProfit.bankCardList);
     if (result != null) {
       _bankcardEntity = result;
     }
-
     return _bankcardEntity;
   }
 
   /// 用户是否有支付密码
   Future<bool> personalHavePin() async {
+    /*
     var tag = false;
     try {
       final _result = await _profitRepository.personalHavePin();
@@ -59,9 +58,14 @@ mixin ProfitService {
       Logger().debug(e);
     }
     return tag;
+
+     */
+    final result = await HttpControl().get<bool>(ApiProfit.havePin);
+    return result ?? false;
   }
 
   /// 验证用户支付密码
+  /*
   Future<ApiClientResult<bool>> personalCheckPin(String pin) async {
     var tag = const ApiClientResult<bool>();
     try {
@@ -74,8 +78,16 @@ mixin ProfitService {
     }
     return tag;
   }
+   */
+  /// 验证用户支付密码
+  Future<bool> personalCheckPin(String pin) async {
+    final result =
+        await HttpControl().post<bool>(ApiProfit.checkPin, data: {"pin": pin});
+    return result ?? false;
+  }
 
   /// 添加银行卡
+  /*
   Future<ApiClientResult<bool>> addBankCard({
     String? name,
     String? idCard,
@@ -105,6 +117,37 @@ mixin ProfitService {
     return tag;
   }
 
+   */
+  /// 添加银行卡
+  Future<bool> addBankCard({
+    required String name,
+    required String idCard,
+    required String bankCard,
+    required String phone,
+    required int isDefault,
+    String? id,
+  }) async {
+    final data = {
+      "merchantCode": userInfo.merchantCode!,
+      "name": name,
+      "idCard": idCard,
+      "bankCard": bankCard,
+      "phone": phone,
+      "isCompanyAccount": 0,
+      "isDefault": isDefault,
+    };
+    if (id != null) {
+      data["id"] = id!;
+    }
+
+    final result = await HttpControl().post<bool>(
+      ApiProfit.bankCardAdd,
+      data: data,
+    );
+
+    return result ?? false;
+  }
+
   /// 解除绑定
   /*
   Future<ApiClientResult<bool>> delBandCard(String id) async {
@@ -120,14 +163,15 @@ mixin ProfitService {
 
    */
   Future<bool> delBandCard(String id) async {
-    final result = await HttpControl()
-        .post<bool>(ApiConstants.bankCardDel, data: {"id": id});
+    final result =
+        await HttpControl().post<bool>(ApiProfit.bankCardDel, data: {"id": id});
     return result ?? false;
   }
 
   /// 获取未审核金额
   Future<UnExamineInfo> getUnreviewedList(int index, int type) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
+    /*
     try {
       final _result = await _profitRepository.getUnreviewedList(
         index: index,
@@ -144,15 +188,30 @@ mixin ProfitService {
         error: e,
       );
     }
+
+     */
+
+    final result = await HttpControl()
+        .post<UnExamineInfo>(ApiProfit.userSettlements, data: {
+      "index": index,
+      "limit": 10,
+      "pendingStatus": true,
+      "mode": type == 0 ? 'order' : "merchant"
+    });
+
+    if (result != null) {
+      _responseEntity = result;
+    }
+
     return _responseEntity;
   }
 
   /// 获取结算提现列表
   Future<UnExamineInfo> getSettlementList({
-    int? index,
-    int? limit,
-    String? mode,
-    String? type,
+    required int index,
+    required int limit,
+    required String mode,
+    required String? type,
     String? types,
     String? startTime,
     String? endTime,
@@ -160,6 +219,27 @@ mixin ProfitService {
     bool? waitingStatus,
   }) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
+
+    final data = {
+      "index": index,
+      "limit": limit,
+      "waitingStatus": waitingStatus,
+      "pendingStatus": pendingStatus,
+      "startTime": startTime,
+      "endTime": endTime,
+      "mode": mode,
+      "type": type,
+      "types": types,
+    };
+
+    final result = await HttpControl()
+        .post<UnExamineInfo>(ApiProfit.userSettlements, data: data);
+
+    if (result != null) {
+      _responseEntity = result;
+    }
+
+    /*
     try {
       final _result = await _profitRepository.getUnreviewedList(
         index: index ?? 1,
@@ -181,6 +261,8 @@ mixin ProfitService {
         error: e,
       );
     }
+
+     */
     return _responseEntity;
   }
 
