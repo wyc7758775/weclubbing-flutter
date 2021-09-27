@@ -283,13 +283,13 @@ class HttpControl {
     if (result) {
       dynamic temp;
       try {
-        if (T is int) {
+        if (<T>[] is List<int>) {
           temp = response.data["data"] as int;
-        } else if (T is double) {
+        } else if (<T>[] is double) {
           temp = response.data["data"] as double;
-        } else if (T is String) {
+        } else if (<T>[] is List<String>) {
           temp = response.data["data"] as String;
-        } else if (T is bool) {
+        } else if (<T>[] is List<bool>) {
           temp = response.data["data"] as bool;
         } else if (<T>[] is List<Map>) {
           temp = Map<String, dynamic>.from(response.data["data"] as Map);

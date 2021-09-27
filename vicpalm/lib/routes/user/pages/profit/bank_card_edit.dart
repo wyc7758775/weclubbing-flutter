@@ -227,6 +227,7 @@ class _BankCardEditState extends State<BankCardEdit> {
         });
   }
 
+  /// 提交
   Future<void> submit() async {
     bool result = false;
     if (cardId == null) {
@@ -249,7 +250,7 @@ class _BankCardEditState extends State<BankCardEdit> {
       );
     }
     if (result) {
-      Get.back<dynamic>();
+      Get.back<dynamic>(result: true);
     }
   }
 }
