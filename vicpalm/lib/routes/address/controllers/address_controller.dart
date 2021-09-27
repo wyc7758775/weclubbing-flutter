@@ -54,7 +54,7 @@ class AddressController extends GetxController with AddressService {
   @override
   void onInit() {
     super.onInit();
-    init();
+    // init();
   }
 
   /// 初始化控制器
