@@ -176,7 +176,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取提现总计
   void getWithdrawalSum() {
-    getUserBilloutSum().then((value) {
+    getUserBillOutSum().then((value) {
       withdrawalSum = value;
     });
   }
@@ -188,8 +188,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 结算提交
   Future<bool> withdrawalSubmit({required String cardId, String? mode}) async {
-    late ApiClientResult result;
-
+    bool result = false;
     if (mode == null) {
       result = await userPayAll(cardId);
     } else {
@@ -197,10 +196,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
         cardId,
       );
     }
-    if (!result.success) {
-      DSToast.show(text: result.message);
-    }
-    return result.success;
+    return result;
   }
 
   /// 获取用户当前身份认证状态
@@ -221,7 +217,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }) async {
     return getSum(
         typeIndex: type,
-        secondTypeIndex: type == 0 || type == 4 ? null : second,
+        secondTypeIndex: type == 1 || type == 4 ? second : null,
         startTime: startTime,
         endTime: endTime);
   }
@@ -252,16 +248,6 @@ class ProfitController extends GetxController with UserService, ProfitService {
   Future<IdCardInfo?> getIdMsgByImage(String url, int configure) async {
     // configure 正面（人像面）传0或者不传  背面（国徽面）传1
     final result = await scanIdCard(url: url, configure: configure);
-    if (result.result) {
-      return result.data!;
-    } else {
-      DSToast.show(text: result.message);
-      return IdCardInfo();
-    }
-
-    // final result = await HttpControl.getInstance().get<IdCardInfo>(
-    //     "/remote/aliyun/scanIdcard",
-    //     data: {"imageUrl": url, "configure": configure == 0 ? "face" : "back"});
-    // return result;
+    return result;
   }
 }

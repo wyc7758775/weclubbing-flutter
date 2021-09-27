@@ -13,12 +13,19 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 @GetXRouteGetPage(
     name: AddressPageKeys.editAddressPage, binding: AddressBinding)
 class EditAddressPage extends StatelessWidget {
+  ///  控制器
   final _editAddressController = Get.put(EditAddressController());
+
+  ///  获取上个页面的传参
   final _customerAddress = Get.arguments as CustomerAddress;
+
+  ///  初始化文本控制器
+  final _textController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     _editAddressController.customerAddress = _customerAddress;
-
+    _textController.text = _editAddressController.customerAddress.address ?? '';
     return Scaffold(
       appBar: DSNavBar(
         onLeadingPress: () {
@@ -31,7 +38,7 @@ class EditAddressPage extends StatelessWidget {
         actions: [
           DSTouchable(
               onPress: () {
-                _editAddressController.editAddress();
+                _editAddressController.saveAdder();
               },
               child: Row(
                 children: [
@@ -115,6 +122,7 @@ class EditAddressPage extends StatelessWidget {
           // padding: const EdgeInsets.only(left: 5.0),
           // alignment: Alignment.topLeft,
           child: TextField(
+            controller: _textController,
             maxLines: 3,
             // maxLength: 100,
             decoration: InputDecoration(

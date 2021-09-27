@@ -46,6 +46,7 @@ class ReceivingAddressPage extends StatelessWidget {
         onRefresh: () async {
           _addressController.refreshAddress();
         },
+        firstRefresh: true,
         child: getContent(context),
       ),
     );
