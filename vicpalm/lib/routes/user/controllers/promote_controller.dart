@@ -62,9 +62,8 @@ class PromoteController extends GetxController with PromoteService {
     // await getData(isRefresh: true);
     Future.delayed(Duration.zero, () {
       incomeRequest();
+      manageRequest();
     });
-
-    // manageRequest();
   }
 
   /// 收益提现请求数据
@@ -73,7 +72,7 @@ class PromoteController extends GetxController with PromoteService {
     getSettlementSums();
 
     /// 获取认证数据
-    // getCertification();
+    getCertification();
   }
 
   /// 推广管理请求数据

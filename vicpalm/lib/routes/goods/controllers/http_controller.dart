@@ -416,7 +416,7 @@ class HttpControl {
           if (options.method.toString() == "GET") {
             log("data = ${options.queryParameters}");
           } else {
-            log("data = ${options.data}");
+            log("data = ${options.queryParameters}");
           }
           return handler.next(options);
         },
