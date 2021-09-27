@@ -206,11 +206,13 @@ class HttpControl {
         }
       });
     }
-    data.forEach((key, dynamic value) {
-      if (value == null) {
-        data!.remove(key);
-      }
-    });
+    // data.forEach((key, dynamic value) {
+    //   if (value == null) {
+    //     data!.remove(key);
+    //   }
+    // });
+
+    data.removeWhere((key, dynamic value) => value == null || value == "");
 
     late Response response;
 
@@ -243,6 +245,8 @@ class HttpControl {
         errorStr = error.toString();
       }
       onError(msg: errorStr, fail: fail, showTips: showTips);
+
+      hideLoading();
 
       return null;
     }
