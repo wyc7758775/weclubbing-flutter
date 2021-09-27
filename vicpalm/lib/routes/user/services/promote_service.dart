@@ -1,12 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/promote/promote_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/cert_save_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_page_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
@@ -22,205 +24,347 @@ mixin PromoteService {
   /// ----------
 
   /// 获取用户金额
+  /// * [model] 类型: String, 选填, model
+  /// * [loading] 类型: bool, 选填, 是否显示loading
   Future<GetSettlementSumResponseData?> getSettlementSum({
-    String model = "",
+    String? model,
+    bool? loading,
   }) async {
-    try {
-      final _result = await _promoteRepository.getSettlementSum(
-        model: model,
-      );
+    // try {
+    //   final _result = await _promoteRepository.getSettlementSum(
+    //     model: model,
+    //   );
+    //
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getSettlementSum',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getSettlementSum',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    final params = <String, String>{};
+
+    if (model != null) {
+      params["model"] = model;
+    }
+
+    final _result = await HttpControl().get<GetSettlementSumResponseData>(
+      PromoteApi.getSettlementSum,
+      data: {"model": model},
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;
   }
 
   /// 获取资质和实名认证
-  Future<GetQualificationAndIdentityCertificationResponseEntity?>
-      getQualificationAndIdentityCertification() async {
-    final GetQualificationAndIdentityCertificationResponseEntity
-        _getQualificationAndIdentityCertificationResponseEntity =
-        GetQualificationAndIdentityCertificationResponseEntity();
-    try {
-      await Future.wait([
-        _promoteRepository.getPersonalCert(type: "idCard"),
-        _promoteRepository.getPersonalCert(type: "license"),
-      ]).then((value) {
-        final idCard = value[0];
-        final license = value[1];
+  /// * [type] 类型: String, 选填, 类型(idCard: 身份证, license: 资质认证)
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<QualificationAndIdentityCertificationEntity?>
+      getQualificationAndIdentityCertification({
+    bool loading = false,
+  }) async {
+    final QualificationAndIdentityCertificationEntity
+        _qualificationAndIdentityCertificationEntity =
+        QualificationAndIdentityCertificationEntity();
 
-        if (idCard.isDataValid) {
-          _getQualificationAndIdentityCertificationResponseEntity
-              .idCardCertification = idCard.data;
-        }
-        if (license.isDataValid) {
-          _getQualificationAndIdentityCertificationResponseEntity
-              .licenseCertification = license.data;
-        }
-      });
+    // try {
+    //   await Future.wait([
+    //     _promoteRepository.getPersonalCert(type: "idCard"),
+    //     _promoteRepository.getPersonalCert(type: "license"),
+    //   ]).then((value) {
+    //     final idCard = value[0];
+    //     final license = value[1];
+    //
+    //     if (idCard.isDataValid) {
+    //       _qualificationAndIdentityCertificationEntity.idCardCertification =
+    //           idCard.data;
+    //     }
+    //     if (license.isDataValid) {
+    //       _qualificationAndIdentityCertificationEntity.licenseCertification =
+    //           license.data;
+    //     }
+    //   });
+    //
+    //   return _qualificationAndIdentityCertificationEntity;
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getQualificationAndIdentityCertification',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      return _getQualificationAndIdentityCertificationResponseEntity;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getQualificationAndIdentityCertification',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
+    await Future.wait([
+      HttpControl().get<GetPersonalCertResponseData>(
+        PromoteApi.getPersonalCert,
+        data: {"type": "idCard"},
+        loading: loading,
+      ),
+      HttpControl().get<GetPersonalCertResponseData>(
+        PromoteApi.getPersonalCert,
+        data: {"type": "license"},
+        loading: loading,
+      ),
+    ]).then((value) {
+      final idCard = value[0];
+      final license = value[1];
 
-    return null;
+      if (idCard != null) {
+        _qualificationAndIdentityCertificationEntity.idCardCertification =
+            idCard;
+      }
+
+      if (license != null) {
+        _qualificationAndIdentityCertificationEntity.licenseCertification =
+            license;
+      }
+    });
+
+    return _qualificationAndIdentityCertificationEntity;
   }
 
   /// 获取对公银行卡
-  Future<GetMerchantBankCardResponseData?> getMerchantBankCard() async {
-    try {
-      final _result = await _promoteRepository.getMerchantBankCard();
+  /// * [loading] 类型: bool, 选填,  是否显示loading
+  Future<GetMerchantBankCardResponseData?> getMerchantBankCard({
+    bool? loading,
+  }) async {
+    // try {
+    //   final _result = await _promoteRepository.getMerchantBankCard();
+    //
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getMerchantBankCard',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getMerchantBankCard',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    final _result = await HttpControl().get<GetMerchantBankCardResponseData>(
+      PromoteApi.getMerchantBankCard,
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;
   }
 
   /// 获取待收入列表
+  /// * [index] 类型: int, 必填, 第几页
+  /// * [limit] 类型: int, 必填, 每页多少条
+  /// * [timeType] 类型: String, 选填, 时间类型(timeST/timeIT/timeET)
+  /// * [status] 类型: String, 选填, 分润状态(-1待分润/1已分润)
+  /// * [startTime] 类型: String, 选填, 过滤字符串
+  /// * [endTime] 类型: String, 选填, 过滤字符串
+  /// * [loading] 类型: bool, 选填, 是否显示loading
   Future<List<GetIncomePageResponseData>?> getIncomePage({
     int limit = 10,
     int index = 1,
-    String startTime = "",
-    String endTime = "",
+    String? startTime,
+    String? endTime,
     String status = "1",
     String timeType = "timeST",
+    bool? loading,
   }) async {
-    try {
-      final _result = await _promoteRepository.getIncomePage(
-        limit: limit,
-        index: index,
-        startTime: startTime,
-        endTime: endTime,
-        status: status,
-        timeType: timeType,
-      );
+    // try {
+    //   final _result = await _promoteRepository.getIncomePage(
+    //     limit: limit,
+    //     index: index,
+    //     startTime: startTime,
+    //     endTime: endTime,
+    //     status: status,
+    //     timeType: timeType,
+    //   );
+    //
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getIncomePage',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getIncomePage',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    final _result = await HttpControl().get<List<GetIncomePageResponseData>>(
+      PromoteApi.getIncomePage,
+      data: {
+        "index": index,
+        "limit": limit,
+        "timeType": timeType,
+        "status": status,
+        "startTime": startTime,
+        "endTime": endTime,
+      },
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;
   }
 
   /// 获取收入统计
+  /// * [status] 类型: String, 选填, 分润状态(-1待分润/1已分润)
+  /// * [startTime] 类型: String, 选填, 过滤字符串
+  /// * [endTime] 类型: String, 选填, 过滤字符串
   Future<GetIncomeCountResponseData?> getIncomeCount({
-    String startTime = "",
-    String endTime = "",
-    String status = "",
+    String? startTime,
+    String? endTime,
+    String? status,
+    bool? loading,
   }) async {
-    try {
-      final _result = await _promoteRepository.getIncomeCount(
-        status: status,
-        startTime: startTime,
-        endTime: endTime,
-      );
+    // try {
+    //   final _result = await _promoteRepository.getIncomeCount(
+    //     status: status,
+    //     startTime: startTime,
+    //     endTime: endTime,
+    //   );
+    //
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getIncomeCount',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getIncomeCount',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    final _result = await HttpControl().get<GetIncomeCountResponseData>(
+      PromoteApi.getIncomeCount,
+      data: {
+        "status": status,
+        "startTime": startTime,
+        "endTime": endTime,
+      },
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;
   }
 
   /// 获取用户验证清单
-  Future<List<GetCertListResponseData>?> getCertList() async {
-    try {
-      final _result = await _promoteRepository.getCertList();
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<List<GetCertListResponseData>?> getCertList({
+    bool? loading,
+  }) async {
+    // try {
+    //   final _result = await _promoteRepository.getCertList();
+    //
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getCertList',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCertList',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    final _result = await HttpControl().get<List<GetCertListResponseData>>(
+      PromoteApi.getCertList,
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;
   }
 
   /// 获取统计信用号绑定次数
+  /// * [creditCode] 类型: String, 必填, 统一信用代码
+  /// * [loading] 类型: bool, 选填, 是否显示loading
   Future<GetCountCreditCodeResponseData?> getCountCreditCode({
     required String creditCode,
+    bool? loading,
   }) async {
-    try {
-      final _result =
-          await _promoteRepository.getCountCreditCode(creditCode: creditCode);
+    // try {
+    //   final _result =
+    //       await _promoteRepository.getCountCreditCode(creditCode: creditCode);
+    //
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'countCreditCode',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'countCreditCode',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    final _result = await HttpControl().get<GetCountCreditCodeResponseData>(
+      PromoteApi.getCountCreditCode,
+      data: {"creditCode": creditCode},
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;
   }
 
   /// 上传认证信息
-  Future<ApiClientResult<CertSaveResponseEntity>?> certSave({
+  /// * [items] 类型: String, 必填, 修改字段 /idCard/license/licenseAndBank
+  /// * [licenseAndBank] 类型: String, 必填, 营业执照与对公银行卡
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<ResultInfo?> certSave({
     required String items,
     required String licenseAndBank,
+    bool? loading,
   }) async {
-    try {
-      final _result = await _promoteRepository.certSave(
-        items: items,
-        licenseAndBank: licenseAndBank,
-      );
+    // try {
+    //   final _result = await _promoteRepository.certSave(
+    //     items: items,
+    //     licenseAndBank: licenseAndBank,
+    //   );
+    //
+    //   return _result;
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'certSave',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      return _result;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'certSave',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
+    final _result = await HttpControl().post<ResultInfo>(
+      PromoteApi.certSave,
+      data: {
+        "items": items,
+        "licenseAndBank": licenseAndBank,
+      },
+      loading: loading,
+    );
 
-    return null;
+    return _result;
   }
 
   /// ----------

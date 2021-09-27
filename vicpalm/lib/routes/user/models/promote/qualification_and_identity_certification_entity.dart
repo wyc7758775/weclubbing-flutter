@@ -1,8 +1,8 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
 /// 身份认证和资质认证响应实体
-class GetQualificationAndIdentityCertificationResponseEntity
-    with JsonConvert<GetQualificationAndIdentityCertificationResponseEntity> {
+class QualificationAndIdentityCertificationEntity
+    with JsonConvert<QualificationAndIdentityCertificationEntity> {
   /// 身份认证
   GetPersonalCertResponseData? idCardCertification;
 
