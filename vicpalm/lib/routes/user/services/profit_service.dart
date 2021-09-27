@@ -137,7 +137,7 @@ mixin ProfitService {
       "isDefault": isDefault,
     };
     if (id != null) {
-      data["id"] = id!;
+      data["id"] = id;
     }
 
     final result = await HttpControl().post<bool>(

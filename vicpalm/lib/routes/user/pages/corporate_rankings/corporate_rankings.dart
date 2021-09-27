@@ -187,7 +187,7 @@ class CorporateRanKings extends StatelessWidget {
                                           child: Row(
                                             //mainAxisSize: MainAxisSize.min,
                                             children: [
-                                              Expanded(
+                                              Flexible(
                                                 child: Container(
                                                   height: 20,
                                                   child: Text(

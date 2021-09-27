@@ -50,7 +50,7 @@ class EditAddressController extends GetxController with AddressService {
     }
   }
 
-  ///保存地址
+  ///  保存地址、编辑地址
   Future<void> saveAdder() async {
     //地址写死广西南宁市宾阳县
     customerAddress.provinceName = '广西';
@@ -60,20 +60,8 @@ class EditAddressController extends GetxController with AddressService {
     customerAddress.areaName = '宾阳县';
     customerAddress.areaCode = '01020001013';
 
-    // print(customerAddress.isDefault!.toString() +
-    //     customerAddress.areaCode! +
-    //     customerAddress.areaName! +
-    //     customerAddress.cityCode! +
-    //     customerAddress.cityName! +
-    //     customerAddress.provinceCode! +
-    //     customerAddress.provinceName! +
-    //     customerAddress.phone! +
-    //     customerAddress.address! +
-    //     customerAddress.linkman! +
-    //     _userController.userInfo.id!.toString());
-
-    if (customerAddress.isDefault != null &&
-        customerAddress.areaCode != '' &&
+    customerAddress.isDefault ??= 0;
+    if (customerAddress.areaCode != '' &&
         customerAddress.areaName != '' &&
         customerAddress.cityCode != '' &&
         customerAddress.cityName != '' &&
@@ -82,40 +70,14 @@ class EditAddressController extends GetxController with AddressService {
         customerAddress.phone != '' &&
         customerAddress.address != '' &&
         customerAddress.linkman != '') {
-      final b = await addCustomerAddress(customerAddress);
-      if (b) {
+      bool _result = await addCustomerAddress(customerAddress);
+      if (_result) {
+        //刷新地址列表并返回
+        _addressController.refreshAddress();
         Get.back<dynamic>();
       }
     } else {
       DSToast.show(text: '请将内容填写完整');
-    }
-  }
-
-  ///编辑
-  Future<void> editAddress() async {
-    //地址写死广西南宁市宾阳县
-    customerAddress.provinceName = '广西';
-    customerAddress.provinceCode = '01020';
-    customerAddress.cityName = '南宁市';
-    customerAddress.cityCode = '01020001';
-    customerAddress.areaName = '宾阳县';
-    customerAddress.areaCode = '01020001013';
-    if (customerAddress.isDefault != null &&
-        customerAddress.areaCode != '' &&
-        customerAddress.areaName != '' &&
-        customerAddress.cityCode != '' &&
-        customerAddress.cityName != '' &&
-        customerAddress.provinceCode != '' &&
-        customerAddress.provinceName != '' &&
-        customerAddress.phone != '' &&
-        customerAddress.address != '' &&
-        customerAddress.linkman != '' &&
-        _userController.userInfo.id != '') {
-      final b = await editCustomerAddress(customerAddress);
-      if (b) {
-        DSToast.show(text: '编辑成功');
-        Get.back<dynamic>();
-      }
     }
   }
 
