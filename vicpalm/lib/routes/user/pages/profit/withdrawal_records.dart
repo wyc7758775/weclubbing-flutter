@@ -37,7 +37,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
 
   /// 刷新
   Future<bool> refresh() async {
-    await getData();
+    await getData(isRefresh: true);
     return true;
   }
 
@@ -45,6 +45,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
   Future<void> getData({bool isRefresh = false}) async {
     if (isRefresh) {
       pageIndex = 1;
+      controller.getWithdrawalSum();
     } else {
       pageIndex++;
     }
@@ -56,6 +57,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
         .then((value) {
       if (pageIndex == 1) {
         dataList.clear();
+        easyRefreshController.finishLoad(noMore: false);
       }
       if (value.xList.isNotEmpty) {
         dataList.addAll(value.xList);
@@ -70,7 +72,9 @@ class WithdrawalRecords extends GetView<ProfitController> {
   @override
   Widget build(BuildContext context) {
     if (dataList.isEmpty) {
-      getData(isRefresh: true);
+      Future.delayed(Duration.zero, () {
+        getData(isRefresh: true);
+      });
     }
     return PageWidget(
       titleLabel: "提现记录",
