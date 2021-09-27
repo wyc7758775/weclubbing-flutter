@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/city_choose/city_choose_controller.dart';
@@ -44,7 +46,7 @@ class _CityProvinceListPageState extends State<CityProvinceListPage> {
             ),
             child: DSTag(
               click: () {
-                print('print 10:25: ${tempList[index].toJson()}');
+                log('print 10:25: ${tempList[index]}');
               },
               title: tempList[index].name ?? "",
             ),

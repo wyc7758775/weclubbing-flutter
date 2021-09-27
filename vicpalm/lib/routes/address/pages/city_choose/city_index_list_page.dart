@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/city_choose/city_choose_controller.dart';
@@ -78,7 +80,7 @@ class _CityIndexListPageState extends State<CityIndexListPage> {
                       ),
                       child: DSTouchable(
                         onPress: () {
-                          print('print 20:10: ${temp[index].toJson()}');
+                          log('print 14:50: ${temp[index].toJson()}');
                         },
                         child: Row(
                           children: [

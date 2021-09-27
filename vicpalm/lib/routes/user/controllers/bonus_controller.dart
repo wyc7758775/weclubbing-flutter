@@ -23,8 +23,10 @@ class BonusController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getIncomeCounts();
-    await getData(isRefresh: true);
+    Future.delayed(Duration.zero, () {
+      getIncomeCounts();
+      getData(isRefresh: true);
+    });
   }
 
   /// 筛选类型
