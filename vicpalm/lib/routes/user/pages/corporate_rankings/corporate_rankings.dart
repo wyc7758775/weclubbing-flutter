@@ -11,235 +11,341 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 @GetXRouteGetPage(name: UserPageKeys.corporateRankings)
 class CorporateRanKings extends StatelessWidget {
+  ///
   final controller = Get.put(CorporateController());
 
+  ///企业排名数据
   final dataList = <CorporateRankResponseEntity>[].obs;
-  //final data = <CorporateRankResponseEntity>[].obs;
+
+  ///页面
   int pageIndex = 1;
-  // ignore: public_member_api_docs
+
   CorporateRanKings({Key? key}) : super(key: key);
 
-  @override
+  ///
   void initState() {}
 
+  ///
   void dispose() {
     dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // print();
-    //print("${dataList[1].name}dataList+++++++++++++++++++++++++++++++++++++++++++++++++");
     return Scaffold(
-        body: Container(
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.horizontal(
-            left: Radius.circular(15), right: Radius.circular(15)),
-        color: const Color(0xFF0099ff),
-      ),
-      margin: const EdgeInsets.only(top: 150),
-      child: EasyRefresh(
-        onRefresh: refresh, //下拉刷新
-        onLoad: getData, //加载更多
-        child: ListView.builder(
-            itemCount: 10,
-            itemBuilder: (BuildContext context, int index) {
-              final item = dataList[index];
-              return Column(
+      body: SizedBox(
+        height: MediaQuery.of(context).size.height,
+        child: Stack(
+          children: [
+            Container(
+              color: Colors.blue,
+              child: Column(
                 children: [
                   Container(
-                    margin: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-                    decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                        color: Colors.white),
-                    height: 100,
+                    margin: const EdgeInsets.only(top: 33),
+                    //   color: Colors.black,
+                    height: 40,
+                    width: MediaQuery.of(context).size.width,
                     child: Row(
                       children: [
                         Container(
-                          margin: const EdgeInsets.fromLTRB(15, 0, 0, 0),
-                          width: 75,
-                          height: 75,
-                          decoration: const BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8.0)),
-                              color: Colors.amberAccent),
-                          child: Stack(
-                            children: [
-                              Container(
-                                child: Image.network(item.headimg.toString()),
+                          //   color: Colors.amberAccent,
+                          height: 50,
+                          width: 50,
+                          child: TextButton(
+                            onPressed: () {
+                              Get.back<dynamic>();
+                            },
+                            child: const Center(
+                              child: Icon(
+                                Icons.arrow_back_ios,
+                                size: 25,
+                                color: Colors.white,
                               ),
-                              Rank(index),
-                            ],
+                            ),
                           ),
                         ),
                         Container(
-                          margin: const EdgeInsets.fromLTRB(15, 0, 0, 0),
-                          width: 200,
-                          height: 75,
-                          decoration: const BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(8.0)),
-                              color: Colors.white),
-                          child: Column(
-                            children: [
-                              Container(
-                                //color: Colors.blue,
-                                height: 20,
-                                child: Row(
-                                  //mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      //mainAxisSize: MainAxisSize.min,
-                                      margin:
-                                          const EdgeInsets.fromLTRB(5, 0, 0, 0),
-                                      //color: Colors.amberAccent,
-                                      height: 20,
-                                      child: Text(
-                                        "${item.name}",
-                                        style: const TextStyle(
-                                          color: Colors.black87,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Container(
-                                      //mainAxisSize: MainAxisSize.min,
-                                      margin:
-                                          const EdgeInsets.fromLTRB(5, 0, 0, 0),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(6.0)),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topLeft,
-                                          end: Alignment.bottomRight,
-                                          colors: [
-                                            Colors.cyanAccent,
-                                            Colors.blue,
-                                          ],
-                                        ),
-                                      ),
-
-                                      height: 14,
-                                      child: Padding(
-                                        padding: const EdgeInsets.fromLTRB(
-                                            5, 1, 5, 0),
-                                        child: Text(
-                                          "${item.tagName}",
-                                          style: const TextStyle(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w400,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                margin: const EdgeInsets.fromLTRB(0, 18, 0, 0),
-                                // color: Colors.blue,
-                                height: 12,
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      margin:
-                                          const EdgeInsets.fromLTRB(5, 0, 0, 0),
-                                      // color: Colors.amberAccent,
-                                      height: 12,
-                                      //width: 50,
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.whatshot,
-                                            size: 10,
-                                          ),
-                                          Text(
-                                            "${item.hot}",
-                                            style: const TextStyle(
-                                              color: Colors.grey,
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      margin:
-                                          const EdgeInsets.fromLTRB(5, 0, 0, 0),
-                                      // color: Colors.amberAccent,
-                                      height: 12,
-                                      //width: 50,
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.add_location,
-                                            size: 10,
-                                          ),
-                                          Text(
-                                            "6565km",
-                                            style: const TextStyle(
-                                              color: Colors.grey,
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-                                //color: Colors.blue,
-                                height: 12,
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      margin:
-                                          const EdgeInsets.fromLTRB(5, 0, 0, 0),
-                                      //color: Colors.amberAccent,
-                                      height: 12,
-                                      //width: 50,
-                                      child: Text(
-                                        "本地排名${item.tagRankLocal!.round()} 本地行业排名${item.hotRankLocal!.round()}",
-                                        style: const TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
+                          margin: const EdgeInsets.only(left: 10),
+                          //   color: Colors.amberAccent,
+                          height: 50,
+                          width: 250,
+                          child: const Center(
+                              child: Text(
+                            "企业综合排名",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          )),
                         )
                       ],
                     ),
                   ),
-                  // Container(
-                  //   margin: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-                  //   decoration: const BoxDecoration(
-                  //       borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                  //       color: Colors.white),
-                  //   height: 100,
-                  //   // width: 330,
-                  // ),
+                  Container(
+                    margin: const EdgeInsets.only(top: 1),
+                    // color: Colors.black,
+                    height: 35,
+                    width: MediaQuery.of(context).size.width,
+                    child: Row(
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(left: 100),
+                          //color: Colors.amberAccent,
+                          width: 110,
+                          height: 35,
+                          child: const Center(
+                              child: Text(
+                            "按企业热度排序 ·",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          )),
+                        ),
+                        Container(
+                          //margin: EdgeInsets.only(left: 0),
+                          // color: Colors.amberAccent,
+                          width: 60,
+                          height: 35,
+                          child: TextButton(
+                            onPressed: () {},
+                            child: const Text(
+                              "南宁▼",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  )
                 ],
-              );
-            }),
+              ),
+            ),
+            Container(
+              decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.horizontal(
+                      left: Radius.circular(15), right: Radius.circular(15)),
+                  color: Colors.blueGrey),
+              margin: const EdgeInsets.only(top: 150),
+              child: Obx(() {
+                return EasyRefresh(
+                  onRefresh: refresh, //下拉刷新
+                  onLoad: getData, //加载更多
+                  firstRefresh: true,
+                  child: ListView.builder(
+                      itemCount: dataList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        final item = dataList[index];
+                        return Column(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                              decoration: const BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(8.0)),
+                                  color: Colors.white),
+                              height: 100,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    margin:
+                                        const EdgeInsets.fromLTRB(15, 0, 0, 0),
+                                    width: 75,
+                                    height: 75,
+                                    decoration: const BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(8.0)),
+                                        color: Colors.amberAccent),
+                                    child: Stack(
+                                      children: [
+                                        Image.network(item.headimg.toString()),
+                                        Rank(index),
+                                      ],
+                                    ),
+                                  ),
+                                  Container(
+                                    margin:
+                                        const EdgeInsets.fromLTRB(15, 0, 0, 0),
+                                    width: 200,
+                                    height: 75,
+                                    decoration: const BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(8.0)),
+                                        color: Colors.white),
+                                    child: Column(
+                                      children: [
+                                        SizedBox(
+                                          height: 20,
+                                          width: 200,
+                                          child: Row(
+                                            //mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Expanded(
+                                                child: Container(
+                                                  height: 20,
+                                                  child: Text(
+                                                    "${item.name}",
+                                                    style: const TextStyle(
+                                                      color: Colors.black87,
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              // const SizedBox(width: 12),
+                                              Container(
+                                                margin:
+                                                    const EdgeInsets.fromLTRB(
+                                                        10, 0, 0, 0),
+                                                decoration: const BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                          Radius.circular(6.0)),
+                                                  gradient: LinearGradient(
+                                                    begin: Alignment.topLeft,
+                                                    end: Alignment.bottomRight,
+                                                    colors: [
+                                                      Colors.cyanAccent,
+                                                      Colors.blue,
+                                                    ],
+                                                  ),
+                                                ),
+                                                height: 14,
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.fromLTRB(
+                                                          5, 1, 5, 0),
+                                                  child: Text(
+                                                    "${item.tagName}",
+                                                    style: const TextStyle(
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              //const SizedBox(width: 12),
+                                            ],
+                                          ),
+                                        ),
+                                        Container(
+                                          margin: const EdgeInsets.fromLTRB(
+                                              0, 18, 0, 0),
+                                          // color: Colors.blue,
+                                          height: 12,
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                margin:
+                                                    const EdgeInsets.fromLTRB(
+                                                        5, 0, 0, 0),
+                                                // color: Colors.amberAccent,
+                                                height: 12,
+                                                //width: 50,
+                                                child: Row(
+                                                  children: [
+                                                    const Icon(
+                                                      Icons.whatshot,
+                                                      size: 10,
+                                                    ),
+                                                    Text(
+                                                      "${item.hot}",
+                                                      style: const TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Container(
+                                                margin:
+                                                    const EdgeInsets.fromLTRB(
+                                                        5, 0, 0, 0),
+                                                // color: Colors.amberAccent,
+                                                height: 12,
+                                                //width: 50,
+                                                child: Row(
+                                                  children: const [
+                                                    Icon(
+                                                      Icons.add_location,
+                                                      size: 10,
+                                                    ),
+                                                    Text(
+                                                      "6565km",
+                                                      style: TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                        Container(
+                                          margin: const EdgeInsets.fromLTRB(
+                                              0, 10, 0, 0),
+                                          //color: Colors.blue,
+                                          height: 12,
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                margin:
+                                                    const EdgeInsets.fromLTRB(
+                                                        5, 0, 0, 0),
+                                                //color: Colors.amberAccent,
+                                                height: 12,
+                                                //width: 50,
+                                                child: Text(
+                                                  "本地排名${item.tagRankLocal!.round()} 本地行业排名${item.hotRankLocal!.round()}",
+                                                  style: const TextStyle(
+                                                    color: Colors.grey,
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w400,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ],
+                        );
+                      }),
+                );
+              }),
+            ),
+          ],
+        ),
       ),
-    ));
+    );
   }
 
+  ///下拉刷新
   Future<bool> refresh() async {
     await getData(isRefresh: true);
     return true;
@@ -256,8 +362,7 @@ class CorporateRanKings extends StatelessWidget {
       dataList.clear();
     }
     final data = await controller.getcorporateranklist(index: pageIndex);
-    print("111111111111111111111111111111");
-    // print(data!.bgUrls);
+
     if (data != null) {
       dataList.addAll(data);
       print(dataList[1].name);
@@ -266,9 +371,8 @@ class CorporateRanKings extends StatelessWidget {
   }
 }
 
+///企业排名
 Widget Rank(int a) {
-  print(a);
-  print("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
   if (a < 3) {
     return Padding(
         padding: const EdgeInsets.fromLTRB(0, 0, 35, 55),
@@ -282,7 +386,7 @@ Widget Rank(int a) {
             child: Text("Top ${a + 1}",
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 14,
+                  fontSize: 12,
                   fontWeight: FontWeight.w400,
                 )),
           ),
@@ -293,14 +397,15 @@ Widget Rank(int a) {
         child: Container(
           width: 28,
           decoration: const BoxDecoration(
-            borderRadius: BorderRadius.horizontal(right: Radius.circular(8)),
-            color: const Color(0xFF0099ff),
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(8), bottomRight: Radius.circular(8)),
+            color: Color(0xFF0099ff),
           ),
           child: Center(
             child: Text("0${a + 1}",
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 14,
+                  fontSize: 12,
                   fontWeight: FontWeight.w400,
                 )),
           ),
@@ -308,9 +413,3 @@ Widget Rank(int a) {
     ;
   }
 }
-
-// void Rank({int? int}) {
-//   print(int);
-//
-//   return;
-// }
