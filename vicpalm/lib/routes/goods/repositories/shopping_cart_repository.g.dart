@@ -14,9 +14,9 @@ class _ShoppingCartApis implements ShoppingCartApis {
   String? baseUrl;
 
   @override
-  Future<ApiClientResult<List<ShoppingCartEntity>>> getCartList(_spi) async {
+  Future<ApiClientResult<List<ShoppingCartEntity>>> getCartList() async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'_spi': _spi};
+    final queryParameters = <String, dynamic>{};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<List<ShoppingCartEntity>>>(
@@ -30,9 +30,9 @@ class _ShoppingCartApis implements ShoppingCartApis {
   }
 
   @override
-  Future<ApiClientResult<dynamic>> delCart(_spi, ids) async {
+  Future<ApiClientResult<dynamic>> delCart(ids) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'_spi': _spi, r'ids': ids};
+    final queryParameters = <String, dynamic>{r'ids': ids};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<dynamic>>(
@@ -81,10 +81,9 @@ class _ShoppingCartApis implements ShoppingCartApis {
   }
 
   @override
-  Future<void> updateNum(_spi, cartCode, num) async {
+  Future<void> updateNum(cartCode, num) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'_spi': _spi,
       r'cartCode': cartCode,
       r'num': num
     };

@@ -126,7 +126,7 @@ mixin AddressService {
     return result == null ? false : result.result ?? false;
   }
 
-  ///添加客户地址
+  ///  添加、编辑客户地址
   Future<bool> addCustomerAddress(CustomerAddress customerAddress) async {
     // late ApiClientResult _result;
     // try {
