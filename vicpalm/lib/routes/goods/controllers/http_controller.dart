@@ -412,6 +412,7 @@ class HttpControl {
           log("method = ${options.method.toString()}");
           log("url = ${options.uri.toString()}");
           log("headers = ${options.headers}");
+          log("requestTime = ${DateTime.now()}");
           if (options.method.toString() == "GET") {
             log("data = ${options.queryParameters}");
           } else {
@@ -425,6 +426,7 @@ class HttpControl {
         ) {
           log("\n================================= 响应数据开始 =================================");
           log("code = ${response.statusCode}");
+          log("responseTime = ${DateTime.now()}");
           log("data = ${json.encode(response.data)}");
           log("================================= 响应数据结束 =================================\n");
           return handler.next(response);
