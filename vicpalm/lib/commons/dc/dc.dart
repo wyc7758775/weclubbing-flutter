@@ -1,13 +1,21 @@
 /// 错误
 class DCResult<Data> implements Exception {
   /// 构造
-  const DCResult({this.errorCode, this.errorMessage, this.data});
+  const DCResult({
+    this.success = false,
+    this.code,
+    this.message,
+    this.data,
+  });
+
+  /// 是否成功
+  final bool success;
 
   /// 错误代码
-  final String? errorCode;
+  final String? code;
 
   /// 错误信息
-  final String? errorMessage;
+  final String? message;
 
   /// 数据
   final Data? data;
@@ -15,7 +23,7 @@ class DCResult<Data> implements Exception {
   /// 序列化为字符串
   @override
   String toString() {
-    return "Exception: code($errorCode) message($errorMessage) data($data)";
+    return "Exception: code($code) message($message) data($data)";
   }
 }
 
@@ -28,28 +36,34 @@ class DC<Data> {
   DCResult<Data>? result;
 
   /// 是否出错
-  bool get hasError =>
-      result != null &&
-      (result!.errorCode != null || result!.errorMessage != null);
+  bool get success => result != null && result!.success;
 
   /// 是否包含数据
   bool get hasData => result != null && result!.data != null;
 
   /// 是否验证通过
-  bool get isValid => !hasError && hasData;
+  bool get isValid => success && hasData;
 
   /// 返回错误
-  factory DC.error({String? errorCode, String? errorMessage}) {
+  factory DC.error({String? code, String? message}) {
     return DC<Data>(
       result: DCResult<Data>(
-        errorCode: errorCode,
-        errorMessage: errorMessage,
+        success: false,
+        code: code,
+        message: message,
       ),
     );
   }
 
   /// 返回数据
-  factory DC.data(Data data) {
-    return DC<Data>(result: DCResult<Data>(data: data));
+  factory DC.data({required Data data, String? code, String? message}) {
+    return DC<Data>(
+      result: DCResult<Data>(
+        success: true,
+        data: data,
+        code: code,
+        message: message,
+      ),
+    );
   }
 }
