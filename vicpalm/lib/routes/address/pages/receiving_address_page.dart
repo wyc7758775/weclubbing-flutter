@@ -129,18 +129,22 @@ class ReceivingAddressPage extends StatelessWidget {
                                   ),
                                   Obx(
                                     () => DSText(
-                                      data: _addressController
-                                              .customerAddressList[index]
-                                              .provinceName! +
-                                          _addressController
-                                              .customerAddressList[index]
-                                              .cityName! +
-                                          _addressController
-                                              .customerAddressList[index]
-                                              .areaName! +
-                                          _addressController
-                                              .customerAddressList[index]
-                                              .address!,
+                                      data: (_addressController
+                                                  .customerAddressList[index]
+                                                  .provinceName ??
+                                              '') +
+                                          (_addressController
+                                                  .customerAddressList[index]
+                                                  .cityName ??
+                                              '') +
+                                          (_addressController
+                                                  .customerAddressList[index]
+                                                  .areaName ??
+                                              '') +
+                                          (_addressController
+                                                  .customerAddressList[index]
+                                                  .address ??
+                                              ''),
                                       style: TextStyle(
                                           color: DSColors.black, fontSize: 14),
                                     ),
