@@ -27,7 +27,13 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
   @override
   void initState() {
     super.initState();
-    _promoteController.getMerchantBankCards();
+    init();
+  }
+
+  void init() async {
+    Future.delayed(Duration.zero, () {
+      _promoteController.getMerchantBankCards();
+    });
   }
 
   /// 条目item

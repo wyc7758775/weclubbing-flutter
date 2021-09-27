@@ -156,7 +156,10 @@ class PageWidget extends StatelessWidget {
       leadingWidth: leadingWidth,
       leading: leading,
       iconTheme: IconThemeData(color: leadingColor),
-      actions: action,
+      actions: action ?? []
+        ..add(Container(
+          width: 12,
+        )),
     );
   }
 

@@ -2,14 +2,15 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'dart:math' as math;
+
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/loading/loading.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:get/get.dart' as Get;
 import 'package:hex/hex.dart';
 import 'package:pointycastle/api.dart';
@@ -73,7 +74,7 @@ class HttpControl {
   ///
   Future<T?> get<T>(
     String action, {
-    Map<String, Object>? data,
+    Map<String, Object?>? data,
     Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
@@ -95,7 +96,7 @@ class HttpControl {
   /// post
   Future<T?> post<T>(
     String action, {
-    Map<String, Object>? data,
+    Map<String, Object?>? data,
     Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
@@ -198,13 +199,20 @@ class HttpControl {
     }
 
     data ??= <String, dynamic>{};
-    // if (model != null) {
-    //   model.forEach((dynamic key, dynamic value) {
-    //     if (value != null) {
-    //       data![key.toString()] = value;
-    //     }
-    //   });
-    // }
+    if (model != null) {
+      model.forEach((dynamic key, dynamic value) {
+        if (value != null) {
+          data![key.toString()] = value;
+        }
+      });
+    }
+    // data.forEach((key, dynamic value) {
+    //   if (value == null) {
+    //     data!.remove(key);
+    //   }
+    // });
+
+    data.removeWhere((key, dynamic value) => value == null || value == "");
 
     late Response response;
 
@@ -237,6 +245,8 @@ class HttpControl {
         errorStr = error.toString();
       }
       onError(msg: errorStr, fail: fail, showTips: showTips);
+
+      hideLoading();
 
       return null;
     }
@@ -273,13 +283,13 @@ class HttpControl {
     if (result) {
       dynamic temp;
       try {
-        if (T is int) {
+        if (<T>[] is List<int>) {
           temp = response.data["data"] as int;
-        } else if (T is double) {
+        } else if (<T>[] is double) {
           temp = response.data["data"] as double;
-        } else if (T is String) {
+        } else if (<T>[] is List<String>) {
           temp = response.data["data"] as String;
-        } else if (T is bool) {
+        } else if (<T>[] is List<bool>) {
           temp = response.data["data"] as bool;
         } else if (<T>[] is List<Map>) {
           temp = Map<String, dynamic>.from(response.data["data"] as Map);
@@ -402,10 +412,11 @@ class HttpControl {
           log("method = ${options.method.toString()}");
           log("url = ${options.uri.toString()}");
           log("headers = ${options.headers}");
+          log("requestTime = ${DateTime.now()}");
           if (options.method.toString() == "GET") {
             log("data = ${options.queryParameters}");
           } else {
-            log("data = ${options.data}");
+            log("data = ${options.queryParameters}");
           }
           return handler.next(options);
         },
@@ -415,6 +426,7 @@ class HttpControl {
         ) {
           log("\n================================= 响应数据开始 =================================");
           log("code = ${response.statusCode}");
+          log("responseTime = ${DateTime.now()}");
           log("data = ${json.encode(response.data)}");
           log("================================= 响应数据结束 =================================\n");
           return handler.next(response);

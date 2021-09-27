@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -21,17 +20,11 @@ abstract class ShoppingCartApis {
 
   /// 获取购物车
   @GET("/order/cart/listCart")
-  Future<ApiClientResult<List<ShoppingCartEntity>>> getCartList(
-    //用户id
-    @Query("_spi") String _spi,
-  );
+  Future<ApiClientResult<List<ShoppingCartEntity>>> getCartList();
 
   /// 删除购物车
   @POST("/order/cart/delCarts")
   Future<ApiClientResult> delCart(
-    //用户id
-    @Query("_spi") String _spi,
-
     //ids
     @Query("ids") String ids,
   );
@@ -75,9 +68,6 @@ abstract class ShoppingCartApis {
   /// 更新购物车数量
   @POST("/order/cart/updateNum")
   Future<void> updateNum(
-    //用户id
-    @Query("_spi") String _spi,
-
     //购物车code
     @Query("cartCode") String cartCode,
 

@@ -324,8 +324,9 @@ mixin UserService {
     //   settlementEntity = _result;
     // }
 
-    final _result = await HttpControl()
-        .get<SettlementEntity>(ApiConstants.userCert, data: {"type": "idCard"});
+    final _result = await HttpControl().get<SettlementEntity>(
+        ApiProfit.settlementSum,
+        data: {"type": "idCard"});
     if (_result != null) {
       settlementEntity = _result;
     }
@@ -346,7 +347,7 @@ mixin UserService {
     // }
 
     final _result = await HttpControl()
-        .get<PersonalCert>(ApiConstants.userCert, data: {"type": "idCard"});
+        .get<PersonalCert>(ApiProfit.userCert, data: {"type": "idCard"});
     if (_result != null) {
       personalCert = _result;
     }

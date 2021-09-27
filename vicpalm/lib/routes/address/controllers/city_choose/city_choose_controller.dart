@@ -16,19 +16,39 @@ class CityChooseController extends GetxController with CityChooseService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getCityChildrenClassification().then((value) {
-      if (value != null) {
-        final temp = handleCityDatas(list: value);
+    Future.delayed(Duration.zero, () {
+      getCityChildrenClassification().then((value) {
+        if (value != null) {
+          /// 设置所有的城市数据
+          _allCityDataList(value);
 
-        final tempInt = <int>[];
-        temp!.forEach((key, value) {
-          tempInt.add(value.length);
-        });
+          /// 预处理数据,取县(区)
+          final temp = handleCityDatas(list: value);
 
-        _countyOrAreaMapDataLen(tempInt);
-        _countyOrAreaMapData(temp);
-      }
+          final tempInt = <int>[];
+
+          if (temp != null) {
+            temp.forEach((key, value) {
+              tempInt.add(value.length);
+            });
+            _countyOrAreaMapDataLen(tempInt);
+          }
+
+          _countyOrAreaMapData(temp);
+        }
+      });
     });
+  }
+
+  /// 所有的城市列表数据(包括省市县[区])
+  final _allCityDataList = <ProvinceClassifyData>[].obs;
+
+  /// 获取所有的城市列表数据(包括省市县[区])
+  List<ProvinceClassifyData> get allCityDataList => _allCityDataList;
+
+  /// 设置所有的城市列表数据(包括省市县[区])
+  set allCityDataList(List<ProvinceClassifyData> value) {
+    _allCityDataList(value);
   }
 
   /// 区或县map数据
@@ -52,6 +72,17 @@ class CityChooseController extends GetxController with CityChooseService {
   /// 设置区或县map数据长度
   set countyOrAreaMapDataLen(List<int> value) {
     _countyOrAreaMapDataLen(value);
+  }
+
+  /// tab下标
+  final _tabIndex = 0.obs;
+
+  /// 获取tab下标
+  int get tabIndex => _tabIndex.value;
+
+  /// 设置tab下标
+  set tabIndex(int value) {
+    _tabIndex(value);
   }
 
   /// 赋值数据

@@ -1,8 +1,59 @@
 ///
-class ApiConstants {
+class ApiProfit {
   /// 获取用户结算金额
   static const String settlementSum = '/remote/settlement/sum';
 
   /// 获取用户认证状态
   static const String userCert = '/remote/personal/cert/find';
+
+  /// 获取银行卡列表
+  static const String bankCardList = '/remote/bankcard/list';
+
+  /// 解绑银行卡
+  static const String bankCardDel = '/remote/bankcard/del';
+
+  /// 是否已设置支付密码
+  static const String havePin = "/remote/personal/havePin";
+
+  /// 验证支付密码
+  static const String checkPin = "/remote/personal/checkPin";
+
+  /// 绑定银行卡
+  static const String bankCardAdd = "/remote/bankcard/save";
+
+  /// 获取未审核金额列表 收支记录列表
+  static const String userSettlements =
+      "/remote/fastSettlement/userSettlements";
+
+  /// 根据时间计算出账金额、手续费
+  static const String userPayAllSum = "/remote/billout/userPayAllSum";
+
+  /// 获取出账单列表（提现记录）
+  static const String billOutsList = "/remote/fastSettlement/billouts";
+
+  /// 获取用户提现总计
+  static const String userBillOutSum = "/remote/fastSettlement/userBilloutSum";
+
+  /// 获取未到账列表
+  static const String outstandingOrderList =
+      "/remote/settlement/getOutstandingOrderList";
+
+  /// 获取用户默认银行卡
+  static const String bankCardDefault = "/remote/bankcard/default";
+
+  /// 用户提现
+  static const String userPayAll = "/remote/atest/billout/userPayAll";
+
+  /// 企业提现
+  static const String merchantPayAll = "/remote/atest/billout/merchantPayAll";
+
+  /// 获取收支统计
+  static const String userSettlementSum =
+      "/remote/fastSettlement/userSettlementSum";
+
+  ///  身份证识别  IdCardInfo  POST
+  static const String scanIdCard = "/remote/aliyun/scanIdcard";
+
+  ///  银行卡识别  POST
+  static const String scanBankcard = "/remote/aliyun/scanBankcard";
 }

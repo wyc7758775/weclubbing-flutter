@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -87,38 +88,46 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
 
   /// 获取数据
   Future<void> getData({bool isRefresh = false}) async {
-    if (isRefresh) {
-      pageIndex = 1;
+    Future.delayed(Duration.zero, () {
+      if (isRefresh) {
+        pageIndex = 1;
+        controller
+            .getIncomeExpensesRecordsSum(
+          type: typeIndex.value,
+          second: secondTypeIndex.value,
+          startTime: startTime.value,
+          endTime: endTime.value,
+        )
+            .then((value) {
+          if (value.containsKey("income")) {
+            totalIncome.value = value["income"] as int;
+            totalExpend.value = value["pay"] as int;
+          } else {
+            totalIncome.value = 0;
+            totalExpend.value = 0;
+          }
+        });
+        easyRefreshController!.finishLoad(noMore: false);
+      } else {
+        pageIndex++;
+      }
       controller
-          .getIncomeExpensesRecordsSum(
+          .getIncomeExpensesRecords(
         type: typeIndex.value,
         second: secondTypeIndex.value,
+        pageIndex: pageIndex,
         startTime: startTime.value,
         endTime: endTime.value,
       )
           .then((value) {
-        totalIncome.value = 0;
-        totalExpend.value = 0;
+        if (pageIndex == 1) {
+          dataList.clear();
+        }
+        dataList.addAll(value.xList);
+        if (value.count == dataList.length) {
+          easyRefreshController!.finishLoad(noMore: true);
+        }
       });
-    } else {
-      pageIndex++;
-    }
-    controller
-        .getIncomeExpensesRecords(
-      type: typeIndex.value,
-      second: secondTypeIndex.value,
-      pageIndex: pageIndex,
-      startTime: startTime.value,
-      endTime: endTime.value,
-    )
-        .then((value) {
-      if (pageIndex == 1) {
-        dataList.clear();
-      }
-      dataList.addAll(value.xList);
-      if (value.count == dataList.length) {
-        easyRefreshController!.finishLoad(noMore: true);
-      }
     });
   }
 
@@ -297,7 +306,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   margin: const EdgeInsets.only(right: 16),
                   constraints: const BoxConstraints(
-                    minWidth: 80,
+                    minWidth: 50,
                   ),
                   decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(20)),
@@ -390,12 +399,14 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
             color: DSColors.black9,
           ),
           Expanded(
-            child: DSText(
-              data:
-                  "收入￥${Util.getPriceInFen2yuan(totalIncome.toString())}支出￥${Util.getPriceInFen2yuan(totalExpend.toString())}",
-              style: TextStyle(fontSize: 12, color: DSColors.black9),
-              textAlign: TextAlign.end,
-            ),
+            child: Obx(() {
+              return DSText(
+                data:
+                    "收入￥${Util.getPriceInFen2yuan(totalIncome.toString())}支出￥${Util.getPriceInFen2yuan(totalExpend.toString())}",
+                style: TextStyle(fontSize: 12, color: DSColors.black9),
+                textAlign: TextAlign.end,
+              );
+            }),
           )
         ],
       ),

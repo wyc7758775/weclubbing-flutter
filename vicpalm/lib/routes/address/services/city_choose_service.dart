@@ -1,15 +1,17 @@
 import 'dart:collection';
 
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/dict_data.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:lpinyin/lpinyin.dart';
 
 /// create by 韦斌 on 2021/9/26 09:42
 /// 说明: 城市选择器 service层
 mixin CityChooseService {
-  final _addressService = AddressRepository();
+  // final _addressService = AddressRepository();
 
   ///
   final SplayTreeMap<String, List<CountyOrAreaClassifyData>> _countyOrAreaMap =
@@ -21,20 +23,38 @@ mixin CityChooseService {
 
   /// 获取城市子列表-获取(区或者县)的列表
   /// * [pcode] 类型: String, 选填, 省份编号
+  /// * [loading] 类型: bool, 选填, 是否显示列表
   Future<List<CountyOrAreaClassifyData>?> getCityChildren({
     String? pcode,
+    bool? loading,
   }) async {
-    try {
-      final _result = await _addressService.getCityChildren(pcode: pcode);
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCityChildren',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    // try {
+    //   final _result = await _addressService.getCityChildren(pcode: pcode);
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getCityChildren',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
+
+    final params = <String, String>{};
+
+    if (pcode != null) {
+      params["pcode"] = pcode;
+    }
+
+    final _result = await HttpControl().get<List<CountyOrAreaClassifyData>>(
+      AddressApi.getCityChildren,
+      data: {"pcode": pcode},
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;
@@ -45,21 +65,36 @@ mixin CityChooseService {
   Future<List<ProvinceClassifyData>?> getCityChildrenClassification({
     String? pcode,
   }) async {
-    try {
-      final _result =
-          await _addressService.getCityChildrenClassification(pcode: pcode);
-      if (_result.isDataValid) {
-        // if (_result.data != null) {
-        //   await handleCityData(list: _result.data!);
-        // }
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCityChildrenClassification',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    // try {
+    //   final _result =
+    //       await _addressService.getCityChildrenClassification(pcode: pcode);
+    //   if (_result.isDataValid) {
+    //     // if (_result.data != null) {
+    //     //   await handleCityData(list: _result.data!);
+    //     // }
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getCityChildrenClassification',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
+
+    final params = <String, String>{};
+
+    if (pcode != null) {
+      params["pcode"] = pcode;
+    }
+
+    final _result = await HttpControl().get<List<ProvinceClassifyData>>(
+      AddressApi.getCityChildrenClassification,
+      data: params,
+    );
+
+    if (_result != null) {
+      return _result;
     }
     return null;
   }
@@ -85,6 +120,7 @@ mixin CityChooseService {
 
             if (isExistenceKey) {
               // 存在
+              /// 取出key对应的值
               final tempList = _countyOrAreaMap[firstText];
 
               if (tempList != null) {

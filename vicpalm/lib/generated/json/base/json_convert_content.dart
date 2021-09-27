@@ -9,10 +9,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_su
 import 'package:com_weclubbing_vicpalm/generated/json/user_pay_all_sum_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_qualification_and_identity_certification_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/recommend_list_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/qualification_and_identity_certification_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_cart_submit_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_info_data_entity.dart';
@@ -279,14 +279,14 @@ class JsonConvert<T> {
 				return userPayAllSumFromJson(data as UserPayAllSum, json) as T;
 			case City:
 				return cityFromJson(data as City, json) as T;
-			case GetQualificationAndIdentityCertificationResponseEntity:
-				return getQualificationAndIdentityCertificationResponseEntityFromJson(data as GetQualificationAndIdentityCertificationResponseEntity, json) as T;
-			case GetPersonalCertResponseData:
-				return getPersonalCertResponseDataFromJson(data as GetPersonalCertResponseData, json) as T;
 			case RecommendList:
 				return recommendListFromJson(data as RecommendList, json) as T;
 			case RecommendListList:
 				return recommendListListFromJson(data as RecommendListList, json) as T;
+			case QualificationAndIdentityCertificationEntity:
+				return qualificationAndIdentityCertificationEntityFromJson(data as QualificationAndIdentityCertificationEntity, json) as T;
+			case GetPersonalCertResponseData:
+				return getPersonalCertResponseDataFromJson(data as GetPersonalCertResponseData, json) as T;
 			case ShoppingCartSubmitResponseEntity:
 				return shoppingCartSubmitResponseEntityFromJson(data as ShoppingCartSubmitResponseEntity, json) as T;
 			case ShoppingCartSubmitResponsePreChangeInfo:
@@ -982,14 +982,14 @@ class JsonConvert<T> {
 				return userPayAllSumToJson(data as UserPayAllSum);
 			case City:
 				return cityToJson(data as City);
-			case GetQualificationAndIdentityCertificationResponseEntity:
-				return getQualificationAndIdentityCertificationResponseEntityToJson(data as GetQualificationAndIdentityCertificationResponseEntity);
-			case GetPersonalCertResponseData:
-				return getPersonalCertResponseDataToJson(data as GetPersonalCertResponseData);
 			case RecommendList:
 				return recommendListToJson(data as RecommendList);
 			case RecommendListList:
 				return recommendListListToJson(data as RecommendListList);
+			case QualificationAndIdentityCertificationEntity:
+				return qualificationAndIdentityCertificationEntityToJson(data as QualificationAndIdentityCertificationEntity);
+			case GetPersonalCertResponseData:
+				return getPersonalCertResponseDataToJson(data as GetPersonalCertResponseData);
 			case ShoppingCartSubmitResponseEntity:
 				return shoppingCartSubmitResponseEntityToJson(data as ShoppingCartSubmitResponseEntity);
 			case ShoppingCartSubmitResponsePreChangeInfo:
@@ -1693,17 +1693,17 @@ class JsonConvert<T> {
 		if(type == (City).toString()){
 			return City().fromJson(json);
 		}
-		if(type == (GetQualificationAndIdentityCertificationResponseEntity).toString()){
-			return GetQualificationAndIdentityCertificationResponseEntity().fromJson(json);
-		}
-		if(type == (GetPersonalCertResponseData).toString()){
-			return GetPersonalCertResponseData().fromJson(json);
-		}
 		if(type == (RecommendList).toString()){
 			return RecommendList().fromJson(json);
 		}
 		if(type == (RecommendListList).toString()){
 			return RecommendListList().fromJson(json);
+		}
+		if(type == (QualificationAndIdentityCertificationEntity).toString()){
+			return QualificationAndIdentityCertificationEntity().fromJson(json);
+		}
+		if(type == (GetPersonalCertResponseData).toString()){
+			return GetPersonalCertResponseData().fromJson(json);
 		}
 		if(type == (ShoppingCartSubmitResponseEntity).toString()){
 			return ShoppingCartSubmitResponseEntity().fromJson(json);
@@ -2746,17 +2746,17 @@ class JsonConvert<T> {
 		if(<City>[] is M){
 			return data.map<City>((e) => City().fromJson(e)).toList() as M;
 		}
-		if(<GetQualificationAndIdentityCertificationResponseEntity>[] is M){
-			return data.map<GetQualificationAndIdentityCertificationResponseEntity>((e) => GetQualificationAndIdentityCertificationResponseEntity().fromJson(e)).toList() as M;
-		}
-		if(<GetPersonalCertResponseData>[] is M){
-			return data.map<GetPersonalCertResponseData>((e) => GetPersonalCertResponseData().fromJson(e)).toList() as M;
-		}
 		if(<RecommendList>[] is M){
 			return data.map<RecommendList>((e) => RecommendList().fromJson(e)).toList() as M;
 		}
 		if(<RecommendListList>[] is M){
 			return data.map<RecommendListList>((e) => RecommendListList().fromJson(e)).toList() as M;
+		}
+		if(<QualificationAndIdentityCertificationEntity>[] is M){
+			return data.map<QualificationAndIdentityCertificationEntity>((e) => QualificationAndIdentityCertificationEntity().fromJson(e)).toList() as M;
+		}
+		if(<GetPersonalCertResponseData>[] is M){
+			return data.map<GetPersonalCertResponseData>((e) => GetPersonalCertResponseData().fromJson(e)).toList() as M;
 		}
 		if(<ShoppingCartSubmitResponseEntity>[] is M){
 			return data.map<ShoppingCartSubmitResponseEntity>((e) => ShoppingCartSubmitResponseEntity().fromJson(e)).toList() as M;
