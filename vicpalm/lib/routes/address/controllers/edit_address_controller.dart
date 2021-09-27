@@ -81,13 +81,13 @@ class EditAddressController extends GetxController with AddressService {
         customerAddress.provinceName != '' &&
         customerAddress.phone != '' &&
         customerAddress.address != '' &&
-        customerAddress.linkman != '' &&
-        _userController.userInfo.id != '') {
+        customerAddress.linkman != '') {
       final b = await addCustomerAddress(customerAddress);
       if (b) {
-        DSToast.show(text: '添加成功');
         Get.back<dynamic>();
       }
+    } else {
+      DSToast.show(text: '请将内容填写完整');
     }
   }
 

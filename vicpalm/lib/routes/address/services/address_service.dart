@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
