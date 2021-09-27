@@ -504,15 +504,15 @@ class CertificationController extends GetxController
     }
     final _result = await scanIdCard(url: url, configure: configure);
 
-    if (_result.result && _result.data != null) {
+    if (_result.startDate != null) {
       if (configure == 1) {
-        _validST(DateTime.parse(_result.data!.startDate ?? "")
+        _validST(DateTime.parse(_result.startDate ?? "")
             .format(format: "yyyy-MM-dd"));
-        _validET(DateTime.parse(_result.data!.endDate ?? "")
-            .format(format: "yyyy-MM-dd"));
+        _validET(
+            DateTime.parse(_result.endDate ?? "").format(format: "yyyy-MM-dd"));
       } else {
-        _idCardName(_result.data!.name ?? "");
-        _idCardNumber(_result.data!.num ?? "");
+        _idCardName(_result.name ?? "");
+        _idCardNumber(_result.num ?? "");
       }
     }
   }

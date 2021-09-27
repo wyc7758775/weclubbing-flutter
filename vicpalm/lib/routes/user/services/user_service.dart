@@ -320,8 +320,9 @@ mixin UserService {
     //   settlementEntity = _result;
     // }
 
-    final _result = await HttpControl()
-        .get<SettlementEntity>(ApiProfit.userCert, data: {"type": "idCard"});
+    final _result = await HttpControl().get<SettlementEntity>(
+        ApiProfit.settlementSum,
+        data: {"type": "idCard"});
     if (_result != null) {
       settlementEntity = _result;
     }
