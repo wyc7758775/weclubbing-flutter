@@ -79,6 +79,7 @@ class GoodsRecommendController extends GetxController
       _eventTypesEntity.typeList.add(other);
     }
     _tabList(_eventTypesEntity.typeList);
+    getGoodsList();
   }
 
   /// 获取商品数据

@@ -110,8 +110,7 @@ mixin ShoppingCartService {
     queryParameters.removeWhere((key, dynamic value) => value == null);
     final _result = await HttpControl()
         .post<ResultInfo>(GoodsApi.addCart, data: queryParameters);
-
-    return true;
+    return _result == null ? false : _result.result ?? false;
   }
 
   ///获取购物车数量
