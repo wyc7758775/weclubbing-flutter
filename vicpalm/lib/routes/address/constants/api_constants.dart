@@ -15,4 +15,13 @@ class AddressApi {
 
   ///  通过省code 获取子项
   static const String provinceChildren = "/order/city/childrenAll";
+
+  /// create by 韦斌 on 2021/9/27 11:21
+  /// 说明: 获取城市子列表-获取(区或者县)的列表
+  static const String getCityChildren = "/order/city/children";
+
+  /// create by 韦斌 on 2021/9/27 11:21
+  /// 说明: 获取城市子列表-包括省市县(区)
+  static const String getCityChildrenClassification =
+      "/order/city/childrenClassification";
 }

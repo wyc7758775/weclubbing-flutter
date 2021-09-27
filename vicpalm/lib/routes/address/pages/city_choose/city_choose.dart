@@ -2,7 +2,8 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/bindings/city_choose_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/controllers/city_choose/city_choose_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/pages/city_choose/city_index_list_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/pages/city_choose/city_province_list_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -10,7 +11,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/index_bar/index_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
@@ -32,9 +32,6 @@ class _CityChoosePageState extends State<CityChoosePage>
   late TabController tabController;
 
   final _addressController = Get.put(AddressController());
-
-  ///
-  final _cityChooseController = Get.put(CityChooseController());
 
   @override
   void initState() {
@@ -86,7 +83,7 @@ class _CityChoosePageState extends State<CityChoosePage>
                 children: [
                   Icon(
                     Icons.keyboard_arrow_left,
-                    size: 20,
+                    size: 25,
                     color: DSColors.black3,
                   )
                 ],
@@ -121,90 +118,10 @@ class _CityChoosePageState extends State<CityChoosePage>
   Widget getContent() {
     return TabBarView(
       controller: tabController,
-      children: [
-        getCityList(),
-        getProvince(),
+      children: const [
+        CityIndexListPage(),
+        CityProvinceListPage(),
       ],
-    );
-  }
-
-  /// 获取城市列表
-  Widget getCityList() {
-    return Obx(() {
-      return _cityChooseController.countyOrAreaMapData.isEmpty
-          ? Container()
-          : DSIndexBar(
-              count: _cityChooseController.countyOrAreaMapData.length,
-              tagBuilder: (BuildContext context, int index, bool isCheck) {
-                final temp =
-                    _cityChooseController.countyOrAreaMapData.keys.toList();
-                return DSText(
-                  data: temp[index].toString(),
-                  style: TextStyle(
-                    color: isCheck ? Colors.black : Colors.blue,
-                  ),
-                );
-              },
-              headHeight: 40,
-              headBuilder: (BuildContext context, int index) {
-                final temp =
-                    _cityChooseController.countyOrAreaMapData.keys.toList();
-                return Container(
-                  height: 40,
-                  color: DSColors.color_CC,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Row(
-                    children: [
-                      DSText(
-                        data: temp[index].toString(),
-                      ),
-                    ],
-                  ),
-                );
-              },
-              childHeight: 48,
-              childCount: _cityChooseController.countyOrAreaMapDataLen,
-              childBuilder: (BuildContext context, int section, int index) {
-                final temp = _cityChooseController.countyOrAreaMapData.values
-                    .toList()[section];
-                return Container(
-                  height: 48,
-                  margin: const EdgeInsets.only(
-                    left: 12,
-                    right: 12 * 3,
-                  ),
-                  decoration: BoxDecoration(
-                    // color: Colors.greenAccent,
-                    border: Border(
-                      bottom: BorderSide(
-                        color: DSColors.color_E5,
-                      ),
-                    ),
-                  ),
-                  child: DSTouchable(
-                    onPress: () {
-                      print('print 20:10: ${temp[index].toJson()}');
-                    },
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: DSText(
-                            data: temp[index].name,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            );
-    });
-  }
-
-  /// 获取省市列表
-  Widget getProvince() {
-    return Container(
-      color: Colors.red,
     );
   }
 }
