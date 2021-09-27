@@ -106,7 +106,10 @@ class BankCardDetails extends GetView<BankCardController> {
     PaymentPassword.show(
         message: "解绑银行卡",
         result: (bool result) {
-          controller.unBindBankCard();
+          controller.unBindBankCard().then((value) {
+            DSToast.show(text: "操作成功");
+            Get.back<dynamic>();
+          });
         });
   }
 }

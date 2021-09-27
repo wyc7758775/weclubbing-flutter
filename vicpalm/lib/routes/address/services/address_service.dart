@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
@@ -149,14 +148,15 @@ mixin AddressService {
     // }
     // return _result.result;
 
-    final result = await HttpControl()
-        .post<ResultInfo>(AddressApi.addressDel, data: {"id": 'id'});
+    final result = await HttpControl().post<ResultInfo>(AddressApi.saveAddress,
+        model: customerAddress.toJson());
 
-    return result == null ? false : result.result ?? false;
+    return result?.result ?? false;
   }
 
   ///编辑客户地址
   Future<bool> editCustomerAddress(CustomerAddress customerAddress) async {
+    /*
     late ApiClientResult _result;
     try {
       _result = await _addressService.editAddress(
@@ -175,7 +175,14 @@ mixin AddressService {
       e.printError();
       DSToast.show(text: '编辑失败，${_result.message}');
     }
+
     return _result.result;
+    */
+
+    final result = await HttpControl().post<ResultInfo>(AddressApi.saveAddress,
+        model: customerAddress.toJson());
+
+    return result?.result ?? false;
   }
 
   ///  wzj 2021/9/6 15:47

@@ -4,6 +4,8 @@ import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
@@ -303,28 +305,48 @@ mixin UserService {
   ///  获取用户结算金额
   Future<SettlementEntity> getSettlementSum() async {
     SettlementEntity settlementEntity = SettlementEntity();
-    try {
-      final _result = await _userRepository.getSettlementSum();
-      if (_result.result && _result.data != null) {
-        settlementEntity = _result.data!;
-      }
-    } catch (e) {
-      Logger().debug(e);
+    // try {
+    //   final _result = await _userRepository.getSettlementSum();
+    //   if (_result.result && _result.data != null) {
+    //     settlementEntity = _result.data!;
+    //   }
+    // } catch (e) {
+    //   Logger().debug(e);
+    // }
+
+    // final _result =
+    //     await HttpControl().get<SettlementEntity>(ApiConstants.settlementSum);
+    // if (_result != null) {
+    //   settlementEntity = _result;
+    // }
+
+    final _result = await HttpControl()
+        .get<SettlementEntity>(ApiConstants.userCert, data: {"type": "idCard"});
+    if (_result != null) {
+      settlementEntity = _result;
     }
+
     return settlementEntity;
   }
 
   ///  获取用户认证状态
   Future<PersonalCert> getUserCert() async {
     PersonalCert personalCert = PersonalCert();
-    try {
-      final _result = await _userRepository.getUserCert('idCard');
-      if (_result.result && _result.data != null) {
-        personalCert = _result.data!;
-      }
-    } catch (e) {
-      Logger().debug(e);
+    // try {
+    //   final _result = await _userRepository.getUserCert('idCard');
+    //   if (_result.result && _result.data != null) {
+    //     personalCert = _result.data!;
+    //   }
+    // } catch (e) {
+    //   Logger().debug(e);
+    // }
+
+    final _result = await HttpControl()
+        .get<PersonalCert>(ApiConstants.userCert, data: {"type": "idCard"});
+    if (_result != null) {
+      personalCert = _result;
     }
+
     return personalCert;
   }
 

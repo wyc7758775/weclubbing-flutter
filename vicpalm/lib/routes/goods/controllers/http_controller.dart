@@ -2,14 +2,15 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'dart:math' as math;
+
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/loading/loading.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:get/get.dart' as Get;
 import 'package:hex/hex.dart';
 import 'package:pointycastle/api.dart';
@@ -74,6 +75,7 @@ class HttpControl {
   Future<T?> get<T>(
     String action, {
     Map<String, Object>? data,
+    Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
     Function? success,
@@ -82,6 +84,7 @@ class HttpControl {
     return call<T>(
       action,
       data: data,
+      model: model,
       method: HttpMethod.get,
       loading: loading,
       showTips: showTips,
@@ -94,6 +97,7 @@ class HttpControl {
   Future<T?> post<T>(
     String action, {
     Map<String, Object>? data,
+    Map<dynamic, dynamic>? model,
     bool? loading,
     bool? showTips,
     Function? success,
@@ -102,6 +106,7 @@ class HttpControl {
     return call<T>(
       action,
       data: data,
+      model: model,
       method: HttpMethod.post,
       loading: loading,
       showTips: showTips,
@@ -160,6 +165,7 @@ class HttpControl {
   Future<T?> call<T>(
     String action, {
     Map<String, dynamic>? data,
+    Map<dynamic, dynamic>? model,
     HttpMethod method = HttpMethod.get,
     bool? loading,
     bool? showTips,
@@ -193,6 +199,13 @@ class HttpControl {
     }
 
     data ??= <String, dynamic>{};
+    if (model != null) {
+      model.forEach((dynamic key, dynamic value) {
+        if (value != null) {
+          data![key.toString()] = value;
+        }
+      });
+    }
 
     late Response response;
 

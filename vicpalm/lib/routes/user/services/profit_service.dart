@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
@@ -105,6 +106,7 @@ mixin ProfitService {
   }
 
   /// 解除绑定
+  /*
   Future<ApiClientResult<bool>> delBandCard(String id) async {
     var tag = const ApiClientResult<bool>();
     try {
@@ -114,6 +116,13 @@ mixin ProfitService {
       Logger().debug(e);
     }
     return tag;
+  }
+
+   */
+  Future<bool> delBandCard(String id) async {
+    final result = await HttpControl()
+        .post<bool>(ApiConstants.bankCardDel, data: {"id": id});
+    return result ?? false;
   }
 
   /// 获取未审核金额

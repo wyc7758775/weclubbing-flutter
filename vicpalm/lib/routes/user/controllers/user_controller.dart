@@ -302,8 +302,11 @@ class UserController extends GetxController with UserService {
 
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
-    final _result = await getSettlementSum();
-    _settlementEntity(_result);
+    Future.delayed(Duration.zero, () {
+      getSettlementSum().then((value) {
+        _settlementEntity(value);
+      });
+    });
   }
 
   /// 用户 id
