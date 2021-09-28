@@ -82,27 +82,7 @@ class _SignApis implements SignApis {
   }
 
   @override
-  Future<ApiClientResult<dynamic>> signInWechatBindPhone(
-      {required phone, required captcha, required key}) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'phone': phone,
-      r'captcha': captcha,
-      r'key': key
-    };
-    final _data = <String, dynamic>{};
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<dynamic>>(
-            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/remote/valid/phone/wechat',
-                    queryParameters: queryParameters, data: _data)
-                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<ApiClientResult<SignInResponseData>> signUp(
+  Future<ApiClientResult<SignInResponseData>> signUpPhonePassword(
       {required phone,
       required captcha,
       required validCaptcha,
@@ -165,6 +145,26 @@ class _SignApis implements SignApis {
   }
 
   @override
+  Future<ApiClientResult<String>> validSignInWechatPhoneCaptcha(
+      {required phone, required captcha, required key}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'phone': phone,
+      r'captcha': captcha,
+      r'key': key
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<String>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/remote/valid/phone/wechat',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<String>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ApiClientResult<String>> getSignUpPhoneCaptcha(
       {required phone, required captcha, required key}) async {
     const _extra = <String, dynamic>{};
@@ -201,6 +201,52 @@ class _SignApis implements SignApis {
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<String>> getSignResetPasswordCaptcha(
+      {required phone, required captcha, required key}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'phone': phone,
+      r'captcha': captcha,
+      r'key': key
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<String>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options,
+                    '/remote/auth/user/profile/reset/password/captcha/client',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<String>.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<ApiClientResult<String>> signResetPassword(
+      {required phone,
+      required captcha,
+      required key,
+      required password}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'phone': phone,
+      r'captcha': captcha,
+      r'key': key,
+      r'password': password
+    };
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<String>>(
+            Options(method: 'POST', headers: <String, dynamic>{}, extra: _extra)
+                .compose(
+                    _dio.options, '/remote/auth/user/profile/reset/password',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<String>.fromJson(_result.data!);
     return value;
   }
 

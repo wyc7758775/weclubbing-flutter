@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// 静态链接类
 class Urls {
   /// 单例
@@ -27,6 +29,13 @@ class Urls {
   /// 开发环境媒体资源前缀
   static const String developmentMediaPrefix =
       'https://test.vicpalm.com$apiSuffix';
+
+  /// 根据环境返回 api
+  static String apiUrl = kReleaseMode ? releaseApiUrl : developmentApiUrl;
+
+  /// 根据环境返回媒体资源前缀
+  static String mediaPrefix =
+      kReleaseMode ? releaseMediaPrefix : developmentMediaPrefix;
 
   /// 协议
 

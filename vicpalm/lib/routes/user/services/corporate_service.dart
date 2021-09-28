@@ -7,13 +7,14 @@ mixin CorporateService {
   ///接口实例
   final _corporateRepository = CorporateRepository();
 
-  Future<List<CorporateRankResponseEntity>> getCorporateList({
-    int? index,
-  }) async {
+  Future<List<CorporateRankResponseEntity>> getCorporateList(
+      {int? index, String? orderBy, int? limit}) async {
     final _CorporateRankResponseEntity = <CorporateRankResponseEntity>[];
     try {
       final _result = await _corporateRepository.getCorporateList(
         index: index ?? 1,
+        limit: limit ?? 20,
+        orderBy: orderBy!,
       );
       if (_result.result && _result.data != null) {
         _CorporateRankResponseEntity.addAll(_result.data!);

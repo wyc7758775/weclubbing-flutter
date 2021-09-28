@@ -15,9 +15,13 @@ class _CorporateApis implements CorporateApis {
 
   @override
   Future<ApiClientResult<List<CorporateRankResponseEntity>>> getCorporateList(
-      {required index}) async {
+      {required index, required orderBy, required limit}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'index': index};
+    final queryParameters = <String, dynamic>{
+      r'index': index,
+      r'orderBy': orderBy,
+      r'limit': limit
+    };
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<List<CorporateRankResponseEntity>>>(

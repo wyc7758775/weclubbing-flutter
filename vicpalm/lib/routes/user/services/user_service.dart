@@ -49,19 +49,23 @@ mixin UserService {
 
   /// 获取登录用户信息
   Future<DC<UserInfoResponseData>> getUserInfoByIdService(String userId) async {
-    ApiClientResult<UserInfoResponseData>? _data;
+    ApiClientResult<UserInfoResponseData>? _result;
     try {
       // 请求
-      _data = await _userRepository.getUserInfo(userId);
+      _result = await _userRepository.getUserInfo(userId);
       // 有效判断
-      if (_data.isDataValid && _data.data!.id != null) {
+      if (_result.isDataValid && _result.data!.id != null) {
         // 更新
-        _userInfo(_data.data);
+        _userInfo(_result.data);
         // 缓存
-        _data.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
+        _result.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
         // 获取企业数据
         getMerchantInfo();
-        return DC.data(_data.data!);
+        return DC.data(
+          data: _result.data!,
+          code: _result.resultCode,
+          message: _result.message,
+        );
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -70,7 +74,7 @@ mixin UserService {
         stackTrace: stackTrace,
       );
     }
-    return DC.error(errorCode: _data?.resultCode, errorMessage: _data?.message);
+    return DC.error(code: _result?.resultCode, message: _result?.message);
   }
 
   /// 删除缓存登录用户信息
