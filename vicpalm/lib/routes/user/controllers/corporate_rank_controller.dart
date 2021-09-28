@@ -7,10 +7,13 @@ class CorporateController extends GetxController
     with AddressService, CorporateService {
   CorporateController();
 
-  Future<List<CorporateRankResponseEntity>> getcorporateranklist({
-    int? index,
-  }) async {
-    final temp = await getCorporateList(index: index);
+  Future<List<CorporateRankResponseEntity>> getcorporateranklist(
+      {int? index, String? orderBy, int? limit}) async {
+    final temp = await getCorporateList(
+      index: index,
+      orderBy: orderBy,
+      limit: limit,
+    );
     return temp;
   }
 }

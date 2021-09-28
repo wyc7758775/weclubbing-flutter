@@ -370,7 +370,8 @@ class CorporateRanKings extends StatelessWidget {
     if (pageIndex == 1) {
       dataList.clear();
     }
-    final data = await controller.getcorporateranklist(index: pageIndex);
+    final data = await controller.getcorporateranklist(
+        index: pageIndex, orderBy: "hot", limit: 20);
 
     if (data != null) {
       dataList.addAll(data);
