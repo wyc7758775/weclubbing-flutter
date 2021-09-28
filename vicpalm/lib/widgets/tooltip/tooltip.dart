@@ -374,7 +374,12 @@ class _DSTooltipState extends State<DSTooltip>
             fromController: true,
             immediately: immediately,
           ).then((_) {
-            completer!.complete();
+            if (!mounted) {
+              return;
+            }
+            if (!completer!.isCompleted) {
+              completer.complete();
+            }
             _controller.value = controllerState.copyWith(
               action: DSTooltipControllerAction.none,
               setCompleterToNull: true,
@@ -478,6 +483,9 @@ class _DSTooltipState extends State<DSTooltip>
     bool fromController = false,
     bool immediately = false,
   }) async {
+    if (!mounted) {
+      return;
+    }
     if (!fromController && widget.showTooltipHandle != null) {
       final _disabled = widget.showTooltipHandle!.call();
       if (_disabled) {
@@ -528,6 +536,10 @@ class _DSTooltipState extends State<DSTooltip>
   ///
   /// Copied from [Tooltip]
   Future<bool> ensureTooltipVisible() async {
+    if (!mounted) {
+      return false;
+    }
+
     cancelShowTimer();
 
     final _delegate = delegate;

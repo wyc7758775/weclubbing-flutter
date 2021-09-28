@@ -38,7 +38,16 @@ class CorporateRanKings extends StatelessWidget {
         child: Stack(
           children: [
             Container(
-              color: Colors.blue,
+              decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                      //渐变位置
+                      begin: Alignment.bottomRight, //右上
+                      end: Alignment.topLeft, //左下
+
+                      colors: [
+                    Color.fromARGB(250, 49, 146, 243),
+                    Color.fromARGB(240, 88, 168, 249)
+                  ])),
               child: Column(
                 children: [
                   Container(
@@ -132,8 +141,8 @@ class CorporateRanKings extends StatelessWidget {
               decoration: const BoxDecoration(
                   borderRadius: BorderRadius.horizontal(
                       left: Radius.circular(15), right: Radius.circular(15)),
-                  color: Colors.blueGrey),
-              margin: const EdgeInsets.only(top: 150),
+                  color: Color.fromARGB(252, 247, 246, 252)),
+              margin: const EdgeInsets.only(top: 145),
               child: Obx(() {
                 return EasyRefresh(
                   onRefresh: refresh, //下拉刷新
@@ -150,7 +159,7 @@ class CorporateRanKings extends StatelessWidget {
                               decoration: const BoxDecoration(
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(8.0)),
-                                  color: Colors.white),
+                                  color: Color.fromARGB(254, 254, 254, 254)),
                               height: 100,
                               child: Row(
                                 children: [
@@ -160,9 +169,9 @@ class CorporateRanKings extends StatelessWidget {
                                     width: 75,
                                     height: 75,
                                     decoration: const BoxDecoration(
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(8.0)),
-                                        color: Colors.amberAccent),
+                                      borderRadius: BorderRadius.all(
+                                          Radius.circular(8.0)),
+                                    ),
                                     child: Stack(
                                       children: [
                                         Image.network(item.headimg.toString()),
@@ -221,7 +230,7 @@ class CorporateRanKings extends StatelessWidget {
                                                     ],
                                                   ),
                                                 ),
-                                                height: 14,
+                                                //height: 14,
                                                 child: Padding(
                                                   padding:
                                                       const EdgeInsets.fromLTRB(
@@ -361,7 +370,8 @@ class CorporateRanKings extends StatelessWidget {
     if (pageIndex == 1) {
       dataList.clear();
     }
-    final data = await controller.getcorporateranklist(index: pageIndex);
+    final data = await controller.getcorporateranklist(
+        index: pageIndex, orderBy: "hot", limit: 20);
 
     if (data != null) {
       dataList.addAll(data);

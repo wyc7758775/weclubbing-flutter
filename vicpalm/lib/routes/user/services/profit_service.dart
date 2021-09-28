@@ -60,7 +60,7 @@ mixin ProfitService {
     return tag;
 
      */
-    final result = await HttpControl().get<bool>(ApiProfit.havePin);
+    final result = await HttpControl().post<bool>(ApiProfit.havePin);
     return result ?? false;
   }
 
@@ -140,12 +140,12 @@ mixin ProfitService {
       data["id"] = id;
     }
 
-    final result = await HttpControl().post<bool>(
+    final result = await HttpControl().post<ResultInfo>(
       ApiProfit.bankCardAdd,
       data: data,
     );
 
-    return result ?? false;
+    return result?.result ?? false;
   }
 
   /// 解除绑定
@@ -163,9 +163,9 @@ mixin ProfitService {
 
    */
   Future<bool> delBandCard(String id) async {
-    final result =
-        await HttpControl().post<bool>(ApiProfit.bankCardDel, data: {"id": id});
-    return result ?? false;
+    final result = await HttpControl()
+        .post<ResultInfo>(ApiProfit.bankCardDel, data: {"id": id});
+    return result?.result ?? false;
   }
 
   /// 获取未审核金额
@@ -192,7 +192,7 @@ mixin ProfitService {
      */
 
     final result = await HttpControl()
-        .post<UnExamineInfo>(ApiProfit.userSettlements, data: {
+        .get<UnExamineInfo>(ApiProfit.userSettlements, data: {
       "index": index,
       "limit": 10,
       "pendingStatus": true,
@@ -233,7 +233,7 @@ mixin ProfitService {
     };
 
     final result = await HttpControl()
-        .post<UnExamineInfo>(ApiProfit.userSettlements, data: data);
+        .get<UnExamineInfo>(ApiProfit.userSettlements, data: data);
 
     if (result != null) {
       _responseEntity = result;
@@ -284,7 +284,7 @@ mixin ProfitService {
 
      */
     final result = await HttpControl()
-        .get<UserPayAllSum>(ApiProfit.userPayAllSum, data: {"mode": mode});
+        .post<UserPayAllSum>(ApiProfit.userPayAllSum, data: {"mode": mode});
     if (result != null) {
       _userPayALLSum = result;
     }
@@ -748,16 +748,6 @@ mixin ProfitService {
         }
         break;
     }
-
-    // if (data["startTime"] != null) {
-    //   data.remove("startTime");
-    // }
-    // if (data["endTime"] != null) {
-    //   data.remove("endTime");
-    // }
-    // if (data["batchNums"] != null) {
-    //   data.remove("batchNums");
-    // }
 
     data.removeWhere((key, value) => value == "" || value == null);
 

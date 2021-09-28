@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
@@ -372,60 +375,121 @@ mixin PromoteService {
   /// ----------
 
   ///  获取推广管理总数据
+  ///  * [userId] 类型: String, 必填, 用户id
   Future<GetManageAllDataResponseEntity?> getManageAllData({
     required String userId,
   }) async {
     final GetManageAllDataResponseEntity _allData =
         GetManageAllDataResponseEntity();
-    try {
-      await Future.wait([
-        _promoteRepository.getAgentPartnerStatus(),
-        _promoteRepository.getPromoterRelationCityList(userId: userId),
-        _promoteRepository.getPromoterRelationUserInfo(userId: userId),
-        _promoteRepository.getPromoterRelationTagList(userId: userId),
-        _promoteRepository.getPromoterRelationMerchantCount(userId: userId),
-      ]).then((value) {
-        final _status =
-            value[0] as ApiClientResult<GetAgentPartnerStatusResponseData>;
-        final _cityList = value[1]
-            as ApiClientResult<List<GetPromoterRelationCityListResponseData>>;
-        final _userInfo = value[2]
-            as ApiClientResult<GetPromoterRelationUserInfoResponseData>;
-        final _tagList = value[3]
-            as ApiClientResult<List<GetPromoterRelationTagListResponseData>>;
-        final _merchantCount = value[4];
+    // try {
+    //   await Future.wait([
+    //     _promoteRepository.getAgentPartnerStatus(),
+    //     _promoteRepository.getPromoterRelationCityList(userId: userId),
+    //     _promoteRepository.getPromoterRelationUserInfo(userId: userId),
+    //     _promoteRepository.getPromoterRelationTagList(userId: userId),
+    //     _promoteRepository.getPromoterRelationMerchantCount(userId: userId),
+    //   ]).then((value) {
+    //     final _status =
+    //         value[0] as ApiClientResult<GetAgentPartnerStatusResponseData>;
+    //     final _cityList = value[1]
+    //         as ApiClientResult<List<GetPromoterRelationCityListResponseData>>;
+    //     final _userInfo = value[2]
+    //         as ApiClientResult<GetPromoterRelationUserInfoResponseData>;
+    //     final _tagList = value[3]
+    //         as ApiClientResult<List<GetPromoterRelationTagListResponseData>>;
+    //     final _merchantCount = value[4];
+    //
+    //     if (_status.isDataValid) {
+    //       _allData.agentPartnerStatus = _status.data;
+    //     }
+    //     if (_cityList.isDataValid) {
+    //       _allData.promoterRelationCityList = _cityList.data;
+    //     }
+    //     if (_userInfo.isDataValid) {
+    //       _allData.promoterRelationUserInfo = _userInfo.data;
+    //     }
+    //     if (_tagList.isDataValid) {
+    //       _allData.promoterRelationTagList = _tagList.data;
+    //     }
+    //     if (_merchantCount.isDataValid) {
+    //       _allData.promoterRelationMerchantCount =
+    //           (_merchantCount.data ?? 0) as int;
+    //     }
+    //   });
+    //
+    //   return _allData;
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getManageAllData',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-        if (_status.isDataValid) {
-          _allData.agentPartnerStatus = _status.data;
-        }
-        if (_cityList.isDataValid) {
-          _allData.promoterRelationCityList = _cityList.data;
-        }
-        if (_userInfo.isDataValid) {
-          _allData.promoterRelationUserInfo = _userInfo.data;
-        }
-        if (_tagList.isDataValid) {
-          _allData.promoterRelationTagList = _tagList.data;
-        }
-        if (_merchantCount.isDataValid) {
-          _allData.promoterRelationMerchantCount =
-              (_merchantCount.data ?? 0) as int;
-        }
-      });
+    await Future.wait([
+      HttpControl().get<GetAgentPartnerStatusResponseData>(
+        PromoteApi.getAgentPartnerStatus,
+        loading: false,
+      ),
+      HttpControl().get<List<GetPromoterRelationCityListResponseData>>(
+        PromoteApi.getPromoterRelationCityList,
+        data: {"userId": userId},
+        loading: false,
+      ),
+      HttpControl().get<GetPromoterRelationUserInfoResponseData>(
+        PromoteApi.getPromoterRelationUserInfo,
+        data: {"userId": userId},
+        loading: false,
+      ),
+      HttpControl().get<List<GetPromoterRelationTagListResponseData>>(
+        PromoteApi.getPromoterRelationTagList,
+        data: {"userId": userId},
+        loading: false,
+      ),
+      HttpControl().get<ResultInfo>(
+        PromoteApi.getPromoterRelationMerchantCount,
+        data: {"userId": userId},
+        loading: false,
+      ),
+    ]).then((value) {
+      final _status = value[0];
+      final _cityList = value[1];
+      final _userInfo = value[2];
+      final _tagList = value[3];
+      final _merchantCount = value[4] as ResultInfo;
 
-      return _allData;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getManageAllData',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
+      if (_status != null) {
+        _allData.agentPartnerStatus =
+            _status as GetAgentPartnerStatusResponseData;
+      }
+      if (_cityList != null) {
+        _allData.promoterRelationCityList =
+            _cityList as List<GetPromoterRelationCityListResponseData>;
+      }
+      if (_userInfo != null) {
+        _allData.promoterRelationUserInfo =
+            _userInfo as GetPromoterRelationUserInfoResponseData;
+      }
+      if (_tagList != null) {
+        _allData.promoterRelationTagList =
+            _tagList as List<GetPromoterRelationTagListResponseData>;
+      }
 
-    return null;
+      _allData.promoterRelationMerchantCount = _merchantCount.data as int;
+    });
+
+    return _allData;
   }
 
   /// 获取用户推广企业列表 测试: userId:99
+  /// * [userId] 类型: String, 必填, 用户id
+  /// * [skip] 类型: int, 必填, 跳过多少条
+  /// * [limit] 类型: int, 必填, 每页多少条
+  /// * [startDT] 类型: String, 选填, 开始时间20190801
+  /// * [endDT] 类型: String, 选填, 结束时间20190801
+  /// * [merchantCityId] 类型: String, 选填, 城市id
+  /// * [tagCode] 类型: String, 选填, 行业编码
+  /// * [loading] 类型: bool, 选填, 是否显示loading
   Future<List<GetPromoterRelationMerchantListResponseData>?>
       getPromoterRelationMerchantList({
     required String userId,
@@ -435,27 +499,47 @@ mixin PromoteService {
     String? endDT,
     String? merchantCityId,
     String? tagCode,
+    bool loading = false,
   }) async {
-    try {
-      final _result = await _promoteRepository.getPromoterRelationMerchantList(
-        userId: userId,
-        skip: skip,
-        limit: limit,
-        startDT: startDT,
-        endDT: endDT,
-        merchantCityId: merchantCityId,
-        tagCode: tagCode,
-      );
+    // try {
+    //   final _result = await _promoteRepository.getPromoterRelationMerchantList(
+    //     userId: userId,
+    //     skip: skip,
+    //     limit: limit,
+    //     startDT: startDT,
+    //     endDT: endDT,
+    //     merchantCityId: merchantCityId,
+    //     tagCode: tagCode,
+    //   );
+    //
+    //   if (_result.isDataValid) {
+    //     return _result.data;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getPromoterRelationMerchantList',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
 
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getPromoterRelationMerchantList',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    final _result = await HttpControl()
+        .get<List<GetPromoterRelationMerchantListResponseData>>(
+      PromoteApi.getPromoterRelationMerchantList,
+      data: {
+        "userId": userId,
+        "skip": skip,
+        "limit": limit,
+        "startDT": startDT,
+        "endDT": endDT,
+        "merchantCityId": merchantCityId,
+        "tagCode": tagCode,
+      },
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
     }
 
     return null;

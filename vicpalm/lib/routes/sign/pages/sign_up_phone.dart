@@ -1,325 +1,308 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_up_phone_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_up_phone_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/widgets/check_agreement.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/widgets/sign_in_other.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
-import 'package:weclubbing_design/widgets/field/field_theme.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
-///手机注册页面
-@GetXRouteGetPage(name: SignPageKeys.signUpPhone, binding: SignBinding)
-class SignUpPhone extends StatefulWidget {
-  @override
-  _SignInPhoneRegister createState() => _SignInPhoneRegister();
-}
-
-class _SignInPhoneRegister extends State<SignUpPhone> {
-  /// 登录控制器
-  final _signController = Get.find<SignController>();
-
-  String _phone = '';
-  String _code = '';
-  String _password1 = '';
-  String _password2 = '';
-
-  bool nexStep = false;
-
-  final _touchAble = false.obs;
-  final _touchPassWAble = false.obs;
-
-  @override
-  void initState() {
-    super.initState();
-    // _signController.registerOrPassword = false;
-  }
-
-  /// 获取验证码
-  void getMessageCode() {
-    // _signController.getRegisterCaptcha(_phone);
-  }
-
-  /// 下一步
-  void nextStep() {
-    if (_touchAble.value == true) {
-      // _signController.validRegisterCaptcha(_phone, _code);
-    } else {
-      DSToast.show(text: '请填正确写手机和验证码');
-    }
-  }
-
-  /// 提交注册
-  void submitRegister() {
-    if (_touchPassWAble.value == true) {
-      if (_password1 != _password2) {
-        DSToast.show(text: '两次填写密码不一致');
-        return;
-      }
-      // _signController.register(_password1);
-    } else {
-      DSToast.show(text: '请填写账号密码');
-    }
-  }
-
-  /// 返回
-  void back() {
-    Get.back<dynamic>();
-  }
-
-  dynamic changePhone(String v) {
-    _phone = v;
-    if (_phone != '' && _code != '') {
-      _touchAble.value = true;
-    } else {
-      _touchAble.value = false;
-    }
-  }
-
-  dynamic changeCode(String v) {
-    _code = v;
-    if (_phone != '' && _code != '') {
-      _touchAble.value = true;
-    } else {
-      _touchAble.value = false;
-    }
-  }
-
-  dynamic changePassword(String v) {
-    _password1 = v;
-    if (_password1 != '' && _password2 != '') {
-      _touchPassWAble.value = true;
-    } else {
-      _touchPassWAble.value = false;
-    }
-  }
-
-  dynamic changePasswordConfirm(String v) {
-    _password2 = v;
-    if (_password1 != '' && _password2 != '') {
-      _touchPassWAble.value = true;
-    } else {
-      _touchPassWAble.value = false;
-    }
-  }
-
-  /// 跳转协议
-  void agreementPage() {}
+/// 手机注册页面
+@GetXRouteGetPage(name: SignPageKeys.signUpPhone, binding: SignUpPhoneBinding)
+class SignUpPhone extends GetView<SignUpPhoneController> {
+  /// 构造
+  const SignUpPhone({Key? key}) : super(key: key);
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: false,
-        appBar: const DSNavBar(),
-        body: Stack(alignment: Alignment.center, children: [
-          Container(
-            child: Flex(
-              direction: Axis.vertical,
-              children: [
-                Container(
-                  height: (MediaQuery.of(context).size.height - 350) * 0.3,
-                ),
-                Container(
-                  child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Row(children: <Widget>[
-                          Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.only(left: 28, bottom: 32),
-                              child: DSText(
-                                  style: TextStyle(
-                                    color: DSColors.black,
-                                    fontWeight: CustomTheme.fontWeightBold,
-                                    fontSize: CustomTheme.fontSize15,
-                                  ),
-                                  data: "用户注册"),
-                            ),
-                          )
-                        ]),
-                        Obx(() => Offstage(
-                              // offstage: _signController.registerOrPassword,
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 16, right: 16),
-                                child: DSFieldTheme(
-                                  data: DSFieldThemeData(),
-                                  child: DSField(
-                                    value: _phone,
-                                    hint: '请输入手机号码',
-                                    maxLength: 11,
-                                    change: changePhone,
-                                  ),
-                                ),
-                              ),
-                            )),
-                        Obx(() => Offstage(
-                              // offstage: _signController.registerOrPassword,
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: DSFieldTheme(
-                                  data: DSFieldThemeData(),
-                                  child: DSField(
-                                    type: DSFieldType.code,
-                                    // codeClick: getMessageCode,
-                                    value: _code,
-                                    hint: '请输入验证码',
-                                    maxLength: 11,
-                                    change: changeCode,
-                                  ),
-                                ),
-                              ),
-                            )),
-                        Obx(() => Offstage(
-                              // offstage: !_signController.registerOrPassword,
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 16, right: 16),
-                                child: DSFieldTheme(
-                                  data: DSFieldThemeData(),
-                                  child: DSField(
-                                    value: _password1,
-                                    hint: '输入密码',
-                                    maxLength: 11,
-                                    change: changePassword,
-                                  ),
-                                ),
-                              ),
-                            )),
-                        Obx(() => Offstage(
-                              // offstage: !_signController.registerOrPassword,
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: DSFieldTheme(
-                                  data: DSFieldThemeData(),
-                                  child: DSField(
-                                    value: _password2,
-                                    hint: '确认密码',
-                                    maxLength: 11,
-                                    change: changePasswordConfirm,
-                                  ),
-                                ),
-                              ),
-                            )),
-                        Obx(() => Offstage(
-                              // offstage: _signController.registerOrPassword,
-                              child: Row(children: <Widget>[
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 16, right: 16),
-                                    child: Obx(() => DSButtonTheme(
-                                        data: DSButtonThemeData(
-                                          buttonLargeSizeHeight: 48,
-                                          buttonPrimaryTypeBackgroundColor:
-                                              _touchAble.value
-                                                  ? DSColors.blue
-                                                  : DSColors.black9,
-                                          buttonPrimaryTypeColor:
-                                              DSColors.white,
-                                        ),
-                                        child: DSButton(
-                                          onPress: nextStep,
-                                          size: DSButtonSize.large,
-                                          mainAxisSize: MainAxisSize.max,
-                                          type: DSButtonType.primary,
-                                          child: DSText(
-                                              style: TextStyle(
-                                                  color: DSColors.white),
-                                              data: "下一步"),
-                                        ))),
-                                  ),
-                                )
-                              ]),
-                            )),
-                        Obx(() => Offstage(
-                              // offstage: !_signController.registerOrPassword,
-                              child: Row(children: <Widget>[
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 16, right: 16),
-                                    child: Obx(() => DSButtonTheme(
-                                        data: DSButtonThemeData(
-                                          buttonLargeSizeHeight: 48,
-                                          buttonPrimaryTypeBackgroundColor:
-                                              _touchPassWAble.value
-                                                  ? DSColors.blue
-                                                  : DSColors.black9,
-                                          buttonPrimaryTypeColor:
-                                              DSColors.white,
-                                        ),
-                                        child: DSButton(
-                                          onPress: submitRegister,
-                                          size: DSButtonSize.large,
-                                          mainAxisSize: MainAxisSize.max,
-                                          type: DSButtonType.primary,
-                                          child: DSText(
-                                              style: TextStyle(
-                                                  color: DSColors.white),
-                                              data: "注册"),
-                                        ))),
-                                  ),
-                                )
-                              ]),
-                            )),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 16),
-                          child: DSTouchable(
-                            onPress: agreementPage,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                                DSText(
-                                    style: TextStyle(color: DSColors.black),
-                                    data: '注册即代表同意？'),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 8),
-                                  child: DSText(
-                                      style: TextStyle(color: DSColors.blue),
-                                      data: "“用户协议”"),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
+      resizeToAvoidBottomInset: false,
+      appBar: const DSNavBar(titleText: '用户注册'),
+      backgroundColor: CustomTheme.white,
+      body: SafeArea(
+        left: false,
+        top: false,
+        right: false,
+        bottom: true,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(child: _buildContent()),
+              const SignInOther(),
+              const SignFooter(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Row(
+            children: const [
+              DSText(
+                type: DSTextType.title1,
+                data: "用户注册",
+              ),
+            ],
+          ),
+          Obx(
+            () => Offstage(
+              offstage: controller.signUpStep != 1,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: TextField(
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  scrollPadding: EdgeInsets.zero,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    contentPadding: EdgeInsets.symmetric(vertical: 16),
+                    hintText: '请输入手机号码',
+                    enabledBorder: UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.gray, width: 0.5),
+                    ),
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.primary, width: 0.5),
                     ),
                   ),
+                  buildCounter: (
+                    BuildContext context, {
+                    required int currentLength,
+                    required int? maxLength,
+                    required bool isFocused,
+                  }) =>
+                      null,
+                  maxLength: 11,
+                  onChanged: _handlePhoneChange,
                 ),
-              ],
+              ),
             ),
           ),
-          Positioned(
-              bottom: 34,
-              child: Center(
-                child: Column(
-                  children: <Widget>[
-                    DSTouchable(
-                      child: DSText(
-                          style: TextStyle(
-                            color: DSColors.black,
-                            fontSize: CustomTheme.fontSize15,
+          Obx(
+            () {
+              final _textStyle =
+                  CustomTheme.body.copyWith(color: CustomTheme.primary);
+              return Offstage(
+                offstage: controller.signUpStep != 1,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 20),
+                  child: TextField(
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    scrollPadding: EdgeInsets.zero,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      suffixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          DSButton(
+                            disabled: controller.isCountDown,
+                            onPress: _getSignUpPhoneCode,
+                            type: DSButtonType.primary,
+                            plain: true,
+                            children: [
+                              if (!controller.isCountDown)
+                                DSText(data: '获取验证码', style: _textStyle)
+                              else
+                                Container(
+                                  width: 24,
+                                  alignment: Alignment.center,
+                                  child: DSCountdown(
+                                    duration: controller.countDownDuration,
+                                    textStyle: _textStyle,
+                                    onChange: (value) {},
+                                    onFinished: controller.finishCountDown,
+                                  ),
+                                ),
+                            ],
                           ),
-                          data: '其他登录方式'),
+                        ],
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                      hintText: '请输入验证码',
+                      enabledBorder: const UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: CustomTheme.gray, width: 0.5),
+                      ),
+                      focusedBorder: const UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: CustomTheme.primary, width: 0.5),
+                      ),
                     ),
-                    Padding(
-                        padding: const EdgeInsets.only(top: 16),
-                        child: DSText(
-                            style: TextStyle(
-                              color: DSColors.color_858C96,
-                              fontSize: CustomTheme.fontSize10,
-                            ),
-                            data: '©2021 VPALM TECHNOLOGY Co.,Ltd.'))
-                  ],
+                    buildCounter: (
+                      BuildContext context, {
+                      required int currentLength,
+                      required int? maxLength,
+                      required bool isFocused,
+                    }) =>
+                        null,
+                    maxLength: 6,
+                    onChanged: _handlePhoneCodeChange,
+                  ),
                 ),
-              ))
-        ]));
+              );
+            },
+          ),
+          Obx(
+            () => Offstage(
+              offstage: controller.signUpStep != 2,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: TextField(
+                  obscureText: !controller.signUpPasswordVisible,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  scrollPadding: EdgeInsets.zero,
+                  keyboardType: TextInputType.visiblePassword,
+                  decoration: InputDecoration(
+                    suffixIcon: DSTouchable(
+                      onPress: _toggleSignInPasswordVisible,
+                      child: !controller.signUpPasswordVisible
+                          ? const DSIcon(
+                              icon: Icons.visibility_off_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            )
+                          : const DSIcon(
+                              icon: Icons.visibility_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            ),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                    hintText: '请输入账号密码',
+                    enabledBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.gray, width: 0.5),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.primary, width: 0.5),
+                    ),
+                  ),
+                  onChanged: _handlePasswordChange,
+                ),
+              ),
+            ),
+          ),
+          Obx(
+            () => Offstage(
+              offstage: controller.signUpStep != 2,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: TextField(
+                  obscureText: !controller.signUpPassword2Visible,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  scrollPadding: EdgeInsets.zero,
+                  keyboardType: TextInputType.visiblePassword,
+                  decoration: InputDecoration(
+                    suffixIcon: DSTouchable(
+                      onPress: _toggleSignInPassword2Visible,
+                      child: !controller.signUpPassword2Visible
+                          ? const DSIcon(
+                              icon: Icons.visibility_off_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            )
+                          : const DSIcon(
+                              icon: Icons.visibility_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            ),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                    hintText: '请确认账号密码',
+                    enabledBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.gray, width: 0.5),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.primary, width: 0.5),
+                    ),
+                  ),
+                  onChanged: _handlePassword2Change,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Obx(
+            () {
+              String _text = '';
+              bool _disabled = true;
+              if (controller.signUpStep == 1) {
+                _text = '下一步';
+                _disabled = !controller.signUpIsSendPhoneCode ||
+                    controller.signUpPhone.isEmpty ||
+                    controller.signUpPhoneCode.isEmpty;
+              } else {
+                _text = '确定';
+                _disabled = controller.signUpPassword.isEmpty ||
+                    controller.signUpPassword2.isEmpty;
+              }
+              return Container(
+                constraints: const BoxConstraints(maxWidth: 375),
+                child: DSButton(
+                  disabled: _disabled,
+                  onPress: _signUpPhoneStep,
+                  type: DSButtonType.primary,
+                  size: DSButtonSize.large,
+                  mainAxisSize: MainAxisSize.max,
+                  text: _text,
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
+          const SignCheckAgreement(),
+        ],
+      ),
+    );
+  }
+
+  void _toggleSignInPasswordVisible() {
+    controller.signUpPasswordVisible = !controller.signUpPasswordVisible;
+  }
+
+  void _toggleSignInPassword2Visible() {
+    controller.signUpPassword2Visible = !controller.signUpPassword2Visible;
+  }
+
+  void _handlePhoneChange(String v) => controller.signUpPhone = v;
+
+  void _handlePhoneCodeChange(String v) => controller.signUpPhoneCode = v;
+
+  void _handlePasswordChange(String v) => controller.signUpPassword = v;
+
+  void _handlePassword2Change(String v) => controller.signUpPassword2 = v;
+
+  void _getSignUpPhoneCode() {
+    DebounceHelper.debounce('getSignUpPhoneCode', () {
+      controller.getSignUpPhoneCode();
+    }, wait: const Duration(seconds: 1));
+  }
+
+  void _signUpPhoneStep() {
+    DebounceHelper.debounce('signInPhone', () {
+      controller.signUpPhoneStep();
+    }, wait: const Duration(seconds: 1));
   }
 }

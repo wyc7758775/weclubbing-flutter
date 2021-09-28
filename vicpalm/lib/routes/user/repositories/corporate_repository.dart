@@ -22,5 +22,7 @@ abstract class CorporateApis {
   @GET("/remote/merchant/list")
   Future<ApiClientResult<List<CorporateRankResponseEntity>>> getCorporateList({
     @Query("index") required int index,
+    @Query("orderBy") required String orderBy,
+    @Query("limit") required int limit,
   });
 }

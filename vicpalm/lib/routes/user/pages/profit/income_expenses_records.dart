@@ -107,6 +107,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
             totalExpend.value = 0;
           }
         });
+        easyRefreshController!.finishLoad(noMore: false);
       } else {
         pageIndex++;
       }

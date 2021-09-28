@@ -15,7 +15,7 @@ class ApiProfit {
   /// 是否已设置支付密码
   static const String havePin = "/remote/personal/havePin";
 
-  /// 验证有支付密码
+  /// 验证支付密码
   static const String checkPin = "/remote/personal/checkPin";
 
   /// 绑定银行卡

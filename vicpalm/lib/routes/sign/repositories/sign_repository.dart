@@ -22,7 +22,7 @@ abstract class SignApis {
   /// 构造
   factory SignApis(Dio dio) = _SignApis;
 
-  /// 登录请求
+  /// 手机密码登录
   @POST("/remote/login/client")
   Future<ApiClientResult<SignInResponseData>> signInUsernamePassword({
     /// 用户名
@@ -45,7 +45,7 @@ abstract class SignApis {
     @Query("code") required String code,
   });
 
-  /// 微信登录请求
+  /// 微信登录
   @POST("/remote/miniprogram/login")
   Future<ApiClientResult<SignInResponseData>> signInWechat({
     /// 微信appId
@@ -64,22 +64,9 @@ abstract class SignApis {
     @Query("key") required String key,
   });
 
-  /// 微信登录新用户手机绑定
-  @POST("/remote/valid/phone/wechat")
-  Future<ApiClientResult<dynamic>> signInWechatBindPhone({
-    /// 手机号码
-    @Query("phone") required String phone,
-
-    /// 手机验证码
-    @Query("captcha") required String captcha,
-
-    /// 随机数key
-    @Query("key") required String key,
-  });
-
   /// 手机注册
   @POST("/remote/register/client")
-  Future<ApiClientResult<SignInResponseData>> signUp({
+  Future<ApiClientResult<SignInResponseData>> signUpPhonePassword({
     /// 手机号码
     @Query("phone") required String phone,
 
@@ -92,7 +79,7 @@ abstract class SignApis {
     /// 加密key
     @Query("key") required String key,
 
-    /// 加密key
+    /// 密码
     @Query("password") required String password,
   });
 
@@ -106,7 +93,7 @@ abstract class SignApis {
     @Query("key") required String key,
   });
 
-  /// 获取微信手机验证码，用于微信新用户绑定手机
+  /// 获取微信手机绑定验证码，用于微信新用户绑定手机
   @POST("/remote/valid/phone/wechat/captcha/client")
   Future<ApiClientResult<dynamic>> getSignInWechatPhoneCaptcha({
     /// 手机号码
@@ -116,6 +103,19 @@ abstract class SignApis {
     @Query("captcha") required String captcha,
 
     /// 随机数key，对应 [getCaptchaSecret] 中的 key
+    @Query("key") required String key,
+  });
+
+  /// 验证微信手机绑定验证码是否正确
+  @POST("/remote/valid/phone/wechat")
+  Future<ApiClientResult<String>> validSignInWechatPhoneCaptcha({
+    /// 手机号码
+    @Query("phone") required String phone,
+
+    /// 手机验证码
+    @Query("captcha") required String captcha,
+
+    /// 随机数key
     @Query("key") required String key,
   });
 
@@ -143,5 +143,34 @@ abstract class SignApis {
 
     /// 加密key
     @Query("key") required String key,
+  });
+
+  /// 获取手机验证码，用于重置密码
+  @POST("/remote/auth/user/profile/reset/password/captcha/client")
+  Future<ApiClientResult<String>> getSignResetPasswordCaptcha({
+    /// 手机号码
+    @Query("phone") required String phone,
+
+    /// 验证码校验秘钥，需解密，对应调用 [getCaptchaSecret] 返回字符再解密
+    @Query("captcha") required String captcha,
+
+    /// 随机数key，对应 [getCaptchaSecret] 中的 key
+    @Query("key") required String key,
+  });
+
+  /// 重置密码
+  @POST("/remote/auth/user/profile/reset/password")
+  Future<ApiClientResult<String>> signResetPassword({
+    /// 手机号码
+    @Query("phone") required String phone,
+
+    /// 验证码校验秘钥，需解密，对应调用 [getCaptchaSecret] 返回字符再解密
+    @Query("captcha") required String captcha,
+
+    /// 随机数key，对应 [getCaptchaSecret] 中的 key
+    @Query("key") required String key,
+
+    /// 密码
+    @Query("password") required String password,
   });
 }
