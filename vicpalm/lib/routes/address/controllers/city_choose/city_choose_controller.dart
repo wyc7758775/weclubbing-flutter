@@ -16,25 +16,27 @@ class CityChooseController extends GetxController with CityChooseService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getCityChildrenClassification().then((value) {
-      if (value != null) {
-        /// 设置所有的城市数据
-        _allCityDataList(value);
+    Future.delayed(Duration.zero, () {
+      getCityChildrenClassification().then((value) {
+        if (value != null) {
+          /// 设置所有的城市数据
+          _allCityDataList(value);
 
-        /// 预处理数据,取县(区)
-        final temp = handleCityDatas(list: value);
+          /// 预处理数据,取县(区)
+          final temp = handleCityDatas(list: value);
 
-        final tempInt = <int>[];
+          final tempInt = <int>[];
 
-        if (temp != null) {
-          temp.forEach((key, value) {
-            tempInt.add(value.length);
-          });
-          _countyOrAreaMapDataLen(tempInt);
+          if (temp != null) {
+            temp.forEach((key, value) {
+              tempInt.add(value.length);
+            });
+            _countyOrAreaMapDataLen(tempInt);
+          }
+
+          _countyOrAreaMapData(temp);
         }
-
-        _countyOrAreaMapData(temp);
-      }
+      });
     });
   }
 

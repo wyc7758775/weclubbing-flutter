@@ -23,6 +23,22 @@ mixin SignMixinUtil {
       DSToast.show(text: '密码不能为空');
       return false;
     }
+    if (password.length < 6) {
+      DSToast.show(text: '密码至少6位');
+      return false;
+    }
+    return true;
+  }
+
+  /// 填写手机验证码是否正确
+  bool checkPhoneCode(String code) {
+    if (code.isEmpty) {
+      DSToast.show(text: '验证码为空');
+      return false;
+    } else if (!RegExp(r"\d{6}$").hasMatch(code)) {
+      DSToast.show(text: '请输入6位数字验证码');
+      return false;
+    }
     return true;
   }
 }

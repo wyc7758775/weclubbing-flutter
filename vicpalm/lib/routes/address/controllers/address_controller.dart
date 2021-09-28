@@ -42,8 +42,7 @@ class AddressController extends GetxController with AddressService {
   final _customerAddressList = <CustomerAddress>[].obs;
 
   ///取值
-  // ignore: invalid_use_of_protected_member
-  List<CustomerAddress> get customerAddressList => _customerAddressList.value;
+  List<CustomerAddress> get customerAddressList => _customerAddressList;
 
   ///赋值
   set customerAddressList(List<CustomerAddress> list) {

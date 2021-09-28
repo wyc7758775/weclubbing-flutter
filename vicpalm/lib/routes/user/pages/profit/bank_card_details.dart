@@ -108,7 +108,7 @@ class BankCardDetails extends GetView<BankCardController> {
         result: (bool result) {
           controller.unBindBankCard().then((value) {
             DSToast.show(text: "操作成功");
-            Get.back<dynamic>();
+            Get.back<dynamic>(result: true);
           });
         });
   }

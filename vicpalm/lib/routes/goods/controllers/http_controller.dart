@@ -206,11 +206,13 @@ class HttpControl {
         }
       });
     }
-    data.forEach((key, dynamic value) {
-      if (value == null) {
-        data!.remove(key);
-      }
-    });
+    // data.forEach((key, dynamic value) {
+    //   if (value == null) {
+    //     data!.remove(key);
+    //   }
+    // });
+
+    data.removeWhere((key, dynamic value) => value == null || value == "");
 
     late Response response;
 
@@ -243,6 +245,8 @@ class HttpControl {
         errorStr = error.toString();
       }
       onError(msg: errorStr, fail: fail, showTips: showTips);
+
+      hideLoading();
 
       return null;
     }
@@ -279,13 +283,13 @@ class HttpControl {
     if (result) {
       dynamic temp;
       try {
-        if (T is int) {
+        if (<T>[] is List<int>) {
           temp = response.data["data"] as int;
-        } else if (T is double) {
+        } else if (<T>[] is double) {
           temp = response.data["data"] as double;
-        } else if (T is String) {
+        } else if (<T>[] is List<String>) {
           temp = response.data["data"] as String;
-        } else if (T is bool) {
+        } else if (<T>[] is List<bool>) {
           temp = response.data["data"] as bool;
         } else if (<T>[] is List<Map>) {
           temp = Map<String, dynamic>.from(response.data["data"] as Map);
@@ -408,10 +412,11 @@ class HttpControl {
           log("method = ${options.method.toString()}");
           log("url = ${options.uri.toString()}");
           log("headers = ${options.headers}");
+          log("requestTime = ${DateTime.now()}");
           if (options.method.toString() == "GET") {
             log("data = ${options.queryParameters}");
           } else {
-            log("data = ${options.data}");
+            log("data = ${options.queryParameters}");
           }
           return handler.next(options);
         },
@@ -421,6 +426,7 @@ class HttpControl {
         ) {
           log("\n================================= 响应数据开始 =================================");
           log("code = ${response.statusCode}");
+          log("responseTime = ${DateTime.now()}");
           log("data = ${json.encode(response.data)}");
           log("================================= 响应数据结束 =================================\n");
           return handler.next(response);
