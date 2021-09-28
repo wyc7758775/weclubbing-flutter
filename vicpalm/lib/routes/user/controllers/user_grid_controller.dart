@@ -124,7 +124,9 @@ class UserGripController {
       case '运费模板':
         Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage);
         break;
-
+      case '货源广场':
+        Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
+        break;
       case "代理管理":
         Get.toNamed<dynamic>(GoodsManagePageKeys.delegateManageList);
         break;
@@ -369,7 +371,7 @@ class UserGripController {
         text: "货源广场",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('沙雕');
+          _navRoutersPress('货源广场');
         },
       ),
       DSGridItem(
@@ -403,9 +405,9 @@ class UserGripController {
       DSGridItem(
         text: "企业排名",
         icon: DSIcons.photoO,
-        onPress: (){
-      _navRoutersPress("企业排名");
-      },
+        onPress: () {
+          _navRoutersPress("企业排名");
+        },
       ),
       DSGridItem(
         text: "版本更新",

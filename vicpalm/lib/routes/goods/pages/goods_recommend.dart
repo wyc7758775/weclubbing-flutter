@@ -47,12 +47,13 @@ class _GoodsRecommendState extends State<GoodsRecommend>
   /// 刷新
   Future<bool> refresh() async {
     controller.pageIndex = 1;
-    await getData();
+    await controller.getGoodsList();
     return true;
   }
 
   /// 读取数据
   Future<void> getData() async {
+    controller.pageIndex++;
     await controller.getGoodsList();
   }
 
@@ -152,6 +153,9 @@ class _GoodsRecommendState extends State<GoodsRecommend>
                     text: item.name,
                   );
                 }).toList(),
+                onTap: (i) {
+                  controller.tabIndex = i;
+                },
               ),
             ),
             const SizedBox(

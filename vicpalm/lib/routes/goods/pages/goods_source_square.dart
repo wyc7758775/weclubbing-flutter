@@ -18,7 +18,7 @@ import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart'
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
-///
+///  货源广场
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsSourceSquare, binding: GoodsSourceSquareBinding)
 class GoodsSourceSquare extends StatefulWidget {

@@ -129,8 +129,8 @@ mixin ShoppingCartService {
     }
     return data;
      */
-    final _result =
-        await HttpControl().get<ResultInfo>(GoodsApi.shoppingCartCount);
+    final _result = await HttpControl()
+        .get<ResultInfo>(GoodsApi.shoppingCartCount, loading: false);
     return _result?.data.toString() ?? "";
   }
 }
