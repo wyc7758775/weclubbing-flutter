@@ -154,7 +154,6 @@ class _GoodsRecommendState extends State<GoodsRecommend>
                   );
                 }).toList(),
                 onTap: (i) {
-                  print(i);
                   controller.tabIndex = i;
                 },
               ),

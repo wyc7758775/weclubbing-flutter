@@ -14,6 +14,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///货源广场引导页
 class GoodsSourceGuide extends GetView<GoodsSourceDetailsController> {
+  ///
+  const GoodsSourceGuide({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
