@@ -92,7 +92,7 @@ class GoodsRecommendController extends GetxController
       sortIndex: sortIndex,
       keyword: '',
       tabListCode: tabList[tabIndex].code,
-      pageIndex: tabIndex.toString(),
+      pageIndex: pageIndex.toString(),
       pageLimit: '10',
     );
 
