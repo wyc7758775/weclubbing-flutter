@@ -1,7 +1,9 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/api_urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
@@ -24,11 +26,14 @@ mixin SignService {
   }) async {
     ApiClientResult<SignInResponseData>? _result;
     try {
-      _result = await _signRepository.signInUsernamePassword(
-        username: username,
-        password: password,
-        loginType: loginType,
-        key: encryptedSalt16,
+      _result = await ApiClient().postResult(
+        path: SignApiUrls.signInUsernamePassword,
+        query: <String, String>{
+          'username': username,
+          'password': password,
+          'loginType': loginType,
+          'key': encryptedSalt16,
+        },
       );
       // 有效判断
       if (_result.isDataValid &&
@@ -52,6 +57,36 @@ mixin SignService {
       code: _result?.resultCode,
       message: _result?.message ?? '登录失败',
     );
+    // ApiClientResult<SignInResponseData>? _result;
+    // try {
+    //   _result = await _signRepository.signInUsernamePassword(
+    //     username: username,
+    //     password: password,
+    //     loginType: loginType,
+    //     key: encryptedSalt16,
+    //   );
+    //   // 有效判断
+    //   if (_result.isDataValid &&
+    //       _result.data!.id != null &&
+    //       _result.data!.salt != null &&
+    //       _result.data!.principal != null) {
+    //     return DC<SignInResponseData>.data(
+    //       data: _result.data!,
+    //       code: _result.resultCode,
+    //       message: _result.message,
+    //     );
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'signInUsernamePassword',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
+    // return DC<SignInResponseData>.error(
+    //   code: _result?.resultCode,
+    //   message: _result?.message ?? '登录失败',
+    // );
   }
 
   /// 获取微信openId

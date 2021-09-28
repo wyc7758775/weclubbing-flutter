@@ -12,12 +12,20 @@ final Map<String, String> enUSLocaleMap = {
   'language': 'Language',
   'theme': 'Theme',
   'go_to_sign_in': 'SignIn',
+  'loading': 'Loading',
 
   /// api 错误消息
-  'request_bad_network_Error': 'Bad Network Error',
-  'response_internal_server_error': 'Internal Server Error',
-  'response_unauthorized_error': 'Unauthorized Error',
+  'api_client_error': 'Request Error',
+  'bad_network_error': 'Bad Network Error',
+  'internal_server_error': 'Internal Server Error',
+  'unauthorized_error': 'Unauthorized Error',
   'unknown_error': 'Unknown Error',
+  'json_decode_error': 'Data Error',
+  'connect_timeout_error': 'Connect Timeout Error',
+  'send_timeout_error': 'Send Timeout Error',
+  'receive_timeout_error': 'Receive Timeout Error',
+  'response_error': 'Response Error',
+  'cancel_error': 'Cancel Error',
 
   // ...designWidgetsEnUSLocaleMap,
   ...appEnUSLocaleMap,
