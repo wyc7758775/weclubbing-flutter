@@ -8,7 +8,8 @@ class UserInfoController extends GetxController {
   UserInfoController();
 
   final age = DateTime.now().toString().obs;
-  final sex = "男".obs;
+  final nickName = "".obs;
+  final sex = "".obs;
   final imageUrl = "".obs;
   final image = AssetEntity(id: "0", typeInt: 0, width: 0, height: 0).obs;
 

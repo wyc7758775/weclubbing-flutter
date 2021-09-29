@@ -1,23 +1,28 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+
+
 @GetXRouteGetPage(name: SettingPageKeys.nickName)
+
 class NickChangePage extends GetView<dynamic> {
 
   // NickChangePage({Key? key,required this.dic}) : super(key: key);
   // final Map<String, String> dic ;
-
+  final PublicCallback tapOnSaveButton = Get.arguments as PublicCallback;
   Map<String, dynamic> dic = Get.parameters;
   static const list = ['','确认'];
  static final GlobalKey tfKey = GlobalKey();
-
+  final nickName = "".obs;
 
   @override
   Widget build(BuildContext context) {
+    nickName(this.dic["name"] as String);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar:const  DSNavBar(title: Text("修改昵称",
@@ -76,8 +81,10 @@ class NickChangePage extends GetView<dynamic> {
                         height: 40,
                         child: ElevatedButton(
                           // color: Colors.blue,
-                            onPressed: () =>
-                                Navigator.pop(context, "我是返回值"),
+                            onPressed: () {
+                              tapOnSaveButton({"nickName":nickName.value});
+                              // Navigator.pop(context, "我是返回值");
+                            },
                             child: Text(list[index],
                                 style: const TextStyle(
                                     color: Colors.white, fontSize: 14.0)),
@@ -120,11 +127,16 @@ class NickChangePage extends GetView<dynamic> {
                                 key: tfKey ,
                                 height:60,
                                 child: TextField(
-                                    onChanged: (String text) => {print(text),tapAction(index, context)},
+                                    onChanged: (String text) => {
+                                      print(text),
+                                      tapAction(index, context),
+                                      nickName(text)
+
+                                    },
                                     // key: tfKey ,
                                     // maxLength:12,
                                     decoration: InputDecoration(
-                                      hintText: this.dic["name"] as String,
+                                      hintText: nickName.value,
                                       border: OutlineInputBorder(
                                           borderRadius: BorderRadius.circular(5.0),
                                           borderSide: BorderSide.none),

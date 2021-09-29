@@ -85,95 +85,107 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
             // Expanded(
             //
             //   child:
-            EasyRefresh(
-              onRefresh: () async {
-                _memberCardDetailsController.getMemberCardDetailsAction(userCode: userInfo.code.toString(),vipStoreCode: model.vipStoreCode.toString());
-              },
-              // onLoad: () async {
-              //   // pageIndex = pageIndex + 1;
-              //   // getDataFromService();
-              // },
-              child: ListView.separated(
-
-                  padding: const EdgeInsets.only(left: 12, right: 12,top: 2),
-                  itemCount: 5,
-                  separatorBuilder: (context, index) {
-                    return Container(
-                      color: index==0? Colors.transparent:const Color(0xffeeeeee),
-                      height: index==0?50:1,
-                    );
+            Column(
+              children: [
+                MemberCardDetailsHeader(
+                  index: 0,
+                  onTapItem: (dynamic v) {
+                    print(v);
+                    Get.toNamed<dynamic>(
+                        MemberCardManagerKeys.recordListPage,
+                        parameters: {"title": v as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString()});
                   },
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () {
+                  model: _memberCardDetailsController.memberCardDetailsEntity.value,
+                ),
+
+                Expanded(
+                child: EasyRefresh(
+                  // onRefresh: () async {
+                  //   _memberCardDetailsController.getMemberCardDetailsAction(userCode: userInfo.code.toString(),vipStoreCode: model.vipStoreCode.toString());
+                  // },
+                  // onLoad: () async {
+                  //   // pageIndex = pageIndex + 1;
+                  //   // getDataFromService();
+                  // },
+                  child: ListView.separated(
+                      physics: const NeverScrollableScrollPhysics(),
+                      padding: const EdgeInsets.only(left: 12, right: 12,top: 2),
+                      itemCount: 5,
+                      separatorBuilder: (context, index) {
+                        return Container(
+                          color: index==0? Colors.transparent:const Color(0xffeeeeee),
+                          height: index==0?50:1,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () {
 //                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
 
-                        // index == 1 ?  Get.toNamed<dynamic>(
-                        //     MemberCardManagerKeys.ticketListPage):print("object");
+                              // index == 1 ?  Get.toNamed<dynamic>(
+                              //     MemberCardManagerKeys.ticketListPage):print("object");
 
-index==0||index==3?print(""):
-                        index == 1 ?
-                        Get.toNamed<dynamic>(
-                            MemberCardManagerKeys.ticketListPage,
-                            parameters: {"title": list[index] as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString(),"select":"false"},arguments: (dynamic v) {})
-                            : Get.toNamed<dynamic>(
-                            MemberCardManagerKeys.rechargePage,
-                            parameters: {"title": list[index] as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString()});
-
-                      },
-                      child: index > 3
-                          ? SizedBox()
-                          :
-                      index == 0
-                          ?
-                      // Obx((){return
-                        MemberCardDetailsHeader(
-                          index: index,
-                          onTapItem: (dynamic v) {
-                            print(v);
-                            Get.toNamed<dynamic>(
-                                MemberCardManagerKeys.recordListPage,
-                                parameters: {"title": v as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString()});
-                          },
-                          model: _memberCardDetailsController.memberCardDetailsEntity.value,
-                        )
-                      // ;
-                      // })
-
-
-                          :
-
-                        MemberCardDetailsCell(
-                          index: index,
-                          title: list[index],
-                          onTapItem: (dynamic v) {
-                            print(v);
-                            // index == 1 ?
-                           //  Get.toNamed<dynamic>(
-                           //      MemberCardManagerKeys.ticketListPage,
-                           //      parameters: {"title": v as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString(),"select":"false"},arguments: (dynamic v) {})
-                           // : Get.toNamed<dynamic>(
-                           //      MemberCardManagerKeys.rechargePage,
-                           //      parameters: {"title": v as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString()});
-
-                          },
-                        ),
-
-                    ); //layoutCell(context,index);
-                  }),
+                              index == 0 || index == 3
+                                  ? print("")
+                                  : index == 1
+                                      ? Get.toNamed<dynamic>(
+                                          MemberCardManagerKeys.ticketListPage,
+                                          parameters: {
+                                            "title": list[index] as String,
+                                            "storeCode":
+                                                _memberCardDetailsController
+                                                    .memberCardDetailsEntity
+                                                    .value
+                                                    .storeCode
+                                                    .toString(),
+                                            "select": "false"
+                                          },
+                                          arguments: (dynamic v) {})
+                                      : Get.toNamed<dynamic>(
+                                          MemberCardManagerKeys.rechargePage,
+                                          parameters: {
+                                              "title": list[index] as String,
+                                              "storeCode":
+                                                  _memberCardDetailsController
+                                                      .memberCardDetailsEntity
+                                                      .value
+                                                      .storeCode
+                                                      .toString()
+                                            });
+                            },
+                            child: index > 3
+                                ? SizedBox()
+                                : index == 0
+                                    ? SizedBox()
+                                    : MemberCardDetailsCell(
+                                        index: index,
+                                        title: list[index],
+                                        onTapItem: (dynamic v) {
+                                          print(v);
+                                          // index == 1 ?
+                                          //  Get.toNamed<dynamic>(
+                                          //      MemberCardManagerKeys.ticketListPage,
+                                          //      parameters: {"title": v as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString(),"select":"false"},arguments: (dynamic v) {})
+                                          // : Get.toNamed<dynamic>(
+                                          //      MemberCardManagerKeys.rechargePage,
+                                          //      parameters: {"title": v as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString()});
+                                        },
+                                      ),
+                          ); //layoutCell(context,index);
+                        }),
+                  ),
+                )
+              ],
             ),
             // )
-          )
-      );
-    })
-      ;
+          ));
+    });
 
     //   ],
     //
     //
     //
     // ),
-
 
     // );
   }
