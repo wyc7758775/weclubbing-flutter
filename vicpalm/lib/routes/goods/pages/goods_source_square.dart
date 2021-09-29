@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_square_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
@@ -69,9 +68,6 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "企业货源广场",
-      onWillPop: () {
-        print("aa");
-      },
       action: [
         DSTouchable(
           onPress: () {},
@@ -167,10 +163,9 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
               child: Row(
                 children: [
                   Expanded(
-                    child: Image.network(
-                      CardCommon.longImage,
+                    child: DSImage.asset(
+                      'assets/images/ground/plaza_banner.png',
                       height: 100,
-                      fit: BoxFit.cover,
                     ),
                   ),
                 ],
@@ -178,60 +173,10 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
             ),
             SizedBox(
               height: 35,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.all_inbox_outlined,
-                        size: 15,
-                        color: DSColors.black9,
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      DSText(
-                        data: "发现好货/精准推荐",
-                        style: TextStyle(fontSize: 8, color: DSColors.black9),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.shield_outlined,
-                        size: 15,
-                        color: DSColors.black9,
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      DSText(
-                        data: "品质精选/优质保证",
-                        style: TextStyle(fontSize: 8, color: DSColors.black9),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.show_chart,
-                        size: 15,
-                        color: DSColors.black9,
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      DSText(
-                        data: "收益满满/代理赚钱",
-                        style: TextStyle(fontSize: 8, color: DSColors.black9),
-                      ),
-                    ],
-                  ),
-                ],
+              child: DSImage.asset(
+                'assets/images/ground/plaza_text@1x.png',
               ),
-            )
+            ),
           ],
         ),
       ),

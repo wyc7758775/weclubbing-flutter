@@ -16,7 +16,7 @@ class CorporateRepository extends _CorporateApis {
 @RestApi()
 abstract class CorporateApis {
   ///构造
-  //factory CorporateApis(Dio dio) = _CorporateApis;
+  factory CorporateApis(Dio dio) = _CorporateApis;
 
   ///获取企业列表
   @GET("/remote/merchant/list")

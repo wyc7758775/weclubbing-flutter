@@ -20,8 +20,6 @@ mixin GoodsSourceSquareService {
   ///用户控制器
   final _userController = Get.find<UserController>();
 
-  // final _goodsSourceSquareRepository = GoodsSourceSquareRepository();
-
   ///获取货源广场数据
   /// 参数statuses,tagCodes需传json
   Future<GoodsSourceSquareData> getGoodsSpecList({
@@ -35,128 +33,6 @@ mixin GoodsSourceSquareService {
     required String keyword,
     required String statuses,
   }) async {
-    // late GoodsSourceSquareData _goodSourceSquare;
-    // //判读分店则传总店商家code  仅显示总店的货源
-    // if (_userController.merchantInfo.merchantType == 'branchStore') {
-    //   try {
-    //     late ApiClientResult<GoodsSourceSquareData> _result;
-    //     if (tagCodes != '' && keyword != '') {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //         keyword: keyword,
-    //         tagCodes: tagCodes,
-    //         storeCode: _userController.userInfo.mainStoreCode,
-    //       );
-    //     } else if (keyword != '') {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //         keyword: keyword,
-    //         storeCode: _userController.userInfo.mainStoreCode,
-    //       );
-    //     } else if (tagCodes != '') {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //         tagCodes: tagCodes,
-    //         storeCode: _userController.userInfo.mainStoreCode,
-    //       );
-    //     } else {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //         storeCode: _userController.userInfo.mainStoreCode,
-    //       );
-    //     }
-    //     if (_result.result && _result.data != null) {
-    //       _goodSourceSquare = _result.data!;
-    //     } else {
-    //       _goodSourceSquare = GoodsSourceSquareData();
-    //     }
-    //   } catch (e) {
-    //     e.printError();
-    //   }
-    // } else {
-    //   try {
-    //     late ApiClientResult<GoodsSourceSquareData> _result;
-    //     if (tagCodes != '' && keyword != '') {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //         keyword: keyword,
-    //         tagCodes: tagCodes,
-    //       );
-    //     } else if (keyword != '') {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //         keyword: keyword,
-    //       );
-    //     } else if (tagCodes != '') {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //         tagCodes: tagCodes,
-    //       );
-    //     } else {
-    //       _result = await _goodsSourceSquareRepository.getGoodsSpecList(
-    //         pageIndex: pageIndex,
-    //         pageLimit: pageLimit,
-    //         statuses: statuses,
-    //         hidden: hidden,
-    //         excludedTypeCodes: excludedTypeCodes,
-    //         sortType: sortType,
-    //         sortOrder: sortOrder,
-    //       );
-    //     }
-    //     if (_result.result && _result.data != null) {
-    //       _goodSourceSquare = _result.data!;
-    //     } else {
-    //       _goodSourceSquare = GoodsSourceSquareData();
-    //     }
-    //   } catch (e) {
-    //     e.printError();
-    //   }
-    // }
-    //
-    // return _goodSourceSquare;
-
     var map = <String, dynamic>{};
     //判读分店则传总店商家code  仅显示总店的货源
     if (_userController.merchantInfo.merchantType != 'branchStore') {
@@ -192,8 +68,6 @@ mixin GoodsSourceSquareService {
   Future<GoodsSourceEntity?> getProductInfo(String productCode) async {
     GoodsSourceEntity? _goodsSourceEntity;
     try {
-      // final _result =
-      //     await _goodsSourceSquareRepository.getProductInfo(productCode);
       final _result = await HttpControl().get<GoodsSourceEntity>(
           GoodsApi.productInfo,
           data: {'productCode': productCode});
@@ -210,18 +84,6 @@ mixin GoodsSourceSquareService {
 
   ///获取货源销售情况
   Future<ParamsEntity> getParams(String productCode) async {
-    // late ParamsEntity _paramsEntity;
-    // try {
-    //   final _result = await _goodsSourceSquareRepository.getParams(productCode);
-    //   if (_result.result && _result.data != null) {
-    //     _paramsEntity = _result.data!;
-    //   } else {
-    //     _paramsEntity = ParamsEntity();
-    //   }
-    // } catch (e) {
-    //   Logger().debug(e);
-    // }
-    // return _paramsEntity;
     final _result = await HttpControl()
         .get<ParamsEntity>(GoodsApi.params, data: {'productCode': productCode});
     return _result ?? ParamsEntity();
@@ -252,20 +114,6 @@ mixin GoodsSourceSquareService {
         return false;
       }
     }
-
-    // late ApiClientResult<dynamic> _result;
-    // try {
-    //   _result = await _goodsSourceSquareRepository.agentSupply(
-    //       agentCode, productCode);
-    //   if (_result.result == false) {
-    //     DSToast.show(text: _result.message);
-    //   }
-    // } catch (e) {
-    //   e.printError();
-    //   return false;
-    // }
-    // return _result.result;
-
     var data = <String, dynamic>{
       'agentCode': agentCode,
       'productCode': productCode
@@ -295,17 +143,6 @@ mixin GoodsSourceSquareService {
         return false;
       }
     }
-    // late ApiClientResult<dynamic> _result;
-    // try {
-    //   _result = await _goodsSourceSquareRepository.agentTheShop(storeCode);
-    //   if (_result.result == false) {
-    //     DSToast.show(text: _result.message);
-    //   }
-    // } catch (e) {
-    //   e.printError();
-    // }
-    // return _result.result;
-
     final _result = await HttpControl().post<ResultInfo>(GoodsApi.agentTheShop,
         data: {'storeCode': storeCode});
     return _result?.result ?? false;
