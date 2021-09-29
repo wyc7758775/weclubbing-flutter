@@ -71,8 +71,11 @@ mixin GoodsSourceSquareService {
     }
     // 去除空值
     map.removeWhere((key, dynamic value) => value == null);
-    final _result = await HttpControl()
-        .get<GoodsSourceSquareData>(GoodsApi.goodsSpecList, data: map);
+    // 没有关键字时loading 关键字搜索时静默
+    final _result = await HttpControl().get<GoodsSourceSquareData>(
+        GoodsApi.goodsSpecList,
+        data: map,
+        loading: map['keyword'] == '' ? true : false);
     return _result ?? GoodsSourceSquareData();
   }
 

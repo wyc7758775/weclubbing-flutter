@@ -59,4 +59,7 @@ class ApiProfit {
 
   ///  城市排行列表
   static const String rankings = "/remote/merchant/list";
+
+  ///  标签树
+  static const String tagTree = "/remote/task/tag/tree";
 }
