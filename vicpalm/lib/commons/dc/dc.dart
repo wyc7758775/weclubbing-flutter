@@ -1,74 +1,69 @@
-/// 数据通道
-class DC<Error, Data> {
+/// 错误
+class DCResult<Data> implements Exception {
   /// 构造
-  DC({this.error, this.data});
+  const DCResult({
+    this.success = false,
+    this.code,
+    this.message,
+    this.data,
+  });
 
-  /// 错误
-  Error? error;
+  /// 是否成功
+  final bool success;
+
+  /// 错误代码
+  final String? code;
+
+  /// 错误信息
+  final String? message;
 
   /// 数据
-  Data? data;
+  final Data? data;
+
+  /// 序列化为字符串
+  @override
+  String toString() {
+    return "Exception: code($code) message($message) data($data)";
+  }
+}
+
+/// 数据通道
+class DC<Data> {
+  /// 构造
+  DC({this.result});
+
+  /// 数据
+  DCResult<Data>? result;
 
   /// 是否出错
-  bool get hasError => error != null;
+  bool get success => result != null && result!.success;
 
   /// 是否包含数据
-  bool get hasData => data != null;
+  bool get hasData => result != null && result!.data != null;
+
+  /// 是否验证通过
+  bool get isValid => success && hasData;
 
   /// 返回错误
-  factory DC.error(Error error) {
-    return DC<Error, Data>(
-      error: error,
+  factory DC.error({String? code, String? message}) {
+    return DC<Data>(
+      result: DCResult<Data>(
+        success: false,
+        code: code,
+        message: message,
+      ),
     );
   }
 
   /// 返回数据
-  factory DC.data(Data data) {
-    return DC<Error, Data>(
-      data: data,
+  factory DC.data({required Data data, String? code, String? message}) {
+    return DC<Data>(
+      result: DCResult<Data>(
+        success: true,
+        data: data,
+        code: code,
+        message: message,
+      ),
     );
-  }
-
-  /// 向前返回（错误，数据）
-  factory DC.forward(DC<Error, Data> _dc, Data data) {
-    // 出错返回
-    if (_dc.hasError) {
-      return DC.error(_dc.error as Error);
-    }
-    // 返回
-    return DC.data(data);
-  }
-
-  /// 提取
-  Future<Data?> pickAsync() async {
-    // 出错返回
-    if (hasError) {
-      throw error!;
-    }
-    // 返回
-    if (hasData) {
-      return data!;
-    }
-  }
-
-  /// 提取
-  void pick({
-    Function(Error error)? onError,
-    Function(Data data)? onData,
-  }) {
-    // 出错返回
-    if (hasError) {
-      if (onError != null && error != null) {
-        onError(error as Error);
-      }
-      return;
-    }
-    // 返回
-    if (hasData) {
-      if (onData != null) {
-        onData(data as Data);
-      }
-      return;
-    }
   }
 }

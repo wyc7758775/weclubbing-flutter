@@ -23,10 +23,10 @@ class UserController extends GetxController with UserService {
   void onInit() {
     super.onInit();
     if (_signController.isSignIn && userInfo.id != null) {
-      _currentMercChantInfo(userInfo.merchants?[0]);
-      getCheckInSt(
-          checkInET: userInfo.merchants?[0].checkInET,
-          CheckInSt: userInfo.merchants?[0].checkInST);
+      // _currentMercChantInfo(userInfo.merchants?[0]);
+      // getCheckInSt(
+      //     checkInET: userInfo.merchants?[0].checkInET,
+      //     CheckInSt: userInfo.merchants?[0].checkInST);
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserMoney();
@@ -232,9 +232,9 @@ class UserController extends GetxController with UserService {
 
     String finalText = '${timerTypeText}xxx年x月x日';
     final int? noEmptyTime = checkInET ?? CheckInSt;
-    final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
-    finalText =
-        '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
+    // final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+    // finalText =
+    //     '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
     _checkInETTime(finalText);
   }
 
@@ -302,8 +302,11 @@ class UserController extends GetxController with UserService {
 
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
-    final _result = await getSettlementSum();
-    _settlementEntity(_result);
+    Future.delayed(Duration.zero, () {
+      getSettlementSum().then((value) {
+        _settlementEntity(value);
+      });
+    });
   }
 
   /// 用户 id

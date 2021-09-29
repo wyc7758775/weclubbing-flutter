@@ -35,11 +35,31 @@ mixin AppService {
 
   /// 根据salt16自动生成加密控制器
   encrypt.Encrypter get salt16Encryptor {
-    return encrypt.Encrypter(encrypt.AES(
-      encrypt.Key.fromUtf8(salt16),
-      mode: encrypt.AESMode.cbc,
-      // padding: 'PKCS7',
-    ));
+    return encrypt.Encrypter(
+      encrypt.AES(
+        encrypt.Key.fromUtf8(salt16),
+        mode: encrypt.AESMode.cbc,
+        // padding: 'PKCS7',
+      ),
+    );
+  }
+
+  /// 根据salt16自动生成加密 IV
+  encrypt.IV get salt16EncryptIV {
+    return encrypt.IV.fromUtf8(salt16);
+  }
+
+  /// 根据salt16加密
+  String salt16EncryptorEncrypt(String v) {
+    return salt16Encryptor.encrypt(v, iv: salt16EncryptIV).base64;
+  }
+
+  /// 根据salt16解密
+  String salt16EncryptorDecrypt(String v) {
+    return salt16Encryptor.decrypt(
+      encrypt.Encrypted.fromBase64(v),
+      iv: salt16EncryptIV,
+    );
   }
 
   /// 公钥 modulus exponent
@@ -59,6 +79,9 @@ mixin AppService {
     }
     return null;
   }
+
+  /// 根据rsa加密后的salt16
+  String? get rsaEncryptedSalt16 => computedRSAPublicKey?.encrypt(salt16);
 
   /// 配置
   GetConfigResponseData get config => _config.value;

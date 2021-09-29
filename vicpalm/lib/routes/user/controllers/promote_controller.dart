@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_qualification_and_identity_certification_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
@@ -60,8 +60,10 @@ class PromoteController extends GetxController with PromoteService {
     // // getCertification();
     // // getManageAllDatas();
     // await getData(isRefresh: true);
-    incomeRequest();
-    manageRequest();
+    Future.delayed(Duration.zero, () {
+      incomeRequest();
+      manageRequest();
+    });
   }
 
   /// 收益提现请求数据
@@ -105,16 +107,14 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 认证数据
-  final _certification =
-      GetQualificationAndIdentityCertificationResponseEntity().obs;
+  final _certification = QualificationAndIdentityCertificationEntity().obs;
 
   /// 获取认证数据
-  GetQualificationAndIdentityCertificationResponseEntity get certification =>
+  QualificationAndIdentityCertificationEntity get certification =>
       _certification.value;
 
   /// 设置认证数据
-  set certification(
-      GetQualificationAndIdentityCertificationResponseEntity value) {
+  set certification(QualificationAndIdentityCertificationEntity value) {
     _certification(value);
   }
 
@@ -265,18 +265,23 @@ class PromoteController extends GetxController with PromoteService {
 
   /// 获取用户金额
   Future<void> getSettlementSums() async {
-    try {
-      final result = await getSettlementSum();
+    // try {
+    //   final result = await getSettlementSum();
+    //
+    //   if (result != null) {
+    //     _settlementSum(result);
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getSettlementSums',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
+    final result = await getSettlementSum();
 
-      if (result != null) {
-        _settlementSum(result);
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getSettlementSums',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    if (result != null) {
+      _settlementSum(result);
     }
   }
 

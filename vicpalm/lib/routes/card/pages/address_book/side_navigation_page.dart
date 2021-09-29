@@ -57,7 +57,7 @@ class _SideNavigationPageState extends State<SideNavigationPage> {
               left: 12,
               right: 12,
             ),
-            child: const SideNavigationItemPage(),
+            child: SideNavigationItemPage(),
           );
         },
       ),
@@ -79,7 +79,7 @@ class _SideNavigationPageState extends State<SideNavigationPage> {
       child: ListView.builder(
         itemCount: _addressBookController.collectionList.length,
         itemBuilder: (BuildContext context, int index) {
-          return const SideNavigationItemPage();
+          return SideNavigationItemPage();
         },
       ),
     );

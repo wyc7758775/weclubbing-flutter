@@ -1,12 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_chatroom_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_recommend_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_video_plaza_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
@@ -252,6 +255,10 @@ class _HomeTabPageState extends State<HomeTabPage>
                   height: 40,
                 ),
                 text: '标杆企业',
+                onPress: () {
+                  Get.toNamed<dynamic>(
+                      CompanyPageKeys.benchmarkingBusinessPage);
+                },
               ),
               DSGridItem(
                 iconWidget: DSImage.asset(
@@ -260,6 +267,9 @@ class _HomeTabPageState extends State<HomeTabPage>
                   height: 40,
                 ),
                 text: '掌创推荐',
+                onPress: () {
+                  Get.toNamed<dynamic>(GoodsPageKeys.goodsRecommend);
+                },
               ),
               DSGridItem(
                 iconWidget: DSImage.asset(
@@ -276,6 +286,9 @@ class _HomeTabPageState extends State<HomeTabPage>
                   height: 40,
                 ),
                 text: '企业排名',
+                onPress: () {
+                  Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
+                },
               ),
             ],
           ),

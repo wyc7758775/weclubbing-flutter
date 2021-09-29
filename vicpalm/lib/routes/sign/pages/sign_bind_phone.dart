@@ -1,134 +1,192 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_bind_phone_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_bind_phone_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
-import 'package:weclubbing_design/widgets/field/field_theme.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
-///新用户绑定手机页面
-@GetXRouteGetPage(name: SignPageKeys.signBindPhone, binding: SignBinding)
-class SignBindPhone extends GetView<SignController> {
-  /// 登录控制器
-  final _signController = Get.find<SignController>();
-
-  /// 用户控制器
-  /// final _userController = Get.find<UserController>();
-
-  String _phone = '';
-  String _code = '';
-
-  /// 绑定手机
-  void bindingPhone() {
-    if (!_signController.isSignIn) {
-      _signController.signBindingPhone(
-        _phone,
-        _code,
-      );
-    } else {
-      Get.toNamed<dynamic>(UserPageKeys.user);
-    }
-  }
-
-  /// 获取验证码
-  void getMessageCode() {
-    _signController.getCaptcha(_phone);
-  }
-
-  /// 返回
-  void back() {
-    Get.back<dynamic>();
-  }
+/// 新用户绑定手机页面
+@GetXRouteGetPage(
+  name: SignPageKeys.signBindPhone,
+  binding: SignBindPhoneBinding,
+)
+class SignBindPhone extends GetView<SignBindPhoneController> {
+  /// 构造
+  const SignBindPhone({Key? key}) : super(key: key);
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        resizeToAvoidBottomInset: false,
-        appBar: DSNavBar(
-          title: DSText(
-            data: '手机绑定',
-            type: DSTextType.title1,
-            style: TextStyle(color: DSColors.black),
+      resizeToAvoidBottomInset: false,
+      appBar: const DSNavBar(titleText: '绑定手机'),
+      backgroundColor: CustomTheme.white,
+      body: SafeArea(
+        left: false,
+        top: false,
+        right: false,
+        bottom: true,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(child: _buildContent()),
+              const SignFooter(),
+            ],
           ),
         ),
-        body: Stack(alignment: Alignment.center, children: [
-          Container(
-            child: Flex(
-              direction: Axis.vertical,
-              children: [
-                Expanded(
-                  flex: 1,
-                  child: Container(),
+      ),
+    );
+  }
+
+  Widget _buildContent() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Row(
+            children: const [
+              DSText(
+                type: DSTextType.title1,
+                data: "绑定手机",
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: TextField(
+              autocorrect: false,
+              enableSuggestions: false,
+              scrollPadding: EdgeInsets.zero,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                contentPadding: EdgeInsets.symmetric(vertical: 16),
+                hintText: '请输入手机号码',
+                enabledBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
                 ),
-                Expanded(
-                  flex: 4,
-                  child: Container(
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: DSFieldTheme(
-                              data: DSFieldThemeData(),
-                              child: DSField(
-                                value: _phone,
-                                hint: '请输入手机号码',
-                                maxLength: 11,
-                                change: (v) => _phone = v,
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: DSFieldTheme(
-                              data: DSFieldThemeData(),
-                              child: DSField(
-                                type: DSFieldType.code,
-                                // codeClick:getMessageCode,
-                                value: _code,
-                                hint: '请输入验证码',
-                                maxLength: 11,
-                                change: (v) => _code = v,
-                              ),
-                            ),
-                          ),
-                          Row(children: <Widget>[
-                            Expanded(
-                                child: Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 20, left: 16, right: 16),
-                              child: DSButton(
-                                onPress: bindingPhone,
-                                size: DSButtonSize.large,
-                                mainAxisSize: MainAxisSize.max,
-                                type: DSButtonType.primary,
-                                child: DSText(
-                                  data: '确定',
-                                  type: DSTextType.title1,
-                                  style: TextStyle(color: DSColors.white),
-                                ),
-                              ),
-                            ))
-                          ]),
-                        ],
-                      ),
-                    ),
-                  ),
+                focusedBorder: UnderlineInputBorder(
+                  borderSide:
+                      BorderSide(color: CustomTheme.primary, width: 0.5),
                 ),
-                Expanded(
-                  flex: 3,
-                  child: Container(),
-                ),
-              ],
+              ),
+              buildCounter: (
+                BuildContext context, {
+                required int currentLength,
+                required int? maxLength,
+                required bool isFocused,
+              }) =>
+                  null,
+              maxLength: 11,
+              onChanged: _handlePhoneChange,
             ),
           ),
-        ]));
+          Obx(
+            () {
+              final _textStyle =
+                  CustomTheme.body.copyWith(color: CustomTheme.primary);
+              return Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: TextField(
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  scrollPadding: EdgeInsets.zero,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    suffixIcon: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        DSButton(
+                          disabled: controller.isCountDown,
+                          onPress: _getSignInWechatBindPhoneCode,
+                          type: DSButtonType.primary,
+                          plain: true,
+                          children: [
+                            if (!controller.isCountDown)
+                              DSText(data: '获取验证码', style: _textStyle)
+                            else
+                              Container(
+                                width: 24,
+                                alignment: Alignment.center,
+                                child: DSCountdown(
+                                  duration: controller.countDownDuration,
+                                  textStyle: _textStyle,
+                                  onChange: (value) {},
+                                  onFinished: controller.finishCountDown,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                    hintText: '请输入验证码',
+                    enabledBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.gray, width: 0.5),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.primary, width: 0.5),
+                    ),
+                  ),
+                  buildCounter: (
+                    BuildContext context, {
+                    required int currentLength,
+                    required int? maxLength,
+                    required bool isFocused,
+                  }) =>
+                      null,
+                  maxLength: 6,
+                  onChanged: _handlePhoneCodeChange,
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
+          Obx(
+            () {
+              final _disabled = !controller.signBindPhoneIsSendPhoneCode ||
+                  controller.signBindPhone.isEmpty ||
+                  controller.signBindPhoneCode.isEmpty;
+              return Container(
+                constraints: const BoxConstraints(maxWidth: 375),
+                child: DSButton(
+                  disabled: _disabled,
+                  onPress: _validSignInWechatPhoneCaptcha,
+                  type: DSButtonType.primary,
+                  size: DSButtonSize.large,
+                  mainAxisSize: MainAxisSize.max,
+                  text: '确定',
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _handlePhoneChange(String v) => controller.signBindPhone = v;
+
+  void _handlePhoneCodeChange(String v) => controller.signBindPhoneCode = v;
+
+  void _getSignInWechatBindPhoneCode() {
+    DebounceHelper.debounce('getSignResetPasswordPhoneCode', () {
+      controller.getSignInWechatBindPhoneCode();
+    }, wait: const Duration(seconds: 1));
+  }
+
+  void _validSignInWechatPhoneCaptcha() {
+    DebounceHelper.debounce('commitSignResetPassword', () {
+      controller.validSignInWechatPhoneCode();
+    }, wait: const Duration(seconds: 1));
   }
 }

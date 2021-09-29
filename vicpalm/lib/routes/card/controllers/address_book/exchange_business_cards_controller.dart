@@ -54,4 +54,10 @@ class ExchangeBusinessCardsController extends GetxController with AddressBook {
       }
     });
   }
+
+  @override
+  void dispose() {
+    easyRefreshController.dispose();
+    super.dispose();
+  }
 }

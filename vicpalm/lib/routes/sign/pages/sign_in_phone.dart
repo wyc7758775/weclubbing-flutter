@@ -6,7 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/check_agreement.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/widgets/sign_in_other.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -22,6 +22,7 @@ class SignInPhonePage extends GetView<SignController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: const DSNavBar(titleText: '手机登录'),
       backgroundColor: CustomTheme.white,
       body: SafeArea(
@@ -35,19 +36,7 @@ class SignInPhonePage extends GetView<SignController> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(child: _buildContent()),
-              const DSText(
-                type: DSTextType.title5,
-                data: '其它登录方式',
-              ),
-              const SizedBox(height: 20),
-              DSTouchable(
-                onPress: _signInWechat,
-                child: const DSIcon(
-                  icon: Iconfont.iconGroupChat,
-                  size: 36,
-                  color: CustomTheme.black,
-                ),
-              ),
+              const SignInOther(),
               const SignFooter(),
             ],
           ),
@@ -105,7 +94,7 @@ class SignInPhonePage extends GetView<SignController> {
           const SizedBox(height: 20),
           Obx(
             () => TextField(
-              obscureText: controller.signInPasswordVisible,
+              obscureText: !controller.signInPasswordVisible,
               autocorrect: false,
               enableSuggestions: false,
               scrollPadding: EdgeInsets.zero,
@@ -113,7 +102,7 @@ class SignInPhonePage extends GetView<SignController> {
               decoration: InputDecoration(
                 suffixIcon: DSTouchable(
                   onPress: _toggleSignInPasswordVisible,
-                  child: controller.signInPasswordVisible
+                  child: !controller.signInPasswordVisible
                       ? const DSIcon(
                           icon: Icons.visibility_off_outlined,
                           size: 20,
@@ -142,12 +131,15 @@ class SignInPhonePage extends GetView<SignController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              DSText(
-                style: TextStyle(
-                  color: DSColors.color_858C96,
-                  fontSize: CustomTheme.fontSize13,
+              DSTouchable(
+                onPress: _gotoSignResetPassword,
+                child: DSText(
+                  style: TextStyle(
+                    color: DSColors.color_858C96,
+                    fontSize: CustomTheme.fontSize13,
+                  ),
+                  data: '忘记密码？',
                 ),
-                data: '忘记密码？',
               ),
             ],
           ),
@@ -166,7 +158,7 @@ class SignInPhonePage extends GetView<SignController> {
           const SignCheckAgreement(),
           const SizedBox(height: 32),
           DSTouchable(
-            onPress: _gotoSignInPhoneRegister,
+            onPress: _gotoSignUpPhone,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -195,18 +187,17 @@ class SignInPhonePage extends GetView<SignController> {
 
   void _handlePasswordChange(String v) => controller.signInPassword = v;
 
-  void _gotoSignInPhoneRegister() {
-    Get.toNamed<dynamic>(SignPageKeys.signUpPhone);
+  void _gotoSignUpPhone() {
+    Get.toNamed<void>(SignPageKeys.signUpPhone);
+  }
+
+  void _gotoSignResetPassword() {
+    Get.toNamed<void>(SignPageKeys.signResetPassword);
   }
 
   void _signInPhone() {
     DebounceHelper.debounce('signInPhone', () {
       controller.signInPhonePassword();
     }, wait: const Duration(seconds: 1));
-  }
-
-  void _signInWechat() {
-    DebounceHelper.debounce('signInWechat', () {},
-        wait: const Duration(seconds: 1));
   }
 }

@@ -115,7 +115,17 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
                         borderRadius: BorderRadius.circular(5),
                         child: Stack(
                           children: [
-                            Image.network(
+                            // Image.network(
+                            //   _chooseCardTemplateController
+                            //           .businessAndFestivalBgImg['businessBg']![
+                            //       index]["clerkskin"]!,
+                            //   width:
+                            //       (MediaQuery.of(context).size.width - 16 * 3) /
+                            //           2,
+                            //   height: 100,
+                            //   fit: BoxFit.fill,
+                            // ),
+                            DSImage.network(
                               _chooseCardTemplateController
                                       .businessAndFestivalBgImg['businessBg']![
                                   index]["clerkskin"]!,
@@ -124,6 +134,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
                                       2,
                               height: 100,
                               fit: BoxFit.fill,
+                              borderRadius: BorderRadius.circular(100),
                             ),
                             Positioned(
                               top: 0,
@@ -193,7 +204,19 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
                       .map((index) {
                       return Stack(
                         children: [
-                          Image.network(
+                          // Image.network(
+                          //   _chooseCardTemplateController
+                          //           .businessAndFestivalBgImg['festivalBg']![
+                          //       index]["imgUrl"]!,
+                          //   width:
+                          //       (MediaQuery.of(context).size.width - 16 * 3) /
+                          //           3,
+                          //   height:
+                          //       (MediaQuery.of(context).size.width - 16 * 3) /
+                          //           3,
+                          //   fit: BoxFit.fill,
+                          // ),
+                          DSImage.network(
                             _chooseCardTemplateController
                                     .businessAndFestivalBgImg['festivalBg']![
                                 index]["imgUrl"]!,

@@ -17,32 +17,17 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 ///运费模板页
 // ignore: must_be_immutable
 class FreightTemplatePage extends GetView<FreightController> {
-  late EasyRefreshController _controller;
-
-  ///indx
+  /// index
   int pageIndex = 1;
 
-  //物流数据
-  // ignore: public_member_api_docs
+  /// 物流数据
   final dataList = <FerightEbtityList>[].obs;
 
-  // ignore: public_member_api_docs
+  /// 构造
   FreightTemplatePage({Key? key}) : super(key: key);
-
-
-  @override
-  void initState() {
-    _controller = EasyRefreshController();
-  }
-
-  void dispose() {
-    _controller.dispose();
-    dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
-    getData(isRefresh: true);
     return PageWidget(
         titleLabel: "运费模板",
         appBarColor: DSColors.white,
@@ -71,6 +56,7 @@ class FreightTemplatePage extends GetView<FreightController> {
           height: MediaQuery.of(context).size.height,
           child: Obx(() {
             return EasyRefresh(
+              firstRefresh: true,
               header: ClassicalHeader(
                 infoText: '下拉刷新',
                 refreshedText: '刷新完成',
@@ -164,8 +150,8 @@ class FreightTemplatePage extends GetView<FreightController> {
                                         margin: const EdgeInsets.only(left: 8),
                                         color: Colors.white,
                                         child: Padding(
-                                          padding:
-                                              const EdgeInsets.fromLTRB(0, 9, 0, 0),
+                                          padding: const EdgeInsets.fromLTRB(
+                                              0, 9, 0, 0),
                                           child: Text(
                                             "最后编辑日期:${DateTime.fromMillisecondsSinceEpoch(item.modifiedTime!).format(format: "yyyy-MM-dd HH:mm:ss")}",
                                             style: const TextStyle(
@@ -325,10 +311,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                                   color: Colors.black,
                                                 ),
                                               ),
-                                            ))
-
-
-                                        )),
+                                            )))),
                               ],
                             ),
                           ),
@@ -346,6 +329,7 @@ class FreightTemplatePage extends GetView<FreightController> {
     await getData(isRefresh: true);
     return true;
   }
+
   ///上拉加载
   Future<void> getData({bool isRefresh = false}) async {
     if (isRefresh) {
@@ -359,9 +343,6 @@ class FreightTemplatePage extends GetView<FreightController> {
     final data = await controller.getfreightList(index: pageIndex);
     if (data.xList != null) {
       dataList.addAll(data.xList!);
-
     }
-
-
   }
 }

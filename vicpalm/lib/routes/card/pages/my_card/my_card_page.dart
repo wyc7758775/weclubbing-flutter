@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/management_card_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -34,69 +35,28 @@ class _MyCartPageState extends State<MyCartPage>
 
   Future<void> Function()? cancels;
 
-  final _scrollController = ScrollController();
-
-  bool isLoading = false;
-
   @override
   void initState() {
     super.initState();
-
-    _scrollController.addListener(() {
-      if (_scrollController.position.pixels >=
-              _scrollController.position.maxScrollExtent - 100 &&
-          !isLoading) {
-        isLoading = true;
-        _myCardController.getMyCards(_myCardController.cardDataList.length + 1);
-      }
-    });
-
-    Future.delayed(Duration.zero, () {
-      _myCardController
-          .getMyCards(_myCardController.cardDataList.length)
-          .then((value) {
-        isLoading = false;
-      });
-    });
+    _loadData(isRefresh: true);
   }
 
   Future<bool> _refresh() async {
-    isLoading = true;
-    await _myCardController.getMyCards(0).then((value) {
-      isLoading = false;
-    });
+    await _loadData(isRefresh: true);
     return true;
+  }
+
+  Future<void> _loadData({bool isRefresh = false}) async {
+    if (isRefresh) {
+      _myCardController.pageIndex = 1;
+    } else {
+      _myCardController.pageIndex++;
+    }
+    await _myCardController.getMyCards();
   }
 
   /// 获取直播列表
   Widget _getLiveBroadcastList() {
-    // return Container(
-    //   height: 105,
-    //   margin: const EdgeInsets.only(
-    //     left: 16,
-    //     right: 16,
-    //     top: 12,
-    //   ),
-    //   decoration: BoxDecoration(
-    //     color: Colors.white,
-    //     // color: Colors.orange,
-    //     borderRadius: BorderRadius.circular(12),
-    //   ),
-    //   child: ListView.builder(
-    //     // itemCount: _myCardController.cardLiveList.length,
-    //     itemCount: 1,
-    //     scrollDirection: Axis.horizontal,
-    //     itemBuilder: (BuildContext context, int index) {
-    //       return Obx(
-    //         () {
-    //           return LiveItemPage(
-    //             item: _myCardController.cardLiveList[index],
-    //           );
-    //         },
-    //       );
-    //     },
-    //   ),
-    // );
     return Container(
       height: 105,
       margin: const EdgeInsets.only(
@@ -413,7 +373,7 @@ class _MyCartPageState extends State<MyCartPage>
     );
   }
 
-  Widget _itemBuilder(CardInfoResponseData? item, int index) {
+  Widget _itemBuilder(CardInfoResponseData? item) {
     return Container(
       margin: const EdgeInsets.only(
         top: 12,
@@ -470,78 +430,54 @@ class _MyCartPageState extends State<MyCartPage>
     super.build(context);
     return Scaffold(
       backgroundColor: const Color(0xFFF6F6F6),
-      body: Column(
-        children: [
-          Container(
-            width: MediaQuery.of(context).size.width,
-            color: DSColors.white,
-            padding: const EdgeInsets.symmetric(
-              vertical: 8,
-              horizontal: 16,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              width: MediaQuery.of(context).size.width,
+              color: DSColors.white,
+              padding: const EdgeInsets.symmetric(
+                vertical: 8,
+                horizontal: 16,
+              ),
+              child: Row(
+                children: filterMenuBarView(),
+              ),
             ),
-            child: Row(
-              children: filterMenuBarView(),
-            ),
-          ),
-          Expanded(
-            // child: DSList<GetMyCardResponseData>.list(
-            //   listController: _myCardController.getMyCardDsListController,
-            //   frameRendering: false,
-            //   cacheable: false,
-            //   requestNetworkData: _myCardController.getMyCards,
-            //   itemBuilder: _itemBuilder,
-            // ),
-            child: RefreshIndicator(
-              color: DSColors.primaryColor,
-              onRefresh: _refresh,
+            Expanded(
               child: Obx(() {
-                return ListView.builder(
-                  controller: _scrollController,
-                  itemCount: _myCardController.cardDataList.length + 3,
-                  itemBuilder: (BuildContext context, int index) {
-                    if (index == 0) {
-                      return _myCardController.cardLiveList.isEmpty
-                          ? Container()
-                          : _getLiveBroadcastList();
-                    } else if (index == 1) {
-                      return Container(
-                        margin: const EdgeInsets.only(
-                          left: 16,
-                          right: 16,
-                          top: 12,
-                        ),
-                        child: const ManagementCardPage(),
-                      );
-                    } else if (index ==
-                        _myCardController.cardDataList.length + 2) {
-                      return Obx(
-                        () {
-                          return Container(
-                            color: Colors.transparent,
-                            height: 50,
-                            child: Center(
-                              child: DSText(
-                                data: _myCardController.loadingState == 0
-                                    ? "正在加载..."
-                                    : _myCardController.loadingState == 1
-                                        ? "已加载完毕"
-                                        : "没有数据",
-                              ),
-                            ),
-                          );
-                        },
-                      );
-                    } else {
-                      final CardInfoResponseData item =
-                          _myCardController.cardDataList[index - 2];
-                      return _itemBuilder(item, index);
-                    }
-                  },
+                return EasyRefresh(
+                  /// 下拉刷新
+                  onRefresh: _refresh,
+
+                  /// 上拉加载
+                  onLoad: _loadData,
+
+                  /// 控制器
+                  controller: _myCardController.easyRefreshController,
+                  child: ListView.builder(
+                    itemCount: _myCardController.cardDataList.length + 1,
+                    itemBuilder: (BuildContext context, int index) {
+                      if (index == 0) {
+                        return _myCardController.cardLiveList.isEmpty
+                            ? Container()
+                            : _getLiveBroadcastList();
+                      } else {
+                        final item = _myCardController.cardDataList[index - 1];
+                        return _itemBuilder(item);
+                      }
+                      // final item = _myCardController.cardDataList[index];
+                      // return _itemBuilder(item, index);
+                    },
+                  ),
                 );
               }),
             ),
-          ),
-        ],
+            // const SizedBox(
+            //   height: 100,
+            // ),
+          ],
+        ),
       ),
     );
   }

@@ -263,6 +263,17 @@ extension DurationTimeExtension on Duration {
   /// 几周
   int get inWeeks => (inDays / daysPerWeek).ceil();
 
+  /// 转化为日期
+  DateTime get toDateTime =>
+      DateTime(
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          this.inMicroseconds);
+
   /// 与当前日期相减
   DateTime get dateTime =>
       DateTime.fromMicrosecondsSinceEpoch(this.inMicroseconds);

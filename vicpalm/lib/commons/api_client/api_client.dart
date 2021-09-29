@@ -1,18 +1,18 @@
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/adapter.dart';
 import 'package:dio/native_imp.dart';
 
-import 'package:com_weclubbing_vicpalm/commons/api_client/errors/request_bad_network_error.dart';
-import 'package:com_weclubbing_vicpalm/commons/api_client/errors/response_internal_server_error.dart';
-import 'package:com_weclubbing_vicpalm/commons/api_client/errors/response_unauthorized_error.dart';
+import 'package:com_weclubbing_vicpalm/commons/api_client/errors/errors.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_authorized_common_options_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_bad_network_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_common_headers_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_internal_server_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_unauthorized_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/transformer/isolate_transformer.dart';
-import 'package:com_weclubbing_vicpalm/commons/exceptions/exceptions.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart' show Trans;
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// api 客户端 dio
 class ApiClient extends DioForNative {
@@ -99,26 +99,191 @@ class ApiClient extends DioForNative {
     }
   }
 
+  /// get 请求
+  Future<ApiClientResult<T>> getResult<T>({
+    required String path,
+    Map<String, dynamic>? query,
+    dynamic body,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+    Function? onSuccess,
+    Function? onError,
+    bool showLoading = false,
+    bool showErrorToast = false,
+  }) async {
+    return _request<T>(
+      path: path,
+      body: body,
+      query: query,
+      options: (options ?? Options()).copyWith(method: 'GET'),
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+      showLoading: showLoading,
+      showErrorToast: showErrorToast,
+    );
+  }
+
+  /// post 请求
+  Future<ApiClientResult<T>> postResult<T>({
+    required String path,
+    Map<String, dynamic>? query,
+    dynamic body,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+    Function? onSuccess,
+    Function? onError,
+    bool showLoading = false,
+    bool showErrorToast = false,
+  }) async {
+    return _request<T>(
+      path: path,
+      body: body,
+      query: query,
+      options: (options ?? Options()).copyWith(method: 'POST'),
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+      showLoading: showLoading,
+      showErrorToast: showErrorToast,
+    );
+  }
+
   /// 请求
-  @override
-  Future<Response<T>> fetch<T>(RequestOptions requestOptions) async {
-    try {
-      return super.fetch(requestOptions);
-    } on RequestBadNetworkError catch (e) {
-      /// 网络错误
-      throw RequestBadNetworkErrorException(message: e.errorMessage);
-    } on ResponseInternalServerError catch (e) {
-      /// 服务器错误
-      throw ResponseInternalServerErrorException(message: e.errorMessage);
-    } on ResponseUnauthorizedError catch (e) {
-      /// 为登录认证错误
-      throw ResponseUnauthorizedErrorException(message: e.errorMessage);
-    } on DioError catch (e) {
-      /// 未知错误
-      throw UnknownErrorException(message: e.message);
-    } on Exception catch (e) {
-      /// 未知错误
-      throw UnknownErrorException(message: e.toString());
+  Future<ApiClientResult<T>> _request<T>({
+    required String path,
+    Map<String, dynamic>? query,
+    dynamic body,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+    Function? onSuccess,
+    Function? onError,
+    bool showLoading = false,
+    bool showErrorToast = false,
+  }) async {
+    if (showLoading) {
+      _showLoading();
     }
+    try {
+      final _response = await request<dynamic>(
+        path,
+        data: body,
+        queryParameters: query,
+        options: options,
+        cancelToken: cancelToken,
+        onSendProgress: onSendProgress,
+        onReceiveProgress: onReceiveProgress,
+      );
+      await _hideLoading();
+      onSuccess?.call();
+      return _responseSuccessHanlder<T>(_response);
+    } catch (err) {
+      await _hideLoading();
+      onError?.call();
+      final _result = _responseDioErrorHanlder<T>(err);
+      if (showErrorToast) {
+        _showErrorToast(_result.message!);
+      }
+      return _result;
+    }
+  }
+
+  /// dio 结果处理
+  ApiClientResult<T> _responseSuccessHanlder<T>(Response<dynamic> res) {
+    if (res.data is DioError) {
+      return _responseDioErrorHanlder(res.data as DioError);
+    }
+    try {
+      return ApiClientResult<T>.fromJson(res.data as Map<String, dynamic>?);
+    } catch (_) {
+      return _responseDioErrorHanlder(JsonDecodeError());
+    }
+  }
+
+  /// dio 异常处理
+  ApiClientResult<T> _responseDioErrorHanlder<T>(dynamic err) {
+    final _result = ApiClientResult<T>();
+    String? _errorCode;
+    String? _errorMessage;
+    switch (err) {
+      case BadNetworkError:
+      case InternalServerError:
+      case UnauthorizedError:
+      case JsonDecodeError:
+      case UnknownError:
+        final _err = err as ApiClientError;
+        _errorCode = _err.errorCode;
+        _errorMessage = _err.errorMessage;
+    }
+    final _err = err as DioError;
+    switch (_err.type) {
+      case DioErrorType.connectTimeout:
+        _errorCode = 'connect_timeout_error';
+        _errorMessage = 'connect_timeout_error'.tr;
+        break;
+      case DioErrorType.sendTimeout:
+        _errorCode = 'send_timeout_error';
+        _errorMessage = 'send_timeout_error'.tr;
+        break;
+      case DioErrorType.receiveTimeout:
+        _errorCode = 'receive_timeout_error';
+        _errorMessage = 'receive_timeout_error'.tr;
+        break;
+      case DioErrorType.response:
+        _errorCode = 'response_error';
+        _errorMessage = 'response_error'.tr;
+        break;
+      case DioErrorType.cancel:
+        _errorCode = 'cancel_error';
+        _errorMessage = 'cancel_error'.tr;
+        break;
+      case DioErrorType.other:
+        break;
+    }
+    if (_errorCode != null && _errorMessage != null) {
+      return _result.copyWith(
+        result: false,
+        resultCode: _errorCode,
+        message: _errorMessage,
+      );
+    }
+    return _responseUnknownErrorHanlder<T>();
+  }
+
+  /// 未知异常处理
+  ApiClientResult<T> _responseUnknownErrorHanlder<T>() {
+    final _unknownError = UnknownError();
+    return ApiClientResult<T>(
+      result: false,
+      resultCode: _unknownError.errorCode,
+      message: _unknownError.errorMessage,
+    );
+  }
+
+  /// toast 取消函数
+  DSOverlayFutureFunc? _toastCancelFunc;
+
+  /// 显示 loading，全局只能有一个 loading
+  void _showLoading({String? text}) {
+    _toastCancelFunc =
+        DSToast.show(type: DSToastType.loading, text: text ?? 'loading'.tr);
+  }
+
+  /// 隐藏 loading
+  Future<void> _hideLoading() async {
+    if (_toastCancelFunc != null) {
+      await _toastCancelFunc!();
+    }
+  }
+
+  /// 显示 toast，全局只能有一个 toast
+  void _showErrorToast(String text) {
+    DSToast.show(text: text);
   }
 }

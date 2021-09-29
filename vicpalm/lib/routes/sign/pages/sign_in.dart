@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 登录界面
 @GetXRouteGetPage(name: SignPageKeys.signIn, binding: SignBinding)
@@ -55,6 +56,7 @@ class SignInPage extends GetView<SignController> {
                           type: DSButtonType.primary,
                           size: DSButtonSize.large,
                           mainAxisSize: MainAxisSize.max,
+                          onPress: _signInWechat,
                           children: [
                             const DSIcon(
                               icon: Iconfont.iconGroupChat,
@@ -90,6 +92,12 @@ class SignInPage extends GetView<SignController> {
         ),
       ),
     );
+  }
+
+  void _signInWechat() {
+    DebounceHelper.debounce('signInWechat', () {
+      controller.signInWechat();
+    }, wait: const Duration(seconds: 1));
   }
 
   void _gotoSignInPhone() {
