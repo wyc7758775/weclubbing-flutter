@@ -30,7 +30,9 @@ mixin CorporateService {
     var data = <String, dynamic>{
       'skip': limit,
       'orderBy': orderBy,
-      'limit': limit
+      'limit': limit,
+      // "type": "country",
+      // "merchantCityId": "9",
     };
     final _result = await HttpControl()
         .get<List<CorporateRankResponseEntity>>(ApiProfit.rankings, data: data);

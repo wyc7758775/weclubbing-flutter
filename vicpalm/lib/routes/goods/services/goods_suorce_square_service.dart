@@ -20,8 +20,25 @@ mixin GoodsSourceSquareService {
   ///用户控制器
   final _userController = Get.find<UserController>();
 
-  ///获取货源广场数据
-  /// 参数statuses,tagCodes需传json
+  /// 获取货源广场数据
+  /// wzj 2021/9/29 11:34
+  ///
+  /// 参数：
+  ///
+  /// * [keyword] 类型: [String], 必填 关键词
+  /// * [statuses] 类型: [jsonStr], 必填 状态
+  /// * [pageIndex] - 类型: [String] - 选填 默认值为1, 第几页
+  /// * [pageLimit] 类型: [String], 选填 默认值为10, 每页多少条
+  /// * [hidden] - 类型: [String] - 选填 隐藏标识,传-1则公开和私密一起返回
+  /// * [excludedTypeCodes] 类型: [String], 选填 排除货源类型码
+  /// * [tagCodes] - 类型: [jsonStr] - 选填 行业分类
+  /// * [sortType] 类型: [String], 选填 排序(distance:距离; time:时间; hot:热度)
+  /// * [sortOrder] - 类型: [String] - 选填 顺序(desc:降序; asc:升序)
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
   Future<GoodsSourceSquareData> getGoodsSpecList({
     String? pageIndex = '1',
     String? pageLimit = '10',
@@ -65,6 +82,16 @@ mixin GoodsSourceSquareService {
   }
 
   ///获取货源详情
+  /// wzj 2021/9/29 11:34
+  ///
+  /// 参数：
+  ///
+  /// * [productCode] 类型: [String], 必填  商品编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceEntity] - 如果为null则返回空的实体
+  ///
   Future<GoodsSourceEntity?> getProductInfo(String productCode) async {
     GoodsSourceEntity? _goodsSourceEntity;
     try {
@@ -83,6 +110,16 @@ mixin GoodsSourceSquareService {
   }
 
   ///获取货源销售情况
+  /// wzj 2021/9/29 11:34
+  ///
+  /// 参数：
+  ///
+  /// * [productCode] 类型: [String], 必填  商品编号
+  ///
+  /// 结果：
+  ///
+  /// * [ParamsEntity] - 如果为null则返回空的实体
+  ///
   Future<ParamsEntity> getParams(String productCode) async {
     final _result = await HttpControl()
         .get<ParamsEntity>(GoodsApi.params, data: {'productCode': productCode});
@@ -90,6 +127,16 @@ mixin GoodsSourceSquareService {
   }
 
   ///单货源代理
+  /// wzj 2021/9/29 11:34
+  ///
+  /// 参数：
+  ///
+  /// * [productCode] 类型: [String], 必填  商品编号
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 是否申请成功
+  ///
   Future<bool> agentSupply(String productCode) async {
     String agentCode = '';
     if (_userController.userInfo.merchantCode != null) {
@@ -124,6 +171,16 @@ mixin GoodsSourceSquareService {
   }
 
   ///整店代理
+  /// wzj 2021/9/29 11:34
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填  目标商家code
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 是否申请成功
+  ///
   Future<bool> agentTheShop(String storeCode) async {
     //判断公共事务  判断是否公共事务的方法
     if (_userController.userInfo.merchantType == 'official' ||
