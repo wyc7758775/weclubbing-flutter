@@ -164,7 +164,7 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
                 children: [
                   Expanded(
                     child: DSImage.asset(
-                      'assets/images/ground/plaza_banner.png',
+                      'assets/images/ground/plaza_banner@3x.png',
                       height: 100,
                     ),
                   ),
@@ -236,6 +236,7 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
             DSTouchable(
                 onPress: () {
                   _controller.sortIndex = 0;
+                  _refresh();
                 },
                 child: DSText(
                   data: "时间最新",
@@ -251,6 +252,7 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
             DSTouchable(
                 onPress: () {
                   _controller.sortIndex = 1;
+                  _refresh();
                 },
                 child: DSText(
                   data: "热度排序",

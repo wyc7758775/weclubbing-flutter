@@ -44,13 +44,14 @@ class MemberCardDetailsCell extends StatelessWidget {
               )),
 
               Row(children: [
+                this.index==1?
                 ClipRRect(
                   borderRadius: BorderRadius.circular(7),
                   child: Container(constraints: BoxConstraints(minWidth: 30),height:14 ,alignment: Alignment.center,color: Color(0xffFF2D55),child:DSText(data: "99+",overflow:TextOverflow.clip,maxLines: 5,style: TextStyle(
                     color: Color(0xffffffff), //设置字体颜色
                     fontSize: 10, //设置字体大小
                   )) ,),
-                ),
+                ):SizedBox(),
                 Icon(Icons.arrow_forward_ios,size: 14.0,)
               ])
             ],

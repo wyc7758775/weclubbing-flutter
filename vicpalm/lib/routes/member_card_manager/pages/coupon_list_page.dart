@@ -86,6 +86,7 @@ class Page1 extends GetView<dynamic> with UserService {
       },
       child: Obx(() {
         return MyTicketCell(
+          cellStatus: 1,
           onTapItem: (dynamic v) {
             this.openIndex(v as int);
             if (_couponListController.couponListRulesShowOrNotArr.length > 0) {
@@ -208,6 +209,7 @@ class Page2 extends GetView<dynamic> with UserService {
       },
       child: Obx(() {
         return MyTicketCell(
+          cellStatus: 2,
           onTapItem: (dynamic v) {
             this.openIndex(v as int);
             if (_couponListController.couponListRulesShowOrNotArr2.length > 0) {
@@ -329,6 +331,7 @@ class Page3 extends GetView<dynamic> with UserService {
       },
       child: Obx(() {
         return MyTicketCell(
+          cellStatus: 3,
           onTapItem: (dynamic v) {
             this.openIndex(v as int);
             if (_couponListController.couponListRulesShowOrNotArr3.length > 0) {
@@ -529,7 +532,7 @@ class CouponListPage extends GetView<dynamic> with UserService {
 
                         child: Container(
                           alignment: Alignment.center,
-                          child: Icon(Icons.delete,color: Colors.black,),
+                          child: Icon(Icons.delete,color: Colors.white,),
                         ),
                       );
                     })
@@ -877,6 +880,7 @@ class CouponListPage extends GetView<dynamic> with UserService {
       },
       child: Obx(() {
         return MyTicketCell(
+          cellStatus: 1,
           onTapItem: (dynamic v) {
             this.openIndex(v as int);
             if (_couponListController.couponListRulesShowOrNotArr.length > 0) {
