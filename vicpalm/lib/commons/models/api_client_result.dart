@@ -100,14 +100,14 @@ class ApiClientResult<DataType> {
                   data: Map<String, double>.from(
                       json['data'] as Map<String, dynamic>) as DataType);
               break;
-            case 'bool':
-              _result = _result.copyWith(
-                  data: Map<String, bool>.from(
-                      json['data'] as Map<String, dynamic>) as DataType);
-              break;
             case 'String':
               _result = _result.copyWith(
                   data: Map<String, String>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
+              break;
+            case 'bool':
+              _result = _result.copyWith(
+                  data: Map<String, bool>.from(
                       json['data'] as Map<String, dynamic>) as DataType);
               break;
             default:
@@ -125,8 +125,12 @@ class ApiClientResult<DataType> {
         // 常用 List<V> 类型解析
         if (_isListT) {
           // List<V>类型中，V 的类型字符串
-          final _vType =
-              _dataType.replaceAll(' ', '').split(',').last.replaceAll('>', '');
+          final _vType = _dataType
+              .replaceAll(' ', '')
+              .replaceFirst('List<', '')
+              .split(',')
+              .last
+              .replaceAll('>', '');
           switch (_vType) {
             case 'int':
               _result = _result.copyWith(
@@ -148,11 +152,11 @@ class ApiClientResult<DataType> {
                   data: List<bool>.from(json['data'] as List<dynamic>)
                       as DataType);
               break;
-            default:
-              _result = _result.copyWith(
-                  data: List<Map<String, dynamic>>.from(
-                      json['data'] as List<dynamic>) as DataType);
-              break;
+          }
+          if (_vType.startsWith('Map<')) {
+            return _result.copyWith(
+                data: List<Map<String, dynamic>>.from(
+                    json['data'] as List<dynamic>) as DataType);
           }
         }
         // 非基础类型，则为自定义类型解析
