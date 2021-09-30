@@ -63,7 +63,7 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
         requestNetworkData: _controller.getVideoPlazaListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
-        footer: DSRefresherClassicalFooter(
+        refresherFooter: DSRefresherClassicalFooter(
           padding: EdgeInsets.only(bottom: _safe + 88),
         ),
       ),

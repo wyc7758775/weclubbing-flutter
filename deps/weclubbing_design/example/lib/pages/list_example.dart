@@ -226,51 +226,38 @@ class _ListExampleTabState extends State<ListExampleTab>
       switch (widget.type!) {
         case DSListType.listView:
           _listWidget = DSList<ListItemInfoModel>.list(
-            firstRefresh: true,
-            frameRenderingPlaceholderBuilder: _placeholderBuilder,
-            cacheKey: cacheKey,
-            dataFromJson: (json) => ListItemInfoModel.fromJson(json),
-            dataToJson: (model) => model.toJson(),
             requestNetworkData: _getData,
             itemBuilder: _itemBuilder,
+            header: _header,
+            footer: _footer,
           );
           break;
         case DSListType.gridView:
           _listWidget = DSList<ListItemInfoModel>.grid(
-            firstRefresh: true,
-            frameRenderingPlaceholderBuilder: _placeholderBuilder,
-            cacheKey: cacheKey,
-            dataFromJson: (json) => ListItemInfoModel.fromJson(json),
-            dataToJson: (model) => model.toJson(),
             requestNetworkData: _getData,
             itemBuilder: _itemBuilder,
             gridCrossAxisCount: 2,
+            header: _header,
+            footer: _footer,
           );
           break;
         case DSListType.waterfallFlowView:
           _listWidget = DSList<ListItemInfoModel>.waterfallFlow(
-            firstRefresh: true,
-            frameRenderingPlaceholderBuilder: _placeholderBuilder,
-            cacheKey: cacheKey,
-            dataFromJson: (json) => ListItemInfoModel.fromJson(json),
-            dataToJson: (model) => model.toJson(),
             requestNetworkData: _getData,
             itemBuilder: _itemBuilder,
             waterfallFlowCrossAxisCount: 2,
-            waterfallFlowMainAxisSpacing: 20,
+            header: _header,
+            footer: _footer,
           );
           break;
       }
     }
     if (widget.chat) {
       _listWidget = DSList<ListItemInfoModel>.list(
-        firstRefresh: true,
-        frameRenderingPlaceholderBuilder: _placeholderBuilder,
-        cacheKey: cacheKey,
-        dataFromJson: (json) => ListItemInfoModel.fromJson(json),
-        dataToJson: (model) => model.toJson(),
         requestNetworkData: _getData,
         itemBuilder: _itemBuilder,
+        header: _header,
+        footer: _footer,
         reverse: true,
       );
     }
@@ -278,6 +265,22 @@ class _ListExampleTabState extends State<ListExampleTab>
   }
 
   double getWaterFallFlowHeightAtIndex(int index) => index % 2 == 0 ? 100 : 150;
+
+  Widget get _header => Container(
+        width: double.infinity,
+        height: 200,
+        color: Colors.blue,
+        alignment: Alignment.center,
+        child: Text('header'),
+      );
+
+  Widget get _footer => Container(
+        width: double.infinity,
+        height: 200,
+        color: Colors.green,
+        alignment: Alignment.center,
+        child: Text('footer'),
+      );
 
   Widget _itemBuilder(ListItemInfoModel? item, int index) {
     late Widget _listItemWidget;
@@ -352,80 +355,80 @@ class _ListExampleTabState extends State<ListExampleTab>
     );
   }
 
-  Widget _placeholderBuilder(ListItemInfoModel? item, int index) {
-    late Widget _listItemWidget;
-    if (widget.type != null) {
-      switch (widget.type!) {
-        case DSListType.listView:
-          _listItemWidget = _listPlaceholderBuilder(item, index);
-          break;
-        case DSListType.gridView:
-          _listItemWidget = _gridPlaceholderBuilder(item, index);
-          break;
-        case DSListType.waterfallFlowView:
-          _listItemWidget = _waterfallFlowPlaceholderBuilder(item, index);
-          break;
-      }
-    }
-    if (widget.chat) {
-      _listItemWidget = _listPlaceholderBuilder(item, index);
-    }
-    return _listItemWidget;
-  }
+// Widget _placeholderBuilder(ListItemInfoModel? item, int index) {
+//   late Widget _listItemWidget;
+//   if (widget.type != null) {
+//     switch (widget.type!) {
+//       case DSListType.listView:
+//         _listItemWidget = _listPlaceholderBuilder(item, index);
+//         break;
+//       case DSListType.gridView:
+//         _listItemWidget = _gridPlaceholderBuilder(item, index);
+//         break;
+//       case DSListType.waterfallFlowView:
+//         _listItemWidget = _waterfallFlowPlaceholderBuilder(item, index);
+//         break;
+//     }
+//   }
+//   if (widget.chat) {
+//     _listItemWidget = _listPlaceholderBuilder(item, index);
+//   }
+//   return _listItemWidget;
+// }
 
-  Widget _listPlaceholderBuilder(ListItemInfoModel? item, int index) {
-    if (item != null && index != item.value) {
-      print(
-          'data error: ' + 'index: ${index}, value: ${item.value.toString()}');
-    }
-    return Row(
-      children: [
-        Container(
-          width: 100,
-          height: 100,
-          color: Colors.grey[100],
-        ),
-        Container(
-          width: 100,
-          height: 100,
-          color: Colors.grey[100],
-        ),
-        DSText(
-          data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
-        ),
-      ],
-    );
-  }
+// Widget _listPlaceholderBuilder(ListItemInfoModel? item, int index) {
+//   if (item != null && index != item.value) {
+//     print(
+//         'data error: ' + 'index: ${index}, value: ${item.value.toString()}');
+//   }
+//   return Row(
+//     children: [
+//       Container(
+//         width: 100,
+//         height: 100,
+//         color: Colors.grey[100],
+//       ),
+//       Container(
+//         width: 100,
+//         height: 100,
+//         color: Colors.grey[100],
+//       ),
+//       DSText(
+//         data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
+//       ),
+//     ],
+//   );
+// }
 
-  Widget _gridPlaceholderBuilder(ListItemInfoModel? item, int index) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Column(
-          children: [
-            Container(
-              width: 100,
-              height: 100,
-              color: Colors.grey[100],
-            ),
-            DSText(
-              data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _waterfallFlowPlaceholderBuilder(ListItemInfoModel? item, int index) {
-    return Row(
-      children: [
-        Container(
-          width: 100,
-          height: getWaterFallFlowHeightAtIndex(index),
-          color: Colors.grey[100],
-        ),
-      ],
-    );
-  }
+// Widget _gridPlaceholderBuilder(ListItemInfoModel? item, int index) {
+//   return Row(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Column(
+//         children: [
+//           Container(
+//             width: 100,
+//             height: 100,
+//             color: Colors.grey[100],
+//           ),
+//           DSText(
+//             data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
+//           ),
+//         ],
+//       ),
+//     ],
+//   );
+// }
+//
+// Widget _waterfallFlowPlaceholderBuilder(ListItemInfoModel? item, int index) {
+//   return Row(
+//     children: [
+//       Container(
+//         width: 100,
+//         height: getWaterFallFlowHeightAtIndex(index),
+//         color: Colors.grey[100],
+//       ),
+//     ],
+//   );
+// }
 }

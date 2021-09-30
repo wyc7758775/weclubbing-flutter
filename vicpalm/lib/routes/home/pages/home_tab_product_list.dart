@@ -64,7 +64,7 @@ class _HomeTabProductListState extends State<HomeTabProductList>
         requestNetworkData: _controller.getProductListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
-        footer: DSRefresherClassicalFooter(
+        refresherFooter: DSRefresherClassicalFooter(
           padding: EdgeInsets.only(bottom: _safe + 88),
         ),
       ),

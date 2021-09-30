@@ -743,7 +743,7 @@ packages:
     source: path
     version: "0.0.1"
   weclubbing_storage:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "../../weclubbing_storage"
       relative: true

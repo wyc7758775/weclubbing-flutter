@@ -61,7 +61,7 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
         requestNetworkData: _controller.getChatroomListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
-        footer: DSRefresherClassicalFooter(
+        refresherFooter: DSRefresherClassicalFooter(
           padding: EdgeInsets.only(bottom: _safe + 88),
         ),
       ),
