@@ -2,29 +2,19 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_recommend_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/repositories/goods_recommend_repository.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 ///数据服务层
 mixin GoodsRecommendService {
-  ///网络请求
-  final _goodsRecommendRepository = GoodsRecommendRepository();
-
-  ///获取掌创推荐商家
+  ///  获取掌创推荐商家
+  ///  wzj 2021/9/29 10:07
+  ///
+  /// 结果：
+  ///
+  /// * [String] - 掌创推荐商家的商家code
+  /// * [String] - null 时返回 “”
+  ///
   Future<String> getCode() async {
-    // late ApiClientResult<String> _result;
-    // try {
-    //   _result = await _goodsRecommendRepository
-    //       .getRecommendedBusinessCode('recommend.merchant.code');
-    // } catch (e) {
-    //   e.toString();
-    // }
-    // if (_result.result && _result.data != null) {
-    //   return _result.data!;
-    // } else {
-    //   DSToast.show(text: _result.message);
-    //   return _result.data!;
-    // }
     final _result = await HttpControl().get<ResultInfo>(
         GoodsApi.recommendedBusinessCode,
         data: {'variable': 'recommend.merchant.code'});
@@ -34,21 +24,14 @@ mixin GoodsRecommendService {
     return _result?.data as String;
   }
 
-  ///获取掌创推荐分类
+  ///  获取掌创推荐商品分类列表
+  ///  wzj 2021/9/29 10:07
+  ///
+  /// 结果：
+  ///
+  /// * [EventTypesEntity] - null 时返回空的EventTypesEntity实体
+  ///
   Future<EventTypesEntity> getEventTypes() async {
-    // late ApiClientResult<EventTypesEntity> _result;
-    // try {
-    //   _result = await _goodsRecommendRepository.getEventTypes(await getCode(),
-    //       '1', '1', '[1]', "['original', 'universalRebate', 'inreward']");
-    // } catch (e) {
-    //   e.toString();
-    // }
-    // if (_result.result && _result.data != null) {
-    //   return _result.data!;
-    // } else {
-    //   return EventTypesEntity();
-    // }
-
     final queryParameters = <String, dynamic>{
       r'storeCode': await getCode(),
       r'countEvent': '1',
@@ -61,7 +44,21 @@ mixin GoodsRecommendService {
     return _result ?? EventTypesEntity();
   }
 
-  ///获取掌创举荐商品列表
+  ///  获取掌创举荐商品列表
+  ///  wzj 2021/9/29 10:07
+  ///
+  /// 参数：
+  ///
+  /// * [sortIndex] - 类型: [int] - 必填, 0最新商品 1物流商品 2到店商品
+  /// * [pageIndex] - 类型: [String] - 选填, 第几页
+  /// * [pageLimit] 类型: [String], 选填, 一页多少条数据
+  /// * [keyword] - 类型: [String] - 选填, 关键词
+  /// * [tabListCode] 类型: [String], 选填, 分类code
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsRecommendEntity] - 如果为空返回空的实体
+  ///
   Future<GoodsRecommendEntity> getRecommendedEvent({
     String? pageIndex,
     String? pageLimit,
@@ -126,87 +123,5 @@ mixin GoodsRecommendService {
       data: data,
     );
     return _result ?? GoodsRecommendEntity();
-    // late GoodsRecommendEntity goodsRecommendEntity;
-    // final code = await getCode(); //获取掌创推荐code
-    //0最新（全部） 1物流  2到店
-    // switch (sortIndex) {
-    //   case 0:
-    //     {
-    //       try {
-    //         final _result = await _goodsRecommendRepository.getRecommendedEvent(
-    //           merchantCode: code, //我也不知道为什么要传两个code
-    //           storeCode: code, //原来项目传两个我也传两个
-    //           excludedProductTypeCodes: "['estate']", //不显示房产项目
-    //           typeCodes: "['original', 'universalRebate', 'inreward']",
-    //           pageIndex: pageIndex ?? '1',
-    //           pageLimit: pageLimit ?? '10',
-    //           keyword: keyword,
-    //           categoryCode: tabListCode,
-    //         );
-    //
-    //         if (_result.result && _result.data != null) {
-    //           goodsRecommendEntity = _result.data!;
-    //         } else {
-    //           goodsRecommendEntity = GoodsRecommendEntity();
-    //         }
-    //       } catch (e) {
-    //         e.toString();
-    //       }
-    //     }
-    //     break;
-    //   case 1:
-    //     {
-    //       try {
-    //         final _result = await _goodsRecommendRepository.getRecommendedEvent(
-    //           merchantCode: code, //我也不知道为什么要传两个code
-    //           storeCode: code, //原来项目传两个我也传两个
-    //           excludedProductTypeCodes: "['estate']", //不显示房产项目
-    //           typeCodes: "['original', 'universalRebate', 'inreward']",
-    //           pageIndex: pageIndex ?? '1',
-    //           pageLimit: pageLimit ?? '10',
-    //           keyword: keyword,
-    //           categoryCode: tabListCode,
-    //           addressType: 'user',
-    //           productTypeCode: 'logistics',
-    //         );
-    //
-    //         if (_result.result && _result.data != null) {
-    //           goodsRecommendEntity = _result.data!;
-    //         } else {
-    //           goodsRecommendEntity = GoodsRecommendEntity();
-    //         }
-    //       } catch (e) {
-    //         e.toString();
-    //       }
-    //     }
-    //     break;
-    //   case 2:
-    //     {
-    //       try {
-    //         final _result = await _goodsRecommendRepository.getRecommendedEvent(
-    //             merchantCode: code, //我也不知道为什么要传两个code
-    //             storeCode: code, //原来项目传两个我也传两个
-    //             excludedProductTypeCodes: "['estate']", //不显示房产项目
-    //             typeCodes: "['original', 'universalRebate', 'inreward']",
-    //             pageIndex: pageIndex ?? '1',
-    //             pageLimit: pageLimit ?? '10',
-    //             keyword: keyword,
-    //             categoryCode: tabListCode,
-    //             addressType: 'merchant',
-    //             productTypeCode: 'service',
-    //             productTypeCodes: "['logistics', 'service']");
-    //
-    //         if (_result.result && _result.data != null) {
-    //           goodsRecommendEntity = _result.data!;
-    //         } else {
-    //           goodsRecommendEntity = GoodsRecommendEntity();
-    //         }
-    //       } catch (e) {
-    //         e.toString();
-    //       }
-    //     }
-    //     break;
-    // }
-    //return goodsRecommendEntity;
   }
 }

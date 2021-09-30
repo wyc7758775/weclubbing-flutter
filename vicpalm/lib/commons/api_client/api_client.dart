@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/widgets/loading/loading.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/adapter.dart';
 import 'package:dio/native_imp.dart';
@@ -12,12 +13,21 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_
 import 'package:com_weclubbing_vicpalm/commons/api_client/transformer/isolate_transformer.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart' show Trans;
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart' as get_x;
+import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// api 客户端 dio
 class ApiClient extends DioForNative {
   /// 单例
   static ApiClient? _singleton;
+
+  /// 加载组件
+  static Loading? _loading;
+
+  /// 请求任务栈
+  static final List<String> _requestList = [];
 
   /// 单例
   factory ApiClient({BaseOptions? options}) {
@@ -167,47 +177,77 @@ class ApiClient extends DioForNative {
     bool showLoading = false,
     bool showErrorToast = false,
   }) async {
+    // 任务 id
+    String _requestId = randomString(8);
+    final _extra = <String, dynamic>{};
+    _extra['requestId'] = _requestId;
+
+    if (options?.extra != null) {
+      _extra.addAll(options!.extra!);
+    }
+
+    // 是否显示loading
     if (showLoading) {
+      ApiClient._requestList.add(_requestId);
       _showLoading();
     }
+
+    // 清空无效参数
+    if (query != null) {
+      query.removeWhere((key, dynamic value) => value == null || value == '');
+    }
+
     try {
       final _response = await request<dynamic>(
         path,
         data: body,
         queryParameters: query,
-        options: options,
+        options: (options ?? Options()).copyWith(extra: _extra),
         cancelToken: cancelToken,
         onSendProgress: onSendProgress,
         onReceiveProgress: onReceiveProgress,
       );
-      await _hideLoading();
-      onSuccess?.call();
-      return _responseSuccessHanlder<T>(_response);
-    } catch (err) {
-      await _hideLoading();
-      onError?.call();
-      final _result = _responseDioErrorHanlder<T>(err);
-      if (showErrorToast) {
-        _showErrorToast(_result.message!);
+      _hideLoading();
+      _clearRequest(_response.requestOptions.extra['requestId'].toString());
+      final _result = _responseSuccessHandler<T>(_response);
+      if (_result.success) {
+        onSuccess?.call();
+      } else {
+        onError?.call();
+        _showErrorToast(text: _result.message!, showErrorToast: showErrorToast);
       }
+      return _result;
+    } catch (err) {
+      _hideLoading();
+      _clearRequest(_requestId);
+      onError?.call();
+      final _result = _responseDioErrorHandler<T>(err);
+      _showErrorToast(text: _result.message!, showErrorToast: showErrorToast);
       return _result;
     }
   }
 
+  // 清除任务
+  void _clearRequest(String requestId) {
+    if (ApiClient._requestList.contains(requestId)) {
+      ApiClient._requestList.remove(requestId);
+    }
+  }
+
   /// dio 结果处理
-  ApiClientResult<T> _responseSuccessHanlder<T>(Response<dynamic> res) {
+  ApiClientResult<T> _responseSuccessHandler<T>(Response<dynamic> res) {
     if (res.data is DioError) {
-      return _responseDioErrorHanlder(res.data as DioError);
+      return _responseDioErrorHandler(res.data as DioError);
     }
     try {
       return ApiClientResult<T>.fromJson(res.data as Map<String, dynamic>?);
     } catch (_) {
-      return _responseDioErrorHanlder(JsonDecodeError());
+      return _responseDioErrorHandler(JsonDecodeError());
     }
   }
 
   /// dio 异常处理
-  ApiClientResult<T> _responseDioErrorHanlder<T>(dynamic err) {
+  ApiClientResult<T> _responseDioErrorHandler<T>(dynamic err) {
     final _result = ApiClientResult<T>();
     String? _errorCode;
     String? _errorMessage;
@@ -253,11 +293,11 @@ class ApiClient extends DioForNative {
         message: _errorMessage,
       );
     }
-    return _responseUnknownErrorHanlder<T>();
+    return _responseUnknownErrorHandler<T>();
   }
 
   /// 未知异常处理
-  ApiClientResult<T> _responseUnknownErrorHanlder<T>() {
+  ApiClientResult<T> _responseUnknownErrorHandler<T>() {
     final _unknownError = UnknownError();
     return ApiClientResult<T>(
       result: false,
@@ -266,24 +306,53 @@ class ApiClient extends DioForNative {
     );
   }
 
-  /// toast 取消函数
-  DSOverlayFutureFunc? _toastCancelFunc;
-
-  /// 显示 loading，全局只能有一个 loading
-  void _showLoading({String? text}) {
-    _toastCancelFunc =
-        DSToast.show(type: DSToastType.loading, text: text ?? 'loading'.tr);
-  }
-
-  /// 隐藏 loading
-  Future<void> _hideLoading() async {
-    if (_toastCancelFunc != null) {
-      await _toastCancelFunc!();
+  /// 显示loading
+  void _showLoading() {
+    if (get_x.Get.context != null) {
+      ApiClient._loading ??= Loading();
+      showDialog<dynamic>(
+        context: get_x.Get.context!,
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return ApiClient._loading!;
+        },
+      );
     }
   }
 
+  /// 隐藏loading
+  void _hideLoading() {
+    if (get_x.Get.context != null &&
+        ApiClient._loading != null &&
+        ApiClient._requestList.isEmpty) {
+      ApiClient._loading!.hide(get_x.Get.context!);
+      ApiClient._loading = null;
+    }
+  }
+
+  // /// toast 取消函数
+  // DSOverlayFutureFunc? _toastCancelFunc;
+
+  // /// 显示 loading，全局只能有一个 loading
+  // void _showLoading({String? text}) {
+  //   _toastCancelFunc =
+  //       DSToast.show(type: DSToastType.loading, text: text ?? 'loading'.tr);
+  // }
+  //
+  // /// 隐藏 loading
+  // Future<void> _hideLoading() async {
+  //   if (_toastCancelFunc != null) {
+  //     await _toastCancelFunc!();
+  //   }
+  // }
+
   /// 显示 toast，全局只能有一个 toast
-  void _showErrorToast(String text) {
-    DSToast.show(text: text);
+  void _showErrorToast({
+    required String text,
+    bool showErrorToast = false,
+  }) {
+    if (showErrorToast) {
+      DSToast.show(text: text);
+    }
   }
 }

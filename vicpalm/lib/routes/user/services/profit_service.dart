@@ -1,5 +1,3 @@
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -64,21 +62,6 @@ mixin ProfitService {
     return result ?? false;
   }
 
-  /// 验证用户支付密码
-  /*
-  Future<ApiClientResult<bool>> personalCheckPin(String pin) async {
-    var tag = const ApiClientResult<bool>();
-    try {
-      final _result = await _profitRepository.personalCheckPin(pin);
-      if (_result.result && _result.data != null) {
-        tag = _result;
-      }
-    } catch (e) {
-      Logger().debug(e);
-    }
-    return tag;
-  }
-   */
   /// 验证用户支付密码
   Future<bool> personalCheckPin(String pin) async {
     final result =

@@ -1,22 +1,21 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 
 /// 城市选择框简单封装
 class DSCityCheckBox extends StatefulWidget {
   /// 是否选择
-  bool value;
+  final bool value;
 
   /// 标题
-  String? title;
+  final String title;
 
   /// 点击事件
-  Function(bool?)? onChanged;
+  final Function(bool?) onChanged;
 
   /// 构造
-  DSCityCheckBox(
+  const DSCityCheckBox(
       {Key? key,
       required this.value,
       required this.title,
@@ -47,13 +46,13 @@ class _DSCityCheckBoxState extends State<DSCityCheckBox> {
         value: widget.value,
         padding: const EdgeInsets.all(5),
         onChanged: (val) {
-          widget.onChanged!(val);
-          setState(() {
-            widget.value = !widget.value;
-          });
+          widget.onChanged(val);
+          // setState(() {
+          //   widget.value = !widget.value;
+          // });
         },
-        title: DSText(
-          data: widget.title,
+        title: Text(
+          widget.title,
           style: TextStyle(color: DSColors.blue),
         ),
         activeView: Container(

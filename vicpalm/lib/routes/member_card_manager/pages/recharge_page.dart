@@ -133,80 +133,80 @@ class RechargePage extends  GetView<dynamic> with WidgetsBindingObserver,UserSer
             //   child:
             Column(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    // color: Color(0xff2F95FB),
-                    // 底色
-                    // border: Border.all(
-                    //   color: Color(0xffffffff), //边框颜色
-                    //   width: 0, //边框宽度
-                    // ),
-                  ),
-                  height: 104,
-                  // color: Colors.white,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text("￥",
-                                style: TextStyle(
-                                    color: Colors.white, //设置字体颜色
-                                    fontSize: CustomTheme.fontSize14,
-                                    fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                                )),
-                            Text(_rechargePageController.total==null?"666":_rechargePageController.total.toString(),
-                              style: TextStyle(
-                                  color: Colors.white, //设置字体颜色
-                                  fontSize: CustomTheme.fontSize18,
-                                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                              ))
-                          ],
-                        ),
-                          SizedBox(height: 5,),
-                        Text("当前累计充值金额",
-                            style: TextStyle(
-                                color: Colors.white, //设置字体颜色
-                                fontSize: CustomTheme.fontSize14,
-                                fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                            ))
-                      ],),
-                      Container(width: 1,height: 56,color: Color(0xff7BC4FB),),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text("￥",
-                                  style: TextStyle(
-                                      color: Colors.white, //设置字体颜色
-                                      fontSize: CustomTheme.fontSize14,
-                                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                                  )),
-                              Text(_rechargePageController.balance==null?"666":_rechargePageController.balance.toString(),
-                                  style: TextStyle(
-                                      color: Colors.white, //设置字体颜色
-                                      fontSize: CustomTheme.fontSize18,
-                                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                                  ))
-                            ],
-                          ),
-                        SizedBox(height: 5,),
-                        Text("当前可用预充值",
-                            style: TextStyle(
-                                color: Colors.white, //设置字体颜色
-                                fontSize: CustomTheme.fontSize14,
-                                fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                            ))
-                      ],)
-                    ],
-                  ),
-                ),
+                // Container(
+                //   decoration: BoxDecoration(
+                //     // color: Color(0xff2F95FB),
+                //     // 底色
+                //     // border: Border.all(
+                //     //   color: Color(0xffffffff), //边框颜色
+                //     //   width: 0, //边框宽度
+                //     // ),
+                //   ),
+                //   height: 104,
+                //   // color: Colors.white,
+                //   child: Row(
+                //     mainAxisAlignment: MainAxisAlignment.spaceAround,
+                //     children: [
+                //       Column(
+                //         mainAxisAlignment: MainAxisAlignment.center,
+                //         children: [
+                //         Row(
+                //           crossAxisAlignment: CrossAxisAlignment.end,
+                //           children: [
+                //             Text("￥",
+                //                 style: TextStyle(
+                //                     color: Colors.white, //设置字体颜色
+                //                     fontSize: CustomTheme.fontSize14,
+                //                     fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //                 )),
+                //             Text(_rechargePageController.total==null?"666":_rechargePageController.total.toString(),
+                //               style: TextStyle(
+                //                   color: Colors.white, //设置字体颜色
+                //                   fontSize: CustomTheme.fontSize18,
+                //                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //               ))
+                //           ],
+                //         ),
+                //           SizedBox(height: 5,),
+                //         Text("当前累计充值金额",
+                //             style: TextStyle(
+                //                 color: Colors.white, //设置字体颜色
+                //                 fontSize: CustomTheme.fontSize14,
+                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //             ))
+                //       ],),
+                //       Container(width: 1,height: 56,color: Color(0xff7BC4FB),),
+                //       Column(
+                //         mainAxisAlignment: MainAxisAlignment.center,
+                //         children: [
+                //           Row(
+                //             crossAxisAlignment: CrossAxisAlignment.end,
+                //             children: [
+                //               Text("￥",
+                //                   style: TextStyle(
+                //                       color: Colors.white, //设置字体颜色
+                //                       fontSize: CustomTheme.fontSize14,
+                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //                   )),
+                //               Text(_rechargePageController.balance==null?"666":_rechargePageController.balance.toString(),
+                //                   style: TextStyle(
+                //                       color: Colors.white, //设置字体颜色
+                //                       fontSize: CustomTheme.fontSize18,
+                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //                   ))
+                //             ],
+                //           ),
+                //         SizedBox(height: 5,),
+                //         Text("当前可用预充值",
+                //             style: TextStyle(
+                //                 color: Colors.white, //设置字体颜色
+                //                 fontSize: CustomTheme.fontSize14,
+                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //             ))
+                //       ],)
+                //     ],
+                //   ),
+                // ),
 
 
 
@@ -222,6 +222,14 @@ class RechargePage extends  GetView<dynamic> with WidgetsBindingObserver,UserSer
                     // },
                     child: CustomScrollView(
                       slivers: <Widget>[
+
+                        SliverFixedExtentList(
+                            delegate: SliverChildBuilderDelegate(rechargeHeader,
+                                childCount: 1),
+                            itemExtent: 105.0),
+                        SliverPadding(
+                          padding: EdgeInsets.all(8),
+                        ),
 
                         SliverFixedExtentList(
                             delegate: SliverChildBuilderDelegate(MemberCardListCellTap,
@@ -423,6 +431,84 @@ width: MediaQuery.of(context).size.width-32,
       l.add(c);
     }
     return l;
+  }
+
+  // 列表项
+  Widget rechargeHeader(BuildContext context, int index) {
+    return Container(
+      decoration: BoxDecoration(
+        // color: Color(0xff2F95FB),
+        // 底色
+        // border: Border.all(
+        //   color: Color(0xffffffff), //边框颜色
+        //   width: 0, //边框宽度
+        // ),
+      ),
+      height: 104,
+      // color: Colors.white,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text("￥",
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize14,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      )),
+                  Text(_rechargePageController.total==null?"666":_rechargePageController.total.toString(),
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize18,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      ))
+                ],
+              ),
+              SizedBox(height: 5,),
+              Text("当前累计充值金额",
+                  style: TextStyle(
+                      color: Colors.white, //设置字体颜色
+                      fontSize: CustomTheme.fontSize14,
+                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))
+            ],),
+          Container(width: 1,height: 56,color: Color(0xff7BC4FB),),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text("￥",
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize14,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      )),
+                  Text(_rechargePageController.balance==null?"666":_rechargePageController.balance.toString(),
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize18,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      ))
+                ],
+              ),
+              SizedBox(height: 5,),
+              Text("当前可用预充值",
+                  style: TextStyle(
+                      color: Colors.white, //设置字体颜色
+                      fontSize: CustomTheme.fontSize14,
+                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))
+            ],)
+        ],
+      ),
+    );
   }
 
   // 列表项
