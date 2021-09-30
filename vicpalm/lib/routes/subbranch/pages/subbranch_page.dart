@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart
 import 'package:com_weclubbing_vicpalm/routes/subbranch/controller/subbranch_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -19,7 +20,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 ///
 @GetXRouteGetPage(
     name: SubbranchPageKeys.subbranchPage, binding: SubbranchPageBinding)
-class SubbranchPage extends GetView<dynamic> {
+class SubbranchPage extends GetView<dynamic> with UserService {
   /// 设置控制器
   final _subbranchController = Get.find<SubbranchController>();
   int pageIndex = 1;
@@ -461,7 +462,7 @@ class SubbranchPage extends GetView<dynamic> {
                       onTap: (){
 
 //                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
-                       Get.toNamed<dynamic>(MemberCardManagerKeys.memberCardListManager);
+//                        Get.toNamed<dynamic>(MemberCardManagerKeys.memberCardListManager);
 
                       },
                       child: SubbranchCell(
