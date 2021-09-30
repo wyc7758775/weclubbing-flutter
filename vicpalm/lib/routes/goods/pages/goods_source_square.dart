@@ -174,7 +174,7 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
             SizedBox(
               height: 35,
               child: DSImage.asset(
-                'assets/images/ground/plaza_text@1x.png',
+                'assets/images/ground/plaza_text@3x.png',
               ),
             ),
           ],

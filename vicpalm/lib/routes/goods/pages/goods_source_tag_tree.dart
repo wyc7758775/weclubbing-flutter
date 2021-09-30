@@ -33,15 +33,18 @@ class GoodsSourceTagTree extends GetView<GoodsSourceSquareController> {
                 child: Column(
                   children: [
                     if (controller.tabList[index + 1].icon != null)
-                      Image.network(
+                      DSImage.network(
                         controller.tabList[index + 1].icon!,
                         fit: BoxFit.fitWidth,
+                        width: 45,
+                        height: 45,
                       ),
                     const SizedBox(
-                      height: 5,
+                      height: 4,
                     ),
-                    DSText(
-                      data: controller.tabList[index + 1].name,
+                    Text(
+                      controller.tabList[index + 1].name ?? '',
+                      maxLines: 1,
                       style: TextStyle(fontSize: 12, color: DSColors.black3),
                     )
                   ],
@@ -50,7 +53,7 @@ class GoodsSourceTagTree extends GetView<GoodsSourceSquareController> {
             },
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 4,
-              crossAxisSpacing: 50,
+              crossAxisSpacing: 40,
               mainAxisSpacing: 25,
               childAspectRatio: 0.7,
             ),
