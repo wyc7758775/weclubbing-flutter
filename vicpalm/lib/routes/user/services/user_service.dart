@@ -212,18 +212,10 @@ mixin UserService {
   /// 参数：
   ///
   /// * [rootCode] 类型: [String], 必填 根节点编号
-  //merchant所有类型都显示
-  // 标杆商家
-  // benchmarkingMerchant
-  // 货源广场
-  // productMerchant
-  // mainStoreCode=总店编码
-  // 企业招聘
-  // recruitMerchantTree
-  // 合伙人招聘
-  // staffingMerchant
-  // 浏览记录
-  // productBrowsingHistory
+  /// 所有类型都显示：'merchant' 标杆商家：'benchmarkingMerchant'
+  /// 货源广场：'productMerchant' mainStoreCode=总店编码
+  /// 企业招聘：'recruitMerchantTree' 合伙人招聘：'staffingMerchant'
+  /// 浏览记录： 'productBrowsingHistory'
   ///
   /// 结果：
   ///

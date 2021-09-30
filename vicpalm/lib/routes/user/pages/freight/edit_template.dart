@@ -21,7 +21,7 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 @GetXRouteGetPage(name: UserPageKeys.editTemplatePage, binding: FreightBinding)
 class EditTemplatePage extends GetView<FreightController> {
   /// 获取参数
-  Map<String, String> pageName = Get.arguments as Map<String, String>;
+  final Map<String, String> pageName = Get.arguments as Map<String, String>;
 
   /// 模板名称
   final modeName = ''.obs;
@@ -43,6 +43,9 @@ class EditTemplatePage extends GetView<FreightController> {
 
   ///  买家付邮费计费方式 true按件收费  false按重量收费
   final chargeByPiece = true.obs;
+
+  ///
+  EditTemplatePage({Key? key}) : super(key: key);
 
   /// 标题样式
   TextStyle get _titleStyle => TextStyle(color: DSColors.black, fontSize: 16);
@@ -493,7 +496,7 @@ class EditTemplatePage extends GetView<FreightController> {
                       .keys
                       .map((index) => DSCityCheckBox(
                           value: controller.freeCity[index].isSelect,
-                          title: controller.freeCity[index].name,
+                          title: controller.freeCity[index].name ?? '',
                           onChanged: (val) {
                             if (val != null) {
                               controller.freeCity[index].isSelect = val;
