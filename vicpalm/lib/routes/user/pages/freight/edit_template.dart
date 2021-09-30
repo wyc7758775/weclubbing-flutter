@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/freight/widgets/city_heck_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/freight/widgets/precision_limit_formatter.dart';
 import 'package:flutter/cupertino.dart';
@@ -21,22 +22,24 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 @GetXRouteGetPage(name: UserPageKeys.editTemplatePage, binding: FreightBinding)
 class EditTemplatePage extends GetView<FreightController> {
   /// 获取参数
-  final Map<String, String> pageName = Get.arguments as Map<String, String>;
+  static Map<String, Object> pageName = Get.arguments as Map<String, Object>;
+
+  static FerightEbtityList itme = pageName['item'] as FerightEbtityList;
 
   /// 模板名称
-  final modeName = ''.obs;
+  final modeName = itme.name.obs;
 
   /// 详细地址
-  final address = ''.obs;
+  final address = itme.sourceAddress.obs;
 
   /// 发货地址省份Code
-  final sourceProvinceCode = ''.obs;
+  final sourceProvinceCode = itme.sourceProvinceCode.obs;
 
   ///  发货地址城市Code
-  final sourceCityCode = ''.obs;
+  final sourceCityCode = itme.sourceCityCode.obs;
 
   /// 发货地址地区code
-  final sourceAreaCode = ''.obs;
+  final sourceAreaCode = itme.sourceAreaCode.obs;
 
   ///  请选择省/市/区
   final text = '请选择省/市/区'.obs;
@@ -76,7 +79,7 @@ class EditTemplatePage extends GetView<FreightController> {
     return PageWidget(
       appBarColor: DSColors.white,
       leadingColor: DSColors.black,
-      titleLabel: pageName['name'],
+      titleLabel: pageName['name'].toString(),
       titleStyle: TextStyle(color: DSColors.black),
       body: EasyRefresh(
         onRefresh: () async {},
@@ -107,7 +110,7 @@ class EditTemplatePage extends GetView<FreightController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DSText(data: '模板名称', style: _titleStyle),
+                Text('模板名称', style: _titleStyle),
                 Row(
                   children: [
                     Flexible(
@@ -125,8 +128,8 @@ class EditTemplatePage extends GetView<FreightController> {
                       ),
                     ),
                     Obx(
-                      () => DSText(
-                        data: "${modeName.value.length}/15",
+                      () => Text(
+                        "${modeName.value?.length}/15",
                         style: _hintStyle,
                       ),
                     ),
@@ -138,7 +141,7 @@ class EditTemplatePage extends GetView<FreightController> {
                   color: DSColors.black26,
                   margin: const EdgeInsets.only(bottom: 10),
                 ),
-                DSText(data: '发货地', style: _titleStyle),
+                Text('发货地', style: _titleStyle),
                 const SizedBox(height: 10),
                 DSTouchable(
                   onPress: () {
@@ -164,10 +167,11 @@ class EditTemplatePage extends GetView<FreightController> {
                   child: Row(
                     children: [
                       Obx(
-                        () => DSText(data: text.value, style: _titleStyle),
+                        () => Text(text.value, style: _titleStyle),
                       ),
                       Expanded(child: Container()),
-                      DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
+                      Icon(Icons.arrow_forward_ios_rounded,
+                          color: DSColors.black12),
                       const SizedBox(width: 12),
                     ],
                   ),
@@ -179,9 +183,9 @@ class EditTemplatePage extends GetView<FreightController> {
                 ),
                 Row(
                   children: [
-                    DSText(data: '详细地址', style: _titleStyle),
+                    Text('详细地址', style: _titleStyle),
                     Expanded(child: Container()),
-                    DSText(data: '发货地址不准确会影响物流进度', style: _hintStyle),
+                    Text('发货地址不准确会影响物流进度', style: _hintStyle),
                     const SizedBox(width: 12),
                   ],
                 ),
@@ -218,7 +222,7 @@ class EditTemplatePage extends GetView<FreightController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DSText(data: '模板名称', style: _titleStyle),
+                Text('模板名称', style: _titleStyle),
                 Row(
                   children: [
                     Flexible(
@@ -236,8 +240,8 @@ class EditTemplatePage extends GetView<FreightController> {
                       ),
                     ),
                     Obx(
-                      () => DSText(
-                        data: "${modeName.value.length}/15",
+                      () => Text(
+                        "${modeName.value?.length}/15",
                         style: _hintStyle,
                       ),
                     ),
@@ -249,7 +253,7 @@ class EditTemplatePage extends GetView<FreightController> {
                   color: DSColors.black26,
                   margin: const EdgeInsets.only(bottom: 10),
                 ),
-                DSText(data: '发货地', style: _titleStyle),
+                Text('发货地', style: _titleStyle),
                 const SizedBox(height: 10),
                 Container(
                   padding: const EdgeInsets.only(right: 12),
@@ -291,10 +295,10 @@ class EditTemplatePage extends GetView<FreightController> {
                   child: Row(
                     children: [
                       Obx(
-                        () => DSText(data: text.value, style: _titleStyle),
+                        () => Text(text.value, style: _titleStyle),
                       ),
                       Expanded(child: Container()),
-                      DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
+                      Icon(Icons.arrow_forward_ios, color: DSColors.black12),
                       const SizedBox(width: 12),
                     ],
                   ),
@@ -308,7 +312,7 @@ class EditTemplatePage extends GetView<FreightController> {
             ),
           );
         }
-      case '复制发布':
+      case '复制新建':
         {
           return Container(
             padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
@@ -316,7 +320,7 @@ class EditTemplatePage extends GetView<FreightController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DSText(data: '模板名称', style: _titleStyle),
+                Text('模板名称', style: _titleStyle),
                 Row(
                   children: [
                     Flexible(
@@ -334,8 +338,8 @@ class EditTemplatePage extends GetView<FreightController> {
                       ),
                     ),
                     Obx(
-                      () => DSText(
-                        data: "${modeName.value.length}/15",
+                      () => Text(
+                        "${modeName.value?.length}/15",
                         style: _hintStyle,
                       ),
                     ),
@@ -347,7 +351,7 @@ class EditTemplatePage extends GetView<FreightController> {
                   color: DSColors.black26,
                   margin: const EdgeInsets.only(bottom: 10),
                 ),
-                DSText(data: '发货地', style: _titleStyle),
+                Text('发货地', style: _titleStyle),
                 const SizedBox(height: 10),
                 Container(
                   padding: const EdgeInsets.only(right: 12),
@@ -389,10 +393,10 @@ class EditTemplatePage extends GetView<FreightController> {
                   child: Row(
                     children: [
                       Obx(
-                        () => DSText(data: text.value, style: _titleStyle),
+                        () => Text(text.value, style: _titleStyle),
                       ),
                       Expanded(child: Container()),
-                      DSIcon(icon: DSIcons.arrow, color: DSColors.black12),
+                      Icon(Icons.arrow_forward_ios, color: DSColors.black12),
                       const SizedBox(width: 12),
                     ],
                   ),
@@ -865,11 +869,11 @@ class EditTemplatePage extends GetView<FreightController> {
         child: DSTouchable(
           onPress: () {
             controller.submit({
-              'name': modeName.value,
-              'sourceAddress': address.value,
-              'sourceProvinceCode': sourceProvinceCode.value,
-              'sourceCityCode': sourceCityCode.value,
-              'sourceAreaCode': sourceAreaCode.value,
+              'name': modeName.value ?? '',
+              'sourceAddress': address.value ?? '',
+              'sourceProvinceCode': sourceProvinceCode.value ?? '',
+              'sourceCityCode': sourceCityCode.value ?? "",
+              'sourceAreaCode': sourceAreaCode.value ?? '',
               'chargeType': chargeByPiece.value ? "2" : "1",
             });
             // Get.back<dynamic>();
