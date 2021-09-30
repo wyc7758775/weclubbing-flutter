@@ -56,4 +56,10 @@ class ApiProfit {
 
   ///  银行卡识别  POST
   static const String scanBankcard = "/remote/aliyun/scanBankcard";
+
+  ///  城市排行列表
+  static const String rankings = "/remote/merchant/list";
+
+  ///  标签树
+  static const String tagTree = "/remote/task/tag/tree";
 }

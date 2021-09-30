@@ -1,8 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -50,6 +52,7 @@ class UserGripController {
         Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
         break;
       case '会员卡':
+        Get.toNamed<dynamic>(MemberCardManagerKeys.memberCardListManager);
         break;
       case '人员管理':
         Get.toNamed<dynamic>(MemberManagerPageKeys.memberListFirst,
@@ -124,7 +127,9 @@ class UserGripController {
       case '运费模板':
         Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage);
         break;
-
+      case '货源广场':
+        Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
+        break;
       case "代理管理":
         Get.toNamed<dynamic>(GoodsManagePageKeys.delegateManageList);
         break;
@@ -136,6 +141,9 @@ class UserGripController {
         break;
       case '企业排名':
         Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
+        break;
+      case '业务团队':
+        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
         break;
       default:
     }
@@ -220,7 +228,7 @@ class UserGripController {
       DSGridItem(
         text: "业务团队",
         icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
+        onPress: () => _navRoutersPress("业务团队"),
       ),
       DSGridItem(
         text: "资料库",
@@ -369,7 +377,7 @@ class UserGripController {
         text: "货源广场",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('沙雕');
+          _navRoutersPress('货源广场');
         },
       ),
       DSGridItem(
@@ -403,9 +411,9 @@ class UserGripController {
       DSGridItem(
         text: "企业排名",
         icon: DSIcons.photoO,
-        onPress: (){
-      _navRoutersPress("企业排名");
-      },
+        onPress: () {
+          _navRoutersPress("企业排名");
+        },
       ),
       DSGridItem(
         text: "版本更新",

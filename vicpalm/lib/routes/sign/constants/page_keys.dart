@@ -11,4 +11,7 @@ class SignPageKeys {
 
   /// 手机注册
   static const String signUpPhone = '/signUpPhone';
+
+  /// 重置密码
+  static const String signResetPassword = '/signResetPassword';
 }

@@ -52,31 +52,44 @@ class ApiClientResult<DataType> {
   /// 序列化
   factory ApiClientResult.fromJson(Map<String, dynamic>? json) {
     ApiClientResult<DataType> _result = ApiClientResult<DataType>();
+    // 空返回
     if (json == null) {
       return _result;
     }
+    // 是否成功
     if (json['result'] != null) {
       _result = _result.copyWith(result: json['result'] as bool);
     }
+    // 代码
     if (json['resultCode'] != null) {
       _result = _result.copyWith(resultCode: json['resultCode'] as String);
     }
+    // 提示
     if (json['message'] != null) {
       _result = _result.copyWith(message: json['message'] as String);
     }
+    // 解析数据
     if (json['data'] != null) {
+      // 因使用 is 关键字判断动态类型不准确，这里先转换为字符串再判断相应类型
       final _dataType = DataType.toString();
+      // 是否 Map 类型
       final _isMap = _dataType == 'Map';
+      // Map<T, V> 类型
       final _isMapT = _dataType.startsWith('Map<');
+      // 是否基础类型并且Map类型
       if (_isBaseType(json['data']) || _isMap || _isMapT) {
+        // 是否 Map 类型
         if (_isMap) {
           _result = _result.copyWith(
               data: Map<String, dynamic>.from(
                   json['data'] as Map<String, dynamic>) as DataType);
-        } else if (_isMapT) {
-          final _tType =
+        }
+        // Map<T, V> 类型
+        else if (_isMapT) {
+          // Map<T, V> 类型中，V 的类型字符串
+          final _vType =
               _dataType.replaceAll(' ', '').split(',').last.replaceAll('>', '');
-          switch (_tType) {
+          switch (_vType) {
             case 'int':
               _result = _result.copyWith(
                   data: Map<String, int>.from(
@@ -85,6 +98,11 @@ class ApiClientResult<DataType> {
             case 'double':
               _result = _result.copyWith(
                   data: Map<String, double>.from(
+                      json['data'] as Map<String, dynamic>) as DataType);
+              break;
+            case 'String':
+              _result = _result.copyWith(
+                  data: Map<String, String>.from(
                       json['data'] as Map<String, dynamic>) as DataType);
               break;
             case 'bool':
@@ -102,6 +120,46 @@ class ApiClientResult<DataType> {
           _result = _result.copyWith(data: json['data'] as DataType);
         }
       } else {
+        // List<V> 类型
+        final _isListT = _dataType.startsWith('List<');
+        // 常用 List<V> 类型解析
+        if (_isListT) {
+          // List<V>类型中，V 的类型字符串
+          final _vType = _dataType
+              .replaceAll(' ', '')
+              .replaceFirst('List<', '')
+              .split(',')
+              .last
+              .replaceAll('>', '');
+          switch (_vType) {
+            case 'int':
+              _result = _result.copyWith(
+                  data: List<int>.from(json['data'] as List<dynamic>)
+                      as DataType);
+              break;
+            case 'double':
+              _result = _result.copyWith(
+                  data: List<double>.from(json['data'] as List<dynamic>)
+                      as DataType);
+              break;
+            case 'String':
+              _result = _result.copyWith(
+                  data: List<String>.from(json['data'] as List<dynamic>)
+                      as DataType);
+              break;
+            case 'bool':
+              _result = _result.copyWith(
+                  data: List<bool>.from(json['data'] as List<dynamic>)
+                      as DataType);
+              break;
+          }
+          if (_vType.startsWith('Map<')) {
+            return _result.copyWith(
+                data: List<Map<String, dynamic>>.from(
+                    json['data'] as List<dynamic>) as DataType);
+          }
+        }
+        // 非基础类型，则为自定义类型解析
         _result = _result.copyWith(
           data: JsonConvert.fromJsonAsT<DataType>(json['data']),
         );
@@ -133,8 +191,13 @@ class ApiClientResult<DataType> {
     return _result;
   }
 
+  /// 是否基础类型，[num]&([int]&[double])&[String]&[bool]
   static bool _isBaseType(dynamic type) {
-    return type is num || type is String || type is bool;
+    return type is num ||
+        type is int ||
+        type is double ||
+        type is String ||
+        type is bool;
   }
 
   /// 获取缓存 data

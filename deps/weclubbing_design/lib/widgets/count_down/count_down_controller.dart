@@ -1,28 +1,9 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+part of 'count_down.dart';
 
 /// 倒计时控制器
 class DSCountdownController extends ValueNotifier<int> {
   /// 构造
-  DSCountdownController({
-    this.onStart,
-    this.onPause,
-    this.onReset,
-    this.onFinish,
-  }) : super(0);
-
-  /// 开始回调
-  VoidCallback? onStart;
-
-  /// 暂停回调
-  VoidCallback? onPause;
-
-  /// 重新开始回调
-  VoidCallback? onReset;
-
-  /// 完成回调
-  VoidCallback? onFinish;
+  DSCountdownController() : super(0);
 
   /// 是否完成
   bool isFinished = false;
@@ -81,21 +62,22 @@ class DSCountdownController extends ValueNotifier<int> {
         /// 计算中间差值
         final diff =
             DateTime.now().difference(_inactiveMillisecond!).inMilliseconds;
+
         /// 新的时间
         final newValue = value - diff;
+
         /// 置空
         _inactiveMillisecond = null;
+
         /// 若新的时间已过期
         if (newValue <= 0) {
           isFinished = true;
           value = 0;
-          if (onFinish != null) {
-            onFinish!();
-          }
           return;
         }
         value = newValue;
       }
+
       /// 设置计时器
       _timer = Timer.periodic(
         _secondInterval,
@@ -105,17 +87,11 @@ class DSCountdownController extends ValueNotifier<int> {
             _dispose();
             isFinished = true;
             value = 0;
-            if (onFinish != null) {
-              onFinish!();
-            }
           } else {
             value = value - _secondInterval.inMilliseconds;
           }
         },
       );
-      if (onStart != null) {
-        onStart!();
-      }
     } else {
       /// 开始
       reset();
@@ -124,9 +100,6 @@ class DSCountdownController extends ValueNotifier<int> {
 
   /// 暂停
   void pause() {
-    if (_timer != null && onPause != null) {
-      onPause!();
-    }
     _dispose();
   }
 
@@ -144,8 +117,5 @@ class DSCountdownController extends ValueNotifier<int> {
     milliseconds = _millisecondsStamp;
     _inactiveMillisecond = null;
     start();
-    if (onReset != null) {
-      onReset!();
-    }
   }
 }

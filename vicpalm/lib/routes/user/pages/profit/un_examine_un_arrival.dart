@@ -50,6 +50,7 @@ class UnExamineUnArrival extends GetView<ProfitController> {
       pageIndex = 1;
       unExamineInfoList.clear();
       unArrivalInfo.clear();
+      easyRefreshController.finishLoad(noMore: false);
     } else {
       pageIndex++;
     }
@@ -72,7 +73,9 @@ class UnExamineUnArrival extends GetView<ProfitController> {
 
   @override
   Widget build(BuildContext context) {
-    getData(isRefresh: true);
+    Future.delayed(Duration.zero, () {
+      getData(isRefresh: true);
+    });
     return PageWidget(
       titleLabel: type == 1 ? "未到账金额" : "未审核金额",
       body: _getBody(context),

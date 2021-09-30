@@ -21,7 +21,7 @@ class MemberCardDetailsHeader extends StatelessWidget {
       // Obx((){return
         Container(
           width: MediaQuery.of(context).size.width-24,
-          height: 178,
+          height: 180,
           child: Expanded(
             child: Stack(
               children: [

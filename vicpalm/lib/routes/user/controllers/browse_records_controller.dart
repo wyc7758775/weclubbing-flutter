@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/ds_listview.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
@@ -15,7 +16,7 @@ class BrowseRecordsController extends GetxController with UserService {
   void onInit() {
     super.onInit();
     //初始化列表
-    getBrowseRecord('all', '1');
+    // getBrowseRecord('all', '1');
   }
 
   /// tab索引
@@ -36,7 +37,8 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   /// 刷新控制器
-  EasyRefreshController easyRefreshController = EasyRefreshController();
+  // EasyRefreshController easyRefreshController = EasyRefreshController();
+  EasyRefreshControllerEx easyRefreshController = EasyRefreshControllerEx();
 
   /// tab索引
   set tabIndex(int value) {
@@ -86,7 +88,9 @@ class BrowseRecordsController extends GetxController with UserService {
 
   /// 获取数据
   Future<void> getData() async {
-    await getBrowseRecord(tabList[_tabIndex.value].code, page.toString());
+    await getBrowseRecord(
+        tabList.isEmpty ? 'all' : tabList[_tabIndex.value].code,
+        page.toString());
   }
 
   ///获取全部收藏

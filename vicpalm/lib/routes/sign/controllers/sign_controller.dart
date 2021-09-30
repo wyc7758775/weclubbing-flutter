@@ -25,8 +25,11 @@ class SignController extends GetxController with SignService, SignMixinUtil {
   /// app控制器
   final _appController = Get.find<AppController>();
 
-  /// 用户控制器
-  // final _userController = Get.find<UserController>();
+  /// 微信 open id
+  String _wechatOpenId = '';
+
+  /// 微信 union id
+  String _wechatUnionId = '';
 
   /// 登录数据
   SignInResponseData get signInData => _signInData.value;
@@ -52,8 +55,8 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     final _encrypted = encrypt.Encrypted.fromBase64(signInData.salt!);
     String? _salt;
     try {
-      final _iv = encrypt.IV.fromUtf8(_appController.salt16);
-      _salt = _encryptor.decrypt(_encrypted, iv: _iv);
+      _salt =
+          _encryptor.decrypt(_encrypted, iv: _appController.salt16EncryptIV);
     } catch (error, stackTrace) {
       Logger().debug(
         'decryptedSalt',
@@ -125,25 +128,24 @@ class SignController extends GetxController with SignService, SignMixinUtil {
   }
 
   /// 登录逻辑
-  Future<void> signInPhonePassword() async {
+  Future<bool> signInPhonePassword() async {
     if (!checkAgreement()) {
-      return;
+      return false;
     }
     if (!checkPhone(signInPhone)) {
-      return;
+      return false;
     }
     if (!checkPassword(signInPassword)) {
-      return;
+      return false;
     } // 获取RSAPublicKey实例以加密密码
     final rsaPK = _appController.computedRSAPublicKey;
     if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
       DSToast.show(text: '获取加密信息失败');
-      return;
+      return false;
     }
+    // 登录请求
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '正在登陆');
     try {
-      // 登录请求
-      final _toastCancel =
-          DSToast.show(type: DSToastType.loading, text: '正在登陆');
       final _result = await signInUsernamePasswordService(
         username: signInPhone,
         password: rsaPK.encrypt(signInPassword),
@@ -152,8 +154,8 @@ class SignController extends GetxController with SignService, SignMixinUtil {
       // 有效判断
       if (!_result.isValid) {
         await _toastCancel();
-        DSToast.show(text: _result.result?.errorMessage ?? '登录失败');
-        return;
+        DSToast.show(text: _result.result?.message ?? '登录失败');
+        return false;
       }
       // 更新
       _signInData(_result.result!.data!);
@@ -164,14 +166,15 @@ class SignController extends GetxController with SignService, SignMixinUtil {
       if (!_signInSuccess) {
         // 重置
         _signInData(SignInResponseData());
-        DSToast.show(text: _result.result?.errorMessage ?? '获取用户信息失败');
-        return;
+        DSToast.show(text: _result.result?.message ?? '获取用户信息失败');
+        return false;
       }
       // 缓存
       ApiClientResult<SignInResponseData>(data: _result.result!.data)
           .toCache(cacheKey: SignCacheKeys.signInCacheKey);
       backToSignInPrevRoute();
       _signInSuccessCallback();
+      return true;
     } catch (error, stackTrace) {
       Logger().debug(
         'signInPhonePassword',
@@ -179,6 +182,9 @@ class SignController extends GetxController with SignService, SignMixinUtil {
         stackTrace: stackTrace,
       );
     }
+    await _toastCancel();
+    DSToast.show(text: '登录失败');
+    return false;
   }
 
   /// 微信登录
@@ -186,7 +192,6 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     if (!checkAgreement()) {
       return;
     }
-
     // 先判断是否安装了微信
     final _isWeChatInstalled = await fluwx.isWeChatInstalled;
     _sendWeChatAuthState = randomNumeric(6);
@@ -228,65 +233,87 @@ class SignController extends GetxController with SignService, SignMixinUtil {
       DSToast.show(text: '获取加密信息失败');
       return;
     }
-
+    final _toastCancel = DSToast.show(type: DSToastType.loading);
     try {
-      final _toastCancel =
-          DSToast.show(type: DSToastType.loading, text: '微信登录');
       // 获取微信openId
       final _result = await getWechatOpenIdService(code: res.code!);
       // 有效判断
       if (!_result.isValid) {
         await _toastCancel();
-        DSToast.show(text: _result.result?.errorMessage ?? '获取微信账号失败');
+        DSToast.show(text: _result.result?.message ?? '获取微信账号失败');
         return;
       }
+      await _toastCancel();
+      _wechatOpenId = _result.result!.data!.openid!;
+      _wechatUnionId = _result.result!.data!.unionid!;
+      await commitSignInWechat();
+      return;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'signInWechatEvent',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    await _toastCancel();
+    DSToast.show(text: '微信登录失败');
+  }
 
+  /// 提交微信登录
+  Future<bool> commitSignInWechat({
+    // 绑定的手机
+    String? phone,
+  }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '微信登录');
+    try {
       final _result2 = await signInWechatService(
-        openId: _result.result!.data!.openid!,
-        unionId: _result.result!.data!.unionid!,
+        openId: _wechatOpenId,
+        unionId: _wechatUnionId,
         encryptedSalt16: _appController.rsaEncryptedSalt16!,
+        phone: phone, // 绑定手机使用
       );
       // 判断是否绑定了手机，没有绑定手机不创建新用户, 跳转到绑定手机
       if (_result2.result != null &&
-          _result2.result!.errorCode != null &&
-          _result2.result!.errorCode == 'user_not_find') {
-        await _toastCancel();
-        Get.toNamed<void>(
-          SignPageKeys.signBindPhone,
-          // arguments: signBindPhoneProps(),
-        );
+          _result2.result!.code != null &&
+          _result2.result!.code == 'user_not_find') {
+        Get.toNamed<void>(SignPageKeys.signBindPhone);
         DSToast.show(text: '新用户请先绑定手机');
-        return;
+        return false;
       }
       if (!_result2.isValid) {
-        await _toastCancel();
-        DSToast.show(text: _result2.result?.errorMessage ?? '微信登录失败');
-        return;
+        DSToast.show(text: _result2.result?.message ?? '微信登录失败');
+        _toastCancel();
+        return false;
       }
       // 更新
       _signInData(_result2.result!.data!);
       final _signInSuccess =
           await _signInSuccessHandle(userId: _result2.result!.data!.id!);
-      await _toastCancel();
       // 获取详情失败，登录失败
       if (!_signInSuccess) {
         // 重置
         _signInData(SignInResponseData());
-        DSToast.show(text: _result2.result?.errorMessage ?? '获取用户信息失败');
-        return;
+        DSToast.show(text: _result2.result?.message ?? '获取用户信息失败');
+        _toastCancel();
+        return false;
       }
       // 缓存
       ApiClientResult<SignInResponseData>(data: _result2.result!.data)
           .toCache(cacheKey: SignCacheKeys.signInCacheKey);
       backToSignInPrevRoute();
       _signInSuccessCallback();
+      _toastCancel();
+      return true;
     } catch (error, stackTrace) {
       Logger().debug(
-        'signInWec',
+        'commitSignInWechat',
         error: error,
         stackTrace: stackTrace,
       );
     }
+    DSToast.show(text: '微信登录失败');
+    _toastCancel();
+    return false;
   }
 
   /// 退出登录
@@ -314,6 +341,8 @@ class SignController extends GetxController with SignService, SignMixinUtil {
 
   /// 登录成功调用，用于清理临时数据
   Future<void> _signInSuccessCallback() async {
+    _wechatOpenId = '';
+    _wechatUnionId = '';
     _isCheckAgreement(false);
     _signInPhone('');
     _signInPassword('');

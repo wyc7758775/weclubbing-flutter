@@ -49,19 +49,23 @@ mixin UserService {
 
   /// 获取登录用户信息
   Future<DC<UserInfoResponseData>> getUserInfoByIdService(String userId) async {
-    ApiClientResult<UserInfoResponseData>? _data;
+    ApiClientResult<UserInfoResponseData>? _result;
     try {
       // 请求
-      _data = await _userRepository.getUserInfo(userId);
+      _result = await _userRepository.getUserInfo(userId);
       // 有效判断
-      if (_data.isDataValid && _data.data!.id != null) {
+      if (_result.isDataValid && _result.data!.id != null) {
         // 更新
-        _userInfo(_data.data);
+        _userInfo(_result.data);
         // 缓存
-        _data.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
+        _result.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
         // 获取企业数据
         getMerchantInfo();
-        return DC.data(_data.data!);
+        return DC.data(
+          data: _result.data!,
+          code: _result.resultCode,
+          message: _result.message,
+        );
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -70,7 +74,7 @@ mixin UserService {
         stackTrace: stackTrace,
       );
     }
-    return DC.error(errorCode: _data?.resultCode, errorMessage: _data?.message);
+    return DC.error(code: _result?.resultCode, message: _result?.message);
   }
 
   /// 删除缓存登录用户信息
@@ -202,28 +206,37 @@ mixin UserService {
     return result;
   }
 
-  ///获取标签树 rootCode根节点编号
-  //merchant所有类型都显示
-  // 标杆商家
-  // rootCode=benchmarkingMerchant
-  // 货源广场
-  // rootCode=productMerchant
-  // mainStoreCode=总店编码
-  // 企业招聘
-  // rootCode=recruitMerchantTree
-  // 合伙人招聘
-  // rootCode=staffingMerchant
-  // 浏览记录
-  // productBrowsingHistory
+  ///获取标签树
+  /// wzj 2021/9/29 11:34
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  /// 所有类型都显示：'merchant' 标杆商家：'benchmarkingMerchant'
+  /// 货源广场：'productMerchant' mainStoreCode=总店编码
+  /// 企业招聘：'recruitMerchantTree' 合伙人招聘：'staffingMerchant'
+  /// 浏览记录： 'productBrowsingHistory'
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+
   Future<TagTreeEntity> getTag(String rootCode) async {
     late TagTreeEntity data;
     try {
       if (userInfo.id != null) {
-        final _result = await _userRepository.getTagTree(
-            rootCode: rootCode, userId: userInfo.id!);
-        data = _result.data!;
+        final param = <String, dynamic>{
+          'rootCode': rootCode,
+          'userId': userInfo.id!
+        };
+        final _result = await HttpControl().get<TagTreeEntity>(
+          ApiProfit.tagTree,
+          data: param,
+        );
+        data = _result ?? TagTreeEntity();
       } else {
-        data = TagTreeEntity();
+        Logger().debug("getTag 用户id为空");
       }
     } catch (e) {
       e.printInfo();

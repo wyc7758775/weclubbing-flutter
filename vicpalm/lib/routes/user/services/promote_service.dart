@@ -68,8 +68,19 @@ mixin PromoteService {
   }
 
   /// 获取资质和实名认证
-  /// * [type] 类型: String, 选填, 类型(idCard: 身份证, license: 资质认证)
+  ///
+  /// 说明：xxx
+  ///
+  /// 参数：
+  ///
+  /// * [type] - 类型: [String] - 选填, 类型(idCard: 身份证, license: 资质认证)
   /// * [loading] 类型: bool, 选填, 是否显示loading
+  ///
+  /// 结果：
+  ///
+  /// * [QualificationAndIdentityCertificationEntity] - null xxx
+  /// * [QualificationAndIdentityCertificationEntity] - null xxx
+  ///
   Future<QualificationAndIdentityCertificationEntity?>
       getQualificationAndIdentityCertification({
     bool? loading = false,
