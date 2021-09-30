@@ -83,6 +83,7 @@ class ShoppingPanelController extends GetxController with CardService {
       final result = await getCardMallGoodsList(
         storeCode: storeCode,
         page: index.toString(),
+        loading: false,
       );
 
       if (result != null && result.xList?.length != 0) {

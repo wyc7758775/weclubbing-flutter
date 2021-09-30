@@ -41,10 +41,12 @@ class _BusinessPageState extends State<BusinessPage> {
     type(Get.arguments["type"]! as CardJumpType);
 
     if (type.value == CardJumpType.card) {
-      _otherCardDetailsController.getCardDetails().then((value) {
-        if (value != null) {
-          _cardDetails(value.cardDetails);
-        }
+      Future.delayed(Duration.zero, () {
+        _otherCardDetailsController.getCardDetails().then((value) {
+          if (value != null) {
+            _cardDetails(value.cardDetails);
+          }
+        });
       });
     } else {
       _cardDetails(Get.arguments["params"] as CardInfoResponseData);

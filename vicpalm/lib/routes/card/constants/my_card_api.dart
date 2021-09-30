@@ -1,0 +1,52 @@
+/// create by 韦斌 on 2021/9/29 10:24
+/// 说明: 我的名片-api
+class MyCardApi {
+  /// 获取我的名片列表
+  static String getMyCardList =
+      "/remote/biz/user/merchant/clerk/mine/listByFilter";
+
+  /// 名片直播列表
+  static String getCardLive = "/remote/merchantClerkLive/getLiveMerchantList";
+
+  /// 获取自己名片中的旗下精英
+  static String getMyCardElite = "/remote/biz/user/merchant/clerk/user/count";
+
+  /// 自己的名片详情
+  static String getMyCardInfo = "/remote/biz/user/merchant/clerk/mine/info";
+
+  /// 编辑我的名片信息
+  static String editMyCardInfo = "/remote/biz/user/merchant/clerk/mine/info";
+
+  /// 其他名片详情
+  static String getOtherCardInfo = "/remote/biz/user/merchant/clerk/info";
+
+  /// 获取名片签名列表
+  static String getCardSignatureList =
+      "/remote/biz/user/clerk/template/list/mine";
+
+  /// 名片签名删除
+  static String delCardSignature = "/remote/biz/user/clerk/template/del";
+
+  /// 名片签名新增
+  static String addCardSignature = "/remote/biz/user/clerk/template/add";
+
+  /// 获取前10个浏览用户
+  static String getBrowseByClerkId =
+      "/remote/biz/clerkbrowsingrel/getRecordsByClerkId";
+
+  /// 获取用户分享信息
+  static String getUserShare = "/remote/biz/usershare/get";
+
+  /// 名片商城
+  static String getFasteventInrewardPage = "/order/fastevent/inrewardPage";
+
+  /// 获取所有名片模板
+  static String getStyleAll = "/remote/biz/clerk/style/getStyleAll";
+
+  /// 获取我的名片的行业列表
+  static String getClerkTagCodeList =
+      "/remote/biz/user/merchant/clerk/getClerkTagCodeList";
+
+  /// 删除名片
+  static String delClerk = "/remote/biz/user/merchant/clerk/del";
+}

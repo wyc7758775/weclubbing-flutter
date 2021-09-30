@@ -46,10 +46,10 @@ class ExchangeBusinessCardsController extends GetxController with AddressBook {
     ).then((value) {
       if (pageIndex == 1) {
         _dataList.clear();
-        if (value.isNotEmpty) {}
+        easyRefreshController.finishLoad(noMore: false);
       }
       _dataList.addAll(value);
-      if (value.isEmpty || value.length < limit * pageIndex) {
+      if (value.isEmpty) {
         easyRefreshController.finishLoad(noMore: true);
       }
     });

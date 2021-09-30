@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk_book_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_collection_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_tag_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/address_book_service.dart';
@@ -80,13 +81,13 @@ class AddressBookController extends GetxController
   int pageIndex = 1;
 
   /// 收藏列表
-  final _collectionList = <GetCollectionListResponseData>[].obs;
+  final _collectionList = <GetClerkBookResponseData>[].obs;
 
   /// 获取收藏列表
-  List<GetCollectionListResponseData> get collectionList => _collectionList;
+  List<GetClerkBookResponseData> get collectionList => _collectionList;
 
   /// 设置收藏列表
-  set collectionList(List<GetCollectionListResponseData> value) {
+  set collectionList(List<GetClerkBookResponseData> value) {
     _collectionList(value);
   }
 
@@ -114,32 +115,34 @@ class AddressBookController extends GetxController
     getTagCodeList(userId: userInfo.id!).then((value) {
       _tagCodeList.clear();
       _tagCodeList.addAll(value);
-      getCollectionLists();
+      getClerkBookLists();
     });
   }
 
   /// 获取我的名片收藏列表
-  Future<void> getCollectionLists({int? index}) async {
-    final tagCode = tagCodeList[tabIndex].code;
+  Future<void> getClerkBookLists({int? index}) async {
+    final tagCode =
+        tagCodeList.isNotEmpty ? tagCodeList[tabIndex].code : "other";
 
     if (tagCode == null) {
       return;
     }
 
-    getCollectionList(
-      skip: "0",
-      limit: "10",
-      orderByType: (filterList[currentFilterIndex]["index"] as int) == 0
+    getClerkBookList(
+      index: pageIndex.toString(),
+      limit: "20",
+      orderBy: (filterList[currentFilterIndex]["index"] as int) == 0
           ? "desc"
           : "asc",
-      lat: 0,
-      lng: 0,
-      orderBy:
-          handleExtractParameters(list: filterList, index: currentFilterIndex),
+      orderValue: handleExtractParameters(
+        list: filterList,
+        index: currentFilterIndex,
+      ),
       tagCode: tagCode,
     ).then((value) {
       if (pageIndex == 1) {
         _collectionList.clear();
+        easyRefreshController.finishLoad(noMore: false);
       }
       _collectionList.addAll(value);
       if (value.isEmpty) {

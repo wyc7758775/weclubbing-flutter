@@ -58,6 +58,9 @@ abstract class MyCardApis {
 
     /// 商家级别,merchant为基础，channel为品牌，ultimate为旗舰商家级别
     @Query("level") String? level,
+
+    /// 根据商家平台类型获取对应的数据，例如travel、education等不同的行业
+    @Query("app") String? app,
   });
 
   ///  名片直播列表

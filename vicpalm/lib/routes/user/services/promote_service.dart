@@ -4,7 +4,7 @@ import 'dart:developer';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/promote/promote_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/promote_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/cert_save_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
@@ -72,7 +72,7 @@ mixin PromoteService {
   /// * [loading] 类型: bool, 选填, 是否显示loading
   Future<QualificationAndIdentityCertificationEntity?>
       getQualificationAndIdentityCertification({
-    bool loading = false,
+    bool? loading = false,
   }) async {
     final QualificationAndIdentityCertificationEntity
         _qualificationAndIdentityCertificationEntity =
@@ -180,7 +180,7 @@ mixin PromoteService {
     String? endTime,
     String status = "1",
     String timeType = "timeST",
-    bool? loading,
+    bool? loading = false,
   }) async {
     // try {
     //   final _result = await _promoteRepository.getIncomePage(

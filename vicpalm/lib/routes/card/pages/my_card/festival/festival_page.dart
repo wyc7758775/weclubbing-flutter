@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
@@ -52,17 +53,8 @@ class _FestivalPageState extends State<FestivalPage>
   /// 标题栏
   late AppBar appBar;
 
-  /// 动画控制器
-  late AnimationController _animationController;
-
-  /// 正面动画
-  late Animation<double> _animation;
-
-  /// 背面动画
-  late Animation<double> _animation1;
-
   /// 是否是正面
-  bool isBack = false;
+  final _isBack = true.obs;
 
   final isPlayMusic = true.obs;
 
@@ -78,44 +70,16 @@ class _FestivalPageState extends State<FestivalPage>
     type(Get.arguments["type"]! as CardJumpType);
 
     if (type.value == CardJumpType.card) {
-      _otherCardDetailsController.getCardDetails().then((value) {
-        if (value != null) {
-          _cardDetails(value.cardDetails);
-        }
+      Future.delayed(Duration.zero, () {
+        _otherCardDetailsController.getCardDetails().then((value) {
+          if (value != null) {
+            _cardDetails(value.cardDetails);
+          }
+        });
       });
     } else {
       _cardDetails(Get.arguments["params"] as CardInfoResponseData);
     }
-
-    _animationController = AnimationController(
-      duration: const Duration(seconds: 1),
-      vsync: this,
-    )..addListener(() {
-        setState(() {});
-      });
-
-    _animation = Tween(begin: 0.0, end: pi / 2).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: const Interval(0.0, 0.5),
-      ),
-    );
-
-    _animation1 = Tween(begin: -pi / 2, end: 0.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: const Interval(0.5, 1.0),
-      ),
-    );
-  }
-
-  /// 变换模板
-  Widget transformMethodView({double? animation, Widget? widget}) {
-    return Transform(
-      transform: Matrix4.identity()..rotateY(animation ?? 0.0),
-      alignment: FractionalOffset.center,
-      child: widget,
-    );
   }
 
   /// icon点击处理栏
@@ -133,7 +97,7 @@ class _FestivalPageState extends State<FestivalPage>
         return DSTouchable(
           onPress: () {
             if (index == 0) {
-              handleOnPressFlip();
+              _isBack(!_isBack.value);
             } else if (index == 1) {
               handlePhonePanel();
             } else if (index == 2) {
@@ -158,20 +122,11 @@ class _FestivalPageState extends State<FestivalPage>
   /// 点击翻转视图
   Widget pressFlipView() {
     return DSButton(
-      onPress: handleOnPressFlip,
+      onPress: () {
+        _isBack(!_isBack.value);
+      },
       text: "点击翻转",
     );
-  }
-
-  /// 处理点击翻转事件
-  void handleOnPressFlip() {
-    _animationController.stop();
-    if (isBack) {
-      _animationController.reverse();
-    } else {
-      _animationController.forward();
-    }
-    isBack = !isBack;
   }
 
   /// 头像
@@ -247,8 +202,11 @@ class _FestivalPageState extends State<FestivalPage>
       fullWidth: true,
       onSelect: (item, index) {
         if (index == 0) {
-          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
           isPlayMusic(false);
+          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
+              .then((dynamic value) {
+            isPlayMusic(true);
+          });
         } else if (index == 1) {
           DSDialog.show(
             titleText: '提示',
@@ -755,8 +713,6 @@ class _FestivalPageState extends State<FestivalPage>
   Widget build(BuildContext context) {
     // return getTemp();
 
-    print('print 20:15: ${isPlayMusic.value}');
-
     return Scaffold(
       body: Obx(() {
         return Stack(
@@ -803,13 +759,10 @@ class _FestivalPageState extends State<FestivalPage>
                     child: SingleChildScrollView(
                       child: Stack(
                         children: [
-                          transformMethodView(
-                            animation: _animation.value,
-                            widget: frontView(),
-                          ),
-                          transformMethodView(
-                            animation: _animation1.value,
-                            widget: backView(),
+                          TranslateContainerPage(
+                            isTranslate: _isBack.value,
+                            frontView: frontView(),
+                            backView: backView(),
                           ),
                         ],
                       ),
@@ -830,7 +783,8 @@ class _FestivalPageState extends State<FestivalPage>
                       isPlays: isPlayMusic.value,
                       url: _cardDetails.value.bgmUrl ?? "",
                       callBack: (v) {
-                        print('print 20:09: ${v}');
+                        // print('print 14:42: ${v}');
+                        isPlayMusic(v);
                       },
                     )
                   : Container(),
@@ -839,370 +793,10 @@ class _FestivalPageState extends State<FestivalPage>
         );
       }),
     );
-    // return SizedBox.expand(
-    //   child: Obx(
-    //     () => Container(
-    //       decoration: BoxDecoration(
-    //         color: Colors.white,
-    //         image: DecorationImage(
-    //           image: NetworkImage(
-    //             _otherCardDetailsController
-    //                     .otherCardDetails.cardDetails?.bgskinUrl ??
-    //                 "",
-    //           ),
-    //           fit: BoxFit.cover,
-    //         ),
-    //       ),
-    //       child: Scaffold(
-    //         backgroundColor: Colors.transparent,
-    //         appBar: appBar = AppBar(
-    //           elevation: 0,
-    //           backgroundColor: Colors.transparent,
-    //           title: const Text(
-    //             "智能名片",
-    //             style: TextStyle(
-    //               fontSize: 16,
-    //             ),
-    //           ),
-    //           actions: [
-    //             if (_otherCardDetailsController.info["type"] == "card")
-    //               GestureDetector(
-    //                 onTap: () {},
-    //                 child: Container(
-    //                   alignment: Alignment.center,
-    //                   padding: const EdgeInsets.only(
-    //                     right: 16,
-    //                   ),
-    //                   child: DSTouchable(
-    //                     onPress: handleEditOrDelete,
-    //                     child: DSText(
-    //                       data: "编辑/删除",
-    //                       style: TextStyle(
-    //                         color: DSColors.white,
-    //                       ),
-    //                     ),
-    //                   ),
-    //                 ),
-    //               )
-    //             else
-    //               const SizedBox(),
-    //           ],
-    //         ),
-    //         body: Padding(
-    //           padding: EdgeInsets.only(
-    //             bottom: MediaQuery.of(context).padding.bottom,
-    //           ),
-    //           child: Column(
-    //             children: [
-    //               Expanded(
-    //                 child: SingleChildScrollView(
-    //                   child: Container(
-    //                     color: Colors.purple,
-    //                     child: Column(
-    //                       children: [
-    //                         Stack(
-    //                           // alignment: Alignment.center,
-    //                           children: [
-    //                             transformMethodView(
-    //                               animation: _animation.value,
-    //                               widget: Column(
-    //                                 // mainAxisAlignment: MainAxisAlignment.center,
-    //                                 children: [
-    //                                   Container(
-    //                                     width:
-    //                                         MediaQuery.of(context).size.width -
-    //                                             40,
-    //                                     height: MediaQuery.of(context)
-    //                                             .size
-    //                                             .height -
-    //                                         MediaQueryData.fromWindow(window)
-    //                                             .padding
-    //                                             .top -
-    //                                         MediaQueryData.fromWindow(window)
-    //                                             .padding
-    //                                             .bottom -
-    //                                         appBar.preferredSize.height -
-    //                                         110,
-    //                                     decoration: BoxDecoration(
-    //                                       image: DecorationImage(
-    //                                         image: NetworkImage(
-    //                                           _otherCardDetailsController
-    //                                                   .otherCardDetails
-    //                                                   .cardDetails
-    //                                                   ?.boxUrl ??
-    //                                               "",
-    //                                         ),
-    //                                         fit: BoxFit.fitHeight,
-    //                                       ),
-    //                                     ),
-    //                                     child: Stack(
-    //                                       // clipBehavior: Clip.none,
-    //                                       alignment: Alignment.center,
-    //                                       children: [
-    //                                         Padding(
-    //                                           padding: const EdgeInsets.only(
-    //                                             top: 50,
-    //                                           ),
-    //                                           child: Column(
-    //                                             mainAxisAlignment:
-    //                                                 MainAxisAlignment
-    //                                                     .spaceAround,
-    //                                             children: [
-    //                                               Column(
-    //                                                 children: [
-    //                                                   Row(
-    //                                                     mainAxisAlignment:
-    //                                                         MainAxisAlignment
-    //                                                             .center,
-    //                                                     crossAxisAlignment:
-    //                                                         CrossAxisAlignment
-    //                                                             .end,
-    //                                                     children: [
-    //                                                       DSText(
-    //                                                         data: _otherCardDetailsController
-    //                                                             .otherCardDetails
-    //                                                             .cardDetails
-    //                                                             ?.name,
-    //                                                         style:
-    //                                                             const TextStyle(
-    //                                                           fontSize: 20,
-    //                                                         ),
-    //                                                       ),
-    //                                                       const SizedBox(
-    //                                                         width: 10,
-    //                                                       ),
-    //                                                       DSText(
-    //                                                         data: _otherCardDetailsController
-    //                                                             .otherCardDetails
-    //                                                             .cardDetails
-    //                                                             ?.position,
-    //                                                       ),
-    //                                                     ],
-    //                                                   ),
-    //                                                   Padding(
-    //                                                     padding:
-    //                                                         const EdgeInsets
-    //                                                             .only(
-    //                                                       top: 10,
-    //                                                     ),
-    //                                                     child: DSText(
-    //                                                       data: _otherCardDetailsController
-    //                                                           .otherCardDetails
-    //                                                           .cardDetails
-    //                                                           ?.merchantName,
-    //                                                       style:
-    //                                                           const TextStyle(
-    //                                                         color: Colors.blue,
-    //                                                       ),
-    //                                                     ),
-    //                                                   ),
-    //                                                 ],
-    //                                               ),
-    //                                               Image.network(
-    //                                                 _otherCardDetailsController
-    //                                                         .otherCardDetails
-    //                                                         .cardDetails
-    //                                                         ?.imgUrl ??
-    //                                                     CardCommon.imgUrlTwo,
-    //                                                 width:
-    //                                                     MediaQuery.of(context)
-    //                                                             .size
-    //                                                             .width -
-    //                                                         200,
-    //                                                 height:
-    //                                                     MediaQuery.of(context)
-    //                                                             .size
-    //                                                             .width -
-    //                                                         200,
-    //                                                 fit: BoxFit.fill,
-    //                                               ),
-    //                                               const Padding(
-    //                                                 padding:
-    //                                                     EdgeInsets.symmetric(
-    //                                                   horizontal: 15,
-    //                                                 ),
-    //                                                 child: DSText(
-    //                                                   data:
-    //                                                       "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
-    //                                                   maxLines: 2,
-    //                                                   style: TextStyle(
-    //                                                     height: 2,
-    //                                                   ),
-    //                                                 ),
-    //                                               ),
-    //                                               pressFlipView(),
-    //                                             ],
-    //                                           ),
-    //                                         ),
-    //                                         // avatarView(),
-    //                                       ],
-    //                                     ),
-    //                                   ),
-    //                                   // iconView(),
-    //                                 ],
-    //                               ),
-    //                             ),
-    //                             transformMethodView(
-    //                               animation: _animation1.value,
-    //                               widget: Column(
-    //                                 mainAxisAlignment: MainAxisAlignment.center,
-    //                                 children: [
-    //                                   Container(
-    //                                     width:
-    //                                         MediaQuery.of(context).size.width -
-    //                                             40,
-    //                                     height: MediaQuery.of(context)
-    //                                             .size
-    //                                             .height -
-    //                                         MediaQueryData.fromWindow(window)
-    //                                             .padding
-    //                                             .top -
-    //                                         MediaQueryData.fromWindow(window)
-    //                                             .padding
-    //                                             .bottom -
-    //                                         appBar.preferredSize.height -
-    //                                         110,
-    //                                     decoration: BoxDecoration(
-    //                                       // color: Colors.green,
-    //                                       image: DecorationImage(
-    //                                         image: NetworkImage(
-    //                                           _otherCardDetailsController
-    //                                                   .otherCardDetails
-    //                                                   .cardDetails
-    //                                                   ?.boxUrl ??
-    //                                               "",
-    //                                         ),
-    //                                         fit: BoxFit.fitHeight,
-    //                                       ),
-    //                                     ),
-    //                                     child: Stack(
-    //                                       // clipBehavior: Clip.none,
-    //                                       alignment: Alignment.center,
-    //                                       children: [
-    //                                         Padding(
-    //                                           padding: const EdgeInsets.only(
-    //                                             top: 50,
-    //                                           ),
-    //                                           child: Column(
-    //                                             mainAxisAlignment:
-    //                                                 MainAxisAlignment
-    //                                                     .spaceAround,
-    //                                             children: [
-    //                                               Column(
-    //                                                 children: [
-    //                                                   Row(
-    //                                                     mainAxisAlignment:
-    //                                                         MainAxisAlignment
-    //                                                             .center,
-    //                                                     crossAxisAlignment:
-    //                                                         CrossAxisAlignment
-    //                                                             .end,
-    //                                                     children: [
-    //                                                       DSText(
-    //                                                         data: _otherCardDetailsController
-    //                                                             .otherCardDetails
-    //                                                             .cardDetails
-    //                                                             ?.name,
-    //                                                         style:
-    //                                                             const TextStyle(
-    //                                                           fontSize: 20,
-    //                                                         ),
-    //                                                       ),
-    //                                                       const SizedBox(
-    //                                                         width: 10,
-    //                                                       ),
-    //                                                       DSText(
-    //                                                         data: _otherCardDetailsController
-    //                                                             .otherCardDetails
-    //                                                             .cardDetails
-    //                                                             ?.position,
-    //                                                       ),
-    //                                                     ],
-    //                                                   ),
-    //                                                   Padding(
-    //                                                     padding:
-    //                                                         const EdgeInsets
-    //                                                             .only(
-    //                                                       top: 10,
-    //                                                     ),
-    //                                                     child: DSText(
-    //                                                       data: _otherCardDetailsController
-    //                                                           .otherCardDetails
-    //                                                           .cardDetails
-    //                                                           ?.merchantName,
-    //                                                       style: TextStyle(
-    //                                                         color:
-    //                                                             DSColors.blue,
-    //                                                       ),
-    //                                                     ),
-    //                                                   ),
-    //                                                 ],
-    //                                               ),
-    //                                               listItemView(
-    //                                                   title: "电话",
-    //                                                   text:
-    //                                                       _otherCardDetailsController
-    //                                                           .otherCardDetails
-    //                                                           .cardDetails
-    //                                                           ?.phone),
-    //                                               listItemView(
-    //                                                   title: "微信",
-    //                                                   text:
-    //                                                       _otherCardDetailsController
-    //                                                           .otherCardDetails
-    //                                                           .cardDetails
-    //                                                           ?.wx),
-    //                                               listItemView(
-    //                                                   title: "地址",
-    //                                                   text:
-    //                                                       _otherCardDetailsController
-    //                                                           .otherCardDetails
-    //                                                           .cardDetails
-    //                                                           ?.merchantAddr),
-    //                                               listItemView(
-    //                                                   title: "签名",
-    //                                                   text:
-    //                                                       _otherCardDetailsController
-    //                                                           .otherCardDetails
-    //                                                           .cardDetails
-    //                                                           ?.signature),
-    //                                               pressFlipView(),
-    //                                             ],
-    //                                           ),
-    //                                         ),
-    //                                         avatarView(),
-    //                                       ],
-    //                                     ),
-    //                                   ),
-    //                                   iconView(),
-    //                                 ],
-    //                               ),
-    //                             ),
-    //                             const Positioned(
-    //                               top: 0,
-    //                               right: 20,
-    //                               child: PlayMusicItemPage(),
-    //                             ),
-    //                           ],
-    //                         ),
-    //                       ],
-    //                     ),
-    //                   ),
-    //                 ),
-    //               ),
-    //               editAndSaveView(),
-    //             ],
-    //           ),
-    //         ),
-    //       ),
-    //     ),
-    //   ),
-    // );
   }
 
   @override
   void dispose() {
-    _animationController.dispose();
     super.dispose();
   }
 }

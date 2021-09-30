@@ -83,7 +83,7 @@ class OtherCardDetailsController extends GetxController with CardService {
       }
     } catch (error, stackTrace) {
       Logger().debug(
-        'getCardLives',
+        'getCardDetails',
         error: error,
         stackTrace: stackTrace,
       );

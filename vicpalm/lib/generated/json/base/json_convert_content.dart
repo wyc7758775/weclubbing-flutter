@@ -171,6 +171,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.da
 import 'package:com_weclubbing_vicpalm/generated/json/id_card_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk_book_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_book_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_overview_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_overview_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_response_entity.dart';
@@ -1022,6 +1024,9 @@ class JsonConvert<T> {
       case MerchantInfoResponseDataProducts:
         return merchantInfoResponseDataProductsFromJson(
             data as MerchantInfoResponseDataProducts, json) as T;
+      case GetClerkBookResponseData:
+        return getClerkBookResponseDataFromJson(
+            data as GetClerkBookResponseData, json) as T;
       case CustomerOverviewEntity:
         return customerOverviewEntityFromJson(
             data as CustomerOverviewEntity, json) as T;
@@ -1967,6 +1972,8 @@ class JsonConvert<T> {
       case MerchantInfoResponseDataProducts:
         return merchantInfoResponseDataProductsToJson(
             data as MerchantInfoResponseDataProducts);
+      case GetClerkBookResponseData:
+        return getClerkBookResponseDataToJson(data as GetClerkBookResponseData);
       case CustomerOverviewEntity:
         return customerOverviewEntityToJson(data as CustomerOverviewEntity);
       case GetAdvertListResponseData:
@@ -3019,6 +3026,9 @@ class JsonConvert<T> {
     }
     if (type == (MerchantInfoResponseDataProducts).toString()) {
       return MerchantInfoResponseDataProducts().fromJson(json);
+    }
+    if (type == (GetClerkBookResponseData).toString()) {
+      return GetClerkBookResponseData().fromJson(json);
     }
     if (type == (CustomerOverviewEntity).toString()) {
       return CustomerOverviewEntity().fromJson(json);
@@ -4809,6 +4819,12 @@ class JsonConvert<T> {
       return data
           .map<MerchantInfoResponseDataProducts>(
               (e) => MerchantInfoResponseDataProducts().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetClerkBookResponseData>[] is M) {
+      return data
+          .map<GetClerkBookResponseData>(
+              (e) => GetClerkBookResponseData().fromJson(e))
           .toList() as M;
     }
     if (<CustomerOverviewEntity>[] is M) {

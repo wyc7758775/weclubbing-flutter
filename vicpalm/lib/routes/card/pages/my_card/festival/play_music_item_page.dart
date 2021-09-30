@@ -52,8 +52,8 @@ class _PlayMusicItemPageState extends State<PlayMusicItemPage>
     recordPlugin.initRecordMp3();
 
     recordPlugin.responsePlayStateController.listen((data) {
-      print("播放路径   " + data.playPath);
-      print("播放状态   " + data.playState);
+      // print("播放路径   " + data.playPath);
+      // print("播放状态   " + data.playState);
       if (data.playState == 'complete') {
         // _businessPartController.isPlay = false;
         // globalKey.currentState!.handlePress();
@@ -66,22 +66,16 @@ class _PlayMusicItemPageState extends State<PlayMusicItemPage>
   }
 
   @override
-  void didUpdateWidget(PlayMusicItemPage oldWidget) {
-    if (oldWidget.isPlays != oldWidget) {
-      recordPlugin.pausePlay();
-      isPlay = widget.isPlays;
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    print('print 20:08: ${isPlay}');
-    // if (_animationController.status == AnimationStatus.forward) {
-    //   recordPlugin.playByPath(
-    //     widget.url,
-    //     "url",
-    //   );
-    // }
+    if (widget.isPlays != isPlay) {
+      isPlay = widget.isPlays;
+      recordPlugin.pausePlay();
+      if (!isPlay) {
+        _animationController.stop();
+      } else {
+        _animationController.repeat();
+      }
+    }
 
     return DSTouchable(
       onPress: () {
@@ -97,13 +91,6 @@ class _PlayMusicItemPageState extends State<PlayMusicItemPage>
         }
       },
       child: RotationTransition(
-        // turns: _animationController
-        //   ..addStatusListener((status) {
-        //     if (status == AnimationStatus.completed) {
-        //       _animationController.reset();
-        //       _animationController.forward();
-        //     }
-        //   }),
         turns: _animationController,
         child: Container(
           padding: const EdgeInsets.all(2),

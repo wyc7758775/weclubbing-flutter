@@ -23,7 +23,8 @@ class _MyCardApis implements MyCardApis {
       limit,
       keyword,
       filter,
-      level}) async {
+      level,
+      app}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'tagCode': tagCode,
@@ -34,7 +35,8 @@ class _MyCardApis implements MyCardApis {
       r'limit': limit,
       r'keyword': keyword,
       r'filter': filter,
-      r'level': level
+      r'level': level,
+      r'app': app
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
