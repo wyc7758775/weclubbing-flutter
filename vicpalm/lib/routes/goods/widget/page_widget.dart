@@ -73,7 +73,7 @@ class PageWidget extends StatelessWidget {
   Color? leadingColor;
 
   /// 右侧操作按钮
-  List<Widget>? action;
+  List<Widget>? action = [];
 
   /// 状态栏文字颜色 light,dark;
   Brightness? brightness;
@@ -106,9 +106,14 @@ class PageWidget extends StatelessWidget {
   FloatingActionButtonAnimator? floatingActionButtonAnimator;
 
   @override
+  StatelessElement createElement() {
+    action?.add(Container(width: 12));
+    return super.createElement();
+  }
+
+  @override
   Widget build(BuildContext context) {
     mContext = context;
-
     return WillPopScope(
       onWillPop: willPop,
       child: Scaffold(
@@ -134,6 +139,7 @@ class PageWidget extends StatelessWidget {
     if (!(showAppBar ?? true)) {
       return null;
     }
+
     return AppBar(
       elevation: elevation,
       automaticallyImplyLeading: showLeading,
@@ -156,10 +162,7 @@ class PageWidget extends StatelessWidget {
       leadingWidth: leadingWidth,
       leading: leading,
       iconTheme: IconThemeData(color: leadingColor),
-      actions: action ?? []
-        ..add(Container(
-          width: 12,
-        )),
+      actions: action ?? [],
     );
   }
 

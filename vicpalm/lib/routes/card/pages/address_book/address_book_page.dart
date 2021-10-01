@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
@@ -5,8 +7,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/bindings/address_book_binding
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/address_book_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -72,8 +75,10 @@ class _AddressBookPageState extends State<AddressBookPage> {
       type(Get.arguments["type"]!.toString());
     }
 
-    _loadData(isRefresh: true);
-    _addressBookController.getTagCodeLists();
+    Future.delayed(Duration.zero, () {
+      _addressBookController.getTagCodeLists();
+      _loadData(isRefresh: true);
+    });
   }
 
   Future<bool> _refresh() async {
@@ -89,7 +94,7 @@ class _AddressBookPageState extends State<AddressBookPage> {
     } else {
       _addressBookController.pageIndex++;
     }
-    await _addressBookController.getCollectionLists();
+    await _addressBookController.getClerkBookLists();
   }
 
   /// 交换名片
@@ -232,9 +237,12 @@ class _AddressBookPageState extends State<AddressBookPage> {
               child: SideNavigationItemPage(
                 item: item,
                 onTap: (value) {
-                  if (value?.clerk != null) {
+                  if (value?.clerkId != null) {
+                    final cardInfoResponseData = CardInfoResponseData();
+                    cardInfoResponseData.id = value?.clerkId;
+                    cardInfoResponseData.styleType = value?.styleType;
                     _myCardController.jumpCardDetails(
-                      item: value!.clerk,
+                      item: cardInfoResponseData,
                       type: CardJumpType.addressBook,
                     );
                   }

@@ -1,3 +1,5 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/browsing_records/browsing_records_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/browsing_records/visitor_item_page.dart';
 import 'package:flutter/material.dart';
 
@@ -11,6 +13,9 @@ class VisitorPage extends StatefulWidget {
 }
 
 class _VisitorPageState extends State<VisitorPage> {
+  /// 控制器
+  final _browsingRecordsController = Get.find<BrowsingRecordsController>();
+
   @override
   Widget build(BuildContext context) {
     return Container(

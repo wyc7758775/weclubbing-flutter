@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/address_book_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_item_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -41,7 +41,7 @@ class _SideNavigationPageState extends State<SideNavigationPage> {
     } else {
       _addressBookController.pageIndex++;
     }
-    await _addressBookController.getCollectionLists(index: tabIndex);
+    await _addressBookController.getClerkBookLists(index: tabIndex);
   }
 
   /// 处理分类

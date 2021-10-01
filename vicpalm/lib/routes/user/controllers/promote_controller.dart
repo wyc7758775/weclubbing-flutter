@@ -67,12 +67,12 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 收益提现请求数据
-  Future<void> incomeRequest() async {
+  Future<void> incomeRequest({bool? loading}) async {
     /// 获取用户金额
-    getSettlementSums();
+    getSettlementSums(loading: loading);
 
     /// 获取认证数据
-    getCertification();
+    getCertification(loading: loading);
   }
 
   /// 推广管理请求数据
@@ -247,38 +247,18 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 获取认证数据
-  Future<void> getCertification() async {
-    try {
-      final result = await getQualificationAndIdentityCertification();
+  Future<void> getCertification({bool? loading}) async {
+    final result =
+        await getQualificationAndIdentityCertification(loading: loading);
 
-      if (result != null) {
-        _certification(result);
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCertification',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    if (result != null) {
+      _certification(result);
     }
   }
 
   /// 获取用户金额
-  Future<void> getSettlementSums() async {
-    // try {
-    //   final result = await getSettlementSum();
-    //
-    //   if (result != null) {
-    //     _settlementSum(result);
-    //   }
-    // } catch (error, stackTrace) {
-    //   Logger().debug(
-    //     'getSettlementSums',
-    //     error: error,
-    //     stackTrace: stackTrace,
-    //   );
-    // }
-    final result = await getSettlementSum();
+  Future<void> getSettlementSums({bool? loading}) async {
+    final result = await getSettlementSum(loading: loading);
 
     if (result != null) {
       _settlementSum(result);
@@ -287,18 +267,10 @@ class PromoteController extends GetxController with PromoteService {
 
   /// 获取对公银行卡
   Future<void> getMerchantBankCards() async {
-    try {
-      final result = await getMerchantBankCard();
+    final result = await getMerchantBankCard();
 
-      if (result != null) {
-        _merchantBankCard(result);
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getMerchantBankCards',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    if (result != null) {
+      _merchantBankCard(result);
     }
   }
 
