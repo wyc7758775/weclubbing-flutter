@@ -273,7 +273,15 @@ class FreightTemplatePage extends GetView<FreightController> {
                                     shape: const RoundedRectangleBorder(
                                         borderRadius: BorderRadius.all(
                                             Radius.circular(17))),
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Get.toNamed<dynamic>(
+                                        UserPageKeys.editTemplatePage,
+                                        arguments: {
+                                          "name": "复制新建",
+                                          "item": item
+                                        },
+                                      );
+                                    },
                                     child: const Text(
                                       "复制新建",
                                       style: TextStyle(
@@ -288,16 +296,29 @@ class FreightTemplatePage extends GetView<FreightController> {
                                         color: Colors.white,
                                         margin: const EdgeInsets.only(left: 0),
                                         child: PopupMenuButton<String>(
-                                            onSelected: (String value) {},
+                                            onSelected: (String value) async {
+                                              if (value == 'del') {
+                                                await controller.del(
+                                                    code: item.code!);
+                                              } else if (value == 'edit') {
+                                                Get.toNamed<dynamic>(
+                                                  UserPageKeys.editTemplatePage,
+                                                  arguments: {
+                                                    "name": "编辑模板",
+                                                    "item": item
+                                                  },
+                                                );
+                                              }
+                                            },
                                             itemBuilder: (BuildContext
                                                     context) =>
                                                 <PopupMenuItem<String>>[
                                                   const PopupMenuItem<String>(
-                                                    value: '选项一的值',
+                                                    value: 'del',
                                                     child: Text('删除模板'),
                                                   ),
                                                   const PopupMenuItem<String>(
-                                                    value: '选项二的值',
+                                                    value: 'edit',
                                                     child: Text('编辑模板'),
                                                   )
                                                 ],
