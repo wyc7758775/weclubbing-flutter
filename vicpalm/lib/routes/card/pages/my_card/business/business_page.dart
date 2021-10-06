@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_ke
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_test_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -33,6 +34,9 @@ class _BusinessPageState extends State<BusinessPage> {
 
   /// 名片展示数据
   final _cardDetails = CardInfoResponseData().obs;
+
+  /// 标题栏
+  late AppBar appBar;
 
   @override
   void initState() {
@@ -173,28 +177,57 @@ class _BusinessPageState extends State<BusinessPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("商务名片"),
-        actions: [
-          if (type.value == CardJumpType.card)
-            buildDsPopoverButtonView()
-          else
-            const SizedBox(),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [],
-                ),
-              ),
+      // appBar: AppBar(
+      //   title: const Text("商务名片"),
+      //   actions: [
+      //     if (type.value == CardJumpType.card)
+      //       buildDsPopoverButtonView()
+      //     else
+      //       const SizedBox(),
+      //   ],
+      // ),
+      body: Stack(
+        children: [
+          BusinessTestPage(
+            appBar: appBar = AppBar(
+              backgroundColor: Colors.transparent,
+              title: const Text("商务名片"),
+              elevation: 0,
+              actions: [
+                if (type.value == CardJumpType.card)
+                  buildDsPopoverButtonView()
+                else
+                  const SizedBox(),
+              ],
             ),
-            if (type.value == CardJumpType.edit) editAndSaveView(),
-          ],
-        ),
+          ),
+          SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Center(
+                          child: Container(
+                            margin: EdgeInsets.only(
+                              top: appBar.preferredSize.height + 12,
+                            ),
+                            width: MediaQuery.of(context).size.width - 12 * 2,
+                            height: 200,
+                            color: Colors.deepOrange,
+                          ),
+                        ),
+                        // BusinessTestPage(),
+                      ],
+                    ),
+                  ),
+                ),
+                if (type.value == CardJumpType.edit) editAndSaveView(),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
