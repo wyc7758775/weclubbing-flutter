@@ -138,4 +138,7 @@ class UserPageKeys {
 
   ///  企业排名
   static const String corporateRankings = "/corporateRankings";
+
+  ///  成为推广人
+  static const String promoter = "/promoter";
 }

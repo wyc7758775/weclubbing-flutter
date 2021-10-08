@@ -3,18 +3,16 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
-
 // ignore: directives_ordering
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
@@ -103,6 +101,7 @@ class _UserWrapState extends State<UserWrap> {
           _buildMyIncome(),
           _buildMyOrder(),
           _buildSprese(),
+
           _buildBranchManage(),
           _buildSwitchMerchant(), // 切换企业
           _buildMemberManage(),
@@ -115,6 +114,27 @@ class _UserWrapState extends State<UserWrap> {
         children: [
           _buildMyIncome(),
           _buildSprese(),
+          Container(
+              margin: EdgeInsets.only(top: 15),
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                color: Colors.blue,
+              ),
+              height: 80,
+              width: 340,
+              child: TextButton(
+                onPressed: () {
+                  Get.toNamed<dynamic>(UserPageKeys.promoter);
+                },
+                child: const Text(
+                  "成为推广人",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              )),
           _buildAccessibility(),
           _buildCheckInBtn(),
           _buildFooter()
