@@ -1,3 +1,4 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
@@ -11,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/festi
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/placard_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/video_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
@@ -119,6 +121,27 @@ class EditCardPage extends GetView<EditCardController> {
                                   maxAssets: 1,
                                 );
                                 if (assets != null) {
+                                  // await assets[0].originFile.then(
+                                  //   (value) async {
+                                  //     AliyunController().upload(
+                                  //         value!.path,
+                                  //         AliyunListener(onCreate:
+                                  //             (String uploadId) {
+                                  //           print("上传ID     " + uploadId);
+                                  //         }, onSuccess:
+                                  //             (String url, String objectKey) {
+                                  //           print("上传成功url     " + url);
+                                  //         }, onError: (String error) {
+                                  //           print("上传出错     " + error);
+                                  //         }, onProgress: (int done, int total) {
+                                  //           print("上传进度     " +
+                                  //               done.toString() +
+                                  //               "    " +
+                                  //               total.toString());
+                                  //         }));
+                                  //   },
+                                  // );
+
                                   _editCardController
                                       .createOssStsUploadWithFile(assets);
                                   // _liveRoomSettingsController
