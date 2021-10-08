@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controlle
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/management_card_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 
@@ -24,6 +23,9 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
   binding: MyCardBinding,
 )
 class MyCartPage extends StatefulWidget {
+  /// 构造函数
+  const MyCartPage({Key? key}) : super(key: key);
+
   @override
   _MyCartPageState createState() => _MyCartPageState();
 }
@@ -38,7 +40,9 @@ class _MyCartPageState extends State<MyCartPage>
   @override
   void initState() {
     super.initState();
-    _loadData(isRefresh: true);
+    Future.delayed(Duration.zero, () {
+      _loadData(isRefresh: true);
+    });
   }
 
   Future<bool> _refresh() async {
@@ -177,7 +181,10 @@ class _MyCartPageState extends State<MyCartPage>
             direction: Axis.horizontal,
             onChange: (value) {
               _myCardController.changeFilterTitle(
-                  _myCardController.currentFilterIndex, value!);
+                _myCardController.currentFilterIndex,
+                value!,
+              );
+              _loadData(isRefresh: true);
               if (cancels != null) {
                 cancels!();
               }
@@ -216,7 +223,10 @@ class _MyCartPageState extends State<MyCartPage>
             direction: Axis.horizontal,
             onChange: (value) {
               _myCardController.changeFilterTitle(
-                  _myCardController.currentFilterIndex, value!);
+                _myCardController.currentFilterIndex,
+                value!,
+              );
+              _loadData(isRefresh: true);
               if (cancels != null) {
                 cancels!();
               }
@@ -269,6 +279,7 @@ class _MyCartPageState extends State<MyCartPage>
                 if (cancels != null) {
                   cancels!();
                   _myCardController.handleRefreshList();
+                  _loadData(isRefresh: true);
                 }
               },
               child: Container(

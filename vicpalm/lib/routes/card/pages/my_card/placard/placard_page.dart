@@ -50,7 +50,10 @@ class _PlacardPageState extends State<PlacardPage> {
   @override
   void initState() {
     super.initState();
-    _placardController.getCardDetails();
+
+    Future.delayed(Duration.zero, () {
+      _placardController.getCardDetails();
+    });
   }
 
   /// 浏览记录

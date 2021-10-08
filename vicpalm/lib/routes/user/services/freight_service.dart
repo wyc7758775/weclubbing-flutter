@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/freight_repository.dart';
@@ -47,6 +48,45 @@ mixin FreightService {
     } catch (e) {
       Logger().debug("addTemplate", error: e);
     }
+  }
+
+  /// 删除运费模板前查询受影响的货源数量
+  /// wzj 2021/9/30 11:36
+  ///
+  /// 参数：
+  ///
+  /// * [logistictempCode] 类型: [String], 必填 物流模板编号
+  ///
+  /// 结果：
+  ///
+  /// * [int] - 受影响的货源数量
+  ///
+  Future<int> delFreightBefore({required String logsTicTempCode}) async {
+    final _result = await HttpControl().get<int>(
+      '/order/logisticstemple/beforeDel',
+      data: {'logistictempCode': logsTicTempCode},
+      loading: false,
+    );
+    return _result ?? 0;
+  }
+
+  /// 删除运费模板
+  /// wzj 2021/9/30 11:36
+  ///
+  /// 参数：
+  ///
+  /// * [logistictempCode] 类型: [String], 必填 物流模板编号
+  ///
+  /// 结果：
+  ///
+  /// * [String] - 完成信息
+  ///
+  Future<String?> delFreight({required String logsTicTempCode}) async {
+    final _result = await HttpControl().post<ResultInfo>(
+      '/order/logisticstemple/delete',
+      data: {'logistictempCode': logsTicTempCode},
+    );
+    return _result?.message;
   }
 
   // ignore: public_member_api_docs

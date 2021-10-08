@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/freight_service.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/picker/picker.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -80,6 +81,31 @@ class FreightController extends GetxController
   }) async {
     final temp = await getFreightList(index: index);
     return temp;
+  }
+
+  /// 删除物流模板
+  /// wzj 2021/9/30 14:23
+  ///
+  /// 参数：
+  ///
+  /// * [code] 类型: [String], 必填 物流模板编号
+  ///
+  /// 结果：
+  ///
+  /// * [int] - 模板存在仓储货源个数
+  ///
+  Future<void> del({required String code}) async {
+    int num = await delFreightBefore(logsTicTempCode: code);
+    DSDialog.show(
+      cancelText: '坚持删除',
+      confirmText: '取消',
+      onCancel: () async {
+        String text = await delFreight(logsTicTempCode: code) ?? '';
+        DSToast.show(text: text);
+      },
+      titleText: '模板删除提醒',
+      messageText: "您要删除的运费模板正在被$num个仓储使用，如果删除模板对应的商品将全部变为'默认全部包邮'。",
+    );
   }
 
   ///  wzj 2021/9/7 11:18

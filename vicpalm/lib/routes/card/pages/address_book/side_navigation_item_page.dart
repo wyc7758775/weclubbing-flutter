@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk_book_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_collection_list_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -20,10 +21,10 @@ class SideNavigationItemPage extends StatelessWidget {
   final roleNames = ['共享合伙人', '事业合伙人', '企业管理'];
 
   /// item
-  final GetCollectionListResponseData? item;
+  final GetClerkBookResponseData? item;
 
   /// 点击事件
-  final Function(GetCollectionListResponseData? item)? onTap;
+  final Function(GetClerkBookResponseData? item)? onTap;
 
   /// 右边视图
   Container rightView() {
@@ -41,7 +42,7 @@ class SideNavigationItemPage extends StatelessWidget {
             children: [
               Expanded(
                 child: DSText(
-                  data: item?.clerk?.name,
+                  data: item?.name,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 15,
@@ -68,7 +69,7 @@ class SideNavigationItemPage extends StatelessWidget {
             ],
           ),
           DSText(
-            data: item?.merchant?.tagName,
+            data: item?.tagName,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 14,
@@ -106,7 +107,7 @@ class SideNavigationItemPage extends StatelessWidget {
                     decoration: BoxDecoration(
                       image: DecorationImage(
                         image: NetworkImage(
-                          item?.clerk?.headimg ?? "",
+                          item?.headimg ?? "",
                         ),
                         fit: BoxFit.contain,
                       ),
@@ -132,7 +133,7 @@ class SideNavigationItemPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: DSText(
-                      data: roleNames[item?.clerk?.role ?? 0],
+                      data: roleNames[int.parse(item?.role ?? "0")],
                       style: TextStyle(
                         fontSize: 12,
                         color: DSColors.color_5ABDFF,
@@ -152,7 +153,7 @@ class SideNavigationItemPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: DSText(
-                        data: "团队人数: ${item?.clerk?.memberCount ?? 0}",
+                        data: "团队人数: ${item?.memberCount ?? 0}",
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 12,

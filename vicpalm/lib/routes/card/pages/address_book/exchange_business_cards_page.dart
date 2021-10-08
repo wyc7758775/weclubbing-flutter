@@ -32,7 +32,9 @@ class _ExchangeBusinessCardsPageState extends State<ExchangeBusinessCardsPage> {
   @override
   void initState() {
     super.initState();
-    _loadData(isRefresh: true);
+    Future.delayed(Duration.zero, () {
+      _loadData(isRefresh: true);
+    });
   }
 
   Future<bool> _refresh() async {

@@ -93,7 +93,9 @@ class ChooseCardTemplateController extends GetxController with CardService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getStyleAlls();
+    Future.delayed(Duration.zero, () {
+      getStyleAlls();
+    });
   }
 
   /// 处理点击事件

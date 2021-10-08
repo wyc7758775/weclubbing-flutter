@@ -40,21 +40,23 @@ class _VideoPageState extends State<VideoPage> {
   @override
   void initState() {
     super.initState();
+    Future.delayed(Duration.zero, () {
+      _otherCardDetailsController.getCardDetails().then((value) {
+        _videoPlayerController = VideoPlayerController.network(
+            _otherCardDetailsController
+                    .otherCardDetails.cardDetails?.videoUrl ??
+                ""
+            // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
+            )
+          ..initialize().then((_) {
+            /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
+            setState(() {});
 
-    _otherCardDetailsController.getCardDetails().then((value) {
-      _videoPlayerController = VideoPlayerController.network(
-          _otherCardDetailsController.otherCardDetails.cardDetails?.videoUrl ??
-              ""
-          // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-          )
-        ..initialize().then((_) {
-          /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
-          setState(() {});
+            _videoPlayerController!.play();
+          });
 
-          _videoPlayerController!.play();
-        });
-
-      // _videoPlayerController.setLooping(true);
+        // _videoPlayerController.setLooping(true);
+      });
     });
   }
 

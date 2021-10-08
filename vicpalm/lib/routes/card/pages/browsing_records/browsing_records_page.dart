@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/browsing_records_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/browsing_records/browse_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/browsing_records/visitor_page.dart';
@@ -11,6 +12,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 @GetXRouteGetPage(
   name: CardPageKeys.browsingRecords,
+  binding: BrowsingRecordsBinding,
 )
 class BrowsingRecordsPage extends StatefulWidget {
   /// 构造函数
