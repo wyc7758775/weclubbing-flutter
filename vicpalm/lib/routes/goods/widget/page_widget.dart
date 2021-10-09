@@ -118,7 +118,7 @@ class PageWidget extends StatelessWidget {
       onWillPop: willPop,
       child: Scaffold(
         backgroundColor: backgroundColor ?? DSColors.color_F8,
-        // resizeToAvoidBottomInset: resizeToAvoidBottomInset ?? false,
+        resizeToAvoidBottomInset: resizeToAvoidBottomInset ?? false,
         appBar: appBar ?? getAppBar(context),
         body: GestureDetector(
           onTap: () {

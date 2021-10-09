@@ -62,4 +62,10 @@ class ApiProfit {
 
   ///  标签树
   static const String tagTree = "/remote/task/tag/tree";
+
+  ///  添加物流模板
+  static const String addFreight = "/order/logisticstemple/addTemplate";
+
+  ///  更新物流模板
+  static const String updateFreight = "/order/logisticstemple/update";
 }
