@@ -255,23 +255,23 @@ class AliyunOssUpload {
     if (call.method == AliyunOssMethod.onUploading) {
       final _data = AliyunOssOnUploadingResponse.fromJson(temp);
       taskMap[uploadId]!
-          .onProgress(_data.totalByteSent, _data.totalBytesExpectedToSend);
+          .onProgress(_data.uploadId,_data.totalByteSent, _data.totalBytesExpectedToSend);
     } else if (call.method == AliyunOssMethod.onUploadSuccess) {
       final _data = AliyunOssOnUploadedResponse.fromJson(temp);
-      taskMap[uploadId]!.onSuccess(_data.remoteUrl ?? "", _data.objectKey);
+      taskMap[uploadId]!.onSuccess(_data.uploadId,_data.remoteUrl ?? "", _data.objectKey);
     } else if (call.method == AliyunOssMethod.onUploadError) {
       final _data = AliyunOssError.fromJson(temp);
-      taskMap[uploadId]!.onError(_data.toString());
+      taskMap[uploadId]!.onError(_data.uploadId??"",_data.toString());
     } else if (call.method == AliyunOssMethod.onMultipartUploading) {
       final _data = AliyunOssOnMultipartUploadingResponse.fromJson(temp);
       taskMap[uploadId]!
-          .onProgress(_data.totalByteSent, _data.totalBytesExpectedToSend);
+          .onProgress(_data.uploadId,_data.totalByteSent, _data.totalBytesExpectedToSend);
     } else if (call.method == AliyunOssMethod.onMultipartUploadSuccess) {
       final _data = AliyunOssOnMultipartUploadedResponse.fromJson(temp);
-      taskMap[uploadId]!.onSuccess(_data.remoteUrl ?? "", _data.objectKey);
+      taskMap[uploadId]!.onSuccess(_data.uploadId,_data.remoteUrl ?? "", _data.objectKey);
     } else if (call.method == AliyunOssMethod.onMultipartUploadError) {
       final _data = AliyunOssError.fromJson(temp);
-      taskMap[uploadId]!.onError(_data.toString());
+      taskMap[uploadId]!.onError(_data.uploadId??"",_data.toString());
     }
   }
 }
@@ -279,16 +279,16 @@ class AliyunOssUpload {
 /// 上传回调
 class AliyunListener {
   /// 创建
-  Function(String taskId) onCreate;
+  Function(String uploadId) onCreate;
 
   /// 成功
-  Function(String url, String objectKey) onSuccess;
+  Function(String uploadId,String url, String objectKey) onSuccess;
 
   /// 失败
-  Function(String error) onError;
+  Function(String uploadId,String error) onError;
 
   /// 进度
-  Function(int done, int total) onProgress;
+  Function(String uploadId,int done, int total) onProgress;
 
   ///
   AliyunListener(
