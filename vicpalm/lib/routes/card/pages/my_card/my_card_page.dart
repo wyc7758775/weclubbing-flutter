@@ -103,8 +103,8 @@ class _MyCartPageState extends State<MyCartPage>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
-                        child: DSText(
-                          data: _myCardController.filterList[index]["dataList"]
+                        child: Text(
+                          _myCardController.filterList[index]["dataList"]
                                   [_myCardController.filterList[index]["index"]]
                                   ["value"]
                               .toString(),
@@ -133,8 +133,8 @@ class _MyCartPageState extends State<MyCartPage>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
-                        child: DSText(
-                          data: _myCardController.filterList[index]["dataList"]
+                        child: Text(
+                          _myCardController.filterList[index]["dataList"]
                                   [_myCardController.filterList[index]["index"]]
                                   ["value"]
                               .toString(),
@@ -285,8 +285,8 @@ class _MyCartPageState extends State<MyCartPage>
               child: Container(
                 alignment: Alignment.center,
                 color: DSColors.blue,
-                child: DSText(
-                  data: "完成",
+                child: Text(
+                  "完成",
                   style: TextStyle(
                     color: DSColors.white,
                   ),
@@ -401,7 +401,7 @@ class _MyCartPageState extends State<MyCartPage>
                 Icons.access_time,
                 color: DSColors.white,
               ),
-              text: "微信朋友圈",
+              text: "微信",
             );
           },
         ),
@@ -426,7 +426,8 @@ class _MyCartPageState extends State<MyCartPage>
         },
         onDataAnalysis: (index) {
           // print('print 10:59: 点击了数据分析}');
-          _myCardController.jumpDataAnalysis();
+          // _myCardController.jumpDataAnalysis();
+          Get.toNamed<dynamic>(CardPageKeys.cardDetails);
         },
         onOperatingPoint: () {
           // print('print 10:59: 点击了经营点}');

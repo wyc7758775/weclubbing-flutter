@@ -96,8 +96,8 @@ class EditCardPage extends GetView<EditCardController> {
               children: [
                 SizedBox(
                   width: 60,
-                  child: DSText(
-                    data: "头像",
+                  child: Text(
+                    "头像",
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
@@ -219,8 +219,8 @@ class EditCardPage extends GetView<EditCardController> {
                 // ),
                 const Padding(
                   padding: EdgeInsets.only(left: 10),
-                  child: DSText(
-                    data: "(可替换)",
+                  child: Text(
+                    "(可替换)",
                     style: TextStyle(
                       color: Colors.grey,
                     ),
@@ -299,9 +299,11 @@ class EditCardPage extends GetView<EditCardController> {
         child: Row(
           children: [
             Expanded(
-              child: DSTouchable(
-                onPress: () {
-                  _editCardController.handleData();
+              child: GestureDetector(
+                onTap: () async {
+                  await _editCardController.handleData();
+                  Get.back<dynamic>();
+                  Get.back<dynamic>(result: "refresh");
                 },
                 child: Container(
                   height: 40,
@@ -310,8 +312,8 @@ class EditCardPage extends GetView<EditCardController> {
                     borderRadius: BorderRadius.circular(100),
                   ),
                   alignment: Alignment.center,
-                  child: const DSText(
-                    data: "保存",
+                  child: const Text(
+                    "保存",
                     style: TextStyle(
                       color: Colors.white,
                     ),
@@ -336,8 +338,8 @@ class EditCardPage extends GetView<EditCardController> {
                   borderRadius: BorderRadius.circular(100),
                 ),
                 alignment: Alignment.center,
-                child: const DSText(
-                  data: "预览",
+                child: const Text(
+                  "预览",
                   style: TextStyle(
                     color: Colors.white,
                   ),
@@ -364,8 +366,10 @@ class EditCardPage extends GetView<EditCardController> {
             size: DSButtonSize.large,
             text: "保存并预览",
             mainAxisSize: MainAxisSize.max,
-            onPress: () {
-              _editCardController.handleData();
+            onPress: () async {
+              await _editCardController.handleData();
+              Get.back<dynamic>();
+              Get.back<dynamic>(result: "refresh");
             },
           ),
         ),

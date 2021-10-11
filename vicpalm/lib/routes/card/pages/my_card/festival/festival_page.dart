@@ -1,5 +1,4 @@
 import 'dart:ui';
-import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
@@ -30,8 +29,26 @@ import 'package:get/get.dart';
   binding: AllDetailsBinding,
 )
 class FestivalPage extends StatefulWidget {
+  /// item 数据项
+  final CardInfoResponseData? item;
+
+  /// 页面类型
+  final CardJumpType type;
+
+  /// 编辑回调
+  final Function? editCallBack;
+
+  /// 删除回调
+  final Function? delCallBack;
+
   /// 构造函数
-  const FestivalPage({Key? key}) : super(key: key);
+  const FestivalPage({
+    Key? key,
+    this.item,
+    this.type = CardJumpType.card,
+    this.editCallBack,
+    this.delCallBack,
+  }) : super(key: key);
 
   @override
   _FestivalPageState createState() => _FestivalPageState();
@@ -67,19 +84,20 @@ class _FestivalPageState extends State<FestivalPage>
   @override
   void initState() {
     super.initState();
-    type(Get.arguments["type"]! as CardJumpType);
-
-    if (type.value == CardJumpType.card) {
-      Future.delayed(Duration.zero, () {
-        _otherCardDetailsController.getCardDetails().then((value) {
-          if (value != null) {
-            _cardDetails(value.cardDetails);
-          }
-        });
-      });
-    } else {
-      _cardDetails(Get.arguments["params"] as CardInfoResponseData);
-    }
+    // _cardDetails(widget.item);
+    // type(Get.arguments["type"]! as CardJumpType);
+    //
+    // if (type.value == CardJumpType.card) {
+    //   Future.delayed(Duration.zero, () {
+    //     _otherCardDetailsController.getCardDetails().then((value) {
+    //       if (value != null) {
+    //         _cardDetails(value.cardDetails);
+    //       }
+    //     });
+    //   });
+    // } else {
+    //   _cardDetails(Get.arguments["params"] as CardInfoResponseData);
+    // }
   }
 
   /// icon点击处理栏
@@ -139,23 +157,17 @@ class _FestivalPageState extends State<FestivalPage>
         ),
         borderRadius: BorderRadius.circular(100),
       ),
-      child: Obx(
-        () {
-          if (_cardDetails.value.headimg != null) {
-            return ClipRRect(
+      child: widget.item?.headimg != null
+          ? ClipRRect(
               borderRadius: BorderRadius.circular(100),
               child: Image.network(
-                _cardDetails.value.headimg ?? "",
+                widget.item?.headimg ?? "",
                 width: 80,
                 height: 80,
                 fit: BoxFit.fill,
               ),
-            );
-          } else {
-            return Container();
-          }
-        },
-      ),
+            )
+          : Container(),
     );
   }
 
@@ -202,19 +214,18 @@ class _FestivalPageState extends State<FestivalPage>
       fullWidth: true,
       onSelect: (item, index) {
         if (index == 0) {
+          if (widget.editCallBack != null) {
+            widget.editCallBack!();
+          }
           isPlayMusic(false);
           Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
               .then((dynamic value) {
             isPlayMusic(true);
           });
         } else if (index == 1) {
-          DSDialog.show(
-            titleText: '提示',
-            messageText: '是否要删除该名片',
-            onConfirm: () {
-              Navigator.of(context).pop();
-            },
-          );
+          if (widget.delCallBack != null) {
+            widget.delCallBack!();
+          }
         }
       },
     );
@@ -225,7 +236,7 @@ class _FestivalPageState extends State<FestivalPage>
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 ${_cardDetails.value.phone}',
+          name: '呼叫 ${widget.item?.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -348,8 +359,11 @@ class _FestivalPageState extends State<FestivalPage>
           ),
           Expanded(
             child: DSTouchable(
-              onPress: () {
-                Get.put(EditCardController()).handleData();
+              onPress: () async {
+                await Get.put(EditCardController()).handleData();
+                Get.back<dynamic>();
+                Get.back<dynamic>();
+                Get.back<dynamic>(result: "refresh");
               },
               child: Container(
                 height: 45,
@@ -507,9 +521,9 @@ class _FestivalPageState extends State<FestivalPage>
 
   /// 大背景图片
   Widget bigBgView() {
-    return _cardDetails.value.bgskinUrl != null
+    return widget.item?.bgskinUrl != null
         ? Image.network(
-            _cardDetails.value.bgskinUrl ?? "",
+            widget.item?.bgskinUrl ?? "",
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
             fit: BoxFit.cover,
@@ -532,9 +546,9 @@ class _FestivalPageState extends State<FestivalPage>
                 ),
                 child: Stack(
                   children: [
-                    if (_cardDetails.value.boxUrl != null)
+                    if (widget.item?.boxUrl != null)
                       Image.network(
-                        _cardDetails.value.boxUrl ?? "",
+                        widget.item?.boxUrl ?? "",
                         fit: BoxFit.contain,
                         width: MediaQuery.of(context).size.width,
                         // height: MediaQuery.of(context).size.height,
@@ -553,7 +567,7 @@ class _FestivalPageState extends State<FestivalPage>
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   DSText(
-                                    data: _cardDetails.value.name,
+                                    data: widget.item?.name,
                                     style: const TextStyle(
                                       fontSize: 20,
                                     ),
@@ -562,7 +576,7 @@ class _FestivalPageState extends State<FestivalPage>
                                     width: 10,
                                   ),
                                   DSText(
-                                    data: _cardDetails.value.position,
+                                    data: widget.item?.position,
                                   ),
                                 ],
                               ),
@@ -571,7 +585,7 @@ class _FestivalPageState extends State<FestivalPage>
                                   top: 10,
                                 ),
                                 child: DSText(
-                                  data: _cardDetails.value.merchantName,
+                                  data: widget.item?.merchantName,
                                   style: const TextStyle(
                                     color: Colors.blue,
                                   ),
@@ -580,7 +594,7 @@ class _FestivalPageState extends State<FestivalPage>
                             ],
                           ),
                           Image.network(
-                            _cardDetails.value.imgUrl ?? CardCommon.imgUrlTwo,
+                            widget.item?.imgUrl ?? CardCommon.imgUrlTwo,
                             width: MediaQuery.of(context).size.width - 200,
                             height: MediaQuery.of(context).size.width - 200,
                             fit: BoxFit.fill,
@@ -633,9 +647,9 @@ class _FestivalPageState extends State<FestivalPage>
                 ),
                 child: Stack(
                   children: [
-                    if (_cardDetails.value.boxUrl != null)
+                    if (widget.item?.boxUrl != null)
                       Image.network(
-                        _cardDetails.value.boxUrl ?? "",
+                        widget.item?.boxUrl ?? "",
                         fit: BoxFit.contain,
                         width: MediaQuery.of(context).size.width,
                         // height: MediaQuery.of(context).size.height,
@@ -654,7 +668,7 @@ class _FestivalPageState extends State<FestivalPage>
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   DSText(
-                                    data: _cardDetails.value.name,
+                                    data: widget.item?.name,
                                     style: const TextStyle(
                                       fontSize: 20,
                                     ),
@@ -663,7 +677,7 @@ class _FestivalPageState extends State<FestivalPage>
                                     width: 10,
                                   ),
                                   DSText(
-                                    data: _cardDetails.value.position,
+                                    data: widget.item?.position,
                                   ),
                                 ],
                               ),
@@ -672,7 +686,7 @@ class _FestivalPageState extends State<FestivalPage>
                                   top: 10,
                                 ),
                                 child: DSText(
-                                  data: _cardDetails.value.merchantName,
+                                  data: widget.item?.merchantName,
                                   style: TextStyle(
                                     color: DSColors.blue,
                                   ),
@@ -680,15 +694,12 @@ class _FestivalPageState extends State<FestivalPage>
                               ),
                             ],
                           ),
+                          listItemView(title: "电话", text: widget.item?.phone),
+                          listItemView(title: "微信", text: widget.item?.wx),
                           listItemView(
-                              title: "电话", text: _cardDetails.value.phone),
+                              title: "地址", text: widget.item?.merchantAddr),
                           listItemView(
-                              title: "微信", text: _cardDetails.value.wx),
-                          listItemView(
-                              title: "地址",
-                              text: _cardDetails.value.merchantAddr),
-                          listItemView(
-                              title: "签名", text: _cardDetails.value.signature),
+                              title: "签名", text: widget.item?.signature),
                           pressFlipView(),
                         ],
                       ),
@@ -714,84 +725,84 @@ class _FestivalPageState extends State<FestivalPage>
     // return getTemp();
 
     return Scaffold(
-      body: Obx(() {
-        return Stack(
-          children: [
-            /// 大背景图片
-            bigBgView(),
-            SafeArea(
-              child: Column(
-                children: [
-                  /// 标题栏
-                  appBar = AppBar(
-                    elevation: 0,
-                    backgroundColor: Colors.transparent,
-                    title: const Text(
-                      "智能名片",
-                      style: TextStyle(
-                        fontSize: 16,
-                      ),
+      body: Stack(
+        children: [
+          /// 大背景图片
+          bigBgView(),
+          SafeArea(
+            child: Column(
+              children: [
+                /// 标题栏
+                appBar = AppBar(
+                  elevation: 0,
+                  backgroundColor: Colors.transparent,
+                  title: const Text(
+                    "智能名片",
+                    style: TextStyle(
+                      fontSize: 16,
                     ),
-                    actions: [
-                      if (type.value == CardJumpType.card)
-                        Container(
-                          alignment: Alignment.center,
-                          padding: const EdgeInsets.only(
-                            right: 16,
-                          ),
-                          child: DSTouchable(
-                            onPress: handleEditOrDelete,
-                            child: DSText(
-                              data: "编辑/删除",
-                              style: TextStyle(
-                                color: DSColors.white,
-                              ),
+                  ),
+                  actions: [
+                    if (widget.type == CardJumpType.card)
+                      Container(
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.only(
+                          right: 16,
+                        ),
+                        child: DSTouchable(
+                          onPress: handleEditOrDelete,
+                          child: DSText(
+                            data: "编辑/删除",
+                            style: TextStyle(
+                              color: DSColors.white,
                             ),
                           ),
-                        )
-                      else
-                        const SizedBox(),
-                    ],
-                  ),
+                        ),
+                      )
+                    else
+                      const SizedBox(),
+                  ],
+                ),
 
-                  /// 中间旋转体部分
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Stack(
-                        children: [
-                          TranslateContainerPage(
+                /// 中间旋转体部分
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Stack(
+                      children: [
+                        Obx(() {
+                          return TranslateContainerPage(
                             isTranslate: _isBack.value,
                             frontView: frontView(),
                             backView: backView(),
-                          ),
-                        ],
-                      ),
+                          );
+                        }),
+                      ],
                     ),
                   ),
+                ),
 
-                  /// 底部预览保存按钮
-                  if (type.value == CardJumpType.edit) editAndSaveView(),
-                ],
-              ),
+                /// 底部预览保存按钮
+                if (widget.type == CardJumpType.edit) editAndSaveView(),
+              ],
             ),
-            Positioned(
-              top: MediaQuery.of(context).padding.top +
-                  appBar.preferredSize.height,
-              right: 20,
-              child: _cardDetails.value.bgmUrl != null
-                  ? PlayMusicItemPage(
-                      isPlays: isPlayMusic.value,
-                      url: _cardDetails.value.bgmUrl ?? "",
-                      callBack: (v) {
-                        // print('print 14:42: ${v}');
-                        isPlayMusic(v);
-                      },
-                    )
-                  : Container(),
-            ),
-          ],
-        );
-      }),
+          ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top +
+                appBar.preferredSize.height,
+            right: 20,
+            child: widget.item?.bgmUrl != null
+                ? PlayMusicItemPage(
+                    isPlays: isPlayMusic.value,
+                    url: widget.item?.bgmUrl ?? "",
+                    callBack: (v) {
+                      // print('print 14:42: ${v}');
+                      isPlayMusic(v);
+                    },
+                  )
+                : Container(),
+          ),
+        ],
+      ),
     );
   }
 

@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_con
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/const/response.dart';
@@ -411,12 +412,21 @@ class EditCardController extends GetxController with CardService {
   /// 处理音频上传
   Future<void> handleOssVoiceUpload() async {
     if (voiceResources.path != null) {
-      _aliyunOssUploaderController.addAll([
-        AliyunOssUploaderItem(
-          objectKey: "merchant/audio",
-          path: voiceResources.path,
-        )
-      ]);
+      // _aliyunOssUploaderController.addAll([
+      //   AliyunOssUploaderItem(
+      //     objectKey: "merchant/audio",
+      //     path: voiceResources.path,
+      //   )
+      // ]);
+      AliyunController().upload(
+        voiceResources.path!,
+        AliyunListener(
+          onError: (String error) {},
+          onProgress: (int done, int total) {},
+          onCreate: (String taskId) {},
+          onSuccess: (String url, String objectKey) {},
+        ),
+      );
     }
   }
 
@@ -528,22 +538,29 @@ class EditCardController extends GetxController with CardService {
     /// type: business(商务),festival(贺卡)
     if (info["type"] == "business" || info["type"] == "festival") {
       if (type == "save") {
-        submit(item: modelData);
+        await submit(item: modelData);
       } else if (type == "preview") {
-        if (info["type"] == "business") {
-          Get.toNamed<dynamic>(
-            CardPageKeys.business,
-            arguments: {"type": CardJumpType.edit, "params": modelData},
-          );
-        } else if (info["type"] == "festival") {
-          Get.toNamed<dynamic>(
-            CardPageKeys.festival,
-            arguments: {"type": CardJumpType.edit, "params": modelData},
-          );
-        }
+        /// 旧版代码
+        // if (info["type"] == "business") {
+        //   Get.toNamed<dynamic>(
+        //     CardPageKeys.business,
+        //     arguments: {"type": CardJumpType.edit, "params": modelData},
+        //   );
+        // } else if (info["type"] == "festival") {
+        //   Get.toNamed<dynamic>(
+        //     CardPageKeys.festival,
+        //     arguments: {"type": CardJumpType.edit, "params": modelData},
+        //   );
+        // }
+
+        /// 新版代码
+        Get.toNamed<dynamic>(
+          CardPageKeys.cardDetails,
+          arguments: {"type": CardJumpType.edit, "params": modelData},
+        );
       }
     } else {
-      submit(item: modelData);
+      await submit(item: modelData);
     }
   }
 
@@ -553,7 +570,7 @@ class EditCardController extends GetxController with CardService {
       return;
     }
 
-    final result = await editMyCardInfo(
+    await editMyCardInfo(
       merchantCode: item.merchantCode!,
       name: item.name!,
       phone: item.phone,
