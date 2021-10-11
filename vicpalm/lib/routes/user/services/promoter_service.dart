@@ -7,8 +7,6 @@ mixin PromoterService {
 
   ///
   Future<ResultInfo?> bePromoter({String? ownerCode}) async {
-    print(_userInfo.userInfo.myPromoter);
-    print("1111111111111111111111111111111111111111111111111111");
     final _result = await HttpControl().post<ResultInfo>(
       '/remote/biz/promoter/relation/user',
       data: {

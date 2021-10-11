@@ -553,13 +553,13 @@ class _UserWrapState extends State<UserWrap> {
           Get.toNamed<dynamic>(UserPageKeys.promoter);
         },
         child: Container(
-          margin: const EdgeInsets.only(top: 15),
+          margin: const EdgeInsets.only(top: 10),
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(10.0)),
             color: Colors.blue,
           ),
           height: 90,
-          width: 330,
+          width: 340,
           child: DSImage.asset(
             'assets/images/becomepromoter.png',
             height: 100,
