@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
@@ -11,7 +10,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/pages/freight/widgets/precisi
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -103,28 +101,69 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
     if (pageName == null) {
       return Container();
     }
-    return PageWidget(
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
-      // resizeToAvoidBottomInset: true,
-      titleLabel: pageName!['name'].toString(),
-      titleStyle: TextStyle(color: DSColors.black),
-      body: EasyRefresh(
-        onRefresh: () async {},
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _getHead(context),
-            const SizedBox(height: 10),
-            _getFree(),
-            const SizedBox(height: 10),
-            _getPay(),
-            _getNoSend(),
-            _getSubButton(context),
-          ],
-        ),
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _getHead(context),
+          const SizedBox(height: 10),
+          _getFree(),
+          const SizedBox(height: 10),
+          _getPay(),
+          _getNoSend(),
+          _getSubButton(context),
+        ],
       ),
+
+      //     Column(
+      //   mainAxisAlignment: MainAxisAlignment.end,
+      //   children: [
+      //     Container(
+      //       width: 400,
+      //       height: 100,
+      //       child: inputText(editController: TextEditingController()),
+      //     )
+      //   ],
+      // )
+
+      // resizeToAvoidBottomInset: false,
+      // body: SingleChildScrollView(
+      //   child: Column(
+      //     crossAxisAlignment: CrossAxisAlignment.start,
+      //     children: [
+      //       _getHead(context),
+      //       const SizedBox(height: 10),
+      //       _getFree(),
+      //       const SizedBox(height: 10),
+      //       _getPay(),
+      //       _getNoSend(),
+      //       _getSubButton(context),
+      //     ],
+      //   ),
+      // ),
     );
+    // return PageWidget(
+    //   appBarColor: DSColors.white,
+    //   leadingColor: DSColors.black,
+    //   resizeToAvoidBottomInset: true,
+    //   titleLabel: pageName!['name'].toString(),
+    //   titleStyle: TextStyle(color: DSColors.black),
+    //   body: EasyRefresh(
+    //     onRefresh: () async {},
+    //     child: Column(
+    //       crossAxisAlignment: CrossAxisAlignment.start,
+    //       children: [
+    //         _getHead(context),
+    //         const SizedBox(height: 10),
+    //         _getFree(),
+    //         const SizedBox(height: 10),
+    //         _getPay(),
+    //         _getNoSend(),
+    //         _getSubButton(context),
+    //       ],
+    //     ),
+    //   ),
+    // );
   }
 
   ///  头部

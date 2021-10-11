@@ -1,10 +1,12 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
+///
 mixin PromoterService {
   final _userInfo = UserController();
 
-  Future<String?> bePromoter({String? ownerCode}) async {
+  ///
+  Future<ResultInfo?> bePromoter({String? ownerCode}) async {
     final _result = await HttpControl().post<ResultInfo>(
       '/remote/biz/promoter/relation/user',
       data: {
@@ -12,6 +14,6 @@ mixin PromoterService {
       },
       loading: false,
     );
-    return _result?.message;
+    return _result;
   }
 }
