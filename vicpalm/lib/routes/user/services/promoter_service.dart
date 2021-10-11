@@ -9,7 +9,6 @@ mixin PromoterService {
       '/remote/biz/promoter/relation/user',
       data: {
         'ownerCode': ownerCode,
-        'storeCode': _userInfo.userInfo.merchantCode!,
       },
       loading: false,
     );
