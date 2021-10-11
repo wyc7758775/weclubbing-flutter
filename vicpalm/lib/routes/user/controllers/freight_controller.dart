@@ -108,8 +108,22 @@ class FreightController extends GetxController
     );
   }
 
-  ///  wzj 2021/9/7 11:18
-  ///  数据提交
+  /// 数据提交
+  /// wzj 2021/10/7 21:24
+  ///
+  /// 参数：
+  ///
+  /// * [map] 类型: [Map], 必填 根节点编号
+  ///       {
+  ///       'name': 模板名称,
+  ///       'sourceAddress': 详细地址,
+  ///       'sourceProvinceCode': 省code,
+  ///       'sourceCityCode': 城市code,
+  ///       'sourceAreaCode': 区code,
+  ///       'chargeType': 付费类型 按件："2" 重量 : "1",
+  ///      }
+  /// 结果：
+  ///
   Future<void> submit(Map<String, String> map) async {
     if (map['name'] == '') {
       DSToast.show(text: '请输入模板名称');
@@ -171,7 +185,7 @@ class FreightController extends GetxController
       };
       notlogisticAreaList.add(temp);
     }
-    addTemplate(
+    await addTemplate(
       code: map['code'],
       name: map['name']!,
       sourceProvinceCode: map['sourceProvinceCode']!,
@@ -183,5 +197,6 @@ class FreightController extends GetxController
       payAreaList: json.encode(payAreaList),
       notlogisticAreaList: json.encode(notlogisticAreaList),
     );
+    Get.back<dynamic>();
   }
 }

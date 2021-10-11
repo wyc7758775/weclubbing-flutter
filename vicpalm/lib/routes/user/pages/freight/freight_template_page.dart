@@ -38,7 +38,7 @@ class FreightTemplatePage extends GetView<FreightController> {
             onPressed: () {
               Get.toNamed<dynamic>(
                 UserPageKeys.editTemplatePage,
-                arguments: {"name": "新增运费模板"},
+                arguments: {"name": "新增运费模板", 'item': FerightEbtityList()},
               );
             },
             child: const Text(
@@ -243,7 +243,12 @@ class FreightTemplatePage extends GetView<FreightController> {
                                     shape: const RoundedRectangleBorder(
                                         borderRadius: BorderRadius.all(
                                             Radius.circular(17))),
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Get.toNamed<dynamic>(
+                                        UserPageKeys.freightInfo,
+                                        arguments: {"item": item},
+                                      );
+                                    },
                                     child: const Text(
                                       "使用情况",
                                       style: TextStyle(
