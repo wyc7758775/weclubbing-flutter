@@ -116,7 +116,7 @@ class FreightInfo extends StatelessWidget {
       for (var list in info.payAreaList!) {
         userPayData = list.provinceName ?? '';
         if (list.freePostageNum != 0) {
-          data = '满减包邮';
+          data = '满件包邮';
         }
       }
     }
@@ -139,7 +139,7 @@ class FreightInfo extends StatelessWidget {
                   data,
                   style: _noSendStyle,
                 ),
-              if (!(info.payAreaList != null && info.payAreaList!.isNotEmpty))
+              if (info.payAreaList == null)
                 Text(
                   '(无)',
                   style: _noSendStyle,
@@ -149,25 +149,37 @@ class FreightInfo extends StatelessWidget {
           if (userPayData != '')
             Column(
               children: info.payAreaList!
-                  .map(
-                    (e) => Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(e.provinceName ?? ''),
-                        Text("商品在${e.proBasicNum}件内${e.basicPrice! / 100}元"),
-                        Text("没增加${e.increaseNum}件${e.increasePrice! / 100}元"),
-                        dividing(1),
-                      ],
-                    ),
-                  )
+                  .map((e) => info.chargeType == 1
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(e.provinceName ?? ''),
+                            Text(
+                                "商品在${e.proBasicNum! / 1000}公斤内${e.basicPrice! / 100}元"),
+                            Text(
+                                "每增加${e.increaseNum! / 1000}公斤${e.increasePrice! / 100}元"),
+                            const SizedBox(height: 5),
+                            dividing(1),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(e.provinceName ?? ''),
+                            Text(
+                                "商品在${e.proBasicNum}件内${e.basicPrice! / 100}元"),
+                            Text(
+                                "每增加${e.increaseNum}件${e.increasePrice! / 100}元"),
+                            if (e.freePostageNum != 0)
+                              Text(
+                                "单次满${e.freePostageNum}件，变为包邮",
+                                style: _noSendStyle,
+                              ),
+                            const SizedBox(height: 5),
+                            dividing(1),
+                          ],
+                        ))
                   .toList(),
-
-              // [
-              //   Text(
-              //     userPayData,
-              //     style: _contentStyle,
-              //   ),
-              // ],
             ),
         ],
       ),
