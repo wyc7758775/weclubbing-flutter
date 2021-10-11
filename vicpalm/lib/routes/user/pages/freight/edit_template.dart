@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
@@ -11,7 +10,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/pages/freight/widgets/precisi
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -20,35 +18,44 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 
 /// 新增/编辑/复制新建地址页
 @GetXRouteGetPage(name: UserPageKeys.editTemplatePage, binding: FreightBinding)
-class EditTemplatePage extends GetView<FreightController> {
-  /// 获取参数
-  static Map<String, Object> pageName = Get.arguments as Map<String, Object>;
+class EditTemplatePage extends StatefulWidget {
+  ///
+  const EditTemplatePage({Key? key}) : super(key: key);
 
-  static FerightEbtityList itme = pageName['item'] as FerightEbtityList;
+  @override
+  _EditTemplatePageState createState() => _EditTemplatePageState();
+}
+
+class _EditTemplatePageState extends State<EditTemplatePage> {
+  /// 控制器
+  final controller = Get.find<FreightController>();
+
+  /// 获取参数
+  Map<String, Object>? pageName;
+
+  ///
+  late FerightEbtityList item;
 
   /// 模板名称
-  final modeName = itme.name.obs;
+  final modeName = "".obs;
 
   /// 详细地址
-  final address = itme.sourceAddress.obs;
+  final address = ''.obs;
 
-  /// 发货地址省份Code
-  final sourceProvinceCode = itme.sourceProvinceCode.obs;
+  ///
+  final sourceProvinceCode = ''.obs;
 
   ///  发货地址城市Code
-  final sourceCityCode = itme.sourceCityCode.obs;
+  final sourceCityCode = ''.obs;
 
   /// 发货地址地区code
-  final sourceAreaCode = itme.sourceAreaCode.obs;
+  final sourceAreaCode = ''.obs;
 
   ///  请选择省/市/区
   final text = '请选择省/市/区'.obs;
 
   ///  买家付邮费计费方式 true按件收费  false按重量收费
   final chargeByPiece = true.obs;
-
-  ///
-  EditTemplatePage({Key? key}) : super(key: key);
 
   /// 标题样式
   TextStyle get _titleStyle => TextStyle(color: DSColors.black, fontSize: 16);
@@ -75,35 +82,103 @@ class EditTemplatePage extends GetView<FreightController> {
       color: DSColors.black, fontSize: 16, fontWeight: FontWeight.bold);
 
   @override
+  void initState() {
+    super.initState();
+
+    pageName = Get.arguments as Map<String, Object>;
+    item = pageName!['item'] as FerightEbtityList;
+    setState(() {
+      modeName(item.name);
+      address(item.sourceAddress.toString());
+      sourceProvinceCode(item.sourceProvinceCode.toString());
+      sourceCityCode(item.sourceCityCode.toString());
+      sourceAreaCode(item.sourceAreaCode.toString());
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return PageWidget(
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
-      titleLabel: pageName['name'].toString(),
-      titleStyle: TextStyle(color: DSColors.black),
-      body: EasyRefresh(
-        onRefresh: () async {},
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _getHead(context),
-            const SizedBox(height: 10),
-            _getFree(),
-            const SizedBox(height: 10),
-            _getPay(),
-            _getNoSend(),
-            _getSubButton(context),
-          ],
-        ),
+    if (pageName == null) {
+      return Container();
+    }
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _getHead(context),
+          const SizedBox(height: 10),
+          _getFree(),
+          const SizedBox(height: 10),
+          _getPay(),
+          _getNoSend(),
+          _getSubButton(context),
+        ],
       ),
+
+      //     Column(
+      //   mainAxisAlignment: MainAxisAlignment.end,
+      //   children: [
+      //     Container(
+      //       width: 400,
+      //       height: 100,
+      //       child: inputText(editController: TextEditingController()),
+      //     )
+      //   ],
+      // )
+
+      // resizeToAvoidBottomInset: false,
+      // body: SingleChildScrollView(
+      //   child: Column(
+      //     crossAxisAlignment: CrossAxisAlignment.start,
+      //     children: [
+      //       _getHead(context),
+      //       const SizedBox(height: 10),
+      //       _getFree(),
+      //       const SizedBox(height: 10),
+      //       _getPay(),
+      //       _getNoSend(),
+      //       _getSubButton(context),
+      //     ],
+      //   ),
+      // ),
     );
+    // return PageWidget(
+    //   appBarColor: DSColors.white,
+    //   leadingColor: DSColors.black,
+    //   resizeToAvoidBottomInset: true,
+    //   titleLabel: pageName!['name'].toString(),
+    //   titleStyle: TextStyle(color: DSColors.black),
+    //   body: EasyRefresh(
+    //     onRefresh: () async {},
+    //     child: Column(
+    //       crossAxisAlignment: CrossAxisAlignment.start,
+    //       children: [
+    //         _getHead(context),
+    //         const SizedBox(height: 10),
+    //         _getFree(),
+    //         const SizedBox(height: 10),
+    //         _getPay(),
+    //         _getNoSend(),
+    //         _getSubButton(context),
+    //       ],
+    //     ),
+    //   ),
+    // );
   }
 
   ///  头部
   Widget _getHead(BuildContext context) {
-    switch (pageName['name']) {
+    switch (pageName!['name']) {
       case '新增运费模板':
         {
+          int i = 0;
+          for (final list in controller.freeCity) {
+            list.isSelect = true;
+            controller.freeCity[i] = list;
+            i++;
+          }
+          controller.payCity.clear();
+          controller.noSendCity.clear();
           return Container(
             padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
             color: DSColors.white,
@@ -129,7 +204,7 @@ class EditTemplatePage extends GetView<FreightController> {
                     ),
                     Obx(
                       () => Text(
-                        "${modeName.value?.length}/15",
+                        "${modeName.value.length}/15",
                         style: _hintStyle,
                       ),
                     ),
@@ -214,205 +289,400 @@ class EditTemplatePage extends GetView<FreightController> {
             ),
           );
         }
-      case '编辑模板':
-        {
-          return Container(
-            padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
-            color: DSColors.white,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('模板名称', style: _titleStyle),
-                Row(
-                  children: [
-                    Flexible(
-                      child: TextField(
-                        maxLength: 15,
-                        onChanged: (val) {
-                          modeName(val);
-                        },
-                        decoration: InputDecoration(
-                          counterText: '',
-                          border: InputBorder.none,
-                          hintText: '例如：不包邮默认模板',
-                          hintStyle: _contentStyle,
-                        ),
-                      ),
-                    ),
-                    Obx(
-                      () => Text(
-                        "${modeName.value?.length}/15",
-                        style: _hintStyle,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                  ],
-                ),
-                Container(
-                  height: 0.5,
-                  color: DSColors.black26,
-                  margin: const EdgeInsets.only(bottom: 10),
-                ),
-                Text('发货地', style: _titleStyle),
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: TextField(
-                    maxLength: 20,
-                    maxLines: 3,
-                    onChanged: (val) {
-                      address(val);
-                    },
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: '例如：街道号、单元门牌',
-                      hintStyle: _contentStyle,
-                      counterStyle: _hintStyle,
-                    ),
-                  ),
-                ),
-                DSTouchable(
-                  onPress: () {
-                    if (controller.cityData.isNotEmpty) {
-                      DSPickerCascade.show(
-                        level: 3,
-                        textStyle: const TextStyle(fontSize: 10),
-                        data: controller.cityData,
-                        defaultIndexes: const [0, 0, 0],
-                        onConfirm: (code, index) {
-                          if (code.length == 3) {
-                            sourceProvinceCode(code[0]);
-                            sourceCityCode(code[1]);
-                            sourceAreaCode(code[2]);
-                          }
-                          text("${controller.cityData[index[0]].name}-"
-                              "${controller.cityData[index[0]].children![index[1]].name}-"
-                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
-                        },
-                      );
-                    }
-                  },
-                  child: Row(
-                    children: [
-                      Obx(
-                        () => Text(text.value, style: _titleStyle),
-                      ),
-                      Expanded(child: Container()),
-                      Icon(Icons.arrow_forward_ios, color: DSColors.black12),
-                      const SizedBox(width: 12),
-                    ],
-                  ),
-                ),
-                Container(
-                  height: 0.5,
-                  color: DSColors.black26,
-                  margin: const EdgeInsets.only(bottom: 10, top: 10),
-                ),
-              ],
-            ),
-          );
-        }
-      case '复制新建':
-        {
-          return Container(
-            padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
-            color: DSColors.white,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('模板名称', style: _titleStyle),
-                Row(
-                  children: [
-                    Flexible(
-                      child: TextField(
-                        maxLength: 15,
-                        onChanged: (val) {
-                          modeName(val);
-                        },
-                        decoration: InputDecoration(
-                          counterText: '',
-                          border: InputBorder.none,
-                          hintText: '例如：不包邮默认模板',
-                          hintStyle: _contentStyle,
-                        ),
-                      ),
-                    ),
-                    Obx(
-                      () => Text(
-                        "${modeName.value?.length}/15",
-                        style: _hintStyle,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                  ],
-                ),
-                Container(
-                  height: 0.5,
-                  color: DSColors.black26,
-                  margin: const EdgeInsets.only(bottom: 10),
-                ),
-                Text('发货地', style: _titleStyle),
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: TextField(
-                    maxLength: 20,
-                    maxLines: 3,
-                    onChanged: (val) {
-                      address(val);
-                    },
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: '例如：街道号、单元门牌',
-                      hintStyle: _contentStyle,
-                      counterStyle: _hintStyle,
-                    ),
-                  ),
-                ),
-                DSTouchable(
-                  onPress: () {
-                    if (controller.cityData.isNotEmpty) {
-                      DSPickerCascade.show(
-                        level: 3,
-                        textStyle: const TextStyle(fontSize: 10),
-                        data: controller.cityData,
-                        defaultIndexes: const [0, 0, 0],
-                        onConfirm: (code, index) {
-                          if (code.length == 3) {
-                            sourceProvinceCode(code[0]);
-                            sourceCityCode(code[1]);
-                            sourceAreaCode(code[2]);
-                          }
-                          text("${controller.cityData[index[0]].name}-"
-                              "${controller.cityData[index[0]].children![index[1]].name}-"
-                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
-                        },
-                      );
-                    }
-                  },
-                  child: Row(
-                    children: [
-                      Obx(
-                        () => Text(text.value, style: _titleStyle),
-                      ),
-                      Expanded(child: Container()),
-                      Icon(Icons.arrow_forward_ios, color: DSColors.black12),
-                      const SizedBox(width: 12),
-                    ],
-                  ),
-                ),
-                Container(
-                  height: 0.5,
-                  color: DSColors.black26,
-                  margin: const EdgeInsets.only(bottom: 10, top: 10),
-                ),
-              ],
-            ),
-          );
-        }
+      // case '编辑模板':
+      //   {
+      //     //初始化包邮区域
+      //     if (item.freeShippAreaList != null) {
+      //       controller.freeCity.clear();
+      //       for (var list in item.freeShippAreaList!) {
+      //         var city = City();
+      //         city.name = list.provinceName;
+      //         city.code = list.code;
+      //         controller.freeCity.add(city);
+      //       }
+      //     }
+      //     if (item.payAreaList != null) {
+      //       controller.payCity.clear();
+      //       for (var list in item.payAreaList!) {
+      //         var city = City();
+      //         city.name = list.provinceName;
+      //         city.code = list.code;
+      //         city.isSelect = false;
+      //         controller.freeCity.add(city);
+      //         city.proBasicNum = double.parse(list.proBasicNum.toString());
+      //         city.basicPrice = double.parse(list.basicPrice.toString());
+      //         city.increaseNum = double.parse(list.increaseNum.toString());
+      //         city.increasePrice = double.parse(list.increasePrice.toString());
+      //         var userPay = UserPay();
+      //         userPay.city = city;
+      //         controller.payCity.add(userPay);
+      //         if (list.areaType == 2) {
+      //           chargeByPiece(true);
+      //         } else {
+      //           chargeByPiece(false);
+      //         }
+      //       }
+      //     }
+      //     if (item.notlogisticAreaList != null) {
+      //       controller.noSendCity.clear();
+      //       for (var list in item.notlogisticAreaList!) {
+      //         var city = City();
+      //         city.name = list.provinceName;
+      //         city.code = list.code;
+      //         city.isSelect = false;
+      //         controller.freeCity.add(city);
+      //         controller.noSendCity.add(city);
+      //       }
+      //     }
+      //     //城市选择器text
+      //     text(
+      //         "${item.sourceProvinceName}-${item.sourceCityName}-${item.sourceAreaName}");
+      //     return Container(
+      //       padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
+      //       color: DSColors.white,
+      //       child: Column(
+      //         crossAxisAlignment: CrossAxisAlignment.start,
+      //         children: [
+      //           Text('模板名称', style: _titleStyle),
+      //           Row(
+      //             children: [
+      //               Flexible(
+      //                 child: TextField(
+      //                   controller: TextEditingController()
+      //                     ..text = item.name ?? '',
+      //                   maxLength: 15,
+      //                   onChanged: (val) {
+      //                     modeName(val);
+      //                   },
+      //                   decoration: InputDecoration(
+      //                     counterText: '',
+      //                     border: InputBorder.none,
+      //                     hintText: '例如：不包邮默认模板',
+      //                     hintStyle: _contentStyle,
+      //                   ),
+      //                 ),
+      //               ),
+      //               Obx(
+      //                 () => Text(
+      //                   "${modeName.value.length}/15",
+      //                   style: _hintStyle,
+      //                 ),
+      //               ),
+      //               const SizedBox(width: 12),
+      //             ],
+      //           ),
+      //           Container(
+      //             height: 0.5,
+      //             color: DSColors.black26,
+      //             margin: const EdgeInsets.only(bottom: 10),
+      //           ),
+      //           Text('发货地', style: _titleStyle),
+      //           const SizedBox(height: 10),
+      //           Container(
+      //             padding: const EdgeInsets.only(right: 12),
+      //             child: TextField(
+      //               controller: TextEditingController()..text = address.value,
+      //               maxLength: 20,
+      //               maxLines: 3,
+      //               onChanged: (val) {
+      //                 address(val);
+      //               },
+      //               decoration: InputDecoration(
+      //                 border: InputBorder.none,
+      //                 hintText: '例如：街道号、单元门牌',
+      //                 hintStyle: _contentStyle,
+      //                 counterStyle: _hintStyle,
+      //               ),
+      //             ),
+      //           ),
+      //           DSTouchable(
+      //             onPress: () async {
+      //               if (controller.cityData.isNotEmpty) {
+      //                 DSPickerCascade.show(
+      //                   level: 3,
+      //                   textStyle: const TextStyle(fontSize: 10),
+      //                   data: controller.cityData,
+      //                   defaultIndexes: [0, 0, 0],
+      //                   onConfirm: (code, index) {
+      //                     if (code.length == 3) {
+      //                       sourceProvinceCode(code[0]);
+      //                       sourceCityCode(code[1]);
+      //                       sourceAreaCode(code[2]);
+      //                     }
+      //                     text("${controller.cityData[index[0]].name}-"
+      //                         "${controller.cityData[index[0]].children![index[1]].name}-"
+      //                         "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+      //                   },
+      //                 );
+      //               }
+      //             },
+      //             child: Row(
+      //               children: [
+      //                 Obx(
+      //                   () => Text(text.value, style: _titleStyle),
+      //                 ),
+      //                 Expanded(child: Container()),
+      //                 Icon(Icons.arrow_forward_ios, color: DSColors.black12),
+      //                 const SizedBox(width: 12),
+      //               ],
+      //             ),
+      //           ),
+      //           Container(
+      //             height: 0.5,
+      //             color: DSColors.black26,
+      //             margin: const EdgeInsets.only(bottom: 10, top: 10),
+      //           ),
+      //         ],
+      //       ),
+      //     );
+      //   }
+      // case '复制新建':
+      //   {
+      //     return Container(
+      //       padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
+      //       color: DSColors.white,
+      //       child: Column(
+      //         crossAxisAlignment: CrossAxisAlignment.start,
+      //         children: [
+      //           Text('模板名称', style: _titleStyle),
+      //           Row(
+      //             children: [
+      //               Flexible(
+      //                 child: TextField(
+      //                   controller: TextEditingController()
+      //                     ..text = item.name ?? '',
+      //                   maxLength: 15,
+      //                   onChanged: (val) {
+      //                     modeName(val);
+      //                   },
+      //                   decoration: InputDecoration(
+      //                     counterText: '',
+      //                     border: InputBorder.none,
+      //                     hintText: '例如：不包邮默认模板',
+      //                     hintStyle: _contentStyle,
+      //                   ),
+      //                 ),
+      //               ),
+      //               Obx(
+      //                 () => Text(
+      //                   "${modeName.value.length}/15",
+      //                   style: _hintStyle,
+      //                 ),
+      //               ),
+      //               const SizedBox(width: 12),
+      //             ],
+      //           ),
+      //           Container(
+      //             height: 0.5,
+      //             color: DSColors.black26,
+      //             margin: const EdgeInsets.only(bottom: 10),
+      //           ),
+      //           Text('发货地', style: _titleStyle),
+      //           const SizedBox(height: 10),
+      //           Container(
+      //             padding: const EdgeInsets.only(right: 12),
+      //             child: TextField(
+      //               controller: TextEditingController()..text = address.value,
+      //               maxLength: 20,
+      //               maxLines: 3,
+      //               onChanged: (val) {
+      //                 address(val);
+      //               },
+      //               decoration: InputDecoration(
+      //                 border: InputBorder.none,
+      //                 hintText: '例如：街道号、单元门牌',
+      //                 hintStyle: _contentStyle,
+      //                 counterStyle: _hintStyle,
+      //               ),
+      //             ),
+      //           ),
+      //           DSTouchable(
+      //             onPress: () async {
+      //               if (controller.cityData.isNotEmpty) {
+      //                 DSPickerCascade.show(
+      //                   level: 3,
+      //                   textStyle: const TextStyle(fontSize: 10),
+      //                   data: controller.cityData,
+      //                   defaultIndexes: [0, 0, 0],
+      //                   onConfirm: (code, index) {
+      //                     if (code.length == 3) {
+      //                       sourceProvinceCode(code[0]);
+      //                       sourceCityCode(code[1]);
+      //                       sourceAreaCode(code[2]);
+      //                     }
+      //                     text("${controller.cityData[index[0]].name}-"
+      //                         "${controller.cityData[index[0]].children![index[1]].name}-"
+      //                         "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+      //                   },
+      //                 );
+      //               }
+      //             },
+      //             child: Row(
+      //               children: [
+      //                 Obx(
+      //                   () => Text(text.value, style: _titleStyle),
+      //                 ),
+      //                 Expanded(child: Container()),
+      //                 Icon(Icons.arrow_forward_ios, color: DSColors.black12),
+      //                 const SizedBox(width: 12),
+      //               ],
+      //             ),
+      //           ),
+      //           Container(
+      //             height: 0.5,
+      //             color: DSColors.black26,
+      //             margin: const EdgeInsets.only(bottom: 10, top: 10),
+      //           ),
+      //         ],
+      //       ),
+      //     );
+      //   }
       default:
         {
-          return Container();
+          //初始化包邮区域
+          if (item.freeShippAreaList != null) {
+            controller.freeCity.clear();
+            for (var list in item.freeShippAreaList!) {
+              var city = City();
+              city.name = list.provinceName;
+              city.code = list.code;
+              controller.freeCity.add(city);
+            }
+          }
+          if (item.payAreaList != null) {
+            controller.payCity.clear();
+            for (var list in item.payAreaList!) {
+              var city = City();
+              city.name = list.provinceName;
+              city.code = list.code;
+              city.isSelect = false;
+              controller.freeCity.add(city);
+              city.proBasicNum = double.parse(list.proBasicNum.toString());
+              city.basicPrice = double.parse(list.basicPrice.toString());
+              city.increaseNum = double.parse(list.increaseNum.toString());
+              city.increasePrice = double.parse(list.increasePrice.toString());
+              var userPay = UserPay();
+              userPay.city = city;
+              controller.payCity.add(userPay);
+              if (list.areaType == 2) {
+                chargeByPiece(true);
+              } else {
+                chargeByPiece(false);
+              }
+            }
+          }
+          if (item.notlogisticAreaList != null) {
+            controller.noSendCity.clear();
+            for (var list in item.notlogisticAreaList!) {
+              var city = City();
+              city.name = list.provinceName;
+              city.code = list.code;
+              city.isSelect = false;
+              controller.freeCity.add(city);
+              controller.noSendCity.add(city);
+            }
+          }
+          //城市选择器text
+          text(
+              "${item.sourceProvinceName}-${item.sourceCityName}-${item.sourceAreaName}");
+          return Container(
+            padding: const EdgeInsets.fromLTRB(12, 20, 0, 12),
+            color: DSColors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('模板名称', style: _titleStyle),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextField(
+                        controller: TextEditingController()
+                          ..text = item.name ?? '',
+                        maxLength: 15,
+                        onChanged: (val) {
+                          modeName(val);
+                        },
+                        decoration: InputDecoration(
+                          counterText: '',
+                          border: InputBorder.none,
+                          hintText: '例如：不包邮默认模板',
+                          hintStyle: _contentStyle,
+                        ),
+                      ),
+                    ),
+                    Obx(
+                      () => Text(
+                        "${modeName.value.length}/15",
+                        style: _hintStyle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10),
+                ),
+                Text('发货地', style: _titleStyle),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: TextField(
+                    controller: TextEditingController()..text = address.value,
+                    maxLength: 20,
+                    maxLines: 3,
+                    onChanged: (val) {
+                      address(val);
+                    },
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: '例如：街道号、单元门牌',
+                      hintStyle: _contentStyle,
+                      counterStyle: _hintStyle,
+                    ),
+                  ),
+                ),
+                DSTouchable(
+                  onPress: () async {
+                    if (controller.cityData.isNotEmpty) {
+                      DSPickerCascade.show(
+                        level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
+                        data: controller.cityData,
+                        defaultIndexes: [0, 0, 0],
+                        onConfirm: (code, index) {
+                          if (code.length == 3) {
+                            sourceProvinceCode(code[0]);
+                            sourceCityCode(code[1]);
+                            sourceAreaCode(code[2]);
+                          }
+                          text("${controller.cityData[index[0]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].name}-"
+                              "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+                        },
+                      );
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      Obx(
+                        () => Text(text.value, style: _titleStyle),
+                      ),
+                      Expanded(child: Container()),
+                      Icon(Icons.arrow_forward_ios, color: DSColors.black12),
+                      const SizedBox(width: 12),
+                    ],
+                  ),
+                ),
+                Container(
+                  height: 0.5,
+                  color: DSColors.black26,
+                  margin: const EdgeInsets.only(bottom: 10, top: 10),
+                ),
+              ],
+            ),
+          );
         }
     }
   }
@@ -456,7 +726,6 @@ class EditTemplatePage extends GetView<FreightController> {
               const SizedBox(width: 10),
               DSTouchable(
                 onPress: () {
-                  DSToast.show(text: '反选');
                   controller.payCity.clear();
                   controller.noSendCity.clear();
                   final temp = <City>[];
@@ -868,15 +1137,18 @@ class EditTemplatePage extends GetView<FreightController> {
         color: DSColors.white,
         child: DSTouchable(
           onPress: () {
-            controller.submit({
-              'name': modeName.value ?? '',
-              'sourceAddress': address.value ?? '',
-              'sourceProvinceCode': sourceProvinceCode.value ?? '',
-              'sourceCityCode': sourceCityCode.value ?? "",
-              'sourceAreaCode': sourceAreaCode.value ?? '',
+            var map = {
+              'name': modeName.value,
+              'sourceAddress': address.value,
+              'sourceProvinceCode': sourceProvinceCode.value,
+              'sourceCityCode': sourceCityCode.value,
+              'sourceAreaCode': sourceAreaCode.value,
               'chargeType': chargeByPiece.value ? "2" : "1",
-            });
-            // Get.back<dynamic>();
+            };
+            if (pageName!['name'] == '编辑模板') {
+              map.addAll({'code': item.code ?? ''});
+            }
+            controller.submit(map);
           },
           child: Container(
             width: MediaQuery.of(context).size.width - 24,
@@ -901,6 +1173,10 @@ class EditTemplatePage extends GetView<FreightController> {
         physics: const NeverScrollableScrollPhysics(),
         itemCount: controller.payCity.length,
         itemBuilder: (BuildContext context, int index) {
+          int basicPrice =
+              controller.payCity[index].city?.basicPrice!.toInt() ?? 0;
+          int increasePrice =
+              controller.payCity[index].city?.increasePrice!.toInt() ?? 0;
           return Container(
             // height: 200,
             margin: const EdgeInsets.only(bottom: 10),
@@ -946,12 +1222,18 @@ class EditTemplatePage extends GetView<FreightController> {
                           const DSText(data: "商品在"),
                           inputText(
                               editController:
-                                  controller.payCity[index].basicNumController!,
+                                  controller.payCity[index].basicNumController!
+                                    ..text = controller
+                                            .payCity[index].city?.proBasicNum!
+                                            .toInt()
+                                            .toString() ??
+                                        '',
                               isNum: chargeByPiece.value),
                           DSText(data: chargeByPiece.value ? "件内" : "公斤内"),
                           inputText(
                             editController:
-                                controller.payCity[index].basicPriceController!,
+                                controller.payCity[index].basicPriceController!
+                                  ..text = (basicPrice / 100).toString(),
                             isNum: false,
                           ),
                           const DSText(data: "元"),
@@ -962,15 +1244,21 @@ class EditTemplatePage extends GetView<FreightController> {
                         children: [
                           const DSText(data: "每增加"),
                           inputText(
-                            editController: controller
-                                .payCity[index].increaseNumController!,
+                            editController:
+                                controller.payCity[index].increaseNumController!
+                                  ..text = controller
+                                          .payCity[index].city?.increaseNum!
+                                          .toInt()
+                                          .toString() ??
+                                      "",
                             isNum: chargeByPiece.value,
                           ),
                           DSText(
                               data: chargeByPiece.value ? "件，增加运费" : "公斤，增加运费"),
                           inputText(
                               editController: controller
-                                  .payCity[index].increasePriceController!,
+                                  .payCity[index].increasePriceController!
+                                ..text = (increasePrice / 100).toString(),
                               isNum: false),
                           const DSText(data: "元"),
                         ],
@@ -989,7 +1277,11 @@ class EditTemplatePage extends GetView<FreightController> {
                             const DSText(data: "单次满"),
                             inputText(
                                 editController: controller
-                                    .payCity[index].freePostageNumController!),
+                                    .payCity[index].freePostageNumController!
+                                  ..text = controller
+                                          .payCity[index].city?.freePostageNum!
+                                          .toString() ??
+                                      ''),
                             const DSText(data: "件，变为包邮 "),
                             DSText(data: " (选填)", style: _hintStyle),
                           ],

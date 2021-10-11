@@ -69,6 +69,9 @@ class UserPageKeys {
   /// 运费模板编辑页
   static const String editTemplatePage = "/editTemplatePage";
 
+  /// 运费模板编辑页
+  static const String freightInfo = "/freightInfo";
+
   /// 收支记录
   static const String incomeExpensesRecords = "/incomeExpensesRecords";
 
@@ -138,4 +141,7 @@ class UserPageKeys {
 
   ///  企业排名
   static const String corporateRankings = "/corporateRankings";
+
+  ///  成为推广人
+  static const String promoter = "/promoter";
 }

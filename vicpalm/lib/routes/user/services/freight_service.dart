@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/freight_repository.dart';
@@ -13,7 +14,25 @@ mixin FreightService {
   ///  用户信息
   final _userInfo = UserController();
 
-  ///  添加运费模板
+  ///  添加/修改运费模板
+  /// wzj 2021/10/9 10:58
+  ///
+  /// 参数：
+  ///
+  /// * [name] 类型: [String], 必填 模板名称
+  /// * [sourceProvinceCode] 类型: [String], 必填 发货省份code
+  /// * [sourceCityCode] 类型: [String], 必填 发货城市code
+  /// * [sourceAreaCode] 类型: [String], 必填 发货区code
+  /// * [chargeType] 类型: [String], 类型 2计件 1计重
+  /// * [freeShippAreaList] 类型: [String], 选填 包邮地址列表
+  /// * [notlogisticAreaList] 类型: [String], 选填 不配送地址列表
+  /// * [payAreaList] 类型: [String],选填 用户付邮费地址列表
+  /// * [sourceAddress] 类型: [String], 选填 发货详细地址
+  /// * [code] 类型: [String], 选填 模板code 编辑时传
+  ///
+  ///
+  /// 结果：
+  ///
   Future<void> addTemplate({
     required String name,
     required String sourceProvinceCode,
@@ -28,20 +47,28 @@ mixin FreightService {
   }) async {
     try {
       if (_userInfo.userInfo.merchantCode != null) {
-        final _result = await _freightRepository.addTemplate(
-          code: code,
-          name: name,
-          storeCode: _userInfo.userInfo.merchantCode!,
-          sourceProvinceCode: sourceProvinceCode,
-          sourceCityCode: sourceCityCode,
-          sourceAreaCode: sourceAreaCode,
-          chargeType: chargeType,
-          sourceAddress: sourceAddress,
-          freeShippAreaList: freeShippAreaList,
-          notlogisticAreaList: notlogisticAreaList,
-          payAreaList: payAreaList,
-        );
-        DSToast.show(text: _result.message);
+        final param = {
+          'name': name,
+          'storeCode': _userInfo.userInfo.merchantCode!,
+          'sourceProvinceCode': sourceProvinceCode,
+          'sourceCityCode': sourceCityCode,
+          'sourceAreaCode': sourceAreaCode,
+          'chargeType': chargeType,
+          'sourceAddress': sourceAddress,
+          'freeShippAreaList': freeShippAreaList,
+          'notlogisticAreaList': notlogisticAreaList,
+          'payAreaList': payAreaList,
+        };
+        ResultInfo? _result;
+        if (code != null) {
+          param.addAll({'code': code});
+          _result = await HttpControl()
+              .post<ResultInfo>(ApiProfit.updateFreight, data: param);
+        } else {
+          _result = await HttpControl()
+              .post<ResultInfo>(ApiProfit.addFreight, data: param);
+        }
+        DSToast.show(text: _result?.message);
       } else {
         DSToast.show(text: '商家信息为空');
       }

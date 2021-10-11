@@ -1,13 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -30,6 +30,11 @@ class MyProfit extends StatefulWidget {
 
 class _MyProfitState extends State<MyProfit> {
   final controller = Get.find<ProfitController>();
+
+  List<String> imageList = [
+    CardCommon.squareImage,
+    "https://c-ssl.duitang.com/uploads/item/201511/08/20151108224132_tmFsd.png",
+  ];
 
   /// 刷新
   Future<bool> refresh() async {
@@ -60,6 +65,24 @@ class _MyProfitState extends State<MyProfit> {
           child: Column(
             children: [
               // Container(color: Colors.blue, child: const MerchantMap()),
+              Row(
+                children: [
+                  Text("hahahahaha"),
+                  Expanded(
+                    // child: DSFilePicker(
+                    //   fileList: imageList,
+                    //   max: 4,
+                    //   callBack: (List<String> images) {
+                    //     imageList = images;
+                    //   },
+                    // ),
+                    child: DSFilePicker(
+                      fileType: FileType.image,
+                      cellWidth: 200,
+                    ),
+                  )
+                ],
+              ),
               getPanel(),
               getAction(),
             ],
