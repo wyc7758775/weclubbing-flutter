@@ -170,7 +170,23 @@ class MyCardController extends GetxController with CardService, UserService {
   }
 
   /// 跳转到经营点
-  void jumpOperatingPoint() {
+  void jumpOperatingPoint({CardInfoResponseData? item}) {
+    bool isPassInMerchant() {
+      if (item?.merchantCode != "temporary" && item?.status == 2) {
+        DSToast.show(text: "待审核中不能进入");
+        return true;
+      }
+      return false;
+    }
+
+    /// router
+    if (isPassInMerchant()) {
+      return;
+    }
+    final mainMerchantCode = item?.merchantType == 'mainStore'
+        ? item?.merchantCode
+        : item?.mainMerchantCode;
+
     Get.toNamed<dynamic>(CardPageKeys.operatingPoint);
   }
 

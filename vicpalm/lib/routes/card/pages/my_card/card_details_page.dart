@@ -8,10 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/busine
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
-import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -57,7 +55,6 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
   void loadData() async {
     _otherCardDetailsController.getCardDetails().then((value) {
       if (value != null) {
-        // _allCardData(CardDetailsResponseEntity());
         _allCardData(value);
       }
     });
@@ -125,7 +122,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     return Scaffold(
       body: Obx(() {
         return handleInterfaceShow(
-          styleType: _allCardData.value.cardDetails?.styleType,
+          styleType: _allCardData.value.cardDetails?.styleType ??
+              _otherCardDetailsController.info["params"].styleType.toString(),
         );
       }),
     );

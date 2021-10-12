@@ -407,7 +407,7 @@ class _MyCartPageState extends State<MyCartPage>
         ),
         isFail: item?.merchantStatus == "0",
         isIntelligentControl: true,
-        // isVerify: true,
+        isVerify: item?.merchantCode != "temporary" && item?.status == 2,
         onShareItem: (index) {
           // print('print 10:57:点击了第 $index分享名片');
         },
@@ -431,7 +431,7 @@ class _MyCartPageState extends State<MyCartPage>
         },
         onOperatingPoint: () {
           // print('print 10:59: 点击了经营点}');
-          _myCardController.jumpOperatingPoint();
+          _myCardController.jumpOperatingPoint(item: item);
         },
       ),
     );

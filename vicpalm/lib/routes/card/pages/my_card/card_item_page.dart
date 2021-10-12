@@ -2,7 +2,10 @@ import 'dart:math' as math;
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_test_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_bottom_bar_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_util.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -69,7 +72,7 @@ class CardItemPage extends StatefulWidget {
   _CardItemPageState createState() => _CardItemPageState();
 }
 
-class _CardItemPageState extends State<CardItemPage> {
+class _CardItemPageState extends State<CardItemPage> with UserService {
   Map<String, Object>? showData;
 
   /// 是否显示遮罩层
@@ -83,6 +86,11 @@ class _CardItemPageState extends State<CardItemPage> {
         widget.item?.merchantBgUrls![0] != null) {
       headImg = widget.item!.merchantBgUrls![0];
     }
+
+    final companyRoleIcon =
+        showData != null && showData!["companyRoleIcon"] != null
+            ? showData!["companyRoleIcon"]
+            : "";
 
     return DSTouchable(
       onPress: () {
@@ -110,12 +118,21 @@ class _CardItemPageState extends State<CardItemPage> {
               ),
               borderRadius: BorderRadius.circular(8),
             ),
+            // child: ClipRRect(
+            //   borderRadius: BorderRadius.circular(8),
+            //   child: DSImage.network(
+            //     headImg,
+            //     // width: 50,
+            //     // height: 50,
+            //     fit: BoxFit.cover,
+            //   ),
+            // ),
           ),
           Positioned(
             top: 2,
             left: 2,
             child: DSImage.asset(
-              showData!["companyRoleIcon"].toString(),
+              companyRoleIcon.toString(),
               width: 24,
               height: 24,
             ),
@@ -227,7 +244,7 @@ class _CardItemPageState extends State<CardItemPage> {
               children: [
                 Flexible(
                   child: Text(
-                    widget.item?.position ?? "",
+                    widget.item?.position ?? "--",
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10,
@@ -235,23 +252,26 @@ class _CardItemPageState extends State<CardItemPage> {
                     ),
                   ),
                 ),
-                Container(
-                  margin: const EdgeInsets.only(left: 10),
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(20),
+                if (widget.item?.memberCount != null &&
+                    widget.item?.role != 0 &&
+                    widget.item?.merchantType != "365")
+                  Container(
+                    margin: const EdgeInsets.only(left: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(20),
+                      ),
+                      color: Colors.white.withOpacity(0.2),
                     ),
-                    color: Colors.white.withOpacity(0.2),
-                  ),
-                  child: Text(
-                    '我的团队${widget.item?.memberCount}人',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: color,
+                    child: Text(
+                      '我的团队${widget.item?.memberCount}人',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: color,
+                      ),
                     ),
                   ),
-                ),
               ],
             )
           ],
@@ -260,8 +280,137 @@ class _CardItemPageState extends State<CardItemPage> {
     );
   }
 
+  ///
+  bool isMainStore() {
+    return ['mainStore', 'branchStore'].contains(widget.item?.merchantType);
+  }
+
+  ///
+  bool isChanmert() {
+    return (['365', 'ultimate', 'mainStore', 'branchStore']
+                .contains(widget.item?.merchantType) ||
+            ['365', '1365'].contains(widget.item?.clerkSourceType) ||
+            isSale365()) &&
+        widget.item?.merchantType != "official";
+  }
+
+  /// 是否购买过365
+  bool isSale365() {
+    return userInfo.assetMark != null && userInfo.assetMark == "data_analysis";
+  }
+
+  /*
+
+  /// 旧代码,留档, 已将代码抽到CardItemBottomBarPage组件中,
+
+  
+  /// 数据分析左边视图
+  Widget dataAnalysisLeftVIew({Color color = Colors.black}) {
+    return DSTouchable(
+      onPress: () {
+        if (widget.item?.status == 2) {
+          DSToast.show(text: "您还未通过审核，无法进入!");
+          return;
+        }
+        if (widget.onDataAnalysis != null) {
+          widget.onDataAnalysis!(0);
+        }
+      },
+      style: TextButton.styleFrom(primary: color),
+      child: Row(
+        children: const [
+          Icon(
+            Icons.data_saver_on,
+            size: 14,
+          ),
+          SizedBox(
+            width: 10,
+          ),
+          Text(
+            "数据分析",
+            style: TextStyle(
+              fontSize: 11,
+            ),
+          ),
+          Icon(
+            Icons.arrow_forward_ios,
+            size: 14,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 数据分析右边视图
+  Widget dataAnalysisRightVIew({Color color = Colors.black}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 6,
+            vertical: 1,
+          ),
+          decoration: BoxDecoration(
+            shape: BoxShape.rectangle,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(20),
+            ),
+            color: Colors.white.withOpacity(0.2),
+          ),
+          child: Text(
+            '总部店铺',
+            style: TextStyle(
+              fontSize: 11,
+              color: color,
+            ),
+          ),
+        ),
+        const SizedBox(
+          width: 10,
+        ),
+        DSTouchable(
+          onPress: () {
+            if (widget.item?.merchantCode != "temporary" &&
+                widget.item?.status == 2) {
+              DSToast.show(text: "待审核中不能进入");
+              return;
+            }
+
+            if (widget.onOperatingPoint != null) {
+              widget.onOperatingPoint!();
+            }
+          },
+          style: TextButton.styleFrom(primary: color),
+          child: Row(
+            children: [
+              Text(
+                "公司经营点:${widget.item?.branchCount}",
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 11,
+                ),
+              ),
+              const Icon(
+                Icons.arrow_forward_ios,
+                size: 14,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   /// 数据分析
   Widget dataAnalysisVIew(Color color) {
+    bool _isShowRight() {
+      if (!isChanmert()) return false;
+      if (isMainStore() && isChanmert()) return true;
+      if (!isMainStore() && isChanmert()) return false;
+      return false;
+    }
+
     return Container(
       padding: const EdgeInsets.symmetric(
         vertical: 8,
@@ -273,99 +422,27 @@ class _CardItemPageState extends State<CardItemPage> {
       child: Row(
         children: [
           Expanded(
-            child: DSTouchable(
-              onPress: () {
-                if (widget.onDataAnalysis != null) {
-                  widget.onDataAnalysis!(0);
-                }
-              },
-              style: TextButton.styleFrom(primary: color),
-              child: Row(
-                children: const [
-                  Icon(
-                    Icons.add_circle_outline,
-                    size: 14,
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Text(
-                    "数据分析",
-                    style: TextStyle(
-                      fontSize: 11,
-                    ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_ios,
-                    size: 14,
-                  ),
-                ],
-              ),
+            child: _isShowRight()
+                ? dataAnalysisLeftVIew(color: color)
+                : Container(),
+          ),
+          if (!isMainStore() || !isChanmert())
+            Container(
+              width: 1,
+              height: 16,
+              color: color,
             ),
-          ),
-          Container(
-            width: 1,
-            height: 16,
-            color: color,
-          ),
           Expanded(
             flex: 2,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.rectangle,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(20),
-                    ),
-                    color: Colors.white.withOpacity(0.2),
-                  ),
-                  child: Text(
-                    '总部店铺',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: color,
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                DSTouchable(
-                  onPress: () {
-                    if (widget.onOperatingPoint != null) {
-                      widget.onOperatingPoint!();
-                    }
-                  },
-                  style: TextButton.styleFrom(primary: color),
-                  child: Row(
-                    children: [
-                      Text(
-                        "公司经营点:${widget.item?.branchCount}",
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11,
-                        ),
-                      ),
-                      const Icon(
-                        Icons.arrow_forward_ios,
-                        size: 14,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+            child: isChanmert()
+                ? dataAnalysisRightVIew(color: color)
+                : Container(),
           ),
         ],
       ),
     );
   }
+  */
 
   /// 处理遮罩视图
   Widget handleIsShowMaskView() {
@@ -468,10 +545,33 @@ class _CardItemPageState extends State<CardItemPage> {
     );
   }
 
+  /// 审核中
+  Widget underReview() {
+    return Positioned(
+      right: 10,
+      bottom: 0,
+      child: DSText(
+        data: "审核中",
+        style: TextStyle(
+          color: DSColors.red,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    Color color = Color(0xFF605239);
     showData = CardUtil.getStylesByMerchantType(item: widget.item);
+
+    /// 字体颜色
+    Color color = showData != null && showData!["fontColor"] != null
+        ? showData!["fontColor"] as Color
+        : Colors.black;
+
+    final imageBackgroundSource =
+        showData != null && showData!["imageBackgroundSource"] != null
+            ? showData!["imageBackgroundSource"]
+            : "";
 
     return GestureDetector(
       onTap: () {
@@ -487,11 +587,10 @@ class _CardItemPageState extends State<CardItemPage> {
               decoration: BoxDecoration(
                 image: DecorationImage(
                   // image: NetworkImage(
-                  //   // 'https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fn.sinaimg.cn%2Fsinacn10104%2F209%2Fw1080h729%2F20190818%2F5ffc-ichcymw6092344.jpg&refer=http%3A%2F%2Fn.sinaimg.cn&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1628751484&t=92690adf7b36e1be653d20e405bc74aa',
-                  //   showData!["imageBackgroundSource"].toString(),
+                  //   'https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fn.sinaimg.cn%2Fsinacn10104%2F209%2Fw1080h729%2F20190818%2F5ffc-ichcymw6092344.jpg&refer=http%3A%2F%2Fn.sinaimg.cn&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1628751484&t=92690adf7b36e1be653d20e405bc74aa',
                   // ),
                   image: AssetImage(
-                    showData!["imageBackgroundSource"].toString(),
+                    imageBackgroundSource.toString(),
                   ),
                   fit: BoxFit.cover,
                 ),
@@ -499,37 +598,44 @@ class _CardItemPageState extends State<CardItemPage> {
               ),
               child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      children: [
-                        leftView(showData!["fontColor"] as Color),
-                        const SizedBox(
-                          width: 12,
+                  Stack(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            leftView(color),
+                            const SizedBox(
+                              width: 12,
+                            ),
+                            rightView(color),
+                          ],
                         ),
-                        rightView(showData!["fontColor"] as Color),
-                      ],
-                    ),
+                      ),
+                      if (widget.isVerify!) underReview(),
+                    ],
                   ),
-                  if (widget.isIntelligentControl! && !widget.isVerify!)
-                    dataAnalysisVIew(showData!["fontColor"] as Color),
+
+                  /// 旧代码判断条件
+                  // if (widget.isIntelligentControl! && !widget.isVerify!)
+                  ///
+
+                  if (widget.isIntelligentControl!)
+                    CardItemBottomBarPage(
+                      isShowLeft: isMainStore(),
+                      isShowRight: isChanmert(),
+                      fontColor: color,
+                      item: widget.item,
+                      onDataAnalysis: widget.onDataAnalysis,
+                      onOperatingPoint: widget.onOperatingPoint,
+                    ),
                 ],
               ),
             ),
             if (isShowMask) handleIsShowMaskView(),
             if (isShowMask) handleCloseBtnView(),
             if (widget.isFail!) handleCardFailMaskView(),
-            if (widget.isVerify!)
-              Positioned(
-                right: 10,
-                bottom: 0,
-                child: DSText(
-                  data: "审核中",
-                  style: TextStyle(
-                    color: DSColors.red,
-                  ),
-                ),
-              ),
+            // if (widget.isVerify!) underReview(),
           ],
         ),
       ),

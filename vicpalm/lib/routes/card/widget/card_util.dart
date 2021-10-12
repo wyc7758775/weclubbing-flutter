@@ -45,7 +45,7 @@ class CardUtil {
       var qrIcon = "assets/images/card/icon_qr_gray.png";
       var liveIcon = "assets/images/card/icon_live.png";
       var buttonIconEmployees = 'assets/images/card/icon_employees3.png';
-      var companyRoleIcon = "";
+      var companyRoleIcon = "assets/images/card/icon.png";
 
       /// 6. 旗下精英人数
       var partnerBox = const Color.fromRGBO(255, 255, 255, 0.2);

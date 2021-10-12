@@ -353,7 +353,7 @@ class DSRefresherClassicalHeader extends DSRefresherHeader {
     double extent = 60.0,
     double triggerDistance = 70.0,
     bool float = false,
-    Duration? completeDuration = const Duration(seconds: 1),
+    Duration? completeDuration = const Duration(milliseconds: 500),
     bool enableInfiniteRefresh = false,
     bool enableHapticFeedback = false,
     bool overScroll = true,
