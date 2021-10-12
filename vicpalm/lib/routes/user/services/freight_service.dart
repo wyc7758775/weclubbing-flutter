@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
@@ -114,6 +116,34 @@ mixin FreightService {
       data: {'logistictempCode': logsTicTempCode},
     );
     return _result?.message;
+  }
+
+  /// 查询物流模板相关商品
+  /// wzj 2021/10/11 19:13
+  ///
+  /// 参数：
+  ///
+  /// * [logistictempCode] 类型: [String], 必填 物流模板code
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<void> getUsage(
+      {required String logistictempCode,
+      int? pageIndex,
+      int? pageLimit}) async {
+    if (_userInfo.userInfo.merchantCode != null) {
+      var params = {
+        'logistictempCode': logistictempCode,
+        'pageIndex': pageIndex ?? 1,
+        'pageLimit': pageLimit ?? 10,
+        'sourceTypes': json.encode(['self_sell', 'agent']),
+        'storeCode': _userInfo.userInfo.merchantCode,
+        'statuses': json.encode([1, 2, 4]),
+      };
+      HttpControl().get<ResultInfo>('/order/product/storePage', data: params);
+    }
   }
 
   // ignore: public_member_api_docs

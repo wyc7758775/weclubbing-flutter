@@ -57,13 +57,12 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
         listController: _listController,
         primary: true,
         refreshable: false,
-        firstRefreshWidget: const SizedBox.shrink(),
         dataToJson: (item) => item.toJson(),
         dataFromJson: (item) => GetVideoPlazaListItem().fromJson(item),
         requestNetworkData: _controller.getVideoPlazaListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
-        footer: DSRefresherClassicalFooter(
+        refresherFooter: DSRefresherClassicalFooter(
           padding: EdgeInsets.only(bottom: _safe + 88),
         ),
       ),

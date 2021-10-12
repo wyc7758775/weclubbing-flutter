@@ -51,7 +51,8 @@ abstract class DSRefresherFooter {
   });
 
   /// 构造器
-  Widget builder(BuildContext context,
+  Widget builder(
+      BuildContext context,
       DSRefresher easyRefresh,
       ValueNotifier<bool> focusNotifier,
       ValueNotifier<DSRefresherTaskState> taskNotifier,
@@ -85,7 +86,8 @@ abstract class DSRefresherFooter {
   }
 
   /// Header构造器
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       LoadMode loadState,
       double pulledExtent,
       double loadTriggerPullDistance,
@@ -111,15 +113,16 @@ class DSRefresherNotificationFooter extends DSRefresherFooter {
     required this.footer,
     required this.notifier,
   }) : super(
-    extent: footer.extent,
-    triggerDistance: footer.triggerDistance,
-    completeDuration: footer.completeDuration,
-    enableInfiniteLoad: footer.enableInfiniteLoad,
-    enableHapticFeedback: footer.enableHapticFeedback,
-  );
+          extent: footer.extent,
+          triggerDistance: footer.triggerDistance,
+          completeDuration: footer.completeDuration,
+          enableInfiniteLoad: footer.enableInfiniteLoad,
+          enableHapticFeedback: footer.enableHapticFeedback,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       LoadMode loadState,
       double pulledExtent,
       double loadTriggerPullDistance,
@@ -173,16 +176,17 @@ class DSRefresherCustomFooter extends DSRefresherFooter {
     bool enableHapticFeedback = false,
     required this.footerBuilder,
   }) : super(
-    extent: extent,
-    triggerDistance: triggerDistance,
-    float: float,
-    completeDuration: completeDuration,
-    enableInfiniteLoad: enableInfiniteLoad,
-    enableHapticFeedback: enableHapticFeedback,
-  );
+          extent: extent,
+          triggerDistance: triggerDistance,
+          float: float,
+          completeDuration: completeDuration,
+          enableInfiniteLoad: enableInfiniteLoad,
+          enableHapticFeedback: enableHapticFeedback,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       LoadMode loadState,
       double pulledExtent,
       double loadTriggerPullDistance,
@@ -244,7 +248,8 @@ class DSRefresherLinkFooterNotifier extends ChangeNotifier {
   bool noMore = false;
 
   ///
-  void contentBuilder(BuildContext context,
+  void contentBuilder(
+      BuildContext context,
       LoadMode loadState,
       double pulledExtent,
       double loadTriggerPullDistance,
@@ -318,7 +323,7 @@ class DSRefresherClassicalFooter extends DSRefresherFooter {
     double extent = 60.0,
     double triggerDistance = 70.0,
     bool float = false,
-    Duration? completeDuration = const Duration(seconds: 1),
+    Duration? completeDuration = const Duration(milliseconds: 500),
     bool enableInfiniteLoad = true,
     bool enableHapticFeedback = false,
     bool overScroll = false,
@@ -338,19 +343,20 @@ class DSRefresherClassicalFooter extends DSRefresherFooter {
     this.textColor = Colors.black,
     this.infoColor = Colors.teal,
   }) : super(
-    extent: extent,
-    triggerDistance: triggerDistance,
-    float: float,
-    completeDuration: completeDuration,
-    enableInfiniteLoad: enableInfiniteLoad,
-    enableHapticFeedback: enableHapticFeedback,
-    overScroll: overScroll,
-    safeArea: safeArea,
-    padding: padding,
-  );
+          extent: extent,
+          triggerDistance: triggerDistance,
+          float: float,
+          completeDuration: completeDuration,
+          enableInfiniteLoad: enableInfiniteLoad,
+          enableHapticFeedback: enableHapticFeedback,
+          overScroll: overScroll,
+          safeArea: safeArea,
+          padding: padding,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       LoadMode loadState,
       double pulledExtent,
       double loadTriggerPullDistance,
@@ -414,18 +420,19 @@ class _DSRefresherClassicalFooterWidget extends StatefulWidget {
   final bool noMore;
 
   ///
-  const _DSRefresherClassicalFooterWidget({Key? key,
-    required this.loadState,
-    required this.classicalFooter,
-    required this.pulledExtent,
-    required this.loadTriggerPullDistance,
-    required this.loadIndicatorExtent,
-    required this.axisDirection,
-    required this.float,
-    this.completeDuration,
-    required this.enableInfiniteLoad,
-    required this.success,
-    required this.noMore})
+  const _DSRefresherClassicalFooterWidget(
+      {Key? key,
+      required this.loadState,
+      required this.classicalFooter,
+      required this.pulledExtent,
+      required this.loadTriggerPullDistance,
+      required this.loadIndicatorExtent,
+      required this.axisDirection,
+      required this.float,
+      this.completeDuration,
+      required this.enableInfiniteLoad,
+      required this.success,
+      required this.noMore})
       : super(key: key);
 
   @override
@@ -608,41 +615,41 @@ class _DSRefresherClassicalFooterWidgetState
           top: !isVertical
               ? 0.0
               : !isReverse
-              ? 0.0
-              : null,
+                  ? 0.0
+                  : null,
           bottom: !isVertical
               ? 0.0
               : isReverse
-              ? 0.0
-              : null,
+                  ? 0.0
+                  : null,
           left: isVertical
               ? 0.0
               : !isReverse
-              ? 0.0
-              : null,
+                  ? 0.0
+                  : null,
           right: isVertical
               ? 0.0
               : isReverse
-              ? 0.0
-              : null,
+                  ? 0.0
+                  : null,
           child: Container(
             alignment: widget.classicalFooter.alignment ??
                 (isVertical
                     ? !isReverse
-                    ? Alignment.topCenter
-                    : Alignment.bottomCenter
+                        ? Alignment.topCenter
+                        : Alignment.bottomCenter
                     : isReverse
-                    ? Alignment.centerRight
-                    : Alignment.centerLeft),
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft),
             width: !isVertical
                 ? widget.loadIndicatorExtent > widget.pulledExtent
-                ? widget.loadIndicatorExtent
-                : widget.pulledExtent
+                    ? widget.loadIndicatorExtent
+                    : widget.pulledExtent
                 : double.infinity,
             height: isVertical
                 ? widget.loadIndicatorExtent > widget.pulledExtent
-                ? widget.loadIndicatorExtent
-                : widget.pulledExtent
+                    ? widget.loadIndicatorExtent
+                    : widget.pulledExtent
                 : double.infinity,
             color: widget.classicalFooter.bgColor,
             child: SizedBox(
@@ -650,13 +657,13 @@ class _DSRefresherClassicalFooterWidgetState
               width: !isVertical ? widget.loadIndicatorExtent : double.infinity,
               child: isVertical
                   ? Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: _buildContent(isVertical, isReverse),
-              )
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: _buildContent(isVertical, isReverse),
+                    )
                   : Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: _buildContent(isVertical, isReverse),
-              ),
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: _buildContent(isVertical, isReverse),
+                    ),
             ),
           ),
         ),
@@ -668,105 +675,105 @@ class _DSRefresherClassicalFooterWidgetState
   List<Widget> _buildContent(bool isVertical, bool isReverse) {
     return isVertical
         ? <Widget>[
-      Expanded(
-        flex: 2,
-        child: Container(
-          alignment: Alignment.centerRight,
-          padding: const EdgeInsets.only(right: 10.0),
-          child: (widget.loadState == LoadMode.load ||
-              widget.loadState == LoadMode.armed) &&
-              !widget.noMore
-              ? SizedBox(
-            width: 20.0,
-            height: 20.0,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.0,
-              valueColor: AlwaysStoppedAnimation(
-                widget.classicalFooter.textColor,
+            Expanded(
+              flex: 2,
+              child: Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: 10.0),
+                child: (widget.loadState == LoadMode.load ||
+                            widget.loadState == LoadMode.armed) &&
+                        !widget.noMore
+                    ? SizedBox(
+                        width: 20.0,
+                        height: 20.0,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.0,
+                          valueColor: AlwaysStoppedAnimation(
+                            widget.classicalFooter.textColor,
+                          ),
+                        ),
+                      )
+                    : widget.loadState == LoadMode.loaded ||
+                            widget.loadState == LoadMode.done ||
+                            (widget.enableInfiniteLoad &&
+                                widget.loadState != LoadMode.loaded) ||
+                            widget.noMore
+                        ? Icon(
+                            _finishedIcon,
+                            color: widget.classicalFooter.textColor,
+                          )
+                        : Transform.rotate(
+                            angle: 2 * pi * _iconRotationValue,
+                            child: Icon(
+                              !isReverse
+                                  ? Icons.arrow_upward
+                                  : Icons.arrow_downward,
+                              color: widget.classicalFooter.textColor,
+                            ),
+                          ),
               ),
             ),
-          )
-              : widget.loadState == LoadMode.loaded ||
-              widget.loadState == LoadMode.done ||
-              (widget.enableInfiniteLoad &&
-                  widget.loadState != LoadMode.loaded) ||
-              widget.noMore
-              ? Icon(
-            _finishedIcon,
-            color: widget.classicalFooter.textColor,
-          )
-              : Transform.rotate(
-            angle: 2 * pi * _iconRotationValue,
-            child: Icon(
-              !isReverse
-                  ? Icons.arrow_upward
-                  : Icons.arrow_downward,
-              color: widget.classicalFooter.textColor,
-            ),
-          ),
-        ),
-      ),
-      Expanded(
-        flex: 3,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              _showText,
-              style: TextStyle(
-                fontSize: 16.0,
-                color: widget.classicalFooter.textColor,
-              ),
-            ),
-            if (widget.classicalFooter.showInfo)
-              Container(
-                margin: const EdgeInsets.only(top: 2.0),
-                child: Text(
-                  _infoTextStr,
-                  style: TextStyle(
-                    fontSize: 12.0,
-                    color: widget.classicalFooter.infoColor,
+            Expanded(
+              flex: 3,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Text(
+                    _showText,
+                    style: TextStyle(
+                      fontSize: 16.0,
+                      color: widget.classicalFooter.textColor,
+                    ),
                   ),
-                ),
-              )
-            else
-              Container(),
-          ],
-        ),
-      ),
-      const Expanded(flex: 2, child: SizedBox()),
-    ]
-        : <Widget>[
-      Container(
-        child: widget.loadState == LoadMode.load ||
-            widget.loadState == LoadMode.armed
-            ? SizedBox(
-          width: 20.0,
-          height: 20.0,
-          child: CircularProgressIndicator(
-            strokeWidth: 2.0,
-            valueColor: AlwaysStoppedAnimation(
-              widget.classicalFooter.textColor,
+                  if (widget.classicalFooter.showInfo)
+                    Container(
+                      margin: const EdgeInsets.only(top: 2.0),
+                      child: Text(
+                        _infoTextStr,
+                        style: TextStyle(
+                          fontSize: 12.0,
+                          color: widget.classicalFooter.infoColor,
+                        ),
+                      ),
+                    )
+                  else
+                    Container(),
+                ],
+              ),
             ),
-          ),
-        )
-            : widget.loadState == LoadMode.loaded ||
-            widget.loadState == LoadMode.done ||
-            (widget.enableInfiniteLoad &&
-                widget.loadState != LoadMode.loaded) ||
-            widget.noMore
-            ? Icon(
-          _finishedIcon,
-          color: widget.classicalFooter.textColor,
-        )
-            : Transform.rotate(
-          angle: 2 * pi * _iconRotationValue,
-          child: Icon(
-            !isReverse ? Icons.arrow_back : Icons.arrow_forward,
-            color: widget.classicalFooter.textColor,
-          ),
-        ),
-      ),
-    ];
+            const Expanded(flex: 2, child: SizedBox()),
+          ]
+        : <Widget>[
+            Container(
+              child: widget.loadState == LoadMode.load ||
+                      widget.loadState == LoadMode.armed
+                  ? SizedBox(
+                      width: 20.0,
+                      height: 20.0,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.0,
+                        valueColor: AlwaysStoppedAnimation(
+                          widget.classicalFooter.textColor,
+                        ),
+                      ),
+                    )
+                  : widget.loadState == LoadMode.loaded ||
+                          widget.loadState == LoadMode.done ||
+                          (widget.enableInfiniteLoad &&
+                              widget.loadState != LoadMode.loaded) ||
+                          widget.noMore
+                      ? Icon(
+                          _finishedIcon,
+                          color: widget.classicalFooter.textColor,
+                        )
+                      : Transform.rotate(
+                          angle: 2 * pi * _iconRotationValue,
+                          child: Icon(
+                            !isReverse ? Icons.arrow_back : Icons.arrow_forward,
+                            color: widget.classicalFooter.textColor,
+                          ),
+                        ),
+            ),
+          ];
   }
 }

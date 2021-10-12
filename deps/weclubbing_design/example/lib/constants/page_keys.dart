@@ -190,4 +190,7 @@ class DesignWidgetExamplePageKeys {
   /// TreeSelect 分类选择
   static const String designWidgetTreeSelectExample =
       '/designWidgetTreeSelectExample';
+
+  /// Loader 数据加载
+  static const String designWidgetLoaderExample = '/designWidgetLoaderExample';
 }

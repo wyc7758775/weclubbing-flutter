@@ -31,6 +31,7 @@ class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
 
   final _userGripController = Get.put(UserGripController());
+  final _userInfo = UserController();
 
   @override
   void initState() {
@@ -114,7 +115,7 @@ class _UserWrapState extends State<UserWrap> {
         children: [
           _buildMyIncome(),
           _buildSprese(),
-          _buildPromoter(),
+          _buildPromoter(_userInfo.userInfo.myPromoter), //成为推广人
           _buildAccessibility(),
           _buildCheckInBtn(),
           _buildFooter()
@@ -545,27 +546,29 @@ class _UserWrapState extends State<UserWrap> {
     return Util.unitConvert(watting / 100);
   }
 
-  Widget _buildPromoter() {
-    return Container(
-        margin: const EdgeInsets.only(top: 15),
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(8.0)),
-          color: Colors.blue,
-        ),
-        height: 80,
-        width: 340,
-        child: TextButton(
-          onPressed: () {
-            Get.toNamed<dynamic>(UserPageKeys.promoter);
-          },
-          child: const Text(
-            "成为推广人",
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-            ),
+  Widget _buildPromoter(bool? myPromoter) {
+    if (!myPromoter!) {
+      return TextButton(
+        onPressed: () {
+          Get.toNamed<dynamic>(UserPageKeys.promoter);
+        },
+        child: Container(
+          margin: const EdgeInsets.only(top: 10),
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            color: Colors.blue,
           ),
-        ));
+          height: 90,
+          width: 340,
+          child: DSImage.asset(
+            'assets/images/becomepromoter.png',
+            height: 100,
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+    } else {
+      return Container();
+    }
   }
 }

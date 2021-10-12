@@ -94,7 +94,7 @@ class FreightController extends GetxController
   ///
   /// * [int] - 模板存在仓储货源个数
   ///
-  Future<void> del({required String code}) async {
+  Future<void> del({required String code, Function? callBack}) async {
     int num = await delFreightBefore(logsTicTempCode: code);
     DSDialog.show(
       cancelText: '坚持删除',
@@ -102,6 +102,9 @@ class FreightController extends GetxController
       onCancel: () async {
         String text = await delFreight(logsTicTempCode: code) ?? '';
         DSToast.show(text: text);
+        if (callBack != null) {
+          callBack();
+        }
       },
       titleText: '模板删除提醒',
       messageText: "您要删除的运费模板正在被$num个仓储使用，如果删除模板对应的商品将全部变为'默认全部包邮'。",
@@ -197,6 +200,21 @@ class FreightController extends GetxController
       payAreaList: json.encode(payAreaList),
       notlogisticAreaList: json.encode(notlogisticAreaList),
     );
-    Get.back<dynamic>();
+    Get.back<dynamic>(result: true);
+  }
+
+  /// 物流模板使用情况
+  /// wzj 2021/10/11 19:49
+  ///
+  /// 参数：
+  ///
+  /// * [logistictempCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [void] - 如果为null则返回空的实体
+  ///
+  Future<void> getUsagePage({required String logistictempCode}) async {
+    getUsage(logistictempCode: logistictempCode);
   }
 }
