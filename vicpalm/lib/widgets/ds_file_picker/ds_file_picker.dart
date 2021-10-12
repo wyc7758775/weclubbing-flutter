@@ -108,16 +108,11 @@ class DSFilePicker extends StatefulWidget {
 
   /// 自定义选择后UI
   final Widget Function(
-      {required BuildContext context,
-      required int index,
-      required FileInfo info,
-      required Size size})? itemBuilder;
+      BuildContext context, int index, FileInfo info, Size size)? itemBuilder;
 
   /// 自定义添加按钮
-  final Widget Function(
-      {required BuildContext context,
-      required Size size,
-      required Function action})? addBuilder;
+  final Widget Function(BuildContext context, Size size, Function action)?
+      addBuilder;
 
   /// 选择回调，若组件类型type
   final Function(List<String> fileList)? callBack;
@@ -208,10 +203,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
                 children: [
                   if (widget.itemBuilder != null)
                     widget.itemBuilder!(
-                        context: context,
-                        index: index,
-                        info: item,
-                        size: Size(cellWidth, cellHeight))
+                        context, index, item, Size(cellWidth, cellHeight))
                   else
                     getFileView(index, item),
                   if (item.state != 0) getItemMask(item),
@@ -264,10 +256,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
               children: [
                 if (widget.itemBuilder != null)
                   widget.itemBuilder!(
-                      context: context,
-                      index: i,
-                      info: item,
-                      size: Size(cellWidth, cellHeight))
+                      context, i, item, Size(cellWidth, cellHeight))
                 else
                   getFileView(i, item),
                 if (item.state != 0) getItemMask(item),
@@ -441,9 +430,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
   Widget getAddView() {
     if (widget.addBuilder != null) {
       return widget.addBuilder!(
-        context: context,
-        size: Size(cellWidth, cellHeight),
-        action: _action,
+        context,
+        Size(cellWidth, cellHeight),
+        _action,
       );
     }
     String title = widget.fileType == FileType.image
