@@ -13,6 +13,7 @@ dependencies:
   chewie: ^1.1.0
   collection: ^1.15.0
   connectivity: ^3.0.3
+  connectivity_plus: ^1.1.0
   convex_bottom_bar: ^3.0.0
   crypton: ^2.0.2
   cupertino_icons: ^1.0.2

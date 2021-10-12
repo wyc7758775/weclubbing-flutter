@@ -58,7 +58,6 @@ class _HomeTabProductListState extends State<HomeTabProductList>
         waterfallFlowCrossAxisCount: 2,
         waterfallFlowMainAxisSpacing: 10,
         waterfallFlowCrossAxisSpacing: 10,
-        firstRefreshWidget: const SizedBox.shrink(),
         dataToJson: (item) => item.toJson(),
         dataFromJson: (item) => HomeProductModel().fromJson(item),
         requestNetworkData: _controller.getProductListByPageIndex,
