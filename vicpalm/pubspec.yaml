@@ -2,8 +2,8 @@
 dependencies:
   aliyun_oss:
     path: ../deps/aliyun_oss
-  aliyun_oos_pro:
-    path: ../deps/aliyun_oos_pro
+#  aliyun_oos_pro:
+#    path: ../deps/aliyun_oos_pro
   amap_flutter_location: ^2.0.0
   amap_flutter_map: ^2.0.1
   back_to_desktop:
@@ -74,6 +74,7 @@ dependencies:
   uuid: ^3.0.4
   value_layout_builder: ^0.3.1
   video_player: ^2.1.1
+  video_thumbnail: ^0.4.3
   wakelock: ^0.5.2
   webview_flutter: ^2.0.4
   wechat_assets_picker: ^6.0.3
@@ -114,6 +115,7 @@ flutter:
     - assets/fonts/
     - assets/images/
     - assets/images/emoji/
+    - assets/images/card/
     - assets/images/ground/
     - assets/images/home/
     - assets/images/mainhome/

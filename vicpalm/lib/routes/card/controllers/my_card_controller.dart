@@ -181,33 +181,44 @@ class MyCardController extends GetxController with CardService, UserService {
     CardInfoResponseData? item,
     CardJumpType type = CardJumpType.card,
   }) {
-    switch (item?.styleType) {
-      case "business":
-        Get.toNamed<dynamic>(
-          CardPageKeys.business,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      case "festival":
-        Get.toNamed<dynamic>(
-          CardPageKeys.festival,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      case "video":
-        Get.toNamed<dynamic>(
-          CardPageKeys.video,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      case "placard":
-        Get.toNamed<dynamic>(
-          CardPageKeys.placard,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      default:
-    }
+    // switch (item?.styleType) {
+    //   case "business":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.business,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   case "festival":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.festival,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   case "video":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.video,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   case "placard":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.placard,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   default:
+    // }
+
+    Get.toNamed<dynamic>(
+      CardPageKeys.cardDetails,
+      arguments: {
+        "type": type,
+        "params": item,
+      },
+    )!
+        .then((dynamic value) async {
+      getMyCards();
+    });
   }
 
   /// 提取参数

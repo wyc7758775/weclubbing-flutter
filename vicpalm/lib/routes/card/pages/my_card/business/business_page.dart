@@ -4,8 +4,10 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_test_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -17,8 +19,26 @@ import 'package:weclubbing_design/weclubbing_design.dart';
   binding: AllDetailsBinding,
 )
 class BusinessPage extends StatefulWidget {
+  /// item 数据项
+  final CardInfoResponseData? item;
+
+  /// 页面类型
+  final CardJumpType type;
+
+  /// 编辑回调
+  final Function? editCallBack;
+
+  /// 删除回调
+  final Function? delCallBack;
+
   ///
-  const BusinessPage({Key? key}) : super(key: key);
+  const BusinessPage({
+    this.item,
+    this.type = CardJumpType.card,
+    this.editCallBack,
+    this.delCallBack,
+    Key? key,
+  }) : super(key: key);
 
   @override
   _BusinessPageState createState() => _BusinessPageState();
@@ -34,23 +54,26 @@ class _BusinessPageState extends State<BusinessPage> {
   /// 名片展示数据
   final _cardDetails = CardInfoResponseData().obs;
 
+  /// 标题栏
+  late AppBar appBar;
+
   @override
   void initState() {
     super.initState();
 
-    type(Get.arguments["type"]! as CardJumpType);
-
-    if (type.value == CardJumpType.card) {
-      Future.delayed(Duration.zero, () {
-        _otherCardDetailsController.getCardDetails().then((value) {
-          if (value != null) {
-            _cardDetails(value.cardDetails);
-          }
-        });
-      });
-    } else {
-      _cardDetails(Get.arguments["params"] as CardInfoResponseData);
-    }
+    // type(Get.arguments["type"]! as CardJumpType);
+    //
+    // if (type.value == CardJumpType.card) {
+    //   Future.delayed(Duration.zero, () {
+    //     _otherCardDetailsController.getCardDetails().then((value) {
+    //       if (value != null) {
+    //         _cardDetails(value.cardDetails);
+    //       }
+    //     });
+    //   });
+    // } else {
+    //   _cardDetails(Get.arguments["params"] as CardInfoResponseData);
+    // }
   }
 
   /// 弹出窗口
@@ -89,20 +112,18 @@ class _BusinessPageState extends State<BusinessPage> {
                 icon: Icons.edit_road,
                 text: '编辑名片',
                 onPress: () {
-                  Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
+                  if (widget.editCallBack != null) {
+                    widget.editCallBack!();
+                  }
                 },
               ),
               DSPopoverAction(
                 icon: Icons.delete_outline,
                 text: '删除名片',
                 onPress: () {
-                  DSDialog.show(
-                    titleText: '提示',
-                    messageText: '是否要删除该名片',
-                    onConfirm: () {
-                      Navigator.of(context).pop();
-                    },
-                  );
+                  if (widget.delCallBack != null) {
+                    widget.delCallBack!();
+                  }
                 },
               ),
             ],
@@ -138,8 +159,8 @@ class _BusinessPageState extends State<BusinessPage> {
                 color: DSColors.primaryColor,
                 borderRadius: BorderRadius.circular(DSCommonStyles.borderLg),
               ),
-              child: const DSText(
-                data: "返回编辑",
+              child: const Text(
+                "返回编辑",
                 style: TextStyle(
                   color: Colors.white,
                 ),
@@ -150,17 +171,25 @@ class _BusinessPageState extends State<BusinessPage> {
             width: DSCommonStyles.spcingLg,
           ),
           Expanded(
-            child: Container(
-              height: 45,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: DSColors.primaryColor,
-                borderRadius: BorderRadius.circular(DSCommonStyles.borderLg),
-              ),
-              child: const DSText(
-                data: "保存",
-                style: TextStyle(
-                  color: Colors.white,
+            child: GestureDetector(
+              onTap: () async {
+                await Get.put(EditCardController()).handleData();
+                Get.back<dynamic>();
+                Get.back<dynamic>();
+                Get.back<dynamic>(result: "refresh");
+              },
+              child: Container(
+                height: 45,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: DSColors.primaryColor,
+                  borderRadius: BorderRadius.circular(DSCommonStyles.borderLg),
+                ),
+                child: const Text(
+                  "保存",
+                  style: TextStyle(
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
@@ -176,7 +205,7 @@ class _BusinessPageState extends State<BusinessPage> {
       appBar: AppBar(
         title: const Text("商务名片"),
         actions: [
-          if (type.value == CardJumpType.card)
+          if (widget.type == CardJumpType.card)
             buildDsPopoverButtonView()
           else
             const SizedBox(),
@@ -192,11 +221,73 @@ class _BusinessPageState extends State<BusinessPage> {
                 ),
               ),
             ),
-            if (type.value == CardJumpType.edit) editAndSaveView(),
+            if (widget.type == CardJumpType.edit) editAndSaveView(),
           ],
         ),
       ),
     );
+    // return Scaffold(
+    //   appBar: AppBar(
+    //     title: const Text("商务名片"),
+    //     actions: [
+    //       if (type.value == CardJumpType.card)
+    //         buildDsPopoverButtonView()
+    //       else
+    //         const SizedBox(),
+    //     ],
+    //   ),
+    //   body: Stack(
+    //     children: [
+    //       BusinessTestPage(
+    //         appBar: appBar = AppBar(
+    //           backgroundColor: Colors.transparent,
+    //           title: const Text("商务名片"),
+    //           elevation: 0,
+    //           actions: [
+    //             if (type.value == CardJumpType.card)
+    //               buildDsPopoverButtonView()
+    //             else
+    //               const SizedBox(),
+    //           ],
+    //         ),
+    //       ),
+    //       SafeArea(
+    //         child: Column(
+    //           children: [
+    //             Expanded(
+    //               child: SingleChildScrollView(
+    //                 child: Column(
+    //                   children: [
+    //                     Center(
+    //                       child: Container(
+    //                         margin: EdgeInsets.only(
+    //                           top: appBar.preferredSize.height + 12,
+    //                         ),
+    //                         width: MediaQuery.of(context).size.width - 12 * 2,
+    //                         height: 200,
+    //                         decoration: BoxDecoration(
+    //                           color: Colors.deepOrange,
+    //                           borderRadius: BorderRadius.circular(10),
+    //                         ),
+    //                       ),
+    //                     ),
+    //                     Container(
+    //                       width: MediaQuery.of(context).size.width - 12 * 2,
+    //                       height: 82,
+    //                       margin: const EdgeInsets.only(top: 12),
+    //                       color: Colors.amber,
+    //                     ),
+    //                   ],
+    //                 ),
+    //               ),
+    //             ),
+    //             if (type.value == CardJumpType.edit) editAndSaveView(),
+    //           ],
+    //         ),
+    //       ),
+    //     ],
+    //   ),
+    // );
   }
 
   @override

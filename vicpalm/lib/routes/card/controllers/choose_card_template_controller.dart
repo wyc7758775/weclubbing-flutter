@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
@@ -37,7 +38,8 @@ class ChooseCardTemplateController extends GetxController with CardService {
   ];
 
   /// 商务名片和贺卡名片选择
-  final currentIndex = [0, 0].obs;
+  // final currentIndex = [0, 0].obs;
+  final currentIndex = [0, -1].obs;
 
   // ///
   // List<int> get currentIndex => _currentIndex;
@@ -99,7 +101,7 @@ class ChooseCardTemplateController extends GetxController with CardService {
   }
 
   /// 处理点击事件
-  void handleBgTap(List<int> value) {
+  dynamic handleBgTap(List<int> value) {
     currentIndex(value);
 
     switch (value[0]) {

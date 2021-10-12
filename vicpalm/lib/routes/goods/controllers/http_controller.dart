@@ -305,6 +305,7 @@ class HttpControl {
         onSuccess<T>(success, temp);
       } catch (error) {
         onError(msg: "数据解析失败", fail: fail, showTips: showTips);
+        return null;
       }
 
       return temp as T;

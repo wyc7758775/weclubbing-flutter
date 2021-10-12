@@ -53,7 +53,9 @@ class _WithdrawalState extends State<Withdrawal> {
   void initState() {
     super.initState();
 
-    getData();
+    Future.delayed(Duration.zero, () {
+      getData();
+    });
   }
 
   ///

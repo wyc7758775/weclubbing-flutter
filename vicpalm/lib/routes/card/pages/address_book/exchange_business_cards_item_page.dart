@@ -38,8 +38,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
           color: Colors.blue,
           borderRadius: BorderRadius.circular(4),
         ),
-        child: DSText(
-          data: "同意",
+        child: Text(
+          "同意",
           style: TextStyle(
             fontSize: 12,
             color: DSColors.white,
@@ -97,9 +97,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: const [
                                   Expanded(
-                                    child: DSText(
-                                      data:
-                                          "诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸",
+                                    child: Text(
+                                      "诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸",
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontSize: 15,
@@ -109,9 +108,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                                   // buttonView(),
                                 ],
                               ),
-                              DSText(
-                                data:
-                                    "1112123221232123123123111212322123212312312311121232212321231231231112123221232123123123",
+                              Text(
+                                "1112123221232123123123111212322123212312312311121232212321231231231112123221232123123123",
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 13,
@@ -125,9 +123,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                           padding: const EdgeInsets.only(
                             top: 2,
                           ),
-                          child: DSText(
-                            data:
-                                '广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司',
+                          child: Text(
+                            '广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司',
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12,
@@ -184,8 +181,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                     Flexible(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: DSText(
-                          data: item?.name,
+                        child: Text(
+                          item?.name ?? "",
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                         ),

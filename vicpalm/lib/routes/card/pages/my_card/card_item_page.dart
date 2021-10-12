@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_util.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -13,7 +14,7 @@ class shareListType {
   shareListType({required this.icon, required this.text});
 }
 
-/// 名片-itemmanagement
+/// 名片-item
 class CardItemPage extends StatefulWidget {
   /// 构造函数
   CardItemPage({
@@ -28,6 +29,7 @@ class CardItemPage extends StatefulWidget {
     this.onFail,
     this.onShareItem,
     this.onItem,
+    this.onLive,
   }) : super(key: key);
 
   /// 数据模型
@@ -60,17 +62,36 @@ class CardItemPage extends StatefulWidget {
   /// item点击事件
   Function(CardInfoResponseData? item)? onItem;
 
+  /// item头像直播点击事件
+  Function(CardInfoResponseData? item)? onLive;
+
   @override
   _CardItemPageState createState() => _CardItemPageState();
 }
 
 class _CardItemPageState extends State<CardItemPage> {
+  Map<String, Object>? showData;
+
   /// 是否显示遮罩层
   bool isShowMask = false;
 
   /// item左边主体
   Widget leftView(Color color) {
-    return ClipRRect(
+    var headImg = "";
+
+    if (widget.item?.merchantBgUrls != null &&
+        widget.item?.merchantBgUrls![0] != null) {
+      headImg = widget.item!.merchantBgUrls![0];
+    }
+
+    return DSTouchable(
+      onPress: () {
+        if (widget.onLive != null &&
+            widget.item?.live != null &&
+            widget.item?.live == "1") {
+          widget.onLive!(widget.item);
+        }
+      },
       child: Stack(
         children: [
           Container(
@@ -79,44 +100,76 @@ class _CardItemPageState extends State<CardItemPage> {
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: NetworkImage(
-                  // 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-                  widget.item?.merchantHeadimg ?? '',
+                  headImg,
                 ),
                 fit: BoxFit.cover,
               ),
               border: Border.all(
                 color: color,
-                width: 2,
+                width: 1,
               ),
               borderRadius: BorderRadius.circular(8),
             ),
           ),
           Positioned(
-            top: 0,
-            left: -17,
-            child: Transform.rotate(
-              angle: -math.pi / 4,
+            top: 2,
+            left: 2,
+            child: DSImage.asset(
+              showData!["companyRoleIcon"].toString(),
+              width: 24,
+              height: 24,
+            ),
+          ),
+
+          // Positioned(
+          //   top: 0,
+          //   left: -17,
+          //   child: Transform.rotate(
+          //     angle: -math.pi / 4,
+          //     child: Container(
+          //       width: 55,
+          //       height: 20,
+          //       padding: const EdgeInsets.only(bottom: 2),
+          //       decoration: BoxDecoration(
+          //         color: color,
+          //         borderRadius: const BorderRadius.only(
+          //           topLeft: Radius.circular(8),
+          //         ),
+          //       ),
+          //       alignment: Alignment.bottomCenter,
+          //       child: const Text(
+          //         "旗舰",
+          //         style: TextStyle(
+          //           fontSize: 8,
+          //           color: Colors.white,
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          if (widget.item?.live == "1")
+            Positioned(
+              bottom: 0,
               child: Container(
-                width: 55,
-                height: 20,
-                padding: const EdgeInsets.only(bottom: 2),
+                width: 64,
+                height: 15,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: color,
+                  color: Colors.black.withOpacity(0.5),
                   borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(8),
+                    bottomLeft: Radius.circular(8),
+                    bottomRight: Radius.circular(8),
                   ),
                 ),
-                alignment: Alignment.bottomCenter,
                 child: const Text(
-                  "旗舰",
+                  "直播中...",
                   style: TextStyle(
-                    fontSize: 8,
-                    color: Colors.white,
+                    fontSize: 10,
+                    color: Color(0xFFFFECC7),
                   ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -418,6 +471,7 @@ class _CardItemPageState extends State<CardItemPage> {
   @override
   Widget build(BuildContext context) {
     Color color = Color(0xFF605239);
+    showData = CardUtil.getStylesByMerchantType(item: widget.item);
 
     return GestureDetector(
       onTap: () {
@@ -431,9 +485,13 @@ class _CardItemPageState extends State<CardItemPage> {
           children: [
             Container(
               decoration: BoxDecoration(
-                image: const DecorationImage(
-                  image: NetworkImage(
-                    'https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fn.sinaimg.cn%2Fsinacn10104%2F209%2Fw1080h729%2F20190818%2F5ffc-ichcymw6092344.jpg&refer=http%3A%2F%2Fn.sinaimg.cn&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1628751484&t=92690adf7b36e1be653d20e405bc74aa',
+                image: DecorationImage(
+                  // image: NetworkImage(
+                  //   // 'https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fn.sinaimg.cn%2Fsinacn10104%2F209%2Fw1080h729%2F20190818%2F5ffc-ichcymw6092344.jpg&refer=http%3A%2F%2Fn.sinaimg.cn&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1628751484&t=92690adf7b36e1be653d20e405bc74aa',
+                  //   showData!["imageBackgroundSource"].toString(),
+                  // ),
+                  image: AssetImage(
+                    showData!["imageBackgroundSource"].toString(),
                   ),
                   fit: BoxFit.cover,
                 ),
@@ -445,16 +503,16 @@ class _CardItemPageState extends State<CardItemPage> {
                     padding: const EdgeInsets.all(16),
                     child: Row(
                       children: [
-                        leftView(color),
+                        leftView(showData!["fontColor"] as Color),
                         const SizedBox(
                           width: 12,
                         ),
-                        rightView(color),
+                        rightView(showData!["fontColor"] as Color),
                       ],
                     ),
                   ),
                   if (widget.isIntelligentControl! && !widget.isVerify!)
-                    dataAnalysisVIew(color),
+                    dataAnalysisVIew(showData!["fontColor"] as Color),
                 ],
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
@@ -86,12 +87,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "商务名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "商务", "type": "business"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.business),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -177,12 +173,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "贺卡名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "贺卡", "type": "festival"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.festival),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -267,12 +258,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "视频名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "视频", "type": "video"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.video),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -305,12 +291,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "海报名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "海报", "type": "placard"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.placard),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -325,21 +306,54 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
     );
   }
 
+  ///
+  void handleJumpEdit({CardType jumpType = CardType.business}) {
+    switch (jumpType) {
+      case CardType.business:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "商务", "type": "business"},
+        );
+        return;
+      case CardType.festival:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "贺卡", "type": "festival"},
+        );
+        return;
+      case CardType.placard:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "海报", "type": "placard"},
+        );
+        return;
+      case CardType.video:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "视频", "type": "video"},
+        );
+        return;
+      default:
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "选择名片模板",
       backgroundColor: DSColors.white,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            businessCardView(),
-            festivalCardView(),
-            placardCardView(),
-            videoCardView(),
-          ],
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              businessCardView(),
+              festivalCardView(),
+              placardCardView(),
+              videoCardView(),
+            ],
+          ),
         ),
       ),
     );

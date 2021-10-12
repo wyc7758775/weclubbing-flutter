@@ -94,7 +94,7 @@ class FreightController extends GetxController
   ///
   /// * [int] - 模板存在仓储货源个数
   ///
-  Future<void> del({required String code}) async {
+  Future<void> del({required String code, Function? callBack}) async {
     int num = await delFreightBefore(logsTicTempCode: code);
     DSDialog.show(
       cancelText: '坚持删除',
@@ -102,14 +102,31 @@ class FreightController extends GetxController
       onCancel: () async {
         String text = await delFreight(logsTicTempCode: code) ?? '';
         DSToast.show(text: text);
+        if (callBack != null) {
+          callBack();
+        }
       },
       titleText: '模板删除提醒',
       messageText: "您要删除的运费模板正在被$num个仓储使用，如果删除模板对应的商品将全部变为'默认全部包邮'。",
     );
   }
 
-  ///  wzj 2021/9/7 11:18
-  ///  数据提交
+  /// 数据提交
+  /// wzj 2021/10/7 21:24
+  ///
+  /// 参数：
+  ///
+  /// * [map] 类型: [Map], 必填 根节点编号
+  ///       {
+  ///       'name': 模板名称,
+  ///       'sourceAddress': 详细地址,
+  ///       'sourceProvinceCode': 省code,
+  ///       'sourceCityCode': 城市code,
+  ///       'sourceAreaCode': 区code,
+  ///       'chargeType': 付费类型 按件："2" 重量 : "1",
+  ///      }
+  /// 结果：
+  ///
   Future<void> submit(Map<String, String> map) async {
     if (map['name'] == '') {
       DSToast.show(text: '请输入模板名称');
@@ -171,7 +188,7 @@ class FreightController extends GetxController
       };
       notlogisticAreaList.add(temp);
     }
-    addTemplate(
+    await addTemplate(
       code: map['code'],
       name: map['name']!,
       sourceProvinceCode: map['sourceProvinceCode']!,
@@ -183,5 +200,21 @@ class FreightController extends GetxController
       payAreaList: json.encode(payAreaList),
       notlogisticAreaList: json.encode(notlogisticAreaList),
     );
+    Get.back<dynamic>(result: true);
+  }
+
+  /// 物流模板使用情况
+  /// wzj 2021/10/11 19:49
+  ///
+  /// 参数：
+  ///
+  /// * [logistictempCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [void] - 如果为null则返回空的实体
+  ///
+  Future<void> getUsagePage({required String logistictempCode}) async {
+    getUsage(logistictempCode: logistictempCode);
   }
 }

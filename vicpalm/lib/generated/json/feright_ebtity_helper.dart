@@ -273,6 +273,26 @@ ferightEbtityListNotlogisticAreaListFromJson(FerightEbtityListNotlogisticAreaLis
 	if (json['provinceName'] != null) {
 		data.provinceName = json['provinceName'].toString();
 	}
+	if (json['proBasicNum'] != null) {
+		data.proBasicNum = json['proBasicNum'] is String
+				? int.tryParse(json['proBasicNum'])
+				: json['proBasicNum'].toInt();
+	}
+	if (json['basicPrice'] != null) {
+		data.basicPrice = json['basicPrice'] is String
+				? int.tryParse(json['basicPrice'])
+				: json['basicPrice'].toInt();
+	}
+	if (json['increaseNum'] != null) {
+		data.increaseNum = json['increaseNum'] is String
+				? int.tryParse(json['increaseNum'])
+				: json['increaseNum'].toInt();
+	}
+	if (json['increasePrice'] != null) {
+		data.increasePrice = json['increasePrice'] is String
+				? int.tryParse(json['increasePrice'])
+				: json['increasePrice'].toInt();
+	}
 	if (json['areaType'] != null) {
 		data.areaType = json['areaType'] is String
 				? int.tryParse(json['areaType'])
@@ -313,6 +333,10 @@ Map<String, dynamic> ferightEbtityListNotlogisticAreaListToJson(FerightEbtityLis
 	data['logistictempCode'] = entity.logistictempCode;
 	data['provinceCode'] = entity.provinceCode;
 	data['provinceName'] = entity.provinceName;
+	data['proBasicNum'] = entity.proBasicNum;
+	data['basicPrice'] = entity.basicPrice;
+	data['increaseNum'] = entity.increaseNum;
+	data['increasePrice'] = entity.increasePrice;
 	data['areaType'] = entity.areaType;
 	data['isArrival'] = entity.isArrival;
 	data['freePostageNum'] = entity.freePostageNum;

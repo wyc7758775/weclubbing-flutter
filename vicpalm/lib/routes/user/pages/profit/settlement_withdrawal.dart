@@ -72,7 +72,9 @@ class SettlementWithdrawal extends GetView<ProfitController> {
   Widget build(BuildContext context) {
     if (this.context == null) {
       this.context = context;
-      getData(isRefresh: true);
+      Future.delayed(Duration.zero, () {
+        getData(isRefresh: true);
+      });
     }
     return PageWidget(
         titleLabel: "结算提现",

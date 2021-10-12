@@ -72,7 +72,11 @@ class OtherCardDetailsController extends GetxController with CardService {
       final result = await getOtherCardInfo(id: info["params"].id.toString());
 
       if (info["params"].merchantCode != null) {
-        await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
+        /// 临时注释
+        // await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
+        //   storeCode: info["params"].merchantCode.toString(),
+        // );
+        await Get.put(ShoppingPanelController()).getCardMallGoodsLists(
           storeCode: info["params"].merchantCode.toString(),
         );
       }

@@ -142,6 +142,9 @@ class UserGripController {
       case '企业排名':
         Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
         break;
+      case '成为推广人':
+        Get.toNamed<dynamic>(UserPageKeys.promoter);
+        break;
       case '业务团队':
         Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
         break;

@@ -215,6 +215,7 @@ mixin CardService {
   ///
   /// * [id] 类型: [String], 必填, 名片id
   /// * [loading] 类型: [bool], 选填, 是否显示loading
+  ///
   Future<CardDetailsResponseEntity?> getOtherCardInfo({
     required String id,
     bool? loading,
@@ -256,29 +257,56 @@ mixin CardService {
     //   );
     // }
 
-    await Future.wait([
-      HttpControl().get<CardInfoResponseData>(
-        MyCardApi.getOtherCardInfo,
-        data: {"id": id},
-        loading: loading,
-      ),
-      HttpControl().get<List<GetBrowseByClerkIdResponseData>>(
-        MyCardApi.getBrowseByClerkId,
-        data: {"clerkId": id},
-        loading: loading,
-      ),
-    ]).then((value) {
-      final _cardDetails = value[0];
-      final _browseRecord = value[1];
+    // await Future.wait([
+    //   HttpControl().get<CardInfoResponseData>(
+    //     MyCardApi.getOtherCardInfo,
+    //     data: {"id": id},
+    //     loading: loading,
+    //   ),
+    //   HttpControl().get<List<GetBrowseByClerkIdResponseData>>(
+    //     MyCardApi.getBrowseByClerkId,
+    //     data: {"clerkId": id},
+    //     loading: loading,
+    //   ),
+    // ]).then((value) {
+    //   final _cardDetails = value[0];
+    //   final _browseRecord = value[1];
+    //
+    //   if (_cardDetails != null) {
+    //     _cardDetailsResponseEntity.cardDetails =
+    //         _cardDetails as CardInfoResponseData;
+    //   }
+    //
+    //   if (_browseRecord != null) {
+    //     _cardDetailsResponseEntity.browseRecord =
+    //         _browseRecord as List<GetBrowseByClerkIdResponseData>;
+    //   }
+    // });
 
+    HttpControl()
+        .get<CardInfoResponseData>(
+      MyCardApi.getOtherCardInfo,
+      data: {"id": id},
+      loading: loading,
+    )
+        .then((_cardDetails) {
       if (_cardDetails != null) {
-        _cardDetailsResponseEntity.cardDetails =
-            _cardDetails as CardInfoResponseData;
-      }
+        _cardDetailsResponseEntity.cardDetails = _cardDetails;
 
-      if (_browseRecord != null) {
-        _cardDetailsResponseEntity.browseRecord =
-            _browseRecord as List<GetBrowseByClerkIdResponseData>;
+        if (_cardDetails.styleType == "video" ||
+            _cardDetails.styleType == "placard") {
+          HttpControl()
+              .get<List<GetBrowseByClerkIdResponseData>>(
+            MyCardApi.getBrowseByClerkId,
+            data: {"clerkId": id},
+            loading: loading,
+          )
+              .then((value) {
+            if (value != null) {
+              _cardDetailsResponseEntity.browseRecord = value;
+            }
+          });
+        }
       }
     });
 
