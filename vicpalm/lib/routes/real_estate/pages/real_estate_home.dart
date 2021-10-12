@@ -61,11 +61,12 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   /// 导航
   Widget getNav() {
     return Positioned(
-      top: MediaQuery.of(context).padding.top,
+      top: 0,
       left: 0,
       right: 0,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: EdgeInsets.symmetric(
+            vertical: 10 + MediaQuery.of(context).padding.top),
         child: Obx(() {
           double opacity = offset.value / maxHeight.value;
           return Row(
