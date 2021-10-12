@@ -412,21 +412,12 @@ class EditCardController extends GetxController with CardService {
   /// 处理音频上传
   Future<void> handleOssVoiceUpload() async {
     if (voiceResources.path != null) {
-      // _aliyunOssUploaderController.addAll([
-      //   AliyunOssUploaderItem(
-      //     objectKey: "merchant/audio",
-      //     path: voiceResources.path,
-      //   )
-      // ]);
-      AliyunController().upload(
-        voiceResources.path!,
-        AliyunListener(
-          onError: (String error) {},
-          onProgress: (int done, int total) {},
-          onCreate: (String taskId) {},
-          onSuccess: (String url, String objectKey) {},
-        ),
-      );
+      _aliyunOssUploaderController.addAll([
+        AliyunOssUploaderItem(
+          objectKey: "merchant/audio",
+          path: voiceResources.path,
+        )
+      ]);
     }
   }
 
