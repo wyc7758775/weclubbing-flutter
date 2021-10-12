@@ -418,15 +418,15 @@ class EditCardController extends GetxController with CardService {
       //     path: voiceResources.path,
       //   )
       // ]);
-      AliyunController().upload(
-        voiceResources.path!,
-        AliyunListener(
-          onError: (String error) {},
-          onProgress: (int done, int total) {},
-          onCreate: (String taskId) {},
-          onSuccess: (String url, String objectKey) {},
-        ),
-      );
+      // AliyunController().upload(
+      //   voiceResources.path!,
+      //   AliyunListener(
+      //     onError: (String error) {},
+      //     onProgress: (int done, int total) {},
+      //     onCreate: (String taskId) {},
+      //     onSuccess: (String url, String objectKey) {},
+      //   ),
+      // );
     }
   }
 

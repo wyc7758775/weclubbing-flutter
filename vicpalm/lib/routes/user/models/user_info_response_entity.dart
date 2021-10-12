@@ -34,6 +34,8 @@ class UserInfoResponseData with JsonConvert<UserInfoResponseData> {
   String? locationAddr;
   String? merchantTagCode;
   int? status;
+  String? assetMark;
+  bool? myBuy365;
   String? code;
   String? credentials;
   UserInfoResponseDataMyHelp? myHelp;
