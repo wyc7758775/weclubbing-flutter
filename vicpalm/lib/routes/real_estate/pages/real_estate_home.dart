@@ -53,25 +53,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
               height: 1000,
               color: Colors.grey,
               child: Column(
-                children: [
-                  DSFilePicker(
-                    max: 2,
-                    fileType: FileType.video,
-                    addBuilder:
-                        (BuildContext context, Size size, Function action) {
-                      return DSTouchable(
-                        onPress: () {
-                          action();
-                        },
-                        child: Container(
-                          width: 300,
-                          height: 300,
-                          color: Colors.blue,
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                children: [],
               ),
             ),
           )
