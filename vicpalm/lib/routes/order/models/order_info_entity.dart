@@ -91,7 +91,7 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   ///items
   late List<OrderInfoItems> items;
 
-  ///？？？
+  ///？？？ 是否已经牵手？
   late int isSigned;
 
   ///支付状态

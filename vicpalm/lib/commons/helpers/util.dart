@@ -26,6 +26,19 @@ class Util {
   /// 定金商品囊括的字段
   static const List<String> depositProduct = ['deposit'];
 
+  /// 获取当前商品是什么类型的商品 实体/虚拟/定金
+  static String getGoodsTypeText(String typeCode) {
+    if (entityProduct.contains(typeCode)) {
+      return 'EntityProduct';
+    } else if (virtualProduct.contains(typeCode)) {
+      return 'VirtualProduct';
+    } else if (depositProduct.contains(typeCode)) {
+      return 'deposit';
+    }
+
+    return 'EntityProduct';
+  }
+
   /// fen2yuan
   static String getPriceInFen2yuan(String paramsPrice, {bool sample = false}) {
     final double tempPrice = double.parse(paramsPrice);
