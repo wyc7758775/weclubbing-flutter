@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
-import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
@@ -115,7 +114,7 @@ class _VideoPartPageState extends State<VideoPartPage> {
                 ? []
                 : [_editCardController.videoUrl],
             callBack: (value) {
-              _editCardController.videoUrl = value[0];
+              // _editCardController.videoUrl = value[0];
             },
           ),
         ),
@@ -134,7 +133,7 @@ class _VideoPartPageState extends State<VideoPartPage> {
   /// 私人定制
   Widget privateCustomView() {
     return Padding(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: 16,
       ),
       child: Column(

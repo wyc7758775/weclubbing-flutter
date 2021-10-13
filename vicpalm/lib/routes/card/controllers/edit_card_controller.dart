@@ -130,38 +130,38 @@ class EditCardController extends GetxController with CardService {
         _otherCardDetailsController.otherCardDetails.cardDetails?.videoUrl ??
             "";
 
-    if (videoUrl.isNotEmpty) {
-      controller[0].assignAll([
-        AliyunOssUploaderItem(
-          url: videoUrl,
-          status: DSUploaderStatus.successed,
-          isImage: false,
-          isVideo: true,
-        )
-      ]);
-    }
+    // if (videoUrl.isNotEmpty) {
+    //   controller[0].assignAll([
+    //     AliyunOssUploaderItem(
+    //       url: videoUrl,
+    //       status: DSUploaderStatus.successed,
+    //       isImage: false,
+    //       isVideo: true,
+    //     )
+    //   ]);
+    // }
 
     /// 视频介绍
     videoDesc =
         _otherCardDetailsController.otherCardDetails.cardDetails?.videoDesc ??
             "";
-    initOssVoice();
+    // initOssVoice();
   }
 
-  /// 初始化音频链接
-  Future<void> initOssVoice() async {
-    _aliyunOssUploaderController = AliyunOssUploaderController(
-      onAliyunUploadSuccess: (success) {
-        if (success.url != null) {
-          _voiceUrl(success.url);
-        }
-      },
-      onAliyunUploading: (value) {
-        // print('print 16:21: ${value.progress}');
-      },
-    );
-    AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
-  }
+  // /// 初始化音频链接
+  // Future<void> initOssVoice() async {
+  //   _aliyunOssUploaderController = AliyunOssUploaderController(
+  //     onAliyunUploadSuccess: (success) {
+  //       if (success.url != null) {
+  //         _voiceUrl(success.url);
+  //       }
+  //     },
+  //     onAliyunUploading: (value) {
+  //       // print('print 16:21: ${value.progress}');
+  //     },
+  //   );
+  //   AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
+  // }
 
   /// 后台返回的头像oss链接
   final _avatar = "".obs;
