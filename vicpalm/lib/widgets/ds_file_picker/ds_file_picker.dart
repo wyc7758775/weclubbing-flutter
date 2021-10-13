@@ -11,6 +11,7 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
 import 'package:video_thumbnail/video_thumbnail.dart' as thumbnail;
+import 'dart:math';
 
 import 'ds_photo_view.dart';
 
@@ -115,7 +116,7 @@ class DSFilePicker extends StatefulWidget {
       addBuilder;
 
   /// 选择回调，若组件类型type
-  final Function(List<String> fileList)? callBack;
+  final Function(List<FileInfo> fileList)? callBack;
 
   /// 点击选择Item回调
   final Function(int index, FileInfo info)? itemClick;
@@ -364,7 +365,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
                   Center(
                     child: Icon(
                       Icons.play_circle_outline,
-                      size: 25,
+                      size: min(cellWidth, cellHeight) / 4,
                       color: DSColors.white,
                     ),
                   ),
@@ -376,7 +377,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
     } else {
       return Icon(
         Icons.file_copy_outlined,
-        size: 30,
+        size: min(cellWidth, cellHeight) / 4,
         color: DSColors.black9,
       );
     }
@@ -400,8 +401,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
             children: [
               if (item.state == 1)
                 CircularProgressIndicator(
-                  value: item.progress ?? 0 / 100,
-                  color: DSColors.white,
+                  value: (item.progress ?? 0) / 100,
+                  valueColor: AlwaysStoppedAnimation<Color>(DSColors.white),
+                  backgroundColor: DSColors.black.withOpacity(0.2),
                   strokeWidth: 2,
                 ),
               if (item.state == 1)
@@ -412,7 +414,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
               if (item.state == 2)
                 Icon(
                   Icons.error_outline,
-                  size: 30,
+                  size: min(cellWidth, cellHeight) / 4,
                   color: DSColors.white,
                 ),
               if (item.state == 2)
@@ -457,7 +459,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
             children: [
               Icon(
                 Icons.image_outlined,
-                size: 30,
+                size: min(cellWidth, cellHeight) / 4,
                 color: DSColors.black9,
               ),
               const SizedBox(height: 5),
@@ -601,7 +603,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
       if (file != null) {
         final info = FileInfo(state: 0);
         if ((element.mimeType ?? "").startsWith("video") ||
-            (element.relativePath ?? "").endsWith("mp4")) {
+            (element.relativePath ?? "").endsWith("mp4") ||
+            file.path.endsWith("MP4") ||
+            element.type == AssetType.video) {
           info.thumbnailImage = await thumbnail.VideoThumbnail.thumbnailFile(
             video: file.path,
             thumbnailPath: (await getTemporaryDirectory()).path,
@@ -614,6 +618,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
         }
         info.path = file.path;
         fileList.add(info);
+        if (widget.callBack != null) {
+          widget.callBack!(fileList);
+        }
       }
     }
   }
@@ -629,6 +636,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
               temp.state = 1;
               temp.progress = done.toDouble() / total.toDouble() * 100;
               fileList.refresh();
+              if (widget.callBack != null) {
+                widget.callBack!(fileList);
+              }
             }
           }
         }, onSuccess: (String uploadId, String url, String objectKey) {
@@ -636,16 +646,10 @@ class _DSFilePickerState extends State<DSFilePicker> {
             if (temp.uploadId == uploadId) {
               temp.state = 0;
               temp.url = url;
-              if (widget.callBack != null) {
-                List<String> result = [];
-                for (final temp in fileList) {
-                  if (temp.state == 0) {
-                    result.add(temp.url!);
-                  }
-                }
-                widget.callBack!(result);
-              }
               fileList.refresh();
+              if (widget.callBack != null) {
+                widget.callBack!(fileList);
+              }
             }
           }
         }, onError: (String uploadId, String error) {
@@ -653,6 +657,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
             if (temp.uploadId == uploadId) {
               temp.state = 2;
               fileList.refresh();
+              if (widget.callBack != null) {
+                widget.callBack!(fileList);
+              }
             }
           }
         }));
