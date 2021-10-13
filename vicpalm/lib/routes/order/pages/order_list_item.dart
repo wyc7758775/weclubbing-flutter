@@ -1,7 +1,11 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -9,8 +13,14 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 ///
 class OrderItem extends StatelessWidget {
+  /// orderitem 控制器
+  final _orderItemController = Get.put(OrderItemController());
+
+  ///用户控制器
+  final _userController = UserController();
+
   ///
-  const OrderItem({Key? key, required this.order}) : super(key: key);
+  OrderItem({Key? key, required this.order}) : super(key: key);
 
   ///
   final OrderInfoEntity order;
@@ -41,6 +51,17 @@ class OrderItem extends StatelessWidget {
     final String companyImage = order.onshelfStore.bgUrls[0];
     final String companyName = order.onshelfStore.name;
 
+    final String orderStatusText = _orderItemController
+        .getOrderStatusText(
+            status: order.status,
+            addressType: order.addressType,
+            endPayTime: order.endPayTime.toDouble(),
+            dueTime: order.dueTime,
+            onshelfStoreCode: order.onshelfStoreCode,
+            merchantCode: _userController.userInfo.merchantCode,
+            storeCode: order.storeCode)['tagText']
+        .toString();
+
     return SizedBox(
       height: 50,
       child: Row(
@@ -65,7 +86,7 @@ class OrderItem extends StatelessWidget {
             ),
           ),
           DSText(
-            data: "订单已完成",
+            data: orderStatusText,
             style: TextStyle(color: DSColors.black9, fontSize: 14),
           ),
         ],
@@ -117,8 +138,8 @@ class OrderItem extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         )),
-                        const SizedBox(
-                          width: 40,
+                        SizedBox(
+                          width: DSCommonStyles.spacingSm,
                         ),
                         DSText(
                           data: "￥$price",
@@ -133,10 +154,16 @@ class OrderItem extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        DSText(
-                          data: goodsSku,
-                          style:
-                              TextStyle(fontSize: 14, color: DSColors.black9),
+                        Expanded(
+                          child: DSText(
+                            data: goodsSku,
+                            overflow: TextOverflow.ellipsis,
+                            style:
+                                TextStyle(fontSize: 14, color: DSColors.black9),
+                          ),
+                        ),
+                        SizedBox(
+                          width: DSCommonStyles.spacingSm,
                         ),
                         DSText(
                           data: "X$num",

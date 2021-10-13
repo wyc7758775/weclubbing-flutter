@@ -39,8 +39,6 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
 
   late Future<void> Function() cancel;
 
-  // List<FileInfo> videoList = [];
-
   /// 音频录制
   FlutterPluginRecord recordPlugin = FlutterPluginRecord();
 
@@ -517,21 +515,6 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                     ? []
                     : [_editCardController.videoUrl],
                 callBack: (value) {
-                  // videoList = value;
-                  //
-                  // bool match = true;
-                  //
-                  // for (final temp in videoList) {
-                  //   if (temp.state != 0) {
-                  //     match = false;
-                  //   }
-                  // }
-                  //
-                  // if (!match) {
-                  //   DSToast.show("未上传完成");
-                  //   return;
-                  // }
-
                   // _editCardController.videoUrl = value[0];
                 },
               ),
@@ -817,6 +800,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                   : _editCardController.albumUrlList,
               callBack: (value) {
                 // _editCardController.albumUrlList = value;
+                print('print 19:45: ${value}');
               },
             ),
           )
