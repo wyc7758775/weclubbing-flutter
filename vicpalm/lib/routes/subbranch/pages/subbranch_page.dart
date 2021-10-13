@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/bindings/subbranch_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
@@ -146,9 +147,21 @@ class SubbranchPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     getDataFromService();
 
-    return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
-      appBar: const DSNavBar(
+    return Container(
+        decoration: BoxDecoration(
+        color: Colors.white,
+        image: DecorationImage(
+        alignment: Alignment.topCenter,
+        image: AssetImage('assets/images/bg.png'),
+    fit: BoxFit.fitWidth,
+    ),
+    ),
+
+    child:Scaffold(
+      backgroundColor: Colors.transparent,//const Color(0xffF5F5F5),
+      appBar:AppBar(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
           title: Text("商家雷达",
               style: TextStyle(
                   color: CustomTheme.naviBarTitleColor, //设置字体颜色
@@ -191,13 +204,14 @@ class SubbranchPage extends GetView<dynamic> {
                   //borderRadius: BorderRadius.only(
                   //  topRight: Radius.circular(10),
                   // bottomRight: Radius.circular(10)) //单独加某一边圆角
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0xfff0f0f0), //阴影颜色
-                      blurRadius: 2, //阴影范围
-                      spreadRadius: 12, //阴影浓度
-                    ),
-                  ]),
+                  // boxShadow: const [
+                  //   BoxShadow(
+                  //     color: Color(0xfff0f0f0), //阴影颜色
+                  //     blurRadius: 2, //阴影范围
+                  //     spreadRadius: 12, //阴影浓度
+                  //   ),
+                  // ]
+              ),
               child: Row(
                 children: [
 
@@ -247,13 +261,14 @@ class SubbranchPage extends GetView<dynamic> {
                               ),
                               // 边色与边宽度
                               borderRadius: BorderRadius.circular(12),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0xfff0f0f0), //阴影颜色
-                                  blurRadius: 2, //阴影范围
-                                  spreadRadius: 12, //阴影浓度
-                                ),
-                              ]),
+                              // boxShadow: const [
+                              //   BoxShadow(
+                              //     color: Color(0xfff0f0f0), //阴影颜色
+                              //     blurRadius: 2, //阴影范围
+                              //     spreadRadius: 12, //阴影浓度
+                              //   ),
+                              // ]
+                          ),
                           child: DSPopoverActions(
                             children: <Widget>[
                               DSPopoverAction(
@@ -401,13 +416,14 @@ class SubbranchPage extends GetView<dynamic> {
                     //borderRadius: BorderRadius.only(
                     //  topRight: Radius.circular(10),
                     // bottomRight: Radius.circular(10)) //单独加某一边圆角
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0xfff0f0f0), //阴影颜色
-                        blurRadius: 2, //阴影范围
-                        spreadRadius: 12, //阴影浓度
-                      ),
-                    ]),
+                    // boxShadow: const [
+                    //   BoxShadow(
+                    //     color: Color(0xfff0f0f0), //阴影颜色
+                    //     blurRadius: 2, //阴影范围
+                    //     spreadRadius: 12, //阴影浓度
+                    //   ),
+                    // ]
+                ),
               ),
             ]),
 
@@ -424,13 +440,14 @@ class SubbranchPage extends GetView<dynamic> {
                 getDataFromService();
               },
               child: ListView.separated(
+
                   padding: const EdgeInsets.only(left: 12, right: 12),
                   itemCount: _subbranchController.subbranchList.length > 0
                       ? _subbranchController.subbranchList.length
                       : 0,
                   separatorBuilder: (context, index) {
                     return Container(
-                      color: const Color(0xfff5f5f5),
+                      // color: const Color(0xfff5f5f5),
                       height: 10,
                     );
                   },
@@ -443,7 +460,9 @@ class SubbranchPage extends GetView<dynamic> {
                     return GestureDetector(
                       onTap: (){
 
-                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+//                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+                       Get.toNamed<dynamic>(MemberCardManagerKeys.memberCardListManager);
+
                       },
                       child: SubbranchCell(
                           cell_index: index,
@@ -459,7 +478,7 @@ class SubbranchPage extends GetView<dynamic> {
         ],
       ),
       // ),
-    );
+    ));
   }
 
   void onPress() {}

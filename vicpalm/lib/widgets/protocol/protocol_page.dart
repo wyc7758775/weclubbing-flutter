@@ -22,14 +22,6 @@ class ProtocolPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: info["title"] != null ? info["title"].toString() : "标题",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
-      backgroundColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: Container(
         color: Colors.white,
         child: WebView(

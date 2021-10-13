@@ -52,8 +52,25 @@ class UserPageKeys {
   /// 说明: 奖励金
   static const String bonusPage = "/bonusPage";
 
+  /// create by 韦斌 on 2021/9/6 14:50
+  /// 说明: 过期企业管理
+  static const String promoterOverduePage = "/promoterOverduePage";
+
+  /// create by 韦斌 on 2021/9/6 14:55
+  /// 说明: 代理团队
+  static const String promoterTeamPage = "/promoterTeamPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
+
+  ///  运费模板
+  static const String freightTemplatePage = "/freightTemplatePage";
+
+  /// 运费模板编辑页
+  static const String editTemplatePage = "/editTemplatePage";
+
+  /// 运费模板编辑页
+  static const String freightInfo = "/freightInfo";
 
   /// 收支记录
   static const String incomeExpensesRecords = "/incomeExpensesRecords";
@@ -109,4 +126,22 @@ class UserPageKeys {
 
   /// 优惠券列表
   static const String couponList = "/couponList";
+
+  /// 发布动态
+  static const String merchantNewsEdit = "/merchantNewsEdit";
+
+  /// 动态分类编辑
+  static const String merchantNewsType = "/merchantNewsType";
+
+  /// 企业动态展示
+  static const String merchantNewsList = "/merchantNewsList";
+
+  /// 发布动态选择商品
+  static const String chooseGoodsPage = "/chooseGoodsPage";
+
+  ///  企业排名
+  static const String corporateRankings = "/corporateRankings";
+
+  ///  成为推广人
+  static const String promoter = "/promoter";
 }

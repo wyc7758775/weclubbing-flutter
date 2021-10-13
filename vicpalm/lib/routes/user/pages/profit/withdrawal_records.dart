@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -38,7 +37,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
 
   /// 刷新
   Future<bool> refresh() async {
-    await getData();
+    await getData(isRefresh: true);
     return true;
   }
 
@@ -46,6 +45,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
   Future<void> getData({bool isRefresh = false}) async {
     if (isRefresh) {
       pageIndex = 1;
+      controller.getWithdrawalSum();
     } else {
       pageIndex++;
     }
@@ -57,6 +57,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
         .then((value) {
       if (pageIndex == 1) {
         dataList.clear();
+        easyRefreshController.finishLoad(noMore: false);
       }
       if (value.xList.isNotEmpty) {
         dataList.addAll(value.xList);
@@ -71,13 +72,12 @@ class WithdrawalRecords extends GetView<ProfitController> {
   @override
   Widget build(BuildContext context) {
     if (dataList.isEmpty) {
-      getData(isRefresh: true);
+      Future.delayed(Duration.zero, () {
+        getData(isRefresh: true);
+      });
     }
     return PageWidget(
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(color: DSColors.black),
       titleLabel: "提现记录",
-      leadingColor: DSColors.black,
       body: Column(
         children: [
           Container(
@@ -195,8 +195,9 @@ class WithdrawalRecords extends GetView<ProfitController> {
 
   /// 弹窗选日期
   void showDatePicker(int type) {
-    final DateTime? maxDate =
-        endTime.value.isEmpty ? null : DateTime.parse(endTime.value);
+    final DateTime? maxDate = endTime.value.isEmpty
+        ? null
+        : DateTime.parse(endTime.value).add(const Duration(days: 1));
     final DateTime? minDate =
         startTime.value.isEmpty ? null : DateTime.parse(startTime.value);
 

@@ -30,11 +30,15 @@ class PaymentPassword {
 // ignore: must_be_immutable
 class PaymentPasswordView extends GetView<BankCardController> {
   ///
-  PaymentPasswordView({Key? key, required this.message, required this.callBack})
+  PaymentPasswordView(
+      {Key? key, this.message, this.view, required this.callBack})
       : super(key: key);
 
   /// 显示标题
-  final String message;
+  final String? message;
+
+  /// 显示组件
+  final Widget? view;
 
   /// 验证回调
   final Function(bool value) callBack;
@@ -95,10 +99,11 @@ class PaymentPasswordView extends GetView<BankCardController> {
                     const SizedBox(
                       height: 25,
                     ),
-                    DSText(
-                      data: message,
-                      style: TextStyle(fontSize: 16, color: DSColors.black),
-                    ),
+                    view ??
+                        DSText(
+                          data: message,
+                          style: TextStyle(fontSize: 16, color: DSColors.black),
+                        ),
                     const SizedBox(
                       height: 25,
                     ),

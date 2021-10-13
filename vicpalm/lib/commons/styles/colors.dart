@@ -74,6 +74,10 @@ class DSColors {
       !isDark() ? const Color(0xFF2196F3) : const Color(0xFF2196F3);
 
   ///
+  static Color get color_3970f7 =>
+      !isDark() ? const Color(0xff3970f7) : const Color(0xff3970f7);
+
+  ///
   static Color get color_728fc6 =>
       !isDark() ? const Color(0xff728fc6) : const Color(0xff728fc6);
 
@@ -134,6 +138,10 @@ class DSColors {
   ///
   static Color get color_d60048 =>
       !isDark() ? const Color(0xffd60048) : const Color(0xffd60048);
+
+  ///
+  static Color get color_ad4043 =>
+      !isDark() ? const Color(0xffad4043) : const Color(0xffad4043);
 
   ///
   static Color get color_37424D =>

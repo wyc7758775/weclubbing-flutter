@@ -1,14 +1,8 @@
-name: get_x_route_annotation
+---
 description: get_x_route_annotation
-version: 1.0.0+1
-#homepage:
-
-publish_to: none
-
 environment:
-  sdk: ">=2.12.0 <3.0.0"
-
-#dependencies:
-
-#dev_dependencies:
-flutter:
+  sdk: '>=2.12.0 <3.0.0'
+flutter: null
+name: get_x_route_annotation
+publish_to: none
+version: 1.0.0+1

@@ -56,13 +56,19 @@ class BankCardController extends GetxController with ProfitService {
     // );
     // /// 解除绑定 参数 BankcardEntity.id
     // delBandCard("421");
-    getBankCard();
   }
 
   /// 获取卡列表
   Future<void> getBankCard() async {
-    getBankcardList().then((value) {
+    dataList.clear();
+    await getBankcardList().then((value) {
+      dataList.clear();
       dataList.addAll(value);
+      for (final temp in dataList) {
+        if (temp.isDefault == 1) {
+          defaultCard = temp;
+        }
+      }
     });
   }
 
@@ -70,14 +76,17 @@ class BankCardController extends GetxController with ProfitService {
   void getBankCardDetails(String cardId) {}
 
   /// 解绑银行卡
-  Future<void> unBindBankCard() async {
-    final ApiClientResult<bool> result = await delBandCard(bankCard.id);
-    if (result.result) {
-      DSToast.show(text: "操作成功");
-      Get.back<dynamic>();
-    } else {
-      DSToast.show(text: result.message);
-    }
+  Future<bool> unBindBankCard() async {
+    // final ApiClientResult<bool> result = await delBandCard(bankCard.id ?? "");
+    // if (result.result) {
+    //   DSToast.show(text: "操作成功");
+    //   Get.back<dynamic>();
+    // } else {
+    //   DSToast.show(text: result.message);
+    // }
+
+    final result = await delBandCard(bankCard.id ?? "");
+    return result;
   }
 
   /// 编辑银行卡
@@ -88,6 +97,7 @@ class BankCardController extends GetxController with ProfitService {
       required String phone,
       required String name,
       bool isDefault = false}) async {
+    /*
     late ApiClientResult<bool> result;
     if (cardId == null) {
       /// 添加
@@ -115,6 +125,33 @@ class BankCardController extends GetxController with ProfitService {
       DSToast.show(text: result.message);
       return false;
     }
+
+     */
+
+    late bool result;
+    if (cardId == null) {
+      /// 添加
+      result = await addBankCard(
+          name: name,
+          idCard: idNo,
+          bankCard: cardNo,
+          phone: phone,
+          isDefault: isDefault ? 1 : 0);
+    } else {
+      /// 编辑
+      result = await addBankCard(
+          id: cardId,
+          name: name,
+          idCard: idNo,
+          bankCard: cardNo,
+          phone: phone,
+          isDefault: isDefault ? 1 : 0);
+    }
+
+    if (result) {
+      DSToast.show(text: "操作成功");
+    }
+    return result;
   }
 
   /// 判断是否有密码
@@ -125,6 +162,7 @@ class BankCardController extends GetxController with ProfitService {
 
   /// 验证支付密码
   Future<bool> checkPassword(String password) async {
+    /*
     final ApiClientResult<bool> result =
         await personalCheckPin(Util.md5(password) ?? "");
 
@@ -134,5 +172,9 @@ class BankCardController extends GetxController with ProfitService {
       DSToast.show(text: result.message);
       return false;
     }
+
+     */
+    final bool result = await personalCheckPin(Util.md5(password) ?? "");
+    return result;
   }
 }

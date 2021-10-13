@@ -63,7 +63,9 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
 
     goodsCode = Get.parameters["code"].toString();
     controller.getGoodsSourceFromCacheByCode(goodsCode!, goods);
-    getData();
+    Future.delayed(Duration.zero, () async {
+      getData();
+    });
   }
 
   @override
@@ -881,17 +883,17 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
   }
 
   /// 货源代理
-  void sourceDelegate() {
-    controller.sourceDelegate(goodsCode!).then((value) {
+  void sourceDelegate() async {
+    if (await controller.sourceDelegate(goodsCode!)) {
       showDelegateSuccess();
-    });
+    }
   }
 
   /// 整店货源代理
-  void sourceDelegateAll() {
-    controller.sourceDelegateAll(goods.value.store?.code ?? "").then((value) {
+  void sourceDelegateAll() async {
+    if (await controller.sourceDelegateAll(goods.value.store?.code ?? "")) {
       showDelegateSuccess();
-    });
+    }
   }
 
   void showDelegateSuccess() {

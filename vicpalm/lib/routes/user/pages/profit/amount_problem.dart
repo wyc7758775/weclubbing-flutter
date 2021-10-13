@@ -15,9 +15,6 @@ class AmountProblem extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageWidget(
       backgroundColor: DSColors.white,
-      titleStyle: TextStyle(color: DSColors.black),
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
       titleLabel: "金额问题",
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12),

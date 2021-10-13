@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
@@ -169,5 +170,34 @@ abstract class ProfitApis {
     @Query("mode") required String mode,
     //  时间
     @Query("time") required String time,
+  });
+
+  /// 企业提现
+  @POST("/remote/atest/billout/merchantPayAll")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> merchantPayAll({
+    // 银行卡ID
+    @Query("bankCardId") required String bankCardId,
+    //  备注
+    @Query("memo") required String memo,
+    //  模式 order/merchant
+    @Query("mode") required String mode,
+    //  时间
+    @Query("time") required String time,
+  });
+
+  ///  身份证识别  IdCardInfo  POST
+  @POST("/remote/aliyun/scanIdcard")
+  Future<ApiClientResult<IdCardInfo>> scanIdCard({
+    // 身份证url
+    @Query("imageUrl") required String imageUrl,
+    // 配置(face：正面; back：背面)
+    @Query("configure") required String configure,
+  });
+
+  ///   ///  银行卡识别  IdCardInfo  POST
+  @GET("/remote/aliyun/scanBankcard")
+  Future<ApiClientResult<Map<dynamic, dynamic>>> scanBankcard({
+    // 银行卡url
+    @Query("imageUrl") required String imageUrl,
   });
 }

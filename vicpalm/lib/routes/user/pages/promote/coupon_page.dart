@@ -28,13 +28,6 @@ class _CouponPageState extends State<CouponPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "优惠券",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: Container(),
     );
   }

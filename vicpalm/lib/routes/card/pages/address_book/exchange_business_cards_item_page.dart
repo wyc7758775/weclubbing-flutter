@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_apply_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -8,7 +9,21 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 名片交换记录-item
 class ExchangeBusinessCardsItemPage extends StatelessWidget {
   /// 构造函数
-  const ExchangeBusinessCardsItemPage({Key? key}) : super(key: key);
+  ExchangeBusinessCardsItemPage({
+    this.isShowBorder = true,
+    this.item,
+    this.onItem,
+    Key? key,
+  }) : super(key: key);
+
+  /// 是否显示下划线
+  final bool isShowBorder;
+
+  /// item
+  GetApplyListResponseData? item;
+
+  /// 点击回调
+  Function(GetApplyListResponseData? item)? onItem;
 
   /// 按钮
   Widget buttonView() {
@@ -23,8 +38,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
           color: Colors.blue,
           borderRadius: BorderRadius.circular(4),
         ),
-        child: DSText(
-          data: "同意",
+        child: Text(
+          "同意",
           style: TextStyle(
             fontSize: 12,
             color: DSColors.white,
@@ -34,8 +49,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  /// 旧代码
+  Widget oldItemView() {
     return Container(
       padding: const EdgeInsets.all(12),
       child: Row(
@@ -82,9 +97,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: const [
                                   Expanded(
-                                    child: DSText(
-                                      data:
-                                          "诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸",
+                                    child: Text(
+                                      "诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸诸葛亮诸葛亮诸葛亮诸",
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontSize: 15,
@@ -94,9 +108,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                                   // buttonView(),
                                 ],
                               ),
-                              DSText(
-                                data:
-                                    "1112123221232123123123111212322123212312312311121232212321231231231112123221232123123123",
+                              Text(
+                                "1112123221232123123123111212322123212312312311121232212321231231231112123221232123123123",
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 13,
@@ -110,9 +123,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                           padding: const EdgeInsets.only(
                             top: 2,
                           ),
-                          child: DSText(
-                            data:
-                                '广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司',
+                          child: Text(
+                            '广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司广西掌胜科技有科技有限公司',
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12,
@@ -129,6 +141,60 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DSTouchable(
+      onPress: () {
+        if (onItem != null) {
+          onItem!(item);
+        }
+      },
+      child: Container(
+        color: Colors.white,
+        child: Container(
+          margin: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingSm),
+          padding: EdgeInsets.symmetric(vertical: DSCommonStyles.spacingSm),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border(
+              bottom: isShowBorder
+                  ? BorderSide(color: DSColors.color_E5)
+                  : BorderSide.none,
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    DSImage.network(
+                      item?.headimg ?? "",
+                      width: 40,
+                      height: 40,
+                      // fit: BoxFit.cover,
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(
+                          item?.name ?? "",
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              buttonView(),
+            ],
+          ),
+        ),
       ),
     );
   }

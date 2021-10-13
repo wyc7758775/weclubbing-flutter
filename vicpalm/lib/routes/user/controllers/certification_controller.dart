@@ -1,16 +1,36 @@
 import 'dart:convert';
 
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/profit_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
+import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
+import 'package:photo_manager/photo_manager.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/8/16 17:20
 /// 说明: 资质认证控制器
-class CertificationController extends GetxController with PromoteService {
+class CertificationController extends GetxController
+    with PromoteService, ProfitService {
   /// 初始化
   CertificationController();
+
+  /// 阿里云控制器
+  late AliyunOssUploaderController _aliyunOssUploaderController;
+
+  /// oss上传控制器
+  final List<AliyunOssUploaderController> controller =
+      List.generate(4, (index) {
+    return AliyunOssUploaderController(
+      pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
+        requestType: RequestType.image,
+      ),
+    );
+  });
 
   /// 初始化
   @override
@@ -21,7 +41,32 @@ class CertificationController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getCertLists();
+    _aliyunOssUploaderController = AliyunOssUploaderController(
+      onAliyunUploadSuccess: (success) {
+        if (success.url != null) {
+          handleScanBankcard(url: success.url!);
+        }
+      },
+      onAliyunUploading: (value) {
+        print('print 16:21: ${value.progress}');
+      },
+    );
+    AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
+
+    Future.delayed(Duration.zero, () {
+      getCertLists();
+    });
+  }
+
+  /// 营业执照
+  final _license = "".obs;
+
+  /// 获取营业执照
+  String get license => _license.value;
+
+  /// 设置营业执照
+  set license(String value) {
+    _license(value);
   }
 
   /// ----------
@@ -37,17 +82,6 @@ class CertificationController extends GetxController with PromoteService {
   /// 设置营业执照统一信用码
   set licenseNum(String value) {
     _licenseNum(value);
-  }
-
-  /// 营业执照
-  final _license = "".obs;
-
-  /// 获取营业执照
-  String get license => _license.value;
-
-  /// 设置营业执照
-  set license(String value) {
-    _license(value);
   }
 
   /// ----------
@@ -157,6 +191,17 @@ class CertificationController extends GetxController with PromoteService {
     _bankCardNum(value);
   }
 
+  /// 银行卡识别oss链接
+  final _bankCardNumOssLink = "".obs;
+
+  /// 获取银行卡识别oss链接
+  String get bankCardNumOssLink => _bankCardNumOssLink.value;
+
+  /// 设置银行卡识别oss链接
+  set bankCardNumOssLink(String value) {
+    _bankCardNumOssLink(value);
+  }
+
   /// 银行预留手机号
   final _bankCardPhone = "".obs;
 
@@ -254,20 +299,53 @@ class CertificationController extends GetxController with PromoteService {
             final List temp = json.decode(result[index].corpIdCardPic!) as List;
             if (temp.isNotEmpty && temp[0] != null) {
               _idCardFront(temp[0].toString());
+              controller[1].assignAll([
+                AliyunOssUploaderItem(
+                  url: temp[0].toString(),
+                  status: DSUploaderStatus.successed,
+                )
+              ]);
             }
             if (temp.isNotEmpty && temp[1] != null) {
               _idCardBack(temp[1].toString());
+              controller[2].assignAll([
+                AliyunOssUploaderItem(
+                  url: temp[0].toString(),
+                  status: DSUploaderStatus.successed,
+                )
+              ]);
             }
           }
 
           /// 营业执照和授权委托书
           if (result[index].urls != null) {
-            final List temp = json.decode(result[index].urls!) as List;
-            if (temp.isNotEmpty && temp[0] != null) {
-              _license(temp[0].toString());
-            }
-            if (temp.isNotEmpty && temp[1] != null) {
-              _authorization(temp[1].toString());
+            try {
+              print('print 10:04: ${result[index].urls}');
+              final List temp = json.decode(result[index].urls!) as List;
+              if (temp.isNotEmpty && temp[0] != null) {
+                _license(temp[0].toString());
+                controller[0].assignAll([
+                  AliyunOssUploaderItem(
+                    url: temp[0].toString(),
+                    status: DSUploaderStatus.successed,
+                  )
+                ]);
+              }
+              if (temp.isNotEmpty && temp[1] != null) {
+                _authorization(temp[1].toString());
+                controller[3].assignAll([
+                  AliyunOssUploaderItem(
+                    url: temp[1].toString(),
+                    status: DSUploaderStatus.successed,
+                  )
+                ]);
+              }
+            } catch (error, stackTrace) {
+              Logger().debug(
+                '转化营业执照和授权委托书错误',
+                error: error,
+                stackTrace: stackTrace,
+              );
             }
           }
         }
@@ -300,5 +378,185 @@ class CertificationController extends GetxController with PromoteService {
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 处理轻提示
+  bool? handleToastShow({
+    required String field,
+    String? text,
+  }) {
+    if (field.isEmpty) {
+      DSToast.show(text: text);
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  /// 提交资质认证信息
+  Future<bool> createSubmit() async {
+    if (license.isEmpty) {
+      DSToast.show(text: "请上传营业执照");
+      return false;
+    }
+    if (licenseNum.isEmpty) {
+      DSToast.show(text: "请输入统一信用代码");
+      return false;
+    }
+    if (idCardName.isEmpty) {
+      DSToast.show(text: "请输入法人身份证姓名");
+      return false;
+    }
+    if (idCardNumber.isEmpty) {
+      DSToast.show(text: "请输入法人身份证号码");
+      return false;
+    }
+    if (!Regular.isIdCard(idCardNumber)) {
+      DSToast.show(text: "法人身份证号码格式不合法");
+      return false;
+    }
+
+    if (idCardFront.isEmpty) {
+      DSToast.show(text: "请上传身份证国徽面");
+      return false;
+    }
+    if (bankCardName.isEmpty) {
+      DSToast.show(text: "请输入持卡人姓名");
+      return false;
+    }
+    if (bankCardIdCardNum.isEmpty) {
+      DSToast.show(text: "请输入身份证号");
+      return false;
+    }
+    if (!Regular.isIdCard(bankCardIdCardNum)) {
+      DSToast.show(text: "身份证号码格式不合法");
+      return false;
+    }
+    if (bankCardPhone.isEmpty) {
+      DSToast.show(text: "请输入手机号码");
+      return false;
+    }
+    // const String num = "185939977899";
+    // if (!Regular.isChinaPhoneLegal(num)) {
+    //   DSToast.show(text: "银行预留手机号码不合法");
+    //   return false;
+    // }
+    if (!Regular.isChinaPhoneLegal(bankCardPhone)) {
+      DSToast.show(text: "银行预留手机号码不合法");
+      return false;
+    }
+    if (authorization.isEmpty) {
+      DSToast.show(text: "请上传授权委托书");
+      return false;
+    }
+
+    final Map<String, String> params = <String, String>{};
+    final List<String> licenseUrls = [];
+    if (license != "") {
+      licenseUrls.add(license);
+      if (authorization != "") {
+        licenseUrls.add(authorization);
+      }
+    }
+    params["corpName"] = idCardName;
+    params["corpIdCard"] = idCardNumber;
+    params["corpIdCardPic"] = json.encode([idCardFront, idCardBack]);
+    params["corpValidST"] = validST;
+    params["corpValidET"] = validET;
+    params["authorizationDate"] =
+        authorizationDate.format(format: "yyyy-MM-dd");
+    params["url"] = licenseNum;
+    params["urls"] = json.encode(licenseUrls);
+    params["name"] = bankCardName;
+    params["idCard"] = bankCardIdCardNum;
+    params["bankCard"] = bankCardNum;
+    params["phone"] = bankCardPhone;
+
+    try {
+      final _result = await certSave(
+        items: 'licenseAndBank',
+        licenseAndBank: json.encode(params),
+      );
+
+      if (_result != null &&
+          _result.result != null &&
+          _result.result! &&
+          _result.data != null) {
+        return true;
+      }
+      DSToast.show(text: _result?.message ?? "提交认证失败!");
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'createSubmit',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return false;
+  }
+
+  /// 处理银行卡识别 0: 人像面 1: 国徽面
+  Future<void> handleScanIdCard({
+    required String url,
+    int configure = 0,
+  }) async {
+    if (configure == 1) {
+      _validST("");
+      _validET("");
+    } else if (configure == 0) {
+      _idCardName("");
+      _idCardNumber("");
+    }
+    final _result = await scanIdCard(url: url, configure: configure);
+
+    if (_result.startDate != null) {
+      if (configure == 1) {
+        _validST(DateTime.parse(_result.startDate ?? "")
+            .format(format: "yyyy-MM-dd"));
+        _validET(
+            DateTime.parse(_result.endDate ?? "").format(format: "yyyy-MM-dd"));
+      } else {
+        _idCardName(_result.name ?? "");
+        _idCardNumber(_result.num ?? "");
+      }
+    }
+  }
+
+  /// 处理银行卡识别
+  Future<void> handleScanBankcard({
+    required String url,
+  }) async {
+    final _result = await scanBankcard(url: url);
+  }
+
+  /// 处理阿里云上传
+  Future<void> handleOssUpload({required List<AssetEntity> entityList}) async {
+    final _list = <AliyunOssUploaderItem>[];
+    if (entityList.isNotEmpty) {
+      for (final AssetEntity entity in entityList) {
+        await entity.originFile.then((value) {
+          _list.add(
+            AliyunOssUploaderItem(
+              // data: entity.thumbData,
+              path: value!.path,
+              // isImage: _isImage,
+              // isAudio: _isAudio,
+              // isVideo: _isVideo,
+              // objectKey: value.path.split('/').last,
+              asset: entity,
+            ),
+          );
+        });
+      }
+    }
+    _aliyunOssUploaderController.addAll(_list);
+  }
+
+  @override
+  void dispose() {
+    AliyunOssUpload().removeUploadListener(_aliyunOssUploaderController);
+    _aliyunOssUploaderController.dispose();
+    super.dispose();
   }
 }

@@ -5,6 +5,7 @@ class DSIconData extends IconData {
   /// 构造
   const DSIconData(
     int codePoint, {
+    this.name,
     String? fontFamily,
     String? fontPackage,
   }) : super(
@@ -12,4 +13,7 @@ class DSIconData extends IconData {
           fontFamily: fontFamily ?? "vantIcon",
           fontPackage: fontPackage ?? 'weclubbing_design',
         );
+
+  ///
+  final String? name;
 }

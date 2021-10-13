@@ -1,10 +1,11 @@
-// import 'package:wtbase/generate/readCode/WTAnalysisReadCode.dart';
+// import 'package:flutter/foundation.dart';
+// import 'package:wtbase/wtbase.dart';
 
 import 'run.dart';
 
 ///
 Future<void> main() async {
- await run();
+  await run();
   // if (!kReleaseMode) {
   //   run();
   // } else {

@@ -15,15 +15,12 @@ class WithdrawalResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        titleStyle: TextStyle(color: DSColors.black),
         titleLabel: "提现结果",
-        leadingColor: DSColors.black,
-        appBarColor: DSColors.white,
         backgroundColor: DSColors.white,
         onWillPop: () {
-          Get.back<dynamic>();
-          Get.back<dynamic>();
-          Get.back<dynamic>();
+          Get.back<dynamic>(result: "refresh");
+          Get.back<dynamic>(result: "refresh");
+          Get.back<dynamic>(result: "refresh");
         },
         body: Container(
           padding: const EdgeInsets.all(22),
@@ -155,9 +152,9 @@ class WithdrawalResult extends StatelessWidget {
               ),
               DSTouchable(
                 onPress: () {
-                  Get.back<dynamic>();
-                  Get.back<dynamic>();
-                  Get.back<dynamic>();
+                  Get.back<dynamic>(result: "refresh");
+                  Get.back<dynamic>(result: "refresh");
+                  Get.back<dynamic>(result: "refresh");
                 },
                 child: Container(
                   width: 95,

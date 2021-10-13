@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/user_info_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -15,15 +16,23 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
 ///
 @GetXRouteGetPage(name: SettingPageKeys.info,binding: UserInfoPageBinding)
-class UserInfoPage extends GetView<dynamic> {
+class UserInfoPage extends GetView<dynamic> with UserService {
   // const UserInfoPage({Key? key}) : super(key: key);
   /// 基本信息控制器
   // final _userInfoController = Get.put(UserInfoController());
   final _userInfoController = Get.find<UserInfoController>();
   static const list = ['头像', '昵称', '性别', '生日', '简介', '', '保存'];
 
+  UserInfoPage({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
+    _userInfoController.imageUrl(userInfo.headimg);
+    _userInfoController.nickName(userInfo.nickname);
+
+
+    _userInfoController.sex(userInfo.sex.toString()=="male"?"男":userInfo.sex.toString()=="female"?"女":"");//_userInfoController.sex.value,
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar:const DSNavBar(title: Text("基本信息",
@@ -58,11 +67,11 @@ class UserInfoPage extends GetView<dynamic> {
             // width: MediaQuery.of(context).size.width,
             // height: 46*10,
               child: ListView.separated(
-                  padding: EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(top: 10),
                   itemCount: list.length,
                   separatorBuilder: (context, index) {
                     return Container(
-                      color: index == 5 ? Colors.white : Color(0xfff5f5f5),
+                      color: index == 5 ? Colors.white : const Color(0xfff5f5f5),
                       height: index == 5
                           ? 40
                           : index == 4
@@ -78,7 +87,7 @@ class UserInfoPage extends GetView<dynamic> {
 
                     return index == 6
                         ? Padding(
-                      padding: EdgeInsets.only(left: 12.0, right: 12.0),
+                      padding: const EdgeInsets.only(left: 12.0, right: 12.0),
                       child: Container(
                         // margin: EdgeInsets.only(top: 50),
                         width: MediaQuery
@@ -94,11 +103,11 @@ class UserInfoPage extends GetView<dynamic> {
                             style: ButtonStyle(
                               backgroundColor: MaterialStateProperty.all(Colors.blue),                //背景颜色
                               foregroundColor: MaterialStateProperty.all(Colors.black),                //字体颜色
-                              overlayColor: MaterialStateProperty.all(Color(0xffffffff)),                   // 高亮色
-                              shadowColor: MaterialStateProperty.all( Color(0xffffffff)),                  //阴影颜色
+                              overlayColor: MaterialStateProperty.all(const Color(0xffffffff)),                   // 高亮色
+                              shadowColor: MaterialStateProperty.all( const Color(0xffffffff)),                  //阴影颜色
                               elevation: MaterialStateProperty.all(0),                                     //阴影值
-                              textStyle: MaterialStateProperty.all(TextStyle(fontSize: 12)),                //字体
-                              side: MaterialStateProperty.all(BorderSide(width: 1,color: Color(0xffCAD0DB))),//边框
+                              textStyle: MaterialStateProperty.all(const TextStyle(fontSize: 12)),                //字体
+                              side: MaterialStateProperty.all(const BorderSide(width: 1,color: Color(0xffCAD0DB))),//边框
                               shape: MaterialStateProperty.all(
                                   const StadiumBorder(
                                       side: BorderSide(
@@ -129,7 +138,7 @@ class UserInfoPage extends GetView<dynamic> {
                             border: OutlineInputBorder(
                                 borderRadius:
                                 BorderRadius.circular(5.0),
-                                borderSide: BorderSide()),
+                                borderSide: const BorderSide()),
                             enabledBorder: const OutlineInputBorder(
                               borderSide:
                               BorderSide(color: Colors.grey),
@@ -151,7 +160,7 @@ class UserInfoPage extends GetView<dynamic> {
                         height: index == 0 ? 72 : 48,
                         child: Padding(
                           padding:
-                          EdgeInsets.only(left: 12, right: 12),
+                          const EdgeInsets.only(left: 12, right: 12),
                           child: Row(
                             mainAxisAlignment:
                             MainAxisAlignment.spaceBetween,
@@ -166,19 +175,12 @@ class UserInfoPage extends GetView<dynamic> {
                                   MainAxisAlignment.end,
                                   children: [
                                     if (index == 0) Container(
-                                      color: Color(0xffF5F5F5),
+                                      color: const Color(0xffF5F5F5),
                                       width: 48,
                                       height: 48,
-                                      // decoration: ShapeDecoration(
-                                      //     image: DecorationImage(
-                                      //         image: AssetImage("images/landscape1.jpeg"),
-                                      //         fit: BoxFit.fitWidth),
-                                      //     shape: RoundedRectangleBorder(
-                                      //         borderRadius: BorderRadiusDirectional.circular(20))),
-
                                       child: Obx(() {
                                         return (_userInfoController.imageUrl.value != null && _userInfoController.imageUrl.value != "")?Image.network(
-                                          'http://pic.baike.soso.com/p/20130828/20130828161137-1346445960.jpg',
+                                          _userInfoController.imageUrl.value,
                                           scale: 2.0,
                                           width: 48,
                                           height: 48,
@@ -204,9 +206,7 @@ class UserInfoPage extends GetView<dynamic> {
                                         : (index == 2
                                         ? Obx(() {
                                       return Text(
-                                          _userInfoController
-                                              .sex
-                                              .value,
+                                          _userInfoController.sex.value,
                                           style:
                                           const TextStyle(
                                             color: Color(0xffA0A0A0), //设置字体颜色
@@ -214,25 +214,30 @@ class UserInfoPage extends GetView<dynamic> {
                                             14, //设置字体大小
                                           ));
                                     })
-                                        : Text(
-                                        index == 4 ||
-                                            index == 5
-                                            ? ""
-                                            : index == 3
-                                            ? _userInfoController
-                                            .age
-                                            .value
-                                            : list[index]
-                                            .toString(),
-                                        style: const TextStyle(
-                                          color: Color(0xffA0A0A0), //设置字体颜色
-                                          fontSize:
-                                          14, //设置字体大小
-                                        ))),
-                                    SizedBox(width: 10),
+                                        :index==1?
+                                        Obx((){
+                                          return Text(
+                                              // index == 4 ||
+                                              //     index == 5
+                                              //     ? ""
+                                              //     : index == 3
+                                              //     ? _userInfoController
+                                              //     .age
+                                              //     .value
+                                              //     :
+                                              _userInfoController.nickName.value,//list[index].toString(),
+                                              style: const TextStyle(
+                                                color: Color(0xffA0A0A0), //设置字体颜色
+                                                fontSize:
+                                                14, //设置字体大小
+                                              ));
+                    }):const SizedBox()
+
+                                    ),
+                                    const SizedBox(width: 10),
                                     AnimatedOpacity(
                                       duration:
-                                      Duration(milliseconds: 300),
+                                      const Duration(milliseconds: 300),
                                       opacity:
                                       index == 4 || index == 5
                                           ? 0.0
@@ -385,13 +390,18 @@ class UserInfoPage extends GetView<dynamic> {
       //
       // print(result);
 
-      Get.toNamed<dynamic>(SettingPageKeys.nickName,parameters:{"name":"nickName****"});
-
+      Get.toNamed<dynamic>(SettingPageKeys.nickName,
+          parameters: {"name": _userInfoController.nickName.value},
+          arguments: (dynamic value) {
+        print(value);
+        Navigator.pop(context, "我是返回值");
+        _userInfoController.nickName(value["nickName"] as String);
+      });
     } else if (index == 2) {
       DSActionSheet.show(
           actions: [
-            DSActionSheetItem(name: "男", color: Color(0xff37424D)),
-            DSActionSheetItem(name: "女", color: Color(0xff37424D))
+            const DSActionSheetItem(name: "男", color: Color(0xff37424D)),
+            const DSActionSheetItem(name: "女", color: Color(0xff37424D))
           ],
           cancelText: "取消",
           onSelect: (item, index) =>

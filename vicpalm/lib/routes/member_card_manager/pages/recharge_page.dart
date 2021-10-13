@@ -1,0 +1,783 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recharge_page_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/recharge_page_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+@GetXRouteGetPage(name: MemberCardManagerKeys.rechargePage,binding: RechargePageBinding)
+class RechargePage extends  GetView<dynamic> with WidgetsBindingObserver,UserService {
+  // const RecordListPage({Key? key}) : super(key: key);
+  final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd") +
+      " 00:00:00" as String).obs;
+  final open = false.obs;
+  var screenList = [
+    '50',
+    '100',
+    '200',
+    '500',
+    "1000",
+    "2000"
+  ];
+  var cellList = [
+    '微信支付',
+    '银行卡支付',
+  ];
+  var bankCardList = [
+    '中国建设银行(1234)',
+    '中国农业银行(1234)',
+    '中国交通银行(1234)',
+    '中国广大银行(1234)',
+  ];
+  ///选择充值金额或者自定义下表0--6（6是自定义）
+  final selectedIndex = 0.obs;
+  final selectedPrice = "50".obs;
+  ///选择充值金额或者自定义下表0--6（6是自定义）
+  final payType = "微信支付".obs;
+  final ScreenItem = "全部".obs;
+  final endtTime = (DateTime.now().format(format: "yyyy-MM-dd") + " 23:59:59" as String).obs;
+  Map<String, dynamic> dic = Get.parameters;
+  /// 设置控制器
+  final _rechargePageController = Get.find<RechargePageController>();
+  final selectedModel = CouponList().obs;
+
+  @override
+  Widget build(BuildContext context) {
+
+    ///获取当前页面数据
+    _rechargePageController.getRechargePageMerchantMemberBalanceAction(merchantCode: userInfo.merchantCode.toString());
+
+    ///获取银行卡列表
+    _rechargePageController.getBankerCardListAction();
+
+    ///键盘监听
+    WidgetsBinding.instance!.addObserver(this);
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+
+      if(MediaQuery.of(context).viewInsets.bottom==0){
+        //关闭键盘
+        print("关闭键盘");
+
+      }else{
+        this.selectedIndex(6);
+        //显示键盘
+        print("显示键盘");
+
+
+      }
+
+    });
+
+    return GestureDetector(
+      onTap: (){
+        FocusManager.instance.primaryFocus!.unfocus();
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Color(0xffF6F6F6),
+          image: DecorationImage(
+            alignment: Alignment.topCenter,
+            image: AssetImage('assets/images/bg.png'),
+            fit: BoxFit.fitWidth,
+          ),
+        ),
+
+          child: Scaffold(
+            // backgroundColor: const Color(0xffF5F5F5),
+            backgroundColor: Colors.transparent,
+            appBar:
+            AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              centerTitle: true,
+              title: const Text(
+                "预充值",
+                style: TextStyle(
+                  fontSize: 16,
+                ),
+              ),
+                actions: <Widget>[
+                  InkWell(
+                    onTap: () {
+                      DSDialog.show(titleText: "预充值说明",labelText:"充值后可用于购买支付该商家的商品，如出现充值后需退款的问题，用户需与商家沟通并进行线下退款。",confirmText:"我知道了");
+                    },
+
+                    child: Container(
+                      alignment: Alignment.center,
+                      child: Icon(Icons.whatshot),
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 10,
+                  )
+                ]
+            ),
+            // DSNavBar(
+            //     title: Text("预充值",
+            //         style: TextStyle(
+            //             color: CustomTheme.naviBarTitleColor, //设置字体颜色
+            //             fontSize: CustomTheme.fontSize18,
+            //             fontFamily: CustomTheme.fontFamily //设置字体大小ß
+            //         ))),
+            body:
+            // Expanded(
+            //
+            //   child:
+            Column(
+              children: [
+                // Container(
+                //   decoration: BoxDecoration(
+                //     // color: Color(0xff2F95FB),
+                //     // 底色
+                //     // border: Border.all(
+                //     //   color: Color(0xffffffff), //边框颜色
+                //     //   width: 0, //边框宽度
+                //     // ),
+                //   ),
+                //   height: 104,
+                //   // color: Colors.white,
+                //   child: Row(
+                //     mainAxisAlignment: MainAxisAlignment.spaceAround,
+                //     children: [
+                //       Column(
+                //         mainAxisAlignment: MainAxisAlignment.center,
+                //         children: [
+                //         Row(
+                //           crossAxisAlignment: CrossAxisAlignment.end,
+                //           children: [
+                //             Text("￥",
+                //                 style: TextStyle(
+                //                     color: Colors.white, //设置字体颜色
+                //                     fontSize: CustomTheme.fontSize14,
+                //                     fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //                 )),
+                //             Text(_rechargePageController.total==null?"666":_rechargePageController.total.toString(),
+                //               style: TextStyle(
+                //                   color: Colors.white, //设置字体颜色
+                //                   fontSize: CustomTheme.fontSize18,
+                //                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //               ))
+                //           ],
+                //         ),
+                //           SizedBox(height: 5,),
+                //         Text("当前累计充值金额",
+                //             style: TextStyle(
+                //                 color: Colors.white, //设置字体颜色
+                //                 fontSize: CustomTheme.fontSize14,
+                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //             ))
+                //       ],),
+                //       Container(width: 1,height: 56,color: Color(0xff7BC4FB),),
+                //       Column(
+                //         mainAxisAlignment: MainAxisAlignment.center,
+                //         children: [
+                //           Row(
+                //             crossAxisAlignment: CrossAxisAlignment.end,
+                //             children: [
+                //               Text("￥",
+                //                   style: TextStyle(
+                //                       color: Colors.white, //设置字体颜色
+                //                       fontSize: CustomTheme.fontSize14,
+                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //                   )),
+                //               Text(_rechargePageController.balance==null?"666":_rechargePageController.balance.toString(),
+                //                   style: TextStyle(
+                //                       color: Colors.white, //设置字体颜色
+                //                       fontSize: CustomTheme.fontSize18,
+                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //                   ))
+                //             ],
+                //           ),
+                //         SizedBox(height: 5,),
+                //         Text("当前可用预充值",
+                //             style: TextStyle(
+                //                 color: Colors.white, //设置字体颜色
+                //                 fontSize: CustomTheme.fontSize14,
+                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                //             ))
+                //       ],)
+                //     ],
+                //   ),
+                // ),
+
+
+
+                Expanded(
+                  child: EasyRefresh(
+                    // onRefresh: () async {
+                    //   // pageIndex = 1;
+                    //   // getDataFromService();
+                    // },
+                    // onLoad: () async {
+                    //   // pageIndex = pageIndex + 1;
+                    //   // getDataFromService();
+                    // },
+                    child: CustomScrollView(
+                      slivers: <Widget>[
+
+                        SliverFixedExtentList(
+                            delegate: SliverChildBuilderDelegate(rechargeHeader,
+                                childCount: 1),
+                            itemExtent: 105.0),
+                        SliverPadding(
+                          padding: EdgeInsets.all(8),
+                        ),
+
+                        SliverFixedExtentList(
+                            delegate: SliverChildBuilderDelegate(MemberCardListCellTap,
+                                childCount: 1),
+                            itemExtent: 208.0),
+                        SliverPadding(
+                          padding: EdgeInsets.all(8),
+                        ),
+
+                        SliverFixedExtentList(
+                            delegate: SliverChildBuilderDelegate(Cell2,
+                                childCount: 1),
+                            itemExtent: 56.0),
+                        SliverPadding(
+                          padding: EdgeInsets.all(8),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Container(
+                            padding: EdgeInsets.only(left: 16,right: 16),
+                            child: Container(
+                              padding: EdgeInsets.only(left: 16,right: 16),
+                              decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  // 底色
+                                  border: Border.all(
+                                    color: Color(0xffffffff), //边框颜色
+                                    width: 0, //边框宽度
+                                  ),
+                                  // 边色与边宽度
+                                  // borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
+                                  borderRadius: BorderRadius.only(
+                                      topRight: Radius.circular(12),
+                                      topLeft: Radius.circular(12)),
+                                  //单独加某一边圆角
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0xfff0f0f0), //阴影颜色
+                                      blurRadius: 0, //阴影范围
+                                      spreadRadius: 0, //阴影浓度
+                                    ),
+                                  ]),
+                              height:12,
+width: MediaQuery.of(context).size.width-32,
+                            ),
+                          ),
+                        ),
+                        SliverFixedExtentList(
+                            delegate: SliverChildBuilderDelegate(Cell3,
+                                childCount: 2),
+                            itemExtent: 48.0),
+                        SliverFixedExtentList(
+                            delegate: SliverChildBuilderDelegate(Cell4,
+                                childCount: bankCardList.length),
+                            itemExtent: 48.0),
+                        SliverToBoxAdapter(
+                          child: Container(
+                            padding: EdgeInsets.only(left: 16,right: 16),
+                            child: Container(
+                              padding: EdgeInsets.only(left: 16,right: 16),
+                              decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  // 底色
+                                  border: Border.all(
+                                    color: Color(0xffffffff), //边框颜色
+                                    width: 0, //边框宽度
+                                  ),
+                                  // 边色与边宽度
+                                  // borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
+                                  borderRadius: BorderRadius.only(
+                                      bottomLeft: Radius.circular(12),
+                                      bottomRight: Radius.circular(12)),
+                                  //单独加某一边圆角
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0xfff0f0f0), //阴影颜色
+                                      blurRadius: 0, //阴影范围
+                                      spreadRadius: 0, //阴影浓度
+                                    ),
+                                  ]),
+                              height:12,
+                              width: MediaQuery.of(context).size.width-32,
+                            ),
+                          ),
+                        ),
+                        SliverPadding(
+                          padding: EdgeInsets.all(20),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Container(
+                            height: 120,
+                            // color: Colors.green,
+                            child: Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                  Icon(Icons.question_answer,color: Color(0xff2F95FB),),
+                                  Text(
+                                    '我了解并同意《充值服务说明》',
+                                    style: TextStyle(color: Color(0xff2F95FB), fontSize: 12),
+                                  )
+                                ],),
+                                SizedBox(height: 16,),
+                            GestureDetector(
+                                onTap: (){
+                                  if (selectedModel==null||selectedModel.value==null||selectedModel.value.code==null||selectedModel.value.code==""){
+                                    _rechargePageController.rechargeOptAction(channel:"channel_joinpay",merchantCode: userInfo.merchantCode.toString(),amount: selectedPrice.value);
+
+                                  }else{
+                                    _rechargePageController.rechargeOptAction(channel:"channel_joinpay",merchantCode: userInfo.merchantCode.toString(),amount: selectedPrice.value,couponCode: (selectedModel.value as CouponList).code.toString());
+
+                                  }
+
+                                  },
+                                child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xff2F95FB),
+                                      // 底色
+                                      // border: Border.all(
+                                      //   color: Color(0xffffffff), //边框颜色
+                                      //   width: 0, //边框宽度
+                                      // ),
+                                      borderRadius: BorderRadius.circular(22),
+                                    ),
+                                    child: Container(
+                                        alignment: Alignment.center,
+                                        width: MediaQuery.of(context).size.width-32,
+                                        height: 44,
+                                        child: Text(
+                                        '充值',
+                                        style: TextStyle(color: Colors.white, fontSize: 16),
+                              ),
+                                      ),
+
+                                  ),
+                                )],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )],
+            ),
+            // )
+          )),
+    );
+  }
+
+  List<Widget> layoutItemList(BuildContext context) {
+    List<Widget> l = [];
+    for (int i = 0; i < screenList.length; i++) {
+      Widget c =
+      ClipRRect(
+          borderRadius: BorderRadius.circular(8.0), //弧度
+          child:
+          GestureDetector(
+            onTap: (){
+              // searchAction=true;
+              // searchStr("666666");
+              // this.open(false);
+              // this.ScreenItem(screenList[i]);
+              ///隐藏键盘
+              FocusManager.instance.primaryFocus!.unfocus();
+              this.selectedIndex(i);
+              this.selectedPrice(screenList[i]);
+
+            },
+            child:
+            Obx((){return Container(
+              decoration: BoxDecoration(
+                color: i==this.selectedIndex.value?Color(0xff2F95FB).withAlpha(15):Colors.white, // 底色
+                border: Border.all(
+                  color: i==this.selectedIndex.value?Color(0xff2F95FB):Color(0xffD8D8D8), //边框颜色
+                  width: 0.5, //边框宽度
+                ), // 边色与边宽度
+                borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                //borderRadius: BorderRadius.only(
+                //  topRight: Radius.circular(10),
+                // bottomRight: Radius.circular(10)) //单独加某一边圆角
+                // boxShadow: const [BoxShadow(
+                //   color: Color(0xfff0f0f0), //阴影颜色
+                //   blurRadius: 2, //阴影范围
+                //   spreadRadius: 12, //阴影浓度
+                // ),
+                // ]
+              ),
+              // padding: EdgeInsets.only(top: 2),
+              width: 98,height: 56,alignment: Alignment.center,
+              // color: Color(0xfff0f0f0),
+              child:DSText(
+                  data: screenList[i],
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: TextStyle(color: i==this.selectedIndex.value?Color(0xff2F95FB):Color(0xff37424D), fontSize: 12),
+                  textAlign: TextAlign.center),
+            );}),
+          ));
+      l.add(c);
+    }
+    return l;
+  }
+
+  // 列表项
+  Widget rechargeHeader(BuildContext context, int index) {
+    return Container(
+      decoration: BoxDecoration(
+        // color: Color(0xff2F95FB),
+        // 底色
+        // border: Border.all(
+        //   color: Color(0xffffffff), //边框颜色
+        //   width: 0, //边框宽度
+        // ),
+      ),
+      height: 104,
+      // color: Colors.white,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text("￥",
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize14,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      )),
+                  Text(_rechargePageController.total==null?"666":_rechargePageController.total.toString(),
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize18,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      ))
+                ],
+              ),
+              SizedBox(height: 5,),
+              Text("当前累计充值金额",
+                  style: TextStyle(
+                      color: Colors.white, //设置字体颜色
+                      fontSize: CustomTheme.fontSize14,
+                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))
+            ],),
+          Container(width: 1,height: 56,color: Color(0xff7BC4FB),),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text("￥",
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize14,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      )),
+                  Text(_rechargePageController.balance==null?"666":_rechargePageController.balance.toString(),
+                      style: TextStyle(
+                          color: Colors.white, //设置字体颜色
+                          fontSize: CustomTheme.fontSize18,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      ))
+                ],
+              ),
+              SizedBox(height: 5,),
+              Text("当前可用预充值",
+                  style: TextStyle(
+                      color: Colors.white, //设置字体颜色
+                      fontSize: CustomTheme.fontSize14,
+                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))
+            ],)
+        ],
+      ),
+    );
+  }
+
+  // 列表项
+  Widget MemberCardListCellTap(BuildContext context, int index) {
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed<dynamic>(MemberCardManagerKeys.recordDetailsPage,parameters:{"title":(dic["title"] as String)});
+      },
+      child: Container(
+        // color: Colors.red,
+        padding: EdgeInsets.only(left: 16,right: 16),
+        child: Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              color: Colors.white,
+              child: Column(
+                children: [
+                  SizedBox(height: 16,),
+                  Wrap(
+                    runSpacing: 8,
+                    spacing: (MediaQuery.of(context).size.width-32-98*3)/5,
+                    direction: Axis.horizontal,
+                    alignment: WrapAlignment.start,
+                    runAlignment:WrapAlignment.start,
+                    children: layoutItemList(context),
+
+                  ),
+                  SizedBox(height: 10,),
+                  Obx((){return
+                    Container(
+                      padding: EdgeInsets.only(left: 10,right: 10),
+                      width: MediaQuery.of(context).size.width-64,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: Colors.white, // 底色
+                        border: Border.all(
+                          color: this.selectedIndex==6?Color(0xff2F95FB):Color(0xffD8D8D8), //边框颜色
+                          width: 0.5, //边框宽度
+                        ), // 边色与边宽度
+                        borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                        //borderRadius: BorderRadius.only(
+                        //  topRight: Radius.circular(10),
+                        // bottomRight: Radius.circular(10)) //单独加某一边圆角
+                        // boxShadow: const [BoxShadow(
+                        //   color: Color(0xfff0f0f0), //阴影颜色
+                        //   blurRadius: 2, //阴影范围
+                        //   spreadRadius: 12, //阴影浓度
+                        // ),
+                        // ]
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            width:MediaQuery.of(context).size.width-64-40-20,
+                            child: TextField(
+                              onChanged: (String text) => {
+                                print(text),
+                                this.selectedPrice(text),
+                              },
+                              // key: tfKey ,
+                              // maxLength:12,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                  hintText: "自定义金额",
+                                  // border: OutlineInputBorder(
+                                  //     borderRadius:
+                                  //         BorderRadius.circular(5.0),
+                                  //     borderSide:  BorderSide()),
+                                  enabledBorder:
+                                  UnderlineInputBorder(
+                                    borderSide:
+                                    BorderSide(color: Colors.transparent),
+                                  ),
+                                  focusedBorder:
+                                  UnderlineInputBorder(
+                                    borderSide:
+                                    BorderSide(color: Colors.transparent),
+                                  )
+                              ),
+                            ),
+                          ),
+                          Container(
+                            width: 30,
+                            child: DSText(
+                                data: "元",
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                style: TextStyle(color: Color(0xff37424D), fontSize: 14),
+                                textAlign: TextAlign.center),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+// 列表项
+  Widget Cell2(BuildContext context, int index) {
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed<dynamic>(MemberCardManagerKeys.ticketListPage,parameters:{"title":(dic["title"] as String),"select":"true","id":(selectedModel.value==null||selectedModel.value.id==null)?"0":selectedModel.value.id.toString(),"storeCode":(dic["storeCode"] as String),"price":this.selectedPrice.value},arguments: (dynamic v){
+
+            this.selectedModel(v as CouponList);
+
+
+        });
+      },
+      child: Container(
+        // color: Colors.red,
+        padding: EdgeInsets.only(left: 16,right: 16),
+        child: Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              color: Colors.white,
+              padding: EdgeInsets.only(left: 16,right: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  DSText(
+                      data: "我的券",
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: TextStyle(color: Color(0xff37424D), fontSize: 14),
+                      textAlign: TextAlign.center),
+                  Row(children: [
+                    Obx((){return
+                      DSText(
+                          data: selectedModel.value!=null&&selectedModel.value.id!=null?"-"+selectedModel.value.rebatePriceYuan.toString():"不使用优惠",
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: TextStyle(color: Color(0xffA0A0A0), fontSize: 12),
+                          textAlign: TextAlign.center);
+                    }),
+                    Icon(Icons.arrow_forward_ios,size: 14.0,color: Color(0xffA0A0A0),)
+                  ],)
+
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+// 列表项
+  Widget Cell3(BuildContext context, int index) {
+    return GestureDetector(
+      onTap: () {
+        if (index == 1){
+
+
+        }else{
+          this.payType(cellList[index]);
+        }
+
+        // Get.toNamed<dynamic>(MemberCardManagerKeys.recordDetailsPage,parameters:{"title":(dic["title"] as String)});
+      },
+      child: Container(
+        // color: Colors.red,
+        padding: EdgeInsets.only(left: 16,right: 16),
+        child: Expanded(
+          child: ClipRRect(
+            // borderRadius: BorderRadius.circular(12),
+            child: Container(
+              color: Colors.white,
+              padding: EdgeInsets.only(left: 16,right: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(children: [
+                    Image.asset("assets/images/ic_launcher_ios.jpg",width: 20,height: 20,),
+                    SizedBox(width: 8,),
+                    DSText(
+                        data: cellList[index],
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style: TextStyle(color: Color(0xff37424D), fontSize: 16),
+                        textAlign: TextAlign.center),
+                  ],),
+                  index==0?Obx((){return
+                    this.payType.value=="微信支付"?Row(children: [
+
+                      Icon(Icons.select_all,size: 14.0,color: Color(0xff2F95FB),)
+                    ],):SizedBox();
+
+                  }):
+                  Row(children: [
+                    DSText(
+                        data: "更多银行卡",
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style: TextStyle(color: Color(0xffA0A0A0), fontSize: 12),
+                        textAlign: TextAlign.center),
+                    Icon(Icons.arrow_forward_ios,size: 14.0,color: Color(0xffA0A0A0),)
+                  ],)
+
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
+  // 列表项
+  Widget Cell4(BuildContext context, int index) {
+    return GestureDetector(
+      onTap: () {
+        this.payType(bankCardList[index]);
+        // Get.toNamed<dynamic>(MemberCardManagerKeys.recordDetailsPage,parameters:{"title":(dic["title"] as String)});
+      },
+      child: Container(
+        // color: Colors.red,
+        padding: EdgeInsets.only(left: 16,right: 16),
+        child: Expanded(
+          child: ClipRRect(
+            // borderRadius: BorderRadius.circular(12),
+            child: Container(
+              color: Colors.white,
+              padding: EdgeInsets.only(left: 16,right: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(children: [
+                    SizedBox(width: 28,),
+                    Image.asset("assets/images/ic_launcher_ios.jpg",width: 16,height: 16,),
+                    SizedBox(width: 8,),
+                    DSText(
+                        data: bankCardList[index],
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style: TextStyle(color: Color(0xff37424D), fontSize: 14),
+                        textAlign: TextAlign.center),
+                  ],),
+
+
+
+                  Obx((){return
+                    this.payType.value==bankCardList[index]?Row(children: [
+
+                      Icon(Icons.select_all,size: 14.0,color: Color(0xff2F95FB),)
+                    ],):SizedBox();
+
+                  })
+
+
+
+
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
+}

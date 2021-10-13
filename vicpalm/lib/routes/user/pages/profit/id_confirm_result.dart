@@ -15,10 +15,7 @@ class IdConfirmResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        appBarColor: DSColors.white,
-        leadingColor: DSColors.black,
         titleLabel: "实名认证",
-        titleStyle: TextStyle(color: DSColors.black),
         backgroundColor: DSColors.white,
         onWillPop: () {
           Get.back<dynamic>();

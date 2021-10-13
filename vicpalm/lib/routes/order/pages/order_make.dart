@@ -43,9 +43,6 @@ class _OrderTakeState extends State<OrderTake> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        appBarColor: DSColors.white,
-        leadingColor: DSColors.black,
-        titleStyle: TextStyle(color: DSColors.black),
         titleLabel: "订单支付",
         body: SafeArea(
           child: Column(

@@ -1,4 +1,6 @@
+
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_oss_sts_response_entity.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:random_string/random_string.dart';
@@ -33,11 +35,31 @@ mixin AppService {
 
   /// 根据salt16自动生成加密控制器
   encrypt.Encrypter get salt16Encryptor {
-    return encrypt.Encrypter(encrypt.AES(
-      encrypt.Key.fromUtf8(salt16),
-      mode: encrypt.AESMode.cbc,
-      // padding: 'PKCS7',
-    ));
+    return encrypt.Encrypter(
+      encrypt.AES(
+        encrypt.Key.fromUtf8(salt16),
+        mode: encrypt.AESMode.cbc,
+        // padding: 'PKCS7',
+      ),
+    );
+  }
+
+  /// 根据salt16自动生成加密 IV
+  encrypt.IV get salt16EncryptIV {
+    return encrypt.IV.fromUtf8(salt16);
+  }
+
+  /// 根据salt16加密
+  String salt16EncryptorEncrypt(String v) {
+    return salt16Encryptor.encrypt(v, iv: salt16EncryptIV).base64;
+  }
+
+  /// 根据salt16解密
+  String salt16EncryptorDecrypt(String v) {
+    return salt16Encryptor.decrypt(
+      encrypt.Encrypted.fromBase64(v),
+      iv: salt16EncryptIV,
+    );
   }
 
   /// 公钥 modulus exponent
@@ -58,11 +80,21 @@ mixin AppService {
     return null;
   }
 
+  /// 根据rsa加密后的salt16
+  String? get rsaEncryptedSalt16 => computedRSAPublicKey?.encrypt(salt16);
+
   /// 配置
   GetConfigResponseData get config => _config.value;
   final _config = (const ApiClientResult<GetConfigResponseData>()
               .dataFromCache(cacheKey: AppCacheKeys.configCacheKey) ??
           GetConfigResponseData())
+      .obs;
+
+  /// 配置
+  GetOssStsResponseData get ossSts => _ossSts.value;
+  final _ossSts = (const ApiClientResult<GetOssStsResponseData>()
+              .dataFromCache(cacheKey: AppCacheKeys.ossStsCacheKey) ??
+          GetOssStsResponseData())
       .obs;
 
   /// 获取 rsa
@@ -110,6 +142,29 @@ mixin AppService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getConfig',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 请求oss
+  Future<bool> getOssSts() async {
+    try {
+      // 从服务器获取
+      final _result = await _appRepository.getOssSts();
+      if (_result.isDataValid) {
+        // 更新
+        _ossSts(_result.data);
+        // AliyunController().setBase(bucket: _result.data?.bucket ?? "");
+        // 缓存
+        _result.toCache(cacheKey: AppCacheKeys.ossStsCacheKey);
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOssSts',
         error: error,
         stackTrace: stackTrace,
       );

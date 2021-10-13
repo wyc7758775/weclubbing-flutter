@@ -2,6 +2,8 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_respon
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_product_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -80,6 +82,21 @@ abstract class HomeApis {
     @Query("excludedProductTypeCodes") String? excludedProductTypeCodes,
     @Query("hidden") int? hidden,
     @Query("locationCityId") int? locationCityId,
+  );
+
+  /// 推荐好物列表
+  @GET("/order/fastevent/fastevent/specialPage")
+  Future<ApiClientResult<GetRecommendProductListResponseData>>
+      getRecommendProductList(
+    @Query("index") int? index,
+    @Query("limit	") int? limit,
+  );
+
+  /// 视频广场列表
+  @GET("/remote/biz/video/getVideoList")
+  Future<ApiClientResult<GetVideoPlazaListResponseData>> getVideoPlazaList(
+    @Query("index") int? index,
+    @Query("limit	") int? limit,
   );
 
   /// 直播间列表

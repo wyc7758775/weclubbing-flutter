@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/get_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/repositories/clerk_repository.dart';
@@ -11,16 +10,15 @@ import 'package:com_weclubbing_vicpalm/routes/partner_details/repositories/share
 mixin SharesPtnDataService {
   final _sharesRepository = SharesRepository();
 
-
-
   /// 获取共享合伙人列表
-  Future<ApiClientResult<SharesPartnerDetailsModelEntity>>getSharesPtnData({
+  Future<ApiClientResult<SharesPartnerDetailsModelEntity>> getSharesPtnData({
     String merchantCode = "",
     String userId = "",
     String merchantUserId = "",
   }) async {
     try {
-      final _result = await _sharesRepository.getSharesPartnerDetails(merchantCode, userId, merchantUserId);
+      final _result = await _sharesRepository.getSharesPartnerDetails(
+          merchantCode, userId, merchantUserId);
       if (_result.isDataValid) {
         return _result;
       }

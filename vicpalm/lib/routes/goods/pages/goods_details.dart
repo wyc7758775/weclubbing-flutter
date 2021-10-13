@@ -77,7 +77,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     _goodsCode = Get.parameters["code"] == null ? "" : Get.parameters["code"]!;
     // _goodsCode = "1635727131463109155";
     // _goodsCode = "1635927104127109997";
-    _goodsCode = "1635727131426104653";
+    // _goodsCode = "1635727131426104653";
 
     if (_goodsCode.isEmpty) {
       DSToast.show(text: "错误的商品Code");

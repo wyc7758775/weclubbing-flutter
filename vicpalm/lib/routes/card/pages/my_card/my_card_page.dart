@@ -3,11 +3,11 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/management_card_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -18,8 +18,14 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 /// 我的名片-item
-@GetXRouteGetPage(name: CardPageKeys.myCard, binding: MyCardBinding)
+@GetXRouteGetPage(
+  name: CardPageKeys.myCard,
+  binding: MyCardBinding,
+)
 class MyCartPage extends StatefulWidget {
+  /// 构造函数
+  const MyCartPage({Key? key}) : super(key: key);
+
   @override
   _MyCartPageState createState() => _MyCartPageState();
 }
@@ -31,38 +37,26 @@ class _MyCartPageState extends State<MyCartPage>
 
   Future<void> Function()? cancels;
 
-  final _scrollController = ScrollController();
-
-  bool isLoading = false;
-
   @override
   void initState() {
     super.initState();
-
-    _scrollController.addListener(() {
-      if (_scrollController.position.pixels >=
-              _scrollController.position.maxScrollExtent - 100 &&
-          !isLoading) {
-        isLoading = true;
-        _myCardController.getMyCards(_myCardController.cardDataList.length + 1);
-      }
-    });
-
     Future.delayed(Duration.zero, () {
-      _myCardController
-          .getMyCards(_myCardController.cardDataList.length)
-          .then((value) {
-        isLoading = false;
-      });
+      _loadData(isRefresh: true);
     });
   }
 
   Future<bool> _refresh() async {
-    isLoading = true;
-    await _myCardController.getMyCards(0).then((value) {
-      isLoading = false;
-    });
+    await _loadData(isRefresh: true);
     return true;
+  }
+
+  Future<void> _loadData({bool isRefresh = false}) async {
+    if (isRefresh) {
+      _myCardController.pageIndex = 1;
+    } else {
+      _myCardController.pageIndex++;
+    }
+    await _myCardController.getMyCards();
   }
 
   /// 获取直播列表
@@ -79,18 +73,8 @@ class _MyCartPageState extends State<MyCartPage>
         // color: Colors.orange,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: ListView.builder(
-        itemCount: _myCardController.cardLiveList.length,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (BuildContext context, int index) {
-          return Obx(
-            () {
-              return LiveItemPage(
-                item: _myCardController.cardLiveList[index],
-              );
-            },
-          );
-        },
+      child: LiveItemPage(
+        itemList: _myCardController.cardLiveList,
       ),
     );
   }
@@ -119,8 +103,8 @@ class _MyCartPageState extends State<MyCartPage>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
-                        child: DSText(
-                          data: _myCardController.filterList[index]["dataList"]
+                        child: Text(
+                          _myCardController.filterList[index]["dataList"]
                                   [_myCardController.filterList[index]["index"]]
                                   ["value"]
                               .toString(),
@@ -149,8 +133,8 @@ class _MyCartPageState extends State<MyCartPage>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
-                        child: DSText(
-                          data: _myCardController.filterList[index]["dataList"]
+                        child: Text(
+                          _myCardController.filterList[index]["dataList"]
                                   [_myCardController.filterList[index]["index"]]
                                   ["value"]
                               .toString(),
@@ -197,7 +181,10 @@ class _MyCartPageState extends State<MyCartPage>
             direction: Axis.horizontal,
             onChange: (value) {
               _myCardController.changeFilterTitle(
-                  _myCardController.currentFilterIndex, value!);
+                _myCardController.currentFilterIndex,
+                value!,
+              );
+              _loadData(isRefresh: true);
               if (cancels != null) {
                 cancels!();
               }
@@ -236,7 +223,10 @@ class _MyCartPageState extends State<MyCartPage>
             direction: Axis.horizontal,
             onChange: (value) {
               _myCardController.changeFilterTitle(
-                  _myCardController.currentFilterIndex, value!);
+                _myCardController.currentFilterIndex,
+                value!,
+              );
+              _loadData(isRefresh: true);
               if (cancels != null) {
                 cancels!();
               }
@@ -289,13 +279,14 @@ class _MyCartPageState extends State<MyCartPage>
                 if (cancels != null) {
                   cancels!();
                   _myCardController.handleRefreshList();
+                  _loadData(isRefresh: true);
                 }
               },
               child: Container(
                 alignment: Alignment.center,
                 color: DSColors.blue,
-                child: DSText(
-                  data: "完成",
+                child: Text(
+                  "完成",
                   style: TextStyle(
                     color: DSColors.white,
                   ),
@@ -393,7 +384,7 @@ class _MyCartPageState extends State<MyCartPage>
     );
   }
 
-  Widget _itemBuilder(GetMyCardResponseData? item, int index) {
+  Widget _itemBuilder(CardInfoResponseData? item) {
     return Container(
       margin: const EdgeInsets.only(
         top: 12,
@@ -410,13 +401,13 @@ class _MyCartPageState extends State<MyCartPage>
                 Icons.access_time,
                 color: DSColors.white,
               ),
-              text: "微信朋友圈",
+              text: "微信",
             );
           },
         ),
         isFail: item?.merchantStatus == "0",
         isIntelligentControl: true,
-        // isVerify: true,
+        isVerify: item?.merchantCode != "temporary" && item?.status == 2,
         onShareItem: (index) {
           // print('print 10:57:点击了第 $index分享名片');
         },
@@ -435,11 +426,12 @@ class _MyCartPageState extends State<MyCartPage>
         },
         onDataAnalysis: (index) {
           // print('print 10:59: 点击了数据分析}');
-          _myCardController.jumpDataAnalysis();
+          // _myCardController.jumpDataAnalysis();
+          Get.toNamed<dynamic>(CardPageKeys.cardDetails);
         },
         onOperatingPoint: () {
           // print('print 10:59: 点击了经营点}');
-          _myCardController.jumpOperatingPoint();
+          _myCardController.jumpOperatingPoint(item: item);
         },
       ),
     );
@@ -450,78 +442,54 @@ class _MyCartPageState extends State<MyCartPage>
     super.build(context);
     return Scaffold(
       backgroundColor: const Color(0xFFF6F6F6),
-      body: Column(
-        children: [
-          Container(
-            width: MediaQuery.of(context).size.width,
-            color: DSColors.white,
-            padding: const EdgeInsets.symmetric(
-              vertical: 8,
-              horizontal: 16,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              width: MediaQuery.of(context).size.width,
+              color: DSColors.white,
+              padding: const EdgeInsets.symmetric(
+                vertical: 8,
+                horizontal: 16,
+              ),
+              child: Row(
+                children: filterMenuBarView(),
+              ),
             ),
-            child: Row(
-              children: filterMenuBarView(),
-            ),
-          ),
-          Expanded(
-            // child: DSList<GetMyCardResponseData>.list(
-            //   listController: _myCardController.getMyCardDsListController,
-            //   frameRendering: false,
-            //   cacheable: false,
-            //   requestNetworkData: _myCardController.getMyCards,
-            //   itemBuilder: _itemBuilder,
-            // ),
-            child: RefreshIndicator(
-              color: DSColors.primaryColor,
-              onRefresh: _refresh,
+            Expanded(
               child: Obx(() {
-                return ListView.builder(
-                  controller: _scrollController,
-                  itemCount: _myCardController.cardDataList.length + 3,
-                  itemBuilder: (BuildContext context, int index) {
-                    if (index == 0) {
-                      return _myCardController.cardLiveList.isEmpty
-                          ? Container()
-                          : _getLiveBroadcastList();
-                    } else if (index == 1) {
-                      return Container(
-                        margin: const EdgeInsets.only(
-                          left: 16,
-                          right: 16,
-                          top: 12,
-                        ),
-                        child: const ManagementCardPage(),
-                      );
-                    } else if (index ==
-                        _myCardController.cardDataList.length + 2) {
-                      return Obx(
-                        () {
-                          return Container(
-                            color: Colors.transparent,
-                            height: 50,
-                            child: Center(
-                              child: DSText(
-                                data: _myCardController.loadingState == 0
-                                    ? "正在加载..."
-                                    : _myCardController.loadingState == 1
-                                        ? "已加载完毕"
-                                        : "没有数据",
-                              ),
-                            ),
-                          );
-                        },
-                      );
-                    } else {
-                      final GetMyCardResponseData item =
-                          _myCardController.cardDataList[index - 2];
-                      return _itemBuilder(item, index);
-                    }
-                  },
+                return EasyRefresh(
+                  /// 下拉刷新
+                  onRefresh: _refresh,
+
+                  /// 上拉加载
+                  onLoad: _loadData,
+
+                  /// 控制器
+                  controller: _myCardController.easyRefreshController,
+                  child: ListView.builder(
+                    itemCount: _myCardController.cardDataList.length + 1,
+                    itemBuilder: (BuildContext context, int index) {
+                      if (index == 0) {
+                        return _myCardController.cardLiveList.isEmpty
+                            ? Container()
+                            : _getLiveBroadcastList();
+                      } else {
+                        final item = _myCardController.cardDataList[index - 1];
+                        return _itemBuilder(item);
+                      }
+                      // final item = _myCardController.cardDataList[index];
+                      // return _itemBuilder(item, index);
+                    },
+                  ),
                 );
               }),
             ),
-          ),
-        ],
+            // const SizedBox(
+            //   height: 100,
+            // ),
+          ],
+        ),
       ),
     );
   }

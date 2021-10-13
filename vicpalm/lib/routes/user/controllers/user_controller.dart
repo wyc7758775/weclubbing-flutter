@@ -23,25 +23,33 @@ class UserController extends GetxController with UserService {
   void onInit() {
     super.onInit();
     if (_signController.isSignIn && userInfo.id != null) {
-      _currentMercChantInfo(userInfo.merchants?[0]);
-      getCheckInSt(
-          checkInET: userInfo.merchants?[0].checkInET,
-          CheckInSt: userInfo.merchants?[0].checkInST);
+      // _currentMercChantInfo(userInfo.merchants?[0]);
+      // getCheckInSt(
+      //     checkInET: userInfo.merchants?[0].checkInET,
+      //     CheckInSt: userInfo.merchants?[0].checkInST);
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserMoney();
     }
   }
 
-  /// 0：工作台，1：购物环境
-  final _userRole = 0.obs;
+  /// 是否企业
+  bool get isMerchant => _isMerchant.value;
+  final _isMerchant = false.obs;
 
-  /// 0：工作台，1：购物环境
-  int get userRole => _userRole.value;
+  /// 设置是否企业
+  set isMerchant(bool value) => _isMerchant(value);
 
-  /// 0：工作台，1：购物环境
-  set userRole(int value) {
-    _userRole(value);
+  /// 环境（购物、经营模式）
+  bool get isMerchantMode => _isMerchantMode.value;
+  final _isMerchantMode = false.obs;
+
+  /// 设置是否企业
+  set isMerchantMode(bool value) => _isMerchantMode(value);
+
+  /// 设置是否企业监听器
+  Worker setIsMerchantModeListener(ValueChanged<bool> callback) {
+    return ever(_isMerchantMode, callback);
   }
 
   /// 我的收益实体
@@ -66,6 +74,7 @@ class UserController extends GetxController with UserService {
 
   ///
   double get switchMerchantDy => _switchMerchantDy.value;
+
   set switchMerchantDy(double value) {
     _switchMerchantDy(value);
   }
@@ -223,9 +232,9 @@ class UserController extends GetxController with UserService {
 
     String finalText = '${timerTypeText}xxx年x月x日';
     final int? noEmptyTime = checkInET ?? CheckInSt;
-    final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
-    finalText =
-        '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
+    // final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+    // finalText =
+    //     '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
     _checkInETTime(finalText);
   }
 
@@ -293,8 +302,11 @@ class UserController extends GetxController with UserService {
 
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
-    final _result = await getSettlementSum();
-    _settlementEntity(_result);
+    Future.delayed(Duration.zero, () {
+      getSettlementSum().then((value) {
+        _settlementEntity(value);
+      });
+    });
   }
 
   /// 用户 id

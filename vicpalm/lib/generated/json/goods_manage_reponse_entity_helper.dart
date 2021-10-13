@@ -259,6 +259,9 @@ goodsManageReponseListFromJson(GoodsManageReponseList data, Map<String, dynamic>
 	if (json['minPriceYuan'] != null) {
 		data.minPriceYuan = json['minPriceYuan'].toString();
 	}
+	if (json['isChoose'] != null) {
+		data.isChoose = json['isChoose'];
+	}
 	return data;
 }
 
@@ -307,6 +310,7 @@ Map<String, dynamic> goodsManageReponseListToJson(GoodsManageReponseList entity)
 	data['typeCodeName'] = entity.typeCodeName;
 	data['maxPriceYuan'] = entity.maxPriceYuan;
 	data['minPriceYuan'] = entity.minPriceYuan;
+	data['isChoose'] = entity.isChoose;
 	return data;
 }
 

@@ -2,13 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>掌创人生体验版</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -16,25 +13,53 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>掌创人生</string>
+	<string>掌创人生体验版</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>weixin</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>wxb76f085893553aa2</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string></string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>weixin</string>
+		<string>weixinULAPI</string>
+		<string>iosamap</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>是否允许打开媒体库？需要您的允许才能选择系统里的媒体文件，为您提供视频上传，文件上传等功能。</string>
 	<key>NSCameraUsageDescription</key>
 	<string>是否允许打开相机？需要打开相机才能实现如下功能1.扫一扫收藏你想要的名片;2.拍摄照片上传您的用户头像等；</string>
 	<key>NSContactsUsageDescription</key>
 	<string>是否允许获取通讯录权限？需要您的允许才能实现保存手机号码至通讯录，为您提供拨打电话，收藏手机号码等功能。</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>是否允许访问您的位置？将根据您的地理位置信息，提供精准无服务，快速找到距您最近的企业。</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>是否允许访问您的位置？将根据您的地理位置信息，提供精准无服务，快速找到距您最近的企业。</string>
 	<key>NSMicrophoneUsageDescription</key>
@@ -62,9 +87,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-    <key>LSApplicationQueriesSchemes</key>
-    <array>
-        <string>iosamap</string>
-    </array>
+	<key>aps-environment</key>
+	<string>development</string>
 </dict>
 </plist>

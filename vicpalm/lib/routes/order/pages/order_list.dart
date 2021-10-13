@@ -47,9 +47,6 @@ class _OrderListState extends State<OrderList>
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "我的订单",
-      appBarColor: DSColors.white,
-      leadingColor: DSColors.black,
-      titleStyle: TextStyle(color: DSColors.black),
       action: [_buildActions()],
       body: Column(
         children: [_buildSearch(), _getTabs(), _getContent()],

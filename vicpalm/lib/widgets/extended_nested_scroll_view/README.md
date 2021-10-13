@@ -1,0 +1,1 @@
+# base [extended_nested_scroll_view](https://github.com/fluttercandies/extended_nested_scroll_view) (5.0.0)

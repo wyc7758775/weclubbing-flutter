@@ -1,74 +1,142 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/card_details_controller.dart';
-import 'package:extended_sliver/extended_sliver.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/7/21 14:29
 /// 说明: 名片详情界面
-@GetXRouteGetPage(name: CardPageKeys.cardDetails, binding: CardDetailsBinding)
-class CardDetailsPage extends GetView<CardDetailsController> {
+@GetXRouteGetPage(
+  name: CardPageKeys.cardDetails,
+  binding: CardDetailsBinding,
+)
+class CardDetailsPage extends StatefulWidget {
+  /// 构造函数
+  const CardDetailsPage({Key? key}) : super(key: key);
+
+  @override
+  State<CardDetailsPage> createState() => _CardDetailsPageState();
+}
+
+class _CardDetailsPageState extends State<CardDetailsPage> {
+  /// 控制器
+  final _otherCardDetailsController = Get.put(OtherCardDetailsController());
+
+  ///  页面类型,card,名片详情,edit,编辑
+  final type = CardJumpType.card.obs;
+
+  /// 名片展示数据
+  final _allCardData = CardDetailsResponseEntity().obs;
+
+  @override
+  void initState() {
+    super.initState();
+
+    type(Get.arguments["type"]! as CardJumpType);
+
+    if (type.value == CardJumpType.card) {
+      Future.delayed(Duration.zero, loadData);
+    } else {
+      _allCardData.value.cardDetails =
+          Get.arguments["params"] as CardInfoResponseData;
+    }
+  }
+
+  /// 请求数据
+  void loadData() async {
+    _otherCardDetailsController.getCardDetails().then((value) {
+      if (value != null) {
+        _allCardData(value);
+      }
+    });
+  }
+
+  /// 处理编辑
+  void handleEdit() async {
+    Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
+        .then((dynamic value) {
+      if (value == "refresh") {
+        loadData();
+      }
+    });
+  }
+
+  /// 处理删除名片操作
+  void handleDel() {
+    DSDialog.show(
+      titleText: '提示',
+      messageText: '是否要删除该名片',
+      onConfirm: () {
+        Navigator.of(context).pop();
+      },
+    );
+  }
+
+  /// 处理界面显示
+  Widget handleInterfaceShow({String? styleType}) {
+    switch (styleType) {
+      case "business":
+        return BusinessPage(
+          type: type.value,
+          item: _allCardData.value.cardDetails,
+          editCallBack: handleEdit,
+          delCallBack: handleDel,
+        );
+      case "festival":
+        return FestivalPage(
+          type: type.value,
+          item: _allCardData.value.cardDetails,
+          editCallBack: handleEdit,
+          delCallBack: handleDel,
+        );
+      case "video":
+        return VideoPage(
+          item: _allCardData.value,
+          editCallBack: handleEdit,
+          delCallBack: handleDel,
+        );
+      case "placard":
+        return PlacardPage(
+          item: _allCardData.value,
+          editCallBack: handleEdit,
+          delCallBack: handleDel,
+        );
+      default:
+        // return Container(
+        //   color: Colors.white,
+        // );
+        return BusinessPage(
+          type: type.value,
+          item: _allCardData.value.cardDetails,
+          editCallBack: handleEdit,
+          delCallBack: handleDel,
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: EasyRefresh(
-        onRefresh: () async {},
-        child: CustomScrollView(
-          slivers: [
-            ExtendedSliverAppbar(
-              toolBarColor: Colors.white,
-              isOpacityFadeWithTitle: false,
-              // isOpacityFadeWithToolbar: false,
-              title: const Text(
-                '名片详情',
-                style: TextStyle(color: Colors.black),
-              ),
-              leading: const BackButton(
-                color: Colors.black,
-              ),
-              background: Container(
-                width: MediaQuery.of(context).size.width,
-                height: 200,
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topRight,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xFF2E6DFF),
-                      Color(0xFF5ABDFF),
-                    ],
-                  ),
-                ),
-              ),
-              actions: const Padding(
-                padding: EdgeInsets.all(10.0),
-                child: Icon(
-                  Icons.menu,
-                  color: Colors.black,
-                ),
-              ),
-              // onBuild: () {},
-            ),
-            SliverList(
-              delegate: SliverChildBuilderDelegate((content, index) {
-                return Container(
-                  height: 85,
-                  alignment: Alignment.center,
-                  color: Colors.primaries[index % Colors.primaries.length],
-                  child: Text(
-                    '$index',
-                    style: TextStyle(color: Colors.white, fontSize: 20),
-                  ),
-                );
-              }, childCount: 25),
-            )
-          ],
-        ),
-      ),
+      body: Obx(() {
+        return handleInterfaceShow(
+          styleType: _allCardData.value.cardDetails?.styleType ??
+              _otherCardDetailsController.info["params"].styleType.toString(),
+        );
+      }),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 }

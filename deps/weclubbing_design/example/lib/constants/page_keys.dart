@@ -184,14 +184,13 @@ class DesignWidgetExamplePageKeys {
   static const String designWidgetSidebarExample =
       '/designWidgetSidebarExample';
 
-  /// TabView 标签页
-  static const String designWidgetTabViewExample =
-      '/designWidgetTabViewExample';
-
-  /// TabView 标签栏
-  static const String designWidgetTabBarExample = '/designWidgetTabBarExample';
+  /// Tabs 标签页
+  static const String designWidgetTabsExample = '/designWidgetTabsExample';
 
   /// TreeSelect 分类选择
   static const String designWidgetTreeSelectExample =
       '/designWidgetTreeSelectExample';
+
+  /// Loader 数据加载
+  static const String designWidgetLoaderExample = '/designWidgetLoaderExample';
 }

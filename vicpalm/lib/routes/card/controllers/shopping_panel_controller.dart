@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -52,10 +53,17 @@ class ShoppingPanelController extends GetxController with CardService {
 
   /// 获取数据
   Future<void> getData() async {
-    await getCardMallGoodsLists(
-      storeCode: _otherCardDetailsController.info.value.merchantCode,
-      index: page.toString(),
-    );
+    CardInfoResponseData itemData = CardInfoResponseData();
+    if (_otherCardDetailsController.info["params"] != null) {
+      itemData =
+          _otherCardDetailsController.info["params"] as CardInfoResponseData;
+    }
+    if (itemData.merchantCode != null) {
+      await getCardMallGoodsLists(
+        storeCode: itemData.merchantCode,
+        index: page.toString(),
+      );
+    }
   }
 
   /// 获取名片商城商品
@@ -75,6 +83,7 @@ class ShoppingPanelController extends GetxController with CardService {
       final result = await getCardMallGoodsList(
         storeCode: storeCode,
         page: index.toString(),
+        loading: false,
       );
 
       if (result != null && result.xList?.length != 0) {

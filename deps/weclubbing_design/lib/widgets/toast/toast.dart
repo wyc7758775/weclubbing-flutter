@@ -96,7 +96,7 @@ class DSToast extends StatelessWidget {
         (isIconType ? DSToastPosition.center : DSToastPosition.bottom);
     // 动画持续时间，加载不关闭，其它2秒后关闭
     final Duration? _duration =
-        isLoadingType ? null : const Duration(seconds: 2);
+    isLoadingType ? null : const Duration(seconds: 2);
     // 点击穿透，加载不穿透，其它穿透
     final bool _allowClick = !isLoadingType;
     // 安卓物理返回，加载忽略，其它关闭
@@ -136,11 +136,9 @@ class DSToast extends StatelessWidget {
       );
     }
 
-    Widget _contentAnimation(
-      AnimationController controller,
-      DSOverlayFutureFunc cancelFunc,
-      Widget child,
-    ) {
+    Widget _contentAnimation(AnimationController controller,
+        DSOverlayFutureFunc cancelFunc,
+        Widget child,) {
       Widget _child = child;
       if (__contentAnimation != null) {
         _child = __contentAnimation(controller, cancelFunc, _child);
@@ -152,6 +150,7 @@ class DSToast extends StatelessWidget {
     }
 
     return DSOverlay.showAnimationWidget(
+
       /// 请看 [DSOverlay.showAnimationWidget]
       builder: _builder,
       animationDuration: animationDuration,
@@ -220,8 +219,8 @@ class DSToast extends StatelessWidget {
         final _toastThemeData = DSToastTheme.of(context);
         final _textStyle = (_themeData.textThemeData.body ?? const TextStyle())
             .copyWith(
-                fontSize: _toastThemeData.textFontSize,
-                color: _toastThemeData.textColor)
+            fontSize: _toastThemeData.textFontSize,
+            color: _toastThemeData.textColor)
             .merge(textStyle);
         final isIconType = type != DSToastType.text || icon != null;
         IconData? _icon = icon;
@@ -269,11 +268,11 @@ class DSToast extends StatelessWidget {
           height: isIconType ? _toastThemeData.iconTypeHeight : null,
           constraints: !isIconType
               ? constraints.copyWith(
-                  minWidth: _toastThemeData.textTypeMinWidth,
-                  minHeight: _toastThemeData.textTypeMinHeight,
-                  maxWidth: constraints.biggest.width *
-                      (_toastThemeData.textTypeMaxWidthRatio ?? 1),
-                )
+            minWidth: _toastThemeData.textTypeMinWidth,
+            minHeight: _toastThemeData.textTypeMinHeight,
+            maxWidth: constraints.biggest.width *
+                (_toastThemeData.textTypeMaxWidthRatio ?? 1),
+          )
               : null,
           padding: padding ??
               (isIconType
@@ -282,7 +281,7 @@ class DSToast extends StatelessWidget {
           decoration: BoxDecoration(
             color: _toastThemeData.backgroundColor,
             borderRadius:
-                BorderRadius.circular(_toastThemeData.borderRadius ?? 0),
+            BorderRadius.circular(_toastThemeData.borderRadius ?? 0),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -291,13 +290,14 @@ class DSToast extends StatelessWidget {
               if (_iconWidget != null) _iconWidget,
               if (_iconWidget != null)
                 SizedBox(height: _toastThemeData.iconTextSpacer),
-              DSText(
-                data: text,
-                style: _textStyle,
-                textAlign: TextAlign.center,
-                maxLines: isIconType ? 2 : 1,
-                overflow: TextOverflow.clip,
-              ),
+              if (text != null && text!.isNotEmpty)
+                DSText(
+                  data: text,
+                  style: _textStyle,
+                  textAlign: TextAlign.center,
+                  maxLines: isIconType ? 2 : 1,
+                  overflow: TextOverflow.clip,
+                ),
             ],
           ),
         );

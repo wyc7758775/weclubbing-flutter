@@ -16,6 +16,7 @@ class DSTag extends StatelessWidget {
     this.delClick,
     this.isFold = true,
     this.disable = true,
+    this.icon,
   }) : super(key: key);
 
   /// 展示文字
@@ -38,6 +39,9 @@ class DSTag extends StatelessWidget {
 
   /// 删除按钮点击
   Function? delClick;
+
+  /// 删除按钮
+  IconData? icon;
 
   /// 折叠字数
   final int count = 7;
@@ -104,8 +108,9 @@ class DSTag extends StatelessWidget {
                 ),
                 constraints: BoxConstraints(
                   minWidth: tagThemeData.minWidth!,
+                  minHeight: tagThemeData.minHeight!,
                 ),
-                child: Center(child: Container(
+                child: title=="" ? child : Center(child: Container(
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -144,15 +149,16 @@ class DSTag extends StatelessWidget {
                         delClick!();
                       }
                     },
-                    child: Container(
-                      child: CustomPaint(
-                        painter: BubbleCanvas(
-                          width: delSize,
-                          height: delSize,
-                          color: tagThemeData.color!,
-                        ),
-                      ),
-                    ),
+                    child: Icon(icon ?? Icons.close,size: delSize,color: tagThemeData.delColor!,),
+                    // child: Container(
+                    //   child: CustomPaint(
+                    //     painter: BubbleCanvas(
+                    //       width: delSize,
+                    //       height: delSize,
+                    //       color: tagThemeData.color!,
+                    //     ),
+                    //   ),
+                    // ),
                   ))
           ],
         );

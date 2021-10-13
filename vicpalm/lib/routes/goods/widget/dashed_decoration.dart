@@ -142,7 +142,7 @@ class DashedDecoration extends Decoration {
   /// [BoxShape.rectangle].
   ///
   /// {@macro flutter.painting.boxDecoration.clip}
-  final BoxShape? shape;
+  final BoxShape shape;
 
   final double? strokeHeight;
   final double? gap;
@@ -164,6 +164,8 @@ class DashedDecoration extends Decoration {
           clipPath = Path()
             ..addRRect(borderRadius!.resolve(textDirection).toRRect(rect));
         }
+        break;
+      default:
         break;
     }
     return clipPath;
@@ -295,7 +297,6 @@ class DashedDecoration extends Decoration {
 
   @override
   bool hitTest(Size size, Offset position, {TextDirection? textDirection}) {
-    assert(shape != null);
     assert((Offset.zero & size).contains(position));
     switch (shape) {
       case BoxShape.rectangle:
@@ -310,8 +311,9 @@ class DashedDecoration extends Decoration {
         final Offset center = size.center(Offset.zero);
         final double distance = (position - center).distance;
         return distance <= math.min(size.width, size.height) / 2.0;
+      default:
+        return false;
     }
-    return false;
   }
 
   @override
@@ -372,6 +374,8 @@ class _BoxDecorationPainter extends BoxPainter {
               paint);
         }
         break;
+      default:
+        break;
     }
   }
 
@@ -412,6 +416,8 @@ class _BoxDecorationPainter extends BoxPainter {
                 .toRRect(rect));
         }
         break;
+      default:
+        break;
     }
     _imagePainter!.paint(canvas, rect, clipPath, configuration);
   }
@@ -435,7 +441,7 @@ class _BoxDecorationPainter extends BoxPainter {
       _decoration.border?.paint(
         canvas,
         rect,
-        shape: _decoration.shape!,
+        shape: _decoration.shape,
         borderRadius: _decoration.borderRadius as BorderRadius,
         textDirection: configuration.textDirection,
       );

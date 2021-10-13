@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
@@ -23,8 +25,10 @@ class BonusController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getIncomeCounts();
-    await getData(isRefresh: true);
+    Future.delayed(Duration.zero, () {
+      getIncomeCounts();
+      getData(isRefresh: true);
+    });
   }
 
   /// 筛选类型
@@ -143,10 +147,11 @@ class BonusController extends GetxController with PromoteService {
     }
 
     getIncomePage(
-      limit: pageIndex,
+      index: pageIndex,
       status: handleParams(),
       timeType: handleParams(index: 1),
     ).then((value) {
+      log('print 20:02: ${value}');
       if (value != null) {
         _incomePage.addAll(value);
       }

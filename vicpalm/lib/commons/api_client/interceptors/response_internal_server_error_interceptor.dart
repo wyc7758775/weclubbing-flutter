@@ -1,27 +1,27 @@
 import 'package:dio/dio.dart';
 
-import 'package:com_weclubbing_vicpalm/commons/api_client/errors/response_internal_server_error.dart';
+import 'package:com_weclubbing_vicpalm/commons/api_client/errors/errors.dart';
 
 /// 服务器异常拦截器
 class ResponseInternalServerErrorInterceptor extends Interceptor {
   @override
   void onError(
-    DioError error,
+    DioError err,
     ErrorInterceptorHandler handler,
   ) {
-    if (error.response?.statusCode != null &&
-        error.response!.statusCode! >= 500 &&
-        error.response!.statusCode! < 600) {
+    if (err.response?.statusCode != null &&
+        err.response!.statusCode! >= 500 &&
+        err.response!.statusCode! < 600) {
       handler.next(
-        ResponseInternalServerError(
-          requestOptions: error.requestOptions,
-          response: error.response,
-          type: error.type,
-          error: error.error,
+        InternalServerError(
+          requestOptions: err.requestOptions,
+          response: err.response,
+          type: err.type,
+          error: err.error,
         ),
       );
       return;
     }
-    handler.next(error);
+    handler.next(err);
   }
 }

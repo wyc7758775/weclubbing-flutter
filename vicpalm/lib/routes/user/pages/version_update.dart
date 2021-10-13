@@ -25,9 +25,6 @@ class VersionUpdate extends GetView<VersionUpdateController> {
     return PageWidget(
         titleLabel: "版本更新",
         backgroundColor: DSColors.white,
-        appBarColor: DSColors.white,
-        leadingColor: DSColors.black,
-        titleStyle: TextStyle(color: DSColors.black),
         body: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Column(

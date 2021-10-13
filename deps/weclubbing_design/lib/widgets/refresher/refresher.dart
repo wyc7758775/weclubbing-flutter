@@ -18,6 +18,7 @@ export 'footer/load_indicator.dart';
 export 'header/header.dart';
 export 'header/refresh_indicator.dart';
 export 'listener/scroll_notification_interceptor.dart';
+export 'widget/empty_widget.dart';
 
 /// 子组件构造器
 typedef DSRefresherChildBuilder = Widget Function(BuildContext context,
@@ -155,8 +156,7 @@ class DSRefresher extends StatefulWidget {
     this.bottomBouncing = true,
     this.behavior = const EmptyOverScrollScrollBehavior(),
     required this.child,
-  })
-      : scrollDirection = Axis.vertical,
+  })  : scrollDirection = Axis.vertical,
         reverse = false,
         builder = null,
         primary = null,
@@ -201,8 +201,7 @@ class DSRefresher extends StatefulWidget {
     this.bottomBouncing = true,
     this.behavior = const EmptyOverScrollScrollBehavior(),
     required this.slivers,
-  })
-      : builder = null,
+  })  : builder = null,
         child = null,
         super(key: key);
 
@@ -224,8 +223,7 @@ class DSRefresher extends StatefulWidget {
     this.bottomBouncing = true,
     this.behavior = const EmptyOverScrollScrollBehavior(),
     required this.builder,
-  })
-      : scrollDirection = Axis.vertical,
+  })  : scrollDirection = Axis.vertical,
         reverse = false,
         child = null,
         primary = null,
@@ -371,14 +369,14 @@ class _DSRefresherState extends State<DSRefresher> {
     _bouncingNotifier.value = DSRefresherBouncingSettings(
       top: widget.onRefresh == null
           ? widget.header == null
-          ? widget.topBouncing
-          : widget.header!.overScroll ||
-          !widget.header!.enableInfiniteRefresh
+              ? widget.topBouncing
+              : widget.header!.overScroll ||
+                  !widget.header!.enableInfiniteRefresh
           : _header.overScroll || !_header.enableInfiniteRefresh,
       bottom: widget.onLoad == null
           ? widget.footer == null
-          ? widget.bottomBouncing
-          : widget.footer!.overScroll || !widget.footer!.enableInfiniteLoad
+              ? widget.bottomBouncing
+              : widget.footer!.overScroll || !widget.footer!.enableInfiniteLoad
           : _footer.overScroll || !_footer.enableInfiniteLoad,
     );
     _physics = DSRefresherPhysics(
@@ -391,7 +389,7 @@ class _DSRefresherState extends State<DSRefresher> {
   // 触发刷新
   void callRefresh({Duration duration = const Duration(milliseconds: 400)}) {
     assert(duration.inMilliseconds > 100,
-    "duration must be greater than 100 milliseconds");
+        "duration must be greater than 100 milliseconds");
     if (_scrollerController == null ||
         // ignore: invalid_use_of_protected_member
         _scrollerController!.positions.isEmpty ||
@@ -399,8 +397,8 @@ class _DSRefresherState extends State<DSRefresher> {
     _callRefreshNotifier.value = true;
     _scrollerController!
         .animateTo(-0.0001,
-        duration: Duration(milliseconds: duration.inMilliseconds - 100),
-        curve: Curves.linear)
+            duration: Duration(milliseconds: duration.inMilliseconds - 100),
+            curve: Curves.linear)
         .whenComplete(() {
       _scrollerController!.animateTo(
           -(_header.triggerDistance + DSRefresher.callOverExtent),
@@ -412,21 +410,21 @@ class _DSRefresherState extends State<DSRefresher> {
   // 触发加载
   void callLoad({Duration duration = const Duration(milliseconds: 400)}) {
     assert(duration.inMilliseconds > 100,
-    "duration must be greater than 100 milliseconds");
+        "duration must be greater than 100 milliseconds");
     if (_scrollerController == null ||
         // ignore: invalid_use_of_protected_member
         _scrollerController!.positions.isEmpty ||
         _taskNotifier.value.loading) return;
     // ignore: invalid_use_of_protected_member
     final ScrollPosition position = _scrollerController!.positions.length > 1
-    // ignore: invalid_use_of_protected_member
+        // ignore: invalid_use_of_protected_member
         ? _scrollerController!.positions.elementAt(0)
         : _scrollerController!.position;
     _callLoadNotifier.value = true;
     _scrollerController!
         .animateTo(position.maxScrollExtent,
-        duration: Duration(milliseconds: duration.inMilliseconds - 100),
-        curve: Curves.linear)
+            duration: Duration(milliseconds: duration.inMilliseconds - 100),
+            curve: Curves.linear)
         .whenComplete(() {
       _scrollerController!.animateTo(
           position.maxScrollExtent +
@@ -443,11 +441,11 @@ class _DSRefresherState extends State<DSRefresher> {
     final header = widget.onRefresh == null
         ? null
         : _header.builder(context, widget, _focusNotifier, _taskNotifier,
-        _callRefreshNotifier);
+            _callRefreshNotifier);
     final footer = widget.onLoad == null
         ? null
         : _footer.builder(context, widget, _focusNotifier, _taskNotifier,
-        _callLoadNotifier, _extraExtentNotifier);
+            _callLoadNotifier, _extraExtentNotifier);
     // 生成slivers
     List<Widget>? slivers;
     if (widget.builder == null) {
@@ -535,8 +533,7 @@ class _DSRefresherState extends State<DSRefresher> {
       }
     } else if (child is SingleChildScrollView) {
       if (child.child != null) {
-        slivers =
-        [
+        slivers = [
           SliverPadding(
             sliver: SliverList(
               delegate: SliverChildListDelegate([child.child!]),
@@ -558,8 +555,8 @@ class _DSRefresherState extends State<DSRefresher> {
   }
 
   // 通过child构建列表组件
-  Widget _buildListBodyByChild(List<Widget> slivers, Widget? header,
-      Widget? footer) {
+  Widget _buildListBodyByChild(
+      List<Widget> slivers, Widget? header, Widget? footer) {
     final Widget child = widget.child!;
     if (child is ScrollView) {
       _childScrollController = child.controller;
@@ -594,7 +591,7 @@ class _DSRefresherState extends State<DSRefresher> {
         dragStartBehavior: child.dragStartBehavior,
         viewportBuilder: (context, position) {
           final Viewport viewport =
-          child.viewportBuilder(context, position) as Viewport;
+              child.viewportBuilder(context, position) as Viewport;
           // 判断是否有空视图
           if (widget.emptyWidget != null) {
             if (viewport.children.length > (widget.headerIndex) + 1) {
@@ -651,10 +648,11 @@ class DSRefresherTaskState {
   });
 
   ///
-  DSRefresherTaskState copy({bool? refreshing,
-    bool? loading,
-    bool? refreshNoMore,
-    bool? loadNoMore}) {
+  DSRefresherTaskState copy(
+      {bool? refreshing,
+      bool? loading,
+      bool? refreshNoMore,
+      bool? loadNoMore}) {
     return DSRefresherTaskState(
       refreshing: refreshing ?? this.refreshing,
       loading: loading ?? this.loading,

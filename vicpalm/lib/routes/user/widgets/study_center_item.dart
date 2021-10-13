@@ -1,15 +1,19 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/study_center_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 学习园地精选推荐item
 class StudyCenterItem extends StatelessWidget {
   ///
-  final StudyCenterResponseDataList? dataList;
+  final RecommendListList? dataList;
 
   ///
-  const StudyCenterItem({Key? key, this.dataList}) : super(key: key);
+  final bool? isPlay;
+
+  ///
+  const StudyCenterItem({Key? key, this.dataList, this.isPlay = true})
+      : super(key: key);
 
   /// 标题字体样式
   TextStyle get _titleStyle => TextStyle(
@@ -35,24 +39,34 @@ class StudyCenterItem extends StatelessWidget {
       height: 120,
       child: Row(
         children: [
-          Container(
-            decoration: BoxDecoration(
-                color: DSColors.blue,
-                borderRadius: const BorderRadius.all(Radius.circular(10.0))),
-            width: 100,
-            height: 100,
+          const SizedBox(width: 5),
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(7.0),
+                child: Image.network(dataList?.icon ?? '',
+                    width: 100, height: 100),
+              ),
+              if (isPlay!)
+                const Positioned(
+                  right: 5,
+                  top: 5,
+                  child: DSIcon(icon: DSIcons.playCircleO),
+                ),
+            ],
           ),
           const SizedBox(width: 5),
           Expanded(
               child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const SizedBox(height: 10),
               Row(
                 children: [
                   Flexible(
                     child: DSText(
-                      data: '如何入住掌创人生如何入住掌创人生如何入住掌创人生',
+                      data: dataList?.title ?? '',
                       style: _titleStyle,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -65,7 +79,7 @@ class StudyCenterItem extends StatelessWidget {
                 children: [
                   Flexible(
                     child: DSText(
-                      data: '如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生如何入住掌创人生',
+                      data: dataList?.context ?? '',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: _contentStyle,
@@ -77,7 +91,9 @@ class StudyCenterItem extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  DSText(data: '播放 . 99', style: _playStyle),
+                  DSText(
+                      data: '播放 . ${dataList?.reading ?? ''}',
+                      style: _playStyle),
                   Expanded(child: Container()),
                   const DSIcon(icon: DSIcons.shareO),
                   DSText(data: '分享', style: _playStyle),

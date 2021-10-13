@@ -1,16 +1,13 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/uploader/uploader.dart';
-import 'package:weclubbing_design/widgets/uploader/uploader_group.dart';
 
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetUploaderExample)
 class GridExample extends StatefulWidget {
+  ///
   const GridExample({Key? key}) : super(key: key);
 
   @override
@@ -29,23 +26,32 @@ class _GridExampleState extends State<GridExample> {
 
   @override
   Widget build(BuildContext context) {
-    List<DSUploader> list = [
-      DSUploader(
-        bgImage: bgImage,
-        type: DSUploaderType.uploading,
-        schedule: "90%",
+    List<DSUploaderItem> _value = [
+      DSUploaderItem(
+        url: bgImage,
       ),
-      DSUploader(
-        bgImage: bgImage,
-        type: DSUploaderType.failed,
+      DSUploaderItem(
+        url: bgImage,
+        isAudio: true,
       ),
-      DSUploader(
-        bgImage: bgImage,
-        type: DSUploaderType.image,
+      DSUploaderItem(
+        url: bgImage,
+        isVideo: true,
       ),
-      DSUploader(
-        bgImage: bgImage,
-        type: DSUploaderType.video,
+      DSUploaderItem(
+        url: bgImage,
+        status: DSUploaderStatus.uploading,
+        progress: 0.5,
+      ),
+      DSUploaderItem(
+        url: bgImage,
+        status: DSUploaderStatus.uploading,
+        progress: 0.8,
+      ),
+      DSUploaderItem(
+        url: bgImage,
+        status: DSUploaderStatus.failed,
+        message: '上传失败',
       ),
     ];
 
@@ -53,31 +59,7 @@ class _GridExampleState extends State<GridExample> {
       appBar: AppBar(
         title: const Text('Uploader 文件上传'),
       ),
-      body: SingleChildScrollView(
-        child: Container(
-          width: MediaQuery.of(context).size.width - 100,
-          // color: Colors.orange,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DSUploader(
-                bgImage: bgImage,
-                type: DSUploaderType.uploading,
-                schedule: "90%",
-                size: 68,
-              ),
-              UploaderGroup(
-                direction: Axis.horizontal,
-                // max: 6,
-                onTap: (index) {
-                  print('print 16:29: ${list[index].bgImage}');
-                },
-                uploaderList: list,
-              ),
-            ],
-          ),
-        ),
-      ),
+      body: DSUploader(props: DSUploaderProps(value: _value)),
     );
   }
 

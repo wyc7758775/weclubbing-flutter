@@ -3,11 +3,11 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -31,6 +31,7 @@ class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
 
   final _userGripController = Get.put(UserGripController());
+  final _userInfo = UserController();
 
   @override
   void initState() {
@@ -43,31 +44,27 @@ class _UserWrapState extends State<UserWrap> {
     _userController.getFilterMerchantList();
 
     return SizeCacheWidget(
-      child: Stack(
-        children: [
-          EasyRefresh.custom(
-            onRefresh: _userController.onRefresh,
-            scrollController: _userController.scrollController,
-            slivers: [
-              DSSliverNavBar(
-                transparencyFactor: 4,
-                showSafeArea: true,
-                toolbarInactiveTextColor: Colors.transparent,
-                toolbarInactiveIconColor: Colors.transparent,
-                toolbarActiveIconColor: Colors.transparent,
-                title: Obx(() => DSText(
-                      data: _userController.currentMerchantInfo.name,
-                    )),
-                actions: [_buildAction()],
-                background: Stack(
-                  children: [_buildTopBackgroundImage(), _buildHeader()],
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _buildContainer(),
-              )
-            ],
+      child: DSRefresher.custom(
+        onRefresh: _userController.onRefresh,
+        scrollController: _userController.scrollController,
+        slivers: [
+          DSSliverNavBar(
+            transparencyFactor: 4,
+            showSafeArea: true,
+            toolbarInactiveTextColor: Colors.transparent,
+            toolbarInactiveIconColor: Colors.transparent,
+            toolbarActiveIconColor: Colors.transparent,
+            title: Obx(() => DSText(
+                  data: _userController.currentMerchantInfo.name,
+                )),
+            actions: [_buildAction()],
+            background: Stack(
+              children: [_buildTopBackgroundImage(), _buildHeader()],
+            ),
           ),
+          SliverToBoxAdapter(
+            child: _buildContainer(context),
+          )
         ],
       ),
     );
@@ -92,18 +89,20 @@ class _UserWrapState extends State<UserWrap> {
     };
 
     return Obx(() =>
-        headerMap[Get.find<UserController>().userRole] ??
+        headerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
         const SizedBox.shrink());
   }
 
   /// 工作台和用户信息界面的切换 下面的主要区域
-  Widget _buildContainer() {
+  Widget _buildContainer(BuildContext context) {
+    final _safe = MediaQuery.of(context).padding.bottom;
     final Map<int, Widget> containerMap = {
       0: Column(
         children: [
           _buildMyIncome(),
           _buildMyOrder(),
           _buildSprese(),
+
           _buildBranchManage(),
           _buildSwitchMerchant(), // 切换企业
           _buildMemberManage(),
@@ -116,6 +115,7 @@ class _UserWrapState extends State<UserWrap> {
         children: [
           _buildMyIncome(),
           _buildSprese(),
+          _buildPromoter(_userInfo.userInfo.myPromoter), //成为推广人
           _buildAccessibility(),
           _buildCheckInBtn(),
           _buildFooter()
@@ -123,9 +123,12 @@ class _UserWrapState extends State<UserWrap> {
       )
     };
 
-    return Obx(() =>
-        containerMap[Get.find<UserController>().userRole] ??
-        const SizedBox.shrink());
+    return Padding(
+      padding: EdgeInsets.only(bottom: _safe + 88),
+      child: Obx(() =>
+          containerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
+          const SizedBox.shrink()),
+    );
   }
 
   /// 悬浮的目录
@@ -149,11 +152,11 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildTopBackgroundImage() {
     return Obx(() => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        height: Get.find<UserController>().userRole == 0 ? 190 : 270,
+        height: Get.find<UserController>().isMerchantMode ? 190 : 270,
         decoration: BoxDecoration(
           image: DecorationImage(
             image: NetworkImage(
-              Get.find<UserController>().userRole == 0
+              Get.find<UserController>().isMerchantMode
                   ? 'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg'
                   : 'https://mmbiz.qpic.cn/mmbiz_jpg/FQr9XGdo463ryvHIkickKsUpybqXyTKvEjrMGFyjVCUhstdHLicWttLKLL5EIvzoMXURlJicJjMMKtKoEXSicRXk3Q/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1',
             ),
@@ -176,7 +179,7 @@ class _UserWrapState extends State<UserWrap> {
           children: [
             Obx(() => Row(
                   children: [
-                    ProfileImage(_userController.userInfo.headimg ?? ''),
+                    ProfileImage(src: _userController.userInfo.headimg),
                     Container(
                       margin: const EdgeInsets.only(left: 16),
                       child: DSText(
@@ -188,6 +191,17 @@ class _UserWrapState extends State<UserWrap> {
                 )),
             Row(
               children: [
+                DSIcon(
+                  color: DSColors.white,
+                  sizeType: DSIconSizeTypes.size24,
+                  icon: Iconfont.iconApp,
+                  onPress: () {
+                    _userGripController.handlePress('登录');
+                  },
+                ),
+                const SizedBox(
+                  width: 16,
+                ),
                 DSIcon(
                   color: DSColors.white,
                   sizeType: DSIconSizeTypes.size24,
@@ -518,16 +532,43 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 获取可提现金额
   Map<String, String> _getWatting() {
-    final double watting = _userController.settlementEntity.waiting.toDouble();
+    final double watting =
+        (_userController.settlementEntity.waiting ?? 0).toDouble();
     return Util.unitConvert(watting / 100);
     // return {'num': '0', 'unit': '元'};
   }
 
   /// 获取审核中金额
   Map<String, String> _getPending() {
-    final int pending = _userController.settlementEntity.pending +
-        _userController.settlementEntity.outstandingOrdersIncome;
+    final int pending = (_userController.settlementEntity.pending ?? 0) +
+        (_userController.settlementEntity.outstandingOrdersIncome ?? 0);
     final double watting = pending.toDouble();
     return Util.unitConvert(watting / 100);
+  }
+
+  Widget _buildPromoter(bool? myPromoter) {
+    if (!myPromoter!) {
+      return TextButton(
+        onPressed: () {
+          Get.toNamed<dynamic>(UserPageKeys.promoter);
+        },
+        child: Container(
+          margin: const EdgeInsets.only(top: 10),
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            color: Colors.blue,
+          ),
+          height: 90,
+          width: 340,
+          child: DSImage.asset(
+            'assets/images/becomepromoter.png',
+            height: 100,
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+    } else {
+      return Container();
+    }
   }
 }

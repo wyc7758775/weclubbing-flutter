@@ -24,7 +24,7 @@ class DataAnalysisPage extends GetView<DataAnalysisController> {
             isOpacityFadeWithTitle: false,
             // isOpacityFadeWithToolbar: false,
             title: const Text(
-              '数据统计',
+              '数据分析',
               style: TextStyle(color: Colors.black),
             ),
             leading: const BackButton(

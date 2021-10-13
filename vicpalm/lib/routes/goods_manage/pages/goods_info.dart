@@ -58,7 +58,7 @@ class GoodsInfoWidget extends StatelessWidget {
     return Row(
       children: [
         ProfileImage(
-          goodsHeadImg,
+          src: goodsHeadImg,
           width: 90,
           height: 90,
         ),

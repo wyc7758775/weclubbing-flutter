@@ -39,12 +39,12 @@ class SubbranchCell extends StatelessWidget {
           //borderRadius: BorderRadius.only(
           //  topRight: Radius.circular(10),
           // bottomRight: Radius.circular(10)) //单独加某一边圆角
-          boxShadow: const [BoxShadow(
-            color: Color(0xfff0f0f0), //阴影颜色
-            blurRadius: 2, //阴影范围
-            spreadRadius: 12, //阴影浓度
-          ),
-          ]
+          // boxShadow: const [BoxShadow(
+          //   color: Color(0xfff0f0f0), //阴影颜色
+          //   blurRadius: 2, //阴影范围
+          //   spreadRadius: 12, //阴影浓度
+          // ),
+          // ]
       ),
       child: Column(
         children: [

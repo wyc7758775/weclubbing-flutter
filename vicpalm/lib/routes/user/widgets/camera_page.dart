@@ -116,6 +116,7 @@ class CameraPage {
                 final List<AssetEntity>? assets = await AssetPicker.pickAssets(
                   context,
                   maxAssets: assetPickerMaxAssets,
+                  // specialPickerType: SpecialPickerType.wechatMoment,
                 );
                 if (assets != null) {
                   if (callback != null) {
