@@ -125,7 +125,7 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
                   ? []
                   : _editCardController.albumUrlList,
               callBack: (value) {
-                _editCardController.albumUrlList = value;
+                // _editCardController.albumUrlList = value;
                 // print('print 19:45: ${value}');
               },
             ),

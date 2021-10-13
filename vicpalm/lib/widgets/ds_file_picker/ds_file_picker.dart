@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
@@ -17,6 +18,9 @@ import 'ds_photo_view.dart';
 
 /// 选择器文件类型
 enum FileType {
+  /// 这个文件类型说明打开选图时，可以选择一个视频或者多个图片,如果初始值给出的路径为了判断是否是视频，只能识别常用的mp4,3gp,avi,mov,rmvb,rm,flv,mov,mepg,wmv,mkv,mkv格式
+  media,
+
   /// 图片
   image,
 
@@ -134,10 +138,8 @@ class _DSFilePickerState extends State<DSFilePicker> {
 
   final fileList = <FileInfo>[].obs;
 
-  @override
-  Widget build(BuildContext context) {
-    fileList.clear();
-    fileList.addAll(widget.fileList.map((item) {
+  void initFile() async {
+    for (final item in widget.fileList) {
       String? url;
       String? path;
       if (item.startsWith("http")) {
@@ -145,8 +147,21 @@ class _DSFilePickerState extends State<DSFilePicker> {
       } else {
         path = item;
       }
-      return FileInfo(state: 0, url: url, path: path);
-    }).toList());
+      String? thumbnail;
+      if (checkVideo(item)) {
+        thumbnail = await getThumbnail(item);
+      } else {}
+
+      fileList.add(
+          FileInfo(state: 0, url: url, path: path, thumbnailImage: thumbnail));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    fileList.clear();
+
+    initFile();
 
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
@@ -487,9 +502,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
       } else {
         Get.bottomSheet<dynamic>(Container(
           height: (widget.pickerType == PickerType.all ? 45 * 3 : 45 * 2) +
-              MediaQuery.of(context).padding.bottom,
-          padding:
-              EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+              MediaQueryData.fromWindow(window).padding.bottom,
+          padding: EdgeInsets.only(
+              bottom: MediaQueryData.fromWindow(window).padding.bottom),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
             color: DSColors.white,
@@ -603,15 +618,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
       if (file != null) {
         final info = FileInfo(state: 0);
         if ((element.mimeType ?? "").startsWith("video") ||
-            (element.relativePath ?? "").endsWith("mp4") ||
-            file.path.endsWith("MP4") ||
+            checkVideo(file.path) ||
             element.type == AssetType.video) {
-          info.thumbnailImage = await thumbnail.VideoThumbnail.thumbnailFile(
-            video: file.path,
-            thumbnailPath: (await getTemporaryDirectory()).path,
-            imageFormat: thumbnail.ImageFormat.PNG,
-            quality: 100,
-          );
+          info.thumbnailImage = await getThumbnail(file.path);
         }
         if (widget.type == WidgetType.net) {
           upload(info, file.path);
@@ -663,6 +672,47 @@ class _DSFilePickerState extends State<DSFilePicker> {
             }
           }
         }));
+  }
+
+  Future<String?> getThumbnail(String path) async {
+    final thumbnailImage = await thumbnail.VideoThumbnail.thumbnailFile(
+      video: path,
+      thumbnailPath: (await getTemporaryDirectory()).path,
+      imageFormat: thumbnail.ImageFormat.PNG,
+      quality: 100,
+    );
+
+    return thumbnailImage;
+  }
+
+  bool checkVideo(String path) {
+    String temp = path.split(".")[path.split(".").length - 1];
+    bool result = false;
+    if (temp == "mp4" ||
+        temp == "MP4" ||
+        temp == "3gp" ||
+        temp == "3GP" ||
+        temp == "avi" ||
+        temp == "AVI" ||
+        temp == "mov" ||
+        temp == "Mov" ||
+        temp == "MOV" ||
+        temp == "RMVB" ||
+        temp == "rmvb" ||
+        temp == "rm" ||
+        temp == "RM" ||
+        temp == "flv" ||
+        temp == "FLV" ||
+        temp == "mov" ||
+        temp == "MEPG" ||
+        temp == "mepg" ||
+        temp == "wmv" ||
+        temp == "WMV" ||
+        temp == "mkv" ||
+        temp == "MKV") {
+      result = true;
+    }
+    return result;
   }
 }
 
