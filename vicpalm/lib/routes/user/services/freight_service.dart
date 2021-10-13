@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/usage_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/freight_repository.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -129,7 +130,7 @@ mixin FreightService {
   ///
   /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
-  Future<void> getUsage(
+  Future<UsageInfo> getUsage(
       {required String logistictempCode,
       int? pageIndex,
       int? pageLimit}) async {
@@ -142,8 +143,11 @@ mixin FreightService {
         'storeCode': _userInfo.userInfo.merchantCode,
         'statuses': json.encode([1, 2, 4]),
       };
-      HttpControl().get<ResultInfo>('/order/product/storePage', data: params);
+      final result = await HttpControl()
+          .get<UsageInfo>('/order/product/storePage', data: params);
+      return result ?? UsageInfo();
     }
+    return UsageInfo();
   }
 
   // ignore: public_member_api_docs

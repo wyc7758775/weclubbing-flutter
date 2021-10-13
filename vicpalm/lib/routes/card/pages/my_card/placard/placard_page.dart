@@ -338,40 +338,54 @@ class _PlacardPageState extends State<PlacardPage> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
-                              children: [
-                                Image.network(
-                                  widget.item?.cardDetails?.headimg ??
-                                      CardCommon.imgUrlTwo,
-                                  width: 50,
-                                  height: 50,
-                                  fit: BoxFit.cover,
-                                ),
-                                Container(
-                                  height: 50,
-                                  padding: const EdgeInsets.only(left: 10),
-                                  child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        widget.item?.cardDetails?.name ?? "",
-                                        style: const TextStyle(
-                                          fontSize: 16,
+                            DSImage.network(
+                              widget.item?.cardDetails?.headimg ??
+                                  CardCommon.imgUrlTwo,
+                              width: 50,
+                              height: 50,
+                              fit: BoxFit.cover,
+                            ),
+                            Expanded(
+                              child: Container(
+                                height: 50,
+                                // color: Colors.red,
+                                padding: const EdgeInsets.only(left: 10),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Flexible(
+                                          child: Text(
+                                            widget.item?.cardDetails?.name ??
+                                                "",
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                            ),
+                                          ),
                                         ),
-                                      ),
-                                      Text(
-                                        widget.item?.cardDetails?.position ??
-                                            "",
-                                      ),
-                                    ],
-                                  ),
+                                      ],
+                                    ),
+                                    Row(
+                                      children: [
+                                        Flexible(
+                                          child: Text(
+                                            widget.item?.cardDetails
+                                                    ?.position ??
+                                                "",
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
                             Container(
                               padding: const EdgeInsets.symmetric(
@@ -526,7 +540,7 @@ class _PlacardPageState extends State<PlacardPage> {
 
       temp.map((dynamic value) {
         viewList.add(
-          Image.network(
+          DSImage.network(
             value.toString(),
             width: MediaQuery.of(context).size.width,
             // fit: BoxFit.cover,

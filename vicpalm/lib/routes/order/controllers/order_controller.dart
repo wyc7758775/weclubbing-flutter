@@ -97,7 +97,7 @@ class OrderController extends GetxController with OrderService {
   ///客户完成订单
   Future<void> finish(String code) async {
     if (_userController.userInfo.id != null) {
-      await finishOrder(_userController.userInfo.id!, code);
+      await finishOrder(code);
     } else {
       DSToast.show(text: '用户ID为空，请先登录');
     }
@@ -116,8 +116,8 @@ class OrderController extends GetxController with OrderService {
     try {
       String statuses = '[1, 2, 3, 4, 5]';
       String? status;
+      _userController.initWidgetBinding();
       String? statusCode;
-      print('当前的tagIndex:$orderTagIndex');
       switch (orderTagIndex) {
         case 0:
           statuses = '[1, 2, 3, 4, 5]';
@@ -139,7 +139,7 @@ class OrderController extends GetxController with OrderService {
           break;
       }
 
-      final result = await getAllOrderList(_userController.userInfo.id!,
+      final result = await getAllOrderList(
           "$index", keyword, statuses, status, statusCode);
 
       return DSListRequestNetworkResult<OrderInfoEntity>(data: result);

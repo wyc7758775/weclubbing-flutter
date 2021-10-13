@@ -111,8 +111,14 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           delCallBack: handleDel,
         );
       default:
-        return Container(
-          color: Colors.white,
+        // return Container(
+        //   color: Colors.white,
+        // );
+        return BusinessPage(
+          type: type.value,
+          item: _allCardData.value.cardDetails,
+          editCallBack: handleEdit,
+          delCallBack: handleDel,
         );
     }
   }

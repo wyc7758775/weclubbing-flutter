@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/bindings/real_estate_binding.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -51,6 +52,9 @@ class _RealEstateHomeState extends State<RealEstateHome> {
             child: Container(
               height: 1000,
               color: Colors.grey,
+              child: Column(
+                children: [],
+              ),
             ),
           )
         ],
@@ -60,63 +64,39 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
   /// 导航
   Widget getNav() {
-    return Positioned(
-      top: 0,
-      left: 0,
-      right: 0,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-            vertical: 10 + MediaQuery.of(context).padding.top),
-        child: Obx(() {
-          double opacity = offset.value / maxHeight.value;
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              DSTouchable(
-                onPress: () {
-                  Get.back<dynamic>();
-                },
-                child: Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(50)),
-                      color: opacity == 1
-                          ? DSColors.white
-                          : DSColors.black.withOpacity(0.5)),
-                  child: Icon(
-                    Icons.keyboard_arrow_left,
-                    size: 30,
-                    color: opacity == 1 ? DSColors.black : DSColors.white,
-                  ),
+    return Container(
+      padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+      child: Obx(() {
+        double opacity = offset.value / maxHeight.value;
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            DSTouchable(
+              onPress: () {
+                Get.back<dynamic>();
+              },
+              child: Container(
+                margin: const EdgeInsets.only(left: 12),
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(50)),
+                    color: opacity == 1
+                        ? DSColors.white
+                        : DSColors.black.withOpacity(0.5)),
+                child: Icon(
+                  Icons.keyboard_arrow_left,
+                  size: 30,
+                  color: opacity == 1 ? DSColors.black : DSColors.white,
                 ),
               ),
-              getTabBar(),
-              Row(
-                children: [
-                  DSTouchable(
-                    onPress: () {},
-                    child: Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(50)),
-                          color: opacity == 1
-                              ? DSColors.white
-                              : DSColors.black.withOpacity(0.5)),
-                      child: Center(
-                        child: DSIcon(
-                          icon: Icons.star_border,
-                          size: 20,
-                          color: opacity == 1 ? DSColors.black : DSColors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.only(left: 10, right: 12),
+            ),
+            getTabBar(),
+            Row(
+              children: [
+                DSTouchable(
+                  onPress: () {},
+                  child: Container(
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
@@ -125,18 +105,35 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                         color: opacity == 1
                             ? DSColors.white
                             : DSColors.black.withOpacity(0.5)),
-                    child: DSIcon(
-                      icon: Iconfont.iconShareBack,
-                      size: 20,
-                      color: opacity == 1 ? DSColors.black : DSColors.white,
+                    child: Center(
+                      child: DSIcon(
+                        icon: Icons.star_border,
+                        size: 20,
+                        color: opacity == 1 ? DSColors.black : DSColors.white,
+                      ),
                     ),
                   ),
-                ],
-              )
-            ],
-          );
-        }),
-      ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(left: 10, right: 12),
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.all(Radius.circular(50)),
+                      color: opacity == 1
+                          ? DSColors.white
+                          : DSColors.black.withOpacity(0.5)),
+                  child: DSIcon(
+                    icon: Iconfont.iconShareBack,
+                    size: 20,
+                    color: opacity == 1 ? DSColors.black : DSColors.white,
+                  ),
+                ),
+              ],
+            )
+          ],
+        );
+      }),
     );
   }
 
@@ -201,30 +198,31 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
   Widget getHeader() {
     final images = [CardCommon.longImage, CardCommon.squareImage];
-
-    return Opacity(
-      opacity: 1 - offset.value / maxHeight.value,
-      child: DSSwipe(
-        styles: DSSwipeStyles(
-          containerStyles: DSSwipeContainerStyles(
-            height: 270,
+    return Obx(() {
+      return Opacity(
+        opacity: 1 - offset.value / maxHeight.value,
+        child: DSSwipe(
+          styles: DSSwipeStyles(
+            containerStyles: DSSwipeContainerStyles(
+              height: 270,
+            ),
+            indicatorStyles: DSSwipeIndicatorStyles(
+              width: 4,
+              height: 4,
+            ),
           ),
-          indicatorStyles: DSSwipeIndicatorStyles(
-            width: 4,
-            height: 4,
-          ),
+          children: images.asMap().keys.map((index) {
+            final String url = images[index].toString();
+            return Image.network(
+              url,
+              height: MediaQuery.of(context).size.width,
+              fit: BoxFit.cover,
+              scale: 1 - index / 10,
+            );
+          }).toList(),
         ),
-        children: images.asMap().keys.map((index) {
-          final String url = images[index].toString();
-          return Image.network(
-            url,
-            height: MediaQuery.of(context).size.width,
-            fit: BoxFit.cover,
-            scale: 1 - index / 10,
-          );
-        }).toList(),
-      ),
-    );
+      );
+    });
   }
 }
 
@@ -257,24 +255,45 @@ class MySliverPinnedPersistentHeaderDelegate
     offset(shrinkOffset);
     maxHeight(maxExtent);
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value:
-          opacity == 1 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
-      child: Container(
-        height: maxExtent,
-        color: Colors.white,
+    // return AnnotatedRegion<SystemUiOverlayStyle>(
+    //   value:
+    //       opacity == 1 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+    //   child: Container(
+    //     height: maxExtent,
+    //     color: Colors.white,
+    //     alignment: Alignment.center,
+    //     child: Stack(
+    //       alignment: Alignment.center,
+    //       children: [
+    //         if (shrinkOffset <= maxExtent)
+    //           Opacity(
+    //             opacity: 1 - shrinkOffset / maxExtent,
+    //             child: maxExtentProtoType,
+    //           ),
+    //         minExtentProtoType
+    //       ],
+    //     ),
+    //   ),
+    // );
+
+    return SizedBox(
+      height: maxExtent,
+      child: Stack(
         alignment: Alignment.center,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (shrinkOffset <= maxExtent)
-              Opacity(
-                opacity: 1 - shrinkOffset / maxExtent,
-                child: maxExtentProtoType,
-              ),
-            minExtentProtoType
-          ],
-        ),
+        children: [
+          Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              height: maxExtent,
+              child: maxExtentProtoType),
+          Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              height: minExtent,
+              child: minExtentProtoType)
+        ],
       ),
     );
   }
