@@ -412,12 +412,23 @@ class EditCardController extends GetxController with CardService {
   /// 处理音频上传
   Future<void> handleOssVoiceUpload() async {
     if (voiceResources.path != null) {
-      _aliyunOssUploaderController.addAll([
-        AliyunOssUploaderItem(
-          objectKey: "merchant/audio",
-          path: voiceResources.path,
-        )
-      ]);
+      // _aliyunOssUploaderController.addAll([
+      //   AliyunOssUploaderItem(
+      //     objectKey: "merchant/audio",
+      //     path: voiceResources.path,
+      //   )
+      // ]);
+      // AliyunController().upload(
+      //   voiceResources.path!,
+      //   AliyunListener(
+      //     onError: (String uploadId, String error) {},
+      //     onProgress: (String uploadId, int done, int total) {},
+      //     onSuccess: (String uploadId, String url, String objectKey) {
+      //       _voiceUrl(url);
+      //     },
+      //     onCreate: (String uploadId) {},
+      //   ),
+      // );
     }
   }
 
@@ -425,7 +436,7 @@ class EditCardController extends GetxController with CardService {
   /// 保存: save
   /// 预览: preview
   Future<void> handleData({String type = "save"}) async {
-    await handleOssVoiceUpload();
+    // await handleOssVoiceUpload();
 
     final modelData = CardInfoResponseData();
 
@@ -471,6 +482,9 @@ class EditCardController extends GetxController with CardService {
 
     modelData.albumUrlList = [json.encode(albumUrlList)];
 
+    /// 相册url
+    modelData.albumUrl = json.encode(albumUrlList);
+
     /// 提交贺卡祝福
     // BIZ_USER_MERCHANT_SHARE_MINE_ADD:REMOTE_URL + "/biz/usermerchantshare/mine/add",
 
@@ -503,6 +517,8 @@ class EditCardController extends GetxController with CardService {
         modelData.clerkskinUrl = (info["params"]["clerkskin"] ?? "").toString();
       }
     }
+
+    print('print 19:59: ${modelData}');
 
     // if (info["type"] == "business") {
     //   if (type == "save") {

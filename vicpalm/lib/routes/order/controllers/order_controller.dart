@@ -116,8 +116,9 @@ class OrderController extends GetxController with OrderService {
     try {
       String statuses = '[1, 2, 3, 4, 5]';
       String? status;
+      _userController.initWidgetBinding();
       String? statusCode;
-      print('当前的tagIndex:$orderTagIndex');
+
       switch (orderTagIndex) {
         case 0:
           statuses = '[1, 2, 3, 4, 5]';
