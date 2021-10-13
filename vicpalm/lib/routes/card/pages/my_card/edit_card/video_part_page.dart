@@ -115,7 +115,7 @@ class _VideoPartPageState extends State<VideoPartPage> {
                 ? []
                 : [_editCardController.videoUrl],
             callBack: (value) {
-              _editCardController.videoUrl = value[0];
+              // _editCardController.videoUrl = value[0];
             },
           ),
         ),

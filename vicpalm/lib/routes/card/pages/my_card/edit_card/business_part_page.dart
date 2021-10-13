@@ -515,7 +515,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                     ? []
                     : [_editCardController.videoUrl],
                 callBack: (value) {
-                  _editCardController.videoUrl = value[0];
+                  // _editCardController.videoUrl = value[0];
                 },
               ),
             );
@@ -799,7 +799,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                   ? []
                   : _editCardController.albumUrlList,
               callBack: (value) {
-                _editCardController.albumUrlList = value;
+                // _editCardController.albumUrlList = value;
                 print('print 19:45: ${value}');
               },
             ),
