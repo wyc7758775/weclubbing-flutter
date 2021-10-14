@@ -4,17 +4,12 @@ import 'package:flutter/material.dart';
 //@GetXRouteGetPage(name:)
 
 /// 房产 项目详情
-class projectDetails extends StatelessWidget {
-  projectDetails({Key? key}) : super(key: key);
+class ProjectDetails extends StatelessWidget {
+  ///
+  const ProjectDetails({Key? key}) : super(key: key);
 
   ///
-  void initState() {}
-
-  ///
-  void dispose() {
-    dispose();
-  }
-
+  TextStyle get _titleStyle => const TextStyle(fontSize: 14);
   @override
   Widget build(BuildContext context) {
     return PageWidget(
@@ -44,30 +39,31 @@ class projectDetails extends StatelessWidget {
               children: [
                 Text(
                   "万安·天健和府",
-                  style: TextStyle(fontSize: 14),
+                  style: _titleStyle,
                 ),
               ],
             ),
           ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "状态 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "在售",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          // Container(
+          //   //  color: Colors.amberAccent,
+          //   margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
+          //   child: Row(
+          //     children: [
+          //       const Text(
+          //         "状态 ",
+          //         style: TextStyle(color: Colors.black26, fontSize: 14),
+          //       ),
+          //       Container(
+          //         margin: const EdgeInsets.only(left: 12),
+          //         child: Text(
+          //           "在售",
+          //           style: TextStyle(fontSize: 14),
+          //         ),
+          //       ),
+          //     ],
+          //   ),
+          // ),
+          text(title: '状态', content: '在售'),
           Container(
             // color: Colors.amberAccent,
             margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
@@ -413,6 +409,29 @@ class projectDetails extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  ///
+  Widget text({required String title, required String content}) {
+    return Container(
+      //  color: Colors.amberAccent,
+      margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
+      child: Row(
+        children: [
+          Text(
+            title,
+            style: const TextStyle(color: Colors.black26, fontSize: 14),
+          ),
+          Container(
+            margin: const EdgeInsets.only(left: 12),
+            child: Text(
+              content,
+              style: _titleStyle,
             ),
           ),
         ],

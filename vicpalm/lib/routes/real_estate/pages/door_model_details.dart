@@ -5,17 +5,10 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 @GetXRouteGetPage(name: UserPageKeys.promoter)
 
-///
-class doorModelDetails extends StatelessWidget {
-  doorModelDetails({Key? key}) : super(key: key);
-
+/// 户型详情
+class DoorModelDetails extends StatelessWidget {
   ///
-  void initState() {}
-
-  ///
-  void dispose() {
-    dispose();
-  }
+  const DoorModelDetails({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 /// 房产 更多项目
 class MoreProjects extends StatelessWidget {
   ///
-  MoreProjects({Key? key}) : super(key: key);
+  const MoreProjects({Key? key}) : super(key: key);
 
   ///
   void initState() {}
@@ -37,7 +37,7 @@ class MoreProjects extends StatelessWidget {
             child: Container(
               margin: const EdgeInsets.only(top: 12),
               width: 343,
-              child: DataList(),
+              child: dataList(),
             ),
           ),
         ],
@@ -46,7 +46,8 @@ class MoreProjects extends StatelessWidget {
   }
 }
 
-Widget DataList() {
+///
+Widget dataList() {
   return ListView.builder(
       itemCount: 10,
       itemBuilder: (BuildContext context, int index) {

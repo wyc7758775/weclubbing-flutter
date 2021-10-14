@@ -1,7 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:meta/meta.dart';
 
 /// 订单item控制器
 class OrderItemController extends GetxController {
@@ -75,7 +73,6 @@ class OrderItemController extends GetxController {
       String? onshelfStoreCode,
       String? merchantCode,
       String? storeCode}) {
-
     return <String, dynamic>{
       'status0': () {
         return {0: '订单已取消', 1: '超出付款时间/已取消待付款订单'};
@@ -178,7 +175,6 @@ class OrderItemController extends GetxController {
             dueTime,
             orderType,
             isExpress) as Map<int, String>;
-
     return {
       0: orderStatus2Map[0].toString(),
       1: orderStatus2Map[1].toString(),
