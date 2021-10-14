@@ -60,6 +60,15 @@ PODS:
     - Flutter
   - kraken (0.6.3):
     - Flutter
+  - libwebp (1.2.1):
+    - libwebp/demux (= 1.2.1)
+    - libwebp/mux (= 1.2.1)
+    - libwebp/webp (= 1.2.1)
+  - libwebp/demux (1.2.1):
+    - libwebp/webp
+  - libwebp/mux (1.2.1):
+    - libwebp/demux
+  - libwebp/webp (1.2.1)
   - MJExtension (3.3.0)
   - MMKV (1.2.10):
     - MMKVCore (~> 1.2.10)
@@ -102,6 +111,9 @@ PODS:
     - Flutter
   - video_player (0.0.1):
     - Flutter
+  - video_thumbnail (0.0.1):
+    - Flutter
+    - libwebp
   - wakelock (0.0.1):
     - Flutter
   - webview_flutter (0.0.1):
@@ -142,6 +154,7 @@ DEPENDENCIES:
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
   - vibration (from `.symlinks/plugins/vibration/ios`)
   - video_player (from `.symlinks/plugins/video_player/ios`)
+  - video_thumbnail (from `.symlinks/plugins/video_thumbnail/ios`)
   - wakelock (from `.symlinks/plugins/wakelock/ios`)
   - webview_flutter (from `.symlinks/plugins/webview_flutter/ios`)
 
@@ -155,6 +168,7 @@ SPEC REPOS:
     - AMapSearch
     - FMDB
     - HyphenateChat
+    - libwebp
     - MJExtension
     - MMKV
     - MMKVCore
@@ -226,6 +240,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/vibration/ios"
   video_player:
     :path: ".symlinks/plugins/video_player/ios"
+  video_thumbnail:
+    :path: ".symlinks/plugins/video_thumbnail/ios"
   wakelock:
     :path: ".symlinks/plugins/wakelock/ios"
   webview_flutter:
@@ -258,6 +274,7 @@ SPEC CHECKSUMS:
   image_picker: e06f7a68f000bd36f552c1847e33cda96ed31f1f
   integration_test: 7db6d89f336f671dcbc7563ee27a5b08f6f8aee1
   kraken: abbf8aa9ebd07539e1a736a1e2fcae73cb6cb4d8
+  libwebp: 98a37e597e40bfdb4c911fc98f2c53d0b12d05fc
   MJExtension: 01704cca2b60a214c10761b6491eab74069d68a9
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
@@ -278,6 +295,7 @@ SPEC CHECKSUMS:
   url_launcher: 6fef411d543ceb26efce54b05a0a40bfd74cbbef
   vibration: 1ec279c4a1a7a646627b54039d812334b3f1114a
   video_player: 9cc823b1d9da7e8427ee591e8438bfbcde500e6e
+  video_thumbnail: c4e2a3c539e247d4de13cd545344fd2d26ffafd1
   wakelock: d0fc7c864128eac40eba1617cb5264d9c940b46f
   webview_flutter: 3603125dfd3bcbc9d8d418c3f80aeecf331c068b
   WechatOpenSDK_Fuck: aa8f4b0af902837e887a1d40c62f06c060c1dc98
