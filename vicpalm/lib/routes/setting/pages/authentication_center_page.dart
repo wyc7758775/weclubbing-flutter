@@ -10,8 +10,11 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/authentication_center_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.authenticationCenter, binding: AuthenticCenterBinding)
+@GetXRouteGetPage(
+    name: SettingPageKeys.authenticationCenter, binding: AuthenticCenterBinding)
 class AuthenticationCenterPage extends GetView<dynamic> {
   /// 设置控制器
   final _authenticCenterController = Get.find<AuthenticCenterController>();
@@ -23,7 +26,6 @@ class AuthenticationCenterPage extends GetView<dynamic> {
     '实名认证',
     '微信认证',
     'Apple认证',
-
   ];
 
   void _getMoreData(int index) {
@@ -39,20 +41,17 @@ class AuthenticationCenterPage extends GetView<dynamic> {
   }
 
   void tapAction(int index, BuildContext context) {
-
     print(index);
 
     if (index == 0) {
       Get.toNamed<dynamic>(SettingPageKeys.phoneAc);
     } else if (index == 1) {
       Get.toNamed<dynamic>(SettingPageKeys.realNameAc);
-    }else if (index == 2) {
+    } else if (index == 2) {
       Get.toNamed<dynamic>(SettingPageKeys.wechatAc);
-    }else if (index == 3) {
+    } else if (index == 3) {
       Get.toNamed<dynamic>(SettingPageKeys.appleAc);
-    }else{
-
-    }
+    } else {}
   }
 
   /// 构建渲染
@@ -60,12 +59,13 @@ class AuthenticationCenterPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffF5F5F5),
-      appBar:const  DSNavBar(title: Text("认证中心",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("认证中心",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("认证中心",
       //       style: TextStyle(
@@ -84,15 +84,14 @@ class AuthenticationCenterPage extends GetView<dynamic> {
       // ),
 
       body:
-      // Center(
-      //   child:
-      Column(
+          // Center(
+          //   child:
+          Column(
         children: [
-
           Expanded(
-            // padding:EdgeInsets.only(top: 0) ,
-            // width: MediaQuery.of(context).size.width,
-            // height: 46*10,
+              // padding:EdgeInsets.only(top: 0) ,
+              // width: MediaQuery.of(context).size.width,
+              // height: 46*10,
               child: ListView.separated(
                   padding: EdgeInsets.only(top: 10),
                   itemCount: list.length,
@@ -114,32 +113,37 @@ class AuthenticationCenterPage extends GetView<dynamic> {
                         color: Colors.white,
                         height: 48,
                         child: Padding(
-                          padding:
-                          const EdgeInsets.only(left: 12, right: 12),
+                          padding: const EdgeInsets.only(left: 12, right: 12),
                           child: Row(
-                            mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const Icon(
                                 Icons.art_track,
                                 color: Colors.red,
                                 size: 12.0,
                                 semanticLabel:
-                                'Text to announce in accessibility modes',
+                                    'Text to announce in accessibility modes',
                               ),
-                              SizedBox(width: 10,),
+                              SizedBox(
+                                width: 10,
+                              ),
                               Container(
                                 color: Colors.white,
-                                width: MediaQuery.of(context).size.width-24-40,
+                                width:
+                                    MediaQuery.of(context).size.width - 24 - 40,
                                 child: Row(
-                                  mainAxisAlignment:MainAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     Container(
-                                width: MediaQuery.of(context).size.width-24-40-50,
+                                      width: MediaQuery.of(context).size.width -
+                                          24 -
+                                          40 -
+                                          50,
                                       child: Text(list[index].toString(),
-                                        style: const TextStyle(
-                                          color: Colors.black, //设置字体颜色
-                                          fontSize: 14, //设置字体大小
-                                        )),
+                                          style: const TextStyle(
+                                            color: Colors.black, //设置字体颜色
+                                            fontSize: 14, //设置字体大小
+                                          )),
                                     ),
                                     Container(
                                       width: 50,
@@ -149,7 +153,8 @@ class AuthenticationCenterPage extends GetView<dynamic> {
                                             color: Color(0xff5FA4E9), //设置字体颜色
                                             fontSize: 14, //设置字体大小
                                           )),
-                                    ),],
+                                    ),
+                                  ],
                                 ),
                               ),
                               const Icon(
@@ -157,7 +162,7 @@ class AuthenticationCenterPage extends GetView<dynamic> {
                                 color: Color(0xff5FA4E9),
                                 size: 12.0,
                                 semanticLabel:
-                                'Text to announce in accessibility modes',
+                                    'Text to announce in accessibility modes',
                               ),
                             ],
                           ),
@@ -166,7 +171,6 @@ class AuthenticationCenterPage extends GetView<dynamic> {
                     );
                     //Text("${index}");
                   })),
-
         ],
       ),
       // ),

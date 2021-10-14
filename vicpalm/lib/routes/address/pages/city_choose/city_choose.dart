@@ -14,6 +14,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/address/bindings/city_choose_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+
 /// 城市选择
 @GetXRouteGetPage(
   name: AddressPageKeys.cityChoosePage,

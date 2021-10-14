@@ -18,6 +18,9 @@ import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/real_estate/bindings/real_estate_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
+
 /// 房产项目主页
 @GetXRouteGetPage(
     name: RealEstatePageKeys.realEstateHome, binding: RealEstateBinding)

@@ -5,6 +5,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import 'user_wrap.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/user_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 主页用户标签页
 @GetXRouteGetPage(name: UserPageKeys.user, binding: UserBinding)
 class UserHomeTabPage extends StatefulWidget {

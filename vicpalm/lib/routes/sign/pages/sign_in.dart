@@ -14,6 +14,9 @@ import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+
 /// 登录界面
 @GetXRouteGetPage(name: SignPageKeys.signIn, binding: SignBinding)
 class SignInPage extends GetView<SignController> {

@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: SettingPageKeys.payPswRetrieve)
 class PayPswRetrievePage extends GetView<dynamic> {
   const PayPswRetrievePage({Key? key}) : super(key: key);
@@ -15,12 +17,13 @@ class PayPswRetrievePage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:const  DSNavBar(title: Text("支付设置",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("支付设置",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("支付设置",
       //       style: TextStyle(
@@ -118,7 +121,7 @@ class PayPswRetrievePage extends GetView<dynamic> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Container(
-                                    width:50,
+                                    width: 50,
                                     color: Colors.white,
                                     child: Text(list[index],
                                         style: const TextStyle(
@@ -131,81 +134,130 @@ class PayPswRetrievePage extends GetView<dynamic> {
                                   Column(
                                     children: [
                                       Row(
-                                        children: [Container(
-                                        color: Colors.white,
-                                        width: index==1?MediaQuery.of(context).size.width - 24-50-10-14-80 :MediaQuery.of(context).size.width - 24-50-10,
-                                        height: 45,
-                                        child: TextField(
-                                          onChanged: (String text) => {
-                                            print(text),
-                                            tapAction(index, context)
-                                          },
-                                          // key: tfKey ,
-                                          // maxLength:12,
-                                          decoration: const InputDecoration(
-                                              hintText: "this.dic String",
-                                              // border: OutlineInputBorder(
-                                              //     borderRadius:
-                                              //         BorderRadius.circular(5.0),
-                                              //     borderSide:  BorderSide()),
-                                              enabledBorder:
-                                                   UnderlineInputBorder(
-                                                borderSide:
-                                                    BorderSide(color: Colors.white),
-                                              ),
-                                              focusedBorder:
-                                                   UnderlineInputBorder(
-                                                borderSide:
-                                                    BorderSide(color: Colors.white),
-                                              )
+                                        children: [
+                                          Container(
+                                            color: Colors.white,
+                                            width: index == 1
+                                                ? MediaQuery.of(context)
+                                                        .size
+                                                        .width -
+                                                    24 -
+                                                    50 -
+                                                    10 -
+                                                    14 -
+                                                    80
+                                                : MediaQuery.of(context)
+                                                        .size
+                                                        .width -
+                                                    24 -
+                                                    50 -
+                                                    10,
+                                            height: 45,
+                                            child: TextField(
+                                              onChanged: (String text) => {
+                                                print(text),
+                                                tapAction(index, context)
+                                              },
+                                              // key: tfKey ,
+                                              // maxLength:12,
+                                              decoration: const InputDecoration(
+                                                  hintText: "this.dic String",
+                                                  // border: OutlineInputBorder(
+                                                  //     borderRadius:
+                                                  //         BorderRadius.circular(5.0),
+                                                  //     borderSide:  BorderSide()),
+                                                  enabledBorder:
+                                                      UnderlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                        color: Colors.white),
+                                                  ),
+                                                  focusedBorder:
+                                                      UnderlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                        color: Colors.white),
+                                                  )),
+                                            ),
                                           ),
-                                        ),
-                                    ),
-                                        index==1?Container(width: 80,height: 28,child:ElevatedButton(
-                                          // color: Colors.blue,
-                                            onPressed: (){print('获取验证码');},
-                                                // () =>
-                                                // Navigator.pop(context, "我是返回值"),
-                                            child: Text("获取验证码",
-                                                style: const TextStyle(
-                                                    color: Color(0xff2F95FB), fontSize: 12.0),maxLines: 1,textAlign:TextAlign.left ),
-                                            // shape: const RoundedRectangleBorder(
-                                            //     side: BorderSide.none,
-                                            //     borderRadius:
-                                            //     BorderRadius.all(Radius.circular(20))),
-                                            
-                                            style: ButtonStyle(
-                                              backgroundColor:
-                                              MaterialStateProperty.all(Colors.white),
-                                              //背景颜色
-                                              foregroundColor:
-                                              MaterialStateProperty.all(Color(0xff2F95FB)),
-                                              //字体颜色
-                                              // overlayColor: MaterialStateProperty.all(
-                                              //     Color(0xff2F95FB)),
-                                              // 高亮色
-                                              // shadowColor: MaterialStateProperty.all(
-                                              //     Color(0xffffffff)),
-                                              //阴影颜色
-                                              elevation: MaterialStateProperty.all(0),
-                                              //阴影值
-                                              textStyle: MaterialStateProperty.all(
-                                                  TextStyle(fontSize: 8)),
-                                              //字体
-                                              side: MaterialStateProperty.all(BorderSide(
-                                                  width: 1, color: Color(0xff2F95FB))),
-                                              //边框
-                                              shape: MaterialStateProperty.all(
-                                                  const StadiumBorder(
-                                                      side: BorderSide(
-                                                        //设置 界面效果
-                                                        style: BorderStyle.solid,
-                                                        color: Color(0xff2F95FB),
-                                                      ))), //圆角弧度
-                                            ))):SizedBox()],
+                                          index == 1
+                                              ? Container(
+                                                  width: 80,
+                                                  height: 28,
+                                                  child: ElevatedButton(
+                                                      // color: Colors.blue,
+                                                      onPressed: () {
+                                                        print('获取验证码');
+                                                      },
+                                                      // () =>
+                                                      // Navigator.pop(context, "我是返回值"),
+                                                      child: Text("获取验证码",
+                                                          style: const TextStyle(
+                                                              color: Color(
+                                                                  0xff2F95FB),
+                                                              fontSize: 12.0),
+                                                          maxLines: 1,
+                                                          textAlign:
+                                                              TextAlign.left),
+                                                      // shape: const RoundedRectangleBorder(
+                                                      //     side: BorderSide.none,
+                                                      //     borderRadius:
+                                                      //     BorderRadius.all(Radius.circular(20))),
+
+                                                      style: ButtonStyle(
+                                                        backgroundColor:
+                                                            MaterialStateProperty
+                                                                .all(Colors
+                                                                    .white),
+                                                        //背景颜色
+                                                        foregroundColor:
+                                                            MaterialStateProperty
+                                                                .all(Color(
+                                                                    0xff2F95FB)),
+                                                        //字体颜色
+                                                        // overlayColor: MaterialStateProperty.all(
+                                                        //     Color(0xff2F95FB)),
+                                                        // 高亮色
+                                                        // shadowColor: MaterialStateProperty.all(
+                                                        //     Color(0xffffffff)),
+                                                        //阴影颜色
+                                                        elevation:
+                                                            MaterialStateProperty
+                                                                .all(0),
+                                                        //阴影值
+                                                        textStyle:
+                                                            MaterialStateProperty
+                                                                .all(TextStyle(
+                                                                    fontSize:
+                                                                        8)),
+                                                        //字体
+                                                        side: MaterialStateProperty
+                                                            .all(BorderSide(
+                                                                width: 1,
+                                                                color: Color(
+                                                                    0xff2F95FB))),
+                                                        //边框
+                                                        shape: MaterialStateProperty.all(
+                                                            const StadiumBorder(
+                                                                side:
+                                                                    BorderSide(
+                                                          //设置 界面效果
+                                                          style:
+                                                              BorderStyle.solid,
+                                                          color:
+                                                              Color(0xff2F95FB),
+                                                        ))), //圆角弧度
+                                                      )))
+                                              : SizedBox()
+                                        ],
                                       ),
-                                      Container(width: MediaQuery.of(context).size.width - 24-50-10,
-                                        height: 0.5,color: Color(0xffEEEEEE),)
+                                      Container(
+                                        width:
+                                            MediaQuery.of(context).size.width -
+                                                24 -
+                                                50 -
+                                                10,
+                                        height: 0.5,
+                                        color: Color(0xffEEEEEE),
+                                      )
                                     ],
                                   ),
                                 ],

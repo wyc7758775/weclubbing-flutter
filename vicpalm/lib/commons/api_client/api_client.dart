@@ -309,14 +309,16 @@ class ApiClient extends DioForNative {
   /// 显示loading
   void _showLoading() {
     if (get_x.Get.context != null) {
-      ApiClient._loading ??= Loading();
-      showDialog<dynamic>(
-        context: get_x.Get.context!,
-        barrierDismissible: false,
-        builder: (BuildContext context) {
-          return ApiClient._loading!;
-        },
-      );
+      try {
+        ApiClient._loading ??= Loading();
+        showDialog<dynamic>(
+          context: get_x.Get.context!,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return ApiClient._loading!;
+          },
+        );
+      } catch (_) {}
     }
   }
 
@@ -325,8 +327,10 @@ class ApiClient extends DioForNative {
     if (get_x.Get.context != null &&
         ApiClient._loading != null &&
         ApiClient._requestList.isEmpty) {
-      ApiClient._loading!.hide(get_x.Get.context!);
-      ApiClient._loading = null;
+      try {
+        ApiClient._loading!.hide(get_x.Get.context!);
+        ApiClient._loading = null;
+      } catch (_) {}
     }
   }
 

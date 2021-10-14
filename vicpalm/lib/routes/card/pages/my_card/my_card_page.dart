@@ -17,6 +17,9 @@ import 'package:weclubbing_design/widgets/radio/radio_group.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// 我的名片-item
 @GetXRouteGetPage(
   name: CardPageKeys.myCard,

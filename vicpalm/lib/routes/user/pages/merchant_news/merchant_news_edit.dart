@@ -12,6 +12,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 企业动态发布
 @GetXRouteGetPage(
     name: UserPageKeys.merchantNewsEdit, binding: MerchantNewsBinding)

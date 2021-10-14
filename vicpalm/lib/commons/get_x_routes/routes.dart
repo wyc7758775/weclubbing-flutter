@@ -14,8 +14,8 @@ import '../../routes/address/pages/receiving_address_page.dart' as p84;
 import '../../routes/agent_details/pages/agent_details_page.dart' as p82;
 import '../../routes/agent_details/pages/view_more_goods_analysis_page.dart'
     as p81;
-import '../../routes/base/pages/simple_video.dart' as p131;
-import '../../routes/base/pages/simple_webview.dart' as p132;
+import '../../routes/base/pages/simple_video.dart' as p132;
+import '../../routes/base/pages/simple_webview.dart' as p133;
 import '../../routes/business_team/pages/business_team_manager_page.dart'
     as p33;
 import '../../routes/business_team/pages/business_team_manager_search_more_page.dart'
@@ -57,8 +57,7 @@ import '../../routes/customer_data_manager/pages/customer_record_more_page.dart'
 import '../../routes/goods/pages/goods_class_list.dart' as p95;
 import '../../routes/goods/pages/goods_details.dart' as p96;
 import '../../routes/goods/pages/goods_recommend.dart' as p100;
-import '../../routes/goods/pages/goods_source_details.dart'
-    as goodssourcedetails1aa6c1058d86d5c9db029575835f3a7e;
+import '../../routes/goods/pages/goods_source_details.dart' as p102;
 import '../../routes/goods/pages/goods_source_guide.dart' as p99;
 import '../../routes/goods/pages/goods_source_square.dart' as p101;
 import '../../routes/goods/pages/goods_source_tag_tree.dart' as p98;
@@ -67,7 +66,7 @@ import '../../routes/goods_manage/pages/business_industry.dart' as p25;
 import '../../routes/goods_manage/pages/delegate_manage/delegate_manage_list.dart'
     as p32;
 import '../../routes/goods_manage/pages/delegate_manage/goods_source_details.dart'
-    as goodssourcedetails908148ecdcce8acb240fffd692e71cd2;
+    as p31;
 import '../../routes/goods_manage/pages/delegate_manage/goods_source_edit.dart'
     as p30;
 import '../../routes/goods_manage/pages/goods_form.dart' as p26;
@@ -90,13 +89,14 @@ import '../../routes/member_card_manager/pages/recharge_page.dart' as p122;
 import '../../routes/member_card_manager/pages/record_details_page.dart'
     as p123;
 import '../../routes/member_card_manager/pages/record_list_page.dart' as p124;
-import '../../routes/member_manager/pages/member_manager_page.dart' as p133;
-import '../../routes/merchant/pages/benchmarking_business.dart' as p136;
-import '../../routes/merchant/pages/company_details.dart' as p135;
+import '../../routes/member_manager/pages/member_manager_page.dart' as p134;
+import '../../routes/merchant/pages/benchmarking_business.dart' as p137;
+import '../../routes/merchant/pages/company_details.dart' as p136;
 import '../../routes/order/pages/order_list.dart' as p1;
 import '../../routes/order/pages/order_logistics.dart' as p2;
 import '../../routes/order/pages/order_make.dart' as p3;
 import '../../routes/partner_details/pages/partner_details_page.dart' as p88;
+import '../../routes/real_estate/pages/real_estate_home.dart' as p131;
 import '../../routes/setting/pages/about_us_page.dart' as p107;
 import '../../routes/setting/pages/account_cancel_page.dart' as p111;
 import '../../routes/setting/pages/apple_ac_page.dart' as p109;
@@ -163,8 +163,8 @@ import '../../routes/user/pages/promote/manage/promoter_team_page.dart' as p54;
 import '../../routes/user/pages/promote/promote_page.dart' as p48;
 import '../../routes/user/pages/user_tab_page.dart' as p79;
 import '../../routes/user/pages/version_update.dart' as p78;
-import '../../routes/view_more_list/pages/view_more_list_page.dart' as p134;
-import '../../widgets/protocol/protocol_page.dart' as p137;
+import '../../routes/view_more_list/pages/view_more_list_page.dart' as p135;
+import '../../widgets/protocol/protocol_page.dart' as p138;
 part 'routes.get_x_route.dart';
 
 // List<GetPage> p = Pages().pages;

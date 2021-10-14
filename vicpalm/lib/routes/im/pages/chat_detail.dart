@@ -10,6 +10,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+
 /// 跳转聊天详情界面路由参数
 class IMChatDetailPageProps {
   /// 构造

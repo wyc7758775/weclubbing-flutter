@@ -13,6 +13,8 @@ import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 
 import '../constants/page_keys.dart';
 
+export '../constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(name: HomePageKeys.homeIconfont)
 class HomeTabIconfontPage extends StatefulWidget {

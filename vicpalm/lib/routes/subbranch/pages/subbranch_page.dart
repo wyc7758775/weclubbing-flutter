@@ -16,6 +16,10 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 // import 'package:intl/intl.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/subbranch/bindings/subbranch_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: SubbranchPageKeys.subbranchPage, binding: SubbranchPageBinding)
@@ -27,9 +31,11 @@ class SubbranchPage extends GetView<dynamic> {
   // final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
   // final endtTime = (DateFormat("yyyy-MM-dd").format(DateTime.now()).toString()+" 23:59:59" as String).obs;
 
-
-  final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd")+" 00:00:00" as String).obs;
-  final endtTime = (DateTime.now().format(format: "yyyy-MM-dd")+" 23:59:59" as String).obs;
+  final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd") +
+          " 00:00:00" as String)
+      .obs;
+  final endtTime =
+      (DateTime.now().format(format: "yyyy-MM-dd") + " 23:59:59" as String).obs;
 
 // ///
 //   List<String> list = [
@@ -103,10 +109,8 @@ class SubbranchPage extends GetView<dynamic> {
     );
     print(context);
 
-
     // DateTime a = DateTime.now().format("yyyy-MM-dd");
     //
-
   }
 
   void getDataFromService() {
@@ -126,20 +130,21 @@ class SubbranchPage extends GetView<dynamic> {
     // var _intendtime = _strtimes .millisecondsSinceEpoch;//方法一
     // var _intendtime =  DateTime.fromMillisecondsSinceEpoch(_strtimes );//方法二
 
-    var startTimeData = DateTime.parse(startTime.value.toString());//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
-    var startTime_int = startTimeData .millisecondsSinceEpoch;//方法一
+    var startTimeData = DateTime.parse(startTime.value
+        .toString()); //首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
+    var startTime_int = startTimeData.millisecondsSinceEpoch; //方法一
 
-    var endTimeData = DateTime.parse(endtTime.value.toString());//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
-    var endTime_int = endTimeData .millisecondsSinceEpoch;//方法一
+    var endTimeData = DateTime.parse(endtTime.value
+        .toString()); //首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
+    var endTime_int = endTimeData.millisecondsSinceEpoch; //方法一
     _subbranchController.getSubbranchListAction(
-      merchantCode: merchantCode,
-      index: pageIndex.toString(),
-      limit: "10",
-      orderBy: "desc",
-      orderValue: orderValue.value,
-      startTime: startTime_int,
-      endTime: endTime_int
-    );
+        merchantCode: merchantCode,
+        index: pageIndex.toString(),
+        limit: "10",
+        orderBy: "desc",
+        orderValue: orderValue.value,
+        startTime: startTime_int,
+        endTime: endTime_int);
   }
 
   /// 构建渲染
@@ -149,270 +154,62 @@ class SubbranchPage extends GetView<dynamic> {
 
     return Container(
         decoration: BoxDecoration(
-        color: Colors.white,
-        image: DecorationImage(
-        alignment: Alignment.topCenter,
-        image: AssetImage('assets/images/bg.png'),
-    fit: BoxFit.fitWidth,
-    ),
-    ),
-
-    child:Scaffold(
-      backgroundColor: Colors.transparent,//const Color(0xffF5F5F5),
-      appBar:AppBar(
-          elevation: 0,
-          backgroundColor: Colors.transparent,
-          title: Text("商家雷达",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
-
-      body: Column(
-        children: [
-          GestureDetector(
-            onTap: () {
-              String merchantCode = "664726589724102245";
-              if (dic.isNotEmpty && dic["merchantCode"] != null) {
-                merchantCode = dic["merchantCode"] as String;
-              }
-
-              String userId = "20060";
-              if (dic.isNotEmpty && dic["userId"] != null) {
-                userId = dic["userId"] as String;
-              }
-              String role = "20060";
-              if (dic.isNotEmpty && dic["userId"] != null) {
-                userId = dic["role"] as String;
-              }
-              Get.toNamed<dynamic>(SubbranchPageKeys.subbranchSearchPage,parameters: {"merchantCode":merchantCode,"userId":userId,"role":role});
-            },
-            child: Container(
-              // color: Colors.white,
-              margin: EdgeInsets.only(top: 5),
-              padding: EdgeInsets.only(left: 10),
-              width: MediaQuery.of(context).size.width - 32,
-              height: 32,
-              decoration: BoxDecoration(
-                  color: Colors.white, // 底色
-                  border: Border.all(
-                    color: const Color(0xfff0f0f0), //边框颜色
-                    width: 0.5, //边框宽度
-                  ), // 边色与边宽度
-                  borderRadius: BorderRadius.circular(16), // 圆角也可控件一边圆角大小
-                  //borderRadius: BorderRadius.only(
-                  //  topRight: Radius.circular(10),
-                  // bottomRight: Radius.circular(10)) //单独加某一边圆角
-                  // boxShadow: const [
-                  //   BoxShadow(
-                  //     color: Color(0xfff0f0f0), //阴影颜色
-                  //     blurRadius: 2, //阴影范围
-                  //     spreadRadius: 12, //阴影浓度
-                  //   ),
-                  // ]
-              ),
-              child: Row(
-                children: [
-
-                  Image.asset('assets/images/icon_search.png',
-                      width: 16, height: 16),
-                  SizedBox(
-                    width: 10,
-                  ),
-
-
-                  const Text("请输入关键字",
-                      style: TextStyle(
-                          color: Color(0xffabb1bb), //设置字体颜色
-                          fontSize: CustomTheme.fontSize12,
-                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                          ))
-                ],
-              ),
-            ),
+          color: Colors.white,
+          image: DecorationImage(
+            alignment: Alignment.topCenter,
+            image: AssetImage('assets/images/bg.png'),
+            fit: BoxFit.fitWidth,
           ),
-          SizedBox(
-            height: 5,
-          ),
-          Container(
-            height: 40,
-            width: MediaQuery.of(context).size.width - 20,
-            child: Row(children: [
-              Container(
-                width: 100,
-                child: Stack(
-                  alignment: AlignmentDirectional.centerStart,
-                  children: [
-                    DSPopoverButton(
-                      popoverBuilder: (context) {
-                        void onPress() {
+        ),
+        child: Scaffold(
+          backgroundColor: Colors.transparent, //const Color(0xffF5F5F5),
+          appBar: AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              title: Text("商家雷达",
+                  style: TextStyle(
+                      color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                      fontSize: CustomTheme.fontSize18,
+                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      ))),
 
+          body: Column(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  String merchantCode = "664726589724102245";
+                  if (dic.isNotEmpty && dic["merchantCode"] != null) {
+                    merchantCode = dic["merchantCode"] as String;
+                  }
 
-                        }
-
-                        return Container(
-                          decoration: BoxDecoration(
-                              color: Colors.white,
-                              // 底色
-                              border: Border.all(
-                                color: const Color(0xfff0f0f0), //边框颜色
-                                width: 0.5, //边框宽度
-                              ),
-                              // 边色与边宽度
-                              borderRadius: BorderRadius.circular(12),
-                              // boxShadow: const [
-                              //   BoxShadow(
-                              //     color: Color(0xfff0f0f0), //阴影颜色
-                              //     blurRadius: 2, //阴影范围
-                              //     spreadRadius: 12, //阴影浓度
-                              //   ),
-                              // ]
-                          ),
-                          child: DSPopoverActions(
-                            children: <Widget>[
-                              DSPopoverAction(
-                                // icon: Icons.add,
-                                buttonThemeData: DSButtonThemeData(
-                                    buttonNormalTypeBackgroundColor:
-                                    orderValue.value=="amount"?Colors.white:Color(0xfff0f0f0)),
-                                text: '总营业额',
-                                onPress: (){
-                                  orderValue("amount");
-                                  pageIndex = 1;
-                                  getDataFromService();
-                                },
-                              ),
-                              DSPopoverAction(
-                                // icon: Icons.edit,
-                                buttonThemeData: DSButtonThemeData(
-                                    buttonNormalTypeBackgroundColor:
-                                    orderValue.value=="userCount"?Colors.white:Color(0xfff0f0f0)),
-                                text: '总客户量',
-                                onPress:  (){
-                                  orderValue("userCount");
-                                  pageIndex = 1;
-                                  getDataFromService();
-                                },
-                              )
-                            ],
-                          ),
-                        );
-                      },
-                      child:
-                      Obx((){return
-                        DSText(data: orderValue.value=="amount"?"营业总额":"总客户量");
-                      }),
-                    ),
-                    Positioned(
-                        right: 10,
-                        child: Icon(
-                          Icons.arrow_drop_down,
-                          color: Colors.white,
-                        )),
-                  ],
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.only(left: 10, right: 10),
-                height: 24,
-                child: Row(children: [
-                  Image.asset('assets/images/icon_search.png',
-                      width: 12, height: 12),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  GestureDetector(
-                    child:
-                        Obx((){return
-                          Container(
-                            constraints: BoxConstraints(
-                              maxWidth: 80,
-                            ),
-
-                            child: DSText(
-                              data: startTime.substring(0, 10),
-                              style: TextStyle(color: Color(0xff858C96), fontSize: 12),
-                            ),
-                          );}),
-                    onTap: () {
-                      DSDatetimePicker.show(
-                          visibleItemCount: 6,
-                          type: DSDatetimePickerType.date,
-                          onConfirm: (str){
-                            // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
-                            String dateString = str.format(format: "yyyy-MM-dd")+" 00:00:00";
-                            startTime(dateString);
-                            print("startTime"+startTime.toString());
-                            pageIndex = 1;
-                            getDataFromService();
-                          });
-                    },
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  GestureDetector(
-                    child: DSText(
-                      data: "~",
-                      style: TextStyle(color: Color(0xff858C96), fontSize: 12),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  GestureDetector(
-                    child:
-                        Obx((){return
-                          Container(
-                            constraints: BoxConstraints(
-                              maxWidth: 80,
-                            ),
-                            child: DSText(
-                              data: endtTime.substring(0,10),//"2021-01-01",
-                              style: TextStyle(color: Color(0xff858C96), fontSize: 12),
-                            ),
-                          );
-                        }),
-                    onTap: () {
-                      DSDatetimePicker.show(
-                          visibleItemCount: 6,
-                          type: DSDatetimePickerType.date,
-                          onConfirm: (str){//
-
-
-                            //引入import 'package:intl/intl.dart';
-                            // DateTime date = DateTime(2020, 9, 1);
-                            // String dateString = DateFormat("yyyy-MM-dd").format(date).toString();
-                            // print(dateString);//2020-09-01
-                            //
-                            // DateTime date = DateTime.now();
-                            // String dateString = DateFormat("yyyy-MM-dd HH:mm:ss").format(date).toString();
-                            // print(dateString);
-
-                            // String _time = "2020-8-15  16:00:00.00000";//注意格式否则在DateTime.parse()时会报错
-                            // var _strtimes = DateTime.parse(_time );//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
-                            // var _intendtime = _strtimes .millisecondsSinceEpoch;//方法一
-                            // var _intendtime =  DateTime.fromMillisecondsSinceEpoch(_strtimes );//方法二
-
-
-                          // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 23:59:59";
-                          String dateString = str.format(format: "yyyy-MM-dd")+" 23:59:59";
-                          endtTime(dateString);
-                          print("endtTime"+endtTime.toString());
-                          pageIndex = 1;
-                          getDataFromService();
-                    });
-                    },
-                  ),
-                ]),
-                decoration: BoxDecoration(
+                  String userId = "20060";
+                  if (dic.isNotEmpty && dic["userId"] != null) {
+                    userId = dic["userId"] as String;
+                  }
+                  String role = "20060";
+                  if (dic.isNotEmpty && dic["userId"] != null) {
+                    userId = dic["role"] as String;
+                  }
+                  Get.toNamed<dynamic>(SubbranchPageKeys.subbranchSearchPage,
+                      parameters: {
+                        "merchantCode": merchantCode,
+                        "userId": userId,
+                        "role": role
+                      });
+                },
+                child: Container(
+                  // color: Colors.white,
+                  margin: EdgeInsets.only(top: 5),
+                  padding: EdgeInsets.only(left: 10),
+                  width: MediaQuery.of(context).size.width - 32,
+                  height: 32,
+                  decoration: BoxDecoration(
                     color: Colors.white, // 底色
                     border: Border.all(
                       color: const Color(0xfff0f0f0), //边框颜色
                       width: 0.5, //边框宽度
                     ), // 边色与边宽度
-                    borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                    borderRadius: BorderRadius.circular(16), // 圆角也可控件一边圆角大小
                     //borderRadius: BorderRadius.only(
                     //  topRight: Radius.circular(10),
                     // bottomRight: Radius.circular(10)) //单独加某一边圆角
@@ -423,62 +220,275 @@ class SubbranchPage extends GetView<dynamic> {
                     //     spreadRadius: 12, //阴影浓度
                     //   ),
                     // ]
+                  ),
+                  child: Row(
+                    children: [
+                      Image.asset('assets/images/icon_search.png',
+                          width: 16, height: 16),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      const Text("请输入关键字",
+                          style: TextStyle(
+                              color: Color(0xffabb1bb), //设置字体颜色
+                              fontSize: CustomTheme.fontSize12,
+                              fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                              ))
+                    ],
+                  ),
                 ),
               ),
-            ]),
+              SizedBox(
+                height: 5,
+              ),
+              Container(
+                height: 40,
+                width: MediaQuery.of(context).size.width - 20,
+                child: Row(children: [
+                  Container(
+                    width: 100,
+                    child: Stack(
+                      alignment: AlignmentDirectional.centerStart,
+                      children: [
+                        DSPopoverButton(
+                          popoverBuilder: (context) {
+                            void onPress() {}
 
-          ),
-          Obx(() {
-            return Expanded(
-                child: EasyRefresh(
-              onRefresh: () async {
-                pageIndex = 1;
-                getDataFromService();
-              },
-              onLoad: () async {
-                pageIndex = pageIndex + 1;
-                getDataFromService();
-              },
-              child: ListView.separated(
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                // 底色
+                                border: Border.all(
+                                  color: const Color(0xfff0f0f0), //边框颜色
+                                  width: 0.5, //边框宽度
+                                ),
+                                // 边色与边宽度
+                                borderRadius: BorderRadius.circular(12),
+                                // boxShadow: const [
+                                //   BoxShadow(
+                                //     color: Color(0xfff0f0f0), //阴影颜色
+                                //     blurRadius: 2, //阴影范围
+                                //     spreadRadius: 12, //阴影浓度
+                                //   ),
+                                // ]
+                              ),
+                              child: DSPopoverActions(
+                                children: <Widget>[
+                                  DSPopoverAction(
+                                    // icon: Icons.add,
+                                    buttonThemeData: DSButtonThemeData(
+                                        buttonNormalTypeBackgroundColor:
+                                            orderValue.value == "amount"
+                                                ? Colors.white
+                                                : Color(0xfff0f0f0)),
+                                    text: '总营业额',
+                                    onPress: () {
+                                      orderValue("amount");
+                                      pageIndex = 1;
+                                      getDataFromService();
+                                    },
+                                  ),
+                                  DSPopoverAction(
+                                    // icon: Icons.edit,
+                                    buttonThemeData: DSButtonThemeData(
+                                        buttonNormalTypeBackgroundColor:
+                                            orderValue.value == "userCount"
+                                                ? Colors.white
+                                                : Color(0xfff0f0f0)),
+                                    text: '总客户量',
+                                    onPress: () {
+                                      orderValue("userCount");
+                                      pageIndex = 1;
+                                      getDataFromService();
+                                    },
+                                  )
+                                ],
+                              ),
+                            );
+                          },
+                          child: Obx(() {
+                            return DSText(
+                                data: orderValue.value == "amount"
+                                    ? "营业总额"
+                                    : "总客户量");
+                          }),
+                        ),
+                        Positioned(
+                            right: 10,
+                            child: Icon(
+                              Icons.arrow_drop_down,
+                              color: Colors.white,
+                            )),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: EdgeInsets.only(left: 10, right: 10),
+                    height: 24,
+                    child: Row(children: [
+                      Image.asset('assets/images/icon_search.png',
+                          width: 12, height: 12),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      GestureDetector(
+                        child: Obx(() {
+                          return Container(
+                            constraints: BoxConstraints(
+                              maxWidth: 80,
+                            ),
+                            child: DSText(
+                              data: startTime.substring(0, 10),
+                              style: TextStyle(
+                                  color: Color(0xff858C96), fontSize: 12),
+                            ),
+                          );
+                        }),
+                        onTap: () {
+                          DSDatetimePicker.show(
+                              visibleItemCount: 6,
+                              type: DSDatetimePickerType.date,
+                              onConfirm: (str) {
+                                // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
+                                String dateString =
+                                    str.format(format: "yyyy-MM-dd") +
+                                        " 00:00:00";
+                                startTime(dateString);
+                                print("startTime" + startTime.toString());
+                                pageIndex = 1;
+                                getDataFromService();
+                              });
+                        },
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      GestureDetector(
+                        child: DSText(
+                          data: "~",
+                          style:
+                              TextStyle(color: Color(0xff858C96), fontSize: 12),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      GestureDetector(
+                        child: Obx(() {
+                          return Container(
+                            constraints: BoxConstraints(
+                              maxWidth: 80,
+                            ),
+                            child: DSText(
+                              data: endtTime.substring(0, 10), //"2021-01-01",
+                              style: TextStyle(
+                                  color: Color(0xff858C96), fontSize: 12),
+                            ),
+                          );
+                        }),
+                        onTap: () {
+                          DSDatetimePicker.show(
+                              visibleItemCount: 6,
+                              type: DSDatetimePickerType.date,
+                              onConfirm: (str) {
+                                //
 
-                  padding: const EdgeInsets.only(left: 12, right: 12),
-                  itemCount: _subbranchController.subbranchList.length > 0
-                      ? _subbranchController.subbranchList.length
-                      : 0,
-                  separatorBuilder: (context, index) {
-                    return Container(
-                      // color: const Color(0xfff5f5f5),
-                      height: 10,
-                    );
+                                //引入import 'package:intl/intl.dart';
+                                // DateTime date = DateTime(2020, 9, 1);
+                                // String dateString = DateFormat("yyyy-MM-dd").format(date).toString();
+                                // print(dateString);//2020-09-01
+                                //
+                                // DateTime date = DateTime.now();
+                                // String dateString = DateFormat("yyyy-MM-dd HH:mm:ss").format(date).toString();
+                                // print(dateString);
+
+                                // String _time = "2020-8-15  16:00:00.00000";//注意格式否则在DateTime.parse()时会报错
+                                // var _strtimes = DateTime.parse(_time );//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
+                                // var _intendtime = _strtimes .millisecondsSinceEpoch;//方法一
+                                // var _intendtime =  DateTime.fromMillisecondsSinceEpoch(_strtimes );//方法二
+
+                                // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 23:59:59";
+                                String dateString =
+                                    str.format(format: "yyyy-MM-dd") +
+                                        " 23:59:59";
+                                endtTime(dateString);
+                                print("endtTime" + endtTime.toString());
+                                pageIndex = 1;
+                                getDataFromService();
+                              });
+                        },
+                      ),
+                    ]),
+                    decoration: BoxDecoration(
+                      color: Colors.white, // 底色
+                      border: Border.all(
+                        color: const Color(0xfff0f0f0), //边框颜色
+                        width: 0.5, //边框宽度
+                      ), // 边色与边宽度
+                      borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                      //borderRadius: BorderRadius.only(
+                      //  topRight: Radius.circular(10),
+                      // bottomRight: Radius.circular(10)) //单独加某一边圆角
+                      // boxShadow: const [
+                      //   BoxShadow(
+                      //     color: Color(0xfff0f0f0), //阴影颜色
+                      //     blurRadius: 2, //阴影范围
+                      //     spreadRadius: 12, //阴影浓度
+                      //   ),
+                      // ]
+                    ),
+                  ),
+                ]),
+              ),
+              Obx(() {
+                return Expanded(
+                    child: EasyRefresh(
+                  onRefresh: () async {
+                    pageIndex = 1;
+                    getDataFromService();
                   },
-                  itemBuilder: (context, index) {
-                    // /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                    // if (index == list.length - 1 && list.length < 100) {
-                    //   _getMoreData(index);
-                    // }
-
-                    return GestureDetector(
-                      onTap: (){
-
-//                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
-                       Get.toNamed<dynamic>(MemberCardManagerKeys.memberCardListManager);
-
+                  onLoad: () async {
+                    pageIndex = pageIndex + 1;
+                    getDataFromService();
+                  },
+                  child: ListView.separated(
+                      padding: const EdgeInsets.only(left: 12, right: 12),
+                      itemCount: _subbranchController.subbranchList.length > 0
+                          ? _subbranchController.subbranchList.length
+                          : 0,
+                      separatorBuilder: (context, index) {
+                        return Container(
+                          // color: const Color(0xfff5f5f5),
+                          height: 10,
+                        );
                       },
-                      child: SubbranchCell(
-                          cell_index: index,
-                          subbranchModel: _subbranchController
-                                      .subbranchList.length >
-                                  0
-                              ? _subbranchController.subbranchList[index]
-                              : SubbranchListList()),
-                    ); //layoutCell(context,index);
-                  }),
-            ));
-          }),
-        ],
-      ),
-      // ),
-    ));
+                      itemBuilder: (context, index) {
+                        // /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                        // if (index == list.length - 1 && list.length < 100) {
+                        //   _getMoreData(index);
+                        // }
+
+                        return GestureDetector(
+                          onTap: () {
+//                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+                            Get.toNamed<dynamic>(
+                                MemberCardManagerKeys.memberCardListManager);
+                          },
+                          child: SubbranchCell(
+                              cell_index: index,
+                              subbranchModel:
+                                  _subbranchController.subbranchList.length > 0
+                                      ? _subbranchController
+                                          .subbranchList[index]
+                                      : SubbranchListList()),
+                        ); //layoutCell(context,index);
+                      }),
+                ));
+              }),
+            ],
+          ),
+          // ),
+        ));
   }
 
   void onPress() {}

@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+
 ///订单物流
 @GetXRouteGetPage(name: OrderPageKeys.orderLogistics, binding: OrderListBinding)
 class OrderLogistics extends StatelessWidget {

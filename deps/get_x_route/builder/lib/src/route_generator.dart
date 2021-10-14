@@ -349,7 +349,7 @@ class RouteGenerator {
         // ClassName is conflict
         if (routes != null && routes.length > 1) {
           for (final RouteInfo route in routes) {
-            route.prefix = route.className.toLowerCase() + route.name.md5;
+            route.prefix ??= route.className.toLowerCase() + route.name.md5;
           }
         }
       }

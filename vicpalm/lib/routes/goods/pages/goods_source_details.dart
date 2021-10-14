@@ -20,6 +20,9 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_details_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsSourceDetails, binding: GoodsSourceDetailsBinding)
 

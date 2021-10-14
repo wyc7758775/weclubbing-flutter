@@ -17,6 +17,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
 import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 浏览记录
 @GetXRouteGetPage(
     name: UserPageKeys.browseRecordsPage, binding: BrowseRecordsBinding)

@@ -15,6 +15,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_manager_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.businessTeamManager,
