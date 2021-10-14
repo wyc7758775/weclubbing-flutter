@@ -61,6 +61,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response
 import 'package:com_weclubbing_vicpalm/generated/json/overview_user_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/member_list_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/usage_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/usage_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_chat_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
@@ -413,6 +415,20 @@ class JsonConvert<T> {
 				return memberListModelEntityFromJson(data as MemberListModelEntity, json) as T;
 			case MemberListModelList:
 				return memberListModelListFromJson(data as MemberListModelList, json) as T;
+			case UsageInfo:
+				return usageInfoFromJson(data as UsageInfo, json) as T;
+			case UsageInfoList:
+				return usageInfoListFromJson(data as UsageInfoList, json) as T;
+			case UsageInfoListStore:
+				return usageInfoListStoreFromJson(data as UsageInfoListStore, json) as T;
+			case UsageInfoListStoreMerchantCity:
+				return usageInfoListStoreMerchantCityFromJson(data as UsageInfoListStoreMerchantCity, json) as T;
+			case UsageInfoListSkus:
+				return usageInfoListSkusFromJson(data as UsageInfoListSkus, json) as T;
+			case UsageInfoListOrderLogisticsTemple:
+				return usageInfoListOrderLogisticsTempleFromJson(data as UsageInfoListOrderLogisticsTemple, json) as T;
+			case UsageInfoListFileJsonObj:
+				return usageInfoListFileJsonObjFromJson(data as UsageInfoListFileJsonObj, json) as T;
 			case GetImChatListResponseData:
 				return getImChatListResponseDataFromJson(data as GetImChatListResponseData, json) as T;
 			case WbGetMerchantClerkListResponseData:
@@ -1114,6 +1130,20 @@ class JsonConvert<T> {
 				return memberListModelEntityToJson(data as MemberListModelEntity);
 			case MemberListModelList:
 				return memberListModelListToJson(data as MemberListModelList);
+			case UsageInfo:
+				return usageInfoToJson(data as UsageInfo);
+			case UsageInfoList:
+				return usageInfoListToJson(data as UsageInfoList);
+			case UsageInfoListStore:
+				return usageInfoListStoreToJson(data as UsageInfoListStore);
+			case UsageInfoListStoreMerchantCity:
+				return usageInfoListStoreMerchantCityToJson(data as UsageInfoListStoreMerchantCity);
+			case UsageInfoListSkus:
+				return usageInfoListSkusToJson(data as UsageInfoListSkus);
+			case UsageInfoListOrderLogisticsTemple:
+				return usageInfoListOrderLogisticsTempleToJson(data as UsageInfoListOrderLogisticsTemple);
+			case UsageInfoListFileJsonObj:
+				return usageInfoListFileJsonObjToJson(data as UsageInfoListFileJsonObj);
 			case GetImChatListResponseData:
 				return getImChatListResponseDataToJson(data as GetImChatListResponseData);
 			case WbGetMerchantClerkListResponseData:
@@ -1890,6 +1920,27 @@ class JsonConvert<T> {
 		}
 		if(type == (MemberListModelList).toString()){
 			return MemberListModelList().fromJson(json);
+		}
+		if(type == (UsageInfo).toString()){
+			return UsageInfo().fromJson(json);
+		}
+		if(type == (UsageInfoList).toString()){
+			return UsageInfoList().fromJson(json);
+		}
+		if(type == (UsageInfoListStore).toString()){
+			return UsageInfoListStore().fromJson(json);
+		}
+		if(type == (UsageInfoListStoreMerchantCity).toString()){
+			return UsageInfoListStoreMerchantCity().fromJson(json);
+		}
+		if(type == (UsageInfoListSkus).toString()){
+			return UsageInfoListSkus().fromJson(json);
+		}
+		if(type == (UsageInfoListOrderLogisticsTemple).toString()){
+			return UsageInfoListOrderLogisticsTemple().fromJson(json);
+		}
+		if(type == (UsageInfoListFileJsonObj).toString()){
+			return UsageInfoListFileJsonObj().fromJson(json);
 		}
 		if(type == (GetImChatListResponseData).toString()){
 			return GetImChatListResponseData().fromJson(json);
@@ -2940,6 +2991,27 @@ class JsonConvert<T> {
 		}
 		if(<MemberListModelList>[] is M){
 			return data.map<MemberListModelList>((e) => MemberListModelList().fromJson(e)).toList() as M;
+		}
+		if(<UsageInfo>[] is M){
+			return data.map<UsageInfo>((e) => UsageInfo().fromJson(e)).toList() as M;
+		}
+		if(<UsageInfoList>[] is M){
+			return data.map<UsageInfoList>((e) => UsageInfoList().fromJson(e)).toList() as M;
+		}
+		if(<UsageInfoListStore>[] is M){
+			return data.map<UsageInfoListStore>((e) => UsageInfoListStore().fromJson(e)).toList() as M;
+		}
+		if(<UsageInfoListStoreMerchantCity>[] is M){
+			return data.map<UsageInfoListStoreMerchantCity>((e) => UsageInfoListStoreMerchantCity().fromJson(e)).toList() as M;
+		}
+		if(<UsageInfoListSkus>[] is M){
+			return data.map<UsageInfoListSkus>((e) => UsageInfoListSkus().fromJson(e)).toList() as M;
+		}
+		if(<UsageInfoListOrderLogisticsTemple>[] is M){
+			return data.map<UsageInfoListOrderLogisticsTemple>((e) => UsageInfoListOrderLogisticsTemple().fromJson(e)).toList() as M;
+		}
+		if(<UsageInfoListFileJsonObj>[] is M){
+			return data.map<UsageInfoListFileJsonObj>((e) => UsageInfoListFileJsonObj().fromJson(e)).toList() as M;
 		}
 		if(<GetImChatListResponseData>[] is M){
 			return data.map<GetImChatListResponseData>((e) => GetImChatListResponseData().fromJson(e)).toList() as M;

@@ -160,7 +160,7 @@ class _FestivalPageState extends State<FestivalPage>
       child: widget.item?.headimg != null
           ? ClipRRect(
               borderRadius: BorderRadius.circular(100),
-              child: Image.network(
+              child: DSImage.network(
                 widget.item?.headimg ?? "",
                 width: 80,
                 height: 80,
@@ -522,7 +522,7 @@ class _FestivalPageState extends State<FestivalPage>
   /// 大背景图片
   Widget bigBgView() {
     return widget.item?.bgskinUrl != null
-        ? Image.network(
+        ? DSImage.network(
             widget.item?.bgskinUrl ?? "",
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
@@ -547,7 +547,7 @@ class _FestivalPageState extends State<FestivalPage>
                 child: Stack(
                   children: [
                     if (widget.item?.boxUrl != null)
-                      Image.network(
+                      DSImage.network(
                         widget.item?.boxUrl ?? "",
                         fit: BoxFit.contain,
                         width: MediaQuery.of(context).size.width,
@@ -593,8 +593,9 @@ class _FestivalPageState extends State<FestivalPage>
                               ),
                             ],
                           ),
-                          Image.network(
-                            widget.item?.imgUrl ?? CardCommon.imgUrlTwo,
+                          DSImage.network(
+                            widget.item?.imgUrl ?? "",
+                            // widget.item?.imgUrl ?? CardCommon.imgUrlTwo,
                             width: MediaQuery.of(context).size.width - 200,
                             height: MediaQuery.of(context).size.width - 200,
                             fit: BoxFit.fill,
@@ -648,7 +649,7 @@ class _FestivalPageState extends State<FestivalPage>
                 child: Stack(
                   children: [
                     if (widget.item?.boxUrl != null)
-                      Image.network(
+                      DSImage.network(
                         widget.item?.boxUrl ?? "",
                         fit: BoxFit.contain,
                         width: MediaQuery.of(context).size.width,

@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/placard_part_cont
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -87,22 +88,47 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
           //     }).toList(),
           //   ),
           // ),
-          AliyunOssUploader(
-            controller: _editCardController.controller[1],
-            props: DSUploaderProps(
-              // gutter: 0,
-              columnNum: 3,
-              showUploadWhenMaxCount: false,
-              value: [],
-              maxCount: 6,
-              uploadWidget: imageOrVideoPlaceholderView(),
-              gridThemeData: const DSGridThemeData(
-                itemHeight: 100,
-                itemContentSpacer: 10,
-              ),
+          // AliyunOssUploader(
+          //   controller: _editCardController.controller[1],
+          //   props: DSUploaderProps(
+          //     // gutter: 0,
+          //     columnNum: 3,
+          //     showUploadWhenMaxCount: false,
+          //     value: [],
+          //     maxCount: 6,
+          //     uploadWidget: imageOrVideoPlaceholderView(),
+          //     gridThemeData: const DSGridThemeData(
+          //       itemHeight: 100,
+          //       itemContentSpacer: 10,
+          //     ),
+          //   ),
+          //   onRemove: (value, item) {},
+          //   onChangeItem: (value, index) {},
+          // ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              vertical: 10,
             ),
-            onRemove: (value, item) {},
-            onChangeItem: (value, index) {},
+            child: DSFilePicker(
+              fileType: FileType.image,
+              cellWidth: 100,
+              max: 6,
+              addBuilder: (BuildContext context, Size size, Function action) {
+                return DSTouchable(
+                  onPress: () {
+                    action();
+                  },
+                  child: imageOrVideoPlaceholderView(),
+                );
+              },
+              fileList: _editCardController.albumUrlList.isEmpty
+                  ? []
+                  : _editCardController.albumUrlList,
+              callBack: (value) {
+                // _editCardController.albumUrlList = value;
+                // print('print 19:45: ${value}');
+              },
+            ),
           ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
