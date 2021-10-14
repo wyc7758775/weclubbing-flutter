@@ -67,9 +67,8 @@ class DSLoader extends StatefulWidget {
     this.emptyWidget,
     required this.builder,
     // this.eventBuilder,
-  })
-      :
-  // assert(builder != null || eventBuilder != null),
+  })  :
+        // assert(builder != null || eventBuilder != null),
         isRefresher = false,
         refreshController = null,
         scrollController = null,
@@ -125,7 +124,7 @@ class DSLoader extends StatefulWidget {
     this.bottomBouncing = true,
     this.canRefreshWhenNotDone = false,
   }) :
-  // assert(builder != null || eventBuilder != null),
+        // assert(builder != null || eventBuilder != null),
         super(key: key);
 
   /// 控制器
@@ -252,85 +251,84 @@ class _DSLoaderState extends State<DSLoader> {
       stream: _controller?.streamEvent,
       initialData: widget.initialEvent ?? const DSLoaderEvent.initState(),
       builder: (context, snapshot) {
-        _lastEvent = snapshot.data ?? const DSLoaderEvent.initState();
+        _lastEvent = snapshot.data ??
+            widget.initialEvent ??
+            const DSLoaderEvent.initState();
         // if (widget.eventBuilder != null) {
         //   return widget.eventBuilder!(
         //     context,
         //     snapshot.hasData ? snapshot.data! : const DSLoaderEvent.error(),
         //   );
         // }
-        if (snapshot.hasData) {
-          final _data = snapshot.data!;
-          late Widget _widget;
-          bool _done = false;
-          switch (_data.state) {
-            case DSLoaderState.initState:
-            case DSLoaderState.loading:
-              if (_isInitState) {
-                _reset();
-              }
-              _widget = widget.loadingWidget ?? const DSLoaderWidget.loading();
-              break;
-            case DSLoaderState.offline:
-              _widget = widget.offlineWidget ??
-                  DSLoaderWidget.offline(onReload: _reset);
-              break;
-            case DSLoaderState.error:
-              _widget = widget.errorWidget ??
-                  DSLoaderWidget.error(text: _data.message, onReload: _reset);
-              break;
-            case DSLoaderState.empty:
-              _widget =
-                  widget.emptyWidget ?? DSLoaderWidget.empty(onReload: _reset);
-              break;
-            case DSLoaderState.done:
-              _done = true;
-              _widget = widget.builder!(context);
-              break;
-          }
-          if (widget.isRefresher) {
-            if (_done) {
-              return DSRefresher(
-                controller: widget.refreshController,
-                scrollController: widget.scrollController,
-                taskIndependence: widget.taskIndependence,
-                header: widget.refresherHeader ?? _defaultHeader,
-                headerIndex: widget.headerIndex,
-                footer: widget.refresherFooter ?? _defaultFooter,
-                firstRefresh: false,
-                firstRefreshWidget: null,
-                emptyWidget: null,
-                topBouncing: widget.topBouncing,
-                bottomBouncing: widget.bottomBouncing,
-                onRefresh: widget.onRefresh,
-                onLoad: widget.onLoad,
-                child: _widget,
-              );
+        final _data = snapshot.data ?? _lastEvent;
+        late Widget _widget;
+        bool _done = false;
+        switch (_data.state) {
+          case DSLoaderState.initState:
+          case DSLoaderState.loading:
+            if (_isInitState) {
+              _reset();
             }
-            return DSRefresher.custom(
+            _widget = widget.loadingWidget ?? const DSLoaderWidget.loading();
+            break;
+          case DSLoaderState.offline:
+            _widget = widget.offlineWidget ??
+                DSLoaderWidget.offline(onReload: _reset);
+            break;
+          case DSLoaderState.error:
+            _widget = widget.errorWidget ??
+                DSLoaderWidget.error(text: _data.message, onReload: _reset);
+            break;
+          case DSLoaderState.empty:
+            _widget =
+                widget.emptyWidget ?? DSLoaderWidget.empty(onReload: _reset);
+            break;
+          case DSLoaderState.done:
+            _done = true;
+            _widget = widget.builder!(context);
+            break;
+        }
+        if (widget.isRefresher) {
+          if (_done) {
+            return DSRefresher(
               controller: widget.refreshController,
               scrollController: widget.scrollController,
               taskIndependence: widget.taskIndependence,
-              header: widget.canRefreshWhenNotDone
-                  ? (widget.refresherHeader ?? _defaultHeader)
-                  : null,
+              header: widget.refresherHeader ?? _defaultHeader,
               headerIndex: widget.headerIndex,
               footer: widget.refresherFooter ?? _defaultFooter,
               firstRefresh: false,
               firstRefreshWidget: null,
               emptyWidget: null,
-              topBouncing: widget.canRefreshWhenNotDone,
-              bottomBouncing: false,
-              onRefresh: widget.canRefreshWhenNotDone ? _refresh : null,
-              onLoad: null,
-              slivers: [
-                _DSLoaderSliverWidget(child: _widget),
-              ],
+              topBouncing: widget.topBouncing,
+              bottomBouncing: widget.bottomBouncing,
+              onRefresh: widget.onRefresh,
+              onLoad: widget.onLoad,
+              child: _widget,
             );
           }
-          return _widget;
+          return DSRefresher.custom(
+            controller: widget.refreshController,
+            scrollController: widget.scrollController,
+            taskIndependence: widget.taskIndependence,
+            header: widget.canRefreshWhenNotDone
+                ? (widget.refresherHeader ?? _defaultHeader)
+                : null,
+            headerIndex: widget.headerIndex,
+            footer: widget.refresherFooter ?? _defaultFooter,
+            firstRefresh: false,
+            firstRefreshWidget: null,
+            emptyWidget: null,
+            topBouncing: widget.canRefreshWhenNotDone,
+            bottomBouncing: false,
+            onRefresh: widget.canRefreshWhenNotDone ? _refresh : null,
+            onLoad: null,
+            slivers: [
+              _DSLoaderSliverWidget(child: _widget),
+            ],
+          );
         }
-        return DSLoaderWidget.error(onReload: _reset);
+        return _widget;
       },
     );
   }
@@ -355,16 +353,16 @@ class _DSLoaderState extends State<DSLoader> {
     }
     _connectivitySubscription ??=
         _connectivity.onConnectivityChanged.listen((result) async {
-          // 离线时，重新联网自动加载
-          final _shouldReset = widget.autoRequestWhenReconnect &&
-              !_isConnectivity &&
-              _isInitState &&
-              _lastEvent.state == DSLoaderState.offline;
-          _connectivityResult = result;
-          if (_shouldReset) {
-            _reset();
-          }
-        });
+      // 离线时，重新联网自动加载
+      final _shouldReset = widget.autoRequestWhenReconnect &&
+          !_isConnectivity &&
+          _isInitState &&
+          _lastEvent.state == DSLoaderState.offline;
+      _connectivityResult = result;
+      if (_shouldReset) {
+        _reset();
+      }
+    });
   }
 
   Future<void> _request() async {
@@ -372,7 +370,7 @@ class _DSLoaderState extends State<DSLoader> {
       await _controller?.done();
       return;
     }
-    final _event = await widget.request!.call();
+    final _event = await widget.request!();
     if (widget.isRefresher && _isRefreshing) {
       Future<void>.delayed(const Duration(milliseconds: 1250)).then((_) {
         _controller?.setEvent(event: _event);
