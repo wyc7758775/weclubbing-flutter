@@ -1,14 +1,41 @@
 # 相关模块 template 模板
+
 ### 模块以路由为界限分割，统一结构，通过注解及 [getx](https://github.com/jonataslaw/getx/blob/master/README.zh-cn.md) 完全解耦
 
 # 模块说明
+
 ### 路由(Pages)、状态(Controllers)、依赖（Bindings）管理请参考 [getx](https://github.com/jonataslaw/getx/blob/master/README.zh-cn.md)
+
 ### 通过注解的形式，将路由、状态、依赖串联，如
+
 ```dart
-@GetXRouteGetPage(name: TemplatePageKeys.template, binding: TemplateBinding)
+import '../routes/template/constants/page_keys.dart';
+import '../routes/template/bindings/bindings.dart';
+import '../routes/template/middlewares/middlewares.dart';
+
+export '../routes/template/constants/page_keys.dart';
+export '../routes/template/bindings/bindings.dart';
+export '../routes/template/middlewares/middlewares.dart';
+
+@GetXRouteGetPage(
+  name: TemplatePageKeys.template,
+  binding: TemplateBinding,
+  middlewares: [
+    someMiddleware,
+  ],
+)
+```
+
+### 生成路由
+```shell
+x@x vicpalm % sh bin/build-get-x-routes.sh
+or
+x@x vicpalm % pub global activate -s path ../deps/get_x_route/builder
+x@x vicpalm % get_x_route -o commons/get_x_routes -r commons/get_x_routes
 ```
 
 # 结构
+
 ```shell
 .
 ├── README.md # 说明
@@ -34,4 +61,5 @@
 ```
 
 # 参考
+
 1、路由，mvvm状态管理，依赖管理等，参考[getx](https://github.com/jonataslaw/getx/blob/master/README.zh-cn.md)

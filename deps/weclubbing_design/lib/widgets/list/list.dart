@@ -902,7 +902,12 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   Future<DSLoaderEvent> _request() async {
     await _refresh();
-    return const DSLoaderEvent.done();
+    if (_itemCount > 0) {
+      return const DSLoaderEvent.done();
+    }
+    else {
+      return const DSLoaderEvent.empty();
+    }
   }
 
   Future<void> _refresh() async => requestNetwork(1);

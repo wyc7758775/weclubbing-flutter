@@ -236,8 +236,7 @@ class _DSLoaderState extends State<DSLoader> {
     if (oldWidget.controller != widget.controller) {
       _dispose();
       _connectivityResult = ConnectivityResult.none;
-      _isInitState = false;
-      _initState();
+      _reset();
     }
   }
 
@@ -269,8 +268,6 @@ class _DSLoaderState extends State<DSLoader> {
             case DSLoaderState.loading:
               if (_isInitState) {
                 _reset();
-              } else {
-                _isInitState = true;
               }
               _widget = widget.loadingWidget ?? const DSLoaderWidget.loading();
               break;
