@@ -44,25 +44,6 @@ class ProjectDetails extends StatelessWidget {
               ],
             ),
           ),
-          // Container(
-          //   //  color: Colors.amberAccent,
-          //   margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-          //   child: Row(
-          //     children: [
-          //       const Text(
-          //         "状态 ",
-          //         style: TextStyle(color: Colors.black26, fontSize: 14),
-          //       ),
-          //       Container(
-          //         margin: const EdgeInsets.only(left: 12),
-          //         child: Text(
-          //           "在售",
-          //           style: TextStyle(fontSize: 14),
-          //         ),
-          //       ),
-          //     ],
-          //   ),
-          // ),
           text(title: '状态', content: '在售'),
           Container(
             // color: Colors.amberAccent,
@@ -77,7 +58,7 @@ class ProjectDetails extends StatelessWidget {
                   margin: const EdgeInsets.only(left: 12),
                   child: Text(
                     "住宅",
-                    style: TextStyle(fontSize: 14),
+                    style: _titleStyle,
                   ),
                 ),
                 Container(
@@ -99,28 +80,8 @@ class ProjectDetails extends StatelessWidget {
               ],
             ),
           ),
+          text(title: '户型', content: '2/3/4室'),
           Container(
-            // color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "户型 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "2/3/4室",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //height: 34,
-            // color: Colors.amberAccent,
             margin: const EdgeInsets.fromLTRB(16, 16, 0, 0),
             child: Row(
               children: [
@@ -133,7 +94,6 @@ class ProjectDetails extends StatelessWidget {
                     child: const Icon(
                       Icons.approval,
                       size: 14,
-                      //color: Colors.black26,
                     )),
                 Expanded(
                   child: Container(
@@ -163,7 +123,6 @@ class ProjectDetails extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            //   color: Colors.amberAccent,
             margin: const EdgeInsets.fromLTRB(16, 18, 0, 0),
             child: Row(
               children: [
@@ -174,83 +133,10 @@ class ProjectDetails extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "参考报价 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "住宅最低1100元/㎡",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "楼盘总价 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "住宅总价96万元/套起",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            height: 16,
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "在售户型 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "3室户型，4室户型，5室户型",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "售楼地址 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "那红大道与合浦路交汇处",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          text(title: '参考报价', content: '住宅最低1100元/㎡'),
+          text(title: '楼盘总价', content: '住宅总价96万元/套起'),
+          text(title: '在售户型', content: '3室户型，4室户型，5室户型'),
+          text(title: '售楼地址', content: '那红大道与合浦路交汇处'),
         ],
       ),
     );
@@ -277,140 +163,13 @@ class ProjectDetails extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "建筑类型 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "高层住宅",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "产权年限 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "住宅70年",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            height: 16,
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "装修标准 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "带精装",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "开  发  商 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "南宁市万安房地产有限公司",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "容  积  率 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "住宅：4",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "绿  化  率 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "35%",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "规划用户 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "1672户",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          text(title: '建筑类型', content: '高层住宅'),
+          text(title: '产权年限', content: '住宅70年'),
+          text(title: '装修标准', content: '带精装'),
+          text(title: '开  发  商', content: '南宁市万安房地产有限公司'),
+          text(title: '容  积  率', content: '住宅：4'),
+          text(title: '绿  化  率', content: '35%'),
+          text(title: '规划用户', content: '1672户'),
         ],
       ),
     );
@@ -428,7 +187,7 @@ class ProjectDetails extends StatelessWidget {
             style: const TextStyle(color: Colors.black26, fontSize: 14),
           ),
           Container(
-            margin: const EdgeInsets.only(left: 12),
+            margin: const EdgeInsets.only(left: 16),
             child: Text(
               content,
               style: _titleStyle,

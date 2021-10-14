@@ -1,14 +1,14 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:flutter/material.dart';
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.promoter)
+//@GetXRouteGetPage(name: UserPageKeys.promoter)
 
 /// 户型详情
 class DoorModelDetails extends StatelessWidget {
   ///
   const DoorModelDetails({Key? key}) : super(key: key);
+
+  TextStyle get _titleStyle => const TextStyle(fontSize: 14);
 
   @override
   Widget build(BuildContext context) {
@@ -113,44 +113,8 @@ class DoorModelDetails extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            // color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "户型分布 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "12#、7#",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            // color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "首付比例 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 12),
-                  child: Text(
-                    "3成60万、月供6000元",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          text(title: '户型分布', content: '12#、7#'),
+          text(title: '首付比例', content: '3成60万、月供6000元'),
         ],
       ),
     );
@@ -177,81 +141,31 @@ class DoorModelDetails extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "装修类型 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "极简精装",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
+          text(title: '装修类型', content: '极简精装'),
+          text(title: '家  具  比', content: '附带60%日常家具'),
+          text(title: '隔  墙  率', content: '3面可拆新隔墙'),
+          text(title: '施  工  队', content: '镜美天合室内装修公司'),
+        ],
+      ),
+    );
+  }
+
+  ///
+  Widget text({required String title, required String content}) {
+    return Container(
+      //  color: Colors.amberAccent,
+      margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
+      child: Row(
+        children: [
+          Text(
+            title,
+            style: const TextStyle(color: Colors.black26, fontSize: 14),
           ),
           Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "家  具  比 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "附带60%日常家具",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            height: 16,
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "隔  墙  率 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "3面可拆新隔墙",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            //  color: Colors.amberAccent,
-            margin: const EdgeInsets.fromLTRB(16, 12, 0, 0),
-            child: Row(
-              children: [
-                const Text(
-                  "施  工  队 ",
-                  style: TextStyle(color: Colors.black26, fontSize: 14),
-                ),
-                Container(
-                  margin: EdgeInsets.only(left: 12),
-                  child: Text(
-                    "镜美天合室内装修公司",
-                    style: TextStyle(fontSize: 14),
-                  ),
-                ),
-              ],
+            margin: const EdgeInsets.only(left: 16),
+            child: Text(
+              content,
+              style: _titleStyle,
             ),
           ),
         ],

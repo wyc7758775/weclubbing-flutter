@@ -24,7 +24,6 @@ class MoreProjects extends StatelessWidget {
       appBarColor: DSColors.white,
       titleStyle: TextStyle(fontSize: 16, color: DSColors.black),
       leadingColor: DSColors.black,
-      // backgroundColor: Color.fromARGB(100, 246, 246, 246),
       body: Column(
         children: [
           Center(
