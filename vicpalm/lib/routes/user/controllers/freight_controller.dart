@@ -214,7 +214,13 @@ class FreightController extends GetxController
   ///
   /// * [void] - 如果为null则返回空的实体
   ///
-  Future<void> getUsagePage({required String logistictempCode}) async {
-    getUsage(logistictempCode: logistictempCode);
+  Future<void> getUsagePage(
+      {required String logistictempCode,
+      int? pageLimit,
+      int? pageIndex}) async {
+    getUsage(
+        logistictempCode: logistictempCode,
+        pageIndex: pageIndex,
+        pageLimit: pageLimit);
   }
 }
