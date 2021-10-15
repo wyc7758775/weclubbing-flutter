@@ -86,9 +86,9 @@ class _FestivalPartPageState extends State<FestivalPartPage> {
                 type: DSFieldType.area,
                 maxLength: 40,
                 showMax: true,
-                value: _festivalPartController.bless,
+                value: _editCardController.blessing,
                 change: (value) {
-                  _festivalPartController.bless = value;
+                  _editCardController.blessing = value;
                 },
               ),
             ),

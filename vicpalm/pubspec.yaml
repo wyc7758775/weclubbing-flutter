@@ -89,6 +89,8 @@ dependencies:
 #    path: ./wtbase
 #  临时添加,将中文转为拼音
   lpinyin: ^2.0.2
+#  虚线组件
+  dash_painter: ^1.0.2
 description: com.weclubbing.vicpalm
 dev_dependencies:
   build_runner: ^1.10.13

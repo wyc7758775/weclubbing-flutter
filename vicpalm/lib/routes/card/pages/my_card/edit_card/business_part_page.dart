@@ -68,6 +68,9 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             onProgress: (String uploadId, int done, int total) {},
             onSuccess: (String uploadId, String url, String objectKey) {
               _editCardController.voiceUrl = url;
+              _editCardController.voiceLength = data.audioTimeLength != null
+                  ? data.audioTimeLength!.toStringAsFixed(1)
+                  : "";
               // _voiceUrl(url);
             },
             onCreate: (String uploadId) {},
@@ -79,6 +82,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
         // _businessPartController.filePath = data.path!;
         _businessPartController.fileData = data;
         _editCardController.voiceResources = data;
+        // print('print 20:18: ${data.audioTimeLength!.toStringAsFixed(2)}');
         // print("onStop  时长 " + data.audioTimeLength.toString());
       } else if (data.msg == "onStart") {
         print("onStart --");
@@ -169,7 +173,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             return Row(
               children: [
                 if (_editCardController.avatar.isNotEmpty)
-                  Image.network(
+                  DSImage.network(
                     _editCardController.avatar,
                     width: 50,
                     height: 50,
@@ -220,19 +224,20 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                                     isPlays: _businessPartController.isPlay,
                                     size: const Size(15, 15),
                                   ),
-                                  // DSText(
-                                  //   data: "${_editCardController.voiceUrl}",
+                                  // Text(
+                                  //    "${_editCardController.voiceUrl}",
                                   // ),
                                   Padding(
                                     padding: const EdgeInsets.only(left: 5),
-                                    child: DSText(
-                                      data: _editCardController
-                                              .voiceUrl.isNotEmpty
-                                          ? '网络链接'
-                                          : _businessPartController
-                                              .fileData.audioTimeLength!
-                                              .toStringAsFixed(1),
-                                    ),
+                                    child:
+                                        Text(_editCardController.voiceLength),
+                                    // child: Text(
+                                    //   _editCardController.voiceUrl.isNotEmpty
+                                    //       ? _editCardController.voiceLength
+                                    //       : _businessPartController
+                                    //           .fileData.audioTimeLength!
+                                    //           .toStringAsFixed(1),
+                                    // ),
                                   ),
                                 ],
                               ),
@@ -246,8 +251,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                           _editCardController.voiceResources = RecordResponse();
                           _editCardController.voiceUrl = "";
                         },
-                        child: DSText(
-                          data: "重新录音",
+                        child: Text(
+                          "重新录音",
                           style: TextStyle(
                             color: DSColors.blue,
                           ),
@@ -356,8 +361,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                           const SizedBox(
                             width: 10,
                           ),
-                          DSText(
-                            data: "按住说话",
+                          Text(
+                            "按住说话",
                             style: TextStyle(
                               color: DSColors.color_9E,
                             ),
@@ -429,7 +434,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           TitleView(
             text: "视频介绍",
           ),
-          const DSText(data: "视频长度不能小于5秒或者大于5分钟"),
+          const Text("视频长度不能小于5秒或者大于5分钟"),
           // Padding(
           //   padding: const EdgeInsets.symmetric(
           //     vertical: 10,
@@ -515,6 +520,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                     ? []
                     : [_editCardController.videoUrl],
                 callBack: (value) {
+                  _editCardController.videoUploadList = value;
                   // _editCardController.videoUrl = value[0];
                 },
               ),
@@ -569,8 +575,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           const SizedBox(
             height: 5,
           ),
-          DSText(
-            data: type == "image" ? "图片" : "视频",
+          Text(
+            type == "image" ? "图片" : "视频",
             style: const TextStyle(
               color: Colors.blue,
             ),
@@ -737,7 +743,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           TitleView(
             text: "图片相册",
           ),
-          const DSText(data: "图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
+          const Text("图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
           // Container(
           //   padding: const EdgeInsets.symmetric(
           //     vertical: 10,
@@ -799,8 +805,9 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                   ? []
                   : _editCardController.albumUrlList,
               callBack: (value) {
+                _editCardController.albumUrlUploadList = value;
                 // _editCardController.albumUrlList = value;
-                print('print 19:45: ${value}');
+                // print('print 19:45: ${value}');
               },
             ),
           )

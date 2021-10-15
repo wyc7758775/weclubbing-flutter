@@ -77,6 +77,21 @@ class EditCardPage extends GetView<EditCardController> {
     );
   }
 
+  /// 处理头像右边文字显示问题
+  String handleAvatarShow() {
+    String text = "(可替换)";
+    if (_editCardController.avatarUploadInfo.state == 1) {
+      text =
+          "(上传进度: ${_editCardController.avatarUploadInfo.progress!.toStringAsFixed(1)} %)";
+    } else if (_editCardController.avatarUploadInfo.state == 2) {
+      text = "(上传失败, 将使用原旧头像)";
+    } else {
+      text = "(可替换)";
+    }
+
+    return text;
+  }
+
   /// 基础信息
   Widget basicInfoView() {
     return Padding(
@@ -193,7 +208,7 @@ class EditCardPage extends GetView<EditCardController> {
                               padding: const EdgeInsets.only(
                                 left: 20,
                               ),
-                              child: Image.network(
+                              child: DSImage.network(
                                 _editCardController.avatar,
                                 width: 30,
                                 height: 30,
@@ -220,14 +235,16 @@ class EditCardPage extends GetView<EditCardController> {
                 //   onRemove: (value, item) {},
                 //   onChangeItem: (value, index) {},
                 // ),
-                const Padding(
-                  padding: EdgeInsets.only(left: 10),
-                  child: Text(
-                    "(可替换)",
-                    style: TextStyle(
-                      color: Colors.grey,
-                    ),
-                  ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Obx(() {
+                    return Text(
+                      handleAvatarShow(),
+                      style: const TextStyle(
+                        color: Colors.grey,
+                      ),
+                    );
+                  }),
                 ),
               ],
             ),
@@ -241,15 +258,46 @@ class EditCardPage extends GetView<EditCardController> {
                   _editCardController.name = text;
                 }),
           ),
-          Obx(
-            () => basicInfoItemView(
-                title: "职位",
-                hint: "请输入职位",
-                value: _editCardController.position,
-                onChange: (text) {
-                  _editCardController.position = text;
-                }),
+          Container(
+            decoration: const BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: Colors.grey,
+                ),
+              ),
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 80,
+                  child: Text(
+                    "职位",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      color: DSColors.black,
+                    ),
+                  ),
+                ),
+                Container(
+                  height: 40,
+                  alignment: Alignment.center,
+                  child: Obx(() {
+                    return Text(_editCardController.position);
+                  }),
+                ),
+              ],
+            ),
           ),
+          // Obx(
+          //   () => basicInfoItemView(
+          //       title: "职位",
+          //       hint: "请输入职位",
+          //       value: _editCardController.position,
+          //       onChange: (text) {
+          //         _editCardController.position = text;
+          //       }),
+          // ),
           Obx(
             () => basicInfoItemView(
                 title: "手机号码",
@@ -304,9 +352,12 @@ class EditCardPage extends GetView<EditCardController> {
             Expanded(
               child: GestureDetector(
                 onTap: () async {
-                  await _editCardController.handleData();
-                  Get.back<dynamic>();
-                  Get.back<dynamic>(result: "refresh");
+                  _editCardController.handleData().then((value) {
+                    if (value) {
+                      Get.back<dynamic>();
+                      Get.back<dynamic>(result: "refresh");
+                    }
+                  });
                 },
                 child: Container(
                   height: 40,
@@ -370,9 +421,12 @@ class EditCardPage extends GetView<EditCardController> {
             text: "保存并预览",
             mainAxisSize: MainAxisSize.max,
             onPress: () async {
-              await _editCardController.handleData();
-              Get.back<dynamic>();
-              Get.back<dynamic>(result: "refresh");
+              _editCardController.handleData().then((value) {
+                if (value) {
+                  Get.back<dynamic>();
+                  Get.back<dynamic>(result: "refresh");
+                }
+              });
             },
           ),
         ),
