@@ -10,6 +10,9 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/delegate_manage_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+
 /// 货源代理编辑
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.goodsSourceEditDetails,

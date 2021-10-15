@@ -11,6 +11,9 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 企业展示
 @GetXRouteGetPage(
     name: UserPageKeys.merchantNewsList, binding: MerchantNewsBinding)

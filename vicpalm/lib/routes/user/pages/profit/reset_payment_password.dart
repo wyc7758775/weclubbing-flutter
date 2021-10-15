@@ -10,6 +10,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 重置支付密码
 @GetXRouteGetPage(
     name: UserPageKeys.resetPaymentPassword, binding: ProfitBinding)

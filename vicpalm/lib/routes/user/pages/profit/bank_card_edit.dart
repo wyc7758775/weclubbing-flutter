@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 编辑银行卡
 @GetXRouteGetPage(name: UserPageKeys.editBankCard, binding: BankCardBinding)
 class BankCardEdit extends StatefulWidget {

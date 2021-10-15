@@ -27,6 +27,9 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: CompanyPageKeys.companyDetailsPage, binding: CompanyBinding)
 

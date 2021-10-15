@@ -7,6 +7,8 @@ import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+
 /// 简单浏览器属性
 class SimpleWebviewProps {
   /// 构造

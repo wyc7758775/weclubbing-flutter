@@ -22,6 +22,9 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/7/23 11:01
 /// 说明: 贺卡名片
 @GetXRouteGetPage(

@@ -19,6 +19,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/7/30 15:13
 /// 说明: 视频名片
 @GetXRouteGetPage(name: CardPageKeys.video, binding: AllDetailsBinding)

@@ -12,8 +12,11 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/instruction_manual_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.instructionManual, binding: InstructionManualBinding)
+@GetXRouteGetPage(
+    name: SettingPageKeys.instructionManual, binding: InstructionManualBinding)
 class InstructionManualPage extends GetView<dynamic> {
   /// 设置控制器
   final _authenticCenterController = Get.find<InstructionManualController>();
@@ -24,7 +27,6 @@ class InstructionManualPage extends GetView<dynamic> {
     '使用协议',
     '关于我们',
     '账户注销',
-
   ];
 
   void _getMoreData(int index) {
@@ -40,14 +42,13 @@ class InstructionManualPage extends GetView<dynamic> {
   }
 
   void tapAction(int index, BuildContext context) {
-
     print(index);
 
     if (index == 0) {
       Get.toNamed<dynamic>(SettingPageKeys.applyAgreement);
     } else if (index == 1) {
       Get.toNamed<dynamic>(SettingPageKeys.aboutUs);
-    }else {
+    } else {
       Get.toNamed<dynamic>(SettingPageKeys.accountCancel);
     }
   }
@@ -57,12 +58,13 @@ class InstructionManualPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffF5F5F5),
-      appBar:const  DSNavBar(title: Text("使用手册",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("使用手册",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("使用手册",
       //       style: TextStyle(
@@ -81,15 +83,14 @@ class InstructionManualPage extends GetView<dynamic> {
       // ),
 
       body:
-      // Center(
-      //   child:
-      Column(
+          // Center(
+          //   child:
+          Column(
         children: [
-
           Expanded(
-            // padding:EdgeInsets.only(top: 0) ,
-            // width: MediaQuery.of(context).size.width,
-            // height: 46*10,
+              // padding:EdgeInsets.only(top: 0) ,
+              // width: MediaQuery.of(context).size.width,
+              // height: 46*10,
               child: ListView.separated(
                   padding: EdgeInsets.only(top: 10),
                   itemCount: list.length,
@@ -111,26 +112,29 @@ class InstructionManualPage extends GetView<dynamic> {
                         color: Colors.white,
                         height: 48,
                         child: Padding(
-                          padding:
-                          const EdgeInsets.only(left: 12, right: 12),
+                          padding: const EdgeInsets.only(left: 12, right: 12),
                           child: Row(
-                            mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-
                               Container(
                                 color: Colors.white,
-                                width: MediaQuery.of(context).size.width-24-40,
+                                width:
+                                    MediaQuery.of(context).size.width - 24 - 40,
                                 child: Row(
-                                  mainAxisAlignment:MainAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     Container(
-                                      width: MediaQuery.of(context).size.width-24-40-50,
+                                      width: MediaQuery.of(context).size.width -
+                                          24 -
+                                          40 -
+                                          50,
                                       child: Text(list[index].toString(),
                                           style: const TextStyle(
                                             color: Colors.black, //设置字体颜色
                                             fontSize: 14, //设置字体大小
                                           )),
-                                    )],
+                                    )
+                                  ],
                                 ),
                               ),
                               const Icon(
@@ -138,7 +142,7 @@ class InstructionManualPage extends GetView<dynamic> {
                                 color: Color(0xffCDCDCD),
                                 size: 12.0,
                                 semanticLabel:
-                                'Text to announce in accessibility modes',
+                                    'Text to announce in accessibility modes',
                               ),
                             ],
                           ),
@@ -147,7 +151,6 @@ class InstructionManualPage extends GetView<dynamic> {
                     );
                     //Text("${index}");
                   })),
-
         ],
       ),
       // ),

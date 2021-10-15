@@ -25,40 +25,28 @@ class OrderListContent extends StatefulWidget {
 
 class _OrderListContentState extends State<OrderListContent>
     with AutomaticKeepAliveClientMixin {
-  final _orderController = Get.put(OrderController());
+  final _orderController = Get.find<OrderController>();
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return SizeCacheWidget(
-        child: DSList<OrderInfoEntity>.list(
+    return DSList<OrderInfoEntity>.list(
       // listController: _goodsManageController.shelfGoodsListController,
       padding: EdgeInsets.symmetric(
-          horizontal: DSCommonStyles.spacingSm,
-          vertical: DSCommonStyles.spacingSm),
-      frameRendering: false,
-      cacheable: false,
-      requestNetworkData: (int index) =>
-          _orderController.getOrderList(index, widget.tagIndex),
-      itemBuilder: (item, index) => FrameSeparateWidget(
-        index: index,
-        placeHolder: Container(
-          decoration: BoxDecoration(
-              color: DSColors.lightBlue50,
-              borderRadius: BorderRadius.circular(16)),
-          height: 226,
-        ),
-        child: DSTouchable(
-          onPress: () {
-            Get.to<dynamic>(OrderDetails());
-          },
-          child: OrderItem(order: item),
-        ),
+        horizontal: DSCommonStyles.spacingSm,
+        vertical: DSCommonStyles.spacingSm,
       ),
-    ));
+      requestNetworkData: (int index) async =>
+          _orderController.getOrderList(index, widget.tagIndex),
+      itemBuilder: (item, index) => DSTouchable(
+        onPress: () {
+          Get.to<dynamic>(OrderDetails());
+        },
+        child: OrderItem(order: item),
+      ),
+    );
   }
 
   @override
-  // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
 }

@@ -9,6 +9,9 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_bind_phone_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+
 /// 新用户绑定手机页面
 @GetXRouteGetPage(
   name: SignPageKeys.signBindPhone,

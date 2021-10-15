@@ -14,6 +14,9 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/member_manager/bindings/member_manager_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: MemberManagerPageKeys.memberListFirst,
@@ -23,32 +26,31 @@ class MemberManagerPage extends GetView<dynamic> {
   final _memberManagerController = Get.find<MemberManagerController>();
 //membertype要查看的列表
   Map<String, dynamic> dic = Get.parameters;
+
   ///当前切换的身份
   MemberType memberType = MemberType.Merchant;
 
-  void _getMoreData(int index) {
-
-  }
+  void _getMoreData(int index) {}
 
   void tapAction(int index, BuildContext context) {
     // Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
   }
 
   void getDataFromService() {
-
     String merchantCode = "";
-    if (dic.isNotEmpty && dic["merchantCode"]!=null){
+    if (dic.isNotEmpty && dic["merchantCode"] != null) {
       merchantCode = dic["merchantCode"] as String;
     }
 
     String userId = "";
-    if (dic.isNotEmpty && dic["userId"]!=null){
+    if (dic.isNotEmpty && dic["userId"] != null) {
       userId = dic["userId"] as String;
     }
 
     //获取和合伙人列表
-    if (memberType==MemberType.Merchant) {
-      _memberManagerController.getClerkListWithAll(merchantCode: merchantCode,
+    if (memberType == MemberType.Merchant) {
+      _memberManagerController.getClerkListWithAll(
+          merchantCode: merchantCode,
           orderBy: "desc",
           orderValue: "amount",
           role: "all",
@@ -56,8 +58,9 @@ class MemberManagerPage extends GetView<dynamic> {
           limit: 10);
     }
 
-    if (memberType==MemberType.CareerPartner) {
-      _memberManagerController.getClerkListWith(merchantCode: merchantCode,
+    if (memberType == MemberType.CareerPartner) {
+      _memberManagerController.getClerkListWith(
+          merchantCode: merchantCode,
           orderBy: "desc",
           orderValue: "amount",
           role: "0",
@@ -67,22 +70,22 @@ class MemberManagerPage extends GetView<dynamic> {
     }
 
     //获取代理商列表
-    if (memberType==MemberType.Merchant) {
+    if (memberType == MemberType.Merchant) {
       _memberManagerController.getAgentListModel(
           merchantCode, "desc", "amount", 1, 10);
     }
 
     //获取商家客户列表
-    if (memberType==MemberType.Merchant){
+    if (memberType == MemberType.Merchant) {
       _memberManagerController.getCustomerMerchantListModel(
           merchantCode, "desc", "amount", "1", "10");
     }
     //获取合伙人客户列表
-    if (memberType==MemberType.CareerPartner||memberType==MemberType.SharesPartner){
+    if (memberType == MemberType.CareerPartner ||
+        memberType == MemberType.SharesPartner) {
       _memberManagerController.getCustomerClerkListModel(
           merchantCode, "desc", "amount", "1", "10", userId);
     }
-
   }
 
   /// 构建渲染
@@ -168,7 +171,13 @@ class MemberManagerPage extends GetView<dynamic> {
                       rightCpnHidden: false,
                       tapAction: () {
                         Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,
-                            parameters: {"memberType": memberType==MemberType.Merchant?"CareerPartner":"SharesPartner","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
+                            parameters: {
+                              "memberType": memberType == MemberType.Merchant
+                                  ? "CareerPartner"
+                                  : "SharesPartner",
+                              "merchantCode": dic["merchantCode"] as String,
+                              "userId": dic["userId"] as String
+                            });
                       },
                     ),
                   ),
@@ -224,7 +233,11 @@ class MemberManagerPage extends GetView<dynamic> {
                         tapAction: () {
                           Get.toNamed<dynamic>(
                               ViewMoreListPageKeys.viewMoreList,
-                              parameters: {"memberType": "Agent","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
+                              parameters: {
+                                "memberType": "Agent",
+                                "merchantCode": dic["merchantCode"] as String,
+                                "userId": dic["userId"] as String
+                              });
                         }),
                   ),
                 );
@@ -266,10 +279,13 @@ class MemberManagerPage extends GetView<dynamic> {
                             spreadRadius: 0, //阴影浓度
                           ),
                         ]),
-                    height:
-                    (_memberManagerController.customerMerchantList.length > 0||_memberManagerController.customerClerkList.length > 0)
-                            ? 50
-                            : 0,
+                    height: (_memberManagerController
+                                    .customerMerchantList.length >
+                                0 ||
+                            _memberManagerController.customerClerkList.length >
+                                0)
+                        ? 50
+                        : 0,
                     // color: Colors.white,
                     child: ListTitleHeader(
                         title: "客户概况",
@@ -278,7 +294,13 @@ class MemberManagerPage extends GetView<dynamic> {
                         tapAction: () {
                           Get.toNamed<dynamic>(
                               ViewMoreListPageKeys.viewMoreList,
-                              parameters: {"memberType": memberType==MemberType.Merchant?"CustomerMerchant":"CustomerClerk","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
+                              parameters: {
+                                "memberType": memberType == MemberType.Merchant
+                                    ? "CustomerMerchant"
+                                    : "CustomerClerk",
+                                "merchantCode": dic["merchantCode"] as String,
+                                "userId": dic["userId"] as String
+                              });
                         }),
                   ),
                 );
@@ -286,8 +308,19 @@ class MemberManagerPage extends GetView<dynamic> {
               Obx(() {
                 return SliverFixedExtentList(
                     delegate: SliverChildBuilderDelegate(_buildListItemCustomer,
-                        childCount: memberType==MemberType.Merchant?(_memberManagerController.customerMerchantList.length > 3? 3:_memberManagerController.customerMerchantList.length)
-                            : (_memberManagerController.customerClerkList.length>3?3:_memberManagerController.customerClerkList.length )),
+                        childCount: memberType == MemberType.Merchant
+                            ? (_memberManagerController
+                                        .customerMerchantList.length >
+                                    3
+                                ? 3
+                                : _memberManagerController
+                                    .customerMerchantList.length)
+                            : (_memberManagerController
+                                        .customerClerkList.length >
+                                    3
+                                ? 3
+                                : _memberManagerController
+                                    .customerClerkList.length)),
                     itemExtent: 180.0);
               }),
               SliverToBoxAdapter(
@@ -326,7 +359,8 @@ class MemberManagerPage extends GetView<dynamic> {
         ? GestureDetector(
             onTap: () {
               Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,
-                  parameters: {"memberType": "CareerPartner"},arguments:_memberManagerController.clerkList[index]);
+                  parameters: {"memberType": "CareerPartner"},
+                  arguments: _memberManagerController.clerkList[index]);
             },
             // onTap: (){Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,parameters: {"memberType":"SharesPartner"});},
             child: MemberCell(
@@ -339,7 +373,8 @@ class MemberManagerPage extends GetView<dynamic> {
         : GestureDetector(
             onTap: () {
               Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,
-                  parameters: {"memberType": "SharesPartner"},arguments:_memberManagerController.clerkList[index]);
+                  parameters: {"memberType": "SharesPartner"},
+                  arguments: _memberManagerController.clerkList[index]);
             },
             child: MemberCell(
               cell_index: index,
@@ -366,7 +401,8 @@ class MemberManagerPage extends GetView<dynamic> {
   Widget _buildListItemAgent(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        Get.toNamed<dynamic>(AgentDetailsPageKeys.agentDetails,arguments:_memberManagerController.agentList[index]);
+        Get.toNamed<dynamic>(AgentDetailsPageKeys.agentDetails,
+            arguments: _memberManagerController.agentList[index]);
       },
       child: MemberCell(
         cell_index: index,
@@ -381,16 +417,24 @@ class MemberManagerPage extends GetView<dynamic> {
   Widget _buildListItemCustomer(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        Get.toNamed<dynamic>(
-          CustomerDataPageKeys.customerDetails,
-            parameters: {"memberType": memberType==MemberType.Merchant?"CustomerMerchant":"CustomerClerk"},
-            arguments:memberType==MemberType.Merchant?_memberManagerController.customerMerchantList[index]:_memberManagerController.customerClerkList[index]
-        );
+        Get.toNamed<dynamic>(CustomerDataPageKeys.customerDetails,
+            parameters: {
+              "memberType": memberType == MemberType.Merchant
+                  ? "CustomerMerchant"
+                  : "CustomerClerk"
+            },
+            arguments: memberType == MemberType.Merchant
+                ? _memberManagerController.customerMerchantList[index]
+                : _memberManagerController.customerClerkList[index]);
       },
       child: MemberCell(
         cell_index: index,
-        itemModel: memberType==MemberType.Merchant?_memberManagerController.customerMerchantList[index]:_memberManagerController.customerClerkList[index],
-        memberType: memberType==MemberType.Merchant?MemberType.CustomerMerchant:MemberType.CustomerClerk,
+        itemModel: memberType == MemberType.Merchant
+            ? _memberManagerController.customerMerchantList[index]
+            : _memberManagerController.customerClerkList[index],
+        memberType: memberType == MemberType.Merchant
+            ? MemberType.CustomerMerchant
+            : MemberType.CustomerClerk,
         borderRadius: 0,
       ),
     );

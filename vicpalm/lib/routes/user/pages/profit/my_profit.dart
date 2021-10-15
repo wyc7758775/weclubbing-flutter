@@ -15,6 +15,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: UserPageKeys.myProfit, binding: ProfitBinding)
 
 /// 我的收益

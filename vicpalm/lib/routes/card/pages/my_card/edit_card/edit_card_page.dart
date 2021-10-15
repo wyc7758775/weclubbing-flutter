@@ -24,6 +24,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/7/27 14:27
 /// 说明: 编辑名片
 @GetXRouteGetPage(

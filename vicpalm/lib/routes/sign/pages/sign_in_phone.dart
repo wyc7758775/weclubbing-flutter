@@ -12,6 +12,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+
 /// 手机登录页面
 @GetXRouteGetPage(name: SignPageKeys.signInPhone, binding: SignBinding)
 class SignInPhonePage extends GetView<SignController> {

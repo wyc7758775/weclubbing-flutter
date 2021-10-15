@@ -147,13 +147,14 @@ class _DSFilePickerState extends State<DSFilePicker> {
       } else {
         path = item;
       }
+      final fileInfo = FileInfo(state: 0, url: url, path: path);
+      fileList.add(fileInfo);
+
       String? thumbnail;
       if (checkVideo(item)) {
         thumbnail = await getThumbnail(item);
+        fileInfo.thumbnailImage = thumbnail;
       } else {}
-
-      fileList.add(
-          FileInfo(state: 0, url: url, path: path, thumbnailImage: thumbnail));
     }
   }
 

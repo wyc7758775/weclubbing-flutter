@@ -17,6 +17,9 @@ import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart'
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_square_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 ///  货源广场
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsSourceSquare, binding: GoodsSourceSquareBinding)

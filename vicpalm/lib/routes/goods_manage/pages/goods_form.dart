@@ -15,6 +15,9 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+
 /// 商品编辑生成表单
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.goodsForm, binding: GoodsManageBinding)

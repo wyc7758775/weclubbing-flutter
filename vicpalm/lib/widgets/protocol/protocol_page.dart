@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+export 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/8/25 11:36
 /// 说明: 相关协议html说明
 @GetXRouteGetPage(

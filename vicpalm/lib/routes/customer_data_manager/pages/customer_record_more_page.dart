@@ -15,6 +15,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(name: CustomerDataPageKeys.customerDetailsRecord)
 class CustomerDetailsRecordPage extends GetView<dynamic> {

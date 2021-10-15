@@ -11,6 +11,9 @@ import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+
 /// 界面
 @GetXRouteGetPage(name: LivePageKeys.livePlay, binding: LivePlayBinding)
 class LivePlayPage extends StatefulWidget {

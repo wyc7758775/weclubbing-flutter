@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 提现/收入详情
 @GetXRouteGetPage(
     name: UserPageKeys.settlementWithdrawalDetails, binding: ProfitBinding)

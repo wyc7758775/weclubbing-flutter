@@ -7,6 +7,8 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../constants/page_keys.dart';
 
+export '../constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(name: HomePageKeys.homeTextFont)
 class HomeTabTextFontPage extends StatefulWidget {

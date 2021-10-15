@@ -16,6 +16,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 未审核/未到账金额
 @GetXRouteGetPage(name: UserPageKeys.unExamineUnArrival, binding: ProfitBinding)
 // ignore: must_be_immutable

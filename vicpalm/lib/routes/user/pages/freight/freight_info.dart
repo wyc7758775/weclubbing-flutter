@@ -6,6 +6,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: UserPageKeys.freightInfo)
 
 ///  物流模板详情

@@ -18,6 +18,10 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart' as getx;
 
+export 'package:com_weclubbing_vicpalm/routes/check_in/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+
 /// 界面
 @GetXRouteGetPage(
   name: CheckInPageKeys.checkInSelect,

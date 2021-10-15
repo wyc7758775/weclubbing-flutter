@@ -18,6 +18,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/partner_details/bindingd/partner_details_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: PartnerDetailsPageKeys.partnerDetails,
@@ -356,8 +359,8 @@ class PartnerDetailsPage extends GetView<dynamic> {
                   data: (i == 1 && dic["memberType"] == "SharesPartner")
                       ? "拥有客户"
                       : (i == 2 && dic["memberType"] == "SharesPartner")
-                      ? "新增客户"
-                      : widgetTitleList[i],
+                          ? "新增客户"
+                          : widgetTitleList[i],
                   maxLines: 1,
                   style: TextStyle(
                       color: Color(0xff27292B), fontSize: i == 0 ? 15 : 13),
@@ -378,109 +381,43 @@ class PartnerDetailsPage extends GetView<dynamic> {
                     return DSText(
                         data: i == 0
                             ? (dic["memberType"] == "CareerPartner"
-                                ? (_partnerDetailsController.careerPtnData != null &&
-                                        _partnerDetailsController.careerPtnData.value !=
-                                            null &&
-                                        _partnerDetailsController.careerPtnData.value.sumIncome !=
-                                            null
+                                ? (_partnerDetailsController.careerPtnData != null && _partnerDetailsController.careerPtnData.value != null && _partnerDetailsController.careerPtnData.value.sumIncome != null
                                     ? ((_partnerDetailsController.careerPtnData.value.sumIncome as int) / 100)
                                         .toString()
                                     : "0")
-                                : (_partnerDetailsController.sharesPtnData != null &&
-                                        _partnerDetailsController.sharesPtnData.value !=
-                                            null &&
-                                        _partnerDetailsController.sharesPtnData
-                                                .value.sumIncome !=
-                                            null
+                                : (_partnerDetailsController.sharesPtnData != null && _partnerDetailsController.sharesPtnData.value != null && _partnerDetailsController.sharesPtnData.value.sumIncome != null
                                     ? ((_partnerDetailsController.sharesPtnData.value.sumIncome as int) / 100)
                                         .toString()
                                     : "0"))
-                            :
-                        i == 1
-                            ? (dic["memberType"] == "CareerPartner"
-                            ? (_partnerDetailsController.careerPtnData != null &&
-                            _partnerDetailsController.careerPtnData.value !=
-                                null &&
-                            _partnerDetailsController.careerPtnData.value.sumSharenum !=
-                                null
-                            ? _partnerDetailsController.careerPtnData.value.sumSharenum
-                            .toString()
-                            : "0")
-                            : (_partnerDetailsController.sharesPtnData != null &&
-                            _partnerDetailsController.sharesPtnData.value !=
-                                null &&
-                            _partnerDetailsController.sharesPtnData
-                                .value.sumCustomercount !=
-                                null
-                            ? _partnerDetailsController.sharesPtnData.value.sumCustomercount
-                            .toString()
-                            : "0"))
-                            :
-                        i == 2
-                            ? (dic["memberType"] == "CareerPartner"
-                            ? (_partnerDetailsController.careerPtnData != null &&
-                            _partnerDetailsController.careerPtnData.value !=
-                                null &&
-                            _partnerDetailsController.careerPtnData.value.todaySharenum !=
-                                null
-                            ? _partnerDetailsController.careerPtnData.value.todaySharenum
-                            .toString()
-                            : "0")
-                            : (_partnerDetailsController.sharesPtnData != null &&
-                            _partnerDetailsController.sharesPtnData.value !=
-                                null &&
-                            _partnerDetailsController.sharesPtnData
-                                .value.todayCustomercount !=
-                                null
-                            ? _partnerDetailsController.sharesPtnData.value.todayCustomercount
-                            .toString()
-                            : "0"))
-                            :
-                        i == 3
-                            ? (dic["memberType"] == "CareerPartner"
-                            ? (_partnerDetailsController.careerPtnData != null &&
-                            _partnerDetailsController.careerPtnData.value !=
-                                null &&
-                            _partnerDetailsController.careerPtnData.value.productandmerchantSharenum !=
-                                null
-                            ? _partnerDetailsController.careerPtnData.value.productandmerchantSharenum
-                            .toString()
-                            : "0")
-                            : (_partnerDetailsController.sharesPtnData != null &&
-                            _partnerDetailsController.sharesPtnData.value !=
-                                null &&
-                            _partnerDetailsController.sharesPtnData
-                                .value.productandmerchantSharenum !=
-                                null
-                            ? _partnerDetailsController.sharesPtnData.value.productandmerchantSharenum
-                            .toString()
-                            : "0"))
-                            :
-                        i == 4
-                            ? (dic["memberType"] == "CareerPartner"
-                            ? (_partnerDetailsController.careerPtnData != null &&
-                            _partnerDetailsController.careerPtnData.value !=
-                                null &&
-                            _partnerDetailsController.careerPtnData.value.liveSharenum !=
-                                null
-                            ? _partnerDetailsController.careerPtnData.value.liveSharenum
-                            .toString()
-                            : "0")
-                            : (_partnerDetailsController.sharesPtnData != null &&
-                            _partnerDetailsController.sharesPtnData.value !=
-                                null &&
-                            _partnerDetailsController.sharesPtnData
-                                .value.liveSharenum !=
-                                null
-                            ? _partnerDetailsController.sharesPtnData.value.liveSharenum
-                            .toString()
-                            : "0"))
-                            : "0"
-                        ,
+                            : i == 1
+                                ? (dic["memberType"] == "CareerPartner"
+                                    ? (_partnerDetailsController.careerPtnData != null && _partnerDetailsController.careerPtnData.value != null && _partnerDetailsController.careerPtnData.value.sumSharenum != null
+                                        ? _partnerDetailsController
+                                            .careerPtnData.value.sumSharenum
+                                            .toString()
+                                        : "0")
+                                    : (_partnerDetailsController.sharesPtnData != null && _partnerDetailsController.sharesPtnData.value != null && _partnerDetailsController.sharesPtnData.value.sumCustomercount != null
+                                        ? _partnerDetailsController
+                                            .sharesPtnData
+                                            .value
+                                            .sumCustomercount
+                                            .toString()
+                                        : "0"))
+                                : i == 2
+                                    ? (dic["memberType"] == "CareerPartner"
+                                        ? (_partnerDetailsController.careerPtnData != null &&
+                                                _partnerDetailsController.careerPtnData.value != null &&
+                                                _partnerDetailsController.careerPtnData.value.todaySharenum != null
+                                            ? _partnerDetailsController.careerPtnData.value.todaySharenum.toString()
+                                            : "0")
+                                        : (_partnerDetailsController.sharesPtnData != null && _partnerDetailsController.sharesPtnData.value != null && _partnerDetailsController.sharesPtnData.value.todayCustomercount != null ? _partnerDetailsController.sharesPtnData.value.todayCustomercount.toString() : "0"))
+                                    : i == 3
+                                        ? (dic["memberType"] == "CareerPartner" ? (_partnerDetailsController.careerPtnData != null && _partnerDetailsController.careerPtnData.value != null && _partnerDetailsController.careerPtnData.value.productandmerchantSharenum != null ? _partnerDetailsController.careerPtnData.value.productandmerchantSharenum.toString() : "0") : (_partnerDetailsController.sharesPtnData != null && _partnerDetailsController.sharesPtnData.value != null && _partnerDetailsController.sharesPtnData.value.productandmerchantSharenum != null ? _partnerDetailsController.sharesPtnData.value.productandmerchantSharenum.toString() : "0"))
+                                        : i == 4
+                                            ? (dic["memberType"] == "CareerPartner" ? (_partnerDetailsController.careerPtnData != null && _partnerDetailsController.careerPtnData.value != null && _partnerDetailsController.careerPtnData.value.liveSharenum != null ? _partnerDetailsController.careerPtnData.value.liveSharenum.toString() : "0") : (_partnerDetailsController.sharesPtnData != null && _partnerDetailsController.sharesPtnData.value != null && _partnerDetailsController.sharesPtnData.value.liveSharenum != null ? _partnerDetailsController.sharesPtnData.value.liveSharenum.toString() : "0"))
+                                            : "0",
                         maxLines: 1,
-                        style: TextStyle(
-                            color: i == 0 ? Color(0xff2E6DFF) : Color(0xff27292B),
-                            fontSize: i == 0 ? 18 : 15),
+                        style: TextStyle(color: i == 0 ? Color(0xff2E6DFF) : Color(0xff27292B), fontSize: i == 0 ? 18 : 15),
                         textAlign: TextAlign.left);
                   }),
                   DSText(

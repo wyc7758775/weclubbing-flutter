@@ -4,7 +4,21 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 import '../../bindings/binding_1.dart';
 
-@GetXRouteGetPage(name: 'page1')
+export '../../bindings/binding_1.dart';
+
+const page1Name = 'page1';
+const popGesture = false;
+const fullscreenDialog = false;
+const maintainState = false;
+const opaque = false;
+
+@GetXRouteGetPage(
+  name: page1Name,
+  popGesture: popGesture,
+  fullscreenDialog: fullscreenDialog,
+  maintainState: maintainState,
+  opaque: opaque,
+)
 class Page1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -12,7 +26,14 @@ class Page1 extends StatelessWidget {
   }
 }
 
-@GetXRouteGetPage(name: 'page11', bindings: [Binding1])
+@GetXRouteGetPage(
+  name: 'page11',
+  popGesture: false,
+  fullscreenDialog: false,
+  maintainState: false,
+  opaque: false,
+  bindings: [Binding1],
+)
 class Page11 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
