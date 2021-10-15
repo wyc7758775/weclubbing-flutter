@@ -4,13 +4,14 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/bindings/real_estate_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
@@ -33,6 +34,9 @@ class RealEstateHome extends StatefulWidget {
 }
 
 class _RealEstateHomeState extends State<RealEstateHome> {
+  ///  控制器
+  final controller = Get.find<RealEstateController>();
+
   /// 滚动头滑动高度
   final offset = 0.0.obs;
 
