@@ -54,6 +54,10 @@ class _CompanyDetailsState extends State<CompanyDetails> {
 
   int page = 1;
 
+  final showGoodsList = false.obs;
+
+  final showNewsList = false.obs;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -128,14 +132,14 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                 maxHeight: 50,
               ),
             ),
-            if (_companyController.currentIndex == 0)
+            if (showGoodsList.value)
               SliverPersistentHeader(
                   pinned: true,
                   delegate: CustomSliverDelegate(
                       minHeight: 60, maxHeight: 60, child: getTypeView())),
-            if (_companyController.currentIndex == 0)
+            if (showGoodsList.value)
               SliverToBoxAdapter(child: getGoods(context)),
-            if (_companyController.currentIndex == 0)
+            if (showGoodsList.value && newsList.isNotEmpty)
               SliverToBoxAdapter(
                 child: Container(
                   margin:
@@ -161,16 +165,14 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                   ),
                 ),
               ),
-            if (_companyController.currentIndex == 1)
-              SliverToBoxAdapter(child: getAddress()),
-            if (_companyController.currentIndex == 1)
-              SliverToBoxAdapter(child: getOther()),
-            if (_companyController.currentIndex == 1)
+            if (showNewsList.value) SliverToBoxAdapter(child: getAddress()),
+            if (showNewsList.value) SliverToBoxAdapter(child: getOther()),
+            if (showNewsList.value)
               SliverPersistentHeader(
                   pinned: true,
                   delegate: CustomSliverDelegate(
                       minHeight: 97, maxHeight: 97, child: getNewsType())),
-            if (_companyController.currentIndex == 1)
+            if (showNewsList.value)
               SliverToBoxAdapter(
                 child: getCompanyNews(context),
               )
@@ -619,19 +621,31 @@ class _CompanyDetailsState extends State<CompanyDetails> {
         }
       }
 
+      bool showGoods = false;
+      bool showNews = false;
       List<String> titles = ["活动商品", "企业动态"];
       if (_status != null && (_status.event > 0 || _status.eventCount > 0)) {
         /// 智控分店名片里的商品列表和企业动态顺序展示：0（商品列表在前，企业动态在后），1（企业动态在前，商品列表在后），默认0;
         if (tabSort != null) {
           if (tabSort.value == "0") {
+            showGoods = true;
+            showNews = false;
             titles = [tabProduct?.value ?? "活动商品", tabNews?.value ?? "企业动态"];
           } else {
+            showGoods = false;
+            showNews = true;
             titles = [tabNews?.value ?? "企业动态", tabProduct?.value ?? "活动商品"];
           }
         }
       } else {
+        showNews = true;
         titles = [tabNews?.value ?? "企业动态"];
       }
+
+      Future.delayed(const Duration(milliseconds: 50), () {
+        showGoodsList(showGoods);
+        showNewsList(showNews);
+      });
 
       return Container(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
@@ -647,6 +661,14 @@ class _CompanyDetailsState extends State<CompanyDetails> {
             return DSTouchable(
               onPress: () {
                 _companyController.currentIndex = index;
+
+                if (titles[index] == (tabProduct?.value ?? "活动商品")) {
+                  showGoodsList(true);
+                  showNewsList(false);
+                } else {
+                  showGoodsList(false);
+                  showNewsList(true);
+                }
               },
               child: Column(
                 children: [

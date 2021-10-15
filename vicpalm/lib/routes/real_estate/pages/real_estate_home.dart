@@ -30,6 +30,44 @@ class RealEstateHome extends StatefulWidget {
 }
 
 class _RealEstateHomeState extends State<RealEstateHome> {
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+      resizeToAvoidBottomInset: true,
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    height: MediaQuery.of(context).size.height / 3 * 2,
+                    color: Colors.blue,
+                  ),
+                  TextField(),
+                  SizedBox(
+                    height: 80,
+                  ),
+                  // Container(
+                  //   height: MediaQuery.of(context).size.height / 3 * 2,
+                  //   color: Colors.blue,
+                  // ),
+                ],
+              ),
+            ),
+          ),
+          Container(
+            height: 40,
+            color: Colors.red,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/*
+class _RealEstateHomeState extends State<RealEstateHome> {
   /// 滚动头滑动高度
   final offset = 0.0.obs;
 
@@ -53,6 +91,8 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
   /// 资讯标题key
   final GlobalKey newsKey = GlobalKey();
+  final GlobalKey key2 = GlobalKey();
+  final GlobalKey key3 = GlobalKey();
 
   /// 资讯标题Y
   double newsY = 0;
@@ -60,7 +100,19 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   @override
   void initState() {
     super.initState();
-    getNewsY();
+    scroll.addListener(() {
+      print(scroll.position.maxScrollExtent);
+    });
+
+    // Future.delayed(const Duration(seconds: 1), () {
+    //   final temp = key2.currentContext!.findRenderObject() as RenderBox;
+    //
+    //   final aa = temp.localToGlobal(Offset.zero).dy;
+    //
+    //   final temp1 = newsKey.currentContext!.findRenderObject() as RenderBox;
+    //
+    //   print(aa);
+    // });
   }
 
   @override
@@ -70,6 +122,174 @@ class _RealEstateHomeState extends State<RealEstateHome> {
       body: Container(
         padding: EdgeInsets.only(
             bottom: MediaQueryData.fromWindow(window).padding.bottom),
+        child: CustomScrollView(
+          key: key2,
+          controller: scroll,
+          slivers: [
+            /*
+            SliverToBoxAdapter(
+              child: DSTouchable(
+                onPress: () {
+                  final temp =
+                      newsKey.currentContext!.findRenderObject() as RenderBox;
+
+                  final y = temp.localToGlobal(Offset.zero).dy;
+
+                  scroll.animateTo(y,
+                      duration: const Duration(seconds: 1), curve: Curves.ease);
+                },
+                child: Container(
+                  height: 200,
+                  color: Colors.red,
+                ),
+              ),
+            ),
+
+             */
+
+            /*
+            SliverPinnedPersistentHeader(
+              delegate: MySliverPinnedPersistentHeaderDelegate(
+                  maxExtentProtoType: getHeader(),
+                  minExtentProtoType: getNav(),
+                  offset: offset,
+                  maxHeight: maxHeight),
+            ),
+
+             */
+
+            SliverPinnedPersistentHeader(
+              delegate: MySliverPinnedPersistentHeaderDelegate(
+                  maxExtentProtoType: getHeader(),
+                  // minExtentProtoType: DSTouchable(
+                  //   onPress: () {
+                  //     final temp = newsKey.currentContext!.findRenderObject()
+                  //         as RenderBox;
+                  //
+                  //     final y = temp.localToGlobal(Offset.zero).dy;
+                  //
+                  //     scroll.animateTo(y,
+                  //         duration: const Duration(seconds: 1),
+                  //         curve: Curves.ease);
+                  //   },
+                  //   child: Container(
+                  //     height: 50 + MediaQuery.of(context).padding.top,
+                  //     color: Colors.red,
+                  //   ),
+                  // ),
+                  minExtentProtoType: getNav(),
+                  offset: offset,
+                  maxHeight: maxHeight),
+            ),
+            SliverToBoxAdapter(
+              child: getSourceList(),
+            ),
+            SliverToBoxAdapter(
+              child: getHouseProject(),
+            ),
+            SliverToBoxAdapter(
+              child: getProjectPeriphery(),
+            ),
+            SliverToBoxAdapter(
+              child: getGoodsList(),
+            ),
+            SliverToBoxAdapter(
+              child: getHouseDocument(),
+            ),
+            SliverToBoxAdapter(
+              child: getNewsListTitle(),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                height: 200,
+                color: Colors.blue,
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                height: 200,
+                color: Colors.yellow,
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                height: 200,
+                color: Colors.green,
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Container(
+                height: 200,
+                color: Colors.orange,
+              ),
+            ),
+          ],
+        ),
+        /*
+        child: SingleChildScrollView(
+          controller: scroll,
+          child: Column(
+            key: key2,
+            children: [
+              DSTouchable(
+                onPress: () {
+                  final temp =
+                      newsKey.currentContext!.findRenderObject() as RenderBox;
+
+                  final y = temp.localToGlobal(Offset.zero).dy;
+
+                  scroll.animateTo(y,
+                      duration: const Duration(seconds: 1), curve: Curves.ease);
+                },
+                child: Container(
+                  height: 200,
+                  color: Colors.red,
+                ),
+              ),
+              Container(
+                height: 200,
+                color: Colors.blue,
+              ),
+              Container(
+                height: 200,
+                color: Colors.yellow,
+              ),
+              Container(
+                height: 200,
+                color: Colors.green,
+              ),
+              Container(
+                height: 200,
+                color: Colors.pink,
+              ),
+              // Container(
+              //   key: newsKey,
+              //   height: 200,
+              //   color: Colors.red,
+              // ),
+              getNewsListTitle(),
+              Container(
+                height: 200,
+                color: Colors.blue,
+              ),
+              Container(
+                height: 200,
+                color: Colors.yellow,
+              ),
+              Container(
+                height: 200,
+                color: Colors.green,
+              ),
+              Container(
+                height: 200,
+                color: Colors.pink,
+              ),
+            ],
+          ),
+        ),
+
+         */
+        /*
         child: CustomScrollView(
           controller: scroll,
           slivers: [
@@ -98,16 +318,18 @@ class _RealEstateHomeState extends State<RealEstateHome> {
             SliverToBoxAdapter(
               child: getNewsListTitle(),
             ),
-            SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-              // CompanyNewsItem
-              return Container(
-                height: 80,
-                color: DSColors.primaryColor,
-              );
-            }, childCount: 10))
+            // SliverList(
+            //     delegate: SliverChildBuilderDelegate((context, index) {
+            //   // CompanyNewsItem
+            //   return Container(
+            //     height: 80,
+            //     color: DSColors.primaryColor,
+            //   );
+            // }, childCount: 10))
           ],
         ),
+
+         */
       ),
     );
   }
@@ -637,42 +859,72 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
   /// 导航
   Widget getNav() {
-    return Container(
-      padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-      child: Obx(() {
-        double opacity = offset.value <= maxHeight.value
-            ? offset.value / maxHeight.value
-            : 1;
+    return DSTouchable(
+      onPress: () {
+        final parent = key2.currentContext!.findRenderObject() as RenderBox;
 
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            DSTouchable(
-              onPress: () {
-                Get.back<dynamic>();
-              },
-              child: Container(
-                margin: const EdgeInsets.only(left: 12),
-                width: 30,
-                height: 30,
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(50)),
-                    color: opacity == 1
-                        ? DSColors.white
-                        : DSColors.black.withOpacity(0.5)),
-                child: Icon(
-                  Icons.keyboard_arrow_left,
-                  size: 30,
-                  color: opacity == 1 ? DSColors.black : DSColors.white,
+        final temp = newsKey.currentContext!.findRenderObject() as RenderBox;
+
+        final y = temp.localToGlobal(parent.localToGlobal(Offset.zero)).dy;
+
+        scroll.animateTo(y,
+            duration: const Duration(seconds: 1), curve: Curves.ease);
+      },
+      child: Container(
+        padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+        child: Obx(() {
+          double opacity = offset.value <= maxHeight.value
+              ? offset.value / maxHeight.value
+              : 1;
+
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              DSTouchable(
+                onPress: () {
+                  Get.back<dynamic>();
+                },
+                child: Container(
+                  margin: const EdgeInsets.only(left: 12),
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.all(Radius.circular(50)),
+                      color: opacity == 1
+                          ? DSColors.white
+                          : DSColors.black.withOpacity(0.5)),
+                  child: Icon(
+                    Icons.keyboard_arrow_left,
+                    size: 30,
+                    color: opacity == 1 ? DSColors.black : DSColors.white,
+                  ),
                 ),
               ),
-            ),
-            getTabBar(),
-            Row(
-              children: [
-                DSTouchable(
-                  onPress: () {},
-                  child: Container(
+              getTabBar(),
+              Row(
+                children: [
+                  DSTouchable(
+                    onPress: () {},
+                    child: Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(50)),
+                          color: opacity == 1
+                              ? DSColors.white
+                              : DSColors.black.withOpacity(0.5)),
+                      child: Center(
+                        child: DSIcon(
+                          icon: Icons.star_border,
+                          size: 20,
+                          color: opacity == 1 ? DSColors.black : DSColors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(left: 10, right: 12),
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
@@ -681,35 +933,18 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                         color: opacity == 1
                             ? DSColors.white
                             : DSColors.black.withOpacity(0.5)),
-                    child: Center(
-                      child: DSIcon(
-                        icon: Icons.star_border,
-                        size: 20,
-                        color: opacity == 1 ? DSColors.black : DSColors.white,
-                      ),
+                    child: DSIcon(
+                      icon: Iconfont.iconShareBack,
+                      size: 20,
+                      color: opacity == 1 ? DSColors.black : DSColors.white,
                     ),
                   ),
-                ),
-                Container(
-                  margin: const EdgeInsets.only(left: 10, right: 12),
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(50)),
-                      color: opacity == 1
-                          ? DSColors.white
-                          : DSColors.black.withOpacity(0.5)),
-                  child: DSIcon(
-                    icon: Iconfont.iconShareBack,
-                    size: 20,
-                    color: opacity == 1 ? DSColors.black : DSColors.white,
-                  ),
-                ),
-              ],
-            )
-          ],
-        );
-      }),
+                ],
+              )
+            ],
+          );
+        }),
+      ),
     );
   }
 
@@ -722,14 +957,16 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
     for (int i = 0; i < titles.length; i++) {
       list.add(DSTouchable(
-        onPress: () {
+        onPress: () async {
           currentIndex(i);
           if (i == 0) {
             scroll.animateTo(0,
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.ease);
           } else {
+            /*
             double height = 0;
+            newsY = await getNewsY();
             if (scroll.position.maxScrollExtent <
                 (newsY + MediaQuery.of(context).size.height)) {
               height = scroll.position.maxScrollExtent -
@@ -740,6 +977,19 @@ class _RealEstateHomeState extends State<RealEstateHome> {
             scroll.animateTo(height,
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.ease);
+
+             */
+            final temp =
+                newsKey.currentContext!.findRenderObject() as RenderBox;
+
+            final y = temp.localToGlobal(Offset.zero).dy -
+                50 -
+                MediaQuery.of(context).padding.top +
+                offset.value -
+                maxHeight.value;
+
+            scroll.animateTo(y,
+                duration: const Duration(seconds: 1), curve: Curves.ease);
           }
         },
         child: Column(
@@ -795,8 +1045,6 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     return Obx(() {
       double opacity =
           offset.value <= maxHeight.value ? offset.value / maxHeight.value : 1;
-
-      getNewsY();
 
       return Opacity(
         opacity: 1 - opacity,
@@ -994,11 +1242,12 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     });
   }
 
-  void getNewsY() {
-    Future.delayed(const Duration(milliseconds: 50), () {
-      final temp = newsKey.currentContext!.findRenderObject() as RenderBox;
-      newsY = temp.localToGlobal(Offset.zero).dy;
-    });
+  Future<double> getNewsY() async {
+    await Future<dynamic>.delayed(const Duration(milliseconds: 50));
+
+    final temp = newsKey.currentContext!.findRenderObject() as RenderBox;
+
+    return temp.localToGlobal(Offset.zero).dy;
   }
 }
 
@@ -1066,3 +1315,6 @@ class MySliverPinnedPersistentHeaderDelegate
     return true;
   }
 }
+
+
+ */
