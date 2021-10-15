@@ -1,11 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/video_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/dashed_decoration.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
+import 'package:dash_painter/dash_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
@@ -63,70 +66,104 @@ class _VideoPartPageState extends State<VideoPartPage> {
 
   /// 视频介绍
   Widget videoIntroductionView() {
-    return Column(
-      children: [
-        // Container(
-        //   width: MediaQuery.of(context).size.width - 16 * 2,
-        //   height: 120,
-        //   decoration: BoxDecoration(
-        //     color: DSColors.blue.withOpacity(0.2),
-        //     borderRadius: BorderRadius.circular(5),
-        //   ),
-        //   child: Image.network(
-        //     CardCommon.imgUrlOne,
-        //     width: 100,
-        //     height: 100,
-        //   ),
-        // ),
-        // AliyunOssUploader(
-        //   controller: _editCardController.controller[0],
-        //   props: DSUploaderProps(
-        //     // gutter: 0,
-        //     columnNum: 1,
-        //     showUploadWhenMaxCount: false,
-        //     value: [],
-        //     maxCount: 1,
-        //     uploadWidget: imageOrVideoPlaceholderView(type: "video"),
-        //     gridThemeData: const DSGridThemeData(
-        //       itemHeight: 100,
-        //       itemContentSpacer: 10,
-        //     ),
-        //   ),
-        //   onRemove: (value, item) {},
-        //   onChangeItem: (value, index) {},
-        // ),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: 10,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
+      child: Column(
+        children: [
+          // Container(
+          //   width: MediaQuery.of(context).size.width - 16 * 2,
+          //   height: 120,
+          //   decoration: BoxDecoration(
+          //     color: DSColors.blue.withOpacity(0.2),
+          //     borderRadius: BorderRadius.circular(5),
+          //   ),
+          //   child: Image.network(
+          //     CardCommon.imgUrlOne,
+          //     width: 100,
+          //     height: 100,
+          //   ),
+          // ),
+          // AliyunOssUploader(
+          //   controller: _editCardController.controller[0],
+          //   props: DSUploaderProps(
+          //     // gutter: 0,
+          //     columnNum: 1,
+          //     showUploadWhenMaxCount: false,
+          //     value: [],
+          //     maxCount: 1,
+          //     uploadWidget: imageOrVideoPlaceholderView(type: "video"),
+          //     gridThemeData: const DSGridThemeData(
+          //       itemHeight: 100,
+          //       itemContentSpacer: 10,
+          //     ),
+          //   ),
+          //   onRemove: (value, item) {},
+          //   onChangeItem: (value, index) {},
+          // ),
+          Container(
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              color: DSColors.blue.withAlpha(50),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Container(
+              margin: const EdgeInsets.all(5),
+              padding: const EdgeInsets.symmetric(
+                vertical: 10,
+                horizontal: 10,
+              ),
+              decoration: DashDecoration(
+                pointWidth: 2,
+                step: 5,
+                // pointCount: 1,
+                // color: Colors.white,
+                radius: const Radius.circular(10),
+                gradient: const SweepGradient(colors: [
+                  Colors.white,
+                  // Colors.red,
+                  // Colors.yellow,
+                  Colors.white,
+                ]),
+              ),
+              child: Center(
+                child: SizedBox(
+                  width: 100,
+                  height: 100,
+                  child: DSFilePicker(
+                    fileType: FileType.video,
+                    cellWidth: 100,
+                    addBuilder:
+                        (BuildContext context, Size size, Function action) {
+                      return DSTouchable(
+                        onPress: () {
+                          action();
+                        },
+                        child: imageOrVideoPlaceholderView(type: "video"),
+                      );
+                    },
+                    fileList: _editCardController.videoUrl.isEmpty
+                        ? []
+                        : [_editCardController.videoUrl],
+                    callBack: (value) {
+                      _editCardController.videoUploadList = value;
+                      // _editCardController.videoUrl = value[0];
+                    },
+                  ),
+                ),
+              ),
+            ),
           ),
-          child: DSFilePicker(
-            fileType: FileType.video,
-            cellWidth: 100,
-            addBuilder: (BuildContext context, Size size, Function action) {
-              return DSTouchable(
-                onPress: () {
-                  action();
-                },
-                child: imageOrVideoPlaceholderView(type: "video"),
-              );
-            },
-            fileList: _editCardController.videoUrl.isEmpty
-                ? []
-                : [_editCardController.videoUrl],
-            callBack: (value) {
-              // _editCardController.videoUrl = value[0];
-            },
+
+          const Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: 10,
+            ),
+            child: DSText(
+              data: "视频长度不能小于5秒或者大于5分钟",
+            ),
           ),
-        ),
-        const Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: 10,
-          ),
-          child: DSText(
-            data: "视频长度不能小于5秒或者大于5分钟",
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -153,9 +190,9 @@ class _VideoPartPageState extends State<VideoPartPage> {
                 type: DSFieldType.area,
                 maxLength: 40,
                 showMax: true,
-                value: _videoPartController.privateCustom,
+                value: _editCardController.blessing,
                 change: (value) {
-                  _videoPartController.privateCustom = value;
+                  _editCardController.blessing = value;
                 },
               ),
             ),
@@ -169,7 +206,7 @@ class _VideoPartPageState extends State<VideoPartPage> {
   Widget preview() {
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: 16,
       ),
       child: Column(
@@ -184,8 +221,8 @@ class _VideoPartPageState extends State<VideoPartPage> {
               ),
             ),
           ),
-          Image.network(
-            CardCommon.imgUrlOne,
+          DSImage.asset(
+            "assets/images/card/simulation.png",
             width: 100,
             // height: 200,
           ),

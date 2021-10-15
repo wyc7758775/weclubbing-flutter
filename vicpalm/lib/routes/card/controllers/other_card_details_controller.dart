@@ -76,7 +76,7 @@ class OtherCardDetailsController extends GetxController with CardService {
         // await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
         //   storeCode: info["params"].merchantCode.toString(),
         // );
-        await Get.put(ShoppingPanelController()).getCardMallGoodsLists(
+        Get.put(ShoppingPanelController()).getCardMallGoodsLists(
           storeCode: info["params"].merchantCode.toString(),
         );
       }

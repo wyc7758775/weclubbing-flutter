@@ -36,11 +36,15 @@ class PlacardPage extends StatefulWidget {
   /// 删除回调
   final Function? delCallBack;
 
+  /// 名片商城回调
+  final Function? clerkMallCallBack;
+
   /// 构造函数
   const PlacardPage({
     this.item,
     this.editCallBack,
     this.delCallBack,
+    this.clerkMallCallBack,
     Key? key,
   }) : super(key: key);
 
@@ -304,23 +308,20 @@ class _PlacardPageState extends State<PlacardPage> {
                     ),
                   ),
                   DSTouchable(
-                    onPress: handleEditOrDelete,
+                    onPress: () {
+                      _placardController.isShowMyCard =
+                          !_placardController.isShowMyCard;
+                    },
                     child: Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
                         color: Colors.black12,
                         borderRadius: BorderRadius.circular(100),
                       ),
-                      child: DSTouchable(
-                        onPress: () {
-                          _placardController.isShowMyCard =
-                              !_placardController.isShowMyCard;
-                        },
-                        child: Icon(
-                          Icons.more_horiz,
-                          size: 22,
-                          color: DSColors.white,
-                        ),
+                      child: Icon(
+                        Icons.more_vert,
+                        size: 22,
+                        color: DSColors.white,
                       ),
                     ),
                   ),
@@ -405,8 +406,8 @@ class _PlacardPageState extends State<PlacardPage> {
                                     Icons.account_balance_wallet_outlined,
                                     color: DSColors.white,
                                   ),
-                                  DSText(
-                                    data: "进入企业",
+                                  Text(
+                                    "进入企业",
                                     style: TextStyle(
                                       color: DSColors.white,
                                     ),
@@ -433,9 +434,8 @@ class _PlacardPageState extends State<PlacardPage> {
                   color: Colors.black12,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: DSText(
-                  data:
-                      "这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的",
+                child: Text(
+                  widget.item?.cardDetails?.blessing ?? "--",
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -447,7 +447,12 @@ class _PlacardPageState extends State<PlacardPage> {
                 return _placardController.isShowMerchandiseItem &&
                         _shoppingPanelController.cardMallGoodsList.isNotEmpty
                     ? DSTouchable(
-                        onPress: handleMallGoods,
+                        onPress: () {
+                          // handleMallGoods();
+                          if (widget.clerkMallCallBack != null) {
+                            widget.clerkMallCallBack!();
+                          }
+                        },
                         child: Container(
                           width: MediaQuery.of(context).size.width - 100,
                           padding: const EdgeInsets.symmetric(
@@ -474,6 +479,11 @@ class _PlacardPageState extends State<PlacardPage> {
                     flex: 3,
                     child: DSTouchable(
                       onPress: () {
+                        if (_shoppingPanelController
+                            .cardMallGoodsList.isEmpty) {
+                          DSToast.show(text: "该商家没有发布商品!");
+                          return;
+                        }
                         _placardController.isShowMerchandiseItem =
                             !_placardController.isShowMerchandiseItem;
                       },
@@ -557,6 +567,7 @@ class _PlacardPageState extends State<PlacardPage> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
+        backgroundColor: DSColors.black,
         body: Stack(
           children: [
             SingleChildScrollView(

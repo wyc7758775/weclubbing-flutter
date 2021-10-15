@@ -41,6 +41,9 @@ class FestivalPage extends StatefulWidget {
   /// 删除回调
   final Function? delCallBack;
 
+  /// 名片商城回调
+  final Function? clerkMallCallBack;
+
   /// 构造函数
   const FestivalPage({
     Key? key,
@@ -48,6 +51,7 @@ class FestivalPage extends StatefulWidget {
     this.type = CardJumpType.card,
     this.editCallBack,
     this.delCallBack,
+    this.clerkMallCallBack,
   }) : super(key: key);
 
   @override
@@ -122,7 +126,10 @@ class _FestivalPageState extends State<FestivalPage>
               handleSharingPanelView();
             } else if (index == 3) {
               // handleShoppingPanel();
-              handleMallGoods();
+              // handleMallGoods();
+              if (widget.clerkMallCallBack != null) {
+                widget.clerkMallCallBack!();
+              }
             }
           },
           child: Padding(
@@ -190,15 +197,15 @@ class _FestivalPageState extends State<FestivalPage>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DSText(
-            data: title ?? '--',
+          Text(
+            title ?? '--',
           ),
           const SizedBox(
             width: 10,
           ),
           Expanded(
-            child: DSText(
-              data: text ?? '--',
+            child: Text(
+              text ?? '--',
             ),
           ),
         ],
@@ -346,8 +353,8 @@ class _FestivalPageState extends State<FestivalPage>
                 color: DSColors.primaryColor,
                 borderRadius: BorderRadius.circular(DSCommonStyles.borderLg),
               ),
-              child: const DSText(
-                data: "返回编辑",
+              child: const Text(
+                "返回编辑",
                 style: TextStyle(
                   color: Colors.white,
                 ),
@@ -360,10 +367,13 @@ class _FestivalPageState extends State<FestivalPage>
           Expanded(
             child: DSTouchable(
               onPress: () async {
-                await Get.put(EditCardController()).handleData();
-                Get.back<dynamic>();
-                Get.back<dynamic>();
-                Get.back<dynamic>(result: "refresh");
+                Get.put(EditCardController()).handleData().then((value) {
+                  if (value) {
+                    Get.back<dynamic>();
+                    Get.back<dynamic>();
+                    Get.back<dynamic>(result: "refresh");
+                  }
+                });
               },
               child: Container(
                 height: 45,
@@ -372,8 +382,8 @@ class _FestivalPageState extends State<FestivalPage>
                   color: DSColors.primaryColor,
                   borderRadius: BorderRadius.circular(DSCommonStyles.borderLg),
                 ),
-                child: const DSText(
-                  data: "保存",
+                child: const Text(
+                  "保存",
                   style: TextStyle(
                     color: Colors.white,
                   ),
@@ -418,8 +428,8 @@ class _FestivalPageState extends State<FestivalPage>
   //                       ),
   //                       child: DSTouchable(
   //                         onPress: handleEditOrDelete,
-  //                         child: DSText(
-  //                           data: "编辑/删除",
+  //                         child: Text(
+  //                           "编辑/删除",
   //                           style: TextStyle(
   //                             color: DSColors.white,
   //                           ),
@@ -566,8 +576,8 @@ class _FestivalPageState extends State<FestivalPage>
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  DSText(
-                                    data: widget.item?.name,
+                                  Text(
+                                    widget.item?.name ?? "",
                                     style: const TextStyle(
                                       fontSize: 20,
                                     ),
@@ -575,8 +585,8 @@ class _FestivalPageState extends State<FestivalPage>
                                   const SizedBox(
                                     width: 10,
                                   ),
-                                  DSText(
-                                    data: widget.item?.position,
+                                  Text(
+                                    widget.item?.position ?? "",
                                   ),
                                 ],
                               ),
@@ -584,8 +594,8 @@ class _FestivalPageState extends State<FestivalPage>
                                 padding: const EdgeInsets.only(
                                   top: 10,
                                 ),
-                                child: DSText(
-                                  data: widget.item?.merchantName,
+                                child: Text(
+                                  widget.item?.merchantName ?? "",
                                   style: const TextStyle(
                                     color: Colors.blue,
                                   ),
@@ -600,15 +610,14 @@ class _FestivalPageState extends State<FestivalPage>
                             height: MediaQuery.of(context).size.width - 200,
                             fit: BoxFit.fill,
                           ),
-                          const Padding(
-                            padding: EdgeInsets.symmetric(
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
                               horizontal: 15,
                             ),
-                            child: DSText(
-                              data:
-                                  "签名: 快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,快乐似神仙,",
+                            child: Text(
+                              widget.item?.blessing ?? "",
                               maxLines: 2,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 height: 2,
                               ),
                             ),
@@ -668,8 +677,8 @@ class _FestivalPageState extends State<FestivalPage>
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  DSText(
-                                    data: widget.item?.name,
+                                  Text(
+                                    widget.item?.name ?? "",
                                     style: const TextStyle(
                                       fontSize: 20,
                                     ),
@@ -677,8 +686,8 @@ class _FestivalPageState extends State<FestivalPage>
                                   const SizedBox(
                                     width: 10,
                                   ),
-                                  DSText(
-                                    data: widget.item?.position,
+                                  Text(
+                                    widget.item?.position ?? "",
                                   ),
                                 ],
                               ),
@@ -686,8 +695,8 @@ class _FestivalPageState extends State<FestivalPage>
                                 padding: const EdgeInsets.only(
                                   top: 10,
                                 ),
-                                child: DSText(
-                                  data: widget.item?.merchantName,
+                                child: Text(
+                                  widget.item?.merchantName ?? "",
                                   style: TextStyle(
                                     color: DSColors.blue,
                                   ),
@@ -752,8 +761,8 @@ class _FestivalPageState extends State<FestivalPage>
                         ),
                         child: DSTouchable(
                           onPress: handleEditOrDelete,
-                          child: DSText(
-                            data: "编辑/删除",
+                          child: Text(
+                            "编辑/删除",
                             style: TextStyle(
                               color: DSColors.white,
                             ),

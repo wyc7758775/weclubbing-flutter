@@ -32,11 +32,15 @@ class VideoPage extends StatefulWidget {
   /// 删除回调
   final Function? delCallBack;
 
+  /// 名片商城回调
+  final Function? clerkMallCallBack;
+
   /// 构造函数
   const VideoPage({
     this.item,
     this.editCallBack,
     this.delCallBack,
+    this.clerkMallCallBack,
     Key? key,
   }) : super(key: key);
 
@@ -91,18 +95,20 @@ class _VideoPageState extends State<VideoPage> {
 
   /// 分享名片
   Widget shareCardView(DSOverlayFutureFunc cancel) {
-    return ShareCardPage(
-      headimg: widget.item?.cardDetails?.headimg,
-      name: widget.item?.cardDetails?.name,
-      position: widget.item?.cardDetails?.position,
-      phone: widget.item?.cardDetails?.phone,
-      wx: widget.item?.cardDetails?.wx,
-      merchantName: widget.item?.cardDetails?.merchantName,
-      merchantAddr: widget.item?.cardDetails?.merchantAddr,
-      onPhonePress: handlePhonePanel,
-      onShareCard: () async {
-        await cancel();
-      },
+    return SafeArea(
+      child: ShareCardPage(
+        headimg: widget.item?.cardDetails?.headimg,
+        name: widget.item?.cardDetails?.name,
+        position: widget.item?.cardDetails?.position,
+        phone: widget.item?.cardDetails?.phone,
+        wx: widget.item?.cardDetails?.wx,
+        merchantName: widget.item?.cardDetails?.merchantName,
+        merchantAddr: widget.item?.cardDetails?.merchantAddr,
+        onPhonePress: handlePhonePanel,
+        onShareCard: () async {
+          await cancel();
+        },
+      ),
     );
   }
 
@@ -333,9 +339,8 @@ class _VideoPageState extends State<VideoPage> {
                   color: Colors.black12,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: DSText(
-                  data:
-                      "这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的",
+                child: Text(
+                  widget.item?.cardDetails?.blessing ?? "",
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -347,7 +352,12 @@ class _VideoPageState extends State<VideoPage> {
                 () => _otherCardDetailsController.isShowMerchandiseItem &&
                         _shoppingPanelController.cardMallGoodsList.isNotEmpty
                     ? DSTouchable(
-                        onPress: handleMallGoods,
+                        onPress: () {
+                          // handleMallGoods();
+                          if (widget.clerkMallCallBack != null) {
+                            widget.clerkMallCallBack!();
+                          }
+                        },
                         child: Container(
                           width: MediaQuery.of(context).size.width - 100,
                           padding: const EdgeInsets.symmetric(
@@ -373,6 +383,11 @@ class _VideoPageState extends State<VideoPage> {
                     flex: 3,
                     child: DSTouchable(
                       onPress: () {
+                        if (_shoppingPanelController
+                            .cardMallGoodsList.isEmpty) {
+                          DSToast.show(text: "该商家没有发布商品!");
+                          return;
+                        }
                         _otherCardDetailsController.isShowMerchandiseItem =
                             !_otherCardDetailsController.isShowMerchandiseItem;
                       },

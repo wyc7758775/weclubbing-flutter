@@ -143,6 +143,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_cart_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_goods_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/map_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/map_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/record_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_collection_list_response_entity.dart';
@@ -892,6 +894,19 @@ class JsonConvert<T> {
         return getGoodsInfoResponseDataProductStoreMerchantProvinceFromJson(
             data as GetGoodsInfoResponseDataProductStoreMerchantProvince,
             json) as T;
+      case MapInfo:
+        return mapInfoFromJson(data as MapInfo, json) as T;
+      case MapInfoFeatures:
+        return mapInfoFeaturesFromJson(data as MapInfoFeatures, json) as T;
+      case MapInfoFeaturesProperties:
+        return mapInfoFeaturesPropertiesFromJson(
+            data as MapInfoFeaturesProperties, json) as T;
+      case MapInfoFeaturesPropertiesParent:
+        return mapInfoFeaturesPropertiesParentFromJson(
+            data as MapInfoFeaturesPropertiesParent, json) as T;
+      case MapInfoFeaturesGeometry:
+        return mapInfoFeaturesGeometryFromJson(
+            data as MapInfoFeaturesGeometry, json) as T;
       case RecordListEntity:
         return recordListEntityFromJson(data as RecordListEntity, json) as T;
       case RecordListHistoryPageForClient:
@@ -1851,6 +1866,18 @@ class JsonConvert<T> {
       case GetGoodsInfoResponseDataProductStoreMerchantProvince:
         return getGoodsInfoResponseDataProductStoreMerchantProvinceToJson(
             data as GetGoodsInfoResponseDataProductStoreMerchantProvince);
+      case MapInfo:
+        return mapInfoToJson(data as MapInfo);
+      case MapInfoFeatures:
+        return mapInfoFeaturesToJson(data as MapInfoFeatures);
+      case MapInfoFeaturesProperties:
+        return mapInfoFeaturesPropertiesToJson(
+            data as MapInfoFeaturesProperties);
+      case MapInfoFeaturesPropertiesParent:
+        return mapInfoFeaturesPropertiesParentToJson(
+            data as MapInfoFeaturesPropertiesParent);
+      case MapInfoFeaturesGeometry:
+        return mapInfoFeaturesGeometryToJson(data as MapInfoFeaturesGeometry);
       case RecordListEntity:
         return recordListEntityToJson(data as RecordListEntity);
       case RecordListHistoryPageForClient:
@@ -2888,6 +2915,21 @@ class JsonConvert<T> {
         (GetGoodsInfoResponseDataProductStoreMerchantProvince).toString()) {
       return GetGoodsInfoResponseDataProductStoreMerchantProvince()
           .fromJson(json);
+    }
+    if (type == (MapInfo).toString()) {
+      return MapInfo().fromJson(json);
+    }
+    if (type == (MapInfoFeatures).toString()) {
+      return MapInfoFeatures().fromJson(json);
+    }
+    if (type == (MapInfoFeaturesProperties).toString()) {
+      return MapInfoFeaturesProperties().fromJson(json);
+    }
+    if (type == (MapInfoFeaturesPropertiesParent).toString()) {
+      return MapInfoFeaturesPropertiesParent().fromJson(json);
+    }
+    if (type == (MapInfoFeaturesGeometry).toString()) {
+      return MapInfoFeaturesGeometry().fromJson(json);
     }
     if (type == (RecordListEntity).toString()) {
       return RecordListEntity().fromJson(json);
@@ -4552,6 +4594,32 @@ class JsonConvert<T> {
           .map<GetGoodsInfoResponseDataProductStoreMerchantProvince>((e) =>
               GetGoodsInfoResponseDataProductStoreMerchantProvince()
                   .fromJson(e))
+          .toList() as M;
+    }
+    if (<MapInfo>[] is M) {
+      return data.map<MapInfo>((e) => MapInfo().fromJson(e)).toList() as M;
+    }
+    if (<MapInfoFeatures>[] is M) {
+      return data
+          .map<MapInfoFeatures>((e) => MapInfoFeatures().fromJson(e))
+          .toList() as M;
+    }
+    if (<MapInfoFeaturesProperties>[] is M) {
+      return data
+          .map<MapInfoFeaturesProperties>(
+              (e) => MapInfoFeaturesProperties().fromJson(e))
+          .toList() as M;
+    }
+    if (<MapInfoFeaturesPropertiesParent>[] is M) {
+      return data
+          .map<MapInfoFeaturesPropertiesParent>(
+              (e) => MapInfoFeaturesPropertiesParent().fromJson(e))
+          .toList() as M;
+    }
+    if (<MapInfoFeaturesGeometry>[] is M) {
+      return data
+          .map<MapInfoFeaturesGeometry>(
+              (e) => MapInfoFeaturesGeometry().fromJson(e))
           .toList() as M;
     }
     if (<RecordListEntity>[] is M) {
