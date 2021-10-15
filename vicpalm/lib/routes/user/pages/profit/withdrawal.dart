@@ -15,6 +15,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 提现
 @GetXRouteGetPage(name: UserPageKeys.withdrawal, binding: ProfitBinding)
 class Withdrawal extends StatefulWidget {

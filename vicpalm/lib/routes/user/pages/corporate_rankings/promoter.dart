@@ -6,6 +6,8 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: UserPageKeys.promoter)
 
 ///

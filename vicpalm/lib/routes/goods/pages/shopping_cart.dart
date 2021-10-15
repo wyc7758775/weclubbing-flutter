@@ -12,6 +12,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 ///购物车
 @GetXRouteGetPage(
     name: GoodsPageKeys.shoppingCartPage, binding: TemplateBinding)

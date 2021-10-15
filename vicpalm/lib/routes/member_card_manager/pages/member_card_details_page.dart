@@ -21,21 +21,18 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_details_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 
 @GetXRouteGetPage(
-    name: MemberCardManagerKeys.memberCardDetailsManager,binding: MemberCardDetailsPageBinding)
+    name: MemberCardManagerKeys.memberCardDetailsManager,
+    binding: MemberCardDetailsPageBinding)
 class MemberCardDetailsPage extends StatelessWidget with UserService {
   /// 设置控制器
   final _memberCardDetailsController = Get.find<MemberCardDetailsController>();
 
   MemberCardListList model = Get.arguments as MemberCardListList;
-  var list = [
-    'w',
-    '我的券',
-    '立即充值',
-    '商家首页',
-    ""
-  ];
+  var list = ['w', '我的券', '立即充值', '商家首页', ""];
   @override
   Widget build(BuildContext context) {
     MemberCardDetailsEntity memberCardDetailsEntity = MemberCardDetailsEntity();
@@ -48,28 +45,32 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
     model.balanceYuan = "";
     // model.vipLevelInfo = vipLevelInfo;
 
+    _memberCardDetailsController.getMemberCardDetailsAction(
+        userCode: userInfo.code.toString(),
+        vipStoreCode: model.vipStoreCode.toString());
 
-    _memberCardDetailsController.getMemberCardDetailsAction(userCode: userInfo.code.toString(),vipStoreCode: model.vipStoreCode.toString());
-
-
-    return
-    Obx((){return
-      Container(
+    return Obx(() {
+      return Container(
           decoration: BoxDecoration(
             color: Colors.white,
             image: DecorationImage(
               alignment: Alignment.topCenter,
-              image:
-              NetworkImage(
-                  (_memberCardDetailsController.memberCardDetailsEntity!=null&&_memberCardDetailsController.memberCardDetailsEntity.value!=null)?_memberCardDetailsController.memberCardDetailsEntity.value.coverImg.toString():"https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimg.duoziwang.com%2F2016%2F12%2F22%2F21494914602.jpg&refer=http%3A%2F%2Fimg.duoziwang.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1634094635&t=fefcad063525a34a08be2ea3928dddbc",
-              ),//AssetImage('assets/images/bg.png'),//
+              image: NetworkImage(
+                (_memberCardDetailsController.memberCardDetailsEntity != null &&
+                        _memberCardDetailsController
+                                .memberCardDetailsEntity.value !=
+                            null)
+                    ? _memberCardDetailsController
+                        .memberCardDetailsEntity.value.coverImg
+                        .toString()
+                    : "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimg.duoziwang.com%2F2016%2F12%2F22%2F21494914602.jpg&refer=http%3A%2F%2Fimg.duoziwang.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1634094635&t=fefcad063525a34a08be2ea3928dddbc",
+              ), //AssetImage('assets/images/bg.png'),//
               fit: BoxFit.fitWidth,
             ),
           ),
-
-          child:Scaffold(
+          child: Scaffold(
             backgroundColor: Colors.transparent,
-            appBar:  AppBar(
+            appBar: AppBar(
               elevation: 0,
               backgroundColor: Colors.transparent,
               centerTitle: true,
@@ -79,47 +80,53 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
                   fontSize: 16,
                 ),
               ),
-
             ),
             body:
-            // Expanded(
-            //
-            //   child:
-            Column(
+                // Expanded(
+                //
+                //   child:
+                Column(
               children: [
                 MemberCardDetailsHeader(
                   index: 0,
                   onTapItem: (dynamic v) {
                     print(v);
-                    Get.toNamed<dynamic>(
-                        MemberCardManagerKeys.recordListPage,
-                        parameters: {"title": v as String,"storeCode":_memberCardDetailsController.memberCardDetailsEntity.value.storeCode.toString()});
+                    Get.toNamed<dynamic>(MemberCardManagerKeys.recordListPage,
+                        parameters: {
+                          "title": v as String,
+                          "storeCode": _memberCardDetailsController
+                              .memberCardDetailsEntity.value.storeCode
+                              .toString()
+                        });
                   },
-                  model: _memberCardDetailsController.memberCardDetailsEntity.value,
+                  model: _memberCardDetailsController
+                      .memberCardDetailsEntity.value,
                 ),
-
                 Expanded(
-                child: EasyRefresh(
-                  // onRefresh: () async {
-                  //   _memberCardDetailsController.getMemberCardDetailsAction(userCode: userInfo.code.toString(),vipStoreCode: model.vipStoreCode.toString());
-                  // },
-                  // onLoad: () async {
-                  //   // pageIndex = pageIndex + 1;
-                  //   // getDataFromService();
-                  // },
-                  child: ListView.separated(
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: const EdgeInsets.only(left: 12, right: 12,top: 2),
-                      itemCount: 5,
-                      separatorBuilder: (context, index) {
-                        return Container(
-                          color: index==0? Colors.transparent:const Color(0xffeeeeee),
-                          height: index==0?50:1,
-                        );
-                      },
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () {
+                  child: EasyRefresh(
+                    // onRefresh: () async {
+                    //   _memberCardDetailsController.getMemberCardDetailsAction(userCode: userInfo.code.toString(),vipStoreCode: model.vipStoreCode.toString());
+                    // },
+                    // onLoad: () async {
+                    //   // pageIndex = pageIndex + 1;
+                    //   // getDataFromService();
+                    // },
+                    child: ListView.separated(
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding:
+                            const EdgeInsets.only(left: 12, right: 12, top: 2),
+                        itemCount: 5,
+                        separatorBuilder: (context, index) {
+                          return Container(
+                            color: index == 0
+                                ? Colors.transparent
+                                : const Color(0xffeeeeee),
+                            height: index == 0 ? 50 : 1,
+                          );
+                        },
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () {
 //                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
 
                               // index == 1 ?  Get.toNamed<dynamic>(

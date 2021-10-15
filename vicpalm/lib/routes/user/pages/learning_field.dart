@@ -17,6 +17,9 @@ import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/user_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 学习园地
 @GetXRouteGetPage(name: UserPageKeys.learningFieldPage, binding: UserBinding)
 class LearningField extends GetView<StudyController> {

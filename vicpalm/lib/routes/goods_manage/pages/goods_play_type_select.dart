@@ -11,6 +11,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/icon/icon.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+
 /// 商品玩法选择界面
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.goodsPlayTypeSelect, binding: GoodsManageBinding)

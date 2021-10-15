@@ -16,6 +16,9 @@ import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart'
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_recommend_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsRecommend, binding: GoodsRecommendBinding)
 

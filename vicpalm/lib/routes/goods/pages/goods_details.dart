@@ -26,6 +26,9 @@ import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 /// 商品详情
 @GetXRouteGetPage(name: GoodsPageKeys.goodsDetailsPage, binding: GoodsBinding)
 class GoodsDetails extends StatefulWidget {

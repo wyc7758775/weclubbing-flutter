@@ -22,6 +22,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// 名片-通讯录
 @GetXRouteGetPage(
   name: CardPageKeys.addressBook,

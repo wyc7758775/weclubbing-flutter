@@ -125,6 +125,7 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
                   ? []
                   : _editCardController.albumUrlList,
               callBack: (value) {
+                _editCardController.albumUrlUploadList = value;
                 // _editCardController.albumUrlList = value;
                 // print('print 19:45: ${value}');
               },
@@ -142,7 +143,7 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
   /// 私人定制
   Widget privateCustomView() {
     return Padding(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: 16,
       ),
       child: Column(
@@ -161,9 +162,9 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
                   type: DSFieldType.area,
                   maxLength: 40,
                   showMax: true,
-                  value: _placardPartController.signature,
+                  value: _editCardController.blessing,
                   change: (value) {
-                    _placardPartController.signature = value;
+                    _editCardController.blessing = value;
                   },
                 ),
               )),

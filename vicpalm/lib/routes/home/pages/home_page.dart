@@ -17,6 +17,9 @@ import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_tab_page.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/home/bindings/home_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
+
 /// 主页界面
 @GetXRouteGetPage(name: HomePageKeys.home, binding: HomeBinding)
 class HomePage extends StatefulWidget {

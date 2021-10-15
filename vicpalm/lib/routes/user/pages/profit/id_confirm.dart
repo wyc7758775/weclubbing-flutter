@@ -16,6 +16,9 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 身份验证
 @GetXRouteGetPage(
     name: UserPageKeys.identityAuthentication, binding: ProfitBinding)

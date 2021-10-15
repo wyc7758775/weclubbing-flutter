@@ -12,6 +12,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/7/30 15:12
 /// 说明: 商务名片
 @GetXRouteGetPage(
@@ -31,12 +34,16 @@ class BusinessPage extends StatefulWidget {
   /// 删除回调
   final Function? delCallBack;
 
+  /// 名片商城回调
+  final Function? clerkMallCallBack;
+
   ///
   const BusinessPage({
     this.item,
     this.type = CardJumpType.card,
     this.editCallBack,
     this.delCallBack,
+    this.clerkMallCallBack,
     Key? key,
   }) : super(key: key);
 
@@ -173,10 +180,13 @@ class _BusinessPageState extends State<BusinessPage> {
           Expanded(
             child: GestureDetector(
               onTap: () async {
-                await Get.put(EditCardController()).handleData();
-                Get.back<dynamic>();
-                Get.back<dynamic>();
-                Get.back<dynamic>(result: "refresh");
+                Get.put(EditCardController()).handleData().then((value) {
+                  if (value) {
+                    Get.back<dynamic>();
+                    Get.back<dynamic>();
+                    Get.back<dynamic>(result: "refresh");
+                  }
+                });
               },
               child: Container(
                 height: 45,

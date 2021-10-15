@@ -7,6 +7,9 @@ import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_p
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/promote_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/8/16 16:58
 /// 说明: 我的推广
 @GetXRouteGetPage(

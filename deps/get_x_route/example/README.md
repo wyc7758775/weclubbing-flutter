@@ -1,0 +1,1 @@
+flutter pub global activate --source path ../../builder && get_x_route

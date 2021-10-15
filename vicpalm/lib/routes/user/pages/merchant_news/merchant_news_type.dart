@@ -12,6 +12,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 动态分类
 @GetXRouteGetPage(
     name: UserPageKeys.merchantNewsType, binding: MerchantNewsBinding)

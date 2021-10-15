@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_recommend_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsClassList, binding: GoodsRecommendBinding)
 

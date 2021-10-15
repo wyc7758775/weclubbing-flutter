@@ -19,6 +19,9 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/home_tab_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// 主页名片标签页
 @GetXRouteGetPage(name: CardPageKeys.card, binding: HomeTabBinding)
 class CardHomeTabPage extends StatefulWidget {

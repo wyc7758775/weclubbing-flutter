@@ -6,6 +6,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+
 /// 跳转聊天界面路由参数
 class IMChatPageProps {
   /// 构造

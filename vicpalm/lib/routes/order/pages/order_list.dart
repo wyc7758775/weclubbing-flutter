@@ -11,6 +11,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: OrderPageKeys.orderList, binding: OrderListBinding)
 
 /// 订单列表框架

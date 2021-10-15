@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/business_industry_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+
 /// 经营行业
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.businessIndustry,

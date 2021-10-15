@@ -83,7 +83,7 @@ typedef DSListItemDataToJson<ItemType> = Map<String, dynamic> Function(
 /// [DSListRequestNetworkResult] - [ItemType] 泛型
 ///
 typedef DSListRequestNetworkData<ItemType>
-= Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
+    = Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
 
 /// 列表请求返回函数类型
 ///
@@ -385,9 +385,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -476,9 +475,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -564,9 +562,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -586,10 +583,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   final _defaultScrollController = ScrollController();
 
   /// 滚动控制器
-  ScrollController? get scrollController =>
-      widget.primary
-          ? null
-          : (widget.scrollController ?? _defaultScrollController);
+  ScrollController? get scrollController => widget.primary
+      ? null
+      : (widget.scrollController ?? _defaultScrollController);
 
   /// 默认滚动控制器
   final _defaultRefreshController = DSRefresherController();
@@ -614,7 +610,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   bool get hasFooter => widget.footer != null;
 
   /// 数据项总数
-  int get _itemCount {
+  int _getItemCount() {
     int _count = cacheController.itemCount;
     if (hasHeader) _count += 1;
     if (hasFooter) _count += 1;
@@ -634,11 +630,6 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       dataToJson: widget.dataToJson,
     );
     super.initState();
-    if (widget.firstRefresh && !widget.refreshable) {
-      WidgetsBinding.instance!.addPostFrameCallback((_) {
-        _refresh();
-      });
-    }
   }
 
   @override
@@ -729,7 +720,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       onRefresh: widget.refreshable ? _refresh : null,
       onLoad: widget.loadable ? _load : null,
       builder: (_) =>
-      _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
+          _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
     );
     if (widget.frameRendering &&
         (widget.listType != DSListType.listView ||
@@ -768,7 +759,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           restorationId: widget.restorationId,
           clipBehavior: widget.clipBehavior,
           listDelegate: _listDelegate,
-          itemCount: _itemCount,
+          itemCount: _getItemCount(),
           itemBuilder: _itemBuilder,
         );
         break;
@@ -795,13 +786,13 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           clipBehavior: widget.clipBehavior,
           listDelegate: _listDelegate,
           gridDelegate: gridDelegate,
-          itemCount: _itemCount,
+          itemCount: _getItemCount(),
           itemBuilder: _itemBuilder,
         );
         break;
       case DSListType.waterfallFlowView:
         final gridDelegate =
-        DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+            DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.waterfallFlowCrossAxisCount,
           mainAxisSpacing: widget.waterfallFlowMainAxisSpacing,
           crossAxisSpacing: widget.waterfallFlowCrossAxisSpacing,
@@ -826,7 +817,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           restorationId: widget.restorationId,
           clipBehavior: widget.clipBehavior,
           gridDelegate: gridDelegate,
-          itemCount: _itemCount,
+          itemCount: _getItemCount(),
           itemBuilder: _itemBuilder,
         );
         break;
@@ -844,7 +835,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       index -= 1;
     }
     // 尾部
-    if (hasFooter && _itemCount == listIndex + 1) {
+    if (hasFooter && _getItemCount() == listIndex + 1) {
       return widget.footer!;
     }
 
@@ -858,7 +849,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     }
 
     const _emptyWidget = SizedBox.shrink();
-    if (index > _itemCount) {
+    if (index > _getItemCount()) {
       return _emptyWidget;
     }
     final item = cacheController.dataAt(index);
@@ -879,7 +870,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
             return FrameSeparateWidget(
               index: index,
               placeHolder:
-              widget.frameRenderingPlaceholderBuilder!(item, index),
+                  widget.frameRenderingPlaceholderBuilder!(item, index),
               child: _itemWidget,
             );
           }
@@ -902,10 +893,18 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   Future<DSLoaderEvent> _request() async {
     await _refresh();
-    return const DSLoaderEvent.done();
+    if (_getItemCount() > 0) {
+      return const DSLoaderEvent.done();
+    } else {
+      return const DSLoaderEvent.empty();
+    }
   }
 
-  Future<void> _refresh() async => requestNetwork(1);
+  Future<void> _refresh() async {
+    await requestNetwork(1);
+  }
 
-  Future<void> _load() async => requestNetwork(cacheController.pageCount);
+  Future<void> _load() async {
+    await requestNetwork(cacheController.pageCount);
+  }
 }

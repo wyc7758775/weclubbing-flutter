@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_square_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 /// 货源分类
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsSourceTagTree, binding: GoodsSourceSquareBinding)

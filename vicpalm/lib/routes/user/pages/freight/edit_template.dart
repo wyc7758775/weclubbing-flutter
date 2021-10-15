@@ -18,6 +18,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 新增/编辑/复制新建地址页
 @GetXRouteGetPage(name: UserPageKeys.editTemplatePage, binding: FreightBinding)
 class EditTemplatePage extends StatefulWidget {

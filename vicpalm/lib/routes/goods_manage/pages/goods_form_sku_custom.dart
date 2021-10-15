@@ -13,6 +13,9 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+
 /// sku上下列表属性集合
 enum SKUPropertyType {
   ///
