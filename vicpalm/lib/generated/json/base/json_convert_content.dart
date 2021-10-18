@@ -9,6 +9,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_su
 import 'package:com_weclubbing_vicpalm/generated/json/user_pay_all_sum_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/branch_show_data_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_my_card_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_opt_entity.dart';
@@ -283,6 +285,8 @@ class JsonConvert<T> {
 				return userPayAllSumFromJson(data as UserPayAllSum, json) as T;
 			case City:
 				return cityFromJson(data as City, json) as T;
+			case BranchShowData:
+				return branchShowDataFromJson(data as BranchShowData, json) as T;
 			case GetMyCardInfoResponseData:
 				return getMyCardInfoResponseDataFromJson(data as GetMyCardInfoResponseData, json) as T;
 			case CustomerOptEntity:
@@ -1018,6 +1022,8 @@ class JsonConvert<T> {
 				return userPayAllSumToJson(data as UserPayAllSum);
 			case City:
 				return cityToJson(data as City);
+			case BranchShowData:
+				return branchShowDataToJson(data as BranchShowData);
 			case GetMyCardInfoResponseData:
 				return getMyCardInfoResponseDataToJson(data as GetMyCardInfoResponseData);
 			case CustomerOptEntity:
@@ -1760,6 +1766,9 @@ class JsonConvert<T> {
 		}
 		if(type == (City).toString()){
 			return City().fromJson(json);
+		}
+		if(type == (BranchShowData).toString()){
+			return BranchShowData().fromJson(json);
 		}
 		if(type == (GetMyCardInfoResponseData).toString()){
 			return GetMyCardInfoResponseData().fromJson(json);
@@ -2861,6 +2870,9 @@ class JsonConvert<T> {
 		}
 		if(<City>[] is M){
 			return data.map<City>((e) => City().fromJson(e)).toList() as M;
+		}
+		if(<BranchShowData>[] is M){
+			return data.map<BranchShowData>((e) => BranchShowData().fromJson(e)).toList() as M;
 		}
 		if(<GetMyCardInfoResponseData>[] is M){
 			return data.map<GetMyCardInfoResponseData>((e) => GetMyCardInfoResponseData().fromJson(e)).toList() as M;
