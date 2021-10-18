@@ -98,4 +98,24 @@ class CompanyController extends GetxController with CompanyService {
   Future<CompanyInfo> getCompanyInfo(String merchantCode) async {
     return await getCompanyInfoFromRemote(merchantCode);
   }
+
+  /// 获取企业是否有签到
+  Future<bool> checkSignInStatus({required String merchantCode}) async {
+    return await signInCheckStatus(merchantCode: merchantCode);
+  }
+
+  /// 签到
+  Future<bool> merchantSignIn({required String merchantCode}) async {
+    final result = await signIn(merchantCode: merchantCode);
+    if (result == null) {
+      return false;
+    } else {
+      return result.result;
+    }
+  }
+
+  /// 获取旗下精英数
+  Future<int> getMerchantElitesCount() async {
+    return await getElitesCount() ?? 0;
+  }
 }

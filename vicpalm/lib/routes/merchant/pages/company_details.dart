@@ -55,12 +55,25 @@ class _CompanyDetailsState extends State<CompanyDetails> {
   /// 动态列表
   List<CompanyNewsList> newsList = <CompanyNewsList>[].obs;
 
+  /// 商品列表页码
   int page = 1;
 
+  /// 是否显示商品列表
   final showGoodsList = false.obs;
 
+  /// 是否显示动态列表
   final showNewsList = false.obs;
 
+  /// 是否显示签到
+  final showSign = false.obs;
+
+  /// 是否已签到
+  final signIn = false.obs;
+
+  /// 旗下精英数
+  final countParent = 0.obs;
+
+  /// 标题列表（tab）
   final titleList = <Map>[].obs;
 
   @override
@@ -84,6 +97,16 @@ class _CompanyDetailsState extends State<CompanyDetails> {
         getGoodsList();
 
         getNewsList();
+
+        _companyController
+            .checkSignInStatus(merchantCode: _merchantCode)
+            .then((value) {
+          signIn(value);
+        });
+
+        _companyController.getMerchantElitesCount().then((value) {
+          countParent(value);
+        });
       });
     }
   }
@@ -182,9 +205,10 @@ class _CompanyDetailsState extends State<CompanyDetails> {
             SliverToBoxAdapter(
               child: getCompanyChart(),
             ),
-            SliverToBoxAdapter(
-              child: getSign(),
-            ),
+            if (showSign.value)
+              SliverToBoxAdapter(
+                child: getSign(),
+              ),
             SliverPersistentHeader(
               pinned: true,
               delegate: CustomSliverDelegate(
@@ -469,10 +493,20 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                     ),
                     Row(
                       children: [
-                        DSText(
-                          data: "3266",
-                          style: TextStyle(fontSize: 18, color: DSColors.black),
-                        ),
+                        Obx(() {
+                          String countStr = "";
+                          if (countParent.value <= 20 &&
+                              this.props.isPartner != null &&
+                              this.props.isPartner != undefined &&
+                              this.props.isPartner < 0) {
+                            countStr = "1-20";
+                          }
+                          return DSText(
+                            data: countStr,
+                            style:
+                                TextStyle(fontSize: 18, color: DSColors.black),
+                          );
+                        }),
                         DSText(
                           data: "人",
                           style: TextStyle(fontSize: 12, color: DSColors.black),
@@ -733,44 +767,87 @@ class _CompanyDetailsState extends State<CompanyDetails> {
   /// 签到
   Widget getSign() {
     return Container(
-      height: 55,
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
-          color: DSColors.white),
-      child: Row(
-        children: [
-          Icon(
-            Icons.today_outlined,
-            color: DSColors.primaryColor,
-            size: 30,
-          ),
-          const SizedBox(
-            width: 8,
-          ),
-          Expanded(
-              child: DSText(
-            data: "签到领积分",
-            style: TextStyle(fontSize: 14, color: DSColors.primaryColor),
-          )),
-          DSTouchable(
-              child: Container(
-            width: 65,
-            height: 30,
-            decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(17.5)),
-                color: DSColors.primaryColor),
-            child: Center(
-              child: DSText(
-                data: "签到",
-                style: TextStyle(fontSize: 14, color: DSColors.white),
-              ),
-            ),
-          ))
-        ],
-      ),
-    );
+        height: 55,
+        margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+            color: DSColors.white),
+        child: Obx(() {
+          if (signIn.value) {
+            return Row(
+              children: [
+                Icon(
+                  Icons.today_outlined,
+                  color: DSColors.black9,
+                  size: 30,
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Expanded(
+                    child: DSText(
+                  data: "签到今日已签到，请明日再来",
+                  style: TextStyle(fontSize: 12, color: DSColors.primaryColor),
+                )),
+                Container(
+                  width: 65,
+                  height: 30,
+                  decoration: BoxDecoration(
+                      borderRadius:
+                          const BorderRadius.all(Radius.circular(17.5)),
+                      color: DSColors.black9),
+                  child: Center(
+                    child: DSText(
+                      data: "签到",
+                      style: TextStyle(fontSize: 12, color: DSColors.white),
+                    ),
+                  ),
+                )
+              ],
+            );
+          } else {
+            return Row(
+              children: [
+                Icon(
+                  Icons.today_outlined,
+                  color: DSColors.primaryColor,
+                  size: 30,
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Expanded(
+                    child: DSText(
+                  data: "签到领积分",
+                  style: TextStyle(fontSize: 14, color: DSColors.primaryColor),
+                )),
+                DSTouchable(
+                    onPress: () {
+                      _companyController
+                          .merchantSignIn(merchantCode: _merchantCode)
+                          .then((value) {
+                        signIn(value);
+                      });
+                    },
+                    child: Container(
+                      width: 65,
+                      height: 30,
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(17.5)),
+                          color: DSColors.primaryColor),
+                      child: Center(
+                        child: DSText(
+                          data: "签到",
+                          style: TextStyle(fontSize: 14, color: DSColors.white),
+                        ),
+                      ),
+                    ))
+              ],
+            );
+          }
+        }));
   }
 
   /// 活动商品
@@ -833,5 +910,21 @@ class _CompanyDetailsState extends State<CompanyDetails> {
         // ),
       ),
     );
+  }
+}
+
+/// 企业头
+class MerchantHeader extends StatefulWidget {
+  ///
+  const MerchantHeader({Key? key}) : super(key: key);
+
+  @override
+  _MerchantHeaderState createState() => _MerchantHeaderState();
+}
+
+class _MerchantHeaderState extends State<MerchantHeader> {
+  @override
+  Widget build(BuildContext context) {
+    return Container();
   }
 }
