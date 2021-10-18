@@ -3,6 +3,10 @@ class MerchantApi {
   /// 动态详情
   static const String newInfo = '/remote/biz/user/merchant/news/info';
 
+  /// 获取企业购买的服务列表
+  static const String serviceList =
+      '/remote/biz/user/merchant/pay/service/list/merchant';
+
   /// 获取业务经理/事业合伙人团队成员人数
   static const String elitesCount =
       '/remote/biz/user/merchant/clerk/mine/countByParentUserIdAndCode';

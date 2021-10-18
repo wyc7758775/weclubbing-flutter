@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.d
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
@@ -300,6 +301,32 @@ mixin CompanyService {
     } on Exception catch (e) {
       Logger().debug('getNewsInfo', error: e);
     }
+  }
+
+  /// 获取企业购买的服务列表
+  /// wzj 2021/10/18 15:04
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [ServiceList] - 如果为null则返回空的实体
+  ///
+  Future<List<ServiceList>> getServiceList(
+      {required String merchantCode}) async {
+    try {
+      final _result = await ApiClient().getResult<List<ServiceList>>(
+          path: MerchantApi.serviceList,
+          query: <String, String>{'merchantCode': merchantCode});
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getNewsInfo', error: e);
+    }
+    return [];
   }
 
   /// 旗下精英数量
