@@ -107,7 +107,7 @@ class TagTypeGoods extends StatelessWidget {
     }
 
     return DSBadge(
-      content: titleName[goodsPay]!,
+      content: titleName[goodsPay] ?? '',
       textStyle: TextStyle(color: fontColor),
       color: bgColor,
     );

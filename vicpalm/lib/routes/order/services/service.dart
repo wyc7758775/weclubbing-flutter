@@ -19,7 +19,7 @@ mixin OrderService {
   final _userController = UserController();
 
   ///获取订单详情
-  Future<OrderInfoEntity> getOrderInfoByCode(String userId, String code) async {
+  Future<OrderInfoEntity> getOrderInfoByCode(String code) async {
     late OrderInfoEntity orderInfoEntity;
     try {
       final _result = await _orderRepository.getOrderInfo(code);
@@ -59,7 +59,7 @@ mixin OrderService {
   }
 
   ///获取订单详情
-  Future<void> delOrderByCode(String userId, String orderCodes) async {
+  Future<void> delOrderByCode(String orderCodes) async {
     try {
       final _result = await _orderRepository.cancelOrder(orderCodes);
       Logger().error(_result.message);
