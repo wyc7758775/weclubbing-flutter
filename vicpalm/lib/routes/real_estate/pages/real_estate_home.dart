@@ -34,44 +34,6 @@ class RealEstateHome extends StatefulWidget {
 }
 
 class _RealEstateHomeState extends State<RealEstateHome> {
-  @override
-  Widget build(BuildContext context) {
-    return PageWidget(
-      resizeToAvoidBottomInset: true,
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Container(
-                    height: MediaQuery.of(context).size.height / 3 * 2,
-                    color: Colors.blue,
-                  ),
-                  TextField(),
-                  SizedBox(
-                    height: 80,
-                  ),
-                  // Container(
-                  //   height: MediaQuery.of(context).size.height / 3 * 2,
-                  //   color: Colors.blue,
-                  // ),
-                ],
-              ),
-            ),
-          ),
-          Container(
-            height: 40,
-            color: Colors.red,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/*
-class _RealEstateHomeState extends State<RealEstateHome> {
   ///  控制器
   final controller = Get.find<RealEstateController>();
 
@@ -109,9 +71,6 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     super.initState();
 
     getNewsY();
-    scroll.addListener(() {
-      print(scroll.position.maxScrollExtent);
-    });
 
     // Future.delayed(const Duration(seconds: 1), () {
     //   final temp = key2.currentContext!.findRenderObject() as RenderBox;
