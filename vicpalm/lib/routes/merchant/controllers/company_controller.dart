@@ -1,11 +1,9 @@
-
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 
 /// 控制器
 class CompanyController extends GetxController with CompanyService {
-
   /// 初始化
   CompanyController();
 
@@ -18,7 +16,6 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 初始化控制器
   Future<void> init() async {
-
     // _goodsClassList.add("全部商品");
     // _goodsClassList.add("防城港特产");
     // _goodsClassList.add("海鲜");
@@ -30,7 +27,6 @@ class CompanyController extends GetxController with CompanyService {
     // _typeList.add("美食制作");
     clearCachedCompanyInfo();
     getCacheCompanyInfoMap();
-
   }
 
   /// tab索引
@@ -89,10 +85,17 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 是否展示企业信息
   final _showDetails = false.obs;
+
   /// 是否展示企业信息
   bool get showDetails => _showDetails.value;
+
   /// 是否展示企业信息
   set showDetails(bool value) {
     _showDetails(value);
+  }
+
+  /// 获取企业信息
+  Future<CompanyInfo> getCompanyInfo(String merchantCode) async {
+    return await getCompanyInfoFromRemote(merchantCode);
   }
 }
