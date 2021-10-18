@@ -127,6 +127,8 @@ import 'package:com_weclubbing_vicpalm/routes/partner_details/models/career_part
 import 'package:com_weclubbing_vicpalm/generated/json/career_partner_details_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/recharge_cpopon_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/recharge_cpopon_list_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/map_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/map_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_chart_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_chart_data_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
@@ -145,6 +147,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_colle
 import 'package:com_weclubbing_vicpalm/generated/json/get_collection_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/event_types_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_sources_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_sources_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
@@ -601,6 +605,16 @@ class JsonConvert<T> {
 				return careerPartnerDetailsModelAddshareList7FromJson(data as CareerPartnerDetailsModelAddshareList7, json) as T;
 			case RechargeCpoponListEntity:
 				return rechargeCpoponListEntityFromJson(data as RechargeCpoponListEntity, json) as T;
+			case MapInfo:
+				return mapInfoFromJson(data as MapInfo, json) as T;
+			case MapInfoFeatures:
+				return mapInfoFeaturesFromJson(data as MapInfoFeatures, json) as T;
+			case MapInfoFeaturesProperties:
+				return mapInfoFeaturesPropertiesFromJson(data as MapInfoFeaturesProperties, json) as T;
+			case MapInfoFeaturesPropertiesParent:
+				return mapInfoFeaturesPropertiesParentFromJson(data as MapInfoFeaturesPropertiesParent, json) as T;
+			case MapInfoFeaturesGeometry:
+				return mapInfoFeaturesGeometryFromJson(data as MapInfoFeaturesGeometry, json) as T;
 			case CustomerChartDataEntity:
 				return customerChartDataEntityFromJson(data as CustomerChartDataEntity, json) as T;
 			case CustomerChartDataAttract:
@@ -645,6 +659,16 @@ class JsonConvert<T> {
 				return eventTypesEntityFromJson(data as EventTypesEntity, json) as T;
 			case EventTypesTypeList:
 				return eventTypesTypeListFromJson(data as EventTypesTypeList, json) as T;
+			case MerchantInfo:
+				return merchantInfoFromJson(data as MerchantInfo, json) as T;
+			case MerchantInfoMerchant:
+				return merchantInfoMerchantFromJson(data as MerchantInfoMerchant, json) as T;
+			case MerchantInfoMerchantMerchantCity:
+				return merchantInfoMerchantMerchantCityFromJson(data as MerchantInfoMerchantMerchantCity, json) as T;
+			case MerchantInfoMerchantTemplate:
+				return merchantInfoMerchantTemplateFromJson(data as MerchantInfoMerchantTemplate, json) as T;
+			case MerchantInfoMerchantTemplates:
+				return merchantInfoMerchantTemplatesFromJson(data as MerchantInfoMerchantTemplates, json) as T;
 			case CustomerSourcesListEntity:
 				return customerSourcesListEntityFromJson(data as CustomerSourcesListEntity, json) as T;
 			case GoodsManageReponseData:
@@ -1316,6 +1340,16 @@ class JsonConvert<T> {
 				return careerPartnerDetailsModelAddshareList7ToJson(data as CareerPartnerDetailsModelAddshareList7);
 			case RechargeCpoponListEntity:
 				return rechargeCpoponListEntityToJson(data as RechargeCpoponListEntity);
+			case MapInfo:
+				return mapInfoToJson(data as MapInfo);
+			case MapInfoFeatures:
+				return mapInfoFeaturesToJson(data as MapInfoFeatures);
+			case MapInfoFeaturesProperties:
+				return mapInfoFeaturesPropertiesToJson(data as MapInfoFeaturesProperties);
+			case MapInfoFeaturesPropertiesParent:
+				return mapInfoFeaturesPropertiesParentToJson(data as MapInfoFeaturesPropertiesParent);
+			case MapInfoFeaturesGeometry:
+				return mapInfoFeaturesGeometryToJson(data as MapInfoFeaturesGeometry);
 			case CustomerChartDataEntity:
 				return customerChartDataEntityToJson(data as CustomerChartDataEntity);
 			case CustomerChartDataAttract:
@@ -1360,6 +1394,16 @@ class JsonConvert<T> {
 				return eventTypesEntityToJson(data as EventTypesEntity);
 			case EventTypesTypeList:
 				return eventTypesTypeListToJson(data as EventTypesTypeList);
+			case MerchantInfo:
+				return merchantInfoToJson(data as MerchantInfo);
+			case MerchantInfoMerchant:
+				return merchantInfoMerchantToJson(data as MerchantInfoMerchant);
+			case MerchantInfoMerchantMerchantCity:
+				return merchantInfoMerchantMerchantCityToJson(data as MerchantInfoMerchantMerchantCity);
+			case MerchantInfoMerchantTemplate:
+				return merchantInfoMerchantTemplateToJson(data as MerchantInfoMerchantTemplate);
+			case MerchantInfoMerchantTemplates:
+				return merchantInfoMerchantTemplatesToJson(data as MerchantInfoMerchantTemplates);
 			case CustomerSourcesListEntity:
 				return customerSourcesListEntityToJson(data as CustomerSourcesListEntity);
 			case GoodsManageReponseData:
@@ -2200,6 +2244,21 @@ class JsonConvert<T> {
 		if(type == (RechargeCpoponListEntity).toString()){
 			return RechargeCpoponListEntity().fromJson(json);
 		}
+		if(type == (MapInfo).toString()){
+			return MapInfo().fromJson(json);
+		}
+		if(type == (MapInfoFeatures).toString()){
+			return MapInfoFeatures().fromJson(json);
+		}
+		if(type == (MapInfoFeaturesProperties).toString()){
+			return MapInfoFeaturesProperties().fromJson(json);
+		}
+		if(type == (MapInfoFeaturesPropertiesParent).toString()){
+			return MapInfoFeaturesPropertiesParent().fromJson(json);
+		}
+		if(type == (MapInfoFeaturesGeometry).toString()){
+			return MapInfoFeaturesGeometry().fromJson(json);
+		}
 		if(type == (CustomerChartDataEntity).toString()){
 			return CustomerChartDataEntity().fromJson(json);
 		}
@@ -2265,6 +2324,21 @@ class JsonConvert<T> {
 		}
 		if(type == (EventTypesTypeList).toString()){
 			return EventTypesTypeList().fromJson(json);
+		}
+		if(type == (MerchantInfo).toString()){
+			return MerchantInfo().fromJson(json);
+		}
+		if(type == (MerchantInfoMerchant).toString()){
+			return MerchantInfoMerchant().fromJson(json);
+		}
+		if(type == (MerchantInfoMerchantMerchantCity).toString()){
+			return MerchantInfoMerchantMerchantCity().fromJson(json);
+		}
+		if(type == (MerchantInfoMerchantTemplate).toString()){
+			return MerchantInfoMerchantTemplate().fromJson(json);
+		}
+		if(type == (MerchantInfoMerchantTemplates).toString()){
+			return MerchantInfoMerchantTemplates().fromJson(json);
 		}
 		if(type == (CustomerSourcesListEntity).toString()){
 			return CustomerSourcesListEntity().fromJson(json);
@@ -3271,6 +3345,21 @@ class JsonConvert<T> {
 		if(<RechargeCpoponListEntity>[] is M){
 			return data.map<RechargeCpoponListEntity>((e) => RechargeCpoponListEntity().fromJson(e)).toList() as M;
 		}
+		if(<MapInfo>[] is M){
+			return data.map<MapInfo>((e) => MapInfo().fromJson(e)).toList() as M;
+		}
+		if(<MapInfoFeatures>[] is M){
+			return data.map<MapInfoFeatures>((e) => MapInfoFeatures().fromJson(e)).toList() as M;
+		}
+		if(<MapInfoFeaturesProperties>[] is M){
+			return data.map<MapInfoFeaturesProperties>((e) => MapInfoFeaturesProperties().fromJson(e)).toList() as M;
+		}
+		if(<MapInfoFeaturesPropertiesParent>[] is M){
+			return data.map<MapInfoFeaturesPropertiesParent>((e) => MapInfoFeaturesPropertiesParent().fromJson(e)).toList() as M;
+		}
+		if(<MapInfoFeaturesGeometry>[] is M){
+			return data.map<MapInfoFeaturesGeometry>((e) => MapInfoFeaturesGeometry().fromJson(e)).toList() as M;
+		}
 		if(<CustomerChartDataEntity>[] is M){
 			return data.map<CustomerChartDataEntity>((e) => CustomerChartDataEntity().fromJson(e)).toList() as M;
 		}
@@ -3336,6 +3425,21 @@ class JsonConvert<T> {
 		}
 		if(<EventTypesTypeList>[] is M){
 			return data.map<EventTypesTypeList>((e) => EventTypesTypeList().fromJson(e)).toList() as M;
+		}
+		if(<MerchantInfo>[] is M){
+			return data.map<MerchantInfo>((e) => MerchantInfo().fromJson(e)).toList() as M;
+		}
+		if(<MerchantInfoMerchant>[] is M){
+			return data.map<MerchantInfoMerchant>((e) => MerchantInfoMerchant().fromJson(e)).toList() as M;
+		}
+		if(<MerchantInfoMerchantMerchantCity>[] is M){
+			return data.map<MerchantInfoMerchantMerchantCity>((e) => MerchantInfoMerchantMerchantCity().fromJson(e)).toList() as M;
+		}
+		if(<MerchantInfoMerchantTemplate>[] is M){
+			return data.map<MerchantInfoMerchantTemplate>((e) => MerchantInfoMerchantTemplate().fromJson(e)).toList() as M;
+		}
+		if(<MerchantInfoMerchantTemplates>[] is M){
+			return data.map<MerchantInfoMerchantTemplates>((e) => MerchantInfoMerchantTemplates().fromJson(e)).toList() as M;
 		}
 		if(<CustomerSourcesListEntity>[] is M){
 			return data.map<CustomerSourcesListEntity>((e) => CustomerSourcesListEntity().fromJson(e)).toList() as M;

@@ -274,6 +274,9 @@ class _UserWrapState extends State<UserWrap> {
         subName: '进入主页',
         isShowBottomBorder: false,
         children: _userGripController.getIconInMyStore(),
+        handlePressSubName: () {
+          _userController.userInfo;
+        },
       ),
       Container(
         height: 1,

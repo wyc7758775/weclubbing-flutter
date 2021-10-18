@@ -33,7 +33,7 @@ export 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 @GetXRouteGetPage(
     name: CompanyPageKeys.companyDetailsPage, binding: CompanyBinding)
 
-/// 企业详情
+/// 企业详情/企业主页
 class CompanyDetails extends StatefulWidget {
   ///
   const CompanyDetails({Key? key}) : super(key: key);
