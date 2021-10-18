@@ -115,7 +115,7 @@ class _UserWrapState extends State<UserWrap> {
         children: [
           _buildMyIncome(),
           _buildSprese(),
-          _buildPromoter(_userInfo.userInfo.myPromoter), //成为推广人
+          // _buildPromoter(_userInfo.userInfo.myPromoter), //成为推广人
           _buildAccessibility(),
           _buildCheckInBtn(),
           _buildFooter()

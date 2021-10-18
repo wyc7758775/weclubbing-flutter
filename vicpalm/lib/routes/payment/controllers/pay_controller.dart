@@ -9,31 +9,12 @@ class PayController extends GetxController with PayService {
   PayController();
 
   /// 初始化
-  void init() {
-    // 初始化微信
-    initFluWx();
-    // 监听回调
-    weChatResponseEventHandler.distinct((a, b) => a == b).listen((res) {
-      if (res is WeChatAuthResponse) {}
-    });
-  }
-
-  /// 初始化
   @override
   void onInit() {
     super.onInit();
     init();
   }
 
-  /// 微信注册
-  Future<void> initFluWx() async {
-    await registerWxApi(
-        appId: AppConfig.wxAppId, universalLink: AppConfig.wxUniversalLink);
-  }
-
-  /// 微信注册
-  Future<void> payProduct() async {
-    await registerWxApi(
-        appId: AppConfig.wxAppId, universalLink: AppConfig.wxUniversalLink);
-  }
+  /// 初始化
+  void init() {}
 }

@@ -15,6 +15,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
+// import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
@@ -514,37 +516,43 @@ class _GoodsDetailsState extends State<GoodsDetails> {
         padding: const EdgeInsets.only(left: 12, right: 12),
         child: Column(
           children: [
-            Container(
-              height: 45,
-              decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_E5))),
-              child: Row(
-                children: [
-                  Expanded(
-                      child: DSText(
-                    data: "支付方式",
-                    style: TextStyle(fontSize: 14, color: DSColors.black),
-                  )),
-                  DSIcon(
-                    icon: DSIcons.wechat,
-                    color: DSColors.green,
-                    size: 20,
-                  ),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  DSText(
-                    data: "微信支付",
-                    style: TextStyle(fontSize: 14, color: DSColors.black),
-                  ),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black6,
-                  )
-                ],
-              ),
-            ),
+            // Container(
+            //   height: 45,
+            //   decoration: BoxDecoration(
+            //     border: Border(
+            //       bottom: BorderSide(
+            //         color: DSColors.color_E5,
+            //       ),
+            //     ),
+            //   ),
+            //   child: Row(
+            //     children: [
+            //       Expanded(
+            //           child: DSText(
+            //         data: "支付方式",
+            //         style: TextStyle(fontSize: 14, color: DSColors.black),
+            //       )),
+            //       DSIcon(
+            //         icon: DSIcons.wechat,
+            //         color: DSColors.green,
+            //         size: 20,
+            //       ),
+            //       const SizedBox(
+            //         width: 8,
+            //       ),
+            //       DSText(
+            //         data: "微信支付",
+            //         style: TextStyle(fontSize: 14, color: DSColors.black),
+            //       ),
+            //       Icon(
+            //         Icons.keyboard_arrow_right,
+            //         size: 20,
+            //         color: DSColors.black6,
+            //       )
+            //     ],
+            //   ),
+            // ),
+            const ThirdPartyPayPopups(), // 韦斌 修改日期: 2021.10.18 17:32
             getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
                 DSColors.black9, 14, 14),
             getKeyValue(
