@@ -67,11 +67,13 @@ class DSLoader extends StatefulWidget {
     this.emptyWidget,
     required this.builder,
     // this.eventBuilder,
-  })  :
-        // assert(builder != null || eventBuilder != null),
+  })
+      :
+  // assert(builder != null || eventBuilder != null),
         isRefresher = false,
         refreshController = null,
         scrollController = null,
+        physics = null,
         onRefresh = null,
         onLoad = null,
         taskIndependence = true,
@@ -112,6 +114,7 @@ class DSLoader extends StatefulWidget {
     this.isRefresher = true,
     this.refreshController,
     this.scrollController,
+    this.physics,
     this.onRefresh,
     this.onLoad,
     this.taskIndependence = true,
@@ -124,7 +127,7 @@ class DSLoader extends StatefulWidget {
     this.bottomBouncing = true,
     this.canRefreshWhenNotDone = false,
   }) :
-        // assert(builder != null || eventBuilder != null),
+  // assert(builder != null || eventBuilder != null),
         super(key: key);
 
   /// 控制器
@@ -166,6 +169,9 @@ class DSLoader extends StatefulWidget {
 
   /// 滚动控制器 [ScrollController] 可不传，直接使用 [listController]
   final ScrollController? scrollController;
+
+  /// 滚动动作 [ScrollPhysics]
+  final ScrollPhysics? physics;
 
   /// [DSRefresher.onRefresh] 刷新回调(null为不开启刷新)
   final DSRefresherOnRefreshCallback? onRefresh;
@@ -216,6 +222,7 @@ class _DSLoaderState extends State<DSLoader> {
 
   bool _isInitState = false;
   bool _isRefreshing = false;
+  bool _isFirstRefreshed = false;
 
   bool get _isConnectivity => _connectivityResult != ConnectivityResult.none;
 
@@ -293,6 +300,7 @@ class _DSLoaderState extends State<DSLoader> {
             return DSRefresher(
               controller: widget.refreshController,
               scrollController: widget.scrollController,
+              physics: widget.physics,
               taskIndependence: widget.taskIndependence,
               header: widget.refresherHeader ?? _defaultHeader,
               headerIndex: widget.headerIndex,
@@ -309,7 +317,8 @@ class _DSLoaderState extends State<DSLoader> {
           }
           return DSRefresher.custom(
             controller: widget.refreshController,
-            scrollController: widget.scrollController,
+            // scrollController: widget.scrollController,
+            physics: widget.physics,
             taskIndependence: widget.taskIndependence,
             header: widget.canRefreshWhenNotDone
                 ? (widget.refresherHeader ?? _defaultHeader)
@@ -353,20 +362,22 @@ class _DSLoaderState extends State<DSLoader> {
     }
     _connectivitySubscription ??=
         _connectivity.onConnectivityChanged.listen((result) async {
-      // 离线时，重新联网自动加载
-      final _shouldReset = widget.autoRequestWhenReconnect &&
-          !_isConnectivity &&
-          _isInitState &&
-          _lastEvent.state == DSLoaderState.offline;
-      _connectivityResult = result;
-      if (_shouldReset) {
-        _reset();
-      }
-    });
+          // 离线时，重新联网自动加载
+          final _shouldReset = widget.autoRequestWhenReconnect &&
+              !_isConnectivity &&
+              _isInitState &&
+              _lastEvent.state == DSLoaderState.offline;
+          _connectivityResult = result;
+          if (_shouldReset) {
+            _reset();
+          }
+        });
   }
 
   Future<void> _request() async {
-    if (widget.request == null && widget.controller == null) {
+    if ((!widget.firstRefresh && !_isFirstRefreshed) ||
+        (widget.request == null && widget.controller == null)) {
+      _isFirstRefreshed = true;
       await _controller?.done();
       return;
     }

@@ -5,17 +5,17 @@ import 'package:flutter_aliplayer/flutter_alilistplayer.dart';
 
 class FlutterAliPlayerFactory {
   static MethodChannel methodChannel =
-  MethodChannel("plugins.flutter_aliplayer_factory");
+      MethodChannel("plugins.flutter_aliplayer_factory");
 
-  static FlutterAliListPlayer createAliListPlayer({required String playerId}) {
+  static FlutterAliListPlayer createAliListPlayer({String? playerId}) {
     FlutterAliListPlayer flutterAliListPlayer =
-    FlutterAliListPlayer.init(playerId);
+        FlutterAliListPlayer.init(id: playerId);
     flutterAliListPlayer.create();
     return flutterAliListPlayer;
   }
 
-  static FlutterAliplayer createAliPlayer({required String playerId}) {
-    FlutterAliplayer flutterAliplayer = FlutterAliplayer.init(playerId);
+  static FlutterAliplayer createAliPlayer({String? playerId}) {
+    FlutterAliplayer flutterAliplayer = FlutterAliplayer.init(id: playerId);
     flutterAliplayer.create();
     return flutterAliplayer;
   }

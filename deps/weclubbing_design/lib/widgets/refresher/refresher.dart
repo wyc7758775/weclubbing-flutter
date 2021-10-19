@@ -29,6 +29,9 @@ class DSRefresher extends StatefulWidget {
   /// 控制器
   final DSRefresherController? controller;
 
+  /// 滚动动作
+  final ScrollPhysics? physics;
+
   /// 刷新回调(null为不开启刷新)
   final DSRefresherOnRefreshCallback? onRefresh;
 
@@ -140,6 +143,7 @@ class DSRefresher extends StatefulWidget {
   const DSRefresher({
     Key? key,
     this.controller,
+    this.physics,
     this.onRefresh,
     this.onLoad,
     this.enableControlFinishRefresh = false,
@@ -176,6 +180,7 @@ class DSRefresher extends StatefulWidget {
     Key? key,
     this.listKey,
     this.controller,
+    this.physics,
     this.onRefresh,
     this.onLoad,
     this.enableControlFinishRefresh = false,
@@ -210,6 +215,7 @@ class DSRefresher extends StatefulWidget {
   const DSRefresher.builder({
     Key? key,
     this.controller,
+    this.physics,
     this.onRefresh,
     this.onLoad,
     this.enableControlFinishRefresh = false,
@@ -241,14 +247,14 @@ class DSRefresher extends StatefulWidget {
         super(key: key);
 
   @override
-  _DSRefresherState createState() {
-    return _DSRefresherState();
+  DSRefresherState createState() {
+    return DSRefresherState();
   }
 }
 
-class _DSRefresherState extends State<DSRefresher> {
+class DSRefresherState extends State<DSRefresher> {
   // Physics
-  late DSRefresherPhysics _physics;
+  late ScrollPhysics _physics;
 
   // Header
   DSRefresherHeader get _header {
@@ -379,11 +385,12 @@ class _DSRefresherState extends State<DSRefresher> {
               : widget.footer!.overScroll || !widget.footer!.enableInfiniteLoad
           : _footer.overScroll || !_footer.enableInfiniteLoad,
     );
-    _physics = DSRefresherPhysics(
-      taskNotifier: _taskNotifier,
-      bouncingNotifier: _bouncingNotifier,
-      extraExtentNotifier: _extraExtentNotifier,
-    );
+    _physics = widget.physics ??
+        DSRefresherPhysics(
+          taskNotifier: _taskNotifier,
+          bouncingNotifier: _bouncingNotifier,
+          extraExtentNotifier: _extraExtentNotifier,
+        );
   }
 
   // 触发刷新
@@ -454,7 +461,9 @@ class _DSRefresherState extends State<DSRefresher> {
           widget.slivers!,
           growable: true,
         );
-      } else if (widget.child != null) slivers = _buildSliversByChild();
+      } else if (widget.child != null) {
+        slivers = _buildSliversByChild();
+      }
       // 判断是否有空视图(自定义首次刷新视图不用添加，避免视图层叠)
       if (widget.emptyWidget != null &&
           slivers != null &&
@@ -721,15 +730,15 @@ class DSRefresherController {
   }
 
   /// 绑定状态
-  set easyRefreshState(_DSRefresherState state) {
+  set easyRefreshState(DSRefresherState state) {
     _easyRefreshState = state;
   }
 
   /// 状态
-  _DSRefresherState? _easyRefreshState;
+  DSRefresherState? _easyRefreshState;
 
   ///
-  void dispose() {
+  void destroy() {
     _easyRefreshState = null;
     finishRefreshCallBack = null;
     finishLoadCallBack = null;
