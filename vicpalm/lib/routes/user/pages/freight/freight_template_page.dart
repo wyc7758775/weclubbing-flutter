@@ -92,6 +92,15 @@ class FreightTemplatePage extends GetView<FreightController> {
                     for (final list in arr) {
                       str = str + list.toString() + ",";
                     }
+                    var userPay = '';
+                    if (item.payAreaList != null) {
+                      for (final list in item.payAreaList!) {
+                        userPay = userPay + "${list?.provinceName},";
+                      }
+                    } else {
+                      userPay = '无';
+                    }
+
                     return GestureDetector(
                       onTap: () {
                         Get.toNamed<dynamic>(
@@ -225,7 +234,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                               child: Padding(
                                 padding: const EdgeInsets.fromLTRB(14, 1, 0, 0),
                                 child: DSText(
-                                  data: "卖家付费:${item.payAreaList}",
+                                  data: "买家付费:$userPay",
                                   style: const TextStyle(
                                     color: Colors.grey,
                                     fontSize: 10,

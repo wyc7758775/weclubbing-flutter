@@ -115,7 +115,7 @@ class _UserWrapState extends State<UserWrap> {
         children: [
           _buildMyIncome(),
           _buildSprese(),
-          _buildPromoter(_userInfo.userInfo.myPromoter), //成为推广人
+          _buildPromoter(myPromoter: _userInfo.userInfo.myPromoter), //成为推广人
           _buildAccessibility(),
           _buildCheckInBtn(),
           _buildFooter()
@@ -549,8 +549,8 @@ class _UserWrapState extends State<UserWrap> {
     return Util.unitConvert(watting / 100);
   }
 
-  Widget _buildPromoter(bool? myPromoter) {
-    if (!myPromoter!) {
+  Widget _buildPromoter({required bool? myPromoter}) {
+    if (myPromoter != null && !myPromoter) {
       return TextButton(
         onPressed: () {
           Get.toNamed<dynamic>(UserPageKeys.promoter);

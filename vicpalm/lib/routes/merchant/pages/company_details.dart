@@ -13,8 +13,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -195,6 +195,87 @@ class _CompanyDetailsState extends State<CompanyDetails> {
 
   @override
   Widget build(BuildContext context) {
+    // return Scaffold(
+    //   backgroundColor: DSColors.color_F8,
+    //   body: Obx(() {
+    //     final _company = _companyController.companyMap[_merchantCode]?.merchant;
+    //     if (_company == null) {
+    //       return const CompanySkeleton();
+    //     }
+    //
+    //     return CustomScrollView(
+    //       slivers: [
+    //         SliverPersistentHeader(
+    //           pinned: true,
+    //           delegate: CompanyHeader(
+    //               minHeight: MediaQuery.of(context).padding.top + 50,
+    //               maxHeight: 430,
+    //               merchantCode: _merchantCode),
+    //         ),
+    //         SliverToBoxAdapter(
+    //           child: getCompanyChart(),
+    //         ),
+    //         SliverToBoxAdapter(
+    //           child: getSign(),
+    //         ),
+    //         SliverPersistentHeader(
+    //           pinned: true,
+    //           delegate: CustomSliverDelegate(
+    //             child: getTabBar(context),
+    //             minHeight: 50,
+    //             maxHeight: 50,
+    //           ),
+    //         ),
+    //         if (_companyController.currentIndex == 0)
+    //           SliverPersistentHeader(
+    //               pinned: true,
+    //               delegate: CustomSliverDelegate(
+    //                   minHeight: 60, maxHeight: 60, child: getTypeView())),
+    //         if (_companyController.currentIndex == 0)
+    //           SliverToBoxAdapter(child: getGoods(context)),
+    //         if (_companyController.currentIndex == 0)
+    //           SliverToBoxAdapter(
+    //             child: Container(
+    //               margin:
+    //                   const EdgeInsets.symmetric(horizontal: 80, vertical: 30),
+    //               child: DSTouchable(
+    //                 onPress: () {
+    //                   _companyController.currentIndex = 1;
+    //                 },
+    //                 child: Container(
+    //                   height: 40,
+    //                   decoration: BoxDecoration(
+    //                       borderRadius:
+    //                           const BorderRadius.all(Radius.circular(20)),
+    //                       color: DSColors.white),
+    //                   child: Center(
+    //                     child: DSText(
+    //                       data: "点击查看企业动态",
+    //                       style: TextStyle(
+    //                           color: DSColors.primaryColor, fontSize: 18),
+    //                     ),
+    //                   ),
+    //                 ),
+    //               ),
+    //             ),
+    //           ),
+    //         if (_companyController.currentIndex == 1)
+    //           SliverToBoxAdapter(child: getAddress()),
+    //         if (_companyController.currentIndex == 1)
+    //           SliverToBoxAdapter(child: getOther()),
+    //         if (_companyController.currentIndex == 1)
+    //           SliverPersistentHeader(
+    //               pinned: true,
+    //               delegate: CustomSliverDelegate(
+    //                   minHeight: 97, maxHeight: 97, child: getNewsType())),
+    //         if (_companyController.currentIndex == 1)
+    //           SliverToBoxAdapter(
+    //             child: getCompanyNews(context),
+    //           )
+    //       ],
+    //     );
+    //   }),
+    // );
     return Scaffold(
       backgroundColor: DSColors.color_F8,
       body: Obx(() {
@@ -280,6 +361,28 @@ class _CompanyDetailsState extends State<CompanyDetails> {
           ],
         );
       }),
+      body: Center(
+        child: Container(
+          width: 200,
+          height: 200,
+          child: PieChart(
+            PieChartData(
+                // 初始位置
+                centerSpaceRadius: double.negativeInfinity,
+                startDegreeOffset: 270,
+                pieTouchData: PieTouchData(enabled: false),
+                sections: <PieChartSectionData>[
+                  PieChartSectionData(title: 'a', value: 10),
+                  PieChartSectionData(
+                      title: 'b', value: 20, color: DSColors.black12),
+                  PieChartSectionData(title: 'c', value: 30),
+                  PieChartSectionData(title: 'd', value: 40),
+                ]),
+            swapAnimationDuration: const Duration(milliseconds: 150), // 可选
+            swapAnimationCurve: Curves.linear, // 可选
+          ),
+        ),
+      ),
     );
   }
 
