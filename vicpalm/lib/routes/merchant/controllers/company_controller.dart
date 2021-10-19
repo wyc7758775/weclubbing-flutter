@@ -27,7 +27,7 @@ class CompanyController extends GetxController with CompanyService {
     // _typeList.add("风采");
     // _typeList.add("产品介绍");
     // _typeList.add("美食制作");
-    clearCachedCompanyInfo();
+    // clearCachedCompanyInfo();
     getCacheCompanyInfoMap();
   }
 
@@ -109,6 +109,14 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 获取企业信息
   Future<CompanyInfo> getCompanyInfo(String merchantCode) async {
+    /// 记录访问
+    merchantHot(merchantCode);
+
+    if (companyMap.containsKey(merchantCode)) {
+      getCompanyInfoFromRemote(merchantCode);
+      return companyMap[merchantCode]!;
+    }
+
     return await getCompanyInfoFromRemote(merchantCode);
   }
 

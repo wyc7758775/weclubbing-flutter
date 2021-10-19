@@ -33,7 +33,7 @@ class NewsDetails extends GetView<CompanyController> {
     final CompanyInfoMerchant? merchant = controller.newsDetails.merchant;
     final String companyName = merchant?.name ?? "";
     final String companyImage = (merchant?.bgUrls ?? []).isNotEmpty
-        ? merchant!.bgUrls[0].toString()
+        ? merchant!.bgUrls![0].toString()
         : "";
 
     final _timeNow = DateTime.now();

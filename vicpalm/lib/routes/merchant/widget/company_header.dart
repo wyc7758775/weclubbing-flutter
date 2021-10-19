@@ -86,8 +86,8 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                 height: 4,
               ),
             ),
-            children: company.albumBg.asMap().keys.map((index) {
-              final String url = company.albumBg[index];
+            children: (company.albumBg ?? []).asMap().keys.map((index) {
+              final String url = company.albumBg![index];
               return Image.network(
                 url,
                 height: 300,
@@ -129,7 +129,9 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                   child: Row(
                     children: [
                       Image.network(
-                        company.bgUrls.isNotEmpty ? company.bgUrls[0] : "",
+                        (company.bgUrls ?? []).isNotEmpty
+                            ? company.bgUrls![0]
+                            : "",
                         width: 40,
                         height: 40,
                         fit: BoxFit.cover,

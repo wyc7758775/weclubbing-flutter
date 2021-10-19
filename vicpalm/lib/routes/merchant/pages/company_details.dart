@@ -78,7 +78,6 @@ class _CompanyDetailsState extends State<CompanyDetails> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     _merchantCode = Get.arguments == null ? "" : Get.arguments.toString();
@@ -87,15 +86,16 @@ class _CompanyDetailsState extends State<CompanyDetails> {
       DSToast.show(text: "无效的企业编码");
     } else {
       Future.delayed(Duration.zero, () async {
+        /// 获取企业详情
         await _companyController.getCompanyInfo(_merchantCode);
 
-        /// 记录访问
-        await _companyController.merchantHot(_merchantCode);
-
+        /// 初始化tabBar
         initTitleBarData();
 
+        /// 商品列表
         getGoodsList();
 
+        /// 动态列表
         getNewsList();
 
         /// 是否显示签到
@@ -120,6 +120,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
     }
   }
 
+  /// 初始化tabBar
   void initTitleBarData() {
     final _configs =
         _companyController.companyMap[_merchantCode]?.companyInfoConfig;
@@ -143,7 +144,8 @@ class _CompanyDetailsState extends State<CompanyDetails> {
     bool showGoods = false;
     bool showNews = false;
     List<Map<String, String>> titles = [];
-    if (_status != null && (_status.event > 0 || _status.eventCount > 0)) {
+    if (_status != null &&
+        ((_status.event ?? 0) > 0 || (_status.eventCount ?? 0) > 0)) {
       /// 智控分店名片里的商品列表和企业动态顺序展示：0（商品列表在前，企业动态在后），1（企业动态在前，商品列表在后），默认0;
       if (tabSort != null) {
         if (tabSort.value == "0") {
@@ -401,10 +403,10 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                       onPress: () async {
                         Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation,
                             parameters: {
-                              "name": _company.name,
+                              "name": _company.name ?? "",
                               "lat": _company.lat.toString(),
                               "lng": _company.lng.toString(),
-                              "address": _company.addr
+                              "address": _company.addr ?? ""
                             });
                       },
                       child: Container(
@@ -674,7 +676,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
           return Container();
         }
 
-        list = _goodsType.typeList.asMap().keys.map((index) {
+        list = (_goodsType.typeList).asMap().keys.map((index) {
           return DSTagTheme(
               data: DSTagThemeData(
                 color: _companyController.classIndex == index
@@ -690,7 +692,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                 click: () {
                   _companyController.classIndex = index;
                 },
-                title: _goodsType.typeList[index].name,
+                title: _goodsType.typeList[index].name ?? "",
               ));
         }).toList();
       } else {
@@ -716,7 +718,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                 click: () {
                   _companyController.typeIndex = index;
                 },
-                title: _newsType[index].typeName,
+                title: _newsType[index].typeName ?? "",
               ));
         }).toList();
       }

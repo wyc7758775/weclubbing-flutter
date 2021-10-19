@@ -213,7 +213,7 @@ class MerchantNewsItem extends StatelessWidget {
     final Map paramsData = json.decode(news.params ?? "") as Map;
 
     final _companyName = _merchant.name;
-    final _companyImage = _merchant.headimg;
+    final _companyImage = _merchant.headimg ?? "";
     // final _typeName = news.typeName;
     final _type = news.type;
     Color _typeColor = DSColors.color_D8;
@@ -486,7 +486,7 @@ class GoodsNewsItem extends StatelessWidget {
     final CompanyInfoMerchant? merchant = news.merchant;
     final String companyName = merchant?.name ?? "";
     final String companyImage = (merchant?.bgUrls ?? []).isNotEmpty
-        ? merchant!.bgUrls[0].toString()
+        ? merchant!.bgUrls![0].toString()
         : "";
 
     String minPrice = "";
@@ -1004,7 +1004,7 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
     }
 
     final _companyName = _merchant.name;
-    final _companyImage = _merchant.headimg;
+    final _companyImage = _merchant.headimg ?? "";
     // final _typeName = widget.news.typeName;
     // final _type = widget.news.type;
     String introduce = "";
