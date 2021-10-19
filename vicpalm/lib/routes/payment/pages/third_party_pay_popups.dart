@@ -1,6 +1,8 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/select_pay_panel.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/select_pay_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -16,6 +18,11 @@ class ThirdPartyPayPopups extends StatefulWidget {
 
 class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return DSTouchable(
       onPress: () {
@@ -30,7 +37,9 @@ class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
                 ),
                 child: SizedBox(
                   height: MediaQuery.of(context).size.height / 1.5,
-                  child: const SelectPayPanel(),
+                  child: SelectPayPanel(
+                    cancel: cancel,
+                  ),
                 ),
               ),
             );
@@ -74,5 +83,10 @@ class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 }
