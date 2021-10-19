@@ -2,15 +2,17 @@ import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_plaza_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart' show OssHelper;
 
-/// 视频商品
+/// 首页视频广场列表
 class HomeTabVideoPlazaList extends StatefulWidget {
   /// 构造
   const HomeTabVideoPlazaList({Key? key}) : super(key: key);
@@ -25,18 +27,18 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
   @override
   bool get wantKeepAlive => true;
 
-  final _controller = Get.find<HomeController>();
+  final _homeController = Get.find<HomeController>();
 
-  final _listController = DSListController<GetVideoPlazaListItem>();
+  final _controller = Get.find<VideoPlazaController>();
 
   late Worker _refreshWorker;
 
   @override
   void initState() {
     super.initState();
-    _refreshWorker = ever(_controller.refreshHomeTabPageCount, (_) {
+    _refreshWorker = ever(_homeController.refreshHomeTabPageCount, (_) {
       if (mounted) {
-        _listController.silentRefresh();
+        _controller.listController.silentRefresh();
       }
     });
   }
@@ -54,7 +56,7 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: DSList<GetVideoPlazaListItem>.list(
-        listController: _listController,
+        listController: _controller.listController,
         primary: true,
         refreshable: false,
         dataToJson: (item) => item.toJson(),
@@ -89,8 +91,10 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
     final title = _text?.value ?? "";
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-            parameters: {"code": item.merchantCode!, "image": image});
+        Get.toNamed<dynamic>(
+          VideoPlazaPageKeys.videoPlazaList,
+          arguments: VideoPlazaListPageProps(data: item, index: index),
+        );
       },
       child: VideoPlazaGoodsView(
         title: title,

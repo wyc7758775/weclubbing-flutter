@@ -128,18 +128,24 @@ enum DSListType {
 
   /// 瀑布流
   waterfallFlowView,
+
+  /// 自定义
+  custom,
 }
 
 /// 列表
 class DSList<ItemType> extends StatefulWidget {
   /// 列表控制器 [DSListController]
-  final DSListController? listController;
+  final DSListController<ItemType>? listController;
+
+  /// 刷新控制器 [DSRefresherController] 可不传，直接使用 [listController]
+  final DSRefresherController? refreshController;
 
   /// 滚动控制器 [ScrollController] 可不传，直接使用 [listController]
   final ScrollController? scrollController;
 
-  /// 刷新控制器 [DSRefresherController] 可不传，直接使用 [listController]
-  final DSRefresherController? refreshController;
+  /// 滚动动作 [ScrollPhysics]
+  final ScrollPhysics? physics;
 
   /// 滚动方向 [ScrollView.scrollDirection]
   final Axis scrollDirection;
@@ -287,7 +293,7 @@ class DSList<ItemType> extends StatefulWidget {
   final DSListRequestNetworkData<ItemType> requestNetworkData;
 
   /// 渲染子项
-  final DSListItemBuilder<ItemType> itemBuilder;
+  final DSListItemBuilder<ItemType>? itemBuilder;
 
   /// 头部
   final Widget? header;
@@ -313,6 +319,9 @@ class DSList<ItemType> extends StatefulWidget {
   /// 空组件 [DSLoader.emptyWidget]
   final Widget? emptyWidget;
 
+  /// 自定义列表
+  final WidgetBuilder? customBuilder;
+
   /// 列表
   ///
   /// 最小化使用方式
@@ -328,8 +337,9 @@ class DSList<ItemType> extends StatefulWidget {
   const DSList.list({
     Key? key,
     this.listController,
-    this.scrollController,
     this.refreshController,
+    this.scrollController,
+    this.physics,
     this.scrollDirection = Axis.vertical,
     this.reverse = false,
     this.primary = false,
@@ -397,6 +407,7 @@ class DSList<ItemType> extends StatefulWidget {
         waterfallFlowCrossAxisCount = 1,
         waterfallFlowMainAxisSpacing = 0,
         waterfallFlowCrossAxisSpacing = 0,
+        customBuilder = null,
         super(key: key);
 
   /// 宫格
@@ -415,8 +426,9 @@ class DSList<ItemType> extends StatefulWidget {
   const DSList.grid({
     Key? key,
     this.listController,
-    this.scrollController,
     this.refreshController,
+    this.scrollController,
+    this.physics,
     this.scrollDirection = Axis.vertical,
     this.reverse = false,
     this.primary = false,
@@ -484,6 +496,7 @@ class DSList<ItemType> extends StatefulWidget {
         waterfallFlowCrossAxisCount = 1,
         waterfallFlowMainAxisSpacing = 0,
         waterfallFlowCrossAxisSpacing = 0,
+        customBuilder = null,
         super(key: key);
 
   /// 瀑布流
@@ -502,8 +515,9 @@ class DSList<ItemType> extends StatefulWidget {
   const DSList.waterfallFlow({
     Key? key,
     this.listController,
-    this.scrollController,
     this.refreshController,
+    this.scrollController,
+    this.physics,
     this.scrollDirection = Axis.vertical,
     this.reverse = false,
     this.primary = false,
@@ -571,6 +585,95 @@ class DSList<ItemType> extends StatefulWidget {
         gridCrossAxisCount = 1,
         gridMainAxisSpacing = 0.0,
         gridCrossAxisSpacing = 0.0,
+        customBuilder = null,
+        super(key: key);
+
+  /// 列表
+  ///
+  /// 最小化使用方式
+  /// ```dart
+  /// DSList<ListItemInfoModel>.list(
+  ///    requestNetworkData: _getData,
+  ///    customBuilder: _customBuilder,
+  ///    header: _header,
+  ///    footer: _footer,
+  /// );
+  /// ```
+  ///
+  const DSList.custom({
+    Key? key,
+    this.listController,
+    this.refreshController,
+    this.scrollController,
+    this.physics,
+    this.scrollDirection = Axis.vertical,
+    this.reverse = false,
+    this.primary = false,
+    this.padding,
+    this.itemExtent,
+    this.addAutomaticKeepAlives = true,
+    this.addRepaintBoundaries = true,
+    this.addSemanticIndexes = true,
+    this.cacheExtent = 700,
+    this.semanticChildCount,
+    this.dragStartBehavior = DragStartBehavior.start,
+    this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
+    this.restorationId,
+    this.clipBehavior = Clip.hardEdge,
+    this.taskIndependence = true,
+    this.refresherHeader,
+    this.headerIndex = 0,
+    this.refresherFooter,
+    this.firstRefresh = true,
+    // this.firstRefreshWidget,
+    // this.emptyWidget,
+    this.topBouncing = true,
+    this.bottomBouncing = true,
+    this.closeToTrailing = false,
+    this.lastChildLayoutTypeBuilder,
+    this.onExposure,
+    this.onRecycle,
+
+    /// ------
+
+    this.frameRendering = false,
+    this.frameRenderingPlaceholderBuilder,
+
+    /// ------
+
+    this.refreshable = true,
+    this.loadable = true,
+    this.cacheable = false,
+    this.cacheKey,
+    this.cacheCount = 50,
+    this.loadCacheExtent = 20,
+    this.loadCachePageCount = 50,
+    this.requestNetworkExtent = 25,
+    this.dataFromJson,
+    this.dataToJson,
+    required this.requestNetworkData,
+    this.header,
+    this.footer,
+    this.triggerLoadNumber = 10,
+    this.autoRequestWhenReconnect = true,
+    this.loadingWidget,
+    this.offlineWidget,
+    this.errorWidget,
+    this.emptyWidget,
+    required this.customBuilder,
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+        assert(!cacheable ||
+            (cacheable && dataFromJson != null && dataToJson != null)),
+        assert(triggerLoadNumber >= 0),
+        listType = DSListType.custom,
+        gridCrossAxisCount = 1,
+        gridMainAxisSpacing = 0.0,
+        gridCrossAxisSpacing = 0.0,
+        waterfallFlowCrossAxisCount = 1,
+        waterfallFlowMainAxisSpacing = 0,
+        waterfallFlowCrossAxisSpacing = 0,
+        itemBuilder = null,
         super(key: key);
 
   @override
@@ -579,6 +682,13 @@ class DSList<ItemType> extends StatefulWidget {
 
 /// 列表状态
 class _DSListState<ItemType> extends State<DSList<ItemType>> {
+  /// 默认列表控制器
+  final _defaultListController = DSListController<ItemType>();
+
+  /// 列表控制器
+  DSListController<ItemType> get _listController =>
+      widget.listController ?? _defaultListController;
+
   /// 默认滚动控制器
   final _defaultScrollController = ScrollController();
 
@@ -586,16 +696,6 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   ScrollController? get scrollController => widget.primary
       ? null
       : (widget.scrollController ?? _defaultScrollController);
-
-  /// 默认滚动控制器
-  final _defaultRefreshController = DSRefresherController();
-
-  /// 滚动控制器
-  DSRefresherController get refreshController =>
-      widget.refreshController ?? _defaultRefreshController;
-
-  /// 缓存控制器
-  late DSListCacheController<ItemType> cacheController;
 
   /// 是否还有更多
   bool _firstRefreshed = false;
@@ -611,7 +711,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   /// 数据项总数
   int _getItemCount() {
-    int _count = cacheController.itemCount;
+    int _count = _listController.itemCount;
     if (hasHeader) _count += 1;
     if (hasFooter) _count += 1;
     return _count;
@@ -619,16 +719,16 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   @override
   void initState() {
+    _firstRefreshed = !widget.firstRefresh;
     if (widget.listController != null) {
       widget.listController!.listState = this;
+    } else {
+      _listController.cacheable = widget.cacheable;
+      _listController.cacheKey = widget.cacheKey;
+      _listController.dataFromJson = widget.dataFromJson;
+      _listController.dataToJson = widget.dataToJson;
     }
-    cacheController = DSListCacheController<ItemType>(
-      listState: this,
-      cacheable: widget.cacheable,
-      cacheKey: widget.cacheKey,
-      dataFromJson: widget.dataFromJson,
-      dataToJson: widget.dataToJson,
-    );
+    _listController.addListener(_setState);
     super.initState();
   }
 
@@ -642,27 +742,35 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   @override
   void dispose() {
-    cacheController.clear();
+    _defaultScrollController.dispose();
+    _listController.removeListener(_setState);
+    if (widget.listController == null) {
+      _listController.dispose();
+    }
     super.dispose();
+  }
+
+  void _setState() {
+    setState(() {});
   }
 
   /// 请求网络数据
   Future<void> requestNetwork(int page) async {
     // 正在加载中
-    if (cacheController.isLoadingNetworkData) {
+    if (_listController.isLoadingNetworkData) {
       return;
     }
     // 关闭网络请求
-    cacheController.unableNetworkLoading();
+    _listController.unableNetworkLoading();
     // 下拉刷新清除数据
     if (page == 1) {
       _noMore = false;
-      refreshController.resetLoadState();
+      _listController.resetLoadState();
     }
     // 无更多
     if (_noMore) {
       // 开启网络请求
-      cacheController.enableNetworkLoading();
+      _listController.enableNetworkLoading();
       return;
     }
     // 请求返回是否还有更多
@@ -671,28 +779,28 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     _noMore = result.noMore;
     // 下拉刷新清除数据
     if (page == 1) {
-      cacheController.clear();
+      _listController.clear();
     }
     if (result.data != null && result.data!.isNotEmpty) {
-      cacheController.addAll(result.data);
+      _listController.addAll(result.data);
     }
     // 完成刷新
     if (page == 1 && _firstRefreshed) {
-      refreshController.finishRefresh(
+      _listController.finishRefresh(
         success: result.success,
         noMore: result.noMore,
       );
     }
     // 完成加载
     if ((page != 1 || _noMore) && _firstRefreshed) {
-      refreshController.finishLoad(
+      _listController.finishLoad(
         success: result.success,
         noMore: result.noMore,
       );
     }
 
     // 开启网络请求
-    cacheController.enableNetworkLoading();
+    _listController.enableNetworkLoading();
     // 更新
     setState(() {
       _firstRefreshed = true;
@@ -708,13 +816,14 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       offlineWidget: widget.offlineWidget,
       errorWidget: widget.errorWidget,
       emptyWidget: widget.emptyWidget,
-      refreshController: refreshController,
+      refreshController: _listController,
       scrollController: scrollController,
+      physics: widget.physics,
       taskIndependence: widget.taskIndependence,
       refresherHeader: widget.refresherHeader,
       headerIndex: widget.headerIndex,
       refresherFooter: widget.refresherFooter,
-      firstRefresh: widget.firstRefresh && widget.refreshable,
+      firstRefresh: widget.firstRefresh,
       topBouncing: widget.topBouncing,
       bottomBouncing: widget.bottomBouncing,
       onRefresh: widget.refreshable ? _refresh : null,
@@ -747,6 +856,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           reverse: widget.reverse,
           controller: scrollController,
           primary: widget.primary,
+          physics: widget.physics,
           padding: widget.padding,
           itemExtent: widget.itemExtent,
           addAutomaticKeepAlives: widget.addAutomaticKeepAlives,
@@ -774,6 +884,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           reverse: widget.reverse,
           controller: scrollController,
           primary: widget.primary,
+          physics: widget.physics,
           padding: widget.padding,
           addAutomaticKeepAlives: widget.addAutomaticKeepAlives,
           addRepaintBoundaries: widget.addRepaintBoundaries,
@@ -806,6 +917,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           reverse: widget.reverse,
           controller: scrollController,
           primary: widget.primary,
+          physics: widget.physics,
           padding: widget.padding,
           addAutomaticKeepAlives: widget.addAutomaticKeepAlives,
           addRepaintBoundaries: widget.addRepaintBoundaries,
@@ -820,6 +932,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           itemCount: _getItemCount(),
           itemBuilder: _itemBuilder,
         );
+        break;
+      case DSListType.custom:
+        _listWidget = widget.customBuilder!(context);
         break;
     }
     return _listWidget;
@@ -841,10 +956,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
     // 预加载更多
     if (widget.triggerLoadNumber > 0 &&
-        cacheController.pageCount > 0 &&
-        (cacheController.itemCount - index) < widget.triggerLoadNumber &&
+        _listController.pageCount > 0 &&
+        (_listController.itemCount - index) < widget.triggerLoadNumber &&
         !_noMore &&
-        !cacheController.isLoadingNetworkData) {
+        !_listController.isLoadingNetworkData) {
       _load();
     }
 
@@ -852,7 +967,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     if (index > _getItemCount()) {
       return _emptyWidget;
     }
-    final item = cacheController.dataAt(index);
+    final item = _listController.dataAt(index);
     if (item == null) {
       return const SizedBox.shrink();
     }
@@ -861,10 +976,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       _itemWidget = DSListItemCacheBuilder<ItemType>(
         index: index,
         item: item,
-        onMount: cacheController.callMount,
-        onUnMount: cacheController.callUnMount,
+        onMount: _listController.callMount,
+        onUnMount: _listController.callUnMount,
         builder: (cachedItem, index) {
-          _itemWidget = widget.itemBuilder(cachedItem, index);
+          _itemWidget = widget.itemBuilder!(cachedItem, index);
           if (widget.frameRendering &&
               widget.frameRenderingPlaceholderBuilder != null) {
             return FrameSeparateWidget(
@@ -878,7 +993,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         },
       );
     } else {
-      _itemWidget = widget.itemBuilder(item, index);
+      _itemWidget = widget.itemBuilder!(item, index);
       if (widget.frameRendering &&
           widget.frameRenderingPlaceholderBuilder != null) {
         return FrameSeparateWidget(
@@ -905,6 +1020,6 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   }
 
   Future<void> _load() async {
-    await requestNetwork(cacheController.pageCount);
+    await requestNetwork(_listController.pageCount);
   }
 }

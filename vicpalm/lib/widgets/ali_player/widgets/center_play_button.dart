@@ -45,7 +45,7 @@ class AliPlayerCenterPlayButton extends StatelessWidget {
       child: Center(
         child: AnimatedOpacity(
           opacity: show ? 1.0 : 0.0,
-          duration: const Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 50),
           child: GestureDetector(
             onTap: onPressed,
             child: Container(
