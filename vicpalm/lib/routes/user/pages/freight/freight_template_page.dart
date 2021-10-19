@@ -69,22 +69,17 @@ class FreightTemplatePage extends GetView<FreightController> {
                 refreshText: '刷新中....',
                 refreshReadyText: '刷新完毕',
                 noMoreText: '',
-                textColor: Colors.pink,
-                bgColor: Colors.white,
               ),
               footer: ClassicalFooter(
                 infoText: '上拉加载',
                 loadingText: '加载中....',
                 noMoreText: '',
-                textColor: Colors.pink,
-                bgColor: Colors.white,
               ),
               onRefresh: refresh, //下拉刷新
               onLoad: getData, //加载更多
               child: ListView.builder(
                   itemCount: dataList.length,
                   itemBuilder: (BuildContext context, int index) {
-                    //print(dataList[index].id+index.toString());
                     final item = dataList[index];
                     final arr =
                         item.freeShippAreaList!.map((i) => i.provinceName);
@@ -93,9 +88,9 @@ class FreightTemplatePage extends GetView<FreightController> {
                       str = str + list.toString() + ",";
                     }
                     var userPay = '';
-                    if (item.payAreaList != null) {
+                    if (item.payAreaList != [null]) {
                       for (final list in item.payAreaList!) {
-                        userPay = userPay + "${list?.provinceName},";
+                        userPay = userPay + "${list.provinceName},";
                       }
                     } else {
                       userPay = '无';
@@ -269,13 +264,17 @@ class FreightTemplatePage extends GetView<FreightController> {
                                       shape: const RoundedRectangleBorder(
                                           borderRadius: BorderRadius.all(
                                               Radius.circular(17))),
-                                      onPressed: () {
-                                        // Get.toNamed<dynamic>(
-                                        //   UserPageKeys.freightInfo,
-                                        //   arguments: {"item": item},
-                                        // );
-                                        controller.getUsagePage(
-                                            logistictempCode: item.code ?? '');
+                                      onPressed: () async {
+                                        bool tag = await Get.toNamed<dynamic>(
+                                          UserPageKeys.freightUsage,
+                                          // arguments: {
+                                          //   "name": "复制新建",
+                                          //   "item": item
+                                          // },
+                                        ) as bool;
+                                        if (tag) {
+                                          refresh();
+                                        }
                                       },
                                       child: const Text(
                                         "使用情况",

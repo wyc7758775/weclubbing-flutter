@@ -69,6 +69,9 @@ class UserPageKeys {
   /// 运费模板编辑页
   static const String editTemplatePage = "/editTemplatePage";
 
+  ///运费模板使用情况
+  static const String freightUsage = "/freightUsage";
+
   /// 运费模板编辑页
   static const String freightInfo = "/freightInfo";
 
