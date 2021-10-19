@@ -23,12 +23,18 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
   ///
   final String merchantCode;
 
+  /// 收藏
+  final isLike = false.obs;
+
   ///
   CompanyHeader({
     required this.minHeight,
     required this.maxHeight,
     required this.merchantCode,
-  });
+  }) {
+    isLike(_companyController.companyMap[merchantCode]?.merchant?.isFavorites ==
+        1);
+  }
 
   @override
   Widget build(
@@ -200,7 +206,22 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     DSTouchable(
-                      onPress: () {},
+                      onPress: () {
+                        _companyController
+                            .collectionMerchant(
+                                merchantCode: merchantCode,
+                                collection: !isLike.value)
+                            .then((value) {
+                          if (value) {
+                            isLike(!isLike.value);
+                            if (isLike.value) {
+                              DSToast.show(text: "已收藏");
+                            } else {
+                              DSToast.show(text: "已取消收藏");
+                            }
+                          }
+                        });
+                      },
                       child: Row(
                         children: [
                           Icon(

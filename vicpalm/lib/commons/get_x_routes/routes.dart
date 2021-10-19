@@ -93,6 +93,7 @@ import '../../routes/member_manager/pages/member_manager_page.dart' as p134;
 import '../../routes/merchant/pages/benchmarking_business.dart' as p138;
 import '../../routes/merchant/pages/company_details.dart' as p136;
 import '../../routes/merchant/pages/merchant_navigation.dart' as p137;
+import '../../routes/merchant/pages/news_details.dart' as p139;
 import '../../routes/order/pages/order_list.dart' as p1;
 import '../../routes/order/pages/order_logistics.dart' as p2;
 import '../../routes/order/pages/order_make.dart' as p3;
@@ -165,7 +166,7 @@ import '../../routes/user/pages/promote/promote_page.dart' as p48;
 import '../../routes/user/pages/user_tab_page.dart' as p79;
 import '../../routes/user/pages/version_update.dart' as p78;
 import '../../routes/view_more_list/pages/view_more_list_page.dart' as p135;
-import '../../widgets/protocol/protocol_page.dart' as p139;
+import '../../widgets/protocol/protocol_page.dart' as p140;
 part 'routes.get_x_route.dart';
 
 // List<GetPage> p = Pages().pages;

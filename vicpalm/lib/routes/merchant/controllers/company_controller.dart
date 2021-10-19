@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 
 /// 控制器
 class CompanyController extends GetxController with CompanyService {
@@ -94,6 +96,17 @@ class CompanyController extends GetxController with CompanyService {
     _showDetails(value);
   }
 
+  /// 动态详情
+  final _newsDetails = CompanyNewsList().obs;
+
+  /// 动态详情
+  CompanyNewsList get newsDetails => _newsDetails.value;
+
+  /// 动态详情
+  set newsDetails(CompanyNewsList value) {
+    _newsDetails(value);
+  }
+
   /// 获取企业信息
   Future<CompanyInfo> getCompanyInfo(String merchantCode) async {
     return await getCompanyInfoFromRemote(merchantCode);
@@ -133,13 +146,26 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 收藏企业
-  Future<bool> collectionMerchant({required String merchantCode}) async {
-    return true;
+  Future<bool> collectionMerchant(
+      {required String merchantCode, required bool collection}) async {
+    if (collection) {
+      return await Get.find<UserCollectionController>()
+          .addCollection(merchantCode, CollectionType.company);
+    } else {
+      return await Get.find<UserCollectionController>()
+          .cancelCollection(merchantCode, CollectionType.company);
+    }
   }
 
   /// 收藏动态
   Future<bool> collectionNews(
-      {required String merchantCode, required String newId}) async {
-    return true;
+      {required String newId, required bool collection}) async {
+    if (collection) {
+      return await Get.find<UserCollectionController>()
+          .addCollection(newId, CollectionType.news);
+    } else {
+      return await Get.find<UserCollectionController>()
+          .cancelCollection(newId, CollectionType.news);
+    }
   }
 }
