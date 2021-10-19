@@ -73,14 +73,14 @@ mixin CompanyService {
             _resultData.companyNewsTypes = _companyNewsType.data!;
             final CompanyNewsType all = CompanyNewsType();
             all.typeName = "全部";
-            _resultData.companyNewsTypes.insert(0, all);
+            _resultData.companyNewsTypes!.insert(0, all);
           }
 
           if (_companyGoodsType.isDataValid) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
             all.name = "全部商品";
-            _resultData.companyGoodsType.typeList.insert(0, all);
+            _resultData.companyGoodsType!.typeList.insert(0, all);
           }
 
           if (_tempMap.isDataValid) {
@@ -88,54 +88,10 @@ mixin CompanyService {
             _resultData.merchant!.followCount = temp["count"];
           }
         });
-
-        // final _companyConfig =
-        //     await _companyRepository.getCompanyConfig(merchantCode);
-        // // final ApiClientResult<List<CompanyInfoConfig>> _companyConfig = results[0];
-        //
-        // if (_companyConfig.isDataValid) {
-        //   _resultData.companyInfoConfig = _companyConfig.data!;
-        // }
-        //
-        // final _companyStatus =
-        //     await _companyRepository.getCompanyStatus(merchantCode);
-        //
-        // if (_companyStatus.isDataValid) {
-        //   _resultData.companyStatus = _companyStatus.data!;
-        // }
-        //
-        // final _companyNewsType =
-        //     await _companyRepository.getCompanyNewsTypeList(merchantCode, 1);
-        // if (_companyNewsType.isDataValid) {
-        //   _resultData.companyNewsTypes = _companyNewsType.data!;
-        //   final CompanyNewsType all = CompanyNewsType();
-        //   all.typeName = "全部";
-        //   _resultData.companyNewsTypes.insert(0, all);
-        // }
-        //
-        // final _companyGoodsType =
-        //     await _companyRepository.getCompanyGoodsTypeList(merchantCode);
-        // if (_companyGoodsType.isDataValid) {
-        //   _resultData.companyGoodsType = _companyGoodsType.data!;
-        //   final CompanyGoodsTypeList all = CompanyGoodsTypeList();
-        //   all.name = "全部商品";
-        //   _resultData.companyGoodsType.typeList.insert(0, all);
-        // }
-        //
-        // final _tempMap =
-        //     await _companyRepository.countByMerchantCode(merchantCode);
-        // if (_tempMap.isDataValid) {
-        //   final Map<String, int> temp = Map<String, int>.from(_tempMap.data!);
-        //   _resultData.merchant!.followCount = temp["count"];
-        // }
-
-        // final _tampMap = await HttpControl.getInstance().get<Map>("/remote/biz/usermerchantrel/countByMerchantCode",data: {"merchantCode":merchantCode});
-        // _resultData.merchant!.followCount = _tampMap == null ? 0 : _tampMap["count"] as int;
-
       }
 
-      // _companyMap.assign(merchantCode, _resultData);
-      _companyMap[merchantCode] = _resultData;
+      _companyMap.assign(merchantCode, _resultData);
+      // _companyMap[merchantCode] = _resultData;
 
       cacheCompanyInfoMap();
     } catch (error, stackTrace) {
@@ -152,9 +108,17 @@ mixin CompanyService {
   /// 缓存商品池
   bool cacheCompanyInfoMap() {
     try {
+      final Map<String, String> save = {};
+      for (final String key in _companyMap.keys) {
+        final CompanyInfo info = _companyMap[key]!;
+        final String str = json
+            .encode(info.toJson()); //json.encode(_goodsInfoMap[key]!.toJson());
+        save[key] = str;
+      }
+      final String jsonStr = json.encode(save);
       return MMKVStorage().setString(
         CompanyCacheKeys.companyInfoCacheKey,
-        _companyMap.toJson().toString(),
+        jsonStr,
       );
     } catch (error, stackTrace) {
       Logger().debug(
@@ -172,17 +136,28 @@ mixin CompanyService {
       // 从缓存获取
       final jsonString =
           MMKVStorage().getString(CompanyCacheKeys.companyInfoCacheKey);
+
       // 序列化
       if (jsonString != null) {
         final Map<String, dynamic> temp =
             json.decode(jsonString) as Map<String, dynamic>;
 
+        for (final key in temp.keys) {
+          final CompanyInfo company = CompanyInfo().fromJson(
+              json.decode(temp[key].toString()) as Map<String, dynamic>);
+
+          _companyMap[key] = company;
+        }
+
+        /*
         temp.keys.map((String key) {
           final CompanyInfo company =
               CompanyInfo().fromJson(temp[key] as Map<String, dynamic>);
 
           _companyMap[key] = company;
         });
+
+         */
       }
     } catch (error, stackTrace) {
       Logger().debug(

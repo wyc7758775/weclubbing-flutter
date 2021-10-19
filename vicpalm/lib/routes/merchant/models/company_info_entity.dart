@@ -3,208 +3,208 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 /// 企业详情
 class CompanyInfo with JsonConvert<CompanyInfo> {
   CompanyInfoMerchant? merchant;
-  late int haveEvents;
-  late String role;
-  late String userCode;
-  late dynamic app;
-  late dynamic mainStoreCode;
+  int? haveEvents;
+  String? role; // role  0 代表合伙人  1 代表事业合伙人 2代表是企业主。-1代表没有身份
+  String? userCode;
+  dynamic app;
+  dynamic mainStoreCode;
   List<CompanyInfoConfig>? companyInfoConfig;
-  late CompanyStatus companyStatus;
-  late List<CompanyNewsType> companyNewsTypes;
-  late CompanyGoodsType companyGoodsType;
+  CompanyStatus? companyStatus;
+  List<CompanyNewsType>? companyNewsTypes;
+  CompanyGoodsType? companyGoodsType;
 }
 
 /// 企业商品分类
 class CompanyGoodsType with JsonConvert<CompanyGoodsType> {
-  late List<CompanyGoodsTypeList> typeList;
-  late int otherCount;
-  late int allCount;
+  List<CompanyGoodsTypeList> typeList = [];
+  int? otherCount;
+  int? allCount;
 }
 
 class CompanyGoodsTypeList with JsonConvert<CompanyGoodsTypeList> {
-  late String code;
-  late String name;
-  late int count;
+  String? code;
+  String? name;
+  int? count;
 }
 
 ///企业动态分类列表
 // class CompanyNewsType with JsonConvert<CompanyNewsType>{
-// 	late String id;
-// 	late String type;
-// 	late String typeName;
-// 	late int sort;
-// 	late dynamic tagCode;
+// 	String? id;
+// 	String? type;
+// 	String? typeName;
+// 	int? sort;
+// 	dynamic tagCode;
 // }
 
 class CompanyNewsType with JsonConvert<CompanyNewsType> {
-  late String id;
-  late String type;
-  late String typeName;
-  late int sort;
-  late String tagCode;
+  String? id;
+  String? type;
+  String? typeName;
+  int? sort;
+  String? tagCode;
 }
 
 class CompanyStatus with JsonConvert<CompanyStatus> {
-  late String password;
-  late int official;
-  late int officialNewsCount;
-  late int staffingCount;
-  late int newsCount;
-  late int live;
-  late int isPrivate;
-  late int eventCount;
-  late int alltypesEventCount;
-  late int productCount;
-  late int baseProductCount;
-  late int product;
-  late int staffing;
-  late int news;
-  late int alltypesEvent;
-  late int event;
+  String? password;
+  int? official;
+  int? officialNewsCount;
+  int? staffingCount;
+  int? newsCount;
+  int? live;
+  int? isPrivate;
+  int? eventCount;
+  int? alltypesEventCount;
+  int? productCount;
+  int? baseProductCount;
+  int? product;
+  int? staffing;
+  int? news;
+  int? alltypesEvent;
+  int? event;
 }
 
 /// 企业配置
 class CompanyInfoConfig with JsonConvert<CompanyInfoConfig> {
-  late String id;
-  late String type;
-  late String code;
-  late String name;
-  late String value;
+  String? id;
+  String? type;
+  String? code;
+  String? name;
+  String? value;
 }
 
 class CompanyInfoMerchant with JsonConvert<CompanyInfoMerchant> {
-  late String id;
+  String? id;
   int? followCount;
 
   /// 关注人数
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String userId;
-  late String checkInType;
-  late int checkInFee;
-  late int checkInST;
-  late int checkInET;
-  late dynamic channelType;
-  late dynamic reason;
-  late dynamic reasonUrl;
-  late String merchantType;
-  late dynamic merchantTypeAudit;
-  late dynamic merchantTypeAuditTime;
-  late String promoterId;
-  late int promoterCT;
-  late CompanyInfoMerchantMerchantCity merchantCity;
-  late dynamic merchantProvince;
-  late dynamic merchantArea;
-  late String merchantCityId;
-  late String name;
-  late String shortName;
-  late String phone;
-  late int hiddenPhone;
-  late String addr;
-  late String bg;
-  late List<String> bgUrls;
-  late dynamic openingTime;
-  late double lng;
-  late double lat;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? userId;
+  String? checkInType;
+  int? checkInFee;
+  int? checkInST;
+  int? checkInET;
+  dynamic channelType;
+  dynamic reason;
+  dynamic reasonUrl;
+  String? merchantType;
+  dynamic merchantTypeAudit;
+  dynamic merchantTypeAuditTime;
+  String? promoterId;
+  int? promoterCT;
+  CompanyInfoMerchantMerchantCity? merchantCity;
+  dynamic merchantProvince;
+  dynamic merchantArea;
+  String? merchantCityId;
+  String? name;
+  String? shortName;
+  String? phone;
+  int? hiddenPhone;
+  String? addr;
+  String? bg;
+  List<String>? bgUrls;
+  dynamic openingTime;
+  double? lng;
+  double? lat;
   String? intro;
-  late String userName;
-  late String userNickname;
-  late String userPhone;
-  late int hot;
-  late String userHeadimg;
-  late int hotRankLocal;
-  late int hotRankProvince;
-  late int hotRankCountry;
-  late String tagCode;
-  late String tagName;
-  late String tagNameBig;
-  late int tagRankLocal;
-  late int tagRankProvince;
-  late int tagRankCountry;
-  late int hidden;
-  late int distance;
-  late String tagCodeBig;
-  late int lookEachOther;
-  late int isFavorites;
-  late dynamic favoritesUserId;
-  late int nature;
-  late String incharge;
-  late String inchargePhone;
-  late String headimg;
-  late List<String> docs;
-  late List<String> albumBg;
-  late int certified;
-  late CompanyInfoMerchantTemplate template;
-  late List<CompanyInfoMerchantTemplates> templates;
-  late int offlinePayment;
-  late int trial;
-  late dynamic trialET;
-  late int trialMerchant;
-  late int trialChannel;
-  late int trialUltimate;
-  late int trialDemotionMerchant;
-  late int trialDemotionChannel;
-  late dynamic isLive;
-  late dynamic recordingUrl;
-  late int cardNum;
-  late dynamic amapGeo;
-  late bool eventNews;
-  late dynamic vr;
-  late String statusName;
-  late String natureName;
-  late String hiddenPhoneSrc;
-  late int ultimate;
-  late int merchantTypeStatus;
-  late int channelET;
-  late int ultimateET;
-  late int channel;
+  String? userName;
+  String? userNickname;
+  String? userPhone;
+  int? hot;
+  String? userHeadimg;
+  int? hotRankLocal;
+  int? hotRankProvince;
+  int? hotRankCountry;
+  String? tagCode;
+  String? tagName;
+  String? tagNameBig;
+  int? tagRankLocal;
+  int? tagRankProvince;
+  int? tagRankCountry;
+  int? hidden;
+  int? distance;
+  String? tagCodeBig;
+  int? lookEachOther;
+  int? isFavorites;
+  dynamic favoritesUserId;
+  int? nature;
+  String? incharge;
+  String? inchargePhone;
+  String? headimg;
+  List<String>? docs;
+  List<String>? albumBg;
+  int? certified;
+  // CompanyInfoMerchantTemptemplate;
+  List<CompanyInfoMerchantTemplates>? templates;
+  int? offlinePayment;
+  int? trial;
+  dynamic trialET;
+  int? trialMerchant;
+  int? trialChannel;
+  int? trialUltimate;
+  int? trialDemotionMerchant;
+  int? trialDemotionChannel;
+  dynamic isLive;
+  dynamic recordingUrl;
+  int? cardNum;
+  dynamic amapGeo;
+  bool? eventNews;
+  dynamic vr;
+  String? statusName;
+  String? natureName;
+  String? hiddenPhoneSrc;
+  int? ultimate;
+  int? merchantTypeStatus;
+  int? channelET;
+  int? ultimateET;
+  int? channel;
 }
 
 class CompanyInfoMerchantMerchantCity
     with JsonConvert<CompanyInfoMerchantMerchantCity> {
-  late String id;
-  late String code;
-  late dynamic pcode;
-  late String name;
-  late String cityCode;
-  late int agentUserId;
-  late String agentUserName;
-  late int sort;
-  late double lng;
-  late double lat;
-  late int tid;
-  late String orderCode;
-  late String pcodeStr;
+  String? id;
+  String? code;
+  dynamic pcode;
+  String? name;
+  String? cityCode;
+  int? agentUserId;
+  String? agentUserName;
+  int? sort;
+  double? lng;
+  double? lat;
+  int? tid;
+  String? orderCode;
+  String? pcodeStr;
 }
 
 class CompanyInfoMerchantTemplate
     with JsonConvert<CompanyInfoMerchantTemplate> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String templateCode;
-  late String templateName;
-  late dynamic tagCode;
-  late int free;
-  late dynamic wxmlAppId;
-  late dynamic wxmlPage;
-  late dynamic h5Url;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? templateCode;
+  String? templateName;
+  dynamic tagCode;
+  int? free;
+  dynamic wxmlAppId;
+  dynamic wxmlPage;
+  dynamic h5Url;
 }
 
 class CompanyInfoMerchantTemplates
     with JsonConvert<CompanyInfoMerchantTemplates> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String templateCode;
-  late String templateName;
-  late dynamic tagCode;
-  late int free;
-  late dynamic wxmlAppId;
-  late dynamic wxmlPage;
-  late dynamic h5Url;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? templateCode;
+  String? templateName;
+  dynamic tagCode;
+  int? free;
+  dynamic wxmlAppId;
+  dynamic wxmlPage;
+  dynamic h5Url;
 }

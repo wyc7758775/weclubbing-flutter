@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_resp
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_product_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -58,17 +57,6 @@ class HomeController extends GetxController with HomeService {
     final _result = await getRecommendProductList(pageIndex, 20);
     final _list = _result.data?.xList ?? [];
     return DSListRequestNetworkResult<GetRecommendProductListItem>(
-      noMore: _list.isEmpty,
-      data: _list,
-    );
-  }
-
-  /// 获取视频广场列表
-  Future<DSListRequestNetworkResult<GetVideoPlazaListItem>>
-      getVideoPlazaListByPageIndex(int pageIndex) async {
-    final _result = await getVideoPlazaList(pageIndex, 20);
-    final _list = _result.data?.xList ?? [];
-    return DSListRequestNetworkResult<GetVideoPlazaListItem>(
       noMore: _list.isEmpty,
       data: _list,
     );

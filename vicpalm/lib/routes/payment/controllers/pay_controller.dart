@@ -83,6 +83,7 @@ class PayController extends GetxController with PayService {
 
   /// 初始化
   void init() {
+    initFluWx();
     weChatResponseEventHandler.listen((res) {
       if (res is WeChatPaymentResponse) {
         // do something here
@@ -213,7 +214,7 @@ class PayController extends GetxController with PayService {
         case "WEIXIN_APP3":
           if (type == BuyType.product) {
             productPay(
-              orderCode: "211019199131",
+              orderCode: "211019219677",
               openId: "openId",
               appId: "appId",
               frpCode: selectPay,
