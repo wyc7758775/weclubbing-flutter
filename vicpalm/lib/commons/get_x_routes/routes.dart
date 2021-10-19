@@ -87,11 +87,13 @@ import '../../routes/member_card_manager/pages/member_card_list_page.dart'
     as p121;
 import '../../routes/member_card_manager/pages/recharge_page.dart' as p123;
 import '../../routes/member_card_manager/pages/record_details_page.dart'
-    as p124;
-import '../../routes/member_card_manager/pages/record_list_page.dart' as p125;
-import '../../routes/member_manager/pages/member_manager_page.dart' as p135;
+    as p123;
+import '../../routes/member_card_manager/pages/record_list_page.dart' as p124;
+import '../../routes/member_manager/pages/member_manager_page.dart' as p134;
 import '../../routes/merchant/pages/benchmarking_business.dart' as p138;
-import '../../routes/merchant/pages/company_details.dart' as p137;
+import '../../routes/merchant/pages/company_details.dart' as p136;
+import '../../routes/merchant/pages/merchant_navigation.dart' as p137;
+import '../../routes/merchant/pages/news_details.dart' as p139;
 import '../../routes/order/pages/order_list.dart' as p1;
 import '../../routes/order/pages/order_logistics.dart' as p2;
 import '../../routes/order/pages/order_make.dart' as p3;
@@ -155,17 +157,16 @@ import '../../routes/user/pages/promote/coupon_page.dart' as p48;
 import '../../routes/user/pages/promote/income/bonus_page.dart' as p50;
 import '../../routes/user/pages/promote/income/certification_page.dart' as p52;
 import '../../routes/user/pages/promote/income/corporate_bank_card_page.dart'
-    as p53;
-import '../../routes/user/pages/promote/income/power_attorney_page.dart' as p51;
-import '../../routes/user/pages/promote/invite_card/invite_card.dart' as p54;
-import '../../routes/user/pages/promote/manage/promoter_overdue.dart' as p56;
-import '../../routes/user/pages/promote/manage/promoter_team_page.dart' as p55;
-import '../../routes/user/pages/promote/promote_page.dart' as p49;
-import '../../routes/user/pages/user_tab_page.dart' as p80;
-import '../../routes/user/pages/version_update.dart' as p79;
-import '../../routes/video_plaza/pages/video_plaza_list.dart' as p40;
-import '../../routes/view_more_list/pages/view_more_list_page.dart' as p136;
-import '../../widgets/protocol/protocol_page.dart' as p139;
+    as p52;
+import '../../routes/user/pages/promote/income/power_attorney_page.dart' as p50;
+import '../../routes/user/pages/promote/invite_card/invite_card.dart' as p53;
+import '../../routes/user/pages/promote/manage/promoter_overdue.dart' as p55;
+import '../../routes/user/pages/promote/manage/promoter_team_page.dart' as p54;
+import '../../routes/user/pages/promote/promote_page.dart' as p48;
+import '../../routes/user/pages/user_tab_page.dart' as p79;
+import '../../routes/user/pages/version_update.dart' as p78;
+import '../../routes/view_more_list/pages/view_more_list_page.dart' as p135;
+import '../../widgets/protocol/protocol_page.dart' as p140;
 part 'routes.get_x_route.dart';
 
 // List<GetPage> p = Pages().pages;

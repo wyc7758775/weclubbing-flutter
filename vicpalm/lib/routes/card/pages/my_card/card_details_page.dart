@@ -3,11 +3,14 @@ import 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_binding
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -33,6 +36,8 @@ class CardDetailsPage extends StatefulWidget {
 class _CardDetailsPageState extends State<CardDetailsPage> {
   /// 控制器
   final _otherCardDetailsController = Get.put(OtherCardDetailsController());
+
+  final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
@@ -84,6 +89,31 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     );
   }
 
+  /// 处理商品弹出
+  void handleMallGoods() {
+    if (_shoppingPanelController.cardMallGoodsList.isEmpty) {
+      DSToast.show(text: "该商家没有发布商品!");
+      return;
+    }
+    CustomizePopUpsPage.popUps(
+      builder: (DSOverlayFutureFunc cancel) {
+        return SafeArea(
+          bottom: false,
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height / 1.5,
+              child: const ShoppingPanelPage(),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   /// 处理界面显示
   Widget handleInterfaceShow({String? styleType}) {
     switch (styleType) {
@@ -93,6 +123,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           item: _allCardData.value.cardDetails,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          clerkMallCallBack: handleMallGoods,
         );
       case "festival":
         return FestivalPage(
@@ -100,18 +131,21 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           item: _allCardData.value.cardDetails,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          clerkMallCallBack: handleMallGoods,
         );
       case "video":
         return VideoPage(
           item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          clerkMallCallBack: handleMallGoods,
         );
       case "placard":
         return PlacardPage(
           item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          clerkMallCallBack: handleMallGoods,
         );
       default:
         // return Container(

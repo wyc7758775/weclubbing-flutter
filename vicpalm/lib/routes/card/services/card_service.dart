@@ -257,58 +257,58 @@ mixin CardService {
     //   );
     // }
 
-    // await Future.wait([
-    //   HttpControl().get<CardInfoResponseData>(
-    //     MyCardApi.getOtherCardInfo,
-    //     data: {"id": id},
-    //     loading: loading,
-    //   ),
-    //   HttpControl().get<List<GetBrowseByClerkIdResponseData>>(
-    //     MyCardApi.getBrowseByClerkId,
-    //     data: {"clerkId": id},
-    //     loading: loading,
-    //   ),
-    // ]).then((value) {
-    //   final _cardDetails = value[0];
-    //   final _browseRecord = value[1];
-    //
-    //   if (_cardDetails != null) {
-    //     _cardDetailsResponseEntity.cardDetails =
-    //         _cardDetails as CardInfoResponseData;
-    //   }
-    //
-    //   if (_browseRecord != null) {
-    //     _cardDetailsResponseEntity.browseRecord =
-    //         _browseRecord as List<GetBrowseByClerkIdResponseData>;
-    //   }
-    // });
+    await Future.wait([
+      HttpControl().get<CardInfoResponseData>(
+        MyCardApi.getOtherCardInfo,
+        data: {"id": id},
+        loading: loading,
+      ),
+      HttpControl().get<List<GetBrowseByClerkIdResponseData>>(
+        MyCardApi.getBrowseByClerkId,
+        data: {"clerkId": id},
+        loading: loading,
+      ),
+    ]).then((value) {
+      final _cardDetails = value[0];
+      final _browseRecord = value[1];
 
-    HttpControl()
-        .get<CardInfoResponseData>(
-      MyCardApi.getOtherCardInfo,
-      data: {"id": id},
-      loading: loading,
-    )
-        .then((_cardDetails) {
       if (_cardDetails != null) {
-        _cardDetailsResponseEntity.cardDetails = _cardDetails;
+        _cardDetailsResponseEntity.cardDetails =
+            _cardDetails as CardInfoResponseData;
+      }
 
-        if (_cardDetails.styleType == "video" ||
-            _cardDetails.styleType == "placard") {
-          HttpControl()
-              .get<List<GetBrowseByClerkIdResponseData>>(
-            MyCardApi.getBrowseByClerkId,
-            data: {"clerkId": id},
-            loading: loading,
-          )
-              .then((value) {
-            if (value != null) {
-              _cardDetailsResponseEntity.browseRecord = value;
-            }
-          });
-        }
+      if (_browseRecord != null) {
+        _cardDetailsResponseEntity.browseRecord =
+            _browseRecord as List<GetBrowseByClerkIdResponseData>;
       }
     });
+
+    // HttpControl()
+    //     .get<CardInfoResponseData>(
+    //   MyCardApi.getOtherCardInfo,
+    //   data: {"id": id},
+    //   loading: loading,
+    // )
+    //     .then((_cardDetails) {
+    //   if (_cardDetails != null) {
+    //     _cardDetailsResponseEntity.cardDetails = _cardDetails;
+    //
+    //     if (_cardDetails.styleType == "video" ||
+    //         _cardDetails.styleType == "placard") {
+    //       HttpControl()
+    //           .get<List<GetBrowseByClerkIdResponseData>>(
+    //         MyCardApi.getBrowseByClerkId,
+    //         data: {"clerkId": id},
+    //         loading: loading,
+    //       )
+    //           .then((value) {
+    //         if (value != null) {
+    //           _cardDetailsResponseEntity.browseRecord = value;
+    //         }
+    //       });
+    //     }
+    //   }
+    // });
 
     return _cardDetailsResponseEntity;
   }
@@ -476,8 +476,10 @@ mixin CardService {
     String? userId,
     String? videoUrl,
     String? voiceUrl,
+    String? voiceLength,
     String? albumUrl,
     String? signature,
+    String? blessing,
     String? styleId,
     String? styleType,
     String? pendantUrl,
@@ -546,8 +548,10 @@ mixin CardService {
         "userId": userId,
         "videoUrl": videoUrl,
         "voiceUrl": voiceUrl,
+        "voiceLength": voiceLength,
         "albumUrl": albumUrl,
         "signature": signature,
+        "blessing": blessing,
         "styleId": styleId,
         "styleType": styleType,
         "pendantUrl": pendantUrl,
@@ -562,8 +566,8 @@ mixin CardService {
       loading: loading,
     );
 
-    if (_result?.result != null && _result?.data != null) {
-      return _result!.data.toString();
+    if (_result?.result != null && _result!.result! && _result.data != null) {
+      return _result.data.toString();
     }
 
     return null;

@@ -77,18 +77,14 @@ class OrderController extends GetxController with OrderService {
   /// 根据订单code 查询订单详情
   Future<void> getOrderInfo(String code) async {
     late OrderInfoEntity _orderInfo;
-    if (_userController.userInfo.id != null) {
-      _orderInfo = await getOrderInfoByCode(_userController.userInfo.id!, code);
-    } else {
-      DSToast.show(text: '用户ID为空，请先登录');
-    }
+    _orderInfo = await getOrderInfoByCode(code);
     _orderInfoEntity(_orderInfo);
   }
 
   ///客户取消订单
   Future<void> cancelOrder(String code) async {
     if (_userController.userInfo.id != null) {
-      await delOrderByCode(_userController.userInfo.id!, code);
+      await delOrderByCode(code);
     } else {
       DSToast.show(text: '用户ID为空，请先登录');
     }
