@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -331,79 +332,9 @@ class MerchantNewsItem extends StatelessWidget {
                 top: BorderSide(color: DSColors.color_E5),
               ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.star_border,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "200",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 60,
-                    ),
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.share,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "200",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 60,
-                    ),
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.star_border,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "联系",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                DSTouchable(
-                  onPress: () {},
-                  child: Icon(
-                    Icons.more_horiz,
-                    size: 20,
-                    color: DSColors.black6,
-                  ),
-                ),
-              ],
+            child: CompanyNewsTool(
+              news: news,
+              showLike: true,
             ),
           )
         ],
@@ -631,7 +562,10 @@ class GoodsNewsItem extends StatelessWidget {
         activityTypeName = jsonData["activityTypeName"].toString();
       }
       if (jsonData["images"] != null) {
-        images = jsonData["images"].toString();
+        images = jsonData["images"].toString().startsWith("[") &&
+                jsonData["images"].toString().endsWith("]")
+            ? (jsonData["images"] as List)[0].toString()
+            : jsonData["images"].toString();
       }
       if (jsonData["mark"] != null) {
         type = jsonData["mark"].toString();
@@ -845,79 +779,9 @@ class GoodsNewsItem extends StatelessWidget {
                 top: BorderSide(color: DSColors.color_E5),
               ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.star_border,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "200",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 60,
-                    ),
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.share,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "200",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 60,
-                    ),
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.star_border,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "联系",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                DSTouchable(
-                  onPress: () {},
-                  child: Icon(
-                    Icons.more_horiz,
-                    size: 20,
-                    color: DSColors.black6,
-                  ),
-                ),
-              ],
+            child: CompanyNewsTool(
+              news: news,
+              showLike: false,
             ),
           )
         ],
@@ -1156,7 +1020,7 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
                       map["value"].toString().endsWith(".flv") ||
                       map["value"].toString().endsWith(".mp3")))) {
             map["isImage"] = false;
-            fileUrls.add(map["value"].toString());
+            fileUrls.add(map["image"].toString());
             fileList.add(map);
           } else if (map["type"] == "link") {
             fileUrls.add(map["image"].toString());
@@ -1320,101 +1184,43 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
             ),
           ),
           if (fileUrls.length == 1)
-            Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Image.network(
-                      fileUrls[0],
-                      fit: BoxFit.fitWidth,
-                    ),
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Image.network(
+                          fileUrls[0],
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                      if (isVertical)
+                        Expanded(
+                          child: Container(),
+                        )
+                    ],
                   ),
-                  if (isVertical)
-                    Expanded(
-                      child: Container(),
-                    )
-                ],
-              ),
+                ),
+                Center(
+                  child: Icon(
+                    Icons.play_circle_outline,
+                    size: 30,
+                    color: DSColors.white,
+                  ),
+                )
+              ],
             ),
           Container(
             height: 45,
             decoration: BoxDecoration(
               border: Border(top: BorderSide(color: DSColors.color_E5)),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.star_border,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "200",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 60,
-                    ),
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.share,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "200",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 60,
-                    ),
-                    DSTouchable(
-                      onPress: () {},
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.star_border,
-                            size: 20,
-                            color: DSColors.black6,
-                          ),
-                          DSText(
-                            data: "联系",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                DSTouchable(
-                  onPress: () {},
-                  child: Icon(
-                    Icons.more_horiz,
-                    size: 20,
-                    color: DSColors.black6,
-                  ),
-                ),
-              ],
+            child: CompanyNewsTool(
+              news: widget.news,
+              showLike: false,
             ),
           )
         ],
@@ -1432,4 +1238,119 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
       },
     ));
   }
+}
+
+/// 动态下方工具类
+class CompanyNewsTool extends StatelessWidget {
+  ///
+  CompanyNewsTool({Key? key, required this.news, required this.showLike})
+      : super(key: key);
+
+  /// 动态
+  final CompanyNewsList news;
+
+  /// 是否喜欢
+  final isLike = false.obs;
+
+  /// 是否有喜欢
+  final bool showLike;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            if (showLike)
+              DSTouchable(
+                onPress: likeAction,
+                child: Obx(() {
+                  return Row(
+                    children: [
+                      Icon(
+                        isLike.value ? Icons.star : Icons.star_border,
+                        size: 20,
+                        color: isLike.value
+                            ? DSColors.yellow_600
+                            : DSColors.black6,
+                      ),
+                      DSText(
+                        data: (news.likeCount ?? 0).toString(), //"200",
+                        style: TextStyle(color: DSColors.black6, fontSize: 12),
+                      ),
+                    ],
+                  );
+                }),
+              ),
+            if (showLike)
+              const SizedBox(
+                width: 60,
+              ),
+            DSTouchable(
+              onPress: share,
+              child: Row(
+                children: [
+                  DSIcon(
+                    icon: Iconfont.iconShareBack,
+                    size: 20,
+                    color: DSColors.black6,
+                  ),
+                  DSText(
+                    data: " 分享", //(news.shares ?? 0).toString(), //"200",
+                    style: TextStyle(color: DSColors.black6, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(
+              width: 60,
+            ),
+            DSTouchable(
+              onPress: contact,
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.star_border,
+                    size: 20,
+                    color: DSColors.black6,
+                  ),
+                  DSText(
+                    data: "联系",
+                    style: TextStyle(color: DSColors.black6, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        DSTouchable(
+          onPress: () {},
+          child: Icon(
+            Icons.more_horiz,
+            size: 20,
+            color: DSColors.black6,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// 喜欢
+  void likeAction() {
+    Get.find<CompanyController>()
+        .collectionNews(
+            merchantCode: news.merchant?.id ?? "", newId: news.id ?? "")
+        .then((value) {
+      if (value) {
+        isLike(!isLike.value);
+      }
+    });
+  }
+
+  /// 分享
+  void share() {}
+
+  /// 联系
+  void contact() {}
 }

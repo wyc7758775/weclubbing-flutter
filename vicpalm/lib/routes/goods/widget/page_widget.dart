@@ -105,15 +105,16 @@ class PageWidget extends StatelessWidget {
   /// 按钮动画
   FloatingActionButtonAnimator? floatingActionButtonAnimator;
 
-  @override
-  StatelessElement createElement() {
-    action?.add(Container(width: 12));
-    return super.createElement();
-  }
+  // @override
+  // StatelessElement createElement() {
+  //   action!.add(Container(width: 12));
+  //   return super.createElement();
+  // }
 
   @override
   Widget build(BuildContext context) {
     mContext = context;
+
     return WillPopScope(
       onWillPop: willPop,
       child: Scaffold(
@@ -140,6 +141,10 @@ class PageWidget extends StatelessWidget {
       return null;
     }
 
+    List<Widget> temp = [];
+    temp.addAll(action ?? []);
+    temp.add(Container(width: 12));
+
     return AppBar(
       elevation: elevation,
       automaticallyImplyLeading: showLeading,
@@ -162,7 +167,7 @@ class PageWidget extends StatelessWidget {
       leadingWidth: leadingWidth,
       leading: leading,
       iconTheme: IconThemeData(color: leadingColor),
-      actions: action ?? [],
+      actions: temp,
     );
   }
 

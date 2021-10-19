@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 class CompanyInfo with JsonConvert<CompanyInfo> {
   CompanyInfoMerchant? merchant;
   late int haveEvents;
-  late String role;
+  late String role; // role  0 代表合伙人  1 代表事业合伙人 2代表是企业主。-1代表没有身份
   late String userCode;
   late dynamic app;
   late dynamic mainStoreCode;

@@ -204,8 +204,12 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.favorite_outline,
-                            color: DSColors.black6,
+                            company.isFavorites == 1
+                                ? Icons.favorite
+                                : Icons.favorite_outline,
+                            color: company.isFavorites == 1
+                                ? DSColors.red
+                                : DSColors.black6,
                             size: 20,
                           ),
                           const SizedBox(
@@ -213,8 +217,11 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                           ),
                           DSText(
                             data: "收藏企业",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
+                            style: TextStyle(
+                                color: company.isFavorites == 1
+                                    ? DSColors.red
+                                    : DSColors.black6,
+                                fontSize: 12),
                           )
                         ],
                       ),

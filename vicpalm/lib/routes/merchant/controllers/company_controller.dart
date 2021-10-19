@@ -118,4 +118,28 @@ class CompanyController extends GetxController with CompanyService {
   Future<int> getMerchantElitesCount() async {
     return await getElitesCount() ?? 0;
   }
+
+  /// 获取企业是否有会员系统(显示签到)
+  Future<bool> getMerchantServiceIsVip({required String merchantCode}) async {
+    final list = await getServiceList(merchantCode: merchantCode);
+
+    for (final temp in list) {
+      if (temp.serviceCode == "merchant.vip.system") {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  /// 收藏企业
+  Future<bool> collectionMerchant({required String merchantCode}) async {
+    return true;
+  }
+
+  /// 收藏动态
+  Future<bool> collectionNews(
+      {required String merchantCode, required String newId}) async {
+    return true;
+  }
 }

@@ -17,6 +17,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_header.dar
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -98,12 +99,21 @@ class _CompanyDetailsState extends State<CompanyDetails> {
 
         getNewsList();
 
+        /// 是否显示签到
+        _companyController
+            .getMerchantServiceIsVip(merchantCode: _merchantCode)
+            .then((value) {
+          showSign(value);
+        });
+
+        /// 是否已签到
         _companyController
             .checkSignInStatus(merchantCode: _merchantCode)
             .then((value) {
           signIn(value);
         });
 
+        /// 旗下精英数
         _companyController.getMerchantElitesCount().then((value) {
           countParent(value);
         });
@@ -253,7 +263,11 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                 ),
               ),
             if (showNewsList.value) SliverToBoxAdapter(child: getAddress()),
-            if (showNewsList.value) SliverToBoxAdapter(child: getOther()),
+            if (showNewsList.value)
+              SliverToBoxAdapter(child: getMerchantElite()),
+            if (showNewsList.value)
+              SliverToBoxAdapter(child: getPartnerApply()),
+            if (showNewsList.value) SliverToBoxAdapter(child: getPartnerNews()),
             if (showNewsList.value)
               SliverPersistentHeader(
                   pinned: true,
@@ -358,16 +372,13 @@ class _CompanyDetailsState extends State<CompanyDetails> {
                   )),
                   DSTouchable(
                       onPress: () async {
-                        final url =
-                            '${Platform.isAndroid ? 'android' : 'ios'}amap://navi?sourceApplication=amap&lat=${_company.merchantCity.lat}&lon=${_company.merchantCity.lng}&dev=0&style=2';
-
-                        final bool canLaunchUrl = await canLaunch(url);
-
-                        if (!canLaunchUrl) {
-                          DSToast.show(text: '未检测到高德地图~');
-                        }
-
-                        await launch(url);
+                        Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation,
+                            parameters: {
+                              "name": _company.name,
+                              "lat": _company.lat.toString(),
+                              "lng": _company.lng.toString(),
+                              "address": _company.addr
+                            });
                       },
                       child: Container(
                         width: 50,
@@ -443,159 +454,181 @@ class _CompanyDetailsState extends State<CompanyDetails> {
     });
   }
 
-  /// 精英、合伙人、合伙人动态
-  Widget getOther() {
+  /// 合伙人动态
+  Widget getPartnerNews() {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-      child: Column(
+      height: 70,
+      margin: const EdgeInsets.only(top: 10, left: 12, right: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        color: DSColors.white,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                DSText(
+                  data: "合伙人动态",
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: DSColors.primaryColor,
+                      fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(
+                  height: 6,
+                ),
+                DSText(
+                  data: "查看当日最热合伙人等",
+                  style: TextStyle(fontSize: 12, color: DSColors.black),
+                ),
+              ],
+            ),
+          ),
+          DSTouchable(
+              child: DSText(
+            data: "查看动态",
+            style: TextStyle(color: DSColors.black9),
+          )),
+        ],
+      ),
+    );
+  }
+
+  /// 申请合伙人
+  Widget getPartnerApply() {
+    return Obx(() {
+      bool showApply = false;
+      //非自己的店，没申请过，非公共事务
+      final merchant = _companyController.companyMap[_merchantCode];
+      if (merchant?.merchant?.userId == Get.find<UserController>().userId) {
+        showApply = false;
+      }
+      if (Get.find<UserController>().userInfo.merchantType == 'official' ||
+          (Get.find<UserController>().userInfo.merchantType == 'merchat' &&
+              Get.find<UserController>().userInfo.official == 1)) {
+        showApply = false;
+      }
+
+      if (showApply) {
+        return Container(
+          height: 40,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+            color: DSColors.primaryColor.withOpacity(0.2),
+          ),
+          child: Row(
+            children: [
+              Container(
+                margin: const EdgeInsets.only(right: 10),
+                width: 15,
+                height: 15,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
+                    color: DSColors.primaryColor),
+                child: Center(
+                  child: Icon(
+                    Icons.star,
+                    color: DSColors.white,
+                    size: 10,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: DSText(
+                  data: "申请成为合伙人",
+                  style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
+                ),
+              ),
+              Icon(
+                Icons.keyboard_arrow_right,
+                size: 18,
+                color: DSColors.primaryColor,
+              )
+            ],
+          ),
+        );
+      } else {
+        return Container();
+      }
+    });
+  }
+
+  /// 精英
+  Widget getMerchantElite() {
+    return Container(
+      height: 60,
+      margin: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        color: DSColors.white,
+      ),
+      child: Row(
         children: [
           Container(
-            height: 60,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            margin: const EdgeInsets.only(right: 15),
+            width: 25,
+            height: 25,
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-              color: DSColors.white,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(right: 15),
-                  width: 25,
-                  height: 25,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      color: DSColors.black3),
-                  child: Center(
-                    child: Icon(
-                      Icons.flag,
-                      color: DSColors.white,
-                      size: 18,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: DSText(
-                    data: "旗下精英",
-                    style: TextStyle(color: DSColors.black, fontSize: 14),
-                  ),
-                ),
-                Stack(
-                  alignment: Alignment.bottomCenter,
-                  children: [
-                    Positioned(
-                      bottom: 0,
-                      left: 8,
-                      right: 8,
-                      child: Container(
-                        height: 8,
-                        color: DSColors.color_F8CA93,
-                      ),
-                    ),
-                    Row(
-                      children: [
-                        Obx(() {
-                          String countStr = "";
-                          if (countParent.value <= 20 &&
-                              this.props.isPartner != null &&
-                              this.props.isPartner != undefined &&
-                              this.props.isPartner < 0) {
-                            countStr = "1-20";
-                          }
-                          return DSText(
-                            data: countStr,
-                            style:
-                                TextStyle(fontSize: 18, color: DSColors.black),
-                          );
-                        }),
-                        DSText(
-                          data: "人",
-                          style: TextStyle(fontSize: 12, color: DSColors.black),
-                        ),
-                      ],
-                    )
-                  ],
-                )
-              ],
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
+                color: DSColors.black3),
+            child: Center(
+              child: Icon(
+                Icons.flag,
+                color: DSColors.white,
+                size: 18,
+              ),
             ),
           ),
-          Container(
-            height: 40,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            margin: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-              color: DSColors.primaryColor.withOpacity(0.2),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(right: 10),
-                  width: 15,
-                  height: 15,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      color: DSColors.primaryColor),
-                  child: Center(
-                    child: Icon(
-                      Icons.star,
-                      color: DSColors.white,
-                      size: 10,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: DSText(
-                    data: "申请成为合伙人",
-                    style:
-                        TextStyle(color: DSColors.primaryColor, fontSize: 12),
-                  ),
-                ),
-                Icon(
-                  Icons.keyboard_arrow_right,
-                  size: 18,
-                  color: DSColors.primaryColor,
-                )
-              ],
+          Expanded(
+            child: DSText(
+              data: "旗下精英",
+              style: TextStyle(color: DSColors.black, fontSize: 14),
             ),
           ),
-          Container(
-            height: 70,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-              color: DSColors.white,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      DSText(
-                        data: "合伙人动态",
-                        style: TextStyle(
-                            fontSize: 14,
-                            color: DSColors.primaryColor,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(
-                        height: 6,
-                      ),
-                      DSText(
-                        data: "查看当日最热合伙人等",
-                        style: TextStyle(fontSize: 12, color: DSColors.black),
-                      ),
-                    ],
-                  ),
+          Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              Positioned(
+                bottom: 0,
+                left: 8,
+                right: 8,
+                child: Container(
+                  height: 8,
+                  color: DSColors.color_F8CA93,
                 ),
-                DSTouchable(
-                    child: DSText(
-                  data: "查看动态",
-                  style: TextStyle(color: DSColors.black9),
-                )),
-              ],
-            ),
+              ),
+              Row(
+                children: [
+                  Obx(() {
+                    String countStr = "";
+                    final isPartner =
+                        _companyController.companyMap[_merchantCode]?.role;
+                    if (countParent.value <= 20 &&
+                        isPartner != null &&
+                        int.parse(isPartner) < 0) {
+                      countStr = "1-20";
+                    } else {
+                      countStr = countParent.value.toString();
+                    }
+                    return DSText(
+                      data: countStr,
+                      style: TextStyle(fontSize: 18, color: DSColors.black),
+                    );
+                  }),
+                  DSText(
+                    data: "人",
+                    style: TextStyle(fontSize: 12, color: DSColors.black),
+                  ),
+                ],
+              )
+            ],
           )
         ],
       ),
