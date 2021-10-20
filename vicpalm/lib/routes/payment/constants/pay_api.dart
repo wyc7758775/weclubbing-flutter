@@ -59,4 +59,11 @@ class PayApi {
 
   /// 红包支付url
   static String redEnvelopePayUrl = "/remote/group/pay/callPay";
+
+  /// ******************
+  /// 银行卡获取验证短信
+  /// ******************
+
+  /// 快捷协议支付: 获取短信验证码
+  static String bankSmsUrl = "/remote/joinpay/unipayBankSms";
 }

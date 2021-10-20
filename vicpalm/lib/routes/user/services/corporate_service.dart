@@ -8,6 +8,9 @@ mixin CorporateService {
   ///接口实例
   final _corporateRepository = CorporateRepository();
 
+  ///获取企业排名列表
+  ///*[]
+
   Future<List<CorporateRankResponseEntity>> getCorporateList(
       {int? index, String? orderBy, int? limit}) async {
     // final _CorporateRankResponseEntity = <CorporateRankResponseEntity>[];

@@ -83,10 +83,10 @@ class PayController extends GetxController with PayService {
 
   /// 初始化
   void init() {
-    initFluWx();
     weChatResponseEventHandler.listen((res) {
       if (res is WeChatPaymentResponse) {
         // do something here
+        print('print 21:26: ${res}');
       }
     });
   }
@@ -135,6 +135,20 @@ class PayController extends GetxController with PayService {
     _selectPay(value);
   }
 
+  /// 第三栏筛选列表
+  final methodList = <dynamic>[
+    {
+      "dataList": [
+        {"value": "商务名片", "params": "business"},
+      ],
+      "index": -1,
+    },
+    {
+      "dataList": [""],
+      "index": -1,
+    },
+  ].obs;
+
   /// 获取开放交易通道
   void getTradingChannels() async {
     getTradingChannel().then((value) {
@@ -166,6 +180,9 @@ class PayController extends GetxController with PayService {
     final _result = await getBankcardList();
 
     if (_result.isNotEmpty) {
+      methodList[1]["dataList"] = _result;
+      methodList.assignAll(methodList.toList());
+
       _bankcardList(_result);
     }
   }
@@ -176,6 +193,11 @@ class PayController extends GetxController with PayService {
       appId: AppConfig.wxAppId,
       universalLink: AppConfig.wxUniversalLink,
     );
+    // await registerWxApi(
+    //   appId: "wxfacdcced5e6aac33",
+    //   universalLink:
+    //       "https://rw-universal-links-starter.herokuapp.com/xx.html/",
+    // );
   }
 
   /// 微信注册
@@ -214,7 +236,7 @@ class PayController extends GetxController with PayService {
         case "WEIXIN_APP3":
           if (type == BuyType.product) {
             productPay(
-              orderCode: "211019219677",
+              orderCode: "211019228027",
               openId: "openId",
               appId: "appId",
               frpCode: selectPay,
@@ -249,6 +271,14 @@ class PayController extends GetxController with PayService {
       /// ******************
 
       if (type == BuyType.product) {
+        productPay(
+          orderCode: "211019228027",
+          openId: "openId",
+          appId: "appId",
+          frpCode: "BANK",
+        ).then((value) {
+          if (value != null) {}
+        });
       } else if (type == BuyType.shopping) {
       } else if (type == BuyType.checkIn) {
       } else if (type == BuyType.checkInClerk365) {
@@ -272,24 +302,45 @@ class PayController extends GetxController with PayService {
   /// 拉起小程序
   void jumpLaunchWeChatMiniProgram({
     required PayResponseData item,
-  }) {
+  }) async {
     if (item.params != null &&
         item.params!.originalId != null &&
         item.params!.rcResult != null) {
       final username = item.params!.originalId!;
       final rcResult = item.params!.rcResult;
+      await initFluWx();
       isWeChatInstalled.then((isInstall) {
         if (isInstall) {
           launchWeChatMiniProgram(
             username: username,
             path: "pages/payIndex/payIndex?rc_result=$rcResult",
           ).then((value) {
-            if (value) {}
+            if (value) {
+              print('print 23:01: ${value}');
+            }
           });
         } else {
           DSToast.show(text: "请先安装微信!");
         }
       });
+    }
+  }
+
+  /// 提交
+  void submitCardSuccess({
+    required PayResponseData item,
+  }) {
+    if (item.orderNo != null && item.orderType != null) {
+      final orderCode = item.orderNo!;
+      final orderType = item.orderType!;
+      getBankSms(
+        orderCode: orderCode,
+        orderType: orderType,
+        payerName: "payerName",
+        payerCardNo: "payerCardNo",
+        payerBankCardNo: "payerBankCardNo",
+        payerMobile: "payerMobile",
+      );
     }
   }
 }
