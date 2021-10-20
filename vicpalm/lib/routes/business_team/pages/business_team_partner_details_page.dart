@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/agent_details/constants/page_keys.
 import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_partner_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_partner_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_goods_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_header.dart';
@@ -13,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/controller/member_m
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -28,9 +30,9 @@ export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.businessTeamPartnerDetailsPage,binding: BusinessTeamPartnerDetailsBindings)
-class BusinessTeamPartnerDetailsPage extends GetView<dynamic> {
+class BusinessTeamPartnerDetailsPage extends GetView<dynamic> with UserService {
   /// 设置控制器
-  final _memberManagerController = MemberManagerController();
+  // final _memberManagerController = MemberManagerController();
   /// 设置控制器
   final _businessTeamPartnerDetailsController = Get.find<BusinessTeamPartnerDetailsController>();
 //membertype要查看的列表
@@ -56,45 +58,53 @@ class BusinessTeamPartnerDetailsPage extends GetView<dynamic> {
       userId = dic["userId"] as String;
     }
 
-    //获取和合伙人列表
-    if (memberType == MemberType.Merchant) {
-      _memberManagerController.getClerkListWithAll(
-          merchantCode: merchantCode,
-          orderBy: "desc",
-          orderValue: "amount",
-          role: "all",
-          index: 1,
-          limit: 10);
-    }
+    // //获取和合伙人列表
+    // if (memberType == MemberType.Merchant) {
+    //   _memberManagerController.getClerkListWithAll(
+    //       merchantCode: merchantCode,
+    //       orderBy: "desc",
+    //       orderValue: "amount",
+    //       role: "all",
+    //       index: 1,
+    //       limit: 10);
+    // }
+    //
+    // if (memberType == MemberType.CareerPartner) {
+    //   _memberManagerController.getClerkListWith(
+    //       merchantCode: merchantCode,
+    //       orderBy: "desc",
+    //       orderValue: "amount",
+    //       role: "0",
+    //       index: 1,
+    //       limit: 10,
+    //       parentUserId: userId); //parentUserId事业合伙人userId
+    // }
+    //
+    // //获取代理商列表
+    // if (memberType == MemberType.Merchant) {
+    //   _memberManagerController.getAgentListModel(
+    //       merchantCode, "desc", "amount", 1, 10);
+    // }
+    //
+    // //获取商家客户列表
+    // if (memberType == MemberType.Merchant) {
+    //   _memberManagerController.getCustomerMerchantListModel(
+    //       merchantCode, "desc", "amount", "1", "10");
+    // }
+    // //获取合伙人客户列表
+    // if (memberType == MemberType.CareerPartner ||
+    //     memberType == MemberType.SharesPartner) {
+    //   _memberManagerController.getCustomerClerkListModel(
+    //       merchantCode, "desc", "amount", "1", "10", userId);
+    // }
 
-    if (memberType == MemberType.CareerPartner) {
-      _memberManagerController.getClerkListWith(
-          merchantCode: merchantCode,
-          orderBy: "desc",
-          orderValue: "amount",
-          role: "0",
-          index: 1,
-          limit: 10,
-          parentUserId: userId); //parentUserId事业合伙人userId
-    }
+    _businessTeamPartnerDetailsController.businseeTeamPartnerInfoAction(storeCode: "6",userCode: userInfo.code.toString());
 
-    //获取代理商列表
-    if (memberType == MemberType.Merchant) {
-      _memberManagerController.getAgentListModel(
-          merchantCode, "desc", "amount", 1, 10);
-    }
+    _businessTeamPartnerDetailsController.businseeTeamProductListAction(storeCode: "6",userCode: userInfo.code.toString());
+    //180713115022
+    _businessTeamPartnerDetailsController.businseeTeamOrderListAction(storeCode: "6",userCode: userInfo.code.toString());
 
-    //获取商家客户列表
-    if (memberType == MemberType.Merchant) {
-      _memberManagerController.getCustomerMerchantListModel(
-          merchantCode, "desc", "amount", "1", "10");
-    }
-    //获取合伙人客户列表
-    if (memberType == MemberType.CareerPartner ||
-        memberType == MemberType.SharesPartner) {
-      _memberManagerController.getCustomerClerkListModel(
-          merchantCode, "desc", "amount", "1", "10", userId);
-    }
+
   }
 
   /// 构建渲染
@@ -223,147 +233,150 @@ class BusinessTeamPartnerDetailsPage extends GetView<dynamic> {
       //   Get.toNamed<dynamic>(PartnerDetailsPageKeys.partnerDetails,
       //       parameters: {"memberType": "SharesPartner"},arguments:_memberManagerController.clerkList[index]);
       // },
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          padding: EdgeInsets.only(left: 20, right: 12, top: 15),
-          color: Colors.white,
-          width: MediaQuery.of(context).size.width - 24,
-          height: 80,
-          child: Column(
-            children: [
-              Container(
-                height: 80,
-                child: Row(
-                  children: [
-                    ClipRRect(
-                        borderRadius: BorderRadius.circular(6.0), //弧度
-                        child: Image.network(
-                          "https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
-                          scale: 1.0,
-                          width: 40,
-                          height: 40,
-                        )),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Container(
-                      padding: EdgeInsets.only(top: 0, bottom: 0),
-                      width:
-                          MediaQuery.of(context).size.width - 24 - 24 - 48 - 10,
-                      height: 50,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                DSText(
-                                    data: "张真人",
-                                    style: TextStyle(
-                                        color: Color(0xff000000), fontSize: 12),
-                                    textAlign: TextAlign.left),
-                                // Row(children: [
-                                //   Image.asset("assets/images/ic_launcher_ios.jpg",
-                                //     scale: 1.0,
-                                //     width: 20,
-                                //     height: 20,
-                                //   ),
-                                //   DSText(data: "NO.1",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right)
-                                // ],),
-                              ],
-                            ),
-                            flex: 1,
-                          ),
-                          Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Container(
-                                    width: 75,
-                                    child: DSText(
-                                        data: "事业合伙人",
-                                        style: TextStyle(
-                                            color: Colors.blue, fontSize: 10),
-                                        textAlign: TextAlign.left)),
-                                // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width: (MediaQuery.of(context).size.width-24-24-48-10-75)/2,child: DSText(data: "订单总数10000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
-                                // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width:(MediaQuery.of(context).size.width-24-24-48-10-75)/2 ,child: DSText(data: "总销售额¥100000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right,maxLines: 1,overflow: TextOverflow.ellipsis))
-                              ],
-                            ),
-                            flex: 1,
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              Container(
-                width: MediaQuery.of(context).size.width - 24,
-                height: 1,
-                color: Color(0xfff0f0f0),
-              ),
-              SizedBox(
-                height: 5,
-              ),
-              Container(
-                height: 40,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                        constraints: BoxConstraints(
-                            maxWidth: (MediaQuery.of(context).size.width -
-                                    24 -
-                                    24 -
-                                    10) /
-                                2),
-                        width:
-                            (MediaQuery.of(context).size.width - 24 - 24 - 10) /
-                                3,
-                        child: Row(children: [
-                          Image.network(
-                            "https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
+      child: Obx((){return
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: EdgeInsets.only(left: 20, right: 12, top: 15),
+            color: Colors.white,
+            width: MediaQuery.of(context).size.width - 24,
+            height: 80,
+            child: Column(
+              children: [
+                Container(
+                  height: 80,
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                          borderRadius: BorderRadius.circular(6.0), //弧度
+                          child: Image.network(
+                            _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.headImg!=null?_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.headImg.toString():"https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
                             scale: 1.0,
-                            width: 20,
-                            height: 20,
-                          ),
-                          SizedBox(
-                            width: 5,
-                          ),
-                          DSText(
-                              data: "旗下精英",
-                              style: TextStyle(
-                                  color: Color(0xff000000), fontSize: 12),
-                              textAlign: TextAlign.left,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis)
-                        ])),
-                    Container(
-                        constraints: BoxConstraints(
-                            maxWidth: (MediaQuery.of(context).size.width -
-                                    24 -
-                                    24 -
-                                    10) /
-                                2),
+                            width: 40,
+                            height: 40,
+                          )),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Container(
+                        padding: EdgeInsets.only(top: 0, bottom: 0),
                         width:
-                            (MediaQuery.of(context).size.width - 24 - 24 - 10) /
-                                3,
-                        child: DSText(
-                            data: "旗下精英:100人",
-                            style: TextStyle(
-                                color: Color(0xff999999), fontSize: 10),
-                            textAlign: TextAlign.right,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis)),
-                  ],
+                        MediaQuery.of(context).size.width - 24 - 24 - 48 - 10,
+                        height: 50,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  DSText(
+                                      data: _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.name!=null?_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.name.toString():"张真人",
+                                      style: TextStyle(
+                                          color: Color(0xff000000), fontSize: 12),
+                                      textAlign: TextAlign.left),
+                                  // Row(children: [
+                                  //   Image.asset("assets/images/ic_launcher_ios.jpg",
+                                  //     scale: 1.0,
+                                  //     width: 20,
+                                  //     height: 20,
+                                  //   ),
+                                  //   DSText(data: "NO.1",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right)
+                                  // ],),
+                                ],
+                              ),
+                              flex: 1,
+                            ),
+                            Expanded(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Container(
+                                      width: 75,
+                                      child: DSText(
+                                          data: _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.role!=null?(_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.role==2?"商家":(_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.role==1?"事业合伙人":"共享合伙人")):"",
+                                          style: TextStyle(
+                                              color: Colors.blue, fontSize: 10),
+                                          textAlign: TextAlign.left)),
+                                  // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width: (MediaQuery.of(context).size.width-24-24-48-10-75)/2,child: DSText(data: "订单总数10000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
+                                  // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width:(MediaQuery.of(context).size.width-24-24-48-10-75)/2 ,child: DSText(data: "总销售额¥100000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right,maxLines: 1,overflow: TextOverflow.ellipsis))
+                                ],
+                              ),
+                              flex: 1,
+                            ),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                Container(
+                  width: MediaQuery.of(context).size.width - 24,
+                  height: 1,
+                  color: Color(0xfff0f0f0),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Container(
+                  height: 40,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                          constraints: BoxConstraints(
+                              maxWidth: (MediaQuery.of(context).size.width -
+                                  24 -
+                                  24 -
+                                  10) /
+                                  2),
+                          width:
+                          (MediaQuery.of(context).size.width - 24 - 24 - 10) /
+                              3,
+                          child: Row(children: [
+                            Image.network(
+                              "https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
+                              scale: 1.0,
+                              width: 20,
+                              height: 20,
+                            ),
+                            SizedBox(
+                              width: 5,
+                            ),
+                            DSText(
+                                data: "旗下精英",
+                                style: TextStyle(
+                                    color: Color(0xff000000), fontSize: 12),
+                                textAlign: TextAlign.left,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis)
+                          ])),
+                      Container(
+                          constraints: BoxConstraints(
+                              maxWidth: (MediaQuery.of(context).size.width -
+                                  24 -
+                                  24 -
+                                  10) /
+                                  2),
+                          width:
+                          (MediaQuery.of(context).size.width - 24 - 24 - 10) /
+                              3,
+                          child: DSText(
+                              data: "旗下精英:100人",
+                              style: TextStyle(
+                                  color: Color(0xff999999), fontSize: 10),
+                              textAlign: TextAlign.right,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      })
+      ,
     );
   }
 
@@ -383,24 +396,28 @@ class BusinessTeamPartnerDetailsPage extends GetView<dynamic> {
   Widget _buildListItemAgent(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        Get.toNamed<dynamic>(AgentDetailsPageKeys.agentDetails,
-            arguments: _memberManagerController.agentList[index]);
+        // Get.toNamed<dynamic>(AgentDetailsPageKeys.agentDetails,
+        //     arguments: _memberManagerController.agentList[index]);
       },
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(6),
-        child: Container(color: Colors.blue,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-          layoutItem(context, index, "0.00", "累计销售额(元)"),
-          Container(width: 1,height: 27,color: Colors.white,),
-          layoutItem(context, index, "0", "累计销售(单)"),
-            Container(width: 1,height: 27,color: Colors.white,),
-          layoutItem(context, index, "0", "提成(元)"),
-        ],),
-        ),
-      ),
+      child:
+      Obx((){return
+
+        ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: Container(color: Colors.blue,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                layoutItem(context, index, _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!.orderAmount!=null?(int.parse(_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!.orderAmount.toString())/100).toString():"0.0", "累计销售额(元)"),
+                Container(width: 1,height: 27,color: Colors.white,),
+                layoutItem(context, index, _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!.orderCount!=null?_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!.orderCount.toString():"0", "累计销售(单)"),
+                Container(width: 1,height: 27,color: Colors.white,),
+                layoutItem(context, index, _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!.brokerage!=null?(int.parse(_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!.brokerage.toString())/100).toString():"0.0", "提成(元)"),
+              ],),
+          ),
+        );
+      }),
     );
   }
 
@@ -459,11 +476,11 @@ class BusinessTeamPartnerDetailsPage extends GetView<dynamic> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                layoutItem2(context, index, "累计销售额(元)", "0.00"),
+                layoutItem2(context, index, "累计销售额(元)", _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!.orderAmount!=null?(int.parse(_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!.orderAmount.toString())/100).toString():"0.0"),
                 Container(width: 1,height: 27,color: Colors.white,),
-                layoutItem2(context, index, "累计销售(单)", "0"),
+                layoutItem2(context, index, "累计销售(单)", _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!.orderCount!=null?_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.selfData!.orderCount.toString():"0"),
                 Container(width: 1,height: 27,color: Colors.white,),
-                layoutItem2(context, index, "提成(元)", "0"),
+                layoutItem2(context, index, "提成(元)", _businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!=null&&_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!.brokerage!=null?(int.parse(_businessTeamPartnerDetailsController.businessTeamPartnerInfoEntity.value.subData!.brokerage.toString())/100).toString():"0.0"),
               ],),
             SizedBox(height: 10,),
             Row(
@@ -490,11 +507,11 @@ class BusinessTeamPartnerDetailsPage extends GetView<dynamic> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                layoutItem2(context, index, "累计销售额(元)", "0.00"),
+                layoutItem2(context, index, "累计销售额(元)", "0.0"),
                 Container(width: 1,height: 27,color: Colors.white,),
                 layoutItem2(context, index, "累计销售(单)", "0"),
                 Container(width: 1,height: 27,color: Colors.white,),
-                layoutItem2(context, index, "提成(元)", "0"),
+                layoutItem2(context, index, "提成(元)", "0.0"),
               ],),
           ],
         ),
@@ -593,37 +610,66 @@ class BusinessTeamPartnerDetailsPage extends GetView<dynamic> {
 
               _businessTeamPartnerDetailsController.selectedIndex.value==0?
               ///关联商品
-              Row(children: [
-                RecruitmentGoodsCell(),
-                RecruitmentGoodsCell(),
 
-              ],):
+              Row(children: [
+
+                _businessTeamPartnerDetailsController.businessTeamProductListList.length>0?
+                RecruitmentGoodsCell(model:_businessTeamPartnerDetailsController.businessTeamProductListList[0] ,):SizedBox(),
+
+                _businessTeamPartnerDetailsController.businessTeamProductListList.length>1?
+                RecruitmentGoodsCell(model: _businessTeamPartnerDetailsController.businessTeamProductListList[1],):SizedBox(),
+
+
+              ],)
+              // GridView.builder(
+              //   itemCount: 5,
+              //   itemBuilder: this._buildGoodsCell,
+              //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              //     crossAxisCount:2,
+              //     crossAxisSpacing: 10.0,
+              //     mainAxisSpacing: 10.0,
+              //     childAspectRatio: 0.8,
+              //   ),
+              // )
+
+                  :
               ///销售订单
               Column(
                 children: [
-                  SizedBox(height: 10,),
-                  RecruitmentOrderHeader(),
-                  SizedBox(height: 5,),
-                  RecruitmentOrderCell(),
-                  RecruitmentOrderCell(),
-                  RecruitmentOrderCell(),
+                  (_businessTeamPartnerDetailsController.selectedIndex.value==1&&_businessTeamPartnerDetailsController.businessTeamOrderListList.length>0)||(_businessTeamPartnerDetailsController.selectedIndex.value==0&&_businessTeamPartnerDetailsController.businessTeamProductListList.length>0)?
+Column(children: [
+  SizedBox(height: 10,),
+  RecruitmentOrderHeader(),
+  SizedBox(height: 5,),
+],):SizedBox(),
+
+                  // RecruitmentOrderCell(model: BusinessTeamOrderListList()),
+
+                  _businessTeamPartnerDetailsController.businessTeamOrderListList.length>0?RecruitmentOrderCell(model: _businessTeamPartnerDetailsController.businessTeamOrderListList[0],):SizedBox(),
+                  _businessTeamPartnerDetailsController.businessTeamOrderListList.length>1?RecruitmentOrderCell(model: _businessTeamPartnerDetailsController.businessTeamOrderListList[1]):SizedBox(),
+                  _businessTeamPartnerDetailsController.businessTeamOrderListList.length>2?RecruitmentOrderCell(model: _businessTeamPartnerDetailsController.businessTeamOrderListList[2]):SizedBox(),
                 ],
               ),
 
-
+          (_businessTeamPartnerDetailsController.selectedIndex.value==1&&_businessTeamPartnerDetailsController.businessTeamOrderListList.length>0)||(_businessTeamPartnerDetailsController.selectedIndex.value==0&&_businessTeamPartnerDetailsController.businessTeamProductListList.length>0)?
+          Column(children: [
               SizedBox(height: 20,),
               Container(width: MediaQuery.of(context).size.width-24,height: 0.1,color: Colors.grey,),
               SizedBox(height: 10,),
+          ],):SizedBox(),
+
+              (_businessTeamPartnerDetailsController.selectedIndex.value==1&&_businessTeamPartnerDetailsController.businessTeamOrderListList.length>0)||(_businessTeamPartnerDetailsController.selectedIndex.value==0&&_businessTeamPartnerDetailsController.businessTeamProductListList.length>0)?
               GestureDetector(
                 onTap: (){
-Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage);
+Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage,parameters: {"selectedIndex":_businessTeamPartnerDetailsController.selectedIndex.value.toString()});
                 },
                 child: DSText(
                     data: "查看更多",
                     maxLines: 1,
                     style: TextStyle(color: Colors.grey, fontSize: 12),
                     textAlign: TextAlign.left),
-              ),
+              ):SizedBox(),
+
             ],
           ),
         );}),

@@ -3,6 +3,15 @@ class MerchantApi {
   /// 动态详情
   static const String newInfo = '/remote/biz/user/merchant/news/info';
 
+  /// 企业详情
+  static const String merchantInfo = '/remote/merchant/info';
+
+  /// 企业货源列表
+  static const String sourceList = '/order/product/page';
+
+  /// 企业房产项目列表
+  static const String estateList = '/order/estate/list';
+
   /// 获取企业购买的服务列表
   static const String serviceList =
       '/remote/biz/user/merchant/pay/service/list/merchant';

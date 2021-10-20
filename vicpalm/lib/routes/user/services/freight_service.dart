@@ -128,7 +128,7 @@ mixin FreightService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  /// * [UsageInfo] - 如果为null则返回空的实体
   ///
   Future<UsageInfo> getUsage(
       {required String logistictempCode,
