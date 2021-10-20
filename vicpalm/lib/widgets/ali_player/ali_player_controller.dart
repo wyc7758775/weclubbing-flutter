@@ -513,21 +513,21 @@ class AliPlayerController extends ChangeNotifier {
           // 缓存目录
           'mDir': _cachePath,
           // 缓存目录的最大占用空间
-          'mMaxSizeMB': (5 * 1024).toString(),
+          'mMaxSizeMB': '200',
           // 设置能够缓存的单个文件的最大时长
-          'mMaxDurationS': (5 * 60 * 60).toString(),
+          'mMaxDurationS': '100',
           // 起播缓冲区时长
-          'mStartBufferDuration': (5 * 60).toString(),
+          'mStartBufferDuration': '500',
           // 高缓冲时长
-          'mHighBufferDuration': (5 * 60 * 60).toString(),
+          'mHighBufferDuration': '3000',
           // 最大缓冲区时长
-          'mMaxBufferDuration': (10 * 60 * 60).toString(),
+          'mMaxBufferDuration': '50000',
           // 最大延迟。注意：直播有效
-          'mMaxDelayTime': (60 * 60).toString(),
+          'mMaxDelayTime': '5000',
           // 网络超时时间
-          'mNetworkTimeout': (60 * 60).toString(),
+          'mNetworkTimeout': '5000',
           // 网络重试次数
-          'mNetworkRetryCount': 0,
+          'mNetworkRetryCount': '2',
           // 最大probe大小
           // 'mMaxProbeSize': _mMaxProbeSizeController.text,
           // // referrer
