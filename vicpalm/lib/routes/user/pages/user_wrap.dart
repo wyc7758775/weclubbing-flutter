@@ -550,7 +550,7 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   Widget _buildPromoter({required bool? myPromoter}) {
-    if (myPromoter != null && !myPromoter) {
+    if (myPromoter != null && myPromoter) {
       return TextButton(
         onPressed: () {
           Get.toNamed<dynamic>(UserPageKeys.promoter);

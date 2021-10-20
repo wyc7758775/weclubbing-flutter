@@ -1,21 +1,25 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
 /// 新增/编辑/复制新建地址页
-@GetXRouteGetPage(
-  name: UserPageKeys.freightUsage,
-)
+@GetXRouteGetPage(name: UserPageKeys.freightUsage, binding: FreightBinding)
 class FreightUsage extends StatelessWidget {
   /// 控制器
-
+  final controller = Get.find<FreightController>();
   @override
   Widget build(BuildContext context) {
+    print("code");
+    print(controller.getUsagePage(logistictempCode: "code"));
     return PageWidget(
         titleLabel: "使用情况",
         body: SizedBox(
