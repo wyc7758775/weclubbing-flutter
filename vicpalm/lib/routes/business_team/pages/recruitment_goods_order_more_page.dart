@@ -1,10 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_product_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_partner_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_product_list_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_product_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_goods_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -15,11 +20,11 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 
 ///
 @GetXRouteGetPage(
-    name: BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage)
-class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
+    name: BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage,binding: BusinessTeamProductListBindings)
+class RecruitmentGoodsOrderMorePage extends GetView<dynamic> with UserService {
 
   /// 设置控制器
-  final _businessTeamPartnerDetailsController = Get.find<BusinessTeamPartnerDetailsController>();
+  final _businessTeamProductListController = Get.find<BusinessTeamProductListController>();
 //membertype要查看的列表
   Map<String, dynamic> dic = Get.parameters;
 
@@ -34,12 +39,17 @@ class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
 
   void getDataFromService() {
 
+    _businessTeamProductListController.businseeTeamProductListAction(storeCode: "6",userCode: userInfo.code.toString());
+
+    _businessTeamProductListController.businseeTeamOrderListAction(storeCode: "6",userCode: userInfo.code.toString());
+
+
   }
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-
+_businessTeamProductListController.selectedIndex(int.parse(dic["selectedIndex"].toString()));
     return Scaffold(
       backgroundColor: const Color(0xffffffff),
       appBar: const DSNavBar(
@@ -60,7 +70,7 @@ class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
               children: [
                 GestureDetector(
                   onTap: (){
-                    _businessTeamPartnerDetailsController.selectedIndex(0);
+                    _businessTeamProductListController.selectedIndex(0);
                   },
                   child: Container(
                     alignment: Alignment.center,
@@ -74,10 +84,10 @@ class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
                       children: [DSText(
                           data: "关联商品",
                           maxLines: 1,
-                          style: TextStyle(color: _businessTeamPartnerDetailsController.selectedIndex.value==0?Colors.blue:Color(0xff333333), fontSize: 14),
+                          style: TextStyle(color: _businessTeamProductListController.selectedIndex.value==0?Colors.blue:Color(0xff333333), fontSize: 14),
                           textAlign: TextAlign.left),
                         SizedBox(height: 5,),
-                        Container(width: 27,height: 3,color:_businessTeamPartnerDetailsController.selectedIndex.value==0?Colors.blue:Colors.white,)
+                        Container(width: 27,height: 3,color:_businessTeamProductListController.selectedIndex.value==0?Colors.blue:Colors.white,)
                       ],
                     ),
                   ),
@@ -85,7 +95,7 @@ class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
 
                 GestureDetector(
                   onTap: (){
-                    _businessTeamPartnerDetailsController.selectedIndex(1);
+                    _businessTeamProductListController.selectedIndex(1);
                   },
                   child: Container(
                     alignment: Alignment.center,
@@ -99,10 +109,10 @@ class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
                       children: [DSText(
                           data: "销售订单",
                           maxLines: 1,
-                          style: TextStyle(color:_businessTeamPartnerDetailsController.selectedIndex.value==1?Colors.blue:Color(0xff333333), fontSize: 14),
+                          style: TextStyle(color:_businessTeamProductListController.selectedIndex.value==1?Colors.blue:Color(0xff333333), fontSize: 14),
                           textAlign: TextAlign.left),
                         SizedBox(height: 5,),
-                        Container(width: 27,height: 3,color: _businessTeamPartnerDetailsController.selectedIndex.value==1?Colors.blue:Colors.white,)
+                        Container(width: 27,height: 3,color: _businessTeamProductListController.selectedIndex.value==1?Colors.blue:Colors.white,)
                       ],
                     ),
                   ),
@@ -111,7 +121,7 @@ class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
               ],
             );}),
             Obx((){return
-              _businessTeamPartnerDetailsController.selectedIndex.value==1?Column(
+              _businessTeamProductListController.selectedIndex.value==1?Column(
                 children: [
                   SizedBox(height: 10,),
                   RecruitmentOrderHeader(),
@@ -120,45 +130,48 @@ class RecruitmentGoodsOrderMorePage extends GetView<dynamic> {
               ):Container();
             }),
 
-Obx((){return _businessTeamPartnerDetailsController.selectedIndex.value==0?
+Obx((){return _businessTeamProductListController.selectedIndex.value==0?
 Expanded(
   child: EasyRefresh(
     onRefresh: () async {
       getDataFromService();
     },
-    onLoad: () async {
-      getDataFromService();
-    },
+    // onLoad: () async {
+    //   getDataFromService();
+    // },
     // emptyWidget:Container(width: 50,height: 50,color: Colors.red,),
-    child: GridView.builder(
-      itemCount: 5,
-      itemBuilder: this._buildGoodsCell,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount:2,
-        crossAxisSpacing: 10.0,
-        mainAxisSpacing: 10.0,
-        childAspectRatio: 0.8,
-      ),
-    ),
+    child:
+
+      GridView.builder(
+        itemCount: _businessTeamProductListController.businessTeamProductListList.length,
+        itemBuilder: this._buildGoodsCell,
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount:2,
+          crossAxisSpacing: 10.0,
+          mainAxisSpacing: 10.0,
+          childAspectRatio: 0.8,
+        ),
+      )
+    ,
   ),
 ): Expanded(
   child: EasyRefresh(
     onRefresh: () async {
       getDataFromService();
     },
-    onLoad: () async {
-      getDataFromService();
-    },
+    // onLoad: () async {
+    //   getDataFromService();
+    // },
       // emptyWidget:Container(width: 50,height: 50,color: Colors.red,),
     child:
 
     CustomScrollView(
       slivers: <Widget>[
 
-        Obx((){return SliverFixedExtentList(
+        SliverFixedExtentList(
     delegate: SliverChildBuilderDelegate(_buildGoodsCell,
-    childCount:9),
-    itemExtent: _businessTeamPartnerDetailsController.selectedIndex.value==1?60:(MediaQuery.of(context).size.width-24)/3+90);}),
+    childCount:_businessTeamProductListController.businessTeamOrderListList.length),
+    itemExtent: _businessTeamProductListController.selectedIndex.value==1?60:(MediaQuery.of(context).size.width-24)/3+90),
 
       ],
     ),
@@ -265,16 +278,16 @@ Expanded(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
 
-              _businessTeamPartnerDetailsController.selectedIndex.value==0?
+              _businessTeamProductListController.selectedIndex.value==0?
               ///关联商品
               Row(children: [
-                RecruitmentGoodsCell(),
+                RecruitmentGoodsCell(model: _businessTeamProductListController.businessTeamProductListList.length>0&&_businessTeamProductListController.businessTeamProductListList.length>=index?_businessTeamProductListController.businessTeamProductListList[index]:BusinessTeamProductListList()),
               ],):
               ///销售订单
               Column(
                 children: [
 
-                  RecruitmentOrderCell(),
+                  RecruitmentOrderCell(model: _businessTeamProductListController.businessTeamOrderListList.length>0&&_businessTeamProductListController.businessTeamOrderListList.length>=index?_businessTeamProductListController.businessTeamOrderListList[index]:BusinessTeamOrderListList(),)
 
                 ],
               ),

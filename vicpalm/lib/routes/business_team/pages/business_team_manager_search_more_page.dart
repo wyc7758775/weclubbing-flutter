@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_partner_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_partner_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/business_team_mamager_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/business_team_manager_search_more_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -19,10 +21,10 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 ///
 @GetXRouteGetPage(
-    name: BusinessTeamManagerPageKeys.businessTeamManagerSearchMore)
+    name: BusinessTeamManagerPageKeys.businessTeamManagerSearchMore,binding: BusinessTeamPartnerListBindings)
 class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
   /// 设置控制器
-  final _subbranchController = Get.find<SubbranchController>();
+  final _businessTeamPartnerListController = Get.find<BusinessTeamPartnerListController>();
   int pageIndex = 1;
   final orderValue = "amount".obs;
   // final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
@@ -119,20 +121,26 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
     // var _intendtime = _strtimes .millisecondsSinceEpoch;//方法一
     // var _intendtime =  DateTime.fromMillisecondsSinceEpoch(_strtimes );//方法二
 
+
+
     var startTimeData = DateTime.parse(startTime.value.toString());//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
     var startTime_int = startTimeData .millisecondsSinceEpoch;//方法一
 
     var endTimeData = DateTime.parse(endtTime.value.toString());//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
     var endTime_int = endTimeData .millisecondsSinceEpoch;//方法一
-    _subbranchController.getSubbranchListAction(
-        merchantCode: merchantCode,
-        index: pageIndex.toString(),
-        limit: "10",
-        orderBy: "desc",
-        orderValue: orderValue.value,
-        startTime: startTime_int,
-        endTime: endTime_int
-    );
+    // _subbranchController.getSubbranchListAction(
+    //     merchantCode: merchantCode,
+    //     index: pageIndex.toString(),
+    //     limit: "10",
+    //     orderBy: "desc",
+    //     orderValue: orderValue.value,
+    //     startTime: startTime_int,
+    //     endTime: endTime_int
+    // );
+
+
+    _businessTeamPartnerListController.businseeTeamPartnerListAction(storeCode:"6",beginDate: startTime.value.toString(),endDate: endtTime.value.toString());
+
   }
 
   /// 构建渲染
@@ -335,14 +343,14 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                     pageIndex = 1;
                     getDataFromService();
                   },
-                  onLoad: () async {
-                    pageIndex = pageIndex + 1;
-                    getDataFromService();
-                  },
+                  // onLoad: () async {
+                  //   pageIndex = pageIndex + 1;
+                  //   getDataFromService();
+                  // },
                   child: ListView.separated(
                       padding: const EdgeInsets.only(left: 12, right: 12),
-                      itemCount: _subbranchController.subbranchList.length > 0
-                          ? _subbranchController.subbranchList.length
+                      itemCount: _businessTeamPartnerListController.businessTeamPartnerListList.length > 0
+                          ? _businessTeamPartnerListController.businessTeamPartnerListList.length
                           : 0,
                       separatorBuilder: (context, index) {
                         return Container(
@@ -365,7 +373,12 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                               onTap: (){
                                 Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamPartnerDetailsPage);
                               },
-                              child: BusinessTeamManagerSearchMoreCell()),
+                              child:
+                              Obx((){
+                                return
+                                  BusinessTeamManagerSearchMoreCell(model: _businessTeamPartnerListController.businessTeamPartnerListList[index],);
+                              })
+                              ),
                         ); //layoutCell(context,index);
                       }),
                 ));
