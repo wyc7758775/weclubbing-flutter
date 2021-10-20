@@ -34,16 +34,22 @@ class MerchantInfoMerchant with JsonConvert<MerchantInfoMerchant> {
   dynamic? merchantProvince;
   dynamic? merchantArea;
   String? merchantCityId;
+
+  ///  名字
   String? name;
   String? shortName;
   String? phone;
   int? hiddenPhone;
   String? addr;
   String? bg;
+
+  ///  头像
   List<String>? bgUrls;
   dynamic? openingTime;
   double? lng;
   double? lat;
+
+  ///  企业简介
   String? intro;
   String? userName;
   String? userNickname;
@@ -54,6 +60,8 @@ class MerchantInfoMerchant with JsonConvert<MerchantInfoMerchant> {
   int? hotRankProvince;
   int? hotRankCountry;
   String? tagCode;
+
+  ///  经营行业
   String? tagName;
   String? tagNameBig;
   int? tagRankLocal;
@@ -67,9 +75,13 @@ class MerchantInfoMerchant with JsonConvert<MerchantInfoMerchant> {
   String? favoritesUserId;
   int? nature;
   String? incharge;
+
+  ///  电话
   String? inchargePhone;
   String? headimg;
   List<String>? docs;
+
+  ///  轮播图
   List<String>? albumBg;
   int? certified;
   MerchantInfoMerchantTemplate? template;
