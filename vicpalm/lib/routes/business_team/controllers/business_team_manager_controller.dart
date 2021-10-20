@@ -5,13 +5,16 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/goods_analysis_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/services/agent_details_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_sale_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/services/team_business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/services/customer_merchant_list_model_service.dart';
 
 /// 控制器
-class BusinessTeamManagerController extends GetxController with AgentDetailsService  {
+class BusinessTeamManagerController extends GetxController with BusinessTeamService  {
 
-  final agentDetailsData = AgentDetailsDataEntity().obs;
+  final businessTeamSaleEntity = BusinessTeamSaleEntity().obs;
   final goodsAnalysisList = <GoodsAnalysisListList>[].obs;
 
 
@@ -20,60 +23,71 @@ class BusinessTeamManagerController extends GetxController with AgentDetailsServ
 
 
 
-  /// 获取代理商数据
-  Future<ApiClientResult<AgentDetailsDataEntity>> getAgentDetailsAction(
-      {String merchantCode="",
-        String userId=""}) async {
+  /// 企业团队管理-累计销量，累计销售额
+  Future<ApiClientResult<BusinessTeamSaleEntity>> businseeTeamSaleAction(
+      {String storeCode="",
+       }) async {
     try {
-      final result = await getAgentDetailsService(merchantCode:merchantCode, userId: userId);
-      print("代理商  数据柱状图"+result.toJson().toString());
-      ApiClientResult<AgentDetailsDataEntity> model = result;
-      final AgentDetailsDataEntity entity = model.data!;
-      agentDetailsData(entity);
+      final result = await businseeTeamSaleService(storeCode:storeCode);
+      print("企业团队管理-累计销量，累计销售额"+result.toJson().toString());
+      ApiClientResult<BusinessTeamSaleEntity> model = result;
+      final BusinessTeamSaleEntity entity = model.data!;
+      businessTeamSaleEntity(entity);
 
       return result;
     } catch (error, stackTrace) {
       Logger().debug(
-        '代理商  数据柱状图controller',
+        '企业团队管理-累计销量，累计销售额',
         error: error,
         stackTrace: stackTrace,
       );
     }
 
-    return ApiClientResult<AgentDetailsDataEntity>();
+    return ApiClientResult<BusinessTeamSaleEntity>();
   }
 
 
-  /// 获取代理商商品分析
-  Future<ApiClientResult<GoodsAnalysisListEntity>> getAgentEventListAction(
-      {String merchantCode = "",
-        String merchant_type = "",
-        String code_type = "",
-        String index = "",
-        String limit = "",
-        String orderBy = "",
-        String orderValue = ""}) async {
+
+  // final agentDetailsData = AgentDetailsDataEntity().obs;
+  final businessTeamPartnerListList = <BusinessTeamPartnerListList>[].obs;
+
+
+
+  /// 销售排行版旗下精英
+  Future<ApiClientResult<BusinessTeamPartnerListEntity>> businseeTeamPartnerListAction(
+      {
+        String storeCode="",
+        String userCode="",
+        String beginDate="",
+        String endDate="",
+        String orderBy="",
+        String rank="",
+        String searchKey="",
+      }) async {
     try {
-      final result = await getAgentEventListService(merchantCode:merchantCode, merchant_type: merchant_type,code_type: code_type,orderValue: orderValue,orderBy: orderBy,limit: limit,index: index);
-      print("代理商  商品分析列表"+result.toJson().toString());
-      ApiClientResult<GoodsAnalysisListEntity> model = result;
-      final GoodsAnalysisListEntity entity = model.data!;
-      goodsAnalysisList.clear();
+      // if (index=="1"||index==1){
+        businessTeamPartnerListList.clear();
+      // }
+      final result = await businseeTeamListPartnerService(storeCode:storeCode,userCode:userCode,beginDate: beginDate,endDate: endDate,orderBy: orderBy,rank: rank,searchKey: searchKey);
+      print("销售排行版旗下精英"+result.toJson().toString());
+      ApiClientResult<BusinessTeamPartnerListEntity> model = result;
+      final BusinessTeamPartnerListEntity entity = model.data!;
+
       if (entity.xList!.length > 0){
-        goodsAnalysisList.addAll(entity.xList!);
-        print("clerkList"+goodsAnalysisList.toString());
+        businessTeamPartnerListList.addAll(entity.xList!);
+        print("clerkList"+businessTeamPartnerListList.toString());
       }
 
       return result;
     } catch (error, stackTrace) {
       Logger().debug(
-        '代理商  商品分析',
+        '销售排行版旗下精英',
         error: error,
         stackTrace: stackTrace,
       );
     }
 
-    return ApiClientResult<GoodsAnalysisListEntity>();
+    return ApiClientResult<BusinessTeamPartnerListEntity>();
   }
 
 

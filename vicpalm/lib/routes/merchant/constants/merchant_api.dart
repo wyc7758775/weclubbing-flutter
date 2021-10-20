@@ -10,7 +10,7 @@ class MerchantApi {
   static const String sourceList = '/order/product/page';
 
   /// 企业房产项目列表
-  static const String estateList = ' /order/estate/list';
+  static const String estateList = '/order/estate/list';
 
   /// 获取企业购买的服务列表
   static const String serviceList =

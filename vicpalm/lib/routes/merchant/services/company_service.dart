@@ -524,7 +524,7 @@ mixin CompanyService {
     return RealSourceInfo();
   }
 
-  /// 企业货源列表
+  /// 企业房产项目列表
   /// wzj 2021/10/20 10:23
   ///
   /// 参数：
@@ -542,7 +542,6 @@ mixin CompanyService {
         path: MerchantApi.estateList,
         query: <String, String>{
           'storeCode': storeCode,
-          'statuses': "[1]",
           "pageLimit": limit ?? "5",
           "pageIndex": index ?? "1",
         },

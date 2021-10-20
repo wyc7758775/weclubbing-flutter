@@ -1,0 +1,289 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/services/app_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/ac_action_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/ac_action_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/count_down/count_down.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
+
+@GetXRouteGetPage(name: SettingPageKeys.phoneAcAction,binding: AcActionBinding)
+class AcActionPage extends StatelessWidget with UserService {
+  // const AcActionPage({Key? key}) : super(key: key);
+  /// 设置控制器
+  final _acActionController = Get.find<AcActionController>();
+
+
+  @override
+  Widget build(BuildContext context) {
+    _acActionController.phoneString(userInfo.phone);
+
+    return Scaffold(
+      backgroundColor: const Color(0xffF5F5F5),
+      appBar: const DSNavBar(
+          title: Text("更换手机号",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
+      // AppBar(
+      //   title: const Text("手机认证",
+      //       style: TextStyle(
+      //         color: Colors.black, //设置字体颜色
+      //         fontSize: 20, //设置字体大小
+      //       )),
+      //   leading: IconButton(
+      //     icon: const Icon(
+      //       Icons.arrow_back_ios,
+      //       color: Colors.black,
+      //     ),
+      //     onPressed: () => Navigator.pop(context, "我是返回值"),
+      //   ),
+      //   backgroundColor: Colors.white,
+      //   centerTitle: true,
+      // ),
+
+      body: GestureDetector(
+        onTap: () {
+          FocusManager.instance.primaryFocus!.unfocus();
+        },
+        child: Center(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(
+                height: 100,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text("+86",
+                      style: TextStyle(
+                          color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                          fontSize: CustomTheme.fontSize14,
+                          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                          )),
+                  const SizedBox(
+                    width: 20,
+                  ),
+                  // Text(userInfo.phone.toString(),
+                  //     style: const TextStyle(
+                  //         color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  //         fontSize: CustomTheme.fontSize18,
+                  //         fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  //         ))
+                  Container(
+                    width: 150,
+                    height: 40,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      onChanged: (String text) => {
+                        print(text),
+                        _acActionController.phoneString(text)
+                      },
+                      controller:
+                      TextEditingController(
+                          text:userInfo.phone.toString()
+                          ),
+                      enabled: true,
+                      textAlign: TextAlign.left,
+                      style: const TextStyle(
+                        color: Colors.black, //设置字体颜色
+                        fontSize: 14, //设置字体大小
+                      ),
+                      obscureText: false,
+                      decoration: InputDecoration(
+                          hintText: "请输入手机号",
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide.none),
+                          enabledBorder: const UnderlineInputBorder(
+                            borderSide: BorderSide(color: Colors.green),
+                          ),
+                          focusedBorder: const UnderlineInputBorder(
+                            borderSide: BorderSide(color: Colors.red),
+                          )),
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 150,
+                    height: 40,
+                    child: TextField(
+                      onChanged: (String text) => {
+                        print(text),
+                        _acActionController.code(text)
+                      },
+                      // controller:
+                      // TextEditingController(
+                      //     text:"请输入验证码"
+                      //     ),
+                      enabled: true,
+                      textAlign: TextAlign.left,
+                      style: const TextStyle(
+                        color: Colors.black, //设置字体颜色
+                        fontSize: 14, //设置字体大小
+                      ),
+                      obscureText: false,
+                      decoration: InputDecoration(
+                          hintText: "请输入验证码",
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                              borderSide: BorderSide.none),
+                          enabledBorder: const UnderlineInputBorder(
+                            borderSide: BorderSide(color: Colors.green),
+                          ),
+                          focusedBorder: const UnderlineInputBorder(
+                            borderSide: BorderSide(color: Colors.red),
+                          )),
+                    ),
+                  ),
+                  GestureDetector(
+
+                    onTap: () {
+
+                      if (_acActionController.isCountDown){
+                  return;
+                      }
+
+                      FocusManager.instance.primaryFocus!.unfocus();
+                      print("获取验证码");
+
+
+
+                      ///https://DOMAIN/weclubbing/remote/personal/cert/captcha/client
+                      /// DOMAIN = isDebug ? "test.vicpalm.com":"www.vicpalm.com"
+                      String url;
+                      if (kReleaseMode){ //
+                      //release
+                      url = "https://www.vicpalm.com/weclubbing/remote/personal/cert/captcha/client";
+                      }else {
+                      //debug
+                      url = "https://test.vicpalm.com/weclubbing/remote/personal/cert/captcha/client";
+                      }
+
+                      if (_acActionController.phoneString.value.length==0){
+                        DSToast.show(text:  "请输入手机号！");
+                        return;
+                      }else if (_acActionController.phoneString.value.length!=11){
+                        DSToast.show(text:  "输入的手机号码错误！");
+                        return;
+                      }
+                      _acActionController.phoneCaptchaClientAction(key: _acActionController.rsaEncryptedSalt16!,url: _acActionController.salt16EncryptorEncrypt(url));
+
+                    },
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: Container(
+                        alignment: Alignment.center,
+                        color: Colors.blue,
+                        width: 80,
+                        height: 30,
+                        child:
+Obx((){return
+  (!_acActionController.isCountDown)==true ?
+Text("获取验证码",
+      textAlign: TextAlign.center,
+      style: TextStyle(
+          color: CustomTheme.white, //设置字体颜色
+          fontSize: CustomTheme.fontSize12,
+          fontFamily: CustomTheme.fontFamily //设置字体大小ß
+      ))
+:
+  Row(
+    children: [
+      SizedBox(width: 5,),
+      Container(
+      // color: Colors.red,
+    width: 24,
+    alignment: Alignment.center,
+    child: DSCountdown(
+    duration: _acActionController.countDownDuration,
+    textStyle: TextStyle(
+        color: CustomTheme.white, //设置字体颜色
+        fontSize: CustomTheme.fontSize12,
+        fontFamily: CustomTheme.fontFamily //设置字体大小ß
+    ),
+    onChange: (value) {},
+    onFinished: _acActionController.finishCountDown,
+    ),
+    )
+    ,
+      Text("s后重试",
+          textAlign: TextAlign.center,
+          style: TextStyle(
+              color: CustomTheme.white, //设置字体颜色
+              fontSize: CustomTheme.fontSize12,
+              fontFamily: CustomTheme.fontFamily //设置字体大小ß
+          ))
+    ],
+  )
+;
+})
+
+                        ,
+                      ),
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(
+                height: 50,
+              ),
+              GestureDetector(
+                onTap: () {
+                  FocusManager.instance.primaryFocus!.unfocus();
+
+                  if (_acActionController.phoneString.value.length==0){
+                    DSToast.show(text:  "请输入手机号！");
+                    return;
+                  }else if (_acActionController.code.value.length==0){
+                    DSToast.show(text:  "请输入验证码！");
+                    return;
+                  }
+                  _acActionController.phoneAcAction(phone: _acActionController.phoneString.value,captcha: _acActionController.code.value,block: (dynamic v){
+                    Navigator.pop(context, "我是返回值");
+                  });
+
+
+
+
+                },
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(19),
+                  child: Container(
+                    alignment: Alignment.center,
+                    color: Colors.blue,
+                    width: MediaQuery.of(context).size.width - 24,
+                    height: 38,
+                    child: const Text("认证",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: CustomTheme.white, //设置字体颜色
+                            fontSize: CustomTheme.fontSize14,
+                            fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                            )),
+                  ),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

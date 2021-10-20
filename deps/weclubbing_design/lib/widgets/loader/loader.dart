@@ -60,6 +60,7 @@ class DSLoader extends StatefulWidget {
     this.controller,
     this.request,
     this.initialEvent,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -67,9 +68,8 @@ class DSLoader extends StatefulWidget {
     this.emptyWidget,
     required this.builder,
     // this.eventBuilder,
-  })
-      :
-  // assert(builder != null || eventBuilder != null),
+  })  :
+        // assert(builder != null || eventBuilder != null),
         isRefresher = false,
         refreshController = null,
         scrollController = null,
@@ -102,6 +102,7 @@ class DSLoader extends StatefulWidget {
     this.controller,
     this.request,
     this.initialEvent,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -127,7 +128,7 @@ class DSLoader extends StatefulWidget {
     this.bottomBouncing = true,
     this.canRefreshWhenNotDone = false,
   }) :
-  // assert(builder != null || eventBuilder != null),
+        // assert(builder != null || eventBuilder != null),
         super(key: key);
 
   /// 控制器
@@ -138,6 +139,9 @@ class DSLoader extends StatefulWidget {
 
   /// 初始事件
   final DSLoaderEvent? initialEvent;
+
+  /// 是否开启网络检查
+  final bool enableCheckConnect;
 
   /// 网络恢复时，自动请求
   final bool autoRequestWhenReconnect;
@@ -349,29 +353,32 @@ class _DSLoaderState extends State<DSLoader> {
     _controller ??= widget.controller ?? DSLoaderController();
     await _controller?.loading();
     ConnectivityResult? _result;
-    try {
-      _result = await _connectivity.checkConnectivity();
-    } catch (e) {
-      debugPrint('checkConnectivity error: $e');
+    if (widget.enableCheckConnect) {
+      try {
+        _result = await _connectivity.checkConnectivity();
+      } catch (e) {
+        debugPrint('checkConnectivity error: $e');
+      }
+      _connectivityResult = _result ?? ConnectivityResult.none;
     }
-    _connectivityResult = _result ?? ConnectivityResult.none;
-    if (!_isConnectivity) {
+    if (widget.enableCheckConnect && !_isConnectivity) {
       await _controller?.offline();
     } else {
       await _request();
     }
     _connectivitySubscription ??=
         _connectivity.onConnectivityChanged.listen((result) async {
-          // 离线时，重新联网自动加载
-          final _shouldReset = widget.autoRequestWhenReconnect &&
-              !_isConnectivity &&
-              _isInitState &&
-              _lastEvent.state == DSLoaderState.offline;
-          _connectivityResult = result;
-          if (_shouldReset) {
-            _reset();
-          }
-        });
+      // 离线时，重新联网自动加载
+      final _shouldReset = widget.enableCheckConnect &&
+          widget.autoRequestWhenReconnect &&
+          !_isConnectivity &&
+          _isInitState &&
+          _lastEvent.state == DSLoaderState.offline;
+      _connectivityResult = result;
+      if (_shouldReset) {
+        _reset();
+      }
+    });
   }
 
   Future<void> _request() async {
