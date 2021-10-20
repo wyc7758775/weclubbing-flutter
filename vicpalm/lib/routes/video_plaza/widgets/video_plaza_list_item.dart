@@ -87,19 +87,28 @@ class VideoPlazaListItem extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Container(
-                        margin: EdgeInsets.only(left: 5),
-                        height: 45,
-                        width: 45,
-                        decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(30)),
-                          //color: Colors.blue,
-                        ),
+                      ClipRRect(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
                         child: Image.network(
                           item.merchantHeadImg.toString(),
+                          width: 45,
+                          height: 45,
                           // fit: BoxFit.fitHeight,
                         ),
                       ),
+                      // Container(
+                      //   margin: EdgeInsets.only(left: 5),
+                      //   height: 45,
+                      //   width: 45,
+                      //   decoration: const BoxDecoration(
+                      //     borderRadius: BorderRadius.all(Radius.circular(30)),
+                      //     //color: Colors.blue,
+                      //   ),
+                      //   child: Image.network(
+                      //     item.merchantHeadImg.toString(),
+                      //     // fit: BoxFit.fitHeight,
+                      //   ),
+                      // ),
                       Expanded(
                           child: Container(
                         margin: EdgeInsets.fromLTRB(3, 0, 0, 0),
