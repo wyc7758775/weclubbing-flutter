@@ -10,8 +10,9 @@ import 'package:com_weclubbing_vicpalm/commons/controllers/l10n_controller.dart'
 
 // import 'package:com_weclubbing_vicpalm/commons/controllers/screen_controller.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x_routes/routes.dart';
 import 'package:com_weclubbing_vicpalm/commons/l10n/l10n.dart';
-import 'package:com_weclubbing_vicpalm/commons/router/router.dart';
+// import 'package:com_weclubbing_vicpalm/commons/router/router.dart';
 
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
@@ -34,7 +35,7 @@ class _AppState extends State<App> {
   final _key = UniqueKey();
 
   /// 路由
-  final _appRouter = AppRouter();
+  final _appRouter = Pages();
 
   /// 设计稿适配
   // final _screenController = Get.find<ScreenController>();

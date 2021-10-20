@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/video_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -18,12 +19,33 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/7/30 15:13
 /// 说明: 视频名片
 @GetXRouteGetPage(name: CardPageKeys.video, binding: AllDetailsBinding)
 class VideoPage extends StatefulWidget {
+  /// item 数据项
+  final CardDetailsResponseEntity? item;
+
+  /// 编辑回调
+  final Function? editCallBack;
+
+  /// 删除回调
+  final Function? delCallBack;
+
+  /// 名片商城回调
+  final Function? clerkMallCallBack;
+
   /// 构造函数
-  const VideoPage({Key? key}) : super(key: key);
+  const VideoPage({
+    this.item,
+    this.editCallBack,
+    this.delCallBack,
+    this.clerkMallCallBack,
+    Key? key,
+  }) : super(key: key);
 
   @override
   _VideoPageState createState() => _VideoPageState();
@@ -40,22 +62,32 @@ class _VideoPageState extends State<VideoPage> {
   @override
   void initState() {
     super.initState();
+    _videoPlayerController = VideoPlayerController.network(
+        widget.item?.cardDetails?.videoUrl ?? ""
+        // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
+        )
+      ..initialize().then((_) {
+        /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
+        setState(() {});
 
-    _otherCardDetailsController.getCardDetails().then((value) {
-      _videoPlayerController = VideoPlayerController.network(
-          _otherCardDetailsController.otherCardDetails.cardDetails?.videoUrl ??
-              ""
-          // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-          )
-        ..initialize().then((_) {
-          /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
-          setState(() {});
-
-          _videoPlayerController!.play();
-        });
-
-      // _videoPlayerController.setLooping(true);
-    });
+        _videoPlayerController!.play();
+      });
+    // Future.delayed(Duration.zero, () {
+    //   _otherCardDetailsController.getCardDetails().then((value) {
+    //     _videoPlayerController = VideoPlayerController.network(
+    //         widget.item?.cardDetails?.videoUrl ?? ""
+    //         // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
+    //         )
+    //       ..initialize().then((_) {
+    //         /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
+    //         setState(() {});
+    //
+    //         _videoPlayerController!.play();
+    //       });
+    //
+    //     // _videoPlayerController.setLooping(true);
+    //   });
+    // });
   }
 
   /// 编辑/删除
@@ -66,40 +98,34 @@ class _VideoPageState extends State<VideoPage> {
 
   /// 分享名片
   Widget shareCardView(DSOverlayFutureFunc cancel) {
-    return ShareCardPage(
-      headimg:
-          _otherCardDetailsController.otherCardDetails.cardDetails?.headimg,
-      name: _otherCardDetailsController.otherCardDetails.cardDetails?.name,
-      position:
-          _otherCardDetailsController.otherCardDetails.cardDetails?.position,
-      phone: _otherCardDetailsController.otherCardDetails.cardDetails?.phone,
-      wx: _otherCardDetailsController.otherCardDetails.cardDetails?.wx,
-      merchantName: _otherCardDetailsController
-          .otherCardDetails.cardDetails?.merchantName,
-      merchantAddr: _otherCardDetailsController
-          .otherCardDetails.cardDetails?.merchantAddr,
-      onPhonePress: handlePhonePanel,
-      onShareCard: () async {
-        await cancel();
-      },
+    return SafeArea(
+      child: ShareCardPage(
+        headimg: widget.item?.cardDetails?.headimg,
+        name: widget.item?.cardDetails?.name,
+        position: widget.item?.cardDetails?.position,
+        phone: widget.item?.cardDetails?.phone,
+        wx: widget.item?.cardDetails?.wx,
+        merchantName: widget.item?.cardDetails?.merchantName,
+        merchantAddr: widget.item?.cardDetails?.merchantAddr,
+        onPhonePress: handlePhonePanel,
+        onShareCard: () async {
+          await cancel();
+        },
+      ),
     );
   }
 
   ///
   Widget peopleView() {
-    if ((_otherCardDetailsController.otherCardDetails.browseRecord ?? [])
-        .isNotEmpty) {
+    if ((widget.item?.browseRecord ?? []).isNotEmpty) {
       return Container(
         height: 30,
         // color: Colors.red,
         child: Stack(
           children: List.generate(
-            _otherCardDetailsController.otherCardDetails.browseRecord!.length >=
-                    6
+            widget.item!.browseRecord!.length >= 6
                 ? 7
-                : _otherCardDetailsController
-                        .otherCardDetails.browseRecord?.length ??
-                    1,
+                : widget.item?.browseRecord?.length ?? 1,
             (index) {
               if (index == 6) {
                 return Container(
@@ -132,8 +158,7 @@ class _VideoPageState extends State<VideoPage> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100),
                   child: Image.network(
-                    _otherCardDetailsController
-                            .otherCardDetails.browseRecord![index].headimg ??
+                    widget.item?.browseRecord![index].headimg ??
                         CardCommon.imgUrlTwo,
                     width: 26,
                     height: 26,
@@ -270,9 +295,7 @@ class _VideoPageState extends State<VideoPage> {
                       ),
                     ),
                   ),
-                  Obx(() {
-                    return peopleView();
-                  }),
+                  peopleView(),
                   Flexible(
                     child: Container(
                       height: 30,
@@ -290,15 +313,12 @@ class _VideoPageState extends State<VideoPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Flexible(
-                            child: Obx(
-                              () => DSText(
-                                data:
-                                    "已有${_otherCardDetailsController.otherCardDetails.cardDetails?.hot ?? 0}人浏览",
-                                overflow: TextOverflow.ellipsis,
-                                maxLines: 1,
-                                style: TextStyle(
-                                  color: DSColors.white,
-                                ),
+                            child: Text(
+                              "已有${widget.item?.cardDetails?.hot ?? 0}人浏览",
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                              style: TextStyle(
+                                color: DSColors.white,
                               ),
                             ),
                           ),
@@ -322,9 +342,8 @@ class _VideoPageState extends State<VideoPage> {
                   color: Colors.black12,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: DSText(
-                  data:
-                      "这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的",
+                child: Text(
+                  widget.item?.cardDetails?.blessing ?? "",
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -336,7 +355,12 @@ class _VideoPageState extends State<VideoPage> {
                 () => _otherCardDetailsController.isShowMerchandiseItem &&
                         _shoppingPanelController.cardMallGoodsList.isNotEmpty
                     ? DSTouchable(
-                        onPress: handleMallGoods,
+                        onPress: () {
+                          // handleMallGoods();
+                          if (widget.clerkMallCallBack != null) {
+                            widget.clerkMallCallBack!();
+                          }
+                        },
                         child: Container(
                           width: MediaQuery.of(context).size.width - 100,
                           padding: const EdgeInsets.symmetric(
@@ -362,6 +386,11 @@ class _VideoPageState extends State<VideoPage> {
                     flex: 3,
                     child: DSTouchable(
                       onPress: () {
+                        if (_shoppingPanelController
+                            .cardMallGoodsList.isEmpty) {
+                          DSToast.show(text: "该商家没有发布商品!");
+                          return;
+                        }
                         _otherCardDetailsController.isShowMerchandiseItem =
                             !_otherCardDetailsController.isShowMerchandiseItem;
                       },
@@ -393,12 +422,13 @@ class _VideoPageState extends State<VideoPage> {
       fullWidth: true,
       onSelect: (item, index) {
         if (index == 0) {
-          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
+          if (widget.editCallBack != null) {
+            widget.editCallBack!();
+          }
         } else if (index == 1) {
-          DSDialog.show(
-            titleText: '提示',
-            messageText: '是否要删除该名片',
-          );
+          if (widget.delCallBack != null) {
+            widget.delCallBack!();
+          }
         }
       },
     );
@@ -409,8 +439,7 @@ class _VideoPageState extends State<VideoPage> {
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name:
-              '呼叫 ${_otherCardDetailsController.otherCardDetails.cardDetails?.phone}',
+          name: '呼叫 ${widget.item?.cardDetails?.phone}',
           color: DSColors.blue,
         ),
       ],

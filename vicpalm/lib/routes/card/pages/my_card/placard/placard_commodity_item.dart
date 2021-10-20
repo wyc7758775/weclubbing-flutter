@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 /// create by 韦斌 on 2021/8/2 11:19
@@ -27,7 +28,7 @@ class PlacardCommodityItem extends StatelessWidget {
       if (result["illustration"][0] != null) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(5),
-          child: Image.network(
+          child: DSImage.network(
             result["illustration"][0].toString(),
             width: 90,
             height: 90,
@@ -59,7 +60,7 @@ class PlacardCommodityItem extends StatelessWidget {
           handleFileJson(),
           Expanded(
             child: Container(
-              padding: EdgeInsets.only(
+              padding: const EdgeInsets.only(
                 left: 10,
               ),
               height: 80,

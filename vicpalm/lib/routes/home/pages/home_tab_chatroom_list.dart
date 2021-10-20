@@ -55,13 +55,12 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
         gridCrossAxisCount: 2,
         gridCrossAxisSpacing: 6,
         gridMainAxisSpacing: 10,
-        firstRefreshWidget: const SizedBox.shrink(),
         dataToJson: (item) => item.toJson(),
         dataFromJson: (item) => GetChatroomListResponseData().fromJson(item),
         requestNetworkData: _controller.getChatroomListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
-        footer: DSRefresherClassicalFooter(
+        refresherFooter: DSRefresherClassicalFooter(
           padding: EdgeInsets.only(bottom: _safe + 88),
         ),
       ),

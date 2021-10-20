@@ -14,9 +14,9 @@ class _OrderApis implements OrderApis {
   String? baseUrl;
 
   @override
-  Future<ApiClientResult<OrderInfoEntity>> getOrderInfo(_spi, code) async {
+  Future<ApiClientResult<OrderInfoEntity>> getOrderInfo(code) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'_spi': _spi, r'code': code};
+    final queryParameters = <String, dynamic>{r'code': code};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<OrderInfoEntity>>(
@@ -30,11 +30,10 @@ class _OrderApis implements OrderApis {
 
   @override
   Future<ApiClientResult<OrderListResponseEntity>> getOrderList(
-      _spi, pageIndex, pageLimit,
+      pageIndex, pageLimit,
       [statuses, status, statusCode, keyword]) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'_spi': _spi,
       r'pageIndex': pageIndex,
       r'pageLimit': pageLimit,
       r'statuses': statuses,
@@ -56,12 +55,9 @@ class _OrderApis implements OrderApis {
   }
 
   @override
-  Future<ApiClientResult<String>> cancelOrder(_spi, orderCodes) async {
+  Future<ApiClientResult<String>> cancelOrder(orderCodes) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'_spi': _spi,
-      r'orderCodes': orderCodes
-    };
+    final queryParameters = <String, dynamic>{r'orderCodes': orderCodes};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<String>>(
@@ -74,12 +70,9 @@ class _OrderApis implements OrderApis {
   }
 
   @override
-  Future<ApiClientResult<String>> finish(_spi, orderCodes) async {
+  Future<ApiClientResult<String>> finish(orderCodes) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'_spi': _spi,
-      r'orderCodes': orderCodes
-    };
+    final queryParameters = <String, dynamic>{r'orderCodes': orderCodes};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ApiClientResult<String>>(

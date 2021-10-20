@@ -1,3 +1,4 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
@@ -5,6 +6,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_control
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/play_voice_loading.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -58,12 +61,28 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
     recordPlugin.response.listen((data) {
       if (data.msg == "onStop") {
         ///结束录制时会返回录制文件的地址方便上传服务器
+        AliyunController().upload(
+          data.path!,
+          AliyunListener(
+            onError: (String uploadId, String error) {},
+            onProgress: (String uploadId, int done, int total) {},
+            onSuccess: (String uploadId, String url, String objectKey) {
+              _editCardController.voiceUrl = url;
+              _editCardController.voiceLength = data.audioTimeLength != null
+                  ? data.audioTimeLength!.toStringAsFixed(1)
+                  : "";
+              // _voiceUrl(url);
+            },
+            onCreate: (String uploadId) {},
+          ),
+        );
         // print("onStop  文件路径" + data.path!);
         // filePath = data.path;
 
         // _businessPartController.filePath = data.path!;
         _businessPartController.fileData = data;
         _editCardController.voiceResources = data;
+        // print('print 20:18: ${data.audioTimeLength!.toStringAsFixed(2)}');
         // print("onStop  时长 " + data.audioTimeLength.toString());
       } else if (data.msg == "onStart") {
         print("onStart --");
@@ -154,7 +173,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             return Row(
               children: [
                 if (_editCardController.avatar.isNotEmpty)
-                  Image.network(
+                  DSImage.network(
                     _editCardController.avatar,
                     width: 50,
                     height: 50,
@@ -205,19 +224,20 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                                     isPlays: _businessPartController.isPlay,
                                     size: const Size(15, 15),
                                   ),
-                                  // DSText(
-                                  //   data: "${_editCardController.voiceUrl}",
+                                  // Text(
+                                  //    "${_editCardController.voiceUrl}",
                                   // ),
                                   Padding(
                                     padding: const EdgeInsets.only(left: 5),
-                                    child: DSText(
-                                      data: _editCardController
-                                              .voiceUrl.isNotEmpty
-                                          ? '网络链接'
-                                          : _businessPartController
-                                              .fileData.audioTimeLength!
-                                              .toStringAsFixed(1),
-                                    ),
+                                    child:
+                                        Text(_editCardController.voiceLength),
+                                    // child: Text(
+                                    //   _editCardController.voiceUrl.isNotEmpty
+                                    //       ? _editCardController.voiceLength
+                                    //       : _businessPartController
+                                    //           .fileData.audioTimeLength!
+                                    //           .toStringAsFixed(1),
+                                    // ),
                                   ),
                                 ],
                               ),
@@ -231,8 +251,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                           _editCardController.voiceResources = RecordResponse();
                           _editCardController.voiceUrl = "";
                         },
-                        child: DSText(
-                          data: "重新录音",
+                        child: Text(
+                          "重新录音",
                           style: TextStyle(
                             color: DSColors.blue,
                           ),
@@ -341,8 +361,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
                           const SizedBox(
                             width: 10,
                           ),
-                          DSText(
-                            data: "按住说话",
+                          Text(
+                            "按住说话",
                             style: TextStyle(
                               color: DSColors.color_9E,
                             ),
@@ -414,7 +434,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           TitleView(
             text: "视频介绍",
           ),
-          const DSText(data: "视频长度不能小于5秒或者大于5分钟"),
+          const Text("视频长度不能小于5秒或者大于5分钟"),
           // Padding(
           //   padding: const EdgeInsets.symmetric(
           //     vertical: 10,
@@ -456,30 +476,57 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           //           );
           //   }),
           // ),
-          AliyunOssUploader(
-            controller: _editCardController.controller[0],
-            props: DSUploaderProps(
-              // gutter: 0,
-              columnNum: 1,
-              showUploadWhenMaxCount: false,
-              value: [],
-              maxCount: 1,
-              uploadWidget: imageOrVideoPlaceholderView(type: "video"),
-              gridThemeData: const DSGridThemeData(
-                itemHeight: 100,
-                itemContentSpacer: 10,
+          // AliyunOssUploader(
+          //   controller: _editCardController.controller[0],
+          //   props: DSUploaderProps(
+          //     // gutter: 0,
+          //     columnNum: 1,
+          //     showUploadWhenMaxCount: false,
+          //     value: [],
+          //     maxCount: 1,
+          //     uploadWidget: imageOrVideoPlaceholderView(type: "video"),
+          //     gridThemeData: const DSGridThemeData(
+          //       itemHeight: 100,
+          //       itemContentSpacer: 10,
+          //     ),
+          //   ),
+          //   onRemove: (value, item) {
+          //     _editCardController.videoUrl = "";
+          //   },
+          //   onChangeItem: (value, index) {
+          //     if (value.url != null) {
+          //       _editCardController.videoUrl = value.url!;
+          //       print('print 15:50: ${value.url}');
+          //     }
+          //   },
+          // ),
+          Obx(() {
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: 10,
               ),
-            ),
-            onRemove: (value, item) {
-              _editCardController.videoUrl = "";
-            },
-            onChangeItem: (value, index) {
-              if (value.url != null) {
-                _editCardController.videoUrl = value.url!;
-                print('print 15:50: ${value.url}');
-              }
-            },
-          ),
+              child: DSFilePicker(
+                fileType: FileType.video,
+                cellWidth: 100,
+                addBuilder: (BuildContext context, Size size, Function action) {
+                  return DSTouchable(
+                    onPress: () {
+                      action();
+                    },
+                    child: imageOrVideoPlaceholderView(type: "video"),
+                  );
+                },
+                fileList: _editCardController.videoUrl.isEmpty
+                    ? []
+                    : [_editCardController.videoUrl],
+                callBack: (value) {
+                  _editCardController.videoUploadList = value;
+                  // _editCardController.videoUrl = value[0];
+                },
+              ),
+            );
+          }),
+
           Obx(
             () => DSFieldTheme(
               data: DSFieldThemeData(
@@ -528,8 +575,8 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           const SizedBox(
             height: 5,
           ),
-          DSText(
-            data: type == "image" ? "图片" : "视频",
+          Text(
+            type == "image" ? "图片" : "视频",
             style: const TextStyle(
               color: Colors.blue,
             ),
@@ -696,7 +743,7 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           TitleView(
             text: "图片相册",
           ),
-          const DSText(data: "图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
+          const Text("图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
           // Container(
           //   padding: const EdgeInsets.symmetric(
           //     vertical: 10,
@@ -710,34 +757,60 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           //     );
           //   }),
           // ),
-          AliyunOssUploader(
-            controller: _editCardController.controller[1],
-            props: DSUploaderProps(
-              // gutter: 0,
-              columnNum: 3,
-              showUploadWhenMaxCount: false,
-              value: [],
-              maxCount: 6,
-              uploadWidget: imageOrVideoPlaceholderView(),
-              gridThemeData: const DSGridThemeData(
-                itemHeight: 100,
-                itemContentSpacer: 10,
-              ),
+          // AliyunOssUploader(
+          //   controller: _editCardController.controller[1],
+          //   props: DSUploaderProps(
+          //     // gutter: 0,
+          //     columnNum: 3,
+          //     showUploadWhenMaxCount: false,
+          //     value: [],
+          //     maxCount: 6,
+          //     uploadWidget: imageOrVideoPlaceholderView(),
+          //     gridThemeData: const DSGridThemeData(
+          //       itemHeight: 100,
+          //       itemContentSpacer: 10,
+          //     ),
+          //   ),
+          //   onRemove: (value, item) {},
+          //   onChangeItem: (value, index) {
+          //     // print('print 15:58: ${value}');
+          //   },
+          //   onChangeSuccess: (itemList) {
+          //     final List<String> imgList = [];
+          //     itemList.asMap().keys.map((index) {
+          //       if ((itemList[index].url ?? "").isNotEmpty) {
+          //         imgList.add(itemList[index].url!);
+          //       }
+          //     }).toList();
+          //     _editCardController.albumUrlList = imgList;
+          //   },
+          // ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              vertical: 10,
             ),
-            onRemove: (value, item) {},
-            onChangeItem: (value, index) {
-              // print('print 15:58: ${value}');
-            },
-            onChangeSuccess: (itemList) {
-              final List<String> imgList = [];
-              itemList.asMap().keys.map((index) {
-                if ((itemList[index].url ?? "").isNotEmpty) {
-                  imgList.add(itemList[index].url!);
-                }
-              }).toList();
-              _editCardController.albumUrlList = imgList;
-            },
-          ),
+            child: DSFilePicker(
+              fileType: FileType.image,
+              cellWidth: 100,
+              max: 6,
+              addBuilder: (BuildContext context, Size size, Function action) {
+                return DSTouchable(
+                  onPress: () {
+                    action();
+                  },
+                  child: imageOrVideoPlaceholderView(),
+                );
+              },
+              fileList: _editCardController.albumUrlList.isEmpty
+                  ? []
+                  : _editCardController.albumUrlList,
+              callBack: (value) {
+                _editCardController.albumUrlUploadList = value;
+                // _editCardController.albumUrlList = value;
+                // print('print 19:45: ${value}');
+              },
+            ),
+          )
         ],
       ),
     );

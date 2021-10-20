@@ -12,6 +12,10 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+
 ///
 @GetXRouteGetPage(
   name: SettingPageKeys.setting,

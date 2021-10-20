@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: SettingPageKeys.payPswRetrieve)
 class PayPswRetrievePage extends GetView<dynamic> {
   const PayPswRetrievePage({Key? key}) : super(key: key);
@@ -15,12 +17,13 @@ class PayPswRetrievePage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:const  DSNavBar(title: Text("支付设置",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("支付设置",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("支付设置",
       //       style: TextStyle(
@@ -51,6 +54,7 @@ class PayPswRetrievePage extends GetView<dynamic> {
                 // padding:EdgeInsets.only(top: 0) ,
                 // width: MediaQuery.of(context).size.width,
                 // height: 46*10,
+
 
                 child: ListView.separated(
                     padding: EdgeInsets.only(top: 50),
@@ -214,6 +218,7 @@ class PayPswRetrievePage extends GetView<dynamic> {
                                     ),
                                   ],
                                 ),
+
                               ),
                             );
                       //Text("${index}");

@@ -53,7 +53,9 @@ class PlacardController extends GetxController with CardService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getCardDetails();
+    Future.delayed(Duration.zero, () {
+      getCardDetails();
+    });
   }
 
   /// 获取名片详情

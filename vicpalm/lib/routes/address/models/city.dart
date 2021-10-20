@@ -43,19 +43,19 @@ class City with JsonConvert<City> {
   int? isArrival = 0;
 
   ///  基础数量
-  double? proBasicNum;
+  double? proBasicNum = 0;
 
   ///  基础价格
-  double? basicPrice;
+  double? basicPrice = 0;
 
   ///  递增数量
-  double? increaseNum;
+  double? increaseNum = 0;
 
   ///  递增价格
-  double? increasePrice;
+  double? increasePrice = 0;
 
   ///  满额包邮起始数量
-  String? freePostageNum;
+  String? freePostageNum = '0';
 }
 
 ///用户实体

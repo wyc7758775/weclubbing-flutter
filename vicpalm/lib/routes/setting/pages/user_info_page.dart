@@ -14,7 +14,11 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
 ///
+
 @GetXRouteGetPage(name: SettingPageKeys.info,binding: UserInfoPageBinding)
 class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserService {
   // const UserInfoPage({Key? key}) : super(key: key);
@@ -30,17 +34,21 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
     _userInfoController.imageUrl(userInfo.headimg);
     _userInfoController.nickName(userInfo.nickname);
 
-
-    _userInfoController.sex(userInfo.sex.toString()=="male"?"男":userInfo.sex.toString()=="female"?"女":"");//_userInfoController.sex.value,
+    _userInfoController.sex(userInfo.sex.toString() == "male"
+        ? "男"
+        : userInfo.sex.toString() == "female"
+            ? "女"
+            : ""); //_userInfoController.sex.value,
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:const DSNavBar(title: Text("基本信息",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("基本信息",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("基本信息",
       //       style: TextStyle(
@@ -58,6 +66,7 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
       //   centerTitle: true,
       // ),
       body:
+
       // Center(
       //   child:
       GestureDetector(
@@ -301,6 +310,7 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
             // })
           ],
         ),
+
       ),
       // ),
     );
@@ -344,22 +354,22 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
 
     if (index == 0) {
       DSActionSheet.show(
-          actions: [
-            DSActionSheetItem(name: "拍照", color: Colors.blue),
-            DSActionSheetItem(name: "从相册中选取", color: Colors.red)
-          ],
-          cancelText: "取消",
-          onSelect: (item,index1) async {
-            // Navigator.of(context).pop();
+        actions: [
+          DSActionSheetItem(name: "拍照", color: Colors.blue),
+          DSActionSheetItem(name: "从相册中选取", color: Colors.red)
+        ],
+        cancelText: "取消",
+        onSelect: (item, index1) async {
+          // Navigator.of(context).pop();
 
           if (index1 == 0) {
-            final AssetEntity? entity = await CameraPicker.pickFromCamera(context);
+            final AssetEntity? entity =
+                await CameraPicker.pickFromCamera(context);
             final List<AssetEntity> listEntity = [];
             if (entity != null) {
               listEntity.add(entity);
               _userInfoController.image(entity);
               if (listEntity.isNotEmpty) {
-
                 // _liveRoomSettingsController
                 //     .createOssStsUploadWithFile(listEntity);
               }
@@ -415,18 +425,15 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
           ],
           cancelText: "取消",
           onSelect: (item, index) =>
-          {_userInfoController.sex(item.name.toString()), print(index)});
+              {_userInfoController.sex(item.name.toString()), print(index)});
     } else if (index == 3) {
       DSDatetimePicker.show(
           visibleItemCount: 6,
           type: DSDatetimePickerType.date,
-          onConfirm: (str) =>
-          {
-            _userInfoController.age(str.toString()),
-            print(_userInfoController.age.value)
-          });
+          onConfirm: (str) => {
+                _userInfoController.age(str.toString()),
+                print(_userInfoController.age.value)
+              });
     }
   }
 }
-
-

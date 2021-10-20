@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
@@ -23,7 +25,9 @@ class MyCardController extends GetxController with CardService, UserService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getClerkTagCodeLists();
+    Future.delayed(Duration.zero, () {
+      getClerkTagCodeLists();
+    });
   }
 
   /// 刷新控制器
@@ -166,7 +170,23 @@ class MyCardController extends GetxController with CardService, UserService {
   }
 
   /// 跳转到经营点
-  void jumpOperatingPoint() {
+  void jumpOperatingPoint({CardInfoResponseData? item}) {
+    bool isPassInMerchant() {
+      if (item?.merchantCode != "temporary" && item?.status == 2) {
+        DSToast.show(text: "待审核中不能进入");
+        return true;
+      }
+      return false;
+    }
+
+    /// router
+    if (isPassInMerchant()) {
+      return;
+    }
+    final mainMerchantCode = item?.merchantType == 'mainStore'
+        ? item?.merchantCode
+        : item?.mainMerchantCode;
+
     Get.toNamed<dynamic>(CardPageKeys.operatingPoint);
   }
 
@@ -177,33 +197,44 @@ class MyCardController extends GetxController with CardService, UserService {
     CardInfoResponseData? item,
     CardJumpType type = CardJumpType.card,
   }) {
-    switch (item?.styleType) {
-      case "business":
-        Get.toNamed<dynamic>(
-          CardPageKeys.business,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      case "festival":
-        Get.toNamed<dynamic>(
-          CardPageKeys.festival,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      case "video":
-        Get.toNamed<dynamic>(
-          CardPageKeys.video,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      case "placard":
-        Get.toNamed<dynamic>(
-          CardPageKeys.placard,
-          arguments: {"type": type, "params": item},
-        );
-        break;
-      default:
-    }
+    // switch (item?.styleType) {
+    //   case "business":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.business,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   case "festival":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.festival,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   case "video":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.video,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   case "placard":
+    //     Get.toNamed<dynamic>(
+    //       CardPageKeys.placard,
+    //       arguments: {"type": type, "params": item},
+    //     );
+    //     break;
+    //   default:
+    // }
+
+    Get.toNamed<dynamic>(
+      CardPageKeys.cardDetails,
+      arguments: {
+        "type": type,
+        "params": item,
+      },
+    )!
+        .then((dynamic value) async {
+      getMyCards();
+    });
   }
 
   /// 提取参数
@@ -232,6 +263,12 @@ class MyCardController extends GetxController with CardService, UserService {
       index: 0,
     );
 
+    /// 行业分类
+    final String tagCode = handleExtractParameters(
+      list: filterList,
+      index: 1,
+    );
+
     /// 名片模板
     final String styleType = handleExtractParameters(
       list: filterLists,
@@ -250,14 +287,15 @@ class MyCardController extends GetxController with CardService, UserService {
       index: 2,
     );
 
-    final result = await getMyCardsByFilter(
-      tagCode: "",
+    final result = await getMyCardList(
+      tagCode: tagCode,
       orderBy: orderBy,
       styleType: styleType,
       role: role,
       skip: skip.toString(),
       limit: limit.toString(),
       level: level,
+      loading: false,
     );
     if (pageIndex == 1) {
       _cardDataList.clear();
@@ -293,7 +331,10 @@ class MyCardController extends GetxController with CardService, UserService {
       return;
     }
     try {
-      final result = await getCardLive(userId: userInfo.id!);
+      final result = await getCardLive(
+        userId: userInfo.id!,
+        loading: false,
+      );
 
       if (pageIndex == 1) {
         _cardLiveList.clear();
@@ -315,7 +356,10 @@ class MyCardController extends GetxController with CardService, UserService {
       DSToast.show(text: "用户id为空!");
       return;
     }
-    final _result = await getClerkTagCodeList(userId: userInfo.id!);
+    final _result = await getClerkTagCodeList(
+      userId: userInfo.id!,
+      loading: false,
+    );
 
     if (_result.isNotEmpty) {
       final temp = <Map<String, String>>[];

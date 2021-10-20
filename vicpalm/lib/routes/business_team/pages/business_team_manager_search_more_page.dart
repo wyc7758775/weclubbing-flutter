@@ -19,6 +19,9 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 // import 'package:intl/intl.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.businessTeamManagerSearchMore,binding: BusinessTeamPartnerListBindings)

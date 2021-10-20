@@ -10,6 +10,9 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/exchange_business_cards_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// 交换名片
 @GetXRouteGetPage(
   name: CardPageKeys.exchangeBusinessCards,
@@ -32,7 +35,9 @@ class _ExchangeBusinessCardsPageState extends State<ExchangeBusinessCardsPage> {
   @override
   void initState() {
     super.initState();
-    _loadData(isRefresh: true);
+    Future.delayed(Duration.zero, () {
+      _loadData(isRefresh: true);
+    });
   }
 
   Future<bool> _refresh() async {

@@ -17,29 +17,25 @@ class ThemeController extends GetxController {
   }
 
   /// 初始化
-  Future<void> init() async {
-  }
+  Future<void> init() async {}
 
   final _isDark = false.obs;
 
   final _primaryColor = Colors.blue.obs;
 
   final _themeData = ThemeData(
-      brightness: Brightness.light,
-      primaryColor: Colors.blue,
-      visualDensity: VisualDensity.adaptivePlatformDensity
-  ).obs;
+          brightness: Brightness.light,
+          primaryColor: Colors.blue,
+          visualDensity: VisualDensity.adaptivePlatformDensity)
+      .obs;
 
   /// 修改模式
-  void switchTheme({bool isDark = false}){
+  void switchTheme({bool isDark = false}) {
     _isDark(isDark);
-    _themeData(
-        ThemeData(
-            brightness: _isDark.value ? Brightness.dark : Brightness.light,
-            primaryColor: _primaryColor.value,
-            visualDensity: VisualDensity.adaptivePlatformDensity
-        )
-    );
+    _themeData(ThemeData(
+        brightness: _isDark.value ? Brightness.dark : Brightness.light,
+        primaryColor: _primaryColor.value,
+        visualDensity: VisualDensity.adaptivePlatformDensity));
   }
 
   ThemeData get themeData => _themeData.value;
@@ -59,8 +55,6 @@ class ThemeController extends GetxController {
   set primaryColor(MaterialColor value) {
     _primaryColor(value);
     ThemeData dat = _themeData.value.copyWith(primaryColor: value);
-    _themeData(
-      dat
-    );
+    _themeData(dat);
   }
 }

@@ -15,6 +15,9 @@ import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+
 ///标杆商家
 @GetXRouteGetPage(
     name: CompanyPageKeys.benchmarkingBusinessPage, binding: BenchmarkBindings)

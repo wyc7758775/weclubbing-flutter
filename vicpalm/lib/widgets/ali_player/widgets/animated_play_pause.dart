@@ -28,7 +28,7 @@ class _AliPlayerAnimatedPlayPauseState extends State<AliPlayerAnimatedPlayPause>
   late final animationController = AnimationController(
     vsync: this,
     value: widget.playing ? 1 : 0,
-    duration: const Duration(milliseconds: 150),
+    duration: const Duration(milliseconds: 50),
   );
 
   @override

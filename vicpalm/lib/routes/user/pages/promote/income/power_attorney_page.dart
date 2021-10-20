@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/8/18 15:05
 /// 说明: 委托收款授权书
 @GetXRouteGetPage(

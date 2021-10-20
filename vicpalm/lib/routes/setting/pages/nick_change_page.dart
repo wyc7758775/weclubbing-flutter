@@ -9,17 +9,19 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
 
 @GetXRouteGetPage(name: SettingPageKeys.nickName,binding: SetNicNameBinding)
 
-class NickChangePage extends GetView<dynamic> {
 
+class NickChangePage extends GetView<dynamic> {
   // NickChangePage({Key? key,required this.dic}) : super(key: key);
   // final Map<String, String> dic ;
   final PublicCallback tapOnSaveButton = Get.arguments as PublicCallback;
   Map<String, dynamic> dic = Get.parameters;
-  static const list = ['','确认'];
- static final GlobalKey tfKey = GlobalKey();
+  static const list = ['', '确认'];
+  static final GlobalKey tfKey = GlobalKey();
   final nickName = "".obs;
   /// 设置控制器
   final _setNicNameController = Get.find<SetNicNameController>();
@@ -28,12 +30,13 @@ class NickChangePage extends GetView<dynamic> {
     nickName(this.dic["name"] as String);
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:const  DSNavBar(title: Text("修改昵称",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("修改昵称",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("修改昵称",style: TextStyle(
       //     color: Colors.black,//设置字体颜色
@@ -47,6 +50,7 @@ class NickChangePage extends GetView<dynamic> {
       //   centerTitle: true,
       // ),
       body:
+
       // Center(
       //   child:
       GestureDetector(
@@ -57,9 +61,11 @@ class NickChangePage extends GetView<dynamic> {
 
           children: [
             Expanded(
+
               // padding:EdgeInsets.only(top: 0) ,
               // width: MediaQuery.of(context).size.width,
               // height: 46*10,
+
 
                 child:
                 ListView.separated(
@@ -137,6 +143,7 @@ class NickChangePage extends GetView<dynamic> {
                                   key: tfKey ,
                                   height:60,
                                   child: TextField(
+
                                       onChanged: (String text) => {
                                         print(text),
                                         tapAction(index, context),
@@ -146,6 +153,7 @@ class NickChangePage extends GetView<dynamic> {
                                       // key: tfKey ,
                                       // maxLength:12,
                                       decoration: InputDecoration(
+
                                         hintText: nickName.value,
                                         border: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(5.0),
@@ -182,26 +190,20 @@ class NickChangePage extends GetView<dynamic> {
 
           ],
         ),
+
       ),
       // ),
     );
   }
 
-  void _getMoreData(int index) {
+  void _getMoreData(int index) {}
 
-  }
-
-  void tapAction(int index,BuildContext context) {
-
+  void tapAction(int index, BuildContext context) {
     print(index);
 
-
-    RenderBox? renderBox = tfKey.currentContext!.findRenderObject() as RenderBox;
-    var offset =  renderBox.localToGlobal(Offset.zero);
+    RenderBox? renderBox =
+        tfKey.currentContext!.findRenderObject() as RenderBox;
+    var offset = renderBox.localToGlobal(Offset.zero);
     print(offset);
-
   }
-
 }
-
-

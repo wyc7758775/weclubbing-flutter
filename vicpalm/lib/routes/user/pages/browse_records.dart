@@ -17,6 +17,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
 import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 浏览记录
 @GetXRouteGetPage(
     name: UserPageKeys.browseRecordsPage, binding: BrowseRecordsBinding)
@@ -65,11 +68,10 @@ class _BrowseRecordsState extends State<BrowseRecords>
     }
     await _controller.getData();
 
-    Future.delayed(const Duration(seconds: 5), () {
-      // notify.loadFinish();
-      // _controller.easyRefreshController.loadFinish();
-      _controller.easyRefreshController.loadError(msg: "出错啦，你个傻兮兮");
-    });
+    _controller.easyRefreshController.loadFinish();
+    // Future.delayed(const Duration(seconds: 5), () {
+    //   // _controller.easyRefreshController.loadError(msg: "出错啦，你个傻兮兮");
+    // });
   }
 
   @override
@@ -127,48 +129,102 @@ class _BrowseRecordsState extends State<BrowseRecords>
           _controller.easyRefreshController.loading();
           _refresh();
         },
-        child: DSWaterfallFlow.builder(
-          itemCount: _controller.dataList.length,
-          gridDelegate:
-              const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
+        header: [
+          Container(
+            height: 150,
+            color: Colors.red,
           ),
-          itemBuilder: (BuildContext context, int index) {
-            final _goods = _controller.dataList[index].orderEvent;
-            final _company = _goods.merchant;
-
-            final image = Commons.getGoodsPoster(_goods.fileJson.toString());
-
-            int? _price = _goods.priceYuan;
-            for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
-                in _goods.onshelf?.onshelfSkus ?? []) {
-              _price ??= sku.price!;
-              if (sku.price != null && sku.price! <= _price) {
-                _price = sku.price;
-              }
-            }
-            return DSTouchable(
-              onPress: () {
-                Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                    parameters: {"code": _goods.code!, "image": image});
-              },
-              child: VideoGoodsView(
-                companyName: _company?.name,
-                goodsName: _goods.title,
-                companyImage: _company?.bgUrls?[0] ?? "",
-                price: (_price ?? 0 / 100).toDouble().toString(),
-                goodsImage: image,
-                logistics: _goods.product?.typeCode,
-                typeCode: _goods.typeCode,
-                typeCodeName: _goods.typeCodeName,
-              ),
-            );
-          },
-        ),
+          Container(
+            height: 150,
+            color: Colors.blue,
+          ),
+          Container(
+            height: 150,
+            color: Colors.green,
+          ),
+        ],
+        // footer: [
+        //   Container(
+        //     height: 150,
+        //     color: Colors.red,
+        //   ),
+        //   Container(
+        //     height: 150,
+        //     color: Colors.blue,
+        //   ),
+        //   Container(
+        //     height: 150,
+        //     color: Colors.green,
+        //   ),
+        // ],
+        child: getLalala(),
+        // child: GridView.builder(
+        //     physics: NeverScrollableScrollPhysics(),
+        //     shrinkWrap: true,
+        //     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        //       crossAxisCount: 2,
+        //       mainAxisSpacing: 10,
+        //       crossAxisSpacing: 10,
+        //     ),
+        //     itemBuilder: (BuildContext context, int index) {
+        //       return Container(
+        //         color: Colors.red,
+        //       );
+        //     }),
+        // child: ListView.builder(
+        //   itemCount: 30,
+        //   itemBuilder: (BuildContext context, int index) {
+        //     return Container(
+        //       height: 60,
+        //       decoration:
+        //           BoxDecoration(border: Border.all(color: Colors.black)),
+        //     );
+        //   },
+        // ),
       );
     });
+  }
+
+  Widget getLalala() {
+    return DSWaterfallFlow.builder(
+      itemCount: _controller.dataList.length,
+      gridDelegate: const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+      ),
+      itemBuilder: (BuildContext context, int index) {
+        final _goods = _controller.dataList[index].orderEvent;
+        final _company = _goods.merchant;
+
+        final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+
+        int? _price = _goods.priceYuan;
+        for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
+            in _goods.onshelf?.onshelfSkus ?? []) {
+          _price ??= sku.price!;
+          if (sku.price != null && sku.price! <= _price) {
+            _price = sku.price;
+          }
+        }
+        return DSTouchable(
+          onPress: () {
+            Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                parameters: {"code": _goods.code!, "image": image});
+          },
+          child: VideoGoodsView(
+            companyName: _company?.name,
+            goodsName: _goods.title,
+            companyImage: _company?.bgUrls?[0] ?? "",
+            price: (_price ?? 0 / 100).toDouble().toString(),
+            goodsImage: image,
+            logistics: _goods.product?.typeCode,
+            typeCode: _goods.typeCode,
+            typeCodeName: _goods.typeCodeName,
+          ),
+        );
+      },
+    );
   }
 
   Widget getContent() {

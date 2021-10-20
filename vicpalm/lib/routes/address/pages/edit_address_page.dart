@@ -9,6 +9,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+
 /// 编辑地址页
 @GetXRouteGetPage(
     name: AddressPageKeys.editAddressPage, binding: AddressBinding)

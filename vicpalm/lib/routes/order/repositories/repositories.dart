@@ -24,8 +24,6 @@ abstract class OrderApis {
   /// 获取订单详情
   @GET("/order/batchOrder/info")
   Future<ApiClientResult<OrderInfoEntity>> getOrderInfo(
-    //用户id
-    @Query("_spi") String _spi,
     //订单编号
     @Query("code") String code,
   );
@@ -33,8 +31,6 @@ abstract class OrderApis {
   /// 获取订单分页
   @GET("/order/batchOrder/memberOrders")
   Future<ApiClientResult<OrderListResponseEntity>> getOrderList(
-    //用户id
-    @Query("_spi") String _spi,
     //页码 pageLimit
     @Query("pageIndex") String pageIndex,
     //页码 pageLimit
@@ -52,8 +48,6 @@ abstract class OrderApis {
   /// 客户取消订单
   @POST("/order/batchOrder/cancel")
   Future<ApiClientResult<String>> cancelOrder(
-    //用户id
-    @Query("_spi") String _spi,
     //订单编号
     @Query("orderCodes") String orderCodes,
   );
@@ -61,8 +55,6 @@ abstract class OrderApis {
   /// 客户订完完成
   @POST("/order/batchOrder/finish")
   Future<ApiClientResult<String>> finish(
-    //用户id
-    @Query("_spi") String _spi,
     //订单编号
     @Query("orderCodes") String orderCodes,
   );
@@ -70,8 +62,6 @@ abstract class OrderApis {
   ///物流查询
   @GET("/order/tracking/search")
   Future<ApiClientResult<LogisticsEntity>> search(
-    //用户id
-    // @Query("_spi") String _spi,
     //订单编号
     @Query("num") String num,
   );

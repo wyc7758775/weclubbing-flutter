@@ -16,6 +16,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 结算提现
 @GetXRouteGetPage(name: UserPageKeys.settlement, binding: ProfitBinding)
 // ignore: must_be_immutable
@@ -72,7 +75,9 @@ class SettlementWithdrawal extends GetView<ProfitController> {
   Widget build(BuildContext context) {
     if (this.context == null) {
       this.context = context;
-      getData(isRefresh: true);
+      Future.delayed(Duration.zero, () {
+        getData(isRefresh: true);
+      });
     }
     return PageWidget(
         titleLabel: "结算提现",

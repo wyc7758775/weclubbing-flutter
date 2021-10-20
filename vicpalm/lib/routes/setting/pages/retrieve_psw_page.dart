@@ -1,6 +1,3 @@
-
-
-
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/retrieve_psw_bindings.dart';
@@ -15,24 +12,27 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.pswRetrieve,binding: RetrievePswPageBinding)
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/retrieve_psw_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
+@GetXRouteGetPage(
+    name: SettingPageKeys.pswRetrieve, binding: RetrievePswPageBinding)
 class RetrievePswPage extends GetView<dynamic> {
   // const ({Key? key}) : super(key: key);
-  final _retrievePswController =  Get.find<RetrievePswController>();
-  static const list = ['认证手机','请输入验证码','请输入登录密码','请输入确认密码','重置密码'];
-
+  final _retrievePswController = Get.find<RetrievePswController>();
+  static const list = ['认证手机', '请输入验证码', '请输入登录密码', '请输入确认密码', '重置密码'];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:
-      const DSNavBar(title: Text("设置",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("设置",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
 //       AppBar(
 //         title: const Text("",style: TextStyle(
 //           color: Colors.black,//设置字体颜色
@@ -58,6 +58,7 @@ class RetrievePswPage extends GetView<dynamic> {
 //         centerTitle: true,
 //       ),
       body:
+
       // Center(
       //   child:
       GestureDetector(
@@ -234,23 +235,15 @@ class RetrievePswPage extends GetView<dynamic> {
 
           ],
         ),
+
       ),
       // ),
     );
   }
 
+  void _getMoreData(int index) {}
 
-  void _getMoreData(int index) {
-
-  }
-
-  void tapAction(int index,BuildContext context) {
-
+  void tapAction(int index, BuildContext context) {
     print(index);
-
-
-
   }
-
-
 }

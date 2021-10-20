@@ -1,7 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/list/widgets/sliver_waterfall_flow.dart';
+import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 
 /// 列表状态
 enum DSListViewState {
@@ -25,6 +32,8 @@ class DSListView extends StatefulWidget {
     Key? key,
     required this.controller,
     required this.child,
+    this.header,
+    this.footer,
     this.onRefresh,
     this.onLoad,
     this.onError,
@@ -57,6 +66,12 @@ class DSListView extends StatefulWidget {
   /// 加载错误文案
   final String errorMsg;
 
+  /// 头
+  final List<Widget>? header;
+
+  /// 脚
+  final List<Widget>? footer;
+
   @override
   _DSListViewState createState() => _DSListViewState();
 }
@@ -73,19 +88,22 @@ class _DSListViewState extends State<DSListView> {
 
   @override
   Widget build(BuildContext context) {
+    late Widget child;
     if (widget.controller.notify.state == DSListViewState.loading.index) {
-      return getLoadingView();
+      child = getLoadingView();
     } else if (widget.controller.notify.state == DSListViewState.noData.index) {
-      return getNoDataView();
+      child = getNoDataView();
     } else if (widget.controller.notify.state == DSListViewState.error.index) {
-      return getErrorView();
+      child = getErrorView();
     } else {
-      return EasyRefresh(
-        onRefresh: widget.onRefresh,
-        onLoad: widget.onLoad,
-        child: widget.child,
-      );
+      child = getContent();
     }
+    return EasyRefresh(
+      onRefresh: widget.onRefresh,
+      onLoad: widget.onLoad,
+      child: child,
+    );
+    // return child;
   }
 
   /// 加载组件
@@ -155,46 +173,91 @@ class _DSListViewState extends State<DSListView> {
       ),
     );
   }
+
+  /// 内容
+  Widget getContent() {
+    Widget? child = widget.child;
+
+    List<Widget>? slivers;
+    if (child is ScrollView) {
+      if (child is BoxScrollView) {
+        // ignore: invalid_use_of_protected_member
+        Widget sliver = child.buildChildLayout(context);
+        if (child.padding != null) {
+          slivers = [SliverPadding(sliver: sliver, padding: child.padding!)];
+        } else {
+          slivers = [sliver];
+        }
+      } else {
+        // ignore: invalid_use_of_protected_member
+        slivers = List.from(child.buildSlivers(context), growable: true);
+      }
+    }
+
+    if (widget.header != null) {
+      slivers!.insert(
+          0,
+          SliverToBoxAdapter(
+            child: Column(
+              children: widget.header!,
+            ),
+          ));
+    }
+    if (widget.footer != null) {
+      slivers!.add(SliverToBoxAdapter(
+        child: Column(
+          children: widget.footer!,
+        ),
+      ));
+    }
+
+    return CustomScrollView(
+      slivers: slivers!,
+    );
+
+    // return widget.child;
+    // return CustomScrollView(
+    //   shrinkWrap: true,
+    //   physics: const NeverScrollableScrollPhysics(),
+    //   slivers: [
+    //     SliverToBoxAdapter(
+    //       child: Column(
+    //         children: widget.header!,
+    //       ),
+    //     ),
+    //     DSSliverWaterfallFlow(
+    //       gridDelegate: (widget.child as DSWaterfallFlow).gridDelegate,
+    //       delegate: (widget.child as DSWaterfallFlow).childrenDelegate,
+    //     ),
+    //     // SliverList(delegate: (widget.child as ListView).childrenDelegate),
+    //     // SliverGrid(
+    //     //     delegate: (widget.child as GridView).childrenDelegate,
+    //     //     gridDelegate: (widget.child as GridView).gridDelegate),
+    //     // SliverList(
+    //     //     delegate: (widget.child as DSWaterfallFlow).childrenDelegate),
+    //     // SliverGrid(delegate: (widget.child as DSWaterfallFlow).childrenDelegate, gridDelegate: (widget.child as DSWaterfallFlow).gridDelegate),
+    //     SliverToBoxAdapter(
+    //       child: Column(
+    //         children: widget.footer!,
+    //       ),
+    //     ),
+    //   ],
+    // );
+  }
 }
 
 ///
-/*
-class DSListViewController {
-  //} on EasyRefreshController {
-
+class SliverWaterFall extends SliverMultiBoxAdaptorWidget {
   ///
-  DSListViewController(this.notifier);
+  const SliverWaterFall({Key? key, required SliverChildDelegate delegate})
+      : super(key: key, delegate: delegate);
 
-  ///
-  DSListViewNotifier notifier;
-
-  /// 设置listview状态
-  void setLoadState(int state) {}
-
-  /// 加载出错
-  void loadError({String? msg}) {
-    setLoadState(DSListViewState.error.index);
-    if (msg != null) {}
-  }
-
-  /// 加载完成
-  void loadFinish() {
-    setLoadState(DSListViewState.normal.index);
-  }
-
-  /// 加载无数据
-  void loadNullData({String? msg}) {
-    setLoadState(DSListViewState.noData.index);
-    if (msg != null) {}
-  }
-
-  /// 正在加载
-  void loading() {
-    setLoadState(DSListViewState.loading.index);
+  @override
+  RenderSliverMultiBoxAdaptor createRenderObject(BuildContext context) {
+    // TODO: implement createRenderObject
+    throw UnimplementedError();
   }
 }
-
- */
 
 ///
 class DSListViewNotifier extends ChangeNotifier {
@@ -275,69 +338,3 @@ class EasyRefreshControllerEx extends EasyRefreshController {
     notify.loading();
   }
 }
-
-/*
-///
-class MyListView extends StatefulWidget {
-  ///
-  const MyListView(
-      {Key? key,
-      required this.child,
-      this.onRefresh,
-      this.onLoad,
-      this.header,
-      this.footer})
-      : super(key: key);
-
-  ///
-  final Widget child;
-
-  ///
-  final RefreshCallback? onRefresh;
-
-  ///
-  final VoidCallback? onLoad;
-
-  ///
-  final List<Widget>? header;
-
-  ///
-  final List<Widget>? footer;
-
-  @override
-  _MyListViewState createState() => _MyListViewState();
-}
-
- */
-/*
-class _MyListViewState extends State<MyListView> {
-  final scrollController = ScrollController();
-
-  bool isLoading = false;
-
-  @override
-  void initState() {
-    super.initState();
-
-    scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent >
-          MediaQuery.of(context).size.height) {
-        if (scrollController.position.pixels ==
-                (scrollController.position.maxScrollExtent -
-                    MediaQuery.of(context).size.height) &&
-            !isLoading) {
-          if (widget.onLoad != null) {
-            widget.onLoad!();
-          }
-        }
-      }
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return RefreshIndicator(child: widget.child, onRefresh: widget.onRefresh);
-  }
-}
-
- */

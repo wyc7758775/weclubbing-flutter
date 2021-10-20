@@ -45,9 +45,9 @@ Map<String, dynamic> companyInfoToJson(CompanyInfo entity) {
 	data['app'] = entity.app;
 	data['mainStoreCode'] = entity.mainStoreCode;
 	data['companyInfoConfig'] =  entity.companyInfoConfig?.map((v) => v.toJson())?.toList();
-	data['companyStatus'] = entity.companyStatus.toJson();
-	data['companyNewsTypes'] =  entity.companyNewsTypes.map((v) => v.toJson()).toList();
-	data['companyGoodsType'] = entity.companyGoodsType.toJson();
+	data['companyStatus'] = entity.companyStatus?.toJson();
+	data['companyNewsTypes'] =  entity.companyNewsTypes?.map((v) => v.toJson())?.toList();
+	data['companyGoodsType'] = entity.companyGoodsType?.toJson();
 	return data;
 }
 
@@ -494,9 +494,6 @@ companyInfoMerchantFromJson(CompanyInfoMerchant data, Map<String, dynamic> json)
 				? int.tryParse(json['certified'])
 				: json['certified'].toInt();
 	}
-	if (json['template'] != null) {
-		data.template = CompanyInfoMerchantTemplate().fromJson(json['template']);
-	}
 	if (json['templates'] != null) {
 		data.templates = (json['templates'] as List).map((v) => CompanyInfoMerchantTemplates().fromJson(v)).toList();
 	}
@@ -616,7 +613,7 @@ Map<String, dynamic> companyInfoMerchantToJson(CompanyInfoMerchant entity) {
 	data['merchantTypeAuditTime'] = entity.merchantTypeAuditTime;
 	data['promoterId'] = entity.promoterId;
 	data['promoterCT'] = entity.promoterCT;
-	data['merchantCity'] = entity.merchantCity.toJson();
+	data['merchantCity'] = entity.merchantCity?.toJson();
 	data['merchantProvince'] = entity.merchantProvince;
 	data['merchantArea'] = entity.merchantArea;
 	data['merchantCityId'] = entity.merchantCityId;
@@ -658,8 +655,7 @@ Map<String, dynamic> companyInfoMerchantToJson(CompanyInfoMerchant entity) {
 	data['docs'] = entity.docs;
 	data['albumBg'] = entity.albumBg;
 	data['certified'] = entity.certified;
-	data['template'] = entity.template.toJson();
-	data['templates'] =  entity.templates.map((v) => v.toJson()).toList();
+	data['templates'] =  entity.templates?.map((v) => v.toJson())?.toList();
 	data['offlinePayment'] = entity.offlinePayment;
 	data['trial'] = entity.trial;
 	data['trialET'] = entity.trialET;

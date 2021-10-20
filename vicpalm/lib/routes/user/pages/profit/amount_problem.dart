@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 金额问题
 @GetXRouteGetPage(name: UserPageKeys.amountProblem)
 class AmountProblem extends StatelessWidget {

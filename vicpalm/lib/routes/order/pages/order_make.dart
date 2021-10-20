@@ -13,6 +13,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: OrderPageKeys.orderMake, binding: OrderTakeBinding)
 
 /// 下单

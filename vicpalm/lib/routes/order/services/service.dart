@@ -19,10 +19,10 @@ mixin OrderService {
   final _userController = UserController();
 
   ///获取订单详情
-  Future<OrderInfoEntity> getOrderInfoByCode(String userId, String code) async {
+  Future<OrderInfoEntity> getOrderInfoByCode(String code) async {
     late OrderInfoEntity orderInfoEntity;
     try {
-      final _result = await _orderRepository.getOrderInfo(userId, code);
+      final _result = await _orderRepository.getOrderInfo(code);
       orderInfoEntity = _result.data!;
     } catch (e) {
       Logger().error(e);
@@ -32,7 +32,6 @@ mixin OrderService {
 
   ///获取所有订单列表
   Future<List<OrderInfoEntity>> getAllOrderList(
-    String userId,
     String page,
     String keyword, [
     String? statuses,
@@ -42,7 +41,6 @@ mixin OrderService {
     late ApiClientResult<OrderListResponseEntity> _result;
     try {
       _result = await _orderRepository.getOrderList(
-        userId,
         page,
         '10',
         statuses,
@@ -61,9 +59,9 @@ mixin OrderService {
   }
 
   ///获取订单详情
-  Future<void> delOrderByCode(String userId, String orderCodes) async {
+  Future<void> delOrderByCode(String orderCodes) async {
     try {
-      final _result = await _orderRepository.cancelOrder(userId, orderCodes);
+      final _result = await _orderRepository.cancelOrder(orderCodes);
       Logger().error(_result.message);
     } catch (e) {
       Logger().error(e);
@@ -71,16 +69,16 @@ mixin OrderService {
   }
 
   ///客户订完完成
-  Future<void> finishOrder(String userId, String orderCodes) async {
+  Future<void> finishOrder(String orderCodes) async {
     try {
-      final _result = await _orderRepository.finish(userId, orderCodes);
+      final _result = await _orderRepository.finish(orderCodes);
       Logger().error(_result.message);
     } catch (e) {
       Logger().error(e);
     }
   }
 
-  ///search
+  /// 查询物流search
   Future<LogisticsEntity> getLogisticsInformation(String num) async {
     late LogisticsEntity logisticsEntity;
     try {
@@ -120,11 +118,9 @@ mixin OrderService {
       a.add(map);
     }
     final jsonStringA = json.encode(a);
-    print(jsonStringA);
     if (_userController.userInfo.code != null) {
       final _result = await _orderRepository.getCartCoupon(
           _userController.userInfo.code!, '0', jsonStringA, '01020');
-      print(_result.data?.length);
     }
   }
 }

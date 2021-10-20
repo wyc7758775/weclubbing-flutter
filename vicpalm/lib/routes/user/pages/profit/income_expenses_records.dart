@@ -16,6 +16,9 @@ import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: UserPageKeys.incomeExpensesRecords, binding: ProfitBinding)
 
@@ -433,6 +436,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
+                      color: DSColors.white,
                       border:
                           Border(bottom: BorderSide(color: DSColors.color_EE)),
                     ),

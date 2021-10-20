@@ -271,13 +271,13 @@ class HttpControl {
       return _map as T;
     }
 
-    if (T.toString() == (ResultInfo).toString()) {
-      ResultInfo info = ResultInfo();
-      info.data = response.data["data"];
-      info.result = response.data["result"] as bool;
-      info.message = response.data['message'] as String;
-      return info as T;
-    }
+    // if (T.toString() == (ResultInfo).toString()) {
+    //   ResultInfo info = ResultInfo();
+    //   info.data = response.data["data"];
+    //   info.result = response.data["result"] as bool;
+    //   info.message = response.data['message'] as String;
+    //   return info as T;
+    // }
 
     final bool result = response.data["result"] as bool;
     if (result) {
@@ -293,12 +293,19 @@ class HttpControl {
           temp = response.data["data"] as bool;
         } else if (<T>[] is List<Map>) {
           temp = Map<String, dynamic>.from(response.data["data"] as Map);
+        } else if (T.toString() == (ResultInfo).toString()) {
+          ResultInfo info = ResultInfo();
+          info.data = response.data["data"];
+          info.result = response.data["result"] as bool;
+          info.message = response.data['message'] as String;
+          temp = info as T;
         } else {
           temp = JsonConvert.fromJsonAsT<T>(response.data["data"]);
         }
         onSuccess<T>(success, temp);
       } catch (error) {
         onError(msg: "数据解析失败", fail: fail, showTips: showTips);
+        return null;
       }
 
       return temp as T;

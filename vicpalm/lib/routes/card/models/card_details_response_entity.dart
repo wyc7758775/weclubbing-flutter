@@ -84,6 +84,9 @@ class CardInfoResponseData with JsonConvert<CardInfoResponseData> {
   dynamic? entryTime;
   int? branchCount;
   String? mainMerchantCode;
+  String? clerkSourceType;
+  String? voiceLength;
+  String? blessing;
   dynamic? oldDeptkey;
   dynamic? oldDeptValue;
   dynamic? oldWorkStateKey;

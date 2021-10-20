@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 ///
@@ -27,6 +28,14 @@ class _MerchantMapState extends State<MerchantMap> {
   final highlight = ValueNotifier<int>(-1);
 
   final pointList = ValueNotifier<List<List<List<List<Point>>>>>([]);
+
+  /// 正在修改的变换值
+  final ValueNotifier<Matrix4> matrix = ValueNotifier(Matrix4.identity());
+
+  /// 记录上一次的变换值
+  Matrix4 recodeMatrix = Matrix4.identity();
+
+  Offset _offset = Offset.zero;
 
   List? dataList;
 
@@ -162,6 +171,7 @@ class _MerchantMapState extends State<MerchantMap> {
     return Point(x, y);
   }
 
+  /*
   /// 检测点击是否在地图上
   void checkClick(Offset point) {
     int highlightIndex = -1;
@@ -180,6 +190,9 @@ class _MerchantMapState extends State<MerchantMap> {
     loadData(code: pointMsgList[highlightIndex].adCode);
   }
 
+   */
+
+  /*
   List<Point> transformations(List<Point> pointList) {
     List<Point> result = [];
     for (Point point in pointList) {
@@ -195,6 +208,9 @@ class _MerchantMapState extends State<MerchantMap> {
     return result;
   }
 
+   */
+
+  /*
   bool checkPointInFence(Offset point, List<Point> fenceList) {
     final double x = point.dx + offset.value.dx;
     final double y = point.dy + offset.value.dy;
@@ -237,43 +253,17 @@ class _MerchantMapState extends State<MerchantMap> {
     }
   }
 
+   */
+
   Widget getMap() {
     return ClipRect(
       child: GestureDetector(
-        onScaleStart: (ScaleStartDetails e) {
-          lastOffset = e.focalPoint;
-          center.value = e.focalPoint;
-        },
-        onScaleUpdate: (ScaleUpdateDetails e) {
-          if (e.pointerCount == 2) {
-            scale.value = _scale * e.scale;
-          }
-
-          Offset temp = Offset.zero;
-          if (e.pointerCount == 1) {
-            temp = Offset(e.focalPoint.dx - lastOffset.dx,
-                e.focalPoint.dy - lastOffset.dy);
-            offset.value =
-                Offset(offset.value.dx - temp.dx, offset.value.dy - temp.dy);
-
-            print(offset);
-
-            lastOffset = e.focalPoint;
-          }
-        },
-        onDoubleTapDown: (e) {
-          center.value = e.localPosition;
-        },
-        onDoubleTap: () {
-          scale.value += 0.4;
-          _scale = scale.value;
-        },
-        onScaleEnd: (ScaleEndDetails e) {
-          _scale = scale.value;
-        },
-        onTapUp: (details) {
-          checkClick(details.localPosition);
-        },
+        onScaleStart: _onScaleStart,
+        onScaleUpdate: _onScaleUpdate,
+        onScaleEnd: _onScaleEnd,
+        // onTapUp: (details) {
+        //   checkClick(details.localPosition);
+        // },
         child: CustomPaint(
           size: Size(
             MediaQuery.of(context).size.width,
@@ -281,14 +271,52 @@ class _MerchantMapState extends State<MerchantMap> {
           ),
           painter: MapPaint(
             dataList: pointList,
-            scale: scale,
-            offset: offset,
-            center: center,
-            highlight: highlight,
+            matrix: matrix,
           ),
         ),
       ),
     );
+  }
+
+  void _onScaleUpdate(ScaleUpdateDetails details) {
+    if (details.pointerCount == 1) {
+      matrix.value = Matrix4.translationValues(
+        (details.focalPoint.dx - _offset.dx),
+        (details.focalPoint.dy - _offset.dy),
+        1,
+      ).multiplied(recodeMatrix);
+    } else {
+      if ((details.rotation * 180 / pi).abs() > 15) {
+        matrix.value =
+            recodeMatrix.multiplied(Matrix4.rotationZ(details.rotation));
+      } else {
+        if (details.scale == 1.0) {
+          return;
+        }
+        print('print 23:12: ${details}');
+        matrix.value = recodeMatrix.multiplied(
+          Matrix4.diagonal3Values(details.scale, details.scale, 1),
+        );
+      }
+    }
+  }
+
+  void _onScaleEnd(ScaleEndDetails details) {
+    recodeMatrix = matrix.value;
+  }
+
+  void _onScaleStart(ScaleStartDetails details) {
+    if (details.pointerCount == 1) {
+      _offset = details.focalPoint;
+    }
+
+    if (details.pointerCount == 2) {
+      matrix.value = Matrix4.translationValues(
+        (details.focalPoint.dx - _offset.dx),
+        (details.focalPoint.dy - _offset.dy),
+        1,
+      ).multiplied(recodeMatrix);
+    }
   }
 }
 
@@ -297,35 +325,36 @@ class MapPaint extends CustomPainter {
   ///
   MapPaint({
     required this.dataList,
-    required this.scale,
-    required this.offset,
-    required this.center,
-    required this.highlight,
-  }) : super(
-            repaint:
-                MapListenable([scale, offset, center, highlight, dataList]));
+    required this.matrix,
+  }) : super(repaint: MapListenable([matrix, dataList]));
 
-  final ValueNotifier<double> scale;
-  final ValueNotifier<Offset> offset;
-  final ValueNotifier<Offset> center;
-  final ValueNotifier<int> highlight;
+  final ValueListenable<Matrix4> matrix;
   final ValueNotifier<List<List<List<List<Point>>>>> dataList;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = Colors.red
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
+    Rect zone = Offset.zero & size;
+    canvas.clipRect(zone);
 
-    final Paint paintFill = Paint()
-      ..color = Colors.red[900]!
-      ..style = PaintingStyle.fill;
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.transform(matrix.value.storage);
+    _drawSomething(canvas, size);
+  }
 
-    final paintHeight = Paint()
-      ..color = Colors.yellow
-      ..style = PaintingStyle.fill;
+  final Paint paints = Paint()
+    ..color = Colors.red
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2;
 
+  final Paint paintFill = Paint()
+    ..color = Colors.red[900]!
+    ..style = PaintingStyle.fill;
+
+  final paintHeight = Paint()
+    ..color = Colors.yellow
+    ..style = PaintingStyle.fill;
+
+  void _drawSomething(Canvas canvas, Size size) {
     final List<List<List<Path>>> pathList = [];
 
     for (int i = 0; i < dataList.value.length; i++) {
@@ -336,21 +365,20 @@ class MapPaint extends CustomPainter {
 
         for (int n = 0; n < dataList.value[i][j].length; n++) {
           final Path path = Path();
-          final List<Point> pointList = transformation(dataList.value[i][j][n]);
+          final List<Point> pointList = dataList.value[i][j][n];
 
-          double x0 = pointList[0].x.toDouble() - offset.value.dx;
-          double y0 = size.height - pointList[0].y.toDouble() - offset.value.dy;
+          double x0 = pointList[0].x.toDouble();
+          double y0 = size.height - pointList[0].y.toDouble();
 
           path.moveTo(x0, y0);
 
           final List<Point> coordinates = [];
           for (int i = 0; i < pointList.length; i++) {
             final Point point = pointList[i];
-            path.lineTo(point.x.toDouble() - offset.value.dx,
-                size.height - point.y.toDouble() - offset.value.dy);
+            path.lineTo(point.x.toDouble(), size.height - point.y.toDouble());
 
-            coordinates.add(Point(point.x.toDouble() - offset.value.dx,
-                size.height - point.y.toDouble() - offset.value.dy));
+            coordinates.add(
+                Point(point.x.toDouble(), size.height - point.y.toDouble()));
           }
           path.lineTo(x0, y0);
 
@@ -363,40 +391,19 @@ class MapPaint extends CustomPainter {
 
     for (int i = 0; i < pathList.length; i++) {
       Paint p = paintFill;
-      if (i == highlight.value) {
-        p = paintHeight;
-      }
       for (int j = 0; j < pathList[i].length; j++) {
         for (int n = 0; n < pathList[i][j].length; n++) {
           Path path = pathList[i][j][n];
-          canvas.drawPath(path, paint);
+          canvas.drawPath(path, paints);
           canvas.drawPath(path, p);
         }
       }
     }
   }
 
-  List<Point> transformation(List<Point> pointList) {
-    List<Point> result = [];
-    for (Point point in pointList) {
-      double x = point.x.toDouble();
-      x -= center.value.dx;
-      x *= scale.value;
-      x += center.value.dx;
-
-      double y = (point.y.toDouble() - center.value.dy) * scale.value +
-          center.value.dy;
-      result.add(Point(x, y));
-    }
-    return result;
-  }
-
   @override
   bool shouldRepaint(covariant MapPaint oldDelegate) =>
-      (oldDelegate.scale != scale) ||
-      (oldDelegate.offset != offset) ||
-      (oldDelegate.center != center) ||
-      (oldDelegate.highlight != highlight);
+      (oldDelegate.matrix != matrix);
 }
 
 ///

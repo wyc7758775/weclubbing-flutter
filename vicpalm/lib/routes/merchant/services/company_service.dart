@@ -1,17 +1,28 @@
 import 'dart:convert';
+
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
 /// 数据层服务
 mixin CompanyService {
   final _companyRepository = CompanyRepository();
+
+  final _userController = UserController();
 
   final _companyMap = <String, CompanyInfo>{}.obs;
 
@@ -65,14 +76,14 @@ mixin CompanyService {
             _resultData.companyNewsTypes = _companyNewsType.data!;
             final CompanyNewsType all = CompanyNewsType();
             all.typeName = "全部";
-            _resultData.companyNewsTypes.insert(0, all);
+            _resultData.companyNewsTypes!.insert(0, all);
           }
 
           if (_companyGoodsType.isDataValid) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
             all.name = "全部商品";
-            _resultData.companyGoodsType.typeList.insert(0, all);
+            _resultData.companyGoodsType!.typeList.insert(0, all);
           }
 
           if (_tempMap.isDataValid) {
@@ -80,54 +91,10 @@ mixin CompanyService {
             _resultData.merchant!.followCount = temp["count"];
           }
         });
-
-        // final _companyConfig =
-        //     await _companyRepository.getCompanyConfig(merchantCode);
-        // // final ApiClientResult<List<CompanyInfoConfig>> _companyConfig = results[0];
-        //
-        // if (_companyConfig.isDataValid) {
-        //   _resultData.companyInfoConfig = _companyConfig.data!;
-        // }
-        //
-        // final _companyStatus =
-        //     await _companyRepository.getCompanyStatus(merchantCode);
-        //
-        // if (_companyStatus.isDataValid) {
-        //   _resultData.companyStatus = _companyStatus.data!;
-        // }
-        //
-        // final _companyNewsType =
-        //     await _companyRepository.getCompanyNewsTypeList(merchantCode, 1);
-        // if (_companyNewsType.isDataValid) {
-        //   _resultData.companyNewsTypes = _companyNewsType.data!;
-        //   final CompanyNewsType all = CompanyNewsType();
-        //   all.typeName = "全部";
-        //   _resultData.companyNewsTypes.insert(0, all);
-        // }
-        //
-        // final _companyGoodsType =
-        //     await _companyRepository.getCompanyGoodsTypeList(merchantCode);
-        // if (_companyGoodsType.isDataValid) {
-        //   _resultData.companyGoodsType = _companyGoodsType.data!;
-        //   final CompanyGoodsTypeList all = CompanyGoodsTypeList();
-        //   all.name = "全部商品";
-        //   _resultData.companyGoodsType.typeList.insert(0, all);
-        // }
-        //
-        // final _tempMap =
-        //     await _companyRepository.countByMerchantCode(merchantCode);
-        // if (_tempMap.isDataValid) {
-        //   final Map<String, int> temp = Map<String, int>.from(_tempMap.data!);
-        //   _resultData.merchant!.followCount = temp["count"];
-        // }
-
-        // final _tampMap = await HttpControl.getInstance().get<Map>("/remote/biz/usermerchantrel/countByMerchantCode",data: {"merchantCode":merchantCode});
-        // _resultData.merchant!.followCount = _tampMap == null ? 0 : _tampMap["count"] as int;
-
       }
 
-      // _companyMap.assign(merchantCode, _resultData);
-      _companyMap[merchantCode] = _resultData;
+      _companyMap.assign(merchantCode, _resultData);
+      // _companyMap[merchantCode] = _resultData;
 
       cacheCompanyInfoMap();
     } catch (error, stackTrace) {
@@ -144,9 +111,17 @@ mixin CompanyService {
   /// 缓存商品池
   bool cacheCompanyInfoMap() {
     try {
+      final Map<String, String> save = {};
+      for (final String key in _companyMap.keys) {
+        final CompanyInfo info = _companyMap[key]!;
+        final String str = json
+            .encode(info.toJson()); //json.encode(_goodsInfoMap[key]!.toJson());
+        save[key] = str;
+      }
+      final String jsonStr = json.encode(save);
       return MMKVStorage().setString(
         CompanyCacheKeys.companyInfoCacheKey,
-        _companyMap.toJson().toString(),
+        jsonStr,
       );
     } catch (error, stackTrace) {
       Logger().debug(
@@ -164,17 +139,28 @@ mixin CompanyService {
       // 从缓存获取
       final jsonString =
           MMKVStorage().getString(CompanyCacheKeys.companyInfoCacheKey);
+
       // 序列化
       if (jsonString != null) {
         final Map<String, dynamic> temp =
             json.decode(jsonString) as Map<String, dynamic>;
 
+        for (final key in temp.keys) {
+          final CompanyInfo company = CompanyInfo().fromJson(
+              json.decode(temp[key].toString()) as Map<String, dynamic>);
+
+          _companyMap[key] = company;
+        }
+
+        /*
         temp.keys.map((String key) {
           final CompanyInfo company =
               CompanyInfo().fromJson(temp[key] as Map<String, dynamic>);
 
           _companyMap[key] = company;
         });
+
+         */
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -270,5 +256,296 @@ mixin CompanyService {
       );
     }
     return res;
+  }
+
+  /// 企业详情
+  /// wzj 2021/10/15 11:36
+  ///
+  /// 参数：
+  ///
+  /// * [code] 类型: [String], 选填企业code 不传就是查自己
+  ///
+  /// 结果：
+  ///
+  /// * [MerchantInfo] - 如果为null则返回空的实体
+  ///
+  Future<MerchantInfo> getMerchantInfo({String? code}) async {
+    try {
+      final _result = await ApiClient().getResult<MerchantInfo>(
+        path: MerchantApi.merchantInfo,
+        query: <String, String>{'merchantCode': code ?? ''},
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantInfo", error: e);
+    }
+    return MerchantInfo();
+  }
+
+  /// 动态详情
+  /// wzj 2021/10/18 9:42
+  ///
+  /// 参数：
+  ///
+  /// * [id] 类型: [String], 必填 动态ID
+  ///
+  /// 结果：
+  ///
+  /// * [CompanyNewsList] - 如果为null则返回空的实体
+  ///
+  Future<CompanyNewsList?> getNewsInfo({required String id}) async {
+    try {
+      final _result = await ApiClient().getResult<CompanyNewsList>(
+          path: MerchantApi.newInfo, query: <String, String>{'newsId': id});
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getNewsInfo', error: e);
+    }
+  }
+
+  /// 获取企业购买的服务列表
+  /// wzj 2021/10/18 15:04
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [ServiceList] - 如果为null则返回空的实体
+  ///
+  Future<List<ServiceList>> getServiceList(
+      {required String merchantCode}) async {
+    try {
+      final _result = await ApiClient().getResult<List<ServiceList>>(
+          path: MerchantApi.serviceList,
+          query: <String, String>{'merchantCode': merchantCode});
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getNewsInfo', error: e);
+    }
+    return [];
+  }
+
+  /// 旗下精英数量
+  /// wzj 2021/10/15 11:36
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 选填 商家code
+  /// * [userId] 类型: [String], 选填 用户ID
+  /// * [countType] 类型: [String], 选填 计算方式，如果是按照角色来计算就传role
+  ///
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<int?> getElitesCount(
+      {String? merchantCode, String? userId, String? countType}) async {
+    var params = {
+      'merchantCode': merchantCode,
+      'userId': userId,
+      'countType': countType,
+    };
+    params.removeWhere((key, dynamic value) => value == null || value == '');
+    try {
+      final _result = await ApiClient().getResult<int>(
+        path: MerchantApi.elitesCount,
+        query: params,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantInfo", error: e);
+    }
+  }
+
+  /*=======================智控店专用======================================*/
+  /// 智控店企业展示数据
+  /// wzj 2021/10/18 10:39
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode	] 类型: [String], 必填 企业code
+  ///
+  /// 结果：
+  ///
+  /// * [BranchShowData] - 如果为null则返回空的实体 value数据都是jsonStr
+  ///
+  Future<BranchShowData?> getBranchShowData(
+      {required String merchantCode}) async {
+    try {
+      final _result = await ApiClient().getResult<BranchShowData>(
+          path: MerchantApi.showData,
+          query: <String, String>{'merchantCode': merchantCode});
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getNewsInfo', error: e);
+    }
+  }
+
+  /// 获取企业列表（包含总店和分店）
+  /// wzj 2021/10/18 10:47
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  /// * [hidden] 类型: [int], 选填 是否隐藏下架，默认隐藏（0/1:不隐藏/隐藏）
+  ///
+  /// 结果：
+  ///
+  /// * [CompanyInfoMerchant] - 如果为null则返回空的实体
+  ///
+  Future<List<CompanyInfoMerchant>?> getMerchantList(
+      {required String merchantCode, int? hidden}) async {
+    var parameter = <String, String>{'merchantCode': merchantCode};
+    if (hidden != null) {
+      parameter.addAll({'hidden': hidden.toString()});
+    }
+    try {
+      final _result = await ApiClient().getResult<List<CompanyInfoMerchant>>(
+          path: MerchantApi.merchantList, query: parameter);
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getNewsInfo', error: e);
+    }
+  }
+
+/*=======================会员签到功能======================================*/
+  /// 检查该用户是否可在该商家首页签到
+  /// wzj 2021/10/18 11:32
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 用户是否可在该商家首页签到
+  ///
+  Future<bool> signInCheckStatus({required String merchantCode}) async {
+    if (_userController.userInfo.code != null) {
+      var parameter = {
+        'merchantCode': merchantCode,
+        'userCode': _userController.userInfo.code!
+      };
+      try {
+        final _result = await ApiClient().getResult<String>(
+            path: MerchantApi.signInCheckStatus, query: parameter);
+        if (_result.data == '0') {
+          return false;
+        } else {
+          return true;
+        }
+      } on Exception catch (e) {
+        Logger().debug('signInCheckStatus', error: e);
+      }
+    }
+
+    return false;
+  }
+
+  /// 用户在商家首页签到
+  /// wzj 2021/10/18 11:32
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult] - 返回信息msg 判断签到结果
+  ///
+  Future<ApiClientResult?> signIn({required String merchantCode}) async {
+    if (_userController.userInfo.code != null) {
+      try {
+        final _result = await ApiClient().getResult<dynamic>(
+            path: MerchantApi.signIn,
+            query: <String, String>{
+              'merchantCode': merchantCode,
+              'userCode': _userController.userInfo.code!
+            });
+        return _result;
+      } on Exception catch (e) {
+        Logger().debug('signInCheckStatus', error: e);
+      }
+    }
+  }
+
+/*=======================会员签到功能======================================*/
+  /// 企业货源列表
+  /// wzj 2021/10/20 10:23
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [RealSourceInfo] - 如果为null则返回空的实体
+  ///
+  Future<RealSourceInfo> getSourceList(
+      {required String storeCode, String? index, String? limit}) async {
+    try {
+      final _result = await ApiClient().getResult<RealSourceInfo>(
+        path: MerchantApi.sourceList,
+        query: <String, String>{
+          'storeCode': storeCode,
+          'statuses': "[1]",
+          "pageLimit": limit ?? "10",
+          "pageIndex": index ?? "1",
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getSourceList", error: e);
+    }
+    return RealSourceInfo();
+  }
+
+  /// 企业货源列表
+  /// wzj 2021/10/20 10:23
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [EstateList] - 如果为null则返回空的实体
+  ///
+  Future<EstateList> getEstateList(
+      {required String storeCode, String? index, String? limit}) async {
+    try {
+      final _result = await ApiClient().getResult<EstateList>(
+        path: MerchantApi.estateList,
+        query: <String, String>{
+          'storeCode': storeCode,
+          'statuses': "[1]",
+          "pageLimit": limit ?? "5",
+          "pageIndex": index ?? "1",
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getEstateList", error: e);
+    }
+    return EstateList();
   }
 }

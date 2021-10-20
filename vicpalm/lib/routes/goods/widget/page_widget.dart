@@ -73,7 +73,7 @@ class PageWidget extends StatelessWidget {
   Color? leadingColor;
 
   /// 右侧操作按钮
-  List<Widget>? action;
+  List<Widget>? action = [];
 
   /// 状态栏文字颜色 light,dark;
   Brightness? brightness;
@@ -105,6 +105,12 @@ class PageWidget extends StatelessWidget {
   /// 按钮动画
   FloatingActionButtonAnimator? floatingActionButtonAnimator;
 
+  // @override
+  // StatelessElement createElement() {
+  //   action!.add(Container(width: 12));
+  //   return super.createElement();
+  // }
+
   @override
   Widget build(BuildContext context) {
     mContext = context;
@@ -113,7 +119,7 @@ class PageWidget extends StatelessWidget {
       onWillPop: willPop,
       child: Scaffold(
         backgroundColor: backgroundColor ?? DSColors.color_F8,
-        // resizeToAvoidBottomInset: resizeToAvoidBottomInset ?? false,
+        resizeToAvoidBottomInset: resizeToAvoidBottomInset,
         appBar: appBar ?? getAppBar(context),
         body: GestureDetector(
           onTap: () {
@@ -134,6 +140,11 @@ class PageWidget extends StatelessWidget {
     if (!(showAppBar ?? true)) {
       return null;
     }
+
+    List<Widget> temp = [];
+    temp.addAll(action ?? []);
+    temp.add(Container(width: 12));
+
     return AppBar(
       elevation: elevation,
       automaticallyImplyLeading: showLeading,
@@ -156,10 +167,7 @@ class PageWidget extends StatelessWidget {
       leadingWidth: leadingWidth,
       leading: leading,
       iconTheme: IconThemeData(color: leadingColor),
-      actions: action ?? []
-        ..add(Container(
-          width: 12,
-        )),
+      actions: temp,
     );
   }
 

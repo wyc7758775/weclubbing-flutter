@@ -11,9 +11,13 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+
 @GetXRouteGetPage(
     name: SettingPageKeys.authenticationCenter, binding: AuthenticCenterBinding)
 class AuthenticationCenterPage extends GetView<dynamic> with SignService {
+
+
+
   /// 设置控制器
   final _authenticCenterController = Get.find<AuthenticCenterController>();
 
@@ -52,7 +56,9 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService {
       }
 
     } else if (index == 1) {
+
       Get.toNamed<dynamic>(SettingPageKeys.realNameAc,arguments: _authenticCenterController.personalRealNameAcEntity.value);
+
     } else if (index == 2) {
       Get.toNamed<dynamic>(SettingPageKeys.wechatAc);
     } else if (index == 3) {
@@ -118,6 +124,7 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService {
                     if (index == list.length - 1 && list.length < 100) {
                       _getMoreData(index);
                     }
+
 
                     return
                       Obx((){return
@@ -242,6 +249,7 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService {
                                 ],
                               ),
                             ),
+
                           ),
                         );
                       });

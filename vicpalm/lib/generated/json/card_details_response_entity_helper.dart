@@ -252,6 +252,15 @@ cardInfoResponseDataFromJson(CardInfoResponseData data, Map<String, dynamic> jso
 	if (json['mainMerchantCode'] != null) {
 		data.mainMerchantCode = json['mainMerchantCode'].toString();
 	}
+	if (json['clerkSourceType'] != null) {
+		data.clerkSourceType = json['clerkSourceType'].toString();
+	}
+	if (json['voiceLength'] != null) {
+		data.voiceLength = json['voiceLength'].toString();
+	}
+	if (json['blessing'] != null) {
+		data.blessing = json['blessing'].toString();
+	}
 	if (json['oldDeptkey'] != null) {
 		data.oldDeptkey = json['oldDeptkey'];
 	}
@@ -354,6 +363,9 @@ Map<String, dynamic> cardInfoResponseDataToJson(CardInfoResponseData entity) {
 	data['entryTime'] = entity.entryTime;
 	data['branchCount'] = entity.branchCount;
 	data['mainMerchantCode'] = entity.mainMerchantCode;
+	data['clerkSourceType'] = entity.clerkSourceType;
+	data['voiceLength'] = entity.voiceLength;
+	data['blessing'] = entity.blessing;
 	data['oldDeptkey'] = entity.oldDeptkey;
 	data['oldDeptValue'] = entity.oldDeptValue;
 	data['oldWorkStateKey'] = entity.oldWorkStateKey;

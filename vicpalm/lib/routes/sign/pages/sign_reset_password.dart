@@ -10,6 +10,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_reset_password_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+
 /// 重置密码页面
 @GetXRouteGetPage(
     name: SignPageKeys.signResetPassword, binding: SignResetPasswordBinding)

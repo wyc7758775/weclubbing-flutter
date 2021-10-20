@@ -2,6 +2,7 @@
 dependencies:
   cached_network_image: ^3.0.0
   collection: ^1.15.0
+  connectivity_plus: ^1.1.0
   extended_image: ^4.1.0
   flustars: ^2.0.1
   flutter:
@@ -27,6 +28,7 @@ environment:
 flutter:
   assets:
     - assets/fonts/
+    - assets/images/
   fonts:
     - family: vantIcon
       fonts:

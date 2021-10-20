@@ -25,6 +25,9 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/record_list_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: MemberCardManagerKeys.recordListPage, binding: RecordListPageBinding)
 class RecordListPage extends GetView<dynamic>
@@ -271,16 +274,21 @@ class RecordListPage extends GetView<dynamic>
                 // physics: const NeverScrollableScrollPhysics(),
                 slivers: <Widget>[
                   for (int i = 0;
-                      i < ((dic["title"] as String) == "预充值"?_recordListController.balanceRecordList.length:_recordListController.recordList.length);
+                      i <
+                          ((dic["title"] as String) == "预充值"
+                              ? _recordListController.balanceRecordList.length
+                              : _recordListController.recordList.length);
                       i++)
                     SliverToBoxAdapter(
                       child: Container(
                         height: (i > 0 ||
                                 (i == 0 && (dic["title"] as String) == "预充值"))
                             ? (36 +
-                                (_recordListController.balanceRecordList.length > 0
-                                    ? _recordListController
-                                            .balanceRecordList[i].value!.length *
+                                (_recordListController
+                                            .balanceRecordList.length >
+                                        0
+                                    ? _recordListController.balanceRecordList[i]
+                                            .value!.length *
                                         57
                                     : 0))
                             : (_recordListController.recordList.length > 0
@@ -341,8 +349,7 @@ class RecordListPage extends GetView<dynamic>
                                                       child: Row(
                                                         children: [
                                                           DSText(
-                                                            data:
-                                                            _recordListController
+                                                            data: _recordListController
                                                                         .recordList
                                                                         .length >
                                                                     0
@@ -402,17 +409,21 @@ class RecordListPage extends GetView<dynamic>
                               child: ListView.separated(
                                   physics: const NeverScrollableScrollPhysics(),
                                   // padding: const EdgeInsets.only(left: 12, right: 12,top: 10),
-                                  itemCount:
-                                  ((dic["title"] as String) == "预充值"?(_recordListController.balanceRecordList.length >
-                                      0
-                                      ? _recordListController
-                                      .balanceRecordList[i].value!.length
-                                      : 0):(_recordListController.recordList.length >
-                                      0
-                                      ? _recordListController
-                                      .recordList[i].value!.length
-                                      : 0))
-                                      ,
+                                  itemCount: ((dic["title"] as String) == "预充值"
+                                      ? (_recordListController
+                                                  .balanceRecordList.length >
+                                              0
+                                          ? _recordListController
+                                              .balanceRecordList[i]
+                                              .value!
+                                              .length
+                                          : 0)
+                                      : (_recordListController
+                                                  .recordList.length >
+                                              0
+                                          ? _recordListController
+                                              .recordList[i].value!.length
+                                          : 0)),
                                   separatorBuilder: (context, index) {
                                     return Container(
                                       // color: const Color(0xfff5f5f5),
@@ -454,30 +465,25 @@ class RecordListPage extends GetView<dynamic>
   }
 
   void getDataFromService() {
-
-    (dic["title"] as String) == "预充值"?
-    _recordListController.getMerchantMemberBalanceAction(
-        userCode: "180713115022",//userInfo.code.toString(),
-        merchantCode: "6",//userInfo.merchantCode.toString(),
-        index: pageIndex,
-        limit: 20):
-    _recordListController.getRecordListAction(
-        userCode: "180713115022",//userInfo.code.toString(),
-        index: pageIndex,
-        limit: 20,
-        storeCode: "6",
-        //(dic["storeCode"] as String),
-        type: (dic["title"] as String) == "积分" ? "integral" : "growth",
-        //"growth",//integral
-        operation: "add",
-        requestType: "client",
-        startTime: "2021-01-01",
-        endTime: "2021-09-02");
-
+    (dic["title"] as String) == "预充值"
+        ? _recordListController.getMerchantMemberBalanceAction(
+            userCode: "180713115022", //userInfo.code.toString(),
+            merchantCode: "6", //userInfo.merchantCode.toString(),
+            index: pageIndex,
+            limit: 20)
+        : _recordListController.getRecordListAction(
+            userCode: "180713115022", //userInfo.code.toString(),
+            index: pageIndex,
+            limit: 20,
+            storeCode: "6",
+            //(dic["storeCode"] as String),
+            type: (dic["title"] as String) == "积分" ? "integral" : "growth",
+            //"growth",//integral
+            operation: "add",
+            requestType: "client",
+            startTime: "2021-01-01",
+            endTime: "2021-09-02");
   }
-
-
-
 
   List<Widget> layoutItemList(BuildContext context) {
     List<Widget> l = [];
@@ -526,9 +532,11 @@ class RecordListPage extends GetView<dynamic>
           index: index,
           model: ((dic["title"] as String) == "预充值"
               ? (_recordListController.balanceRecordList.length >= section &&
-                      _recordListController.balanceRecordList[section].value!.length >
+                      _recordListController
+                              .balanceRecordList[section].value!.length >
                           0
-                  ? _recordListController.balanceRecordList[section].value![index]
+                  ? _recordListController
+                      .balanceRecordList[section].value![index]
                   : BalanceRecordListListValue())
               : (_recordListController.recordList.length >= section &&
                       _recordListController.recordList[section].value!.length >

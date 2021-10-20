@@ -75,17 +75,17 @@ class ShoppingPanelController extends GetxController with CardService {
       return;
     }
 
-    if (index == "1") {
-      _cardMallGoodsList.clear();
-    }
-
     try {
       final result = await getCardMallGoodsList(
         storeCode: storeCode,
         page: index.toString(),
+        loading: false,
       );
+      if (index == "1") {
+        _cardMallGoodsList.clear();
+      }
 
-      if (result != null && result.xList?.length != 0) {
+      if (result != null && (result.xList ?? []).isNotEmpty) {
         _cardMallGoodsList.addAll(result.xList!);
       }
 

@@ -1,0 +1,414 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+
+import '../image/image.dart';
+import '../loading/loading.dart';
+import '../refresher/refresher.dart';
+
+part 'common.dart';
+
+part 'loader_controller.dart';
+
+part 'sliver_widget.dart';
+
+part 'widget.dart';
+
+/// 默认刷新头部
+final _defaultHeader = DSRefresherClassicalHeader(
+  refreshText: '下拉刷新',
+  refreshReadyText: '释放立即刷新',
+  refreshingText: '刷新中...',
+  refreshedText: '刷新完成',
+  refreshFailedText: '刷新失败',
+  noMoreText: '没有更多了',
+  infoText: '最近更新 %T',
+);
+
+/// 默认加载尾部
+final _defaultFooter = DSRefresherClassicalFooter(
+  loadText: '上拉加载',
+  loadReadyText: '释放立即加载',
+  loadingText: '加载中...',
+  loadedText: '加载完成',
+  loadFailedText: '加载失败',
+  noMoreText: '没有更多了',
+  infoText: '最近更新 %T',
+);
+
+/// 网络状态监听器
+final _connectivity = Connectivity();
+
+/// 数据加载组件
+class DSLoader extends StatefulWidget {
+  /// 数据加载组件
+  ///
+  /// 最小化使用方式
+  /// ```dart
+  /// DSLoader(
+  ///   request: _request,
+  ///   builder: _builder,
+  /// );
+  /// ```
+  ///
+  const DSLoader({
+    Key? key,
+    this.controller,
+    this.request,
+    this.initialEvent,
+    this.autoRequestWhenReconnect = true,
+    this.loadingWidget,
+    this.offlineWidget,
+    this.errorWidget,
+    this.emptyWidget,
+    required this.builder,
+    // this.eventBuilder,
+  })
+      :
+  // assert(builder != null || eventBuilder != null),
+        isRefresher = false,
+        refreshController = null,
+        scrollController = null,
+        physics = null,
+        onRefresh = null,
+        onLoad = null,
+        taskIndependence = true,
+        refresherHeader = null,
+        headerIndex = 0,
+        refresherFooter = null,
+        firstRefresh = true,
+        firstRefreshWidget = null,
+        topBouncing = true,
+        bottomBouncing = true,
+        canRefreshWhenNotDone = false,
+        super(key: key);
+
+  /// 数据加载组件 + 刷新 [DSRefresher]
+  ///
+  /// 最小化使用方式
+  /// ```dart
+  /// DSLoader.withRefresher(
+  ///   request: _request,
+  ///   builder: _builder,
+  /// );
+  /// ```
+  ///
+  const DSLoader.withRefresher({
+    Key? key,
+    this.controller,
+    this.request,
+    this.initialEvent,
+    this.autoRequestWhenReconnect = true,
+    this.loadingWidget,
+    this.offlineWidget,
+    this.errorWidget,
+    this.emptyWidget,
+    required this.builder,
+    // this.eventBuilder,
+
+    /// [DSRefresher]
+    this.isRefresher = true,
+    this.refreshController,
+    this.scrollController,
+    this.physics,
+    this.onRefresh,
+    this.onLoad,
+    this.taskIndependence = true,
+    this.refresherHeader,
+    this.headerIndex = 0,
+    this.refresherFooter,
+    this.firstRefresh = true,
+    this.firstRefreshWidget,
+    this.topBouncing = true,
+    this.bottomBouncing = true,
+    this.canRefreshWhenNotDone = false,
+  }) :
+  // assert(builder != null || eventBuilder != null),
+        super(key: key);
+
+  /// 控制器
+  final DSLoaderController? controller;
+
+  /// 请求
+  final Future<DSLoaderEvent> Function()? request;
+
+  /// 初始事件
+  final DSLoaderEvent? initialEvent;
+
+  /// 网络恢复时，自动请求
+  final bool autoRequestWhenReconnect;
+
+  /// 加载组件
+  final Widget? loadingWidget;
+
+  /// 离线组件
+  final Widget? offlineWidget;
+
+  /// 错误组件
+  final Widget? errorWidget;
+
+  /// 空组件
+  final Widget? emptyWidget;
+
+  /// 成功构建器，即[DSLoaderEvent.done]时构建
+  final WidgetBuilder? builder;
+
+  /// 事件构建器，即自定义[DSLoaderEvent]构建
+  // final Widget Function(BuildContext context, DSLoaderEvent event)?
+  //     eventBuilder;
+
+  /// [DSRefresher]
+  final bool isRefresher;
+
+  /// 刷新控制器 [DSRefresherController] 可不传，直接使用 [listController]
+  final DSRefresherController? refreshController;
+
+  /// 滚动控制器 [ScrollController] 可不传，直接使用 [listController]
+  final ScrollController? scrollController;
+
+  /// 滚动动作 [ScrollPhysics]
+  final ScrollPhysics? physics;
+
+  /// [DSRefresher.onRefresh] 刷新回调(null为不开启刷新)
+  final DSRefresherOnRefreshCallback? onRefresh;
+
+  /// [DSRefresher.onLoad] 加载回调(null为不开启加载)
+  final DSRefresherOnLoadCallback? onLoad;
+
+  /// [DSRefresher.taskIndependence]
+  final bool taskIndependence;
+
+  /// 刷新头部
+  final DSRefresherHeader? refresherHeader;
+
+  /// [DSRefresher.headerIndex]
+  final int headerIndex;
+
+  /// 加载尾部
+  final DSRefresherFooter? refresherFooter;
+
+  /// 首次进入刷新 [DSRefresher.firstRefresh]
+  final bool firstRefresh;
+
+  /// [DSRefresher.firstRefreshWidget]
+  final Widget? firstRefreshWidget;
+
+  /// [DSRefresher.emptyWidget]
+  // final Widget? emptyWidget;
+
+  /// [DSRefresher.topBouncing]
+  final bool topBouncing;
+
+  /// [DSRefresher.bottomBouncing]
+  final bool bottomBouncing;
+
+  /// 是否支持未完成时下拉刷新
+  final bool canRefreshWhenNotDone;
+
+  @override
+  _DSLoaderState createState() => _DSLoaderState();
+}
+
+class _DSLoaderState extends State<DSLoader> {
+  DSLoaderController? _controller;
+
+  ConnectivityResult _connectivityResult = ConnectivityResult.none;
+
+  StreamSubscription<ConnectivityResult>? _connectivitySubscription;
+
+  bool _isInitState = false;
+  bool _isRefreshing = false;
+  bool _isFirstRefreshed = false;
+
+  bool get _isConnectivity => _connectivityResult != ConnectivityResult.none;
+
+  late DSLoaderEvent _lastEvent;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
+      _initState();
+    });
+  }
+
+  @override
+  void didUpdateWidget(DSLoader oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      _dispose();
+      _connectivityResult = ConnectivityResult.none;
+      _reset();
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<DSLoaderEvent>(
+      stream: _controller?.streamEvent,
+      initialData: widget.initialEvent ?? const DSLoaderEvent.initState(),
+      builder: (context, snapshot) {
+        _lastEvent = snapshot.data ??
+            widget.initialEvent ??
+            const DSLoaderEvent.initState();
+        // if (widget.eventBuilder != null) {
+        //   return widget.eventBuilder!(
+        //     context,
+        //     snapshot.hasData ? snapshot.data! : const DSLoaderEvent.error(),
+        //   );
+        // }
+        final _data = snapshot.data ?? _lastEvent;
+        late Widget _widget;
+        bool _done = false;
+        switch (_data.state) {
+          case DSLoaderState.initState:
+          case DSLoaderState.loading:
+            if (_isInitState) {
+              _reset();
+            }
+            _widget = widget.loadingWidget ?? const DSLoaderWidget.loading();
+            break;
+          case DSLoaderState.offline:
+            _widget = widget.offlineWidget ??
+                DSLoaderWidget.offline(onReload: _reset);
+            break;
+          case DSLoaderState.error:
+            _widget = widget.errorWidget ??
+                DSLoaderWidget.error(text: _data.message, onReload: _reset);
+            break;
+          case DSLoaderState.empty:
+            _widget =
+                widget.emptyWidget ?? DSLoaderWidget.empty(onReload: _reset);
+            break;
+          case DSLoaderState.done:
+            _done = true;
+            _widget = widget.builder!(context);
+            break;
+        }
+        if (widget.isRefresher) {
+          if (_done) {
+            return DSRefresher(
+              controller: widget.refreshController,
+              scrollController: widget.scrollController,
+              physics: widget.physics,
+              taskIndependence: widget.taskIndependence,
+              header: widget.refresherHeader ?? _defaultHeader,
+              headerIndex: widget.headerIndex,
+              footer: widget.refresherFooter ?? _defaultFooter,
+              firstRefresh: false,
+              firstRefreshWidget: null,
+              emptyWidget: null,
+              topBouncing: widget.topBouncing,
+              bottomBouncing: widget.bottomBouncing,
+              onRefresh: widget.onRefresh,
+              onLoad: widget.onLoad,
+              child: _widget,
+            );
+          }
+          return DSRefresher.custom(
+            controller: widget.refreshController,
+            // scrollController: widget.scrollController,
+            physics: widget.physics,
+            taskIndependence: widget.taskIndependence,
+            header: widget.canRefreshWhenNotDone
+                ? (widget.refresherHeader ?? _defaultHeader)
+                : null,
+            headerIndex: widget.headerIndex,
+            footer: widget.refresherFooter ?? _defaultFooter,
+            firstRefresh: false,
+            firstRefreshWidget: null,
+            emptyWidget: null,
+            topBouncing: widget.canRefreshWhenNotDone,
+            bottomBouncing: false,
+            onRefresh: widget.canRefreshWhenNotDone ? _refresh : null,
+            onLoad: null,
+            slivers: [
+              _DSLoaderSliverWidget(child: _widget),
+            ],
+          );
+        }
+        return _widget;
+      },
+    );
+  }
+
+  Future<void> _initState() async {
+    if (_isInitState || !mounted) {
+      return;
+    }
+    _controller ??= widget.controller ?? DSLoaderController();
+    await _controller?.loading();
+    ConnectivityResult? _result;
+    try {
+      _result = await _connectivity.checkConnectivity();
+    } catch (e) {
+      debugPrint('checkConnectivity error: $e');
+    }
+    _connectivityResult = _result ?? ConnectivityResult.none;
+    if (!_isConnectivity) {
+      await _controller?.offline();
+    } else {
+      await _request();
+    }
+    _connectivitySubscription ??=
+        _connectivity.onConnectivityChanged.listen((result) async {
+          // 离线时，重新联网自动加载
+          final _shouldReset = widget.autoRequestWhenReconnect &&
+              !_isConnectivity &&
+              _isInitState &&
+              _lastEvent.state == DSLoaderState.offline;
+          _connectivityResult = result;
+          if (_shouldReset) {
+            _reset();
+          }
+        });
+  }
+
+  Future<void> _request() async {
+    if ((!widget.firstRefresh && !_isFirstRefreshed) ||
+        (widget.request == null && widget.controller == null)) {
+      _isFirstRefreshed = true;
+      await _controller?.done();
+      return;
+    }
+    final _event = await widget.request!();
+    if (widget.isRefresher && _isRefreshing) {
+      Future<void>.delayed(const Duration(milliseconds: 1250)).then((_) {
+        _controller?.setEvent(event: _event);
+      });
+    } else {
+      await _controller?.setEvent(event: _event);
+    }
+  }
+
+  Future<void> _refresh() async {
+    _isRefreshing = true;
+    await _reset();
+    _isRefreshing = false;
+  }
+
+  Future<void> _reset() async {
+    _isInitState = false;
+    await _initState();
+    _isInitState = true;
+  }
+
+  void _dispose() {
+    if (widget.controller == null) {
+      _controller?.dispose();
+      _controller = null;
+    }
+    _connectivitySubscription?.cancel();
+    _connectivitySubscription = null;
+  }
+}

@@ -8,23 +8,26 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: SettingPageKeys.payPswSet)
-class PayPswSettingPage  extends GetView<dynamic> {
+class PayPswSettingPage extends GetView<dynamic> {
   const PayPswSettingPage({Key? key}) : super(key: key);
-
-
 
   @override
   Widget build(BuildContext context) {
-    DSDialog.show(titleText: "dfwq",);
+    DSDialog.show(
+      titleText: "dfwq",
+    );
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar:const  DSNavBar(title: Text("设置/重置支付密码",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("设置/重置支付密码",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       // AppBar(
       //   title: Text("设置/重置支付密码",style: TextStyle(
       //     color: Colors.black,//设置字体颜色
@@ -37,6 +40,7 @@ class PayPswSettingPage  extends GetView<dynamic> {
       //   backgroundColor: Colors.white,
       //   centerTitle: true,
       // ),
+
       body:GestureDetector(
         onTap: (){
           FocusManager.instance.primaryFocus!.unfocus();
@@ -105,17 +109,11 @@ class PayPswSettingPage  extends GetView<dynamic> {
                   ))
         ]),
       ),
+
     );
   }
 
-
-  void tapAction(int index,BuildContext context) {
-
+  void tapAction(int index, BuildContext context) {
     print(index);
-
-
   }
-
-
-
 }

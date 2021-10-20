@@ -8,6 +8,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+
 /// 简单播放器属性
 class SimpleVideoProps {
   /// 构造

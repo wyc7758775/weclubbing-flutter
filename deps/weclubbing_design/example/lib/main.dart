@@ -3,12 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:weclubbing_design/controllers/theme_controller.dart';
-
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'router.dart';
 
-void main() {
+Future<void> main() async {
+  try {
+    await MMKVStorage().initInstance();
+  } catch (_) {}
+
   Get.put<ThemeController>(ThemeController());
   runApp(MyApp());
 }

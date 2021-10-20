@@ -60,13 +60,12 @@ class _HomeTabRecommendProductListState
         waterfallFlowCrossAxisCount: 2,
         waterfallFlowMainAxisSpacing: 10,
         waterfallFlowCrossAxisSpacing: 10,
-        firstRefreshWidget: const SizedBox.shrink(),
         dataToJson: (item) => item.toJson(),
         dataFromJson: (item) => GetRecommendProductListItem().fromJson(item),
         requestNetworkData: _controller.getRecommendProductListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
-        footer: DSRefresherClassicalFooter(
+        refresherFooter: DSRefresherClassicalFooter(
           padding: EdgeInsets.only(bottom: _safe + 88),
         ),
       ),

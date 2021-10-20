@@ -15,6 +15,9 @@ import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:fluwx/fluwx.dart' as fluwx;
 
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(name: SettingPageKeys.wechatAc, binding: WechatACBinding)
 class WechatACPage extends StatelessWidget with UserService , SignService{
@@ -125,12 +128,14 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
               width: MediaQuery.of(context).size.width - 32,
               height: 40,
               child: ElevatedButton(
+
                 onPressed: () {
                   model!=null&&(model as PersonalAcEntity).status==2?_wechatACController.unBingdingAction(code: "",block: (dynamic v){}):
                   _wechatACController.action();
                 },
 
                 // =>
+
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(Colors.blue),
                   //背景颜色

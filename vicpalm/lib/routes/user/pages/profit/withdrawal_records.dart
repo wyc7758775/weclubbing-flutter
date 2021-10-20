@@ -13,6 +13,9 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:get/get.dart';
 // import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 提现记录
 @GetXRouteGetPage(name: UserPageKeys.withdrawalRecords, binding: ProfitBinding)
 // ignore: must_be_immutable

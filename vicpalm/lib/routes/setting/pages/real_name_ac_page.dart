@@ -16,6 +16,9 @@ import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: SettingPageKeys.realNameAc, binding: RealnameACBinding)
 class RealNameACPage extends GetView<dynamic> {
   /// 设置控制器

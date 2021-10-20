@@ -1,10 +1,37 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../refresher.dart';
+
+/// 回弹设置
+class DSRefresherBouncingSettings {
+  ///
+  bool top;
+
+  ///
+  bool bottom;
+
+  ///
+  DSRefresherBouncingSettings({
+    this.top = true,
+    this.bottom = true,
+  });
+
+  ///
+  DSRefresherBouncingSettings copy({
+    bool? top,
+    bool? bottom,
+  }) {
+    return DSRefresherBouncingSettings(
+      top: top ?? this.top,
+      bottom: bottom ?? this.bottom,
+    );
+  }
+}
 
 /// 滚动形式
 class DSRefresherPhysics extends ScrollPhysics {
@@ -181,30 +208,4 @@ class DSRefresherPhysics extends ScrollPhysics {
   // from the natural motion of lifting the finger after a scroll.
   @override
   double get dragStartDistanceMotionThreshold => 3.5;
-}
-
-/// 回弹设置
-class DSRefresherBouncingSettings {
-  ///
-  bool top;
-
-  ///
-  bool bottom;
-
-  ///
-  DSRefresherBouncingSettings({
-    this.top = true,
-    this.bottom = true,
-  });
-
-  ///
-  DSRefresherBouncingSettings copy({
-    bool? top,
-    bool? bottom,
-  }) {
-    return DSRefresherBouncingSettings(
-      top: top ?? this.top,
-      bottom: bottom ?? this.bottom,
-    );
-  }
 }

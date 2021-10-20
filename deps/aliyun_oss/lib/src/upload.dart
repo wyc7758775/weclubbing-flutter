@@ -15,7 +15,7 @@ class AliyunOssUpload {
 
   /// 通道实例
   static const MethodChannel _channel =
-  MethodChannel('$_channelPrefix/upload', JSONMethodCodec());
+      MethodChannel('$_channelPrefix/upload', JSONMethodCodec());
 
   /// 单例
   static AliyunOssUpload? _singleton;
@@ -25,6 +25,9 @@ class AliyunOssUpload {
     _singleton ??= AliyunOssUpload._();
     return _singleton!;
   }
+
+  /// 任务栈
+  Map<String, AliyunListener> taskMap = <String, AliyunListener>{};
 
   /// 连接监听集合
   final _uploadListeners = <AliyunOssUploadListener>[];
@@ -36,7 +39,13 @@ class AliyunOssUpload {
   AliyunOssUpload._() {
     Future<void> _aliyunOssUploadCall(MethodCall call) async {
       final argMap =
-      (call.arguments ?? <String, dynamic>{}) as Map<String, dynamic>;
+          (call.arguments ?? <String, dynamic>{}) as Map<String, dynamic>;
+
+      analysisResult(
+        call: call,
+        result: argMap,
+      );
+
       if (call.method == AliyunOssMethod.onUploading) {
         return _onUploading(argMap);
       } else if (call.method == AliyunOssMethod.onUploadSuccess) {
@@ -115,7 +124,7 @@ class AliyunOssUpload {
     AliyunOssError.hasErrorFromResult(_result);
     final _data = AliyunOssBaseResponse.fromJson(
         _result?[AliyunOssMethod.abortMultipartUpload]
-        as Map<String, dynamic>?);
+            as Map<String, dynamic>?);
     return _data.uploadId;
   }
 
@@ -167,7 +176,7 @@ class AliyunOssUpload {
   /// 上传成功回调
   void _onUploadSuccess(Map<String, dynamic>? map) {
     final _result =
-    map?[AliyunOssMethod.onUploadSuccess] as Map<String, dynamic>?;
+        map?[AliyunOssMethod.onUploadSuccess] as Map<String, dynamic>?;
     if (_result != null) {
       final _data = AliyunOssOnUploadedResponse.fromJson(_result);
       AliyunOssLog.v('AliyunOssUpload onUploadSuccess: ${_data.toString()}');
@@ -180,7 +189,7 @@ class AliyunOssUpload {
   /// 上传失败回调
   void _onUploadError(Map<String, dynamic>? map) {
     final _result =
-    map?[AliyunOssMethod.onUploadError] as Map<String, dynamic>?;
+        map?[AliyunOssMethod.onUploadError] as Map<String, dynamic>?;
     if (_result != null) {
       final _data = AliyunOssError.fromJson(_result);
       AliyunOssLog.v('AliyunOssUpload onUploadError: ${_data.toString()}');
@@ -193,7 +202,7 @@ class AliyunOssUpload {
   /// 分片上传中回调
   void _onMultipartUploading(Map<String, dynamic>? map) {
     final _result =
-    map?[AliyunOssMethod.onMultipartUploading] as Map<String, dynamic>?;
+        map?[AliyunOssMethod.onMultipartUploading] as Map<String, dynamic>?;
     if (_result != null) {
       final _data = AliyunOssOnMultipartUploadingResponse.fromJson(_result);
       AliyunOssLog.v(
@@ -207,7 +216,7 @@ class AliyunOssUpload {
   /// 分片上传成功回调
   void _onMultipartUploadSuccess(Map<String, dynamic>? map) {
     final _result =
-    map?[AliyunOssMethod.onUploadSuccess] as Map<String, dynamic>?;
+        map?[AliyunOssMethod.onUploadSuccess] as Map<String, dynamic>?;
     if (_result != null) {
       final _data = AliyunOssOnMultipartUploadedResponse.fromJson(_result);
       AliyunOssLog.v(
@@ -221,7 +230,7 @@ class AliyunOssUpload {
   /// 分片上传失败回调
   void _onMultipartUploadError(Map<String, dynamic>? map) {
     final _result =
-    map?[AliyunOssMethod.onMultipartUploadError] as Map<String, dynamic>?;
+        map?[AliyunOssMethod.onMultipartUploadError] as Map<String, dynamic>?;
     if (_result != null) {
       final _data = AliyunOssError.fromJson(_result);
       AliyunOssLog.v(
@@ -231,4 +240,60 @@ class AliyunOssUpload {
       }
     }
   }
+
+  /// 解析数据返回
+  void analysisResult(
+      {required MethodCall call, required Map<String, dynamic> result}) {
+    final temp = result[call.method];
+
+    final uploadId = temp["uploadId"].toString();
+
+    if (uploadId == null) {
+      return;
+    }
+
+    if (call.method == AliyunOssMethod.onUploading) {
+      final _data = AliyunOssOnUploadingResponse.fromJson(temp);
+      taskMap[uploadId]!
+          .onProgress(_data.uploadId,_data.totalByteSent, _data.totalBytesExpectedToSend);
+    } else if (call.method == AliyunOssMethod.onUploadSuccess) {
+      final _data = AliyunOssOnUploadedResponse.fromJson(temp);
+      taskMap[uploadId]!.onSuccess(_data.uploadId,_data.remoteUrl ?? "", _data.objectKey);
+    } else if (call.method == AliyunOssMethod.onUploadError) {
+      final _data = AliyunOssError.fromJson(temp);
+      taskMap[uploadId]!.onError(_data.uploadId??"",_data.toString());
+    } else if (call.method == AliyunOssMethod.onMultipartUploading) {
+      final _data = AliyunOssOnMultipartUploadingResponse.fromJson(temp);
+      taskMap[uploadId]!
+          .onProgress(_data.uploadId,_data.totalByteSent, _data.totalBytesExpectedToSend);
+    } else if (call.method == AliyunOssMethod.onMultipartUploadSuccess) {
+      final _data = AliyunOssOnMultipartUploadedResponse.fromJson(temp);
+      taskMap[uploadId]!.onSuccess(_data.uploadId,_data.remoteUrl ?? "", _data.objectKey);
+    } else if (call.method == AliyunOssMethod.onMultipartUploadError) {
+      final _data = AliyunOssError.fromJson(temp);
+      taskMap[uploadId]!.onError(_data.uploadId??"",_data.toString());
+    }
+  }
+}
+
+/// 上传回调
+class AliyunListener {
+  /// 创建
+  Function(String uploadId) onCreate;
+
+  /// 成功
+  Function(String uploadId,String url, String objectKey) onSuccess;
+
+  /// 失败
+  Function(String uploadId,String error) onError;
+
+  /// 进度
+  Function(String uploadId,int done, int total) onProgress;
+
+  ///
+  AliyunListener(
+      {required this.onCreate,
+      required this.onSuccess,
+      required this.onError,
+      required this.onProgress});
 }

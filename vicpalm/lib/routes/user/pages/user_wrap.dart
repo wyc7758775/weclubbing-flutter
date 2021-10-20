@@ -3,18 +3,16 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import './user_wrap_switch_merchant.dart';
-
 // ignore: directives_ordering
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
@@ -33,6 +31,7 @@ class _UserWrapState extends State<UserWrap> {
   final _userController = Get.put(UserController());
 
   final _userGripController = Get.put(UserGripController());
+  final _userInfo = UserController();
 
   @override
   void initState() {
@@ -103,6 +102,7 @@ class _UserWrapState extends State<UserWrap> {
           _buildMyIncome(),
           _buildMyOrder(),
           _buildSprese(),
+
           _buildBranchManage(),
           _buildSwitchMerchant(), // 切换企业
           _buildMemberManage(),
@@ -115,6 +115,7 @@ class _UserWrapState extends State<UserWrap> {
         children: [
           _buildMyIncome(),
           _buildSprese(),
+          _buildPromoter(myPromoter: _userInfo.userInfo.myPromoter), //成为推广人
           _buildAccessibility(),
           _buildCheckInBtn(),
           _buildFooter()
@@ -273,6 +274,9 @@ class _UserWrapState extends State<UserWrap> {
         subName: '进入主页',
         isShowBottomBorder: false,
         children: _userGripController.getIconInMyStore(),
+        handlePressSubName: () {
+          _userController.userInfo;
+        },
       ),
       Container(
         height: 1,
@@ -543,5 +547,31 @@ class _UserWrapState extends State<UserWrap> {
         (_userController.settlementEntity.outstandingOrdersIncome ?? 0);
     final double watting = pending.toDouble();
     return Util.unitConvert(watting / 100);
+  }
+
+  Widget _buildPromoter({required bool? myPromoter}) {
+    if (myPromoter != null && myPromoter) {
+      return TextButton(
+        onPressed: () {
+          Get.toNamed<dynamic>(UserPageKeys.promoter);
+        },
+        child: Container(
+          margin: const EdgeInsets.only(top: 10),
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            color: Colors.blue,
+          ),
+          height: 90,
+          width: 340,
+          child: DSImage.asset(
+            'assets/images/becomepromoter.png',
+            height: 100,
+            fit: BoxFit.cover,
+          ),
+        ),
+      );
+    } else {
+      return Container();
+    }
   }
 }

@@ -18,6 +18,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage,binding: BusinessTeamProductListBindings)

@@ -366,15 +366,6 @@ merchantInfoResponseDataFromJson(MerchantInfoResponseData data, Map<String, dyna
 	if (json['merchantCityIdSrc'] != null) {
 		data.merchantCityIdSrc = json['merchantCityIdSrc'].toString();
 	}
-	if (json['services'] != null) {
-		data.services = (json['services'] as List).map((v) => MerchantInfoResponseDataServices().fromJson(v)).toList();
-	}
-	if (json['checkProducts'] != null) {
-		data.checkProducts = (json['checkProducts'] as List).map((v) => MerchantInfoResponseDataCheckProducts().fromJson(v)).toList();
-	}
-	if (json['products'] != null) {
-		data.products = (json['products'] as List).map((v) => MerchantInfoResponseDataProducts().fromJson(v)).toList();
-	}
 	if (json['dataStatus'] != null) {
 		data.dataStatus = json['dataStatus'] is String
 				? int.tryParse(json['dataStatus'])
@@ -508,9 +499,6 @@ Map<String, dynamic> merchantInfoResponseDataToJson(MerchantInfoResponseData ent
 	data['lngSrc'] = entity.lngSrc;
 	data['latSrc'] = entity.latSrc;
 	data['merchantCityIdSrc'] = entity.merchantCityIdSrc;
-	data['services'] =  entity.services?.map((v) => v.toJson())?.toList();
-	data['checkProducts'] =  entity.checkProducts?.map((v) => v.toJson())?.toList();
-	data['products'] =  entity.products?.map((v) => v.toJson())?.toList();
 	data['dataStatus'] = entity.dataStatus;
 	data['natureName'] = entity.natureName;
 	data['statusName'] = entity.statusName;

@@ -86,10 +86,10 @@ class FerightEbtityListNotlogisticAreaList
   String? logistictempCode;
   String? provinceCode;
   String? provinceName;
-  // dynamic? proBasicNum;
-  // dynamic? basicPrice;
-  // dynamic? increaseNum;
-  // dynamic? increasePrice;
+  int? proBasicNum;
+  int? basicPrice;
+  int? increaseNum;
+  int? increasePrice;
   int? areaType;
   int? isArrival;
   int? freePostageNum;

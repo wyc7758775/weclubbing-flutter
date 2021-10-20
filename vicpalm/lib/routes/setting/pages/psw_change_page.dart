@@ -12,22 +12,26 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.pswChange,binding: PswChangePageBinding)
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/psw_change_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
+@GetXRouteGetPage(
+    name: SettingPageKeys.pswChange, binding: PswChangePageBinding)
 class PswChangePage extends GetView<dynamic> {
   // const PswChangePage({Key? key}) : super(key: key);
   final _pswChangeController = Get.find<PswChangeController>();
-  static const list = ['原登录密码','新登录密码','确认密码','修改密码'];
+  static const list = ['原登录密码', '新登录密码', '确认密码', '修改密码'];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
-      appBar:
-       DSNavBar(title: const Text("修改密码",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily//设置字体大小ß
-          )),
+      appBar: DSNavBar(
+        title: const Text("修改密码",
+            style: TextStyle(
+                color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                fontSize: CustomTheme.fontSize18,
+                fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                )),
         actions: <Widget>[
           InkWell(
             onTap: () {
@@ -76,6 +80,7 @@ class PswChangePage extends GetView<dynamic> {
       //   centerTitle: true,
       // ),
       body:
+
       // Center(
       //   child:
       GestureDetector(
@@ -265,21 +270,15 @@ class PswChangePage extends GetView<dynamic> {
             // })
           ],
         ),
+
       ),
       // ),
     );
   }
 
-  void _getMoreData(int index) {
+  void _getMoreData(int index) {}
 
-  }
-
-  void tapAction(int index,BuildContext context) {
-
+  void tapAction(int index, BuildContext context) {
     print(index);
-
-
-
   }
-
 }

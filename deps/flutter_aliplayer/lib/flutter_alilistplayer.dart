@@ -5,7 +5,7 @@ import 'flutter_aliplayer.dart';
 export 'flutter_aliplayer.dart';
 
 class FlutterAliListPlayer extends FlutterAliplayer {
-  FlutterAliListPlayer.init(String id) : super.init(id);
+  FlutterAliListPlayer.init({String? id}) : super.init(id: id);
 
   @override
   Future<void> create() async {

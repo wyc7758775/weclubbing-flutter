@@ -219,4 +219,8 @@ const List<ExampleModel> examples = [
   //   'TreeSelect 分类选择',
   //   DesignWidgetExamplePageKeys.designWidgetTreeSelectExample,
   // ),
+  ExampleModel(
+    'Loader 数据加载',
+    DesignWidgetExamplePageKeys.designWidgetLoaderExample,
+  ),
 ];

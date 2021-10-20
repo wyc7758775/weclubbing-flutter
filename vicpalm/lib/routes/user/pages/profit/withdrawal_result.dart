@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 提现结果
 @GetXRouteGetPage(name: UserPageKeys.withdrawalResult)
 class WithdrawalResult extends StatelessWidget {
