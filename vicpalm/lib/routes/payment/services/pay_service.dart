@@ -70,6 +70,7 @@ mixin PayService {
     try {
       final _result = await ApiClient().postResult<PayResponseData>(
         path: PayApi.productPayUrl,
+        showLoading: true,
         showErrorToast: true,
         query: <String, dynamic>{
           "orderCode": orderCode,
@@ -497,4 +498,43 @@ mixin PayService {
 
   /// 红包支付
   Future<void> redEnvelopePay() async {}
+
+  /// 获取银行短信
+  ///
+  /// * 参数
+  ///
+  /// * [orderCode] 类型: String, 必填, 订单号
+  /// * [orderType] 类型: String, 必填, 订单类型
+  /// * [payerName] 类型: String, 必填, 用户姓名
+  /// * [payerCardNo] 类型: String, 必填, 用户身份证号
+  /// * [payerBankCardNo] 类型: String, 必填, 用户银行卡号
+  /// * [payerMobile] 类型: String, 必填, 银行卡绑定手机号
+  Future<void> getBankSms({
+    required String orderCode,
+    required String orderType,
+    required String payerName,
+    required String payerCardNo,
+    required String payerBankCardNo,
+    required String payerMobile,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<Map>(
+        path: PayApi.upgradePayUrl,
+        query: <String, dynamic>{
+          "orderCode": orderCode,
+          "orderType": orderType,
+          "payerName": payerName,
+          "payerCardNo": payerCardNo,
+          "payerBankCardNo": payerBankCardNo,
+          "payerMobile": payerMobile,
+        },
+      );
+
+      if (_result.isDataValid) {
+        // return _result.data!;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getBankSms', error: e);
+    }
+  }
 }
