@@ -18,6 +18,7 @@ class RealEstateController extends GetxController with RealEstateServices {
 
   /// 初始化控制器
   Future<void> init() async {
-    getMerchantInfo();
+    // getMerchantInfo();
+    // getSourceList(storeCode: _userController.userInfo.merchantCode!);
   }
 }
