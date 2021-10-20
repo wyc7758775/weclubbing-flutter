@@ -1,6 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/services/relai_estate_servoces.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 

@@ -8,7 +8,6 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/picker/picker.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
@@ -35,6 +34,7 @@ class CorporateRanKings extends StatelessWidget {
   ///  请选择省/市/区
   final text = '请选择省/市/区'.obs;
 
+  ///zxh
   CorporateRanKings({Key? key}) : super(key: key);
 
   ///
@@ -53,7 +53,7 @@ class CorporateRanKings extends StatelessWidget {
         child: Stack(
           children: [
             Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                   gradient: LinearGradient(
                       //渐变位置
                       begin: Alignment.bottomRight, //右上
@@ -72,7 +72,7 @@ class CorporateRanKings extends StatelessWidget {
                     width: MediaQuery.of(context).size.width,
                     child: Row(
                       children: [
-                        Container(
+                        SizedBox(
                           //   color: Colors.amberAccent,
                           height: 50,
                           width: 50,
@@ -129,32 +129,30 @@ class CorporateRanKings extends StatelessWidget {
                             ),
                           )),
                         ),
-                        Container(
-                          //margin: EdgeInsets.only(left: 0),
-                          // color: Colors.amberAccent,
+                        SizedBox(
                           width: 60,
                           height: 35,
                           child: TextButton(
                             onPressed: () {
-                              if (controller.cityData.isNotEmpty) {
-                                DSPickerCascade.show(
-                                  level: 3,
-                                  textStyle: const TextStyle(fontSize: 10),
-                                  data: controller.cityData,
-                                  defaultIndexes: const [0, 0, 0],
-                                  onConfirm: (code, index) {
-                                    if (code.length == 3) {
-                                      sourceProvinceCode(code[0]);
-                                      sourceCityCode(code[1]);
-                                      sourceAreaCode(code[2]);
-                                    }
-                                    text(
-                                        "${controller.cityData[index[0]].name}-"
-                                        "${controller.cityData[index[0]].children![index[1]].name}-"
-                                        "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
-                                  },
-                                );
-                              }
+                              // if (controller.cityData.isNotEmpty) {
+                              //   DSPickerCascade.show(
+                              //     level: 3,
+                              //     textStyle: const TextStyle(fontSize: 10),
+                              //     data: controller.cityData,
+                              //     defaultIndexes: const [0, 0, 0],
+                              //     onConfirm: (code, index) {
+                              //       if (code.length == 3) {
+                              //         sourceProvinceCode(code[0]);
+                              //         sourceCityCode(code[1]);
+                              //         sourceAreaCode(code[2]);
+                              //       }
+                              //       text(
+                              //           "${controller.cityData[index[0]].name}-"
+                              //           "${controller.cityData[index[0]].children![index[1]].name}-"
+                              //           "${controller.cityData[index[0]].children![index[1]].children![index[2]].name}");
+                              //     },
+                              //   );
+                              // }
                             },
                             child: const Text(
                               "南宁▼",
@@ -214,7 +212,7 @@ class CorporateRanKings extends StatelessWidget {
                                     child: Stack(
                                       children: [
                                         Image.network(item.headimg.toString()),
-                                        Rank(index),
+                                        rank(index),
                                       ],
                                     ),
                                   ),
@@ -236,7 +234,7 @@ class CorporateRanKings extends StatelessWidget {
                                             //mainAxisSize: MainAxisSize.min,
                                             children: [
                                               Flexible(
-                                                child: Container(
+                                                child: SizedBox(
                                                   height: 20,
                                                   child: Text(
                                                     "${item.name}",
@@ -417,14 +415,12 @@ class CorporateRanKings extends StatelessWidget {
 
     if (data != null) {
       dataList.addAll(data);
-      print(dataList[1].name);
-      print(dataList.length);
     }
   }
 }
 
 ///企业排名
-Widget Rank(int a) {
+Widget rank(int a) {
   if (a < 3) {
     return Padding(
         padding: const EdgeInsets.fromLTRB(0, 0, 40, 60),
@@ -463,7 +459,6 @@ Widget Rank(int a) {
                 )),
           ),
         ));
-    ;
   } else {
     return Padding(
         padding: const EdgeInsets.fromLTRB(0, 0, 35, 60),

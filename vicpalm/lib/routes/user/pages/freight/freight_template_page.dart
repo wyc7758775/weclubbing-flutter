@@ -81,6 +81,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                   itemCount: dataList.length,
                   itemBuilder: (BuildContext context, int index) {
                     final item = dataList[index];
+                    //print(item.code);
                     final arr =
                         item.freeShippAreaList!.map((i) => i.provinceName);
                     var str = '';
@@ -119,7 +120,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                   padding:
                                       const EdgeInsets.fromLTRB(12, 0, 0, 0),
                                   child: Text(
-                                    "${item.name}",
+                                    "${item.name}${item.code}",
                                     style: const TextStyle(
                                       color: Colors.black87,
                                       fontSize: 14,
@@ -267,10 +268,10 @@ class FreightTemplatePage extends GetView<FreightController> {
                                       onPressed: () async {
                                         bool tag = await Get.toNamed<dynamic>(
                                           UserPageKeys.freightUsage,
-                                          // arguments: {
-                                          //   "name": "复制新建",
-                                          //   "item": item
-                                          // },
+                                          arguments: {
+                                            "code": item.storeCode,
+                                            //   "item": item
+                                          },
                                         ) as bool;
                                         if (tag) {
                                           refresh();

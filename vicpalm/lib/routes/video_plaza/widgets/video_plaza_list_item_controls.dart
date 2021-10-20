@@ -94,13 +94,15 @@ class _VideoPlazaListItemControlsState extends State<VideoPlazaListItemControls>
                 children: <Widget>[
                   Expanded(
                     child: Center(
-                      child: _playerController.isLoading
-                          ? DSLoadingTheme.merge(
-                              data: DSLoadingThemeData(
-                                  loadingColor: widget.color),
-                              child: const DSLoading(),
-                            )
-                          : _buildHitArea(),
+                      child:
+                          // _playerController.isLoading
+                          //     ? DSLoadingTheme.merge(
+                          //         data: DSLoadingThemeData(
+                          //             loadingColor: widget.color),
+                          //         child: const DSLoading(),
+                          //       )
+                          //     :
+                          _buildHitArea(),
                     ),
                   ),
                 ],
@@ -138,9 +140,9 @@ class _VideoPlazaListItemControlsState extends State<VideoPlazaListItemControls>
   }
 
   void _playPause() {
-    if (_playerController.isLoading) {
-      return;
-    }
+    // if (_playerController.isLoading) {
+    //   return;
+    // }
     _pressed = true;
     final isFinished = _playerController.isPlayCompleted &&
         _playerController.position >= _playerController.duration;

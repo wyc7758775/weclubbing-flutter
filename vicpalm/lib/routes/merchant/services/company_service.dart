@@ -12,6 +12,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
@@ -255,6 +258,32 @@ mixin CompanyService {
     return res;
   }
 
+  /// 企业详情
+  /// wzj 2021/10/15 11:36
+  ///
+  /// 参数：
+  ///
+  /// * [code] 类型: [String], 选填企业code 不传就是查自己
+  ///
+  /// 结果：
+  ///
+  /// * [MerchantInfo] - 如果为null则返回空的实体
+  ///
+  Future<MerchantInfo> getMerchantInfo({String? code}) async {
+    try {
+      final _result = await ApiClient().getResult<MerchantInfo>(
+        path: MerchantApi.merchantInfo,
+        query: <String, String>{'merchantCode': code ?? ''},
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantInfo", error: e);
+    }
+    return MerchantInfo();
+  }
+
   /// 动态详情
   /// wzj 2021/10/18 9:42
   ///
@@ -453,5 +482,70 @@ mixin CompanyService {
         Logger().debug('signInCheckStatus', error: e);
       }
     }
+  }
+
+/*=======================会员签到功能======================================*/
+  /// 企业货源列表
+  /// wzj 2021/10/20 10:23
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [RealSourceInfo] - 如果为null则返回空的实体
+  ///
+  Future<RealSourceInfo> getSourceList(
+      {required String storeCode, String? index, String? limit}) async {
+    try {
+      final _result = await ApiClient().getResult<RealSourceInfo>(
+        path: MerchantApi.sourceList,
+        query: <String, String>{
+          'storeCode': storeCode,
+          'statuses': "[1]",
+          "pageLimit": limit ?? "10",
+          "pageIndex": index ?? "1",
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getSourceList", error: e);
+    }
+    return RealSourceInfo();
+  }
+
+  /// 企业货源列表
+  /// wzj 2021/10/20 10:23
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [EstateList] - 如果为null则返回空的实体
+  ///
+  Future<EstateList> getEstateList(
+      {required String storeCode, String? index, String? limit}) async {
+    try {
+      final _result = await ApiClient().getResult<EstateList>(
+        path: MerchantApi.estateList,
+        query: <String, String>{
+          'storeCode': storeCode,
+          'statuses': "[1]",
+          "pageLimit": limit ?? "5",
+          "pageIndex": index ?? "1",
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getEstateList", error: e);
+    }
+    return EstateList();
   }
 }
