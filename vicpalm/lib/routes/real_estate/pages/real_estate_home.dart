@@ -4,12 +4,14 @@ import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/company_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +45,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   final controller = Get.find<CompanyController>();
 
   /// 房地产控制器
-  final reController = Get.lazyPut(() => RealEstateController());
+  final reController = Get.find<RealEstateController>();
 
   /// 滚动头滑动高度
   final offset = 0.0.obs;
@@ -84,6 +86,9 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   /// 项目经纬度
   final lat = 0.0.obs, lng = 0.0.obs;
 
+  /// 项目列表
+  final estateList = <EstateListList>[].obs;
+
   /// 资讯标题key
   final GlobalKey newsKey = GlobalKey();
   final GlobalKey key2 = GlobalKey();
@@ -104,6 +109,8 @@ class _RealEstateHomeState extends State<RealEstateHome> {
       lat(merchantInfo.value.merchant?.lat ?? 0);
       lng(merchantInfo.value.merchant?.lng ?? 0);
     });
+
+    reController.getEstates(storeCode: merchantCode, callBack: estateList);
 
     /// 是否显示签到
     controller
@@ -320,186 +327,198 @@ class _RealEstateHomeState extends State<RealEstateHome> {
             ],
           ),
           Obx(() {
-            List<String> temp = [
-              CardCommon.squareImage,
-              CardCommon.longImage,
-              CardCommon.squareImage,
-              CardCommon.longImage,
-              CardCommon.squareImage,
-              CardCommon.longImage,
-            ];
-
-            return Container(
-              margin: const EdgeInsets.only(top: 13, bottom: 8),
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.end,
-                  children: temp.asMap().keys.map((index) {
-                    return DSTouchable(
-                      onPress: () {
-                        houseProjectIndex(index);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.only(
-                            left: index == 0
-                                ? 0
-                                : houseProjectIndex.value == index
-                                    ? 16
-                                    : 12,
-                            right: index == temp.length - 1
-                                ? 0
-                                : houseProjectIndex.value == index
-                                    ? 16
-                                    : 12),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(
-                              index == houseProjectIndex.value ? 8 : 4),
-                          child: Stack(
-                            alignment: Alignment.bottomCenter,
-                            children: [
-                              Image.network(
-                                temp[index],
-                                width:
-                                    index == houseProjectIndex.value ? 80 : 64,
-                                height:
-                                    index == houseProjectIndex.value ? 60 : 46,
-                                fit: BoxFit.cover,
-                              )
-                            ],
+            final estate = estateList[houseProjectIndex.value];
+            return Column(
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 13, bottom: 8),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.end,
+                      children: estateList.asMap().keys.map((index) {
+                        final item = estateList[index];
+                        final image =
+                            Commons.getGoodsImg(item.fileJson ?? "").isEmpty
+                                ? ""
+                                : Commons.getGoodsImg(item.fileJson ?? "")[0]
+                                    .toString();
+                        return DSTouchable(
+                          onPress: () {
+                            houseProjectIndex(index);
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(
+                                left: index == 0
+                                    ? 0
+                                    : houseProjectIndex.value == index
+                                        ? 16
+                                        : 12,
+                                right: index == estateList.length - 1
+                                    ? 0
+                                    : houseProjectIndex.value == index
+                                        ? 16
+                                        : 12),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                  index == houseProjectIndex.value ? 8 : 4),
+                              child: Stack(
+                                alignment: Alignment.bottomCenter,
+                                children: [
+                                  Image.network(
+                                    image,
+                                    width: index == houseProjectIndex.value
+                                        ? 80
+                                        : 64,
+                                    height: index == houseProjectIndex.value
+                                        ? 60
+                                        : 46,
+                                    fit: BoxFit.cover,
+                                  )
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                        );
+                      }).toList(),
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.only(
+                      left: 16, right: 16, top: 18, bottom: 22),
+                  decoration: BoxDecoration(
+                    color: DSColors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "万安·天健和府",
+                              style: TextStyle(
+                                  color: DSColors.black, fontSize: 14),
+                            ),
+                          )
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: DSColors.primaryColor),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            child: Text(
+                              "首付",
+                              style: TextStyle(
+                                  color: DSColors.white, fontSize: 12),
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Text(
+                            "￥1.08万",
+                            style: TextStyle(color: DSColors.red, fontSize: 16),
+                          ),
+                          Text(
+                            "起",
+                            style:
+                                TextStyle(color: DSColors.black, fontSize: 10),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                              child: Row(
+                            children: [
+                              Text(
+                                "类型",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 12,
+                              ),
+                              Text(
+                                "住宅",
+                                style: TextStyle(
+                                    color: DSColors.black, fontSize: 14),
+                              ),
+                            ],
+                          )),
+                          Expanded(
+                              child: Row(
+                            children: [
+                              Text(
+                                "建筑面积",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 12,
+                              ),
+                              Text(
+                                "117-147㎡",
+                                style: TextStyle(
+                                    color: DSColors.black, fontSize: 14),
+                              ),
+                            ],
+                          ))
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "户型",
+                            style:
+                                TextStyle(color: DSColors.black9, fontSize: 14),
+                          ),
+                          const SizedBox(
+                            width: 12,
+                          ),
+                          Text(
+                            "2/3/4室",
+                            style:
+                                TextStyle(color: DSColors.black, fontSize: 14),
+                          )
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 20,
+                            color: DSColors.black3,
+                          ),
+                          Expanded(
+                              child: Text(
+                            "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1330",
+                            style:
+                                TextStyle(color: DSColors.black, fontSize: 14),
+                          )),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ],
             );
           }),
-          const SizedBox(height: 8),
-          Container(
-            padding:
-                const EdgeInsets.only(left: 16, right: 16, top: 18, bottom: 22),
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        "万安·天健和府",
-                        style: TextStyle(color: DSColors.black, fontSize: 14),
-                      ),
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          color: DSColors.primaryColor),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 3),
-                      child: Text(
-                        "首付",
-                        style: TextStyle(color: DSColors.white, fontSize: 12),
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "￥1.08万",
-                      style: TextStyle(color: DSColors.red, fontSize: 16),
-                    ),
-                    Text(
-                      "起",
-                      style: TextStyle(color: DSColors.black, fontSize: 10),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                        child: Row(
-                      children: [
-                        Text(
-                          "类型",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 14),
-                        ),
-                        const SizedBox(
-                          width: 12,
-                        ),
-                        Text(
-                          "住宅",
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                        ),
-                      ],
-                    )),
-                    Expanded(
-                        child: Row(
-                      children: [
-                        Text(
-                          "建筑面积",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 14),
-                        ),
-                        const SizedBox(
-                          width: 12,
-                        ),
-                        Text(
-                          "117-147㎡",
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                        ),
-                      ],
-                    ))
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Text(
-                      "户型",
-                      style: TextStyle(color: DSColors.black9, fontSize: 14),
-                    ),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Text(
-                      "2/3/4室",
-                      style: TextStyle(color: DSColors.black, fontSize: 14),
-                    )
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.location_on_outlined,
-                      size: 20,
-                      color: DSColors.black3,
-                    ),
-                    Expanded(
-                        child: Text(
-                      "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1330",
-                      style: TextStyle(color: DSColors.black, fontSize: 14),
-                    )),
-                  ],
-                )
-              ],
-            ),
-          ),
         ],
       ),
     );
