@@ -18,13 +18,4 @@ class RealEstateController extends GetxController with RealEstateServices {
 
   /// 初始化控制器
   Future<void> init() async {}
-
-  /// 获取企业详情
-  Future<void> getMerchant(
-      {required String merchantCode, Rx<CompanyInfo>? info}) async {
-    final temp = await getMerchantInfo(code: merchantCode);
-    if (info != null) {
-      info(temp);
-    }
-  }
 }

@@ -1,13 +1,14 @@
 import 'dart:ui';
 
+import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/bindings/real_estate_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/pages/company_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -20,13 +21,14 @@ import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:amap_flutter_base/amap_flutter_base.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/real_estate/bindings/real_estate_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
 
 /// 房产项目主页
 @GetXRouteGetPage(
-    name: RealEstatePageKeys.realEstateHome, binding: RealEstateBinding)
+    name: RealEstatePageKeys.realEstateHome, binding: CompanyBinding)
 class RealEstateHome extends StatefulWidget {
   ///
   const RealEstateHome({Key? key}) : super(key: key);
@@ -37,7 +39,7 @@ class RealEstateHome extends StatefulWidget {
 
 class _RealEstateHomeState extends State<RealEstateHome> {
   ///  控制器
-  final controller = Get.find<RealEstateController>();
+  final controller = Get.find<CompanyController>();
 
   /// 滚动头滑动高度
   final offset = 0.0.obs;
@@ -75,6 +77,9 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   /// 房产项目Code
   late String merchantCode;
 
+  /// 项目经纬度
+  final lat = 0.0.obs, lng = 0.0.obs;
+
   /// 资讯标题key
   final GlobalKey newsKey = GlobalKey();
   final GlobalKey key2 = GlobalKey();
@@ -89,7 +94,29 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
     merchantCode = "664927011885103266"; //Get.arguments.toString();
 
-    controller.getMerchant(merchantCode: merchantCode, info: merchantInfo);
+    controller
+        .getMerchant(merchantCode: merchantCode, info: merchantInfo)
+        .then((value) {
+      lat(merchantInfo.value.merchant?.lat ?? 0);
+      lng(merchantInfo.value.merchant?.lng ?? 0);
+    });
+
+    /// 是否显示签到
+    controller
+        .getMerchantServiceIsVip(merchantCode: merchantCode)
+        .then((value) {
+      showSign(value);
+    });
+
+    /// 是否已签到
+    controller.checkSignInStatus(merchantCode: merchantCode).then((value) {
+      signIn(value);
+    });
+
+    /// 旗下精英数
+    controller.getMerchantElitesCount().then((value) {
+      countParent(value);
+    });
 
     scroll.addListener(() {
       final of = scroll.offset;
@@ -135,13 +162,42 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                   maxHeight: maxHeight),
             ),
             SliverToBoxAdapter(
+              child: Obx(() {
+                if (!showSign.value) {
+                  return Container();
+                }
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: MerchantSignIn(
+                    signIn: signIn,
+                    merchantCode: merchantCode,
+                    companyController: controller,
+                  ),
+                );
+              }),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: MerchantElite(
+                    companyController: controller,
+                    merchantCode: merchantCode,
+                    countParent: countParent),
+              ),
+            ),
+            SliverToBoxAdapter(
               child: getSourceList(),
             ),
             SliverToBoxAdapter(
               child: getHouseProject(),
             ),
             SliverToBoxAdapter(
-              child: getProjectPeriphery(),
+              child: Obx(() {
+                return ProjectPeriphery(
+                  lat: lat.value,
+                  lng: lng.value,
+                );
+              }),
             ),
             SliverToBoxAdapter(
               child: getGoodsList(),
@@ -211,7 +267,29 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     return Container(
       height: 80,
       margin: const EdgeInsets.only(left: 16, right: 16, top: 12),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: const Color(0xffE2F0FF)),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 16,
+            bottom: 12,
+            child: DSTouchable(
+                child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                color: DSColors.primaryColor,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                "我要代理",
+                style: TextStyle(fontSize: 12, color: DSColors.white),
+              ),
+            )),
+          )
+        ],
+      ),
     );
   }
 
@@ -418,157 +496,6 @@ class _RealEstateHomeState extends State<RealEstateHome> {
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  /// 项目周边
-  Widget getProjectPeriphery() {
-    return Container(
-      margin: const EdgeInsets.only(top: 34, left: 16, right: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "项目周边",
-            style: TextStyle(fontSize: 16, color: DSColors.black),
-          ),
-          const SizedBox(
-            height: 12,
-          ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              height: 120,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Container(
-            height: 244,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: DSColors.white,
-            ),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 40,
-                  child: Obx(() {
-                    List<String> temp = ["交通", "餐饮", "学校", "机构"];
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: temp.asMap().keys.map((index) {
-                        return DSTouchable(
-                            onPress: () {
-                              houseProjectPeripheryIndex(index);
-                            },
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.bus_alert_outlined,
-                                        color: index ==
-                                                houseProjectPeripheryIndex.value
-                                            ? DSColors.primaryColor
-                                            : DSColors.black9,
-                                        size: 20,
-                                      ),
-                                      Text(
-                                        temp[index],
-                                        style: TextStyle(
-                                            color: index ==
-                                                    houseProjectPeripheryIndex
-                                                        .value
-                                                ? DSColors.primaryColor
-                                                : DSColors.black9,
-                                            fontSize: 14),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  height: 2,
-                                  width: 20,
-                                  color:
-                                      index == houseProjectPeripheryIndex.value
-                                          ? DSColors.primaryColor
-                                          : null,
-                                )
-                              ],
-                            ));
-                      }).toList(),
-                    );
-                  }),
-                ),
-                Expanded(
-                    child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  removeBottom: true,
-                  child: ListView.builder(
-                    itemCount: 3,
-                    itemBuilder: (BuildContext context, int index) {
-                      return Container(
-                        height: 70,
-                        decoration: BoxDecoration(
-                            border: Border(
-                                bottom: BorderSide(color: DSColors.color_E5))),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "江滨南站",
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.black),
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  "直线距离200m",
-                                  style: TextStyle(
-                                      fontSize: 12, color: DSColors.black9),
-                                ),
-                                const SizedBox(
-                                  width: 25,
-                                ),
-                                Wrap(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 2, horizontal: 3),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: DSColors.primaryColor),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: Text(
-                                        "245路",
-                                        style: TextStyle(
-                                            color: DSColors.primaryColor,
-                                            fontSize: 10),
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            )
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                )),
-              ],
-            ),
-          )
         ],
       ),
     );
@@ -1109,6 +1036,272 @@ class _RealEstateHomeState extends State<RealEstateHome> {
         ),
       );
     });
+  }
+}
+
+/// 项目周边
+class ProjectPeriphery extends StatelessWidget {
+  ///
+  ProjectPeriphery({
+    Key? key,
+    required this.lat,
+    required this.lng,
+  }) : super(key: key);
+
+  /// 项目周边tab索引
+  final houseProjectPeripheryIndex = 0.obs;
+
+  /// 经纬度
+  final double lat, lng;
+
+  /// 交通列表
+  final trafficList = <dynamic>[].obs;
+
+  /// 餐饮列表
+  final restaurantList = <dynamic>[].obs;
+
+  /// 学校列表
+  final schoolList = <dynamic>[].obs;
+
+  /// 机构列表
+  final mechanismList = <dynamic>[].obs;
+
+  /// 地图控制器
+  AMapController? _mapController;
+
+  /// 地图创建回调
+  void onMapCreated(AMapController controller) {
+    _mapController = controller;
+    _mapController!.moveCamera(CameraUpdate.newLatLng(LatLng(lat, lng)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (lat > 0 &&
+        lng > 0 &&
+        trafficList.isEmpty &&
+        restaurantList.isEmpty &&
+        schoolList.isEmpty &&
+        mechanismList.isEmpty) {
+      Get.find<CompanyController>().getProjectMapAround(
+          lat: lat,
+          lng: lng,
+          key: "公交车站|地铁站",
+          type: "公交车站|地铁站",
+          radius: 20000,
+          backList: trafficList);
+      Get.find<CompanyController>().getProjectMapAround(
+          lat: lat,
+          lng: lng,
+          key: "餐饮",
+          radius: 20000,
+          backList: restaurantList);
+      Get.find<CompanyController>().getProjectMapAround(
+          lat: lat, lng: lng, key: "学校", radius: 20000, backList: schoolList);
+      Get.find<CompanyController>().getProjectMapAround(
+          lat: lat,
+          lng: lng,
+          key: "机构",
+          radius: 20000,
+          backList: mechanismList);
+    }
+
+    return Container(
+      margin: const EdgeInsets.only(top: 34, left: 16, right: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "项目周边",
+            style: TextStyle(fontSize: 16, color: DSColors.black),
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              height: 120,
+              child: AMapWidget(
+                apiKey: AppConfig.aMapKey,
+                onMapCreated: onMapCreated,
+                markers: <Marker>{Marker(position: LatLng(lat, lng))},
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 244,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: DSColors.white,
+            ),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 40,
+                  child: Obx(() {
+                    List<String> temp = ["交通", "餐饮", "学校", "机构"];
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: temp.asMap().keys.map((index) {
+                        return DSTouchable(
+                            onPress: () {
+                              houseProjectPeripheryIndex(index);
+                            },
+                            child: Column(
+                              children: [
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.bus_alert_outlined,
+                                        color: index ==
+                                                houseProjectPeripheryIndex.value
+                                            ? DSColors.primaryColor
+                                            : DSColors.black9,
+                                        size: 20,
+                                      ),
+                                      Text(
+                                        temp[index],
+                                        style: TextStyle(
+                                            color: index ==
+                                                    houseProjectPeripheryIndex
+                                                        .value
+                                                ? DSColors.primaryColor
+                                                : DSColors.black9,
+                                            fontSize: 14),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  height: 2,
+                                  width: 20,
+                                  color:
+                                      index == houseProjectPeripheryIndex.value
+                                          ? DSColors.primaryColor
+                                          : null,
+                                )
+                              ],
+                            ));
+                      }).toList(),
+                    );
+                  }),
+                ),
+                Expanded(
+                    child: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  removeBottom: true,
+                  child: Obx(() {
+                    List list = <dynamic>[];
+                    switch (houseProjectPeripheryIndex.value) {
+                      case 0:
+                        list = trafficList;
+                        break;
+                      case 1:
+                        list = restaurantList;
+                        break;
+                      case 2:
+                        list = schoolList;
+                        break;
+                      default:
+                        list = mechanismList;
+                        break;
+                    }
+
+                    return ListView.builder(
+                      itemCount: list.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        Map item = list[index] as Map;
+                        return Container(
+                          decoration: BoxDecoration(
+                              border: Border(
+                                  bottom:
+                                      BorderSide(color: DSColors.color_E5))),
+                          constraints: const BoxConstraints(minHeight: 70),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      item["name"].toString(),
+                                      style: TextStyle(
+                                          fontSize: 14, color: DSColors.black),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 80,
+                                    child: Text(
+                                      "${item["distance"]}m",
+                                      style: TextStyle(
+                                          fontSize: 12, color: DSColors.black9),
+                                      textAlign: TextAlign.end,
+                                    ),
+                                  )
+                                ],
+                              ),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: houseProjectPeripheryIndex.value == 0
+                                        ? Wrap(
+                                            spacing: 6,
+                                            children: item["address"]
+                                                .toString()
+                                                .split(";")
+                                                .map((temp) {
+                                              return Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        vertical: 2,
+                                                        horizontal: 3),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: DSColors
+                                                          .primaryColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(20),
+                                                ),
+                                                child: Text(
+                                                  "$temp路",
+                                                  style: TextStyle(
+                                                      color:
+                                                          DSColors.primaryColor,
+                                                      fontSize: 10),
+                                                ),
+                                              );
+                                            }).toList(),
+                                          )
+                                        : Text(
+                                            item["address"].toString(),
+                                            style: TextStyle(
+                                                fontSize: 12,
+                                                color: DSColors.black9),
+                                          ),
+                                  ),
+                                  const SizedBox(width: 80)
+                                ],
+                              )
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  }),
+                )),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
   }
 }
 

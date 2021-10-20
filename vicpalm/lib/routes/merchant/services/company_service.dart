@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
@@ -269,19 +271,24 @@ mixin CompanyService {
   ///
   /// * [MerchantInfo] - 如果为null则返回空的实体
   ///
-  Future<MerchantInfo> getMerchantInfo({String? code}) async {
+  Future<CompanyInfo> getMerchantInfo({String? code}) async {
     try {
-      final _result = await ApiClient().getResult<MerchantInfo>(
+      final _result = await ApiClient().getResult<CompanyInfo>(
         path: MerchantApi.merchantInfo,
         query: <String, String>{'merchantCode': code ?? ''},
       );
       if (_result.data != null) {
+        if (code != null) {
+          _companyMap.assign(_result.data?.merchant?.code ?? "", _result.data!);
+          cacheCompanyInfoMap();
+        }
+
         return _result.data!;
       }
     } catch (e) {
       Logger().debug("getMerchantInfo", error: e);
     }
-    return MerchantInfo();
+    return CompanyInfo();
   }
 
   /// 动态详情
@@ -547,5 +554,44 @@ mixin CompanyService {
       Logger().debug("getEstateList", error: e);
     }
     return EstateList();
+  }
+
+  /// 获取地图周边信息
+  /// msh 2021/10/20 10:23
+  ///
+  /// 参数：
+  ///
+  /// * [lat，lng] 类型: [double], 必填 经纬度
+  /// * [key] 类型: [String], 必填 搜索关键字
+  /// * [radius] 类型: [int], 必填 搜索范围单位米
+  /// 结果：
+  ///
+  /// * [EstateList] - 如果为null则返回空的实体
+  ///
+  Future<dynamic> getProjectMapAroundService({
+    required double lat,
+    required double lng,
+    required String key,
+    required int radius,
+    String? type,
+  }) async {
+    try {
+      final _result = await ApiClient().get<Map>(
+        "https://restapi.amap.com/v3/place/around",
+        queryParameters: <String, String>{
+          'key': "2386c02744785fd630236d114a53829c",
+          'location': "$lng,$lat",
+          "keywords": key,
+          "types": type ?? "",
+          "radius": radius.toString(),
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!["pois"];
+      }
+    } catch (e) {
+      Logger().debug("getEstateList", error: e);
+    }
+    return null;
   }
 }
