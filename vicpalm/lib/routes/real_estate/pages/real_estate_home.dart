@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/company_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,9 @@ class RealEstateHome extends StatefulWidget {
 class _RealEstateHomeState extends State<RealEstateHome> {
   ///  控制器
   final controller = Get.find<CompanyController>();
+
+  /// 房地产控制器
+  final reController = Get.lazyPut(() => RealEstateController());
 
   /// 滚动头滑动高度
   final offset = 0.0.obs;

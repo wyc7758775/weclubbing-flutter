@@ -524,37 +524,6 @@ mixin CompanyService {
     return RealSourceInfo();
   }
 
-  /// 企业房产项目列表
-  /// wzj 2021/10/20 10:23
-  ///
-  /// 参数：
-  ///
-  /// * [storeCode] 类型: [String], 必填 根节点编号
-  ///
-  /// 结果：
-  ///
-  /// * [EstateList] - 如果为null则返回空的实体
-  ///
-  Future<EstateList> getEstateList(
-      {required String storeCode, String? index, String? limit}) async {
-    try {
-      final _result = await ApiClient().getResult<EstateList>(
-        path: MerchantApi.estateList,
-        query: <String, String>{
-          'storeCode': storeCode,
-          "pageLimit": limit ?? "5",
-          "pageIndex": index ?? "1",
-        },
-      );
-      if (_result.data != null) {
-        return _result.data!;
-      }
-    } catch (e) {
-      Logger().debug("getEstateList", error: e);
-    }
-    return EstateList();
-  }
-
   /// 获取地图周边信息
   /// msh 2021/10/20 10:23
   ///
