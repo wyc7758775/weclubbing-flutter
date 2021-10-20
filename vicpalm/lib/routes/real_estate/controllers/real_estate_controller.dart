@@ -1,9 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/services/relai_estate_servoces.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
 /// 控制器
-class RealEstateController extends GetxController with RealEstateServices {
+class RealEstateController extends GetxController with CompanyService {
   /// 初始化
   RealEstateController();
 
@@ -20,5 +20,6 @@ class RealEstateController extends GetxController with RealEstateServices {
   Future<void> init() async {
     // getMerchantInfo();
     // getSourceList(storeCode: _userController.userInfo.merchantCode!);
+    getEstateList(storeCode: _userController.userInfo.merchantCode!);
   }
 }

@@ -25,6 +25,7 @@ class GetVideoPlazaListResponseData
 // dynamic? searchValue;
 }
 
+///
 class GetVideoPlazaListItem with JsonConvert<GetVideoPlazaListItem> {
   int? id;
   String? createdTime;
