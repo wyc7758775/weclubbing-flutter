@@ -304,9 +304,6 @@ class DSList<ItemType> extends StatefulWidget {
   /// 未加载数量不足时，预加载更多，取值大于等于0，若为0则不加载
   final int triggerLoadNumber;
 
-  /// 是否开启网络检查 [DSLoader.enableCheckConnect]
-  final bool enableCheckConnect;
-
   /// 网络恢复时，自动请求 [DSLoader.autoRequestWhenReconnect]
   final bool autoRequestWhenReconnect;
 
@@ -393,7 +390,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
-    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -486,7 +482,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
-    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -576,7 +571,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
-    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -661,7 +655,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
-    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -818,7 +811,6 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   Widget build(BuildContext context) {
     final _buildWidget = DSLoader.withRefresher(
       request: _request,
-      enableCheckConnect: widget.enableCheckConnect,
       autoRequestWhenReconnect: widget.autoRequestWhenReconnect,
       loadingWidget: widget.loadingWidget,
       offlineWidget: widget.offlineWidget,

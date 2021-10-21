@@ -9,15 +9,6 @@ class MerchantApi {
   /// 企业热度
   static const String merchantHot = '/remote/biz/user/merchant/hot';
 
-  /// 企业货源列表
-  static const String sourceList = '/order/product/page';
-
-  /// 企业房产项目列表
-  static const String estateList = '/order/estate/list';
-
-  ///  资料库-商家全部文件列表
-  static const String allFolder = '/remote/biz/user/folder/all/file/list';
-
   /// 获取企业购买的服务列表
   static const String serviceList =
       '/remote/biz/user/merchant/pay/service/list/merchant';
