@@ -147,4 +147,7 @@ class UserPageKeys {
 
   ///  成为推广人
   static const String promoter = "/promoter";
+
+  ///企业视频列表
+  static const String enterpriseVideoList = "/enterpriseVideoList";
 }

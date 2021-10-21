@@ -1,11 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
@@ -14,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
@@ -191,10 +190,24 @@ mixin CompanyService {
     return false;
   }
 
-  /// 访问企业
-  Future<void> merchantHot(String merchantCode) async {
+  /// 访问企业/企业热度
+  ///
+  /// wzj 2021/10/21 10:03
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [int] - 如果为null则返回空的实体
+  ///
+  Future<int?> merchantHot(String merchantCode) async {
     try {
-      await _companyRepository.merchantHot(merchantCode);
+      final _result = await ApiClient().getResult<int>(
+          path: MerchantApi.merchantHot,
+          query: <String, String>{'merchantCode': merchantCode});
+      return _result.data ?? 0;
     } catch (error, stackTrace) {
       Logger().debug(
         'merchantHot',
@@ -507,7 +520,7 @@ mixin CompanyService {
       {required String storeCode, String? index, String? limit}) async {
     try {
       final _result = await ApiClient().getResult<RealSourceInfo>(
-        path: MerchantApi.sourceList,
+        path: RealEstateApi.sourceList,
         query: <String, String>{
           'storeCode': storeCode,
           'statuses': "[1]",
