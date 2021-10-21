@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/services/relai_estate_servoces.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -44,5 +45,11 @@ class RealEstateController extends GetxController with RealEstateServices {
         callBack.addAll(value.xList ?? []);
       }
     });
+  }
+
+  /// 获取楼市资料
+  Future<List<EstateFolds>> getProjectDocument(
+      {required String merchantCode}) async {
+    return await getFolderAppDir(merchantCode: merchantCode);
   }
 }

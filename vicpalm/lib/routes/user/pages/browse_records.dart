@@ -105,7 +105,7 @@ class _BrowseRecordsState extends State<BrowseRecords>
                   removeTop: true,
                   removeBottom: true,
                   context: context,
-                  child: getTemp(),
+                  child: getContent(),
                 ),
               ),
             ),
