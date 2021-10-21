@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:amap_flutter_base/amap_flutter_base.dart';
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
@@ -8,7 +9,9 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/company_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
@@ -16,6 +19,7 @@ import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -24,10 +28,9 @@ import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
-import 'package:amap_flutter_base/amap_flutter_base.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 
 /// 房产项目主页
 @GetXRouteGetPage(
@@ -83,11 +86,17 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   /// 房产项目Code
   late String merchantCode;
 
-  /// 项目经纬度
-  final lat = 0.0.obs, lng = 0.0.obs;
-
   /// 项目列表
   final estateList = <EstateListList>[].obs;
+
+  /// 资讯列表
+  final newsDataList = <CompanyNewsList>[].obs;
+
+  /// 资讯列表控制器
+  final easyController = EasyRefreshController();
+
+  /// 资讯列表页码
+  int pageIndex = 1;
 
   /// 资讯标题key
   final GlobalKey newsKey = GlobalKey();
@@ -103,12 +112,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
     merchantCode = "664927011885103266"; //Get.arguments.toString();
 
-    controller
-        .getMerchant(merchantCode: merchantCode, info: merchantInfo)
-        .then((value) {
-      lat(merchantInfo.value.merchant?.lat ?? 0);
-      lng(merchantInfo.value.merchant?.lng ?? 0);
-    });
+    controller.getMerchant(merchantCode: merchantCode, info: merchantInfo);
 
     reController.getEstates(storeCode: merchantCode, callBack: estateList);
 
@@ -137,6 +141,22 @@ class _RealEstateHomeState extends State<RealEstateHome> {
         currentIndex(0);
       }
     });
+
+    getNewsDataList();
+  }
+
+  /// 资讯
+  Future<void> getNewsDataList() async {
+    controller
+        .getCompanyNewsList(merchantCode: merchantCode, page: pageIndex++)
+        .then((value) {
+      if (value.xList != null) {
+        newsDataList.addAll(value.xList!);
+        if (newsDataList.length == value.count) {
+          easyController.finishLoad(noMore: true);
+        }
+      }
+    });
   }
 
   /// 获取咨询Y
@@ -161,113 +181,105 @@ class _RealEstateHomeState extends State<RealEstateHome> {
       body: Container(
         padding: EdgeInsets.only(
             bottom: MediaQueryData.fromWindow(window).padding.bottom),
-        child: CustomScrollView(
-          key: key2,
-          controller: scroll,
-          slivers: [
-            SliverPinnedPersistentHeader(
-              delegate: MySliverPinnedPersistentHeaderDelegate(
-                  maxExtentProtoType: getHeader(),
-                  minExtentProtoType: getNav(),
-                  offset: offset,
-                  maxHeight: maxHeight),
-            ),
-            SliverToBoxAdapter(
-              child: Obx(() {
-                if (!showSign.value) {
-                  return Container();
-                }
-                return Padding(
+        child: EasyRefresh(
+          onLoad: getNewsDataList,
+          child: CustomScrollView(
+            key: key2,
+            controller: scroll,
+            slivers: [
+              SliverPinnedPersistentHeader(
+                delegate: MySliverPinnedPersistentHeaderDelegate(
+                    maxExtentProtoType: getHeader(),
+                    minExtentProtoType: getNav(),
+                    offset: offset,
+                    maxHeight: maxHeight),
+              ),
+              SliverToBoxAdapter(
+                child: Obx(() {
+                  if (!showSign.value) {
+                    return Container();
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: MerchantSignIn(
+                      signIn: signIn,
+                      merchantCode: merchantCode,
+                      companyController: controller,
+                    ),
+                  );
+                }),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: MerchantSignIn(
-                    signIn: signIn,
-                    merchantCode: merchantCode,
-                    companyController: controller,
-                  ),
-                );
+                  child: MerchantElite(
+                      companyController: controller,
+                      merchantCode: merchantCode,
+                      countParent: countParent),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: getSourceList(),
+              ),
+              SliverToBoxAdapter(
+                child: getHouseProject(),
+              ),
+              SliverToBoxAdapter(
+                child: Obx(() {
+                  if (estateList.isEmpty) {
+                    return Container();
+                  }
+
+                  final estate = estateList[houseProjectIndex.value];
+
+                  double lat =
+                      double.parse(estate.orderRealEstateAttach?.lat ?? "0");
+                  double lng =
+                      double.parse(estate.orderRealEstateAttach?.lng ?? "0");
+
+                  String tag = "";
+                  if ((estate.orderRealEstateAttach?.estateSurroundingInfos ??
+                          [])
+                      .isNotEmpty) {
+                    tag = estate.orderRealEstateAttach!
+                            .estateSurroundingInfos![0].title ??
+                        "";
+                  }
+
+                  if (tag.isEmpty) {
+                    return Container();
+                  }
+
+                  return ProjectPeriphery(
+                    lat: lat,
+                    lng: lng,
+                    tag: tag,
+                  );
+                }),
+              ),
+              SliverToBoxAdapter(
+                child: getGoodsList(),
+              ),
+              SliverToBoxAdapter(
+                child: getHouseDocument(),
+              ),
+              SliverToBoxAdapter(
+                child: getNewsListTitle(),
+              ),
+              Obx(() {
+                return SliverList(
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                  final _news = newsDataList[index];
+                  return Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 16),
+                    child: CompanyNewsItem(
+                      news: _news,
+                    ),
+                  );
+                }, childCount: newsDataList.length));
               }),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
-                child: MerchantElite(
-                    companyController: controller,
-                    merchantCode: merchantCode,
-                    countParent: countParent),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: getSourceList(),
-            ),
-            SliverToBoxAdapter(
-              child: getHouseProject(),
-            ),
-            SliverToBoxAdapter(
-              child: Obx(() {
-                return ProjectPeriphery(
-                  lat: lat.value,
-                  lng: lng.value,
-                );
-              }),
-            ),
-            SliverToBoxAdapter(
-              child: getGoodsList(),
-            ),
-            SliverToBoxAdapter(
-              child: getHouseDocument(),
-            ),
-            SliverToBoxAdapter(
-              child: getNewsListTitle(),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.blue,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.yellow,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.green,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.orange,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.blue,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.yellow,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.green,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Container(
-                height: 200,
-                color: Colors.orange,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -327,8 +339,43 @@ class _RealEstateHomeState extends State<RealEstateHome> {
             ],
           ),
           Obx(() {
+            if (estateList.isEmpty) {
+              return Container();
+            }
             final estate = estateList[houseProjectIndex.value];
+            String title = estate.title ?? "";
+            String price = "￥${estate.orderRealEstateAttach?.price ?? ""}";
+            String type = estate.orderRealEstateAttach?.type ?? "";
+            double maxArea = 0, minArea = 0;
+            for (final temp in estate.orderRealEstateAttach?.estateUnitInfos ??
+                <EstateListListOrderRealEstateAttachEstateUnitInfos>[]) {
+              if (temp.buildingArea != null) {
+                double buildingArea = double.parse(temp.buildingArea!);
+                if (maxArea == 0 && minArea == 0) {
+                  maxArea = buildingArea;
+                  minArea = buildingArea;
+                }
+                if (maxArea < buildingArea) {
+                  maxArea = buildingArea;
+                }
+                if (minArea > buildingArea) {
+                  minArea = buildingArea;
+                }
+              }
+            }
+            String area = "";
+            if (minArea == maxArea && maxArea != 0) {
+              area = "$minArea㎡";
+            } else {
+              area = "$minArea - $maxArea ㎡";
+            }
+
+            String unit = estate.orderRealEstateAttach?.unitDesc ?? "";
+
+            String address = estate.orderRealEstateAttach?.address ?? "";
+
             return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   margin: const EdgeInsets.only(top: 13, bottom: 8),
@@ -398,7 +445,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                         children: [
                           Expanded(
                             child: Text(
-                              "万安·天健和府",
+                              title,
                               style: TextStyle(
                                   color: DSColors.black, fontSize: 14),
                             ),
@@ -427,7 +474,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                             width: 8,
                           ),
                           Text(
-                            "￥1.08万",
+                            price,
                             style: TextStyle(color: DSColors.red, fontSize: 16),
                           ),
                           Text(
@@ -452,7 +499,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                                 width: 12,
                               ),
                               Text(
-                                "住宅",
+                                type,
                                 style: TextStyle(
                                     color: DSColors.black, fontSize: 14),
                               ),
@@ -470,7 +517,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                                 width: 12,
                               ),
                               Text(
-                                "117-147㎡",
+                                area,
                                 style: TextStyle(
                                     color: DSColors.black, fontSize: 14),
                               ),
@@ -490,7 +537,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                             width: 12,
                           ),
                           Text(
-                            "2/3/4室",
+                            unit,
                             style:
                                 TextStyle(color: DSColors.black, fontSize: 14),
                           )
@@ -507,7 +554,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                           ),
                           Expanded(
                               child: Text(
-                            "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1330",
+                            address,
                             style:
                                 TextStyle(color: DSColors.black, fontSize: 14),
                           )),
@@ -671,7 +718,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     });
     return Container(
       key: newsKey,
-      margin: const EdgeInsets.only(left: 16, right: 16, top: 34),
+      margin: const EdgeInsets.only(left: 16, right: 16, top: 34, bottom: 10),
       child: Text(
         "最新资讯",
         style: TextStyle(color: DSColors.black, fontSize: 16),
@@ -1069,6 +1116,7 @@ class ProjectPeriphery extends StatelessWidget {
     Key? key,
     required this.lat,
     required this.lng,
+    required this.tag,
   }) : super(key: key);
 
   /// 项目周边tab索引
@@ -1077,17 +1125,11 @@ class ProjectPeriphery extends StatelessWidget {
   /// 经纬度
   final double lat, lng;
 
-  /// 交通列表
-  final trafficList = <dynamic>[].obs;
+  /// 搜索标签
+  final String tag;
 
-  /// 餐饮列表
-  final restaurantList = <dynamic>[].obs;
-
-  /// 学校列表
-  final schoolList = <dynamic>[].obs;
-
-  /// 机构列表
-  final mechanismList = <dynamic>[].obs;
+  /// 数据表
+  final dataList = <Map>[].obs;
 
   /// 地图控制器
   AMapController? _mapController;
@@ -1100,33 +1142,80 @@ class ProjectPeriphery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (lat > 0 &&
-        lng > 0 &&
-        trafficList.isEmpty &&
-        restaurantList.isEmpty &&
-        schoolList.isEmpty &&
-        mechanismList.isEmpty) {
-      Get.find<CompanyController>().getProjectMapAround(
-          lat: lat,
-          lng: lng,
-          key: "公交车站|地铁站",
-          type: "公交车站|地铁站",
-          radius: 20000,
-          backList: trafficList);
-      Get.find<CompanyController>().getProjectMapAround(
-          lat: lat,
-          lng: lng,
-          key: "餐饮",
-          radius: 20000,
-          backList: restaurantList);
-      Get.find<CompanyController>().getProjectMapAround(
-          lat: lat, lng: lng, key: "学校", radius: 20000, backList: schoolList);
-      Get.find<CompanyController>().getProjectMapAround(
-          lat: lat,
-          lng: lng,
-          key: "机构",
-          radius: 20000,
-          backList: mechanismList);
+    if (lat > 0 && lng > 0 && dataList.isEmpty) {
+      String tagtag = tag;
+      if (tagtag.startsWith("[")) {
+        tagtag = tagtag.replaceAll("[", "");
+      }
+      if (tagtag.endsWith("]")) {
+        tagtag = tagtag.replaceAll("]", "");
+      }
+      final tempList = tagtag.split(",");
+
+      for (int i = 0; i < tempList.length; i++) {
+        final tagStr = tempList[i];
+        final item = <String, dynamic>{};
+
+        item["title"] = tagStr;
+        switch (tagStr) {
+          case "交通":
+            item["type"] = "公交车站|地铁站";
+            item["key"] = "公交车站|地铁站";
+            item["icon"] = "assets/images/estate/icon_bus.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "餐饮":
+            item["key"] = "餐饮";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_ranstuarant.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "学校":
+            item["key"] = "学校";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_school.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "银行":
+            item["key"] = "银行";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_bank.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "购物":
+            item["key"] = "购物";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_shopping_cart.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "医院":
+            item["key"] = "医院";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_hospital.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "机构":
+            item["key"] = "机构";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_company.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+        }
+
+        dataList.add(item);
+      }
+
+      for (int i = 0; i < dataList.length; i++) {
+        final item = dataList[i];
+        final data = item["data"] as RxList;
+        Get.find<CompanyController>().getProjectMapAround(
+            lat: lat,
+            lng: lng,
+            key: item["key"].toString(),
+            type: item["type"].toString(),
+            radius: 20000,
+            backList: data);
+      }
     }
 
     return Container(
@@ -1163,51 +1252,66 @@ class ProjectPeriphery extends StatelessWidget {
                 SizedBox(
                   height: 40,
                   child: Obx(() {
-                    List<String> temp = ["交通", "餐饮", "学校", "机构"];
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: temp.asMap().keys.map((index) {
-                        return DSTouchable(
-                            onPress: () {
-                              houseProjectPeripheryIndex(index);
-                            },
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.bus_alert_outlined,
-                                        color: index ==
-                                                houseProjectPeripheryIndex.value
-                                            ? DSColors.primaryColor
-                                            : DSColors.black9,
-                                        size: 20,
-                                      ),
-                                      Text(
-                                        temp[index],
-                                        style: TextStyle(
+                    int count = dataList.length > 4 ? 4 : dataList.length;
+
+                    double width =
+                        (MediaQuery.of(context).size.width - 32) / count;
+
+                    return SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: dataList.asMap().keys.map((index) {
+                          final item = dataList[index];
+                          return DSTouchable(
+                              onPress: () {
+                                houseProjectPeripheryIndex(index);
+                              },
+                              child: SizedBox(
+                                width: width,
+                                child: Column(
+                                  children: [
+                                    Expanded(
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ImageIcon(
+                                            AssetImage(item["icon"].toString()),
+                                            size: 20,
                                             color: index ==
                                                     houseProjectPeripheryIndex
                                                         .value
                                                 ? DSColors.primaryColor
                                                 : DSColors.black9,
-                                            fontSize: 14),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  height: 2,
-                                  width: 20,
-                                  color:
-                                      index == houseProjectPeripheryIndex.value
+                                          ),
+                                          const SizedBox(
+                                            width: 2,
+                                          ),
+                                          Text(
+                                            item["title"].toString(),
+                                            style: TextStyle(
+                                                color: index ==
+                                                        houseProjectPeripheryIndex
+                                                            .value
+                                                    ? DSColors.primaryColor
+                                                    : DSColors.black9,
+                                                fontSize: 14),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 2,
+                                      width: 20,
+                                      color: index ==
+                                              houseProjectPeripheryIndex.value
                                           ? DSColors.primaryColor
                                           : null,
-                                )
-                              ],
-                            ));
-                      }).toList(),
+                                    )
+                                  ],
+                                ),
+                              ));
+                        }).toList(),
+                      ),
                     );
                   }),
                 ),
@@ -1217,21 +1321,8 @@ class ProjectPeriphery extends StatelessWidget {
                   removeTop: true,
                   removeBottom: true,
                   child: Obx(() {
-                    List list = <dynamic>[];
-                    switch (houseProjectPeripheryIndex.value) {
-                      case 0:
-                        list = trafficList;
-                        break;
-                      case 1:
-                        list = restaurantList;
-                        break;
-                      case 2:
-                        list = schoolList;
-                        break;
-                      default:
-                        list = mechanismList;
-                        break;
-                    }
+                    final map = dataList[houseProjectPeripheryIndex.value];
+                    List list = map["data"] as RxList;
 
                     return ListView.builder(
                       itemCount: list.length,
@@ -1267,15 +1358,14 @@ class ProjectPeriphery extends StatelessWidget {
                                   )
                                 ],
                               ),
-                              const SizedBox(
-                                height: 8,
-                              ),
+                              const SizedBox(height: 8),
                               Row(
                                 children: [
                                   Expanded(
-                                    child: houseProjectPeripheryIndex.value == 0
+                                    child: map["title"].toString() == "交通"
                                         ? Wrap(
                                             spacing: 6,
+                                            runSpacing: 3,
                                             children: item["address"]
                                                 .toString()
                                                 .split(";")

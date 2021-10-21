@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
 
 ///
 class CompanyBinding implements Bindings {
@@ -7,5 +8,6 @@ class CompanyBinding implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut<CompanyController>(() => CompanyController());
+    Get.lazyPut<RealEstateController>(() => RealEstateController());
   }
 }

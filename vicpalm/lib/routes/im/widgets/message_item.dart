@@ -9,7 +9,6 @@ import 'package:extended_text/extended_text.dart';
 import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 消息单项
 class IMMessageItem extends StatefulWidget {
@@ -90,16 +89,16 @@ class _IMMessageItemState extends State<IMMessageItem>
       return const SizedBox.shrink();
     }
     final _isFromMe = _message!.isFromMe;
-    final _member = _wbStorage.getMerchantGroupMemberByIdFromLocal(
-        _message!.conversationId!, _message!.from!);
+    // final _member = _wbStorage.getMerchantGroupMemberByIdFromLocal(
+    //     _message!.conversationId!, _message!.from!);
     final _avatar = Container(
       width: 36,
       height: 36,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
       clipBehavior: Clip.hardEdge,
-      child: _member?.headimg != null
-          ? DSImage.network(_member!.headimg!.resize.width(80).height(80))
-          : null,
+      // child: _member?.headimg != null
+      //     ? DSImage.network(_member!.headimg!.resize.width(80).height(80))
+      //     : null,
     );
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8, bottom: 24),
@@ -118,11 +117,11 @@ class _IMMessageItemState extends State<IMMessageItem>
                     ? CrossAxisAlignment.end
                     : CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding:
-                        const EdgeInsets.only(left: 8, right: 8, bottom: 4),
-                    child: DSText(data: _member?.name),
-                  ),
+                  // Padding(
+                  //   padding:
+                  //       const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+                  //   child: DSText(data: _member?.name),
+                  // ),
                   DSBubbleTheme.merge(
                     data: DSBubbleThemeData(
                       borderWidth: 0,

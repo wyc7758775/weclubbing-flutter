@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_list_controller.dart';
 import 'package:flutter/material.dart';
@@ -88,7 +89,7 @@ class VideoPlazaListItem extends StatelessWidget {
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        borderRadius: BorderRadius.all(Radius.circular(30)),
                         child: Image.network(
                           item.merchantHeadImg.toString(),
                           width: 45,
@@ -96,19 +97,6 @@ class VideoPlazaListItem extends StatelessWidget {
                           // fit: BoxFit.fitHeight,
                         ),
                       ),
-                      // Container(
-                      //   margin: EdgeInsets.only(left: 5),
-                      //   height: 45,
-                      //   width: 45,
-                      //   decoration: const BoxDecoration(
-                      //     borderRadius: BorderRadius.all(Radius.circular(30)),
-                      //     //color: Colors.blue,
-                      //   ),
-                      //   child: Image.network(
-                      //     item.merchantHeadImg.toString(),
-                      //     // fit: BoxFit.fitHeight,
-                      //   ),
-                      // ),
                       Expanded(
                           child: Container(
                         margin: EdgeInsets.fromLTRB(3, 0, 0, 0),
@@ -172,7 +160,10 @@ class VideoPlazaListItem extends StatelessWidget {
                       Icons.corporate_fare,
                       color: Colors.white,
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      Get.toNamed<dynamic>(UserPageKeys.enterpriseVideoList,
+                          arguments: item);
+                    },
                   ),
                 ),
                 Container(
