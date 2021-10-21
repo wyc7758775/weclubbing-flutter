@@ -60,17 +60,9 @@ class AppConfig {
   /// 微信小程序id
   static const wxMinId = 'gh_71345c071922';
 
-  /// 高德地图 app key
-  static const aMapKey = kReleaseMode
-      ? AMapApiKey(
-          iosKey: 'f16a95d5a34fcc9c6ff3aec97ac3fcbe',
-          androidKey: 'b09fa5657c4382b4addd7dc580b291b',
-        )
-      : AMapApiKey(
-          iosKey: 'ba5298fb00c4a9afe1d7375d88b34d70',
-          androidKey: 'ba8d47a366a291c70668f698ce8bcdd',
-        );
-
-  /// 高德地图 web key
-  static const aMapWebKey = 'd6c62b6d5f61c4275deadb8b43657';
+  /// 高德地图key
+  static const aMapKey = AMapApiKey(
+    iosKey: '4b76d343bc286f4ffc70f6c6aab972b6',
+    androidKey: '0fdb87e8da451735acffd3324ce77829',
+  );
 }
