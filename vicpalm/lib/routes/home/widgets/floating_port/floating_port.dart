@@ -142,7 +142,7 @@ class _HomeFloatingPortState extends State<HomeFloatingPort>
                 size: 24,
               ),
               DSText(
-                data: _isMerchantMode ? '经营模式' : '购物模式',
+                data: !_isMerchantMode ? '经营模式' : '购物模式',
                 style: CustomTheme.caption2.copyWith(
                   color: CustomTheme.white,
                 ),
