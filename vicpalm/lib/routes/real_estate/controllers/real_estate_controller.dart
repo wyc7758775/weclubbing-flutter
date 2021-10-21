@@ -19,10 +19,11 @@ class RealEstateController extends GetxController with RealEstateServices {
 
   /// 初始化控制器
   Future<void> init() async {
-    getFolderAppDir(
-        merchantCode: _userController.userInfo.merchantCode!,
-        limit: 3,
-        index: 1);
+    // getFolderAppDir(
+    //     merchantCode: _userController.userInfo.merchantCode!,
+    //     limit: 3,
+    //     index: 1);
+    getProjectInfo(eventCode: '1635927163434105317');
   }
 
   /// 企业房产项目列表
