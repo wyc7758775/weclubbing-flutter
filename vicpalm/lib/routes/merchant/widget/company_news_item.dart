@@ -973,9 +973,9 @@ class WebNewsItem extends StatelessWidget {
 }
 
 /// 商家发布及其他类型动态 action = "null"或者其他
-class OtherNewsItem extends StatefulWidget {
+class OtherNewsItem extends StatelessWidget {
   ///
-  const OtherNewsItem({Key? key, required this.news, required this.time})
+  OtherNewsItem({Key? key, required this.news, required this.time})
       : super(key: key);
 
   /// 动态
@@ -984,20 +984,12 @@ class OtherNewsItem extends StatefulWidget {
   /// 发布时间
   final String time;
 
-  @override
-  State<StatefulWidget> createState() {
-    return _OtherNewsItemState();
-  }
-}
-
-class _OtherNewsItemState extends State<OtherNewsItem> {
-  bool isVertical = false;
-
-  bool isFirst = true;
+  /// 图片横竖
+  final isVertical = false.obs;
 
   @override
   Widget build(BuildContext context) {
-    final _merchant = widget.news.merchant;
+    final _merchant = news.merchant;
 
     if (_merchant == null) {
       return Container();
@@ -1012,8 +1004,9 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
     /// 图片
     final List<String> fileUrls = [];
     final List<Map> fileList = [];
-    if (widget.news.json != null) {
-      final List jsonDataArr = json.decode(widget.news.json ?? "") as List;
+    if (news.json != null) {
+      news.json = news.json!.replaceAll("\t", "");
+      final List jsonDataArr = json.decode(news.json ?? "") as List;
       if (jsonDataArr.isNotEmpty) {
         for (int i = 0; i < jsonDataArr.length; i++) {
           final Map map = jsonDataArr[i] as Map;
@@ -1070,10 +1063,10 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
       }
     }
 
-    String type = widget.news.type ?? "";
+    String type = news.type ?? "";
 
-    if (widget.news.params != null) {
-      final Map jsonData = json.decode(widget.news.params ?? "") as Map;
+    if (news.params != null) {
+      final Map jsonData = json.decode(news.params ?? "") as Map;
 
       if (jsonData["mark"] != null) {
         type = jsonData["mark"].toString();
@@ -1083,16 +1076,13 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
     // final String tag = "智控";
     final Color _typeColor = DSColors.color_D8;
 
-    if (isFirst && fileUrls.length == 1) {
-      isFirst = false;
+    if (fileUrls.length == 1) {
       loadImage(fileUrls[0].toString(), (ImageInfo value) {
         if (value.image.width > value.image.height) {
-          isVertical = false;
+          isVertical(false);
         } else {
-          isVertical = true;
+          isVertical(true);
         }
-
-        setState(() {});
       });
 
       return Container();
@@ -1178,7 +1168,7 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
                           Row(
                             children: [
                               DSText(
-                                data: widget.time,
+                                data: time,
                                 style: TextStyle(
                                     fontSize: 10, color: DSColors.black6),
                               ),
@@ -1202,7 +1192,7 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
           if (fileUrls.length == 1)
             DSTouchable(
               onPress: () {
-                Get.find<CompanyController>().newsDetails = widget.news;
+                Get.find<CompanyController>().newsDetails = news;
                 Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails)!
                     .then((dynamic value) {});
               },
@@ -1219,10 +1209,13 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
                             fit: BoxFit.fitWidth,
                           ),
                         ),
-                        if (isVertical)
-                          Expanded(
-                            child: Container(),
-                          )
+                        Obx(() {
+                          return isVertical.value
+                              ? Expanded(
+                                  child: Container(),
+                                )
+                              : Container();
+                        }),
                       ],
                     ),
                   ),
@@ -1242,7 +1235,7 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
               border: Border(top: BorderSide(color: DSColors.color_E5)),
             ),
             child: CompanyNewsTool(
-              news: widget.news,
+              news: news,
               showLike: false,
             ),
           )
@@ -1251,6 +1244,7 @@ class _OtherNewsItemState extends State<OtherNewsItem> {
     );
   }
 
+  ///
   void loadImage(String url, Function loadBack) {
     final Image image = Image.network(url);
     image.image
