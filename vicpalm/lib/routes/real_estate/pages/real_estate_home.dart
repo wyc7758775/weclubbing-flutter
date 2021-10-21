@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:amap_flutter_base/amap_flutter_base.dart';
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
@@ -24,10 +25,9 @@ import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
-import 'package:amap_flutter_base/amap_flutter_base.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 
 /// 房产项目主页
 @GetXRouteGetPage(

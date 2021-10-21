@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 
 /// 数据层服务
@@ -34,5 +35,36 @@ mixin RealEstateServices {
       Logger().debug("getEstateList", error: e);
     }
     return EstateList();
+  }
+
+  /// 资料库-商家全部目录及全部文件列表
+  /// wzj 2021/10/20 19:44
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [List] - List<EstateFolds>如果为null则返回空的列表
+  ///
+  Future<List<EstateFolds>> getFolderAppDir(
+      {required String merchantCode, int? index, int? limit}) async {
+    try {
+      final _result = await ApiClient().getResult<List<EstateFolds>>(
+        path: MerchantApi.allFolder,
+        query: <String, dynamic>{
+          'merchantCode': merchantCode,
+          "limit": limit ?? 3,
+          "index": index ?? 1,
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getFolderAppDir", error: e);
+    }
+    return [];
   }
 }
