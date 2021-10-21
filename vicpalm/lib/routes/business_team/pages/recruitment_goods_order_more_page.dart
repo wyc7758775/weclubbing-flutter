@@ -19,39 +19,39 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_product_list_bindings.dart';
 
 ///
 @GetXRouteGetPage(
-    name: BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage,binding: BusinessTeamProductListBindings)
+    name: BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage,
+    binding: BusinessTeamProductListBindings)
 class RecruitmentGoodsOrderMorePage extends GetView<dynamic> with UserService {
-
   /// 设置控制器
-  final _businessTeamProductListController = Get.find<BusinessTeamProductListController>();
+  final _businessTeamProductListController =
+      Get.find<BusinessTeamProductListController>();
 //membertype要查看的列表
   Map<String, dynamic> dic = Get.parameters;
 
   ///当前切换的身份
   MemberType memberType = MemberType.Merchant;
 
-
-
   void tapAction(int index, BuildContext context) {
     // Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
   }
 
   void getDataFromService() {
+    _businessTeamProductListController.businseeTeamProductListAction(
+        storeCode: "6", userCode: userInfo.code.toString());
 
-    _businessTeamProductListController.businseeTeamProductListAction(storeCode: "6",userCode: userInfo.code.toString());
-
-    _businessTeamProductListController.businseeTeamOrderListAction(storeCode: "6",userCode: userInfo.code.toString());
-
-
+    _businessTeamProductListController.businseeTeamOrderListAction(
+        storeCode: "6", userCode: userInfo.code.toString());
   }
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-_businessTeamProductListController.selectedIndex(int.parse(dic["selectedIndex"].toString()));
+    _businessTeamProductListController
+        .selectedIndex(int.parse(dic["selectedIndex"].toString()));
     return Scaffold(
       backgroundColor: const Color(0xffffffff),
       appBar: const DSNavBar(
@@ -60,166 +60,205 @@ _businessTeamProductListController.selectedIndex(int.parse(dic["selectedIndex"].
                   color: CustomTheme.naviBarTitleColor, //设置字体颜色
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
-              ))),
+                  ))),
 
       body: Container(
         padding: EdgeInsets.only(left: 12, right: 12, top: 10),
         child: Column(
           children: [
-            Obx((){return
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                GestureDetector(
-                  onTap: (){
-                    _businessTeamProductListController.selectedIndex(0);
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    width: 70,
-                    height: 40,
-                    // margin: EdgeInsets.only(left: 15),
-                    // color: Colors.grey,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment:CrossAxisAlignment.center ,
-                      children: [DSText(
-                          data: "关联商品",
-                          maxLines: 1,
-                          style: TextStyle(color: _businessTeamProductListController.selectedIndex.value==0?Colors.blue:Color(0xff333333), fontSize: 14),
-                          textAlign: TextAlign.left),
-                        SizedBox(height: 5,),
-                        Container(width: 27,height: 3,color:_businessTeamProductListController.selectedIndex.value==0?Colors.blue:Colors.white,)
-                      ],
-                    ),
-                  ),
-                ),
-
-                GestureDetector(
-                  onTap: (){
-                    _businessTeamProductListController.selectedIndex(1);
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    width: 70,
-                    height: 40,
-                    // margin: EdgeInsets.only(left: 15),
-                    // color: Colors.grey,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment:CrossAxisAlignment.center ,
-                      children: [DSText(
-                          data: "销售订单",
-                          maxLines: 1,
-                          style: TextStyle(color:_businessTeamProductListController.selectedIndex.value==1?Colors.blue:Color(0xff333333), fontSize: 14),
-                          textAlign: TextAlign.left),
-                        SizedBox(height: 5,),
-                        Container(width: 27,height: 3,color: _businessTeamProductListController.selectedIndex.value==1?Colors.blue:Colors.white,)
-                      ],
-                    ),
-                  ),
-                ),
-
-              ],
-            );}),
-            Obx((){return
-              _businessTeamProductListController.selectedIndex.value==1?Column(
+            Obx(() {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  SizedBox(height: 10,),
-                  RecruitmentOrderHeader(),
-                  SizedBox(height: 5,),
+                  GestureDetector(
+                    onTap: () {
+                      _businessTeamProductListController.selectedIndex(0);
+                    },
+                    child: Container(
+                      alignment: Alignment.center,
+                      width: 70,
+                      height: 40,
+                      // margin: EdgeInsets.only(left: 15),
+                      // color: Colors.grey,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          DSText(
+                              data: "关联商品",
+                              maxLines: 1,
+                              style: TextStyle(
+                                  color: _businessTeamProductListController
+                                              .selectedIndex.value ==
+                                          0
+                                      ? Colors.blue
+                                      : Color(0xff333333),
+                                  fontSize: 14),
+                              textAlign: TextAlign.left),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            width: 27,
+                            height: 3,
+                            color: _businessTeamProductListController
+                                        .selectedIndex.value ==
+                                    0
+                                ? Colors.blue
+                                : Colors.white,
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      _businessTeamProductListController.selectedIndex(1);
+                    },
+                    child: Container(
+                      alignment: Alignment.center,
+                      width: 70,
+                      height: 40,
+                      // margin: EdgeInsets.only(left: 15),
+                      // color: Colors.grey,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          DSText(
+                              data: "销售订单",
+                              maxLines: 1,
+                              style: TextStyle(
+                                  color: _businessTeamProductListController
+                                              .selectedIndex.value ==
+                                          1
+                                      ? Colors.blue
+                                      : Color(0xff333333),
+                                  fontSize: 14),
+                              textAlign: TextAlign.left),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            width: 27,
+                            height: 3,
+                            color: _businessTeamProductListController
+                                        .selectedIndex.value ==
+                                    1
+                                ? Colors.blue
+                                : Colors.white,
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
-              ):Container();
+              );
+            }),
+            Obx(() {
+              return _businessTeamProductListController.selectedIndex.value == 1
+                  ? Column(
+                      children: [
+                        SizedBox(
+                          height: 10,
+                        ),
+                        RecruitmentOrderHeader(),
+                        SizedBox(
+                          height: 5,
+                        ),
+                      ],
+                    )
+                  : Container();
             }),
 
-Obx((){return _businessTeamProductListController.selectedIndex.value==0?
-Expanded(
-  child: EasyRefresh(
-    onRefresh: () async {
-      getDataFromService();
-    },
-    // onLoad: () async {
-    //   getDataFromService();
-    // },
-    // emptyWidget:Container(width: 50,height: 50,color: Colors.red,),
-    child:
-
-      GridView.builder(
-        itemCount: _businessTeamProductListController.businessTeamProductListList.length,
-        itemBuilder: this._buildGoodsCell,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount:2,
-          crossAxisSpacing: 10.0,
-          mainAxisSpacing: 10.0,
-          childAspectRatio: 0.8,
-        ),
-      )
-    ,
-  ),
-): Expanded(
-  child: EasyRefresh(
-    onRefresh: () async {
-      getDataFromService();
-    },
-    // onLoad: () async {
-    //   getDataFromService();
-    // },
-      // emptyWidget:Container(width: 50,height: 50,color: Colors.red,),
-    child:
-
-    CustomScrollView(
-      slivers: <Widget>[
-
-        SliverFixedExtentList(
-    delegate: SliverChildBuilderDelegate(_buildGoodsCell,
-    childCount:_businessTeamProductListController.businessTeamOrderListList.length),
-    itemExtent: _businessTeamProductListController.selectedIndex.value==1?60:(MediaQuery.of(context).size.width-24)/3+90),
-
-      ],
-    ),
-
-
-  ),
-);
-
-})
-          //   Expanded(
-          //     child: EasyRefresh(
-          //     onRefresh: () async {
-          //       getDataFromService();
-          //       },
-          //       child: GridView.builder(
-          //         itemCount: 5,
-          //         itemBuilder: this._buildGoodsCell,
-          //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          //           crossAxisCount: _businessTeamPartnerDetailsController
-          //                       .selectedIndex.value ==
-          //                   1
-          //               ? 1
-          //               : 2,
-          //           crossAxisSpacing: 20.0,
-          //           mainAxisSpacing: 20.0,
-          //           childAspectRatio: 0.7,
-          //         ),
-          //       ),
-          //
-          //       // CustomScrollView(
-          //     //   slivers: <Widget>[
-          //     //
-          //     //     Obx((){return SliverFixedExtentList(
-          //     // delegate: SliverChildBuilderDelegate(_buildGoodsCell,
-          //     // childCount:_businessTeamPartnerDetailsController.selectedIndex.value==1?5:3),
-          //     // itemExtent: _businessTeamPartnerDetailsController.selectedIndex.value==1?60:(MediaQuery.of(context).size.width-24)/3+90);}),
-          //     //
-          //     //   ],
-          //     // ),
-          //
-          //
-          // ),
-          //   )
-
-
-
+            Obx(() {
+              return _businessTeamProductListController.selectedIndex.value == 0
+                  ? Expanded(
+                      child: EasyRefresh(
+                        onRefresh: () async {
+                          getDataFromService();
+                        },
+                        // onLoad: () async {
+                        //   getDataFromService();
+                        // },
+                        // emptyWidget:Container(width: 50,height: 50,color: Colors.red,),
+                        child: GridView.builder(
+                          itemCount: _businessTeamProductListController
+                              .businessTeamProductListList.length,
+                          itemBuilder: this._buildGoodsCell,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 10.0,
+                            mainAxisSpacing: 10.0,
+                            childAspectRatio: 0.8,
+                          ),
+                        ),
+                      ),
+                    )
+                  : Expanded(
+                      child: EasyRefresh(
+                        onRefresh: () async {
+                          getDataFromService();
+                        },
+                        // onLoad: () async {
+                        //   getDataFromService();
+                        // },
+                        // emptyWidget:Container(width: 50,height: 50,color: Colors.red,),
+                        child: CustomScrollView(
+                          slivers: <Widget>[
+                            SliverFixedExtentList(
+                                delegate: SliverChildBuilderDelegate(
+                                    _buildGoodsCell,
+                                    childCount:
+                                        _businessTeamProductListController
+                                            .businessTeamOrderListList.length),
+                                itemExtent: _businessTeamProductListController
+                                            .selectedIndex.value ==
+                                        1
+                                    ? 60
+                                    : (MediaQuery.of(context).size.width - 24) /
+                                            3 +
+                                        90),
+                          ],
+                        ),
+                      ),
+                    );
+            })
+            //   Expanded(
+            //     child: EasyRefresh(
+            //     onRefresh: () async {
+            //       getDataFromService();
+            //       },
+            //       child: GridView.builder(
+            //         itemCount: 5,
+            //         itemBuilder: this._buildGoodsCell,
+            //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            //           crossAxisCount: _businessTeamPartnerDetailsController
+            //                       .selectedIndex.value ==
+            //                   1
+            //               ? 1
+            //               : 2,
+            //           crossAxisSpacing: 20.0,
+            //           mainAxisSpacing: 20.0,
+            //           childAspectRatio: 0.7,
+            //         ),
+            //       ),
+            //
+            //       // CustomScrollView(
+            //     //   slivers: <Widget>[
+            //     //
+            //     //     Obx((){return SliverFixedExtentList(
+            //     // delegate: SliverChildBuilderDelegate(_buildGoodsCell,
+            //     // childCount:_businessTeamPartnerDetailsController.selectedIndex.value==1?5:3),
+            //     // itemExtent: _businessTeamPartnerDetailsController.selectedIndex.value==1?60:(MediaQuery.of(context).size.width-24)/3+90);}),
+            //     //
+            //     //   ],
+            //     // ),
+            //
+            //
+            // ),
+            //   )
           ],
         ),
       ),
@@ -228,7 +267,8 @@ Expanded(
     );
   }
 
-  Widget layoutItem(BuildContext context,int index,String title,String subStr){
+  Widget layoutItem(
+      BuildContext context, int index, String title, String subStr) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -237,18 +277,20 @@ Expanded(
             maxLines: 1,
             style: TextStyle(color: Colors.white, fontSize: 18),
             textAlign: TextAlign.left),
-        SizedBox(height: 5,),
+        SizedBox(
+          height: 5,
+        ),
         DSText(
             data: subStr,
             maxLines: 1,
             style: TextStyle(color: Colors.white, fontSize: 12),
             textAlign: TextAlign.left),
-      ],);
+      ],
+    );
   }
 
-
-
-  Widget layoutItem2(BuildContext context,int index,String title,String subStr){
+  Widget layoutItem2(
+      BuildContext context, int index, String title, String subStr) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -258,48 +300,71 @@ Expanded(
             maxLines: 1,
             style: TextStyle(color: Color(0xff999999), fontSize: 12),
             textAlign: TextAlign.left),
-        SizedBox(height: 5,),
+        SizedBox(
+          height: 5,
+        ),
         DSText(
             data: subStr,
             maxLines: 1,
             style: TextStyle(color: Color(0xff333333), fontSize: 18),
             textAlign: TextAlign.left),
-      ],);
+      ],
+    );
   }
 
   // 列表项
   Widget _buildGoodsCell(BuildContext context, int index) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),
-      child:
-      Obx((){return
-        Container(color: Colors.white,
-
+      child: Obx(() {
+        return Container(
+          color: Colors.white,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              _businessTeamProductListController.selectedIndex.value == 0
+                  ?
 
-              _businessTeamProductListController.selectedIndex.value==0?
-              ///关联商品
-              Row(children: [
-                RecruitmentGoodsCell(model: _businessTeamProductListController.businessTeamProductListList.length>0&&_businessTeamProductListController.businessTeamProductListList.length>=index?_businessTeamProductListController.businessTeamProductListList[index]:BusinessTeamProductListList()),
-              ],):
-              ///销售订单
-              Column(
-                children: [
+                  ///关联商品
+                  Row(
+                      children: [
+                        RecruitmentGoodsCell(
+                            model: _businessTeamProductListController
+                                            .businessTeamProductListList
+                                            .length >
+                                        0 &&
+                                    _businessTeamProductListController
+                                            .businessTeamProductListList
+                                            .length >=
+                                        index
+                                ? _businessTeamProductListController
+                                    .businessTeamProductListList[index]
+                                : BusinessTeamProductListList()),
+                      ],
+                    )
+                  :
 
-                  RecruitmentOrderCell(model: _businessTeamProductListController.businessTeamOrderListList.length>0&&_businessTeamProductListController.businessTeamOrderListList.length>=index?_businessTeamProductListController.businessTeamOrderListList[index]:BusinessTeamOrderListList(),)
-
-                ],
-              ),
-
+                  ///销售订单
+                  Column(
+                      children: [
+                        RecruitmentOrderCell(
+                          model: _businessTeamProductListController
+                                          .businessTeamOrderListList.length >
+                                      0 &&
+                                  _businessTeamProductListController
+                                          .businessTeamOrderListList.length >=
+                                      index
+                              ? _businessTeamProductListController
+                                  .businessTeamOrderListList[index]
+                              : BusinessTeamOrderListList(),
+                        )
+                      ],
+                    ),
             ],
           ),
-        );}),
+        );
+      }),
     );
   }
-
-
-
 }

@@ -13,12 +13,14 @@ import 'package:weclubbing_design/widgets/count_down/count_down.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.phoneAcAction,binding: AcActionBinding)
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/ac_action_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+
+@GetXRouteGetPage(name: SettingPageKeys.phoneAcAction, binding: AcActionBinding)
 class AcActionPage extends StatelessWidget with UserService {
   // const AcActionPage({Key? key}) : super(key: key);
   /// 设置控制器
   final _acActionController = Get.find<AcActionController>();
-
 
   @override
   Widget build(BuildContext context) {
@@ -84,14 +86,10 @@ class AcActionPage extends StatelessWidget with UserService {
                     height: 40,
                     child: TextField(
                       keyboardType: TextInputType.number,
-                      onChanged: (String text) => {
-                        print(text),
-                        _acActionController.phoneString(text)
-                      },
-                      controller:
-                      TextEditingController(
-                          text:userInfo.phone.toString()
-                          ),
+                      onChanged: (String text) =>
+                          {print(text), _acActionController.phoneString(text)},
+                      controller: TextEditingController(
+                          text: userInfo.phone.toString()),
                       enabled: true,
                       textAlign: TextAlign.left,
                       style: const TextStyle(
@@ -124,10 +122,8 @@ class AcActionPage extends StatelessWidget with UserService {
                     width: 150,
                     height: 40,
                     child: TextField(
-                      onChanged: (String text) => {
-                        print(text),
-                        _acActionController.code(text)
-                      },
+                      onChanged: (String text) =>
+                          {print(text), _acActionController.code(text)},
                       // controller:
                       // TextEditingController(
                       //     text:"请输入验证码"
@@ -153,38 +149,39 @@ class AcActionPage extends StatelessWidget with UserService {
                     ),
                   ),
                   GestureDetector(
-
                     onTap: () {
-
-                      if (_acActionController.isCountDown){
-                  return;
+                      if (_acActionController.isCountDown) {
+                        return;
                       }
 
                       FocusManager.instance.primaryFocus!.unfocus();
                       print("获取验证码");
 
-
-
                       ///https://DOMAIN/weclubbing/remote/personal/cert/captcha/client
                       /// DOMAIN = isDebug ? "test.vicpalm.com":"www.vicpalm.com"
                       String url;
-                      if (kReleaseMode){ //
-                      //release
-                      url = "https://www.vicpalm.com/weclubbing/remote/personal/cert/captcha/client";
-                      }else {
-                      //debug
-                      url = "https://test.vicpalm.com/weclubbing/remote/personal/cert/captcha/client";
+                      if (kReleaseMode) {
+                        //
+                        //release
+                        url =
+                            "https://www.vicpalm.com/weclubbing/remote/personal/cert/captcha/client";
+                      } else {
+                        //debug
+                        url =
+                            "https://test.vicpalm.com/weclubbing/remote/personal/cert/captcha/client";
                       }
 
-                      if (_acActionController.phoneString.value.length==0){
-                        DSToast.show(text:  "请输入手机号！");
+                      if (_acActionController.phoneString.value.length == 0) {
+                        DSToast.show(text: "请输入手机号！");
                         return;
-                      }else if (_acActionController.phoneString.value.length!=11){
-                        DSToast.show(text:  "输入的手机号码错误！");
+                      } else if (_acActionController.phoneString.value.length !=
+                          11) {
+                        DSToast.show(text: "输入的手机号码错误！");
                         return;
                       }
-                      _acActionController.phoneCaptchaClientAction(key: _acActionController.rsaEncryptedSalt16!,url: _acActionController.salt16EncryptorEncrypt(url));
-
+                      _acActionController.phoneCaptchaClientAction(
+                          key: _acActionController.rsaEncryptedSalt16!,
+                          url: _acActionController.salt16EncryptorEncrypt(url));
                     },
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(15),
@@ -193,49 +190,50 @@ class AcActionPage extends StatelessWidget with UserService {
                         color: Colors.blue,
                         width: 80,
                         height: 30,
-                        child:
-Obx((){return
-  (!_acActionController.isCountDown)==true ?
-Text("获取验证码",
-      textAlign: TextAlign.center,
-      style: TextStyle(
-          color: CustomTheme.white, //设置字体颜色
-          fontSize: CustomTheme.fontSize12,
-          fontFamily: CustomTheme.fontFamily //设置字体大小ß
-      ))
-:
-  Row(
-    children: [
-      SizedBox(width: 5,),
-      Container(
-      // color: Colors.red,
-    width: 24,
-    alignment: Alignment.center,
-    child: DSCountdown(
-    duration: _acActionController.countDownDuration,
-    textStyle: TextStyle(
-        color: CustomTheme.white, //设置字体颜色
-        fontSize: CustomTheme.fontSize12,
-        fontFamily: CustomTheme.fontFamily //设置字体大小ß
-    ),
-    onChange: (value) {},
-    onFinished: _acActionController.finishCountDown,
-    ),
-    )
-    ,
-      Text("s后重试",
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: CustomTheme.white, //设置字体颜色
-              fontSize: CustomTheme.fontSize12,
-              fontFamily: CustomTheme.fontFamily //设置字体大小ß
-          ))
-    ],
-  )
-;
-})
-
-                        ,
+                        child: Obx(() {
+                          return (!_acActionController.isCountDown) == true
+                              ? Text("获取验证码",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: CustomTheme.white, //设置字体颜色
+                                      fontSize: CustomTheme.fontSize12,
+                                      fontFamily:
+                                          CustomTheme.fontFamily //设置字体大小ß
+                                      ))
+                              : Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 5,
+                                    ),
+                                    Container(
+                                      // color: Colors.red,
+                                      width: 24,
+                                      alignment: Alignment.center,
+                                      child: DSCountdown(
+                                        duration: _acActionController
+                                            .countDownDuration,
+                                        textStyle: TextStyle(
+                                            color: CustomTheme.white, //设置字体颜色
+                                            fontSize: CustomTheme.fontSize12,
+                                            fontFamily:
+                                                CustomTheme.fontFamily //设置字体大小ß
+                                            ),
+                                        onChange: (value) {},
+                                        onFinished:
+                                            _acActionController.finishCountDown,
+                                      ),
+                                    ),
+                                    Text("s后重试",
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color: CustomTheme.white, //设置字体颜色
+                                            fontSize: CustomTheme.fontSize12,
+                                            fontFamily:
+                                                CustomTheme.fontFamily //设置字体大小ß
+                                            ))
+                                  ],
+                                );
+                        }),
                       ),
                     ),
                   )
@@ -248,20 +246,19 @@ Text("获取验证码",
                 onTap: () {
                   FocusManager.instance.primaryFocus!.unfocus();
 
-                  if (_acActionController.phoneString.value.length==0){
-                    DSToast.show(text:  "请输入手机号！");
+                  if (_acActionController.phoneString.value.length == 0) {
+                    DSToast.show(text: "请输入手机号！");
                     return;
-                  }else if (_acActionController.code.value.length==0){
-                    DSToast.show(text:  "请输入验证码！");
+                  } else if (_acActionController.code.value.length == 0) {
+                    DSToast.show(text: "请输入验证码！");
                     return;
                   }
-                  _acActionController.phoneAcAction(phone: _acActionController.phoneString.value,captcha: _acActionController.code.value,block: (dynamic v){
-                    Navigator.pop(context, "我是返回值");
-                  });
-
-
-
-
+                  _acActionController.phoneAcAction(
+                      phone: _acActionController.phoneString.value,
+                      captcha: _acActionController.code.value,
+                      block: (dynamic v) {
+                        Navigator.pop(context, "我是返回值");
+                      });
                 },
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(19),

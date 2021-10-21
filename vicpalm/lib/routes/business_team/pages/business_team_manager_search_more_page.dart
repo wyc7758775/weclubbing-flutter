@@ -21,19 +21,27 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_partner_list_bindings.dart';
 
 ///
 @GetXRouteGetPage(
-    name: BusinessTeamManagerPageKeys.businessTeamManagerSearchMore,binding: BusinessTeamPartnerListBindings)
+    name: BusinessTeamManagerPageKeys.businessTeamManagerSearchMore,
+    binding: BusinessTeamPartnerListBindings)
 class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
   /// 设置控制器
-  final _businessTeamPartnerListController = Get.find<BusinessTeamPartnerListController>();
+  final _businessTeamPartnerListController =
+      Get.find<BusinessTeamPartnerListController>();
   int pageIndex = 1;
   final orderValue = "amount".obs;
   // final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
   // final endtTime = (DateFormat("yyyy-MM-dd").format(DateTime.now()).toString()+" 23:59:59" as String).obs;
-  final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd").toString()+" 00:00:00" as String).obs;
-  final endtTime = (DateTime.now().format(format: "yyyy-MM-dd").toString()+" 23:59:59" as String).obs;
+  final startTime =
+      (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd").toString() +
+              " 00:00:00" as String)
+          .obs;
+  final endtTime = (DateTime.now().format(format: "yyyy-MM-dd").toString() +
+          " 23:59:59" as String)
+      .obs;
 // ///
 //   List<String> list = [
 //     '基本信息',
@@ -124,13 +132,13 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
     // var _intendtime = _strtimes .millisecondsSinceEpoch;//方法一
     // var _intendtime =  DateTime.fromMillisecondsSinceEpoch(_strtimes );//方法二
 
+    var startTimeData = DateTime.parse(startTime.value
+        .toString()); //首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
+    var startTime_int = startTimeData.millisecondsSinceEpoch; //方法一
 
-
-    var startTimeData = DateTime.parse(startTime.value.toString());//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
-    var startTime_int = startTimeData .millisecondsSinceEpoch;//方法一
-
-    var endTimeData = DateTime.parse(endtTime.value.toString());//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
-    var endTime_int = endTimeData .millisecondsSinceEpoch;//方法一
+    var endTimeData = DateTime.parse(endtTime.value
+        .toString()); //首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
+    var endTime_int = endTimeData.millisecondsSinceEpoch; //方法一
     // _subbranchController.getSubbranchListAction(
     //     merchantCode: merchantCode,
     //     index: pageIndex.toString(),
@@ -141,9 +149,10 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
     //     endTime: endTime_int
     // );
 
-
-    _businessTeamPartnerListController.businseeTeamPartnerListAction(storeCode:"6",beginDate: startTime.value.toString(),endDate: endtTime.value.toString());
-
+    _businessTeamPartnerListController.businseeTeamPartnerListAction(
+        storeCode: "6",
+        beginDate: startTime.value.toString(),
+        endDate: endtTime.value.toString());
   }
 
   /// 构建渲染
@@ -159,7 +168,7 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                   color: CustomTheme.naviBarTitleColor, //设置字体颜色
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
-              ))),
+                  ))),
 
       body: Column(
         children: [
@@ -178,16 +187,19 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
               if (dic.isNotEmpty && dic["userId"] != null) {
                 userId = dic["role"] as String;
               }
-              Get.toNamed<dynamic>(SubbranchPageKeys.subbranchSearchPage,parameters: {"merchantCode":merchantCode,"userId":userId,"role":role});
+              Get.toNamed<dynamic>(SubbranchPageKeys.subbranchSearchPage,
+                  parameters: {
+                    "merchantCode": merchantCode,
+                    "userId": userId,
+                    "role": role
+                  });
             },
-            child:
-              DSSearch(placeholder: "请输入关键字",showIcon: true,showClear: false,onChange:(v){
-
-              },
-
-              ),
-
-
+            child: DSSearch(
+              placeholder: "请输入关键字",
+              showIcon: true,
+              showClear: false,
+              onChange: (v) {},
+            ),
           ),
           SizedBox(
             height: 5,
@@ -197,7 +209,7 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
             width: MediaQuery.of(context).size.width - 20,
             child: Row(children: [
               GestureDetector(
-                onTap: (){},
+                onTap: () {},
                 child: Container(
                   constraints: BoxConstraints(
                       maxWidth: (MediaQuery.of(context).size.width - 48) / 3,
@@ -217,18 +229,15 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                 ),
               ),
               GestureDetector(
-                onTap: (){},
+                onTap: () {},
                 child: Container(
                   constraints: BoxConstraints(
-                      maxWidth: (MediaQuery.of(context).size.width-48)/3,
-                      minWidth: 70
-                  ),
+                      maxWidth: (MediaQuery.of(context).size.width - 48) / 3,
+                      minWidth: 70),
                   child: Stack(
                     alignment: AlignmentDirectional.centerStart,
                     children: [
-
                       DSText(data: "销售额"),
-
                       Positioned(
                           right: 10,
                           child: Icon(
@@ -239,7 +248,6 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                   ),
                 ),
               ),
-
               Container(
                 padding: EdgeInsets.only(left: 10, right: 10),
                 height: 24,
@@ -250,28 +258,30 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                     width: 10,
                   ),
                   GestureDetector(
-                    child:
-                    Obx((){return
-                      Container(
+                    child: Obx(() {
+                      return Container(
                         constraints: BoxConstraints(
                           maxWidth: 80,
                         ),
-
                         child: DSText(
                           data: startTime.substring(0, 10),
-                          style: TextStyle(color: Color(0xff858C96), fontSize: 12),
+                          style:
+                              TextStyle(color: Color(0xff858C96), fontSize: 12),
                         ),
-                      );}),
+                      );
+                    }),
                     onTap: () {
                       DSDatetimePicker.show(
                           visibleItemCount: 6,
                           type: DSDatetimePickerType.date,
-                          onConfirm: (str){
+                          onConfirm: (str) {
                             // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
-                            String dateString = str.format(format: "yyyy-MM-dd").toString()+" 00:00:00";
+                            String dateString =
+                                str.format(format: "yyyy-MM-dd").toString() +
+                                    " 00:00:00";
 
                             startTime(dateString);
-                            print("startTime"+startTime.toString());
+                            print("startTime" + startTime.toString());
                             pageIndex = 1;
                             getDataFromService();
                           });
@@ -290,15 +300,15 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                     width: 10,
                   ),
                   GestureDetector(
-                    child:
-                    Obx((){return
-                      Container(
+                    child: Obx(() {
+                      return Container(
                         constraints: BoxConstraints(
                           maxWidth: 80,
                         ),
                         child: DSText(
-                          data: endtTime.substring(0,10),//"2021-01-01",
-                          style: TextStyle(color: Color(0xff858C96), fontSize: 12),
+                          data: endtTime.substring(0, 10), //"2021-01-01",
+                          style:
+                              TextStyle(color: Color(0xff858C96), fontSize: 12),
                         ),
                       );
                     }),
@@ -306,12 +316,15 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                       DSDatetimePicker.show(
                           visibleItemCount: 6,
                           type: DSDatetimePickerType.date,
-                          onConfirm: (str){//
+                          onConfirm: (str) {
+                            //
 
                             // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 23:59:59";
-                            String dateString = str.format(format: "yyyy-MM-dd").toString()+" 23:59:59";
+                            String dateString =
+                                str.format(format: "yyyy-MM-dd").toString() +
+                                    " 23:59:59";
                             endtTime(dateString);
-                            print("endtTime"+endtTime.toString());
+                            print("endtTime" + endtTime.toString());
                             pageIndex = 1;
                             getDataFromService();
                           });
@@ -337,54 +350,52 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                     ]),
               ),
             ]),
-
           ),
           Obx(() {
             return Expanded(
                 child: EasyRefresh(
-                  onRefresh: () async {
-                    pageIndex = 1;
-                    getDataFromService();
+              onRefresh: () async {
+                pageIndex = 1;
+                getDataFromService();
+              },
+              // onLoad: () async {
+              //   pageIndex = pageIndex + 1;
+              //   getDataFromService();
+              // },
+              child: ListView.separated(
+                  padding: const EdgeInsets.only(left: 12, right: 12),
+                  itemCount: _businessTeamPartnerListController
+                              .businessTeamPartnerListList.length >
+                          0
+                      ? _businessTeamPartnerListController
+                          .businessTeamPartnerListList.length
+                      : 0,
+                  separatorBuilder: (context, index) {
+                    return Container(
+                      color: const Color(0xfff5f5f5),
+                      height: 10,
+                    );
                   },
-                  // onLoad: () async {
-                  //   pageIndex = pageIndex + 1;
-                  //   getDataFromService();
-                  // },
-                  child: ListView.separated(
-                      padding: const EdgeInsets.only(left: 12, right: 12),
-                      itemCount: _businessTeamPartnerListController.businessTeamPartnerListList.length > 0
-                          ? _businessTeamPartnerListController.businessTeamPartnerListList.length
-                          : 0,
-                      separatorBuilder: (context, index) {
-                        return Container(
-                          color: const Color(0xfff5f5f5),
-                          height: 10,
+                  itemBuilder: (context, index) {
+                    // /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                    // if (index == list.length - 1 && list.length < 100) {
+                    //   _getMoreData(index);
+                    // }
+
+                    return GestureDetector(
+                      onTap: () {},
+                      child: GestureDetector(onTap: () {
+                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys
+                            .businessTeamPartnerDetailsPage);
+                      }, child: Obx(() {
+                        return BusinessTeamManagerSearchMoreCell(
+                          model: _businessTeamPartnerListController
+                              .businessTeamPartnerListList[index],
                         );
-                      },
-                      itemBuilder: (context, index) {
-                        // /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                        // if (index == list.length - 1 && list.length < 100) {
-                        //   _getMoreData(index);
-                        // }
-
-                        return GestureDetector(
-                          onTap: (){
-
-
-                          },
-                          child: GestureDetector(
-                              onTap: (){
-                                Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamPartnerDetailsPage);
-                              },
-                              child:
-                              Obx((){
-                                return
-                                  BusinessTeamManagerSearchMoreCell(model: _businessTeamPartnerListController.businessTeamPartnerListList[index],);
-                              })
-                              ),
-                        ); //layoutCell(context,index);
-                      }),
-                ));
+                      })),
+                    ); //layoutCell(context,index);
+                  }),
+            ));
           }),
         ],
       ),
