@@ -1,5 +1,11 @@
 /// 路由字段
 class LivePageKeys {
-  /// 路由
+  /// 直播-用户端-播放界面
   static const String livePlay = '/livePlay';
+
+  /// 直播-主播端-开始界面
+  static const String liveStart = '/liveStart';
+
+  /// 直播-主播端-直播界面
+  static const String livePush = '/livePush';
 }

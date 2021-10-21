@@ -218,7 +218,11 @@ class _CompanyDetailsState extends State<CompanyDetails> {
             ),
             if (showSign.value)
               SliverToBoxAdapter(
-                child: getSign(),
+                child: MerchantSignIn(
+                  signIn: signIn,
+                  companyController: _companyController,
+                  merchantCode: _merchantCode,
+                ),
               ),
             SliverPersistentHeader(
               pinned: true,
@@ -265,9 +269,16 @@ class _CompanyDetailsState extends State<CompanyDetails> {
               ),
             if (showNewsList.value) SliverToBoxAdapter(child: getAddress()),
             if (showNewsList.value)
-              SliverToBoxAdapter(child: getMerchantElite()),
+              SliverToBoxAdapter(
+                  child: MerchantElite(
+                      companyController: _companyController,
+                      merchantCode: _merchantCode,
+                      countParent: countParent)),
             if (showNewsList.value)
-              SliverToBoxAdapter(child: getPartnerApply()),
+              SliverToBoxAdapter(
+                  child: MerchantPartner(
+                      companyController: _companyController,
+                      merchantCode: _merchantCode)),
             if (showNewsList.value) SliverToBoxAdapter(child: getPartnerNews()),
             if (showNewsList.value)
               SliverPersistentHeader(
@@ -527,143 +538,6 @@ class _CompanyDetailsState extends State<CompanyDetails> {
     );
   }
 
-  /// 申请合伙人
-  Widget getPartnerApply() {
-    return Obx(() {
-      bool showApply = false;
-      //非自己的店，没申请过，非公共事务
-      final merchant = _companyController.companyMap[_merchantCode];
-      if (merchant?.merchant?.userId == Get.find<UserController>().userId) {
-        showApply = false;
-      }
-      if (Get.find<UserController>().userInfo.merchantType == 'official' ||
-          (Get.find<UserController>().userInfo.merchantType == 'merchat' &&
-              Get.find<UserController>().userInfo.official == 1)) {
-        showApply = false;
-      }
-
-      if (showApply) {
-        return Container(
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-            color: DSColors.primaryColor.withOpacity(0.2),
-          ),
-          child: Row(
-            children: [
-              Container(
-                margin: const EdgeInsets.only(right: 10),
-                width: 15,
-                height: 15,
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(10)),
-                    color: DSColors.primaryColor),
-                child: Center(
-                  child: Icon(
-                    Icons.star,
-                    color: DSColors.white,
-                    size: 10,
-                  ),
-                ),
-              ),
-              Expanded(
-                child: DSText(
-                  data: "申请成为合伙人",
-                  style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
-                ),
-              ),
-              Icon(
-                Icons.keyboard_arrow_right,
-                size: 18,
-                color: DSColors.primaryColor,
-              )
-            ],
-          ),
-        );
-      } else {
-        return Container();
-      }
-    });
-  }
-
-  /// 精英
-  Widget getMerchantElite() {
-    return Container(
-      height: 60,
-      margin: const EdgeInsets.symmetric(horizontal: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(10)),
-        color: DSColors.white,
-      ),
-      child: Row(
-        children: [
-          Container(
-            margin: const EdgeInsets.only(right: 15),
-            width: 25,
-            height: 25,
-            decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(10)),
-                color: DSColors.black3),
-            child: Center(
-              child: Icon(
-                Icons.flag,
-                color: DSColors.white,
-                size: 18,
-              ),
-            ),
-          ),
-          Expanded(
-            child: DSText(
-              data: "旗下精英",
-              style: TextStyle(color: DSColors.black, fontSize: 14),
-            ),
-          ),
-          Stack(
-            alignment: Alignment.bottomCenter,
-            children: [
-              Positioned(
-                bottom: 0,
-                left: 8,
-                right: 8,
-                child: Container(
-                  height: 8,
-                  color: DSColors.color_F8CA93,
-                ),
-              ),
-              Row(
-                children: [
-                  Obx(() {
-                    String countStr = "";
-                    final isPartner =
-                        _companyController.companyMap[_merchantCode]?.role;
-                    if (countParent.value <= 20 &&
-                        isPartner != null &&
-                        int.parse(isPartner) < 0) {
-                      countStr = "1-20";
-                    } else {
-                      countStr = countParent.value.toString();
-                    }
-                    return DSText(
-                      data: countStr,
-                      style: TextStyle(fontSize: 18, color: DSColors.black),
-                    );
-                  }),
-                  DSText(
-                    data: "人",
-                    style: TextStyle(fontSize: 12, color: DSColors.black),
-                  ),
-                ],
-              )
-            ],
-          )
-        ],
-      ),
-    );
-  }
-
   /// 分类
   Widget getTypeView() {
     return Obx(() {
@@ -826,92 +700,6 @@ class _CompanyDetailsState extends State<CompanyDetails> {
     );
   }
 
-  /// 签到
-  Widget getSign() {
-    return Container(
-        height: 55,
-        margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(10)),
-            color: DSColors.white),
-        child: Obx(() {
-          if (signIn.value) {
-            return Row(
-              children: [
-                Icon(
-                  Icons.today_outlined,
-                  color: DSColors.black9,
-                  size: 30,
-                ),
-                const SizedBox(
-                  width: 8,
-                ),
-                Expanded(
-                    child: DSText(
-                  data: "签到今日已签到，请明日再来",
-                  style: TextStyle(fontSize: 12, color: DSColors.primaryColor),
-                )),
-                Container(
-                  width: 65,
-                  height: 30,
-                  decoration: BoxDecoration(
-                      borderRadius:
-                          const BorderRadius.all(Radius.circular(17.5)),
-                      color: DSColors.black9),
-                  child: Center(
-                    child: DSText(
-                      data: "签到",
-                      style: TextStyle(fontSize: 12, color: DSColors.white),
-                    ),
-                  ),
-                )
-              ],
-            );
-          } else {
-            return Row(
-              children: [
-                Icon(
-                  Icons.today_outlined,
-                  color: DSColors.primaryColor,
-                  size: 30,
-                ),
-                const SizedBox(
-                  width: 8,
-                ),
-                Expanded(
-                    child: DSText(
-                  data: "签到领积分",
-                  style: TextStyle(fontSize: 14, color: DSColors.primaryColor),
-                )),
-                DSTouchable(
-                    onPress: () {
-                      _companyController
-                          .merchantSignIn(merchantCode: _merchantCode)
-                          .then((value) {
-                        signIn(value);
-                      });
-                    },
-                    child: Container(
-                      width: 65,
-                      height: 30,
-                      decoration: BoxDecoration(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(17.5)),
-                          color: DSColors.primaryColor),
-                      child: Center(
-                        child: DSText(
-                          data: "签到",
-                          style: TextStyle(fontSize: 14, color: DSColors.white),
-                        ),
-                      ),
-                    ))
-              ],
-            );
-          }
-        }));
-  }
-
   /// 活动商品
   Widget getGoods(BuildContext context) {
     return Container(
@@ -972,6 +760,281 @@ class _CompanyDetailsState extends State<CompanyDetails> {
         // ),
       ),
     );
+  }
+}
+
+/// 合伙人
+class MerchantPartner extends StatelessWidget {
+  ///
+  const MerchantPartner({
+    Key? key,
+    required CompanyController companyController,
+    required String merchantCode,
+  })  : _companyController = companyController,
+        _merchantCode = merchantCode,
+        super(key: key);
+
+  final CompanyController _companyController;
+  final String _merchantCode;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      bool showApply = false;
+      //非自己的店，没申请过，非公共事务
+      final merchant = _companyController.companyMap[_merchantCode];
+      if (merchant?.merchant?.userId == Get.find<UserController>().userId) {
+        showApply = false;
+      }
+      if (Get.find<UserController>().userInfo.merchantType == 'official' ||
+          (Get.find<UserController>().userInfo.merchantType == 'merchat' &&
+              Get.find<UserController>().userInfo.official == 1)) {
+        showApply = false;
+      }
+
+      if (showApply) {
+        return Container(
+          height: 40,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+            color: DSColors.primaryColor.withOpacity(0.2),
+          ),
+          child: Row(
+            children: [
+              Container(
+                margin: const EdgeInsets.only(right: 10),
+                width: 15,
+                height: 15,
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
+                    color: DSColors.primaryColor),
+                child: Center(
+                  child: Icon(
+                    Icons.star,
+                    color: DSColors.white,
+                    size: 10,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: DSText(
+                  data: "申请成为合伙人",
+                  style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
+                ),
+              ),
+              Icon(
+                Icons.keyboard_arrow_right,
+                size: 18,
+                color: DSColors.primaryColor,
+              )
+            ],
+          ),
+        );
+      } else {
+        return Container();
+      }
+    });
+  }
+}
+
+/// 旗下精英
+class MerchantElite extends StatelessWidget {
+  ///
+  const MerchantElite({
+    Key? key,
+    required CompanyController companyController,
+    required String merchantCode,
+    required this.countParent,
+  })  : _companyController = companyController,
+        _merchantCode = merchantCode,
+        super(key: key);
+
+  final CompanyController _companyController;
+  final String _merchantCode;
+
+  /// 精英数
+  final RxInt countParent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 60,
+      margin: const EdgeInsets.only(left: 12, right: 12, top: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        color: DSColors.white,
+      ),
+      child: Row(
+        children: [
+          Container(
+            margin: const EdgeInsets.only(right: 15),
+            width: 25,
+            height: 25,
+            decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
+                color: DSColors.black3),
+            child: Center(
+              child: Icon(
+                Icons.flag,
+                color: DSColors.white,
+                size: 18,
+              ),
+            ),
+          ),
+          Expanded(
+            child: DSText(
+              data: "旗下精英",
+              style: TextStyle(color: DSColors.black, fontSize: 14),
+            ),
+          ),
+          Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              Positioned(
+                bottom: 0,
+                left: 8,
+                right: 8,
+                child: Container(
+                  height: 8,
+                  color: DSColors.color_F8CA93,
+                ),
+              ),
+              Row(
+                children: [
+                  Obx(() {
+                    String countStr = "";
+                    final isPartner =
+                        _companyController.companyMap[_merchantCode]?.role;
+                    if (countParent.value <= 20 &&
+                        isPartner != null &&
+                        int.parse(isPartner) < 0) {
+                      countStr = "1-20";
+                    } else {
+                      countStr = countParent.value.toString();
+                    }
+                    return DSText(
+                      data: countStr,
+                      style: TextStyle(fontSize: 18, color: DSColors.black),
+                    );
+                  }),
+                  DSText(
+                    data: "人",
+                    style: TextStyle(fontSize: 12, color: DSColors.black),
+                  ),
+                ],
+              )
+            ],
+          )
+        ],
+      ),
+    );
+  }
+}
+
+/// 签到
+class MerchantSignIn extends StatelessWidget {
+  ///
+  const MerchantSignIn({
+    Key? key,
+    required this.signIn,
+    required CompanyController companyController,
+    required String merchantCode,
+  })  : _companyController = companyController,
+        _merchantCode = merchantCode,
+        super(key: key);
+
+  /// 是否已签到
+  final RxBool signIn;
+  final CompanyController _companyController;
+  final String _merchantCode;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        height: 55,
+        margin: const EdgeInsets.only(left: 12, right: 12, top: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+            color: DSColors.white),
+        child: Obx(() {
+          if (signIn.value) {
+            return Row(
+              children: [
+                Icon(
+                  Icons.today_outlined,
+                  color: DSColors.black9,
+                  size: 30,
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Expanded(
+                    child: DSText(
+                  data: "签到今日已签到，请明日再来",
+                  style: TextStyle(fontSize: 12, color: DSColors.black9),
+                )),
+                Container(
+                  width: 65,
+                  height: 30,
+                  decoration: BoxDecoration(
+                      borderRadius:
+                          const BorderRadius.all(Radius.circular(17.5)),
+                      color: DSColors.black9),
+                  child: Center(
+                    child: DSText(
+                      data: "签到",
+                      style: TextStyle(fontSize: 12, color: DSColors.white),
+                    ),
+                  ),
+                )
+              ],
+            );
+          } else {
+            return Row(
+              children: [
+                Icon(
+                  Icons.today_outlined,
+                  color: DSColors.primaryColor,
+                  size: 30,
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Expanded(
+                    child: DSText(
+                  data: "签到领积分",
+                  style: TextStyle(fontSize: 14, color: DSColors.primaryColor),
+                )),
+                DSTouchable(
+                    onPress: () {
+                      _companyController
+                          .merchantSignIn(merchantCode: _merchantCode)
+                          .then((value) {
+                        signIn(value);
+                      });
+                    },
+                    child: Container(
+                      width: 65,
+                      height: 30,
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(17.5)),
+                          color: DSColors.primaryColor),
+                      child: Center(
+                        child: DSText(
+                          data: "签到",
+                          style: TextStyle(fontSize: 14, color: DSColors.white),
+                        ),
+                      ),
+                    ))
+              ],
+            );
+          }
+        }));
   }
 }
 

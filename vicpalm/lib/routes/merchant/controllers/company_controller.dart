@@ -120,6 +120,23 @@ class CompanyController extends GetxController with CompanyService {
     return await getCompanyInfoFromRemote(merchantCode);
   }
 
+  /// 获取企业详情
+  Future<void> getMerchant(
+      {required String merchantCode, Rx<CompanyInfo>? info}) async {
+    merchantHot(merchantCode);
+
+    if (companyMap.containsKey(merchantCode)) {
+      if (info != null) {
+        info(companyMap[merchantCode]);
+      }
+    }
+
+    final temp = await getMerchantInfo(code: merchantCode);
+    if (info != null) {
+      info(temp);
+    }
+  }
+
   /// 获取企业是否有签到
   Future<bool> checkSignInStatus({required String merchantCode}) async {
     return await signInCheckStatus(merchantCode: merchantCode);
@@ -175,5 +192,22 @@ class CompanyController extends GetxController with CompanyService {
       return await Get.find<UserCollectionController>()
           .cancelCollection(newId, CollectionType.news);
     }
+  }
+
+  /// 获取地图周边信息
+  void getProjectMapAround(
+      {required double lat,
+      required double lng,
+      required String key,
+      String? type,
+      required int radius,
+      required RxList backList}) {
+    getProjectMapAroundService(
+            lat: lat, lng: lng, key: key, type: type, radius: radius)
+        .then((dynamic value) {
+      if (value != null) {
+        backList.addAll(value as List);
+      }
+    });
   }
 }

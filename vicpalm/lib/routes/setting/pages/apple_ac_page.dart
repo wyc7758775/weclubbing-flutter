@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/apple_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -75,8 +78,24 @@ class AppleACPage extends StatelessWidget {
               width: MediaQuery.of(context).size.width - 32,
               height: 40,
               child: ElevatedButton(
-                  // color: Colors.blue,
-                  onPressed: () => Navigator.pop(context, "我是返回值"),
+
+                // color: Colors.blue,
+
+                    onPressed: () async {
+                      // final credential = await SignInWithApple.getAppleIDCredential(
+                      //   scopes: [
+                      //     AppleIDAuthorizationScopes.email,
+                      //     AppleIDAuthorizationScopes.fullName,
+                      //   ],
+                      // );
+                      //
+                      // if (credential != null) {
+                      //   debugPrint("facebook userInfo : userId=${credential.userIdentifier}   email=${credential.email}  giveName=${credential.givenName}   familyName=${credential.familyName}");
+                      // }
+
+                  },
+                  // => Navigator.pop(context, "我是返回值"),
+
                   child: Text("添加认证",
                       style:
                           const TextStyle(color: Colors.white, fontSize: 14.0)),
@@ -111,4 +130,50 @@ class AppleACPage extends StatelessWidget {
       ),
     );
   }
+
+void action(){
+
+  /// 只有是iOS设备才显示苹果登陆
+  if (Platform.isIOS){
+  // loginApple;
+
+  }
+}
+  // /// 请求登陆与原生交互
+  // void loginApple() async {
+  //   const platform = const MethodChannel("login");
+  //   var result;
+  //
+  //   Map<dynamic, dynamic> params;
+  //
+  //   try {
+  //     result = await platform.invokeMethod("login_apple", []);
+  //
+  //     params = result as Map<dynamic, dynamic>;
+  //
+  //
+  //   }catch(e){
+  //     Logger("苹果登陆失败！${e}", StackTrace.current);
+  //   }
+  //
+  //   if (params == null){
+  //     Logger("苹果登陆获取OpenId失败！", StackTrace.current);
+  //     return;
+  //   }
+  //
+  //   final openId = params["openId"];
+  //
+  //   if (openId.isEmpty){
+  //     Logger("苹果登陆获取OpenId为空！", StackTrace.current);
+  //     return;
+  //   }
+  //
+  //   Logger("苹果登陆开始请求数据！", StackTrace.current);
+  //
+  // }
+  //
+
+
+
+
 }

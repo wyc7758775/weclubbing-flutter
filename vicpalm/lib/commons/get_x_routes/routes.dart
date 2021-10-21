@@ -166,10 +166,9 @@ import '../../routes/user/pages/promote/manage/promoter_team_page.dart' as p136;
 import '../../routes/user/pages/promote/promote_page.dart' as p137;
 import '../../routes/user/pages/user_tab_page.dart' as p138;
 import '../../routes/user/pages/version_update.dart' as p139;
-import '../../routes/video_plaza/pages/enterprise_video_list.dart' as p140;
-import '../../routes/video_plaza/pages/video_plaza_list.dart' as p141;
-import '../../routes/view_more_list/pages/view_more_list_page.dart' as p142;
-import '../../widgets/protocol/protocol_page.dart' as p143;
+import '../../routes/video_plaza/pages/video_plaza_list.dart' as p140;
+import '../../routes/view_more_list/pages/view_more_list_page.dart' as p141;
+import '../../widgets/protocol/protocol_page.dart' as p142;
 part 'routes.get_x_route.dart';
 
 // List<GetPage> p = Pages().pages;

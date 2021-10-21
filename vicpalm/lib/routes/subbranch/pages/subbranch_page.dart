@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart
 import 'package:com_weclubbing_vicpalm/routes/subbranch/controller/subbranch_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -23,7 +24,7 @@ export 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart
 ///
 @GetXRouteGetPage(
     name: SubbranchPageKeys.subbranchPage, binding: SubbranchPageBinding)
-class SubbranchPage extends GetView<dynamic> {
+class SubbranchPage extends GetView<dynamic> with UserService {
   /// 设置控制器
   final _subbranchController = Get.find<SubbranchController>();
   int pageIndex = 1;
@@ -447,6 +448,13 @@ class SubbranchPage extends GetView<dynamic> {
                     pageIndex = 1;
                     getDataFromService();
                   },
+// <<<<<<< HEAD
+//                   itemBuilder: (context, index) {
+//
+//                     return GestureDetector(
+//                       onTap: (){
+//
+// =======
                   onLoad: () async {
                     pageIndex = pageIndex + 1;
                     getDataFromService();
@@ -461,13 +469,9 @@ class SubbranchPage extends GetView<dynamic> {
                           // color: const Color(0xfff5f5f5),
                           height: 10,
                         );
+// >>>>>>> 3dd5fb25cd7f6dfdceb68da89e937c1344e42e58
                       },
                       itemBuilder: (context, index) {
-                        // /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                        // if (index == list.length - 1 && list.length < 100) {
-                        //   _getMoreData(index);
-                        // }
-
                         return GestureDetector(
                           onTap: () {
 //                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);

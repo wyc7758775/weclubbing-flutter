@@ -1,22 +1,87 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/wechat_ac_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:fluwx/fluwx.dart' as fluwx;
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: SettingPageKeys.wechatAc, binding: WechatACBinding)
-class WechatACPage extends StatelessWidget {
+class WechatACPage extends StatelessWidget with UserService , SignService{
   ///
-  const WechatACPage({Key? key}) : super(key: key);
+  // const WechatACPage({Key? key}) : super(key: key);
+  dynamic model = Get.arguments as dynamic;
+  /// app控制器
+  final _wechatACController = Get.find<WechatACController>();
+  /// app控制器
+  // final _appController = Get.find<AppController>();
+  /// 微信 open id
+  String _wechatOpenId = '';
+
+  /// 微信 union id
+  String _wechatUnionId = '';
+  /// 微信登录验证字段
+  String _sendWeChatAuthState = randomNumeric(6);
+  Future<void> action() async {
+    // // 先判断是否安装了微信
+    // final _isWeChatInstalled = await fluwx.isWeChatInstalled;
+    // // 如果安装了就调用登录
+    // if (_isWeChatInstalled) {
+    //
+    //   try {
+    //     final _result = await fluwx.sendWeChatAuth(
+    //       scope: 'snsapi_userinfo',
+    //       state: _sendWeChatAuthState,
+    //     );
+    //     // 打开成功返回
+    //     if (_result) {
+    //       print("打开成功返回");
+    //       return;
+    //     }
+    //     // TODO 打开失败
+    //
+    //   } catch (error, stackTrace) {
+    //     Logger().debug(
+    //       'signInWechat sendWeChatAuth',
+    //       error: error,
+    //       stackTrace: stackTrace,
+    //     );
+    //   }
+    //   DSToast.show(text: '微信登录失败');
+    //   return;
+    // } else {
+    //   Logger().debug('wechat is not installed');
+    //   // 提示未安装微信
+    // }
+
+
+
+  }
+
+
+
+
+
+
+
 
   @override
   Widget build(BuildContext context) {
+
+    action();
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
@@ -63,7 +128,14 @@ class WechatACPage extends StatelessWidget {
               width: MediaQuery.of(context).size.width - 32,
               height: 40,
               child: ElevatedButton(
-                onPressed: () => Navigator.pop(context, "我是返回值"),
+
+                onPressed: () {
+                  model!=null&&(model as PersonalAcEntity).status==2?_wechatACController.unBingdingAction(code: "",block: (dynamic v){}):
+                  _wechatACController.action();
+                },
+
+                // =>
+
                 style: ButtonStyle(
                   backgroundColor: MaterialStateProperty.all(Colors.blue),
                   //背景颜色

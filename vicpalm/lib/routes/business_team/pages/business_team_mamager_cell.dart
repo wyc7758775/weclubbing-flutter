@@ -1,8 +1,12 @@
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_list_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 class BusinessTeamManagerCell extends StatelessWidget {
-  const BusinessTeamManagerCell({Key? key}) : super(key: key);
+
+  final BusinessTeamPartnerListList model;
+  final int index;
+  const BusinessTeamManagerCell({Key? key,required this.model,required this.index}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +30,7 @@ class BusinessTeamManagerCell extends StatelessWidget {
               ClipRRect(
                   borderRadius: BorderRadius.circular(6.0), //弧度
                   child: Image.network(
-                    "https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
+                    model!=null&&model.headimg!=null?model.headimg.toString():"https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
                     scale: 1.0,
                     width: 48,
                     height: 48,
@@ -43,7 +47,7 @@ class BusinessTeamManagerCell extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           DSText(
-                              data: "张真人",
+                              data: model!=null&&model.name!=null?model.name.toString():"张真人",
                               style: TextStyle(
                                   color: Color(0xff000000), fontSize: 12),
                               textAlign: TextAlign.left),
@@ -56,7 +60,7 @@ class BusinessTeamManagerCell extends StatelessWidget {
                                 height: 20,
                               ),
                               DSText(
-                                  data: "NO.1",
+                                  data: "NO."+(index+1).toString(),
                                   style: TextStyle(
                                       color: Color(0xff000000), fontSize: 12),
                                   textAlign: TextAlign.right)
@@ -73,7 +77,7 @@ class BusinessTeamManagerCell extends StatelessWidget {
                           Container(
                               width: 75,
                               child: DSText(
-                                  data: "事业合伙人",
+                                  data: model!=null&&model.role!=null?(model.role==2?"商家":(model.role==1?"事业合伙人":"共享合伙人")):"",
                                   style: TextStyle(
                                       color: Color(0xff000000), fontSize: 12),
                                   textAlign: TextAlign.left)),
@@ -94,7 +98,7 @@ class BusinessTeamManagerCell extends StatelessWidget {
                                       75) /
                                   2,
                               child: DSText(
-                                  data: "订单总数10000",
+                                  data: "订单总数"+(model!=null&&model.orderCount!=null?model.orderCount.toString():"0"),
                                   style: TextStyle(
                                       color: Color(0xff000000), fontSize: 12),
                                   textAlign: TextAlign.left,
@@ -117,12 +121,14 @@ class BusinessTeamManagerCell extends StatelessWidget {
                                       75) /
                                   2,
                               child: DSText(
-                                  data: "总销售额¥100000",
+                                  data: "总销售额¥"+(model!=null&&model.orderAmount!=null?(int.parse(model.orderAmount.toString())/100).toString():"0"),
                                   style: TextStyle(
                                       color: Color(0xff000000), fontSize: 12),
                                   textAlign: TextAlign.right,
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis))
+                                  // overflow: TextOverflow.ellipsis
+                                )
+                                )
                         ],
                       ),
                       flex: 1,
