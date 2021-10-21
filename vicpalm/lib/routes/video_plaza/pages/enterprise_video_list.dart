@@ -1,5 +1,11 @@
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -9,9 +15,14 @@ export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 ///
 class EnterpriseVideoList extends StatelessWidget {
   /// 数据
-
+  final controller = Get.put(VideoPlazaController());
   @override
   Widget build(BuildContext context) {
+    GetVideoPlazaListItem item = Get.arguments as GetVideoPlazaListItem;
+
+    final data = controller.bebvideo(merchantCode: item.merchantCode)
+        as BvideoListEntity;
+
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Stack(
@@ -28,25 +39,26 @@ class EnterpriseVideoList extends StatelessWidget {
                   //color: Colors.amberAccent,
                   child: Row(
                     children: [
-                      Container(
-                        margin: EdgeInsets.only(left: 5),
-                        width: 60,
-                        height: 60,
-                        decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(8)),
-                          color: Colors.black,
+                      ClipRRect(
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                        child: Image.network(
+                          item.merchantHeadImg.toString(),
+                          width: 60,
+                          height: 60,
+                          // fit: BoxFit.fitHeight,
                         ),
                       ),
                       Expanded(
                           child: Container(
-                              margin: EdgeInsets.fromLTRB(3, 0, 0, 0),
+                              margin: const EdgeInsets.fromLTRB(3, 0, 0, 0),
                               height: 20,
-                              child: const Text(
-                                "阿萨啊大三噶有限公司撒旦阿萨阿萨阿斯蒂阿斯蒂阿萨",
-                                style: TextStyle(
+                              child: Text(
+                                "${item.merchantName}",
+                                style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,
-                                    overflow: TextOverflow.ellipsis),
+                                    overflow: TextOverflow.ellipsis,
+                                    decoration: TextDecoration.none),
                               ))),
                       TextButton(
                         onPressed: () {},
@@ -65,7 +77,7 @@ class EnterpriseVideoList extends StatelessWidget {
                               ],
                             ),
                           ),
-                          child: Center(
+                          child: const Center(
                             child: Text(
                               "查看企业",
                               style: TextStyle(
@@ -90,12 +102,12 @@ class EnterpriseVideoList extends StatelessWidget {
                 color: Color.fromARGB(252, 247, 246, 252)),
             margin: const EdgeInsets.only(top: 145),
             child: GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   crossAxisSpacing: 6,
                   mainAxisSpacing: 8,
                   childAspectRatio: 0.8),
-              itemCount: 20,
+              itemCount: data.xList!.length,
               itemBuilder: (BuildContext context, int index) {
                 return Container(color: Colors.blue, width: 100, height: 180);
               },

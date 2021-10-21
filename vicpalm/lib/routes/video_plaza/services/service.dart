@@ -1,8 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/apis.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
 
 /// 数据层服务
 mixin VideoPlazaService {
@@ -30,5 +32,18 @@ mixin VideoPlazaService {
       );
     }
     return _data;
+  }
+
+  Future<BvideoListEntity?> bebvideo({required String? merchantCode}) async {
+    final _result = await HttpControl().get<BvideoListEntity>(
+      '/remote/biz/video/getBVideoList',
+      data: {
+        'ownerCode': merchantCode,
+        'index': 10,
+        'limit': 10,
+      },
+      loading: false,
+    );
+    return _result;
   }
 }

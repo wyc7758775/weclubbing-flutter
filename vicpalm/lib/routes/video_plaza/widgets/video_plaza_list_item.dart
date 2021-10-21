@@ -161,7 +161,8 @@ class VideoPlazaListItem extends StatelessWidget {
                       color: Colors.white,
                     ),
                     onPressed: () {
-                      Get.toNamed<dynamic>(UserPageKeys.enterpriseVideoList);
+                      Get.toNamed<dynamic>(UserPageKeys.enterpriseVideoList,
+                          arguments: item);
                     },
                   ),
                 ),
