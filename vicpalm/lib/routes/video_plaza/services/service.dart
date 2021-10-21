@@ -39,7 +39,7 @@ mixin VideoPlazaService {
       '/remote/biz/video/getBVideoList',
       data: {
         'ownerCode': merchantCode,
-        'index': 10,
+        'index': 1,
         'limit': 10,
       },
       loading: false,

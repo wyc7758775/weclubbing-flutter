@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -16,12 +17,27 @@ export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 class EnterpriseVideoList extends StatelessWidget {
   /// 数据
   final controller = Get.put(VideoPlazaController());
+
+  ///
+  final data = BvideoListEntity().obs;
+
+  ///
+  late GetVideoPlazaListItem item;
+
+  ///
+  void getData() {
+    item = Get.arguments as GetVideoPlazaListItem;
+
+    controller.getbvideolist(code: item.merchantCode ?? '').then((value) {
+      data(value);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    GetVideoPlazaListItem item = Get.arguments as GetVideoPlazaListItem;
-
-    final data = controller.bebvideo(merchantCode: item.merchantCode)
-        as BvideoListEntity;
+    if (data.value.count == null) {
+      getData();
+    }
 
     return SizedBox(
       height: MediaQuery.of(context).size.height,
@@ -107,7 +123,7 @@ class EnterpriseVideoList extends StatelessWidget {
                   crossAxisSpacing: 6,
                   mainAxisSpacing: 8,
                   childAspectRatio: 0.8),
-              itemCount: data.xList!.length,
+              itemCount: data.value.xList?.length,
               itemBuilder: (BuildContext context, int index) {
                 return Container(color: Colors.blue, width: 100, height: 180);
               },

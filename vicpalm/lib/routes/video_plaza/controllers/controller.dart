@@ -80,8 +80,8 @@ class VideoPlazaController extends GetxController with VideoPlazaService {
     return _arr;
   }
 
-  Future<BvideoListEntity?> getbvideolist({required String code}) async {
+  Future<BvideoListEntity> getbvideolist({required String code}) async {
     var temp = await bebvideo(merchantCode: code);
-    return temp;
+    return temp ?? BvideoListEntity();
   }
 }
