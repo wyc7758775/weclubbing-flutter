@@ -32,14 +32,15 @@ class EnterpriseVideoList extends StatelessWidget {
             left: 5,
             child: Row(
               children: [
-                Container(
+                SizedBox(
                   height: 60,
                   width: 365,
                   //color: Colors.amberAccent,
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(8)),
                         child: Image.network(
                           _item.merchantHeadImg.toString(),
                           width: 60,
@@ -66,7 +67,7 @@ class EnterpriseVideoList extends StatelessWidget {
                               arguments: _item.merchantCode.toString());
                         },
                         child: Container(
-                          margin: EdgeInsets.only(right: 6),
+                          margin: const EdgeInsets.only(right: 6),
                           height: 25,
                           width: 70,
                           decoration: const BoxDecoration(

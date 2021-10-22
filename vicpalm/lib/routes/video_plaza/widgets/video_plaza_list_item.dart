@@ -85,7 +85,7 @@ class VideoPlazaListItem extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  margin: EdgeInsets.only(top: 15),
+                  margin: const EdgeInsets.only(top: 15),
                   height: 50,
                   width: 200,
                   decoration: const BoxDecoration(
@@ -95,7 +95,8 @@ class VideoPlazaListItem extends StatelessWidget {
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.all(Radius.circular(30)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(30)),
                         child: Image.network(
                           item.merchantHeadImg.toString(),
                           width: 45,
@@ -109,7 +110,7 @@ class VideoPlazaListItem extends StatelessWidget {
                         height: 20,
                         child: Text(
                           "${item.merchantName}",
-                          style: TextStyle(
+                          style: const TextStyle(
                               color: Colors.white,
                               overflow: TextOverflow.ellipsis),
                         ),
@@ -117,7 +118,7 @@ class VideoPlazaListItem extends StatelessWidget {
                       TextButton(
                         onPressed: () {},
                         child: Container(
-                          margin: EdgeInsets.only(right: 5),
+                          margin: const EdgeInsets.only(right: 5),
                           height: 25,
                           width: 45,
                           decoration: const BoxDecoration(
@@ -131,7 +132,7 @@ class VideoPlazaListItem extends StatelessWidget {
                               ],
                             ),
                           ),
-                          child: Center(
+                          child: const Center(
                             child: Text(
                               "关注",
                               style: TextStyle(
@@ -162,7 +163,7 @@ class VideoPlazaListItem extends StatelessWidget {
                     ),
                   ),
                   child: TextButton(
-                    child: Icon(
+                    child: const Icon(
                       Icons.corporate_fare,
                       color: Colors.white,
                     ),
@@ -184,7 +185,7 @@ class VideoPlazaListItem extends StatelessWidget {
                     onPressed: () {
                       Get.back<dynamic>();
                     },
-                    child: Icon(
+                    child: const Icon(
                       Icons.close,
                       color: Colors.white,
                       size: 30,
@@ -212,7 +213,7 @@ class VideoPlazaListItem extends StatelessWidget {
                 child: Row(
                   children: [
                     Container(
-                      margin: EdgeInsets.only(left: 5),
+                      margin: const EdgeInsets.only(left: 5),
                       height: 75,
                       width: 75,
                       decoration: const BoxDecoration(
@@ -224,7 +225,7 @@ class VideoPlazaListItem extends StatelessWidget {
                           : null,
                     ),
                     Container(
-                      margin: EdgeInsets.only(left: 5),
+                      margin: const EdgeInsets.only(left: 5),
                       width: 145,
                       decoration: const BoxDecoration(
                         borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -236,14 +237,14 @@ class VideoPlazaListItem extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 8),
                             child: Row(
                               children: [
-                                Container(
+                                SizedBox(
                                   height: 22,
                                   width: 140,
                                   child: Text(
                                     "${item.description}",
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontSize: 16,
                                     ),
                                   ),
@@ -266,16 +267,14 @@ class VideoPlazaListItem extends StatelessWidget {
                           ),
                           Row(
                             children: [
-                              Container(
-                                child: Row(
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 5),
-                                      child: Commoditytype(
-                                          item.orderEvent?.typeCode.toString()),
-                                    ),
-                                  ],
-                                ),
+                              Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 5),
+                                    child: Commoditytype(
+                                        item.orderEvent?.typeCode.toString()),
+                                  ),
+                                ],
                               ),
                             ],
                           )
@@ -284,8 +283,8 @@ class VideoPlazaListItem extends StatelessWidget {
                     ),
                     Container(
                       //color: Colors.white,
-                      margin: EdgeInsets.only(top: 50),
-                      child: Icon(
+                      margin: const EdgeInsets.only(top: 50),
+                      child: const Icon(
                         Icons.shopping_cart,
                         color: Colors.blue,
                       ),
@@ -302,7 +301,7 @@ class VideoPlazaListItem extends StatelessWidget {
               bottom: true,
               child: Text(
                 "${item.title}",
-                style: TextStyle(color: Colors.white, fontSize: 16),
+                style: const TextStyle(color: Colors.white, fontSize: 16),
               ),
             ),
           ),
@@ -319,19 +318,19 @@ Widget Commoditytype(String? typeCode) {
 
   if (typeCode == 'virtual') {
     value = '虚拟商品';
-    bgColor = Color.fromRGBO(255, 183, 77, 1);
+    bgColor = const Color.fromRGBO(255, 183, 77, 1);
   } else if (typeCode == 'deposit') {
     value = '定金商品';
-    bgColor = Color.fromRGBO(255, 183, 77, 1);
+    bgColor = const Color.fromRGBO(255, 183, 77, 1);
   } else if (typeCode == 'logistics') {
     value = '物流商品';
-    bgColor = Color.fromRGBO(255, 111, 0, 1);
+    bgColor = const Color.fromRGBO(255, 111, 0, 1);
   } else if (typeCode == 'service') {
     value = '到店商品';
-    bgColor = Color.fromRGBO(46, 109, 255, 1);
+    bgColor = const Color.fromRGBO(46, 109, 255, 1);
   } else if (typeCode == 'estate') {
     value = '定金商品';
-    bgColor = Color.fromRGBO(46, 109, 255, 1);
+    bgColor = const Color.fromRGBO(46, 109, 255, 1);
   }
 
   return Text(
