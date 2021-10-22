@@ -1,5 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
