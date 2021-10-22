@@ -1,5 +1,7 @@
-import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_list_controller.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +39,8 @@ class VideoPlazaListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List images = Commons.getGoodsImg(item.orderEvent!.image ?? "");
+
     final _w = MediaQuery.of(context).size.width;
     final _h = MediaQuery.of(context).size.height;
     return Container(
@@ -73,13 +77,15 @@ class VideoPlazaListItem extends StatelessWidget {
                 active: active,
               ),
             ),
-          Positioned(
-            width: _w,
-            top: 50,
-            left: 5,
+          SafeArea(
+            left: false,
+            top: true,
+            right: false,
+            bottom: false,
             child: Row(
               children: [
                 Container(
+                  margin: EdgeInsets.only(top: 15),
                   height: 50,
                   width: 200,
                   decoration: const BoxDecoration(
@@ -143,7 +149,7 @@ class VideoPlazaListItem extends StatelessWidget {
                 Container(
                   height: 45,
                   width: 45,
-                  margin: EdgeInsets.only(left: 50),
+                  margin: EdgeInsets.fromLTRB(50, 15, 0, 0),
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(30)),
                     gradient: LinearGradient(
@@ -169,7 +175,7 @@ class VideoPlazaListItem extends StatelessWidget {
                 Container(
                   height: 45,
                   width: 45,
-                  margin: EdgeInsets.only(left: 20),
+                  margin: EdgeInsets.fromLTRB(20, 15, 0, 0),
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(30)),
                     //color: Colors.deepOrangeAccent,
@@ -191,108 +197,143 @@ class VideoPlazaListItem extends StatelessWidget {
           Positioned(
             bottom: 50,
             left: 10,
-            child: Container(
-              margin: const EdgeInsets.only(top: 10),
-              height: 80,
-              width: 260,
-              decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                  color: Colors.white),
-              child: Row(
-                children: [
-                  Container(
-                    margin: EdgeInsets.only(left: 5),
-                    height: 75,
-                    width: 75,
-                    decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      color: Colors.black,
+            child: TextButton(
+              onPressed: () {
+                Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                    parameters: {"code": item.eventCodes.toString()});
+              },
+              child: Container(
+                margin: const EdgeInsets.only(top: 10),
+                height: 80,
+                width: 260,
+                decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                    color: Colors.white),
+                child: Row(
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(left: 5),
+                      height: 75,
+                      width: 75,
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                        color: Colors.black,
+                      ),
+                      child: Image.network(images![0].toString()),
                     ),
-                    child: Image.network(item.coverImg.toString()),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 5),
-                    width: 145,
-                    decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      // color: Colors.white,
-                    ),
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Row(
-                            children: [
-                              Container(
-                                height: 22,
-                                width: 140,
-                                child: Text(
-                                  "${item.description}",
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5),
-                          child: Row(
-                            children: [
-                              Text(
-                                "￥${item.playVolume}",
-                                style: TextStyle(
-                                  color: Colors.red,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            Container(
-                              child: Row(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 5),
-                                    child: Text(
-                                      "到店商品",
-                                      style: TextStyle(color: Colors.blue),
+                    Container(
+                      margin: EdgeInsets.only(left: 5),
+                      width: 145,
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                        // color: Colors.white,
+                      ),
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Row(
+                              children: [
+                                Container(
+                                  height: 22,
+                                  width: 140,
+                                  child: Text(
+                                    "${item.description}",
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 16,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                          ],
-                        )
-                      ],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5),
+                            child: Row(
+                              children: [
+                                Text(
+                                  "￥${item.playVolume}",
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Container(
+                                child: Row(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 5),
+                                      child: Commoditytype(
+                                          item.orderEvent?.typeCode.toString()),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    //color: Colors.white,
-                    margin: EdgeInsets.only(top: 50),
-                    child: Icon(
-                      Icons.shopping_cart,
-                      color: Colors.blue,
-                    ),
-                  )
-                ],
+                    Container(
+                      //color: Colors.white,
+                      margin: EdgeInsets.only(top: 50),
+                      child: Icon(
+                        Icons.shopping_cart,
+                        color: Colors.blue,
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
           ),
           Positioned(
             bottom: 20,
             left: 10,
-            child: Text(
-              "${item.title}",
-              style: TextStyle(color: Colors.white, fontSize: 16),
+            child: SafeArea(
+              bottom: true,
+              child: Text(
+                "${item.title}",
+                style: TextStyle(color: Colors.white, fontSize: 16),
+              ),
             ),
           ),
         ],
       ),
     );
   }
+}
+
+/// 商品类型
+Widget Commoditytype(String? typeCode) {
+  String value = "";
+  Color? bgColor;
+
+  if (typeCode == 'virtual') {
+    value = '虚拟商品';
+    bgColor = Color.fromRGBO(255, 183, 77, 1);
+  } else if (typeCode == 'deposit') {
+    value = '定金商品';
+    bgColor = Color.fromRGBO(255, 183, 77, 1);
+  } else if (typeCode == 'logistics') {
+    value = '物流商品';
+    bgColor = Color.fromRGBO(255, 111, 0, 1);
+  } else if (typeCode == 'service') {
+    value = '到店商品';
+    bgColor = Color.fromRGBO(46, 109, 255, 1);
+  } else if (typeCode == 'estate') {
+    value = '定金商品';
+    bgColor = Color.fromRGBO(46, 109, 255, 1);
+  }
+
+  return Text(
+    value,
+    style: TextStyle(color: bgColor),
+  );
 }
