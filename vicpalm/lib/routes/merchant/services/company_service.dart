@@ -12,6 +12,10 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
@@ -73,14 +77,14 @@ mixin CompanyService {
             _resultData.companyNewsTypes = _companyNewsType.data!;
             final CompanyNewsType all = CompanyNewsType();
             all.typeName = "全部";
-            _resultData.companyNewsTypes.insert(0, all);
+            _resultData.companyNewsTypes!.insert(0, all);
           }
 
           if (_companyGoodsType.isDataValid) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
             all.name = "全部商品";
-            _resultData.companyGoodsType.typeList.insert(0, all);
+            _resultData.companyGoodsType!.typeList.insert(0, all);
           }
 
           if (_tempMap.isDataValid) {
@@ -88,54 +92,10 @@ mixin CompanyService {
             _resultData.merchant!.followCount = temp["count"];
           }
         });
-
-        // final _companyConfig =
-        //     await _companyRepository.getCompanyConfig(merchantCode);
-        // // final ApiClientResult<List<CompanyInfoConfig>> _companyConfig = results[0];
-        //
-        // if (_companyConfig.isDataValid) {
-        //   _resultData.companyInfoConfig = _companyConfig.data!;
-        // }
-        //
-        // final _companyStatus =
-        //     await _companyRepository.getCompanyStatus(merchantCode);
-        //
-        // if (_companyStatus.isDataValid) {
-        //   _resultData.companyStatus = _companyStatus.data!;
-        // }
-        //
-        // final _companyNewsType =
-        //     await _companyRepository.getCompanyNewsTypeList(merchantCode, 1);
-        // if (_companyNewsType.isDataValid) {
-        //   _resultData.companyNewsTypes = _companyNewsType.data!;
-        //   final CompanyNewsType all = CompanyNewsType();
-        //   all.typeName = "全部";
-        //   _resultData.companyNewsTypes.insert(0, all);
-        // }
-        //
-        // final _companyGoodsType =
-        //     await _companyRepository.getCompanyGoodsTypeList(merchantCode);
-        // if (_companyGoodsType.isDataValid) {
-        //   _resultData.companyGoodsType = _companyGoodsType.data!;
-        //   final CompanyGoodsTypeList all = CompanyGoodsTypeList();
-        //   all.name = "全部商品";
-        //   _resultData.companyGoodsType.typeList.insert(0, all);
-        // }
-        //
-        // final _tempMap =
-        //     await _companyRepository.countByMerchantCode(merchantCode);
-        // if (_tempMap.isDataValid) {
-        //   final Map<String, int> temp = Map<String, int>.from(_tempMap.data!);
-        //   _resultData.merchant!.followCount = temp["count"];
-        // }
-
-        // final _tampMap = await HttpControl.getInstance().get<Map>("/remote/biz/usermerchantrel/countByMerchantCode",data: {"merchantCode":merchantCode});
-        // _resultData.merchant!.followCount = _tampMap == null ? 0 : _tampMap["count"] as int;
-
       }
 
-      // _companyMap.assign(merchantCode, _resultData);
-      _companyMap[merchantCode] = _resultData;
+      _companyMap.assign(merchantCode, _resultData);
+      // _companyMap[merchantCode] = _resultData;
 
       cacheCompanyInfoMap();
     } catch (error, stackTrace) {
@@ -152,9 +112,17 @@ mixin CompanyService {
   /// 缓存商品池
   bool cacheCompanyInfoMap() {
     try {
+      final Map<String, String> save = {};
+      for (final String key in _companyMap.keys) {
+        final CompanyInfo info = _companyMap[key]!;
+        final String str = json
+            .encode(info.toJson()); //json.encode(_goodsInfoMap[key]!.toJson());
+        save[key] = str;
+      }
+      final String jsonStr = json.encode(save);
       return MMKVStorage().setString(
         CompanyCacheKeys.companyInfoCacheKey,
-        _companyMap.toJson().toString(),
+        jsonStr,
       );
     } catch (error, stackTrace) {
       Logger().debug(
@@ -172,17 +140,28 @@ mixin CompanyService {
       // 从缓存获取
       final jsonString =
           MMKVStorage().getString(CompanyCacheKeys.companyInfoCacheKey);
+
       // 序列化
       if (jsonString != null) {
         final Map<String, dynamic> temp =
             json.decode(jsonString) as Map<String, dynamic>;
 
+        for (final key in temp.keys) {
+          final CompanyInfo company = CompanyInfo().fromJson(
+              json.decode(temp[key].toString()) as Map<String, dynamic>);
+
+          _companyMap[key] = company;
+        }
+
+        /*
         temp.keys.map((String key) {
           final CompanyInfo company =
               CompanyInfo().fromJson(temp[key] as Map<String, dynamic>);
 
           _companyMap[key] = company;
         });
+
+         */
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -211,10 +190,24 @@ mixin CompanyService {
     return false;
   }
 
-  /// 访问企业
-  Future<void> merchantHot(String merchantCode) async {
+  /// 访问企业/企业热度
+  ///
+  /// wzj 2021/10/21 10:03
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [int] - 如果为null则返回空的实体
+  ///
+  Future<int?> merchantHot(String merchantCode) async {
     try {
-      await _companyRepository.merchantHot(merchantCode);
+      final _result = await ApiClient().getResult<int>(
+          path: MerchantApi.merchantHot,
+          query: <String, String>{'merchantCode': merchantCode});
+      return _result.data ?? 0;
     } catch (error, stackTrace) {
       Logger().debug(
         'merchantHot',
@@ -278,6 +271,37 @@ mixin CompanyService {
       );
     }
     return res;
+  }
+
+  /// 企业详情
+  /// wzj 2021/10/15 11:36
+  ///
+  /// 参数：
+  ///
+  /// * [code] 类型: [String], 选填企业code 不传就是查自己
+  ///
+  /// 结果：
+  ///
+  /// * [MerchantInfo] - 如果为null则返回空的实体
+  ///
+  Future<CompanyInfo> getMerchantInfo({String? code}) async {
+    try {
+      final _result = await ApiClient().getResult<CompanyInfo>(
+        path: MerchantApi.merchantInfo,
+        query: <String, String>{'merchantCode': code ?? ''},
+      );
+      if (_result.data != null) {
+        if (code != null) {
+          _companyMap.assign(_result.data?.merchant?.code ?? "", _result.data!);
+          cacheCompanyInfoMap();
+        }
+
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantInfo", error: e);
+    }
+    return CompanyInfo();
   }
 
   /// 动态详情
@@ -478,5 +502,77 @@ mixin CompanyService {
         Logger().debug('signInCheckStatus', error: e);
       }
     }
+  }
+
+/*=======================会员签到功能======================================*/
+  /// 企业货源列表
+  /// wzj 2021/10/20 10:23
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [RealSourceInfo] - 如果为null则返回空的实体
+  ///
+  Future<RealSourceInfo> getSourceList(
+      {required String storeCode, String? index, String? limit}) async {
+    try {
+      final _result = await ApiClient().getResult<RealSourceInfo>(
+        path: RealEstateApi.sourceList,
+        query: <String, String>{
+          'storeCode': storeCode,
+          'statuses': "[1]",
+          "pageLimit": limit ?? "10",
+          "pageIndex": index ?? "1",
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getSourceList", error: e);
+    }
+    return RealSourceInfo();
+  }
+
+  /// 获取地图周边信息
+  /// msh 2021/10/20 10:23
+  ///
+  /// 参数：
+  ///
+  /// * [lat，lng] 类型: [double], 必填 经纬度
+  /// * [key] 类型: [String], 必填 搜索关键字
+  /// * [radius] 类型: [int], 必填 搜索范围单位米
+  /// 结果：
+  ///
+  /// * [EstateList] - 如果为null则返回空的实体
+  ///
+  Future<dynamic> getProjectMapAroundService({
+    required double lat,
+    required double lng,
+    required String key,
+    required int radius,
+    String? type,
+  }) async {
+    try {
+      final _result = await ApiClient().get<Map>(
+        "https://restapi.amap.com/v3/place/around",
+        queryParameters: <String, String>{
+          'key': "2386c02744785fd630236d114a53829c",
+          'location': "$lng,$lat",
+          "keywords": key,
+          "types": type ?? "",
+          "radius": radius.toString(),
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!["pois"];
+      }
+    } catch (e) {
+      Logger().debug("getEstateList", error: e);
+    }
+    return null;
   }
 }

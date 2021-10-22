@@ -43,6 +43,8 @@ class AliPlayer extends StatefulWidget {
   const AliPlayer({
     Key? key,
     required this.controller,
+    this.x = 0,
+    this.y = 0,
     this.showControlsOnInitialize = true,
     this.showControls = true,
     this.allowedScreenSleep = true,
@@ -63,6 +65,12 @@ class AliPlayer extends StatefulWidget {
 
   /// 控制器
   final AliPlayerController controller;
+
+  /// x轴偏移
+  final double x;
+
+  /// y轴偏移
+  final double y;
 
   /// 初始化时是否显示控制窗
   final bool showControlsOnInitialize;

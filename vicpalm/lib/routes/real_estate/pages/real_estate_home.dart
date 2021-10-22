@@ -1,15 +1,27 @@
 import 'dart:ui';
 
+import 'package:amap_flutter_base/amap_flutter_base.dart';
+import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/bindings/real_estate_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/pages/company_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -19,12 +31,12 @@ import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/real_estate/bindings/real_estate_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 
 /// 房产项目主页
 @GetXRouteGetPage(
-    name: RealEstatePageKeys.realEstateHome, binding: RealEstateBinding)
+    name: RealEstatePageKeys.realEstateHome, binding: CompanyBinding)
 class RealEstateHome extends StatefulWidget {
   ///
   const RealEstateHome({Key? key}) : super(key: key);
@@ -35,7 +47,10 @@ class RealEstateHome extends StatefulWidget {
 
 class _RealEstateHomeState extends State<RealEstateHome> {
   ///  控制器
-  final controller = Get.find<RealEstateController>();
+  final controller = Get.find<CompanyController>();
+
+  /// 房地产控制器
+  final reController = Get.find<RealEstateController>();
 
   /// 滚动头滑动高度
   final offset = 0.0.obs;
@@ -58,8 +73,40 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   /// 项目周边索引
   final houseProjectPeripheryIndex = 0.obs;
 
+  /// 房产项目实体
+  final merchantInfo = CompanyInfo().obs;
+
+  /// 是否显示签到
+  final showSign = false.obs;
+
+  /// 是否已签到
+  final signIn = false.obs;
+
+  /// 旗下精英数
+  final countParent = 0.obs;
+
+  /// 房产项目Code
+  late String merchantCode;
+
+  /// 项目列表
+  final estateList = <EstateListList>[].obs;
+
+  /// 资讯列表
+  final newsDataList = <CompanyNewsList>[].obs;
+
+  /// 资讯列表控制器
+  final easyController = EasyRefreshController();
+
+  /// 楼市资料列表
+  final documentList = <EstateFolds>[].obs;
+
+  /// 资讯列表页码
+  int pageIndex = 1;
+
   /// 资讯标题key
   final GlobalKey newsKey = GlobalKey();
+  final GlobalKey key2 = GlobalKey();
+  final GlobalKey key3 = GlobalKey();
 
   /// 资讯标题Y
   double newsY = 0;
@@ -67,7 +114,73 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   @override
   void initState() {
     super.initState();
-    getNewsY();
+
+    merchantCode = "664927011885103266"; //Get.arguments.toString();
+
+    controller.getMerchant(merchantCode: merchantCode, info: merchantInfo);
+
+    reController.getEstates(storeCode: merchantCode, callBack: estateList);
+
+    /// 是否显示签到
+    controller
+        .getMerchantServiceIsVip(merchantCode: merchantCode)
+        .then((value) {
+      showSign(value);
+    });
+
+    /// 是否已签到
+    controller.checkSignInStatus(merchantCode: merchantCode).then((value) {
+      signIn(value);
+    });
+
+    /// 旗下精英数
+    controller.getMerchantElitesCount().then((value) {
+      countParent(value);
+    });
+
+    scroll.addListener(() {
+      final of = scroll.offset;
+      if (of > newsY && currentIndex.value != 1) {
+        currentIndex(1);
+      } else if (of < newsY && currentIndex.value != 0) {
+        currentIndex(0);
+      }
+    });
+
+    reController.getProjectDocument(merchantCode: merchantCode).then((value) {
+      documentList.addAll(value);
+    });
+
+    getNewsDataList();
+  }
+
+  /// 资讯
+  Future<void> getNewsDataList() async {
+    controller
+        .getCompanyNewsList(merchantCode: merchantCode, page: pageIndex++)
+        .then((value) {
+      if (value.xList != null) {
+        newsDataList.addAll(value.xList!);
+        if (newsDataList.length == value.count) {
+          easyController.finishLoad(noMore: true);
+        }
+      }
+    });
+  }
+
+  /// 获取咨询Y
+  double getNewsY() {
+    final temp = newsKey.currentContext!.findRenderObject() as RenderBox;
+
+    double y = temp.localToGlobal(Offset.zero).dy +
+        offset.value -
+        temp.size.height -
+        MediaQueryData.fromWindow(window).padding.top -
+        10;
+
+    newsY = y;
+
+    return y;
   }
 
   @override
@@ -77,43 +190,157 @@ class _RealEstateHomeState extends State<RealEstateHome> {
       body: Container(
         padding: EdgeInsets.only(
             bottom: MediaQueryData.fromWindow(window).padding.bottom),
-        child: CustomScrollView(
-          controller: scroll,
-          slivers: [
-            SliverPinnedPersistentHeader(
-              delegate: MySliverPinnedPersistentHeaderDelegate(
-                  maxExtentProtoType: getHeader(),
-                  minExtentProtoType: getNav(),
-                  offset: offset,
-                  maxHeight: maxHeight),
-            ),
-            SliverToBoxAdapter(
-              child: getSourceList(),
-            ),
-            SliverToBoxAdapter(
-              child: getHouseProject(),
-            ),
-            SliverToBoxAdapter(
-              child: getProjectPeriphery(),
-            ),
-            SliverToBoxAdapter(
-              child: getGoodsList(),
-            ),
-            SliverToBoxAdapter(
-              child: getHouseDocument(),
-            ),
-            SliverToBoxAdapter(
-              child: getNewsListTitle(),
-            ),
-            SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-              // CompanyNewsItem
-              return Container(
-                height: 80,
-                color: DSColors.primaryColor,
-              );
-            }, childCount: 10))
-          ],
+        child: EasyRefresh(
+          onLoad: getNewsDataList,
+          child: CustomScrollView(
+            key: key2,
+            controller: scroll,
+            slivers: [
+              SliverPinnedPersistentHeader(
+                delegate: MySliverPinnedPersistentHeaderDelegate(
+                    maxExtentProtoType: getHeader(),
+                    minExtentProtoType: getNav(),
+                    offset: offset,
+                    maxHeight: maxHeight),
+              ),
+              // SliverPersistentHeader(
+              //     pinned: true,
+              //     delegate: CustomSliverDelegate(
+              //       minHeight: 80,
+              //       maxHeight: 355,
+              //       child: Stack(
+              //         alignment: Alignment.center,
+              //         children: [
+              //           Positioned(
+              //               left: 0,
+              //               right: 0,
+              //               top: 0,
+              //               height: 355,
+              //               child: getHeader()),
+              //           Positioned(
+              //               left: 0,
+              //               right: 0,
+              //               top: 0,
+              //               height: 80,
+              //               child: getNav())
+              //         ],
+              //       ),
+              //     )),
+              // SliverToBoxAdapter(
+              //   child: Container(
+              //     height: 300,
+              //     child: OverflowBox(
+              //       alignment: Alignment.topLeft,
+              //       maxWidth: 400.0,
+              //       maxHeight: 400.0,
+              //       child: Container(
+              //         color: Colors.blueGrey,
+              //         width: 400.0,
+              //         height: 400.0,
+              //       ),
+              //     ),
+              //   ),
+              // ),
+              SliverToBoxAdapter(
+                child: Container(
+                  margin: EdgeInsets.symmetric(vertical: 100),
+                  height: 200,
+                  color: Colors.red,
+                  child: FittedBox(
+                    child: Container(
+                      height: 300,
+                      width: 100,
+                      color: Colors.yellow,
+                    ),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Obx(() {
+                  if (!showSign.value) {
+                    return Container();
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: MerchantSignIn(
+                      signIn: signIn,
+                      merchantCode: merchantCode,
+                      companyController: controller,
+                    ),
+                  );
+                }),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: MerchantElite(
+                      companyController: controller,
+                      merchantCode: merchantCode,
+                      countParent: countParent),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: getSourceList(),
+              ),
+              SliverToBoxAdapter(
+                child: getHouseProject(),
+              ),
+              SliverToBoxAdapter(
+                child: Obx(() {
+                  if (estateList.isEmpty) {
+                    return Container();
+                  }
+
+                  final estate = estateList[houseProjectIndex.value];
+
+                  double lat =
+                      double.parse(estate.orderRealEstateAttach?.lat ?? "0");
+                  double lng =
+                      double.parse(estate.orderRealEstateAttach?.lng ?? "0");
+
+                  String tag = "";
+                  if ((estate.orderRealEstateAttach?.estateSurroundingInfos ??
+                          [])
+                      .isNotEmpty) {
+                    tag = estate.orderRealEstateAttach!
+                            .estateSurroundingInfos![0].title ??
+                        "";
+                  }
+
+                  if (tag.isEmpty) {
+                    return Container();
+                  }
+
+                  return ProjectPeriphery(
+                    lat: lat,
+                    lng: lng,
+                    tag: tag,
+                  );
+                }),
+              ),
+              SliverToBoxAdapter(
+                child: getGoodsList(),
+              ),
+              SliverToBoxAdapter(
+                child: getHouseDocument(),
+              ),
+              SliverToBoxAdapter(
+                child: getNewsListTitle(),
+              ),
+              Obx(() {
+                return SliverList(
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                  final _news = newsDataList[index];
+                  return Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 16),
+                    child: CompanyNewsItem(
+                      news: _news,
+                    ),
+                  );
+                }, childCount: newsDataList.length));
+              }),
+            ],
+          ),
         ),
       ),
     );
@@ -124,7 +351,29 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     return Container(
       height: 80,
       margin: const EdgeInsets.only(left: 16, right: 16, top: 12),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: const Color(0xffE2F0FF)),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 16,
+            bottom: 12,
+            child: DSTouchable(
+                child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                color: DSColors.primaryColor,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                "我要代理",
+                style: TextStyle(fontSize: 12, color: DSColors.white),
+              ),
+            )),
+          )
+        ],
+      ),
     );
   }
 
@@ -151,337 +400,233 @@ class _RealEstateHomeState extends State<RealEstateHome> {
             ],
           ),
           Obx(() {
-            List<String> temp = [
-              CardCommon.squareImage,
-              CardCommon.longImage,
-              CardCommon.squareImage,
-              CardCommon.longImage,
-              CardCommon.squareImage,
-              CardCommon.longImage,
-            ];
+            if (estateList.isEmpty) {
+              return Container();
+            }
+            final estate = estateList[houseProjectIndex.value];
+            String title = estate.title ?? "";
+            String price = "￥${estate.orderRealEstateAttach?.price ?? ""}";
+            String type = estate.orderRealEstateAttach?.type ?? "";
+            double maxArea = 0, minArea = 0;
+            for (final temp in estate.orderRealEstateAttach?.estateUnitInfos ??
+                <EstateListListOrderRealEstateAttachEstateUnitInfos>[]) {
+              if (temp.buildingArea != null) {
+                double buildingArea = double.parse(temp.buildingArea!);
+                if (maxArea == 0 && minArea == 0) {
+                  maxArea = buildingArea;
+                  minArea = buildingArea;
+                }
+                if (maxArea < buildingArea) {
+                  maxArea = buildingArea;
+                }
+                if (minArea > buildingArea) {
+                  minArea = buildingArea;
+                }
+              }
+            }
+            String area = "";
+            if (minArea == maxArea && maxArea != 0) {
+              area = "$minArea㎡";
+            } else {
+              area = "$minArea - $maxArea ㎡";
+            }
 
-            return Container(
-              margin: const EdgeInsets.only(top: 13, bottom: 8),
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.end,
-                  children: temp.asMap().keys.map((index) {
-                    return DSTouchable(
-                      onPress: () {
-                        houseProjectIndex(index);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.only(
-                            left: index == 0
-                                ? 0
-                                : houseProjectIndex.value == index
-                                    ? 16
-                                    : 12,
-                            right: index == temp.length - 1
-                                ? 0
-                                : houseProjectIndex.value == index
-                                    ? 16
-                                    : 12),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(
-                              index == houseProjectIndex.value ? 8 : 4),
-                          child: Stack(
-                            alignment: Alignment.bottomCenter,
-                            children: [
-                              Image.network(
-                                temp[index],
-                                width:
-                                    index == houseProjectIndex.value ? 80 : 64,
-                                height:
-                                    index == houseProjectIndex.value ? 60 : 46,
-                                fit: BoxFit.cover,
-                              )
-                            ],
+            String unit = estate.orderRealEstateAttach?.unitDesc ?? "";
+
+            String address = estate.orderRealEstateAttach?.address ?? "";
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 13, bottom: 8),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.end,
+                      children: estateList.asMap().keys.map((index) {
+                        final item = estateList[index];
+                        final image =
+                            Commons.getGoodsImg(item.fileJson ?? "").isEmpty
+                                ? ""
+                                : Commons.getGoodsImg(item.fileJson ?? "")[0]
+                                    .toString();
+                        return DSTouchable(
+                          onPress: () {
+                            houseProjectIndex(index);
+                          },
+                          child: Container(
+                            margin: EdgeInsets.only(
+                                left: index == 0
+                                    ? 0
+                                    : houseProjectIndex.value == index
+                                        ? 16
+                                        : 12,
+                                right: index == estateList.length - 1
+                                    ? 0
+                                    : houseProjectIndex.value == index
+                                        ? 16
+                                        : 12),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                  index == houseProjectIndex.value ? 8 : 4),
+                              child: Stack(
+                                alignment: Alignment.bottomCenter,
+                                children: [
+                                  Image.network(
+                                    image,
+                                    width: index == houseProjectIndex.value
+                                        ? 80
+                                        : 64,
+                                    height: index == houseProjectIndex.value
+                                        ? 60
+                                        : 46,
+                                    fit: BoxFit.cover,
+                                  )
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                        );
+                      }).toList(),
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.only(
+                      left: 16, right: 16, top: 18, bottom: 22),
+                  decoration: BoxDecoration(
+                    color: DSColors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              title,
+                              style: TextStyle(
+                                  color: DSColors.black, fontSize: 14),
+                            ),
+                          )
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: DSColors.primaryColor),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            child: Text(
+                              "首付",
+                              style: TextStyle(
+                                  color: DSColors.white, fontSize: 12),
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Text(
+                            price,
+                            style: TextStyle(color: DSColors.red, fontSize: 16),
+                          ),
+                          Text(
+                            "起",
+                            style:
+                                TextStyle(color: DSColors.black, fontSize: 10),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                              child: Row(
+                            children: [
+                              Text(
+                                "类型",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 12,
+                              ),
+                              Text(
+                                type,
+                                style: TextStyle(
+                                    color: DSColors.black, fontSize: 14),
+                              ),
+                            ],
+                          )),
+                          Expanded(
+                              child: Row(
+                            children: [
+                              Text(
+                                "建筑面积",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 12,
+                              ),
+                              Text(
+                                area,
+                                style: TextStyle(
+                                    color: DSColors.black, fontSize: 14),
+                              ),
+                            ],
+                          ))
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
+                            "户型",
+                            style:
+                                TextStyle(color: DSColors.black9, fontSize: 14),
+                          ),
+                          const SizedBox(
+                            width: 12,
+                          ),
+                          Text(
+                            unit,
+                            style:
+                                TextStyle(color: DSColors.black, fontSize: 14),
+                          )
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 20,
+                            color: DSColors.black3,
+                          ),
+                          Expanded(
+                              child: Text(
+                            address,
+                            style:
+                                TextStyle(color: DSColors.black, fontSize: 14),
+                          )),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ],
             );
           }),
-          const SizedBox(height: 8),
-          Container(
-            padding:
-                const EdgeInsets.only(left: 16, right: 16, top: 18, bottom: 22),
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        "万安·天健和府",
-                        style: TextStyle(color: DSColors.black, fontSize: 14),
-                      ),
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          color: DSColors.primaryColor),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 3),
-                      child: Text(
-                        "首付",
-                        style: TextStyle(color: DSColors.white, fontSize: 12),
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "￥1.08万",
-                      style: TextStyle(color: DSColors.red, fontSize: 16),
-                    ),
-                    Text(
-                      "起",
-                      style: TextStyle(color: DSColors.black, fontSize: 10),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                        child: Row(
-                      children: [
-                        Text(
-                          "类型",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 14),
-                        ),
-                        const SizedBox(
-                          width: 12,
-                        ),
-                        Text(
-                          "住宅",
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                        ),
-                      ],
-                    )),
-                    Expanded(
-                        child: Row(
-                      children: [
-                        Text(
-                          "建筑面积",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 14),
-                        ),
-                        const SizedBox(
-                          width: 12,
-                        ),
-                        Text(
-                          "117-147㎡",
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                        ),
-                      ],
-                    ))
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Text(
-                      "户型",
-                      style: TextStyle(color: DSColors.black9, fontSize: 14),
-                    ),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Text(
-                      "2/3/4室",
-                      style: TextStyle(color: DSColors.black, fontSize: 14),
-                    )
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.location_on_outlined,
-                      size: 20,
-                      color: DSColors.black3,
-                    ),
-                    Expanded(
-                        child: Text(
-                      "广西壮族自治区南宁市良庆区五象大道399号龙光国际广场2号楼13楼1330",
-                      style: TextStyle(color: DSColors.black, fontSize: 14),
-                    )),
-                  ],
-                )
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// 项目周边
-  Widget getProjectPeriphery() {
-    return Container(
-      margin: const EdgeInsets.only(top: 34, left: 16, right: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "项目周边",
-            style: TextStyle(fontSize: 16, color: DSColors.black),
-          ),
-          const SizedBox(
-            height: 12,
-          ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              height: 120,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Container(
-            height: 244,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: DSColors.white,
-            ),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 40,
-                  child: Obx(() {
-                    List<String> temp = ["交通", "餐饮", "学校", "机构"];
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: temp.asMap().keys.map((index) {
-                        return DSTouchable(
-                            onPress: () {
-                              houseProjectPeripheryIndex(index);
-                            },
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.bus_alert_outlined,
-                                        color: index ==
-                                                houseProjectPeripheryIndex.value
-                                            ? DSColors.primaryColor
-                                            : DSColors.black9,
-                                        size: 20,
-                                      ),
-                                      Text(
-                                        temp[index],
-                                        style: TextStyle(
-                                            color: index ==
-                                                    houseProjectPeripheryIndex
-                                                        .value
-                                                ? DSColors.primaryColor
-                                                : DSColors.black9,
-                                            fontSize: 14),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  height: 2,
-                                  width: 20,
-                                  color:
-                                      index == houseProjectPeripheryIndex.value
-                                          ? DSColors.primaryColor
-                                          : null,
-                                )
-                              ],
-                            ));
-                      }).toList(),
-                    );
-                  }),
-                ),
-                Expanded(
-                    child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  removeBottom: true,
-                  child: ListView.builder(
-                    itemCount: 3,
-                    itemBuilder: (BuildContext context, int index) {
-                      return Container(
-                        height: 70,
-                        decoration: BoxDecoration(
-                            border: Border(
-                                bottom: BorderSide(color: DSColors.color_E5))),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "江滨南站",
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.black),
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  "直线距离200m",
-                                  style: TextStyle(
-                                      fontSize: 12, color: DSColors.black9),
-                                ),
-                                const SizedBox(
-                                  width: 25,
-                                ),
-                                Wrap(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 2, horizontal: 3),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: DSColors.primaryColor),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: Text(
-                                        "245路",
-                                        style: TextStyle(
-                                            color: DSColors.primaryColor,
-                                            fontSize: 10),
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            )
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                )),
-              ],
-            ),
-          )
         ],
       ),
     );
@@ -560,67 +705,124 @@ class _RealEstateHomeState extends State<RealEstateHome> {
             height: 12,
           ),
           SizedBox(
-            height: 150,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: 10,
-              itemBuilder: (BuildContext context, int index) {
-                return Container(
-                  width: 110,
-                  margin: EdgeInsets.only(right: (index == 10 - 1) ? 0 : 10),
-                  decoration: BoxDecoration(
-                    color: DSColors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Column(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.only(
-                            left: 30, right: 30, top: 30, bottom: 16),
-                        child: Image.asset(
-                          "assets/images/icon_excel.png",
-                          fit: BoxFit.fill,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "良庆镇管理工作登记表",
-                                style: TextStyle(
-                                    color: DSColors.black, fontSize: 12),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+            height: 160,
+            child: Obx(() {
+              return ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: documentList.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final item = documentList[index];
+                  final size = item.fileSize ?? "";
+                  Widget content = Container();
+                  switch (item.typeId) {
+                    case "1": // 视频类型
+                      content = Image.network(
+                        item.url ?? "",
+                        fit: BoxFit.fill,
+                      );
+                      break;
+                    case "2": // 图片类型
+                      content = Image.network(
+                        item.url ?? "",
+                        fit: BoxFit.fill,
+                      );
+                      break;
+                    case "3": // 文档类型
+                      // if ((item.url??"").startsWith("https")) {
+                      //   this.openView("HtmlContent",{content:{title:data.title,url:"https://vip.ow365.cn/?i=20952&ssl=1&furl=" + data.url}})
+                      // } else {
+                      //   this.openView("HtmlContent",{content:{title:data.title,url:"http://vip.ow365.cn/?i=20952&furl=" + data.url}})
+                      // }
+                      break;
+                    case "4": // 音乐类型
+                      // this.openView("HtmlContent",{content:{title:data.title,url:data.url}})
+                      break;
+                    case "5": // 3d类型
+                      // if (data.url) {
+                      //   this.openView("HtmlContent",{content:{title:data.title,url:data.url}})
+                      // } else {
+                      //   if (data && data.address && data.lng && data.lat) {
+                      //     let address=data.address.replace(/\s/g,"")
+                      //     let lng=parseFloat(data.lng)
+                      //     let lat=parseFloat(data.lat)
+                      //     this.openView("LocationFullScreen",{location:{lng:lng, lat:lat, addr:address, name:"定位导航"}})
+                      //   }
+                      // }
+                      break;
+                    default:
+                      break;
+                  }
+
+                  return Container(
+                    width: 110,
+                    margin: EdgeInsets.only(right: (index == 10 - 1) ? 0 : 10),
+                    decoration: BoxDecoration(
+                      color: DSColors.white,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Container(
+                          width: 110,
+                          height: 110,
+                          padding: const EdgeInsets.all(20),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(6),
+                                child: content,
                               ),
-                            ),
-                          ],
+                              if (item.typeId == "1")
+                                Icon(
+                                  Icons.play_circle_outline,
+                                  size: 20,
+                                  color: DSColors.white,
+                                )
+                            ],
+                          ),
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "2021.10.14",
-                              style: TextStyle(
-                                  color: DSColors.black9, fontSize: 10),
-                            ),
-                            Icon(
-                              Icons.location_on_outlined,
-                              color: DSColors.red,
-                              size: 15,
-                            )
-                          ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.title ?? "",
+                                  style: TextStyle(
+                                      color: DSColors.black, fontSize: 12),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                size,
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 10),
+                              ),
+                              Text(
+                                "2021.10.14",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 10),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              );
+            }),
           ),
         ],
       ),
@@ -629,9 +831,12 @@ class _RealEstateHomeState extends State<RealEstateHome> {
 
   /// 最新资讯标题
   Widget getNewsListTitle() {
+    Future.delayed(const Duration(milliseconds: 50), () {
+      getNewsY();
+    });
     return Container(
       key: newsKey,
-      margin: const EdgeInsets.only(left: 16, right: 16, top: 34),
+      margin: const EdgeInsets.only(left: 16, right: 16, top: 34, bottom: 10),
       child: Text(
         "最新资讯",
         style: TextStyle(color: DSColors.black, fontSize: 16),
@@ -692,7 +897,13 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                       child: DSIcon(
                         icon: Icons.star_border,
                         size: 20,
-                        color: opacity == 1 ? DSColors.black : DSColors.white,
+                        color: opacity == 1
+                            ? (merchantInfo.value.merchant?.isFavorites == 1
+                                ? DSColors.yellow_600
+                                : DSColors.black)
+                            : (merchantInfo.value.merchant?.isFavorites == 1
+                                ? DSColors.yellow_600
+                                : DSColors.white),
                       ),
                     ),
                   ),
@@ -730,24 +941,26 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     for (int i = 0; i < titles.length; i++) {
       list.add(DSTouchable(
         onPress: () {
-          currentIndex(i);
           if (i == 0) {
             scroll.animateTo(0,
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.ease);
           } else {
-            double height = 0;
-            if (scroll.position.maxScrollExtent <
-                (newsY + MediaQuery.of(context).size.height)) {
-              height = scroll.position.maxScrollExtent -
-                  MediaQuery.of(context).size.height;
-            } else {
-              height = newsY;
+            if (currentIndex.value == 1) {
+              return;
             }
-            scroll.animateTo(height,
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.ease);
+
+            double y = getNewsY();
+
+            if (scroll.position.maxScrollExtent <
+                y + MediaQuery.of(context).size.height) {
+              y = scroll.position.maxScrollExtent;
+            }
+
+            scroll.animateTo(y,
+                duration: const Duration(seconds: 1), curve: Curves.ease);
           }
+          currentIndex(i);
         },
         child: Column(
           children: [
@@ -798,12 +1011,29 @@ class _RealEstateHomeState extends State<RealEstateHome> {
   }
 
   Widget getHeader() {
-    final images = [CardCommon.longImage, CardCommon.squareImage];
     return Obx(() {
       double opacity =
           offset.value <= maxHeight.value ? offset.value / maxHeight.value : 1;
 
-      getNewsY();
+      final company = merchantInfo.value.merchant;
+      if (company == null) {
+        return Container(
+          height: 270,
+        );
+      }
+
+      final headImage =
+          (company.bgUrls ?? []).isNotEmpty ? company.bgUrls![0] : "";
+
+      final name = company.name ?? "";
+
+      final follow = "${company.followCount ?? 0}关注";
+
+      final tagName = company.tagName ?? "";
+
+      final shortName = company.shortName ?? "";
+
+      final intro = company.intro ?? "";
 
       return Opacity(
         opacity: 1 - opacity,
@@ -821,8 +1051,8 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                     height: 4,
                   ),
                 ),
-                children: images.asMap().keys.map((index) {
-                  final String url = images[index].toString();
+                children: (company.albumBg ?? []).asMap().keys.map((index) {
+                  final String url = company.albumBg![index].toString();
                   return Image.network(
                     url,
                     height: MediaQuery.of(context).size.width,
@@ -848,15 +1078,13 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: Image.network(
-                              CardCommon.squareImage,
+                              headImage,
                               width: 36,
                               height: 36,
                               fit: BoxFit.cover,
                             ),
                           ),
-                          const SizedBox(
-                            width: 8,
-                          ),
+                          const SizedBox(width: 8),
                           Expanded(
                               child: Column(
                             children: [
@@ -864,7 +1092,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                                 children: [
                                   Flexible(
                                       child: Text(
-                                    "万安中心名宅·芙蓉滨江府",
+                                    name,
                                     style: TextStyle(
                                         color: DSColors.black,
                                         fontWeight: FontWeight.bold,
@@ -886,7 +1114,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                                           size: 15,
                                         ),
                                         Text(
-                                          "品牌",
+                                          shortName,
                                           style: TextStyle(
                                               fontSize: 10,
                                               color: DSColors.yellow_600),
@@ -896,13 +1124,11 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(
-                                height: 7,
-                              ),
+                              const SizedBox(height: 7),
                               Row(
                                 children: [
                                   Text(
-                                    "房地产",
+                                    tagName,
                                     style: TextStyle(
                                         color: DSColors.black9, fontSize: 12),
                                   ),
@@ -918,7 +1144,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                                     width: 8,
                                   ),
                                   Text(
-                                    "10.75万关注",
+                                    follow,
                                     style: TextStyle(
                                         color: DSColors.black9, fontSize: 12),
                                   ),
@@ -929,9 +1155,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                         ],
                       ),
                     ),
-                    const SizedBox(
-                      height: 15,
-                    ),
+                    const SizedBox(height: 15),
                     Container(
                       padding: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
@@ -943,7 +1167,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                         children: [
                           Expanded(
                               child: Text(
-                            "简介:万安集团成立于1999年，具备房地产一级开发资质",
+                            "简介:$intro",
                             maxLines: showDetail.value ? null : 1,
                             style: TextStyle(color: DSColors.black9),
                           )),
@@ -965,32 +1189,33 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                         ],
                       ),
                     ),
-                    SizedBox(
-                      height: 50,
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.video_call,
-                            size: 30,
-                            color: DSColors.primaryColor,
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Expanded(
-                              child: Text(
-                            "我正在直播中，快来看看吧",
-                            style: TextStyle(
-                                color: DSColors.primaryColor, fontSize: 12),
-                          )),
-                          Icon(
-                            Icons.equalizer,
-                            color: DSColors.primaryColor,
-                            size: 20,
-                          ),
-                        ],
-                      ),
-                    )
+                    if (company.isLive == 1)
+                      SizedBox(
+                        height: 50,
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.video_call,
+                              size: 30,
+                              color: DSColors.primaryColor,
+                            ),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            Expanded(
+                                child: Text(
+                              "我正在直播中，快来看看吧",
+                              style: TextStyle(
+                                  color: DSColors.primaryColor, fontSize: 12),
+                            )),
+                            Icon(
+                              Icons.equalizer,
+                              color: DSColors.primaryColor,
+                              size: 20,
+                            ),
+                          ],
+                        ),
+                      )
                   ],
                 ),
               )
@@ -1000,12 +1225,314 @@ class _RealEstateHomeState extends State<RealEstateHome> {
       );
     });
   }
+}
 
-  void getNewsY() {
-    Future.delayed(const Duration(milliseconds: 50), () {
-      final temp = newsKey.currentContext!.findRenderObject() as RenderBox;
-      newsY = temp.localToGlobal(Offset.zero).dy;
-    });
+/// 项目周边
+class ProjectPeriphery extends StatelessWidget {
+  ///
+  ProjectPeriphery({
+    Key? key,
+    required this.lat,
+    required this.lng,
+    required this.tag,
+  }) : super(key: key);
+
+  /// 项目周边tab索引
+  final houseProjectPeripheryIndex = 0.obs;
+
+  /// 经纬度
+  final double lat, lng;
+
+  /// 搜索标签
+  final String tag;
+
+  /// 数据表
+  final dataList = <Map>[].obs;
+
+  /// 地图控制器
+  AMapController? _mapController;
+
+  /// 地图创建回调
+  void onMapCreated(AMapController controller) {
+    _mapController = controller;
+    _mapController!.moveCamera(CameraUpdate.newLatLng(LatLng(lat, lng)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (lat > 0 && lng > 0 && dataList.isEmpty) {
+      String tagtag = tag;
+      if (tagtag.startsWith("[")) {
+        tagtag = tagtag.replaceAll("[", "");
+      }
+      if (tagtag.endsWith("]")) {
+        tagtag = tagtag.replaceAll("]", "");
+      }
+      final tempList = tagtag.split(",");
+
+      for (int i = 0; i < tempList.length; i++) {
+        final tagStr = tempList[i];
+        final item = <String, dynamic>{};
+
+        item["title"] = tagStr;
+        switch (tagStr) {
+          case "交通":
+            item["type"] = "公交车站|地铁站";
+            item["key"] = "公交车站|地铁站";
+            item["icon"] = "assets/images/estate/icon_bus.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "餐饮":
+            item["key"] = "餐饮";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_ranstuarant.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "学校":
+            item["key"] = "学校";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_school.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "银行":
+            item["key"] = "银行";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_bank.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "购物":
+            item["key"] = "购物";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_shopping_cart.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "医院":
+            item["key"] = "医院";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_hospital.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+          case "机构":
+            item["key"] = "机构";
+            item["type"] = "";
+            item["icon"] = "assets/images/estate/icon_company.png";
+            item["data"] = <dynamic>[].obs;
+            break;
+        }
+
+        dataList.add(item);
+      }
+
+      for (int i = 0; i < dataList.length; i++) {
+        final item = dataList[i];
+        final data = item["data"] as RxList;
+        Get.find<CompanyController>().getProjectMapAround(
+            lat: lat,
+            lng: lng,
+            key: item["key"].toString(),
+            type: item["type"].toString(),
+            radius: 20000,
+            backList: data);
+      }
+    }
+
+    return Container(
+      margin: const EdgeInsets.only(top: 34, left: 16, right: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "项目周边",
+            style: TextStyle(fontSize: 16, color: DSColors.black),
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              height: 120,
+              child: AMapWidget(
+                apiKey: AppConfig.aMapKey,
+                onMapCreated: onMapCreated,
+                markers: <Marker>{Marker(position: LatLng(lat, lng))},
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 244,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: DSColors.white,
+            ),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 40,
+                  child: Obx(() {
+                    int count = dataList.length > 4 ? 4 : dataList.length;
+
+                    double width =
+                        (MediaQuery.of(context).size.width - 32) / count;
+
+                    return SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: dataList.asMap().keys.map((index) {
+                          final item = dataList[index];
+                          return DSTouchable(
+                              onPress: () {
+                                houseProjectPeripheryIndex(index);
+                              },
+                              child: SizedBox(
+                                width: width,
+                                child: Column(
+                                  children: [
+                                    Expanded(
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ImageIcon(
+                                            AssetImage(item["icon"].toString()),
+                                            size: 20,
+                                            color: index ==
+                                                    houseProjectPeripheryIndex
+                                                        .value
+                                                ? DSColors.primaryColor
+                                                : DSColors.black9,
+                                          ),
+                                          const SizedBox(
+                                            width: 2,
+                                          ),
+                                          Text(
+                                            item["title"].toString(),
+                                            style: TextStyle(
+                                                color: index ==
+                                                        houseProjectPeripheryIndex
+                                                            .value
+                                                    ? DSColors.primaryColor
+                                                    : DSColors.black9,
+                                                fontSize: 14),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 2,
+                                      width: 20,
+                                      color: index ==
+                                              houseProjectPeripheryIndex.value
+                                          ? DSColors.primaryColor
+                                          : null,
+                                    )
+                                  ],
+                                ),
+                              ));
+                        }).toList(),
+                      ),
+                    );
+                  }),
+                ),
+                Expanded(
+                    child: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  removeBottom: true,
+                  child: Obx(() {
+                    final map = dataList[houseProjectPeripheryIndex.value];
+                    List list = map["data"] as RxList;
+
+                    return ListView.builder(
+                      itemCount: list.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        Map item = list[index] as Map;
+                        return Container(
+                          decoration: BoxDecoration(
+                              border: Border(
+                                  bottom:
+                                      BorderSide(color: DSColors.color_E5))),
+                          constraints: const BoxConstraints(minHeight: 70),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      item["name"].toString(),
+                                      style: TextStyle(
+                                          fontSize: 14, color: DSColors.black),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 80,
+                                    child: Text(
+                                      "${item["distance"]}m",
+                                      style: TextStyle(
+                                          fontSize: 12, color: DSColors.black9),
+                                      textAlign: TextAlign.end,
+                                    ),
+                                  )
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: map["title"].toString() == "交通"
+                                        ? Wrap(
+                                            spacing: 6,
+                                            runSpacing: 3,
+                                            children: item["address"]
+                                                .toString()
+                                                .split(";")
+                                                .map((temp) {
+                                              return Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        vertical: 2,
+                                                        horizontal: 3),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: DSColors
+                                                          .primaryColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(20),
+                                                ),
+                                                child: Text(
+                                                  "$temp路",
+                                                  style: TextStyle(
+                                                      color:
+                                                          DSColors.primaryColor,
+                                                      fontSize: 10),
+                                                ),
+                                              );
+                                            }).toList(),
+                                          )
+                                        : Text(
+                                            item["address"].toString(),
+                                            style: TextStyle(
+                                                fontSize: 12,
+                                                color: DSColors.black9),
+                                          ),
+                                  ),
+                                  const SizedBox(width: 80)
+                                ],
+                              )
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  }),
+                )),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
   }
 }
 

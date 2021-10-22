@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
+import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/select_pay_panel.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -23,8 +24,6 @@ class InviteCardPage extends StatefulWidget {
 }
 
 class _InviteCardPageState extends State<InviteCardPage> {
-  bool isBack = true;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,11 +45,7 @@ class _InviteCardPageState extends State<InviteCardPage> {
         centerTitle: true,
         actions: [
           DSTouchable(
-            onPress: () {
-              setState(() {
-                isBack = !isBack;
-              });
-            },
+            onPress: () {},
             child: const Padding(
               padding: EdgeInsets.only(right: 16),
               child: Icon(
@@ -66,20 +61,7 @@ class _InviteCardPageState extends State<InviteCardPage> {
         children: [
           // Container(color: Colors.blue, child: const MerchantMap()),
           Center(
-            child: TranslateContainerPage(
-              isTranslate: isBack,
-              callback: (value) {},
-              frontView: Container(
-                width: 300,
-                height: 500,
-                color: Colors.blue,
-              ),
-              backView: Container(
-                width: 300,
-                height: 500,
-                color: Colors.orange,
-              ),
-            ),
+            child: SelectPayPanel(),
           ),
         ],
       ),

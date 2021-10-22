@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -94,9 +95,15 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
   Widget getPicture() {
     final temp = controller.userIdState.value.urls ?? "";
     final urls = json.decode(temp) as List;
+    final frontList = <String>[];
+    final backList = <String>[];
     if (urls.isNotEmpty) {
       front(urls[0].toString());
+      frontList.add(urls[0].toString());
+    }
+    if (urls.length > 1) {
       back(urls[1].toString());
+      backList.add(urls[1].toString());
     }
 
     return Container(
@@ -153,6 +160,52 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                     const SizedBox(
                       height: 6,
                     ),
+                    DSFilePicker(
+                      column: 1,
+                      cellRatio: 0.6,
+                      fileList: frontList,
+                      callBack: (value) {
+                        if (value.isNotEmpty && value[0].url != null) {
+                          String url = value[0].url!;
+                          front(url);
+                        }
+                      },
+                      addBuilder:
+                          (BuildContext context, Size size, Function action) {
+                        return DSTouchable(
+                          onPress: () {
+                            action();
+                          },
+                          child: Container(
+                            width: size.width,
+                            height: size.height,
+                            decoration: BoxDecoration(
+                                color: DSColors.color_EE,
+                                borderRadius: BorderRadius.circular(12)),
+                            child: Center(
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                    border:
+                                        Border.all(color: DSColors.color_D8),
+                                    color: DSColors.white,
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(6))),
+                                child: Center(
+                                  child: Icon(
+                                    Icons.add,
+                                    size: 25,
+                                    color: DSColors.primaryColor,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    /*
                     AliyunOssUploader(
                       controller: frontController,
                       props: DSUploaderProps(
@@ -207,6 +260,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                         }
                       },
                     ),
+
+                     */
                   ],
                 ),
               ),
@@ -223,6 +278,52 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                     const SizedBox(
                       height: 6,
                     ),
+                    DSFilePicker(
+                      column: 1,
+                      cellRatio: 0.6,
+                      fileList: backList,
+                      callBack: (value) {
+                        if (value.isNotEmpty && value[0].url != null) {
+                          String url = value[0].url!;
+                          back(url);
+                        }
+                      },
+                      addBuilder:
+                          (BuildContext context, Size size, Function action) {
+                        return DSTouchable(
+                          onPress: () {
+                            action();
+                          },
+                          child: Container(
+                            width: size.width,
+                            height: size.height,
+                            decoration: BoxDecoration(
+                                color: DSColors.color_EE,
+                                borderRadius: BorderRadius.circular(12)),
+                            child: Center(
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                    border:
+                                        Border.all(color: DSColors.color_D8),
+                                    color: DSColors.white,
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(6))),
+                                child: Center(
+                                  child: Icon(
+                                    Icons.add,
+                                    size: 25,
+                                    color: DSColors.primaryColor,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    /*
                     AliyunOssUploader(
                       controller: backController,
                       props: DSUploaderProps(
@@ -277,6 +378,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                         }
                       },
                     ),
+                    */
                   ],
                 ),
               ),

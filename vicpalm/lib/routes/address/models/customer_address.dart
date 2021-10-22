@@ -39,7 +39,7 @@ class CustomerAddress with JsonConvert<CustomerAddress> {
   String? linkman;
 
   ///是默认值
-  int? isDefault;
+  int? isDefault=0;
 
   ///默认值枚举
   String? isDefaultEnum;

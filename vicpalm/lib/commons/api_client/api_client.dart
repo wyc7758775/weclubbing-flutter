@@ -1,6 +1,7 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/log_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/widgets/loading/loading.dart';
-import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' hide LogInterceptor;
 import 'package:dio/adapter.dart';
 import 'package:dio/native_imp.dart';
 
@@ -53,10 +54,10 @@ class ApiClient extends DioForNative {
     options.baseUrl = Env().data.apiBaseUrl;
 
     /// 设置连接失效时间
-    options.connectTimeout = const Duration(seconds: 10).inMilliseconds;
+    options.connectTimeout = const Duration(seconds: 2).inMilliseconds;
 
     /// 设置返回失效时间
-    options.receiveTimeout = const Duration(seconds: 10).inMilliseconds;
+    options.receiveTimeout = const Duration(seconds: 2).inMilliseconds;
 
     if (baseOptions != null) {
       options = options.copyWith(
@@ -100,12 +101,7 @@ class ApiClient extends DioForNative {
 
     /// 开发模式下，设置打印拦截器
     if (Env().data.debugApiClient) {
-      interceptors.add(
-        LogInterceptor(
-          requestBody: true,
-          responseBody: true,
-        ),
-      );
+      interceptors.add(LogInterceptor());
     }
   }
 
@@ -207,8 +203,8 @@ class ApiClient extends DioForNative {
         onSendProgress: onSendProgress,
         onReceiveProgress: onReceiveProgress,
       );
-      _hideLoading();
       _clearRequest(_response.requestOptions.extra['requestId'].toString());
+      _hideLoading();
       final _result = _responseSuccessHandler<T>(_response);
       if (_result.success) {
         onSuccess?.call();
@@ -218,8 +214,8 @@ class ApiClient extends DioForNative {
       }
       return _result;
     } catch (err) {
-      _hideLoading();
       _clearRequest(_requestId);
+      _hideLoading();
       onError?.call();
       final _result = _responseDioErrorHandler<T>(err);
       _showErrorToast(text: _result.message!, showErrorToast: showErrorToast);

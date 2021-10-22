@@ -60,8 +60,8 @@ class _AliPlayerWithControlsState extends State<AliPlayerWithControls> {
             child: AliPlayerView(
               key: Key(playerController.playerId),
               viewKey: Key('${playerController.playerId}_view'),
-              x: 0,
-              y: 0,
+              x: parent.x,
+              y: parent.y,
               width: _width,
               height: _height,
               onCreated: playerController.initialize,

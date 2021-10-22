@@ -85,7 +85,7 @@ class FlutterAliplayer {
 
   String playerId = 'default';
 
-  FlutterAliplayer.init(String? id) {
+  FlutterAliplayer.init({String? id}) {
     if (id != null) {
       playerId = id;
     }
@@ -271,14 +271,15 @@ class FlutterAliplayer {
         'setEnableHardwareDecoder', wrapWithPlayerId(arg: isHardWare));
   }
 
-  Future<void> setVidSts({String? vid,
-    String? region,
-    String? accessKeyId,
-    String? accessKeySecret,
-    String? securityToken,
-    String? previewTime,
-    List<String>? definitionList,
-    playerId}) async {
+  Future<void> setVidSts(
+      {String? vid,
+      String? region,
+      String? accessKeyId,
+      String? accessKeySecret,
+      String? securityToken,
+      String? previewTime,
+      List<String>? definitionList,
+      playerId}) async {
     Map<String, dynamic> stsInfo = {
       "vid": vid,
       "region": region,
@@ -292,12 +293,13 @@ class FlutterAliplayer {
         .invokeMethod("setVidSts", wrapWithPlayerId(arg: stsInfo));
   }
 
-  Future<void> setVidAuth({String? vid,
-    String? region,
-    String? playAuth,
-    String? previewTime,
-    List<String>? definitionList,
-    playerId}) async {
+  Future<void> setVidAuth(
+      {String? vid,
+      String? region,
+      String? playAuth,
+      String? previewTime,
+      List<String>? definitionList,
+      playerId}) async {
     Map<String, dynamic> authInfo = {
       "vid": vid,
       "region": region,
@@ -421,7 +423,8 @@ class FlutterAliplayer {
   }
 
   // accurate 0 为不精确  1 为精确  不填为忽略
-  Future<void> selectTrack(int trackIdx, {
+  Future<void> selectTrack(
+    int trackIdx, {
     int accurate = -1,
   }) {
     var map = {

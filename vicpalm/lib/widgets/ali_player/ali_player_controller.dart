@@ -9,7 +9,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_aliplayer/flutter_aliplayer.dart';
 import 'package:flutter_aliplayer/flutter_aliplayer_factory.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:uuid/uuid.dart';
 
 import 'ali_player.dart';
 
@@ -39,8 +38,14 @@ class AliPlayerController extends ChangeNotifier {
     this.looping = false,
     this.fullScreenByDefault = false,
     this.enableMobileNetworkRemind = true,
-  }) : _playerId = playerId ?? const Uuid().v4() {
-    _aliPlayer = FlutterAliPlayerFactory.createAliPlayer(playerId: _playerId);
+    FlutterAliplayer? aliPlayer,
+  }) {
+    _playerId = playerId ?? 'default';
+    if (aliPlayer != null) {
+      _playerId = aliPlayer.playerId;
+    }
+    _aliPlayer = aliPlayer ??
+        FlutterAliPlayerFactory.createAliPlayer(playerId: _playerId);
     _setListener();
   }
 
@@ -75,7 +80,7 @@ class AliPlayerController extends ChangeNotifier {
 
   /// 播放id
   String get playerId => _playerId;
-  final String _playerId;
+  late String _playerId;
 
   /// 阿里云播放器控制器
   FlutterAliplayer get aliPlayer => _aliPlayer;
@@ -165,15 +170,15 @@ class AliPlayerController extends ChangeNotifier {
 
   /// 是否加载中
   bool get isLoading =>
-      !_isPlaying &&
-      !_isPlayCompleted &&
-      networkAvailable &&
-      !shouldCheckAllowMobileNetwork &&
-      (!_isInitialized ||
-          !_isPrepared ||
-          _isBuffering ||
-          !_isSeekCompleted ||
-          _isReloading);
+      _isBuffering ||
+      (!_isPlaying &&
+          !_isPlayCompleted &&
+          networkAvailable &&
+          !shouldCheckAllowMobileNetwork &&
+          (!_isInitialized ||
+              !_isPrepared ||
+              !_isSeekCompleted ||
+              _isReloading));
 
   /// 是否全屏
   bool get isFullScreen => _isFullScreen;
@@ -234,6 +239,8 @@ class AliPlayerController extends ChangeNotifier {
       onLoadingProgress: (percent, netSpeed, playerId) =>
           _checkPlayerIdAndCall(playerId, () {
         debugPrint('onLoadingProgress: $percent-$netSpeed-$playerId');
+        _isBuffering = true;
+        notifyListeners();
       }),
       onLoadingEnd: (playerId) => _checkPlayerIdAndCall(playerId, () {
         debugPrint('onLoadingEnd: $playerId');
@@ -277,6 +284,7 @@ class AliPlayerController extends ChangeNotifier {
           // 播放状态
           final _playing = newState == FlutterAvpdef.AVPStatus_AVPStatusStarted;
           if (!_isReloading && _playing != _isPlaying) {
+            _isBuffering = false;
             _isPlaying = _playing;
             _shouldUpdate = true;
           }
@@ -286,6 +294,7 @@ class AliPlayerController extends ChangeNotifier {
                   (!looping &&
                       newState ==
                           FlutterAvpdef.AVPStatus_AVPStatusCompletion))) {
+            _isBuffering = false;
             _isPlayCompleted = true;
             _shouldUpdate = true;
           }
@@ -500,25 +509,25 @@ class AliPlayerController extends ChangeNotifier {
         }
         final _cacheConfig = <String, dynamic>{
           // 是否开启缓存功能
-          'Enable': true,
+          'mEnable': true,
           // 缓存目录
           'mDir': _cachePath,
           // 缓存目录的最大占用空间
-          'mMaxSizeMB': (5 * 1024).toString(),
+          'mMaxSizeMB': '200',
           // 设置能够缓存的单个文件的最大时长
-          'mMaxDurationS': (5 * 60 * 60).toString(),
+          'mMaxDurationS': '100',
           // 起播缓冲区时长
-          'mStartBufferDuration': (5 * 60).toString(),
+          'mStartBufferDuration': '500',
           // 高缓冲时长
-          'mHighBufferDuration': (5 * 60 * 60).toString(),
+          'mHighBufferDuration': '3000',
           // 最大缓冲区时长
-          'mMaxBufferDuration': (10 * 60 * 60).toString(),
+          'mMaxBufferDuration': '50000',
           // 最大延迟。注意：直播有效
-          'mMaxDelayTime': (60 * 60).toString(),
+          'mMaxDelayTime': '5000',
           // 网络超时时间
-          'mNetworkTimeout': (60 * 60).toString(),
+          'mNetworkTimeout': '5000',
           // 网络重试次数
-          'mNetworkRetryCount': 0,
+          'mNetworkRetryCount': '2',
           // 最大probe大小
           // 'mMaxProbeSize': _mMaxProbeSizeController.text,
           // // referrer

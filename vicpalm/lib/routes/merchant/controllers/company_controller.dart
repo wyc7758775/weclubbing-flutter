@@ -1,11 +1,11 @@
-
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 
 /// 控制器
 class CompanyController extends GetxController with CompanyService {
-
   /// 初始化
   CompanyController();
 
@@ -18,7 +18,6 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 初始化控制器
   Future<void> init() async {
-
     // _goodsClassList.add("全部商品");
     // _goodsClassList.add("防城港特产");
     // _goodsClassList.add("海鲜");
@@ -28,9 +27,8 @@ class CompanyController extends GetxController with CompanyService {
     // _typeList.add("风采");
     // _typeList.add("产品介绍");
     // _typeList.add("美食制作");
-    clearCachedCompanyInfo();
+    // clearCachedCompanyInfo();
     getCacheCompanyInfoMap();
-
   }
 
   /// tab索引
@@ -89,10 +87,133 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 是否展示企业信息
   final _showDetails = false.obs;
+
   /// 是否展示企业信息
   bool get showDetails => _showDetails.value;
+
   /// 是否展示企业信息
   set showDetails(bool value) {
     _showDetails(value);
+  }
+
+  /// 动态详情
+  final _newsDetails = CompanyNewsList().obs;
+
+  /// 动态详情
+  CompanyNewsList get newsDetails => _newsDetails.value;
+
+  /// 动态详情
+  set newsDetails(CompanyNewsList value) {
+    _newsDetails(value);
+  }
+
+  /// 获取企业信息
+  Future<CompanyInfo> getCompanyInfo(String merchantCode) async {
+    /// 记录访问
+    merchantHot(merchantCode);
+
+    if (companyMap.containsKey(merchantCode)) {
+      getCompanyInfoFromRemote(merchantCode);
+      return companyMap[merchantCode]!;
+    }
+
+    return await getCompanyInfoFromRemote(merchantCode);
+  }
+
+  /// 获取企业详情
+  Future<void> getMerchant(
+      {required String merchantCode, Rx<CompanyInfo>? info}) async {
+    merchantHot(merchantCode);
+
+    if (companyMap.containsKey(merchantCode)) {
+      if (info != null) {
+        info(companyMap[merchantCode]);
+      }
+    }
+
+    final temp = await getMerchantInfo(code: merchantCode);
+    if (info != null) {
+      info(temp);
+    }
+  }
+
+  /// 获取企业是否有签到
+  Future<bool> checkSignInStatus({required String merchantCode}) async {
+    return await signInCheckStatus(merchantCode: merchantCode);
+  }
+
+  /// 签到
+  Future<bool> merchantSignIn({required String merchantCode}) async {
+    final result = await signIn(merchantCode: merchantCode);
+    if (result == null) {
+      return false;
+    } else {
+      return result.result;
+    }
+  }
+
+  /// 获取旗下精英数
+  Future<int> getMerchantElitesCount() async {
+    return await getElitesCount() ?? 0;
+  }
+
+  /// 获取企业是否有会员系统(显示签到)
+  Future<bool> getMerchantServiceIsVip({required String merchantCode}) async {
+    final list = await getServiceList(merchantCode: merchantCode);
+
+    for (final temp in list) {
+      if (temp.serviceCode == "merchant.vip.system") {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  /// 收藏企业
+  Future<bool> collectionMerchant(
+      {required String merchantCode, required bool collection}) async {
+    if (collection) {
+      return await Get.find<UserCollectionController>()
+          .addCollection(merchantCode, CollectionType.company);
+    } else {
+      return await Get.find<UserCollectionController>()
+          .cancelCollection(merchantCode, CollectionType.company);
+    }
+  }
+
+  /// 收藏动态
+  Future<bool> collectionNews(
+      {required String newId, required bool collection}) async {
+    if (collection) {
+      return await Get.find<UserCollectionController>()
+          .addCollection(newId, CollectionType.news);
+    } else {
+      return await Get.find<UserCollectionController>()
+          .cancelCollection(newId, CollectionType.news);
+    }
+  }
+
+  /// 获取地图周边信息
+  void getProjectMapAround(
+      {required double lat,
+      required double lng,
+      required String key,
+      String? type,
+      required int radius,
+      required RxList backList}) {
+    getProjectMapAroundService(
+            lat: lat, lng: lng, key: key, type: type, radius: radius)
+        .then((dynamic value) {
+      if (value != null) {
+        backList.addAll(value as List);
+      }
+    });
+  }
+
+  /// 获取企业资讯
+  Future<CompanyNews> getCompanyNewsList(
+      {required String merchantCode, required int page}) async {
+    return await getCompanyNews(merchantCode, page);
   }
 }

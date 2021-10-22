@@ -31,6 +31,9 @@ class SettingPageKeys {
   ///手机认证页面
   static const String phoneAc = '/PhoneAc';
 
+  ///手机认证操作页面
+  static const String phoneAcAction = '/PhoneAcAction';
+
   ///微信认证页面
   static const String wechatAc = '/WechatAc';
 
