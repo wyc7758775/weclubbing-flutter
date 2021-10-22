@@ -8,4 +8,7 @@ class IMPageKeys {
 
   /// 聊天成员
   static const String imChatMember = '/imChatMember';
+
+  /// 聊天设置
+  static const String imChatSet = '/imChatSet';
 }
