@@ -12,48 +12,21 @@ import 'package:weclubbing_design/widgets/list/list.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
+///
 @GetXRouteGetPage(name: UserPageKeys.enterpriseVideoList)
-
-/// 企业视频
 class EnterpriseVideoList extends StatelessWidget {
-  /// 数据
-  // final controller = Get.put(VideoPlazaController());
-
-  // ///
-  // final data = BvideoListEntity().obs;
-  //
-  // ///
-
-  final _controller = Get.find<VideoPlazaController>();
-
-  int currentIndex = 0;
-
-  /// 第一帧是否显示
-  bool isFirstRenderShow = false;
-
-  GetVideoPlazaListItem item = Get.arguments as GetVideoPlazaListItem;
-
-  EnterpriseVideoList({Key? key}) : super(key: key);
-
-  // void getData() {
-  //   item = Get.arguments as GetVideoPlazaListItem;
-  //
-  //   // controller.getbvideolist(code: item.merchantCode ?? '').then((value) {
-  //   //   data(value);
-  //   // });
-  // }
+  ///
+  const EnterpriseVideoList({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    // if (data.value.count == null) {
-    //   getData();
-    // }
-    const physics = PageScrollPhysics();
+    final _controller = Get.find<VideoPlazaController>();
+    final _item = Get.arguments as GetVideoPlazaListItem;
     return SizedBox(
       height: MediaQuery.of(context).size.height,
       child: Stack(
         children: [
-          Container(height: 200, color: Color.fromRGBO(15, 28, 60, 1)),
+          Container(height: 200, color: const Color.fromRGBO(15, 28, 60, 1)),
           Positioned(
             top: 80,
             left: 5,
@@ -69,7 +42,7 @@ class EnterpriseVideoList extends StatelessWidget {
                         borderRadius:
                             const BorderRadius.all(Radius.circular(8)),
                         child: Image.network(
-                          item.merchantHeadImg.toString(),
+                          _item.merchantHeadImg.toString(),
                           width: 60,
                           height: 60,
                           // fit: BoxFit.fitHeight,
@@ -80,7 +53,7 @@ class EnterpriseVideoList extends StatelessWidget {
                               margin: const EdgeInsets.fromLTRB(3, 0, 0, 0),
                               height: 20,
                               child: Text(
-                                "${item.merchantName}",
+                                "${_item.merchantName}",
                                 style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,
@@ -91,7 +64,7 @@ class EnterpriseVideoList extends StatelessWidget {
                         onPressed: () {
                           Get.toNamed<dynamic>(
                               CompanyPageKeys.companyDetailsPage,
-                              arguments: item.merchantCode.toString());
+                              arguments: _item.merchantCode.toString());
                         },
                         child: Container(
                           margin: const EdgeInsets.only(right: 6),
@@ -126,23 +99,18 @@ class EnterpriseVideoList extends StatelessWidget {
               ],
             ),
           ),
-          SafeArea(
-            child: Container(
-              decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.horizontal(
-                      left: Radius.circular(15), right: Radius.circular(15)),
-                  color: Color.fromARGB(252, 247, 246, 252)),
-              margin: const EdgeInsets.only(top: 145),
-              child: DSList<GetVideoPlazaListItem>.grid(
-                physics: physics,
-                refreshable: false,
-                firstRefresh: false,
-                requestNetworkData: _controller.getVideoPlazaListByPageIndex,
-                itemBuilder: _buildItem,
-                gridCrossAxisCount: 3,
-                gridCrossAxisSpacing: 10,
-                gridMainAxisSpacing: 10,
-              ),
+          Container(
+            decoration: const BoxDecoration(
+                borderRadius: BorderRadius.horizontal(
+                    left: Radius.circular(15), right: Radius.circular(15)),
+                color: Color.fromARGB(252, 247, 246, 252)),
+            margin: const EdgeInsets.only(top: 145),
+            child: DSList<GetVideoPlazaListItem>.grid(
+              requestNetworkData: _controller.getVideoPlazaListByPageIndex,
+              itemBuilder: _buildItem,
+              gridCrossAxisCount: 3,
+              gridCrossAxisSpacing: 10,
+              gridMainAxisSpacing: 10,
             ),
           ),
         ],
@@ -151,12 +119,6 @@ class EnterpriseVideoList extends StatelessWidget {
   }
 
   Widget _buildItem(GetVideoPlazaListItem item, int index) {
-    return EnterpriseVideoListItem(
-      aliPlayerListController: _controller.aliPlayerListController!,
-      item: item,
-      index: index,
-      active: currentIndex == index,
-      isFirstRenderShow: isFirstRenderShow,
-    );
+    return EnterpriseVideoListItem(item: item, index: index);
   }
 }
