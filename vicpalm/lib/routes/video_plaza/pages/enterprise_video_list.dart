@@ -14,7 +14,7 @@ export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: UserPageKeys.enterpriseVideoList)
 
-///
+/// 企业视频
 class EnterpriseVideoList extends StatelessWidget {
   /// 数据
   // final controller = Get.put(VideoPlazaController());
@@ -31,7 +31,9 @@ class EnterpriseVideoList extends StatelessWidget {
   /// 第一帧是否显示
   bool isFirstRenderShow = false;
 
-  GetVideoPlazaListItem items = Get.arguments as GetVideoPlazaListItem;
+  GetVideoPlazaListItem item = Get.arguments as GetVideoPlazaListItem;
+
+  EnterpriseVideoList({Key? key}) : super(key: key);
 
   // void getData() {
   //   item = Get.arguments as GetVideoPlazaListItem;
@@ -57,16 +59,17 @@ class EnterpriseVideoList extends StatelessWidget {
             left: 5,
             child: Row(
               children: [
-                Container(
+                SizedBox(
                   height: 60,
                   width: 365,
                   //color: Colors.amberAccent,
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(8)),
                         child: Image.network(
-                          items.merchantHeadImg.toString(),
+                          item.merchantHeadImg.toString(),
                           width: 60,
                           height: 60,
                           // fit: BoxFit.fitHeight,
@@ -77,7 +80,7 @@ class EnterpriseVideoList extends StatelessWidget {
                               margin: const EdgeInsets.fromLTRB(3, 0, 0, 0),
                               height: 20,
                               child: Text(
-                                "${items.merchantName}",
+                                "${item.merchantName}",
                                 style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,
@@ -88,10 +91,10 @@ class EnterpriseVideoList extends StatelessWidget {
                         onPressed: () {
                           Get.toNamed<dynamic>(
                               CompanyPageKeys.companyDetailsPage,
-                              arguments: items.merchantCode.toString());
+                              arguments: item.merchantCode.toString());
                         },
                         child: Container(
-                          margin: EdgeInsets.only(right: 6),
+                          margin: const EdgeInsets.only(right: 6),
                           height: 25,
                           width: 70,
                           decoration: const BoxDecoration(
