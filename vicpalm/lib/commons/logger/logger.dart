@@ -15,7 +15,17 @@ class Logger {
 
   /// 单例
   static final log.Logger _logger = log.Logger(
-    printer: log.PrettyPrinter(),
+    printer: log.PrettyPrinter(
+      stackTraceBeginIndex: 0,
+      methodCount: 5,
+      errorMethodCount: 10,
+      lineLength: 200,
+      colors: true,
+      printEmojis: true,
+      printTime: false,
+      excludeBox: const {},
+      noBoxingByDefault: false,
+    ),
   );
 
   /// 构造
