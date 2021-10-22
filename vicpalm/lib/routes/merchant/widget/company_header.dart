@@ -31,9 +31,9 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
     required this.minHeight,
     required this.maxHeight,
     required this.merchantCode,
+    required bool isCollection,
   }) {
-    isLike(_companyController.companyMap[merchantCode]?.merchant?.isFavorites ==
-        1);
+    isLike(isCollection);
   }
 
   @override

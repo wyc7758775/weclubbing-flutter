@@ -242,6 +242,20 @@ class _RealEstateHomeState extends State<RealEstateHome> {
               //   ),
               // ),
               SliverToBoxAdapter(
+                child: Container(
+                  margin: EdgeInsets.symmetric(vertical: 100),
+                  height: 200,
+                  color: Colors.red,
+                  child: FittedBox(
+                    child: Container(
+                      height: 300,
+                      width: 100,
+                      color: Colors.yellow,
+                    ),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
                 child: Obx(() {
                   if (!showSign.value) {
                     return Container();

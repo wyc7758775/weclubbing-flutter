@@ -15,10 +15,14 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 /// 企业动态
 class CompanyNewsItem extends StatelessWidget {
   ///
-  const CompanyNewsItem({Key? key, required this.news}) : super(key: key);
+  const CompanyNewsItem({Key? key, required this.news, this.onCollectionBack})
+      : super(key: key);
 
   /// 类型
   final CompanyNewsList news;
+
+  /// 工具类点击收藏企业回调
+  final Function? onCollectionBack;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +50,11 @@ class CompanyNewsItem extends StatelessWidget {
     Widget res = Container();
     switch (news.action) {
       case "merchant":
-        res = MerchantNewsItem(news: news, time: _time);
+        res = MerchantNewsItem(
+          news: news,
+          time: _time,
+          onCollectionBack: onCollectionBack,
+        );
         break;
       case "clerk":
       case "clerkHot":
@@ -54,7 +62,8 @@ class CompanyNewsItem extends StatelessWidget {
         res = ClerkNewsItem(news: news);
         break;
       case "event":
-        res = GoodsNewsItem(news: news, time: _time);
+        res = GoodsNewsItem(
+            news: news, time: _time, onCollectionBack: onCollectionBack);
         break;
       case "live":
         res = LiveNewsItem(news: news);
@@ -64,7 +73,11 @@ class CompanyNewsItem extends StatelessWidget {
         res = WebNewsItem(news: news);
         break;
       default:
-        res = OtherNewsItem(news: news, time: _time);
+        res = OtherNewsItem(
+          news: news,
+          time: _time,
+          onCollectionBack: onCollectionBack,
+        );
     }
 
     return Container(
@@ -188,7 +201,8 @@ class CompanyNewsItem extends StatelessWidget {
 /// 企业类型动态 action = "merchant"
 class MerchantNewsItem extends StatelessWidget {
   ///
-  MerchantNewsItem({Key? key, required this.news, required this.time})
+  MerchantNewsItem(
+      {Key? key, required this.news, required this.time, this.onCollectionBack})
       : super(key: key) {
     isLike(news.isLike);
   }
@@ -201,6 +215,9 @@ class MerchantNewsItem extends StatelessWidget {
 
   /// 是否收藏
   final isLike = false.obs;
+
+  /// 收藏回调
+  final Function? onCollectionBack;
 
   @override
   Widget build(BuildContext context) {
@@ -344,6 +361,7 @@ class MerchantNewsItem extends StatelessWidget {
                 news: news,
                 showLike: true,
                 like: isLike.value,
+                onCollectionBack: onCollectionBack,
               );
             }),
           )
@@ -468,14 +486,21 @@ class ClerkNewsItem extends StatelessWidget {
 /// 商品类型动态 action = "event"
 class GoodsNewsItem extends StatelessWidget {
   ///
-  const GoodsNewsItem({Key? key, required this.news, required this.time})
-      : super(key: key);
+  const GoodsNewsItem({
+    Key? key,
+    required this.news,
+    required this.time,
+    this.onCollectionBack,
+  }) : super(key: key);
 
   /// 动态
   final CompanyNewsList news;
 
   /// 发布时间
   final String time;
+
+  /// 收藏回调
+  final Function? onCollectionBack;
 
   @override
   Widget build(BuildContext context) {
@@ -797,6 +822,7 @@ class GoodsNewsItem extends StatelessWidget {
               child: CompanyNewsTool(
                 news: news,
                 showLike: false,
+                onCollectionBack: onCollectionBack,
               ),
             )
           ],
@@ -840,6 +866,10 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
   Widget build(BuildContext context) {
     final bool isLive = isPrivate == 0 && live == 1;
 
+    /// 不是直播中，不显示
+    if (!isLive) {
+      return Container();
+    }
     List paramsData;
     if ((widget.news.json ?? "").isNotEmpty) {
       paramsData = json.decode(widget.news.json ?? "") as List;
@@ -861,98 +891,103 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
 
     final String timeStr = isLive ? "正在直播，快来看看 · " : "直播已结束 · ";
 
-    return Container(
-      padding: const EdgeInsets.only(right: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        color: DSColors.white,
-      ),
-      child: Row(
-        children: [
-          Stack(
-            children: [
-              Container(
-                width: 65,
-                height: 65,
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.only(
-                        topRight: Radius.circular(33.5),
-                        bottomRight: Radius.circular(33.5)),
-                    gradient: LinearGradient(
-                        begin: Alignment.bottomLeft,
-                        end: Alignment.topRight,
-                        stops: const [0.0, 1.0], //[渐变起始点, 渐变结束点]
-                        //渐变颜色[始点颜色, 结束颜色]
-                        colors: [DSColors.primaryColor, DSColors.blue])),
-              ),
-              SizedBox(
-                width: 65,
-                height: 65,
-                child: Center(
-                  child: ClipRRect(
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(3),
-                    ),
-                    child: Image.network(
-                      image,
-                      width: 40,
-                      height: 40,
-                      fit: BoxFit.cover,
+    return DSTouchable(
+      onPress: () {
+        /// 这里跳转视频直播
+      },
+      child: Container(
+        padding: const EdgeInsets.only(right: 12),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          color: DSColors.white,
+        ),
+        child: Row(
+          children: [
+            Stack(
+              children: [
+                Container(
+                  width: 65,
+                  height: 65,
+                  decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(33.5),
+                          bottomRight: Radius.circular(33.5)),
+                      gradient: LinearGradient(
+                          begin: Alignment.bottomLeft,
+                          end: Alignment.topRight,
+                          stops: const [0.0, 1.0], //[渐变起始点, 渐变结束点]
+                          //渐变颜色[始点颜色, 结束颜色]
+                          colors: [DSColors.primaryColor, DSColors.blue])),
+                ),
+                SizedBox(
+                  width: 65,
+                  height: 65,
+                  child: Center(
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(3),
+                      ),
+                      child: Image.network(
+                        image,
+                        width: 40,
+                        height: 40,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Icon(
-                Icons.star,
-                size: 15,
-                color: DSColors.white.withOpacity(0.5),
-              )
-            ],
-          ),
-          Expanded(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: title,
-                      style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: DSColors.black),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 4, vertical: 2),
-                      decoration: BoxDecoration(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(20)),
-                          color: DSColors.color_F75171),
-                      child: DSText(
-                        data: isLive ? "直播中" : "已结束",
-                        style: TextStyle(fontSize: 14, color: DSColors.white),
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    DSText(
-                      data: timeStr,
-                      style: TextStyle(fontSize: 14, color: DSColors.black6),
-                    ),
-                    Icon(
-                      Icons.bar_chart,
-                      size: 15,
-                      color: DSColors.color_F75171,
-                    )
-                  ],
+                Icon(
+                  Icons.star,
+                  size: 15,
+                  color: DSColors.white.withOpacity(0.5),
                 )
               ],
             ),
-          ),
-        ],
+            Expanded(
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      DSText(
+                        data: title,
+                        style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: DSColors.black),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 2),
+                        decoration: BoxDecoration(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(20)),
+                            color: DSColors.color_F75171),
+                        child: DSText(
+                          data: isLive ? "直播中" : "已结束",
+                          style: TextStyle(fontSize: 14, color: DSColors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      DSText(
+                        data: timeStr,
+                        style: TextStyle(fontSize: 14, color: DSColors.black6),
+                      ),
+                      Icon(
+                        Icons.bar_chart,
+                        size: 15,
+                        color: DSColors.color_F75171,
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -975,7 +1010,8 @@ class WebNewsItem extends StatelessWidget {
 /// 商家发布及其他类型动态 action = "null"或者其他
 class OtherNewsItem extends StatelessWidget {
   ///
-  OtherNewsItem({Key? key, required this.news, required this.time})
+  OtherNewsItem(
+      {Key? key, required this.news, required this.time, this.onCollectionBack})
       : super(key: key);
 
   /// 动态
@@ -986,6 +1022,9 @@ class OtherNewsItem extends StatelessWidget {
 
   /// 图片横竖
   final isVertical = false.obs;
+
+  /// 收藏回调
+  final Function? onCollectionBack;
 
   @override
   Widget build(BuildContext context) {
@@ -1182,11 +1221,24 @@ class OtherNewsItem extends StatelessWidget {
               ),
             ),
           ),
-          Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            child: DSText(
-              data: introduce,
-              style: TextStyle(fontSize: 14, color: DSColors.black3),
+          DSTouchable(
+            onPress: () {
+              Get.find<CompanyController>().newsDetails = news;
+              Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails)!
+                  .then((dynamic value) {});
+            },
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: DSText(
+                      data: introduce,
+                      style: TextStyle(fontSize: 14, color: DSColors.black3),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           if (fileUrls.length == 1)
@@ -1237,6 +1289,7 @@ class OtherNewsItem extends StatelessWidget {
             child: CompanyNewsTool(
               news: news,
               showLike: false,
+              onCollectionBack: onCollectionBack,
             ),
           )
         ],
@@ -1260,9 +1313,13 @@ class OtherNewsItem extends StatelessWidget {
 /// 动态下方工具类
 class CompanyNewsTool extends StatelessWidget {
   ///
-  CompanyNewsTool(
-      {Key? key, required this.news, required this.showLike, bool? like})
-      : super(key: key) {
+  CompanyNewsTool({
+    Key? key,
+    required this.news,
+    required this.showLike,
+    bool? like,
+    required this.onCollectionBack,
+  }) : super(key: key) {
     isLike(like ?? false);
   }
 
@@ -1274,6 +1331,9 @@ class CompanyNewsTool extends StatelessWidget {
 
   /// 是否有喜欢
   final bool showLike;
+
+  /// 收藏企业回调
+  final Function? onCollectionBack;
 
   @override
   Widget build(BuildContext context) {
@@ -1389,6 +1449,9 @@ class CompanyNewsTool extends StatelessWidget {
         .then((value) {
       if (value) {
         DSToast.show(text: "已收藏");
+        if (onCollectionBack != null) {
+          onCollectionBack!();
+        }
       }
     });
   }
