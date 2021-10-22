@@ -21,15 +21,6 @@ abstract class AddressApis {
   ///
   factory AddressApis(Dio dio) = _AddressApis;
 
-  ///  /order/customeraddress/list
-
-  ///获取用户地址列表
-  @GET("/order/customeraddress/list")
-  Future<ApiClientResult<AddressListResponse>> getAddressList(
-      //用户标识
-      // @Query("_spi") String _spi,
-      );
-
   ///删除用户地址
   @POST("/order/customeraddress/del")
   Future<ApiClientResult<CustomerAddressResponse>> delAddress(

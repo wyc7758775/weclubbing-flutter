@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/edit_address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -17,36 +18,31 @@ export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 class AddAddressPage extends StatelessWidget {
   final _editAddressController = Get.put(EditAddressController());
 
+  ///
+  AddAddressPage({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: DSNavBar(
-        onLeadingPress: () {
-          Get.back<dynamic>();
-        },
-        title: DSText(
-          data: '新增地址',
-          style: TextStyle(color: DSColors.black),
-        ),
-        actions: [
-          DSTouchable(
-              onPress: () {
-                _editAddressController.saveAdder();
-              },
-              child: Row(
-                children: [
-                  DSText(
-                    data: '保存',
-                    style: TextStyle(color: DSColors.black9, fontSize: 14),
-                  ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                ],
-              ))
-        ],
-      ),
+    return PageWidget(
       body: getContent(context),
+      titleLabel: '新增地址',
+      action: [
+        DSTouchable(
+            onPress: () {
+              _editAddressController.saveAdder();
+            },
+            child: Row(
+              children: [
+                DSText(
+                  data: '保存',
+                  style: TextStyle(color: DSColors.black9, fontSize: 14),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+              ],
+            ))
+      ],
     );
   }
 
@@ -93,30 +89,59 @@ class AddAddressPage extends StatelessWidget {
                 const DSDivider(),
                 Container(
                   padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-                  child: DSCell(
+                  child: DSTouchable(
                     onPress: () {
-                      DSToast.show(text: '弹出城市省市区（县）选择器');
+                      //创建焦点以防止键盘遮盖住地址选择器
+                      FocusScope.of(context).requestFocus(FocusNode());
+                      DSPickerCascade.show(
+                        level: 3,
+                        textStyle: const TextStyle(fontSize: 10),
+                        data: _editAddressController.cityData,
+                        onConfirm: (code, index) {
+                          var temp = _editAddressController.customerAddress;
+                          temp.provinceName =
+                              _editAddressController.cityData[index[0]].name;
+                          temp.provinceCode = code[0].toString();
+                          temp.cityName = _editAddressController
+                              .cityData[index[0]].children![index[1]].name;
+                          temp.cityCode = code[1].toString();
+                          temp.areaName = _editAddressController
+                              .cityData[index[0]]
+                              .children![index[1]]
+                              .children![index[2]]
+                              .name;
+                          temp.areaCode = code[2].toString();
+                          _editAddressController.customerAddress = temp;
+                        },
+                      );
                     },
-                    titleWidget: const DSText(data: '弹出城市省市区（县）选择器'),
-                    rightIconWidget: DSTouchable(
-                      onPress: () {
-                        DSToast.show(text: '地图选坐标，未实现');
-                      },
-                      child: Row(
-                        children: [
-                          DSIcon(
-                            icon: DSIcons.locationO,
+                    child: Row(
+                      children: [
+                        const SizedBox(width: 12),
+                        Obx(() => DSText(
+                            style:
+                                TextStyle(color: DSColors.black, fontSize: 14),
+                            data: _editAddressController
+                                        .customerAddress.provinceName ==
+                                    null
+                                ? '所有地区'
+                                : "${_editAddressController.customerAddress.provinceName}"
+                                    "${_editAddressController.customerAddress.cityName}"
+                                    "${_editAddressController.customerAddress.areaName}")),
+                        Expanded(child: Container()),
+                        DSIcon(
+                          icon: DSIcons.locationO,
+                          color: DSColors.black,
+                        ),
+                        DSText(
+                          data: '定位',
+                          style: TextStyle(
                             color: DSColors.black,
+                            fontSize: 14,
                           ),
-                          DSText(
-                            data: '定位',
-                            style: TextStyle(
-                              color: DSColors.black,
-                              fontSize: 14,
-                            ),
-                          )
-                        ],
-                      ),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
                     ),
                   ),
                 ),
