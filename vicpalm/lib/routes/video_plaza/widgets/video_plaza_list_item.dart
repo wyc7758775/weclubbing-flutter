@@ -220,7 +220,9 @@ class VideoPlazaListItem extends StatelessWidget {
                         borderRadius: BorderRadius.all(Radius.circular(8)),
                         color: Colors.black,
                       ),
-                      child: DSImage.network(images[0].toString()),
+                      child: images.isNotEmpty
+                          ? Image.network(images[0].toString())
+                          : null,
                     ),
                     Container(
                       margin: const EdgeInsets.only(left: 5),
