@@ -53,7 +53,7 @@ class EnterpriseVideoList extends StatelessWidget {
       height: MediaQuery.of(context).size.height,
       child: Stack(
         children: [
-          Container(height: 200, color: Color.fromRGBO(15, 28, 60, 1)),
+          Container(height: 200, color: const Color.fromRGBO(15, 28, 60, 1)),
           Positioned(
             top: 80,
             left: 5,

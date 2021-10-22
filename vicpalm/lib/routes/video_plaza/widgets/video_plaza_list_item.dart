@@ -97,7 +97,7 @@ class VideoPlazaListItem extends StatelessWidget {
                       ClipRRect(
                         borderRadius:
                             const BorderRadius.all(Radius.circular(30)),
-                        child: Image.network(
+                        child: DSImage.network(
                           item.merchantHeadImg.toString(),
                           width: 45,
                           height: 45,
@@ -106,7 +106,7 @@ class VideoPlazaListItem extends StatelessWidget {
                       ),
                       Expanded(
                           child: Container(
-                        margin: EdgeInsets.fromLTRB(3, 0, 0, 0),
+                        margin: const EdgeInsets.fromLTRB(3, 0, 0, 0),
                         height: 20,
                         child: Text(
                           "${item.merchantName}",
@@ -150,7 +150,7 @@ class VideoPlazaListItem extends StatelessWidget {
                 Container(
                   height: 45,
                   width: 45,
-                  margin: EdgeInsets.fromLTRB(50, 15, 0, 0),
+                  margin: const EdgeInsets.fromLTRB(50, 15, 0, 0),
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(30)),
                     gradient: LinearGradient(
@@ -176,7 +176,7 @@ class VideoPlazaListItem extends StatelessWidget {
                 Container(
                   height: 45,
                   width: 45,
-                  margin: EdgeInsets.fromLTRB(20, 15, 0, 0),
+                  margin: const EdgeInsets.fromLTRB(20, 15, 0, 0),
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(30)),
                     //color: Colors.deepOrangeAccent,
@@ -220,7 +220,7 @@ class VideoPlazaListItem extends StatelessWidget {
                         borderRadius: BorderRadius.all(Radius.circular(8)),
                         color: Colors.black,
                       ),
-                      child: Image.network(images![0].toString()),
+                      child: DSImage.network(images[0].toString()),
                     ),
                     Container(
                       margin: const EdgeInsets.only(left: 5),
@@ -256,7 +256,7 @@ class VideoPlazaListItem extends StatelessWidget {
                               children: [
                                 Text(
                                   "￥${item.playVolume}",
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Colors.red,
                                   ),
                                 ),
