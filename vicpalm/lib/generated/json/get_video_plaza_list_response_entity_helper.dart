@@ -1,4 +1,4 @@
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 
 getVideoPlazaListResponseDataFromJson(GetVideoPlazaListResponseData data, Map<String, dynamic> json) {
 	if (json['condition'] != null) {
