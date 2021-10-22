@@ -100,10 +100,6 @@ PODS:
   - sqflite (0.0.2):
     - Flutter
     - FMDB (>= 2.7.5)
-  - tx_lite_av_sdk (0.0.1):
-    - Flutter
-    - TXLiteAVSDK_Professional
-  - TXLiteAVSDK_Professional (9.2.10637)
   - UMAPM (1.2.1)
   - UMCCommon (7.3.0):
     - UMAPM
@@ -155,7 +151,6 @@ DEPENDENCIES:
   - sentry_flutter (from `.symlinks/plugins/sentry_flutter/ios`)
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
-  - tx_lite_av_sdk (from `.symlinks/plugins/tx_lite_av_sdk/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
   - vibration (from `.symlinks/plugins/vibration/ios`)
   - video_player (from `.symlinks/plugins/video_player/ios`)
@@ -179,7 +174,6 @@ SPEC REPOS:
     - MMKVCore
     - Reachability
     - Sentry
-    - TXLiteAVSDK_Professional
     - UMAPM
     - UMCCommon
     - UMDevice
@@ -240,8 +234,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/shared_preferences/ios"
   sqflite:
     :path: ".symlinks/plugins/sqflite/ios"
-  tx_lite_av_sdk:
-    :path: ".symlinks/plugins/tx_lite_av_sdk/ios"
   url_launcher:
     :path: ".symlinks/plugins/url_launcher/ios"
   vibration:
@@ -297,8 +289,6 @@ SPEC CHECKSUMS:
   sentry_flutter: f20d4f199442900fbdab2b8496f1d2091d8b94d9
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
-  tx_lite_av_sdk: 9fa7020b957954c7a0574570ff79c1f339b28a63
-  TXLiteAVSDK_Professional: 6c7951df0e0b57888e62f4339736529650159958
   UMAPM: 58a98390bbb593b9d008f16a403ecd6c550229fd
   UMCCommon: 28938e3dbdcfecdd9fba87c75698c7d604c75372
   UMDevice: f9ed639486a73620bc7c800d1657f110df50c3e1
@@ -312,4 +302,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: f4870d6ffd536f0f27e7144beb8484e34f67c795
 
-COCOAPODS: 1.10.2
+COCOAPODS: 1.10.1

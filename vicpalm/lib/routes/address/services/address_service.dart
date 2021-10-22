@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -8,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/address/constants/cache_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
@@ -94,95 +94,66 @@ mixin AddressService {
     return false;
   }
 
-  ///获取客户地址列表
+  /// 获取客户地址列表
+  /// wzj 2021/10/22 16:33
+  ///
+  /// 参数：
+  ///
+  ///
+  /// 结果：
+  ///
+  /// * [List] - List<CustomerAddress>如果为null则返回空的列表
+  ///
   Future<List<CustomerAddress>> getCustomerAddressList() async {
     final List<CustomerAddress> addressList = [];
-    // try {
-    //   final _result = await _addressService.getAddressList();
-    //   addressList.addAll(_result.data);
-    // } catch (e) {
-    //   e.printError();
-    // }
-    final result =
-        await HttpControl().get<List<CustomerAddress>>(AddressApi.addressList);
-    if (result != null) {
-      addressList.addAll(result);
+    try {
+      final _result = await ApiClient()
+          .getResult<List<CustomerAddress>>(path: AddressApi.addressList);
+      addressList.addAll(_result.data ?? []);
+    } catch (e) {
+      e.printError();
     }
     return addressList;
   }
 
-  ///删除客户地址
-  Future<bool> delCustomerAddress(String id) async {
-    // late ApiClientResult _result;
-    // try {
-    //   _result = await _addressService.delAddress(id);
-    // } catch (e) {
-    //   e.printError();
-    // }
-    // return _result.result;
-    final result = await HttpControl()
-        .post<ResultInfo>(AddressApi.addressDel, data: {"id": id});
-
-    return result == null ? false : result.result ?? false;
-  }
-
-  ///  添加、编辑客户地址
-  Future<bool> addCustomerAddress(CustomerAddress customerAddress) async {
-    // late ApiClientResult _result;
-    // try {
-    //   _result = await _addressService.saveAddress(
-    //       customerAddress.address!,
-    //       customerAddress.linkman!,
-    //       customerAddress.phone!,
-    //       customerAddress.provinceName!,
-    //       customerAddress.provinceCode!,
-    //       customerAddress.cityName!,
-    //       customerAddress.cityCode!,
-    //       customerAddress.areaName!,
-    //       customerAddress.areaCode!,
-    //       customerAddress.isDefault!.toString());
-    //   DSToast.show(text: '添加成功');
-    // } catch (e) {
-    //   e.printError();
-    //   DSToast.show(text: '添加失败，${_result.message}');
-    // }
-    // return _result.result;
-
-    final result = await HttpControl().post<ResultInfo>(AddressApi.saveAddress,
-        model: customerAddress.toJson());
-
-    return result?.result ?? false;
-  }
-
-  ///编辑客户地址
-  Future<bool> editCustomerAddress(CustomerAddress customerAddress) async {
-    /*
-    late ApiClientResult _result;
+  /// 删除客户地址
+  /// wzj 2021/10/22 16:33
+  ///
+  /// 参数：
+  ///
+  /// * [id] 类型: [String], 必填 地址ID
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 是否成功
+  ///
+  Future<bool> delCustomerAddress({required String id}) async {
+    var result = const ApiClientResult<dynamic>();
     try {
-      _result = await _addressService.editAddress(
-          customerAddress.id!,
-          customerAddress.address!,
-          customerAddress.linkman!,
-          customerAddress.phone!,
-          customerAddress.provinceName!,
-          customerAddress.provinceCode!,
-          customerAddress.cityName!,
-          customerAddress.cityCode!,
-          customerAddress.areaName!,
-          customerAddress.areaCode!,
-          customerAddress.isDefault!.toString());
+      result = await ApiClient().postResult<dynamic>(
+          path: AddressApi.addressDel, query: <String, String>{"id": id});
     } catch (e) {
       e.printError();
-      DSToast.show(text: '编辑失败，${_result.message}');
     }
+    return result.result;
+  }
 
-    return _result.result;
-    */
-
-    final result = await HttpControl().post<ResultInfo>(AddressApi.saveAddress,
-        model: customerAddress.toJson());
-
-    return result?.result ?? false;
+  /// 添加、编辑客户地址
+  /// wzj 2021/10/22 16:31
+  ///
+  /// 参数：
+  ///
+  /// * [customerAddress] 类型: [CustomerAddress], 必填 客户地址实体类
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult> addCustomerAddress(
+      {required CustomerAddress customerAddress}) async {
+    final result = await ApiClient().postResult<dynamic>(
+        path: AddressApi.saveAddress, query: customerAddress.toJson());
+    return result;
   }
 
   ///  wzj 2021/9/6 15:47

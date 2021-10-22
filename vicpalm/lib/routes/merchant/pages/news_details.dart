@@ -130,8 +130,10 @@ class NewsDetails extends GetView<CompanyController> {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Stack(
             children: [
+              Container(),
               SingleChildScrollView(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
@@ -188,7 +190,7 @@ class NewsDetails extends GetView<CompanyController> {
                       ],
                     ),
                     const SizedBox(
-                      height: 4,
+                      height: 8,
                     ),
                     Text(
                       introduce,

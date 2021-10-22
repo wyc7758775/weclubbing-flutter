@@ -76,6 +76,9 @@ class _CompanyDetailsState extends State<CompanyDetails> {
   /// 标题列表（tab）
   final titleList = <Map>[].obs;
 
+  /// 是否收藏企业
+  final isCollection = false.obs;
+
   @override
   void initState() {
     super.initState();
@@ -88,6 +91,10 @@ class _CompanyDetailsState extends State<CompanyDetails> {
       Future.delayed(Duration.zero, () async {
         /// 获取企业详情
         await _companyController.getCompanyInfo(_merchantCode);
+
+        isCollection(_companyController
+                .companyMap[_merchantCode]?.merchant?.isFavorites ==
+            1);
 
         /// 初始化tabBar
         initTitleBarData();
@@ -211,6 +218,7 @@ class _CompanyDetailsState extends State<CompanyDetails> {
               delegate: CompanyHeader(
                   minHeight: MediaQuery.of(context).padding.top + 50,
                   maxHeight: 430,
+                  isCollection: isCollection.value,
                   merchantCode: _merchantCode),
             ),
             SliverToBoxAdapter(
@@ -339,8 +347,10 @@ class _CompanyDetailsState extends State<CompanyDetails> {
             itemBuilder: (BuildContext context, int index) {
               final _news = newsList[index];
               return CompanyNewsItem(
-                news: _news,
-              );
+                  news: _news,
+                  onCollectionBack: () {
+                    isCollection(true);
+                  });
             },
           );
         }),
