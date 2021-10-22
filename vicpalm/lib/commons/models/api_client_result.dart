@@ -49,6 +49,17 @@ class ApiClientResult<DataType> {
         data: data ?? this.data,
       );
 
+  /// 合并
+  ApiClientResult<DataType> merge(ApiClientResult<DataType>? other) =>
+      other != null
+          ? copyWith(
+              result: other.result,
+              resultCode: other.resultCode,
+              message: other.message,
+              data: other.data,
+            )
+          : this;
+
   /// 序列化
   factory ApiClientResult.fromJson(Map<String, dynamic>? json) {
     ApiClientResult<DataType> _result = ApiClientResult<DataType>();

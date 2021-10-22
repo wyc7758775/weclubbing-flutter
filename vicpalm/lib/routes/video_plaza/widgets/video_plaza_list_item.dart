@@ -1,4 +1,4 @@
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_list_controller.dart';
