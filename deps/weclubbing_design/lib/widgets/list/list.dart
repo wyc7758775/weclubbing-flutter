@@ -588,11 +588,11 @@ class DSList<ItemType> extends StatefulWidget {
         customBuilder = null,
         super(key: key);
 
-  /// 列表
+  /// 自定义列表
   ///
   /// 最小化使用方式
   /// ```dart
-  /// DSList<ListItemInfoModel>.list(
+  /// DSList<ListItemInfoModel>.custom(
   ///    requestNetworkData: _getData,
   ///    customBuilder: _customBuilder,
   ///    header: _header,
