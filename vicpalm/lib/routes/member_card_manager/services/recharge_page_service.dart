@@ -1,8 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/goods_analysis_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/repositories/agent_details_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/repositories/member_card_list_repository.dart';
@@ -13,6 +15,7 @@ import 'package:com_weclubbing_vicpalm/routes/partner_details/models/career_part
 import 'package:com_weclubbing_vicpalm/routes/partner_details/repositories/career_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/repositories/subbranch_repository.dart';
+import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
 /// 数据层服务
 mixin RechargePageService {
@@ -68,7 +71,7 @@ merchantCode: merchantCode,couponCode: couponCode,
 
 
     /// 银行卡列表
-    Future<ApiClientResult<dynamic>>getBankerCardListService() async {
+    Future<ApiClientResult<List<BankEntity>>>getBankerCardListService() async {
     try {
     final _result = await _rechargePageRepository.bankerCardListRepository(
 
@@ -83,8 +86,20 @@ merchantCode: merchantCode,couponCode: couponCode,
     stackTrace: stackTrace,
     );
     }
-    return ApiClientResult<dynamic>();
+    return ApiClientResult<List<BankEntity>>();
     }
+
+  Future<List<BankEntity>> getCustomerAddressList() async {
+    final List<BankEntity> addressList = [];
+    try {
+      final _result = await ApiClient()
+          .getResult<List<BankEntity>>(path: "AddressApi.addressList");
+      addressList.addAll(_result.data ?? []);
+    } catch (e) {
+      e.printError();
+    }
+    return addressList;
+  }
 
 
   }

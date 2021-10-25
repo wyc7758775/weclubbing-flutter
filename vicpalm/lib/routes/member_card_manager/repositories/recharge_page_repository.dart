@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -45,7 +46,7 @@ abstract class RechargePageApis {
 
   ///银行卡列表
   @GET("/remote/bankcard/list")
-  Future<ApiClientResult<dynamic>> bankerCardListRepository();
+  Future<ApiClientResult<List<BankEntity>>> bankerCardListRepository();
 
 
 

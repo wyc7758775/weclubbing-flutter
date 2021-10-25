@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/goods_analysis_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/services/agent_details_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
@@ -17,11 +18,12 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_en
 import 'package:com_weclubbing_vicpalm/routes/subbranch/services/subbranch_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 /// 控制器
 class RechargePageController extends GetxController with RechargePageService  {
 
   //
-  // final recordList = <RecordListHistoryPageForClient>[].obs;
+  final bankEntityList = <BankEntity>[].obs;
   final total = 0.obs;
   final balance = 0.obs;
 
@@ -36,14 +38,16 @@ class RechargePageController extends GetxController with RechargePageService  {
       {
         String merchantCode = "",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
       // if (index=="1"||index==1){
-      //   recordList.clear();
+        bankEntityList.clear();
       // }
       final result = await getRechargePageMerchantMemberBalanceService(merchantCode:merchantCode );
+      await _toastCancel();
       print("余额"+result.toJson().toString());
-      // ApiClientResult<RecordListEntity> model = result;
-      // final RecordListEntity entity = model.data!;
+      // ApiClientResult<BankEntity> model = result;
+      // final BankEntity entity = model.data!;
       //
       // if (entity.historyPageForClient!.length > 0){
       //   recordList.addAll(entity.historyPageForClient as List<RecordListHistoryPageForClient>);
@@ -56,6 +60,7 @@ class RechargePageController extends GetxController with RechargePageService  {
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '余额',
         error: error,
@@ -74,11 +79,15 @@ class RechargePageController extends GetxController with RechargePageService  {
         String amount="",
         String channel="channel_joinpay",
       }) async {
+
+
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
       // if (index=="1"||index==1){
       //   recordList.clear();
       // }
       final result = await rechargeOptService(merchantCode:merchantCode,couponCode: couponCode,amount: amount,channel: channel);
+      await _toastCancel();
       print("充值"+result.toJson().toString());
       // ApiClientResult<RecordListEntity> model = result;
       // final RecordListEntity entity = model.data!;
@@ -90,6 +99,7 @@ class RechargePageController extends GetxController with RechargePageService  {
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '充值',
         error: error,
@@ -102,7 +112,7 @@ class RechargePageController extends GetxController with RechargePageService  {
 
 
   ///  银行卡列表
-  Future<ApiClientResult<dynamic>> getBankerCardListAction() async {
+  Future<ApiClientResult<List<BankEntity>>> getBankerCardListAction() async {
     try {
       // if (index=="1"||index==1){
       //   recordList.clear();
@@ -126,7 +136,7 @@ class RechargePageController extends GetxController with RechargePageService  {
       );
     }
 
-    return ApiClientResult<dynamic>();
+    return ApiClientResult<List<BankEntity>>();
   }
 
 
