@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
@@ -18,7 +17,7 @@ export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
     name: AddressPageKeys.editAddressPage, binding: AddressBinding)
 class EditAddressPage extends StatelessWidget {
   ///  控制器
-  final _editAddressController = Get.put(EditAddressController());
+  final _editAddressController = Get.find<EditAddressController>();
 
   ///  获取上个页面的传参
   final _customerAddress = Get.arguments as CustomerAddress;
@@ -61,12 +60,14 @@ class EditAddressPage extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.only(top: 20),
+          padding: const EdgeInsets.only(top: 20, right: 12),
           color: DSColors.white,
           child: Obx(
-            () => DSField(
-              value: _editAddressController.customerAddress.linkman,
-              change: (val) {
+            () => TextField(
+              controller: TextEditingController()
+                ..text = _editAddressController.customerAddress.linkman ?? '',
+              decoration: const InputDecoration(border: InputBorder.none),
+              onChanged: (val) {
                 _editAddressController.customerAddress.linkman = val;
               },
             ),
@@ -77,9 +78,10 @@ class EditAddressPage extends StatelessWidget {
           height: 50,
           color: DSColors.white,
           padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-          child: DSField(
-            value: _editAddressController.customerAddress.phone,
-            change: (val) {
+          child: TextField(
+            controller: TextEditingController()
+              ..text = _editAddressController.customerAddress.phone ?? '',
+            onChanged: (val) {
               _editAddressController.customerAddress.phone = val;
             },
           ),
