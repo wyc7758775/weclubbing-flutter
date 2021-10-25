@@ -13,6 +13,6 @@ class AddressBinding implements Bindings {
       return TemplateController();
     });
     Get.lazyPut<AddressController>(() => AddressController());
-    Get.lazyPut<EditAddressController>(() => EditAddressController());
+    Get.put(EditAddressController());
   }
 }
