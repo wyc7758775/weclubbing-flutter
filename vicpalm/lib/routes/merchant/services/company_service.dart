@@ -17,6 +17,7 @@ import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dar
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
@@ -41,20 +42,17 @@ mixin CompanyService {
       if (_companyResult.data != null && _companyResult.result) {
         _resultData = _companyResult.data!;
 
-        // final results = Future.value([
-        //   _companyRepository.getCompanyConfig(merchantCode),
-        //   _companyRepository.getCompanyStatus(merchantCode),
-        //   _companyRepository.getCompanyNewsTypeList(merchantCode),
-        //   _companyRepository.getCompanyGoodsTypeList(merchantCode),
-        //   _companyRepository.countByMerchantCode(merchantCode),
-        // ]);
-
         await Future.wait<dynamic>([
-          _companyRepository.getCompanyConfig(merchantCode),
-          _companyRepository.getCompanyStatus(merchantCode),
-          _companyRepository.getCompanyNewsTypeList(merchantCode, 1),
-          _companyRepository.getCompanyGoodsTypeList(merchantCode),
-          _companyRepository.countByMerchantCode(merchantCode),
+          // _companyRepository.getCompanyConfig(merchantCode),
+          // _companyRepository.getCompanyStatus(merchantCode),
+          // _companyRepository.getCompanyNewsTypeList(merchantCode, 1),
+          // _companyRepository.getCompanyGoodsTypeList(merchantCode),
+          // _companyRepository.countByMerchantCode(merchantCode),
+          getCompanyConfig(merchantCode: merchantCode),
+          getCompanyStatus(merchantCode: merchantCode),
+          getCompanyNewsTypeList(merchantCode: merchantCode, hidden: 1),
+          getCompanyGoodsTypeList(merchantCode: merchantCode),
+          countByMerchantCode(merchantCode: merchantCode),
         ]).then((value) {
           final _companyConfig =
               value[0] as ApiClientResult<List<CompanyInfoConfig>>;
@@ -190,6 +188,135 @@ mixin CompanyService {
     return false;
   }
 
+  /// 获取企业配置
+  /// wzj 2021/10/25 16:39
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult<List<CompanyInfoConfig>>] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult<List<CompanyInfoConfig>>?> getCompanyConfig(
+      {required String merchantCode}) async {
+    try {
+      final _result = await ApiClient().getResult<List<CompanyInfoConfig>>(
+          path: MerchantApi.merchantConfig,
+          query: <String, dynamic>{'merchantCode': merchantCode});
+      if (_result.isDataValid) {
+        return _result;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getCompanyConfig', error: e);
+    }
+  }
+
+  /// 获取企业状态
+  /// wzj 2021/10/25 16:39
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult<List<CompanyInfoConfig>>] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult<CompanyStatus>?> getCompanyStatus(
+      {required String merchantCode}) async {
+    try {
+      final _result = await ApiClient().getResult<CompanyStatus>(
+          path: MerchantApi.merchantStatus,
+          query: <String, dynamic>{'merchantCode': merchantCode});
+      if (_result.isDataValid) {
+        return _result;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getCompanyStatus', error: e);
+    }
+  }
+
+  /// 获取企业已发布动态类型
+  /// wzj 2021/10/25 16:39
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code   hidden
+  /// * [hidden] 类型: [int], 选填 是否显示被拒绝
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult<List<CompanyInfoConfig>>] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult<List<CompanyNewsType>>?> getCompanyNewsTypeList(
+      {required String merchantCode, int? hidden}) async {
+    try {
+      var map = <String, dynamic>{
+        'merchantCode': merchantCode,
+        'hidden': hidden
+      };
+      final _result = await ApiClient().getResult<List<CompanyNewsType>>(
+          path: MerchantApi.newsTypeList, query: map);
+      if (_result.isDataValid) {
+        return _result;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getCompanyNewsTypeList', error: e);
+    }
+  }
+
+  /// 获取企业已发布商品类型
+  /// wzj 2021/10/25 16:39
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code   hidden
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult<List<CompanyInfoConfig>>] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult<CompanyGoodsType>?> getCompanyGoodsTypeList(
+      {required String merchantCode}) async {
+    try {
+      final _result = await ApiClient().getResult<CompanyGoodsType>(
+          path: MerchantApi.eventTypeList,
+          query: <String, dynamic>{'merchantCode': merchantCode});
+      if (_result.isDataValid) {
+        return _result;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getCompanyGoodsTypeList', error: e);
+    }
+  }
+
+  /// 统计收藏该商家的人数
+  /// wzj 2021/10/25 16:39
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code   hidden
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult<List<CompanyInfoConfig>>] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult<Map<String, int>>?> countByMerchantCode(
+      {required String merchantCode}) async {
+    try {
+      final _result = await ApiClient().getResult<Map<String, int>>(
+          path: MerchantApi.countByMerchantCode,
+          query: <String, dynamic>{'merchantCode': merchantCode});
+      if (_result.isDataValid) {
+        return _result;
+      }
+    } on Exception catch (e) {
+      Logger().debug('countByMerchantCode', error: e);
+    }
+  }
+
   /// 访问企业/企业热度
   ///
   /// wzj 2021/10/21 10:03
@@ -241,7 +368,7 @@ mixin CompanyService {
     CompanyNews _news = CompanyNews();
     try {
       final _result = await _companyRepository.getCompanyNewsList(
-          merchantCode, page, 100, true, true, "merchant");
+          merchantCode, page, 10, true, true, "merchant");
       if (_result.isDataValid) {
         _news = _result.data!;
       }
