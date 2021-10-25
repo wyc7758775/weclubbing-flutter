@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
@@ -48,158 +47,159 @@ class AddAddressPage extends StatelessWidget {
 
   ///body 内容
   Widget getContent(BuildContext context) {
-    // ignore: avoid_unnecessary_containers
-    return Container(
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.only(top: 20),
-            color: DSColors.white,
-            child: Column(
-              children: [
-                DSField(
-                  value: _editAddressController.customerAddress.linkman,
-                  hint: '收货人',
-                  change: (val) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.only(top: 20),
+          color: DSColors.white,
+          child: Column(
+            children: [
+              Container(
+                height: 50,
+                padding: const EdgeInsets.fromLTRB(12, 0, 0, 0),
+                child: TextField(
+                  controller: TextEditingController()
+                    ..text =
+                        _editAddressController.customerAddress.linkman ?? '',
+                  decoration: const InputDecoration(
+                      hintText: '收货人', border: InputBorder.none),
+                  onChanged: (val) {
                     _editAddressController.customerAddress.linkman = val;
                   },
                 ),
-                const DSDivider(),
-                Container(
-                  height: 50,
-                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                  child: TextField(
-                    onChanged: (val) {
-                      _editAddressController.customerAddress.phone = val;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "手机号码",
-                      hintStyle:
-                          TextStyle(color: DSColors.black12, fontSize: 15),
-                      border: const OutlineInputBorder(
-                        borderSide: BorderSide.none,
-                      ),
+              ),
+              const DSDivider(),
+              Container(
+                height: 50,
+                padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                child: TextField(
+                  onChanged: (val) {
+                    _editAddressController.customerAddress.phone = val;
+                  },
+                  decoration: InputDecoration(
+                    hintText: "手机号码",
+                    hintStyle: TextStyle(color: DSColors.black12, fontSize: 15),
+                    border: const OutlineInputBorder(
+                      borderSide: BorderSide.none,
                     ),
-                    keyboardType: TextInputType.number, //限定数字键盘
-                    inputFormatters: <TextInputFormatter>[
-                      FilteringTextInputFormatter.allow(RegExp('[0-9]'))
+                  ),
+                  keyboardType: TextInputType.number, //限定数字键盘
+                  inputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.allow(RegExp('[0-9]'))
+                  ],
+                ),
+              ),
+              const DSDivider(),
+              Container(
+                padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
+                child: DSTouchable(
+                  onPress: () {
+                    //创建焦点以防止键盘遮盖住地址选择器
+                    FocusScope.of(context).requestFocus(FocusNode());
+                    DSPickerCascade.show(
+                      level: 3,
+                      textStyle: const TextStyle(fontSize: 10),
+                      data: _editAddressController.cityData,
+                      onConfirm: (code, index) {
+                        var temp = _editAddressController.customerAddress;
+                        temp.provinceName =
+                            _editAddressController.cityData[index[0]].name;
+                        temp.provinceCode = code[0].toString();
+                        temp.cityName = _editAddressController
+                            .cityData[index[0]].children![index[1]].name;
+                        temp.cityCode = code[1].toString();
+                        temp.areaName = _editAddressController
+                            .cityData[index[0]]
+                            .children![index[1]]
+                            .children![index[2]]
+                            .name;
+                        temp.areaCode = code[2].toString();
+                        _editAddressController.customerAddress = temp;
+                      },
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 12),
+                      Obx(() => DSText(
+                          style: TextStyle(color: DSColors.black, fontSize: 14),
+                          data: _editAddressController
+                                      .customerAddress.provinceName ==
+                                  null
+                              ? '所有地区'
+                              : "${_editAddressController.customerAddress.provinceName}"
+                                  "${_editAddressController.customerAddress.cityName}"
+                                  "${_editAddressController.customerAddress.areaName}")),
+                      Expanded(child: Container()),
+                      DSIcon(
+                        icon: DSIcons.locationO,
+                        color: DSColors.black,
+                      ),
+                      DSText(
+                        data: '定位',
+                        style: TextStyle(
+                          color: DSColors.black,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
                     ],
                   ),
                 ),
-                const DSDivider(),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-                  child: DSTouchable(
-                    onPress: () {
-                      //创建焦点以防止键盘遮盖住地址选择器
-                      FocusScope.of(context).requestFocus(FocusNode());
-                      DSPickerCascade.show(
-                        level: 3,
-                        textStyle: const TextStyle(fontSize: 10),
-                        data: _editAddressController.cityData,
-                        onConfirm: (code, index) {
-                          var temp = _editAddressController.customerAddress;
-                          temp.provinceName =
-                              _editAddressController.cityData[index[0]].name;
-                          temp.provinceCode = code[0].toString();
-                          temp.cityName = _editAddressController
-                              .cityData[index[0]].children![index[1]].name;
-                          temp.cityCode = code[1].toString();
-                          temp.areaName = _editAddressController
-                              .cityData[index[0]]
-                              .children![index[1]]
-                              .children![index[2]]
-                              .name;
-                          temp.areaCode = code[2].toString();
-                          _editAddressController.customerAddress = temp;
-                        },
-                      );
-                    },
-                    child: Row(
-                      children: [
-                        const SizedBox(width: 12),
-                        Obx(() => DSText(
-                            style:
-                                TextStyle(color: DSColors.black, fontSize: 14),
-                            data: _editAddressController
-                                        .customerAddress.provinceName ==
-                                    null
-                                ? '所有地区'
-                                : "${_editAddressController.customerAddress.provinceName}"
-                                    "${_editAddressController.customerAddress.cityName}"
-                                    "${_editAddressController.customerAddress.areaName}")),
-                        Expanded(child: Container()),
-                        DSIcon(
-                          icon: DSIcons.locationO,
-                          color: DSColors.black,
-                        ),
-                        DSText(
-                          data: '定位',
-                          style: TextStyle(
-                            color: DSColors.black,
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                      ],
+              ),
+              SizedBox(
+                height: 90,
+                // padding: const EdgeInsets.only(left: 5.0),
+                // alignment: Alignment.topLeft,
+                child: TextField(
+                  maxLines: 3,
+                  // maxLength: 100,
+                  decoration: InputDecoration(
+                    hintText: "详细地址",
+                    hintStyle: TextStyle(color: DSColors.black12, fontSize: 15),
+                    border: const OutlineInputBorder(
+                      borderSide: BorderSide.none,
                     ),
                   ),
+                  onChanged: (val) {
+                    _editAddressController.customerAddress.address = val;
+                  },
                 ),
-                SizedBox(
-                  height: 90,
-                  // padding: const EdgeInsets.only(left: 5.0),
-                  // alignment: Alignment.topLeft,
-                  child: TextField(
-                    maxLines: 3,
-                    // maxLength: 100,
-                    decoration: InputDecoration(
-                      hintText: "详细地址",
-                      hintStyle:
-                          TextStyle(color: DSColors.black12, fontSize: 15),
-                      border: const OutlineInputBorder(
-                        borderSide: BorderSide.none,
-                      ),
-                    ),
-                    onChanged: (val) {
-                      _editAddressController.customerAddress.address = val;
-                    },
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(
-            height: 20,
+        ),
+        const SizedBox(
+          height: 20,
+        ),
+        Container(
+          height: 50,
+          color: DSColors.white,
+          child: Row(
+            children: [
+              const SizedBox(
+                width: 10,
+              ),
+              DSText(
+                data: '设置为默认地址',
+                style: TextStyle(color: DSColors.black, fontSize: 14),
+              ),
+              Expanded(child: Container()),
+              Obx(
+                () => DSSwitch(
+                  onChange: ({required bool value}) {
+                    _editAddressController.changeDefault(value);
+                  },
+                  value: _editAddressController.switchValues,
+                ),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+            ],
           ),
-          Container(
-            height: 50,
-            color: DSColors.white,
-            child: Row(
-              children: [
-                const SizedBox(
-                  width: 10,
-                ),
-                DSText(
-                  data: '设置为默认地址',
-                  style: TextStyle(color: DSColors.black, fontSize: 14),
-                ),
-                Expanded(child: Container()),
-                Obx(
-                  () => DSSwitch(
-                    onChange: ({required bool value}) {
-                      _editAddressController.changeDefault(value);
-                    },
-                    value: _editAddressController.switchValues,
-                  ),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

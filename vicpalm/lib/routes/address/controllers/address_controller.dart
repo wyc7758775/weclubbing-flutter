@@ -53,7 +53,7 @@ class AddressController extends GetxController with AddressService {
   @override
   void onInit() {
     super.onInit();
-    // init();
+    init();
   }
 
   /// 初始化控制器
@@ -117,14 +117,13 @@ class AddressController extends GetxController with AddressService {
     _customerAddressList.assignAll(newList);
     var tag = 0;
     if (_customerAddressList.isNotEmpty) {
-      // ignore: avoid_function_literals_in_foreach_calls
-      _customerAddressList.forEach((element) {
+      for (var element in _customerAddressList) {
         if (element.isDefault == 1) {
           tag++;
           _customerAddress(element);
           _customerChooseAddress(element);
         }
-      });
+      }
       if (tag == 0) {
         //用户没有默认地址的情况下给定列表第一个
         _customerAddress(_customerAddressList[0]);

@@ -9,6 +9,8 @@ import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+import 'package:com_weclubbing_vicpalm/routes/im/pages/home_head/home_head.dart';
+
 import 'chat_detail.dart';
 
 /// 主页聊天标签页
@@ -50,13 +52,42 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
   Widget build(BuildContext context) {
     super.build(context);
     return Scaffold(
-      appBar: const DSNavBar(
+      appBar: DSNavBar(
         titleText: '消息',
         showLeading: false,
+        // title: Container(
+        //   width: 100,
+        //   height: 40,
+        //   color: Colors.red,
+        // ),
+        actions: [
+          DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(
+                  IMPageKeys.imChatSet,
+                  arguments: {"title": "海报", "type": "placard", "params": ""},
+                );
+              },
+              child: Row(
+                children: const [
+                  DSText(
+                    data: '设置',
+                    style: TextStyle(color: Color(0xff000000), fontSize: 14),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                ],
+              ))
+        ],
       ),
       body: Obx(() {
         final _conversations = _imController.conversations;
-        final _slivers = <Widget>[];
+        final _slivers = <Widget>[
+          const SliverToBoxAdapter(
+            child: IMHomeHeadWidget(),
+          )
+        ];
         final _len = _conversations.length;
         for (var index = 0; index < _len; index++) {
           if (_conversations[index].id != null &&
