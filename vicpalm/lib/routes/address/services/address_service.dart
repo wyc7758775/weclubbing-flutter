@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/constants/cache_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
+import 'package:dio/dio.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
@@ -161,7 +162,10 @@ mixin AddressService {
   Future<List<DSPickerCascadeDataItem>> getCityChildren() async {
     final List<DSPickerCascadeDataItem> date = <DSPickerCascadeDataItem>[];
     try {
-      final _result = await _addressService.getProvinceChildren(pcode: '01');
+      final _result = await ApiClient().getResult<List<City>>(
+          options: Options(receiveTimeout: 5000),
+          path: '/order/city/childrenAll',
+          query: <String, String>{'pcode': '01'});
       if (_result.data != null && _result.result) {
         //  1级目录 省 如果pcodeStr==01则是省
         for (final list in _result.data!) {
