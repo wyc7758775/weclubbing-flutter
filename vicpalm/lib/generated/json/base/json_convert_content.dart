@@ -39,6 +39,8 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_respons
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_chat_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/wb_get_merchant_clerk_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/goods_coupons_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_response_entity.dart';
@@ -312,6 +314,9 @@ class JsonConvert<T> {
       case WbGetMerchantClerkListResponseData:
         return wbGetMerchantClerkListResponseDataFromJson(
             data as WbGetMerchantClerkListResponseData, json) as T;
+      case GoodsCouponsEntity:
+        return goodsCouponsEntityFromJson(data as GoodsCouponsEntity, json)
+            as T;
       case MerchantInfoResponseData:
         return merchantInfoResponseDataFromJson(
             data as MerchantInfoResponseData, json) as T;
@@ -1041,6 +1046,8 @@ class JsonConvert<T> {
       case WbGetMerchantClerkListResponseData:
         return wbGetMerchantClerkListResponseDataToJson(
             data as WbGetMerchantClerkListResponseData);
+      case GoodsCouponsEntity:
+        return goodsCouponsEntityToJson(data as GoodsCouponsEntity);
       case MerchantInfoResponseData:
         return merchantInfoResponseDataToJson(data as MerchantInfoResponseData);
       case MerchantInfoResponseDataMerchantCity:
@@ -1708,6 +1715,9 @@ class JsonConvert<T> {
     }
     if (type == (WbGetMerchantClerkListResponseData).toString()) {
       return WbGetMerchantClerkListResponseData().fromJson(json);
+    }
+    if (type == (GoodsCouponsEntity).toString()) {
+      return GoodsCouponsEntity().fromJson(json);
     }
     if (type == (MerchantInfoResponseData).toString()) {
       return MerchantInfoResponseData().fromJson(json);
@@ -2620,6 +2630,11 @@ class JsonConvert<T> {
       return data
           .map<WbGetMerchantClerkListResponseData>(
               (e) => WbGetMerchantClerkListResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<GoodsCouponsEntity>[] is M) {
+      return data
+          .map<GoodsCouponsEntity>((e) => GoodsCouponsEntity().fromJson(e))
           .toList() as M;
     }
     if (<MerchantInfoResponseData>[] is M) {

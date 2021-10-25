@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:flutter/cupertino.dart';
@@ -370,4 +371,21 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
       String productCode) async {
     return getGoodsSpecList(productCode);
   }
+
+  /// 1、获取普通优惠券
+  Future<List<GoodsCouponsEntity>> getGoodsCouponsLists(
+    String onshelfCode,
+    String skuProperties,
+  ) async {
+    return getGoodsCouponList(onshelfCode, skuProperties);
+  }
+
+  /// 2、分享赚佣
+
+  /// 3、定位地址
+  /// 4、会员系统优惠券、预充值
+  /// 5、虚拟商品独立的用户联系方式填写
+  /// 6、提交订单
+  /// 7、支付
+
 }
