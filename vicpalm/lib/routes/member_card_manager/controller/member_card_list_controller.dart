@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_en
 import 'package:com_weclubbing_vicpalm/routes/subbranch/services/subbranch_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 /// 控制器
 class MemberCardListController extends GetxController with MemberCardListService  {
 
@@ -34,11 +35,13 @@ class MemberCardListController extends GetxController with MemberCardListService
         int limit=20,
         String filter="",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
       if (index=="1"||index==1){
         memberCardList.clear();
       }
       final result = await getMemberCardListService(userCode: userCode,index: index,limit: limit,filter: filter);
+      await _toastCancel();
       print("会员卡列表"+result.toJson().toString());
       ApiClientResult<MemberCardListEntity> model = result;
       final MemberCardListEntity entity = model.data!;
@@ -46,6 +49,8 @@ class MemberCardListController extends GetxController with MemberCardListService
       if (entity.xList!.length > 0){
         memberCardList.addAll(entity.xList!);
         print("clerkList"+memberCardList.toString());
+      }else{
+        DSToast.show(text:  index==1?"暂无数据":"没有更多数据了");
       }
 
       for(int i = 0;i<memberCardList.length;i++){
@@ -54,6 +59,7 @@ class MemberCardListController extends GetxController with MemberCardListService
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '会员卡列表',
         error: error,

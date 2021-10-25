@@ -396,6 +396,7 @@ class CouponListPage extends GetView<dynamic> with UserService {
   int pageIndex = 1;
 
   void getDataFromService() {
+
     if (dic["select"] != null && dic["select"] == "true") {
       _couponListController.selectedModelID(dic["id"] as String);
     }
@@ -406,19 +407,21 @@ class CouponListPage extends GetView<dynamic> with UserService {
             storeCode: (dic["storeCode"] as String),
             price: (dic["price"] as String),
           )
-        : _couponListController.getCouponListAction(
-            userCode: userInfo.code.toString(),
-            //userInfo.code.toString(),
-            index: pageIndex,
-            limit: 20,
-            storeCode: (dic["storeCode"] as String),
-            //(dic["storeCode"] as String),
-            status: ticketPage == "可用券"
-                ? "1"
-                : ticketPage == "已使用"
-                    ? "2"
-                    : "3",
-          );
+        :
+        print("object");
+    // _couponListController.getCouponListAction(
+    //         userCode: userInfo.code.toString(),
+    //         //userInfo.code.toString(),
+    //         index: pageIndex,
+    //         limit: 20,
+    //         storeCode: (dic["storeCode"] as String),
+    //         //(dic["storeCode"] as String),
+    //         status: ticketPage == "可用券"
+    //             ? "1"
+    //             : ticketPage == "已使用"
+    //                 ? "2"
+    //                 : "3",
+    //       );
   }
 
   @override

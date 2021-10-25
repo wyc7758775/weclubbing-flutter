@@ -45,7 +45,7 @@ class MemberCardDetailsHeader extends StatelessWidget {
                       // color: Colors.red,
                       constraints:BoxConstraints(
                         maxWidth: MediaQuery.of(context).size.width-24-24-48-10,
-                        maxHeight:48,
+                        maxHeight:60,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,14 +109,16 @@ class MemberCardDetailsHeader extends StatelessWidget {
 
 
                 Positioned(child:
-
-                Container(height: 70,width: 80,
+                //
+                Container(
+                  height: 70,width: 80,
+                // color: Colors.red,
                   padding: EdgeInsets.only(left: 12,right: 12),
                   child:
                   // Obx((){return
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       // Obx((){return
                       buildItem(context, model!=null&&model.integral!=null?model.integral as int:0, "积分"),
@@ -135,7 +137,10 @@ class MemberCardDetailsHeader extends StatelessWidget {
                         color: Colors.white,
                       ),
                       // Obx((){return
-                      buildItem(context, int.parse(model!=null&&model.balanceYuan!=null?model.balanceYuan as String:"0"), "预充值"),
+                      // buildItem(context, model!=null&&model.growthValue!=null?model.growthValue as int:0, "成长值"),
+                      buildItem(context, double.parse(model!=null&&model.balanceYuan!=null?model.balanceYuan as String:"0"), "预充值"),
+                      // buildItem(context, model!=null&&model.balanceYuan!=null?model.balanceYuan as int:0, "预充值"),
+                      // buildItem(context, 0, "预充值"),
                       // }),
                     ],
                   ),
@@ -144,7 +149,7 @@ class MemberCardDetailsHeader extends StatelessWidget {
 
                   left: 0,
                   right: 0,
-                  bottom: 0,
+                  bottom: 10,
                 )
               ],
             ),
@@ -156,24 +161,34 @@ class MemberCardDetailsHeader extends StatelessWidget {
 
   }
 
-  Widget buildItem(BuildContext context,int value,String title){
+  Widget buildItem(BuildContext context,dynamic value,String title){
     return GestureDetector(
       onTap: (){
         this.onTapItem(title);
       },
       child:Container(
+        // color: Colors.blue,
+        // width: (MediaQuery.of(context).size.width-40)/3,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                DSText(data: value.toString(),overflow:TextOverflow.clip,maxLines: 1,style: TextStyle(
-                  color: Color(0xffffffff), //设置字体颜色
-                  fontSize: 16, //设置字体大小
-                )),
-                DSText(data: title,overflow:TextOverflow.clip,maxLines: 1,style: TextStyle(
-                  color: Color(0xffffffff), //设置字体颜色
-                  fontSize: 12, //设置字体大小
-                ))
+                Container(
+                  alignment: Alignment.center,
+                  constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-12*4-2)/3,minWidth: (MediaQuery.of(context).size.width-12*4-2)/3,maxHeight: 35),
+                  child: DSText(data: value.toString(),overflow:TextOverflow.clip,maxLines: 1,style: TextStyle(
+                    color: Color(0xffffffff), //设置字体颜色
+                    fontSize: 16, //设置字体大小
+                  )),
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-12*4-2)/3,minWidth: (MediaQuery.of(context).size.width-12*4-2)/3,maxHeight: 20),
+                  child: DSText(data: title,overflow:TextOverflow.clip,maxLines: 1,style: TextStyle(
+                    color: Color(0xffffffff), //设置字体颜色
+                    fontSize: 12, //设置字体大小
+                  )),
+                )
               ],
             ),
           ),

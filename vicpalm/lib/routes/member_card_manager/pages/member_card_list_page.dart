@@ -44,9 +44,9 @@ class MemberCardListPage extends GetView<dynamic>
         //关闭键盘
         print("关闭键盘");
         pageIndex = 1;
-        if (this.searchStr.value.length > 0) {
+        // if (this.searchStr.value.length > 0) {
           getDataFromService();
-        }
+        // }
       } else {
         //显示键盘
         print("显示键盘");

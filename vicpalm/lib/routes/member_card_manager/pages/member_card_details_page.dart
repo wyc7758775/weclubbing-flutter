@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_list_cell.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
@@ -59,12 +60,14 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
                 (_memberCardDetailsController.memberCardDetailsEntity != null &&
                         _memberCardDetailsController
                                 .memberCardDetailsEntity.value !=
-                            null)
+                            null) && _memberCardDetailsController
+                    .memberCardDetailsEntity.value.coverImg != null
                     ? _memberCardDetailsController
                         .memberCardDetailsEntity.value.coverImg
                         .toString()
                     : "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimg.duoziwang.com%2F2016%2F12%2F22%2F21494914602.jpg&refer=http%3A%2F%2Fimg.duoziwang.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1634094635&t=fefcad063525a34a08be2ea3928dddbc",
-              ), //AssetImage('assets/images/bg.png'),//
+              ),
+              //AssetImage('assets/images/bg.png'),//
               fit: BoxFit.fitWidth,
             ),
           ),
@@ -133,8 +136,11 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
                               //     MemberCardManagerKeys.ticketListPage):print("object");
 
                               index == 0 || index == 3
-                                  ? print("")
-                                  : index == 1
+                                  ?
+                              (index==3?Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                                  arguments: userInfo.merchantCode.toString()):print(""))
+                                  :
+                              index == 1
                                       ? Get.toNamed<dynamic>(
                                           MemberCardManagerKeys.ticketListPage,
                                           parameters: {
