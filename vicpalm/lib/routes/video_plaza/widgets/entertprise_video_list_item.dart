@@ -43,12 +43,12 @@ class EnterpriseVideoListItem extends StatelessWidget {
     return Stack(
       children: [
         Container(
-            width: 120,
             height: 120,
+            width: 120,
             color: Colors.blue,
             child: DSImage.network(
               image,
-              //fit: BoxFit.fitWidth,
+              fit: BoxFit.fill,
             ))
       ],
     );
