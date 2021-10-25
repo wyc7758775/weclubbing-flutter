@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
@@ -215,5 +216,11 @@ class CompanyController extends GetxController with CompanyService {
   Future<CompanyNews> getCompanyNewsList(
       {required String merchantCode, required int page}) async {
     return await getCompanyNews(merchantCode, page);
+  }
+
+  /// 获取企业商品
+  Future<CompanyGoods> getMerchantGoodsList(
+      {required String merchantCode, required int page}) async {
+    return await getCompanyGoods(merchantCode, page);
   }
 }

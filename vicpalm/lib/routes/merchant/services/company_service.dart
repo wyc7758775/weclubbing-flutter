@@ -565,6 +565,7 @@ mixin CompanyService {
           "keywords": key,
           "types": type ?? "",
           "radius": radius.toString(),
+          "offset": "5",
         },
       );
       if (_result.data != null) {

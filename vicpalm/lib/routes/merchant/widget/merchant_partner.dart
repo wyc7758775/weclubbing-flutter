@@ -17,7 +17,7 @@ class MerchantPartner extends StatelessWidget {
   Widget build(BuildContext context) {
     bool showApply = false;
     //非自己的店，没申请过，非公共事务
-    if (merchantInfo?.merchant?.userId == Get.find<UserController>().userId) {
+    if (merchantInfo.merchant?.userId == Get.find<UserController>().userId) {
       showApply = false;
     }
     if (Get.find<UserController>().userInfo.merchantType == 'official' ||

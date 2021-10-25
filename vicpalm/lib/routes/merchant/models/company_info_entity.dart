@@ -136,7 +136,7 @@ class CompanyInfoMerchant with JsonConvert<CompanyInfoMerchant> {
   List<String>? docs;
   List<String>? albumBg;
   int? certified;
-  // CompanyInfoMerchantTemptemplate;
+  CompanyInfoMerchantTemplates? template;
   List<CompanyInfoMerchantTemplates>? templates;
   int? offlinePayment;
   int? trial;

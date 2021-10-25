@@ -289,7 +289,12 @@ class _HomeTabPageState extends State<HomeTabPage>
                 text: '企业排名',
                 onPress: () {
                   // Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
-                  Get.toNamed<dynamic>(RealEstatePageKeys.realEstateHome);
+                  Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                      arguments: "664726862303105221");
+                },
+                onLongPress: () {
+                  Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                      arguments: "664927011885103266");
                 },
               ),
             ],
