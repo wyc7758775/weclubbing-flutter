@@ -478,10 +478,7 @@ class CertificationController extends GetxController
         licenseAndBank: json.encode(params),
       );
 
-      if (_result != null &&
-          _result.result != null &&
-          _result.result! &&
-          _result.data != null) {
+      if (_result != null && _result.result && _result.data != null) {
         return true;
       }
       DSToast.show(text: _result?.message ?? "提交认证失败!");
