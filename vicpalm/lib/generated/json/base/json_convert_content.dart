@@ -233,6 +233,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_r
 import 'package:com_weclubbing_vicpalm/generated/json/goods_source_square_repository_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_rsa_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_video_plaza_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/default_bank_card_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
@@ -1406,6 +1408,18 @@ class JsonConvert<T> {
       case GetRsaResponseData:
         return getRsaResponseDataFromJson(data as GetRsaResponseData, json)
             as T;
+      case GetVideoPlazaListResponseData:
+        return getVideoPlazaListResponseDataFromJson(
+            data as GetVideoPlazaListResponseData, json) as T;
+      case GetVideoPlazaListItem:
+        return getVideoPlazaListItemFromJson(
+            data as GetVideoPlazaListItem, json) as T;
+      case GetVideoPlazaListItemJsonUrlItem:
+        return getVideoPlazaListItemJsonUrlItemFromJson(
+            data as GetVideoPlazaListItemJsonUrlItem, json) as T;
+      case GetVideoPlazaListItemOrderEvent:
+        return getVideoPlazaListItemOrderEventFromJson(
+            data as GetVideoPlazaListItemOrderEvent, json) as T;
       case DefaultBankCard:
         return defaultBankCardFromJson(data as DefaultBankCard, json) as T;
       case ManagementSasReponseEntity:
@@ -2553,6 +2567,17 @@ class JsonConvert<T> {
             data as GoodsSourceSquareRepositoryDataListAttachSpecList);
       case GetRsaResponseData:
         return getRsaResponseDataToJson(data as GetRsaResponseData);
+      case GetVideoPlazaListResponseData:
+        return getVideoPlazaListResponseDataToJson(
+            data as GetVideoPlazaListResponseData);
+      case GetVideoPlazaListItem:
+        return getVideoPlazaListItemToJson(data as GetVideoPlazaListItem);
+      case GetVideoPlazaListItemJsonUrlItem:
+        return getVideoPlazaListItemJsonUrlItemToJson(
+            data as GetVideoPlazaListItemJsonUrlItem);
+      case GetVideoPlazaListItemOrderEvent:
+        return getVideoPlazaListItemOrderEventToJson(
+            data as GetVideoPlazaListItemOrderEvent);
       case DefaultBankCard:
         return defaultBankCardToJson(data as DefaultBankCard);
       case ManagementSasReponseEntity:
@@ -3573,6 +3598,14 @@ class JsonConvert<T> {
       return GoodsSourceSquareRepositoryDataListAttachSpecList().fromJson(json);
     } else if (type == (GetRsaResponseData).toString()) {
       return GetRsaResponseData().fromJson(json);
+    } else if (type == (GetVideoPlazaListResponseData).toString()) {
+      return GetVideoPlazaListResponseData().fromJson(json);
+    } else if (type == (GetVideoPlazaListItem).toString()) {
+      return GetVideoPlazaListItem().fromJson(json);
+    } else if (type == (GetVideoPlazaListItemJsonUrlItem).toString()) {
+      return GetVideoPlazaListItemJsonUrlItem().fromJson(json);
+    } else if (type == (GetVideoPlazaListItemOrderEvent).toString()) {
+      return GetVideoPlazaListItemOrderEvent().fromJson(json);
     } else if (type == (DefaultBankCard).toString()) {
       return DefaultBankCard().fromJson(json);
     } else if (type == (ManagementSasReponseEntity).toString()) {
@@ -5536,6 +5569,26 @@ class JsonConvert<T> {
     } else if (<GetRsaResponseData>[] is M) {
       return data
           .map<GetRsaResponseData>((e) => GetRsaResponseData().fromJson(e))
+          .toList() as M;
+    } else if (<GetVideoPlazaListResponseData>[] is M) {
+      return data
+          .map<GetVideoPlazaListResponseData>(
+              (e) => GetVideoPlazaListResponseData().fromJson(e))
+          .toList() as M;
+    } else if (<GetVideoPlazaListItem>[] is M) {
+      return data
+          .map<GetVideoPlazaListItem>(
+              (e) => GetVideoPlazaListItem().fromJson(e))
+          .toList() as M;
+    } else if (<GetVideoPlazaListItemJsonUrlItem>[] is M) {
+      return data
+          .map<GetVideoPlazaListItemJsonUrlItem>(
+              (e) => GetVideoPlazaListItemJsonUrlItem().fromJson(e))
+          .toList() as M;
+    } else if (<GetVideoPlazaListItemOrderEvent>[] is M) {
+      return data
+          .map<GetVideoPlazaListItemOrderEvent>(
+              (e) => GetVideoPlazaListItemOrderEvent().fromJson(e))
           .toList() as M;
     } else if (<DefaultBankCard>[] is M) {
       return data

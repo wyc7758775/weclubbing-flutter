@@ -12,4 +12,8 @@ class AddressPageKeys {
   /// create by 韦斌 on 2021/9/24 10:58
   /// 说明: 城市列表选择
   static const String cityChoosePage = '/CityChoosePage';
+
+  /// create by AT on 2021/10/26 10:12
+  /// 选择地址
+  static const String locationPicker = "/locationPicker";
 }
