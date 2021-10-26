@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+
 /// 选地址
 @GetXRouteGetPage(name: AddressPageKeys.locationPicker)
 class LocationPicker extends StatelessWidget {
