@@ -91,60 +91,77 @@ class AddAddressPage extends StatelessWidget {
               ),
               const DSDivider(),
               Container(
-                padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-                child: DSTouchable(
-                  onPress: () {
-                    //创建焦点以防止键盘遮盖住地址选择器
-                    FocusScope.of(context).requestFocus(FocusNode());
-                    DSPickerCascade.show(
-                      level: 3,
-                      textStyle: const TextStyle(fontSize: 10),
-                      data: _editAddressController.cityData,
-                      onConfirm: (code, index) {
-                        var temp = _editAddressController.customerAddress;
-                        temp.provinceName =
-                            _editAddressController.cityData[index[0]].name;
-                        temp.provinceCode = code[0].toString();
-                        temp.cityName = _editAddressController
-                            .cityData[index[0]].children![index[1]].name;
-                        temp.cityCode = code[1].toString();
-                        temp.areaName = _editAddressController
-                            .cityData[index[0]]
-                            .children![index[1]]
-                            .children![index[2]]
-                            .name;
-                        temp.areaCode = code[2].toString();
-                        _editAddressController.customerAddress = temp;
-                      },
-                    );
-                  },
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 12),
-                      Obx(() => DSText(
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                          data: _editAddressController
-                                      .customerAddress.provinceName ==
-                                  null
-                              ? '所有地区'
-                              : "${_editAddressController.customerAddress.provinceName}"
-                                  "${_editAddressController.customerAddress.cityName}"
-                                  "${_editAddressController.customerAddress.areaName}")),
-                      Expanded(child: Container()),
-                      DSIcon(
-                        icon: DSIcons.locationO,
-                        color: DSColors.black,
+                height: 50,
+                child: Row(
+                  children: [
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Obx(() => DSTouchable(
+                            onPress: () {
+                              //创建焦点以防止键盘遮盖住地址选择器
+                              FocusScope.of(context).requestFocus(FocusNode());
+                              DSPickerCascade.show(
+                                level: 3,
+                                textStyle: const TextStyle(fontSize: 10),
+                                data: _editAddressController.cityData,
+                                onConfirm: (code, index) {
+                                  var temp =
+                                      _editAddressController.customerAddress;
+                                  temp.provinceName = _editAddressController
+                                      .cityData[index[0]].name;
+                                  temp.provinceCode = code[0].toString();
+                                  temp.cityName = _editAddressController
+                                      .cityData[index[0]]
+                                      .children![index[1]]
+                                      .name;
+                                  temp.cityCode = code[1].toString();
+                                  temp.areaName = _editAddressController
+                                      .cityData[index[0]]
+                                      .children![index[1]]
+                                      .children![index[2]]
+                                      .name;
+                                  temp.areaCode = code[2].toString();
+                                  _editAddressController.customerAddress = temp;
+                                },
+                              );
+                            },
+                            child: Row(
+                              children: [
+                                Text(
+                                  _editAddressController
+                                              .customerAddress.provinceName ==
+                                          null
+                                      ? '所有地区'
+                                      : "${_editAddressController.customerAddress.provinceName}"
+                                          "${_editAddressController.customerAddress.cityName}"
+                                          "${_editAddressController.customerAddress.areaName}",
+                                  style: TextStyle(
+                                      color: DSColors.black, fontSize: 14),
+                                ),
+                              ],
+                            ),
+                          )),
+                    ),
+                    DSTouchable(
+                      onPress: locationPicker,
+                      child: Row(
+                        children: [
+                          DSIcon(
+                            icon: DSIcons.locationO,
+                            color: DSColors.black,
+                          ),
+                          DSText(
+                            data: '定位',
+                            style: TextStyle(
+                              color: DSColors.black,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(width: 12)
+                        ],
                       ),
-                      DSText(
-                        data: '定位',
-                        style: TextStyle(
-                          color: DSColors.black,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(
@@ -201,5 +218,10 @@ class AddAddressPage extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  /// 选则地址
+  void locationPicker() {
+    Get.toNamed<dynamic>(AddressPageKeys.locationPicker);
   }
 }

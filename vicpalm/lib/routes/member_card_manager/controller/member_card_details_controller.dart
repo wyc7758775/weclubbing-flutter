@@ -15,6 +15,7 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_en
 import 'package:com_weclubbing_vicpalm/routes/subbranch/services/subbranch_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 /// 控制器
 class MemberCardDetailsController extends GetxController with MemberCardDetailsService  {
 
@@ -34,9 +35,11 @@ class MemberCardDetailsController extends GetxController with MemberCardDetailsS
         String userCode="",
         String vipStoreCode="",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
 
       final result = await getMemberCardListService(userCode: userCode,vipStoreCode:vipStoreCode);
+      await _toastCancel();
       print("会员卡详情"+result.toJson().toString());
       ApiClientResult<MemberCardDetailsEntity> model = result;
       final MemberCardDetailsEntity entity = model.data!;
@@ -48,6 +51,7 @@ class MemberCardDetailsController extends GetxController with MemberCardDetailsS
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '会员卡详情',
         error: error,

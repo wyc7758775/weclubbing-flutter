@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
@@ -428,7 +427,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
               itemCount: dataList.length,
               itemBuilder: (BuildContext context, int index) {
                 final item = dataList[index];
-
+                final temp = Commons.getGoodsImg(item.picture);
+                final image = temp.isNotEmpty ? temp[0].toString() : "";
                 return DSTouchable(
                   onPress: () {
                     toDetails();
@@ -446,8 +446,14 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                         ClipRRect(
                           borderRadius:
                               const BorderRadius.all(Radius.circular(20)),
-                          child: Image.network(
-                            CardCommon.squareImage,
+                          // child: Image.network(
+                          //   image,
+                          //   width: 40,
+                          //   height: 40,
+                          //   fit: BoxFit.cover,
+                          // ),
+                          child: DSImage.network(
+                            image,
                             width: 40,
                             height: 40,
                             fit: BoxFit.cover,

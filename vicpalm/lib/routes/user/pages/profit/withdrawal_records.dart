@@ -178,10 +178,10 @@ class WithdrawalRecords extends GetView<ProfitController> {
                       },
                       child: WithdrawalItem(
                         date: DateTime.fromMicrosecondsSinceEpoch(
-                                item.createdTime)
+                                item.createdTime ?? 0)
                             .format(format: "yyyy-MM-dd HH:mm:ss"),
-                        image: item.bankName,
-                        title: item.bank,
+                        image: item.bankName ?? "",
+                        title: item.bank ?? "",
                         money:
                             Util.getPriceInFen2yuan(item.realAmount.toString()),
                       ),

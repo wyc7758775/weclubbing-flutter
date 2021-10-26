@@ -38,13 +38,8 @@ class RealEstateController extends GetxController with RealEstateServices {
   ///
   /// * [EstateList] - 如果为null则返回空的实体
   ///
-  void getEstates(
-      {required String storeCode, RxList<EstateListList>? callBack}) async {
-    getEstateList(storeCode: storeCode).then((value) {
-      if (callBack != null) {
-        callBack.addAll(value.xList ?? []);
-      }
-    });
+  Future<EstateList> getEstates({required String storeCode}) async {
+    return await getEstateList(storeCode: storeCode);
   }
 
   /// 获取楼市资料
