@@ -99,7 +99,7 @@ class DSColors {
 
   ///
   static Color get color_F5 =>
-      !isDark() ? const Color(0xffF5F5F5) : const Color(0xff0a0a0a);
+      !isDark() ? const Color(0xfff5f5f5) : const Color(0xff0a0a0a);
 
   ///
   static Color get color_2F95FB =>

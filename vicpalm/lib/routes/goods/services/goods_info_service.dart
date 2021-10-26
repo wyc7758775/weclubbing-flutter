@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/repositories/goods_info_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -342,6 +343,26 @@ mixin GoodsInfoService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getGoodsSpecList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return res;
+  }
+
+  /// 获取商品优惠券
+  Future<List<GoodsCouponsEntity>> getGoodsCouponList(
+      String onshelfCode, String skuProperties) async {
+    List<GoodsCouponsEntity> res = [];
+    try {
+      final temp =
+          await _goodsInfoRepository.getCouponList(onshelfCode, skuProperties);
+      if (temp.isDataValid) {
+        res = temp.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getGoodsCouponList',
         error: error,
         stackTrace: stackTrace,
       );
