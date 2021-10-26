@@ -13,9 +13,6 @@ class OrderDetails extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return PageWidget(
         titleLabel: "订单详情",
-        appBarColor: DSColors.white,
-        leadingColor: DSColors.black,
-        titleStyle: TextStyle(color: DSColors.black),
         action: [
           DSTouchable(
               child: Icon(

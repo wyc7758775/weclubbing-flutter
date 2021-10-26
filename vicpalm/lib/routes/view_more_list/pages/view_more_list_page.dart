@@ -11,15 +11,18 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/view_more_list/bindings/view_more_member_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: ViewMoreListPageKeys.viewMoreList, binding: ViewMoreMemberBinding)
 class ViewMoreListPage extends GetView<dynamic> {
-
   /// 设置控制器
   final _viewMoreMemberController = Get.find<ViewMoreMemberController>();
   int pageIndex = 1;
-///membertype要查看的列表
+
+  ///membertype要查看的列表
   Map<String, dynamic> dic = Get.parameters;
 
   ///
@@ -33,12 +36,12 @@ class ViewMoreListPage extends GetView<dynamic> {
     var str = dic["memberType"] as String;
 
     String merchantCode = "";
-    if (dic.isNotEmpty && dic["merchantCode"]!=null){
+    if (dic.isNotEmpty && dic["merchantCode"] != null) {
       merchantCode = dic["merchantCode"] as String;
     }
 
     String userId = "";
-    if (dic.isNotEmpty && dic["userId"]!=null){
+    if (dic.isNotEmpty && dic["userId"] != null) {
       userId = dic["userId"] as String;
     }
 
@@ -46,17 +49,27 @@ class ViewMoreListPage extends GetView<dynamic> {
     switch (grade) {
       case "CareerPartner":
         {
-
           //获取和活泼人列表
           _viewMoreMemberController.getClerkListWithAll(
-              merchantCode: merchantCode, orderBy: "desc", orderValue: "amount", role: "all", index: pageIndex, limit: 10);//parentUserId
+              merchantCode: merchantCode,
+              orderBy: "desc",
+              orderValue: "amount",
+              role: "all",
+              index: pageIndex,
+              limit: 10); //parentUserId
         }
         break;
       case "SharesPartner":
         {
           //获取和活泼人列表
           _viewMoreMemberController.getClerkListWithAll(
-              merchantCode: merchantCode, orderBy: "desc", orderValue: "amount", role: "all", index: pageIndex, limit: 10 , parentUserId: userId);//parentUserId
+              merchantCode: merchantCode,
+              orderBy: "desc",
+              orderValue: "amount",
+              role: "all",
+              index: pageIndex,
+              limit: 10,
+              parentUserId: userId); //parentUserId
         }
         break;
       case "Agent":
@@ -71,15 +84,13 @@ class ViewMoreListPage extends GetView<dynamic> {
           //获取商家客户列表
           _viewMoreMemberController.getCustomerMerchantListModel(
               merchantCode, "desc", "amount", pageIndex.toString(), "10");
-
         }
         break;
       case "CustomerClerk":
         {
-
           //获取合伙人客户列表
-          _viewMoreMemberController.getCustomerClerkListModel(
-              merchantCode, "desc", "amount", pageIndex.toString(), "10", userId);
+          _viewMoreMemberController.getCustomerClerkListModel(merchantCode,
+              "desc", "amount", pageIndex.toString(), "10", userId);
         }
         break;
       default:
@@ -93,7 +104,7 @@ class ViewMoreListPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     var str = dic["memberType"] as String;
     getDataFromService();
-print(str);
+    print(str);
     return Scaffold(
         backgroundColor: const Color(0xffF5F5F5),
         appBar: const DSNavBar(
@@ -120,13 +131,15 @@ print(str);
                         const EdgeInsets.only(left: 12, right: 12, top: 10),
                     itemCount: str == "Agent"
                         ? _viewMoreMemberController.agentList.length
-                        : str == "CareerPartner"||str == "SharesPartner"
+                        : str == "CareerPartner" || str == "SharesPartner"
                             ? _viewMoreMemberController.clerkList.length
                             : str == "CustomerMerchant"
                                 ? _viewMoreMemberController
                                     .customerMerchantList.length
-                                : str == "CustomerClerk"?_viewMoreMemberController
-                        .customerClerkList.length:0,
+                                : str == "CustomerClerk"
+                                    ? _viewMoreMemberController
+                                        .customerClerkList.length
+                                    : 0,
                     separatorBuilder: (context, index) {
                       return Container(
                         color: const Color(0xfff5f5f5),
@@ -150,8 +163,8 @@ print(str);
                         case "SharesPartner":
                           {
                             return
-                              // Obx((){return
-                              _buildListItemCareerPartner(context, index);
+                                // Obx((){return
+                                _buildListItemCareerPartner(context, index);
                             // });
                           }
                           break;
@@ -173,8 +186,8 @@ print(str);
                         case "CustomerClerk":
                           {
                             return
-                              // Obx((){return
-                              _buildListItemCustomer(context, index);
+                                // Obx((){return
+                                _buildListItemCustomer(context, index);
                             // });
                           }
                           break;
@@ -214,7 +227,9 @@ print(str);
         cell_index: index,
         itemModel: _viewMoreMemberController.clerkList[index],
         memberType: _viewMoreMemberController.clerkList.length > index &&
-            _viewMoreMemberController.clerkList[index].role == "1"?MemberType.CareerPartner:MemberType.SharesPartner,
+                _viewMoreMemberController.clerkList[index].role == "1"
+            ? MemberType.CareerPartner
+            : MemberType.SharesPartner,
         borderRadius: 0,
       );
     });
@@ -237,7 +252,8 @@ print(str);
     return Obx(() {
       return GestureDetector(
         onTap: () {
-          Get.toNamed<dynamic>(AgentDetailsPageKeys.agentDetails,arguments:_viewMoreMemberController.agentList[index]);
+          Get.toNamed<dynamic>(AgentDetailsPageKeys.agentDetails,
+              arguments: _viewMoreMemberController.agentList[index]);
         },
         child: MemberCell(
           cell_index: index,
@@ -253,16 +269,25 @@ print(str);
   Widget _buildListItemCustomer(BuildContext context, int index) {
     return GestureDetector(
         onTap: () {
-          Get.toNamed<dynamic>(
-            CustomerDataPageKeys.customerDetails,
-          parameters: {"memberType":(dic["memberType"] as String=="CustomerMerchant")?"CustomerMerchant":"CustomerClerk"},
-              arguments:(dic["memberType"] as String=="CustomerMerchant")?_viewMoreMemberController.customerMerchantList[index]:_viewMoreMemberController.customerClerkList[index]
-          );
+          Get.toNamed<dynamic>(CustomerDataPageKeys.customerDetails,
+              parameters: {
+                "memberType":
+                    (dic["memberType"] as String == "CustomerMerchant")
+                        ? "CustomerMerchant"
+                        : "CustomerClerk"
+              },
+              arguments: (dic["memberType"] as String == "CustomerMerchant")
+                  ? _viewMoreMemberController.customerMerchantList[index]
+                  : _viewMoreMemberController.customerClerkList[index]);
         },
         child: MemberCell(
           cell_index: index,
-          itemModel: (dic["memberType"] as String=="CustomerMerchant")?_viewMoreMemberController.customerMerchantList[index]:_viewMoreMemberController.customerClerkList[index],
-          memberType: (dic["memberType"] as String=="CustomerMerchant")?MemberType.CustomerMerchant:MemberType.CustomerClerk,
+          itemModel: (dic["memberType"] as String == "CustomerMerchant")
+              ? _viewMoreMemberController.customerMerchantList[index]
+              : _viewMoreMemberController.customerClerkList[index],
+          memberType: (dic["memberType"] as String == "CustomerMerchant")
+              ? MemberType.CustomerMerchant
+              : MemberType.CustomerClerk,
           borderRadius: 0,
         ));
   }

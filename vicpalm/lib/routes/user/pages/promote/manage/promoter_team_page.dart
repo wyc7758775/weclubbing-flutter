@@ -1,0 +1,33 @@
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
+/// create by 韦斌 on 2021/9/6 14:54
+/// 说明: 代理团队
+@GetXRouteGetPage(
+  name: UserPageKeys.promoterTeamPage,
+)
+class PromoterTeamPage extends StatefulWidget {
+  /// 构造函数
+  const PromoterTeamPage({Key? key}) : super(key: key);
+
+  @override
+  _PromoterTeamPageState createState() => _PromoterTeamPageState();
+}
+
+class _PromoterTeamPageState extends State<PromoterTeamPage> {
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+      titleLabel: "代理团队",
+      body: Container(
+        width: 100,
+        height: 100,
+        color: Colors.red,
+      ),
+    );
+  }
+}

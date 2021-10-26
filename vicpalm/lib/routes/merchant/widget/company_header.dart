@@ -23,12 +23,18 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
   ///
   final String merchantCode;
 
+  /// 收藏
+  final isLike = false.obs;
+
   ///
   CompanyHeader({
     required this.minHeight,
     required this.maxHeight,
     required this.merchantCode,
-  });
+    required bool isCollection,
+  }) {
+    isLike(isCollection);
+  }
 
   @override
   Widget build(
@@ -80,8 +86,8 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                 height: 4,
               ),
             ),
-            children: company.albumBg.asMap().keys.map((index) {
-              final String url = company.albumBg[index];
+            children: (company.albumBg ?? []).asMap().keys.map((index) {
+              final String url = company.albumBg![index];
               return Image.network(
                 url,
                 height: 300,
@@ -123,7 +129,9 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                   child: Row(
                     children: [
                       Image.network(
-                        company.bgUrls.isNotEmpty ? company.bgUrls[0] : "",
+                        (company.bgUrls ?? []).isNotEmpty
+                            ? company.bgUrls![0]
+                            : "",
                         width: 40,
                         height: 40,
                         fit: BoxFit.cover,
@@ -200,12 +208,31 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     DSTouchable(
-                      onPress: () {},
+                      onPress: () {
+                        _companyController
+                            .collectionMerchant(
+                                merchantCode: merchantCode,
+                                collection: !isLike.value)
+                            .then((value) {
+                          if (value) {
+                            isLike(!isLike.value);
+                            if (isLike.value) {
+                              DSToast.show(text: "已收藏");
+                            } else {
+                              DSToast.show(text: "已取消收藏");
+                            }
+                          }
+                        });
+                      },
                       child: Row(
                         children: [
                           Icon(
-                            Icons.favorite_outline,
-                            color: DSColors.black6,
+                            company.isFavorites == 1
+                                ? Icons.favorite
+                                : Icons.favorite_outline,
+                            color: company.isFavorites == 1
+                                ? DSColors.red
+                                : DSColors.black6,
                             size: 20,
                           ),
                           const SizedBox(
@@ -213,8 +240,11 @@ class CompanyHeader extends SliverPersistentHeaderDelegate {
                           ),
                           DSText(
                             data: "收藏企业",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 12),
+                            style: TextStyle(
+                                color: company.isFavorites == 1
+                                    ? DSColors.red
+                                    : DSColors.black6,
+                                fontSize: 12),
                           )
                         ],
                       ),

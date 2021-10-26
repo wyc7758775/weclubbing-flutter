@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/placard_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -22,12 +23,33 @@ import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/7/30 14:24
 /// 说明: 海报名片详情页
 @GetXRouteGetPage(name: CardPageKeys.placard, binding: AllDetailsBinding)
 class PlacardPage extends StatefulWidget {
+  /// item 数据项
+  final CardDetailsResponseEntity? item;
+
+  /// 编辑回调
+  final Function? editCallBack;
+
+  /// 删除回调
+  final Function? delCallBack;
+
+  /// 名片商城回调
+  final Function? clerkMallCallBack;
+
   /// 构造函数
-  const PlacardPage({Key? key}) : super(key: key);
+  const PlacardPage({
+    this.item,
+    this.editCallBack,
+    this.delCallBack,
+    this.clerkMallCallBack,
+    Key? key,
+  }) : super(key: key);
 
   @override
   _PlacardPageState createState() => _PlacardPageState();
@@ -50,20 +72,23 @@ class _PlacardPageState extends State<PlacardPage> {
   @override
   void initState() {
     super.initState();
-    _placardController.getCardDetails();
+
+    // Future.delayed(Duration.zero, () {
+    //   _placardController.getCardDetails();
+    // });
   }
 
   /// 浏览记录
   Widget peopleView() {
-    if ((_placardController.otherCardDetails.browseRecord ?? []).isNotEmpty) {
+    if ((widget.item?.browseRecord ?? []).isNotEmpty) {
       return SizedBox(
         height: 30,
         // color: Colors.red,
         child: Stack(
           children: List.generate(
-            _placardController.otherCardDetails.browseRecord!.length >= 6
+            widget.item!.browseRecord!.length >= 6
                 ? 7
-                : _placardController.otherCardDetails.browseRecord?.length ?? 1,
+                : widget.item!.browseRecord?.length ?? 1,
             (index) {
               if (index == 6) {
                 return Container(
@@ -95,9 +120,8 @@ class _PlacardPageState extends State<PlacardPage> {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100),
-                  child: Image.network(
-                    _placardController
-                            .otherCardDetails.browseRecord![index].headimg ??
+                  child: DSImage.network(
+                    widget.item!.browseRecord![index].headimg ??
                         CardCommon.imgUrlTwo,
                     width: 26,
                     height: 26,
@@ -118,15 +142,13 @@ class _PlacardPageState extends State<PlacardPage> {
   Widget shareCardView(DSOverlayFutureFunc cancel) {
     return SafeArea(
       child: ShareCardPage(
-        headimg: _placardController.otherCardDetails.cardDetails?.headimg,
-        name: _placardController.otherCardDetails.cardDetails?.name,
-        position: _placardController.otherCardDetails.cardDetails?.position,
-        phone: _placardController.otherCardDetails.cardDetails?.phone,
-        wx: _placardController.otherCardDetails.cardDetails?.wx,
-        merchantName:
-            _placardController.otherCardDetails.cardDetails?.merchantName,
-        merchantAddr:
-            _placardController.otherCardDetails.cardDetails?.merchantAddr,
+        headimg: widget.item?.cardDetails?.headimg,
+        name: widget.item?.cardDetails?.name,
+        position: widget.item?.cardDetails?.position,
+        phone: widget.item?.cardDetails?.phone,
+        wx: widget.item?.cardDetails?.wx,
+        merchantName: widget.item?.cardDetails?.merchantName,
+        merchantAddr: widget.item?.cardDetails?.merchantAddr,
         onPhonePress: handlePhonePanel,
         onShareCard: () async {
           await cancel();
@@ -254,9 +276,7 @@ class _PlacardPageState extends State<PlacardPage> {
                             ),
                           ),
                         ),
-                        Obx(() {
-                          return peopleView();
-                        }),
+                        peopleView(),
                         Flexible(
                           child: Container(
                             height: 30,
@@ -274,15 +294,12 @@ class _PlacardPageState extends State<PlacardPage> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Flexible(
-                                  child: Obx(
-                                    () => DSText(
-                                      data:
-                                          "已有${_placardController.otherCardDetails.cardDetails?.hot ?? 0}人浏览",
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 1,
-                                      style: TextStyle(
-                                        color: DSColors.white,
-                                      ),
+                                  child: Text(
+                                    "已有${widget.item?.cardDetails?.hot ?? 0}人浏览",
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      color: DSColors.white,
                                     ),
                                   ),
                                 ),
@@ -294,23 +311,20 @@ class _PlacardPageState extends State<PlacardPage> {
                     ),
                   ),
                   DSTouchable(
-                    onPress: handleEditOrDelete,
+                    onPress: () {
+                      _placardController.isShowMyCard =
+                          !_placardController.isShowMyCard;
+                    },
                     child: Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
                         color: Colors.black12,
                         borderRadius: BorderRadius.circular(100),
                       ),
-                      child: DSTouchable(
-                        onPress: () {
-                          _placardController.isShowMyCard =
-                              !_placardController.isShowMyCard;
-                        },
-                        child: Icon(
-                          Icons.more_horiz,
-                          size: 22,
-                          color: DSColors.white,
-                        ),
+                      child: Icon(
+                        Icons.more_vert,
+                        size: 22,
+                        color: DSColors.white,
                       ),
                     ),
                   ),
@@ -328,47 +342,53 @@ class _PlacardPageState extends State<PlacardPage> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Obx(
-                              () => Row(
-                                children: [
-                                  Image.network(
-                                    _placardController.otherCardDetails
-                                            .cardDetails?.headimg ??
-                                        CardCommon.imgUrlTwo,
-                                    width: 50,
-                                    height: 50,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  Container(
-                                    height: 50,
-                                    padding: const EdgeInsets.only(left: 10),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                            DSImage.network(
+                              widget.item?.cardDetails?.headimg ??
+                                  CardCommon.imgUrlTwo,
+                              width: 50,
+                              height: 50,
+                              fit: BoxFit.cover,
+                            ),
+                            Expanded(
+                              child: Container(
+                                height: 50,
+                                // color: Colors.red,
+                                padding: const EdgeInsets.only(left: 10),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
                                       children: [
-                                        DSText(
-                                          data: _placardController
-                                              .otherCardDetails
-                                              .cardDetails
-                                              ?.name,
-                                          style: const TextStyle(
-                                            fontSize: 16,
+                                        Flexible(
+                                          child: Text(
+                                            widget.item?.cardDetails?.name ??
+                                                "",
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                            ),
                                           ),
-                                        ),
-                                        DSText(
-                                          data: _placardController
-                                              .otherCardDetails
-                                              .cardDetails
-                                              ?.position,
                                         ),
                                       ],
                                     ),
-                                  ),
-                                ],
+                                    Row(
+                                      children: [
+                                        Flexible(
+                                          child: Text(
+                                            widget.item?.cardDetails
+                                                    ?.position ??
+                                                "",
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                             Container(
@@ -389,8 +409,8 @@ class _PlacardPageState extends State<PlacardPage> {
                                     Icons.account_balance_wallet_outlined,
                                     color: DSColors.white,
                                   ),
-                                  DSText(
-                                    data: "进入企业",
+                                  Text(
+                                    "进入企业",
                                     style: TextStyle(
                                       color: DSColors.white,
                                     ),
@@ -417,9 +437,8 @@ class _PlacardPageState extends State<PlacardPage> {
                   color: Colors.black12,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: DSText(
-                  data:
-                      "这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的这是私人定制的",
+                child: Text(
+                  widget.item?.cardDetails?.blessing ?? "--",
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -431,7 +450,12 @@ class _PlacardPageState extends State<PlacardPage> {
                 return _placardController.isShowMerchandiseItem &&
                         _shoppingPanelController.cardMallGoodsList.isNotEmpty
                     ? DSTouchable(
-                        onPress: handleMallGoods,
+                        onPress: () {
+                          // handleMallGoods();
+                          if (widget.clerkMallCallBack != null) {
+                            widget.clerkMallCallBack!();
+                          }
+                        },
                         child: Container(
                           width: MediaQuery.of(context).size.width - 100,
                           padding: const EdgeInsets.symmetric(
@@ -458,6 +482,11 @@ class _PlacardPageState extends State<PlacardPage> {
                     flex: 3,
                     child: DSTouchable(
                       onPress: () {
+                        if (_shoppingPanelController
+                            .cardMallGoodsList.isEmpty) {
+                          DSToast.show(text: "该商家没有发布商品!");
+                          return;
+                        }
                         _placardController.isShowMerchandiseItem =
                             !_placardController.isShowMerchandiseItem;
                       },
@@ -489,12 +518,13 @@ class _PlacardPageState extends State<PlacardPage> {
       fullWidth: true,
       onSelect: (item, index) {
         if (index == 0) {
-          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate);
+          if (widget.editCallBack != null) {
+            widget.editCallBack!();
+          }
         } else if (index == 1) {
-          DSDialog.show(
-            titleText: '提示',
-            messageText: '是否要删除该名片',
-          );
+          if (widget.delCallBack != null) {
+            widget.delCallBack!();
+          }
         }
       },
     );
@@ -505,7 +535,7 @@ class _PlacardPageState extends State<PlacardPage> {
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 ${_placardController.otherCardDetails.cardDetails?.phone}',
+          name: '呼叫 ${widget.item?.cardDetails?.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -517,15 +547,13 @@ class _PlacardPageState extends State<PlacardPage> {
   ///
   List<Widget> handleAlbumUrlList() {
     final List<Widget> viewList = [];
-    if ((_placardController.otherCardDetails.cardDetails?.albumUrlList ?? [])
-        .isNotEmpty) {
-      final List temp = json.decode(
-              _placardController.otherCardDetails.cardDetails!.albumUrlList![0])
-          as List;
+    if ((widget.item?.cardDetails?.albumUrlList ?? []).isNotEmpty) {
+      final List temp =
+          json.decode(widget.item!.cardDetails!.albumUrlList![0]) as List;
 
       temp.map((dynamic value) {
         viewList.add(
-          Image.network(
+          DSImage.network(
             value.toString(),
             width: MediaQuery.of(context).size.width,
             // fit: BoxFit.cover,
@@ -542,13 +570,12 @@ class _PlacardPageState extends State<PlacardPage> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
+        backgroundColor: DSColors.black,
         body: Stack(
           children: [
             SingleChildScrollView(
-              child: Obx(
-                () => Column(
-                  children: handleAlbumUrlList(),
-                ),
+              child: Column(
+                children: handleAlbumUrlList(),
               ),
             ),
             operationLayer(),

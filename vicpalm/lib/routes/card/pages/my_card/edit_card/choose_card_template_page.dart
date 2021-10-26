@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
@@ -8,6 +9,9 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 
 /// create by 韦斌 on 2021/7/27 14:49
 /// 说明: 选择名片模板
@@ -86,12 +90,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "商务名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "商务", "type": "business"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.business),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -115,15 +114,26 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
                         borderRadius: BorderRadius.circular(5),
                         child: Stack(
                           children: [
-                            Image.network(
+                            // Image.network(
+                            //   _chooseCardTemplateController
+                            //           .businessAndFestivalBgImg['businessBg']![
+                            //       index]["clerkskin"]!,
+                            //   width:
+                            //       (MediaQuery.of(context).size.width - 16 * 3) /
+                            //           2,
+                            //   height: 100,
+                            //   fit: BoxFit.fill,
+                            // ),
+                            DSImage.network(
                               _chooseCardTemplateController
                                       .businessAndFestivalBgImg['businessBg']![
-                                  index],
+                                  index]["clerkskin"]!,
                               width:
                                   (MediaQuery.of(context).size.width - 16 * 3) /
                                       2,
                               height: 100,
                               fit: BoxFit.fill,
+                              borderRadius: BorderRadius.circular(100),
                             ),
                             Positioned(
                               top: 0,
@@ -166,12 +176,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "贺卡名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "贺卡", "type": "festival"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.festival),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -193,9 +198,22 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
                       .map((index) {
                       return Stack(
                         children: [
-                          Image.network(
+                          // Image.network(
+                          //   _chooseCardTemplateController
+                          //           .businessAndFestivalBgImg['festivalBg']![
+                          //       index]["imgUrl"]!,
+                          //   width:
+                          //       (MediaQuery.of(context).size.width - 16 * 3) /
+                          //           3,
+                          //   height:
+                          //       (MediaQuery.of(context).size.width - 16 * 3) /
+                          //           3,
+                          //   fit: BoxFit.fill,
+                          // ),
+                          DSImage.network(
                             _chooseCardTemplateController
-                                .businessAndFestivalBgImg['festivalBg']![index],
+                                    .businessAndFestivalBgImg['festivalBg']![
+                                index]["imgUrl"]!,
                             width:
                                 (MediaQuery.of(context).size.width - 16 * 3) /
                                     3,
@@ -243,12 +261,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "视频名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "视频", "type": "video"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.video),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -281,12 +294,7 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "海报名片",
-          onTap: () {
-            Get.toNamed<dynamic>(
-              CardPageKeys.editCard,
-              arguments: {"title": "海报", "type": "placard"},
-            );
-          },
+          onTap: () => handleJumpEdit(jumpType: CardType.placard),
           padding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -301,28 +309,54 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
     );
   }
 
+  ///
+  void handleJumpEdit({CardType jumpType = CardType.business}) {
+    switch (jumpType) {
+      case CardType.business:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "商务", "type": "business"},
+        );
+        return;
+      case CardType.festival:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "贺卡", "type": "festival"},
+        );
+        return;
+      case CardType.placard:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "海报", "type": "placard"},
+        );
+        return;
+      case CardType.video:
+        Get.toNamed<dynamic>(
+          CardPageKeys.editCard,
+          arguments: {"title": "视频", "type": "video"},
+        );
+        return;
+      default:
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "选择名片模板",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
       backgroundColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            businessCardView(),
-            // festivalCardView(),
-            placardCardView(),
-            videoCardView(),
-          ],
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              businessCardView(),
+              festivalCardView(),
+              placardCardView(),
+              videoCardView(),
+            ],
+          ),
         ),
       ),
     );

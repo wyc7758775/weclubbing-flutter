@@ -10,20 +10,34 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 银行卡列表
 @GetXRouteGetPage(name: UserPageKeys.bankCardList, binding: BankCardBinding)
-class BankCardList extends GetView<BankCardController> {
-  ///
+class BankCardList extends StatefulWidget {
   const BankCardList({Key? key}) : super(key: key);
 
   @override
+  _BankCardListState createState() => _BankCardListState();
+}
+
+class _BankCardListState extends State<BankCardList> {
+  ///
+  final controller = Get.find<BankCardController>();
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration.zero, () {
+      controller.getBankCard();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // controller.onInit();
     return PageWidget(
         titleLabel: "银行卡",
-        titleStyle: TextStyle(color: DSColors.black),
-        leadingColor: DSColors.black,
-        appBarColor: DSColors.white,
         body: SafeArea(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
@@ -31,78 +45,72 @@ class BankCardList extends GetView<BankCardController> {
               return EasyRefresh(
                 onRefresh: refresh,
                 child: ListView.builder(
-                  itemCount: controller.dataList.length,
+                  itemCount: controller.dataList.length + 1,
                   itemBuilder: (BuildContext context, int index) {
-                    return Column(
-                      children: [
-                        DSTouchable(
-                          onPress: () {
-                            toCardDetails(index);
-                          },
-                          child: BankCardItem(
-                            item: controller.dataList[index],
-                          ),
+                    if (index != controller.dataList.length) {
+                      return DSTouchable(
+                        onPress: () {
+                          toCardDetails(index);
+                        },
+                        child: BankCardItem(
+                          item: controller.dataList[index],
                         ),
-                        if (index == controller.dataList.length - 1)
-                          DSTouchable(
-                            onPress: toAddBankCard,
-                            child: Container(
-                              height: 60,
-                              margin: const EdgeInsets.only(top: 10),
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 12),
-                              decoration: BoxDecoration(
+                      );
+                    } else {
+                      return DSTouchable(
+                        onPress: toAddBankCard,
+                        child: Container(
+                          height: 60,
+                          margin: const EdgeInsets.only(top: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(12)),
+                              color: DSColors.white),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: DSColors.white,
                                   borderRadius: const BorderRadius.all(
-                                      Radius.circular(12)),
-                                  color: DSColors.white),
-                              child: Row(
+                                      Radius.circular(10)),
+                                  border: Border.all(color: DSColors.color_EE),
+                                ),
+                                child: Center(
+                                  child: Icon(
+                                    Icons.add,
+                                    size: 25,
+                                    color: DSColors.primaryColor,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 12,
+                              ),
+                              Row(
                                 children: [
-                                  Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                      color: DSColors.white,
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(10)),
-                                      border:
-                                          Border.all(color: DSColors.color_EE),
-                                    ),
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.add,
-                                        size: 25,
-                                        color: DSColors.primaryColor,
-                                      ),
-                                    ),
+                                  DSText(
+                                    data: "添加银行卡",
+                                    style: TextStyle(
+                                        color: DSColors.black3, fontSize: 14),
                                   ),
                                   const SizedBox(
                                     width: 12,
                                   ),
-                                  Row(
-                                    children: [
-                                      DSText(
-                                        data: "添加银行卡",
-                                        style: TextStyle(
-                                            color: DSColors.black3,
-                                            fontSize: 14),
-                                      ),
-                                      const SizedBox(
-                                        width: 12,
-                                      ),
-                                      DSText(
-                                        data: "个人储蓄",
-                                        style: TextStyle(
-                                            fontSize: 12,
-                                            color: DSColors.black9),
-                                      ),
-                                    ],
-                                  )
+                                  DSText(
+                                    data: "个人储蓄",
+                                    style: TextStyle(
+                                        fontSize: 12, color: DSColors.black9),
+                                  ),
                                 ],
-                              ),
-                            ),
-                          )
-                      ],
-                    );
+                              )
+                            ],
+                          ),
+                        ),
+                      );
+                    }
                   },
                 ),
               );
@@ -114,18 +122,26 @@ class BankCardList extends GetView<BankCardController> {
   /// 跳转详情
   void toCardDetails(int index) {
     controller.bankCard = controller.dataList[index];
-    Get.toNamed<dynamic>(UserPageKeys.bankCardDetails);
+    Get.toNamed<dynamic>(UserPageKeys.bankCardDetails)!.then((dynamic value) {
+      if (value != null) {
+        refresh();
+      }
+    });
   }
 
   /// 刷新
   Future<bool> refresh() async {
-    await Future<dynamic>.delayed(const Duration(seconds: 2));
+    await controller.getBankCard();
     return true;
   }
 
   /// 跳转新增卡
   void toAddBankCard() {
-    Get.toNamed<dynamic>(UserPageKeys.editBankCard);
+    Get.toNamed<dynamic>(UserPageKeys.editBankCard)!.then((dynamic value) {
+      if (value != null) {
+        refresh();
+      }
+    });
   }
 }
 
@@ -191,7 +207,7 @@ class BankCardItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String cardNo = item.bankCard;
+    final String cardNo = item.bankCard ?? "";
     final int count = cardNo.length ~/ 4;
     final String last =
         cardNo.substring(cardNo.length - cardNo.length % 4, cardNo.length);

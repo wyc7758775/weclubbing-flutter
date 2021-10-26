@@ -1,48 +1,87 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
 /// 结算提现
 @GetXRouteGetPage(name: UserPageKeys.settlement, binding: ProfitBinding)
 // ignore: must_be_immutable
-class SettlementWithdrawal extends StatelessWidget {
+class SettlementWithdrawal extends GetView<ProfitController> {
   ///
   SettlementWithdrawal({Key? key}) : super(key: key);
 
   ///
-  late BuildContext context;
+  BuildContext? context;
 
   ///
   final easyRefreshController = EasyRefreshController();
 
+  /// 提现金额
+  final sum = UserPayAllSum().obs;
+
   /// 页码
   int pageIndex = 1;
 
+  /// 数据
+  final dataList = <UnExamineInfoList>[].obs;
+
+  /// 传入页面
+  final mode = Get.arguments.toString();
+
   /// 刷新
   Future<bool> refresh() async {
-    await getData();
+    await getData(isRefresh: true);
     return true;
   }
 
   /// 获取数据
-  Future<void> getData() async {}
+  Future<void> getData({bool isRefresh = false}) async {
+    if (isRefresh) {
+      pageIndex = 1;
+      dataList.clear();
+      controller.getUserPayAllSumForSettlement(mode: mode).then((value) {
+        sum(value);
+      });
+    } else {
+      pageIndex++;
+    }
+    controller
+        .getSettlementByPage(pageIndex: pageIndex, type: mode)
+        .then((value) {
+      dataList.addAll(value.xList);
+      if (dataList.length == value.count) {
+        easyRefreshController.finishLoad(noMore: true);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    this.context = context;
+    if (this.context == null) {
+      this.context = context;
+      Future.delayed(Duration.zero, () {
+        getData(isRefresh: true);
+      });
+    }
     return PageWidget(
-        leadingColor: DSColors.black,
         titleLabel: "结算提现",
-        appBarColor: DSColors.white,
         backgroundColor: DSColors.white,
-        titleStyle: TextStyle(color: DSColors.black),
         action: [
           DSTouchable(
               onPress: () {
@@ -56,17 +95,21 @@ class SettlementWithdrawal extends StatelessWidget {
         body: Column(
           children: [
             Expanded(
-              child: EasyRefresh(
-                onLoad: getData,
-                onRefresh: refresh,
-                controller: easyRefreshController,
-                child: ListView.builder(
-                  itemCount: 10,
-                  itemBuilder: (BuildContext context, int index) {
-                    return const SettlementItem();
-                  },
-                ),
-              ),
+              child: Obx(() {
+                return EasyRefresh(
+                  onLoad: getData,
+                  onRefresh: refresh,
+                  controller: easyRefreshController,
+                  child: ListView.builder(
+                    itemCount: dataList.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return SettlementItem(
+                        info: dataList[index],
+                      );
+                    },
+                  ),
+                );
+              }),
             ),
             getSettlement(),
           ],
@@ -78,41 +121,43 @@ class SettlementWithdrawal extends StatelessWidget {
     return Container(
       color: DSColors.white,
       padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom,
+          bottom: MediaQuery.of(context!).padding.bottom,
           left: 12,
           right: 12,
           top: 5),
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                DSText(
-                  data: "总计:￥10000.00",
-                  style: TextStyle(color: DSColors.black9, fontSize: 10),
-                ),
-                Row(
-                  children: [
-                    DSText(
-                      data: "本次可提现:",
-                      style: TextStyle(color: DSColors.black6, fontSize: 10),
-                    ),
-                    DSText(
-                      data: "￥10000.00",
-                      style:
-                          TextStyle(color: DSColors.color_FF3B30, fontSize: 10),
-                    ),
-                  ],
-                )
-              ],
-            ),
+            child: Obx(() {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  DSText(
+                    data:
+                        "总计:￥${Util.getPriceInFen2yuan((sum.value.totalAmount ?? 0).toString())}",
+                    style: TextStyle(color: DSColors.black9, fontSize: 10),
+                  ),
+                  Row(
+                    children: [
+                      DSText(
+                        data: "本次可提现:",
+                        style: TextStyle(color: DSColors.black6, fontSize: 10),
+                      ),
+                      DSText(
+                        data:
+                            "￥${Util.getPriceInFen2yuan((sum.value.packageAmount ?? 0).toString())}",
+                        style: TextStyle(
+                            color: DSColors.color_FF3B30, fontSize: 10),
+                      ),
+                    ],
+                  )
+                ],
+              );
+            }),
           ),
           DSTouchable(
-            onPress: () {
-              Get.toNamed<dynamic>(UserPageKeys.withdrawal);
-            },
+            onPress: toWithdrawal,
             child: Container(
               width: 75,
               height: 35,
@@ -134,15 +179,59 @@ class SettlementWithdrawal extends StatelessWidget {
       ),
     );
   }
+
+  /// 提现
+  void toWithdrawal() {
+    if (sum.value.packageAmount != null) {
+      if ((sum.value.packageAmount ?? 0) > 500) {
+        var type = "user";
+        if (mode == "merchant" &&
+            Get.find<PromoteController>()
+                    .certification
+                    .licenseCertification
+                    ?.status ==
+                2) {
+          type = "merchant";
+        }
+
+        if (type == "user" && !(sum.value.idCardOk ?? false)) {
+          DSToast.show(text: "身份认证未通过，当前提现金额需要认证身份证");
+          return;
+        }
+        Get.toNamed<dynamic>(UserPageKeys.withdrawal, arguments: type);
+      } else {
+        DSToast.show(text: "提现金额不小于5元");
+      }
+    } else {
+      DSToast.show(text: "没有可提现订单！");
+    }
+  }
 }
 
 ///
 class SettlementItem extends StatelessWidget {
   ///
-  const SettlementItem({Key? key}) : super(key: key);
+  const SettlementItem({Key? key, required this.info}) : super(key: key);
+
+  ///
+  final UnExamineInfoList info;
 
   @override
   Widget build(BuildContext context) {
+    String image = "";
+    if (info.picture.startsWith("http")) {
+      image = info.picture.toString();
+    } else if (info.picture.contains("illustration")) {
+      final images = Commons.getGoodsImg(info.picture);
+      if (images.isNotEmpty) {
+        image = images[0].toString();
+      }
+    } else if (info.picture.startsWith("/")) {
+      final count = Env().data.apiBaseUrl.lastIndexOf("/");
+      final url = Env().data.apiBaseUrl.substring(0, count);
+
+      image = url + info.picture.toString();
+    }
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 12),
       padding: const EdgeInsets.symmetric(vertical: 15),
@@ -153,7 +242,7 @@ class SettlementItem extends StatelessWidget {
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(15)),
             child: Image.network(
-              CardCommon.squareImage,
+              image,
               width: 30,
               height: 30,
               fit: BoxFit.cover,
@@ -169,14 +258,14 @@ class SettlementItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: DSText(
-                        data: "广西农信",
+                        data: info.title,
                         style: TextStyle(color: DSColors.black3, fontSize: 14),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     DSText(
-                      data: "￥800.00",
+                      data: "￥${info.amountYuan}",
                       style: TextStyle(fontSize: 18, color: DSColors.black3),
                     ),
                   ],
@@ -185,12 +274,14 @@ class SettlementItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     DSText(
-                      data: "2021年03月22日 16:00:00",
+                      data:
+                          DateTime.fromMillisecondsSinceEpoch(info.createdTime)
+                              .format(format: "yyyy-MM-dd HH-mm-ss"),
                       style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
                     DSText(
-                      data: "待结算",
-                      style: TextStyle(fontSize: 12, color: DSColors.black3),
+                      data: info.statusName,
+                      style: TextStyle(fontSize: 12, color: DSColors.black9),
                     ),
                   ],
                 ),

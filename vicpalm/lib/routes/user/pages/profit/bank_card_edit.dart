@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 编辑银行卡
 @GetXRouteGetPage(name: UserPageKeys.editBankCard, binding: BankCardBinding)
 class BankCardEdit extends StatefulWidget {
@@ -47,7 +50,7 @@ class _BankCardEditState extends State<BankCardEdit> {
 
     if (Get.arguments != null) {
       cardId = Get.arguments.toString();
-      cardNo.text = controller.bankCard.bankCard;
+      cardNo.text = controller.bankCard.bankCard ?? "";
       id.text = controller.bankCard.idCard;
       name.text = controller.bankCard.name;
       phone.text = controller.bankCard.phone;
@@ -59,10 +62,7 @@ class _BankCardEditState extends State<BankCardEdit> {
   Widget build(BuildContext context) {
     return PageWidget(
         titleLabel: Get.arguments == null ? "添加银行卡" : "编辑银行卡",
-        appBarColor: DSColors.white,
-        leadingColor: DSColors.black,
         backgroundColor: DSColors.white,
-        titleStyle: TextStyle(color: DSColors.black),
         body: Container(
           padding: const EdgeInsets.only(left: 12),
           child: Column(
@@ -230,6 +230,7 @@ class _BankCardEditState extends State<BankCardEdit> {
         });
   }
 
+  /// 提交
   Future<void> submit() async {
     bool result = false;
     if (cardId == null) {
@@ -252,7 +253,7 @@ class _BankCardEditState extends State<BankCardEdit> {
       );
     }
     if (result) {
-      Get.back<dynamic>();
+      Get.back<dynamic>(result: true);
     }
   }
 }

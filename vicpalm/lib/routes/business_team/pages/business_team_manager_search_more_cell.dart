@@ -1,8 +1,11 @@
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_list_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
 class BusinessTeamManagerSearchMoreCell extends StatelessWidget {
-  const BusinessTeamManagerSearchMoreCell({Key? key}) : super(key: key);
+
+  final BusinessTeamPartnerListList model;
+  const BusinessTeamManagerSearchMoreCell({Key? key,required this.model}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +31,7 @@ class BusinessTeamManagerSearchMoreCell extends StatelessWidget {
               children: [
                 ClipRRect(
                     borderRadius: BorderRadius.circular(6.0), //弧度
-                    child: Image.network("https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
+                    child: Image.network(model!=null&&model.headimg!=null?model.headimg.toString():"https://img1.baidu.com/it/u=2135439807,148036555&fm=26&fmt=auto&gp=0.jpg",
                       scale: 1.0,
                       width: 40,
                       height: 40,
@@ -42,7 +45,7 @@ class BusinessTeamManagerSearchMoreCell extends StatelessWidget {
                       Expanded(child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          DSText(data: "张真人",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left),
+                          DSText(data: model!=null&&model.name!=null?model.name.toString():"张真人",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left),
                           // Row(children: [
                           //   Image.asset("assets/images/ic_launcher_ios.jpg",
                           //     scale: 1.0,
@@ -58,7 +61,7 @@ class BusinessTeamManagerSearchMoreCell extends StatelessWidget {
                       Expanded(child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Container(width: 75,child: DSText(data: "事业合伙人",style:TextStyle(color: Colors.blue,fontSize: 10),textAlign: TextAlign.left)),
+                          Container(width: 75,child: DSText(data: model!=null&&model.role!=null?(model.role==2?"商家":(model.role==1?"事业合伙人":"共享合伙人")):"",style:TextStyle(color: Colors.blue,fontSize: 10),textAlign: TextAlign.left)),
                           // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width: (MediaQuery.of(context).size.width-24-24-48-10-75)/2,child: DSText(data: "订单总数10000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
                           // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width:(MediaQuery.of(context).size.width-24-24-48-10-75)/2 ,child: DSText(data: "总销售额¥100000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right,maxLines: 1,overflow: TextOverflow.ellipsis))
                         ],
@@ -78,9 +81,9 @@ class BusinessTeamManagerSearchMoreCell extends StatelessWidget {
               child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-10)/3),width: (MediaQuery.of(context).size.width-24-24-10)/3,child: DSText(data: "旗下精英10000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
-                Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-10)/3),width: (MediaQuery.of(context).size.width-24-24-10)/3,child: DSText(data: "订单总数10000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
-                Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-10)/3),width:(MediaQuery.of(context).size.width-24-24-10)/3 ,child: DSText(data: "总销售额¥100000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis))
+                Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-10)/3),width: (MediaQuery.of(context).size.width-24-24-10)/3,child: DSText(data: "旗下精英"+(model!=null&&model.subNum!=null?model.subNum.toString():"0"),style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
+                Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-10)/3),width: (MediaQuery.of(context).size.width-24-24-10)/3,child: DSText(data: "订单总数"+(model!=null&&model.orderCount!=null?model.orderCount.toString():"0"),style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
+                Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-10)/3),width:(MediaQuery.of(context).size.width-24-24-10)/3 ,child: DSText(data: "总销售额¥"+(model!=null&&model.orderAmount!=null?(int.parse(model.orderAmount.toString())/100).toString():"0"),style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis))
               ],
           ),
             ),

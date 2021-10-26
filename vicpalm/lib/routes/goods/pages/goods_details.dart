@@ -15,6 +15,9 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
+// import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
@@ -25,6 +28,9 @@ import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 
 /// 商品详情
 @GetXRouteGetPage(name: GoodsPageKeys.goodsDetailsPage, binding: GoodsBinding)
@@ -77,7 +83,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     _goodsCode = Get.parameters["code"] == null ? "" : Get.parameters["code"]!;
     // _goodsCode = "1635727131463109155";
     // _goodsCode = "1635927104127109997";
-    _goodsCode = "1635727131426104653";
+    //_goodsCode = "1635727131426104653";
 
     if (_goodsCode.isEmpty) {
       DSToast.show(text: "错误的商品Code");
@@ -511,37 +517,43 @@ class _GoodsDetailsState extends State<GoodsDetails> {
         padding: const EdgeInsets.only(left: 12, right: 12),
         child: Column(
           children: [
-            Container(
-              height: 45,
-              decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_E5))),
-              child: Row(
-                children: [
-                  Expanded(
-                      child: DSText(
-                    data: "支付方式",
-                    style: TextStyle(fontSize: 14, color: DSColors.black),
-                  )),
-                  DSIcon(
-                    icon: DSIcons.wechat,
-                    color: DSColors.green,
-                    size: 20,
-                  ),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  DSText(
-                    data: "微信支付",
-                    style: TextStyle(fontSize: 14, color: DSColors.black),
-                  ),
-                  Icon(
-                    Icons.keyboard_arrow_right,
-                    size: 20,
-                    color: DSColors.black6,
-                  )
-                ],
-              ),
-            ),
+            // Container(
+            //   height: 45,
+            //   decoration: BoxDecoration(
+            //     border: Border(
+            //       bottom: BorderSide(
+            //         color: DSColors.color_E5,
+            //       ),
+            //     ),
+            //   ),
+            //   child: Row(
+            //     children: [
+            //       Expanded(
+            //           child: DSText(
+            //         data: "支付方式",
+            //         style: TextStyle(fontSize: 14, color: DSColors.black),
+            //       )),
+            //       DSIcon(
+            //         icon: DSIcons.wechat,
+            //         color: DSColors.green,
+            //         size: 20,
+            //       ),
+            //       const SizedBox(
+            //         width: 8,
+            //       ),
+            //       DSText(
+            //         data: "微信支付",
+            //         style: TextStyle(fontSize: 14, color: DSColors.black),
+            //       ),
+            //       Icon(
+            //         Icons.keyboard_arrow_right,
+            //         size: 20,
+            //         color: DSColors.black6,
+            //       )
+            //     ],
+            //   ),
+            // ),
+            const ThirdPartyPayPopups(), // 韦斌 修改日期: 2021.10.18 17:32
             getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
                 DSColors.black9, 14, 14),
             getKeyValue(
@@ -612,6 +624,11 @@ class _GoodsDetailsState extends State<GoodsDetails> {
             ),
           ),
           DSTouchable(
+            onPress: () {
+              Get.put(PayController()).paySubmit(
+                selectType: "third",
+              );
+            },
             child: Container(
               width: 56,
               height: 24,

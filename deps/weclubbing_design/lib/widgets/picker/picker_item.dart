@@ -25,5 +25,5 @@ class DSPickerCascadeDataItem extends DSPickerDataItem {
   }) : super(name: name, value: value);
 
   /// 级联子集
-  final List<DSPickerCascadeDataItem>? children;
+  List<DSPickerCascadeDataItem>? children;
 }

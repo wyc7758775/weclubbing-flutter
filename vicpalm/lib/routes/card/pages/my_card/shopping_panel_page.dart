@@ -104,7 +104,7 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
                           ),
                         ),
                         const Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          padding: EdgeInsets.symmetric(horizontal: 8),
                           child: Text(
                             "进入店铺",
                             style: TextStyle(

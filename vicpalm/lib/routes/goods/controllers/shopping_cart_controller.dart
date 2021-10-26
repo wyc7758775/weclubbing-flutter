@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -79,10 +78,12 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   /// 初始化
   Future<void> init() async {
-    _count(await getCount());
+    Future.delayed(Duration.zero, () {
+      getCount().then((value) {
+        _count(value);
+      });
+    });
   }
-
-  ///初始化选择列表
 
   ///刷新购物车列表
   Future<void> shoppingCartDataList() async {
@@ -90,8 +91,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
     ///初始化购物车
     if (_userController.userInfo.id != '') {
-      cartList = await getShoppingCartList(_userController.userInfo.id!);
-      // await getShoppingCartList(_userController.userInfo.id!);
+      cartList = await getShoppingCartList();
     } else {
       DSToast.show(text: '请先登录');
     }
@@ -127,12 +127,8 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
         }
       }
     }
-    Logger().debug(ids);
-    if (_userController.userInfo.id != '') {
-      delShoppingCartList(_userController.userInfo.id!, ids);
-    } else {
-      DSToast.show(text: '用户ID为空，请先登录');
-    }
+    delShoppingCartList(ids);
+    shoppingCartDataList();
     init();
     return true;
   }
@@ -206,6 +202,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     final map = _dataList[index];
     final itemList = map['items']! as List<ShoppingCartItems>;
     itemList[i].num = number;
+    upShoppingCartNum(itemList[i].code ?? '', int.parse(number));
     _price(howMuch());
   }
 

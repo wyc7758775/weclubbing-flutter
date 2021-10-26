@@ -28,7 +28,7 @@ class TagTypeGoods extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      // mainAxisAlignment: MainAxisAlignment.start,
       children: [
         _buildGoodsTypeStyles(),
         const SizedBox(
@@ -107,7 +107,7 @@ class TagTypeGoods extends StatelessWidget {
     }
 
     return DSBadge(
-      content: titleName[goodsPay]!,
+      content: titleName[goodsPay] ?? '',
       textStyle: TextStyle(color: fontColor),
       color: bgColor,
     );

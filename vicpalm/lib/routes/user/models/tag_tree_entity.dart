@@ -3,173 +3,173 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 ///标签树实体
 class TagTreeEntity with JsonConvert<TagTreeEntity> {
   ///
-  late String id;
+  String? id;
 
   ///
-  late String code;
+  String? code;
 
   ///
-  late int status;
+  int? status;
 
   ///
-  late String name;
+  String? name;
 
   ///
-  // late dynamic fullNames;
+  // dynamic? fullNames;
 
   ///
-  late int sort;
+  int? sort;
 
   ///
-  // late dynamic icon;
+  String? icon;
 
   ///
-  // late dynamic icons;
+  List<TagTreeSubsSubsIcons>? icons;
 
   ///
-  late int needAudited;
+  int? needAudited;
 
   ///
-  late int isDefault;
+  int? isDefault;
 
   ///
-  // late dynamic template;
+  // dynamic? template;
 
   ///
-  late int income;
+  int? income;
 
   ///
-  late int outcome;
+  int? outcome;
 
   ///
-  late List<TagTreeSubs> subs;
+  List<TagTreeSubs>? subs;
 
   ///
-  late int level;
+  int? level;
 }
 
 ///sub
 class TagTreeSubs with JsonConvert<TagTreeSubs> {
   ///
-  late String id;
+  String? id;
 
   ///
-  late String code;
+  String? code;
 
   ///
-  late int status;
+  int? status;
 
   ///
-  late String name;
+  String? name;
 
   ///
-  // late dynamic fullNames;
+  // dynamic? fullNames;
 
   ///
-  late int sort;
+  int? sort;
 
   ///
-  late String icon;
+  String? icon;
 
   ///
-  late List<TagTreeSubsIcons> icons;
+  List<TagTreeSubsIcons>? icons;
 
   ///
-  late int needAudited;
+  int? needAudited;
 
   ///
-  late int isDefault;
+  int? isDefault;
 
   ///
-  // late dynamic template;
+  // dynamic? template;
 
   ///
-  late int income;
+  int? income;
 
   ///
-  late int outcome;
+  int? outcome;
 
   ///
-  late List<TagTreeSubsSubs> subs;
+  List<TagTreeSubsSubs>? subs;
 
   ///
-  late int level;
+  int? level;
 }
 
 ///ICON
 class TagTreeSubsIcons with JsonConvert<TagTreeSubsIcons> {
   ///
-  late String id;
+  String? id;
 
   ///
-  late String taskTagId;
+  String? taskTagId;
 
   ///
-  late String url;
+  String? url;
 
   ///
-  late String type;
+  String? type;
 }
 
 ///
 class TagTreeSubsSubs with JsonConvert<TagTreeSubsSubs> {
   ///
-  late String id;
+  String? id;
 
   ///
-  late String code;
+  String? code;
 
   ///
-  late int status;
+  int? status;
 
   ///
-  late String name;
+  String? name;
 
   ///
-  // late dynamic fullNames;
+  // dynamic? fullNames;
 
   ///
-  late int sort;
+  int? sort;
 
   ///
-  late String icon;
+  String? icon;
 
   ///
-  late List<TagTreeSubsSubsIcons> icons;
+  List<TagTreeSubsSubsIcons>? icons;
 
   ///
-  late int needAudited;
+  int? needAudited;
 
   ///
-  late int isDefault;
+  int? isDefault;
 
   ///
-  // late dynamic template;
+  // dynamic? template;
 
   ///
-  late int income;
+  int? income;
 
   ///
-  late int outcome;
+  int? outcome;
 
   ///
-  // late dynamic subs;
+  // dynamic? subs;
 
   ///
-  late int level;
+  int? level;
 }
 
 ///ICON
 class TagTreeSubsSubsIcons with JsonConvert<TagTreeSubsSubsIcons> {
   ///
-  late String id;
+  String? id;
 
   ///
-  late String taskTagId;
+  String? taskTagId;
 
   ///
-  late String url;
+  String? url;
 
   ///
-  late String type;
+  String? type;
 }

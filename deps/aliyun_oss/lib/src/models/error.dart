@@ -6,9 +6,13 @@ import 'package:flutter/material.dart';
 class AliyunOssError {
   /// 构造
   const AliyunOssError({
+    this.uploadId,
     this.code = -1,
     this.description = 'UNKNOW',
   });
+
+  /// 上传id
+  final String? uploadId;
 
   /// 错误代码
   final int code;
@@ -22,6 +26,7 @@ class AliyunOssError {
       return const AliyunOssError();
     }
     return AliyunOssError(
+      uploadId: map['uploadId'] as String?,
       code: (map['code'] ?? -1) as int,
       description: (map['description'] ?? 'UNKNOW') as String,
     );
@@ -30,6 +35,7 @@ class AliyunOssError {
   /// 序列化为 [Map]
   Map<String, dynamic> toJson() {
     final data = <String, dynamic>{};
+    data['uploadId'] = uploadId;
     data['code'] = code;
     data['description'] = description;
     return data;
@@ -47,7 +53,7 @@ class AliyunOssError {
     }
     if (map!['error'] != null) {
       final _error =
-          AliyunOssError.fromJson(map['error'] as Map<String, dynamic>);
+      AliyunOssError.fromJson(map['error'] as Map<String, dynamic>);
       AliyunOssLog.v(_error.toString());
       throw _error;
     }

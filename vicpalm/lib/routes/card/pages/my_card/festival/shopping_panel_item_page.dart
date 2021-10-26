@@ -30,7 +30,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
       if (result["illustration"][0] != null) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(5),
-          child: Image.network(
+          child: DSImage.network(
             result["illustration"][0].toString(),
             width: 90,
             height: 90,

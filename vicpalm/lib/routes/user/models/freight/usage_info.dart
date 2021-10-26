@@ -1,0 +1,262 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
+
+///  运费模板使用详情
+class UsageInfo with JsonConvert<UsageInfo> {
+  dynamic? orderKey;
+  dynamic? orderSort;
+  String? condition;
+  dynamic? filterKey;
+  dynamic? filter;
+  dynamic? extend;
+  int? count;
+  @JSONField(name: "list")
+  List<UsageInfoList>? xList;
+  int? index;
+  int? limit;
+  int? page;
+  bool? firstDisable;
+  bool? prevDisable;
+  bool? nextDisable;
+  bool? lastDisable;
+  bool? jumpEnable;
+  bool? jumpDisable;
+  dynamic? searchValue;
+}
+
+class UsageInfoList with JsonConvert<UsageInfoList> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? storeCode;
+  UsageInfoListStore? store;
+  String? name;
+  String? description;
+  String? url;
+  String? fileJson;
+  int? price;
+  dynamic? unit;
+  int? stock;
+  int? numPerUser;
+  String? typeCode;
+  int? autoFinishTime;
+  int? returnAble;
+  int? autoDrawback;
+  dynamic? skuProperties;
+  dynamic? skuName;
+  int? delayHours;
+  List<UsageInfoListSkus>? skus;
+  int? startTime;
+  int? endTime;
+  String? sourceType;
+  int? hidden;
+  int? draft;
+  int? isDraftReaded;
+  List<dynamic>? variables;
+  String? tagCode;
+  String? tagName;
+  int? autoAgent;
+  int? agentNum;
+  int? onshelfNum;
+  bool? agented;
+  dynamic? currentAuditProductSub;
+  String? logistictempCode;
+  UsageInfoListOrderLogisticsTemple? orderLogisticsTemple;
+  int? agentUnreaded;
+  List<dynamic>? categoryCodes;
+  String? introduce;
+  int? isLockSku;
+  int? isLockInrewardBonus;
+  int? createdUserId;
+  String? createdUserName;
+  int? sellOut;
+  dynamic? travelEventType;
+  int? houseEventCount;
+  dynamic? estateProductInfo;
+  dynamic? autoPushEventParam;
+  dynamic? attach;
+  dynamic? extendInfo;
+  dynamic? sourceAgentList;
+  dynamic? attachSpec;
+  dynamic? attachSpecList;
+  String? sourceTypeEnum;
+  String? returnAbleEnum;
+  String? autoDrawbackEnum;
+  String? autoAgentEnum;
+  String? statusName;
+  String? typeCodeEnum;
+  String? sourceTypeName;
+  UsageInfoListFileJsonObj? fileJsonObj;
+  double? priceYuan;
+}
+
+class UsageInfoListStore with JsonConvert<UsageInfoListStore> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? userId;
+  String? checkInType;
+  int? checkInFee;
+  int? checkInST;
+  int? checkInET;
+  dynamic? channelType;
+  dynamic? reason;
+  dynamic? reasonUrl;
+  String? merchantType;
+  dynamic? merchantTypeAudit;
+  dynamic? merchantTypeAuditTime;
+  String? promoterId;
+  dynamic? promoterCT;
+  UsageInfoListStoreMerchantCity? merchantCity;
+  dynamic? merchantProvince;
+  dynamic? merchantArea;
+  String? merchantCityId;
+  String? name;
+  String? shortName;
+  String? phone;
+  int? hiddenPhone;
+  String? addr;
+  String? bg;
+  List<String>? bgUrls;
+  dynamic? openingTime;
+  double? lng;
+  double? lat;
+  dynamic? intro;
+  String? userName;
+  String? userNickname;
+  String? userPhone;
+  int? hot;
+  String? userHeadimg;
+  int? hotRankLocal;
+  int? hotRankProvince;
+  int? hotRankCountry;
+  String? tagCode;
+  String? tagName;
+  String? tagNameBig;
+  int? tagRankLocal;
+  int? tagRankProvince;
+  int? tagRankCountry;
+  int? hidden;
+  double? distance;
+  String? tagCodeBig;
+  int? lookEachOther;
+  int? isFavorites;
+  dynamic? favoritesUserId;
+  int? nature;
+  String? incharge;
+  String? inchargePhone;
+  String? headimg;
+  dynamic? docs;
+  dynamic? albumBg;
+  int? certified;
+  dynamic? template;
+  dynamic? templates;
+  int? offlinePayment;
+  int? trial;
+  dynamic? trialET;
+  int? trialMerchant;
+  int? trialChannel;
+  int? trialUltimate;
+  int? trialDemotionMerchant;
+  int? trialDemotionChannel;
+  dynamic? isLive;
+  dynamic? recordingUrl;
+  String? liveDesc;
+  int? cardNum;
+  dynamic? amapGeo;
+  bool? eventNews;
+  dynamic? vr;
+  dynamic? userCode;
+  String? statusName;
+  String? natureName;
+  String? hiddenPhoneSrc;
+  int? official;
+  int? ultimate;
+  int? merchantTypeStatus;
+  int? channelET;
+  int? ultimateET;
+  int? channel;
+}
+
+class UsageInfoListStoreMerchantCity
+    with JsonConvert<UsageInfoListStoreMerchantCity> {
+  String? id;
+  String? code;
+  dynamic? pcode;
+  String? name;
+  String? cityCode;
+  int? agentUserId;
+  String? agentUserName;
+  int? sort;
+  double? lng;
+  double? lat;
+  int? tid;
+  String? orderCode;
+  String? pcodeStr;
+}
+
+class UsageInfoListSkus with JsonConvert<UsageInfoListSkus> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? productCode;
+  String? name;
+  int? price;
+  int? suggestedPrice;
+  int? damagePrice;
+  int? stock;
+  String? url;
+  String? properties;
+  dynamic? productSpecs;
+  int? weight;
+  dynamic? newsInfo;
+  dynamic? storeCode;
+  dynamic? newsId;
+  int? sharePartnerBonus;
+  int? causePartnerBonus;
+  int? retailPrice;
+  String? priceYuan;
+  String? damagePriceYuan;
+  String? suggestedPriceYuan;
+}
+
+class UsageInfoListOrderLogisticsTemple
+    with JsonConvert<UsageInfoListOrderLogisticsTemple> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? name;
+  String? storeCode;
+  String? sourceAddress;
+  String? sourceProvinceCode;
+  String? sourceCityCode;
+  String? sourceAreaCode;
+  String? sourceProvinceName;
+  String? sourceCityName;
+  String? sourceAreaName;
+  String? sourceAllAddress;
+  String? createdUserId;
+  String? createdUserName;
+  dynamic? modifiedUserId;
+  dynamic? modifiedUserName;
+  dynamic? productCode;
+  int? chargeType;
+  dynamic? freeShippAreaList;
+  dynamic? payAreaList;
+  dynamic? notlogisticAreaList;
+  dynamic? chargerDetailList;
+  int? isAllFreeShipp;
+}
+
+class UsageInfoListFileJsonObj with JsonConvert<UsageInfoListFileJsonObj> {
+  List<String>? illustration;
+  List<String>? longPicture;
+}

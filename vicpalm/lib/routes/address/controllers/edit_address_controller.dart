@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_contro
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/widgets/picker/picker.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 ///编辑地址控制器
@@ -17,8 +18,7 @@ class EditAddressController extends GetxController with AddressService {
   final _userController = UserController();
 
   /// 编辑地址
-  final _customerAddress =
-      CustomerAddress('', 0, '', '', '', '', '', '', '', '', '', '', 0, '').obs;
+  final _customerAddress = CustomerAddress().obs;
 
   ///取值
   CustomerAddress get customerAddress => _customerAddress.value;
@@ -26,6 +26,7 @@ class EditAddressController extends GetxController with AddressService {
   ///赋值
   set customerAddress(CustomerAddress value) {
     _customerAddress(value);
+    _customerAddress.refresh();
   }
 
   ///switch values
@@ -37,6 +38,31 @@ class EditAddressController extends GetxController with AddressService {
   ///赋值
   set switchValues(bool val) {
     _switchValues(val);
+  }
+
+  /// 城市选择器数据
+  final _cityData = <DSPickerCascadeDataItem>[].obs;
+
+  ///
+  List<DSPickerCascadeDataItem> get cityData => _cityData;
+
+  ///
+  set cityData(List<DSPickerCascadeDataItem> data) {
+    _cityData.addAll(data);
+  }
+
+  ///  初始化
+  @override
+  void onInit() {
+    // TODO: implement onInit
+    super.onInit();
+    initData();
+  }
+
+  /// 初始化城市列表
+  Future<void> initData() async {
+    //获取城市级联列表
+    cityData = await getCityChildren();
   }
 
   ///修改是否默认
@@ -51,30 +77,9 @@ class EditAddressController extends GetxController with AddressService {
     }
   }
 
-  ///保存地址
+  ///  保存地址、编辑地址
   Future<void> saveAdder() async {
-    //地址写死广西南宁市宾阳县
-    customerAddress.provinceName = '广西';
-    customerAddress.provinceCode = '01020';
-    customerAddress.cityName = '南宁市';
-    customerAddress.cityCode = '01020001';
-    customerAddress.areaName = '宾阳县';
-    customerAddress.areaCode = '01020001013';
-
-    // print(customerAddress.isDefault!.toString() +
-    //     customerAddress.areaCode! +
-    //     customerAddress.areaName! +
-    //     customerAddress.cityCode! +
-    //     customerAddress.cityName! +
-    //     customerAddress.provinceCode! +
-    //     customerAddress.provinceName! +
-    //     customerAddress.phone! +
-    //     customerAddress.address! +
-    //     customerAddress.linkman! +
-    //     _userController.userInfo.id!.toString());
-
-    if (customerAddress.isDefault != null &&
-        customerAddress.areaCode != '' &&
+    if (customerAddress.areaCode != '' &&
         customerAddress.areaName != '' &&
         customerAddress.cityCode != '' &&
         customerAddress.cityName != '' &&
@@ -82,43 +87,16 @@ class EditAddressController extends GetxController with AddressService {
         customerAddress.provinceName != '' &&
         customerAddress.phone != '' &&
         customerAddress.address != '' &&
-        customerAddress.linkman != '' &&
-        _userController.userInfo.id != '') {
-      final b = await addCustomerAddress(
-          _userController.userInfo.id!, customerAddress);
-      if (b) {
-        DSToast.show(text: '添加成功');
+        customerAddress.linkman != '') {
+      var _result = await addCustomerAddress(customerAddress: customerAddress);
+      DSToast.show(text: _result.message);
+      if (_result.result) {
+        //刷新地址列表并返回
         Get.back<dynamic>();
+        _addressController.refreshAddress();
       }
-    }
-  }
-
-  ///编辑
-  Future<void> editAddress() async {
-    //地址写死广西南宁市宾阳县
-    customerAddress.provinceName = '广西';
-    customerAddress.provinceCode = '01020';
-    customerAddress.cityName = '南宁市';
-    customerAddress.cityCode = '01020001';
-    customerAddress.areaName = '宾阳县';
-    customerAddress.areaCode = '01020001013';
-    if (customerAddress.isDefault != null &&
-        customerAddress.areaCode != '' &&
-        customerAddress.areaName != '' &&
-        customerAddress.cityCode != '' &&
-        customerAddress.cityName != '' &&
-        customerAddress.provinceCode != '' &&
-        customerAddress.provinceName != '' &&
-        customerAddress.phone != '' &&
-        customerAddress.address != '' &&
-        customerAddress.linkman != '' &&
-        _userController.userInfo.id != '') {
-      final b = await editCustomerAddress(
-          _userController.userInfo.id!, customerAddress);
-      if (b) {
-        DSToast.show(text: '编辑成功');
-        Get.back<dynamic>();
-      }
+    } else {
+      DSToast.show(text: '请将内容填写完整');
     }
   }
 
@@ -126,8 +104,7 @@ class EditAddressController extends GetxController with AddressService {
   Future<void> deleteAddress() async {
     if (_customerAddress.value.id != null &&
         _userController.userInfo.id != null) {
-      delCustomerAddress(
-          _userController.userInfo.id!, _customerAddress.value.id!);
+      delCustomerAddress(id: _customerAddress.value.id!);
       //刷新地址列表
       _addressController.refreshAddress();
       DSToast.show(text: '删除成功');

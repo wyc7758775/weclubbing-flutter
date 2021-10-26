@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/8/18 15:05
 /// 说明: 委托收款授权书
 @GetXRouteGetPage(
@@ -22,13 +24,6 @@ class _PowerAttorneyPageState extends State<PowerAttorneyPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "委托收款授权书",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: Column(
         children: [
           Expanded(

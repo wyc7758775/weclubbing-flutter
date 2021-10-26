@@ -1,19 +1,25 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_details_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_source_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_details_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsSourceGuide, binding: GoodsSourceDetailsBinding)
 
 ///货源广场引导页
 class GoodsSourceGuide extends GetView<GoodsSourceDetailsController> {
+  ///
+  const GoodsSourceGuide({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
@@ -30,7 +36,7 @@ class GoodsSourceGuide extends GetView<GoodsSourceDetailsController> {
                 bottom: 10,
                 child: DSTouchable(
                   onPress: () {
-                    Logger().debug('路由跳转学习园地');
+                    Get.toNamed<dynamic>(UserPageKeys.learningFieldPage);
                   },
                   child: Image.asset(
                       'assets/images/ground/plaza_example_btn@2x.png'),

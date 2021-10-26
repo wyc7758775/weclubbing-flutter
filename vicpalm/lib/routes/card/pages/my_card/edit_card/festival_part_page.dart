@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/festival_part_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
@@ -20,6 +21,9 @@ class FestivalPartPage extends StatefulWidget {
 class _FestivalPartPageState extends State<FestivalPartPage> {
   /// 控制器
   final _festivalPartController = Get.put(FestivalPartController());
+
+  /// 直播设置控制器
+  final _editCardController = Get.find<EditCardController>();
 
   /// 个性签名
   Widget signatureView() {
@@ -43,11 +47,11 @@ class _FestivalPartPageState extends State<FestivalPartPage> {
                 child: DSField(
                   hint: "请输入个性签名...",
                   type: DSFieldType.area,
-                  maxLength: 24,
+                  maxLength: 40,
                   showMax: true,
-                  value: _festivalPartController.signature,
+                  value: _editCardController.signature,
                   change: (value) {
-                    _festivalPartController.signature = value;
+                    _editCardController.signature = value;
                   },
                 ),
               )),
@@ -82,9 +86,9 @@ class _FestivalPartPageState extends State<FestivalPartPage> {
                 type: DSFieldType.area,
                 maxLength: 40,
                 showMax: true,
-                value: _festivalPartController.bless,
+                value: _editCardController.blessing,
                 change: (value) {
-                  _festivalPartController.bless = value;
+                  _editCardController.blessing = value;
                 },
               ),
             ),

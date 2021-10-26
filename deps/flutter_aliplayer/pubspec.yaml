@@ -1,0 +1,23 @@
+---
+author: Alibaba
+dependencies:
+  flutter:
+    sdk: flutter
+description: Aliyun Player With Flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+environment:
+  flutter: '>=1.20.0'
+  sdk: '>=2.12.0 <3.0.0'
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.alibaba.fplayer.flutter_aliplayer
+        pluginClass: FlutterAliplayerPlugin
+      ios:
+        pluginClass: FlutterAliplayerPlugin
+homepage: https://www.aliyun.com/?spm=a2c4g.11186623.J_8058803260.1.5bf377a98Mc6oC
+name: flutter_aliplayer
+version: 5.4.0

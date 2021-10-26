@@ -1,10 +1,7 @@
-import 'package:json_annotation/json_annotation.dart';
-
-part 'customer_address.g.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
 ///客户地址实体类
-@JsonSerializable()
-class CustomerAddress extends Object {
+class CustomerAddress with JsonConvert<CustomerAddress> {
   ///id
   String? id;
 
@@ -42,33 +39,8 @@ class CustomerAddress extends Object {
   String? linkman;
 
   ///是默认值
-  int? isDefault;
+  int? isDefault=0;
 
   ///默认值枚举
   String? isDefaultEnum;
-
-  ///构造
-  CustomerAddress(
-    this.id,
-    this.status,
-    this.userCode,
-    this.address,
-    this.provinceName,
-    this.provinceCode,
-    this.cityName,
-    this.cityCode,
-    this.areaName,
-    this.areaCode,
-    this.phone,
-    this.linkman,
-    this.isDefault,
-    this.isDefaultEnum,
-  );
-
-  ///序列化
-  factory CustomerAddress.fromJson(Map<String, dynamic> srcJson) =>
-      _$CustomerAddressFromJson(srcJson);
-
-  ///序列化
-  Map<String, dynamic> toJson() => _$CustomerAddressToJson(this);
 }

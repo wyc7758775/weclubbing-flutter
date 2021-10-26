@@ -2,15 +2,14 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 
 class CardDetailsResponseEntity with JsonConvert<CardDetailsResponseEntity> {
   /// 名片详情
-  GetOtherCardInfoResponseData? cardDetails;
+  CardInfoResponseData? cardDetails;
 
   /// 获取前10名浏览数据
   List<GetBrowseByClerkIdResponseData>? browseRecord;
 }
 
 /// 名片详情
-class GetOtherCardInfoResponseData
-    with JsonConvert<GetOtherCardInfoResponseData> {
+class CardInfoResponseData with JsonConvert<CardInfoResponseData> {
   String? id;
   int? createdTime;
   int? modifiedTime;
@@ -21,9 +20,9 @@ class GetOtherCardInfoResponseData
   String? company;
   String? companyShort;
   String? phone;
-  dynamic? email;
+  String? email;
   String? addr;
-  dynamic? sex;
+  String? sex;
   String? headimg;
   String? merchantName;
   String? merchantAddr;
@@ -32,13 +31,13 @@ class GetOtherCardInfoResponseData
   String? merchantHeadimg;
   int? merchantCertified;
   String? position;
-  dynamic? qq;
+  String? qq;
   String? wx;
   String? merchantShortName;
   int? hot;
   int? shares;
   String? tagCode;
-  dynamic? tagName;
+  String? tagName;
   String? merchantStatus;
   int? role;
   dynamic? parentUserId;
@@ -50,7 +49,9 @@ class GetOtherCardInfoResponseData
   dynamic? parentName;
   dynamic? clerkRead;
   String? videoUrl;
-  dynamic? voiceUrl;
+
+  /// 语音介绍
+  String? voiceUrl;
   String? albumUrl;
   List<String>? albumUrlList;
 
@@ -58,13 +59,13 @@ class GetOtherCardInfoResponseData
   String? signature;
   String? styleId;
   String? styleType;
-  dynamic? pendantUrl;
+  String? pendantUrl;
   String? bgskinUrl;
-  dynamic? clerkskinUrl;
+  String? clerkskinUrl;
   String? boxUrl;
   String? imgUrl;
-  dynamic? bgmUrl;
-  dynamic? videoDesc;
+  String? bgmUrl;
+  String? videoDesc;
   String? live;
   String? liveId;
   String? isPrivate;
@@ -83,6 +84,9 @@ class GetOtherCardInfoResponseData
   dynamic? entryTime;
   int? branchCount;
   String? mainMerchantCode;
+  String? clerkSourceType;
+  String? voiceLength;
+  String? blessing;
   dynamic? oldDeptkey;
   dynamic? oldDeptValue;
   dynamic? oldWorkStateKey;

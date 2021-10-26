@@ -21,6 +21,9 @@ class UserPageKeys {
   /// 浏览记录
   static const String browseRecordsPage = "/browseRecordsPage";
 
+  /// 学习园地
+  static const String learningFieldPage = "/learningFieldPage";
+
   /// create by 韦斌 on 2021/8/16 17:16
   /// 说明: 我的推广
   static const String promotePage = "/promotePage";
@@ -28,10 +31,6 @@ class UserPageKeys {
   /// create by 韦斌 on 2021/8/16 17:20
   /// 说明: 优惠券
   static const String couponPage = "/couponPage";
-
-  /// create by 韦斌 on 2021/8/17 16:47
-  /// 说明: 推广说明
-  static const String promotionDescriptionPage = "/promotionDescriptionPage";
 
   /// create by 韦斌 on 2021/8/17 17:05
   /// 说明: 资质认证
@@ -49,16 +48,32 @@ class UserPageKeys {
   /// 说明: 企业银行卡
   static const String corporateBankCardPage = "/corporateBankCardPage";
 
-  /// create by 韦斌 on 2021/8/20 16:08
-  /// 说明: 金额问题
-  static const String amountQuestionPage = "/amountQuestionPage";
-
   /// create by 韦斌 on 2021/8/20 16:51
   /// 说明: 奖励金
   static const String bonusPage = "/bonusPage";
 
+  /// create by 韦斌 on 2021/9/6 14:50
+  /// 说明: 过期企业管理
+  static const String promoterOverduePage = "/promoterOverduePage";
+
+  /// create by 韦斌 on 2021/9/6 14:55
+  /// 说明: 代理团队
+  static const String promoterTeamPage = "/promoterTeamPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
+
+  ///  运费模板
+  static const String freightTemplatePage = "/freightTemplatePage";
+
+  /// 运费模板编辑页
+  static const String editTemplatePage = "/editTemplatePage";
+
+  ///运费模板使用情况
+  static const String freightUsage = "/freightUsage";
+
+  /// 运费模板编辑页
+  static const String freightInfo = "/freightInfo";
 
   /// 收支记录
   static const String incomeExpensesRecords = "/incomeExpensesRecords";
@@ -88,9 +103,9 @@ class UserPageKeys {
   static const String editBankCard = "/editBankCard";
 
   /// 未审核金额/未到账金额
-
   static const String unExamine = "/unExamineAmount";
 
+  /// 未审核/未到账
   static const String unExamineUnArrival = "/unExamineUnArrivalAmount";
 
   /// 重置支付密码
@@ -98,4 +113,41 @@ class UserPageKeys {
 
   /// 金额问题
   static const String amountProblem = "/amountProblem";
+
+  /// 提现详情
+  static const String settlementWithdrawalDetails =
+      "/SettlementWithdrawalDetails";
+
+  /// 实人认证结果
+  static const String idConfirmResult = "/idConfirmResult";
+
+  /// 提现结果
+  static const String withdrawalResult = "/withdrawalResult";
+
+  /// 版本更新
+  static const String versionUpdate = "/versionUpdate";
+
+  /// 优惠券列表
+  static const String couponList = "/couponList";
+
+  /// 发布动态
+  static const String merchantNewsEdit = "/merchantNewsEdit";
+
+  /// 动态分类编辑
+  static const String merchantNewsType = "/merchantNewsType";
+
+  /// 企业动态展示
+  static const String merchantNewsList = "/merchantNewsList";
+
+  /// 发布动态选择商品
+  static const String chooseGoodsPage = "/chooseGoodsPage";
+
+  ///  企业排名
+  static const String corporateRankings = "/corporateRankings";
+
+  ///  成为推广人
+  static const String promoter = "/promoter";
+
+  ///企业视频列表
+  static const String enterpriseVideoList = "/enterpriseVideoList";
 }

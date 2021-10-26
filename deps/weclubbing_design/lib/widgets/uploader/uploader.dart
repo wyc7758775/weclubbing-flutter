@@ -1,206 +1,256 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/widgets/loading/loading.dart';
+import 'package:weclubbing_design/theme/theme_2.dart';
 
-/// 类型
-enum DSUploaderType {
-  /// 上传中
-  uploading,
+import '../grid/grid.dart';
+import '../icon/icon.dart';
+import '../image/image.dart';
+import '../loading/loading.dart';
+import '../text/text.dart';
+import '../touchable/touchable.dart';
 
-  /// 上传失败
-  failed,
+part 'uploader_props.dart';
 
-  /// 上传成功_显示图片
-  image,
+part 'uploader_types.dart';
 
-  /// 上传成功_显示视频
-  video,
-}
+part 'uploader_theme.dart';
+
+/// 回调
+typedef DSUploaderCallback = void Function(DSUploaderItem item, int index);
 
 /// Uploader 文件上传
 class DSUploader extends StatelessWidget {
   ///
-  DSUploader({
-    this.size = 80,
-    this.type,
-    this.schedule,
-    required this.bgImage,
-    this.onDelete,
-    this.onTap,
+  const DSUploader({
     Key? key,
+    required this.props,
   }) : super(key: key);
 
-  /// 尺寸
-  double? size;
-
-  /// 类型
-  DSUploaderType? type;
-
-  /// 进度
-  String? schedule;
-
-  /// 背景图
-  String bgImage;
-
-  /// 删除
-  Function? onDelete;
-
-  /// 点击事件
-  Function? onTap;
-
-  /// 视频上传成功图标
-  Widget videoUploadSuccessIcon() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.5),
-            borderRadius: BorderRadius.circular(32),
-          ),
-          child: const Icon(
-            Icons.play_arrow_rounded,
-            size: 32,
-            color: Color(0xFF27292B),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// 预处理
-  Widget uploadingAndFailedView({DSUploaderType? types}) {
-    Widget item = Container();
-
-    if (types != null) {
-      switch (types) {
-        case DSUploaderType.uploading:
-          item = const DSLoadingTheme(
-            data: DSLoadingThemeData(
-              loadingSize: 22,
-              loadingColor: Colors.white,
-            ),
-            child: DSLoading(
-              type: DSLoadingType.circular,
-            ),
-          );
-          break;
-        case DSUploaderType.failed:
-          item = const Icon(
-            Icons.error_outline,
-            size: 30,
-            color: Colors.white,
-          );
-          break;
-        case DSUploaderType.image:
-          // TODO: Handle this case.
-          break;
-        case DSUploaderType.video:
-          // TODO: Handle this case.
-          break;
-      }
-    }
-
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [item],
-        ),
-        const SizedBox(
-          height: 7,
-        ),
-        Text(
-          types == DSUploaderType.failed
-              ? "上传失败"
-              : types == DSUploaderType.uploading
-                  ? schedule ?? ""
-                  : "",
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// 处理显示视图
-  Widget handleView() {
-    switch (type) {
-      case DSUploaderType.uploading:
-        return uploadingAndFailedView(types: type);
-      case DSUploaderType.failed:
-        return uploadingAndFailedView(types: type);
-      case DSUploaderType.video:
-        return videoUploadSuccessIcon();
-      default:
-        return Container();
-    }
-  }
+  /// 参数
+  final DSUploaderProps props;
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        ClipRRect(
-          borderRadius: const BorderRadius.all(
-            Radius.circular(12),
-          ),
-          child: Image.network(
-            bgImage,
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-          ),
-        ),
-        GestureDetector(
-          onTap: () {
-            if (onTap != null) {
-              onTap!();
-            }
-          },
-          child: Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: type == DSUploaderType.uploading ||
-                      type == DSUploaderType.failed
-                  ? Colors.black.withOpacity(.5)
-                  : null,
+    final _themeData = DSTheme.of(context);
+    final _uploaderThemeData = DSUploaderTheme.of(context);
+
+    final List<Widget> children = [];
+    final length = props.value.length;
+    for (var index = 0; index < length; index += 1) {
+      children.add(_renderItem(
+        context,
+        _themeData,
+        _uploaderThemeData,
+        props.value[index],
+        index,
+      ));
+    }
+    if (props.showUpload &&
+        (length < props.maxCount || props.showUploadWhenMaxCount)) {
+      children.add(_renderUploadItem(_themeData, _uploaderThemeData));
+    }
+    return DSGridTheme.merge(
+      data: DSGridThemeData(
+        itemContentPadding: EdgeInsets.zero,
+        itemContentBackgroundColor: _uploaderThemeData.uploaderBackgroundColor,
+      ).merge(props.gridThemeData),
+      child: DSGrid(
+        columnNum: props.columnNum,
+        iconSize: props.iconSize,
+        gutter: props.gutter,
+        border: props.border,
+        center: props.center,
+        square: props.square,
+        clickable: props.clickable,
+        scrollable: props.scrollable,
+        showScrollBar: props.showScrollBar,
+        scrollableLineNum: props.scrollableLineNum,
+        contentDirection: props.contentDirection,
+        children: children,
+      ),
+    );
+  }
+
+  Widget _renderItem(
+    BuildContext context,
+    DSThemeData themeData,
+    DSUploaderThemeData uploaderThemeData,
+    DSUploaderItem item,
+    int index,
+  ) {
+    final _textThemeData = themeData.textThemeData;
+    final _textStyle = (_textThemeData.body ?? const TextStyle()).copyWith(
+      fontSize: uploaderThemeData.uploaderMaskTextFontSize,
+      color: uploaderThemeData.uploaderMaskTextColor,
+    );
+    return DSGridItem(
+      clipBehavior: Clip.hardEdge,
+      decoration:
+          BoxDecoration(borderRadius: uploaderThemeData.uploaderBorderRadius),
+      onPress: () => _handlePreview(item, index),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          if (item.isImage || item.isVideo)
+            if (item.data != null)
+              DSImage.memory(
+                item.data!,
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+              )
+            else if (item.path != null)
+              DSImage.file(
+                File(item.path!),
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+              )
+            else if (item.url != null)
+              DSImage.network(
+                item.url!,
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+              ),
+          if (item.status != DSUploaderStatus.successed)
+            Container(
+              alignment: Alignment.center,
+              width: double.infinity,
+              height: double.infinity,
+              color: uploaderThemeData.uploaderMaskBackgroundColor,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (item.status == DSUploaderStatus.uploading)
+                    DSLoading(
+                      value: item.progress,
+                      type: DSLoadingType.circular,
+                      size: uploaderThemeData.uploaderLoadingIconSize,
+                      color: uploaderThemeData.uploaderLoadingIconColor,
+                      circularBackgroundColor: Colors.transparent,
+                    )
+                  else
+                    DSIcon(
+                      touchableThemeData:
+                          const DSTouchableThemeData(style: ButtonStyle()),
+                      icon: DSIcons.infoO,
+                      size: uploaderThemeData.uploaderMaskIconSize,
+                      color: uploaderThemeData.uploaderMaskIconColor,
+                    ),
+                  if (item.message != null) ...[
+                    const SizedBox(height: 4),
+                    DSText(data: item.message, style: _textStyle),
+                  ],
+                ],
+              ),
             ),
-            child: handleView(),
-          ),
-        ),
-        Positioned(
-          right: 0,
-          child: GestureDetector(
-            onTap: () {
-              if (onDelete != null) {
-                onDelete!();
-              }
-            },
-            child: Container(
+          if (item.status == DSUploaderStatus.successed &&
+              (item.isAudio || item.isVideo))
+            Container(
+              alignment: Alignment.center,
+              width: double.infinity,
+              height: double.infinity,
+              color: uploaderThemeData.uploaderMaskBackgroundColor,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  DSIcon(
+                    touchableThemeData:
+                        const DSTouchableThemeData(style: ButtonStyle()),
+                    icon: DSIcons.playCircle,
+                    size: (uploaderThemeData.uploaderMaskIconSize ?? 0) * 1.5,
+                    color: uploaderThemeData.uploaderMaskIconColor,
+                  ),
+                ],
+              ),
+            ),
+          if (props.deletable &&
+              (item.status != DSUploaderStatus.uploading ||
+                  (item.status == DSUploaderStatus.uploading &&
+                      props.showDeleteWhenUploading)))
+            Positioned(
+              top: 0,
+              right: 0,
               width: 24,
               height: 24,
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(.8),
-                borderRadius: const BorderRadius.only(
-                  topRight: Radius.circular(12),
-                  bottomLeft: Radius.circular(12),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: uploaderThemeData.uploaderDeleteBackgroundColor,
+                  borderRadius: uploaderThemeData.uploaderDeleteBorderRadius,
+                ),
+                child: DSIcon(
+                  touchableThemeData:
+                      const DSTouchableThemeData(style: ButtonStyle()),
+                  icon: DSIcons.cross,
+                  size: uploaderThemeData.uploaderDeleteIconSize,
+                  color: uploaderThemeData.uploaderDeleteIconColor,
+                  onPress: () => _handleDelete(item, index),
                 ),
               ),
-              child: const Icon(
-                Icons.close,
-                color: Colors.white,
-              ),
             ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
+  }
+
+  DSGridItem _renderUploadItem(
+      DSThemeData themeData, DSUploaderThemeData uploaderThemeData) {
+    final _textThemeData = themeData.textThemeData;
+    final _textStyle = (_textThemeData.body ?? const TextStyle()).copyWith(
+      fontSize: uploaderThemeData.uploaderTextFontSize,
+      color: uploaderThemeData.uploaderTextColor,
+    );
+    return DSGridItem(
+      clipBehavior: Clip.hardEdge,
+      decoration: BoxDecoration(
+        borderRadius: uploaderThemeData.uploaderBorderRadius,
+        color: uploaderThemeData.uploaderUploadActiveBackgroundColor,
+      ),
+      onPress: props.disabled ? null : _handleChoice,
+      child: props.uploadWidget != null
+          ? props.uploadWidget!
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (props.uploadIconWidget != null)
+                  props.uploadIconWidget!
+                else
+                  DSIcon(
+                    icon: props.uploadIcon,
+                    size: uploaderThemeData.uploaderIconSize,
+                    color: uploaderThemeData.uploaderIconColor,
+                  ),
+                if (props.uploadTextWidget != null)
+                  props.uploadTextWidget!
+                else ...[
+                  const SizedBox(height: 4),
+                  DSText(data: props.uploadText, style: _textStyle),
+                ],
+              ],
+            ),
+    );
+  }
+
+  void _handleChoice() {
+    if (props.onChoice != null) {
+      props.onChoice!();
+    }
+  }
+
+  void _handlePreview(DSUploaderItem item, int index) {
+    if (props.onPreview != null) {
+      props.onPreview!(item, index);
+    }
+  }
+
+  void _handleDelete(DSUploaderItem item, int index) {
+    if (props.onDelete != null) {
+      props.onDelete!(item, index);
+    }
   }
 }

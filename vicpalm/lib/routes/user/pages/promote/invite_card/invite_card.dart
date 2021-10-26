@@ -1,9 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
+import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/select_pay_panel.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
 /// create by 韦斌 on 2021/8/19 15:02
 /// 说明: 邀请名片
@@ -53,7 +58,12 @@ class _InviteCardPageState extends State<InviteCardPage> {
         ],
       ),
       body: Column(
-        children: [],
+        children: [
+          // Container(color: Colors.blue, child: const MerchantMap()),
+          Center(
+            child: SelectPayPanel(),
+          ),
+        ],
       ),
     );
   }

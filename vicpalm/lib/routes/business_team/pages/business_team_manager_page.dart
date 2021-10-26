@@ -1,12 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_manager_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_manager_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/business_team_mamager_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/controller/subbranch_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -15,18 +17,23 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_manager_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.businessTeamManager,
     binding: BusinessTeamManagerBinding)
 class BusinessTeamManagerPage extends GetView<dynamic>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver,UserService {
   /// 设置控制器
   int pageIndex = 1;
   int into = 1;
   bool searchAction = false;
 
   final _subbranchController = SubbranchController();
+  /// 设置控制器
+  final _businessTeamManagerController = Get.find<BusinessTeamManagerController>();
   Map<String, dynamic> dic = Get.parameters;
   final searchStr = "".obs;
   final keyboardShow = false.obs;
@@ -74,8 +81,22 @@ class BusinessTeamManagerPage extends GetView<dynamic>
 
   void tapAction(int index, BuildContext context) {}
 
+
+  Future<void> getRegisterValidCaptcha(
+      // 手机号码
+      String phone,
+      // 获取验证码之前要校验返回的值 captcha
+      String captcha) async {
+
+
+      final cancel = DSToast.show(type: DSToastType.loading,duration:Duration(seconds: 3), text: '加载中');
+      await cancel();
+
+  }
   void getDataFromService() {
-    // _subbranchController.addData(searchStr.value);
+
+   getRegisterValidCaptcha("phone", "captcha");
+
 
     print("页面传值" + dic.toString());
     String merchantCode = "664726589724102245";
@@ -95,6 +116,20 @@ class BusinessTeamManagerPage extends GetView<dynamic>
         orderBy: "desc",
         orderValue: "amount",
         searchValue: searchStr.value.toString());
+
+
+_businessTeamManagerController.businseeTeamSaleAction(storeCode: "6");
+// _businessTeamManagerController.businseeTeamSaleAction(storeCode: userInfo.mainStoreCode.toString());
+
+
+
+_businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
+// _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: userInfo.mainStoreCode.toString());
+
+
+
+
+
   }
 
   /// 构建渲染
@@ -296,8 +331,7 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Obx((){return Text(
-                                _subbranchController
-                                    .searchSubbranchList.length.toString()+'人',
+                                _businessTeamManagerController.businessTeamPartnerListList.length.toString()+'人',
                                 style: TextStyle(color: Colors.grey, fontSize: 12),
                               );}),
                                 SizedBox(height: 5,),
@@ -329,7 +363,7 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                             bottomRight: Radius.circular(10)),
 
                       ),
-                      height: _subbranchController.searchSubbranchList.length*1.0>0?45:0,
+                      height: _businessTeamManagerController.businessTeamPartnerListList.length*1.0>0?45:0,
                       // color: Colors.white,
                       alignment: Alignment.center,
                       child: GestureDetector(
@@ -434,7 +468,11 @@ class BusinessTeamManagerPage extends GetView<dynamic>
         onTap: (){
           Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamPartnerDetailsPage);
         },
-        child: BusinessTeamManagerCell());
+        child:
+        Obx((){return
+          BusinessTeamManagerCell(model: _businessTeamManagerController.businessTeamPartnerListList[index],index: index,);
+        })
+        );
   }
 
   List<Widget> layoutItemList(BuildContext context) {
@@ -490,7 +528,7 @@ class BusinessTeamManagerPage extends GetView<dynamic>
               height: 30,
               alignment: Alignment.center,
               child: DSText(
-                  data: "0",
+                  data: i==0?(_businessTeamManagerController.businessTeamSaleEntity!=null&&_businessTeamManagerController.businessTeamSaleEntity.value.orderCount!=null?_businessTeamManagerController.businessTeamSaleEntity.value.orderCount.toString():"0"):(_businessTeamManagerController.businessTeamSaleEntity!=null&&_businessTeamManagerController.businessTeamSaleEntity.value.orderAmount!=null?(int.parse(_businessTeamManagerController.businessTeamSaleEntity.value.orderAmount.toString())/100).toString():"0"),
                   maxLines: 1,
                   style: TextStyle(color: Color(0xffffffff), fontSize: 20),
                   textAlign: TextAlign.left),
@@ -566,7 +604,12 @@ class BusinessTeamManagerPage extends GetView<dynamic>
           ],
         ),
       );
-      widgetList.add(c);
+
+      widgetList.add(GestureDetector(
+        child: c,
+        onTap: (){
+          Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.invitePosterPage);
+        },));
     }
     return widgetList;
   }

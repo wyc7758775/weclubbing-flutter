@@ -58,7 +58,8 @@ class DSIcon extends StatelessWidget {
     this.touchableThemeData,
     this.onPress,
     this.onLongPress,
-  })  : assert(size == null || size > 0),
+  })
+      : assert(size == null || size > 0),
         super(key: key);
 
   /// icon 源数据
@@ -103,7 +104,7 @@ class DSIcon extends StatelessWidget {
   /// 长按
   final VoidCallback? onLongPress;
 
-  double _getSize(BuildContext context) {
+  double? _getSize(BuildContext context) {
     if (size != null) {
       return size!;
     }
@@ -132,25 +133,26 @@ class DSIcon extends StatelessWidget {
         _size = iconThemeData.iconSize44;
         break;
     }
-    return _size ?? 16;
+    return _size;
   }
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     Widget _icon = const SizedBox.shrink();
+    final _theme = IconTheme.of(context);
+    final _color = color ?? _theme.color;
+    final _size = _getSize(context) ?? _theme.size;
 
     if (icon == null && iconUrl == null) {
       return _icon;
     }
 
-    final _size = _getSize(context);
-
     if (icon != null) {
       _icon = Icon(
         icon,
         size: _size,
-        color: color,
+        color: _color,
         semanticLabel: semanticLabel,
         textDirection: textDirection,
       );
@@ -158,11 +160,11 @@ class DSIcon extends StatelessWidget {
     if (iconUrl != null) {
       _icon = DSImageTheme.merge(
         data: imageThemeData,
-        child: DSImage(
+        child: DSImage.network(
           iconUrl!,
           width: _size,
           height: _size,
-          color: color,
+          color: _color,
           fit: BoxFit.scaleDown,
         ),
       );

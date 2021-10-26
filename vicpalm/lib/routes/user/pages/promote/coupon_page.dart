@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/coupon_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// create by 韦斌 on 2021/8/16 16:40
 /// 说明: 优惠券
 @GetXRouteGetPage(
@@ -28,13 +31,6 @@ class _CouponPageState extends State<CouponPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "优惠券",
-      leadingColor: Colors.black,
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(
-        color: DSColors.black,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
-      ),
       body: Container(),
     );
   }

@@ -20,6 +20,9 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_details_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsSourceDetails, binding: GoodsSourceDetailsBinding)
 
@@ -63,7 +66,9 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
 
     goodsCode = Get.parameters["code"].toString();
     controller.getGoodsSourceFromCacheByCode(goodsCode!, goods);
-    getData();
+    Future.delayed(Duration.zero, () async {
+      getData();
+    });
   }
 
   @override
@@ -881,17 +886,17 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
   }
 
   /// 货源代理
-  void sourceDelegate() {
-    controller.sourceDelegate(goodsCode!).then((value) {
+  void sourceDelegate() async {
+    if (await controller.sourceDelegate(goodsCode!)) {
       showDelegateSuccess();
-    });
+    }
   }
 
   /// 整店货源代理
-  void sourceDelegateAll() {
-    controller.sourceDelegateAll(goods.value.store?.code ?? "").then((value) {
+  void sourceDelegateAll() async {
+    if (await controller.sourceDelegateAll(goods.value.store?.code ?? "")) {
       showDelegateSuccess();
-    });
+    }
   }
 
   void showDelegateSuccess() {

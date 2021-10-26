@@ -1,4 +1,7 @@
 PODS:
+  - AliPlayerSDK_iOS (5.4.0):
+    - AliPlayerSDK_iOS/AliPlayerSDK (= 5.4.0)
+  - AliPlayerSDK_iOS/AliPlayerSDK (5.4.0)
   - aliyun_oss (0.0.1):
     - AliyunOSSiOS
     - Flutter
@@ -23,6 +26,9 @@ PODS:
   - connectivity (0.0.1):
     - Flutter
     - Reachability
+  - connectivity_plus (0.0.1):
+    - Flutter
+    - Reachability
   - device_info (0.0.1):
     - Flutter
   - fl_umeng (0.0.1):
@@ -30,11 +36,15 @@ PODS:
     - UMCCommon
     - UMDevice
   - Flutter (1.0.0)
+  - flutter_aliplayer (0.0.1):
+    - AliPlayerSDK_iOS (= 5.4.0)
+    - Flutter
+    - MJExtension
   - flutter_plugin_record (0.0.1):
     - Flutter
   - fluwx (0.0.1):
     - Flutter
-    - WechatOpenSDK (= 1.8.7.1)
+    - WechatOpenSDK_Fuck (~> 1.9.2)
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
@@ -48,6 +58,18 @@ PODS:
     - Flutter
   - integration_test (0.0.1):
     - Flutter
+  - kraken (0.6.3):
+    - Flutter
+  - libwebp (1.2.0):
+    - libwebp/demux (= 1.2.0)
+    - libwebp/mux (= 1.2.0)
+    - libwebp/webp (= 1.2.0)
+  - libwebp/demux (1.2.0):
+    - libwebp/webp
+  - libwebp/mux (1.2.0):
+    - libwebp/demux
+  - libwebp/webp (1.2.0)
+  - MJExtension (3.3.0)
   - MMKV (1.2.10):
     - MMKVCore (~> 1.2.10)
   - mmkv_plugin (1.2.12):
@@ -75,8 +97,6 @@ PODS:
     - Sentry (~> 7.1.3)
   - shared_preferences (0.0.1):
     - Flutter
-  - sign_in_with_apple (0.0.1):
-    - Flutter
   - sqflite (0.0.2):
     - Flutter
     - FMDB (>= 2.7.5)
@@ -89,11 +109,14 @@ PODS:
     - Flutter
   - video_player (0.0.1):
     - Flutter
+  - video_thumbnail (0.0.1):
+    - Flutter
+    - libwebp
   - wakelock (0.0.1):
     - Flutter
-  - webview_flutter (0.0.1):
+  - webview_flutter_wkwebview (0.0.1):
     - Flutter
-  - WechatOpenSDK (1.8.7.1)
+  - WechatOpenSDK_Fuck (1.9.2)
 
 DEPENDENCIES:
   - aliyun_oss (from `.symlinks/plugins/aliyun_oss/ios`)
@@ -105,15 +128,18 @@ DEPENDENCIES:
   - back_to_desktop (from `.symlinks/plugins/back_to_desktop/ios`)
   - camera (from `.symlinks/plugins/camera/ios`)
   - connectivity (from `.symlinks/plugins/connectivity/ios`)
+  - connectivity_plus (from `.symlinks/plugins/connectivity_plus/ios`)
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - fl_umeng (from `.symlinks/plugins/fl_umeng/ios`)
   - Flutter (from `Flutter`)
+  - flutter_aliplayer (from `.symlinks/plugins/flutter_aliplayer/ios`)
   - flutter_plugin_record (from `.symlinks/plugins/flutter_plugin_record/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
+  - kraken (from `.symlinks/plugins/kraken/ios`)
   - mmkv_plugin (from `.symlinks/plugins/mmkv_plugin/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
@@ -122,15 +148,16 @@ DEPENDENCIES:
   - photo_manager (from `.symlinks/plugins/photo_manager/ios`)
   - sentry_flutter (from `.symlinks/plugins/sentry_flutter/ios`)
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
-  - sign_in_with_apple (from `.symlinks/plugins/sign_in_with_apple/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
   - video_player (from `.symlinks/plugins/video_player/ios`)
+  - video_thumbnail (from `.symlinks/plugins/video_thumbnail/ios`)
   - wakelock (from `.symlinks/plugins/wakelock/ios`)
-  - webview_flutter (from `.symlinks/plugins/webview_flutter/ios`)
+  - webview_flutter_wkwebview (from `.symlinks/plugins/webview_flutter_wkwebview/ios`)
 
 SPEC REPOS:
   trunk:
+    - AliPlayerSDK_iOS
     - AliyunOSSiOS
     - AMap3DMap
     - AMapFoundation
@@ -138,6 +165,8 @@ SPEC REPOS:
     - AMapSearch
     - FMDB
     - HyphenateChat
+    - libwebp
+    - MJExtension
     - MMKV
     - MMKVCore
     - Reachability
@@ -145,7 +174,7 @@ SPEC REPOS:
     - UMAPM
     - UMCCommon
     - UMDevice
-    - WechatOpenSDK
+    - WechatOpenSDK_Fuck
 
 EXTERNAL SOURCES:
   aliyun_oss:
@@ -160,12 +189,16 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/camera/ios"
   connectivity:
     :path: ".symlinks/plugins/connectivity/ios"
+  connectivity_plus:
+    :path: ".symlinks/plugins/connectivity_plus/ios"
   device_info:
     :path: ".symlinks/plugins/device_info/ios"
   fl_umeng:
     :path: ".symlinks/plugins/fl_umeng/ios"
   Flutter:
     :path: Flutter
+  flutter_aliplayer:
+    :path: ".symlinks/plugins/flutter_aliplayer/ios"
   flutter_plugin_record:
     :path: ".symlinks/plugins/flutter_plugin_record/ios"
   fluwx:
@@ -178,6 +211,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/image_picker/ios"
   integration_test:
     :path: ".symlinks/plugins/integration_test/ios"
+  kraken:
+    :path: ".symlinks/plugins/kraken/ios"
   mmkv_plugin:
     :path: ".symlinks/plugins/mmkv_plugin/ios"
   package_info:
@@ -194,20 +229,21 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/sentry_flutter/ios"
   shared_preferences:
     :path: ".symlinks/plugins/shared_preferences/ios"
-  sign_in_with_apple:
-    :path: ".symlinks/plugins/sign_in_with_apple/ios"
   sqflite:
     :path: ".symlinks/plugins/sqflite/ios"
   url_launcher:
     :path: ".symlinks/plugins/url_launcher/ios"
   video_player:
     :path: ".symlinks/plugins/video_player/ios"
+  video_thumbnail:
+    :path: ".symlinks/plugins/video_thumbnail/ios"
   wakelock:
     :path: ".symlinks/plugins/wakelock/ios"
-  webview_flutter:
-    :path: ".symlinks/plugins/webview_flutter/ios"
+  webview_flutter_wkwebview:
+    :path: ".symlinks/plugins/webview_flutter_wkwebview/ios"
 
 SPEC CHECKSUMS:
+  AliPlayerSDK_iOS: adb99e9427d1ee5357053fe49b9c1dfe25af1ef8
   aliyun_oss: 9e0be307eea3f762b3261d7eeb6d73c01906201f
   AliyunOSSiOS: b8f1dfc229cd9abf68c8ee0cb245c2d66e00dd96
   AMap3DMap: 89b82eaad00f9246f59d2a6103eff18be5b9dd4f
@@ -219,40 +255,45 @@ SPEC CHECKSUMS:
   back_to_desktop: 2408d7568af37c6635d49c2d278bde4bebe5bcd5
   camera: 3164201dc344383e62282964016528c4f5a9ad50
   connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
+  connectivity_plus: 5f0eb61093bec56935f21a1699dd2758bc895587
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   fl_umeng: 7aff15240546f4c7425aea9bc2c8edee8be5544d
-  Flutter: 434fef37c0980e73bb6479ef766c45957d4b510c
+  Flutter: 50d75fe2f02b26cc09d224853bb45737f8b3214a
+  flutter_aliplayer: ceb07021f2af6498550bd2726d1e1bfeda36627a
   flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
-  fluwx: 07a55ed66bf3a4961e836a2a411b02dcada32902
+  fluwx: c192ef1ea3617badb813fa1a761ffc5c9c12208a
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
   HyphenateChat: dc9bedc84c610b9031c86a36b3231604d01026b4
   im_flutter_sdk: 5c18ea8a555c109660c3f172e3df0cb3d13fea2f
-  image_picker: e06f7a68f000bd36f552c1847e33cda96ed31f1f
-  integration_test: 6eb66a19f7104200dcfdd62bc0077e1b09686e4f
+  image_picker: 9aa50e1d8cdacdbed739e925b7eea16d014367e6
+  integration_test: 7db6d89f336f671dcbc7563ee27a5b08f6f8aee1
+  kraken: ef550d17711e45d169a08ea278f96c473a439844
+  libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
+  MJExtension: 01704cca2b60a214c10761b6491eab74069d68a9
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
   MMKVCore: b00e7a09ec77a1b916aef336eedd3b99ec249978
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   package_info_plus: 6c92f08e1f853dc01228d6f553146438dafcd14e
-  path_provider: abfe2b5c733d04e238b0d8691db0cfd63a27a93c
+  path_provider: d1e9807085df1f9cc9318206cd649dc0b76be3de
   permission_handler: ccb20a9fad0ee9b1314a52b70b76b473c5f8dab0
   photo_manager: 84fa94fbeb82e607333ea9a13c43b58e0903a463
   Reachability: 33e18b67625424e47b6cde6d202dce689ad7af96
   Sentry: 6d963d64804dd06d96e778be729613f481394312
   sentry_flutter: f20d4f199442900fbdab2b8496f1d2091d8b94d9
-  shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
-  sign_in_with_apple: 34f3f5456a45fd7ac5fb42905e2ad31dae061b4a
+  shared_preferences: 5033afbb22d372e15aff8ff766df9021b845f273
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
   UMAPM: 58a98390bbb593b9d008f16a403ecd6c550229fd
   UMCCommon: 28938e3dbdcfecdd9fba87c75698c7d604c75372
   UMDevice: f9ed639486a73620bc7c800d1657f110df50c3e1
-  url_launcher: 6fef411d543ceb26efce54b05a0a40bfd74cbbef
-  video_player: 9cc823b1d9da7e8427ee591e8438bfbcde500e6e
+  url_launcher: b6e016d912f04be9f5bf6e8e82dc599b7ba59649
+  video_player: ecd305f42e9044793efd34846e1ce64c31ea6fcb
+  video_thumbnail: c4e2a3c539e247d4de13cd545344fd2d26ffafd1
   wakelock: d0fc7c864128eac40eba1617cb5264d9c940b46f
-  webview_flutter: 3603125dfd3bcbc9d8d418c3f80aeecf331c068b
-  WechatOpenSDK: 6a4d1436c15b3b5fe2a0bd383f3046010186da44
+  webview_flutter_wkwebview: 44aa025fbcf6730d808f1e0d86a5af5ac25fa8de
+  WechatOpenSDK_Fuck: aa8f4b0af902837e887a1d40c62f06c060c1dc98
 
-PODFILE CHECKSUM: a9e93f91bf6927f7b945dffda4dca1dddf44e518
+PODFILE CHECKSUM: f4870d6ffd536f0f27e7144beb8484e34f67c795
 
 COCOAPODS: 1.10.1

@@ -266,7 +266,9 @@ class _DSFieldState extends State<DSField> {
       return getCode(fieldThemeData);
     } else if (widget.type == DSFieldType.passwordRect ||
         widget.type == DSFieldType.passwordBorder) {
-      return getPassword(fieldThemeData);
+      return LayoutBuilder(builder: (BuildContext context,BoxConstraints constraints){
+        return getPassword(fieldThemeData,constraints.maxWidth);
+      },);
     }
 
     if (title != widget.title && widget.title!.isNotEmpty) {
@@ -528,14 +530,19 @@ class _DSFieldState extends State<DSField> {
     );
   }
 
-  Widget getPassword(DSFieldThemeData fieldThemeData) {
+  Widget getPassword(DSFieldThemeData fieldThemeData,double width) {
     List<Widget> inputList = [];
     List<String> value = (widget.value ?? "").split("");
+
+    double cellWidth = (width - (widget.maxLength! - 1) * 10)/widget.maxLength!;
+
+    cellWidth = cellWidth < fieldThemeData.passwordSize! ? cellWidth:fieldThemeData.passwordSize!;
+
     for (int i = 0; i < widget.maxLength!; i++) {
       controllerList[i].text = i < value.length ? value[i] : "";
       inputList.add(Container(
-        width: fieldThemeData.passwordSize,
-        height: fieldThemeData.passwordSize,
+        width: cellWidth,//fieldThemeData.passwordSize,
+        height: cellWidth,//fieldThemeData.passwordSize,
         margin: EdgeInsets.only(right: i == (widget.maxLength! - 1) ? 0 : 10),
         decoration: BoxDecoration(
             borderRadius: widget.type == DSFieldType.passwordRect

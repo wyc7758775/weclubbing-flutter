@@ -4,28 +4,41 @@ import 'package:flutter/services.dart';
 
 // import '../../../../deps/weclubbing_design/lib/controllers/theme_controller.dart';
 
-import 'package:screen_adapter/screen_adapter.dart';
+// import 'package:screen_adapter/screen_adapter.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/controllers/l10n_controller.dart';
-import 'package:com_weclubbing_vicpalm/commons/controllers/screen_controller.dart';
+
+// import 'package:com_weclubbing_vicpalm/commons/controllers/screen_controller.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x_routes/routes.dart';
 import 'package:com_weclubbing_vicpalm/commons/l10n/l10n.dart';
-import 'package:com_weclubbing_vicpalm/commons/router/router.dart';
+// import 'package:com_weclubbing_vicpalm/commons/router/router.dart';
 
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'package:com_weclubbing_vicpalm/widgets/screen_adapter/screen_adapter.dart';
+
 /// app
 class App extends StatefulWidget {
+  ///
+  const App({Key? key}) : super(key: key);
+
+  /// 创建状态
+  @override
+  _AppState createState() => _AppState();
+}
+
+class _AppState extends State<App> {
   /// 键
   final _key = UniqueKey();
 
   /// 路由
-  final _appRouter = AppRouter();
+  final _appRouter = Pages();
 
   /// 设计稿适配
-  final _screenController = Get.find<ScreenController>();
+  // final _screenController = Get.find<ScreenController>();
 
   /// 国际化控制器
   final _l10nController = Get.find<L10nController>();
@@ -35,117 +48,57 @@ class App extends StatefulWidget {
   /// 主题控制器
   // final _themeController = Get.find<ThemeController>();
 
-  /// 创建状态
-  @override
-  _AppState createState() => _AppState();
-}
-
-class _AppState extends State<App> {
-  @override
-
   /// 初始化状态
   @override
   void initState() {
     super.initState();
-    SystemChrome.setEnabledSystemUIOverlays(
-      [SystemUiOverlay.top, SystemUiOverlay.bottom],
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
     );
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
   }
 
   @override
   Widget build(BuildContext context) {
-    return ScreenAdapterWidget(
-      screenAdapterDesignSize:
-          widget._screenController.screenAdapterDesignSize.value,
-      builder: (
-        BuildContext context,
-        BoxConstraints constraints,
-        Orientation orientation,
-      ) {
-        /// 刷新
-        widget._screenController.flush();
-        // widget._themeController.flush();
-        // return DSTheme(
-        //   data: DSThemeData.light(),
-        //   builder: (context, transitionBuilder, navigatorObservers) {
-        //     return GetMaterialApp(
-        //       key: widget._key,
-        //       // debug
-        //       debugShowCheckedModeBanner: Env().data.debugShowCheckedModeBanner,
-        //       // debug
-        //       debugShowMaterialGrid: Env().data.debugShowMaterialGrid,
-        //       // 标题
-        //       title: AppConfig.appName,
-        //       // 初始绑定
-        //       // initialBinding: AppBinding(),
-        //       // 路由
-        //       getPages: widget._appRouter.pages,
-        //       // 国际化
-        //       translations: L10NTranslations(),
-        //       // 当前国际化语言
-        //       locale: widget._l10nController.language.value.toLocale(),
-        //       // 后备（回退）语言
-        //       fallbackLocale: const Locale('zh', 'CN'),
-        //       // // 主题模型
-        //       // themeMode:
-        //       //     widget._themeController.themeModel.value.customTheme.themeMode,
-        //       // // 当前主题数据
-        //       // theme:
-        //       //     widget._themeController.themeModel.value.customTheme.themeData,
-        //       theme: widget._themeController.themeData,
-        //       navigatorObservers: [
-        //         ...navigatorObservers,
-        //       ],
-        //       builder: (BuildContext context, Widget? child) {
-        //         final Widget _child = transitionBuilder(context, child);
-        //         return _child;
-        //       },
-        //     );
-        //   },
-        // );
-          return DSTheme(
-            data: DSThemeData.light(),
-            builder: (context, transitionBuilder, navigatorObservers) {
-              return Obx((){
-
-                return GetMaterialApp(
-                  key: widget._key,
-                  // debug
-                  debugShowCheckedModeBanner: Env().data.debugShowCheckedModeBanner,
-                  // debug
-                  debugShowMaterialGrid: Env().data.debugShowMaterialGrid,
-                  // 标题
-                  title: AppConfig.appName,
-                  // 初始绑定
-                  // initialBinding: AppBinding(),
-                  // 路由
-                  getPages: widget._appRouter.pages,
-                  // 国际化
-                  translations: L10NTranslations(),
-                  // 当前国际化语言
-                  locale: widget._l10nController.language.value.toLocale(),
-                  // 后备（回退）语言
-                  fallbackLocale: const Locale('zh', 'CN'),
-                  // // 主题模型
-                  // themeMode:
-                  //     widget._themeController.themeModel.value.customTheme.themeMode,
-                  // // 当前主题数据
-                  // theme:
-                  //     widget._themeController.themeModel.value.customTheme.themeData,
-                  theme: widget._themeController.themeData,
-                  navigatorObservers: [
-                    ...navigatorObservers,
-                  ],
-                  builder: (BuildContext context, Widget? child) {
-                    final Widget _child = transitionBuilder(context, child);
-                    return _child;
-                  },
-                );
-
-              });
+    return DSTheme(
+      data: DSThemeData.light(),
+      builder: (context, transitionBuilder, navigatorObservers) {
+        return Obx(() {
+          return GetMaterialApp(
+            key: _key,
+            // debug
+            debugShowCheckedModeBanner: Env().data.debugShowCheckedModeBanner,
+            // debug
+            debugShowMaterialGrid: Env().data.debugShowMaterialGrid,
+            // 标题
+            title: AppConfig.appName,
+            // 初始绑定
+            // initialBinding: AppBinding(),
+            // 路由
+            getPages: _appRouter.pages,
+            // 国际化
+            translations: L10NTranslations(),
+            // 当前国际化语言
+            locale: _l10nController.language.value.toLocale(),
+            // 后备（回退）语言
+            fallbackLocale: const Locale('zh', 'CN'),
+            // // 主题模型
+            // themeMode:
+            //    _themeController.themeModel.value.customTheme.themeMode,
+            // // 当前主题数据
+            // theme:
+            //    _themeController.themeModel.value.customTheme.themeData,
+            theme: _themeController.themeData,
+            navigatorObservers: [
+              ...navigatorObservers,
+            ],
+            builder: (BuildContext context, Widget? child) {
+              final Widget _child = transitionBuilder(context, child);
+              return ScreenAdapterUtil.appBuilder(context, _child);
             },
           );
+        });
       },
     );
   }

@@ -23,25 +23,33 @@ class UserController extends GetxController with UserService {
   void onInit() {
     super.onInit();
     if (_signController.isSignIn && userInfo.id != null) {
-      _currentMercChantInfo(userInfo.merchants?[0]);
-      getCheckInSt(
-          checkInET: userInfo.merchants?[0].checkInET,
-          CheckInSt: userInfo.merchants?[0].checkInST);
+      // _currentMercChantInfo(userInfo.merchants?[0]);
+      // getCheckInSt(
+      //     checkInET: userInfo.merchants?[0].checkInET,
+      //     CheckInSt: userInfo.merchants?[0].checkInST);
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserMoney();
     }
   }
 
-  /// 0：工作台，1：购物环境
-  final _userRole = 0.obs;
+  /// 是否企业
+  bool get isMerchant => _isMerchant.value;
+  final _isMerchant = false.obs;
 
-  /// 0：工作台，1：购物环境
-  int get userRole => _userRole.value;
+  /// 设置是否企业
+  set isMerchant(bool value) => _isMerchant(value);
 
-  /// 0：工作台，1：购物环境
-  set userRole(int value) {
-    _userRole(value);
+  /// 环境（购物、经营模式）
+  bool get isMerchantMode => _isMerchantMode.value;
+  final _isMerchantMode = false.obs;
+
+  /// 设置是否企业
+  set isMerchantMode(bool value) => _isMerchantMode(value);
+
+  /// 设置是否企业监听器
+  Worker setIsMerchantModeListener(ValueChanged<bool> callback) {
+    return ever(_isMerchantMode, callback);
   }
 
   /// 我的收益实体
@@ -62,10 +70,14 @@ class UserController extends GetxController with UserService {
   ScrollController get scrollController => _scrollController;
 
   /// 初始化切换企业位置的坐标点Y
-  late double _switchMerchantDy;
+  final _switchMerchantDy = 0.0.obs;
 
-  /// 切换企业部分的Y坐标点
-  static final _keyBySwitchMerchant = GlobalKey();
+  ///
+  double get switchMerchantDy => _switchMerchantDy.value;
+
+  set switchMerchantDy(double value) {
+    _switchMerchantDy(value);
+  }
 
   /// 获取苹果刘海屏幕的高度
   final _hairBigLakeHeight = 30.0.obs;
@@ -78,8 +90,15 @@ class UserController extends GetxController with UserService {
     _hairBigLakeHeight(value);
   }
 
+  /// 切换企业部分的Y坐标点
+  static final _keyBySwitchMerchant = GlobalKey().obs;
+
   ///
-  GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant;
+  GlobalKey get keyBySwitchMerchant => _keyBySwitchMerchant.value;
+
+  set keyBySwitchMerchant(GlobalKey value) {
+    _keyBySwitchMerchant(value);
+  }
 
   /// 是否展示切换企业控件
   final _isShowSwitchMerchantList = false.obs;
@@ -133,18 +152,18 @@ class UserController extends GetxController with UserService {
 
   /// 初始化企业切换的坐标点
   void initScrollController() {
-    if (_keyBySwitchMerchant.currentContext!.findRenderObject() != null) {
-      final RenderBox renderBox =
-          // ignore: cast_nullable_to_non_nullable
-          _keyBySwitchMerchant.currentContext!.findRenderObject() as RenderBox;
-      _switchMerchantDy = renderBox.localToGlobal(Offset.zero).dy;
+    if (_keyBySwitchMerchant.value.currentContext!.findRenderObject() != null) {
+      // ignore: cast_nullable_to_non_nullable
+      final RenderBox renderBox = _keyBySwitchMerchant.value.currentContext!
+          .findRenderObject() as RenderBox;
+      _switchMerchantDy(renderBox.localToGlobal(Offset.zero).dy);
     }
   }
 
   /// 滑动到企业切换位置
   Future<void> onPressScrollToSwitchMerchant() async {
     final double earthierHeight = 44 + _hairBigLakeHeight.value;
-    await _scrollController.animateTo(_switchMerchantDy - earthierHeight,
+    await _scrollController.animateTo(_switchMerchantDy.value - earthierHeight,
         duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
   }
 
@@ -213,9 +232,9 @@ class UserController extends GetxController with UserService {
 
     String finalText = '${timerTypeText}xxx年x月x日';
     final int? noEmptyTime = checkInET ?? CheckInSt;
-    final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
-    finalText =
-        '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
+    // final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+    // finalText =
+    //     '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
     _checkInETTime(finalText);
   }
 
@@ -283,8 +302,11 @@ class UserController extends GetxController with UserService {
 
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
-    final _result = await getSettlementSum();
-    _settlementEntity(_result);
+    Future.delayed(Duration.zero, () {
+      getSettlementSum().then((value) {
+        _settlementEntity(value);
+      });
+    });
   }
 
   /// 用户 id

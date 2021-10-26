@@ -1,15 +1,20 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:get/get.dart';
+// import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
 /// 提现记录
 @GetXRouteGetPage(name: UserPageKeys.withdrawalRecords, binding: ProfitBinding)
@@ -27,12 +32,15 @@ class WithdrawalRecords extends GetView<ProfitController> {
   /// 结束日期
   final endTime = "".obs;
 
+  /// 数据
+  final dataList = <BillOutsResponseList>[].obs;
+
   /// 页码
   int pageIndex = 1;
 
   /// 刷新
   Future<bool> refresh() async {
-    await getData();
+    await getData(isRefresh: true);
     return true;
   }
 
@@ -40,22 +48,39 @@ class WithdrawalRecords extends GetView<ProfitController> {
   Future<void> getData({bool isRefresh = false}) async {
     if (isRefresh) {
       pageIndex = 1;
+      controller.getWithdrawalSum();
     } else {
       pageIndex++;
     }
-    controller.getWithdrawalRecords(
-        startTime: startTime.value,
-        endTime: endTime.value,
-        pageIndex: pageIndex);
+    controller
+        .getWithdrawalRecords(
+            startTime: startTime.value.isEmpty ? null : startTime.value,
+            endTime: endTime.value.isEmpty ? null : endTime.value,
+            pageIndex: pageIndex)
+        .then((value) {
+      if (pageIndex == 1) {
+        dataList.clear();
+        easyRefreshController.finishLoad(noMore: false);
+      }
+      if (value.xList.isNotEmpty) {
+        dataList.addAll(value.xList);
+      }
+
+      if (value.count == dataList.length) {
+        easyRefreshController.finishLoad(noMore: true);
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (dataList.isEmpty) {
+      Future.delayed(Duration.zero, () {
+        getData(isRefresh: true);
+      });
+    }
     return PageWidget(
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(color: DSColors.black),
       titleLabel: "提现记录",
-      leadingColor: DSColors.black,
       body: Column(
         children: [
           Container(
@@ -122,11 +147,14 @@ class WithdrawalRecords extends GetView<ProfitController> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        DSText(
-                          data: "共计￥800.00",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 12),
-                        ),
+                        Obx(() {
+                          return DSText(
+                            data:
+                                "共计￥${Util.getPriceInFen2yuan(controller.withdrawalSum)}",
+                            style:
+                                TextStyle(color: DSColors.black9, fontSize: 12),
+                          );
+                        }),
                       ],
                     ),
                   ),
@@ -135,17 +163,34 @@ class WithdrawalRecords extends GetView<ProfitController> {
             ),
           ),
           Expanded(
-              child: EasyRefresh(
-            onRefresh: refresh,
-            onLoad: getData,
-            controller: easyRefreshController,
-            child: ListView.builder(
-              itemCount: 10,
-              itemBuilder: (BuildContext context, int index) {
-                return const WithdrawalItem();
-              },
-            ),
-          ))
+            child: Obx(() {
+              return EasyRefresh(
+                onRefresh: refresh,
+                onLoad: getData,
+                controller: easyRefreshController,
+                child: ListView.builder(
+                  itemCount: dataList.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    final item = dataList[index];
+                    return DSTouchable(
+                      onPress: () {
+                        toDetails(index);
+                      },
+                      child: WithdrawalItem(
+                        date: DateTime.fromMicrosecondsSinceEpoch(
+                                item.createdTime)
+                            .format(format: "yyyy-MM-dd HH:mm:ss"),
+                        image: item.bankName,
+                        title: item.bank,
+                        money:
+                            Util.getPriceInFen2yuan(item.realAmount.toString()),
+                      ),
+                    );
+                  },
+                ),
+              );
+            }),
+          )
         ],
       ),
     );
@@ -153,8 +198,9 @@ class WithdrawalRecords extends GetView<ProfitController> {
 
   /// 弹窗选日期
   void showDatePicker(int type) {
-    final DateTime? maxDate =
-        endTime.value.isEmpty ? null : DateTime.parse(endTime.value);
+    final DateTime? maxDate = endTime.value.isEmpty
+        ? null
+        : DateTime.parse(endTime.value).add(const Duration(days: 1));
     final DateTime? minDate =
         startTime.value.isEmpty ? null : DateTime.parse(startTime.value);
 
@@ -171,12 +217,35 @@ class WithdrawalRecords extends GetView<ProfitController> {
           getData(isRefresh: true);
         });
   }
+
+  /// 详情
+  void toDetails(int index) {
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails);
+  }
 }
 
 /// 提现Item
 class WithdrawalItem extends StatelessWidget {
   ///
-  const WithdrawalItem({Key? key}) : super(key: key);
+  const WithdrawalItem(
+      {Key? key,
+      required this.image,
+      required this.title,
+      required this.date,
+      required this.money})
+      : super(key: key);
+
+  /// 图片
+  final String image;
+
+  /// 标题
+  final String title;
+
+  /// 日期
+  final String date;
+
+  /// 金额
+  final String money;
 
   @override
   Widget build(BuildContext context) {
@@ -189,8 +258,8 @@ class WithdrawalItem extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(20)),
-            child: Image.network(
-              CardCommon.squareImage,
+            child: Image.asset(
+              "assets/images/wallet/wallet_yinhangka.png",
               width: 40,
               height: 40,
               fit: BoxFit.cover,
@@ -208,7 +277,7 @@ class WithdrawalItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: DSText(
-                          data: "广西农信",
+                          data: title,
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 14),
                           maxLines: 1,
@@ -218,7 +287,7 @@ class WithdrawalItem extends StatelessWidget {
                     ],
                   ),
                   DSText(
-                    data: "2021年03月22日 16:00:00",
+                    data: date,
                     style: TextStyle(color: DSColors.black9, fontSize: 12),
                   ),
                 ],
@@ -226,7 +295,7 @@ class WithdrawalItem extends StatelessWidget {
             ),
           ),
           DSText(
-            data: "￥800.00",
+            data: "￥$money",
             style: TextStyle(fontSize: 14, color: DSColors.black3),
           ),
         ],

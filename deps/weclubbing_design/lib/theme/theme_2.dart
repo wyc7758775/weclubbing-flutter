@@ -10,8 +10,6 @@ import 'package:weclubbing_design/widgets/notice_bar/notice_bar_theme.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/sidebar/sidebar_theme.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
-import 'package:weclubbing_design/widgets/tab_bar/tab_bar_theme.dart';
-import 'package:weclubbing_design/widgets/tab_view/tab_view_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
@@ -32,10 +30,13 @@ import '../widgets/nav_bar/nav_bar.dart';
 import '../widgets/overlay/overlay.dart';
 import '../widgets/picker/picker.dart';
 import '../widgets/popover/popover.dart';
+import '../widgets/slider/slider.dart';
 import '../widgets/switch/switch.dart';
+import '../widgets/tabs/tabs.dart';
 import '../widgets/text/text.dart';
 import '../widgets/toast/toast.dart';
 import '../widgets/touchable/touchable.dart';
+import '../widgets/uploader/uploader.dart';
 
 part 'theme_data.dart';
 

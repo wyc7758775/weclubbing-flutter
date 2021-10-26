@@ -103,6 +103,27 @@ class _HomeApis implements HomeApis {
   }
 
   @override
+  Future<ApiClientResult<GetRecommendProductListResponseData>>
+      getRecommendProductList(index, limit) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'index': index,
+      r'limit	': limit
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<GetRecommendProductListResponseData>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/fastevent/fastevent/specialPage',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = ApiClientResult<GetRecommendProductListResponseData>.fromJson(
+        _result.data!);
+    return value;
+  }
+
+  @override
   Future<ApiClientResult<List<GetChatroomListResponseData>>> getChatroomList(
       type, tagCode, skip, limit, orderBy, lng, lat, firstTime) async {
     const _extra = <String, dynamic>{};

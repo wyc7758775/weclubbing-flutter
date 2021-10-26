@@ -11,6 +11,7 @@ class AppController extends GetxController with AppService {
   void init() {
     getAutoRsa();
     getConfig();
+    getOssSts();
   }
 
   /// 初始化

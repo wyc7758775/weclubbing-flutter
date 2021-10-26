@@ -17,6 +17,7 @@ class DSTagThemeData with Diagnosticable {
     this.color,
     this.disableColor,
     this.minWidth,
+    this.minHeight,
   });
 
   /// 内边距
@@ -45,6 +46,8 @@ class DSTagThemeData with Diagnosticable {
 
   /// 最小宽度
   final double? minWidth;
+  /// 最小高
+  final double? minHeight;
 
   /// 复制
   DSTagThemeData copyWith({
@@ -57,6 +60,7 @@ class DSTagThemeData with Diagnosticable {
     Color? color,
     Color? disableColor,
     double? minWidth,
+    double? minHeight,
   }) {
     return DSTagThemeData(
       padding: padding ?? this.padding,
@@ -68,6 +72,7 @@ class DSTagThemeData with Diagnosticable {
       color: color ?? this.color,
       disableColor: disableColor ?? this.disableColor,
       minWidth: minWidth ?? this.minWidth,
+        minHeight:minHeight??this.minHeight,
     );
   }
 
@@ -83,6 +88,7 @@ class DSTagThemeData with Diagnosticable {
       color: other?.color,
       disableColor: other?.disableColor,
       minWidth: other?.minWidth,
+        minHeight:other?.minHeight,
     );
   }
 
@@ -98,6 +104,7 @@ class DSTagThemeData with Diagnosticable {
     this.color = Colors.white,
     this.disableColor = const Color(0xffF8F8F8),
     this.minWidth = 50,
+    this.minHeight = 25,
   });
 
   /// 暗色
@@ -112,6 +119,7 @@ class DSTagThemeData with Diagnosticable {
     this.color = Colors.white,
     this.disableColor = const Color(0xffF8F8F8),
     this.minWidth = 50,
+    this.minHeight = 25,
   });
 
   /// 线性插值
@@ -126,6 +134,7 @@ class DSTagThemeData with Diagnosticable {
       titleStyle: TextStyle.lerp(a?.titleStyle, b?.titleStyle, t),
       disableColor: Color.lerp(a?.disableColor, b?.disableColor, t),
       minWidth: lerpDouble(a?.minWidth, b?.minWidth, t),
+        minHeight:lerpDouble(a?.minHeight, b?.minHeight, t),
     );
   }
 
@@ -141,6 +150,7 @@ class DSTagThemeData with Diagnosticable {
       titleStyle,
       disableColor,
       minWidth,
+      minHeight,
     ];
     return hashList(values);
   }
@@ -158,7 +168,8 @@ class DSTagThemeData with Diagnosticable {
         other.borderRadius == borderRadius &&
         other.titleStyle == titleStyle &&
         other.disableColor == disableColor &&
-        other.minWidth == minWidth;
+        other.minWidth == minWidth&&
+    other.minHeight==minHeight;
   }
 
   @override
@@ -181,6 +192,8 @@ class DSTagThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<Color>('disableColor', disableColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('minWidth', minWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('minHeight', minHeight,
         defaultValue: null));
   }
 }

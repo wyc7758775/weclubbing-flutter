@@ -14,6 +14,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: UserPageKeys.collectionPage, binding: CollectionBinding)
 
 /// 我的收藏

@@ -16,6 +16,9 @@ import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart'
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_recommend_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+
 @GetXRouteGetPage(
     name: GoodsPageKeys.goodsRecommend, binding: GoodsRecommendBinding)
 
@@ -47,12 +50,13 @@ class _GoodsRecommendState extends State<GoodsRecommend>
   /// 刷新
   Future<bool> refresh() async {
     controller.pageIndex = 1;
-    await getData();
+    await controller.getGoodsList();
     return true;
   }
 
   /// 读取数据
   Future<void> getData() async {
+    controller.pageIndex++;
     await controller.getGoodsList();
   }
 
@@ -77,7 +81,8 @@ class _GoodsRecommendState extends State<GoodsRecommend>
       child: Container(
         height: 45 + MediaQuery.of(context).padding.top,
         padding: EdgeInsets.only(
-            top: MediaQuery.of(context).padding.top, left: 15, right: 10),
+          top: MediaQuery.of(context).padding.top,
+        ),
         color: DSColors.primaryColor,
         child: Row(
           children: [
@@ -151,6 +156,9 @@ class _GoodsRecommendState extends State<GoodsRecommend>
                     text: item.name,
                   );
                 }).toList(),
+                onTap: (i) {
+                  controller.tabIndex = i;
+                },
               ),
             ),
             const SizedBox(

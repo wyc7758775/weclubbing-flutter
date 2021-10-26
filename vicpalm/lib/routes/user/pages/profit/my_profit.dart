@@ -1,40 +1,69 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: UserPageKeys.myProfit, binding: ProfitBinding)
 
 /// 我的收益
-class MyProfit extends GetView<ProfitController> {
+class MyProfit extends StatefulWidget {
   ///
   const MyProfit({Key? key}) : super(key: key);
 
-  ///
+  @override
+  _MyProfitState createState() => _MyProfitState();
+}
+
+class _MyProfitState extends State<MyProfit> {
+  final controller = Get.find<ProfitController>();
+
+  /// 刷新
+  Future<bool> refresh() async {
+    await Future.wait([
+      controller.getUserMoney(),
+      controller.getUserIDState(),
+    ]);
+
+    return true;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    Future.delayed(Duration.zero, () {
+      refresh();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    controller.onInit();
     return PageWidget(
       titleLabel: "我的收益",
-      appBarColor: DSColors.white,
-      titleStyle: TextStyle(color: DSColors.black),
-      leadingColor: DSColors.black,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            getPanel(),
-            getAction(),
-          ],
+      body: EasyRefresh(
+        onRefresh: refresh,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              getPanel(),
+              getAction(),
+            ],
+          ),
         ),
       ),
     );
@@ -43,12 +72,6 @@ class MyProfit extends GetView<ProfitController> {
   ///
   Widget getPanel() {
     final titles = ["未审核金额", "未到账金额", "我的银行卡"];
-    final counts = [
-      Util.getPriceInFen2yuan(controller.settlementEntity.pending.toString()),
-      Util.getPriceInFen2yuan(
-          controller.settlementEntity.outstandingOrdersIncome.toString()),
-      controller.settlementEntity.bankCards.toString(),
-    ].obs;
     return Container(
       padding: const EdgeInsets.only(top: 20),
       margin: const EdgeInsets.only(bottom: 10),
@@ -203,17 +226,31 @@ class MyProfit extends GetView<ProfitController> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Obx(() => DSText(
-                                      data: index != 2
-                                          ? counts[index]
-                                          : counts[index],
-                                      style: TextStyle(
-                                        color: index == 0
-                                            ? DSColors.primaryColor
-                                            : DSColors.black3,
-                                        fontSize: 18,
-                                      ),
-                                    ))
+                                Obx(() {
+                                  String text = "";
+                                  if (index == 0) {
+                                    text = Util.getPriceInFen2yuan(controller
+                                        .settlementEntity.pending
+                                        .toString());
+                                  } else if (index == 1) {
+                                    text = Util.getPriceInFen2yuan(controller
+                                        .settlementEntity
+                                        .outstandingOrdersIncome
+                                        .toString());
+                                  } else if (index == 2) {
+                                    text = controller.settlementEntity.bankCards
+                                        .toString();
+                                  }
+                                  return DSText(
+                                    data: text,
+                                    style: TextStyle(
+                                      color: index == 0
+                                          ? DSColors.primaryColor
+                                          : DSColors.black3,
+                                      fontSize: 18,
+                                    ),
+                                  );
+                                })
                               ],
                             )
                           ],
@@ -279,10 +316,21 @@ class MyProfit extends GetView<ProfitController> {
                             const BorderRadius.all(Radius.circular(3)),
                         color: DSColors.color_F8,
                       ),
-                      child: DSText(
-                        data: "未认证",
-                        style: TextStyle(color: DSColors.black9, fontSize: 10),
-                      ),
+                      child: Obx(() {
+                        return DSText(
+                          data: controller.userIdState.value.status == null
+                              ? ""
+                              : controller.userIdState.value.status == 0
+                                  ? "审核不通过"
+                                  : controller.userIdState.value.status == 1
+                                      ? "审核中"
+                                      : controller.userIdState.value.status == 2
+                                          ? "已认证"
+                                          : "未认证",
+                          style:
+                              TextStyle(color: DSColors.black9, fontSize: 10),
+                        );
+                      }),
                     ),
                   if (index == 2) const SizedBox(width: 8),
                   Icon(
@@ -317,13 +365,29 @@ class MyProfit extends GetView<ProfitController> {
     Get.toNamed<dynamic>(UserPageKeys.amountProblem);
   }
 
+  Future<bool> checkPermission() async {
+    final Map<Permission, PermissionStatus> statuses = await [
+      Permission.storage,
+    ].request();
+
+    if (statuses[Permission.storage]!.isGranted) {
+      return true;
+    } else {
+      DSToast.show(text: "定位失败，尚未允许使用定位权限，请设置");
+      return false;
+    }
+  }
+
   /// 提现
-  void toSettlement() {
-    Get.toNamed<dynamic>(UserPageKeys.settlement);
+  Future<void> toSettlement() async {
+    final dynamic result =
+        await Get.toNamed<dynamic>(UserPageKeys.settlement, arguments: "user");
+    if (result == "refresh") {
+      refresh();
+    }
   }
 
   /// 操作
-
   void actions(int index) {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);

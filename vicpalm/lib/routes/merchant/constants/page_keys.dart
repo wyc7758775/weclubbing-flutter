@@ -5,4 +5,10 @@ class CompanyPageKeys {
 
   ///标杆商家路由
   static const String benchmarkingBusinessPage = '/benchmarkingBusinessPage';
+
+  /// 企业导航
+  static const String merchantNavigation = "/merchantNavigation";
+
+  /// 动态详情
+  static const String merchantNewsDetails = "/merchantNewsDetails";
 }

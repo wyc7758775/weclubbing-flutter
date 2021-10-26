@@ -8,6 +8,9 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+
 /// 收货地址页
 @GetXRouteGetPage(
     name: AddressPageKeys.receivingAddressPage, binding: AddressBinding)
@@ -46,6 +49,7 @@ class ReceivingAddressPage extends StatelessWidget {
         onRefresh: () async {
           _addressController.refreshAddress();
         },
+        firstRefresh: true,
         child: getContent(context),
       ),
     );
@@ -129,18 +133,22 @@ class ReceivingAddressPage extends StatelessWidget {
                                   ),
                                   Obx(
                                     () => DSText(
-                                      data: _addressController
-                                              .customerAddressList[index]
-                                              .provinceName! +
-                                          _addressController
-                                              .customerAddressList[index]
-                                              .cityName! +
-                                          _addressController
-                                              .customerAddressList[index]
-                                              .areaName! +
-                                          _addressController
-                                              .customerAddressList[index]
-                                              .address!,
+                                      data: (_addressController
+                                                  .customerAddressList[index]
+                                                  .provinceName ??
+                                              '') +
+                                          (_addressController
+                                                  .customerAddressList[index]
+                                                  .cityName ??
+                                              '') +
+                                          (_addressController
+                                                  .customerAddressList[index]
+                                                  .areaName ??
+                                              '') +
+                                          (_addressController
+                                                  .customerAddressList[index]
+                                                  .address ??
+                                              ''),
                                       style: TextStyle(
                                           color: DSColors.black, fontSize: 14),
                                     ),

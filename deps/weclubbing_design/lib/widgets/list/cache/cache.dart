@@ -1,41 +1,40 @@
 part of '../list.dart';
 
 /// 列表缓存器
-class DSListCacheController<ItemType> {
+class DSListCacheController<ItemType> extends ValueNotifier<int> {
   /// 构造
   DSListCacheController({
-    required this.listState,
-    this.cacheable = true,
+    this.cacheable = false,
     this.cacheKey,
     this.loadCacheExtent = 50,
     this.dataFromJson,
     this.dataToJson,
-  })  : assert(!cacheable ||
-            (cacheable && dataFromJson != null && dataToJson != null)),
-        _dataEndIndex = loadCacheExtent;
-
-  /// 状态
-  final _DSListState<ItemType> listState;
+  })
+      : assert(!cacheable ||
+      (cacheable && dataFromJson != null && dataToJson != null)),
+        _dataEndIndex = loadCacheExtent,
+        super(0);
 
   /// 是否缓存
-  final bool cacheable;
+  bool cacheable;
 
   /// 缓存字段
-  final String? cacheKey;
+  String? cacheKey;
 
   /// 缓存加载阈值
-  final int loadCacheExtent;
+  int loadCacheExtent;
 
   /// 序列化
-  final DSListItemDataFromJson<ItemType>? dataFromJson;
+  DSListItemDataFromJson<ItemType>? dataFromJson;
 
   /// 序列化
-  final DSListItemDataToJson<ItemType>? dataToJson;
+  DSListItemDataToJson<ItemType>? dataToJson;
 
   /// 本地缓存实例
   final _storage = MMKVStorage();
 
   /// 禁止缓存时存储的数组
+  List<ItemType> get list => _list;
   final _list = <ItemType>[];
 
   /// 开启缓存时存储的集合
@@ -52,10 +51,7 @@ class DSListCacheController<ItemType> {
   int _dataEndIndex = 0;
 
   /// 页数
-  int _pageCount = 1;
-
-  /// 页数
-  int get pageCount => _pageCount;
+  int pageCount = 1;
 
   /// 当前缓存，内存或者数据库存在的数据总数，相当于 list.length
   int _itemCount = 0;
@@ -87,8 +83,7 @@ class DSListCacheController<ItemType> {
 
   /// 刷新列表状态
   void refreshListState() {
-    // ignore: invalid_use_of_protected_member
-    listState.setState(() {});
+    value += 1;
   }
 
   /// 组件挂载
@@ -104,7 +99,7 @@ class DSListCacheController<ItemType> {
       final _preferDataPage = (index / loadCacheExtent).floor() + 1;
       // 期望的下一页结束下标
       final _preferDataEndIndex =
-          min(itemCount, _preferDataPage * loadCacheExtent);
+      min(itemCount, _preferDataPage * loadCacheExtent);
       // 期望的下一页结束下标大于当前数据结束下标，加载本地缓存
       if (_preferDataEndIndex > _dataEndIndex) {
         final _temp = _dataEndIndex;
@@ -151,7 +146,7 @@ class DSListCacheController<ItemType> {
       final _preferClearPage = (index / loadCacheExtent).floor() + 2;
       // 期望清除的下一页结束下标
       final _preferClearEndIndex =
-          min(itemCount, _preferClearPage * loadCacheExtent);
+      min(itemCount, _preferClearPage * loadCacheExtent);
       // 期望清除的下一页结束下标 当前数据结束下标，清除内存缓存
       if (_preferClearEndIndex < _dataEndIndex) {
         final _temp = _dataEndIndex;
@@ -218,6 +213,7 @@ class DSListCacheController<ItemType> {
         jsonEncode(dataToJson!(item)),
       );
     }
+    refreshListState();
   }
 
   /// 添加数据
@@ -227,10 +223,13 @@ class DSListCacheController<ItemType> {
     }
     int _count = itemCount;
     _itemCount += list.length;
-    _pageCount += 1;
+    pageCount += 1;
     _dataEndIndex = _itemCount;
+
+    /// TODO
+    _list.addAll(list);
     if (!cacheable) {
-      _list.addAll(list);
+      // _list.addAll(list);
     } else {
       ItemType item;
       final len = list.length;
@@ -244,6 +243,7 @@ class DSListCacheController<ItemType> {
         _count += 1;
       }
     }
+    refreshListState();
   }
 
   /// 插入数据
@@ -335,12 +335,15 @@ class DSListCacheController<ItemType> {
 
   /// 清空数据
   void clear() {
-    _pageCount = 1;
+    pageCount = 1;
     _itemCount = 0;
     _dataStartIndex = 0;
     _dataEndIndex = 0;
+
+    /// TODO
+    _list.clear();
     if (!cacheable) {
-      _list.clear();
+      // _list.clear();
     } else {
       _map.clear();
       final _keyList = <String>[];
@@ -372,7 +375,7 @@ class DSListItemCacheBuilder<ItemType> extends StatefulWidget {
   final int index;
 
   /// 列表子元素
-  final ItemType? item;
+  final ItemType item;
 
   /// 挂载回调
   final DSListItemMount<ItemType> onMount;
@@ -385,7 +388,8 @@ class DSListItemCacheBuilder<ItemType> extends StatefulWidget {
 
   /// 列表子元素节点
   @override
-  StatefulElement createElement() => _DSListCacheElement<ItemType>(
+  StatefulElement createElement() =>
+      _DSListCacheElement<ItemType>(
         index: index,
         item: item,
         onMount: onMount,
@@ -413,7 +417,7 @@ class _DSListCacheElement<ItemType> extends StatefulElement {
   final int index;
 
   /// 列表子元素
-  final ItemType? item;
+  final ItemType item;
 
   /// 挂载回调
   final DSListItemMount<ItemType> onMount;

@@ -159,9 +159,9 @@ class MerchantInfoResponseData with JsonConvert<MerchantInfoResponseData> {
   String? merchantCityIdSrc;
 
   // dynamic? app;
-  List<MerchantInfoResponseDataServices>? services;
-  List<MerchantInfoResponseDataCheckProducts>? checkProducts;
-  List<MerchantInfoResponseDataProducts>? products;
+  // List<MerchantInfoResponseDataServices>? services;
+  // List<MerchantInfoResponseDataCheckProducts>? checkProducts;
+  // List<MerchantInfoResponseDataProducts>? products;
 
   // dynamic? mainStoreCode;
   int? dataStatus;

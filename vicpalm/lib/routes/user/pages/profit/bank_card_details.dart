@@ -12,6 +12,9 @@ import 'package:get/get.dart';
 
 import 'bank_card_list.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
 /// 银行卡详情
 @GetXRouteGetPage(name: UserPageKeys.bankCardDetails, binding: ProfitBinding)
 class BankCardDetails extends GetView<BankCardController> {
@@ -106,7 +109,10 @@ class BankCardDetails extends GetView<BankCardController> {
     PaymentPassword.show(
         message: "解绑银行卡",
         result: (bool result) {
-          controller.unBindBankCard();
+          controller.unBindBankCard().then((value) {
+            DSToast.show(text: "操作成功");
+            Get.back<dynamic>(result: true);
+          });
         });
   }
 }
