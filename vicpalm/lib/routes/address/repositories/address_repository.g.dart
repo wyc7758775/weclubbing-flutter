@@ -14,21 +14,6 @@ class _AddressApis implements AddressApis {
   String? baseUrl;
 
   @override
-  Future<ApiClientResult<AddressListResponse>> getAddressList() async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<AddressListResponse>>(
-            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-                .compose(_dio.options, '/order/customeraddress/list',
-                    queryParameters: queryParameters, data: _data)
-                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<AddressListResponse>.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
   Future<ApiClientResult<CustomerAddressResponse>> delAddress(id) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'id': id};
