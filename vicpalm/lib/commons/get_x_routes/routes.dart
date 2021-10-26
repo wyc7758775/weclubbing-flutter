@@ -7,87 +7,86 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart' as get_x;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-import '../../routes/address/pages/add_adderss_page.dart' as p1;
-import '../../routes/address/pages/city_choose/city_choose.dart' as p2;
-import '../../routes/address/pages/edit_address_page.dart' as p3;
-import '../../routes/address/pages/location_picker.dart' as p4;
-import '../../routes/address/pages/receiving_address_page.dart' as p5;
-import '../../routes/agent_details/pages/agent_details_page.dart' as p6;
+import '../../routes/address/pages/add_adderss_page.dart' as p91;
+import '../../routes/address/pages/city_choose/city_choose.dart' as p94;
+import '../../routes/address/pages/edit_address_page.dart' as p93;
+import '../../routes/address/pages/location_picker.dart' as p92;
+import '../../routes/address/pages/receiving_address_page.dart' as p90;
+import '../../routes/agent_details/pages/agent_details_page.dart' as p86;
 import '../../routes/agent_details/pages/view_more_goods_analysis_page.dart'
-    as p7;
-import '../../routes/base/pages/simple_video.dart' as p8;
-import '../../routes/base/pages/simple_webview.dart' as p9;
+    as p85;
+import '../../routes/base/pages/simple_video.dart' as p140;
+import '../../routes/base/pages/simple_webview.dart' as p141;
 import '../../routes/business_team/pages/business_team_manager_page.dart'
-    as p10;
+    as p33;
 import '../../routes/business_team/pages/business_team_manager_search_more_page.dart'
-    as p11;
+    as p39;
 import '../../routes/business_team/pages/business_team_partner_details_page.dart'
-    as p12;
-import '../../routes/business_team/pages/invite_poster_page.dart' as p13;
+    as p34;
+import '../../routes/business_team/pages/invite_poster_page.dart' as p37;
 import '../../routes/business_team/pages/recruitment_goods_order_more_page.dart'
-    as p14;
+    as p35;
 import '../../routes/business_team/pages/recruitment_management_page.dart'
-    as p15;
-import '../../routes/business_team/pages/recruitment_release_page.dart' as p16;
-import '../../routes/card/pages/address_book/address_book_page.dart' as p17;
+    as p38;
+import '../../routes/business_team/pages/recruitment_release_page.dart' as p36;
+import '../../routes/card/pages/address_book/address_book_page.dart' as p22;
 import '../../routes/card/pages/address_book/exchange_business_cards_page.dart'
-    as p18;
-import '../../routes/card/pages/address_book/temporary_card.dart' as p19;
+    as p23;
+import '../../routes/card/pages/address_book/temporary_card.dart' as p21;
 import '../../routes/card/pages/browsing_records/browsing_records_page.dart'
     as p20;
-import '../../routes/card/pages/home_tab_page.dart' as p21;
-import '../../routes/card/pages/my_card/business/business_page.dart' as p22;
-import '../../routes/card/pages/my_card/card_details_page.dart' as p23;
-import '../../routes/card/pages/my_card/data_analysis_page.dart' as p24;
+import '../../routes/card/pages/home_tab_page.dart' as p24;
+import '../../routes/card/pages/my_card/business/business_page.dart' as p14;
+import '../../routes/card/pages/my_card/card_details_page.dart' as p19;
+import '../../routes/card/pages/my_card/data_analysis_page.dart' as p13;
 import '../../routes/card/pages/my_card/edit_card/choose_card_template_page.dart'
-    as p25;
-import '../../routes/card/pages/my_card/edit_card/edit_card_page.dart' as p26;
-import '../../routes/card/pages/my_card/festival/festival_page.dart' as p27;
-import '../../routes/card/pages/my_card/my_card_page.dart' as p28;
-import '../../routes/card/pages/my_card/operating_point_page.dart' as p29;
-import '../../routes/card/pages/my_card/placard/placard_page.dart' as p30;
-import '../../routes/card/pages/my_card/video/video_page.dart' as p31;
-import '../../routes/check_in/pages/check_in_enter_page.dart' as p32;
-import '../../routes/check_in/pages/check_in_select_page.dart' as p33;
-import '../../routes/check_in/pages/merchant_name_input_page.dart' as p34;
-import '../../routes/customer_data_manager/pages/customer_data_page.dart'
-    as p35;
+    as p17;
+import '../../routes/card/pages/my_card/edit_card/edit_card_page.dart' as p16;
+import '../../routes/card/pages/my_card/festival/festival_page.dart' as p18;
+import '../../routes/card/pages/my_card/my_card_page.dart' as p15;
+import '../../routes/card/pages/my_card/operating_point_page.dart' as p12;
+import '../../routes/card/pages/my_card/placard/placard_page.dart' as p11;
+import '../../routes/card/pages/my_card/video/video_page.dart' as p10;
+import '../../routes/check_in/pages/check_in_enter_page.dart' as p102;
+import '../../routes/check_in/pages/check_in_select_page.dart' as p101;
+import '../../routes/check_in/pages/merchant_name_input_page.dart' as p100;
+import '../../routes/customer_data_manager/pages/customer_data_page.dart' as p8;
 import '../../routes/customer_data_manager/pages/customer_details_page.dart'
-    as p36;
+    as p9;
 import '../../routes/customer_data_manager/pages/customer_record_more_page.dart'
-    as p37;
-import '../../routes/goods/pages/goods_class_list.dart' as p38;
-import '../../routes/goods/pages/goods_details.dart' as p39;
-import '../../routes/goods/pages/goods_recommend.dart' as p40;
-import '../../routes/goods/pages/goods_source_details.dart' as p41;
-import '../../routes/goods/pages/goods_source_guide.dart' as p42;
-import '../../routes/goods/pages/goods_source_square.dart' as p43;
-import '../../routes/goods/pages/goods_source_tag_tree.dart' as p44;
-import '../../routes/goods/pages/shopping_cart.dart' as p45;
-import '../../routes/goods_manage/pages/business_industry.dart' as p46;
+    as p7;
+import '../../routes/goods/pages/goods_class_list.dart' as p103;
+import '../../routes/goods/pages/goods_details.dart' as p104;
+import '../../routes/goods/pages/goods_recommend.dart' as p108;
+import '../../routes/goods/pages/goods_source_details.dart' as p110;
+import '../../routes/goods/pages/goods_source_guide.dart' as p107;
+import '../../routes/goods/pages/goods_source_square.dart' as p109;
+import '../../routes/goods/pages/goods_source_tag_tree.dart' as p106;
+import '../../routes/goods/pages/shopping_cart.dart' as p105;
+import '../../routes/goods_manage/pages/business_industry.dart' as p25;
 import '../../routes/goods_manage/pages/delegate_manage/delegate_manage_list.dart'
-    as p47;
+    as p32;
 import '../../routes/goods_manage/pages/delegate_manage/goods_source_details.dart'
-    as p48;
+    as p31;
 import '../../routes/goods_manage/pages/delegate_manage/goods_source_edit.dart'
-    as p49;
-import '../../routes/goods_manage/pages/goods_form.dart' as p50;
-import '../../routes/goods_manage/pages/goods_form_sku_custom.dart' as p51;
-import '../../routes/goods_manage/pages/goods_manage.dart' as p52;
-import '../../routes/goods_manage/pages/goods_play_type_select.dart' as p53;
-import '../../routes/home/pages/home_page.dart' as p54;
-import '../../routes/home/pages/home_tab_iconfont_page.dart' as p55;
-import '../../routes/home/pages/home_tab_text_font_page.dart' as p56;
-import '../../routes/im/pages/chat.dart' as p57;
-import '../../routes/im/pages/chat_detail.dart' as p58;
-import '../../routes/im/pages/chat_member.dart' as p59;
-import '../../routes/im/pages/chat_setting.dart' as p60;
-import '../../routes/live/pages/live_play_page.dart' as p61;
-import '../../routes/live/pages/live_push_page.dart' as p62;
-import '../../routes/live/pages/live_start_page.dart' as p63;
-import '../../routes/member_card_manager/pages/coupon_list_page.dart' as p64;
+    as p30;
+import '../../routes/goods_manage/pages/goods_form.dart' as p26;
+import '../../routes/goods_manage/pages/goods_form_sku_custom.dart' as p27;
+import '../../routes/goods_manage/pages/goods_manage.dart' as p28;
+import '../../routes/goods_manage/pages/goods_play_type_select.dart' as p29;
+import '../../routes/home/pages/home_page.dart' as p5;
+import '../../routes/home/pages/home_tab_iconfont_page.dart' as p6;
+import '../../routes/home/pages/home_tab_text_font_page.dart' as p4;
+import '../../routes/im/pages/chat.dart' as p98;
+import '../../routes/im/pages/chat_detail.dart' as p96;
+import '../../routes/im/pages/chat_member.dart' as p97;
+import '../../routes/im/pages/chat_setting.dart' as p99;
+import '../../routes/live/pages/live_play_page.dart' as p88;
+import '../../routes/live/pages/live_push_page.dart' as p87;
+import '../../routes/live/pages/live_start_page.dart' as p89;
+import '../../routes/member_card_manager/pages/coupon_list_page.dart' as p134;
 import '../../routes/member_card_manager/pages/member_card_details_page.dart'
-    as p65;
+    as p130;
 import '../../routes/member_card_manager/pages/member_card_list_page.dart'
     as p66;
 import '../../routes/member_card_manager/pages/recharge_page.dart' as p67;
