@@ -16,6 +16,9 @@ export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
     name: AddressPageKeys.receivingAddressPage, binding: AddressBinding)
 class ReceivingAddressPage extends StatelessWidget {
   final _addressController = Get.put(AddressController());
+
+  ///
+  ReceivingAddressPage({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,8 +32,12 @@ class ReceivingAddressPage extends StatelessWidget {
         ),
         actions: [
           DSTouchable(
-              onPress: () {
-                _addressController.toAddAdder();
+              onPress: () async {
+                final result =
+                    Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
+                if (await result == 'refresh') {
+                  _addressController.refreshAddress();
+                }
               },
               child: Row(
                 children: [

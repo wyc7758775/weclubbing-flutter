@@ -100,17 +100,20 @@ class EnterpriseVideoList extends StatelessWidget {
             ),
           ),
           Container(
-            decoration: const BoxDecoration(
-                borderRadius: BorderRadius.horizontal(
-                    left: Radius.circular(15), right: Radius.circular(15)),
-                color: Color.fromARGB(252, 247, 246, 252)),
-            margin: const EdgeInsets.only(top: 145),
-            child: DSList<GetVideoPlazaListItem>.grid(
-              requestNetworkData: _controller.getVideoPlazaListByPageIndex,
-              itemBuilder: _buildItem,
-              gridCrossAxisCount: 3,
-              gridCrossAxisSpacing: 10,
-              gridMainAxisSpacing: 10,
+            margin: EdgeInsets.only(top: 160),
+            child: ClipRRect(
+              borderRadius: BorderRadius.horizontal(
+                  left: Radius.circular(15), right: Radius.circular(15)),
+              child: Container(
+                color: Colors.white,
+                child: DSList<GetVideoPlazaListItem>.grid(
+                  requestNetworkData: _controller.getVideoPlazaListByPageIndex,
+                  itemBuilder: _buildItem,
+                  gridCrossAxisCount: 3,
+                  gridCrossAxisSpacing: 10,
+                  gridMainAxisSpacing: 10,
+                ),
+              ),
             ),
           ),
         ],
