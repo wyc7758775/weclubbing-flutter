@@ -150,25 +150,37 @@ mixin FreightService {
     return UsageInfo();
   }
 
-  // ignore: public_member_api_docs
-  Future<FerightEntity> getFreightList({
-    int? index,
-  }) async {
-    FerightEntity _ferightEntity = FerightEntity();
-    try {
-      final _result = await _freightRepository.getFreightList(
-        index: index ?? 1,
-        storeCode: _userInfo.userInfo.merchantCode!,
-      );
-      if (_result.result && _result.data != null) {
-        _ferightEntity = _result.data!;
-      }
-    } catch (e) {
-      Logger().debug(
-        'FerightEbtity',
-        error: e,
-      );
+  Future<FerightEntity> getFreightList({int? index}) async {
+    if (_userInfo.userInfo.merchantCode != null) {
+      var params = {
+        'index': index,
+        'storeCode': _userInfo.userInfo.merchantCode,
+      };
+      final result = await HttpControl()
+          .get<FerightEntity>('/order/logisticstemple/page', data: params);
+      return result ?? FerightEntity();
     }
-    return _ferightEntity;
+    return FerightEntity();
   }
+  // ignore: public_member_api_docs
+  // Future<FerightEntity> getFreightList({
+  //   int? index,
+  // }) async {
+  //   FerightEntity _ferightEntity = FerightEntity();
+  //   try {
+  //     final _result = await _freightRepository.getFreightList(
+  //       index: index ?? 1,
+  //       storeCode: _userInfo.userInfo.merchantCode!,
+  //     );
+  //     if (_result.result && _result.data != null) {
+  //       _ferightEntity = _result.data!;
+  //     }
+  //   } catch (e) {
+  //     Logger().debug(
+  //       'FerightEbtity',
+  //       error: e,
+  //     );
+  //   }
+  //   return _ferightEntity;
+  // }
 }

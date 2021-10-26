@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/corporate_rankings_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/corporate_rank_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_rank_response_entity.dart';
@@ -9,12 +10,15 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/corporate_rankings_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.corporateRankings)
+@GetXRouteGetPage(
+    name: UserPageKeys.corporateRankings, binding: CorporateBinding)
 class CorporateRanKings extends StatelessWidget {
   ///
-  final controller = Get.put(CorporateController());
+
+  final controller = Get.find<CorporateController>();
 
   ///企业排名数据
   final dataList = <CorporateRankResponseEntity>[].obs;
