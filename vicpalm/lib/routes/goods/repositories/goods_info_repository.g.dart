@@ -67,19 +67,23 @@ class _GoodsInfoApis implements GoodsInfoApis {
   }
 
   @override
-  Future<void> getCouponList(onshelfCode, skuProperties) async {
+  Future<ApiClientResult<List<GoodsCouponsEntity>>> getCouponList(
+      onshelfCode, skuProperties) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'onshelfCode': onshelfCode,
       r'skuProperties': skuProperties
     };
     final _data = <String, dynamic>{};
-    await _dio.fetch<void>(_setStreamType<void>(
-        Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
-            .compose(_dio.options, '/order/coupon/myCouponList',
-                queryParameters: queryParameters, data: _data)
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    return null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ApiClientResult<List<GoodsCouponsEntity>>>(
+            Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
+                .compose(_dio.options, '/order/coupon/myCouponList',
+                    queryParameters: queryParameters, data: _data)
+                .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value =
+        ApiClientResult<List<GoodsCouponsEntity>>.fromJson(_result.data!);
+    return value;
   }
 
   @override
