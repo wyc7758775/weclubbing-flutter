@@ -125,6 +125,9 @@ class PageWidget extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
           },
+          onVerticalDragStart: (details) {
+            FocusScope.of(context).requestFocus(FocusNode());
+          },
           child: body,
         ),
         bottomNavigationBar: bottomNavigationBar,

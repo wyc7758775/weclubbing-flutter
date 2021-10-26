@@ -33,6 +33,17 @@ class UserController extends GetxController with UserService {
     }
   }
 
+  /// 是否免支付
+  final _payOff = false.obs;
+
+  /// 获取免支付
+  bool get payOff => _payOff.value;
+
+  /// 设置免支付
+  set payOff(bool value) {
+    _payOff(value);
+  }
+
   /// 是否企业
   bool get isMerchant => _isMerchant.value;
   final _isMerchant = false.obs;

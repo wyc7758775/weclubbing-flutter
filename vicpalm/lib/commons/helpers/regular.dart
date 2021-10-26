@@ -29,4 +29,9 @@ class Regular {
   static bool isChinese(String value) {
     return RegExp(r"[\u4e00-\u9fa5]").hasMatch(value);
   }
+
+  /// 验证是否是6位数字
+  static bool isSixNum(String value) {
+    return RegExp(r"^\d{6}$").hasMatch(value);
+  }
 }
