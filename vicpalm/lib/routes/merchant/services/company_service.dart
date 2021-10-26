@@ -677,23 +677,39 @@ mixin CompanyService {
   /// * [EstateList] - 如果为null则返回空的实体
   ///
   Future<dynamic> getProjectMapAroundService({
-    required double lat,
-    required double lng,
+    double? lat,
+    double? lng,
+    String? city,
     required String key,
-    required int radius,
+    int? radius,
     String? type,
+    int? limit,
+    int? page,
   }) async {
     try {
+      final data = <String, String>{
+        'key': "2386c02744785fd630236d114a53829c",
+        "keywords": key,
+        "types": type ?? "",
+        "offset": (limit ?? 5).toString(),
+        "page": (page ?? 1).toString(),
+      };
+
+      if (radius != null) {
+        data["radius"] = radius.toString();
+      }
+
+      if (lat != null && lng != null) {
+        data['location'] = "$lng,$lat";
+      }
+
+      if (city != null) {
+        data['city'] = city;
+      }
+
       final _result = await ApiClient().get<Map>(
         "https://restapi.amap.com/v3/place/around",
-        queryParameters: <String, String>{
-          'key': "2386c02744785fd630236d114a53829c",
-          'location': "$lng,$lat",
-          "keywords": key,
-          "types": type ?? "",
-          "radius": radius.toString(),
-          "offset": "5",
-        },
+        queryParameters: data,
       );
       if (_result.data != null) {
         return _result.data!["pois"];

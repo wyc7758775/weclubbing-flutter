@@ -39,12 +39,6 @@ class LocationManager {
   Future<void> init() async {
     AMapFlutterLocation.setApiKey(
         AppConfig.aMapKey.androidKey!, AppConfig.aMapKey.iosKey!);
-
-    _locationListener = _locationPlugin
-        .onLocationChanged()
-        .listen((Map<String, Object> result) {
-      _locationInfo(result);
-    });
   }
 
   ///
@@ -64,12 +58,24 @@ class LocationManager {
   }
 
   /// 获取定位
-  Future<void> getLocation({bool isOnce = false, int? locationInterval}) async {
+  Future<void> getLocation(
+      {bool isOnce = false,
+      int? locationInterval,
+      Function(Map<String, Object> loc)? success}) async {
     final permission = await checkPermission();
 
     if (permission) {
       _setLocationOption(
           isOnce: isOnce, locationInterval: locationInterval ?? 2000);
+
+      _locationListener = _locationPlugin
+          .onLocationChanged()
+          .listen((Map<String, Object> result) {
+        _locationInfo(result);
+        if (success != null) {
+          success!(result);
+        }
+      });
 
       _startLocation();
     }

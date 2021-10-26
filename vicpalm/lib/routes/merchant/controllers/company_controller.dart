@@ -197,11 +197,14 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 获取地图周边信息
   void getProjectMapAround(
-      {required double lat,
-      required double lng,
+      {double? lat,
+      double? lng,
+      String? city,
       required String key,
       String? type,
-      required int radius,
+      int? limit,
+      int? page,
+      int? radius,
       required RxList backList}) {
     getProjectMapAroundService(
             lat: lat, lng: lng, key: key, type: type, radius: radius)
