@@ -57,7 +57,7 @@ class _RechargePageApis implements RechargePageApis {
   }
 
   @override
-  Future<ApiClientResult<dynamic>> bankerCardListRepository() async {
+  Future<ApiClientResult<List<BankEntity>>> bankerCardListRepository() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _data = <String, dynamic>{};
@@ -67,7 +67,7 @@ class _RechargePageApis implements RechargePageApis {
                 .compose(_dio.options, '/remote/bankcard/list',
                     queryParameters: queryParameters, data: _data)
                 .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ApiClientResult<dynamic>.fromJson(_result.data!);
+    final value = ApiClientResult<List<BankEntity>>.fromJson(_result.data!);
     return value;
   }
 

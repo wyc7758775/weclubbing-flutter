@@ -19,6 +19,7 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_en
 import 'package:com_weclubbing_vicpalm/routes/subbranch/services/subbranch_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 /// 控制器
 class CouponListController extends GetxController with CouponListService  {
 
@@ -46,12 +47,14 @@ class CouponListController extends GetxController with CouponListService  {
         int limit=20,
         String status="",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
       if (index=="1"||index==1){
         couponList.clear();
         couponListRulesShowOrNotArr.clear();
       }
       final result = await getCouponListService(userCode: userCode,index: index,limit: limit,storeCode: storeCode,status: status);
+      await _toastCancel();
       print("优惠券列表"+result.toJson().toString());
       ApiClientResult<CouponEntity> model = result;
       final CouponEntity entity = model.data!;
@@ -62,10 +65,13 @@ class CouponListController extends GetxController with CouponListService  {
           couponListRulesShowOrNotArr.add(false);
         }
         print("clerkList$couponList");
+      }else{
+        DSToast.show(text:  index==1?"暂无数据":"没有更多数据了");
       }
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '优惠券列表',
         error: error,
@@ -85,12 +91,14 @@ class CouponListController extends GetxController with CouponListService  {
         int limit=20,
         String status="",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
       if (index=="1"||index==1){
         couponList2.clear();
         couponListRulesShowOrNotArr2.clear();
       }
       final result = await getCouponListService(userCode: userCode,index: index,limit: limit,storeCode: storeCode,status: status);
+      await _toastCancel();
       print("优惠券列表"+result.toJson().toString());
       ApiClientResult<CouponEntity> model = result;
       final CouponEntity entity = model.data!;
@@ -101,10 +109,13 @@ class CouponListController extends GetxController with CouponListService  {
           couponListRulesShowOrNotArr2.add(false);
         }
         print("clerkList$couponList2");
+      }else{
+        DSToast.show(text:  index==1?"暂无数据":"没有更多数据了");
       }
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '优惠券列表',
         error: error,
@@ -124,12 +135,14 @@ class CouponListController extends GetxController with CouponListService  {
         int limit=20,
         String status="",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
       if (index=="1"||index==1){
         couponList3.clear();
         couponListRulesShowOrNotArr3.clear();
       }
       final result = await getCouponListService(userCode: userCode,index: index,limit: limit,storeCode: storeCode,status: status);
+      await _toastCancel();
       print("优惠券列表"+result.toJson().toString());
       ApiClientResult<CouponEntity> model = result;
       final CouponEntity entity = model.data!;
@@ -140,10 +153,13 @@ class CouponListController extends GetxController with CouponListService  {
           couponListRulesShowOrNotArr3.add(false);
         }
         print("clerkList$couponList3");
+      }else{
+        DSToast.show(text:  index==1?"暂无数据":"没有更多数据了");
       }
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '优惠券列表',
         error: error,
@@ -165,12 +181,14 @@ class CouponListController extends GetxController with CouponListService  {
         String storeCode="",
         String price="",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     try {
       // if (index=="1"||index==1){
         couponList.clear();
       //   couponListRulesShowOrNotArr.clear();
       // }
       final result = await getcheckPreChangeReturnCouponListService(userCode: userCode,storeCode: storeCode,price: price);
+      await _toastCancel();
       print("获取用户可用的预充值优惠券列表"+result.toJson().toString());
       ApiClientResult<List<CouponList>> model = result;
       final List<CouponList> entityList = model.data!;
@@ -185,10 +203,13 @@ class CouponListController extends GetxController with CouponListService  {
 
         }
         print("clerkList$couponList");
+      }else{
+        DSToast.show(text:  "暂无数据");
       }
 
       return result;
     } catch (error, stackTrace) {
+      await _toastCancel();
       Logger().debug(
         '获取用户可用的预充值优惠券列表',
         error: error,

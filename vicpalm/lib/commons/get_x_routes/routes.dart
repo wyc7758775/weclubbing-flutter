@@ -14,8 +14,8 @@ import '../../routes/address/pages/receiving_address_page.dart' as p89;
 import '../../routes/agent_details/pages/agent_details_page.dart' as p85;
 import '../../routes/agent_details/pages/view_more_goods_analysis_page.dart'
     as p84;
-import '../../routes/base/pages/simple_video.dart' as p138;
-import '../../routes/base/pages/simple_webview.dart' as p139;
+import '../../routes/base/pages/simple_video.dart' as p139;
+import '../../routes/base/pages/simple_webview.dart' as p140;
 import '../../routes/business_team/pages/business_team_manager_page.dart'
     as p33;
 import '../../routes/business_team/pages/business_team_manager_search_more_page.dart'
@@ -92,15 +92,16 @@ import '../../routes/member_card_manager/pages/recharge_page.dart' as p129;
 import '../../routes/member_card_manager/pages/record_details_page.dart'
     as p130;
 import '../../routes/member_card_manager/pages/record_list_page.dart' as p131;
-import '../../routes/member_manager/pages/member_manager_page.dart' as p140;
-import '../../routes/merchant/pages/benchmarking_business.dart' as p144;
-import '../../routes/merchant/pages/merchant_details.dart' as p142;
-import '../../routes/merchant/pages/merchant_navigation.dart' as p143;
-import '../../routes/merchant/pages/news_details.dart' as p145;
+import '../../routes/member_manager/pages/member_manager_page.dart' as p141;
+import '../../routes/merchant/pages/benchmarking_business.dart' as p145;
+import '../../routes/merchant/pages/company_details.dart' as p143;
+import '../../routes/merchant/pages/merchant_navigation.dart' as p144;
+import '../../routes/merchant/pages/news_details.dart' as p146;
 import '../../routes/order/pages/order_list.dart' as p1;
 import '../../routes/order/pages/order_logistics.dart' as p2;
 import '../../routes/order/pages/order_make.dart' as p3;
 import '../../routes/partner_details/pages/partner_details_page.dart' as p93;
+import '../../routes/real_estate/pages/real_estate_home.dart' as p138;
 import '../../routes/setting/pages/about_us_page.dart' as p113;
 import '../../routes/setting/pages/ac_action_page.dart' as p118;
 import '../../routes/setting/pages/account_cancel_page.dart' as p117;
@@ -171,8 +172,8 @@ import '../../routes/user/pages/user_tab_page.dart' as p82;
 import '../../routes/user/pages/version_update.dart' as p81;
 import '../../routes/video_plaza/pages/enterprise_video_list.dart' as p40;
 import '../../routes/video_plaza/pages/video_plaza_list.dart' as p41;
-import '../../routes/view_more_list/pages/view_more_list_page.dart' as p141;
-import '../../widgets/protocol/protocol_page.dart' as p146;
+import '../../routes/view_more_list/pages/view_more_list_page.dart' as p142;
+import '../../widgets/protocol/protocol_page.dart' as p147;
 part 'routes.get_x_route.dart';
 
 // List<GetPage> p = Pages().pages;
