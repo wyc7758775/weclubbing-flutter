@@ -197,11 +197,14 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 获取地图周边信息
   void getProjectMapAround(
-      {required double lat,
-      required double lng,
+      {double? lat,
+      double? lng,
+      String? city,
       required String key,
       String? type,
-      required int radius,
+      int? limit,
+      int? page,
+      int? radius,
       required RxList backList}) {
     getProjectMapAroundService(
             lat: lat, lng: lng, key: key, type: type, radius: radius)
@@ -214,8 +217,9 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 获取企业资讯
   Future<CompanyNews> getCompanyNewsList(
-      {required String merchantCode, required int page}) async {
-    return await getCompanyNews(merchantCode, page);
+      {required String merchantCode, required int page, String? type}) async {
+    return await getCompanyNews(
+        merchantCode: merchantCode, page: page, type: type);
   }
 
   /// 获取企业商品

@@ -221,5 +221,7 @@ class AddAddressPage extends StatelessWidget {
   }
 
   /// 选则地址
-  void locationPicker() {}
+  void locationPicker() {
+    Get.toNamed<dynamic>(AddressPageKeys.locationPicker);
+  }
 }

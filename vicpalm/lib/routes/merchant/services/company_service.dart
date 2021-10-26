@@ -36,11 +36,13 @@ mixin CompanyService {
     CompanyInfo _resultData = CompanyInfo();
 
     try {
-      final _companyResult =
-          await _companyRepository.getCompanyInfo(merchantCode);
-
-      if (_companyResult.data != null && _companyResult.result) {
-        _resultData = _companyResult.data!;
+      // final _companyResult =
+      //     await _companyRepository.getCompanyInfo(merchantCode);
+      // if (_companyResult.data != null && _companyResult.result) {
+      //   _resultData = _companyResult.data!;
+      final _companyResult = await getMerchantInfo(code: merchantCode);
+      if (_companyResult.userCode != null) {
+        _resultData = _companyResult;
 
         await Future.wait<dynamic>([
           // _companyRepository.getCompanyConfig(merchantCode),
@@ -87,7 +89,7 @@ mixin CompanyService {
 
           if (_tempMap.isDataValid) {
             final Map<String, int> temp = Map<String, int>.from(_tempMap.data!);
-            _resultData.merchant!.followCount = temp["count"];
+            _resultData.merchant?.followCount = temp["count"];
           }
         });
       }
@@ -345,11 +347,25 @@ mixin CompanyService {
   }
 
   /// 获取商品列表
+  /// wzj 2021/10/25 19:56
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家详情
+  /// * [page] 类型: [int], 必填 页数
+  ///
+  /// 结果：
+  ///
+  /// * [CompanyGoods] - 如果为null则返回空的实体
+  ///
   Future<CompanyGoods> getCompanyGoods(String merchantCode, int page) async {
     CompanyGoods _goods = CompanyGoods();
     try {
-      final _result =
-          await _companyRepository.getCompanyGoodsList(merchantCode, page);
+      // final _result =
+      //     await _companyRepository.getCompanyGoodsList(merchantCode, page);
+      final _result = await ApiClient().getResult<CompanyGoods>(
+          path: MerchantApi.storeHomePage,
+          query: <String, dynamic>{'merchantCode': merchantCode, 'page': page});
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
@@ -363,12 +379,57 @@ mixin CompanyService {
     return _goods;
   }
 
+  // /// 获取动态列表
+  // Future<CompanyNews> getCompanyNews(String merchantCode, int page) async {
+  //   CompanyNews _news = CompanyNews();
+  //   try {
+  //     final _result = await _companyRepository.getCompanyNewsList(
+  //         merchantCode, page, 10, true, true, "merchant");
+  //     if (_result.isDataValid) {
+  //       _news = _result.data!;
+  //     }
+  //   } catch (error, stackTrace) {
+  //     Logger().debug(
+  //       'getCompanyNews',
+  //       error: error,
+  //       stackTrace: stackTrace,
+  //     );
+  //   }
+  //   return _news;
+  // }
+
   /// 获取动态列表
-  Future<CompanyNews> getCompanyNews(String merchantCode, int page) async {
+  ///
+  /// wzj 2021/10/26 11:14
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  /// * [page] 类型: [int], 必填 分页
+  /// * [type] 类型: [String], 选题 分类type
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<CompanyNews> getCompanyNews(
+      {required String merchantCode, required int page, String? type}) async {
     CompanyNews _news = CompanyNews();
+    final queryParameters = <String, dynamic>{
+      'type': type,
+      'merchantCode': merchantCode,
+      'page': page,
+      'limit': 10,
+      'setMerchant': true,
+      'includePlatform': true,
+      'scope': 'merchant'
+    };
+    queryParameters.removeWhere((key, dynamic value) => value == null);
     try {
-      final _result = await _companyRepository.getCompanyNewsList(
-          merchantCode, page, 10, true, true, "merchant");
+      final _result = await ApiClient().getResult<CompanyNews>(
+        path: MerchantApi.merchantStatus,
+        query: queryParameters,
+      );
       if (_result.isDataValid) {
         _news = _result.data!;
       }
@@ -383,10 +444,26 @@ mixin CompanyService {
   }
 
   /// 获取企业状态
+  ///
+  ///
+  /// wzj 2021/10/26 9:31
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [Map] - map
+  ///
   Future<Map> getMerchantStatus(String merchantCode) async {
     Map res = <String, dynamic>{};
     try {
-      final _result = await _companyRepository.merchantStatus(merchantCode);
+      // final _result = await _companyRepository.merchantStatus(merchantCode);
+      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+        path: MerchantApi.merchantStatus,
+        query: <String, String>{'merchantCode': merchantCode},
+      );
       if (_result.isDataValid) {
         res = _result.data!;
       }
@@ -677,23 +754,39 @@ mixin CompanyService {
   /// * [EstateList] - 如果为null则返回空的实体
   ///
   Future<dynamic> getProjectMapAroundService({
-    required double lat,
-    required double lng,
+    double? lat,
+    double? lng,
+    String? city,
     required String key,
-    required int radius,
+    int? radius,
     String? type,
+    int? limit,
+    int? page,
   }) async {
     try {
+      final data = <String, String>{
+        'key': "2386c02744785fd630236d114a53829c",
+        "keywords": key,
+        "types": type ?? "",
+        "offset": (limit ?? 5).toString(),
+        "page": (page ?? 1).toString(),
+      };
+
+      if (radius != null) {
+        data["radius"] = radius.toString();
+      }
+
+      if (lat != null && lng != null) {
+        data['location'] = "$lng,$lat";
+      }
+
+      if (city != null) {
+        data['city'] = city;
+      }
+
       final _result = await ApiClient().get<Map>(
         "https://restapi.amap.com/v3/place/around",
-        queryParameters: <String, String>{
-          'key': "2386c02744785fd630236d114a53829c",
-          'location': "$lng,$lat",
-          "keywords": key,
-          "types": type ?? "",
-          "radius": radius.toString(),
-          "offset": "5",
-        },
+        queryParameters: data,
       );
       if (_result.data != null) {
         return _result.data!["pois"];
