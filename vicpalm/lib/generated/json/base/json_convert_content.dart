@@ -19,6 +19,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_cred
 import 'package:com_weclubbing_vicpalm/generated/json/get_count_credit_code_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_manage_all_data_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/estate_list_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_request_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
@@ -57,6 +59,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_ra
 import 'package:com_weclubbing_vicpalm/generated/json/corporate_rank_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/bankcark_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_team_partner_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/overview_user_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
@@ -65,6 +69,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_recommend_entit
 import 'package:com_weclubbing_vicpalm/generated/json/goods_recommend_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_config_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/real_source_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_merchant_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
@@ -77,6 +83,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.da
 import 'package:com_weclubbing_vicpalm/generated/json/event_types_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/company_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/bank_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_auth_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
@@ -89,6 +97,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_e
 import 'package:com_weclubbing_vicpalm/generated/json/order_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_goods_spec_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/bvideo_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/verify_bank_sms_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/verify_bank_sms_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
@@ -111,6 +121,8 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_
 import 'package:com_weclubbing_vicpalm/generated/json/renew_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/browsing_records/get_min_brows_load_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_min_brows_load_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/estate_folds_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_income_count_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
@@ -121,12 +133,12 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart
 import 'package:com_weclubbing_vicpalm/generated/json/settlement_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_details_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/project_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/project_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_address_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/proxy_record.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/proxy_record_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_merchant_clerk_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/wb_get_merchant_clerk_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/benchmark_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/benchmark_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
@@ -207,12 +219,18 @@ import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/custo
 import 'package:com_weclubbing_vicpalm/generated/json/customer_overview_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/personal_ac_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_oss_sts_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_oss_sts_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_team_order_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/merchant_step_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_step_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/tag_tree_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_team_partner_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_style_all_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
@@ -227,7 +245,7 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shoppi
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_chart_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_details_chart_entity_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_video_plaza_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/service_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/service_request_helper.dart';
@@ -251,6 +269,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart'
 import 'package:com_weclubbing_vicpalm/generated/json/service_list_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/add_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/add_card_signature_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_sale_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_team_sale_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pay_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
@@ -261,8 +281,6 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance
 import 'package:com_weclubbing_vicpalm/generated/json/balance_record_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_request_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_request_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_storage/models/wb_get_clerk_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/wb_get_clerk_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/default_bank_card_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
@@ -297,6 +315,8 @@ import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/custo
 import 'package:com_weclubbing_vicpalm/generated/json/customer_source_array_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/cert_save_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/cert_save_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_product_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_team_product_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_classification_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_request_entity.dart';
@@ -384,6 +404,41 @@ class JsonConvert<T> {
       case GetPromoterRelationMerchantCountResponseEntity:
         return getPromoterRelationMerchantCountResponseEntityFromJson(
             data as GetPromoterRelationMerchantCountResponseEntity, json) as T;
+      case EstateList:
+        return estateListFromJson(data as EstateList, json) as T;
+      case EstateListList:
+        return estateListListFromJson(data as EstateListList, json) as T;
+      case EstateListListOrderRealEstateAttach:
+        return estateListListOrderRealEstateAttachFromJson(
+            data as EstateListListOrderRealEstateAttach, json) as T;
+      case EstateListListOrderRealEstateAttachEstateExpandModules:
+        return estateListListOrderRealEstateAttachEstateExpandModulesFromJson(
+            data as EstateListListOrderRealEstateAttachEstateExpandModules,
+            json) as T;
+      case EstateListListOrderRealEstateAttachEstateExpandModulesEntry:
+        return estateListListOrderRealEstateAttachEstateExpandModulesEntryFromJson(
+            data as EstateListListOrderRealEstateAttachEstateExpandModulesEntry,
+            json) as T;
+      case EstateListListOrderRealEstateAttachEstateSurroundingInfos:
+        return estateListListOrderRealEstateAttachEstateSurroundingInfosFromJson(
+            data as EstateListListOrderRealEstateAttachEstateSurroundingInfos,
+            json) as T;
+      case EstateListListOrderRealEstateAttachEstateUnitInfos:
+        return estateListListOrderRealEstateAttachEstateUnitInfosFromJson(
+            data as EstateListListOrderRealEstateAttachEstateUnitInfos,
+            json) as T;
+      case EstateListListOrderRealEstateAttachEstateUnitInfosMedias:
+        return estateListListOrderRealEstateAttachEstateUnitInfosMediasFromJson(
+            data as EstateListListOrderRealEstateAttachEstateUnitInfosMedias,
+            json) as T;
+      case EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList:
+        return estateListListOrderRealEstateAttachEstateUnitInfosUnitTagsListFromJson(
+            data
+                as EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList,
+            json) as T;
+      case EstateListListOrderRealEstateAttachEstateTags:
+        return estateListListOrderRealEstateAttachEstateTagsFromJson(
+            data as EstateListListOrderRealEstateAttachEstateTags, json) as T;
       case GetRecommendMerchantListRequestEntity:
         return getRecommendMerchantListRequestEntityFromJson(
             data as GetRecommendMerchantListRequestEntity, json) as T;
@@ -557,6 +612,15 @@ class JsonConvert<T> {
       case BankcarkListResponseData:
         return bankcarkListResponseDataFromJson(
             data as BankcarkListResponseData, json) as T;
+      case BusinessTeamPartnerInfoEntity:
+        return businessTeamPartnerInfoEntityFromJson(
+            data as BusinessTeamPartnerInfoEntity, json) as T;
+      case BusinessTeamPartnerInfoSelfData:
+        return businessTeamPartnerInfoSelfDataFromJson(
+            data as BusinessTeamPartnerInfoSelfData, json) as T;
+      case BusinessTeamPartnerInfoSubData:
+        return businessTeamPartnerInfoSubDataFromJson(
+            data as BusinessTeamPartnerInfoSubData, json) as T;
       case OverviewUserResponseEntity:
         return overviewUserResponseEntityFromJson(
             data as OverviewUserResponseEntity, json) as T;
@@ -601,6 +665,61 @@ class JsonConvert<T> {
       case GetConfigResponseData:
         return getConfigResponseDataFromJson(
             data as GetConfigResponseData, json) as T;
+      case RealSourceInfo:
+        return realSourceInfoFromJson(data as RealSourceInfo, json) as T;
+      case RealSourceInfoList:
+        return realSourceInfoListFromJson(data as RealSourceInfoList, json)
+            as T;
+      case RealSourceInfoListStore:
+        return realSourceInfoListStoreFromJson(
+            data as RealSourceInfoListStore, json) as T;
+      case RealSourceInfoListStoreMerchantCity:
+        return realSourceInfoListStoreMerchantCityFromJson(
+            data as RealSourceInfoListStoreMerchantCity, json) as T;
+      case RealSourceInfoListSkus:
+        return realSourceInfoListSkusFromJson(
+            data as RealSourceInfoListSkus, json) as T;
+      case RealSourceInfoListOrderLogisticsTemple:
+        return realSourceInfoListOrderLogisticsTempleFromJson(
+            data as RealSourceInfoListOrderLogisticsTemple, json) as T;
+      case RealSourceInfoListOrderRealEstateAttach:
+        return realSourceInfoListOrderRealEstateAttachFromJson(
+            data as RealSourceInfoListOrderRealEstateAttach, json) as T;
+      case RealSourceInfoListOrderRealEstateAttachEstateExpandModules:
+        return realSourceInfoListOrderRealEstateAttachEstateExpandModulesFromJson(
+            data as RealSourceInfoListOrderRealEstateAttachEstateExpandModules,
+            json) as T;
+      case RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry:
+        return realSourceInfoListOrderRealEstateAttachEstateExpandModulesEntryFromJson(
+            data
+                as RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry,
+            json) as T;
+      case RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos:
+        return realSourceInfoListOrderRealEstateAttachEstateSurroundingInfosFromJson(
+            data
+                as RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos,
+            json) as T;
+      case RealSourceInfoListOrderRealEstateAttachEstateUnitInfos:
+        return realSourceInfoListOrderRealEstateAttachEstateUnitInfosFromJson(
+            data as RealSourceInfoListOrderRealEstateAttachEstateUnitInfos,
+            json) as T;
+      case RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias:
+        return realSourceInfoListOrderRealEstateAttachEstateUnitInfosMediasFromJson(
+            data
+                as RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias,
+            json) as T;
+      case RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList:
+        return realSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsListFromJson(
+            data
+                as RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList,
+            json) as T;
+      case RealSourceInfoListOrderRealEstateAttachEstateTags:
+        return realSourceInfoListOrderRealEstateAttachEstateTagsFromJson(
+                data as RealSourceInfoListOrderRealEstateAttachEstateTags, json)
+            as T;
+      case RealSourceInfoListFileJsonObj:
+        return realSourceInfoListFileJsonObjFromJson(
+            data as RealSourceInfoListFileJsonObj, json) as T;
       case CustomerMerchantListModelEntity:
         return customerMerchantListModelEntityFromJson(
             data as CustomerMerchantListModelEntity, json) as T;
@@ -660,6 +779,8 @@ class JsonConvert<T> {
       case CompanyInfoMerchantTemplates:
         return companyInfoMerchantTemplatesFromJson(
             data as CompanyInfoMerchantTemplates, json) as T;
+      case BankEntity:
+        return bankEntityFromJson(data as BankEntity, json) as T;
       case GetImAuthData:
         return getImAuthDataFromJson(data as GetImAuthData, json) as T;
       case MyCollectionResponseEntity:
@@ -701,6 +822,13 @@ class JsonConvert<T> {
       case GetGoodsSpecListResponseDataProductSpecs:
         return getGoodsSpecListResponseDataProductSpecsFromJson(
             data as GetGoodsSpecListResponseDataProductSpecs, json) as T;
+      case BvideoListEntity:
+        return bvideoListEntityFromJson(data as BvideoListEntity, json) as T;
+      case BvideoListList:
+        return bvideoListListFromJson(data as BvideoListList, json) as T;
+      case BvideoListListOrderEvent:
+        return bvideoListListOrderEventFromJson(
+            data as BvideoListListOrderEvent, json) as T;
       case VerifyBankSmsResponseData:
         return verifyBankSmsResponseDataFromJson(
             data as VerifyBankSmsResponseData, json) as T;
@@ -742,6 +870,8 @@ class JsonConvert<T> {
       case GetMinBrowsLoadResponseData:
         return getMinBrowsLoadResponseDataFromJson(
             data as GetMinBrowsLoadResponseData, json) as T;
+      case EstateFolds:
+        return estateFoldsFromJson(data as EstateFolds, json) as T;
       case GetIncomeCountResponseData:
         return getIncomeCountResponseDataFromJson(
             data as GetIncomeCountResponseData, json) as T;
@@ -833,6 +963,82 @@ class JsonConvert<T> {
       case CustomerDetailsInfoEntity:
         return customerDetailsInfoEntityFromJson(
             data as CustomerDetailsInfoEntity, json) as T;
+      case ProjectInfo:
+        return projectInfoFromJson(data as ProjectInfo, json) as T;
+      case ProjectInfoOnshelf:
+        return projectInfoOnshelfFromJson(data as ProjectInfoOnshelf, json)
+            as T;
+      case ProjectInfoOnshelfOnshelfSkus:
+        return projectInfoOnshelfOnshelfSkusFromJson(
+            data as ProjectInfoOnshelfOnshelfSkus, json) as T;
+      case ProjectInfoMerchant:
+        return projectInfoMerchantFromJson(data as ProjectInfoMerchant, json)
+            as T;
+      case ProjectInfoMerchantMerchantCity:
+        return projectInfoMerchantMerchantCityFromJson(
+            data as ProjectInfoMerchantMerchantCity, json) as T;
+      case ProjectInfoMerchantMerchantProvince:
+        return projectInfoMerchantMerchantProvinceFromJson(
+            data as ProjectInfoMerchantMerchantProvince, json) as T;
+      case ProjectInfoOriginalEventProducts:
+        return projectInfoOriginalEventProductsFromJson(
+            data as ProjectInfoOriginalEventProducts, json) as T;
+      case ProjectInfoFileJsonObj:
+        return projectInfoFileJsonObjFromJson(
+            data as ProjectInfoFileJsonObj, json) as T;
+      case ProjectInfoProduct:
+        return projectInfoProductFromJson(data as ProjectInfoProduct, json)
+            as T;
+      case ProjectInfoProductOrderRealEstateAttach:
+        return projectInfoProductOrderRealEstateAttachFromJson(
+            data as ProjectInfoProductOrderRealEstateAttach, json) as T;
+      case ProjectInfoProductOrderRealEstateAttachEstateExpandModules:
+        return projectInfoProductOrderRealEstateAttachEstateExpandModulesFromJson(
+            data as ProjectInfoProductOrderRealEstateAttachEstateExpandModules,
+            json) as T;
+      case ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry:
+        return projectInfoProductOrderRealEstateAttachEstateExpandModulesEntryFromJson(
+            data
+                as ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry,
+            json) as T;
+      case ProjectInfoProductOrderRealEstateAttachEstateTags:
+        return projectInfoProductOrderRealEstateAttachEstateTagsFromJson(
+                data as ProjectInfoProductOrderRealEstateAttachEstateTags, json)
+            as T;
+      case ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos:
+        return projectInfoProductOrderRealEstateAttachEstateSurroundingInfosFromJson(
+            data
+                as ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos,
+            json) as T;
+      case ProjectInfoProductOrderRealEstateAttachEstateUnitInfos:
+        return projectInfoProductOrderRealEstateAttachEstateUnitInfosFromJson(
+            data as ProjectInfoProductOrderRealEstateAttachEstateUnitInfos,
+            json) as T;
+      case ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList:
+        return projectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsListFromJson(
+            data
+                as ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList,
+            json) as T;
+      case ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias:
+        return projectInfoProductOrderRealEstateAttachEstateUnitInfosMediasFromJson(
+            data
+                as ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias,
+            json) as T;
+      case ProjectInfoProductSkus:
+        return projectInfoProductSkusFromJson(
+            data as ProjectInfoProductSkus, json) as T;
+      case ProjectInfoProductFileJsonObj:
+        return projectInfoProductFileJsonObjFromJson(
+            data as ProjectInfoProductFileJsonObj, json) as T;
+      case ProjectInfoProductStore:
+        return projectInfoProductStoreFromJson(
+            data as ProjectInfoProductStore, json) as T;
+      case ProjectInfoProductStoreMerchantCity:
+        return projectInfoProductStoreMerchantCityFromJson(
+            data as ProjectInfoProductStoreMerchantCity, json) as T;
+      case ProjectInfoProductStoreMerchantProvince:
+        return projectInfoProductStoreMerchantProvinceFromJson(
+            data as ProjectInfoProductStoreMerchantProvince, json) as T;
       case CustomerAddress:
         return customerAddressFromJson(data as CustomerAddress, json) as T;
       case ProxyRecord:
@@ -857,9 +1063,6 @@ class JsonConvert<T> {
       case ProxyRecordListProductFileJsonObj:
         return proxyRecordListProductFileJsonObjFromJson(
             data as ProxyRecordListProductFileJsonObj, json) as T;
-      case WbGetMerchantClerkListResponseData:
-        return wbGetMerchantClerkListResponseDataFromJson(
-            data as WbGetMerchantClerkListResponseData, json) as T;
       case BenchmarkEntity:
         return benchmarkEntityFromJson(data as BenchmarkEntity, json) as T;
       case AgentListModelEntity:
@@ -1151,9 +1354,17 @@ class JsonConvert<T> {
       case GetAdvertListResponseData:
         return getAdvertListResponseDataFromJson(
             data as GetAdvertListResponseData, json) as T;
+      case PersonalAcEntity:
+        return personalAcEntityFromJson(data as PersonalAcEntity, json) as T;
       case GetOssStsResponseData:
         return getOssStsResponseDataFromJson(
             data as GetOssStsResponseData, json) as T;
+      case BusinessTeamOrderListEntity:
+        return businessTeamOrderListEntityFromJson(
+            data as BusinessTeamOrderListEntity, json) as T;
+      case BusinessTeamOrderListList:
+        return businessTeamOrderListListFromJson(
+            data as BusinessTeamOrderListList, json) as T;
       case MerchantStepRequest:
         return merchantStepRequestFromJson(data as MerchantStepRequest, json)
             as T;
@@ -1168,6 +1379,12 @@ class JsonConvert<T> {
       case TagTreeSubsSubsIcons:
         return tagTreeSubsSubsIconsFromJson(data as TagTreeSubsSubsIcons, json)
             as T;
+      case BusinessTeamPartnerListEntity:
+        return businessTeamPartnerListEntityFromJson(
+            data as BusinessTeamPartnerListEntity, json) as T;
+      case BusinessTeamPartnerListList:
+        return businessTeamPartnerListListFromJson(
+            data as BusinessTeamPartnerListList, json) as T;
       case GetStyleAllResponseEntity:
         return getStyleAllResponseEntityFromJson(
             data as GetStyleAllResponseEntity, json) as T;
@@ -1306,6 +1523,9 @@ class JsonConvert<T> {
       case AddCardSignatureResponseEntity:
         return addCardSignatureResponseEntityFromJson(
             data as AddCardSignatureResponseEntity, json) as T;
+      case BusinessTeamSaleEntity:
+        return businessTeamSaleEntityFromJson(
+            data as BusinessTeamSaleEntity, json) as T;
       case PayResponseData:
         return payResponseDataFromJson(data as PayResponseData, json) as T;
       case PayResponseDataParams:
@@ -1330,9 +1550,6 @@ class JsonConvert<T> {
       case GetAdvertListRequestEntity:
         return getAdvertListRequestEntityFromJson(
             data as GetAdvertListRequestEntity, json) as T;
-      case WbGetClerkListResponseData:
-        return wbGetClerkListResponseDataFromJson(
-            data as WbGetClerkListResponseData, json) as T;
       case DefaultBankCard:
         return defaultBankCardFromJson(data as DefaultBankCard, json) as T;
       case GetRecommendMerchantListResponseData:
@@ -1435,6 +1652,12 @@ class JsonConvert<T> {
       case CertSaveResponseData:
         return certSaveResponseDataFromJson(data as CertSaveResponseData, json)
             as T;
+      case BusinessTeamProductListEntity:
+        return businessTeamProductListEntityFromJson(
+            data as BusinessTeamProductListEntity, json) as T;
+      case BusinessTeamProductListList:
+        return businessTeamProductListListFromJson(
+            data as BusinessTeamProductListList, json) as T;
       case ProvinceClassifyData:
         return provinceClassifyDataFromJson(data as ProvinceClassifyData, json)
             as T;
@@ -1525,6 +1748,36 @@ class JsonConvert<T> {
       case GetPromoterRelationMerchantCountResponseEntity:
         return getPromoterRelationMerchantCountResponseEntityToJson(
             data as GetPromoterRelationMerchantCountResponseEntity);
+      case EstateList:
+        return estateListToJson(data as EstateList);
+      case EstateListList:
+        return estateListListToJson(data as EstateListList);
+      case EstateListListOrderRealEstateAttach:
+        return estateListListOrderRealEstateAttachToJson(
+            data as EstateListListOrderRealEstateAttach);
+      case EstateListListOrderRealEstateAttachEstateExpandModules:
+        return estateListListOrderRealEstateAttachEstateExpandModulesToJson(
+            data as EstateListListOrderRealEstateAttachEstateExpandModules);
+      case EstateListListOrderRealEstateAttachEstateExpandModulesEntry:
+        return estateListListOrderRealEstateAttachEstateExpandModulesEntryToJson(
+            data
+                as EstateListListOrderRealEstateAttachEstateExpandModulesEntry);
+      case EstateListListOrderRealEstateAttachEstateSurroundingInfos:
+        return estateListListOrderRealEstateAttachEstateSurroundingInfosToJson(
+            data as EstateListListOrderRealEstateAttachEstateSurroundingInfos);
+      case EstateListListOrderRealEstateAttachEstateUnitInfos:
+        return estateListListOrderRealEstateAttachEstateUnitInfosToJson(
+            data as EstateListListOrderRealEstateAttachEstateUnitInfos);
+      case EstateListListOrderRealEstateAttachEstateUnitInfosMedias:
+        return estateListListOrderRealEstateAttachEstateUnitInfosMediasToJson(
+            data as EstateListListOrderRealEstateAttachEstateUnitInfosMedias);
+      case EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList:
+        return estateListListOrderRealEstateAttachEstateUnitInfosUnitTagsListToJson(
+            data
+                as EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList);
+      case EstateListListOrderRealEstateAttachEstateTags:
+        return estateListListOrderRealEstateAttachEstateTagsToJson(
+            data as EstateListListOrderRealEstateAttachEstateTags);
       case GetRecommendMerchantListRequestEntity:
         return getRecommendMerchantListRequestEntityToJson(
             data as GetRecommendMerchantListRequestEntity);
@@ -1680,6 +1933,15 @@ class JsonConvert<T> {
             data as CorporateRankResponseEntity);
       case BankcarkListResponseData:
         return bankcarkListResponseDataToJson(data as BankcarkListResponseData);
+      case BusinessTeamPartnerInfoEntity:
+        return businessTeamPartnerInfoEntityToJson(
+            data as BusinessTeamPartnerInfoEntity);
+      case BusinessTeamPartnerInfoSelfData:
+        return businessTeamPartnerInfoSelfDataToJson(
+            data as BusinessTeamPartnerInfoSelfData);
+      case BusinessTeamPartnerInfoSubData:
+        return businessTeamPartnerInfoSubDataToJson(
+            data as BusinessTeamPartnerInfoSubData);
       case OverviewUserResponseEntity:
         return overviewUserResponseEntityToJson(
             data as OverviewUserResponseEntity);
@@ -1720,6 +1982,49 @@ class JsonConvert<T> {
             data as GoodsRecommendListMerchant);
       case GetConfigResponseData:
         return getConfigResponseDataToJson(data as GetConfigResponseData);
+      case RealSourceInfo:
+        return realSourceInfoToJson(data as RealSourceInfo);
+      case RealSourceInfoList:
+        return realSourceInfoListToJson(data as RealSourceInfoList);
+      case RealSourceInfoListStore:
+        return realSourceInfoListStoreToJson(data as RealSourceInfoListStore);
+      case RealSourceInfoListStoreMerchantCity:
+        return realSourceInfoListStoreMerchantCityToJson(
+            data as RealSourceInfoListStoreMerchantCity);
+      case RealSourceInfoListSkus:
+        return realSourceInfoListSkusToJson(data as RealSourceInfoListSkus);
+      case RealSourceInfoListOrderLogisticsTemple:
+        return realSourceInfoListOrderLogisticsTempleToJson(
+            data as RealSourceInfoListOrderLogisticsTemple);
+      case RealSourceInfoListOrderRealEstateAttach:
+        return realSourceInfoListOrderRealEstateAttachToJson(
+            data as RealSourceInfoListOrderRealEstateAttach);
+      case RealSourceInfoListOrderRealEstateAttachEstateExpandModules:
+        return realSourceInfoListOrderRealEstateAttachEstateExpandModulesToJson(
+            data as RealSourceInfoListOrderRealEstateAttachEstateExpandModules);
+      case RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry:
+        return realSourceInfoListOrderRealEstateAttachEstateExpandModulesEntryToJson(data
+            as RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry);
+      case RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos:
+        return realSourceInfoListOrderRealEstateAttachEstateSurroundingInfosToJson(
+            data
+                as RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos);
+      case RealSourceInfoListOrderRealEstateAttachEstateUnitInfos:
+        return realSourceInfoListOrderRealEstateAttachEstateUnitInfosToJson(
+            data as RealSourceInfoListOrderRealEstateAttachEstateUnitInfos);
+      case RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias:
+        return realSourceInfoListOrderRealEstateAttachEstateUnitInfosMediasToJson(
+            data
+                as RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias);
+      case RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList:
+        return realSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsListToJson(data
+            as RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList);
+      case RealSourceInfoListOrderRealEstateAttachEstateTags:
+        return realSourceInfoListOrderRealEstateAttachEstateTagsToJson(
+            data as RealSourceInfoListOrderRealEstateAttachEstateTags);
+      case RealSourceInfoListFileJsonObj:
+        return realSourceInfoListFileJsonObjToJson(
+            data as RealSourceInfoListFileJsonObj);
       case CustomerMerchantListModelEntity:
         return customerMerchantListModelEntityToJson(
             data as CustomerMerchantListModelEntity);
@@ -1772,6 +2077,8 @@ class JsonConvert<T> {
       case CompanyInfoMerchantTemplates:
         return companyInfoMerchantTemplatesToJson(
             data as CompanyInfoMerchantTemplates);
+      case BankEntity:
+        return bankEntityToJson(data as BankEntity);
       case GetImAuthData:
         return getImAuthDataToJson(data as GetImAuthData);
       case MyCollectionResponseEntity:
@@ -1811,6 +2118,12 @@ class JsonConvert<T> {
       case GetGoodsSpecListResponseDataProductSpecs:
         return getGoodsSpecListResponseDataProductSpecsToJson(
             data as GetGoodsSpecListResponseDataProductSpecs);
+      case BvideoListEntity:
+        return bvideoListEntityToJson(data as BvideoListEntity);
+      case BvideoListList:
+        return bvideoListListToJson(data as BvideoListList);
+      case BvideoListListOrderEvent:
+        return bvideoListListOrderEventToJson(data as BvideoListListOrderEvent);
       case VerifyBankSmsResponseData:
         return verifyBankSmsResponseDataToJson(
             data as VerifyBankSmsResponseData);
@@ -1845,6 +2158,8 @@ class JsonConvert<T> {
       case GetMinBrowsLoadResponseData:
         return getMinBrowsLoadResponseDataToJson(
             data as GetMinBrowsLoadResponseData);
+      case EstateFolds:
+        return estateFoldsToJson(data as EstateFolds);
       case GetIncomeCountResponseData:
         return getIncomeCountResponseDataToJson(
             data as GetIncomeCountResponseData);
@@ -1915,6 +2230,67 @@ class JsonConvert<T> {
       case CustomerDetailsInfoEntity:
         return customerDetailsInfoEntityToJson(
             data as CustomerDetailsInfoEntity);
+      case ProjectInfo:
+        return projectInfoToJson(data as ProjectInfo);
+      case ProjectInfoOnshelf:
+        return projectInfoOnshelfToJson(data as ProjectInfoOnshelf);
+      case ProjectInfoOnshelfOnshelfSkus:
+        return projectInfoOnshelfOnshelfSkusToJson(
+            data as ProjectInfoOnshelfOnshelfSkus);
+      case ProjectInfoMerchant:
+        return projectInfoMerchantToJson(data as ProjectInfoMerchant);
+      case ProjectInfoMerchantMerchantCity:
+        return projectInfoMerchantMerchantCityToJson(
+            data as ProjectInfoMerchantMerchantCity);
+      case ProjectInfoMerchantMerchantProvince:
+        return projectInfoMerchantMerchantProvinceToJson(
+            data as ProjectInfoMerchantMerchantProvince);
+      case ProjectInfoOriginalEventProducts:
+        return projectInfoOriginalEventProductsToJson(
+            data as ProjectInfoOriginalEventProducts);
+      case ProjectInfoFileJsonObj:
+        return projectInfoFileJsonObjToJson(data as ProjectInfoFileJsonObj);
+      case ProjectInfoProduct:
+        return projectInfoProductToJson(data as ProjectInfoProduct);
+      case ProjectInfoProductOrderRealEstateAttach:
+        return projectInfoProductOrderRealEstateAttachToJson(
+            data as ProjectInfoProductOrderRealEstateAttach);
+      case ProjectInfoProductOrderRealEstateAttachEstateExpandModules:
+        return projectInfoProductOrderRealEstateAttachEstateExpandModulesToJson(
+            data as ProjectInfoProductOrderRealEstateAttachEstateExpandModules);
+      case ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry:
+        return projectInfoProductOrderRealEstateAttachEstateExpandModulesEntryToJson(data
+            as ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry);
+      case ProjectInfoProductOrderRealEstateAttachEstateTags:
+        return projectInfoProductOrderRealEstateAttachEstateTagsToJson(
+            data as ProjectInfoProductOrderRealEstateAttachEstateTags);
+      case ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos:
+        return projectInfoProductOrderRealEstateAttachEstateSurroundingInfosToJson(
+            data
+                as ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos);
+      case ProjectInfoProductOrderRealEstateAttachEstateUnitInfos:
+        return projectInfoProductOrderRealEstateAttachEstateUnitInfosToJson(
+            data as ProjectInfoProductOrderRealEstateAttachEstateUnitInfos);
+      case ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList:
+        return projectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsListToJson(data
+            as ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList);
+      case ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias:
+        return projectInfoProductOrderRealEstateAttachEstateUnitInfosMediasToJson(
+            data
+                as ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias);
+      case ProjectInfoProductSkus:
+        return projectInfoProductSkusToJson(data as ProjectInfoProductSkus);
+      case ProjectInfoProductFileJsonObj:
+        return projectInfoProductFileJsonObjToJson(
+            data as ProjectInfoProductFileJsonObj);
+      case ProjectInfoProductStore:
+        return projectInfoProductStoreToJson(data as ProjectInfoProductStore);
+      case ProjectInfoProductStoreMerchantCity:
+        return projectInfoProductStoreMerchantCityToJson(
+            data as ProjectInfoProductStoreMerchantCity);
+      case ProjectInfoProductStoreMerchantProvince:
+        return projectInfoProductStoreMerchantProvinceToJson(
+            data as ProjectInfoProductStoreMerchantProvince);
       case CustomerAddress:
         return customerAddressToJson(data as CustomerAddress);
       case ProxyRecord:
@@ -1937,9 +2313,6 @@ class JsonConvert<T> {
       case ProxyRecordListProductFileJsonObj:
         return proxyRecordListProductFileJsonObjToJson(
             data as ProxyRecordListProductFileJsonObj);
-      case WbGetMerchantClerkListResponseData:
-        return wbGetMerchantClerkListResponseDataToJson(
-            data as WbGetMerchantClerkListResponseData);
       case BenchmarkEntity:
         return benchmarkEntityToJson(data as BenchmarkEntity);
       case AgentListModelEntity:
@@ -2202,8 +2575,16 @@ class JsonConvert<T> {
       case GetAdvertListResponseData:
         return getAdvertListResponseDataToJson(
             data as GetAdvertListResponseData);
+      case PersonalAcEntity:
+        return personalAcEntityToJson(data as PersonalAcEntity);
       case GetOssStsResponseData:
         return getOssStsResponseDataToJson(data as GetOssStsResponseData);
+      case BusinessTeamOrderListEntity:
+        return businessTeamOrderListEntityToJson(
+            data as BusinessTeamOrderListEntity);
+      case BusinessTeamOrderListList:
+        return businessTeamOrderListListToJson(
+            data as BusinessTeamOrderListList);
       case MerchantStepRequest:
         return merchantStepRequestToJson(data as MerchantStepRequest);
       case TagTreeEntity:
@@ -2216,6 +2597,12 @@ class JsonConvert<T> {
         return tagTreeSubsSubsToJson(data as TagTreeSubsSubs);
       case TagTreeSubsSubsIcons:
         return tagTreeSubsSubsIconsToJson(data as TagTreeSubsSubsIcons);
+      case BusinessTeamPartnerListEntity:
+        return businessTeamPartnerListEntityToJson(
+            data as BusinessTeamPartnerListEntity);
+      case BusinessTeamPartnerListList:
+        return businessTeamPartnerListListToJson(
+            data as BusinessTeamPartnerListList);
       case GetStyleAllResponseEntity:
         return getStyleAllResponseEntityToJson(
             data as GetStyleAllResponseEntity);
@@ -2344,6 +2731,8 @@ class JsonConvert<T> {
       case AddCardSignatureResponseEntity:
         return addCardSignatureResponseEntityToJson(
             data as AddCardSignatureResponseEntity);
+      case BusinessTeamSaleEntity:
+        return businessTeamSaleEntityToJson(data as BusinessTeamSaleEntity);
       case PayResponseData:
         return payResponseDataToJson(data as PayResponseData);
       case PayResponseDataParams:
@@ -2365,9 +2754,6 @@ class JsonConvert<T> {
       case GetAdvertListRequestEntity:
         return getAdvertListRequestEntityToJson(
             data as GetAdvertListRequestEntity);
-      case WbGetClerkListResponseData:
-        return wbGetClerkListResponseDataToJson(
-            data as WbGetClerkListResponseData);
       case DefaultBankCard:
         return defaultBankCardToJson(data as DefaultBankCard);
       case GetRecommendMerchantListResponseData:
@@ -2452,6 +2838,12 @@ class JsonConvert<T> {
         return certSaveResponseEntityToJson(data as CertSaveResponseEntity);
       case CertSaveResponseData:
         return certSaveResponseDataToJson(data as CertSaveResponseData);
+      case BusinessTeamProductListEntity:
+        return businessTeamProductListEntityToJson(
+            data as BusinessTeamProductListEntity);
+      case BusinessTeamProductListList:
+        return businessTeamProductListListToJson(
+            data as BusinessTeamProductListList);
       case ProvinceClassifyData:
         return provinceClassifyDataToJson(data as ProvinceClassifyData);
       case CityClassifyData:
@@ -2543,6 +2935,51 @@ class JsonConvert<T> {
     }
     if (type == (GetPromoterRelationMerchantCountResponseEntity).toString()) {
       return GetPromoterRelationMerchantCountResponseEntity().fromJson(json);
+    }
+    if (type == (EstateList).toString()) {
+      return EstateList().fromJson(json);
+    }
+    if (type == (EstateListList).toString()) {
+      return EstateListList().fromJson(json);
+    }
+    if (type == (EstateListListOrderRealEstateAttach).toString()) {
+      return EstateListListOrderRealEstateAttach().fromJson(json);
+    }
+    if (type ==
+        (EstateListListOrderRealEstateAttachEstateExpandModules).toString()) {
+      return EstateListListOrderRealEstateAttachEstateExpandModules()
+          .fromJson(json);
+    }
+    if (type ==
+        (EstateListListOrderRealEstateAttachEstateExpandModulesEntry)
+            .toString()) {
+      return EstateListListOrderRealEstateAttachEstateExpandModulesEntry()
+          .fromJson(json);
+    }
+    if (type ==
+        (EstateListListOrderRealEstateAttachEstateSurroundingInfos)
+            .toString()) {
+      return EstateListListOrderRealEstateAttachEstateSurroundingInfos()
+          .fromJson(json);
+    }
+    if (type ==
+        (EstateListListOrderRealEstateAttachEstateUnitInfos).toString()) {
+      return EstateListListOrderRealEstateAttachEstateUnitInfos()
+          .fromJson(json);
+    }
+    if (type ==
+        (EstateListListOrderRealEstateAttachEstateUnitInfosMedias).toString()) {
+      return EstateListListOrderRealEstateAttachEstateUnitInfosMedias()
+          .fromJson(json);
+    }
+    if (type ==
+        (EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList)
+            .toString()) {
+      return EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
+          .fromJson(json);
+    }
+    if (type == (EstateListListOrderRealEstateAttachEstateTags).toString()) {
+      return EstateListListOrderRealEstateAttachEstateTags().fromJson(json);
     }
     if (type == (GetRecommendMerchantListRequestEntity).toString()) {
       return GetRecommendMerchantListRequestEntity().fromJson(json);
@@ -2729,6 +3166,15 @@ class JsonConvert<T> {
     if (type == (BankcarkListResponseData).toString()) {
       return BankcarkListResponseData().fromJson(json);
     }
+    if (type == (BusinessTeamPartnerInfoEntity).toString()) {
+      return BusinessTeamPartnerInfoEntity().fromJson(json);
+    }
+    if (type == (BusinessTeamPartnerInfoSelfData).toString()) {
+      return BusinessTeamPartnerInfoSelfData().fromJson(json);
+    }
+    if (type == (BusinessTeamPartnerInfoSubData).toString()) {
+      return BusinessTeamPartnerInfoSubData().fromJson(json);
+    }
     if (type == (OverviewUserResponseEntity).toString()) {
       return OverviewUserResponseEntity().fromJson(json);
     }
@@ -2773,6 +3219,69 @@ class JsonConvert<T> {
     }
     if (type == (GetConfigResponseData).toString()) {
       return GetConfigResponseData().fromJson(json);
+    }
+    if (type == (RealSourceInfo).toString()) {
+      return RealSourceInfo().fromJson(json);
+    }
+    if (type == (RealSourceInfoList).toString()) {
+      return RealSourceInfoList().fromJson(json);
+    }
+    if (type == (RealSourceInfoListStore).toString()) {
+      return RealSourceInfoListStore().fromJson(json);
+    }
+    if (type == (RealSourceInfoListStoreMerchantCity).toString()) {
+      return RealSourceInfoListStoreMerchantCity().fromJson(json);
+    }
+    if (type == (RealSourceInfoListSkus).toString()) {
+      return RealSourceInfoListSkus().fromJson(json);
+    }
+    if (type == (RealSourceInfoListOrderLogisticsTemple).toString()) {
+      return RealSourceInfoListOrderLogisticsTemple().fromJson(json);
+    }
+    if (type == (RealSourceInfoListOrderRealEstateAttach).toString()) {
+      return RealSourceInfoListOrderRealEstateAttach().fromJson(json);
+    }
+    if (type ==
+        (RealSourceInfoListOrderRealEstateAttachEstateExpandModules)
+            .toString()) {
+      return RealSourceInfoListOrderRealEstateAttachEstateExpandModules()
+          .fromJson(json);
+    }
+    if (type ==
+        (RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry)
+            .toString()) {
+      return RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry()
+          .fromJson(json);
+    }
+    if (type ==
+        (RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos)
+            .toString()) {
+      return RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos()
+          .fromJson(json);
+    }
+    if (type ==
+        (RealSourceInfoListOrderRealEstateAttachEstateUnitInfos).toString()) {
+      return RealSourceInfoListOrderRealEstateAttachEstateUnitInfos()
+          .fromJson(json);
+    }
+    if (type ==
+        (RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias)
+            .toString()) {
+      return RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias()
+          .fromJson(json);
+    }
+    if (type ==
+        (RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList)
+            .toString()) {
+      return RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
+          .fromJson(json);
+    }
+    if (type ==
+        (RealSourceInfoListOrderRealEstateAttachEstateTags).toString()) {
+      return RealSourceInfoListOrderRealEstateAttachEstateTags().fromJson(json);
+    }
+    if (type == (RealSourceInfoListFileJsonObj).toString()) {
+      return RealSourceInfoListFileJsonObj().fromJson(json);
     }
     if (type == (CustomerMerchantListModelEntity).toString()) {
       return CustomerMerchantListModelEntity().fromJson(json);
@@ -2840,6 +3349,9 @@ class JsonConvert<T> {
     if (type == (CompanyInfoMerchantTemplates).toString()) {
       return CompanyInfoMerchantTemplates().fromJson(json);
     }
+    if (type == (BankEntity).toString()) {
+      return BankEntity().fromJson(json);
+    }
     if (type == (GetImAuthData).toString()) {
       return GetImAuthData().fromJson(json);
     }
@@ -2885,6 +3397,15 @@ class JsonConvert<T> {
     if (type == (GetGoodsSpecListResponseDataProductSpecs).toString()) {
       return GetGoodsSpecListResponseDataProductSpecs().fromJson(json);
     }
+    if (type == (BvideoListEntity).toString()) {
+      return BvideoListEntity().fromJson(json);
+    }
+    if (type == (BvideoListList).toString()) {
+      return BvideoListList().fromJson(json);
+    }
+    if (type == (BvideoListListOrderEvent).toString()) {
+      return BvideoListListOrderEvent().fromJson(json);
+    }
     if (type == (VerifyBankSmsResponseData).toString()) {
       return VerifyBankSmsResponseData().fromJson(json);
     }
@@ -2929,6 +3450,9 @@ class JsonConvert<T> {
     }
     if (type == (GetMinBrowsLoadResponseData).toString()) {
       return GetMinBrowsLoadResponseData().fromJson(json);
+    }
+    if (type == (EstateFolds).toString()) {
+      return EstateFolds().fromJson(json);
     }
     if (type == (GetIncomeCountResponseData).toString()) {
       return GetIncomeCountResponseData().fromJson(json);
@@ -3032,6 +3556,90 @@ class JsonConvert<T> {
     if (type == (CustomerDetailsInfoEntity).toString()) {
       return CustomerDetailsInfoEntity().fromJson(json);
     }
+    if (type == (ProjectInfo).toString()) {
+      return ProjectInfo().fromJson(json);
+    }
+    if (type == (ProjectInfoOnshelf).toString()) {
+      return ProjectInfoOnshelf().fromJson(json);
+    }
+    if (type == (ProjectInfoOnshelfOnshelfSkus).toString()) {
+      return ProjectInfoOnshelfOnshelfSkus().fromJson(json);
+    }
+    if (type == (ProjectInfoMerchant).toString()) {
+      return ProjectInfoMerchant().fromJson(json);
+    }
+    if (type == (ProjectInfoMerchantMerchantCity).toString()) {
+      return ProjectInfoMerchantMerchantCity().fromJson(json);
+    }
+    if (type == (ProjectInfoMerchantMerchantProvince).toString()) {
+      return ProjectInfoMerchantMerchantProvince().fromJson(json);
+    }
+    if (type == (ProjectInfoOriginalEventProducts).toString()) {
+      return ProjectInfoOriginalEventProducts().fromJson(json);
+    }
+    if (type == (ProjectInfoFileJsonObj).toString()) {
+      return ProjectInfoFileJsonObj().fromJson(json);
+    }
+    if (type == (ProjectInfoProduct).toString()) {
+      return ProjectInfoProduct().fromJson(json);
+    }
+    if (type == (ProjectInfoProductOrderRealEstateAttach).toString()) {
+      return ProjectInfoProductOrderRealEstateAttach().fromJson(json);
+    }
+    if (type ==
+        (ProjectInfoProductOrderRealEstateAttachEstateExpandModules)
+            .toString()) {
+      return ProjectInfoProductOrderRealEstateAttachEstateExpandModules()
+          .fromJson(json);
+    }
+    if (type ==
+        (ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry)
+            .toString()) {
+      return ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry()
+          .fromJson(json);
+    }
+    if (type ==
+        (ProjectInfoProductOrderRealEstateAttachEstateTags).toString()) {
+      return ProjectInfoProductOrderRealEstateAttachEstateTags().fromJson(json);
+    }
+    if (type ==
+        (ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos)
+            .toString()) {
+      return ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos()
+          .fromJson(json);
+    }
+    if (type ==
+        (ProjectInfoProductOrderRealEstateAttachEstateUnitInfos).toString()) {
+      return ProjectInfoProductOrderRealEstateAttachEstateUnitInfos()
+          .fromJson(json);
+    }
+    if (type ==
+        (ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList)
+            .toString()) {
+      return ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList()
+          .fromJson(json);
+    }
+    if (type ==
+        (ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias)
+            .toString()) {
+      return ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias()
+          .fromJson(json);
+    }
+    if (type == (ProjectInfoProductSkus).toString()) {
+      return ProjectInfoProductSkus().fromJson(json);
+    }
+    if (type == (ProjectInfoProductFileJsonObj).toString()) {
+      return ProjectInfoProductFileJsonObj().fromJson(json);
+    }
+    if (type == (ProjectInfoProductStore).toString()) {
+      return ProjectInfoProductStore().fromJson(json);
+    }
+    if (type == (ProjectInfoProductStoreMerchantCity).toString()) {
+      return ProjectInfoProductStoreMerchantCity().fromJson(json);
+    }
+    if (type == (ProjectInfoProductStoreMerchantProvince).toString()) {
+      return ProjectInfoProductStoreMerchantProvince().fromJson(json);
+    }
     if (type == (CustomerAddress).toString()) {
       return CustomerAddress().fromJson(json);
     }
@@ -3058,9 +3666,6 @@ class JsonConvert<T> {
     }
     if (type == (ProxyRecordListProductFileJsonObj).toString()) {
       return ProxyRecordListProductFileJsonObj().fromJson(json);
-    }
-    if (type == (WbGetMerchantClerkListResponseData).toString()) {
-      return WbGetMerchantClerkListResponseData().fromJson(json);
     }
     if (type == (BenchmarkEntity).toString()) {
       return BenchmarkEntity().fromJson(json);
@@ -3372,8 +3977,17 @@ class JsonConvert<T> {
     if (type == (GetAdvertListResponseData).toString()) {
       return GetAdvertListResponseData().fromJson(json);
     }
+    if (type == (PersonalAcEntity).toString()) {
+      return PersonalAcEntity().fromJson(json);
+    }
     if (type == (GetOssStsResponseData).toString()) {
       return GetOssStsResponseData().fromJson(json);
+    }
+    if (type == (BusinessTeamOrderListEntity).toString()) {
+      return BusinessTeamOrderListEntity().fromJson(json);
+    }
+    if (type == (BusinessTeamOrderListList).toString()) {
+      return BusinessTeamOrderListList().fromJson(json);
     }
     if (type == (MerchantStepRequest).toString()) {
       return MerchantStepRequest().fromJson(json);
@@ -3392,6 +4006,12 @@ class JsonConvert<T> {
     }
     if (type == (TagTreeSubsSubsIcons).toString()) {
       return TagTreeSubsSubsIcons().fromJson(json);
+    }
+    if (type == (BusinessTeamPartnerListEntity).toString()) {
+      return BusinessTeamPartnerListEntity().fromJson(json);
+    }
+    if (type == (BusinessTeamPartnerListList).toString()) {
+      return BusinessTeamPartnerListList().fromJson(json);
     }
     if (type == (GetStyleAllResponseEntity).toString()) {
       return GetStyleAllResponseEntity().fromJson(json);
@@ -3542,6 +4162,9 @@ class JsonConvert<T> {
     if (type == (AddCardSignatureResponseEntity).toString()) {
       return AddCardSignatureResponseEntity().fromJson(json);
     }
+    if (type == (BusinessTeamSaleEntity).toString()) {
+      return BusinessTeamSaleEntity().fromJson(json);
+    }
     if (type == (PayResponseData).toString()) {
       return PayResponseData().fromJson(json);
     }
@@ -3568,9 +4191,6 @@ class JsonConvert<T> {
     }
     if (type == (GetAdvertListRequestEntity).toString()) {
       return GetAdvertListRequestEntity().fromJson(json);
-    }
-    if (type == (WbGetClerkListResponseData).toString()) {
-      return WbGetClerkListResponseData().fromJson(json);
     }
     if (type == (DefaultBankCard).toString()) {
       return DefaultBankCard().fromJson(json);
@@ -3685,6 +4305,12 @@ class JsonConvert<T> {
     }
     if (type == (CertSaveResponseData).toString()) {
       return CertSaveResponseData().fromJson(json);
+    }
+    if (type == (BusinessTeamProductListEntity).toString()) {
+      return BusinessTeamProductListEntity().fromJson(json);
+    }
+    if (type == (BusinessTeamProductListList).toString()) {
+      return BusinessTeamProductListList().fromJson(json);
     }
     if (type == (ProvinceClassifyData).toString()) {
       return ProvinceClassifyData().fromJson(json);
@@ -3843,6 +4469,71 @@ class JsonConvert<T> {
       return data
           .map<GetPromoterRelationMerchantCountResponseEntity>((e) =>
               GetPromoterRelationMerchantCountResponseEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateList>[] is M) {
+      return data.map<EstateList>((e) => EstateList().fromJson(e)).toList()
+          as M;
+    }
+    if (<EstateListList>[] is M) {
+      return data
+          .map<EstateListList>((e) => EstateListList().fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttach>[] is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttach>(
+              (e) => EstateListListOrderRealEstateAttach().fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttachEstateExpandModules>[] is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttachEstateExpandModules>((e) =>
+              EstateListListOrderRealEstateAttachEstateExpandModules()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttachEstateExpandModulesEntry>[] is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttachEstateExpandModulesEntry>(
+              (e) =>
+                  EstateListListOrderRealEstateAttachEstateExpandModulesEntry()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttachEstateSurroundingInfos>[] is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttachEstateSurroundingInfos>((e) =>
+              EstateListListOrderRealEstateAttachEstateSurroundingInfos()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttachEstateUnitInfos>[] is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttachEstateUnitInfos>((e) =>
+              EstateListListOrderRealEstateAttachEstateUnitInfos().fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttachEstateUnitInfosMedias>[] is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttachEstateUnitInfosMedias>((e) =>
+              EstateListListOrderRealEstateAttachEstateUnitInfosMedias()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
+        is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList>(
+              (e) =>
+                  EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<EstateListListOrderRealEstateAttachEstateTags>[] is M) {
+      return data
+          .map<EstateListListOrderRealEstateAttachEstateTags>((e) =>
+              EstateListListOrderRealEstateAttachEstateTags().fromJson(e))
           .toList() as M;
     }
     if (<GetRecommendMerchantListRequestEntity>[] is M) {
@@ -4184,6 +4875,24 @@ class JsonConvert<T> {
               (e) => BankcarkListResponseData().fromJson(e))
           .toList() as M;
     }
+    if (<BusinessTeamPartnerInfoEntity>[] is M) {
+      return data
+          .map<BusinessTeamPartnerInfoEntity>(
+              (e) => BusinessTeamPartnerInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamPartnerInfoSelfData>[] is M) {
+      return data
+          .map<BusinessTeamPartnerInfoSelfData>(
+              (e) => BusinessTeamPartnerInfoSelfData().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamPartnerInfoSubData>[] is M) {
+      return data
+          .map<BusinessTeamPartnerInfoSubData>(
+              (e) => BusinessTeamPartnerInfoSubData().fromJson(e))
+          .toList() as M;
+    }
     if (<OverviewUserResponseEntity>[] is M) {
       return data
           .map<OverviewUserResponseEntity>(
@@ -4268,6 +4977,108 @@ class JsonConvert<T> {
       return data
           .map<GetConfigResponseData>(
               (e) => GetConfigResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfo>[] is M) {
+      return data
+          .map<RealSourceInfo>((e) => RealSourceInfo().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoList>[] is M) {
+      return data
+          .map<RealSourceInfoList>((e) => RealSourceInfoList().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListStore>[] is M) {
+      return data
+          .map<RealSourceInfoListStore>(
+              (e) => RealSourceInfoListStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListStoreMerchantCity>[] is M) {
+      return data
+          .map<RealSourceInfoListStoreMerchantCity>(
+              (e) => RealSourceInfoListStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListSkus>[] is M) {
+      return data
+          .map<RealSourceInfoListSkus>(
+              (e) => RealSourceInfoListSkus().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderLogisticsTemple>[] is M) {
+      return data
+          .map<RealSourceInfoListOrderLogisticsTemple>(
+              (e) => RealSourceInfoListOrderLogisticsTemple().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttach>[] is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttach>(
+              (e) => RealSourceInfoListOrderRealEstateAttach().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateExpandModules>[] is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttachEstateExpandModules>(
+              (e) =>
+                  RealSourceInfoListOrderRealEstateAttachEstateExpandModules()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry>[]
+        is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry>(
+              (e) =>
+                  RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos>[]
+        is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos>(
+              (e) =>
+                  RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfos>[] is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttachEstateUnitInfos>((e) =>
+              RealSourceInfoListOrderRealEstateAttachEstateUnitInfos()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias>[] is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias>(
+              (e) =>
+                  RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
+        is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList>(
+              (e) =>
+                  RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateTags>[] is M) {
+      return data
+          .map<RealSourceInfoListOrderRealEstateAttachEstateTags>((e) =>
+              RealSourceInfoListOrderRealEstateAttachEstateTags().fromJson(e))
+          .toList() as M;
+    }
+    if (<RealSourceInfoListFileJsonObj>[] is M) {
+      return data
+          .map<RealSourceInfoListFileJsonObj>(
+              (e) => RealSourceInfoListFileJsonObj().fromJson(e))
           .toList() as M;
     }
     if (<CustomerMerchantListModelEntity>[] is M) {
@@ -4390,6 +5201,10 @@ class JsonConvert<T> {
               (e) => CompanyInfoMerchantTemplates().fromJson(e))
           .toList() as M;
     }
+    if (<BankEntity>[] is M) {
+      return data.map<BankEntity>((e) => BankEntity().fromJson(e)).toList()
+          as M;
+    }
     if (<GetImAuthData>[] is M) {
       return data
           .map<GetImAuthData>((e) => GetImAuthData().fromJson(e))
@@ -4476,6 +5291,22 @@ class JsonConvert<T> {
               (e) => GetGoodsSpecListResponseDataProductSpecs().fromJson(e))
           .toList() as M;
     }
+    if (<BvideoListEntity>[] is M) {
+      return data
+          .map<BvideoListEntity>((e) => BvideoListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BvideoListList>[] is M) {
+      return data
+          .map<BvideoListList>((e) => BvideoListList().fromJson(e))
+          .toList() as M;
+    }
+    if (<BvideoListListOrderEvent>[] is M) {
+      return data
+          .map<BvideoListListOrderEvent>(
+              (e) => BvideoListListOrderEvent().fromJson(e))
+          .toList() as M;
+    }
     if (<VerifyBankSmsResponseData>[] is M) {
       return data
           .map<VerifyBankSmsResponseData>(
@@ -4556,6 +5387,10 @@ class JsonConvert<T> {
           .map<GetMinBrowsLoadResponseData>(
               (e) => GetMinBrowsLoadResponseData().fromJson(e))
           .toList() as M;
+    }
+    if (<EstateFolds>[] is M) {
+      return data.map<EstateFolds>((e) => EstateFolds().fromJson(e)).toList()
+          as M;
     }
     if (<GetIncomeCountResponseData>[] is M) {
       return data
@@ -4725,6 +5560,147 @@ class JsonConvert<T> {
               (e) => CustomerDetailsInfoEntity().fromJson(e))
           .toList() as M;
     }
+    if (<ProjectInfo>[] is M) {
+      return data.map<ProjectInfo>((e) => ProjectInfo().fromJson(e)).toList()
+          as M;
+    }
+    if (<ProjectInfoOnshelf>[] is M) {
+      return data
+          .map<ProjectInfoOnshelf>((e) => ProjectInfoOnshelf().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoOnshelfOnshelfSkus>[] is M) {
+      return data
+          .map<ProjectInfoOnshelfOnshelfSkus>(
+              (e) => ProjectInfoOnshelfOnshelfSkus().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoMerchant>[] is M) {
+      return data
+          .map<ProjectInfoMerchant>((e) => ProjectInfoMerchant().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoMerchantMerchantCity>[] is M) {
+      return data
+          .map<ProjectInfoMerchantMerchantCity>(
+              (e) => ProjectInfoMerchantMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoMerchantMerchantProvince>[] is M) {
+      return data
+          .map<ProjectInfoMerchantMerchantProvince>(
+              (e) => ProjectInfoMerchantMerchantProvince().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoOriginalEventProducts>[] is M) {
+      return data
+          .map<ProjectInfoOriginalEventProducts>(
+              (e) => ProjectInfoOriginalEventProducts().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoFileJsonObj>[] is M) {
+      return data
+          .map<ProjectInfoFileJsonObj>(
+              (e) => ProjectInfoFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProduct>[] is M) {
+      return data
+          .map<ProjectInfoProduct>((e) => ProjectInfoProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttach>[] is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttach>(
+              (e) => ProjectInfoProductOrderRealEstateAttach().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateExpandModules>[] is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttachEstateExpandModules>(
+              (e) =>
+                  ProjectInfoProductOrderRealEstateAttachEstateExpandModules()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry>[]
+        is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry>(
+              (e) =>
+                  ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateTags>[] is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttachEstateTags>((e) =>
+              ProjectInfoProductOrderRealEstateAttachEstateTags().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos>[]
+        is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos>(
+              (e) =>
+                  ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfos>[] is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttachEstateUnitInfos>((e) =>
+              ProjectInfoProductOrderRealEstateAttachEstateUnitInfos()
+                  .fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
+        is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList>(
+              (e) =>
+                  ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias>[] is M) {
+      return data
+          .map<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias>(
+              (e) =>
+                  ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias()
+                      .fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductSkus>[] is M) {
+      return data
+          .map<ProjectInfoProductSkus>(
+              (e) => ProjectInfoProductSkus().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductFileJsonObj>[] is M) {
+      return data
+          .map<ProjectInfoProductFileJsonObj>(
+              (e) => ProjectInfoProductFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductStore>[] is M) {
+      return data
+          .map<ProjectInfoProductStore>(
+              (e) => ProjectInfoProductStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductStoreMerchantCity>[] is M) {
+      return data
+          .map<ProjectInfoProductStoreMerchantCity>(
+              (e) => ProjectInfoProductStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProjectInfoProductStoreMerchantProvince>[] is M) {
+      return data
+          .map<ProjectInfoProductStoreMerchantProvince>(
+              (e) => ProjectInfoProductStoreMerchantProvince().fromJson(e))
+          .toList() as M;
+    }
     if (<CustomerAddress>[] is M) {
       return data
           .map<CustomerAddress>((e) => CustomerAddress().fromJson(e))
@@ -4772,12 +5748,6 @@ class JsonConvert<T> {
       return data
           .map<ProxyRecordListProductFileJsonObj>(
               (e) => ProxyRecordListProductFileJsonObj().fromJson(e))
-          .toList() as M;
-    }
-    if (<WbGetMerchantClerkListResponseData>[] is M) {
-      return data
-          .map<WbGetMerchantClerkListResponseData>(
-              (e) => WbGetMerchantClerkListResponseData().fromJson(e))
           .toList() as M;
     }
     if (<BenchmarkEntity>[] is M) {
@@ -5363,10 +6333,27 @@ class JsonConvert<T> {
               (e) => GetAdvertListResponseData().fromJson(e))
           .toList() as M;
     }
+    if (<PersonalAcEntity>[] is M) {
+      return data
+          .map<PersonalAcEntity>((e) => PersonalAcEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<GetOssStsResponseData>[] is M) {
       return data
           .map<GetOssStsResponseData>(
               (e) => GetOssStsResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamOrderListEntity>[] is M) {
+      return data
+          .map<BusinessTeamOrderListEntity>(
+              (e) => BusinessTeamOrderListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamOrderListList>[] is M) {
+      return data
+          .map<BusinessTeamOrderListList>(
+              (e) => BusinessTeamOrderListList().fromJson(e))
           .toList() as M;
     }
     if (<MerchantStepRequest>[] is M) {
@@ -5396,6 +6383,18 @@ class JsonConvert<T> {
     if (<TagTreeSubsSubsIcons>[] is M) {
       return data
           .map<TagTreeSubsSubsIcons>((e) => TagTreeSubsSubsIcons().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamPartnerListEntity>[] is M) {
+      return data
+          .map<BusinessTeamPartnerListEntity>(
+              (e) => BusinessTeamPartnerListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamPartnerListList>[] is M) {
+      return data
+          .map<BusinessTeamPartnerListList>(
+              (e) => BusinessTeamPartnerListList().fromJson(e))
           .toList() as M;
     }
     if (<GetStyleAllResponseEntity>[] is M) {
@@ -5677,6 +6676,12 @@ class JsonConvert<T> {
               (e) => AddCardSignatureResponseEntity().fromJson(e))
           .toList() as M;
     }
+    if (<BusinessTeamSaleEntity>[] is M) {
+      return data
+          .map<BusinessTeamSaleEntity>(
+              (e) => BusinessTeamSaleEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<PayResponseData>[] is M) {
       return data
           .map<PayResponseData>((e) => PayResponseData().fromJson(e))
@@ -5724,12 +6729,6 @@ class JsonConvert<T> {
       return data
           .map<GetAdvertListRequestEntity>(
               (e) => GetAdvertListRequestEntity().fromJson(e))
-          .toList() as M;
-    }
-    if (<WbGetClerkListResponseData>[] is M) {
-      return data
-          .map<WbGetClerkListResponseData>(
-              (e) => WbGetClerkListResponseData().fromJson(e))
           .toList() as M;
     }
     if (<DefaultBankCard>[] is M) {
@@ -5936,6 +6935,18 @@ class JsonConvert<T> {
     if (<CertSaveResponseData>[] is M) {
       return data
           .map<CertSaveResponseData>((e) => CertSaveResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamProductListEntity>[] is M) {
+      return data
+          .map<BusinessTeamProductListEntity>(
+              (e) => BusinessTeamProductListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessTeamProductListList>[] is M) {
+      return data
+          .map<BusinessTeamProductListList>(
+              (e) => BusinessTeamProductListList().fromJson(e))
           .toList() as M;
     }
     if (<ProvinceClassifyData>[] is M) {
