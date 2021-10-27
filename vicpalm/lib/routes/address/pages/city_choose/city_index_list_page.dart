@@ -81,6 +81,13 @@ class _CityIndexListPageState extends State<CityIndexListPage> {
                       child: DSTouchable(
                         onPress: () {
                           log('print 14:50: ${temp[index].toJson()}');
+
+                          Get.back<dynamic>(result: {
+                            "name": temp[index].name,
+                            "lat": temp[index].lat,
+                            "lng": temp[index].lng,
+                            "code": temp[index].code
+                          });
                         },
                         child: Row(
                           children: [

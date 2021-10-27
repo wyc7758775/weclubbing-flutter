@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -50,16 +51,16 @@ class _BrowseRecordsState extends State<BrowseRecords>
 
         setState(() {});
       });
-      _refresh();
+      // _refresh();
     });
   }
 
+  /*
   Future<bool> _refresh() async {
     await _loadData(isRefresh: true);
 
     return true;
   }
-
   Future<void> _loadData({bool isRefresh = false}) async {
     if (isRefresh) {
       _controller.page = 1;
@@ -73,6 +74,8 @@ class _BrowseRecordsState extends State<BrowseRecords>
     //   // _controller.easyRefreshController.loadError(msg: "出错啦，你个傻兮兮");
     // });
   }
+
+   */
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +99,7 @@ class _BrowseRecordsState extends State<BrowseRecords>
       brightness: Brightness.light,
       body: SafeArea(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             getTab(),
             Expanded(
@@ -115,6 +119,7 @@ class _BrowseRecordsState extends State<BrowseRecords>
     );
   }
 
+/*
   Widget getTemp() {
     return Obx(() {
       return DSListView(
@@ -227,7 +232,43 @@ class _BrowseRecordsState extends State<BrowseRecords>
     );
   }
 
+ */
+
   Widget getContent() {
+    return DSList<BrowseRecordsResponseList>.waterfallFlow(
+        requestNetworkData: _controller.getData,
+        itemBuilder: (BrowseRecordsResponseList? item, int index) {
+          final _goods = item!.orderEvent;
+          final _company = _goods.merchant;
+
+          final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+
+          int? _price = _goods.priceYuan;
+          for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
+              in _goods.onshelf?.onshelfSkus ?? []) {
+            _price ??= sku.price!;
+            if (sku.price != null && sku.price! <= _price) {
+              _price = sku.price;
+            }
+          }
+          return DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                  parameters: {"code": _goods.code!, "image": image});
+            },
+            child: VideoGoodsView(
+              companyName: _company?.name,
+              goodsName: _goods.title,
+              companyImage: _company?.bgUrls?[0] ?? "",
+              price: (_price ?? 0 / 100).toDouble().toString(),
+              goodsImage: image,
+              logistics: _goods.product?.typeCode,
+              typeCode: _goods.typeCode,
+              typeCodeName: _goods.typeCodeName,
+            ),
+          );
+        });
+    /*
     return Obx(() {
       return EasyRefresh(
         controller: _controller.easyRefreshController,
@@ -275,6 +316,8 @@ class _BrowseRecordsState extends State<BrowseRecords>
         ),
       );
     });
+
+     */
   }
 
   Widget getTab() {

@@ -204,7 +204,8 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // final _result = await HttpControl.getInstance().get<PersonalCert>(
     //     "/remote/personal/cert/find",
     //     data: {"type": "idCard"});
-    final _result = await getUserCert();
+    PersonalCert? _result = await getUserCert();
+    _result ??= PersonalCert();
     userIdState(_result);
   }
 
