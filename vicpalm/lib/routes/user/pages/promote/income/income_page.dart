@@ -522,14 +522,31 @@ class _IncomePageState extends State<IncomePage> {
     //   ),
     // );
 
+    // return PageWidget(
+    //   titleLabel: "收益提现",
+    //   body: EasyRefresh(
+    //     onRefresh: () async {
+    //       _promoteController.incomeRequest();
+    //     },
+    //     controller: _promoteController.incomeEasyRefresh,
+    //     child: Column(
+    //       children: [
+    //         amountDisplayAreaView(),
+    //         const SizedBox(
+    //           height: 12,
+    //         ),
+    //         itemDisplayAreaView(),
+    //       ],
+    //     ),
+    //   ),
+    // );
     return PageWidget(
       titleLabel: "收益提现",
-      body: EasyRefresh(
+      body: DSRefresher(
         onRefresh: () async {
           _promoteController.incomeRequest();
         },
-        // onLoad: () async {},
-        controller: _promoteController.incomeEasyRefresh,
+        controller: _promoteController.incomeRefresher,
         child: Column(
           children: [
             amountDisplayAreaView(),
