@@ -1,15 +1,17 @@
+import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 
-//@GetXRouteGetPage(name: UserPageKeys)
+@GetXRouteGetPage(name: EsignPageKeys.agreementManagement)
 
 ///
-class BecomePromoter extends StatelessWidget {
+class EsingAgreementManagement extends StatelessWidget {
   ///
 
-  BecomePromoter({Key? key}) : super(key: key);
+  EsingAgreementManagement({Key? key}) : super(key: key);
 
   ///
   void initState() {}
