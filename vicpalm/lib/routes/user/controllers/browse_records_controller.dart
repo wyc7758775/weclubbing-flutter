@@ -32,6 +32,10 @@ class BrowseRecordsController extends GetxController with UserService {
   /// 页码
   int get page => _page.value;
 
+  ///
+  final DSListController<BrowseRecordsResponseList> listController =
+      DSListController<BrowseRecordsResponseList>();
+
   /// 页码
   set page(int value) {
     _page(value);
@@ -47,7 +51,8 @@ class BrowseRecordsController extends GetxController with UserService {
     _page(1);
     // dataList.clear();
     // getBrowseRecord(tabList[value].code, page.toString());
-    getData(page);
+    // getData(page);
+    listController.callRefresh();
   }
 
   ///tabList

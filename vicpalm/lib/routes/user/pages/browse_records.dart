@@ -236,7 +236,9 @@ class _BrowseRecordsState extends State<BrowseRecords>
 
   Widget getContent() {
     return DSList<BrowseRecordsResponseList>.waterfallFlow(
+        listController: _controller.listController,
         requestNetworkData: _controller.getData,
+        waterfallFlowCrossAxisCount: 2,
         itemBuilder: (BrowseRecordsResponseList? item, int index) {
           final _goods = item!.orderEvent;
           final _company = _goods.merchant;
