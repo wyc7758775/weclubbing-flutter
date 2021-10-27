@@ -2,7 +2,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/ds_listview.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
@@ -11,12 +10,9 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/browse_records_co
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
-import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/browse_records_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -239,15 +235,17 @@ class _BrowseRecordsState extends State<BrowseRecords>
         listController: _controller.listController,
         requestNetworkData: _controller.getData,
         waterfallFlowCrossAxisCount: 2,
+        waterfallFlowCrossAxisSpacing: 10,
+        waterfallFlowMainAxisSpacing: 10,
         itemBuilder: (BrowseRecordsResponseList? item, int index) {
           final _goods = item!.orderEvent;
-          final _company = _goods.merchant;
+          final _company = _goods?.merchant;
 
-          final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+          final image = Commons.getGoodsPoster(_goods?.fileJson);
 
-          int? _price = _goods.priceYuan;
+          int? _price = _goods?.priceYuan;
           for (final GetGoodsInfoResponseDataOnshelfOnshelfSkus sku
-              in _goods.onshelf?.onshelfSkus ?? []) {
+              in _goods?.onshelf?.onshelfSkus ?? []) {
             _price ??= sku.price!;
             if (sku.price != null && sku.price! <= _price) {
               _price = sku.price;
@@ -256,17 +254,17 @@ class _BrowseRecordsState extends State<BrowseRecords>
           return DSTouchable(
             onPress: () {
               Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                  parameters: {"code": _goods.code!, "image": image});
+                  parameters: {"code": _goods!.code!, "image": image});
             },
             child: VideoGoodsView(
               companyName: _company?.name,
-              goodsName: _goods.title,
+              goodsName: _goods?.title,
               companyImage: _company?.bgUrls?[0] ?? "",
               price: (_price ?? 0 / 100).toDouble().toString(),
               goodsImage: image,
-              logistics: _goods.product?.typeCode,
-              typeCode: _goods.typeCode,
-              typeCodeName: _goods.typeCodeName,
+              logistics: _goods?.product?.typeCode,
+              typeCode: _goods?.typeCode,
+              typeCodeName: _goods?.typeCodeName,
             ),
           );
         });

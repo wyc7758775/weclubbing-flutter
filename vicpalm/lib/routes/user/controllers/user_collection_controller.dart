@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 收藏类型
@@ -31,11 +30,12 @@ class UserCollectionController extends GetxController with UserService {
   void onInit() {
     super.onInit();
 
-    initTempData();
+    // initTempData();
   }
 
   /// 刷新控制器
-  EasyRefreshController easyRefreshController = EasyRefreshController();
+  final listController = DSListController<MyCollectionResponseList>();
+  // EasyRefreshController easyRefreshController = EasyRefreshController();
 
   /// typeIndex  0全部 1企业 2商品 3资讯
   final _typeIndex = 0.obs;
@@ -85,11 +85,37 @@ class UserCollectionController extends GetxController with UserService {
   int pageIndex = 1;
 
   ///初始化
-  Future<void> initTempData() async {
-    getCollectionList();
-  }
+  // Future<void> initTempData() async {
+  //   getCollectionList();
+  // }
 
   ///获取收藏列表
+  Future<DSListRequestNetworkResult<MyCollectionResponseList>> getData(
+      int page) async {
+    final List<MyCollectionResponseList> data = [];
+
+    String temp = "";
+    switch (_typeIndex.value) {
+      case 1:
+        temp = 'company';
+        break;
+      case 2:
+        temp = 'event';
+        break;
+      case 3:
+        temp = 'news';
+        break;
+    }
+    final result = await getCollection(temp, keyword, page, '10');
+
+    _dataList.addAll(result.xList ?? []);
+
+    return DSListRequestNetworkResult<MyCollectionResponseList>(
+      noMore: data.length >= (result.count ?? 0),
+      data: data,
+    );
+  }
+  /*
   Future<void> getCollectionList() async {
     String temp = "";
     switch (_typeIndex.value) {
@@ -110,6 +136,8 @@ class UserCollectionController extends GetxController with UserService {
       }
     });
   }
+
+   */
 
   ///批量管理选中item
   void selectItem(int index) {
@@ -151,7 +179,8 @@ class UserCollectionController extends GetxController with UserService {
     if (pageIndex == 1) {
       _dataList.clear();
     }
-    getCollectionList();
+    // getCollectionList();
+    listController.callRefresh();
   }
 
   ///删除收藏
@@ -178,7 +207,8 @@ class UserCollectionController extends GetxController with UserService {
     if (flag) {
       DSToast.show(text: '删除成功');
       //删除成功读一次列表
-      getCollectionList();
+      listController.callRefresh();
+      // getCollectionList();
     }
   }
 }

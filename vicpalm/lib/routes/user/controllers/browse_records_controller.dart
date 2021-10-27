@@ -1,9 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/ds_listview.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -32,7 +30,7 @@ class BrowseRecordsController extends GetxController with UserService {
   /// 页码
   int get page => _page.value;
 
-  ///
+  ///刷新控制器
   final DSListController<BrowseRecordsResponseList> listController =
       DSListController<BrowseRecordsResponseList>();
 
@@ -43,7 +41,7 @@ class BrowseRecordsController extends GetxController with UserService {
 
   /// 刷新控制器
   // EasyRefreshController easyRefreshController = EasyRefreshController();
-  EasyRefreshControllerEx easyRefreshController = EasyRefreshControllerEx();
+  // EasyRefreshControllerEx easyRefreshController = EasyRefreshControllerEx();
 
   /// tab索引
   set tabIndex(int value) {
@@ -121,8 +119,12 @@ class BrowseRecordsController extends GetxController with UserService {
 
   /// 清空用户浏览记录
   void delBrowseRecord() {
-    clearUserBrowseRecord();
-    DSToast.show(text: "清空浏览记录成功");
+    clearUserBrowseRecord().then((value) {
+      if (value) {
+        DSToast.show(text: "清空浏览记录成功");
+        listController.callRefresh();
+      }
+    });
   }
 
   /// 获取浏览记录
@@ -134,10 +136,10 @@ class BrowseRecordsController extends GetxController with UserService {
         tabIndex == 99 ? "all" : tabList[_tabIndex.value].code!,
         page.toString());
 
-    data.addAll(result.xList);
+    data.addAll(result.xList ?? []);
 
     return DSListRequestNetworkResult<BrowseRecordsResponseList>(
-      noMore: data.length >= result.count,
+      noMore: data.length >= (result.count ?? 0),
       data: data,
     );
   }
