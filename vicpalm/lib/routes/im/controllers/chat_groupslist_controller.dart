@@ -10,31 +10,41 @@ class IMChatGrouosListController extends GetxController with IMService {
   /// 初始化
   IMChatGrouosListController();
 
+  List<GetImGroupsListEntityData> colorKeys = [];
+
   ///
   final _groupList = <GetImGroupsListEntityData>[].obs;
+
+  String hh = 'nihao';
+
+  int ii = 11;
+
+  String qq = '33';
 
   final str = 0.obs;
 
   final list = <GetImGroupsListEntityData>[].obs;
 
-  /// 获取验证码
-  Future<List<GetImGroupsListEntityData>> phoneAcAction() async {
-    try {
-      final result = await getCustomerAddressList();
+  List<GetImGroupsListEntityData> arr = [];
 
-      list(result);
-
-      return result;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '验证',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return <GetImGroupsListEntityData>[];
-  }
+  ///
+  // Future<List<GetImGroupsListEntityData>> requestImGroupsListArr() async {
+  //   try {
+  //     final result = await getCustomerImGroupsList();
+  //
+  //     list(result);
+  //
+  //     return result;
+  //   } catch (error, stackTrace) {
+  //     Logger().debug(
+  //       '验证',
+  //       error: error,
+  //       stackTrace: stackTrace,
+  //     );
+  //   }
+  //
+  //   return <GetImGroupsListEntityData>[];
+  // }
 
   /// 分页加载消息
   Future<DSListRequestNetworkResult<GetImGroupsListEntityData>> requestMessages(
@@ -42,10 +52,23 @@ class IMChatGrouosListController extends GetxController with IMService {
     // if (_pageIndex == 1) {
     //   _startMessage = null;
     // }
-    // final result = await getCustomerAddressList();
+
+    // final result = await getCustomerImGroupsList();
+    print('reques11111');
+
+    final _list = await getCustomerImGroupsList();
+    final _arr = <GetImGroupsListEntityData>[];
+    for (final e in _list) {
+      _arr.add(e);
+    }
     return DSListRequestNetworkResult<GetImGroupsListEntityData>(
-      data: list.toList(),
-      noMore: list.isEmpty,
+      data: _arr.toList(),
+      noMore: true,
     );
   }
+
+  ///
+  Function square2 = () {
+    return 1;
+  };
 }

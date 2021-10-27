@@ -112,7 +112,7 @@ mixin IMService {
   }
 
   /// 群组列表
-  Future<List<GetImGroupsListEntityData>> getCustomerAddressList() async {
+  Future<List<GetImGroupsListEntityData>> getCustomerImGroupsList() async {
     final List<GetImGroupsListEntityData> groupList = [];
     try {
       final _result = await ApiClient()

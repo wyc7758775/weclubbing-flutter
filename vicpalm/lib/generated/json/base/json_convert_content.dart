@@ -277,6 +277,8 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_cle
 import 'package:com_weclubbing_vicpalm/generated/json/customer_clerk_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_address_response_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_im_groups_list_entity_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_apply_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_apply_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
@@ -1523,6 +1525,9 @@ class JsonConvert<T> {
       case CustomerAddressResponse:
         return customerAddressResponseFromJson(
             data as CustomerAddressResponse, json) as T;
+      case GetImGroupsListEntityData:
+        return getImGroupsListEntityDataFromJson(
+            data as GetImGroupsListEntityData, json) as T;
       case GetApplyListResponseData:
         return getApplyListResponseDataFromJson(
             data as GetApplyListResponseData, json) as T;
@@ -2729,6 +2734,9 @@ class JsonConvert<T> {
             data as CustomerClerkListModelList);
       case CustomerAddressResponse:
         return customerAddressResponseToJson(data as CustomerAddressResponse);
+      case GetImGroupsListEntityData:
+        return getImGroupsListEntityDataToJson(
+            data as GetImGroupsListEntityData);
       case GetApplyListResponseData:
         return getApplyListResponseDataToJson(data as GetApplyListResponseData);
       case CheckInFeeListEntity:
@@ -4165,6 +4173,9 @@ class JsonConvert<T> {
     }
     if (type == (CustomerAddressResponse).toString()) {
       return CustomerAddressResponse().fromJson(json);
+    }
+    if (type == (GetImGroupsListEntityData).toString()) {
+      return GetImGroupsListEntityData().fromJson(json);
     }
     if (type == (GetApplyListResponseData).toString()) {
       return GetApplyListResponseData().fromJson(json);
@@ -6672,6 +6683,12 @@ class JsonConvert<T> {
       return data
           .map<CustomerAddressResponse>(
               (e) => CustomerAddressResponse().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetImGroupsListEntityData>[] is M) {
+      return data
+          .map<GetImGroupsListEntityData>(
+              (e) => GetImGroupsListEntityData().fromJson(e))
           .toList() as M;
     }
     if (<GetApplyListResponseData>[] is M) {
