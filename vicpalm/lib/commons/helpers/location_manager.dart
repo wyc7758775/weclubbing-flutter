@@ -3,34 +3,25 @@ import 'dart:async';
 import 'package:amap_flutter_location/amap_flutter_location.dart';
 import 'package:amap_flutter_location/amap_location_option.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
-import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:get/get.dart';
 
 /// 定位管理工具类
 class LocationManager {
   ///
-  static final LocationManager _instance = LocationManager._internal();
-
-  ///
-  factory LocationManager() {
-    return _instance;
-  }
-
-  ///
-  LocationManager._internal() {
-    // 初始化
+  LocationManager() {
     init();
   }
 
+  /// 成功回调
+  Function(Map<String, Object> loc)? success;
+
   /// 定位实体
-  final _locationInfo = <String, Object>{}.obs;
+  static final locationInfo = <String, Object>{}.obs;
 
   ///
   final _locationPlugin = AMapFlutterLocation();
-
-  /// 当前定位实体
-  Map<String, Object> get locationInfo => _locationInfo;
 
   /// 定位回调
   StreamSubscription<Map<String, Object>>? _locationListener;
@@ -39,6 +30,15 @@ class LocationManager {
   Future<void> init() async {
     AMapFlutterLocation.setApiKey(
         AppConfig.aMapKey.androidKey!, AppConfig.aMapKey.iosKey!);
+
+    _locationListener = _locationPlugin
+        .onLocationChanged()
+        .listen((Map<String, Object> result) {
+      locationInfo(result);
+      if (success != null) {
+        success!(result);
+      }
+    });
   }
 
   ///
@@ -64,18 +64,11 @@ class LocationManager {
       Function(Map<String, Object> loc)? success}) async {
     final permission = await checkPermission();
 
+    this.success = success;
+
     if (permission) {
       _setLocationOption(
           isOnce: isOnce, locationInterval: locationInterval ?? 2000);
-
-      _locationListener = _locationPlugin
-          .onLocationChanged()
-          .listen((Map<String, Object> result) {
-        _locationInfo(result);
-        if (success != null) {
-          success(result);
-        }
-      });
 
       _startLocation();
     }

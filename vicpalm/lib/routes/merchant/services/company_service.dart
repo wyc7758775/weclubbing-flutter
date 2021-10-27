@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
@@ -750,7 +751,7 @@ mixin CompanyService {
   ///
   /// * [EstateList] - 如果为null则返回空的实体
   ///
-  Future<dynamic> getProjectMapAroundService({
+  Future<List<AmapPoisPois>> getProjectMapAroundService({
     double? lat,
     double? lng,
     String? city,
@@ -761,6 +762,8 @@ mixin CompanyService {
     int? page,
   }) async {
     try {
+      String url = "";
+
       final data = <String, String>{
         'key': "2386c02744785fd630236d114a53829c",
         "keywords": key,
@@ -773,24 +776,28 @@ mixin CompanyService {
         data["radius"] = radius.toString();
       }
 
-      if (lat != null && lng != null) {
+      if (lat != null && lng != null && lat > 0 && lng > 0) {
         data['location'] = "$lng,$lat";
+        url = "https://restapi.amap.com/v3/place/around";
+      } else {
+        url = "https://restapi.amap.com/v5/place/text?parameters";
       }
 
       if (city != null) {
         data['city'] = city;
       }
 
-      final _result = await ApiClient().get<Map>(
-        "https://restapi.amap.com/v3/place/around",
+      final _result = await ApiClient().get<Map<String, dynamic>>(
+        url,
         queryParameters: data,
       );
       if (_result.data != null) {
-        return _result.data!["pois"];
+        final aMapPois = AmapPoisEntity().fromJson(_result.data!);
+        return aMapPois.pois ?? [];
       }
     } catch (e) {
       Logger().debug("getEstateList", error: e);
     }
-    return null;
+    return [];
   }
 }

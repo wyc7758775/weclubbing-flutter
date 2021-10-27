@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_c
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -37,15 +36,15 @@ class _CollectionState extends State<Collection>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    _collectionController.initTempData();
+    // _collectionController.initTempData();
     tabController = TabController(length: 4, vsync: this);
     tabController!.addListener(() {
       _collectionController.typeIndex = tabController!.index;
     });
   }
 
+  /*
   Future<bool> _refresh() async {
     await _loadData();
 
@@ -61,6 +60,8 @@ class _CollectionState extends State<Collection>
     await _collectionController.getCollectionList();
     // await _collectionController.getData();
   }
+
+   */
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +86,24 @@ class _CollectionState extends State<Collection>
                   removeTop: true,
                   removeBottom: true,
                   context: context,
+                  child: DSList<MyCollectionResponseList>.list(
+                      listController: _collectionController.listController,
+                      requestNetworkData: _collectionController.getData,
+                      itemBuilder: (MyCollectionResponseList? item, int index) {
+                        return CollectionItem(
+                            delBack: () {
+                              _collectionController.deleteCollection(index);
+                            },
+                            onChange: (bool check) {
+                              if (check) {
+                                _collectionController.selectItem(index);
+                              } else {
+                                _collectionController.unSelectItem(index);
+                              }
+                            },
+                            itemInfo: _collectionController.dataList[index]);
+                      }),
+                  /*
                   child: Obx(
                     () => EasyRefresh(
                       onRefresh: _refresh,
@@ -109,6 +128,8 @@ class _CollectionState extends State<Collection>
                       ),
                     ),
                   ),
+
+                   */
                 ),
               ),
               Obx(() {

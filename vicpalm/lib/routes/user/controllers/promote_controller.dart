@@ -28,8 +28,14 @@ class PromoteController extends GetxController with PromoteService {
   /// 收益提现刷新控制器
   EasyRefreshController incomeEasyRefresh = EasyRefreshController();
 
+  /// 收益提现刷新控制器
+  DSRefresherController incomeRefresher = DSRefresherController();
+
   /// 管理刷新控制器
   EasyRefreshController manageEasyRefresh = EasyRefreshController();
+
+  /// 管理刷新控制器
+  DSRefresherController manageRefresher = DSRefresherController();
 
   /// 初始化
   @override
@@ -267,7 +273,8 @@ class PromoteController extends GetxController with PromoteService {
 
   /// 获取对公银行卡
   Future<void> getMerchantBankCards() async {
-    final result = await getMerchantBankCard();
+    final result =
+        await getMerchantBankCard(loading: merchantBankCard.id == null);
 
     if (result != null) {
       _merchantBankCard(result);
