@@ -29,18 +29,18 @@ class _TabStyle extends AnimatedWidget {
     final Animation<double> animation = listenable as Animation<double>;
 
     final TextStyle defaultStyle = (labelStyle ??
-        tabBarTheme.labelStyle ??
-        themeData.textThemeData.title3 ??
-        const TextStyle())
+            tabBarTheme.labelStyle ??
+            themeData.textThemeData.title3 ??
+            const TextStyle())
         .copyWith(inherit: true);
     final TextStyle defaultUnselectedStyle = (unselectedLabelStyle ??
-        tabBarTheme.unselectedLabelStyle ??
-        defaultStyle)
+            tabBarTheme.unselectedLabelStyle ??
+            defaultStyle)
         .copyWith(inherit: true);
     final TextStyle textStyle = selected
         ? TextStyle.lerp(defaultStyle, defaultUnselectedStyle, animation.value)!
         : TextStyle.lerp(
-        defaultUnselectedStyle, defaultStyle, animation.value)!;
+            defaultUnselectedStyle, defaultStyle, animation.value)!;
 
     final Color selectedColor = labelColor ??
         tabBarTheme.labelColor ??
@@ -51,16 +51,14 @@ class _TabStyle extends AnimatedWidget {
     final Color? color = selected
         ? Color.lerp(selectedColor, unselectedColor, animation.value)
         : Color.lerp(unselectedColor, selectedColor, animation.value);
-    final _textStyle = textStyle.copyWith(color: color);
+    final _textStyle =
+        DSTextTheme.of(context).title3!.merge(textStyle).copyWith(color: color);
 
     return DefaultTextStyle(
       style: _textStyle,
       child: IconTheme.merge(
         data: IconThemeData(size: 24.0, color: color),
-        child: DSTextTheme.merge(
-          data: DSTextThemeData(title3: _textStyle),
-          child: child,
-        ),
+        child: child,
       ),
     );
   }
@@ -80,14 +78,14 @@ class _TabLabelBarRenderer extends RenderFlex {
     required VerticalDirection verticalDirection,
     required this.onPerformLayout,
   }) : super(
-    children: children,
-    direction: direction,
-    mainAxisSize: mainAxisSize,
-    mainAxisAlignment: mainAxisAlignment,
-    crossAxisAlignment: crossAxisAlignment,
-    textDirection: textDirection,
-    verticalDirection: verticalDirection,
-  );
+          children: children,
+          direction: direction,
+          mainAxisSize: mainAxisSize,
+          mainAxisAlignment: mainAxisAlignment,
+          crossAxisAlignment: crossAxisAlignment,
+          textDirection: textDirection,
+          verticalDirection: verticalDirection,
+        );
 
   _LayoutCallback? onPerformLayout;
 
@@ -98,7 +96,7 @@ class _TabLabelBarRenderer extends RenderFlex {
     final List<double> xOffsets = <double>[];
     while (child != null) {
       final FlexParentData childParentData =
-      child.parentData! as FlexParentData;
+          child.parentData! as FlexParentData;
       xOffsets.add(direction == Axis.horizontal
           ? childParentData.offset.dx
           : childParentData.offset.dy);
@@ -132,15 +130,15 @@ class _TabLabelBar extends Flex {
     required Axis scrollDirection,
     MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
   }) : super(
-      key: key,
-      children: children,
-      direction: scrollDirection,
-      mainAxisSize: MainAxisSize.max,
-      mainAxisAlignment: mainAxisAlignment,
-      crossAxisAlignment: scrollDirection == Axis.horizontal
-          ? CrossAxisAlignment.center
-          : CrossAxisAlignment.start,
-      verticalDirection: VerticalDirection.down);
+            key: key,
+            children: children,
+            direction: scrollDirection,
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: mainAxisAlignment,
+            crossAxisAlignment: scrollDirection == Axis.horizontal
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
+            verticalDirection: VerticalDirection.down);
 
   final _LayoutCallback? onPerformLayout;
 
@@ -158,8 +156,8 @@ class _TabLabelBar extends Flex {
   }
 
   @override
-  void updateRenderObject(BuildContext context,
-      _TabLabelBarRenderer renderObject) {
+  void updateRenderObject(
+      BuildContext context, _TabLabelBarRenderer renderObject) {
     super.updateRenderObject(context, renderObject);
     renderObject.onPerformLayout = onPerformLayout;
   }
@@ -267,7 +265,7 @@ class _IndicatorPainter extends CustomPainter {
         break;
       case MainAxisAlignment.center:
         if ((_currentTextDirection == TextDirection.ltr &&
-            tabIndex == maxTabIndex) ||
+                tabIndex == maxTabIndex) ||
             (_currentTextDirection == TextDirection.rtl && tabIndex == 0)) {
           tabRight = tabLeft + tabWidth;
         }
@@ -308,7 +306,7 @@ class _IndicatorPainter extends CustomPainter {
             case MainAxisAlignment.spaceAround:
               tabLeft -= delta;
               if ((tabIndex == maxTabIndex &&
-                  _currentTextDirection == TextDirection.ltr) ||
+                      _currentTextDirection == TextDirection.ltr) ||
                   (tabIndex == 0 &&
                       _currentTextDirection == TextDirection.rtl)) {
                 tabRight += delta;
@@ -348,7 +346,7 @@ class _IndicatorPainter extends CustomPainter {
       // The user is dragging the TabBarView's PageView left or right.
       final int currentIndex = controller.index;
       final Rect? previous =
-      currentIndex > 0 ? indicatorRect(size, currentIndex - 1) : null;
+          currentIndex > 0 ? indicatorRect(size, currentIndex - 1) : null;
       final Rect middle = indicatorRect(size, currentIndex);
       final Rect? next = currentIndex < maxTabIndex
           ? indicatorRect(size, currentIndex + 1)
@@ -367,7 +365,7 @@ class _IndicatorPainter extends CustomPainter {
             : Rect.lerp(middle, previous, index - value);
       } else {
         _currentRect =
-        next == null ? middle : Rect.lerp(middle, next, value - index);
+            next == null ? middle : Rect.lerp(middle, next, value - index);
       }
     }
     assert(_currentRect != null);
@@ -461,7 +459,7 @@ class _DragAnimation extends Animation<double>
     assert(!controller.indexIsChanging);
     final double controllerMaxValue = (controller.length - 1).toDouble();
     final double controllerValue =
-    controller.animation!.value.clamp(0.0, controllerMaxValue);
+        controller.animation!.value.clamp(0.0, controllerMaxValue);
     return (controllerValue - index.toDouble()).abs().clamp(0.0, 1.0);
   }
 }
@@ -473,11 +471,11 @@ class _TabBarScrollPosition extends ScrollPositionWithSingleContext {
     ScrollPosition? oldPosition,
     this.tabBar,
   }) : super(
-    physics: physics,
-    context: context,
-    initialPixels: null,
-    oldPosition: oldPosition,
-  );
+          physics: physics,
+          context: context,
+          initialPixels: null,
+          oldPosition: oldPosition,
+        );
 
   final _DSTabBarState? tabBar;
 

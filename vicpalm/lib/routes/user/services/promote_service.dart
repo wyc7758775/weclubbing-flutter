@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/promote_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';

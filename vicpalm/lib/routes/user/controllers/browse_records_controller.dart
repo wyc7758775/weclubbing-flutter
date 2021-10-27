@@ -130,17 +130,17 @@ class BrowseRecordsController extends GetxController with UserService {
   /// 获取浏览记录
   Future<DSListRequestNetworkResult<BrowseRecordsResponseList>> getData(
       int page) async {
-    final List<BrowseRecordsResponseList> data = [];
+    // final List<BrowseRecordsResponseList> data = [];
 
     final result = await getUserBrowseRecord(
         tabIndex == 99 ? "all" : tabList[_tabIndex.value].code!,
         page.toString());
 
-    data.addAll(result.xList ?? []);
+    // data.addAll(result.xList ?? []);
 
     return DSListRequestNetworkResult<BrowseRecordsResponseList>(
-      noMore: data.length >= (result.count ?? 0),
-      data: data,
+      noMore: result.xList == null || result.xList!.isEmpty,
+      data: result.xList,
     );
   }
 }

@@ -1,13 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bonus_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bonus_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -220,7 +218,11 @@ class _BonusPageState extends State<BonusPage> {
                               : DateTime.parse(_bonusController.endTime.value);
                       DSDatetimePicker.show(
                           type: DSDatetimePickerType.date,
-                          maxDate: maxDate,
+                          maxDate: maxDate?.add(const Duration(
+                            hours: 23,
+                            minutes: 59,
+                            seconds: 59,
+                          )),
                           onConfirm: (value) {
                             _bonusController
                                 .startTime(value.format(format: "yyyy-MM-dd"));
@@ -305,10 +307,10 @@ class _BonusPageState extends State<BonusPage> {
   /// 数据列表
   Widget getRecords() {
     return Expanded(
-      child: EasyRefresh(
+      child: DSRefresher(
         onLoad: _bonusController.getData,
         onRefresh: _bonusController.refreshs,
-        controller: _bonusController.easyRefreshController,
+        controller: _bonusController.refresherController,
         child: ListView.builder(
           itemCount: _bonusController.incomePage.length,
           itemBuilder: (BuildContext context, int index) {
@@ -381,6 +383,16 @@ class _BonusPageState extends State<BonusPage> {
       ),
     );
   }
+
+  // /// 数据列表
+  // void getRecord() {
+  //   DSList<GetIncomePageResponseData>.list(
+  //     requestNetworkData: _getData,
+  //     itemBuilder: _itemBuilder,
+  //     header: _header,
+  //     footer: _footer,
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
