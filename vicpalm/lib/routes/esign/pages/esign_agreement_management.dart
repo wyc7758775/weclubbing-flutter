@@ -30,6 +30,85 @@ class EsingAgreementManagement extends StatelessWidget {
           children: [
             Container(
               margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
+              height: 74,
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(15)),
+                color: Colors.white,
+              ),
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 12),
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.all(Radius.circular(30)),
+                      child: Container(
+                        color: Colors.amberAccent,
+                        width: 34,
+                        height: 34,
+                        // fit: BoxFit.fitHeight,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                      child: Container(
+                    margin: const EdgeInsets.fromLTRB(12, 0, 0, 0),
+                    // height: 20,
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 12, 0, 0),
+                              child: Text(
+                                "品牌旗舰店",
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 16,
+                                  // overflow: TextOverflow.ellipsis
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.fromLTRB(0, 12, 0, 0),
+                              child: Text(
+                                "有效期2021-07-01至2022-06-30",
+                                style: const TextStyle(
+                                  color: Colors.black54,
+                                  fontSize: 11,
+                                  // overflow: TextOverflow.ellipsis
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  )),
+                  TextButton(
+                    onPressed: () {},
+                    child: Container(
+                      margin: const EdgeInsets.only(right: 5),
+                      child: Center(
+                        child: Text(
+                          "title",
+                          style: TextStyle(
+                            color: Colors.blue,
+                            fontSize: 14,
+                            // fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.fromLTRB(5, 10, 5, 0),
               //height: 150,
               decoration: const BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(15)),
@@ -144,22 +223,25 @@ class EsingAgreementManagement extends StatelessWidget {
 
   Widget text({required String content, required String title}) {
     return SizedBox(
-      height: 78,
+      height: 74,
       // color: Colors.blue,
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(30)),
-            child: Container(
-              color: Colors.amberAccent,
-              width: 45,
-              height: 45,
-              // fit: BoxFit.fitHeight,
+          Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(30)),
+              child: Container(
+                color: Colors.amberAccent,
+                width: 34,
+                height: 34,
+                // fit: BoxFit.fitHeight,
+              ),
             ),
           ),
           Expanded(
               child: Container(
-            margin: const EdgeInsets.fromLTRB(5, 0, 0, 0),
+            margin: const EdgeInsets.fromLTRB(12, 0, 0, 0),
             // height: 20,
             child: Text(
               content,
@@ -179,7 +261,7 @@ class EsingAgreementManagement extends StatelessWidget {
                   title,
                   style: TextStyle(
                     color: Colors.blue,
-                    fontSize: 10,
+                    fontSize: 14,
                     // fontWeight: FontWeight.w400,
                   ),
                 ),
