@@ -29,11 +29,10 @@ class DSTabBarTab extends StatelessWidget {
   ///
   final Widget? child;
 
-  Widget _buildLabelText() {
+  Widget _buildLabelText(BuildContext context) {
     return child ??
-        DSText(
-          data: text,
-          type: DSTextType.title3,
+        Text(
+          text ?? '',
           softWrap: false,
           overflow: TextOverflow.fade,
         );
@@ -50,7 +49,7 @@ class DSTabBarTab extends StatelessWidget {
     Widget? label;
     if (icon == null) {
       height = size ?? _kTabHeight;
-      label = _buildLabelText();
+      label = _buildLabelText(context);
     } else if (text == null && child == null) {
       height = size ?? _kTabHeight;
       label = icon;
@@ -63,7 +62,7 @@ class DSTabBarTab extends StatelessWidget {
             margin: iconMargin,
             child: icon,
           ),
-          _buildLabelText(),
+          _buildLabelText(context),
         ],
       );
     }
