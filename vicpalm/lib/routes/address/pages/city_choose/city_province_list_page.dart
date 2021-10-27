@@ -46,6 +46,13 @@ class _CityProvinceListPageState extends State<CityProvinceListPage> {
             ),
             child: DSTag(
               click: () {
+                Get.back<dynamic>(result: {
+                  "name": tempList[index].name,
+                  "lat": tempList[index].lat,
+                  "lng": tempList[index].lng,
+                  "code": tempList[index].code
+                });
+
                 log('print 10:25: ${tempList[index]}');
               },
               title: tempList[index].name ?? "",

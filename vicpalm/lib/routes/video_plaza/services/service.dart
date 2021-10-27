@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/apis.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
 
 /// 数据层服务
@@ -17,7 +17,7 @@ mixin VideoPlazaService {
         const ApiClientResult<GetVideoPlazaListResponseData>();
     try {
       _data = await ApiClient().getResult<GetVideoPlazaListResponseData>(
-        path: VideoPlazaApis.getVideoPlazaList,
+        path: VideoPlazaApiKeys.getVideoPlazaList,
         query: <String, String>{
           'index': index.toString(),
           'limit': limit.toString(),
@@ -59,7 +59,7 @@ mixin VideoPlazaService {
         const ApiClientResult<BvideoListEntity>();
     try {
       _data = await ApiClient().getResult<BvideoListEntity>(
-        path: VideoPlazaApis.getVideoPlazaList,
+        path: VideoPlazaApiKeys.getVideoPlazaList,
         query: <String, String>{
           'ownerCode': merchantCode.toString(),
           'index': "1",

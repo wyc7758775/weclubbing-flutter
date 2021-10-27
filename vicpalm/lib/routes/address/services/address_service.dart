@@ -8,15 +8,12 @@ import 'package:com_weclubbing_vicpalm/routes/address/constants/api_constants.da
 import 'package:com_weclubbing_vicpalm/routes/address/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin AddressService {
-  final _addressService = AddressRepository();
-
   final _cityList = <City>[].obs;
 
   /// 选择城市的城市列表
@@ -25,7 +22,8 @@ mixin AddressService {
   /// 获取城市列表
   Future<bool> getCityList() async {
     try {
-      final _result = await _addressService.getCityList(pcode: '01');
+      final _result = await ApiClient().getResult<List<City>>(
+          path: AddressApi.cityList, query: <String, String>{'pcode': '01'});
       if (_result.result && _result.data != null) {
         _cityList.assignAll(_result.data!);
         cacheAdvertList(_result);
@@ -164,7 +162,7 @@ mixin AddressService {
     try {
       final _result = await ApiClient().getResult<List<City>>(
           options: Options(receiveTimeout: 5000),
-          path: '/order/city/childrenAll',
+          path: AddressApi.provinceChildren,
           query: <String, String>{'pcode': '01'});
       if (_result.data != null && _result.result) {
         //  1级目录 省 如果pcodeStr==01则是省

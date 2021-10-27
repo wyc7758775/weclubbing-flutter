@@ -32,8 +32,11 @@ class Commons {
   }
 
   /// 获取商品图片的封面
-  static String getGoodsPoster(String jsonStr) {
+  static String getGoodsPoster(String? jsonStr) {
     String result = "";
+    if (jsonStr == null || jsonStr.isEmpty) {
+      return result;
+    }
     final List images = getGoodsImg(jsonStr);
     for (final dynamic temp in images) {
       if (!temp.toString().endsWith("mp4")) {

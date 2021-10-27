@@ -317,9 +317,9 @@ class _MyProfitState extends State<MyProfit> {
                         color: DSColors.color_F8,
                       ),
                       child: Obx(() {
-                        return DSText(
-                          data: controller.userIdState.value.status == null
-                              ? ""
+                        return Text(
+                          controller.userIdState.value.status == null
+                              ? "未认证"
                               : controller.userIdState.value.status == 0
                                   ? "审核不通过"
                                   : controller.userIdState.value.status == 1

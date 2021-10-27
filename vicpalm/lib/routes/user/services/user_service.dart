@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -125,11 +126,11 @@ mixin UserService {
   ]) async {
     MyCollectionResponseEntity entity = MyCollectionResponseEntity();
     try {
-      final _result = await _userRepository.getMyCollection(
-          type, keyword, pageIndex.toString(), pageLimit);
-      if (_result.isDataValid) {
-        entity = _result.data!;
-      }
+      // final _result = await _userRepository.getMyCollection(
+      //     type, keyword, pageIndex.toString(), pageLimit);
+      var parme = <String, dynamic>{};
+      final _result = await ApiClient().getResult<MyCollectionResponseEntity>(
+          path: ApiProfit.userCollect, query: parme);
     } catch (e) {
       e.printError();
     }
@@ -247,14 +248,19 @@ mixin UserService {
   ///获取用户浏览记录
   Future<BrowseRecordsResponseEntity> getUserBrowseRecord(
       String catalog, String pageIndex) async {
-    late BrowseRecordsResponseEntity browse;
+    BrowseRecordsResponseEntity browse = BrowseRecordsResponseEntity();
     try {
       if (userInfo.id != null) {
-        final _result = await _userRepository.getBrowseRecordLists(
-            userId: userInfo.id!,
-            catalog: catalog,
-            pageIndex: pageIndex,
-            pageLimit: '10');
+        final _result = await ApiClient()
+            .getResult<BrowseRecordsResponseEntity>(
+                path: "/order/browsrecord/getBrowseRecordLists",
+                query: <String, String>{
+              "userId": userInfo.id!,
+              "catalog": catalog,
+              "pageIndex": pageIndex,
+              "pageLimit": '10'
+            });
+
         if (_result.data != null) {
           browse = _result.data!;
         } else {
@@ -344,7 +350,7 @@ mixin UserService {
   }
 
   ///  获取用户认证状态
-  Future<PersonalCert> getUserCert() async {
+  Future<PersonalCert?> getUserCert() async {
     PersonalCert personalCert = PersonalCert();
     // try {
     //   final _result = await _userRepository.getUserCert('idCard');

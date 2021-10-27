@@ -241,12 +241,19 @@ class SettlementItem extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(15)),
-            child: Image.network(
-              image,
-              width: 30,
-              height: 30,
-              fit: BoxFit.cover,
-            ),
+            child: image.isEmpty
+                ? Image.asset(
+                    "assets/images/wallet/wallet_gift.png",
+                    width: 30,
+                    height: 30,
+                    fit: BoxFit.cover,
+                  )
+                : Image.network(
+                    image,
+                    width: 30,
+                    height: 30,
+                    fit: BoxFit.cover,
+                  ),
           ),
           const SizedBox(width: 12),
           Expanded(

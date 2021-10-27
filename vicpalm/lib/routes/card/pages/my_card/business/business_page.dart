@@ -67,20 +67,6 @@ class _BusinessPageState extends State<BusinessPage> {
   @override
   void initState() {
     super.initState();
-
-    // type(Get.arguments["type"]! as CardJumpType);
-    //
-    // if (type.value == CardJumpType.card) {
-    //   Future.delayed(Duration.zero, () {
-    //     _otherCardDetailsController.getCardDetails().then((value) {
-    //       if (value != null) {
-    //         _cardDetails(value.cardDetails);
-    //       }
-    //     });
-    //   });
-    // } else {
-    //   _cardDetails(Get.arguments["params"] as CardInfoResponseData);
-    // }
   }
 
   /// 弹出窗口
@@ -236,68 +222,6 @@ class _BusinessPageState extends State<BusinessPage> {
         ),
       ),
     );
-    // return Scaffold(
-    //   appBar: AppBar(
-    //     title: const Text("商务名片"),
-    //     actions: [
-    //       if (type.value == CardJumpType.card)
-    //         buildDsPopoverButtonView()
-    //       else
-    //         const SizedBox(),
-    //     ],
-    //   ),
-    //   body: Stack(
-    //     children: [
-    //       BusinessTestPage(
-    //         appBar: appBar = AppBar(
-    //           backgroundColor: Colors.transparent,
-    //           title: const Text("商务名片"),
-    //           elevation: 0,
-    //           actions: [
-    //             if (type.value == CardJumpType.card)
-    //               buildDsPopoverButtonView()
-    //             else
-    //               const SizedBox(),
-    //           ],
-    //         ),
-    //       ),
-    //       SafeArea(
-    //         child: Column(
-    //           children: [
-    //             Expanded(
-    //               child: SingleChildScrollView(
-    //                 child: Column(
-    //                   children: [
-    //                     Center(
-    //                       child: Container(
-    //                         margin: EdgeInsets.only(
-    //                           top: appBar.preferredSize.height + 12,
-    //                         ),
-    //                         width: MediaQuery.of(context).size.width - 12 * 2,
-    //                         height: 200,
-    //                         decoration: BoxDecoration(
-    //                           color: Colors.deepOrange,
-    //                           borderRadius: BorderRadius.circular(10),
-    //                         ),
-    //                       ),
-    //                     ),
-    //                     Container(
-    //                       width: MediaQuery.of(context).size.width - 12 * 2,
-    //                       height: 82,
-    //                       margin: const EdgeInsets.only(top: 12),
-    //                       color: Colors.amber,
-    //                     ),
-    //                   ],
-    //                 ),
-    //               ),
-    //             ),
-    //             if (type.value == CardJumpType.edit) editAndSaveView(),
-    //           ],
-    //         ),
-    //       ),
-    //     ],
-    //   ),
-    // );
   }
 
   @override
