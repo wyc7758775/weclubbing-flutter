@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/select_pay_panel.dart';
 import 'package:flutter/material.dart';
@@ -17,9 +18,60 @@ class ThirdPartyPayPopups extends StatefulWidget {
 }
 
 class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
+  /// 控制器
+  final _payController = Get.put(PayController());
+
   @override
   void initState() {
     super.initState();
+  }
+
+  /// 处理图标
+  Widget handleIconView() {
+    if (_payController.currentIndex == -1) {
+      return Container();
+    }
+
+    final icon = _payController.methodList[_payController.currentIndex]
+            ["dataList"]
+            [_payController.methodList[_payController.currentIndex]["index"]]
+            ["icon"]
+        .toString();
+
+    return icon.isNotEmpty
+        ? DSImage.asset(
+            _payController.methodList[_payController.currentIndex]["dataList"][
+                    _payController.methodList[_payController.currentIndex]
+                        ["index"]]["icon"]
+                .toString(),
+            width: 20,
+            height: 20,
+          )
+        : Container();
+  }
+
+  /// 处理支付名字显示
+  Widget handleNameView() {
+    if (_payController.currentIndex == -1) {
+      return Container();
+    }
+
+    final name = (_payController.methodList[_payController.currentIndex]
+                    ["dataList"][
+                _payController.methodList[_payController.currentIndex]
+                    ["index"]]["value"] ??
+            "")
+        .toString();
+
+    return Text(
+      name,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 14,
+        color: DSColors.black,
+      ),
+    );
   }
 
   @override
@@ -46,40 +98,51 @@ class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
           },
         );
       },
-      child: Container(
-        height: 45,
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: DSColors.color_E5,
+      child: GestureDetector(
+        onLongPress: () {
+          Get.toNamed<dynamic>(PaymentKeys.payGlobalSettings);
+        },
+        child: Container(
+          height: 45,
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                color: DSColors.color_E5,
+              ),
             ),
           ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-                child: DSText(
-              data: "支付方式",
-              style: TextStyle(fontSize: 14, color: DSColors.black),
-            )),
-            DSIcon(
-              icon: DSIcons.wechat,
-              color: DSColors.green,
-              size: 20,
-            ),
-            const SizedBox(
-              width: 8,
-            ),
-            DSText(
-              data: "微信支付",
-              style: TextStyle(fontSize: 14, color: DSColors.black),
-            ),
-            Icon(
-              Icons.keyboard_arrow_right,
-              size: 20,
-              color: DSColors.black6,
-            )
-          ],
+          child: Row(
+            children: [
+              DSText(
+                data: "支付方式",
+                style: TextStyle(fontSize: 14, color: DSColors.black),
+              ),
+              const SizedBox(
+                width: 8,
+              ),
+              Obx(() {
+                return Flexible(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      handleIconView(),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Flexible(
+                        child: handleNameView(),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+              Icon(
+                Icons.keyboard_arrow_right,
+                size: 20,
+                color: DSColors.black6,
+              )
+            ],
+          ),
         ),
       ),
     );

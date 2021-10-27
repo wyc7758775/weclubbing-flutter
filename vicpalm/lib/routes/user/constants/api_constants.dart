@@ -71,4 +71,7 @@ class ApiProfit {
 
   ///  物流模板使用情况即模板关联的商品
   static const String usage = "/order/logisticstemple/update";
+
+  ///  用户收藏列表
+  static const String userCollect = "/remote/userCollect/page";
 }

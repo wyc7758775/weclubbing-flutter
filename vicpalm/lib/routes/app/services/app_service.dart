@@ -1,6 +1,12 @@
-
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_oss_sts_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
 import 'package:crypton/crypton.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:random_string/random_string.dart';
@@ -8,19 +14,8 @@ import 'package:uuid/uuid.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/app/constants/cache_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/repositories/app_repository.dart';
-
 /// 数据层服务
 mixin AppService {
-  /// 请求
-  final _appRepository = AppRepository();
-
   /// 回话id
   String get ssdid => _ssdid.value;
   final _ssdid = AppCacheKeys.ssdidCacheKey
@@ -105,7 +100,8 @@ mixin AppService {
     if (_data.exponent == null || _data.modulus == null) {
       try {
         // 从服务器获取
-        final _result = await _appRepository.getRsa();
+        final _result = await ApiClient()
+            .getResult<GetRsaResponseData>(path: AppApiKeys.getRsa);
         _data = _result.data;
         _valid =
             _data != null && _data.modulus != null && _data.exponent != null;
@@ -131,7 +127,8 @@ mixin AppService {
   Future<bool> getConfig() async {
     try {
       // 从服务器获取
-      final _result = await _appRepository.getConfig();
+      final _result = await ApiClient()
+          .getResult<GetConfigResponseData>(path: AppApiKeys.getConfig);
       if (_result.isDataValid) {
         // 更新
         _config(_result.data);
@@ -153,7 +150,8 @@ mixin AppService {
   Future<bool> getOssSts() async {
     try {
       // 从服务器获取
-      final _result = await _appRepository.getOssSts();
+      final _result = await ApiClient()
+          .getResult<GetOssStsResponseData>(path: AppApiKeys.getOssSts);
       if (_result.isDataValid) {
         // 更新
         _ossSts(_result.data);

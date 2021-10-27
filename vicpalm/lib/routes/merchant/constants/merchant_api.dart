@@ -21,6 +21,9 @@ class MerchantApi {
   static const String countByMerchantCode =
       '/remote/biz/usermerchantrel/countByMerchantCode';
 
+  ///  企业主页商品列表
+  static const String storeHomePage = '/order/fastevent/storeHomePage';
+
   /// 企业详情
   static const String merchantInfo = '/remote/merchant/info';
 

@@ -266,7 +266,10 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 资讯
   Future<void> getNewsDataList() async {
     controller
-        .getCompanyNewsList(merchantCode: merchantCode, page: pageIndex++)
+        .getCompanyNewsList(
+            merchantCode: merchantCode,
+            page: pageIndex++,
+            type: typeList[typeIndex.value])
         .then((value) {
       if (value.xList != null) {
         newsDataList.addAll(value.xList!);

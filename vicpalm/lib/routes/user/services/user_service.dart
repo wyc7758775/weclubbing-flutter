@@ -126,11 +126,11 @@ mixin UserService {
   ]) async {
     MyCollectionResponseEntity entity = MyCollectionResponseEntity();
     try {
-      final _result = await _userRepository.getMyCollection(
-          type, keyword, pageIndex.toString(), pageLimit);
-      if (_result.isDataValid) {
-        entity = _result.data!;
-      }
+      // final _result = await _userRepository.getMyCollection(
+      //     type, keyword, pageIndex.toString(), pageLimit);
+      var parme = <String, dynamic>{};
+      final _result = await ApiClient().getResult<MyCollectionResponseEntity>(
+          path: ApiProfit.userCollect, query: parme);
     } catch (e) {
       e.printError();
     }

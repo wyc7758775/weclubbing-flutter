@@ -11,4 +11,7 @@ class IMPageKeys {
 
   /// 聊天设置
   static const String imChatSet = '/imChatSet';
+
+  /// 群列表
+  static const String imChatGroupsList = '/imChatGroupsList';
 }

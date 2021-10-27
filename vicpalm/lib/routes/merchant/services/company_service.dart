@@ -12,7 +12,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -23,7 +22,7 @@ import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin CompanyService {
-  final _companyRepository = CompanyRepository();
+  // final _companyRepository = CompanyRepository();
 
   final _userController = UserController();
 
@@ -37,11 +36,13 @@ mixin CompanyService {
     CompanyInfo _resultData = CompanyInfo();
 
     try {
-      final _companyResult =
-          await _companyRepository.getCompanyInfo(merchantCode);
-
-      if (_companyResult.data != null && _companyResult.result) {
-        _resultData = _companyResult.data!;
+      // final _companyResult =
+      //     await _companyRepository.getCompanyInfo(merchantCode);
+      // if (_companyResult.data != null && _companyResult.result) {
+      //   _resultData = _companyResult.data!;
+      final _companyResult = await getMerchantInfo(code: merchantCode);
+      if (_companyResult.userCode != null) {
+        _resultData = _companyResult;
 
         await Future.wait<dynamic>([
           // _companyRepository.getCompanyConfig(merchantCode),
@@ -88,7 +89,7 @@ mixin CompanyService {
 
           if (_tempMap.isDataValid) {
             final Map<String, int> temp = Map<String, int>.from(_tempMap.data!);
-            _resultData.merchant!.followCount = temp["count"];
+            _resultData.merchant?.followCount = temp["count"];
           }
         });
       }
@@ -281,10 +282,24 @@ mixin CompanyService {
   ///
   Future<ApiClientResult<CompanyGoodsType>?> getCompanyGoodsTypeList(
       {required String merchantCode}) async {
+    var map = <String, dynamic>{
+      'storeCode': merchantCode,
+      'countEvent': 1,
+      'excludeEmpty': 1,
+      'statuses': json.encode([1]),
+      'productStatuses': json.encode([1]),
+      'typeCodes': json.encode(['original', 'universalRebate']),
+    };
+    var role = _companyMap[merchantCode]?.role;
+    //是否是该店员工
+    if (role == '0' || role == '1' || role == '2') {
+      map['typeCodes'] =
+          json.encode(['original', 'inreward', 'universalRebate']);
+    }
     try {
       final _result = await ApiClient().getResult<CompanyGoodsType>(
-          path: MerchantApi.eventTypeList,
-          query: <String, dynamic>{'merchantCode': merchantCode});
+          path: MerchantApi.eventTypeList, query: map);
+
       if (_result.isDataValid) {
         return _result;
       }
@@ -346,11 +361,29 @@ mixin CompanyService {
   }
 
   /// 获取商品列表
-  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page) async {
+  /// wzj 2021/10/25 19:56
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家详情
+  /// * [page] 类型: [int], 必填 页数
+  ///
+  /// 结果：
+  ///
+  /// * [CompanyGoods] - 如果为null则返回空的实体
+  ///
+  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page,
+      {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
+    var prame = <String, dynamic>{
+      'merchantCode': merchantCode,
+      'page': page,
+      'categoryCode': typeCode
+    };
+    prame.removeWhere((key, dynamic value) => value == null);
     try {
-      final _result =
-          await _companyRepository.getCompanyGoodsList(merchantCode, page);
+      final _result = await ApiClient().getResult<CompanyGoods>(
+          path: MerchantApi.storeHomePage, query: prame);
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
@@ -365,11 +398,37 @@ mixin CompanyService {
   }
 
   /// 获取动态列表
-  Future<CompanyNews> getCompanyNews(String merchantCode, int page) async {
+  ///
+  /// wzj 2021/10/26 11:14
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  /// * [page] 类型: [int], 必填 分页
+  /// * [type] 类型: [String], 选题 分类type
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<CompanyNews> getCompanyNews(
+      {required String merchantCode, required int page, String? type}) async {
     CompanyNews _news = CompanyNews();
+    final queryParameters = <String, dynamic>{
+      'type': type,
+      'merchantCode': merchantCode,
+      'page': page,
+      'limit': 10,
+      'setMerchant': true,
+      'includePlatform': true,
+      'scope': 'merchant'
+    };
+    queryParameters.removeWhere((key, dynamic value) => value == null);
     try {
-      final _result = await _companyRepository.getCompanyNewsList(
-          merchantCode, page, 10, true, true, "merchant");
+      final _result = await ApiClient().getResult<CompanyNews>(
+        path: MerchantApi.merchantStatus,
+        query: queryParameters,
+      );
       if (_result.isDataValid) {
         _news = _result.data!;
       }
@@ -384,10 +443,26 @@ mixin CompanyService {
   }
 
   /// 获取企业状态
+  ///
+  ///
+  /// wzj 2021/10/26 9:31
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [Map] - map
+  ///
   Future<Map> getMerchantStatus(String merchantCode) async {
     Map res = <String, dynamic>{};
     try {
-      final _result = await _companyRepository.merchantStatus(merchantCode);
+      // final _result = await _companyRepository.merchantStatus(merchantCode);
+      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+        path: MerchantApi.merchantStatus,
+        query: <String, String>{'merchantCode': merchantCode},
+      );
       if (_result.isDataValid) {
         res = _result.data!;
       }
@@ -423,7 +498,6 @@ mixin CompanyService {
           _companyMap.assign(_result.data?.merchant?.code ?? "", _result.data!);
           cacheCompanyInfoMap();
         }
-
         return _result.data!;
       }
     } catch (e) {
