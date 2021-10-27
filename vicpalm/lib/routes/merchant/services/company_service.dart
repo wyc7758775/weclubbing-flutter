@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
@@ -11,7 +12,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -22,7 +22,7 @@ import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin CompanyService {
-  final _companyRepository = CompanyRepository();
+  // final _companyRepository = CompanyRepository();
 
   final _userController = UserController();
 
@@ -282,10 +282,24 @@ mixin CompanyService {
   ///
   Future<ApiClientResult<CompanyGoodsType>?> getCompanyGoodsTypeList(
       {required String merchantCode}) async {
+    var map = <String, dynamic>{
+      'storeCode': merchantCode,
+      'countEvent': 1,
+      'excludeEmpty': 1,
+      'statuses': json.encode([1]),
+      'productStatuses': json.encode([1]),
+      'typeCodes': json.encode(['original', 'universalRebate']),
+    };
+    var role = _companyMap[merchantCode]?.role;
+    //是否是该店员工
+    if (role == '0' || role == '1' || role == '2') {
+      map['typeCodes'] =
+          json.encode(['original', 'inreward', 'universalRebate']);
+    }
     try {
       final _result = await ApiClient().getResult<CompanyGoodsType>(
-          path: MerchantApi.eventTypeList,
-          query: <String, dynamic>{'merchantCode': merchantCode});
+          path: MerchantApi.eventTypeList, query: map);
+
       if (_result.isDataValid) {
         return _result;
       }
@@ -358,14 +372,18 @@ mixin CompanyService {
   ///
   /// * [CompanyGoods] - 如果为null则返回空的实体
   ///
-  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page) async {
+  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page,
+      {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
+    var prame = <String, dynamic>{
+      'merchantCode': merchantCode,
+      'page': page,
+      'categoryCode': typeCode
+    };
+    prame.removeWhere((key, dynamic value) => value == null);
     try {
-      // final _result =
-      //     await _companyRepository.getCompanyGoodsList(merchantCode, page);
       final _result = await ApiClient().getResult<CompanyGoods>(
-          path: MerchantApi.storeHomePage,
-          query: <String, dynamic>{'merchantCode': merchantCode, 'page': page});
+          path: MerchantApi.storeHomePage, query: prame);
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
@@ -378,25 +396,6 @@ mixin CompanyService {
     }
     return _goods;
   }
-
-  // /// 获取动态列表
-  // Future<CompanyNews> getCompanyNews(String merchantCode, int page) async {
-  //   CompanyNews _news = CompanyNews();
-  //   try {
-  //     final _result = await _companyRepository.getCompanyNewsList(
-  //         merchantCode, page, 10, true, true, "merchant");
-  //     if (_result.isDataValid) {
-  //       _news = _result.data!;
-  //     }
-  //   } catch (error, stackTrace) {
-  //     Logger().debug(
-  //       'getCompanyNews',
-  //       error: error,
-  //       stackTrace: stackTrace,
-  //     );
-  //   }
-  //   return _news;
-  // }
 
   /// 获取动态列表
   ///
@@ -499,7 +498,6 @@ mixin CompanyService {
           _companyMap.assign(_result.data?.merchant?.code ?? "", _result.data!);
           cacheCompanyInfoMap();
         }
-
         return _result.data!;
       }
     } catch (e) {
@@ -753,7 +751,7 @@ mixin CompanyService {
   ///
   /// * [EstateList] - 如果为null则返回空的实体
   ///
-  Future<dynamic> getProjectMapAroundService({
+  Future<List<AmapPoisPois>> getProjectMapAroundService({
     double? lat,
     double? lng,
     String? city,
@@ -764,6 +762,8 @@ mixin CompanyService {
     int? page,
   }) async {
     try {
+      String url = "";
+
       final data = <String, String>{
         'key': "2386c02744785fd630236d114a53829c",
         "keywords": key,
@@ -776,24 +776,28 @@ mixin CompanyService {
         data["radius"] = radius.toString();
       }
 
-      if (lat != null && lng != null) {
+      if (lat != null && lng != null && lat > 0 && lng > 0) {
         data['location'] = "$lng,$lat";
+        url = "https://restapi.amap.com/v3/place/around";
+      } else {
+        url = "https://restapi.amap.com/v5/place/text?parameters";
       }
 
       if (city != null) {
         data['city'] = city;
       }
 
-      final _result = await ApiClient().get<Map>(
-        "https://restapi.amap.com/v3/place/around",
+      final _result = await ApiClient().get<Map<String, dynamic>>(
+        url,
         queryParameters: data,
       );
       if (_result.data != null) {
-        return _result.data!["pois"];
+        final aMapPois = AmapPoisEntity().fromJson(_result.data!);
+        return aMapPois.pois ?? [];
       }
     } catch (e) {
       Logger().debug("getEstateList", error: e);
     }
-    return null;
+    return [];
   }
 }

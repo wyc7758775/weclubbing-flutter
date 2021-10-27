@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -56,10 +54,10 @@ class IMController extends GetxController
 
   /// 初始化
   Future<void> init() async {
-    await getIMAuth();
-    await getSelfIMInfo();
+    await getIMAuthService();
+    await getSelfIMInfoService();
     // 配置环信
-    final options = EMOptions(appKey: AppConfig.easeMobAppKey);
+    const options = const EMOptions(appKey: AppConfig.easeMobAppKey);
     // final config = EMPushConfig();
     // // 配置推送信息
     // config
@@ -304,7 +302,7 @@ class IMController extends GetxController
         // 从服务器获取会话详情列表
         List<GetImChatListResponseData> _imConversations = [];
         if (_params.isNotEmpty) {
-          _imConversations = await getIMConversations(json.encode(_params));
+          // _imConversations = await getIMConversations(json.encode(_params));
         }
         // 生成会话列表
         for (final _e in _emList) {

@@ -129,6 +129,13 @@ class ProfitController extends GetxController with UserService, ProfitService {
     );
   }
 
+  /// 获取我的收益页面数据
+  Future<DSLoaderEvent> getMyProfitData() async {
+    // getUserMoney();
+    // getUserIDState();
+    return const DSLoaderEvent.done();
+  }
+
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
     final _result = await getSettlementSum();
@@ -204,7 +211,8 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // final _result = await HttpControl.getInstance().get<PersonalCert>(
     //     "/remote/personal/cert/find",
     //     data: {"type": "idCard"});
-    final _result = await getUserCert();
+    PersonalCert? _result = await getUserCert();
+    _result ??= PersonalCert();
     userIdState(_result);
   }
 

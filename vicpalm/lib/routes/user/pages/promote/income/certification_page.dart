@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/widgets/camera_page.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
@@ -38,6 +39,19 @@ class CertificationPage extends StatefulWidget {
 class _CertificationPageState extends State<CertificationPage> {
   /// 控制器
   final _certificationController = Get.find<CertificationController>();
+
+  /// 输入框控制器，一般用于获取文本、修改文本等
+  final TextEditingController _inputController = TextEditingController();
+
+  ///焦点节点，一般用于自动获取焦点，取消焦点以便隐藏键盘等
+  final FocusNode _inputFocusNode = FocusNode();
+
+  final _outlineInputBorder = const OutlineInputBorder(
+    gapPadding: 0,
+    borderSide: BorderSide(
+      color: Colors.grey,
+    ),
+  );
 
   /// 基础信息item
   Widget basicInfoItemView({
@@ -182,6 +196,50 @@ class _CertificationPageState extends State<CertificationPage> {
                 ),
               );
             }),
+          ),
+          Row(
+            children: [
+              const Text(
+                "统一信用代码",
+                style: TextStyle(),
+              ),
+              const SizedBox(
+                width: 8,
+              ),
+              Expanded(
+                child: TextField(
+                  // controller: _payController.inputController, //控制器
+                  // style: TextStyle(
+                  //   fontSize: 14,
+                  //   color: Colors.black87,
+                  // ), //文字大小、颜色
+                  maxLines: 1, //最多多少行
+                  minLines: 1, //最少多少行
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(6),
+                    FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+                  ],
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    hintText: "短信验证码",
+                    fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                    filled: true, //重点，必须设置为true，fillColor才有效
+                    isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 10,
+                    ), //内容内边距，影响高度
+                    border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                    focusedBorder: _outlineInputBorder,
+                    enabledBorder: _outlineInputBorder,
+                    disabledBorder: _outlineInputBorder,
+                    focusedErrorBorder: _outlineInputBorder,
+                    errorBorder: _outlineInputBorder,
+                  ),
+                  onChanged: (value) {},
+                ),
+              ),
+            ],
           ),
           AliyunOssUploader(
             controller: _certificationController.controller[0],
