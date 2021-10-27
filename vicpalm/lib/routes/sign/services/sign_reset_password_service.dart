@@ -1,18 +1,16 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/api_keys.dart';
 import 'package:random_string/random_string.dart';
 
 /// 数据层服务
 mixin SignResetPasswordService {
   /// app控制器
   final _appController = Get.find<AppController>();
-
-  /// 请求
-  final _signRepository = SignRepository();
 
   /// 统一的四位随机数
   final _getSignResetPasswordCaptchaKey = randomNumeric(4);
@@ -29,9 +27,12 @@ mixin SignResetPasswordService {
       // 加密
       final _encryptedUrl = _appController.salt16EncryptorEncrypt(_url);
       // 获取手机验证码秘钥
-      final _result = await _signRepository.getCaptchaSecret(
-        url: _encryptedUrl,
-        key: _appController.rsaEncryptedSalt16!,
+      final _result = await ApiClient().postResult<String>(
+        path: SignApiKeys.getCaptchaSecret,
+        query: <String, dynamic>{
+          'url': _encryptedUrl,
+          'key': _appController.rsaEncryptedSalt16!,
+        },
       );
       // 有效判断
       if (!_result.isDataValid) {
@@ -44,10 +45,13 @@ mixin SignResetPasswordService {
       final _secret = _result.data!;
       final _decryptedSecret = _appController.salt16EncryptorDecrypt(_secret);
       // 获取手机验证码
-      final _result2 = await _signRepository.getSignResetPasswordCaptcha(
-        phone: phone,
-        captcha: _decryptedSecret,
-        key: _getSignResetPasswordCaptchaKey,
+      final _result2 = await ApiClient().postResult<String>(
+        path: SignApiKeys.getSignResetPasswordCaptcha,
+        query: <String, dynamic>{
+          'phone': phone,
+          'captcha': _decryptedSecret,
+          'key': _getSignResetPasswordCaptchaKey,
+        },
       );
       // 有效判断, 成功与否 data 为空，所以这里使用 success
       if (!_result2.success) {
@@ -86,11 +90,14 @@ mixin SignResetPasswordService {
         return DC.error(message: '获取加密信息失败');
       }
       final _encryptedPassword = rsaPK.encrypt(password);
-      final _result = await _signRepository.signResetPassword(
-        phone: phone,
-        captcha: captcha,
-        password: _encryptedPassword,
-        key: _appController.rsaEncryptedSalt16!,
+      final _result = await ApiClient().postResult<String>(
+        path: SignApiKeys.signResetPassword,
+        query: <String, dynamic>{
+          'phone': phone,
+          'captcha': captcha,
+          'password': _encryptedPassword,
+          'key': _appController.rsaEncryptedSalt16!,
+        },
       );
       // 有效判断, 成功与否 data 为空，所以这里使用 success
       if (_result.success) {
