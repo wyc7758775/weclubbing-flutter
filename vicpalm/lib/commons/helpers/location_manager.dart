@@ -73,7 +73,7 @@ class LocationManager {
           .listen((Map<String, Object> result) {
         _locationInfo(result);
         if (success != null) {
-          success!(result);
+          success(result);
         }
       });
 

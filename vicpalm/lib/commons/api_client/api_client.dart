@@ -54,10 +54,10 @@ class ApiClient extends DioForNative {
     options.baseUrl = Env().data.apiBaseUrl;
 
     /// 设置连接失效时间
-    options.connectTimeout = const Duration(seconds: 2).inMilliseconds;
+    options.connectTimeout = const Duration(seconds: 20).inMilliseconds;
 
     /// 设置返回失效时间
-    options.receiveTimeout = const Duration(seconds: 2).inMilliseconds;
+    options.receiveTimeout = const Duration(seconds: 20).inMilliseconds;
 
     if (baseOptions != null) {
       options = options.copyWith(

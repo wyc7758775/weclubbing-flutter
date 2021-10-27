@@ -100,11 +100,11 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
               ),
               entryItem(
                 label: "持卡人姓名",
-                title: _promoteController.merchantBankCard.name ?? "",
+                title: _promoteController.merchantBankCard.name ?? "--",
               ),
               entryItem(
                 label: "身份证号码",
-                title: _promoteController.merchantBankCard.idCard ?? "",
+                title: _promoteController.merchantBankCard.idCard ?? "--",
                 isShowBorder: false,
               ),
               const SizedBox(
@@ -112,11 +112,11 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
               ),
               entryItem(
                 label: "银行卡卡号",
-                title: _promoteController.merchantBankCard.bankCard ?? "",
+                title: _promoteController.merchantBankCard.bankCard ?? "--",
               ),
               entryItem(
                 label: "银行卡预留手机号",
-                title: _promoteController.merchantBankCard.phone ?? "",
+                title: _promoteController.merchantBankCard.phone ?? "--",
                 isShowBorder: false,
               ),
             ],
