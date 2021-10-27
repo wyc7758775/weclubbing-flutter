@@ -352,20 +352,24 @@ mixin UserService {
   ///  获取用户认证状态
   Future<PersonalCert?> getUserCert() async {
     PersonalCert personalCert = PersonalCert();
-    // try {
-    //   final _result = await _userRepository.getUserCert('idCard');
-    //   if (_result.result && _result.data != null) {
-    //     personalCert = _result.data!;
-    //   }
-    // } catch (e) {
-    //   Logger().debug(e);
-    // }
+    try {
+      final _result = await ApiClient().getResult<PersonalCert>(
+          path: ApiProfit.userCert, query: <String, String>{"type": "idCard"});
+      if (_result.result && _result.data != null) {
+        personalCert = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
 
+    /*
     final _result = await HttpControl()
         .get<PersonalCert>(ApiProfit.userCert, data: {"type": "idCard"});
     if (_result != null) {
       personalCert = _result;
     }
+
+     */
 
     return personalCert;
   }
