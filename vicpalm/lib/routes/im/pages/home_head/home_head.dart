@@ -4,6 +4,9 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 class IMHomeHeadWidget extends StatelessWidget {
   ///
@@ -12,171 +15,118 @@ class IMHomeHeadWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: const <Widget>[
-        _SettingItem(
-          iconData: 'assets/images/im/system_informs.png',
-          iconColor: Colors.blue,
-          title: '系统消息',
-          suffix: _NotificationsText(
-            text: '2',
-          ),
+      children: <Widget>[
+        _itemBuilder('assets/images/im/session_chatIcon.png', '系统消息', 1),
+        const Divider(height: 1),
+        _itemBuilder('assets/images/im/IMPermissionNotice.png', '权限消息通知', 2),
+        const Divider(height: 1),
+        _itemBuilder('assets/images/im/icon_radar_full01.png', '雷达通知', 3),
+        const Divider(height: 1),
+        _itemBuilder('assets/images/im/session_chatIcon.png', '群聊', 4),
+        const SizedBox(
+          height: 10,
         ),
-        Divider(height: 1),
-        _SettingItem(
-          iconData: 'assets/images/im/IMPermissionNotice.png',
-          iconColor: Colors.blue,
-          title: '权限消息通知',
-          suffix: _NotificationsText(
-            text: '5',
-          ),
-        ),
-        Divider(height: 1),
-        _SettingItem(
-          iconData: 'assets/images/im/icon_radar_full01.png',
-          iconColor: Colors.blue,
-          title: '雷达通知',
-          suffix: _NotificationsText(
-            text: '99',
-          ),
-        ),
-        Divider(height: 1),
-        _SettingItem(
-          iconData: 'assets/images/im/session_chatIcon.png',
-          iconColor: Colors.blue,
-          title: '群聊',
-          suffix: _NotificationsText(
-            text: '88',
-          ),
-        ),
-        Divider(height: 1),
       ],
     );
   }
-}
 
-class _SettingItem extends StatelessWidget {
-  const _SettingItem(
-      {required this.iconData,
-      required this.iconColor,
-      required this.title,
-      required this.suffix});
-
-  final String iconData;
-  final Color iconColor;
-  final String title;
-  final Widget suffix;
-
-  @override
-  Widget build(BuildContext context) {
-    // return SizedBox(
-    //   height: 80,
-    //   child: Row(
-    //     children: <Widget>[
-    //       const SizedBox(
-    //         width: 30,
-    //       ),
-    //       Icon(
-    //         iconData,
-    //         color: iconColor,
-    //       ),
-    //       const SizedBox(
-    //         width: 30,
-    //       ),
-    //       Expanded(
-    //         child: Text(title),
-    //       ),
-    //       suffix,
-    //       const SizedBox(
-    //         width: 15,
-    //       ),
-    //     ],
-    //   ),
-    // );
-    return DSTouchable(
-      onPress: () {
-        print('onPressed111');
-      },
-      child: Center(
-        child: SizedBox(
-          height: 80,
-          child: SizedBox(
-            height: 80,
-            child: Row(
-              children: <Widget>[
-                const SizedBox(
-                  width: 16,
-                ),
-                DSImage.asset(
-                  iconData,
-                  width: 40,
-                  height: 40,
-                ),
-                const SizedBox(
-                  width: 16,
-                ),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      DSText(
-                          data: title,
-                          style: const TextStyle(
-                              color: Colors.black, fontSize: 16)),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      DSText(
-                          data: title,
-                          style: const TextStyle(
-                              color: Colors.grey, fontSize: 12)),
-                    ],
-                  ),
-                ),
-                suffix,
-                const SizedBox(
-                  width: 15,
-                ),
-              ],
-            ),
-          ),
-        ),
+  Widget _getTitle(String title) {
+    return Expanded(
+      child: DSText(
+        type: DSTextType.title3,
+        softWrap: false,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        data: title,
       ),
     );
   }
-}
 
-class _NotificationsText extends StatelessWidget {
-  final String text;
+  Widget _titleContent(String title, int count) {
+    return Padding(
+      padding: const EdgeInsets.only(left: CustomTheme.space8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _getTitle(title),
+              const SizedBox(width: CustomTheme.space12),
+              _notIfiCationsText(count),
+            ],
+          ),
+          DSText(
+            type: DSTextType.subheadline,
+            softWrap: false,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            data: '您有*条未读信息',
+            style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
+          ),
+        ],
+      ),
+    );
+  }
 
-  const _NotificationsText({required this.text});
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _notIfiCationsText(int count) {
     return Container(
+      width: 20,
+      height: 20,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: const BoxDecoration(
           shape: BoxShape.rectangle,
-          borderRadius: BorderRadius.all(Radius.circular(50)),
+          borderRadius: BorderRadius.all(Radius.circular(10)),
           color: Colors.red),
-      child: Text(
-        text,
-        style: const TextStyle(color: Colors.white, fontSize: 12),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          DSText(
+            data: '$count',
+            style: const TextStyle(color: Colors.white, fontSize: 14),
+            textAlign: TextAlign.center,
+          ),
+        ],
       ),
     );
   }
-}
 
-class _Suffix extends StatelessWidget {
-  final String text;
-
-  const _Suffix({required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: TextStyle(color: Colors.grey.withOpacity(.5), fontSize: 12),
+  Widget _imageLeft(String iconData) {
+    return Container(
+      width: 48,
+      height: 60,
+      decoration: BoxDecoration(
+        // color: CustomTheme.gray_3,
+        borderRadius: BorderRadius.circular(
+          CustomTheme.borderWidthBase * 4,
+        ),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: DSImage.asset(
+        iconData,
+        width: 40,
+        height: 40,
+      ),
     );
+  }
+
+  Widget _itemBuilder(String iconData, String title, int index) {
+    return DSCell(
+      leftIconWidget: _imageLeft(iconData),
+      titleWidget: _titleContent(title, index),
+      onPress: () => onHandlePress(index),
+    );
+  }
+
+  void onHandlePress(int index) {
+    if (index == 1) {
+    } else if (index == 2) {
+    } else if (index == 3) {
+    } else if (index == 4) {
+      Get.toNamed<dynamic>(
+        IMPageKeys.imChatGroupsList,
+      );
+    }
+    print('onTapCancel' '$index');
   }
 }

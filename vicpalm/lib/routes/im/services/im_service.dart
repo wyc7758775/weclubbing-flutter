@@ -2,14 +2,18 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/services_keys.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_chat_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/repositories/im_repository.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 
 /// 数据层服务
 mixin IMService {
@@ -105,5 +109,19 @@ mixin IMService {
       );
     }
     return [];
+  }
+
+  /// 群组列表
+  Future<List<GetImGroupsListEntityData>> getCustomerAddressList() async {
+    final List<GetImGroupsListEntityData> groupList = [];
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetImGroupsListEntityData>>(
+              path: IMServicesKeys.imGroupJoinedgroups);
+      groupList.addAll(_result.data ?? []);
+    } catch (e) {
+      e.printError();
+    }
+    return groupList;
   }
 }

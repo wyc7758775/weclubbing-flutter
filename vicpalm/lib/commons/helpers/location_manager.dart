@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:amap_flutter_location/amap_flutter_location.dart';
 import 'package:amap_flutter_location/amap_location_option.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:weclubbing_design/weclubbing_design
 
 /// 定位管理工具类
 class LocationManager {
@@ -73,7 +73,7 @@ class LocationManager {
           .listen((Map<String, Object> result) {
         _locationInfo(result);
         if (success != null) {
-          success!(result);
+          success(result);
         }
       });
 

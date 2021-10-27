@@ -11,7 +11,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -22,7 +21,7 @@ import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin CompanyService {
-  final _companyRepository = CompanyRepository();
+  // final _companyRepository = CompanyRepository();
 
   final _userController = UserController();
 
@@ -282,10 +281,18 @@ mixin CompanyService {
   ///
   Future<ApiClientResult<CompanyGoodsType>?> getCompanyGoodsTypeList(
       {required String merchantCode}) async {
+    var map = <String, dynamic>{
+      'storeCode': merchantCode,
+      'countEvent': 1,
+      'excludeEmpty': 1,
+      'statuses': json.encode([1]),
+      'productStatuses': json.encode([1]),
+      'typeCodes': json.encode(['original', 'universalRebate']),
+    };
     try {
       final _result = await ApiClient().getResult<CompanyGoodsType>(
-          path: MerchantApi.eventTypeList,
-          query: <String, dynamic>{'merchantCode': merchantCode});
+          path: MerchantApi.eventTypeList, query: map);
+
       if (_result.isDataValid) {
         return _result;
       }
@@ -499,7 +506,6 @@ mixin CompanyService {
           _companyMap.assign(_result.data?.merchant?.code ?? "", _result.data!);
           cacheCompanyInfoMap();
         }
-
         return _result.data!;
       }
     } catch (e) {
