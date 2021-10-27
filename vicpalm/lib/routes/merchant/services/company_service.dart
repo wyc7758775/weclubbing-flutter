@@ -289,6 +289,12 @@ mixin CompanyService {
       'productStatuses': json.encode([1]),
       'typeCodes': json.encode(['original', 'universalRebate']),
     };
+    var role = _companyMap[merchantCode]?.role;
+    //是否是该店员工
+    if (role == '0' || role == '1' || role == '2') {
+      map['typeCodes'] =
+          json.encode(['original', 'inreward', 'universalRebate']);
+    }
     try {
       final _result = await ApiClient().getResult<CompanyGoodsType>(
           path: MerchantApi.eventTypeList, query: map);
@@ -365,14 +371,18 @@ mixin CompanyService {
   ///
   /// * [CompanyGoods] - 如果为null则返回空的实体
   ///
-  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page) async {
+  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page,
+      {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
+    var prame = <String, dynamic>{
+      'merchantCode': merchantCode,
+      'page': page,
+      'categoryCode': typeCode
+    };
+    prame.removeWhere((key, dynamic value) => value == null);
     try {
-      // final _result =
-      //     await _companyRepository.getCompanyGoodsList(merchantCode, page);
       final _result = await ApiClient().getResult<CompanyGoods>(
-          path: MerchantApi.storeHomePage,
-          query: <String, dynamic>{'merchantCode': merchantCode, 'page': page});
+          path: MerchantApi.storeHomePage, query: prame);
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
@@ -385,25 +395,6 @@ mixin CompanyService {
     }
     return _goods;
   }
-
-  // /// 获取动态列表
-  // Future<CompanyNews> getCompanyNews(String merchantCode, int page) async {
-  //   CompanyNews _news = CompanyNews();
-  //   try {
-  //     final _result = await _companyRepository.getCompanyNewsList(
-  //         merchantCode, page, 10, true, true, "merchant");
-  //     if (_result.isDataValid) {
-  //       _news = _result.data!;
-  //     }
-  //   } catch (error, stackTrace) {
-  //     Logger().debug(
-  //       'getCompanyNews',
-  //       error: error,
-  //       stackTrace: stackTrace,
-  //     );
-  //   }
-  //   return _news;
-  // }
 
   /// 获取动态列表
   ///

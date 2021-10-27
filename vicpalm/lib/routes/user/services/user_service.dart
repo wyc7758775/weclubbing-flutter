@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -125,11 +126,11 @@ mixin UserService {
   ]) async {
     MyCollectionResponseEntity entity = MyCollectionResponseEntity();
     try {
-      final _result = await _userRepository.getMyCollection(
-          type, keyword, pageIndex.toString(), pageLimit);
-      if (_result.isDataValid) {
-        entity = _result.data!;
-      }
+      // final _result = await _userRepository.getMyCollection(
+      //     type, keyword, pageIndex.toString(), pageLimit);
+      var parme = <String, dynamic>{};
+      final _result = await ApiClient().getResult<MyCollectionResponseEntity>(
+          path: ApiProfit.userCollect, query: parme);
     } catch (e) {
       e.printError();
     }
