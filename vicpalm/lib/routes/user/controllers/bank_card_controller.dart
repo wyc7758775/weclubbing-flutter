@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/profit_service.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
@@ -20,6 +21,9 @@ class BankCardController extends GetxController with ProfitService {
   set bankCard(BankcardEntity value) {
     _bankCard(value);
   }
+
+  /// 刷新控制器
+  final listController = DSListController<BankcardEntity>();
 
   /// 银行卡
   BankcardEntity get bankCard => _bankCard.value;
@@ -56,6 +60,25 @@ class BankCardController extends GetxController with ProfitService {
     // );
     // /// 解除绑定 参数 BankcardEntity.id
     // delBandCard("421");
+  }
+
+  /// 获取卡列表
+  Future<DSListRequestNetworkResult<BankcardEntity>> getBankCardData(
+      int page) async {
+    final result = await getBankcardList();
+
+    dataList.clear();
+    dataList.addAll(result);
+    for (final temp in dataList) {
+      if (temp.isDefault == 1) {
+        defaultCard = temp;
+      }
+    }
+
+    return DSListRequestNetworkResult<BankcardEntity>(
+      noMore: true,
+      data: result,
+    );
   }
 
   /// 获取卡列表

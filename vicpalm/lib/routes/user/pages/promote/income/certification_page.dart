@@ -7,9 +7,11 @@ import 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_bindin
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/certification_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/camera_page.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
@@ -38,6 +40,14 @@ class CertificationPage extends StatefulWidget {
 class _CertificationPageState extends State<CertificationPage> {
   /// 控制器
   final _certificationController = Get.find<CertificationController>();
+
+  final _outlineInputBorder = const OutlineInputBorder(
+    gapPadding: 0,
+    // borderSide: BorderSide(
+    //   color: Colors.grey,
+    // ),
+    borderSide: BorderSide.none,
+  );
 
   /// 基础信息item
   Widget basicInfoItemView({
@@ -111,8 +121,8 @@ class _CertificationPageState extends State<CertificationPage> {
             const SizedBox(
               height: 10,
             ),
-          DSText(
-            data: hint,
+          Text(
+            hint ?? "",
             style: const TextStyle(
               color: Colors.blue,
             ),
@@ -134,17 +144,26 @@ class _CertificationPageState extends State<CertificationPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const DSText(
-                data: "营业执照",
-                style: TextStyle(
-                  fontSize: 16,
+              InkWell(
+                onTap: () async {
+                  var clipboardData =
+                      await Clipboard.getData(Clipboard.kTextPlain); //获取粘贴板中的文本
+
+                  if (clipboardData != null && clipboardData.text != null) {
+                    print(clipboardData.text);
+                  }
+                },
+                child: const Text(
+                  "营业执照",
+                  style: TextStyle(
+                    fontSize: 16,
+                  ),
                 ),
               ),
               Obx(() {
                 return _certificationController.creditCodeRelated.max != null
-                    ? DSText(
-                        data:
-                            "一张营业执照只能绑定${_certificationController.creditCodeRelated.max}个掌创人生账户",
+                    ? Text(
+                        "一张营业执照只能绑定${_certificationController.creditCodeRelated.max}个掌创人生账户",
                         style: const TextStyle(
                           color: Colors.blue,
                         ),
@@ -153,66 +172,95 @@ class _CertificationPageState extends State<CertificationPage> {
               }),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(
-              top: 12,
-            ),
-            child: Obx(() {
-              return Container(
-                height: 45,
-                child: Center(
-                  child: DSFieldTheme(
-                    data: DSFieldThemeData(
-                      paddingHorizontal: 0,
-                      titleColor: DSColors.black3,
-                      inputColor: DSColors.black3,
-                      hintColor: DSColors.black9,
-                      titleWidth: 120,
-                    ),
-                    child: DSField.input(
-                      textAlign: TextAlign.end,
-                      title: "统一信用代码",
-                      hint: "请输入统一信用代码",
-                      value: _certificationController.licenseNum,
-                      change: (value) {
-                        _certificationController.licenseNum = value;
-                      },
-                    ),
-                  ),
-                ),
-              );
-            }),
-          ),
-          AliyunOssUploader(
-            controller: _certificationController.controller[0],
-            props: DSUploaderProps(
-              gutter: 0,
-              columnNum: 1,
-              showUploadWhenMaxCount: false,
-              value: [],
-              maxCount: 1,
-              uploadWidget: selectPromptBoxItem(hint: "上传营业执照"),
-              gridThemeData: const DSGridThemeData(
-                itemHeight: 160,
-                itemContentPadding: EdgeInsets.zero,
-                itemContentSpacer: 0,
+          Row(
+            children: [
+              const Text(
+                "统一信用代码",
+                style: TextStyle(),
               ),
-            ),
-            onRemove: (value, item) {
-              _certificationController.license = "";
-            },
-            onChangeItem: (value, index) {
-              if (value.url != null) {
-                _certificationController.license = value.url!;
-              }
-            },
+              const SizedBox(
+                width: 12,
+              ),
+              Expanded(
+                child: TextField(
+                  controller: _certificationController.licenseNumController,
+                  // style: TextStyle(
+                  //   fontSize: 14,
+                  //   color: Colors.black87,
+                  // ), //文字大小、颜色
+                  maxLines: 1, //最多多少行
+                  minLines: 1, //最少多少行
+                  textAlign: TextAlign.start,
+                  textDirection: TextDirection.rtl,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(18),
+                    // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+                    FilteringTextInputFormatter(
+                      RegExp("^[a-z0-9A-Z]+"),
+                      allow: true,
+                    ), //只允许输入数字，字母
+                  ],
+
+                  decoration: InputDecoration(
+                    hintTextDirection: TextDirection.rtl,
+                    hintText: "请输入统一信用代码",
+                    hintStyle: const TextStyle(
+                      fontSize: 14,
+                    ),
+                    fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                    filled: true, //重点，必须设置为true，fillColor才有效
+                    isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                    contentPadding: const EdgeInsets.symmetric(
+                      // horizontal: 8,
+                      vertical: 10,
+                    ), //内容内边距，影响高度
+                    border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                    focusedBorder: _outlineInputBorder,
+                    enabledBorder: _outlineInputBorder,
+                    disabledBorder: _outlineInputBorder,
+                    focusedErrorBorder: _outlineInputBorder,
+                    errorBorder: _outlineInputBorder,
+                  ),
+                  onChanged: (value) {},
+                ),
+              ),
+            ],
           ),
+          Obx(() {
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: 10,
+              ),
+              child: DSFilePicker(
+                fileType: FileType.image,
+                cellWidth: MediaQuery.of(context).size.width,
+                cellHeight: 160,
+                addBuilder: (BuildContext context, Size size, Function action) {
+                  return DSTouchable(
+                    onPress: () {
+                      action();
+                    },
+                    child: selectPromptBoxItem(hint: "上传营业执照"),
+                  );
+                },
+                fileList: _certificationController.license.isEmpty
+                    ? []
+                    : [_certificationController.license],
+                callBack: (value) {
+                  _certificationController.licenseUploadList = value;
+                  // _editCardController.videoUrl = value[0];
+                },
+                delBack: ({required int index, required String path}) {
+                  _certificationController.license = "";
+                },
+              ),
+            );
+          }),
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Obx(() {
-              return DSText(
-                data:
-                    "当前已绑定账号: ${_certificationController.creditCodeRelated.count ?? 0}",
+              return Text(
+                "当前已绑定账号: ${_certificationController.creditCodeRelated.count ?? 0}",
                 style: const TextStyle(
                   color: Colors.red,
                   fontSize: 12,
@@ -244,8 +292,8 @@ class _CertificationPageState extends State<CertificationPage> {
           children: [
             Row(
               children: const [
-                DSText(
-                  data: "法人/经营者信息",
+                Text(
+                  "法人/经营者信息",
                   style: TextStyle(
                     fontSize: 16,
                   ),
@@ -261,46 +309,55 @@ class _CertificationPageState extends State<CertificationPage> {
                   Expanded(
                     child: Column(
                       children: [
-                        const DSText(
-                          data: "拍照/上传身份证国徽面",
+                        const Text(
+                          "拍照/上传身份证国徽面",
                           style: TextStyle(
                             color: Colors.grey,
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: AliyunOssUploader(
-                            controller: _certificationController.controller[1],
-                            props: DSUploaderProps(
-                              gutter: 0,
-                              columnNum: 1,
-                              showUploadWhenMaxCount: false,
-                              value: [],
-                              maxCount: 1,
-                              uploadWidget: selectPromptBoxItem(height: 100),
-                              gridThemeData: const DSGridThemeData(
-                                itemHeight: 100,
-                                itemContentPadding: EdgeInsets.zero,
-                                itemContentSpacer: 0,
-                              ),
+                        Obx(() {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 10,
                             ),
-                            onRemove: (value, item) {
-                              _certificationController.idCardFront = "";
-                              _certificationController.validST = "";
-                              _certificationController.validET = "";
-                            },
-                            onChangeItem: (value, index) {
-                              if (value.url != null) {
-                                _certificationController.idCardFront =
-                                    value.url!;
-                                _certificationController.handleScanIdCard(
-                                  url: value.url!,
-                                  configure: 1,
+                            child: DSFilePicker(
+                              fileType: FileType.image,
+                              cellWidth: MediaQuery.of(context).size.width,
+                              cellHeight: 100,
+                              addBuilder: (BuildContext context, Size size,
+                                  Function action) {
+                                return DSTouchable(
+                                  onPress: () {
+                                    action();
+                                  },
+                                  child: selectPromptBoxItem(height: 100),
                                 );
-                              }
-                            },
-                          ),
-                        ),
+                              },
+                              fileList:
+                                  _certificationController.idCardFront.isEmpty
+                                      ? []
+                                      : [_certificationController.idCardFront],
+                              callBack: (value) {
+                                _certificationController.idCardFrontUploadList =
+                                    value;
+                                if (value[0].url != null) {
+                                  _certificationController.handleScanIdCard(
+                                    url: value[0].url!,
+                                    configure: 1,
+                                  );
+                                }
+                              },
+                              delBack: ({
+                                required int index,
+                                required String path,
+                              }) {
+                                _certificationController.idCardFront = "";
+                                _certificationController.validST = "";
+                                _certificationController.validET = "";
+                              },
+                            ),
+                          );
+                        }),
                       ],
                     ),
                   ),
@@ -310,99 +367,187 @@ class _CertificationPageState extends State<CertificationPage> {
                   Expanded(
                     child: Column(
                       children: [
-                        const DSText(
-                          data: "拍照/上传身份证人像面",
+                        const Text(
+                          "拍照/上传身份证人像面",
                           style: TextStyle(
                             color: Colors.grey,
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: AliyunOssUploader(
-                            controller: _certificationController.controller[2],
-                            props: DSUploaderProps(
-                              gutter: 0,
-                              columnNum: 1,
-                              showUploadWhenMaxCount: false,
-                              value: [],
-                              maxCount: 1,
-                              uploadWidget: selectPromptBoxItem(height: 100),
-                              gridThemeData: const DSGridThemeData(
-                                itemHeight: 100,
-                                itemContentPadding: EdgeInsets.zero,
-                                itemContentSpacer: 0,
-                              ),
+                        Obx(() {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 10,
                             ),
-                            onRemove: (value, item) {
-                              _certificationController.idCardBack = "";
-                              _certificationController.idCardName = "";
-                              _certificationController.idCardNumber = "";
-                            },
-                            onChangeItem: (value, index) {
-                              if (value.url != null) {
-                                _certificationController.idCardBack =
-                                    value.url!;
-                                _certificationController.handleScanIdCard(
-                                  url: value.url!,
-                                  configure: 0,
+                            child: DSFilePicker(
+                              fileType: FileType.image,
+                              cellWidth: MediaQuery.of(context).size.width,
+                              cellHeight: 100,
+                              addBuilder: (BuildContext context, Size size,
+                                  Function action) {
+                                return DSTouchable(
+                                  onPress: () {
+                                    action();
+                                  },
+                                  child: selectPromptBoxItem(height: 100),
                                 );
-                              }
-                            },
-                          ),
-                        ),
+                              },
+                              fileList:
+                                  _certificationController.idCardBack.isEmpty
+                                      ? []
+                                      : [_certificationController.idCardBack],
+                              callBack: (value) {
+                                _certificationController.idCardBackUploadList =
+                                    value;
+
+                                if (value[0].url != null) {
+                                  _certificationController.handleScanIdCard(
+                                    url: value[0].url!,
+                                    configure: 0,
+                                  );
+                                }
+                              },
+                              delBack: ({
+                                required int index,
+                                required String path,
+                              }) {
+                                _certificationController.idCardBack = "";
+                                _certificationController.operatorsInfo[0].text =
+                                    "";
+                                _certificationController.operatorsInfo[1].text =
+                                    "";
+                              },
+                            ),
+                          );
+                        }),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(
-                top: 12,
-              ),
-              child: Obx(() {
-                return Container(
-                  height: 45,
-                  decoration: BoxDecoration(
-                    border:
-                        Border(bottom: BorderSide(color: DSColors.color_EE)),
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: DSColors.borderColor,
                   ),
-                  child: Center(
-                    child: DSField.input(
-                      textAlign: TextAlign.end,
-                      title: "姓名",
-                      hint: "请输入真实姓名",
-                      value: _certificationController.idCardName,
-                      change: (value) {
-                        _certificationController.idCardName = value;
-                      },
+                ),
+              ),
+              child: Row(
+                children: [
+                  const Text(
+                    "姓名",
+                    style: TextStyle(),
+                  ),
+                  const SizedBox(
+                    width: 12,
+                  ),
+                  Expanded(
+                    child: TextField(
+                      controller:
+                          _certificationController.operatorsInfo[0], //控制器
+                      // style: TextStyle(
+                      //   fontSize: 14,
+                      //   color: Colors.black87,
+                      // ), //文字大小、颜色
+                      maxLines: 1, //最多多少行
+                      minLines: 1, //最少多少行
+                      textAlign: TextAlign.start,
+                      textDirection: TextDirection.rtl,
+                      decoration: InputDecoration(
+                        hintTextDirection: TextDirection.rtl,
+                        hintText: "请输入真实姓名",
+                        hintStyle: const TextStyle(
+                          fontSize: 14,
+                        ),
+                        fillColor:
+                            Colors.transparent, //背景颜色，必须结合filled: true,才有效
+                        filled: true, //重点，必须设置为true，fillColor才有效
+                        isCollapsed:
+                            true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                        contentPadding: const EdgeInsets.symmetric(
+                          // horizontal: 8,
+                          vertical: 10,
+                        ), //内容内边距，影响高度
+                        border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                        focusedBorder: _outlineInputBorder,
+                        enabledBorder: _outlineInputBorder,
+                        disabledBorder: _outlineInputBorder,
+                        focusedErrorBorder: _outlineInputBorder,
+                        errorBorder: _outlineInputBorder,
+                      ),
+                      onChanged: (value) {},
                     ),
                   ),
-                );
-              }),
+                ],
+              ),
             ),
-            Obx(() {
-              return Container(
-                height: 45,
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom: BorderSide(
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
                     color: DSColors.color_EE,
-                  )),
-                ),
-                child: Center(
-                  child: DSField.input(
-                    textAlign: TextAlign.end,
-                    title: "证件号码",
-                    hint: "请输入证件号码",
-                    value: _certificationController.idCardNumber,
-                    change: (value) {
-                      _certificationController.idCardNumber = value;
-                    },
                   ),
                 ),
-              );
-            }),
+              ),
+              child: Row(
+                children: [
+                  const Text(
+                    "证件号码",
+                    style: TextStyle(),
+                  ),
+                  const SizedBox(
+                    width: 12,
+                  ),
+                  Expanded(
+                    child: TextField(
+                      controller:
+                          _certificationController.operatorsInfo[1], //控制器
+                      // style: TextStyle(
+                      //   fontSize: 14,
+                      //   color: Colors.black87,
+                      // ), //文字大小、颜色
+                      maxLines: 1, //最多多少行
+                      minLines: 1, //最少多少行
+                      textAlign: TextAlign.start,
+                      textDirection: TextDirection.rtl,
+                      inputFormatters: <TextInputFormatter>[
+                        LengthLimitingTextInputFormatter(18),
+                        // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+                        FilteringTextInputFormatter(
+                          RegExp("^[0-9X]+"),
+                          allow: true,
+                        ), //只允许输入数字，字母
+                      ],
+
+                      // keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        hintTextDirection: TextDirection.rtl,
+                        hintText: "请输入证件号码",
+                        hintStyle: const TextStyle(
+                          fontSize: 14,
+                        ),
+                        fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                        filled: true, //重点，必须设置为true，fillColor才有效
+                        isCollapsed:
+                            true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                        contentPadding: const EdgeInsets.symmetric(
+                          // horizontal: 8,
+                          vertical: 10,
+                        ), //内容内边距，影响高度
+                        border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                        focusedBorder: _outlineInputBorder,
+                        enabledBorder: _outlineInputBorder,
+                        disabledBorder: _outlineInputBorder,
+                        focusedErrorBorder: _outlineInputBorder,
+                        errorBorder: _outlineInputBorder,
+                      ),
+                      onChanged: (value) {},
+                    ),
+                  ),
+                ],
+              ),
+            ),
             SizedBox(
               height: 45,
               // color: Colors.orange,
@@ -410,14 +555,14 @@ class _CertificationPageState extends State<CertificationPage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const DSText(data: "证件有效期"),
+                  const Text("证件有效期"),
                   Obx(() {
                     return Row(
                       children: [
-                        DSText(data: _certificationController.validST),
+                        Text(_certificationController.validST),
                         if (_certificationController.validST != "")
-                          const DSText(data: "至"),
-                        DSText(data: _certificationController.validET),
+                          const Text("至"),
+                        Text(_certificationController.validET),
                       ],
                     );
                   }),
@@ -450,125 +595,254 @@ class _CertificationPageState extends State<CertificationPage> {
           children: [
             Row(
               children: const [
-                DSText(
-                  data: "绑定法人/委托代理人银行卡",
+                Text(
+                  "绑定法人/委托代理人银行卡",
                   style: TextStyle(
                     fontSize: 16,
                   ),
                 ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.only(
-                top: 12,
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: DSColors.color_EE,
+                  ),
+                ),
               ),
-              child: Obx(() {
-                return Container(
-                  height: 45,
-                  decoration: BoxDecoration(
-                    border: Border(
-                        bottom: BorderSide(
-                      color: DSColors.color_EE,
-                    )),
+              child: Row(
+                children: [
+                  const Text(
+                    "持卡人姓名",
+                    style: TextStyle(),
                   ),
-                  child: Center(
-                    child: DSField.input(
-                      textAlign: TextAlign.end,
-                      title: "持卡人姓名",
-                      hint: "请输入法人或委托代理",
-                      value: _certificationController.bankCardName,
-                      change: (value) {
-                        _certificationController.bankCardName = value;
-                      },
-                    ),
+                  const SizedBox(
+                    width: 12,
                   ),
-                );
-              }),
-            ),
-            Obx(() {
-              return Container(
-                height: 45,
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom: BorderSide(
-                    color: DSColors.color_EE,
-                  )),
-                ),
-                child: Center(
-                  child: DSField.input(
-                    textAlign: TextAlign.end,
-                    title: "身份证号码",
-                    hint: "请输入姓名对应身份证号",
-                    value: _certificationController.bankCardIdCardNum,
-                    change: (value) {
-                      _certificationController.bankCardIdCardNum = value;
-                    },
-                  ),
-                ),
-              );
-            }),
-            Obx(() {
-              return Container(
-                height: 45,
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom: BorderSide(
-                    color: DSColors.color_EE,
-                  )),
-                ),
-                child: Center(
-                  child: DSField.input(
-                    textAlign: TextAlign.end,
-                    title: "银行卡卡号",
-                    hint: "持卡人银行卡卡号",
-                    keyboarType: TextInputType.number,
-                    rightWidget: GestureDetector(
-                      onTap: () {
-                        CameraPage.normal(
-                          context: context,
-                          callback: (value) {
-                            _certificationController.handleOssUpload(
-                              entityList: value,
-                            );
-                          },
-                        );
-                      },
-                      child: Icon(
-                        Icons.fullscreen,
-                        color: DSColors.black9,
+                  Expanded(
+                    child: TextField(
+                      controller:
+                          _certificationController.operatorsBank[0], //控制器
+
+                      // style: TextStyle(
+                      //   fontSize: 14,
+                      //   color: Colors.black87,
+                      // ), //文字大小、颜色
+                      maxLines: 1, //最多多少行
+                      minLines: 1, //最少多少行
+                      textAlign: TextAlign.start,
+                      textDirection: TextDirection.rtl,
+                      decoration: InputDecoration(
+                        hintTextDirection: TextDirection.rtl,
+                        hintText: "请输入法人或委托代理",
+                        hintStyle: const TextStyle(
+                          fontSize: 14,
+                        ),
+                        fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                        filled: true, //重点，必须设置为true，fillColor才有效
+                        isCollapsed:
+                            true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                        contentPadding: const EdgeInsets.symmetric(
+                          // horizontal: 8,
+                          vertical: 10,
+                        ), //内容内边距，影响高度
+                        border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                        focusedBorder: _outlineInputBorder,
+                        enabledBorder: _outlineInputBorder,
+                        disabledBorder: _outlineInputBorder,
+                        focusedErrorBorder: _outlineInputBorder,
+                        errorBorder: _outlineInputBorder,
                       ),
+                      onChanged: (value) {},
                     ),
-                    value: _certificationController.bankCardNum,
-                    change: (value) {
-                      _certificationController.bankCardNum = value;
-                    },
                   ),
-                ),
-              );
-            }),
-            Obx(() {
-              return Container(
-                height: 45,
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom: BorderSide(
+                ],
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
                     color: DSColors.color_EE,
-                  )),
-                ),
-                child: Center(
-                  child: DSField.input(
-                    textAlign: TextAlign.end,
-                    title: "银行预留手机号",
-                    hint: "请输入预留手机号",
-                    keyboarType: TextInputType.phone,
-                    value: _certificationController.bankCardPhone,
-                    change: (value) {
-                      _certificationController.bankCardPhone = value;
-                    },
                   ),
                 ),
-              );
-            }),
+              ),
+              child: Row(
+                children: [
+                  const Text(
+                    "身份证号码",
+                    style: TextStyle(),
+                  ),
+                  const SizedBox(
+                    width: 12,
+                  ),
+                  Expanded(
+                    child: TextField(
+                      controller:
+                          _certificationController.operatorsBank[1], //控制器
+                      // style: TextStyle(
+                      //   fontSize: 14,
+                      //   color: Colors.black87,
+                      // ), //文字大小、颜色
+                      maxLines: 1, //最多多少行
+                      minLines: 1, //最少多少行
+                      textAlign: TextAlign.start,
+                      textDirection: TextDirection.rtl,
+                      inputFormatters: <TextInputFormatter>[
+                        LengthLimitingTextInputFormatter(18),
+                        // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+                        FilteringTextInputFormatter(
+                          RegExp("^[0-9X]+"),
+                          allow: true,
+                        ), //只允许输入数字，字母
+                      ],
+
+                      // keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        hintTextDirection: TextDirection.rtl,
+                        hintText: "请输入姓名对应身份证号",
+                        hintStyle: const TextStyle(
+                          fontSize: 14,
+                        ),
+                        fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                        filled: true, //重点，必须设置为true，fillColor才有效
+                        isCollapsed:
+                            true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                        contentPadding: const EdgeInsets.symmetric(
+                          // horizontal: 8,
+                          vertical: 10,
+                        ), //内容内边距，影响高度
+                        border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                        focusedBorder: _outlineInputBorder,
+                        enabledBorder: _outlineInputBorder,
+                        disabledBorder: _outlineInputBorder,
+                        focusedErrorBorder: _outlineInputBorder,
+                        errorBorder: _outlineInputBorder,
+                      ),
+                      onChanged: (value) {},
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: DSColors.color_EE,
+                  ),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const Text(
+                    "银行卡卡号",
+                    style: TextStyle(),
+                  ),
+                  const SizedBox(
+                    width: 12,
+                  ),
+                  Expanded(
+                    child: TextField(
+                      controller:
+                          _certificationController.operatorsBank[2], //控制器
+                      // style: TextStyle(
+                      //   fontSize: 14,
+                      //   color: Colors.black87,
+                      // ), //文字大小、颜色
+                      maxLines: 1, //最多多少行
+                      minLines: 1, //最少多少行
+                      textAlign: TextAlign.start,
+                      textDirection: TextDirection.rtl,
+                      inputFormatters: <TextInputFormatter>[
+                        // LengthLimitingTextInputFormatter(18),
+                        FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+                      ],
+
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        hintTextDirection: TextDirection.rtl,
+                        hintText: "持卡人银行卡卡号",
+                        hintStyle: const TextStyle(
+                          fontSize: 14,
+                        ),
+                        fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                        filled: true, //重点，必须设置为true，fillColor才有效
+                        isCollapsed:
+                            true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                        contentPadding: const EdgeInsets.symmetric(
+                          // horizontal: 8,
+                          vertical: 10,
+                        ), //内容内边距，影响高度
+                        border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                        focusedBorder: _outlineInputBorder,
+                        enabledBorder: _outlineInputBorder,
+                        disabledBorder: _outlineInputBorder,
+                        focusedErrorBorder: _outlineInputBorder,
+                        errorBorder: _outlineInputBorder,
+                      ),
+                      onChanged: (value) {},
+                    ),
+                  ),
+                  Icon(
+                    Icons.fullscreen,
+                    color: DSColors.black9,
+                  ),
+                ],
+              ),
+            ),
+            Row(
+              children: [
+                const Text(
+                  "银行卡预留手机号",
+                  style: TextStyle(),
+                ),
+                const SizedBox(
+                  width: 12,
+                ),
+                Expanded(
+                  child: TextField(
+                    controller: _certificationController.operatorsBank[3], //控制器
+                    // style: TextStyle(
+                    //   fontSize: 14,
+                    //   color: Colors.black87,
+                    // ), //文字大小、颜色
+                    maxLines: 1, //最多多少行
+                    minLines: 1, //最少多少行
+                    textAlign: TextAlign.start,
+                    textDirection: TextDirection.rtl,
+                    inputFormatters: <TextInputFormatter>[
+                      LengthLimitingTextInputFormatter(11),
+                      FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+                    ],
+
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      hintTextDirection: TextDirection.rtl,
+                      hintText: "预留手机号",
+                      hintStyle: const TextStyle(
+                        fontSize: 14,
+                      ),
+                      fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                      filled: true, //重点，必须设置为true，fillColor才有效
+                      isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                      contentPadding: const EdgeInsets.symmetric(
+                        // horizontal: 8,
+                        vertical: 10,
+                      ), //内容内边距，影响高度
+                      border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                      focusedBorder: _outlineInputBorder,
+                      enabledBorder: _outlineInputBorder,
+                      disabledBorder: _outlineInputBorder,
+                      focusedErrorBorder: _outlineInputBorder,
+                      errorBorder: _outlineInputBorder,
+                    ),
+                    onChanged: (value) {},
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
@@ -586,8 +860,8 @@ class _CertificationPageState extends State<CertificationPage> {
         children: [
           Row(
             children: const [
-              DSText(
-                data: "授权委托书",
+              Text(
+                "授权委托书",
                 style: TextStyle(
                   fontSize: 16,
                 ),
@@ -598,30 +872,37 @@ class _CertificationPageState extends State<CertificationPage> {
             padding: const EdgeInsets.only(top: 12),
             child: Stack(
               children: [
-                AliyunOssUploader(
-                  controller: _certificationController.controller[3],
-                  props: DSUploaderProps(
-                    gutter: 0,
-                    columnNum: 1,
-                    showUploadWhenMaxCount: false,
-                    value: [],
-                    maxCount: 1,
-                    uploadWidget: selectPromptBoxItem(
-                      hint: "上传授权委托书",
-                    ),
-                    gridThemeData: const DSGridThemeData(
-                      itemHeight: 160,
-                    ),
-                  ),
-                  onRemove: (value, item) {
-                    _certificationController.authorization = "";
-                  },
-                  onChangeItem: (value, index) {
-                    if (value.url != null) {
-                      _certificationController.authorization = value.url!;
-                    }
-                  },
-                ),
+                Obx(() {
+                  return DSFilePicker(
+                    fileType: FileType.image,
+                    cellWidth: MediaQuery.of(context).size.width,
+                    cellHeight: 160,
+                    addBuilder:
+                        (BuildContext context, Size size, Function action) {
+                      return DSTouchable(
+                        onPress: () {
+                          action();
+                        },
+                        child: selectPromptBoxItem(
+                          hint: "上传授权委托书",
+                        ),
+                      );
+                    },
+                    fileList: _certificationController.authorization.isEmpty
+                        ? []
+                        : [_certificationController.authorization],
+                    callBack: (value) {
+                      _certificationController.authorizationUploadList = value;
+                      // _editCardController.videoUrl = value[0];
+                    },
+                    delBack: ({
+                      required int index,
+                      required String path,
+                    }) {
+                      _certificationController.authorization = "";
+                    },
+                  );
+                }),
                 GestureDetector(
                   // onTap: onExamplePress,
                   onTap: () {
@@ -639,8 +920,8 @@ class _CertificationPageState extends State<CertificationPage> {
                       color: Colors.grey,
                       borderRadius: BorderRadius.circular(100),
                     ),
-                    child: DSText(
-                      data: '实例模板',
+                    child: Text(
+                      '实例模板',
                       style: TextStyle(
                         fontSize: 12,
                         color: DSColors.white,
@@ -652,8 +933,8 @@ class _CertificationPageState extends State<CertificationPage> {
             ),
           ),
           Obx(() {
-            return DSTouchable(
-              onPress: () {
+            return GestureDetector(
+              onTap: () {
                 DSDatetimePicker.show(
                   defaultDate: _certificationController.authorizationDate,
                   type: DSDatetimePickerType.date,
@@ -670,11 +951,11 @@ class _CertificationPageState extends State<CertificationPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const DSText(data: "授权日期"),
+                    const Text("授权日期"),
                     Row(
                       children: [
-                        DSText(
-                          data: _certificationController.authorizationDate
+                        Text(
+                          _certificationController.authorizationDate
                               .format(format: "yyyy-MM-dd"),
                         ),
                         const Padding(

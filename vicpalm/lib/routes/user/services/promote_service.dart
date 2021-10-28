@@ -1,20 +1,17 @@
-import 'dart:convert';
-import 'dart:developer';
-
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/promote_api.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/cert_save_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_page_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/promote_repository.dart';
 
 /// 我的推广相关服务
@@ -49,19 +46,33 @@ mixin PromoteService {
     //   );
     // }
 
-    final params = <String, String>{};
+    // final _result = await HttpControl().get<GetSettlementSumResponseData>(
+    //   PromoteApi.getSettlementSum,
+    //   data: {"model": model},
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
-    if (model != null) {
-      params["model"] = model;
-    }
+    try {
+      final _result = await ApiClient().getResult<GetSettlementSumResponseData>(
+        path: PromoteApi.getSettlementSum,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "model": model,
+        },
+      );
 
-    final _result = await HttpControl().get<GetSettlementSumResponseData>(
-      PromoteApi.getSettlementSum,
-      data: {"model": model},
-    );
-
-    if (_result != null) {
-      return _result;
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getSettlementSum',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return null;
@@ -116,39 +127,75 @@ mixin PromoteService {
     //   );
     // }
 
-    await Future.wait([
-      HttpControl().get<GetPersonalCertResponseData>(
-        PromoteApi.getPersonalCert,
-        data: {"type": "idCard"},
-        loading: loading,
-      ),
-      HttpControl().get<GetPersonalCertResponseData>(
-        PromoteApi.getPersonalCert,
-        data: {"type": "license"},
-        loading: loading,
-      ),
-    ]).then((value) {
-      final idCard = value[0];
-      final license = value[1];
+    // await Future.wait([
+    //   HttpControl().get<GetPersonalCertResponseData>(
+    //     PromoteApi.getPersonalCert,
+    //     data: {"type": "idCard"},
+    //     loading: loading,
+    //   ),
+    //   HttpControl().get<GetPersonalCertResponseData>(
+    //     PromoteApi.getPersonalCert,
+    //     data: {"type": "license"},
+    //     loading: loading,
+    //   ),
+    // ]).then((value) {
+    //   final idCard = value[0];
+    //   final license = value[1];
+    //
+    //   if (idCard != null) {
+    //     _qualificationAndIdentityCertificationEntity.idCardCertification =
+    //         idCard;
+    //   }
+    //
+    //   if (license != null) {
+    //     _qualificationAndIdentityCertificationEntity.licenseCertification =
+    //         license;
+    //   }
+    // });
+    //
+    // return _qualificationAndIdentityCertificationEntity;
 
-      if (idCard != null) {
-        _qualificationAndIdentityCertificationEntity.idCardCertification =
-            idCard;
-      }
+    try {
+      await Future.wait([
+        ApiClient().getResult<GetPersonalCertResponseData>(
+          path: PromoteApi.getPersonalCert,
+          query: <String, String>{"type": "idCard"},
+          showLoading: loading ?? false,
+        ),
+        ApiClient().getResult<GetPersonalCertResponseData>(
+          path: PromoteApi.getPersonalCert,
+          query: <String, String>{"type": "license"},
+          showLoading: loading ?? false,
+        ),
+      ]).then((value) {
+        final idCard = value[0];
+        final license = value[1];
 
-      if (license != null) {
-        _qualificationAndIdentityCertificationEntity.licenseCertification =
-            license;
-      }
-    });
+        if (idCard.data != null) {
+          _qualificationAndIdentityCertificationEntity.idCardCertification =
+              idCard.data;
+        }
 
-    return _qualificationAndIdentityCertificationEntity;
+        if (license.data != null) {
+          _qualificationAndIdentityCertificationEntity.licenseCertification =
+              license.data;
+        }
+      });
+
+      return _qualificationAndIdentityCertificationEntity;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getQualificationAndIdentityCertification',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 获取对公银行卡
   /// * [loading] 类型: bool, 选填,  是否显示loading
   Future<GetMerchantBankCardResponseData?> getMerchantBankCard({
-    bool? loading,
+    bool? loading = true,
   }) async {
     // try {
     //   final _result = await _promoteRepository.getMerchantBankCard();
@@ -164,13 +211,31 @@ mixin PromoteService {
     //   );
     // }
 
-    final _result = await HttpControl().get<GetMerchantBankCardResponseData>(
-      PromoteApi.getMerchantBankCard,
-      loading: loading,
-    );
+    // final _result = await HttpControl().get<GetMerchantBankCardResponseData>(
+    //   PromoteApi.getMerchantBankCard,
+    //   loading: loading,
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
-    if (_result != null) {
-      return _result;
+    try {
+      final _result =
+          await ApiClient().getResult<GetMerchantBankCardResponseData>(
+        path: PromoteApi.getMerchantBankCard,
+        showLoading: loading ?? false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMerchantBankCard',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return null;
@@ -214,21 +279,47 @@ mixin PromoteService {
     //   );
     // }
 
-    final _result = await HttpControl().get<List<GetIncomePageResponseData>>(
-      PromoteApi.getIncomePage,
-      data: {
-        "index": index,
-        "limit": limit,
-        "timeType": timeType,
-        "status": status,
-        "startTime": startTime,
-        "endTime": endTime,
-      },
-      loading: loading,
-    );
+    // final _result = await HttpControl().get<List<GetIncomePageResponseData>>(
+    //   PromoteApi.getIncomePage,
+    //   data: {
+    //     "index": index,
+    //     "limit": limit,
+    //     "timeType": timeType,
+    //     "status": status,
+    //     "startTime": startTime,
+    //     "endTime": endTime,
+    //   },
+    //   loading: loading,
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
-    if (_result != null) {
-      return _result;
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetIncomePageResponseData>>(
+        path: PromoteApi.getIncomePage,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "index": index,
+          "limit": limit,
+          "timeType": timeType,
+          "status": status,
+          "startTime": startTime,
+          "endTime": endTime,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getIncomePage',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return null;
@@ -262,18 +353,40 @@ mixin PromoteService {
     //   );
     // }
 
-    final _result = await HttpControl().get<GetIncomeCountResponseData>(
-      PromoteApi.getIncomeCount,
-      data: {
-        "status": status,
-        "startTime": startTime,
-        "endTime": endTime,
-      },
-      loading: loading,
-    );
+    // final _result = await HttpControl().get<GetIncomeCountResponseData>(
+    //   PromoteApi.getIncomeCount,
+    //   data: {
+    //     "status": status,
+    //     "startTime": startTime,
+    //     "endTime": endTime,
+    //   },
+    //   loading: loading,
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
-    if (_result != null) {
-      return _result;
+    try {
+      final _result = await ApiClient().getResult<GetIncomeCountResponseData>(
+        path: PromoteApi.getIncomeCount,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "status": status,
+          "startTime": startTime,
+          "endTime": endTime,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getIncomeCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return null;
@@ -298,13 +411,31 @@ mixin PromoteService {
     //   );
     // }
 
-    final _result = await HttpControl().get<List<GetCertListResponseData>>(
-      PromoteApi.getCertList,
-      loading: loading,
-    );
+    // final _result = await HttpControl().get<List<GetCertListResponseData>>(
+    //   PromoteApi.getCertList,
+    //   loading: loading,
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
-    if (_result != null) {
-      return _result;
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetCertListResponseData>>(
+        path: PromoteApi.getCertList,
+        showLoading: loading ?? false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCertList',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return null;
@@ -332,14 +463,35 @@ mixin PromoteService {
     //   );
     // }
 
-    final _result = await HttpControl().get<GetCountCreditCodeResponseData>(
-      PromoteApi.getCountCreditCode,
-      data: {"creditCode": creditCode},
-      loading: loading,
-    );
+    // final _result = await HttpControl().get<GetCountCreditCodeResponseData>(
+    //   PromoteApi.getCountCreditCode,
+    //   data: {"creditCode": creditCode},
+    //   loading: loading,
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
-    if (_result != null) {
-      return _result;
+    try {
+      final _result =
+          await ApiClient().getResult<GetCountCreditCodeResponseData>(
+        path: PromoteApi.getCountCreditCode,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "creditCode": creditCode,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'countCreditCode',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return null;
@@ -349,7 +501,7 @@ mixin PromoteService {
   /// * [items] 类型: String, 必填, 修改字段 /idCard/license/licenseAndBank
   /// * [licenseAndBank] 类型: String, 必填, 营业执照与对公银行卡
   /// * [loading] 类型: bool, 选填, 是否显示loading
-  Future<ResultInfo?> certSave({
+  Future<ApiClientResult<Map<String, dynamic>>?> certSave({
     required String items,
     required String licenseAndBank,
     bool? loading,
@@ -368,17 +520,35 @@ mixin PromoteService {
     //     stackTrace: stackTrace,
     //   );
     // }
+    // final _result = await HttpControl().post<ResultInfo>(
+    //   PromoteApi.certSave,
+    //   data: {
+    //     "items": items,
+    //     "licenseAndBank": licenseAndBank,
+    //   },
+    //   loading: loading,
+    // );
+    //
+    // return _result;
 
-    final _result = await HttpControl().post<ResultInfo>(
-      PromoteApi.certSave,
-      data: {
-        "items": items,
-        "licenseAndBank": licenseAndBank,
-      },
-      loading: loading,
-    );
+    try {
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+        path: PromoteApi.certSave,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "items": items,
+          "licenseAndBank": licenseAndBank,
+        },
+      );
 
-    return _result;
+      return _result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'certSave',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// ----------
@@ -437,59 +607,123 @@ mixin PromoteService {
     //   );
     // }
 
-    await Future.wait([
-      HttpControl().get<GetAgentPartnerStatusResponseData>(
-        PromoteApi.getAgentPartnerStatus,
-        loading: false,
-      ),
-      HttpControl().get<List<GetPromoterRelationCityListResponseData>>(
-        PromoteApi.getPromoterRelationCityList,
-        data: {"userId": userId},
-        loading: false,
-      ),
-      HttpControl().get<GetPromoterRelationUserInfoResponseData>(
-        PromoteApi.getPromoterRelationUserInfo,
-        data: {"userId": userId},
-        loading: false,
-      ),
-      HttpControl().get<List<GetPromoterRelationTagListResponseData>>(
-        PromoteApi.getPromoterRelationTagList,
-        data: {"userId": userId},
-        loading: false,
-      ),
-      HttpControl().get<ResultInfo>(
-        PromoteApi.getPromoterRelationMerchantCount,
-        data: {"userId": userId},
-        loading: false,
-      ),
-    ]).then((value) {
-      final _status = value[0];
-      final _cityList = value[1];
-      final _userInfo = value[2];
-      final _tagList = value[3];
-      final _merchantCount = value[4] as ResultInfo;
+    // await Future.wait([
+    //   HttpControl().get<GetAgentPartnerStatusResponseData>(
+    //     PromoteApi.getAgentPartnerStatus,
+    //     loading: false,
+    //   ),
+    //   HttpControl().get<List<GetPromoterRelationCityListResponseData>>(
+    //     PromoteApi.getPromoterRelationCityList,
+    //     data: {"userId": userId},
+    //     loading: false,
+    //   ),
+    //   HttpControl().get<GetPromoterRelationUserInfoResponseData>(
+    //     PromoteApi.getPromoterRelationUserInfo,
+    //     data: {"userId": userId},
+    //     loading: false,
+    //   ),
+    //   HttpControl().get<List<GetPromoterRelationTagListResponseData>>(
+    //     PromoteApi.getPromoterRelationTagList,
+    //     data: {"userId": userId},
+    //     loading: false,
+    //   ),
+    //   HttpControl().get<ResultInfo>(
+    //     PromoteApi.getPromoterRelationMerchantCount,
+    //     data: {"userId": userId},
+    //     loading: false,
+    //   ),
+    // ]).then((value) {
+    //   final _status = value[0];
+    //   final _cityList = value[1];
+    //   final _userInfo = value[2];
+    //   final _tagList = value[3];
+    //   final _merchantCount = value[4] as ResultInfo;
+    //
+    //   if (_status != null) {
+    //     _allData.agentPartnerStatus =
+    //         _status as GetAgentPartnerStatusResponseData;
+    //   }
+    //   if (_cityList != null) {
+    //     _allData.promoterRelationCityList =
+    //         _cityList as List<GetPromoterRelationCityListResponseData>;
+    //   }
+    //   if (_userInfo != null) {
+    //     _allData.promoterRelationUserInfo =
+    //         _userInfo as GetPromoterRelationUserInfoResponseData;
+    //   }
+    //   if (_tagList != null) {
+    //     _allData.promoterRelationTagList =
+    //         _tagList as List<GetPromoterRelationTagListResponseData>;
+    //   }
+    //
+    //   _allData.promoterRelationMerchantCount = _merchantCount.data as int;
+    // });
+    //
+    // return _allData;
 
-      if (_status != null) {
-        _allData.agentPartnerStatus =
-            _status as GetAgentPartnerStatusResponseData;
-      }
-      if (_cityList != null) {
-        _allData.promoterRelationCityList =
-            _cityList as List<GetPromoterRelationCityListResponseData>;
-      }
-      if (_userInfo != null) {
-        _allData.promoterRelationUserInfo =
-            _userInfo as GetPromoterRelationUserInfoResponseData;
-      }
-      if (_tagList != null) {
-        _allData.promoterRelationTagList =
-            _tagList as List<GetPromoterRelationTagListResponseData>;
-      }
+    try {
+      await Future.wait([
+        ApiClient().getResult<GetAgentPartnerStatusResponseData>(
+          path: PromoteApi.getAgentPartnerStatus,
+          showLoading: false,
+        ),
+        ApiClient().getResult<List<GetPromoterRelationCityListResponseData>>(
+          path: PromoteApi.getPromoterRelationCityList,
+          query: <String, String>{"userId": userId},
+          showLoading: false,
+        ),
+        ApiClient().getResult<GetPromoterRelationUserInfoResponseData>(
+          path: PromoteApi.getPromoterRelationUserInfo,
+          query: <String, String>{"userId": userId},
+          showLoading: false,
+        ),
+        ApiClient().getResult<List<GetPromoterRelationTagListResponseData>>(
+          path: PromoteApi.getPromoterRelationTagList,
+          query: <String, String>{"userId": userId},
+          showLoading: false,
+        ),
+        ApiClient().getResult<ApiClientResult>(
+          path: PromoteApi.getPromoterRelationMerchantCount,
+          query: <String, String>{"userId": userId},
+          showLoading: false,
+        ),
+      ]).then((value) {
+        final _status = value[0];
+        final _cityList = value[1];
+        final _userInfo = value[2];
+        final _tagList = value[3];
+        final _merchantCount = value[4];
 
-      _allData.promoterRelationMerchantCount = _merchantCount.data as int;
-    });
+        if (_status.data != null) {
+          _allData.agentPartnerStatus =
+              _status.data as GetAgentPartnerStatusResponseData;
+        }
+        if (_cityList.data != null) {
+          _allData.promoterRelationCityList =
+              _cityList.data as List<GetPromoterRelationCityListResponseData>;
+        }
+        if (_userInfo.data != null) {
+          _allData.promoterRelationUserInfo =
+              _userInfo.data as GetPromoterRelationUserInfoResponseData;
+        }
+        if (_tagList.data != null) {
+          _allData.promoterRelationTagList =
+              _tagList.data as List<GetPromoterRelationTagListResponseData>;
+        }
 
-    return _allData;
+        if (_merchantCount.data != null) {
+          _allData.promoterRelationMerchantCount = _merchantCount.data as int;
+        }
+      });
+
+      return _allData;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getManageAllData',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 获取用户推广企业列表 测试: userId:99
@@ -534,23 +768,50 @@ mixin PromoteService {
     //   );
     // }
 
-    final _result = await HttpControl()
-        .get<List<GetPromoterRelationMerchantListResponseData>>(
-      PromoteApi.getPromoterRelationMerchantList,
-      data: {
-        "userId": userId,
-        "skip": skip,
-        "limit": limit,
-        "startDT": startDT,
-        "endDT": endDT,
-        "merchantCityId": merchantCityId,
-        "tagCode": tagCode,
-      },
-      loading: loading,
-    );
+    // final _result = await HttpControl()
+    //     .get<List<GetPromoterRelationMerchantListResponseData>>(
+    //   PromoteApi.getPromoterRelationMerchantList,
+    //   data: {
+    //     "userId": userId,
+    //     "skip": skip,
+    //     "limit": limit,
+    //     "startDT": startDT,
+    //     "endDT": endDT,
+    //     "merchantCityId": merchantCityId,
+    //     "tagCode": tagCode,
+    //   },
+    //   loading: loading,
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
-    if (_result != null) {
-      return _result;
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetPromoterRelationMerchantListResponseData>>(
+        path: PromoteApi.getPromoterRelationMerchantList,
+        showLoading: loading,
+        query: <String, dynamic>{
+          "userId": userId,
+          "skip": skip,
+          "limit": limit,
+          "startDT": startDT,
+          "endDT": endDT,
+          "merchantCityId": merchantCityId,
+          "tagCode": tagCode,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getPromoterRelationMerchantList',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return null;

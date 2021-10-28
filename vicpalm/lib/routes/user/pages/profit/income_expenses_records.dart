@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
@@ -8,7 +7,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -29,16 +27,13 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   IncomeExpensesRecords({Key? key}) : super(key: key);
 
   /// 刷新控制器
-  EasyRefreshController? easyRefreshController;
+  final listController = DSListController<UnExamineInfoList>();
 
   /// 类型索引
   final typeIndex = 0.obs;
 
   /// 二级类型索引
   final secondTypeIndex = 0.obs;
-
-  /// 页码
-  int pageIndex = 1;
 
   /// 总收入
   final totalIncome = 0.obs;
@@ -80,6 +75,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   /// 结束日期
   final endTime = "".obs;
 
+  /*
   /// 刷新
   Future<bool> refresh() async {
     await getData(isRefresh: true);
@@ -134,13 +130,10 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
     });
   }
 
+   */
+
   @override
   Widget build(BuildContext context) {
-    if (easyRefreshController == null) {
-      easyRefreshController = EasyRefreshController();
-      getData(isRefresh: true);
-    }
-
     return PageWidget(
         titleLabel: "收支记录",
         backgroundColor: DSColors.white,
@@ -205,7 +198,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                             typeIndex(index);
                             secondTypeIndex(0);
                             action();
-                            getData(isRefresh: true);
+                            // getData(isRefresh: true);
+                            listController.callRefresh();
                           },
                         ),
                       );
@@ -253,7 +247,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           return DSTouchable(
             onPress: action,
             child: Container(
-              height: 45,
+              height: 41,
               decoration: BoxDecoration(
                 border: Border(bottom: BorderSide(color: DSColors.color_EE)),
               ),
@@ -262,20 +256,18 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                 children: [
                   Obx(() {
                     return Container(
-                      constraints: const BoxConstraints(
-                        minWidth: 65,
-                      ),
-                      child: DSText(
-                        data: typeList[typeIndex.value]["title"].toString(),
+                      margin: const EdgeInsets.only(right: 13),
+                      child: Text(
+                        typeList[typeIndex.value]["title"].toString(),
                         style: TextStyle(
                             color: DSColors.primaryColor, fontSize: 14),
                       ),
                     );
                   }),
                   Icon(
-                    Icons.keyboard_arrow_down,
+                    Icons.arrow_drop_down,
                     size: 20,
-                    color: DSColors.primaryColor,
+                    color: DSColors.black3,
                   ),
                 ],
               ),
@@ -302,7 +294,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
             return DSTouchable(
                 onPress: () {
                   secondTypeIndex(index);
-                  getData(isRefresh: true);
+                  // getData(isRefresh: true);
+                  listController.callRefresh();
                 },
                 child: Container(
                   padding:
@@ -339,17 +332,15 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   /// 时间筛选
   Widget getDateTime() {
     return Container(
-      height: 60,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      height: 58,
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+        border: Border(bottom: BorderSide(color: DSColors.color_F2)),
       ),
       child: Row(
         children: [
           Container(
-            constraints: const BoxConstraints(
-              minWidth: 65,
-            ),
+            margin: const EdgeInsets.only(right: 12),
             child: Obx(() {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -363,15 +354,17 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                               .add(const Duration(days: 1));
                       DSDatetimePicker.show(
                           type: DSDatetimePickerType.date,
-                          maxDate: maxDate,
+                          maxDate: maxDate?.add(const Duration(
+                              hours: 23, minutes: 59, seconds: 59)),
                           onConfirm: (value) {
                             startTime(value.format(format: "yyyy-MM-dd"));
-                            getData(isRefresh: true);
+                            // getData(isRefresh: true);
+                            listController.callRefresh();
                           });
                     },
                     child: DSText(
                       data: startTime.value.isEmpty ? "起始日期" : startTime.value,
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
                   ),
                   DSTouchable(
@@ -384,12 +377,13 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                           minDate: minDate,
                           onConfirm: (value) {
                             endTime(value.format(format: "yyyy-MM-dd"));
-                            getData(isRefresh: true);
+                            // getData(isRefresh: true);
+                            listController.callRefresh();
                           });
                     },
                     child: DSText(
                       data: endTime.value.isEmpty ? "结束日期" : endTime.value,
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
                   ),
                 ],
@@ -399,14 +393,14 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           Icon(
             Icons.keyboard_arrow_down,
             size: 20,
-            color: DSColors.black9,
+            color: DSColors.black6,
           ),
           Expanded(
             child: Obx(() {
               return DSText(
                 data:
                     "收入￥${Util.getPriceInFen2yuan(totalIncome.toString())}支出￥${Util.getPriceInFen2yuan(totalExpend.toString())}",
-                style: TextStyle(fontSize: 12, color: DSColors.black9),
+                style: TextStyle(fontSize: 12, color: DSColors.black6),
                 textAlign: TextAlign.end,
               );
             }),
@@ -418,6 +412,131 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
 
   /// 数据列表
   Widget getRecords() {
+    return Expanded(
+      child: DSList<UnExamineInfoList>.list(
+        listController: listController,
+        requestNetworkData: (int page) async {
+          if (page == 1) {
+            controller
+                .getIncomeExpensesRecordsSum(
+              type: typeIndex.value,
+              second: secondTypeIndex.value,
+              startTime: startTime.value,
+              endTime: endTime.value,
+            )
+                .then((value) {
+              if (value.containsKey("income")) {
+                totalIncome.value = value["income"] as int;
+                totalExpend.value = value["pay"] as int;
+              } else {
+                totalIncome.value = 0;
+                totalExpend.value = 0;
+              }
+            });
+          }
+
+          final result = await controller.getIncomeExpensesRecords(
+            type: typeIndex.value,
+            second: secondTypeIndex.value,
+            pageIndex: page,
+            startTime: startTime.value,
+            endTime: endTime.value,
+          );
+
+          if (page == 1) {
+            dataList.clear();
+          }
+
+          dataList.addAll(result.xList ?? []);
+
+          return DSListRequestNetworkResult<UnExamineInfoList>(
+            noMore: true, //dataList.length >= (result.count ?? 0),
+            data: dataList, //dataList,
+          );
+        },
+        itemBuilder: (UnExamineInfoList? item, int index) {
+          final item = dataList[index];
+          final temp = Commons.getGoodsImg(item.picture);
+          final image = temp.isNotEmpty ? temp[0].toString() : "";
+          return DSTouchable(
+            onPress: () {
+              toDetails();
+            },
+            child: Container(
+              padding: const EdgeInsets.only(top: 12, bottom: 11),
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: DSColors.white,
+                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+              ),
+              child: Row(
+                children: [
+                  DSImage.network(
+                    image,
+                    width: 38,
+                    height: 38,
+                    fit: BoxFit.cover,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                item.title ?? "",
+                                style: TextStyle(
+                                    color: DSColors.black3, fontSize: 14),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            DSText(
+                              data: "￥${item.amountYuan}",
+                              style: TextStyle(
+                                  fontSize: 14, color: DSColors.color_FF3B30),
+                            )
+                          ],
+                        ),
+                        DSText(
+                          data: item.type,
+                          style:
+                              TextStyle(color: DSColors.black9, fontSize: 12),
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: DSText(
+                                data: DateTime.fromMicrosecondsSinceEpoch(
+                                        item.createdTime ?? 0)
+                                    .format(format: "yyyy-MM-dd HH:mm:ss"),
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 12),
+                              ),
+                            ),
+                            DSText(
+                              data: item.statusName,
+                              style: TextStyle(
+                                  fontSize: 12, color: DSColors.color_FF3B30),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+  /*
+  Widget getRecords() {
     return Obx(() {
       return Expanded(
         child: EasyRefresh(
@@ -428,7 +547,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
               itemCount: dataList.length,
               itemBuilder: (BuildContext context, int index) {
                 final item = dataList[index];
-
+                final temp = Commons.getGoodsImg(item.picture);
+                final image = temp.isNotEmpty ? temp[0].toString() : "";
                 return DSTouchable(
                   onPress: () {
                     toDetails();
@@ -446,8 +566,14 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                         ClipRRect(
                           borderRadius:
                               const BorderRadius.all(Radius.circular(20)),
-                          child: Image.network(
-                            CardCommon.squareImage,
+                          // child: Image.network(
+                          //   image,
+                          //   width: 40,
+                          //   height: 40,
+                          //   fit: BoxFit.cover,
+                          // ),
+                          child: DSImage.network(
+                            image,
                             width: 40,
                             height: 40,
                             fit: BoxFit.cover,
@@ -515,6 +641,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
       );
     });
   }
+
+   */
 
   /// 详情
   void toDetails() {

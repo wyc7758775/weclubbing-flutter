@@ -1,8 +1,16 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/trading_channel_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/sms_popup_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/services/pay_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:fluwx/fluwx.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -14,13 +22,13 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// * [BuyType.product] 商品支付
 /// * [BuyType.shopping] 购物车支付
 /// * [BuyType.checkIn] 入驻支付
-/// * [BuyType.checkInClerk365]
+/// * [BuyType.checkInClerk365] 365名片企业入驻
 /// * [BuyType.renew] 续费支付
 /// * [BuyType.upgrade] 升级支付
 /// * [BuyType.service] 增值服务
 /// * [BuyType.merchantStep] 入驻分步支付
 /// * [BuyType.userPay] 电子签章支付
-/// * [BuyType.merchantTypeBuy]
+/// * [BuyType.merchantTypeBuy] 企业购买服务
 /// * [BuyType.gift] 直播礼物
 /// * [BuyType.agentLevel] 推广升级支付
 /// * [BuyType.memberRecharge] 会员充值支付
@@ -35,7 +43,7 @@ enum BuyType {
   /// 入驻支付
   checkIn,
 
-  ///
+  /// 365名片企业入驻
   checkInClerk365,
 
   /// 续费支付
@@ -53,7 +61,7 @@ enum BuyType {
   /// 电子签章支付
   userPay,
 
-  ///
+  /// 企业购买服务
   merchantTypeBuy,
 
   /// 直播礼物
@@ -71,6 +79,9 @@ enum BuyType {
 
 /// 控制器
 class PayController extends GetxController with PayService {
+  ///用户控制器
+  final _userController = Get.find<UserController>();
+
   /// 构造
   PayController();
 
@@ -81,40 +92,22 @@ class PayController extends GetxController with PayService {
     init();
   }
 
+  /// 定时器
+  Timer? _timer;
+
   /// 初始化
   void init() {
+    getTradingChannels();
     weChatResponseEventHandler.listen((res) {
       if (res is WeChatPaymentResponse) {
         // do something here
-        print('print 21:26: ${res}');
+        // print('print 21:26: ${res}');
       }
     });
   }
 
-  /// 开放通道
-  final _tradingChannel = TradingChannelResponseData().obs;
-
-  /// 获取开放通道
-  TradingChannelResponseData get tradingChannel => _tradingChannel.value;
-
-  /// 设置开放通道
-  set tradingChannel(TradingChannelResponseData value) {
-    _tradingChannel(value);
-  }
-
-  /// 个人银行卡列表
-  final _bankcardList = <BankcarkListResponseData>[].obs;
-
-  /// 获取个人银行卡列表
-  List<BankcarkListResponseData> get bankcardList => _bankcardList;
-
-  /// 设置个人银行卡列表
-  set bankcardList(List<BankcarkListResponseData> value) {
-    _bankcardList(value);
-  }
-
   /// 现在选择的下标
-  final _currentIndex = 0.obs;
+  final _currentIndex = (-1).obs;
 
   /// 获取下标
   int get currentIndex => _currentIndex.value;
@@ -124,27 +117,49 @@ class PayController extends GetxController with PayService {
     _currentIndex(value);
   }
 
-  /// 支付通道
-  final _selectPay = "".obs;
+  /// 内部订单编号
+  final _orderCode = "".obs;
 
-  ///
-  String get selectPay => _selectPay.value;
+  /// 获取内部订单编号
+  String get orderCode => _orderCode.value;
 
-  ///
-  set selectPay(String value) {
-    _selectPay(value);
+  /// 设置内部订单编号
+  set orderCode(String value) {
+    _orderCode(value);
   }
+
+  /// 内部订单类型
+  final _orderType = "".obs;
+
+  /// 获取内部订单类型
+  String get orderType => _orderType.value;
+
+  /// 设置内部订单类型
+  set orderType(String value) {
+    _orderType(value);
+  }
+
+  /// 支付回调
+  Function(bool result)? payBack;
+
+  /// 输入框控制器，一般用于获取文本、修改文本等
+  final TextEditingController inputController = TextEditingController();
+
+  /// 输入框控制器，用于测试
+  final TextEditingController testInputController = TextEditingController();
 
   /// 第三栏筛选列表
   final methodList = <dynamic>[
     {
-      "dataList": [
-        {"value": "商务名片", "params": "business"},
-      ],
+      "mark": "第三方支付",
+      "dataList": <Map<String, String>>[],
+      "isShow": true,
       "index": -1,
     },
     {
-      "dataList": [""],
+      "mark": "银行卡支付",
+      "dataList": <Map<String, dynamic>>[],
+      "isShow": true,
       "index": -1,
     },
   ].obs;
@@ -153,20 +168,61 @@ class PayController extends GetxController with PayService {
   void getTradingChannels() async {
     getTradingChannel().then((value) {
       if (value != null) {
-        _tradingChannel(value);
+        final temp = <Map<String, String>>[];
 
         /// 设置支付通道
         if (value.weixinApp ?? false) {
-          selectPay = "WEIXIN_APP";
+          temp.add({
+            "value": "微信支付",
+            "icon": "assets/images/wallet/WeChat.png",
+            "params": "",
+            "type": "WEIXIN_APP",
+          });
         } else if (value.weixinApp2 ?? false) {
-          selectPay = "WEIXIN_APP2";
+          temp.add({
+            "value": "微信支付",
+            "icon": "assets/images/wallet/WeChat.png",
+            "params": "",
+            "type": "WEIXIN_APP2",
+          });
         } else if (value.weixinApp3 ?? false) {
-          selectPay = "WEIXIN_APP3";
+          temp.add({
+            "value": "微信支付",
+            "icon": "assets/images/wallet/WeChat.png",
+            "params": "",
+            "type": "WEIXIN_APP3",
+          });
         } else if (value.alipayH5 ?? false) {
-          selectPay = "ALIPAY_H5";
+          temp.add({
+            "value": "支付宝",
+            "icon": "assets/images/wallet/WeChat.png",
+            "params": "",
+            "type": "ALIPAY_H5",
+          });
         } else if (value.alipayNative ?? false) {
-          selectPay = "ALIPAY_NATIVE";
+          temp.add({
+            "value": "支付宝",
+            "icon": "assets/images/wallet/WeChat.png",
+            "params": "",
+            "type": "ALIPAY_NATIVE",
+          });
         }
+
+        /// 判断是否已开通了银行卡通道
+        if (value.bANK != null && !value.bANK!) {
+          methodList[1]["isShow"] = false;
+        }
+
+        /// 判断是否有第三方支付通道, 没有则都不显示
+        if (temp.isNotEmpty) {
+          methodList[0]["dataList"] = temp;
+          methodList[0]["index"] = 0;
+          _currentIndex(0);
+        } else {
+          methodList[0]["isShow"] = false;
+        }
+
+        methodList.assignAll(methodList.toList());
 
         if (value.bANK ?? false) {
           getBankcardLists();
@@ -180,11 +236,53 @@ class PayController extends GetxController with PayService {
     final _result = await getBankcardList();
 
     if (_result.isNotEmpty) {
-      methodList[1]["dataList"] = _result;
-      methodList.assignAll(methodList.toList());
+      final temp = <Map<String, dynamic>>[];
+      for (final item in _result) {
+        /// 银行卡后四位
+        var bankCard = "";
 
-      _bankcardList(_result);
+        if ((item.bankCard ?? "").length > 4) {
+          bankCard = "(${item.bankCard!.substring(item.bankCard!.length - 4)})";
+        }
+
+        /// 添加进临时变量
+        temp.add(<String, dynamic>{
+          "value": "${item.bank ?? ""}$bankCard",
+          "icon": "assets/images/wallet/bankCard/icon/default.png",
+          "params": item,
+          "type": "BANK",
+        });
+      }
+
+      /// 判断第三方是否已经有默认选项
+      final thirdIsShow = methodList[0]["isShow"] as bool;
+
+      if (!thirdIsShow) {
+        if (temp.isNotEmpty) {
+          _currentIndex(1);
+        }
+      }
+
+      methodList[1]["dataList"] = temp;
+      methodList[1]["index"] = 0;
+      methodList.assignAll(methodList.toList());
     }
+  }
+
+  /// 处理切换下标
+  void handleSwitchIndex({
+    required int typeIndex,
+
+    /// 方式下标
+    required int arrayIndex,
+  }) {
+    _currentIndex(typeIndex);
+
+    /// 切换对应项下标
+    methodList[typeIndex]["index"] = arrayIndex;
+
+    /// 刷新列表
+    methodList.assignAll(methodList.toList());
   }
 
   /// 微信注册
@@ -193,109 +291,151 @@ class PayController extends GetxController with PayService {
       appId: AppConfig.wxAppId,
       universalLink: AppConfig.wxUniversalLink,
     );
-    // await registerWxApi(
-    //   appId: "wxfacdcced5e6aac33",
-    //   universalLink:
-    //       "https://rw-universal-links-starter.herokuapp.com/xx.html/",
-    // );
-  }
-
-  /// 微信注册
-  Future<void> payProduct() async {
-    await registerWxApi(
-      appId: AppConfig.wxAppId,
-      universalLink: AppConfig.wxUniversalLink,
-    );
   }
 
   /// 提交支付, 传类型和参数
   ///
-  /// * [selectType] 判断是什么支付类型, 第三方支付, 银行卡支付
+  /// * [type] 购买类型
+  /// * [model] 对应的请求model类
+  /// * [callBack] 回调函数
   void paySubmit({
-    String? selectType,
-    BuyType? type = BuyType.product,
+    required BuyType type,
+    required dynamic model,
+    Function(bool result)? callBack,
   }) {
-    if (!selectPay.isNotEmpty) {
+    /// 如果现在的下标为-1的话,则表示无支付通道
+    if (currentIndex == -1) {
       DSToast.show(text: "暂无可用支付通道");
       return;
     }
 
-    if (selectType == null) {
-      DSToast.show(text: "请选择支付方式");
-      return;
-    }
+    payBack = callBack;
 
-    if (selectType == "third") {
-      /// ******************
-      /// 第三方支付
-      /// ******************
+    /// 支付通道
+    final selectPay = methodList[currentIndex]["dataList"]
+            [methodList[currentIndex]["index"]]["type"]
+        .toString();
 
-      switch (selectPay) {
-        case "WEIXIN_APP2":
-          break;
-        case "WEIXIN_APP3":
-          if (type == BuyType.product) {
-            productPay(
-              orderCode: "211019228027",
-              openId: "openId",
-              appId: "appId",
-              frpCode: selectPay,
-            ).then((value) {
-              if (value != null) {
-                jumpLaunchWeChatMiniProgram(item: value);
-              }
-            });
-          } else if (type == BuyType.shopping) {
-          } else if (type == BuyType.checkIn) {
-          } else if (type == BuyType.checkInClerk365) {
-          } else if (type == BuyType.renew) {
-          } else if (type == BuyType.upgrade) {
-          } else if (type == BuyType.service) {
-          } else if (type == BuyType.merchantStep) {
-          } else if (type == BuyType.userPay) {
-          } else if (type == BuyType.merchantTypeBuy) {
-          } else if (type == BuyType.gift) {
-          } else if (type == BuyType.agentLevel) {
-          } else if (type == BuyType.memberRecharge) {
-          } else if (type == BuyType.redEnvelope) {}
-          break;
-        case "WEIXIN_APP":
-        case "ALIPAY_H5":
-        case "ALIPAY_NATIVE":
-        default:
-          DSToast.show(text: "暂无可用支付通道!");
+    if (type == BuyType.product) {
+      final temp = model as ProductRequest;
+      temp.frpCode = selectPay;
+
+      /// 判断订单是否存在
+      assert(temp.orderCode != null && temp.orderCode!.isNotEmpty);
+
+      /// 判断支付通道是否存在
+      assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+
+      if ((temp.frpCode ?? "").isEmpty) {
+        DSToast.show(text: "frpCode为空, 暂无可用支付通道");
+        return;
       }
-    } else if (selectType == "card") {
-      /// ******************
-      /// 银行卡支付
-      /// ******************
 
-      if (type == BuyType.product) {
-        productPay(
-          orderCode: "211019228027",
-          openId: "openId",
-          appId: "appId",
-          frpCode: "BANK",
-        ).then((value) {
-          if (value != null) {}
-        });
-      } else if (type == BuyType.shopping) {
-      } else if (type == BuyType.checkIn) {
-      } else if (type == BuyType.checkInClerk365) {
-      } else if (type == BuyType.renew) {
-      } else if (type == BuyType.upgrade) {
-      } else if (type == BuyType.service) {
-      } else if (type == BuyType.merchantStep) {
-      } else if (type == BuyType.userPay) {
-      } else if (type == BuyType.merchantTypeBuy) {
-      } else if (type == BuyType.gift) {
-      } else if (type == BuyType.agentLevel) {
-      } else if (type == BuyType.memberRecharge) {
-      } else if (type == BuyType.redEnvelope) {}
-    } else if (selectType == "unionPay") {
-      /// ******************
-      /// 银联支付
-      /// ******************
+      productPay(
+        model: temp,
+      ).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
+    } else if (type == BuyType.shopping) {
+    } else if (type == BuyType.checkIn) {
+    } else if (type == BuyType.checkInClerk365) {
+    } else if (type == BuyType.renew) {
+    } else if (type == BuyType.upgrade) {
+    } else if (type == BuyType.service) {
+    } else if (type == BuyType.merchantStep) {
+    } else if (type == BuyType.userPay) {
+    } else if (type == BuyType.merchantTypeBuy) {
+    } else if (type == BuyType.gift) {
+    } else if (type == BuyType.agentLevel) {
+    } else if (type == BuyType.memberRecharge) {
+    } else if (type == BuyType.redEnvelope) {}
+
+    // if (selectType == "third") {
+    //   /// ******************
+    //   /// 第三方支付
+    //   /// ******************
+    //
+    //   switch (selectPay) {
+    //     case "WEIXIN_APP2":
+    //       break;
+    //     case "WEIXIN_APP3":
+    //       if (type == BuyType.product) {
+    //         productPay(
+    //           orderCode: "211020159701", //211020092428// 211020099109
+    //           openId: "openId",
+    //           appId: "appId",
+    //           frpCode: selectPay,
+    //         ).then((value) {
+    //           if (value != null) {
+    //             jumpLaunchWeChatMiniProgram(item: value);
+    //           }
+    //         });
+    //       } else if (type == BuyType.shopping) {
+    //       } else if (type == BuyType.checkIn) {
+    //       } else if (type == BuyType.checkInClerk365) {
+    //       } else if (type == BuyType.renew) {
+    //       } else if (type == BuyType.upgrade) {
+    //       } else if (type == BuyType.service) {
+    //       } else if (type == BuyType.merchantStep) {
+    //       } else if (type == BuyType.userPay) {
+    //       } else if (type == BuyType.merchantTypeBuy) {
+    //       } else if (type == BuyType.gift) {
+    //       } else if (type == BuyType.agentLevel) {
+    //       } else if (type == BuyType.memberRecharge) {
+    //       } else if (type == BuyType.redEnvelope) {}
+    //       break;
+    //     case "WEIXIN_APP":
+    //     case "ALIPAY_H5":
+    //     case "ALIPAY_NATIVE":
+    //     default:
+    //       DSToast.show(text: "暂无可用支付通道!");
+    //   }
+    // } else if (selectType == "card") {
+    //   /// ******************
+    //   /// 银行卡支付
+    //   /// ******************
+    //
+    //   if (type == BuyType.product) {
+    //     productPay(
+    //       orderCode: "211020162130", //211020092428// 211020099109
+    //       openId: "openId",
+    //       appId: "appId",
+    //       frpCode: "BANK",
+    //     ).then((value) {
+    //       if (value != null) {
+    //         submitCardSuccess(item: value);
+    //       }
+    //     });
+    //   } else if (type == BuyType.shopping) {
+    //   } else if (type == BuyType.checkIn) {
+    //   } else if (type == BuyType.checkInClerk365) {
+    //   } else if (type == BuyType.renew) {
+    //   } else if (type == BuyType.upgrade) {
+    //   } else if (type == BuyType.service) {
+    //   } else if (type == BuyType.merchantStep) {
+    //   } else if (type == BuyType.userPay) {
+    //   } else if (type == BuyType.merchantTypeBuy) {
+    //   } else if (type == BuyType.gift) {
+    //   } else if (type == BuyType.agentLevel) {
+    //   } else if (type == BuyType.memberRecharge) {
+    //   } else if (type == BuyType.redEnvelope) {}
+    // } else if (selectType == "unionPay") {
+    //   /// ******************
+    //   /// 银联支付
+    //   /// ******************
+    // }
+  }
+
+  /// 判断是第三方支付还是银行卡类型
+  void judgeThirdOrBankType({
+    required PayResponseData item,
+  }) {
+    if (currentIndex == 0) {
+      jumpLaunchWeChatMiniProgram(item: item);
+    } else if (currentIndex == 1) {
+      getSms(item: item);
     }
   }
 
@@ -303,12 +443,26 @@ class PayController extends GetxController with PayService {
   void jumpLaunchWeChatMiniProgram({
     required PayResponseData item,
   }) async {
-    if (item.params != null &&
+    if (item.needPay != null && !item.needPay!) {
+      DSToast.show(text: "免支付模式,支付已完成");
+      return;
+    }
+
+    if (item.orderNo != null &&
+        item.orderType != null &&
+        item.params != null &&
         item.params!.originalId != null &&
         item.params!.rcResult != null) {
+      orderType = item.orderType!;
+      orderCode = item.orderNo!;
+
       final username = item.params!.originalId!;
       final rcResult = item.params!.rcResult;
+
+      /// 注册微信
       await initFluWx();
+
+      /// 判断微信是否已经安装
       isWeChatInstalled.then((isInstall) {
         if (isInstall) {
           launchWeChatMiniProgram(
@@ -316,7 +470,7 @@ class PayController extends GetxController with PayService {
             path: "pages/payIndex/payIndex?rc_result=$rcResult",
           ).then((value) {
             if (value) {
-              print('print 23:01: ${value}');
+              pollOrderState();
             }
           });
         } else {
@@ -327,20 +481,152 @@ class PayController extends GetxController with PayService {
   }
 
   /// 提交
-  void submitCardSuccess({
+  void getSms({
     required PayResponseData item,
   }) {
-    if (item.orderNo != null && item.orderType != null) {
-      final orderCode = item.orderNo!;
-      final orderType = item.orderType!;
-      getBankSms(
-        orderCode: orderCode,
-        orderType: orderType,
-        payerName: "payerName",
-        payerCardNo: "payerCardNo",
-        payerBankCardNo: "payerBankCardNo",
-        payerMobile: "payerMobile",
-      );
+    if (item.needPay != null && !item.needPay!) {
+      DSToast.show(text: "免支付模式,支付已完成");
+      return;
     }
+
+    if (item.orderNo != null && item.orderType != null && item.amount != null) {
+      /// 设置全局的订单编号和订单类型
+      orderType = item.orderType!;
+      orderCode = item.orderNo!;
+
+      if (currentIndex != 1) {
+        DSToast.show(text: "数据错误,请联系管理员");
+        return;
+      }
+
+      /// 银行卡数据
+      final bankcardData = methodList[currentIndex]["dataList"]
+              [methodList[currentIndex]["index"]]["params"]
+          as BankcarkListResponseData;
+
+      /// 银行卡名字
+      final bankName = methodList[currentIndex]["dataList"]
+              [methodList[currentIndex]["index"]]["value"]
+          .toString();
+
+      /// 银行卡图标
+      final bankIcon = methodList[currentIndex]["dataList"]
+              [methodList[currentIndex]["index"]]["icon"]
+          .toString();
+
+      if (bankcardData.name == null ||
+          bankcardData.idCard == null ||
+          bankcardData.bankCard == null ||
+          bankcardData.phone == null) {
+        DSToast.show(text: "银行卡数据错误,请联系管理员");
+        return;
+      }
+
+      /// 短信弹窗数据
+      final smsPopupModel = SmsPopupModel(
+        orderType: orderType,
+        orderCode: orderCode,
+        payerCardNo: bankcardData.idCard!,
+        payerName: bankcardData.name!,
+        payerBankCardNo: bankcardData.bankCard!,
+        payerMobile: bankcardData.phone!,
+        bankName: bankName,
+        amount: item.amount!,
+        icon: bankIcon,
+      );
+
+      getBankSms(
+        orderCode: item.orderNo!,
+        orderType: item.orderType!,
+        payerName: bankcardData.name!,
+        payerCardNo: bankcardData.idCard!,
+        payerBankCardNo: bankcardData.bankCard!,
+        payerMobile: bankcardData.phone!,
+      ).then((value) {
+        if (value != null) {
+          if (value.params != null &&
+              value.params!.raStatus != null &&
+              value.params!.raStatus == "100") {
+            /// 弹出短信输入窗口
+            SmsPopup.show(
+              data: smsPopupModel,
+              result: (value) {
+                if (value) {
+                  pollOrderState();
+                }
+              },
+            );
+          }
+        }
+      });
+    }
+  }
+
+  /// 轮询订单状态
+  void pollOrderState() {
+    if (orderType.isEmpty || orderCode.isEmpty) {
+      DSToast.show(text: "订单类型错误或订单编号错误");
+      return;
+    }
+
+    if (_timer != null && _timer!.isActive) {
+      _timer!.cancel();
+    }
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) async {
+      try {
+        if (orderType == "pay_package") {
+          getPayPackage(code: orderCode).then((value) {
+            if (value != null) {
+              if (value.status == 2) {
+                _timer!.cancel();
+                DSToast.show(text: "支付成功");
+                if (payBack != null) {
+                  payBack!(true);
+                  payBack = null;
+                }
+              } else if (value.status == 3) {
+                _timer!.cancel();
+                DSToast.show(text: (value.result ?? "支付失败").toString());
+                if (payBack != null) {
+                  payBack!(false);
+                  payBack = null;
+                }
+              }
+            }
+          });
+        } else if (orderType == "user_settlement") {
+          getSettlementInfo(code: orderCode).then((value) {
+            if (value != null) {
+              if (value.status == 4) {
+                _timer!.cancel();
+                DSToast.show(text: "支付成功");
+                if (payBack != null) {
+                  payBack!(true);
+                  payBack = null;
+                }
+              } else if (value.status == 5) {
+                _timer!.cancel();
+                DSToast.show(text: (value.result ?? "支付失败").toString());
+                if (payBack != null) {
+                  payBack!(false);
+                  payBack = null;
+                }
+              }
+            }
+          });
+        }
+      } catch (e) {
+        Logger().debug('pollOrderState', error: e);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    if (_timer != null && _timer!.isActive) {
+      _timer!.cancel();
+    }
+    super.dispose();
   }
 }

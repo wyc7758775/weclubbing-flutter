@@ -8,8 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_chatroom_list.
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_recommend_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/home_tab_video_plaza_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
@@ -289,7 +287,12 @@ class _HomeTabPageState extends State<HomeTabPage>
                 text: '企业排名',
                 onPress: () {
                   // Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
-                  Get.toNamed<dynamic>(RealEstatePageKeys.realEstateHome);
+                  Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                      arguments: "664726862303105221");
+                },
+                onLongPress: () {
+                  Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                      arguments: "664927011885103266");
                 },
               ),
             ],
@@ -318,6 +321,7 @@ class _HomeTabPageState extends State<HomeTabPage>
       margin: const EdgeInsets.only(bottom: 12),
       child: DSTabBar(
         controller: _tabController,
+        labelPadding: EdgeInsets.zero,
         indicator: DSTabBarBoxIndicator(
           margin: const EdgeInsets.only(bottom: 4),
           borderSide: const BorderSide(width: 10.0),

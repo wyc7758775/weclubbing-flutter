@@ -10,27 +10,18 @@ import 'package:get/get.dart';
 /// 定位管理工具类
 class LocationManager {
   ///
-  static final LocationManager _instance = LocationManager._internal();
-
-  ///
-  factory LocationManager() {
-    return _instance;
-  }
-
-  ///
-  LocationManager._internal() {
-    // 初始化
+  LocationManager() {
     init();
   }
 
+  /// 成功回调
+  Function(Map<String, Object> loc)? success;
+
   /// 定位实体
-  final _locationInfo = <String, Object>{}.obs;
+  static final locationInfo = <String, Object>{}.obs;
 
   ///
   final _locationPlugin = AMapFlutterLocation();
-
-  /// 当前定位实体
-  Map<String, Object> get locationInfo => _locationInfo;
 
   /// 定位回调
   StreamSubscription<Map<String, Object>>? _locationListener;
@@ -43,7 +34,10 @@ class LocationManager {
     _locationListener = _locationPlugin
         .onLocationChanged()
         .listen((Map<String, Object> result) {
-      _locationInfo(result);
+      locationInfo(result);
+      if (success != null) {
+        success!(result);
+      }
     });
   }
 
@@ -64,8 +58,13 @@ class LocationManager {
   }
 
   /// 获取定位
-  Future<void> getLocation({bool isOnce = false, int? locationInterval}) async {
+  Future<void> getLocation(
+      {bool isOnce = false,
+      int? locationInterval,
+      Function(Map<String, Object> loc)? success}) async {
     final permission = await checkPermission();
+
+    this.success = success;
 
     if (permission) {
       _setLocationOption(

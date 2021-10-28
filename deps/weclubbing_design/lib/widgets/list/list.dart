@@ -83,7 +83,7 @@ typedef DSListItemDataToJson<ItemType> = Map<String, dynamic> Function(
 /// [DSListRequestNetworkResult] - [ItemType] 泛型
 ///
 typedef DSListRequestNetworkData<ItemType>
-    = Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
+= Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
 
 /// 列表请求返回函数类型
 ///
@@ -304,6 +304,9 @@ class DSList<ItemType> extends StatefulWidget {
   /// 未加载数量不足时，预加载更多，取值大于等于0，若为0则不加载
   final int triggerLoadNumber;
 
+  /// 是否检查网络
+  final bool enableCheckConnect;
+
   /// 网络恢复时，自动请求 [DSLoader.autoRequestWhenReconnect]
   final bool autoRequestWhenReconnect;
 
@@ -390,13 +393,15 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })  : assert(!frameRendering ||
-            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })
+      : assert(!frameRendering ||
+      (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -482,13 +487,15 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })  : assert(!frameRendering ||
-            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })
+      : assert(!frameRendering ||
+      (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -571,13 +578,15 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })  : assert(!frameRendering ||
-            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })
+      : assert(!frameRendering ||
+      (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -655,14 +664,16 @@ class DSList<ItemType> extends StatefulWidget {
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
     required this.customBuilder,
-  })  : assert(!frameRendering ||
-            (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })
+      : assert(!frameRendering ||
+      (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -693,9 +704,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   final _defaultScrollController = ScrollController();
 
   /// 滚动控制器
-  ScrollController? get scrollController => widget.primary
-      ? null
-      : (widget.scrollController ?? _defaultScrollController);
+  ScrollController? get scrollController =>
+      widget.primary
+          ? null
+          : (widget.scrollController ?? _defaultScrollController);
 
   /// 是否还有更多
   bool _firstRefreshed = false;
@@ -788,7 +800,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     if (page == 1 && _firstRefreshed) {
       _listController.finishRefresh(
         success: result.success,
-        noMore: result.noMore,
+        noMore: false, // result.noMore,
       );
     }
     // 完成加载
@@ -811,6 +823,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   Widget build(BuildContext context) {
     final _buildWidget = DSLoader.withRefresher(
       request: _request,
+      enableCheckConnect: widget.enableCheckConnect,
       autoRequestWhenReconnect: widget.autoRequestWhenReconnect,
       loadingWidget: widget.loadingWidget,
       offlineWidget: widget.offlineWidget,
@@ -829,7 +842,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       onRefresh: widget.refreshable ? _refresh : null,
       onLoad: widget.loadable ? _load : null,
       builder: (_) =>
-          _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
+      _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
     );
     if (widget.frameRendering &&
         (widget.listType != DSListType.listView ||
@@ -903,7 +916,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         break;
       case DSListType.waterfallFlowView:
         final gridDelegate =
-            DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+        DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.waterfallFlowCrossAxisCount,
           mainAxisSpacing: widget.waterfallFlowMainAxisSpacing,
           crossAxisSpacing: widget.waterfallFlowCrossAxisSpacing,
@@ -985,7 +998,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
             return FrameSeparateWidget(
               index: index,
               placeHolder:
-                  widget.frameRenderingPlaceholderBuilder!(item, index),
+              widget.frameRenderingPlaceholderBuilder!(item, index),
               child: _itemWidget,
             );
           }

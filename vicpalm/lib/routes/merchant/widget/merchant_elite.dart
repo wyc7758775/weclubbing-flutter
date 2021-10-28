@@ -18,6 +18,14 @@ class MerchantElite extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String countStr = "";
+    final isPartner = merchantInfo.role;
+    if (countParent <= 20 && isPartner != null && int.parse(isPartner) < 0) {
+      countStr = "1-20";
+    } else {
+      countStr = countParent.toString();
+    }
+
     return Container(
       height: 60,
       margin: const EdgeInsets.only(left: 12, right: 12, top: 10),
@@ -63,21 +71,10 @@ class MerchantElite extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Obx(() {
-                    String countStr = "";
-                    final isPartner = merchantInfo.role;
-                    if (countParent <= 20 &&
-                        isPartner != null &&
-                        int.parse(isPartner) < 0) {
-                      countStr = "1-20";
-                    } else {
-                      countStr = countParent.toString();
-                    }
-                    return Text(
-                      countStr,
-                      style: TextStyle(fontSize: 18, color: DSColors.black),
-                    );
-                  }),
+                  Text(
+                    countStr,
+                    style: TextStyle(fontSize: 18, color: DSColors.black),
+                  ),
                   Text(
                     "人",
                     style: TextStyle(fontSize: 12, color: DSColors.black),

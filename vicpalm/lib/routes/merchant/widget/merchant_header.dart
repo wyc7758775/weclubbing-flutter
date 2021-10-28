@@ -21,7 +21,11 @@ class MerchantHeader extends StatelessWidget {
     Key? key,
     required this.merchantInfo,
     required this.helper,
-  }) : super(key: key);
+  }) : super(key: key) {
+    if (merchantInfo.merchant?.template?.templateCode != "estate") {
+      maxHeight(400);
+    }
+  }
 
   /// 企业实体
   final CompanyInfo merchantInfo;
@@ -35,9 +39,6 @@ class MerchantHeader extends StatelessWidget {
   /// 最大高
   final maxHeight = 350.0.obs;
 
-  /// 滚动高
-  final offset = 0.0.obs;
-
   /// 是否展示简介
   final showDetail = false.obs;
 
@@ -48,22 +49,26 @@ class MerchantHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       return SliverPersistentHeader(
+          pinned: true,
           delegate: MerchantHeaderDelegate(
-        maxWidget: getHeader(),
-        minHeight: MediaQueryData.fromWindow(window).padding.top + 45,
-        minWidget: getNav(context),
-        maxHeight: maxHeight.value,
-      ));
+              maxWidget: getHeader(),
+              minHeight: MediaQueryData.fromWindow(window).padding.top + 45,
+              minWidget: getNav(context),
+              maxHeight: maxHeight.value,
+              changeBack: (value, offset) {
+                helper.headerOffset(offset);
+              }));
     });
   }
 
   /// 导航
   Widget getNav(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+      padding:
+          EdgeInsets.only(top: MediaQueryData.fromWindow(window).padding.top),
       child: Obx(() {
-        double opacity = offset.value <= maxHeight.value
-            ? offset.value / maxHeight.value
+        double opacity = helper.headerOffset.value <= maxHeight.value
+            ? helper.headerOffset.value / (maxHeight.value)
             : 1;
 
         return Row(
@@ -74,7 +79,7 @@ class MerchantHeader extends StatelessWidget {
                 Get.back<dynamic>();
               },
               child: Container(
-                margin: const EdgeInsets.only(left: 12),
+                margin: const EdgeInsets.only(left: 12, right: 30),
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
@@ -89,7 +94,8 @@ class MerchantHeader extends StatelessWidget {
                 ),
               ),
             ),
-            getTabBar(context),
+            if (merchantInfo.merchant?.template?.templateCode == "estate")
+              getTabBar(context),
             Row(
               children: [
                 DSTouchable(
@@ -143,7 +149,6 @@ class MerchantHeader extends StatelessWidget {
 
   /// 标题栏tabBar
   Widget getTabBar(BuildContext context) {
-    // return Obx(() {
     final List<String> titles = ["房产项目", "资讯"];
 
     final List<Widget> list = [];
@@ -163,7 +168,7 @@ class MerchantHeader extends StatelessWidget {
             final map = helper.getNewsY();
 
             double y = map["y"]! +
-                offset.value -
+                helper.headerOffset.value -
                 map["height"]! -
                 MediaQueryData.fromWindow(window).padding.top -
                 10;
@@ -179,6 +184,7 @@ class MerchantHeader extends StatelessWidget {
           helper.tabIndex(i);
         },
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             DSText(
               data: titles[i],
@@ -205,22 +211,20 @@ class MerchantHeader extends StatelessWidget {
     }
 
     return Obx(() {
-      double opacity =
-          offset.value <= maxHeight.value ? offset.value / maxHeight.value : 1;
+      double opacity = helper.headerOffset.value <= maxHeight.value
+          ? helper.headerOffset.value / maxHeight.value
+          : 1;
       return Opacity(
         opacity: opacity,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              list[0],
-              const SizedBox(
-                width: 24,
-              ),
-              list[1],
-            ],
-          ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            list[0],
+            const SizedBox(
+              width: 24,
+            ),
+            list[1],
+          ],
         ),
       );
     });
@@ -228,12 +232,10 @@ class MerchantHeader extends StatelessWidget {
 
   /// 企业头背景
   Widget getHeader() {
-    Future.delayed(const Duration(milliseconds: 100), () {
-      getHeaderHeight();
-    });
     return Obx(() {
-      double opacity =
-          offset.value <= maxHeight.value ? offset.value / maxHeight.value : 1;
+      double opacity = helper.headerOffset.value <= maxHeight.value
+          ? helper.headerOffset.value / maxHeight.value
+          : 1;
 
       final company = merchantInfo.merchant;
       if (company == null) {
@@ -249,6 +251,7 @@ class MerchantHeader extends StatelessWidget {
           child: Stack(
             children: [
               DSSwipe(
+                autoPlay: false,
                 styles: DSSwipeStyles(
                   containerStyles: DSSwipeContainerStyles(
                     height: 270,
@@ -268,7 +271,11 @@ class MerchantHeader extends StatelessWidget {
                   );
                 }).toList(),
               ),
-              Positioned(left: 0, right: 0, top: 250, child: getEstateIntro()),
+              if (merchantInfo.merchant?.template?.templateCode == "estate")
+                Positioned(left: 0, right: 0, top: 250, child: getEstateIntro())
+              else
+                Positioned(
+                    left: 0, right: 0, top: 250, child: getMerchantIntro()),
             ],
           ),
         ),

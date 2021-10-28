@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -48,7 +49,7 @@ abstract class GoodsInfoApis {
 
   /// 获取商品优惠券列表
   @GET("/order/coupon/myCouponList")
-  Future<void> getCouponList(
+  Future<ApiClientResult<List<GoodsCouponsEntity>>> getCouponList(
     /// 商品所属企业代码
     @Query("onshelfCode") String onshelfCode,
 

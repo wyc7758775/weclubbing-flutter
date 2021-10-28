@@ -8,7 +8,10 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 签到
 class MerchantSignIn extends StatelessWidget {
   ///
-  MerchantSignIn({Key? key, required this.merchantInfo}) : super(key: key);
+  MerchantSignIn({Key? key, required this.merchantInfo, required bool isSign})
+      : super(key: key) {
+    signIn(isSign);
+  }
 
   /// 企业实体
   final CompanyInfo merchantInfo;

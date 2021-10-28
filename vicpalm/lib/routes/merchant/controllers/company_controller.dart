@@ -1,4 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
@@ -195,25 +197,41 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取地图周边信息
-  void getProjectMapAround(
-      {required double lat,
-      required double lng,
-      required String key,
-      String? type,
-      required int radius,
-      required RxList backList}) {
+  void getProjectMapAround({
+    double? lat,
+    double? lng,
+    String? city,
+    required String key,
+    String? type,
+    int? limit,
+    int? page,
+    int? radius,
+    required RxList<AmapPoisPois> backList,
+  }) {
     getProjectMapAroundService(
-            lat: lat, lng: lng, key: key, type: type, radius: radius)
-        .then((dynamic value) {
-      if (value != null) {
-        backList.addAll(value as List);
-      }
+            lat: lat,
+            lng: lng,
+            key: key,
+            limit: limit,
+            page: page,
+            type: type,
+            city: city,
+            radius: radius)
+        .then((List<AmapPoisPois> value) {
+      backList.addAll(value);
     });
   }
 
   /// 获取企业资讯
   Future<CompanyNews> getCompanyNewsList(
+      {required String merchantCode, required int page, String? type}) async {
+    return await getCompanyNews(
+        merchantCode: merchantCode, page: page, type: type);
+  }
+
+  /// 获取企业商品
+  Future<CompanyGoods> getMerchantGoodsList(
       {required String merchantCode, required int page}) async {
-    return await getCompanyNews(merchantCode, page);
+    return await getCompanyGoods(merchantCode, page);
   }
 }

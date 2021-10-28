@@ -3,6 +3,27 @@ class MerchantApi {
   /// 动态详情
   static const String newInfo = '/remote/biz/user/merchant/news/info';
 
+  /// 企业配置
+  static const String merchantConfig =
+      '/remote/biz/merchant/config/value/merchantConfig';
+
+  ///  企业状态
+  static const String merchantStatus = '/remote/merchant/status';
+
+  /// 商家已发布动态类型
+  static const String newsTypeList =
+      '/remote/biz/user/merchant/news/published/type/list';
+
+  /// 商家已发布商品类型
+  static const String eventTypeList = '/order/eventType/getEventTypes';
+
+  ///  统计收藏该商家的人数
+  static const String countByMerchantCode =
+      '/remote/biz/usermerchantrel/countByMerchantCode';
+
+  ///  企业主页商品列表
+  static const String storeHomePage = '/order/fastevent/storeHomePage';
+
   /// 企业详情
   static const String merchantInfo = '/remote/merchant/info';
 

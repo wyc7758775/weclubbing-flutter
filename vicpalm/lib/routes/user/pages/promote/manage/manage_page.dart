@@ -1158,10 +1158,10 @@ class _ManagePageState extends State<ManagePage>
           )
         ],
       ),
-      body: EasyRefresh(
+      body: DSRefresher(
         onRefresh: _promoteController.refreshs,
         onLoad: _promoteController.getData,
-        controller: _promoteController.manageEasyRefresh,
+        controller: _promoteController.manageRefresher,
         child: CustomScrollView(
           controller: _scrollController,
           slivers: <Widget>[

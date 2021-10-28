@@ -20,8 +20,7 @@ class IMChatSetPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const DSNavBar(
-        titleText: '设置',
-        showLeading: false,
+        titleText: '群聊信息',
       ),
       body: _getContent(context),
     );
@@ -30,94 +29,37 @@ class IMChatSetPage extends GetView<dynamic> {
   Widget _getContent(BuildContext context) {
     return Container(
       width: 375,
-      decoration: BoxDecoration(
-        color: DSColors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: DSColors.black,
-        ),
-      ),
       child: Column(
         children: [
-          const SizedBox(
-            width: 60,
-          ),
-          Container(
-            width: 375,
-            height: 80,
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: DSColors.black,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                DSText(
-                  data: '嘻嘻嘻嘻嘻哈哈哈',
-                  style: TextStyle(color: DSColors.black, fontSize: 14),
-                  textAlign: TextAlign.left,
-                ),
-                DSText(
-                  data: '嘻嘻嘻嘻嘻哈哈哈',
-                  style: TextStyle(color: DSColors.black, fontSize: 14),
-                  textAlign: TextAlign.left,
-                ),
-              ],
-            ),
-          ),
-          Container(
-            width: 375,
-            height: 150,
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: DSColors.black,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Row(
-                  children: [
-                    Image.asset(
-                      'assets/images/ic_launcher_ios.jpg',
-                      width: 38,
-                      height: 38,
-                    ),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  // Container(
+                  //   width: MediaQuery.of(context).size.width,
+                  //   height: 1,
+                  //   color: DSColors.color_E5,
+                  // ),
+                  SizedBox(
+                    height: 905,
+                    child: Row(
                       children: [
-                        DSText(
-                          data: '嘻嘻嘻嘻嘻哈哈哈',
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                          textAlign: TextAlign.left,
+                        DSImage.asset(
+                          "assets/images/wallet/cardPay.png",
+                          width: 20,
                         ),
-                        DSText(
-                          data: '嘻嘻嘻嘻嘻哈哈哈',
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                          textAlign: TextAlign.left,
-                        ),
+                        const Text("改改改改"),
                       ],
                     ),
-                    Expanded(child: Container()),
-                    Image.asset(
-                      'assets/images/ic_launcher_ios.jpg',
-                      width: 38,
-                      height: 38,
+                  ),
+                  Container(
+                    padding: EdgeInsets.only(left: 8),
+                    child: Column(
+                      children: [],
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
           ),
         ],
