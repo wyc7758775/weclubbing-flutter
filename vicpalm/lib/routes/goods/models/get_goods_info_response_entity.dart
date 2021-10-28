@@ -30,7 +30,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   // dynamic? trackUserInfo;
 
   ///
-  // dynamic? areaName;
+  String? areaName;
 
   ///
   int? draft;
@@ -84,28 +84,28 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   int? version;
 
   ///
-  // dynamic? linkman;
+  String? linkman;
 
   ///
   List<String>? tags;
 
   ///
-  // dynamic? areaCode;
+  String? areaCode;
 
   ///
   // dynamic? estateEventInfo;
 
   ///
-  // dynamic? phone;
+  String? phone;
 
   ///
   String? typeCodeEnum;
 
   ///
-  // dynamic? provinceName;
+  String? provinceName;
 
   ///
-  // dynamic? productTypeCode;
+  String? productTypeCode;
 
   ///
   // dynamic? newsInfo;
@@ -126,7 +126,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   // dynamic? travelEventType;
 
   ///
-  // dynamic? cityCode;
+  String? cityCode;
 
   ///
   int? discountPrice;
@@ -150,7 +150,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   String? favoritesUserId;
 
   ///
-  // dynamic? cityName;
+  String? cityName;
 
   ///
   String? rebateEventCode;
@@ -189,7 +189,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   String? introduce;
 
   ///
-  // dynamic? provinceCode;
+  String? provinceCode;
 
   ///
   GetGoodsInfoResponseDataRebateEventSales? eventSales;
@@ -985,6 +985,9 @@ class GetGoodsInfoResponseDataProductSkus
 
   ///
   String? properties;
+
+  ///
+  String? skuProperties;
 
   ///
   // dynamic? newsInfo;
