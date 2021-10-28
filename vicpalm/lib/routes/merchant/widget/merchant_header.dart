@@ -496,12 +496,14 @@ class MerchantHeader extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              DSText(
-                                data: name,
-                                style: TextStyle(
-                                    fontSize: 14,
-                                    color: DSColors.black,
-                                    fontWeight: FontWeight.bold),
+                              Flexible(
+                                child: Text(
+                                  name,
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      color: DSColors.black,
+                                      fontWeight: FontWeight.bold),
+                                ),
                               ),
                               Container(
                                 padding: const EdgeInsets.symmetric(
