@@ -177,4 +177,9 @@ class DSColors {
   ///页面背景颜色(灰色)
   static Color get page_bg_color =>
       !isDark() ? const Color(0xFFf8f8f8) : const Color(0xFFf8f8f8);
+
+  /// create by 韦斌 on 2021/10/27 17:34
+  /// 说明: 下划线颜色
+  static Color get borderColor =>
+      !isDark() ? const Color(0xFFF1F2F5) : const Color(0xFFF1F2F5);
 }
