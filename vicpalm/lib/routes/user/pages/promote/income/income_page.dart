@@ -558,6 +558,30 @@ class _IncomePageState extends State<IncomePage> {
         ),
       ),
     );
+
+    // return PageWidget(
+    //   titleLabel: "收益提现",
+    //   body: DSLoader.withRefresher(
+    //     request: () async {
+    //       // await _promoteController.incomeRequest();
+    //       return const DSLoaderEvent.done();
+    //     },
+    //     onRefresh: () async {
+    //       _promoteController.incomeRequest();
+    //     },
+    //     builder: (BuildContext context) {
+    //       return Column(
+    //         children: [
+    //           amountDisplayAreaView(),
+    //           const SizedBox(
+    //             height: 12,
+    //           ),
+    //           itemDisplayAreaView(),
+    //         ],
+    //       );
+    //     },
+    //   ),
+    // );
   }
 
   // Future<bool> refresh() async{

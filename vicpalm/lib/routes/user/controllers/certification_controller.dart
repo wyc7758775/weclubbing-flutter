@@ -30,9 +30,9 @@ class CertificationController extends GetxController
 
   /// 初始化控制器
   Future<void> init() async {
-    Future.delayed(Duration.zero, () {
-      getCertLists();
-    });
+    // Future.delayed(Duration.zero, () {
+    //   getCertLists();
+    // });
   }
 
   /// 营业执照-oss链接

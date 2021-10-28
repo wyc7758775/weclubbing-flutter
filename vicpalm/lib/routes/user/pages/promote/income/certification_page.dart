@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/certification_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/camera_page.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
@@ -40,6 +41,9 @@ class CertificationPage extends StatefulWidget {
 class _CertificationPageState extends State<CertificationPage> {
   /// 控制器
   final _certificationController = Get.find<CertificationController>();
+
+  /// 控制器
+  final _promoteController = Get.find<PromoteController>();
 
   final _outlineInputBorder = const OutlineInputBorder(
     gapPadding: 0,
@@ -178,6 +182,14 @@ class _CertificationPageState extends State<CertificationPage> {
                 "统一信用代码",
                 style: TextStyle(),
               ),
+              const SizedBox(
+                width: 8,
+              ),
+              // const Icon(
+              //   Icons.help_outline,
+              //   size: 20,
+              // ),
+              // Text("审核中"),
               const SizedBox(
                 width: 12,
               ),
@@ -991,6 +1003,7 @@ class _CertificationPageState extends State<CertificationPage> {
           onPress: () async {
             _certificationController.createSubmit().then((value) {
               if (value) {
+                _promoteController.getCertification();
                 Navigator.of(context).pop();
                 DSToast.show(text: "保存成功");
               }
@@ -1017,25 +1030,33 @@ class _CertificationPageState extends State<CertificationPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "资质认证",
-      body: SingleChildScrollView(
-        child: Container(
-          margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).padding.bottom,
-          ),
-          child: Column(
-            children: [
-              splitLine(),
-              businessLicenseView(),
-              splitLine(),
-              corporateInformationView(),
-              splitLine(),
-              bankCard(),
-              splitLine(),
-              powerAttorneyView(),
-              submitButtonView(),
-            ],
-          ),
-        ),
+      body: DSLoader(
+        request: () async {
+          await _certificationController.getCertLists();
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return SingleChildScrollView(
+            child: Container(
+              margin: EdgeInsets.only(
+                bottom: MediaQuery.of(context).padding.bottom,
+              ),
+              child: Column(
+                children: [
+                  splitLine(),
+                  businessLicenseView(),
+                  splitLine(),
+                  corporateInformationView(),
+                  splitLine(),
+                  bankCard(),
+                  splitLine(),
+                  powerAttorneyView(),
+                  submitButtonView(),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
