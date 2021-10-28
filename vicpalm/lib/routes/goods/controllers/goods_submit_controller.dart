@@ -204,7 +204,7 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
 
     ///商品价格
     if (specMap["price"].toString().isEmpty ||
-        specMap['skuProperties'].toString().isEmpty) {
+        specMap['properties'].toString().isEmpty) {
       DSToast.show(text: '请选择产品规格');
       return;
     }
@@ -230,14 +230,16 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
     params['couponIds'] = const JsonEncoder().convert(list);
 
     /// vip优惠券
-    params['vipCouponCodes'] =
-        const JsonEncoder().convert(vipCoupons.couponCodes);
+    if (vipCoupons.couponCodes != null) {
+      params['vipCouponCodes'] =
+          const JsonEncoder().convert(vipCoupons.couponCodes);
+    }
 
     params['productName'] = data.title;
 
     params['eventCode'] = data.code;
     params['onshelfCode'] = data.onshelfCode;
-    params['skuProperties'] = specMap['skuProperties'];
+    params['skuProperties'] = specMap['properties'];
 
     if (data.typeCode == 'universalRebate') {
       /// 全民赚佣

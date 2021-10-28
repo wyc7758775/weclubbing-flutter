@@ -381,6 +381,9 @@ class GetGoodsInfoResponseDataOnshelfOnshelfSkus
   String? properties;
 
   ///
+  String? skuProperties;
+
+  ///
   // dynamic? newsInfo;
 
   ///

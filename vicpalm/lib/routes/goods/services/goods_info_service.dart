@@ -128,7 +128,6 @@ mixin GoodsInfoService {
               sku["url"] =
                   (onShelfSkus.url ?? "").isEmpty ? image : onShelfSkus.url;
               sku["properties"] = productSkus.properties;
-              sku["skuProperties"] = productSkus.skuProperties;
               specList[productSkus.properties!] = sku;
               break;
             }
