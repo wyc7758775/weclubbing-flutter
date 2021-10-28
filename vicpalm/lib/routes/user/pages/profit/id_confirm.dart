@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/services/app_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -68,7 +67,10 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
     return PageWidget(
       titleLabel: "身份认证",
       body: DSLoader(
-        request: controller.getUserIDState,
+        request: () async {
+          await controller.getUserIDState();
+          return const DSLoaderEvent.done();
+        },
         builder: (BuildContext context) {
           return SingleChildScrollView(
             child: Column(
@@ -86,17 +88,19 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
 
   /// 身份证照片
   Widget getPicture() {
-    final temp = controller.userIdState.value.urls ?? "";
-    final urls = json.decode(temp) as List;
     final frontList = <String>[];
     final backList = <String>[];
-    if (urls.isNotEmpty) {
-      front(urls[0].toString());
-      frontList.add(urls[0].toString());
-    }
-    if (urls.length > 1) {
-      back(urls[1].toString());
-      backList.add(urls[1].toString());
+    if ((controller.userIdState.value.urls ?? "").isNotEmpty) {
+      final temp = controller.userIdState.value.urls ?? "";
+      final urls = json.decode(temp) as List;
+      if (urls.isNotEmpty) {
+        front(urls[0].toString());
+        frontList.add(urls[0].toString());
+      }
+      if (urls.length > 1) {
+        back(urls[1].toString());
+        backList.add(urls[1].toString());
+      }
     }
 
     return Container(

@@ -207,19 +207,11 @@ class ProfitController extends GetxController with UserService, ProfitService {
   }
 
   /// 获取用户当前身份认证状态
-  Future<DSLoaderEvent> getUserIDState() async {
-    PersonalCert? _result = await getUserCert();
-    _result ??= PersonalCert();
-    userIdState(_result);
-
-    return const DSLoaderEvent.done();
-  }
-  /*
   Future<void> getUserIDState() async {
     PersonalCert? _result = await getUserCert();
     _result ??= PersonalCert();
     userIdState(_result);
-  }*/
+  }
 
   /// 获取收支记录总计
   Future<Map> getIncomeExpensesRecordsSum({

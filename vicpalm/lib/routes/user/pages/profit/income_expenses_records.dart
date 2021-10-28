@@ -247,7 +247,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           return DSTouchable(
             onPress: action,
             child: Container(
-              height: 45,
+              height: 41,
               decoration: BoxDecoration(
                 border: Border(bottom: BorderSide(color: DSColors.color_EE)),
               ),
@@ -256,20 +256,18 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                 children: [
                   Obx(() {
                     return Container(
-                      constraints: const BoxConstraints(
-                        minWidth: 65,
-                      ),
-                      child: DSText(
-                        data: typeList[typeIndex.value]["title"].toString(),
+                      margin: const EdgeInsets.only(right: 13),
+                      child: Text(
+                        typeList[typeIndex.value]["title"].toString(),
                         style: TextStyle(
                             color: DSColors.primaryColor, fontSize: 14),
                       ),
                     );
                   }),
                   Icon(
-                    Icons.keyboard_arrow_down,
+                    Icons.arrow_drop_down,
                     size: 20,
-                    color: DSColors.primaryColor,
+                    color: DSColors.black3,
                   ),
                 ],
               ),
@@ -334,17 +332,15 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   /// 时间筛选
   Widget getDateTime() {
     return Container(
-      height: 60,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      height: 58,
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+        border: Border(bottom: BorderSide(color: DSColors.color_F2)),
       ),
       child: Row(
         children: [
           Container(
-            constraints: const BoxConstraints(
-              minWidth: 65,
-            ),
+            margin: const EdgeInsets.only(right: 12),
             child: Obx(() {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -368,7 +364,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                     },
                     child: DSText(
                       data: startTime.value.isEmpty ? "起始日期" : startTime.value,
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
                   ),
                   DSTouchable(
@@ -387,7 +383,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                     },
                     child: DSText(
                       data: endTime.value.isEmpty ? "结束日期" : endTime.value,
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
                   ),
                 ],
@@ -397,14 +393,14 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           Icon(
             Icons.keyboard_arrow_down,
             size: 20,
-            color: DSColors.black9,
+            color: DSColors.black6,
           ),
           Expanded(
             child: Obx(() {
               return DSText(
                 data:
                     "收入￥${Util.getPriceInFen2yuan(totalIncome.toString())}支出￥${Util.getPriceInFen2yuan(totalExpend.toString())}",
-                style: TextStyle(fontSize: 12, color: DSColors.black9),
+                style: TextStyle(fontSize: 12, color: DSColors.black6),
                 textAlign: TextAlign.end,
               );
             }),
@@ -454,8 +450,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           dataList.addAll(result.xList ?? []);
 
           return DSListRequestNetworkResult<UnExamineInfoList>(
-            noMore: dataList.length >= (result.count ?? 0),
-            data: dataList,
+            noMore: true, //dataList.length >= (result.count ?? 0),
+            data: dataList, //dataList,
           );
         },
         itemBuilder: (UnExamineInfoList? item, int index) {
@@ -467,30 +463,21 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
               toDetails();
             },
             child: Container(
+              padding: const EdgeInsets.only(top: 12, bottom: 11),
               margin: const EdgeInsets.symmetric(horizontal: 12),
               decoration: BoxDecoration(
                 color: DSColors.white,
                 border: Border(bottom: BorderSide(color: DSColors.color_EE)),
               ),
-              height: 85,
               child: Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.all(Radius.circular(20)),
-                    // child: Image.network(
-                    //   image,
-                    //   width: 40,
-                    //   height: 40,
-                    //   fit: BoxFit.cover,
-                    // ),
-                    child: DSImage.network(
-                      image,
-                      width: 40,
-                      height: 40,
-                      fit: BoxFit.cover,
-                    ),
+                  DSImage.network(
+                    image,
+                    width: 38,
+                    height: 38,
+                    fit: BoxFit.cover,
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -499,8 +486,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                         Row(
                           children: [
                             Expanded(
-                              child: DSText(
-                                data: item.title,
+                              child: Text(
+                                item.title ?? "",
                                 style: TextStyle(
                                     color: DSColors.black3, fontSize: 14),
                                 maxLines: 1,
@@ -510,7 +497,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                             DSText(
                               data: "￥${item.amountYuan}",
                               style: TextStyle(
-                                  fontSize: 16, color: DSColors.color_d60048),
+                                  fontSize: 14, color: DSColors.color_FF3B30),
                             )
                           ],
                         ),
