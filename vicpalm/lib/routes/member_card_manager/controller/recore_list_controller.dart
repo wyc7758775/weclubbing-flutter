@@ -1,4 +1,6 @@
 
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -17,6 +19,7 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_en
 import 'package:com_weclubbing_vicpalm/routes/subbranch/services/subbranch_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 /// 控制器
 class RecordListController extends GetxController with RecordListService  {
 
@@ -46,11 +49,17 @@ class RecordListController extends GetxController with RecordListService  {
         String endTime="",
         String requestType="",
       }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
+    Timer(Duration(seconds: 2), ()  {
+      print("2秒后执行");
+      _toastCancel();
+    });
     try {
       if (index=="1"||index==1){
         recordList.clear();
       }
       final result = await getRecordListService(userCode: userCode,index: index,limit: limit,filter: filter,storeCode: storeCode,type: type,operation: operation,historySource: historySource,startTime: startTime,endTime: endTime,requestType: requestType);
+      _toastCancel();
       print("记录列表"+result.toJson().toString());
       ApiClientResult<RecordListEntity> model = result;
       final RecordListEntity entity = model.data!;
@@ -62,6 +71,7 @@ class RecordListController extends GetxController with RecordListService  {
 
       return result;
     } catch (error, stackTrace) {
+      _toastCancel();
       Logger().debug(
         '记录列表',
         error: error,

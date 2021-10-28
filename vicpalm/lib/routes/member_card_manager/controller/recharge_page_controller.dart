@@ -1,4 +1,6 @@
 
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -39,12 +41,16 @@ class RechargePageController extends GetxController with RechargePageService  {
         String merchantCode = "",
       }) async {
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
+    Timer(Duration(seconds: 2), ()  {
+      print("2秒后执行");
+      _toastCancel();
+    });
     try {
       // if (index=="1"||index==1){
         bankEntityList.clear();
       // }
       final result = await getRechargePageMerchantMemberBalanceService(merchantCode:merchantCode );
-      await _toastCancel();
+       _toastCancel();
       print("余额"+result.toJson().toString());
       // ApiClientResult<BankEntity> model = result;
       // final BankEntity entity = model.data!;
@@ -60,7 +66,7 @@ class RechargePageController extends GetxController with RechargePageService  {
 
       return result;
     } catch (error, stackTrace) {
-      await _toastCancel();
+       _toastCancel();
       Logger().debug(
         '余额',
         error: error,
@@ -82,12 +88,16 @@ class RechargePageController extends GetxController with RechargePageService  {
 
 
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
+    Timer(Duration(seconds: 2), ()  {
+      print("2秒后执行");
+      _toastCancel();
+    });
     try {
       // if (index=="1"||index==1){
       //   recordList.clear();
       // }
       final result = await rechargeOptService(merchantCode:merchantCode,couponCode: couponCode,amount: amount,channel: channel);
-      await _toastCancel();
+       _toastCancel();
       print("充值"+result.toJson().toString());
       // ApiClientResult<RecordListEntity> model = result;
       // final RecordListEntity entity = model.data!;
@@ -99,7 +109,7 @@ class RechargePageController extends GetxController with RechargePageService  {
 
       return result;
     } catch (error, stackTrace) {
-      await _toastCancel();
+       _toastCancel();
       Logger().debug(
         '充值',
         error: error,
@@ -111,14 +121,42 @@ class RechargePageController extends GetxController with RechargePageService  {
   }
 
 
+  // ///  银行卡列表
+  // Future<ApiClientResult<List<BankEntity>>> getBankerCardListAction() async {
+  //   try {
+  //     // if (index=="1"||index==1){
+  //     //   recordList.clear();
+  //     // }
+  //     final result = await getBankerCardListService();
+  //     print("银行卡列表"+result.toJson().toString());
+  //     // ApiClientResult<RecordListEntity> model = result;
+  //     // final RecordListEntity entity = model.data!;
+  //     //
+  //     // if (entity.historyPageForClient!.length > 0){
+  //     //   recordList.addAll(entity.historyPageForClient as List<RecordListHistoryPageForClient>);
+  //     //   print("clerkList$recordList");
+  //     // }
+  //
+  //     return result;
+  //   } catch (error, stackTrace) {
+  //     Logger().debug(
+  //       '银行卡列表',
+  //       error: error,
+  //       stackTrace: stackTrace,
+  //     );
+  //   }
+  //
+  //   return ApiClientResult<List<BankEntity>>();
+  // }
+
   ///  银行卡列表
-  Future<ApiClientResult<List<BankEntity>>> getBankerCardListAction() async {
+  Future<List<BankEntity>> getBankerCardListAction() async {
     try {
       // if (index=="1"||index==1){
       //   recordList.clear();
       // }
       final result = await getBankerCardListService();
-      print("银行卡列表"+result.toJson().toString());
+      // print("银行卡列表"+result.toJson().toString());
       // ApiClientResult<RecordListEntity> model = result;
       // final RecordListEntity entity = model.data!;
       //
@@ -126,7 +164,7 @@ class RechargePageController extends GetxController with RechargePageService  {
       //   recordList.addAll(entity.historyPageForClient as List<RecordListHistoryPageForClient>);
       //   print("clerkList$recordList");
       // }
-
+      bankEntityList(result);
       return result;
     } catch (error, stackTrace) {
       Logger().debug(
@@ -136,7 +174,7 @@ class RechargePageController extends GetxController with RechargePageService  {
       );
     }
 
-    return ApiClientResult<List<BankEntity>>();
+    return <BankEntity>[];
   }
 
 
