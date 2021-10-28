@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -21,37 +22,28 @@ class ReceivingAddressPage extends StatelessWidget {
   ReceivingAddressPage({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: DSNavBar(
-        onLeadingPress: () {
-          Get.back<dynamic>();
-        },
-        title: DSText(
-          data: '收货地址',
-          style: TextStyle(color: DSColors.black),
-        ),
-        actions: [
-          DSTouchable(
-              onPress: () async {
-                final result =
-                    Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
-                if (await result == 'refresh') {
-                  _addressController.refreshAddress();
-                }
-              },
-              child: Row(
-                children: [
-                  DSText(
-                    data: '新增地址',
-                    style: TextStyle(color: DSColors.black, fontSize: 14),
-                  ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                ],
-              ))
-        ],
-      ),
+    return PageWidget(
+      titleLabel: '收货地址',
+      action: [
+        DSTouchable(
+            onPress: () async {
+              final result =
+                  Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
+              if (await result == 'refresh') {
+                _addressController.refreshAddress();
+              }
+            },
+            child: Row(
+              children: [
+                Text(
+                  '新增地址',
+                  style:
+                      TextStyle(color: DSColors.main_color_blue, fontSize: 16),
+                ),
+              ],
+            ))
+      ],
+      backgroundColor: DSColors.color_F8,
       body: EasyRefresh(
         onRefresh: () async {
           _addressController.refreshAddress();
@@ -65,131 +57,97 @@ class ReceivingAddressPage extends StatelessWidget {
   ///body 内容
   Widget getContent(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(10, 10, 10, 10),
-      width: MediaQuery.of(context).size.width - 20,
+      padding: const EdgeInsets.fromLTRB(12, 13, 18, 13),
+      margin: const EdgeInsets.only(top: 12),
+      color: DSColors.white,
       child: Obx(
         () => ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: _addressController.customerAddressList.length,
             itemBuilder: (BuildContext context, int index) {
-              return Column(
+              return Row(
                 children: [
-                  SizedBox(
-                    height: 80,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: DSTouchable(
-                              onPress: () {
-                                _addressController.chooseAdder(index);
-                              },
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Obx(
-                                        () => DSText(
-                                          data: _addressController
-                                              .customerAddressList[index]
-                                              .linkman,
-                                          style: TextStyle(
-                                              color: DSColors.black,
-                                              fontSize: 16),
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        width: 20,
-                                      ),
-                                      Obx(
-                                        () => DSText(
-                                          data: _addressController
-                                              .customerAddressList[index].phone,
-                                          style: TextStyle(
-                                              fontSize: 13,
-                                              color: DSColors.black9),
-                                        ),
-                                      ),
-                                      if (_addressController
-                                              .customerAddressList[index]
-                                              .isDefault ==
-                                          1)
-                                        Container(
-                                            margin:
-                                                const EdgeInsets.only(left: 20),
-                                            width: 30,
-                                            height: 18,
-                                            decoration: BoxDecoration(
-                                                color: DSColors.lightBlue50,
-                                                borderRadius:
-                                                    const BorderRadius.all(
-                                                        Radius.circular(4.0))),
-                                            child: DSText(
-                                              data: '默认',
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: DSColors.blue,
-                                                  fontSize: 10),
-                                            )),
-                                    ],
+                  Flexible(
+                    child: DSTouchable(
+                        onPress: () {
+                          _addressController.chooseAdder(index);
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    _addressController
+                                            .customerAddressList[index]
+                                            .linkman ??
+                                        '',
+                                    style: TextStyle(
+                                        color: DSColors.black3, fontSize: 16),
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  const SizedBox(
-                                    height: 15,
-                                  ),
-                                  Obx(
-                                    () => DSText(
-                                      data: (_addressController
-                                                  .customerAddressList[index]
-                                                  .provinceName ??
-                                              '') +
-                                          (_addressController
-                                                  .customerAddressList[index]
-                                                  .cityName ??
-                                              '') +
-                                          (_addressController
-                                                  .customerAddressList[index]
-                                                  .areaName ??
-                                              '') +
-                                          (_addressController
-                                                  .customerAddressList[index]
-                                                  .address ??
-                                              ''),
-                                      style: TextStyle(
-                                          color: DSColors.black, fontSize: 14),
-                                    ),
-                                  ),
-                                ],
-                              )),
-                        ),
-                        Container(
-                          height: 30,
-                          width: 0.5,
-                          margin: const EdgeInsets.only(right: 10),
-                          color: DSColors.black12,
-                        ),
-                        DSTouchable(
-                            onPress: () {
-                              _addressController.toEditAdder(index);
-                            },
-                            child: DSText(
-                              data: '编辑',
+                                ),
+                                const SizedBox(width: 15),
+                                Text(
+                                  _addressController
+                                          .customerAddressList[index].phone ??
+                                      '',
+                                  style: TextStyle(
+                                      fontSize: 14, color: DSColors.black6),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                if (_addressController
+                                        .customerAddressList[index].isDefault ==
+                                    1)
+                                  Container(
+                                      margin: const EdgeInsets.only(left: 20),
+                                      width: 47,
+                                      height: 22,
+                                      decoration: BoxDecoration(
+                                          color: DSColors.lightBlue50,
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(4.0))),
+                                      child: DSImage.asset(
+                                          "assets/images/label_moren@3x.png"))
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              (_addressController.customerAddressList[index]
+                                          .provinceName ??
+                                      '') +
+                                  (_addressController.customerAddressList[index]
+                                          .cityName ??
+                                      '') +
+                                  (_addressController.customerAddressList[index]
+                                          .areaName ??
+                                      '') +
+                                  (_addressController
+                                          .customerAddressList[index].address ??
+                                      ''),
                               style: TextStyle(
-                                  fontSize: 15, color: DSColors.black9),
-                            )),
-                      ],
-                    ),
+                                  color: DSColors.black3, fontSize: 16),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        )),
                   ),
                   Container(
-                    width: MediaQuery.of(context).size.width - 20,
-                    height: 1,
-                    color: DSColors.black12,
+                    width: 20,
+                    height: 20,
+                    margin: const EdgeInsets.fromLTRB(31, 62, 6, 28),
+                    child: DSTouchable(
+                        onPress: () {
+                          _addressController.toEditAdder(index);
+                        },
+                        child: DSImage.asset("assets/images/icon_edit@3x.png")),
                   ),
                 ],
               );
-
-              // color: Colors.blue,
             }),
       ),
     );

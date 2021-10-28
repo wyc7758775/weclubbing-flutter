@@ -35,20 +35,20 @@ class EditAddressPage extends StatelessWidget {
     _textController.text = _editAddressController.customerAddress.address ?? '';
     return PageWidget(
       titleLabel: '编辑地址',
-      body: getContent(context),
+      body: Container(
+          margin: const EdgeInsets.only(top: 12), child: getContent(context)),
+      backgroundColor: DSColors.color_F8,
       action: [
         DSTouchable(
             onPress: () {
-              _editAddressController.saveAdder();
+              _editAddressController.deleteAddress();
             },
             child: Row(
               children: [
-                DSText(
-                  data: '保存',
-                  style: TextStyle(color: DSColors.black9, fontSize: 14),
-                ),
-                const SizedBox(
-                  width: 10,
+                Text(
+                  '删除',
+                  style:
+                      TextStyle(color: DSColors.main_color_blue, fontSize: 16),
                 ),
               ],
             ))
@@ -61,19 +61,27 @@ class EditAddressPage extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.only(top: 20, right: 12),
-          color: DSColors.white,
-          child: Obx(
-            () => TextField(
-              controller: TextEditingController()
-                ..text = _editAddressController.customerAddress.linkman ?? '',
-              decoration: const InputDecoration(border: InputBorder.none),
-              onChanged: (val) {
-                _editAddressController.customerAddress.linkman = val;
-              },
-            ),
-          ),
-        ),
+            padding: const EdgeInsets.only(right: 12),
+            color: DSColors.white,
+            child: Row(
+              children: [
+                Text(
+                  '收货人',
+                  style: TextStyle(color: DSColors.black3, fontSize: 16),
+                ),
+                Obx(
+                  () => TextField(
+                    controller: TextEditingController()
+                      ..text =
+                          _editAddressController.customerAddress.linkman ?? '',
+                    decoration: const InputDecoration(border: InputBorder.none),
+                    onChanged: (val) {
+                      _editAddressController.customerAddress.linkman = val;
+                    },
+                  ),
+                ),
+              ],
+            )),
         const DSDivider(),
         Container(
           height: 50,
@@ -214,7 +222,7 @@ class EditAddressPage extends StatelessWidget {
           height: 50,
           child: DSCell(
             onPress: () {
-              _editAddressController.deleteAddress();
+              _editAddressController.saveAdder();
             },
             border: false,
             titleWidget: DSText(
