@@ -4,29 +4,28 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/services_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
 /// 数据层服务
 mixin IMService {
-  String? get _userId =>
-      Get.isRegistered<UserController>()
-          ? Get
-          .find<UserController>()
-          .userId
-          : null;
+  String? get _userId => Get.isRegistered<UserController>()
+      ? Get.find<UserController>().userId
+      : null;
 
   /// 登陆 im sdk 的账号密码
   GetImAuthData get imAuth => _imAuth.value;
   final _imAuth = (const ApiClientResult<GetImAuthData>()
-      .dataFromCache(cacheKey: IMCacheKeys.imAuthCacheKey) ??
-      GetImAuthData())
+              .dataFromCache(cacheKey: IMCacheKeys.imAuthCacheKey) ??
+          GetImAuthData())
       .obs;
 
   final _selfIMInfo = (const ApiClientResult<GetSelfImInfoData>()
-      .dataFromCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey) ??
-      GetSelfImInfoData())
+              .dataFromCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey) ??
+          GetSelfImInfoData())
       .obs;
 
   /// 获取登陆 im sdk 的账号密码
@@ -74,8 +73,21 @@ mixin IMService {
     }
     return false;
   }
-}
 
+  /// 群组列表
+  Future<List<GetImGroupsListEntityData>> getCustomerImGroupsList() async {
+    final List<GetImGroupsListEntityData> groupList = [];
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetImGroupsListEntityData>>(
+              path: IMServicesKeys.imGroupJoinedgroups);
+      groupList.addAll(_result.data ?? []);
+    } catch (e) {
+      e.printError();
+    }
+    return groupList;
+  }
+}
 
 // /// 用户相关
 //
