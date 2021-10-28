@@ -138,6 +138,17 @@ class _CertificationPageState extends State<CertificationPage> {
 
   /// 营业执照
   Widget businessLicenseView() {
+    var statusStr = "";
+    if (_promoteController.certification.licenseCertification != null &&
+        _promoteController.certification.licenseCertification!.status != null) {
+      final status =
+          _promoteController.certification.licenseCertification!.status;
+      if (status == 0) {
+        statusStr = '点击查看拒绝理由';
+      } else if (status == 1) {
+        statusStr = '审核中';
+      }
+    }
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 16,
@@ -185,11 +196,22 @@ class _CertificationPageState extends State<CertificationPage> {
               const SizedBox(
                 width: 8,
               ),
-              // const Icon(
-              //   Icons.help_outline,
-              //   size: 20,
-              // ),
-              // Text("审核中"),
+              if (statusStr.isNotEmpty)
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.help_outline,
+                      size: 20,
+                      color: Colors.red,
+                    ),
+                    Text(
+                      statusStr,
+                      style: const TextStyle(
+                        color: Colors.red,
+                      ),
+                    ),
+                  ],
+                ),
               const SizedBox(
                 width: 12,
               ),
