@@ -93,21 +93,24 @@ class RealNameACPage extends GetView<dynamic> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    if ((model is PersonalAcEntity) && (model as PersonalAcEntity) != null) {
+    if (model != null && (model is PersonalAcEntity) && (model as PersonalAcEntity) != null) {
       _realNameACController.imageUrlZ("https://img1.baidu.com/it/u=4233525975,1489151226&fm=26&fmt=auto");
       _realNameACController.imageUrlF("https://img1.baidu.com/it/u=2400892058,1494982090&fm=26&fmt=auto");
       _realNameACController
-          .name((model as PersonalAcEntity).name.toString());
+          .name((model as PersonalAcEntity).name != null?(model as PersonalAcEntity).name.toString():"");
 
       _realNameACController
-          .cardNumber((model as PersonalAcEntity).url.toString());
+          .cardNumber((model as PersonalAcEntity).url != null ? (model as PersonalAcEntity).url.toString():"");
 
-      ///时间戳转时间
-      DateTime createTime = DateTime.fromMillisecondsSinceEpoch(int.parse((model as PersonalAcEntity).operatorTime.toString()));
-      ///该操作调用库转为12时制时间；2020-03-09 12:55:50.000
-      String time = createTime.toLocal().toString().substring(0, 10);
-      _realNameACController
-          .cardOperatorTime(time);
+      if ((model as PersonalAcEntity).operatorTime != null) {
+        ///时间戳转时间
+        DateTime createTime = DateTime.fromMillisecondsSinceEpoch(int.parse((model as PersonalAcEntity).operatorTime.toString()));
+        ///该操作调用库转为12时制时间；2020-03-09 12:55:50.000
+        String time = createTime.toLocal().toString().substring(0, 10);
+        _realNameACController
+            .cardOperatorTime(time);
+      }
+
 
 
     }
@@ -190,7 +193,9 @@ class RealNameACPage extends GetView<dynamic> {
                                         print(_realNameACController.cardNumber.value);
                                         print(_realNameACController.cardOperatorTime.value);
 
-                                        _realNameACController.realNameAcAction(name: _realNameACController.name.value,url:_realNameACController.cardNumber.value ,urls:_realNameACController.imageUrlF.value ,validST:_realNameACController.cardOperatorTime.value );
+                                        _realNameACController.realNameAcAction(name: _realNameACController.name.value,url:_realNameACController.cardNumber.value ,urls:"_realNameACController.imageF.toString()" ,validST:_realNameACController.cardOperatorTime.value,block: (dynamic v) {
+                                          Navigator.pop(context, "我是返回值");
+                                        } );
                                       },
                                           // Navigator.pop(context, "我是返回值"),
 
@@ -394,7 +399,6 @@ class RealNameACPage extends GetView<dynamic> {
   }
 
   Widget sfz(BuildContext context, String title, int index) {
-    String i = (model as PersonalAcEntity).urls[0].toString();
     return GestureDetector(
       onTap: () => selsetImage(context, index),
       child: Container(
