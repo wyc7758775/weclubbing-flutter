@@ -93,7 +93,7 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
         ),
       ),
       clipBehavior: Clip.hardEdge,
-      child: item?.headimg != null
+      child: item.headimg != null
           ? DSImage.network(
               item.headimg ?? '',
               width: 48,
@@ -132,10 +132,10 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
   }
 
   void _handlePress(GetImGroupsListEntityData item, int index) {
-    if (item?.id != null && item!.id != '') {
+    if (item.id != null) {
       print(item.name);
       Get.toNamed<void>(IMPageKeys.imChatDetail,
-          arguments: IMChatDetailPageProps(id: item!.id!));
+          arguments: IMChatDetailPageProps(id: item.id!));
     }
   }
 }
