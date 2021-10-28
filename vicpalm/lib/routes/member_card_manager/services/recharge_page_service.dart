@@ -70,30 +70,30 @@ merchantCode: merchantCode,couponCode: couponCode,
     }
 
 
-    /// 银行卡列表
-    Future<ApiClientResult<List<BankEntity>>>getBankerCardListService() async {
-    try {
-    final _result = await _rechargePageRepository.bankerCardListRepository(
+    // /// 银行卡列表
+    // Future<ApiClientResult<List<BankEntity>>>getBankerCardListService() async {
+    // try {
+    // final _result = await _rechargePageRepository.bankerCardListRepository(
+    //
+    // );
+    // if (_result.isDataValid) {
+    // return _result;
+    // }
+    // } catch (error, stackTrace) {
+    // Logger().debug(
+    // '',
+    // error: error,
+    // stackTrace: stackTrace,
+    // );
+    // }
+    // return ApiClientResult<List<BankEntity>>();
+    // }
 
-    );
-    if (_result.isDataValid) {
-    return _result;
-    }
-    } catch (error, stackTrace) {
-    Logger().debug(
-    '',
-    error: error,
-    stackTrace: stackTrace,
-    );
-    }
-    return ApiClientResult<List<BankEntity>>();
-    }
-
-  Future<List<BankEntity>> getCustomerAddressList() async {
+  Future<List<BankEntity>> getBankerCardListService() async {
     final List<BankEntity> addressList = [];
     try {
       final _result = await ApiClient()
-          .getResult<List<BankEntity>>(path: "AddressApi.addressList");
+          .getResult<List<BankEntity>>(path: "/remote/bankcard/list");
       addressList.addAll(_result.data ?? []);
     } catch (e) {
       e.printError();

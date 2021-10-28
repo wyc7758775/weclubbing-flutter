@@ -501,7 +501,7 @@ mixin PromoteService {
   /// * [items] 类型: String, 必填, 修改字段 /idCard/license/licenseAndBank
   /// * [licenseAndBank] 类型: String, 必填, 营业执照与对公银行卡
   /// * [loading] 类型: bool, 选填, 是否显示loading
-  Future<ApiClientResult?> certSave({
+  Future<ApiClientResult<Map<String, dynamic>>?> certSave({
     required String items,
     required String licenseAndBank,
     bool? loading,
@@ -532,7 +532,7 @@ mixin PromoteService {
     // return _result;
 
     try {
-      final _result = await ApiClient().postResult<ApiClientResult>(
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
         path: PromoteApi.certSave,
         showLoading: loading ?? false,
         query: <String, String>{

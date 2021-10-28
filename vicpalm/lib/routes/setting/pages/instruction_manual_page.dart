@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/authentication_center_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/instruction_manual_bindings.dart';
@@ -5,12 +7,15 @@ import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/authentication_center_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/instruction_manual_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/instruction_manual_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -49,6 +54,7 @@ class InstructionManualPage extends GetView<dynamic> {
     } else if (index == 1) {
       Get.toNamed<dynamic>(SettingPageKeys.aboutUs);
     } else {
+
       Get.toNamed<dynamic>(SettingPageKeys.accountCancel);
     }
   }

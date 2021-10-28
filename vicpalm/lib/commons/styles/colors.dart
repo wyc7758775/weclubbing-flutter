@@ -31,15 +31,15 @@ class DSColors {
 
   ///
   static Color get black3 =>
-      !isDark() ? const Color(0xff333333) : const Color(0xffdddddd);
+      !isDark() ? const Color(0xff27292B) : const Color(0xffD8B6B4);
 
   ///
   static Color get black6 =>
-      !isDark() ? const Color(0xff666666) : const Color(0xffbbbbbb);
+      !isDark() ? const Color(0xff858C96) : const Color(0xff7A7479);
 
   ///
   static Color get black9 =>
-      !isDark() ? const Color(0xff999999) : const Color(0xff888888);
+      !isDark() ? const Color(0xffABB1B8) : const Color(0xff655E57);
 
   ///
   static Color get black12 =>
@@ -177,4 +177,9 @@ class DSColors {
   ///页面背景颜色(灰色)
   static Color get page_bg_color =>
       !isDark() ? const Color(0xFFf8f8f8) : const Color(0xFFf8f8f8);
+
+  /// create by 韦斌 on 2021/10/27 17:34
+  /// 说明: 下划线颜色
+  static Color get borderColor =>
+      !isDark() ? const Color(0xFFF1F2F5) : const Color(0xFFF1F2F5);
 }

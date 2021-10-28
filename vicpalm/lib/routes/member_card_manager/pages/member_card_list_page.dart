@@ -79,9 +79,9 @@ class MemberCardListPage extends GetView<dynamic>
               ),
               actions: [
                 Container(
-                    padding: EdgeInsets.only(right: 12, top: 10, bottom: 8),
+                    padding: EdgeInsets.only(right: 12, top: 15, bottom: 4),
                     width: MediaQuery.of(context).size.width - 140,
-
+height: 30,
                     // color:Colors.red ,
                     child: Container(
                       height: 24,
@@ -111,8 +111,10 @@ class MemberCardListPage extends GetView<dynamic>
                         },
                         // key: tfKey ,
                         // maxLength:12,
+                        textAlignVertical: TextAlignVertical.center,
                         decoration: const InputDecoration(
                             hintText: "搜索公司名寻找会员卡",
+                            counterText: "",
                             // border: OutlineInputBorder(
                             //     borderRadius:
                             //         BorderRadius.circular(5.0),
