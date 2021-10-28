@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
-import 'package:connectivity/connectivity.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_aliplayer/flutter_aliplayer.dart';
@@ -229,7 +229,7 @@ class AliPlayerController extends ChangeNotifier {
     // 加载状态
     aliPlayer.setOnLoadingStatusListener(
       onLoadingBegin: (playerId) => _checkPlayerIdAndCall(playerId, () {
-        debugPrint('onLoadingBegin: $playerId');
+        debugPrint('aliPlayerController onLoadingBegin: $playerId');
         if (_hasError && _errorType == _AliPlayerErrorType.loadFail) {
           _clearError();
         }
@@ -238,12 +238,13 @@ class AliPlayerController extends ChangeNotifier {
       }),
       onLoadingProgress: (percent, netSpeed, playerId) =>
           _checkPlayerIdAndCall(playerId, () {
-        debugPrint('onLoadingProgress: $percent-$netSpeed-$playerId');
+        debugPrint(
+            'aliPlayerController onLoadingProgress: $percent-$netSpeed-$playerId');
         _isBuffering = true;
         notifyListeners();
       }),
       onLoadingEnd: (playerId) => _checkPlayerIdAndCall(playerId, () {
-        debugPrint('onLoadingEnd: $playerId');
+        debugPrint('aliPlayerController onLoadingEnd: $playerId');
         if (_hasError && _errorType == _AliPlayerErrorType.loadFail) {
           _clearError();
         }
@@ -254,7 +255,7 @@ class AliPlayerController extends ChangeNotifier {
     // 准备成功
     aliPlayer
         .setOnPrepared((playerId) => _checkPlayerIdAndCall(playerId, () async {
-              debugPrint('onPrepared: $playerId');
+              debugPrint('aliPlayerController onPrepared: $playerId');
               _clearError();
               _setPrepared();
               _getMediaInfo();
@@ -262,24 +263,25 @@ class AliPlayerController extends ChangeNotifier {
     // 首帧显示
     aliPlayer
         .setOnRenderingStart((playerId) => _checkPlayerIdAndCall(playerId, () {
-              debugPrint('onRenderingStart: $playerId');
+              debugPrint('aliPlayerController onRenderingStart: $playerId');
             }));
     // 视频宽高变化
     aliPlayer.setOnVideoSizeChanged(
         (width, height, playerId) => _checkPlayerIdAndCall(playerId, () {
-              debugPrint('onVideoSizeChanged: $width-$height-$playerId');
+              debugPrint(
+                  'aliPlayerController onVideoSizeChanged: $width-$height-$playerId');
             }));
     // 拖动完成
     aliPlayer
         .setOnSeekComplete((playerId) => _checkPlayerIdAndCall(playerId, () {
-              debugPrint('onSeekComplete: $playerId');
+              debugPrint('aliPlayerController onSeekComplete: $playerId');
               _isSeekCompleted = true;
               notifyListeners();
             }));
     // 播放器状态变化
     aliPlayer.setOnStateChanged((newState, playerId) =>
         _checkPlayerIdAndCall(playerId, () {
-          debugPrint('onStateChanged: $newState-$playerId');
+          debugPrint('aliPlayerController onStateChanged: $newState-$playerId');
           bool _shouldUpdate = false;
           // 播放状态
           final _playing = newState == FlutterAvpdef.AVPStatus_AVPStatusStarted;
@@ -311,7 +313,7 @@ class AliPlayerController extends ChangeNotifier {
     // 播放器事件信息回调，包括 buffer、当前播放进度 等等信息，根据 infoCode 来判断，对应 FlutterAvpdef.infoCode
     aliPlayer.setOnInfo((infoCode, extraValue, extraMsg, playerId) =>
         _checkPlayerIdAndCall(playerId, () {
-          // debugPrint('onInfo: $infoCode-$extraValue-$extraMsg-$playerId');
+          // debugPrint('aliPlayerController onInfo: $infoCode-$extraValue-$extraMsg-$playerId');
           bool _shouldUpdate = false;
           // 设置缓存位置
           if (infoCode == FlutterAvpdef.BUFFEREDPOSITION) {
@@ -335,65 +337,69 @@ class AliPlayerController extends ChangeNotifier {
         }));
     // 播放完成
     aliPlayer.setOnCompletion((playerId) => _checkPlayerIdAndCall(playerId, () {
-          debugPrint('onCompletion: $playerId');
+          debugPrint('aliPlayerController onCompletion: $playerId');
           _isPlayCompleted = true;
           notifyListeners();
         }));
     // 流准备完成
     aliPlayer.setOnTrackReady((playerId) => _checkPlayerIdAndCall(playerId, () {
-          debugPrint('onTrackReady: $playerId');
+          debugPrint('aliPlayerController onTrackReady: $playerId');
           _getMediaInfo();
         }));
     // 错误结果
     aliPlayer.setOnError((errorCode, errorExtra, errorMsg, playerId) =>
         _checkPlayerIdAndCall(playerId, () {
-          debugPrint('onError: $errorCode-$errorExtra-$errorMsg-$playerId');
+          debugPrint(
+              'aliPlayerController onError: $errorCode-$errorExtra-$errorMsg-$playerId');
           pause();
           _setError(_AliPlayerErrorType.loadFail);
         }));
     // 截图结果
     aliPlayer
         .setOnSnapShot((path, playerId) => _checkPlayerIdAndCall(playerId, () {
-              debugPrint('onSnapShot: $path-$playerId');
+              debugPrint('aliPlayerController onSnapShot: $path-$playerId');
             }));
     // 流切换变化
-    aliPlayer.setOnTrackChanged(
-        (dynamic value, playerId) => _checkPlayerIdAndCall(playerId, () {
-              debugPrint('onTrackChanged: $value-$playerId');
-            }));
+    aliPlayer.setOnTrackChanged((dynamic value, playerId) =>
+        _checkPlayerIdAndCall(playerId, () {
+          debugPrint('aliPlayerController onTrackChanged: $value-$playerId');
+        }));
     aliPlayer.setOnThumbnailPreparedListener(
       onThumbnailPreparedSuccess: (playerId) =>
           _checkPlayerIdAndCall(playerId, () {
-        debugPrint('onThumbnailPreparedSuccess: $playerId');
+        debugPrint('aliPlayerController onThumbnailPreparedSuccess: $playerId');
       }),
       onThumbnailPreparedFail: (playerId) =>
           _checkPlayerIdAndCall(playerId, () {
-        debugPrint('onThumbnailPreparedFail: $playerId');
+        debugPrint('aliPlayerController onThumbnailPreparedFail: $playerId');
       }),
     );
     // 缩略图
     aliPlayer.setOnThumbnailGetListener(
       onThumbnailGetSuccess: (bitmap, range, playerId) =>
           _checkPlayerIdAndCall(playerId, () {
-        debugPrint('onThumbnailGetSuccess: $bitmap-$range-$playerId');
+        debugPrint(
+            'aliPlayerController onThumbnailGetSuccess: $bitmap-$range-$playerId');
       }),
       onThumbnailGetFail: (playerId) => _checkPlayerIdAndCall(playerId, () {
-        debugPrint('onThumbnailGetFail: $playerId');
+        debugPrint('aliPlayerController onThumbnailGetFail: $playerId');
       }),
     );
     // 外挂字幕
     aliPlayer.setOnSubtitleExtAdded(
         (trackIndex, url, playerId) => _checkPlayerIdAndCall(playerId, () {
-              debugPrint('onSubtitleExtAdded: $trackIndex-$url-$playerId');
+              debugPrint(
+                  'aliPlayerController onSubtitleExtAdded: $trackIndex-$url-$playerId');
             }));
     aliPlayer.setOnSubtitleHide((trackIndex, subtitleID, playerId) =>
         _checkPlayerIdAndCall(playerId, () {
-          debugPrint('onSubtitleHide: $trackIndex-$subtitleID-$playerId');
+          debugPrint(
+              'aliPlayerController onSubtitleHide: $trackIndex-$subtitleID-$playerId');
         }));
     aliPlayer.setOnSubtitleShow((trackIndex, subtitleID, subtitle, playerId) =>
         _checkPlayerIdAndCall(playerId, () {
           debugPrint(
-              'onSubtitleShow: $trackIndex-$subtitleID-$subtitle-$playerId');
+              'aliPlayerController onSubtitleShow: $trackIndex-$subtitleID-$subtitle-$playerId');
         }));
   }
 
@@ -450,7 +456,7 @@ class AliPlayerController extends ChangeNotifier {
   Future<void> _getMediaInfo() async {
     try {
       final dynamic _info = await aliPlayer.getMediaInfo();
-      debugPrint('getMediaInfo: $_info');
+      debugPrint('aliPlayerController getMediaInfo: $_info');
       if (_info != null) {
         mediaInfo =
             AVPMediaInfo.fromJson((_info as Map).cast<String, dynamic>());
@@ -560,8 +566,10 @@ class AliPlayerController extends ChangeNotifier {
       return;
     }
     try {
-      // 设置播放链接
-      await aliPlayer.setUrl(url);
+      if (aliPlayer is! FlutterAliListPlayer) {
+        // 设置播放链接
+        await aliPlayer.setUrl(url);
+      }
       // 设置自动播放
       if (autoPlay &&
           (connected == ConnectivityResult.wifi ||
