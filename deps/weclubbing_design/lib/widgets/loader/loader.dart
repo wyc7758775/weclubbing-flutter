@@ -60,6 +60,7 @@ class DSLoader extends StatefulWidget {
     this.controller,
     this.request,
     this.initialEvent,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -67,9 +68,8 @@ class DSLoader extends StatefulWidget {
     this.emptyWidget,
     required this.builder,
     // this.eventBuilder,
-  })
-      :
-  // assert(builder != null || eventBuilder != null),
+  })  :
+        // assert(builder != null || eventBuilder != null),
         isRefresher = false,
         refreshController = null,
         scrollController = null,
@@ -102,6 +102,7 @@ class DSLoader extends StatefulWidget {
     this.controller,
     this.request,
     this.initialEvent,
+    this.enableCheckConnect = true,
     this.autoRequestWhenReconnect = true,
     this.loadingWidget,
     this.offlineWidget,
@@ -127,7 +128,7 @@ class DSLoader extends StatefulWidget {
     this.bottomBouncing = true,
     this.canRefreshWhenNotDone = false,
   }) :
-  // assert(builder != null || eventBuilder != null),
+        // assert(builder != null || eventBuilder != null),
         super(key: key);
 
   /// 控制器
@@ -138,6 +139,9 @@ class DSLoader extends StatefulWidget {
 
   /// 初始事件
   final DSLoaderEvent? initialEvent;
+
+  /// 是否检查网络
+  final bool enableCheckConnect;
 
   /// 网络恢复时，自动请求
   final bool autoRequestWhenReconnect;
@@ -231,6 +235,9 @@ class _DSLoaderState extends State<DSLoader> {
   @override
   void initState() {
     super.initState();
+    _lastEvent = widget.enableCheckConnect
+        ? (widget.initialEvent ?? const DSLoaderEvent.initState())
+        : const DSLoaderEvent.done();
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       _initState();
     });
@@ -256,18 +263,16 @@ class _DSLoaderState extends State<DSLoader> {
   Widget build(BuildContext context) {
     return StreamBuilder<DSLoaderEvent>(
       stream: _controller?.streamEvent,
-      initialData: widget.initialEvent ?? const DSLoaderEvent.initState(),
+      initialData: _lastEvent,
       builder: (context, snapshot) {
-        _lastEvent = snapshot.data ??
-            widget.initialEvent ??
-            const DSLoaderEvent.initState();
+        _lastEvent = snapshot.data!;
         // if (widget.eventBuilder != null) {
         //   return widget.eventBuilder!(
         //     context,
         //     snapshot.hasData ? snapshot.data! : const DSLoaderEvent.error(),
         //   );
         // }
-        final _data = snapshot.data ?? _lastEvent;
+        final _data = _lastEvent;
         late Widget _widget;
         bool _done = false;
         switch (_data.state) {
@@ -347,31 +352,36 @@ class _DSLoaderState extends State<DSLoader> {
       return;
     }
     _controller ??= widget.controller ?? DSLoaderController();
-    await _controller?.loading();
-    ConnectivityResult? _result;
-    try {
-      _result = await _connectivity.checkConnectivity();
-    } catch (e) {
-      debugPrint('checkConnectivity error: $e');
-    }
-    _connectivityResult = _result ?? ConnectivityResult.none;
-    if (!_isConnectivity) {
-      await _controller?.offline();
+    if (widget.enableCheckConnect && _lastEvent != const DSLoaderEvent.done()) {
+      await _controller?.loading();
+      setState(() {});
+      ConnectivityResult? _result;
+      try {
+        _result = await _connectivity.checkConnectivity();
+      } catch (e) {
+        debugPrint('checkConnectivity error: $e');
+      }
+      _connectivityResult = _result ?? ConnectivityResult.none;
+      if (!_isConnectivity) {
+        await _controller?.offline();
+      } else {
+        await _request();
+      }
+      _connectivitySubscription ??=
+          _connectivity.onConnectivityChanged.listen((result) async {
+        // 离线时，重新联网自动加载
+        final _shouldReset = widget.autoRequestWhenReconnect &&
+            !_isConnectivity &&
+            _isInitState &&
+            _lastEvent.state == DSLoaderState.offline;
+        _connectivityResult = result;
+        if (_shouldReset) {
+          _reset();
+        }
+      });
     } else {
       await _request();
     }
-    _connectivitySubscription ??=
-        _connectivity.onConnectivityChanged.listen((result) async {
-          // 离线时，重新联网自动加载
-          final _shouldReset = widget.autoRequestWhenReconnect &&
-              !_isConnectivity &&
-              _isInitState &&
-              _lastEvent.state == DSLoaderState.offline;
-          _connectivityResult = result;
-          if (_shouldReset) {
-            _reset();
-          }
-        });
   }
 
   Future<void> _request() async {
@@ -381,10 +391,17 @@ class _DSLoaderState extends State<DSLoader> {
       await _controller?.done();
       return;
     }
-    final _event = await widget.request!();
+    DSLoaderEvent? _event;
+    try {
+      _event = await widget.request!();
+    } catch (_) {}
+    if (_event == null) {
+      _controller?.setEvent(event: const DSLoaderEvent.error(message: '请求错误'));
+      return;
+    }
     if (widget.isRefresher && _isRefreshing) {
       Future<void>.delayed(const Duration(milliseconds: 1250)).then((_) {
-        _controller?.setEvent(event: _event);
+        _controller?.setEvent(event: _event!);
       });
     } else {
       await _controller?.setEvent(event: _event);
@@ -398,6 +415,7 @@ class _DSLoaderState extends State<DSLoader> {
   }
 
   Future<void> _reset() async {
+    _lastEvent = const DSLoaderEvent.initState();
     _isInitState = false;
     await _initState();
     _isInitState = true;

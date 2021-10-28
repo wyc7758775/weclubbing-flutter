@@ -168,6 +168,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
               physics: physics,
               refreshable: false,
               firstRefresh: false,
+              enableCheckConnect: false,
               requestNetworkData: _controller.getVideoPlazaListByPageIndex,
               itemBuilder: _buildItem,
             ),
