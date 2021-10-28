@@ -128,9 +128,16 @@ mixin UserService {
     try {
       // final _result = await _userRepository.getMyCollection(
       //     type, keyword, pageIndex.toString(), pageLimit);
-      var parme = <String, dynamic>{};
+      var parameters = <String, dynamic>{
+        'type': type,
+        'keyword': keyword,
+        'pageIndex': pageIndex,
+        'pageLimit': pageLimit
+      };
+      parameters.removeWhere((key, dynamic value) => value == null);
       final _result = await ApiClient().getResult<MyCollectionResponseEntity>(
-          path: ApiProfit.userCollect, query: parme);
+          path: ApiProfit.userCollect, query: parameters);
+      _result.result && _result.data != null ? entity = _result.data! : null;
     } catch (e) {
       e.printError();
     }
