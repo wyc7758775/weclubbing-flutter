@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -29,10 +28,19 @@ class _BankCardListState extends State<BankCardList> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration.zero, () {
-      controller.getBankCard();
-    });
+    // Future.delayed(Duration.zero, () {
+    //   controller.getBankCard();
+    // });
   }
+
+  /*
+  /// 刷新
+  Future<bool> refresh() async {
+    await controller.getBankCard();
+    return true;
+  }
+
+   */
 
   @override
   Widget build(BuildContext context) {
@@ -41,105 +49,175 @@ class _BankCardListState extends State<BankCardList> {
         body: SafeArea(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-            child: Obx(() {
-              return EasyRefresh(
-                onRefresh: refresh,
-                child: ListView.builder(
-                  itemCount: controller.dataList.length + 1,
-                  itemBuilder: (BuildContext context, int index) {
-                    if (index != controller.dataList.length) {
-                      return DSTouchable(
-                        onPress: () {
-                          toCardDetails(index);
-                        },
-                        child: BankCardItem(
-                          item: controller.dataList[index],
-                        ),
-                      );
-                    } else {
-                      return DSTouchable(
-                        onPress: toAddBankCard,
-                        child: Container(
-                          height: 60,
-                          margin: const EdgeInsets.only(top: 10),
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          decoration: BoxDecoration(
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(12)),
-                              color: DSColors.white),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: DSColors.white,
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(10)),
-                                  border: Border.all(color: DSColors.color_EE),
-                                ),
-                                child: Center(
-                                  child: Icon(
-                                    Icons.add,
-                                    size: 25,
-                                    color: DSColors.primaryColor,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 12,
-                              ),
-                              Row(
-                                children: [
-                                  DSText(
-                                    data: "添加银行卡",
-                                    style: TextStyle(
-                                        color: DSColors.black3, fontSize: 14),
-                                  ),
-                                  const SizedBox(
-                                    width: 12,
-                                  ),
-                                  DSText(
-                                    data: "个人储蓄",
-                                    style: TextStyle(
-                                        fontSize: 12, color: DSColors.black9),
-                                  ),
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      );
-                    }
-                  },
-                ),
-              );
-            }),
+            child: getBankCardList(),
           ),
         ));
   }
+
+  Widget getBankCardList() {
+    return DSList<BankcardEntity>.list(
+      listController: controller.listController,
+      requestNetworkData: controller.getBankCardData,
+      itemBuilder: (BankcardEntity item, int index) {
+        if (index != controller.dataList.length) {
+          return DSTouchable(
+            onPress: () {
+              toCardDetails(index);
+            },
+            child: BankCardItem(
+              item: controller.dataList[index],
+            ),
+          );
+        } else {
+          return DSTouchable(
+            onPress: toAddBankCard,
+            child: Container(
+              height: 60,
+              margin: const EdgeInsets.only(top: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(12)),
+                  color: DSColors.white),
+              child: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: DSColors.white,
+                      borderRadius: const BorderRadius.all(Radius.circular(10)),
+                      border: Border.all(color: DSColors.color_EE),
+                    ),
+                    child: Center(
+                      child: Icon(
+                        Icons.add,
+                        size: 25,
+                        color: DSColors.primaryColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 12,
+                  ),
+                  Row(
+                    children: [
+                      DSText(
+                        data: "添加银行卡",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                      const SizedBox(
+                        width: 12,
+                      ),
+                      DSText(
+                        data: "个人储蓄",
+                        style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          );
+        }
+      },
+    );
+  }
+
+  /*
+  Widget getBankCardList(){
+    return Obx(() {
+      return EasyRefresh(
+        onRefresh: refresh,
+        child: ListView.builder(
+          itemCount: controller.dataList.length + 1,
+          itemBuilder: (BuildContext context, int index) {
+            if (index != controller.dataList.length) {
+              return DSTouchable(
+                onPress: () {
+                  toCardDetails(index);
+                },
+                child: BankCardItem(
+                  item: controller.dataList[index],
+                ),
+              );
+            } else {
+              return DSTouchable(
+                onPress: toAddBankCard,
+                child: Container(
+                  height: 60,
+                  margin: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                      borderRadius:
+                      const BorderRadius.all(Radius.circular(12)),
+                      color: DSColors.white),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: DSColors.white,
+                          borderRadius: const BorderRadius.all(
+                              Radius.circular(10)),
+                          border: Border.all(color: DSColors.color_EE),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.add,
+                            size: 25,
+                            color: DSColors.primaryColor,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 12,
+                      ),
+                      Row(
+                        children: [
+                          DSText(
+                            data: "添加银行卡",
+                            style: TextStyle(
+                                color: DSColors.black3, fontSize: 14),
+                          ),
+                          const SizedBox(
+                            width: 12,
+                          ),
+                          DSText(
+                            data: "个人储蓄",
+                            style: TextStyle(
+                                fontSize: 12, color: DSColors.black9),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              );
+            }
+          },
+        ),
+      );
+    });
+  }
+
+   */
 
   /// 跳转详情
   void toCardDetails(int index) {
     controller.bankCard = controller.dataList[index];
     Get.toNamed<dynamic>(UserPageKeys.bankCardDetails)!.then((dynamic value) {
       if (value != null) {
-        refresh();
+        controller.listController.callRefresh();
       }
     });
-  }
-
-  /// 刷新
-  Future<bool> refresh() async {
-    await controller.getBankCard();
-    return true;
   }
 
   /// 跳转新增卡
   void toAddBankCard() {
     Get.toNamed<dynamic>(UserPageKeys.editBankCard)!.then((dynamic value) {
       if (value != null) {
-        refresh();
+        controller.listController.callRefresh();
       }
     });
   }

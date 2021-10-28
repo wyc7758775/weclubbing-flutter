@@ -20,8 +20,7 @@ class IMChatSetPage extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const DSNavBar(
-        titleText: '设置',
-        showLeading: false,
+        titleText: '群聊信息',
       ),
       body: _getContent(context),
     );
@@ -30,46 +29,39 @@ class IMChatSetPage extends GetView<dynamic> {
   Widget _getContent(BuildContext context) {
     return Container(
       width: 375,
-      decoration: BoxDecoration(
-        color: DSColors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: DSColors.black,
-        ),
-      ),
       child: Column(
         children: [
-          const SizedBox(
-            width: 60,
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  // Container(
+                  //   width: MediaQuery.of(context).size.width,
+                  //   height: 1,
+                  //   color: DSColors.color_E5,
+                  // ),
+                  SizedBox(
+                    height: 905,
+                    child: Row(
+                      children: [
+                        DSImage.asset(
+                          "assets/images/wallet/cardPay.png",
+                          width: 20,
+                        ),
+                        const Text("改改改改"),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: EdgeInsets.only(left: 8),
+                    child: Column(
+                      children: [],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-          // Container(
-          //   height: 50,
-          //   color: DSColors.white,
-          //   child: Row(
-          //     children: [
-          //       const SizedBox(
-          //         width: 10,
-          //       ),
-          //       DSText(
-          //         data: '设置为默认地址',
-          //         style: TextStyle(color: DSColors.black, fontSize: 14),
-          //       ),
-          //       Expanded(child: Container()),
-          //       Obx(
-          //         () => DSSwitch(
-          //           onChange: ({required bool value}) {
-          //             // _editAddressController.changeDefault(value);
-          //           },
-          //           value: true,
-          //           // value: _editAddressController.switchValues,
-          //         ),
-          //       ),
-          //       const SizedBox(
-          //         width: 10,
-          //       ),
-          //     ],
-          //   ),
-          // ),
         ],
       ),
     );
