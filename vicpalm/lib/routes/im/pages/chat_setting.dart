@@ -42,84 +42,34 @@ class IMChatSetPage extends GetView<dynamic> {
           const SizedBox(
             width: 60,
           ),
-          Container(
-            width: 375,
-            height: 80,
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: DSColors.black,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                DSText(
-                  data: '嘻嘻嘻嘻嘻哈哈哈',
-                  style: TextStyle(color: DSColors.black, fontSize: 14),
-                  textAlign: TextAlign.left,
-                ),
-                DSText(
-                  data: '嘻嘻嘻嘻嘻哈哈哈',
-                  style: TextStyle(color: DSColors.black, fontSize: 14),
-                  textAlign: TextAlign.left,
-                ),
-              ],
-            ),
-          ),
-          Container(
-            width: 375,
-            height: 150,
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: DSColors.black,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Row(
-                  children: [
-                    Image.asset(
-                      'assets/images/ic_launcher_ios.jpg',
-                      width: 38,
-                      height: 38,
-                    ),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        DSText(
-                          data: '嘻嘻嘻嘻嘻哈哈哈',
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                          textAlign: TextAlign.left,
-                        ),
-                        DSText(
-                          data: '嘻嘻嘻嘻嘻哈哈哈',
-                          style: TextStyle(color: DSColors.black, fontSize: 14),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                    Expanded(child: Container()),
-                    Image.asset(
-                      'assets/images/ic_launcher_ios.jpg',
-                      width: 38,
-                      height: 38,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+          // Container(
+          //   height: 50,
+          //   color: DSColors.white,
+          //   child: Row(
+          //     children: [
+          //       const SizedBox(
+          //         width: 10,
+          //       ),
+          //       DSText(
+          //         data: '设置为默认地址',
+          //         style: TextStyle(color: DSColors.black, fontSize: 14),
+          //       ),
+          //       Expanded(child: Container()),
+          //       Obx(
+          //         () => DSSwitch(
+          //           onChange: ({required bool value}) {
+          //             // _editAddressController.changeDefault(value);
+          //           },
+          //           value: true,
+          //           // value: _editAddressController.switchValues,
+          //         ),
+          //       ),
+          //       const SizedBox(
+          //         width: 10,
+          //       ),
+          //     ],
+          //   ),
+          // ),
         ],
       ),
     );

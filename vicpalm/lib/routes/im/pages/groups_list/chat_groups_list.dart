@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/bindings/groupList_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_groupslist_controller.dart';
@@ -9,6 +10,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+import '../chat_detail.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/groupList_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
@@ -30,116 +33,115 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
     // _userInfoController.sad();
 
     _grouosListController;
-    _grouosListController.phoneAcAction();
+    // _grouosListController.requestImGroupsListArr();
 
     return Scaffold(
       appBar: const DSNavBar(
         titleText: '群组',
-        showLeading: false,
       ),
       body: _getContent(context),
     );
   }
 
   Widget _getContent(BuildContext context) {
-    return Container(
-      child: Column(
-        children: [
-          Expanded(
-            child: DSList<GetImGroupsListEntityData>.list(
-              // listController: controller.listController,
-              // scrollController: controller.scrollController,
-              // reverse: false,
-              // refreshable: false,
-              // cacheable: false,
-              frameRenderingPlaceholderBuilder: _placeholderBuilder,
-              itemBuilder: _itemBuilder,
-              requestNetworkData: _grouosListController.requestMessages,
-            ),
+    return Column(
+      children: [
+        Expanded(
+          child: DSList<GetImGroupsListEntityData>.list(
+            // listController: controller.listController,
+            // scrollController: controller.scrollController,
+            // reverse: false,
+            refreshable: true,
+            // cacheable: false,
+            frameRenderingPlaceholderBuilder: _placeholderBuilder,
+            itemBuilder: _itemBuilder,
+            requestNetworkData: _grouosListController.requestMessages,
           ),
-          // const IMChatSendWidget(),
-        ],
-      ),
+        ),
+        // const IMChatSendWidget(),
+      ],
     );
   }
-
-  // Widget _getContent(BuildContext context) {
-  //   return Container(
-  //     child: _itemBuilder(1),
-  //   );
-  // }
 
   Widget _placeholderBuilder(GetImGroupsListEntityData? item, int index) {
     return const SizedBox.shrink();
   }
 
   Widget _itemBuilder(GetImGroupsListEntityData? item, int index) {
-    return FrameSeparateWidget(
-      placeHolder: Container(
-        decoration: BoxDecoration(
-            color: DSColors.lightBlue50,
-            borderRadius: BorderRadius.circular(16)),
-        height: 226,
+    // return DSCell(
+    //   leftIconWidget: _imageLeft(item!),
+    //   titleWidget: _titleContent(item!),
+    //   onPress: () => _handlePress(item, index),
+    // );
+
+    return Column(
+      children: <Widget>[
+        DSCell(
+          leftIconWidget: _imageLeft(item!),
+          titleWidget: _titleContent(item!),
+          onPress: () => _handlePress(item, index),
+        ),
+        Row(children: const <Widget>[
+          Divider(height: 1),
+        ]),
+      ],
+    );
+  }
+
+  Widget _imageLeft(GetImGroupsListEntityData item) {
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: CustomTheme.gray_3,
+        borderRadius: BorderRadius.circular(
+          CustomTheme.borderWidthBase * 4,
+        ),
       ),
-      child: Container(
-        width: 375,
-        height: 150,
-        decoration: BoxDecoration(
-          color: DSColors.white,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: DSColors.black,
+      clipBehavior: Clip.hardEdge,
+      child: item?.headimg != null
+          ? DSImage.network(
+              item!.headimg!,
+              width: 48,
+              height: 48,
+            )
+          : null,
+    );
+  }
+
+  Widget _titleContent(GetImGroupsListEntityData item) {
+    return Padding(
+      padding: const EdgeInsets.only(left: CustomTheme.space8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _getTitle(item),
+            ],
           ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Row(
-              children: [
-                Image.asset(
-                  'assets/images/ic_launcher_ios.jpg',
-                  width: 38,
-                  height: 38,
-                ),
-                const SizedBox(
-                  width: 12,
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Obx(() {
-                      return DSText(
-                        data: _grouosListController.str.value.toString(),
-                        style: TextStyle(color: DSColors.black, fontSize: 14),
-                        textAlign: TextAlign.left,
-                      );
-                    }),
-                    DSText(
-                      data: '嘻嘻嘻嘻嘻哈哈哈',
-                      style: TextStyle(color: DSColors.black, fontSize: 14),
-                      textAlign: TextAlign.left,
-                    ),
-                    DSButton(
-                      text: "一键发布",
-                      type: DSButtonType.primary,
-                      onPress: () {
-                        _grouosListController.str(2);
-                      },
-                    ),
-                  ],
-                ),
-                Image.asset(
-                  'assets/images/ic_launcher_ios.jpg',
-                  width: 38,
-                  height: 38,
-                ),
-              ],
-            ),
-          ],
-        ),
+        ],
       ),
     );
+  }
+
+  Widget _getTitle(GetImGroupsListEntityData item) {
+    return Expanded(
+      child: DSText(
+        type: DSTextType.title3,
+        softWrap: false,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        data: item!.name,
+      ),
+    );
+  }
+
+  void _handlePress(GetImGroupsListEntityData item, int index) {
+    if (item?.id != null && item!.id != '') {
+      print(item.name);
+      Get.toNamed<void>(IMPageKeys.imChatDetail,
+          arguments: IMChatDetailPageProps(id: item!.id!));
+    }
   }
 }
