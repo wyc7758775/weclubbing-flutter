@@ -36,7 +36,7 @@ class SettlementWithdrawal extends GetView<ProfitController> {
   final sum = UserPayAllSum().obs;
 
   /// 页码
-  int pageIndex = 1;
+  // int pageIndex = 1;
 
   /// 数据
   final dataList = <UnExamineInfoList>[].obs;
@@ -44,6 +44,7 @@ class SettlementWithdrawal extends GetView<ProfitController> {
   /// 传入页面
   final mode = Get.arguments.toString();
 
+  /*
   /// 刷新
   Future<bool> refresh() async {
     await getData(isRefresh: true);
@@ -71,14 +72,19 @@ class SettlementWithdrawal extends GetView<ProfitController> {
     });
   }
 
+   */
+
   @override
   Widget build(BuildContext context) {
+    /*
     if (this.context == null) {
       this.context = context;
       Future.delayed(Duration.zero, () {
         getData(isRefresh: true);
       });
     }
+
+     */
     return PageWidget(
         titleLabel: "结算提现",
         backgroundColor: DSColors.white,
@@ -95,6 +101,34 @@ class SettlementWithdrawal extends GetView<ProfitController> {
         body: Column(
           children: [
             Expanded(
+              child: DSList<UnExamineInfoList>.list(
+                requestNetworkData: (int page) async {
+                  if (page == 1) {
+                    dataList.clear();
+                    controller
+                        .getUserPayAllSumForSettlement(mode: mode)
+                        .then((value) {
+                      sum(value);
+                    });
+                  }
+
+                  final result = await controller.getSettlementByPage(
+                      pageIndex: page, type: mode);
+
+                  dataList.addAll(result.xList ?? []);
+
+                  return DSListRequestNetworkResult<UnExamineInfoList>(
+                    noMore: dataList.length >= (result.count ?? 0),
+                    data: dataList,
+                  );
+                },
+                itemBuilder: (UnExamineInfoList item, int index) {
+                  return SettlementItem(
+                    info: item,
+                  );
+                },
+              ),
+              /*
               child: Obx(() {
                 return EasyRefresh(
                   onLoad: getData,
@@ -110,6 +144,8 @@ class SettlementWithdrawal extends GetView<ProfitController> {
                   ),
                 );
               }),
+
+               */
             ),
             getSettlement(),
           ],
@@ -219,14 +255,14 @@ class SettlementItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String image = "";
-    if (info.picture.startsWith("http")) {
+    if (info.picture.toString().startsWith("http")) {
       image = info.picture.toString();
-    } else if (info.picture.contains("illustration")) {
+    } else if (info.picture.toString().contains("illustration")) {
       final images = Commons.getGoodsImg(info.picture);
       if (images.isNotEmpty) {
         image = images[0].toString();
       }
-    } else if (info.picture.startsWith("/")) {
+    } else if (info.picture.toString().startsWith("/")) {
       final count = Env().data.apiBaseUrl.lastIndexOf("/");
       final url = Env().data.apiBaseUrl.substring(0, count);
 
@@ -281,9 +317,9 @@ class SettlementItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     DSText(
-                      data:
-                          DateTime.fromMillisecondsSinceEpoch(info.createdTime)
-                              .format(format: "yyyy-MM-dd HH-mm-ss"),
+                      data: DateTime.fromMillisecondsSinceEpoch(
+                              info.createdTime ?? 0)
+                          .format(format: "yyyy-MM-dd HH-mm-ss"),
                       style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
                     DSText(

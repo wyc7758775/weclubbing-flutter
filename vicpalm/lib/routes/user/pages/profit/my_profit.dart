@@ -7,7 +7,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -94,17 +93,17 @@ class _MyProfitState extends State<MyProfit> {
       child: Column(
         children: [
           AspectRatio(
-            aspectRatio: 315 / 165,
+            aspectRatio: 315 / 155,
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
                 gradient: const LinearGradient(
                   begin: Alignment.bottomCenter,
                   end: Alignment.topCenter,
                   colors: [
-                    Color(0xff397bfc),
-                    Color(0xff40d0ff),
+                    Color(0xff2E6DFF),
+                    Color(0xff5ABDFF),
                   ],
                 ),
                 boxShadow: [
@@ -119,36 +118,41 @@ class _MyProfitState extends State<MyProfit> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    height: 30,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(
-                      border: Border(
-                          bottom: BorderSide(
-                              color: DSColors.white.withOpacity(0.5))),
-                    ),
-                    child: DSTouchable(
-                      onPress: toMoneyHelp,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: DSText(
-                              data: "可提现金额(元)",
-                              style: TextStyle(
-                                  color: DSColors.white, fontSize: 10),
+                  AspectRatio(
+                    aspectRatio: 315 / 40,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                            bottom: BorderSide(
+                                color: DSColors.white.withOpacity(0.5))),
+                      ),
+                      child: DSTouchable(
+                        onPress: toMoneyHelp,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: DSText(
+                                data: "可提现金额(元)",
+                                style: TextStyle(
+                                    color: DSColors.white, fontSize: 12),
+                              ),
                             ),
-                          ),
-                          Icon(
-                            Icons.help_outline,
-                            color: DSColors.white,
-                            size: 15,
-                          ),
-                          DSText(
-                            data: "金额问题",
-                            style:
-                                TextStyle(fontSize: 10, color: DSColors.white),
-                          )
-                        ],
+                            Icon(
+                              Icons.help_outline,
+                              color: DSColors.white,
+                              size: 14,
+                            ),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            DSText(
+                              data: "金额问题",
+                              style: TextStyle(
+                                  fontSize: 12, color: DSColors.white),
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -163,35 +167,37 @@ class _MyProfitState extends State<MyProfit> {
                                   .settlementEntity.waiting
                                   .toString()),
                               style: TextStyle(
-                                  color: DSColors.white,
-                                  fontSize: 50,
-                                  fontWeight: FontWeight.bold),
+                                color: DSColors.white,
+                                fontSize: 32,
+                              ),
                             )),
                         const SizedBox(
-                          height: 20,
+                          height: 12,
                         ),
                         Row(
                           children: [
-                            Expanded(child: Container()),
                             Expanded(
-                                child: DSTouchable(
-                                    onPress: toSettlement,
-                                    child: Container(
-                                      height: 40,
-                                      decoration: BoxDecoration(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(20)),
-                                          color: DSColors.white),
-                                      child: Center(
-                                        child: DSText(
-                                          data: "收益提现",
-                                          style: TextStyle(
-                                              color: DSColors.primaryColor,
-                                              fontSize: 14),
-                                        ),
-                                      ),
-                                    ))),
-                            Expanded(child: Container()),
+                              child: DSTouchable(
+                                onPress: toSettlement,
+                                child: Container(
+                                  height: 32,
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 115),
+                                  decoration: BoxDecoration(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(20)),
+                                      color: DSColors.white),
+                                  child: Center(
+                                    child: Text(
+                                      "收益提现",
+                                      style: TextStyle(
+                                          color: DSColors.primaryColor,
+                                          fontSize: 16),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
                           ],
                         )
                       ],
@@ -201,14 +207,13 @@ class _MyProfitState extends State<MyProfit> {
               ),
             ),
           ),
-          SizedBox(
-            height: 100,
+          Container(
+            margin: const EdgeInsets.only(top: 32, bottom: 16),
             child: Center(
               child: DSTagTheme(
                 data: DSTagThemeData(
-                    borderRadius: 5,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    borderRadius: 10,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
                     color: DSColors.color_F8,
                     titleStyle: TextStyle(
                       color: DSColors.black3,
@@ -284,12 +289,13 @@ class _MyProfitState extends State<MyProfit> {
 
   /// 操作
   Widget getAction() {
-    final titles = ["收支记录", "提现记录", "身份认证", "支付设置"];
+    final titles = ["赚佣记录", "收支记录", "提现记录", "身份认证", "支付设置"];
     final icons = [
-      Icons.wallet_giftcard,
-      Icons.wallet_giftcard,
-      Icons.wallet_giftcard,
-      Icons.wallet_giftcard
+      "assets/images/my_profit/icon_commission_records.png",
+      "assets/images/my_profit/icon_revenue_records.png",
+      "assets/images/my_profit/icon_withdrawal_records.png",
+      "assets/images/my_profit/icon_identity _authentication.png",
+      "assets/images/my_profit/icon_set _up.png",
     ];
     return Container(
       color: DSColors.white,
@@ -309,18 +315,18 @@ class _MyProfitState extends State<MyProfit> {
               ),
               child: Row(
                 children: [
-                  Icon(
+                  Image.asset(
                     icons[index],
-                    size: 20,
-                    color: DSColors.black6,
+                    width: 22,
+                    height: 22,
                   ),
                   const SizedBox(
                     width: 8,
                   ),
                   Expanded(
-                      child: DSText(
-                    data: titles[index],
-                    style: TextStyle(color: DSColors.black6, fontSize: 14),
+                      child: Text(
+                    titles[index],
+                    style: TextStyle(color: DSColors.black, fontSize: 14),
                   )),
                   if (index == 2)
                     Container(
@@ -351,7 +357,7 @@ class _MyProfitState extends State<MyProfit> {
                   Icon(
                     Icons.keyboard_arrow_right,
                     size: 20,
-                    color: DSColors.black9,
+                    color: DSColors.black6,
                   ),
                 ],
               ),
@@ -371,6 +377,7 @@ class _MyProfitState extends State<MyProfit> {
       /// 跳转未到账
       Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrival, arguments: 1);
     } else if (index == 2) {
+      /// 身份认证
       Get.toNamed<dynamic>(UserPageKeys.bankCardList);
     }
   }
@@ -407,8 +414,10 @@ class _MyProfitState extends State<MyProfit> {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
     } else if (index == 1) {
-      Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+      Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
     } else if (index == 2) {
+      Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+    } else if (index == 3) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }
   }

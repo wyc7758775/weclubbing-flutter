@@ -35,6 +35,10 @@ class WithdrawalRecords extends GetView<ProfitController> {
   /// 数据
   final dataList = <BillOutsResponseList>[].obs;
 
+  /// 列表控制器
+  final listController = DSListController<BillOutsResponseList>();
+
+  /*
   /// 页码
   int pageIndex = 1;
 
@@ -62,9 +66,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
         dataList.clear();
         easyRefreshController.finishLoad(noMore: false);
       }
-      if (value.xList.isNotEmpty) {
-        dataList.addAll(value.xList);
-      }
+      dataList.addAll(value.xList ?? []);
 
       if (value.count == dataList.length) {
         easyRefreshController.finishLoad(noMore: true);
@@ -72,13 +74,18 @@ class WithdrawalRecords extends GetView<ProfitController> {
     });
   }
 
+   */
+
   @override
   Widget build(BuildContext context) {
+    /*
     if (dataList.isEmpty) {
       Future.delayed(Duration.zero, () {
         getData(isRefresh: true);
       });
     }
+
+     */
     return PageWidget(
       titleLabel: "提现记录",
       body: Column(
@@ -163,6 +170,43 @@ class WithdrawalRecords extends GetView<ProfitController> {
             ),
           ),
           Expanded(
+            child: DSList<BillOutsResponseList>.list(
+              listController: listController,
+              requestNetworkData: (int pageIndex) async {
+                if (pageIndex == 1) {
+                  dataList.clear();
+                  controller.getWithdrawalSum();
+                }
+                final result = await controller.getWithdrawalRecords(
+                    startTime: startTime.value.isEmpty ? null : startTime.value,
+                    endTime: endTime.value.isEmpty ? null : endTime.value,
+                    pageIndex: pageIndex);
+
+                dataList.addAll(result.xList ?? []);
+
+                return DSListRequestNetworkResult<BillOutsResponseList>(
+                  noMore: dataList.length >= (result.count ?? 0),
+                  data: dataList,
+                );
+              },
+              itemBuilder: (BillOutsResponseList item, int index) {
+                final item = dataList[index];
+                return DSTouchable(
+                  onPress: () {
+                    toDetails(index);
+                  },
+                  child: WithdrawalItem(
+                    date: DateTime.fromMicrosecondsSinceEpoch(
+                            item.createdTime ?? 0)
+                        .format(format: "yyyy-MM-dd HH:mm:ss"),
+                    image: item.bankName ?? "",
+                    title: item.bank ?? "",
+                    money: Util.getPriceInFen2yuan(item.realAmount.toString()),
+                  ),
+                );
+              },
+            ),
+            /*
             child: Obx(() {
               return EasyRefresh(
                 onRefresh: refresh,
@@ -190,6 +234,8 @@ class WithdrawalRecords extends GetView<ProfitController> {
                 ),
               );
             }),
+
+             */
           )
         ],
       ),
@@ -214,7 +260,8 @@ class WithdrawalRecords extends GetView<ProfitController> {
           } else {
             endTime(value.format(format: "yyyy-MM-dd"));
           }
-          getData(isRefresh: true);
+          // getData(isRefresh: true);
+          listController.callRefresh();
         });
   }
 
