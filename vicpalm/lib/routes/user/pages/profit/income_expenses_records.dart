@@ -163,35 +163,35 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                   bottomLeft: Radius.circular(12)),
               color: DSColors.white,
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DSText(
-                  data: "选择交易类型",
-                  style: TextStyle(fontSize: 14, color: DSColors.black3),
+                Text(
+                  "选择交易类型",
+                  style: TextStyle(fontSize: 14, color: DSColors.black),
                 ),
                 const SizedBox(
                   height: 20,
                 ),
                 Obx(() {
                   return Wrap(
-                    spacing: 20,
-                    runSpacing: 25,
+                    spacing: 16,
+                    runSpacing: 20,
                     children: typeList.asMap().keys.map((index) {
                       return DSTagTheme(
                         data: DSTagThemeData(
-                            minWidth: 80,
+                            minWidth: 72,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 6),
+                                horizontal: 12, vertical: 6),
                             color: typeIndex.value == index
-                                ? DSColors.primaryColor.withOpacity(0.2)
-                                : DSColors.color_EE,
+                                ? DSColors.primaryColor.withOpacity(0.15)
+                                : DSColors.color_F8,
                             titleStyle: TextStyle(
                                 fontSize: 12,
                                 color: typeIndex.value == index
                                     ? DSColors.primaryColor
-                                    : DSColors.black9)),
+                                    : DSColors.black6)),
                         child: DSTag(
                           title: typeList[index]["title"]!.toString(),
                           click: () {
@@ -214,7 +214,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           return DSTouchable(
             onPress: action,
             child: Container(
-              height: 45,
+              height: 41,
               decoration: BoxDecoration(
                 border: Border(bottom: BorderSide(color: DSColors.color_EE)),
               ),
@@ -223,9 +223,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                 children: [
                   Obx(() {
                     return Container(
-                      constraints: const BoxConstraints(
-                        minWidth: 65,
-                      ),
+                      margin: const EdgeInsets.only(right: 13),
                       child: DSText(
                         data: typeList[typeIndex.value]["title"].toString(),
                         style: TextStyle(
@@ -234,7 +232,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                     );
                   }),
                   Icon(
-                    Icons.keyboard_arrow_up,
+                    Icons.arrow_drop_up,
                     size: 20,
                     color: DSColors.primaryColor,
                   ),
@@ -286,8 +284,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
       }
       final List temp = typeList[typeIndex.value]["children"]! as List;
       return Container(
-        height: 60,
-        color: DSColors.color_EE,
+        height: 52,
+        color: DSColors.color_F8,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: temp.asMap().keys.map((index) {
@@ -299,7 +297,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                 },
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      const EdgeInsets.symmetric(horizontal: 21, vertical: 3.5),
                   margin: const EdgeInsets.only(right: 16),
                   constraints: const BoxConstraints(
                     minWidth: 50,
@@ -307,18 +305,18 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                   decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(20)),
                     color: secondTypeIndex.value == index
-                        ? DSColors.primaryColor.withOpacity(0.2)
-                        : DSColors.color_EE,
+                        ? DSColors.primaryColor.withOpacity(0.15)
+                        : DSColors.color_F8,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      DSText(
-                        data: temp[index]["title"]!.toString(),
+                      Text(
+                        temp[index]["title"]!.toString(),
                         style: TextStyle(
                             color: secondTypeIndex.value == index
                                 ? DSColors.primaryColor
-                                : DSColors.black9),
+                                : DSColors.black3),
                       ),
                     ],
                   ),
@@ -463,68 +461,91 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
               toDetails();
             },
             child: Container(
-              padding: const EdgeInsets.only(top: 12, bottom: 11),
+              padding: const EdgeInsets.only(top: 12),
               margin: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                color: DSColors.white,
-                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-              ),
+              color: DSColors.white,
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DSImage.network(
-                    image,
-                    width: 38,
-                    height: 38,
-                    fit: BoxFit.cover,
-                  ),
+                  image.isEmpty
+                      ? Image.asset(
+                          "assets/images/wallet/wallet_gift.png",
+                          width: 30,
+                          height: 30,
+                          fit: BoxFit.cover,
+                        )
+                      : DSImage.network(
+                          image,
+                          width: 38,
+                          height: 38,
+                          fit: BoxFit.cover,
+                        ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                item.title ?? "",
-                                style: TextStyle(
-                                    color: DSColors.black3, fontSize: 14),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                    child: Container(
+                      padding: const EdgeInsets.only(bottom: 11),
+                      decoration: BoxDecoration(
+                        border: Border(
+                            bottom: BorderSide(color: DSColors.color_EE)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.summary ?? "",
+                                  style: TextStyle(
+                                      color: DSColors.black3, fontSize: 14),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
-                            ),
-                            DSText(
-                              data: "￥${item.amountYuan}",
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.color_FF3B30),
-                            )
-                          ],
-                        ),
-                        DSText(
-                          data: item.type,
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 12),
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: DSText(
-                                data: DateTime.fromMicrosecondsSinceEpoch(
-                                        item.createdTime ?? 0)
-                                    .format(format: "yyyy-MM-dd HH:mm:ss"),
+                              DSText(
+                                data: "￥${item.amountYuan}",
                                 style: TextStyle(
-                                    color: DSColors.black9, fontSize: 12),
-                              ),
-                            ),
-                            DSText(
-                              data: item.statusName,
+                                    fontSize: 14, color: DSColors.color_FF3B30),
+                              )
+                            ],
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 1),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: DSColors.color_F8),
+                            child: Text(
+                              item.title ?? "",
                               style: TextStyle(
-                                  fontSize: 12, color: DSColors.color_FF3B30),
-                            )
-                          ],
-                        ),
-                      ],
+                                  color: DSColors.black6, fontSize: 12),
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  DateTime.fromMicrosecondsSinceEpoch(
+                                          item.createdTime ?? 0)
+                                      .format(format: "yyyy-MM-dd HH:mm:ss"),
+                                  style: TextStyle(
+                                      color: DSColors.black9, fontSize: 12),
+                                ),
+                              ),
+                              Text(
+                                item.statusName ?? "",
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color:
+                                        (item.status == 4 || item.status == 2)
+                                            ? DSColors.black6
+                                            : DSColors.color_FF3B30),
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

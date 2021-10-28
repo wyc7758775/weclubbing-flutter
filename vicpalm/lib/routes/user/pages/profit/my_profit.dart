@@ -328,7 +328,7 @@ class _MyProfitState extends State<MyProfit> {
                     titles[index],
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                   )),
-                  if (index == 2)
+                  if (index == 3)
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 4, vertical: 1),

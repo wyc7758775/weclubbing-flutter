@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
@@ -45,10 +46,10 @@ class _BankCardListState extends State<BankCardList> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        titleLabel: "银行卡",
+        titleLabel: "我的银行卡",
         body: SafeArea(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
             child: getBankCardList(),
           ),
         ));
@@ -59,67 +60,76 @@ class _BankCardListState extends State<BankCardList> {
       listController: controller.listController,
       requestNetworkData: controller.getBankCardData,
       itemBuilder: (BankcardEntity item, int index) {
-        if (index != controller.dataList.length) {
-          return DSTouchable(
-            onPress: () {
-              toCardDetails(index);
-            },
-            child: BankCardItem(
-              item: controller.dataList[index],
-            ),
-          );
-        } else {
-          return DSTouchable(
-            onPress: toAddBankCard,
-            child: Container(
-              height: 60,
-              margin: const EdgeInsets.only(top: 10),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(12)),
-                  color: DSColors.white),
-              child: Row(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: DSColors.white,
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      border: Border.all(color: DSColors.color_EE),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.add,
-                        size: 25,
-                        color: DSColors.primaryColor,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(
-                    width: 12,
-                  ),
-                  Row(
-                    children: [
-                      DSText(
-                        data: "添加银行卡",
-                        style: TextStyle(color: DSColors.black3, fontSize: 14),
-                      ),
-                      const SizedBox(
-                        width: 12,
-                      ),
-                      DSText(
-                        data: "个人储蓄",
-                        style: TextStyle(fontSize: 12, color: DSColors.black9),
-                      ),
-                    ],
-                  )
-                ],
+        return Column(
+          children: [
+            DSTouchable(
+              onPress: () {
+                toCardDetails(index);
+              },
+              child: BankCardItem(
+                item: controller.dataList[index],
               ),
             ),
-          );
-        }
+            if (index == controller.dataList.length - 1) getAction(),
+          ],
+        );
       },
+    );
+  }
+
+  /// 添加银行卡
+  Widget getAction() {
+    return DSTouchable(
+      onPress: toAddBankCard,
+      child: Container(
+        height: 64,
+        margin: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            color: DSColors.white),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              // decoration: BoxDecoration(
+              //   color: DSColors.white,
+              //   borderRadius: const BorderRadius.all(Radius.circular(10)),
+              //   border: Border.all(color: DSColors.color_EE),
+              // ),
+              child: Center(
+                child: Icon(
+                  Icons.add,
+                  size: 25,
+                  color: DSColors.black3,
+                ),
+              ),
+            ),
+            const SizedBox(
+              width: 12,
+            ),
+            Row(
+              children: [
+                DSText(
+                  data: "添加银行卡",
+                  style: TextStyle(color: DSColors.black3, fontSize: 14),
+                ),
+                Container(
+                  width: 1,
+                  height: 16,
+                  color: DSColors.color_EE,
+                  margin: const EdgeInsets.symmetric(horizontal: 6),
+                ),
+                DSText(
+                  data: "个人储蓄",
+                  style: TextStyle(fontSize: 12, color: DSColors.black6),
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
     );
   }
 
@@ -344,13 +354,15 @@ class BankCardItem extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius:
                                   const BorderRadius.all(Radius.circular(20)),
-                              color: DSColors.white,
+                              color: DSColors.white.withOpacity(0.8),
                             ),
-                            child: ClipRRect(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(15)),
-                                child:
-                                    Image.asset(icon, width: 30, height: 30)),
+                            child: Center(
+                              child: ClipRRect(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(12)),
+                                  child:
+                                      Image.asset(icon, width: 24, height: 24)),
+                            ),
                           ),
                           const SizedBox(
                             width: 6,
@@ -366,8 +378,8 @@ class BankCardItem extends StatelessWidget {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      DSText(
-                                        data: item.bank,
+                                      Text(
+                                        item.bank ?? "",
                                         style: TextStyle(
                                             color: DSColors.white,
                                             fontSize: 14),
@@ -376,7 +388,7 @@ class BankCardItem extends StatelessWidget {
                                         data:
                                             item.isDefault == 1 ? "默认银行卡" : "",
                                         style: TextStyle(
-                                            fontSize: 12,
+                                            fontSize: 11,
                                             color: DSColors.white),
                                       ),
                                     ],
@@ -387,7 +399,7 @@ class BankCardItem extends StatelessWidget {
                                         data: "储蓄卡",
                                         style: TextStyle(
                                             color: DSColors.white,
-                                            fontSize: 12),
+                                            fontSize: 11),
                                       )
                                     ],
                                   ),
