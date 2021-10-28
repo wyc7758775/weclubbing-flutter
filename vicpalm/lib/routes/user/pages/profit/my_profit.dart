@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -55,6 +54,20 @@ class _MyProfitState extends State<MyProfit> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "我的收益",
+      body: DSLoader(
+        request: controller.getMyProfitData,
+        builder: (BuildContext context) {
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                getPanel(),
+                getAction(),
+              ],
+            ),
+          );
+        },
+      ),
+      /*
       body: EasyRefresh(
         onRefresh: refresh,
         child: SingleChildScrollView(
@@ -66,6 +79,8 @@ class _MyProfitState extends State<MyProfit> {
           ),
         ),
       ),
+
+       */
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
@@ -62,6 +63,12 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
                     appBar: DSNavBar(
                       title:
                           Obx(() => DSText(data: controller.conversation.name)),
+                      actions: [
+                        _actionsSetting(),
+                        const SizedBox(
+                          width: 16,
+                        )
+                      ],
                     ),
                     body: Listener(
                       behavior: HitTestBehavior.translucent,
@@ -107,6 +114,21 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
           ),
           const IMChatSendWidget(),
         ],
+      ),
+    );
+  }
+
+  Widget _actionsSetting() {
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(
+          IMPageKeys.imChatSet,
+        );
+      },
+      child: Icon(
+        Icons.more_horiz_sharp,
+        size: 25,
+        color: DSColors.black,
       ),
     );
   }

@@ -165,7 +165,7 @@ class UserController extends GetxController with UserService {
 
   /// 初始化企业切换的坐标点
   void initScrollController() {
-    if (_keyBySwitchMerchant.value.currentContext!.findRenderObject() != null) {
+    if (_keyBySwitchMerchant.value.currentContext?.findRenderObject() != null) {
       final RenderBox renderBox = _keyBySwitchMerchant.value.currentContext!
           .findRenderObject() as RenderBox;
       _switchMerchantDy(renderBox.localToGlobal(Offset.zero).dy);

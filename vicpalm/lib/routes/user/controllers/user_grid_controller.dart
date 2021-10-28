@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
@@ -114,6 +115,9 @@ class UserGripController {
         break;
       case '收获地址':
         Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
+        break;
+      case '协议管理':
+        Get.toNamed<dynamic>(EsignPageKeys.agreementManagement);
         break;
       case '学习园地':
         Get.toNamed<dynamic>(UserPageKeys.learningFieldPage);

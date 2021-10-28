@@ -5,7 +5,6 @@ import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
@@ -117,7 +116,20 @@ mixin UserService {
   }
 
   ///我的收藏
-  //type不传查全部 企业：company，商品：event,资讯：article，动态：news
+  ///
+  /// wzj 2021/10/28 9:48
+  ///
+  /// 参数：
+  ///
+  /// * 顺序传参
+  /// * [type] 类型: [String],  不传查全部 企业：company，商品：event,资讯：article，动态：news
+  /// * [keyword] 类型: [String],  关键词
+  /// * [pageIndex] 类型: [String],  分页
+  /// * [pageLimit] 类型: [String],  分页
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
   Future<MyCollectionResponseEntity> getCollection([
     String? type,
     String? keyword,
@@ -126,11 +138,16 @@ mixin UserService {
   ]) async {
     MyCollectionResponseEntity entity = MyCollectionResponseEntity();
     try {
-      // final _result = await _userRepository.getMyCollection(
-      //     type, keyword, pageIndex.toString(), pageLimit);
-      var parme = <String, dynamic>{};
+      var parameters = <String, dynamic>{
+        'type': type,
+        'keyword': keyword,
+        'pageIndex': pageIndex,
+        'pageLimit': pageLimit
+      };
+      parameters.removeWhere((key, dynamic value) => value == null);
       final _result = await ApiClient().getResult<MyCollectionResponseEntity>(
-          path: ApiProfit.userCollect, query: parme);
+          path: ApiProfit.userCollect, query: parameters);
+      _result.result && _result.data != null ? entity = _result.data! : null;
     } catch (e) {
       e.printError();
     }
@@ -138,24 +155,39 @@ mixin UserService {
   }
 
   /// 添加收藏
+  ///
+  /// wzj 2021/10/28 9:56
+  ///
+  /// 参数：
+  ///
+  /// * [contentCode] 类型: [String], 必填 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
+  /// * [type] 类型: [CollectionType], 必填 类型(企业：company，商品：event,资讯：article，动态：news
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 是否成功
+  ///
   Future<bool> addCollection(
     String contentCode,
     CollectionType type,
   ) async {
     bool result = false;
+    String str = type == CollectionType.news
+        ? "news"
+        : type == CollectionType.event
+            ? "event"
+            : type == CollectionType.company
+                ? "company"
+                : type == CollectionType.article
+                    ? "article"
+                    : "";
     try {
-      final _result = await _userRepository.addCollection(
-        contentCode: contentCode,
-        type: type == CollectionType.news
-            ? "news"
-            : type == CollectionType.event
-                ? "event"
-                : type == CollectionType.company
-                    ? "company"
-                    : type == CollectionType.article
-                        ? "article"
-                        : "",
-      );
+      final queryParameters = <String, dynamic>{
+        'contentCode': contentCode,
+        'type': str
+      };
+      final _result = await ApiClient()
+          .postResult<dynamic>(path: ApiProfit.collect, query: queryParameters);
       result = _result.result;
     } catch (error, stackTrace) {
       Logger().debug(
@@ -168,42 +200,44 @@ mixin UserService {
   }
 
   /// 取消收藏
+  ///
+  /// wzj 2021/10/28 10:08
+  ///
+  /// 参数：
+  ///
+  /// * [contentCode] 类型: [String], 必填 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
+  /// * [type] 类型: [CollectionType], 必填 类型(企业：company，商品：event,资讯：article，动态：news
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 是否成功
+  ///
   Future<bool> cancelCollection(String contentCode, CollectionType type) async {
     bool result = false;
-    String t = "";
-    switch (type) {
-      case CollectionType.news:
-        t = "news";
-        break;
-      case CollectionType.event:
-        t = "event";
-        break;
-      case CollectionType.company:
-        t = "company";
-        break;
-      case CollectionType.article:
-        t = "article";
-        break;
+    String str = type == CollectionType.news
+        ? "news"
+        : type == CollectionType.event
+            ? "event"
+            : type == CollectionType.company
+                ? "company"
+                : type == CollectionType.article
+                    ? "article"
+                    : "";
+    final queryParameters = <String, dynamic>{
+      'contentCode': contentCode,
+      'type': str,
+    };
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+          path: ApiProfit.cancelCollect, query: queryParameters);
+      result = _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cancelCollection',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
-
-    if (userInfo.id != null) {
-      try {
-        final _result = await _userRepository.cancelCollection(
-          contentCode,
-          t,
-          userInfo.id!,
-        );
-
-        result = _result.result;
-      } catch (error, stackTrace) {
-        Logger().debug(
-          'cancelCollection',
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
-    }
-
     return result;
   }
 
@@ -220,9 +254,8 @@ mixin UserService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  /// * [TagTreeEntity] - 如果为null则返回空的实体
   ///
-
   Future<TagTreeEntity> getTag(String rootCode) async {
     late TagTreeEntity data;
     try {
@@ -231,16 +264,14 @@ mixin UserService {
           'rootCode': rootCode,
           'userId': userInfo.id!
         };
-        final _result = await HttpControl().get<TagTreeEntity>(
-          ApiProfit.tagTree,
-          data: param,
-        );
-        data = _result ?? TagTreeEntity();
+        final _result = await ApiClient()
+            .getResult<TagTreeEntity>(path: ApiProfit.tagTree, query: param);
+        data = _result.data ?? TagTreeEntity();
       } else {
         Logger().debug("getTag 用户id为空");
       }
     } catch (e) {
-      e.printInfo();
+      Logger().debug('getTag', error: e);
     }
     return data;
   }
@@ -253,35 +284,39 @@ mixin UserService {
       if (userInfo.id != null) {
         final _result = await ApiClient()
             .getResult<BrowseRecordsResponseEntity>(
-                path: "/order/browsrecord/getBrowseRecordLists",
+                path: ApiProfit.getBrowseRecordLists,
                 query: <String, String>{
               "userId": userInfo.id!,
               "catalog": catalog,
               "pageIndex": pageIndex,
               "pageLimit": '10'
             });
-
-        if (_result.data != null) {
-          browse = _result.data!;
-        } else {
-          browse = BrowseRecordsResponseEntity();
-        }
+        browse = _result.data ?? BrowseRecordsResponseEntity();
       }
     } catch (e) {
-      e.printInfo();
+      Logger().debug('getUserBrowseRecord', error: e);
     }
     return browse;
   }
 
-  ///清除用户浏览记录
+  /// 清除用户浏览记录
+  ///
+  /// wzj 2021/10/28 10:31 fix
+  ///
+  /// 参数：
+  ///
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 是否成功
+  ///
   Future<bool> clearUserBrowseRecord() async {
     try {
       if (userInfo.id != null) {
-        final _result = await _userRepository.clearBrowRecord(
-            recordType: '0', userId: userInfo.id!);
-        if (_result.result) {
-          return true;
-        }
+        final _result = await ApiClient().postResult<dynamic>(
+            path: ApiProfit.clearBrowRecord,
+            query: <String, dynamic>{'recordType': 0, 'userId': userInfo.id});
+        return _result.result;
       }
     } catch (e) {
       e.printError();
@@ -322,55 +357,68 @@ mixin UserService {
   }
 
   ///  获取用户结算金额
+  ///
+  /// wzj 2021/10/28 10:36 fix
+  ///
+  /// 参数：
+  ///
+  ///
+  /// 结果：
+  ///
+  /// * [SettlementEntity] - 如果为null则返回空的实体
+  ///
   Future<SettlementEntity> getSettlementSum() async {
     SettlementEntity settlementEntity = SettlementEntity();
-    // try {
-    //   final _result = await _userRepository.getSettlementSum();
-    //   if (_result.result && _result.data != null) {
-    //     settlementEntity = _result.data!;
-    //   }
-    // } catch (e) {
-    //   Logger().debug(e);
-    // }
-
-    // final _result =
-    //     await HttpControl().get<SettlementEntity>(ApiConstants.settlementSum);
-    // if (_result != null) {
-    //   settlementEntity = _result;
-    // }
-
-    final _result = await HttpControl().get<SettlementEntity>(
-        ApiProfit.settlementSum,
-        data: {"type": "idCard"});
-    if (_result != null) {
-      settlementEntity = _result;
+    try {
+      final _result = await ApiClient()
+          .getResult<SettlementEntity>(path: ApiProfit.settlementSum);
+      settlementEntity = _result.data ?? SettlementEntity();
+    } catch (e) {
+      Logger().debug('getSettlementSum', error: e);
     }
-
     return settlementEntity;
   }
 
   ///  获取用户认证状态
+  ///
+  /// wzj 2021/10/28 10:37
+  ///
+  /// 参数：
+  ///
+  /// 结果：
+  ///
+  /// * [PersonalCert] - 如果为null则返回空的实体
+  ///
   Future<PersonalCert?> getUserCert() async {
     PersonalCert personalCert = PersonalCert();
-    // try {
-    //   final _result = await _userRepository.getUserCert('idCard');
-    //   if (_result.result && _result.data != null) {
-    //     personalCert = _result.data!;
-    //   }
-    // } catch (e) {
-    //   Logger().debug(e);
-    // }
-
-    final _result = await HttpControl()
-        .get<PersonalCert>(ApiProfit.userCert, data: {"type": "idCard"});
-    if (_result != null) {
-      personalCert = _result;
+    try {
+      final _result = await ApiClient().getResult<PersonalCert>(
+          path: ApiProfit.userCert, query: <String, String>{"type": "idCard"});
+      if (_result.result && _result.data != null) {
+        personalCert = _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('getUserCert', error: e);
     }
-
     return personalCert;
   }
 
   /// 上传认证信息 saveCert
+  ///
+  /// wzj 2021/10/28 10:38
+  ///
+  /// 参数：
+  ///
+  /// * [name] 类型: [String], 必填 根节点编号
+  /// * [url] 类型: [String], 必填 根节点编号
+  /// * [urls] 类型: [String], 必填 根节点编号
+  /// * [validST] 类型: [String], 必填 根节点编号
+  /// * [validET] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult] - 如果为null则返回空的实体
+  ///
   Future<ApiClientResult> saveCert({
     required String name,
     required String url,
@@ -379,7 +427,6 @@ mixin UserService {
     String? validET,
   }) async {
     ApiClientResult result = const ApiClientResult<dynamic>();
-
     final map = {
       'name': name,
       'url': url,
@@ -389,9 +436,10 @@ mixin UserService {
     };
     final idCard = json.encode(map);
     try {
-      final _result =
-          await _userRepository.saveCert(items: 'idCard', idCard: idCard);
-      result = _result;
+      final _result = await ApiClient().postResult<dynamic>(
+          path: "/remote/personal/cert/saves",
+          query: <String, dynamic>{'items': 'idCard', 'idCard': idCard});
+      return _result;
     } catch (e) {
       Logger().debug("上传认证信息 saveCert", error: e);
     }
