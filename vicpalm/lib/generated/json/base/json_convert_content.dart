@@ -57,6 +57,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/generated/json/card_details_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/verify_bank_sms_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/verify_bank_sms_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_mangaement_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/agreement_mangaement_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/gift_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/gift_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
@@ -577,6 +579,21 @@ class JsonConvert<T> {
       case VerifyBankSmsResponseDataParams:
         return verifyBankSmsResponseDataParamsFromJson(
             data as VerifyBankSmsResponseDataParams, json) as T;
+      case AgreementMangaementEntity:
+        return agreementMangaementEntityFromJson(
+            data as AgreementMangaementEntity, json) as T;
+      case AgreementMangaementSignList:
+        return agreementMangaementSignListFromJson(
+            data as AgreementMangaementSignList, json) as T;
+      case AgreementMangaementRegionAgentList:
+        return agreementMangaementRegionAgentListFromJson(
+            data as AgreementMangaementRegionAgentList, json) as T;
+      case AgreementMangaementPromoteList:
+        return agreementMangaementPromoteListFromJson(
+            data as AgreementMangaementPromoteList, json) as T;
+      case AgreementMangaementCheckinList:
+        return agreementMangaementCheckinListFromJson(
+            data as AgreementMangaementCheckinList, json) as T;
       case GiftRequest:
         return giftRequestFromJson(data as GiftRequest, json) as T;
       case GetChatroomListResponseData:
@@ -1893,6 +1910,21 @@ class JsonConvert<T> {
       case VerifyBankSmsResponseDataParams:
         return verifyBankSmsResponseDataParamsToJson(
             data as VerifyBankSmsResponseDataParams);
+      case AgreementMangaementEntity:
+        return agreementMangaementEntityToJson(
+            data as AgreementMangaementEntity);
+      case AgreementMangaementSignList:
+        return agreementMangaementSignListToJson(
+            data as AgreementMangaementSignList);
+      case AgreementMangaementRegionAgentList:
+        return agreementMangaementRegionAgentListToJson(
+            data as AgreementMangaementRegionAgentList);
+      case AgreementMangaementPromoteList:
+        return agreementMangaementPromoteListToJson(
+            data as AgreementMangaementPromoteList);
+      case AgreementMangaementCheckinList:
+        return agreementMangaementCheckinListToJson(
+            data as AgreementMangaementCheckinList);
       case GiftRequest:
         return giftRequestToJson(data as GiftRequest);
       case GetChatroomListResponseData:
@@ -2862,1046 +2894,1486 @@ class JsonConvert<T> {
     String type = M.toString();
     if (type == (GetCardMallGoodsListResponseData).toString()) {
       return GetCardMallGoodsListResponseData().fromJson(json);
-    } else if (type == (GetCardMallGoodsListResponseDataList).toString()) {
+    }
+    if (type == (GetCardMallGoodsListResponseDataList).toString()) {
       return GetCardMallGoodsListResponseDataList().fromJson(json);
-    } else if (type ==
-        (GetCardMallGoodsListResponseDataListProduct).toString()) {
+    }
+    if (type == (GetCardMallGoodsListResponseDataListProduct).toString()) {
       return GetCardMallGoodsListResponseDataListProduct().fromJson(json);
-    } else if (type ==
-        (GetCardMallGoodsListResponseDataListMerchant).toString()) {
+    }
+    if (type == (GetCardMallGoodsListResponseDataListMerchant).toString()) {
       return GetCardMallGoodsListResponseDataListMerchant().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GetCardMallGoodsListResponseDataListInRewardEventProduct).toString()) {
       return GetCardMallGoodsListResponseDataListInRewardEventProduct()
           .fromJson(json);
-    } else if (type == (CheckInRequest).toString()) {
+    }
+    if (type == (CheckInRequest).toString()) {
       return CheckInRequest().fromJson(json);
-    } else if (type == (UpgradeRequest).toString()) {
+    }
+    if (type == (UpgradeRequest).toString()) {
       return UpgradeRequest().fromJson(json);
-    } else if (type == (UserPayAllSum).toString()) {
+    }
+    if (type == (UserPayAllSum).toString()) {
       return UserPayAllSum().fromJson(json);
-    } else if (type == (City).toString()) {
+    }
+    if (type == (City).toString()) {
       return City().fromJson(json);
-    } else if (type == (BranchShowData).toString()) {
+    }
+    if (type == (BranchShowData).toString()) {
       return BranchShowData().fromJson(json);
-    } else if (type == (GetMyCardInfoResponseData).toString()) {
+    }
+    if (type == (GetMyCardInfoResponseData).toString()) {
       return GetMyCardInfoResponseData().fromJson(json);
-    } else if (type == (MemberRechargeRequest).toString()) {
+    }
+    if (type == (MemberRechargeRequest).toString()) {
       return MemberRechargeRequest().fromJson(json);
-    } else if (type == (CustomerOptEntity).toString()) {
+    }
+    if (type == (CustomerOptEntity).toString()) {
       return CustomerOptEntity().fromJson(json);
-    } else if (type == (CustomerDetailsInfoEntity).toString()) {
+    }
+    if (type == (CustomerDetailsInfoEntity).toString()) {
       return CustomerDetailsInfoEntity().fromJson(json);
-    } else if (type == (GetCertListResponseData).toString()) {
+    }
+    if (type == (GetCertListResponseData).toString()) {
       return GetCertListResponseData().fromJson(json);
-    } else if (type == (GetCertListResponseDataBankCardData).toString()) {
+    }
+    if (type == (GetCertListResponseDataBankCardData).toString()) {
       return GetCertListResponseDataBankCardData().fromJson(json);
-    } else if (type == (CompanyNews).toString()) {
+    }
+    if (type == (CompanyNews).toString()) {
       return CompanyNews().fromJson(json);
-    } else if (type == (CompanyNewsList).toString()) {
+    }
+    if (type == (CompanyNewsList).toString()) {
       return CompanyNewsList().fromJson(json);
-    } else if (type == (CompanyNewsListEventList).toString()) {
+    }
+    if (type == (CompanyNewsListEventList).toString()) {
       return CompanyNewsListEventList().fromJson(json);
-    } else if (type == (CompanyNewsListEventListProduct).toString()) {
+    }
+    if (type == (CompanyNewsListEventListProduct).toString()) {
       return CompanyNewsListEventListProduct().fromJson(json);
-    } else if (type == (CompanyNewsListEventListMerchant).toString()) {
+    }
+    if (type == (CompanyNewsListEventListMerchant).toString()) {
       return CompanyNewsListEventListMerchant().fromJson(json);
-    } else if (type == (MemberCardDetailsEntity).toString()) {
+    }
+    if (type == (MemberCardDetailsEntity).toString()) {
       return MemberCardDetailsEntity().fromJson(json);
-    } else if (type == (MemberCardDetailsVipLevelInfo).toString()) {
+    }
+    if (type == (MemberCardDetailsVipLevelInfo).toString()) {
       return MemberCardDetailsVipLevelInfo().fromJson(json);
-    } else if (type == (MemberCardDetailsNextVipLevelInfo).toString()) {
+    }
+    if (type == (MemberCardDetailsNextVipLevelInfo).toString()) {
       return MemberCardDetailsNextVipLevelInfo().fromJson(json);
-    } else if (type == (GetWechatOpenIdResponseData).toString()) {
+    }
+    if (type == (GetWechatOpenIdResponseData).toString()) {
       return GetWechatOpenIdResponseData().fromJson(json);
-    } else if (type == (CheckInClerk365Request).toString()) {
+    }
+    if (type == (CheckInClerk365Request).toString()) {
       return CheckInClerk365Request().fromJson(json);
-    } else if (type == (RecommendList).toString()) {
+    }
+    if (type == (RecommendList).toString()) {
       return RecommendList().fromJson(json);
-    } else if (type == (RecommendListList).toString()) {
+    }
+    if (type == (RecommendListList).toString()) {
       return RecommendListList().fromJson(json);
-    } else if (type == (AgentDetailsDataEntity).toString()) {
+    }
+    if (type == (AgentDetailsDataEntity).toString()) {
       return AgentDetailsDataEntity().fromJson(json);
-    } else if (type == (AgentDetailsDataIncomelist7).toString()) {
+    }
+    if (type == (AgentDetailsDataIncomelist7).toString()) {
       return AgentDetailsDataIncomelist7().fromJson(json);
-    } else if (type == (AgentDetailsDataCountList7).toString()) {
+    }
+    if (type == (AgentDetailsDataCountList7).toString()) {
       return AgentDetailsDataCountList7().fromJson(json);
-    } else if (type == (ProductManageReponseEntity).toString()) {
+    }
+    if (type == (ProductManageReponseEntity).toString()) {
       return ProductManageReponseEntity().fromJson(json);
-    } else if (type == (ProductManageReponseList).toString()) {
+    }
+    if (type == (ProductManageReponseList).toString()) {
       return ProductManageReponseList().fromJson(json);
-    } else if (type == (ProductManageReponseListStore).toString()) {
+    }
+    if (type == (ProductManageReponseListStore).toString()) {
       return ProductManageReponseListStore().fromJson(json);
-    } else if (type == (ProductManageReponseListStoreMerchantCity).toString()) {
+    }
+    if (type == (ProductManageReponseListStoreMerchantCity).toString()) {
       return ProductManageReponseListStoreMerchantCity().fromJson(json);
-    } else if (type == (ProductManageReponseListSkus).toString()) {
+    }
+    if (type == (ProductManageReponseListSkus).toString()) {
       return ProductManageReponseListSkus().fromJson(json);
-    } else if (type ==
-        (ProductManageReponseListOrderLogisticsTemple).toString()) {
+    }
+    if (type == (ProductManageReponseListOrderLogisticsTemple).toString()) {
       return ProductManageReponseListOrderLogisticsTemple().fromJson(json);
-    } else if (type == (ProductManageReponseListCategoryCodes).toString()) {
+    }
+    if (type == (ProductManageReponseListCategoryCodes).toString()) {
       return ProductManageReponseListCategoryCodes().fromJson(json);
-    } else if (type == (ProductManageReponseListFileJsonObj).toString()) {
+    }
+    if (type == (ProductManageReponseListFileJsonObj).toString()) {
       return ProductManageReponseListFileJsonObj().fromJson(json);
-    } else if (type == (GetClerkTagCodeListResponseData).toString()) {
+    }
+    if (type == (GetClerkTagCodeListResponseData).toString()) {
       return GetClerkTagCodeListResponseData().fromJson(json);
-    } else if (type ==
-        (QualificationAndIdentityCertificationEntity).toString()) {
+    }
+    if (type == (QualificationAndIdentityCertificationEntity).toString()) {
       return QualificationAndIdentityCertificationEntity().fromJson(json);
-    } else if (type == (GetPersonalCertResponseData).toString()) {
+    }
+    if (type == (GetPersonalCertResponseData).toString()) {
       return GetPersonalCertResponseData().fromJson(json);
-    } else if (type == (UserInfoResponseData).toString()) {
+    }
+    if (type == (UserInfoResponseData).toString()) {
       return UserInfoResponseData().fromJson(json);
-    } else if (type == (UserInfoResponseDataCertList).toString()) {
+    }
+    if (type == (UserInfoResponseDataCertList).toString()) {
       return UserInfoResponseDataCertList().fromJson(json);
-    } else if (type == (UserInfoResponseDataMySolution).toString()) {
+    }
+    if (type == (UserInfoResponseDataMySolution).toString()) {
       return UserInfoResponseDataMySolution().fromJson(json);
-    } else if (type == (UserInfoResponseDataMySquare).toString()) {
+    }
+    if (type == (UserInfoResponseDataMySquare).toString()) {
       return UserInfoResponseDataMySquare().fromJson(json);
-    } else if (type == (UserInfoResponseDataMyHelp).toString()) {
+    }
+    if (type == (UserInfoResponseDataMyHelp).toString()) {
       return UserInfoResponseDataMyHelp().fromJson(json);
-    } else if (type == (UserInfoResponseDataMyMerchant).toString()) {
+    }
+    if (type == (UserInfoResponseDataMyMerchant).toString()) {
       return UserInfoResponseDataMyMerchant().fromJson(json);
-    } else if (type == (UserInfoResponseDataMerchants).toString()) {
+    }
+    if (type == (UserInfoResponseDataMerchants).toString()) {
       return UserInfoResponseDataMerchants().fromJson(json);
-    } else if (type == (GetIncomePageResponseData).toString()) {
+    }
+    if (type == (GetIncomePageResponseData).toString()) {
       return GetIncomePageResponseData().fromJson(json);
-    } else if (type == (GetUserShareResponseData).toString()) {
+    }
+    if (type == (GetUserShareResponseData).toString()) {
       return GetUserShareResponseData().fromJson(json);
-    } else if (type == (ProjectInfo).toString()) {
+    }
+    if (type == (ProjectInfo).toString()) {
       return ProjectInfo().fromJson(json);
-    } else if (type == (ProjectInfoOnshelf).toString()) {
+    }
+    if (type == (ProjectInfoOnshelf).toString()) {
       return ProjectInfoOnshelf().fromJson(json);
-    } else if (type == (ProjectInfoOnshelfOnshelfSkus).toString()) {
+    }
+    if (type == (ProjectInfoOnshelfOnshelfSkus).toString()) {
       return ProjectInfoOnshelfOnshelfSkus().fromJson(json);
-    } else if (type == (ProjectInfoMerchant).toString()) {
+    }
+    if (type == (ProjectInfoMerchant).toString()) {
       return ProjectInfoMerchant().fromJson(json);
-    } else if (type == (ProjectInfoMerchantMerchantCity).toString()) {
+    }
+    if (type == (ProjectInfoMerchantMerchantCity).toString()) {
       return ProjectInfoMerchantMerchantCity().fromJson(json);
-    } else if (type == (ProjectInfoMerchantMerchantProvince).toString()) {
+    }
+    if (type == (ProjectInfoMerchantMerchantProvince).toString()) {
       return ProjectInfoMerchantMerchantProvince().fromJson(json);
-    } else if (type == (ProjectInfoOriginalEventProducts).toString()) {
+    }
+    if (type == (ProjectInfoOriginalEventProducts).toString()) {
       return ProjectInfoOriginalEventProducts().fromJson(json);
-    } else if (type == (ProjectInfoFileJsonObj).toString()) {
+    }
+    if (type == (ProjectInfoFileJsonObj).toString()) {
       return ProjectInfoFileJsonObj().fromJson(json);
-    } else if (type == (ProjectInfoProduct).toString()) {
+    }
+    if (type == (ProjectInfoProduct).toString()) {
       return ProjectInfoProduct().fromJson(json);
-    } else if (type == (ProjectInfoProductOrderRealEstateAttach).toString()) {
+    }
+    if (type == (ProjectInfoProductOrderRealEstateAttach).toString()) {
       return ProjectInfoProductOrderRealEstateAttach().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (ProjectInfoProductOrderRealEstateAttachEstateExpandModules)
             .toString()) {
       return ProjectInfoProductOrderRealEstateAttachEstateExpandModules()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry)
             .toString()) {
       return ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (ProjectInfoProductOrderRealEstateAttachEstateTags).toString()) {
       return ProjectInfoProductOrderRealEstateAttachEstateTags().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos)
             .toString()) {
       return ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (ProjectInfoProductOrderRealEstateAttachEstateUnitInfos).toString()) {
       return ProjectInfoProductOrderRealEstateAttachEstateUnitInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList)
             .toString()) {
       return ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias)
             .toString()) {
       return ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias()
           .fromJson(json);
-    } else if (type == (ProjectInfoProductSkus).toString()) {
+    }
+    if (type == (ProjectInfoProductSkus).toString()) {
       return ProjectInfoProductSkus().fromJson(json);
-    } else if (type == (ProjectInfoProductFileJsonObj).toString()) {
+    }
+    if (type == (ProjectInfoProductFileJsonObj).toString()) {
       return ProjectInfoProductFileJsonObj().fromJson(json);
-    } else if (type == (ProjectInfoProductStore).toString()) {
+    }
+    if (type == (ProjectInfoProductStore).toString()) {
       return ProjectInfoProductStore().fromJson(json);
-    } else if (type == (ProjectInfoProductStoreMerchantCity).toString()) {
+    }
+    if (type == (ProjectInfoProductStoreMerchantCity).toString()) {
       return ProjectInfoProductStoreMerchantCity().fromJson(json);
-    } else if (type == (ProjectInfoProductStoreMerchantProvince).toString()) {
+    }
+    if (type == (ProjectInfoProductStoreMerchantProvince).toString()) {
       return ProjectInfoProductStoreMerchantProvince().fromJson(json);
-    } else if (type == (CustomerAddress).toString()) {
+    }
+    if (type == (CustomerAddress).toString()) {
       return CustomerAddress().fromJson(json);
-    } else if (type == (CardDetailsResponseEntity).toString()) {
+    }
+    if (type == (CardDetailsResponseEntity).toString()) {
       return CardDetailsResponseEntity().fromJson(json);
-    } else if (type == (CardInfoResponseData).toString()) {
+    }
+    if (type == (CardInfoResponseData).toString()) {
       return CardInfoResponseData().fromJson(json);
-    } else if (type == (GetOtherCardInfoResponseDataGroupList).toString()) {
+    }
+    if (type == (GetOtherCardInfoResponseDataGroupList).toString()) {
       return GetOtherCardInfoResponseDataGroupList().fromJson(json);
-    } else if (type == (GetBrowseByClerkIdResponseData).toString()) {
+    }
+    if (type == (GetBrowseByClerkIdResponseData).toString()) {
       return GetBrowseByClerkIdResponseData().fromJson(json);
-    } else if (type == (VerifyBankSmsResponseData).toString()) {
+    }
+    if (type == (VerifyBankSmsResponseData).toString()) {
       return VerifyBankSmsResponseData().fromJson(json);
-    } else if (type == (VerifyBankSmsResponseDataParams).toString()) {
+    }
+    if (type == (VerifyBankSmsResponseDataParams).toString()) {
       return VerifyBankSmsResponseDataParams().fromJson(json);
-    } else if (type == (GiftRequest).toString()) {
+    }
+    if (type == (AgreementMangaementEntity).toString()) {
+      return AgreementMangaementEntity().fromJson(json);
+    }
+    if (type == (AgreementMangaementSignList).toString()) {
+      return AgreementMangaementSignList().fromJson(json);
+    }
+    if (type == (AgreementMangaementRegionAgentList).toString()) {
+      return AgreementMangaementRegionAgentList().fromJson(json);
+    }
+    if (type == (AgreementMangaementPromoteList).toString()) {
+      return AgreementMangaementPromoteList().fromJson(json);
+    }
+    if (type == (AgreementMangaementCheckinList).toString()) {
+      return AgreementMangaementCheckinList().fromJson(json);
+    }
+    if (type == (GiftRequest).toString()) {
       return GiftRequest().fromJson(json);
-    } else if (type == (GetChatroomListResponseData).toString()) {
+    }
+    if (type == (GetChatroomListResponseData).toString()) {
       return GetChatroomListResponseData().fromJson(json);
-    } else if (type == (CorporateRankResponseEntity).toString()) {
+    }
+    if (type == (CorporateRankResponseEntity).toString()) {
       return CorporateRankResponseEntity().fromJson(json);
-    } else if (type == (BankcarkListResponseData).toString()) {
+    }
+    if (type == (BankcarkListResponseData).toString()) {
       return BankcarkListResponseData().fromJson(json);
-    } else if (type == (ShoppingCartSubmitResponseEntity).toString()) {
+    }
+    if (type == (ShoppingCartSubmitResponseEntity).toString()) {
       return ShoppingCartSubmitResponseEntity().fromJson(json);
-    } else if (type == (ShoppingCartSubmitResponsePreChangeInfo).toString()) {
+    }
+    if (type == (ShoppingCartSubmitResponsePreChangeInfo).toString()) {
       return ShoppingCartSubmitResponsePreChangeInfo().fromJson(json);
-    } else if (type == (ShoppingCartSubmitResponseCouponList).toString()) {
+    }
+    if (type == (ShoppingCartSubmitResponseCouponList).toString()) {
       return ShoppingCartSubmitResponseCouponList().fromJson(json);
-    } else if (type == (PayFrpcodesModelEntity).toString()) {
+    }
+    if (type == (PayFrpcodesModelEntity).toString()) {
       return PayFrpcodesModelEntity().fromJson(json);
-    } else if (type == (ProxyRecord).toString()) {
+    }
+    if (type == (ProxyRecord).toString()) {
       return ProxyRecord().fromJson(json);
-    } else if (type == (ProxyRecordList).toString()) {
+    }
+    if (type == (ProxyRecordList).toString()) {
       return ProxyRecordList().fromJson(json);
-    } else if (type == (ProxyRecordListAgent).toString()) {
+    }
+    if (type == (ProxyRecordListAgent).toString()) {
       return ProxyRecordListAgent().fromJson(json);
-    } else if (type == (ProxyRecordListProduct).toString()) {
+    }
+    if (type == (ProxyRecordListProduct).toString()) {
       return ProxyRecordListProduct().fromJson(json);
-    } else if (type == (ProxyRecordListProductStore).toString()) {
+    }
+    if (type == (ProxyRecordListProductStore).toString()) {
       return ProxyRecordListProductStore().fromJson(json);
-    } else if (type == (ProxyRecordListProductStoreMerchantCity).toString()) {
+    }
+    if (type == (ProxyRecordListProductStoreMerchantCity).toString()) {
       return ProxyRecordListProductStoreMerchantCity().fromJson(json);
-    } else if (type == (ProxyRecordListProductSkus).toString()) {
+    }
+    if (type == (ProxyRecordListProductSkus).toString()) {
       return ProxyRecordListProductSkus().fromJson(json);
-    } else if (type == (ProxyRecordListProductFileJsonObj).toString()) {
+    }
+    if (type == (ProxyRecordListProductFileJsonObj).toString()) {
       return ProxyRecordListProductFileJsonObj().fromJson(json);
-    } else if (type == (BusinessTeamPartnerInfoEntity).toString()) {
+    }
+    if (type == (BusinessTeamPartnerInfoEntity).toString()) {
       return BusinessTeamPartnerInfoEntity().fromJson(json);
-    } else if (type == (BusinessTeamPartnerInfoSelfData).toString()) {
+    }
+    if (type == (BusinessTeamPartnerInfoSelfData).toString()) {
       return BusinessTeamPartnerInfoSelfData().fromJson(json);
-    } else if (type == (BusinessTeamPartnerInfoSubData).toString()) {
+    }
+    if (type == (BusinessTeamPartnerInfoSubData).toString()) {
       return BusinessTeamPartnerInfoSubData().fromJson(json);
-    } else if (type == (IdCardInfo).toString()) {
+    }
+    if (type == (IdCardInfo).toString()) {
       return IdCardInfo().fromJson(json);
-    } else if (type == (IdCardInfoCardRegion).toString()) {
+    }
+    if (type == (IdCardInfoCardRegion).toString()) {
       return IdCardInfoCardRegion().fromJson(json);
-    } else if (type == (IdCardInfoFaceRect).toString()) {
+    }
+    if (type == (IdCardInfoFaceRect).toString()) {
       return IdCardInfoFaceRect().fromJson(json);
-    } else if (type == (IdCardInfoFaceRectCenter).toString()) {
+    }
+    if (type == (IdCardInfoFaceRectCenter).toString()) {
       return IdCardInfoFaceRectCenter().fromJson(json);
-    } else if (type == (IdCardInfoFaceRectSize).toString()) {
+    }
+    if (type == (IdCardInfoFaceRectSize).toString()) {
       return IdCardInfoFaceRectSize().fromJson(json);
-    } else if (type == (IdCardInfoFaceRectVertices).toString()) {
+    }
+    if (type == (IdCardInfoFaceRectVertices).toString()) {
       return IdCardInfoFaceRectVertices().fromJson(json);
-    } else if (type == (TagResponse).toString()) {
+    }
+    if (type == (TagResponse).toString()) {
       return TagResponse().fromJson(json);
-    } else if (type == (OverviewUserResponseEntity).toString()) {
+    }
+    if (type == (OverviewUserResponseEntity).toString()) {
       return OverviewUserResponseEntity().fromJson(json);
-    } else if (type == (MemberListModelEntity).toString()) {
+    }
+    if (type == (MemberListModelEntity).toString()) {
       return MemberListModelEntity().fromJson(json);
-    } else if (type == (MemberListModelList).toString()) {
+    }
+    if (type == (MemberListModelList).toString()) {
       return MemberListModelList().fromJson(json);
-    } else if (type == (UsageInfo).toString()) {
+    }
+    if (type == (UsageInfo).toString()) {
       return UsageInfo().fromJson(json);
-    } else if (type == (UsageInfoList).toString()) {
+    }
+    if (type == (UsageInfoList).toString()) {
       return UsageInfoList().fromJson(json);
-    } else if (type == (UsageInfoListStore).toString()) {
+    }
+    if (type == (UsageInfoListStore).toString()) {
       return UsageInfoListStore().fromJson(json);
-    } else if (type == (UsageInfoListStoreMerchantCity).toString()) {
+    }
+    if (type == (UsageInfoListStoreMerchantCity).toString()) {
       return UsageInfoListStoreMerchantCity().fromJson(json);
-    } else if (type == (UsageInfoListSkus).toString()) {
+    }
+    if (type == (UsageInfoListSkus).toString()) {
       return UsageInfoListSkus().fromJson(json);
-    } else if (type == (UsageInfoListOrderLogisticsTemple).toString()) {
+    }
+    if (type == (UsageInfoListOrderLogisticsTemple).toString()) {
       return UsageInfoListOrderLogisticsTemple().fromJson(json);
-    } else if (type == (UsageInfoListFileJsonObj).toString()) {
+    }
+    if (type == (UsageInfoListFileJsonObj).toString()) {
       return UsageInfoListFileJsonObj().fromJson(json);
-    } else if (type == (GetImChatListResponseData).toString()) {
+    }
+    if (type == (GetImChatListResponseData).toString()) {
       return GetImChatListResponseData().fromJson(json);
-    } else if (type == (ServiceList).toString()) {
+    }
+    if (type == (ServiceList).toString()) {
       return ServiceList().fromJson(json);
-    } else if (type == (GoodsCouponsEntity).toString()) {
+    }
+    if (type == (GoodsCouponsEntity).toString()) {
       return GoodsCouponsEntity().fromJson(json);
-    } else if (type == (UserPayRequest).toString()) {
+    }
+    if (type == (UserPayRequest).toString()) {
       return UserPayRequest().fromJson(json);
-    } else if (type == (MerchantInfoResponseData).toString()) {
+    }
+    if (type == (MerchantInfoResponseData).toString()) {
       return MerchantInfoResponseData().fromJson(json);
-    } else if (type == (MerchantInfoResponseDataMerchantCity).toString()) {
+    }
+    if (type == (MerchantInfoResponseDataMerchantCity).toString()) {
       return MerchantInfoResponseDataMerchantCity().fromJson(json);
-    } else if (type == (MerchantInfoResponseDataTemplates).toString()) {
+    }
+    if (type == (MerchantInfoResponseDataTemplates).toString()) {
       return MerchantInfoResponseDataTemplates().fromJson(json);
-    } else if (type == (MerchantInfoResponseDataServices).toString()) {
+    }
+    if (type == (MerchantInfoResponseDataServices).toString()) {
       return MerchantInfoResponseDataServices().fromJson(json);
-    } else if (type == (MerchantInfoResponseDataCheckProducts).toString()) {
+    }
+    if (type == (MerchantInfoResponseDataCheckProducts).toString()) {
       return MerchantInfoResponseDataCheckProducts().fromJson(json);
-    } else if (type == (MerchantInfoResponseDataProducts).toString()) {
+    }
+    if (type == (MerchantInfoResponseDataProducts).toString()) {
       return MerchantInfoResponseDataProducts().fromJson(json);
-    } else if (type == (RedEnvelopeRequest).toString()) {
+    }
+    if (type == (RedEnvelopeRequest).toString()) {
       return RedEnvelopeRequest().fromJson(json);
-    } else if (type == (AddCardSignatureResponseEntity).toString()) {
+    }
+    if (type == (AddCardSignatureResponseEntity).toString()) {
       return AddCardSignatureResponseEntity().fromJson(json);
-    } else if (type == (UnExamineInfo).toString()) {
+    }
+    if (type == (UnExamineInfo).toString()) {
       return UnExamineInfo().fromJson(json);
-    } else if (type == (UnExamineInfoList).toString()) {
+    }
+    if (type == (UnExamineInfoList).toString()) {
       return UnExamineInfoList().fromJson(json);
-    } else if (type == (DelegateResponse).toString()) {
+    }
+    if (type == (DelegateResponse).toString()) {
       return DelegateResponse().fromJson(json);
-    } else if (type == (DelegateResponseList).toString()) {
+    }
+    if (type == (DelegateResponseList).toString()) {
       return DelegateResponseList().fromJson(json);
-    } else if (type == (DelegateResponseListStore).toString()) {
+    }
+    if (type == (DelegateResponseListStore).toString()) {
       return DelegateResponseListStore().fromJson(json);
-    } else if (type == (DelegateResponseListAgent).toString()) {
+    }
+    if (type == (DelegateResponseListAgent).toString()) {
       return DelegateResponseListAgent().fromJson(json);
-    } else if (type == (DelegateResponseListProduct).toString()) {
+    }
+    if (type == (DelegateResponseListProduct).toString()) {
       return DelegateResponseListProduct().fromJson(json);
-    } else if (type == (DelegateResponseListProductStore).toString()) {
+    }
+    if (type == (DelegateResponseListProductStore).toString()) {
       return DelegateResponseListProductStore().fromJson(json);
-    } else if (type ==
-        (DelegateResponseListProductStoreMerchantCity).toString()) {
+    }
+    if (type == (DelegateResponseListProductStoreMerchantCity).toString()) {
       return DelegateResponseListProductStoreMerchantCity().fromJson(json);
-    } else if (type == (DelegateResponseListProductSkus).toString()) {
+    }
+    if (type == (DelegateResponseListProductSkus).toString()) {
       return DelegateResponseListProductSkus().fromJson(json);
-    } else if (type == (DelegateResponseListProductFileJsonObj).toString()) {
+    }
+    if (type == (DelegateResponseListProductFileJsonObj).toString()) {
       return DelegateResponseListProductFileJsonObj().fromJson(json);
-    } else if (type == (AmapPoisEntity).toString()) {
+    }
+    if (type == (AmapPoisEntity).toString()) {
       return AmapPoisEntity().fromJson(json);
-    } else if (type == (AmapPoisPois).toString()) {
+    }
+    if (type == (AmapPoisPois).toString()) {
       return AmapPoisPois().fromJson(json);
-    } else if (type == (GetClerkBookResponseData).toString()) {
+    }
+    if (type == (GetClerkBookResponseData).toString()) {
       return GetClerkBookResponseData().fromJson(json);
-    } else if (type == (CustomerOverviewEntity).toString()) {
+    }
+    if (type == (CustomerOverviewEntity).toString()) {
       return CustomerOverviewEntity().fromJson(json);
-    } else if (type == (GoodsRecommendEntity).toString()) {
+    }
+    if (type == (GoodsRecommendEntity).toString()) {
       return GoodsRecommendEntity().fromJson(json);
-    } else if (type == (GoodsRecommendList).toString()) {
+    }
+    if (type == (GoodsRecommendList).toString()) {
       return GoodsRecommendList().fromJson(json);
-    } else if (type == (GoodsRecommendListProduct).toString()) {
+    }
+    if (type == (GoodsRecommendListProduct).toString()) {
       return GoodsRecommendListProduct().fromJson(json);
-    } else if (type == (GoodsRecommendListMerchant).toString()) {
+    }
+    if (type == (GoodsRecommendListMerchant).toString()) {
       return GoodsRecommendListMerchant().fromJson(json);
-    } else if (type == (CustomerDetailsInfoDataEntity).toString()) {
+    }
+    if (type == (CustomerDetailsInfoDataEntity).toString()) {
       return CustomerDetailsInfoDataEntity().fromJson(json);
-    } else if (type == (CustomerDetailsInfoDataDetailList7).toString()) {
+    }
+    if (type == (CustomerDetailsInfoDataDetailList7).toString()) {
       return CustomerDetailsInfoDataDetailList7().fromJson(json);
-    } else if (type == (CustomerDetailsInfoDataDetailList30).toString()) {
+    }
+    if (type == (CustomerDetailsInfoDataDetailList30).toString()) {
       return CustomerDetailsInfoDataDetailList30().fromJson(json);
-    } else if (type == (CustomerDetailsInfoDataDetail).toString()) {
+    }
+    if (type == (CustomerDetailsInfoDataDetail).toString()) {
       return CustomerDetailsInfoDataDetail().fromJson(json);
-    } else if (type == (CustomerDetailsInfoDataUser).toString()) {
+    }
+    if (type == (CustomerDetailsInfoDataUser).toString()) {
       return CustomerDetailsInfoDataUser().fromJson(json);
-    } else if (type == (MerchantTypeBuyRequest).toString()) {
+    }
+    if (type == (MerchantTypeBuyRequest).toString()) {
       return MerchantTypeBuyRequest().fromJson(json);
-    } else if (type == (GetCountCreditCodeResponseData).toString()) {
+    }
+    if (type == (GetCountCreditCodeResponseData).toString()) {
       return GetCountCreditCodeResponseData().fromJson(json);
-    } else if (type == (GetAdvertListResponseData).toString()) {
+    }
+    if (type == (GetAdvertListResponseData).toString()) {
       return GetAdvertListResponseData().fromJson(json);
-    } else if (type == (BusinessTeamSaleEntity).toString()) {
+    }
+    if (type == (BusinessTeamSaleEntity).toString()) {
       return BusinessTeamSaleEntity().fromJson(json);
-    } else if (type == (ConvertImage).toString()) {
+    }
+    if (type == (ConvertImage).toString()) {
       return ConvertImage().fromJson(json);
-    } else if (type == (ShoppingCartEntity).toString()) {
+    }
+    if (type == (ShoppingCartEntity).toString()) {
       return ShoppingCartEntity().fromJson(json);
-    } else if (type == (ShoppingCartItems).toString()) {
+    }
+    if (type == (ShoppingCartItems).toString()) {
       return ShoppingCartItems().fromJson(json);
-    } else if (type == (GetManageAllDataResponseEntity).toString()) {
+    }
+    if (type == (GetManageAllDataResponseEntity).toString()) {
       return GetManageAllDataResponseEntity().fromJson(json);
-    } else if (type == (GetAgentPartnerStatusResponseData).toString()) {
+    }
+    if (type == (GetAgentPartnerStatusResponseData).toString()) {
       return GetAgentPartnerStatusResponseData().fromJson(json);
-    } else if (type == (GetPromoterRelationCityListResponseData).toString()) {
+    }
+    if (type == (GetPromoterRelationCityListResponseData).toString()) {
       return GetPromoterRelationCityListResponseData().fromJson(json);
-    } else if (type == (GetPromoterRelationUserInfoResponseData).toString()) {
+    }
+    if (type == (GetPromoterRelationUserInfoResponseData).toString()) {
       return GetPromoterRelationUserInfoResponseData().fromJson(json);
-    } else if (type ==
-        (GetPromoterRelationUserInfoResponseDataIncome).toString()) {
+    }
+    if (type == (GetPromoterRelationUserInfoResponseDataIncome).toString()) {
       return GetPromoterRelationUserInfoResponseDataIncome().fromJson(json);
-    } else if (type ==
-        (GetPromoterRelationUserInfoResponseDataMerchant).toString()) {
+    }
+    if (type == (GetPromoterRelationUserInfoResponseDataMerchant).toString()) {
       return GetPromoterRelationUserInfoResponseDataMerchant().fromJson(json);
-    } else if (type == (GetPromoterRelationTagListResponseData).toString()) {
+    }
+    if (type == (GetPromoterRelationTagListResponseData).toString()) {
       return GetPromoterRelationTagListResponseData().fromJson(json);
-    } else if (type ==
-        (GetPromoterRelationMerchantCountResponseEntity).toString()) {
+    }
+    if (type == (GetPromoterRelationMerchantCountResponseEntity).toString()) {
       return GetPromoterRelationMerchantCountResponseEntity().fromJson(json);
-    } else if (type == (PayResponseData).toString()) {
+    }
+    if (type == (PayResponseData).toString()) {
       return PayResponseData().fromJson(json);
-    } else if (type == (PayResponseDataParams).toString()) {
+    }
+    if (type == (PayResponseDataParams).toString()) {
       return PayResponseDataParams().fromJson(json);
-    } else if (type == (BankSmsResponseData).toString()) {
+    }
+    if (type == (BankSmsResponseData).toString()) {
       return BankSmsResponseData().fromJson(json);
-    } else if (type == (BankSmsResponseDataParams).toString()) {
+    }
+    if (type == (BankSmsResponseDataParams).toString()) {
       return BankSmsResponseDataParams().fromJson(json);
-    } else if (type ==
-        (GetPromoterRelationMerchantListResponseEntity).toString()) {
+    }
+    if (type == (GetPromoterRelationMerchantListResponseEntity).toString()) {
       return GetPromoterRelationMerchantListResponseEntity().fromJson(json);
-    } else if (type ==
-        (GetPromoterRelationMerchantListResponseData).toString()) {
+    }
+    if (type == (GetPromoterRelationMerchantListResponseData).toString()) {
       return GetPromoterRelationMerchantListResponseData().fromJson(json);
-    } else if (type == (BenchmarkEntity).toString()) {
+    }
+    if (type == (BenchmarkEntity).toString()) {
       return BenchmarkEntity().fromJson(json);
-    } else if (type == (GetConfigResponseData).toString()) {
+    }
+    if (type == (GetConfigResponseData).toString()) {
       return GetConfigResponseData().fromJson(json);
-    } else if (type == (EstateList).toString()) {
+    }
+    if (type == (EstateList).toString()) {
       return EstateList().fromJson(json);
-    } else if (type == (EstateListList).toString()) {
+    }
+    if (type == (EstateListList).toString()) {
       return EstateListList().fromJson(json);
-    } else if (type == (EstateListListOrderRealEstateAttach).toString()) {
+    }
+    if (type == (EstateListListOrderRealEstateAttach).toString()) {
       return EstateListListOrderRealEstateAttach().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (EstateListListOrderRealEstateAttachEstateExpandModules).toString()) {
       return EstateListListOrderRealEstateAttachEstateExpandModules()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (EstateListListOrderRealEstateAttachEstateExpandModulesEntry)
             .toString()) {
       return EstateListListOrderRealEstateAttachEstateExpandModulesEntry()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (EstateListListOrderRealEstateAttachEstateSurroundingInfos)
             .toString()) {
       return EstateListListOrderRealEstateAttachEstateSurroundingInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (EstateListListOrderRealEstateAttachEstateUnitInfos).toString()) {
       return EstateListListOrderRealEstateAttachEstateUnitInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (EstateListListOrderRealEstateAttachEstateUnitInfosMedias).toString()) {
       return EstateListListOrderRealEstateAttachEstateUnitInfosMedias()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList)
             .toString()) {
       return EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
           .fromJson(json);
-    } else if (type ==
-        (EstateListListOrderRealEstateAttachEstateTags).toString()) {
+    }
+    if (type == (EstateListListOrderRealEstateAttachEstateTags).toString()) {
       return EstateListListOrderRealEstateAttachEstateTags().fromJson(json);
-    } else if (type == (SignInResponseData).toString()) {
+    }
+    if (type == (SignInResponseData).toString()) {
       return SignInResponseData().fromJson(json);
-    } else if (type == (RealSourceInfo).toString()) {
+    }
+    if (type == (RealSourceInfo).toString()) {
       return RealSourceInfo().fromJson(json);
-    } else if (type == (RealSourceInfoList).toString()) {
+    }
+    if (type == (RealSourceInfoList).toString()) {
       return RealSourceInfoList().fromJson(json);
-    } else if (type == (RealSourceInfoListStore).toString()) {
+    }
+    if (type == (RealSourceInfoListStore).toString()) {
       return RealSourceInfoListStore().fromJson(json);
-    } else if (type == (RealSourceInfoListStoreMerchantCity).toString()) {
+    }
+    if (type == (RealSourceInfoListStoreMerchantCity).toString()) {
       return RealSourceInfoListStoreMerchantCity().fromJson(json);
-    } else if (type == (RealSourceInfoListSkus).toString()) {
+    }
+    if (type == (RealSourceInfoListSkus).toString()) {
       return RealSourceInfoListSkus().fromJson(json);
-    } else if (type == (RealSourceInfoListOrderLogisticsTemple).toString()) {
+    }
+    if (type == (RealSourceInfoListOrderLogisticsTemple).toString()) {
       return RealSourceInfoListOrderLogisticsTemple().fromJson(json);
-    } else if (type == (RealSourceInfoListOrderRealEstateAttach).toString()) {
+    }
+    if (type == (RealSourceInfoListOrderRealEstateAttach).toString()) {
       return RealSourceInfoListOrderRealEstateAttach().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (RealSourceInfoListOrderRealEstateAttachEstateExpandModules)
             .toString()) {
       return RealSourceInfoListOrderRealEstateAttachEstateExpandModules()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry)
             .toString()) {
       return RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos)
             .toString()) {
       return RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (RealSourceInfoListOrderRealEstateAttachEstateUnitInfos).toString()) {
       return RealSourceInfoListOrderRealEstateAttachEstateUnitInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias)
             .toString()) {
       return RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList)
             .toString()) {
       return RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (RealSourceInfoListOrderRealEstateAttachEstateTags).toString()) {
       return RealSourceInfoListOrderRealEstateAttachEstateTags().fromJson(json);
-    } else if (type == (RealSourceInfoListFileJsonObj).toString()) {
+    }
+    if (type == (RealSourceInfoListFileJsonObj).toString()) {
       return RealSourceInfoListFileJsonObj().fromJson(json);
-    } else if (type == (CouponEntity).toString()) {
+    }
+    if (type == (CouponEntity).toString()) {
       return CouponEntity().fromJson(json);
-    } else if (type == (CouponList).toString()) {
+    }
+    if (type == (CouponList).toString()) {
       return CouponList().fromJson(json);
-    } else if (type == (CustomerSourceArrayEntity).toString()) {
+    }
+    if (type == (CustomerSourceArrayEntity).toString()) {
       return CustomerSourceArrayEntity().fromJson(json);
-    } else if (type == (CustomerSourceArrayData).toString()) {
+    }
+    if (type == (CustomerSourceArrayData).toString()) {
       return CustomerSourceArrayData().fromJson(json);
-    } else if (type == (CustomerMerchantListModelEntity).toString()) {
+    }
+    if (type == (CustomerMerchantListModelEntity).toString()) {
       return CustomerMerchantListModelEntity().fromJson(json);
-    } else if (type == (CustomerMerchantListModelList).toString()) {
+    }
+    if (type == (CustomerMerchantListModelList).toString()) {
       return CustomerMerchantListModelList().fromJson(json);
-    } else if (type == (CheckInServiceListEntity).toString()) {
+    }
+    if (type == (CheckInServiceListEntity).toString()) {
       return CheckInServiceListEntity().fromJson(json);
-    } else if (type == (PersonalAcEntity).toString()) {
+    }
+    if (type == (PersonalAcEntity).toString()) {
       return PersonalAcEntity().fromJson(json);
-    } else if (type == (AgentListModelEntity).toString()) {
+    }
+    if (type == (AgentListModelEntity).toString()) {
       return AgentListModelEntity().fromJson(json);
-    } else if (type == (AgentListModelList).toString()) {
+    }
+    if (type == (AgentListModelList).toString()) {
       return AgentListModelList().fromJson(json);
-    } else if (type == (LogisticsEntity).toString()) {
+    }
+    if (type == (LogisticsEntity).toString()) {
       return LogisticsEntity().fromJson(json);
-    } else if (type == (LogisticsList).toString()) {
+    }
+    if (type == (LogisticsList).toString()) {
       return LogisticsList().fromJson(json);
-    } else if (type == (PaySubmitCommitEntity).toString()) {
+    }
+    if (type == (PaySubmitCommitEntity).toString()) {
       return PaySubmitCommitEntity().fromJson(json);
-    } else if (type == (PaySubmitCommitParams).toString()) {
+    }
+    if (type == (PaySubmitCommitParams).toString()) {
       return PaySubmitCommitParams().fromJson(json);
-    } else if (type == (MemberCardListEntity).toString()) {
+    }
+    if (type == (MemberCardListEntity).toString()) {
       return MemberCardListEntity().fromJson(json);
-    } else if (type == (MemberCardListList).toString()) {
+    }
+    if (type == (MemberCardListList).toString()) {
       return MemberCardListList().fromJson(json);
-    } else if (type == (GetOssStsResponseData).toString()) {
+    }
+    if (type == (GetOssStsResponseData).toString()) {
       return GetOssStsResponseData().fromJson(json);
-    } else if (type == (BusinessTeamOrderListEntity).toString()) {
+    }
+    if (type == (BusinessTeamOrderListEntity).toString()) {
       return BusinessTeamOrderListEntity().fromJson(json);
-    } else if (type == (BusinessTeamOrderListList).toString()) {
+    }
+    if (type == (BusinessTeamOrderListList).toString()) {
       return BusinessTeamOrderListList().fromJson(json);
-    } else if (type == (MerchantStepRequest).toString()) {
+    }
+    if (type == (MerchantStepRequest).toString()) {
       return MerchantStepRequest().fromJson(json);
-    } else if (type == (BillOutsResponse).toString()) {
+    }
+    if (type == (BillOutsResponse).toString()) {
       return BillOutsResponse().fromJson(json);
-    } else if (type == (BillOutsResponseList).toString()) {
+    }
+    if (type == (BillOutsResponseList).toString()) {
       return BillOutsResponseList().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseData).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseData).toString()) {
       return GetGoodsInfoResponseData().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseDataRebateEventSales).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataRebateEventSales).toString()) {
       return GetGoodsInfoResponseDataRebateEventSales().fromJson(json);
-    } else if (type ==
-        (GetGoodsInfoResponseDataRebateEventProducts).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataRebateEventProducts).toString()) {
       return GetGoodsInfoResponseDataRebateEventProducts().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseDataOnshelf).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataOnshelf).toString()) {
       return GetGoodsInfoResponseDataOnshelf().fromJson(json);
-    } else if (type ==
-        (GetGoodsInfoResponseDataOnshelfOnshelfSkus).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataOnshelfOnshelfSkus).toString()) {
       return GetGoodsInfoResponseDataOnshelfOnshelfSkus().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseDataMerchant).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataMerchant).toString()) {
       return GetGoodsInfoResponseDataMerchant().fromJson(json);
-    } else if (type ==
-        (GetGoodsInfoResponseDataMerchantMerchantCity).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataMerchantMerchantCity).toString()) {
       return GetGoodsInfoResponseDataMerchantMerchantCity().fromJson(json);
-    } else if (type ==
-        (GetGoodsInfoResponseDataMerchantMerchantProvince).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataMerchantMerchantProvince).toString()) {
       return GetGoodsInfoResponseDataMerchantMerchantProvince().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseDataFileJsonObj).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataFileJsonObj).toString()) {
       return GetGoodsInfoResponseDataFileJsonObj().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseDataProduct).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataProduct).toString()) {
       return GetGoodsInfoResponseDataProduct().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseDataProductSkus).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataProductSkus).toString()) {
       return GetGoodsInfoResponseDataProductSkus().fromJson(json);
-    } else if (type ==
-        (GetGoodsInfoResponseDataProductFileJsonObj).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataProductFileJsonObj).toString()) {
       return GetGoodsInfoResponseDataProductFileJsonObj().fromJson(json);
-    } else if (type == (GetGoodsInfoResponseDataProductStore).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataProductStore).toString()) {
       return GetGoodsInfoResponseDataProductStore().fromJson(json);
-    } else if (type ==
-        (GetGoodsInfoResponseDataProductStoreMerchantCity).toString()) {
+    }
+    if (type == (GetGoodsInfoResponseDataProductStoreMerchantCity).toString()) {
       return GetGoodsInfoResponseDataProductStoreMerchantCity().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GetGoodsInfoResponseDataProductStoreMerchantProvince).toString()) {
       return GetGoodsInfoResponseDataProductStoreMerchantProvince()
           .fromJson(json);
-    } else if (type == (CareerPartnerDetailsModelEntity).toString()) {
+    }
+    if (type == (CareerPartnerDetailsModelEntity).toString()) {
       return CareerPartnerDetailsModelEntity().fromJson(json);
-    } else if (type == (CareerPartnerDetailsModelIncomeList).toString()) {
+    }
+    if (type == (CareerPartnerDetailsModelIncomeList).toString()) {
       return CareerPartnerDetailsModelIncomeList().fromJson(json);
-    } else if (type == (CareerPartnerDetailsModelAddshareList7).toString()) {
+    }
+    if (type == (CareerPartnerDetailsModelAddshareList7).toString()) {
       return CareerPartnerDetailsModelAddshareList7().fromJson(json);
-    } else if (type == (RechargeCpoponListEntity).toString()) {
+    }
+    if (type == (RechargeCpoponListEntity).toString()) {
       return RechargeCpoponListEntity().fromJson(json);
-    } else if (type == (MapInfo).toString()) {
+    }
+    if (type == (MapInfo).toString()) {
       return MapInfo().fromJson(json);
-    } else if (type == (MapInfoFeatures).toString()) {
+    }
+    if (type == (MapInfoFeatures).toString()) {
       return MapInfoFeatures().fromJson(json);
-    } else if (type == (MapInfoFeaturesProperties).toString()) {
+    }
+    if (type == (MapInfoFeaturesProperties).toString()) {
       return MapInfoFeaturesProperties().fromJson(json);
-    } else if (type == (MapInfoFeaturesPropertiesParent).toString()) {
+    }
+    if (type == (MapInfoFeaturesPropertiesParent).toString()) {
       return MapInfoFeaturesPropertiesParent().fromJson(json);
-    } else if (type == (MapInfoFeaturesGeometry).toString()) {
+    }
+    if (type == (MapInfoFeaturesGeometry).toString()) {
       return MapInfoFeaturesGeometry().fromJson(json);
-    } else if (type == (CustomerChartDataEntity).toString()) {
+    }
+    if (type == (CustomerChartDataEntity).toString()) {
       return CustomerChartDataEntity().fromJson(json);
-    } else if (type == (CustomerChartDataAttract).toString()) {
+    }
+    if (type == (CustomerChartDataAttract).toString()) {
       return CustomerChartDataAttract().fromJson(json);
-    } else if (type == (CustomerChartDataOrder).toString()) {
+    }
+    if (type == (CustomerChartDataOrder).toString()) {
       return CustomerChartDataOrder().fromJson(json);
-    } else if (type == (RecordListEntity).toString()) {
+    }
+    if (type == (RecordListEntity).toString()) {
       return RecordListEntity().fromJson(json);
-    } else if (type == (RecordListHistoryPageForClient).toString()) {
+    }
+    if (type == (RecordListHistoryPageForClient).toString()) {
       return RecordListHistoryPageForClient().fromJson(json);
-    } else if (type == (RecordListHistoryPageForClientValue).toString()) {
+    }
+    if (type == (RecordListHistoryPageForClientValue).toString()) {
       return RecordListHistoryPageForClientValue().fromJson(json);
-    } else if (type == (RecordListHistorySourceTypes).toString()) {
+    }
+    if (type == (RecordListHistorySourceTypes).toString()) {
       return RecordListHistorySourceTypes().fromJson(json);
-    } else if (type == (SubbranchListEntity).toString()) {
+    }
+    if (type == (SubbranchListEntity).toString()) {
       return SubbranchListEntity().fromJson(json);
-    } else if (type == (SubbranchListList).toString()) {
+    }
+    if (type == (SubbranchListList).toString()) {
       return SubbranchListList().fromJson(json);
-    } else if (type == (RenewRequest).toString()) {
+    }
+    if (type == (RenewRequest).toString()) {
       return RenewRequest().fromJson(json);
-    } else if (type == (TradingChannelResponseData).toString()) {
+    }
+    if (type == (TradingChannelResponseData).toString()) {
       return TradingChannelResponseData().fromJson(json);
-    } else if (type == (AddressListResponse).toString()) {
+    }
+    if (type == (AddressListResponse).toString()) {
       return AddressListResponse().fromJson(json);
-    } else if (type == (TagTreeEntity).toString()) {
+    }
+    if (type == (TagTreeEntity).toString()) {
       return TagTreeEntity().fromJson(json);
-    } else if (type == (TagTreeSubs).toString()) {
+    }
+    if (type == (TagTreeSubs).toString()) {
       return TagTreeSubs().fromJson(json);
-    } else if (type == (TagTreeSubsIcons).toString()) {
+    }
+    if (type == (TagTreeSubsIcons).toString()) {
       return TagTreeSubsIcons().fromJson(json);
-    } else if (type == (TagTreeSubsSubs).toString()) {
+    }
+    if (type == (TagTreeSubsSubs).toString()) {
       return TagTreeSubsSubs().fromJson(json);
-    } else if (type == (TagTreeSubsSubsIcons).toString()) {
+    }
+    if (type == (TagTreeSubsSubsIcons).toString()) {
       return TagTreeSubsSubsIcons().fromJson(json);
-    } else if (type == (GetMinBrowsLoadResponseData).toString()) {
+    }
+    if (type == (GetMinBrowsLoadResponseData).toString()) {
       return GetMinBrowsLoadResponseData().fromJson(json);
-    } else if (type == (BusinessTeamPartnerListEntity).toString()) {
+    }
+    if (type == (BusinessTeamPartnerListEntity).toString()) {
       return BusinessTeamPartnerListEntity().fromJson(json);
-    } else if (type == (BusinessTeamPartnerListList).toString()) {
+    }
+    if (type == (BusinessTeamPartnerListList).toString()) {
       return BusinessTeamPartnerListList().fromJson(json);
-    } else if (type == (GetStyleAllResponseEntity).toString()) {
+    }
+    if (type == (GetStyleAllResponseEntity).toString()) {
       return GetStyleAllResponseEntity().fromJson(json);
-    } else if (type == (GetStyleAllResponseData).toString()) {
+    }
+    if (type == (GetStyleAllResponseData).toString()) {
       return GetStyleAllResponseData().fromJson(json);
-    } else if (type == (GetCollectionListResponseData).toString()) {
+    }
+    if (type == (GetCollectionListResponseData).toString()) {
       return GetCollectionListResponseData().fromJson(json);
-    } else if (type == (GetCollectionListResponseDataMerchant).toString()) {
+    }
+    if (type == (GetCollectionListResponseDataMerchant).toString()) {
       return GetCollectionListResponseDataMerchant().fromJson(json);
-    } else if (type == (EstateFolds).toString()) {
+    }
+    if (type == (EstateFolds).toString()) {
       return EstateFolds().fromJson(json);
-    } else if (type == (EventTypesEntity).toString()) {
+    }
+    if (type == (EventTypesEntity).toString()) {
       return EventTypesEntity().fromJson(json);
-    } else if (type == (EventTypesTypeList).toString()) {
+    }
+    if (type == (EventTypesTypeList).toString()) {
       return EventTypesTypeList().fromJson(json);
-    } else if (type == (MerchantInfo).toString()) {
+    }
+    if (type == (MerchantInfo).toString()) {
       return MerchantInfo().fromJson(json);
-    } else if (type == (MerchantInfoMerchant).toString()) {
+    }
+    if (type == (MerchantInfoMerchant).toString()) {
       return MerchantInfoMerchant().fromJson(json);
-    } else if (type == (MerchantInfoMerchantMerchantCity).toString()) {
+    }
+    if (type == (MerchantInfoMerchantMerchantCity).toString()) {
       return MerchantInfoMerchantMerchantCity().fromJson(json);
-    } else if (type == (MerchantInfoMerchantTemplate).toString()) {
+    }
+    if (type == (MerchantInfoMerchantTemplate).toString()) {
       return MerchantInfoMerchantTemplate().fromJson(json);
-    } else if (type == (MerchantInfoMerchantTemplates).toString()) {
+    }
+    if (type == (MerchantInfoMerchantTemplates).toString()) {
       return MerchantInfoMerchantTemplates().fromJson(json);
-    } else if (type == (CustomerSourcesListEntity).toString()) {
+    }
+    if (type == (CustomerSourcesListEntity).toString()) {
       return CustomerSourcesListEntity().fromJson(json);
-    } else if (type == (GoodsManageReponseData).toString()) {
+    }
+    if (type == (GoodsManageReponseData).toString()) {
       return GoodsManageReponseData().fromJson(json);
-    } else if (type == (GoodsManageReponseList).toString()) {
+    }
+    if (type == (GoodsManageReponseList).toString()) {
       return GoodsManageReponseList().fromJson(json);
-    } else if (type == (GoodsManageReponseListProduct).toString()) {
+    }
+    if (type == (GoodsManageReponseListProduct).toString()) {
       return GoodsManageReponseListProduct().fromJson(json);
-    } else if (type == (GoodsManageReponseListMerchant).toString()) {
+    }
+    if (type == (GoodsManageReponseListMerchant).toString()) {
       return GoodsManageReponseListMerchant().fromJson(json);
-    } else if (type == (DelCardSignatureResponseEntity).toString()) {
+    }
+    if (type == (DelCardSignatureResponseEntity).toString()) {
       return DelCardSignatureResponseEntity().fromJson(json);
-    } else if (type == (GetIncomeCountResponseData).toString()) {
+    }
+    if (type == (GetIncomeCountResponseData).toString()) {
       return GetIncomeCountResponseData().fromJson(json);
-    } else if (type == (CompanyInfo).toString()) {
+    }
+    if (type == (CompanyInfo).toString()) {
       return CompanyInfo().fromJson(json);
-    } else if (type == (CompanyGoodsType).toString()) {
+    }
+    if (type == (CompanyGoodsType).toString()) {
       return CompanyGoodsType().fromJson(json);
-    } else if (type == (CompanyGoodsTypeList).toString()) {
+    }
+    if (type == (CompanyGoodsTypeList).toString()) {
       return CompanyGoodsTypeList().fromJson(json);
-    } else if (type == (CompanyNewsType).toString()) {
+    }
+    if (type == (CompanyNewsType).toString()) {
       return CompanyNewsType().fromJson(json);
-    } else if (type == (CompanyStatus).toString()) {
+    }
+    if (type == (CompanyStatus).toString()) {
       return CompanyStatus().fromJson(json);
-    } else if (type == (CompanyInfoConfig).toString()) {
+    }
+    if (type == (CompanyInfoConfig).toString()) {
       return CompanyInfoConfig().fromJson(json);
-    } else if (type == (CompanyInfoMerchant).toString()) {
+    }
+    if (type == (CompanyInfoMerchant).toString()) {
       return CompanyInfoMerchant().fromJson(json);
-    } else if (type == (CompanyInfoMerchantMerchantCity).toString()) {
+    }
+    if (type == (CompanyInfoMerchantMerchantCity).toString()) {
       return CompanyInfoMerchantMerchantCity().fromJson(json);
-    } else if (type == (CompanyInfoMerchantTemplate).toString()) {
+    }
+    if (type == (CompanyInfoMerchantTemplate).toString()) {
       return CompanyInfoMerchantTemplate().fromJson(json);
-    } else if (type == (CompanyInfoMerchantTemplates).toString()) {
+    }
+    if (type == (CompanyInfoMerchantTemplates).toString()) {
       return CompanyInfoMerchantTemplates().fromJson(json);
-    } else if (type == (GoodsSourceEntity).toString()) {
+    }
+    if (type == (GoodsSourceEntity).toString()) {
       return GoodsSourceEntity().fromJson(json);
-    } else if (type == (GoodsSourceStore).toString()) {
+    }
+    if (type == (GoodsSourceStore).toString()) {
       return GoodsSourceStore().fromJson(json);
-    } else if (type == (GoodsSourceStoreMerchantCity).toString()) {
+    }
+    if (type == (GoodsSourceStoreMerchantCity).toString()) {
       return GoodsSourceStoreMerchantCity().fromJson(json);
-    } else if (type == (GoodsSourceStoreMerchantProvince).toString()) {
+    }
+    if (type == (GoodsSourceStoreMerchantProvince).toString()) {
       return GoodsSourceStoreMerchantProvince().fromJson(json);
-    } else if (type == (GoodsSourceSkus).toString()) {
+    }
+    if (type == (GoodsSourceSkus).toString()) {
       return GoodsSourceSkus().fromJson(json);
-    } else if (type == (GoodsSourceOrderLogisticsTemple).toString()) {
+    }
+    if (type == (GoodsSourceOrderLogisticsTemple).toString()) {
       return GoodsSourceOrderLogisticsTemple().fromJson(json);
-    } else if (type == (GoodsSourceFileJsonObj).toString()) {
+    }
+    if (type == (GoodsSourceFileJsonObj).toString()) {
       return GoodsSourceFileJsonObj().fromJson(json);
-    } else if (type == (BankEntity).toString()) {
+    }
+    if (type == (BankEntity).toString()) {
       return BankEntity().fromJson(json);
-    } else if (type == (UnArrivalInfo).toString()) {
+    }
+    if (type == (UnArrivalInfo).toString()) {
       return UnArrivalInfo().fromJson(json);
-    } else if (type == (AgentManageReponseEntityEntity).toString()) {
+    }
+    if (type == (AgentManageReponseEntityEntity).toString()) {
       return AgentManageReponseEntityEntity().fromJson(json);
-    } else if (type == (AgentManageReponseEntityList).toString()) {
+    }
+    if (type == (AgentManageReponseEntityList).toString()) {
       return AgentManageReponseEntityList().fromJson(json);
-    } else if (type == (AgentManageReponseEntityListAgent).toString()) {
+    }
+    if (type == (AgentManageReponseEntityListAgent).toString()) {
       return AgentManageReponseEntityListAgent().fromJson(json);
-    } else if (type == (AgentManageReponseEntityListProduct).toString()) {
+    }
+    if (type == (AgentManageReponseEntityListProduct).toString()) {
       return AgentManageReponseEntityListProduct().fromJson(json);
-    } else if (type == (AgentManageReponseEntityListProductStore).toString()) {
+    }
+    if (type == (AgentManageReponseEntityListProductStore).toString()) {
       return AgentManageReponseEntityListProductStore().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (AgentManageReponseEntityListProductStoreMerchantCity).toString()) {
       return AgentManageReponseEntityListProductStoreMerchantCity()
           .fromJson(json);
-    } else if (type == (AgentManageReponseEntityListProductSkus).toString()) {
+    }
+    if (type == (AgentManageReponseEntityListProductSkus).toString()) {
       return AgentManageReponseEntityListProductSkus().fromJson(json);
-    } else if (type ==
-        (AgentManageReponseEntityListProductFileJsonObj).toString()) {
+    }
+    if (type == (AgentManageReponseEntityListProductFileJsonObj).toString()) {
       return AgentManageReponseEntityListProductFileJsonObj().fromJson(json);
-    } else if (type == (CertSaveResponseEntity).toString()) {
+    }
+    if (type == (CertSaveResponseEntity).toString()) {
       return CertSaveResponseEntity().fromJson(json);
-    } else if (type == (CertSaveResponseData).toString()) {
+    }
+    if (type == (CertSaveResponseData).toString()) {
       return CertSaveResponseData().fromJson(json);
-    } else if (type == (BusinessTeamProductListEntity).toString()) {
+    }
+    if (type == (BusinessTeamProductListEntity).toString()) {
       return BusinessTeamProductListEntity().fromJson(json);
-    } else if (type == (BusinessTeamProductListList).toString()) {
+    }
+    if (type == (BusinessTeamProductListList).toString()) {
       return BusinessTeamProductListList().fromJson(json);
-    } else if (type == (PayResultWechatEntity).toString()) {
+    }
+    if (type == (PayResultWechatEntity).toString()) {
       return PayResultWechatEntity().fromJson(json);
-    } else if (type == (PayResultWechatParams).toString()) {
+    }
+    if (type == (PayResultWechatParams).toString()) {
       return PayResultWechatParams().fromJson(json);
-    } else if (type == (GetProductListResponseData).toString()) {
+    }
+    if (type == (GetProductListResponseData).toString()) {
       return GetProductListResponseData().fromJson(json);
-    } else if (type == (HomeProductModel).toString()) {
+    }
+    if (type == (HomeProductModel).toString()) {
       return HomeProductModel().fromJson(json);
-    } else if (type == (GetProductListResponseDataListProduct).toString()) {
+    }
+    if (type == (GetProductListResponseDataListProduct).toString()) {
       return GetProductListResponseDataListProduct().fromJson(json);
-    } else if (type == (GetProductListResponseDataListMerchant).toString()) {
+    }
+    if (type == (GetProductListResponseDataListMerchant).toString()) {
       return GetProductListResponseDataListMerchant().fromJson(json);
-    } else if (type == (GetImAuthData).toString()) {
+    }
+    if (type == (GetImAuthData).toString()) {
       return GetImAuthData().fromJson(json);
-    } else if (type == (DynamicNewsTypeModelEntity).toString()) {
+    }
+    if (type == (DynamicNewsTypeModelEntity).toString()) {
       return DynamicNewsTypeModelEntity().fromJson(json);
-    } else if (type == (MyCollectionResponseEntity).toString()) {
+    }
+    if (type == (MyCollectionResponseEntity).toString()) {
       return MyCollectionResponseEntity().fromJson(json);
-    } else if (type == (MyCollectionResponseList).toString()) {
+    }
+    if (type == (MyCollectionResponseList).toString()) {
       return MyCollectionResponseList().fromJson(json);
-    } else if (type == (MyCollectionResponseListInfo).toString()) {
+    }
+    if (type == (MyCollectionResponseListInfo).toString()) {
       return MyCollectionResponseListInfo().fromJson(json);
-    } else if (type == (MyCollectionResponseListInfoEventInfo).toString()) {
+    }
+    if (type == (MyCollectionResponseListInfoEventInfo).toString()) {
       return MyCollectionResponseListInfoEventInfo().fromJson(json);
-    } else if (type ==
-        (MyCollectionResponseListInfoEventInfoProduct).toString()) {
+    }
+    if (type == (MyCollectionResponseListInfoEventInfoProduct).toString()) {
       return MyCollectionResponseListInfoEventInfoProduct().fromJson(json);
-    } else if (type ==
-        (MyCollectionResponseListInfoEventInfoMerchant).toString()) {
+    }
+    if (type == (MyCollectionResponseListInfoEventInfoMerchant).toString()) {
       return MyCollectionResponseListInfoEventInfoMerchant().fromJson(json);
-    } else if (type == (SettlementInfoResponseData).toString()) {
+    }
+    if (type == (SettlementInfoResponseData).toString()) {
       return SettlementInfoResponseData().fromJson(json);
-    } else if (type == (ShoppingRequest).toString()) {
+    }
+    if (type == (ShoppingRequest).toString()) {
       return ShoppingRequest().fromJson(json);
-    } else if (type == (EditMyCardInfoResponseEntityEntity).toString()) {
+    }
+    if (type == (EditMyCardInfoResponseEntityEntity).toString()) {
       return EditMyCardInfoResponseEntityEntity().fromJson(json);
-    } else if (type == (AgentLevelRequest).toString()) {
+    }
+    if (type == (AgentLevelRequest).toString()) {
       return AgentLevelRequest().fromJson(json);
-    } else if (type == (FerightEntity).toString()) {
+    }
+    if (type == (FerightEntity).toString()) {
       return FerightEntity().fromJson(json);
-    } else if (type == (FerightEbtityList).toString()) {
+    }
+    if (type == (FerightEbtityList).toString()) {
       return FerightEbtityList().fromJson(json);
-    } else if (type == (FerightEbtityListFreeShippAreaList).toString()) {
+    }
+    if (type == (FerightEbtityListFreeShippAreaList).toString()) {
       return FerightEbtityListFreeShippAreaList().fromJson(json);
-    } else if (type == (FerightEbtityListNotlogisticAreaList).toString()) {
+    }
+    if (type == (FerightEbtityListNotlogisticAreaList).toString()) {
       return FerightEbtityListNotlogisticAreaList().fromJson(json);
-    } else if (type == (BalanceRecordListEntity).toString()) {
+    }
+    if (type == (BalanceRecordListEntity).toString()) {
       return BalanceRecordListEntity().fromJson(json);
-    } else if (type == (BalanceRecordListList).toString()) {
+    }
+    if (type == (BalanceRecordListList).toString()) {
       return BalanceRecordListList().fromJson(json);
-    } else if (type == (BalanceRecordListListValue).toString()) {
+    }
+    if (type == (BalanceRecordListListValue).toString()) {
       return BalanceRecordListListValue().fromJson(json);
-    } else if (type == (GetCardSignatureListResponseData).toString()) {
+    }
+    if (type == (GetCardSignatureListResponseData).toString()) {
       return GetCardSignatureListResponseData().fromJson(json);
-    } else if (type == (GetMerchantBankCardResponseData).toString()) {
+    }
+    if (type == (GetMerchantBankCardResponseData).toString()) {
       return GetMerchantBankCardResponseData().fromJson(json);
-    } else if (type == (CustomerDetailsChartEntityEntity).toString()) {
+    }
+    if (type == (CustomerDetailsChartEntityEntity).toString()) {
       return CustomerDetailsChartEntityEntity().fromJson(json);
-    } else if (type == (CustomerDetailsChartEntityCustomerPayList).toString()) {
+    }
+    if (type == (CustomerDetailsChartEntityCustomerPayList).toString()) {
       return CustomerDetailsChartEntityCustomerPayList().fromJson(json);
-    } else if (type == (CustomerDetailsChartEntityShareList).toString()) {
+    }
+    if (type == (CustomerDetailsChartEntityShareList).toString()) {
       return CustomerDetailsChartEntityShareList().fromJson(json);
-    } else if (type == (ProvinceClassifyData).toString()) {
+    }
+    if (type == (ProvinceClassifyData).toString()) {
       return ProvinceClassifyData().fromJson(json);
-    } else if (type == (CityClassifyData).toString()) {
+    }
+    if (type == (CityClassifyData).toString()) {
       return CityClassifyData().fromJson(json);
-    } else if (type == (CountyOrAreaClassifyData).toString()) {
+    }
+    if (type == (CountyOrAreaClassifyData).toString()) {
       return CountyOrAreaClassifyData().fromJson(json);
-    } else if (type == (BrowseRecordsResponseEntity).toString()) {
+    }
+    if (type == (BrowseRecordsResponseEntity).toString()) {
       return BrowseRecordsResponseEntity().fromJson(json);
-    } else if (type == (BrowseRecordsResponseList).toString()) {
+    }
+    if (type == (BrowseRecordsResponseList).toString()) {
       return BrowseRecordsResponseList().fromJson(json);
-    } else if (type == (BrowseRecordsResponseListOrderEvent).toString()) {
+    }
+    if (type == (BrowseRecordsResponseListOrderEvent).toString()) {
       return BrowseRecordsResponseListOrderEvent().fromJson(json);
-    } else if (type ==
-        (BrowseRecordsResponseListOrderEventMerchant).toString()) {
+    }
+    if (type == (BrowseRecordsResponseListOrderEventMerchant).toString()) {
       return BrowseRecordsResponseListOrderEventMerchant().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (BrowseRecordsResponseListOrderEventMerchantMerchantCity).toString()) {
       return BrowseRecordsResponseListOrderEventMerchantMerchantCity()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (BrowseRecordsResponseListOrderEventMerchantMerchantProvince)
             .toString()) {
       return BrowseRecordsResponseListOrderEventMerchantMerchantProvince()
           .fromJson(json);
-    } else if (type ==
-        (BrowseRecordsResponseListOrderEventProduct).toString()) {
+    }
+    if (type == (BrowseRecordsResponseListOrderEventProduct).toString()) {
       return BrowseRecordsResponseListOrderEventProduct().fromJson(json);
-    } else if (type ==
-        (BrowseRecordsResponseListOrderEventProductStore).toString()) {
+    }
+    if (type == (BrowseRecordsResponseListOrderEventProductStore).toString()) {
       return BrowseRecordsResponseListOrderEventProductStore().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (BrowseRecordsResponseListOrderEventProductStoreMerchantCity)
             .toString()) {
       return BrowseRecordsResponseListOrderEventProductStoreMerchantCity()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (BrowseRecordsResponseListOrderEventProductStoreMerchantProvince)
             .toString()) {
       return BrowseRecordsResponseListOrderEventProductStoreMerchantProvince()
           .fromJson(json);
-    } else if (type ==
-        (BrowseRecordsResponseListOrderEventProductSkus).toString()) {
+    }
+    if (type == (BrowseRecordsResponseListOrderEventProductSkus).toString()) {
       return BrowseRecordsResponseListOrderEventProductSkus().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (BrowseRecordsResponseListOrderEventProductFileJsonObj).toString()) {
       return BrowseRecordsResponseListOrderEventProductFileJsonObj()
           .fromJson(json);
-    } else if (type ==
-        (BrowseRecordsResponseListOrderEventOnshelf).toString()) {
+    }
+    if (type == (BrowseRecordsResponseListOrderEventOnshelf).toString()) {
       return BrowseRecordsResponseListOrderEventOnshelf().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus).toString()) {
       return BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (BrowseRecordsResponseListOrderEventOriginalEventProducts).toString()) {
       return BrowseRecordsResponseListOrderEventOriginalEventProducts()
           .fromJson(json);
-    } else if (type ==
-        (BrowseRecordsResponseListOrderEventFileJsonObj).toString()) {
+    }
+    if (type == (BrowseRecordsResponseListOrderEventFileJsonObj).toString()) {
       return BrowseRecordsResponseListOrderEventFileJsonObj().fromJson(json);
-    } else if (type == (GetMyCardEliteResponseEntity).toString()) {
+    }
+    if (type == (GetMyCardEliteResponseEntity).toString()) {
       return GetMyCardEliteResponseEntity().fromJson(json);
-    } else if (type == (GoodsSourceSquareData).toString()) {
+    }
+    if (type == (GoodsSourceSquareData).toString()) {
       return GoodsSourceSquareData().fromJson(json);
-    } else if (type == (GoodsSourceSquareRepositoryDataList).toString()) {
+    }
+    if (type == (GoodsSourceSquareRepositoryDataList).toString()) {
       return GoodsSourceSquareRepositoryDataList().fromJson(json);
-    } else if (type == (GoodsSourceSquareRepositoryDataListStore).toString()) {
+    }
+    if (type == (GoodsSourceSquareRepositoryDataListStore).toString()) {
       return GoodsSourceSquareRepositoryDataListStore().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListStoreMerchantCity).toString()) {
       return GoodsSourceSquareRepositoryDataListStoreMerchantCity()
           .fromJson(json);
-    } else if (type == (GoodsSourceSquareRepositoryDataListSkus).toString()) {
+    }
+    if (type == (GoodsSourceSquareRepositoryDataListSkus).toString()) {
       return GoodsSourceSquareRepositoryDataListSkus().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderLogisticsTemple).toString()) {
       return GoodsSourceSquareRepositoryDataListOrderLogisticsTemple()
           .fromJson(json);
-    } else if (type ==
-        (GoodsSourceSquareRepositoryDataListCategoryCodes).toString()) {
+    }
+    if (type == (GoodsSourceSquareRepositoryDataListCategoryCodes).toString()) {
       return GoodsSourceSquareRepositoryDataListCategoryCodes().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListHomeFurnishingSkus).toString()) {
       return GoodsSourceSquareRepositoryDataListHomeFurnishingSkus()
           .fromJson(json);
-    } else if (type ==
-        (GoodsSourceSquareRepositoryDataListFileJsonObj).toString()) {
+    }
+    if (type == (GoodsSourceSquareRepositoryDataListFileJsonObj).toString()) {
       return GoodsSourceSquareRepositoryDataListFileJsonObj().fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttach).toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttach()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules)
             .toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry)
             .toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos)
             .toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos)
             .toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias)
             .toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList)
             .toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags)
             .toString()) {
       return GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags()
           .fromJson(json);
-    } else if (type ==
+    }
+    if (type ==
         (GoodsSourceSquareRepositoryDataListAttachSpecList).toString()) {
       return GoodsSourceSquareRepositoryDataListAttachSpecList().fromJson(json);
-    } else if (type == (GetRsaResponseData).toString()) {
+    }
+    if (type == (GetRsaResponseData).toString()) {
       return GetRsaResponseData().fromJson(json);
-    } else if (type == (GetVideoPlazaListResponseData).toString()) {
+    }
+    if (type == (GetVideoPlazaListResponseData).toString()) {
       return GetVideoPlazaListResponseData().fromJson(json);
-    } else if (type == (GetVideoPlazaListItem).toString()) {
+    }
+    if (type == (GetVideoPlazaListItem).toString()) {
       return GetVideoPlazaListItem().fromJson(json);
-    } else if (type == (GetVideoPlazaListItemJsonUrlItem).toString()) {
+    }
+    if (type == (GetVideoPlazaListItemJsonUrlItem).toString()) {
       return GetVideoPlazaListItemJsonUrlItem().fromJson(json);
-    } else if (type == (GetVideoPlazaListItemOrderEvent).toString()) {
+    }
+    if (type == (GetVideoPlazaListItemOrderEvent).toString()) {
       return GetVideoPlazaListItemOrderEvent().fromJson(json);
-    } else if (type == (DefaultBankCard).toString()) {
+    }
+    if (type == (DefaultBankCard).toString()) {
       return DefaultBankCard().fromJson(json);
-    } else if (type == (ManagementSasReponseEntity).toString()) {
+    }
+    if (type == (ManagementSasReponseEntity).toString()) {
       return ManagementSasReponseEntity().fromJson(json);
-    } else if (type == (CustomerClerkListModelEntity).toString()) {
+    }
+    if (type == (CustomerClerkListModelEntity).toString()) {
       return CustomerClerkListModelEntity().fromJson(json);
-    } else if (type == (CustomerClerkListModelList).toString()) {
+    }
+    if (type == (CustomerClerkListModelList).toString()) {
       return CustomerClerkListModelList().fromJson(json);
-    } else if (type == (CustomerAddressResponse).toString()) {
+    }
+    if (type == (CustomerAddressResponse).toString()) {
       return CustomerAddressResponse().fromJson(json);
-    } else if (type == (GetImGroupsListEntityData).toString()) {
+    }
+    if (type == (GetImGroupsListEntityData).toString()) {
       return GetImGroupsListEntityData().fromJson(json);
-    } else if (type == (GetApplyListResponseData).toString()) {
+    }
+    if (type == (GetApplyListResponseData).toString()) {
       return GetApplyListResponseData().fromJson(json);
-    } else if (type == (CheckInFeeListEntity).toString()) {
+    }
+    if (type == (CheckInFeeListEntity).toString()) {
       return CheckInFeeListEntity().fromJson(json);
-    } else if (type == (GetRecommendMerchantListResponseData).toString()) {
+    }
+    if (type == (GetRecommendMerchantListResponseData).toString()) {
       return GetRecommendMerchantListResponseData().fromJson(json);
-    } else if (type == (DynamicNewsMerchantTagModelEntity).toString()) {
+    }
+    if (type == (DynamicNewsMerchantTagModelEntity).toString()) {
       return DynamicNewsMerchantTagModelEntity().fromJson(json);
-    } else if (type == (ProductRequest).toString()) {
+    }
+    if (type == (ProductRequest).toString()) {
       return ProductRequest().fromJson(json);
-    } else if (type == (OrderListResponseEntity).toString()) {
+    }
+    if (type == (OrderListResponseEntity).toString()) {
       return OrderListResponseEntity().fromJson(json);
-    } else if (type == (PayPackageResponseData).toString()) {
+    }
+    if (type == (PayPackageResponseData).toString()) {
       return PayPackageResponseData().fromJson(json);
-    } else if (type == (GoodsAnalysisListEntity).toString()) {
+    }
+    if (type == (GoodsAnalysisListEntity).toString()) {
       return GoodsAnalysisListEntity().fromJson(json);
-    } else if (type == (GoodsAnalysisListList).toString()) {
+    }
+    if (type == (GoodsAnalysisListList).toString()) {
       return GoodsAnalysisListList().fromJson(json);
-    } else if (type == (GetGoodsSpecListResponseData).toString()) {
+    }
+    if (type == (GetGoodsSpecListResponseData).toString()) {
       return GetGoodsSpecListResponseData().fromJson(json);
-    } else if (type == (GetGoodsSpecListResponseDataProductSpecs).toString()) {
+    }
+    if (type == (GetGoodsSpecListResponseDataProductSpecs).toString()) {
       return GetGoodsSpecListResponseDataProductSpecs().fromJson(json);
-    } else if (type == (CompanyGoods).toString()) {
+    }
+    if (type == (CompanyGoods).toString()) {
       return CompanyGoods().fromJson(json);
-    } else if (type == (CompanyGoodsList).toString()) {
+    }
+    if (type == (CompanyGoodsList).toString()) {
       return CompanyGoodsList().fromJson(json);
-    } else if (type == (CompanyGoodsListProduct).toString()) {
+    }
+    if (type == (CompanyGoodsListProduct).toString()) {
       return CompanyGoodsListProduct().fromJson(json);
-    } else if (type == (CompanyGoodsListMerchant).toString()) {
+    }
+    if (type == (CompanyGoodsListMerchant).toString()) {
       return CompanyGoodsListMerchant().fromJson(json);
-    } else if (type == (BankcardEntity).toString()) {
+    }
+    if (type == (BankcardEntity).toString()) {
       return BankcardEntity().fromJson(json);
-    } else if (type == (SharesPartnerDetailsModelEntity).toString()) {
+    }
+    if (type == (SharesPartnerDetailsModelEntity).toString()) {
       return SharesPartnerDetailsModelEntity().fromJson(json);
-    } else if (type == (SharesPartnerDetailsModelIncomeList).toString()) {
+    }
+    if (type == (SharesPartnerDetailsModelIncomeList).toString()) {
       return SharesPartnerDetailsModelIncomeList().fromJson(json);
-    } else if (type ==
-        (SharesPartnerDetailsModelCustomerCountList7).toString()) {
+    }
+    if (type == (SharesPartnerDetailsModelCustomerCountList7).toString()) {
       return SharesPartnerDetailsModelCustomerCountList7().fromJson(json);
-    } else if (type == (StudyResponse).toString()) {
+    }
+    if (type == (StudyResponse).toString()) {
       return StudyResponse().fromJson(json);
-    } else if (type == (StudyResponseModifiedTime).toString()) {
+    }
+    if (type == (StudyResponseModifiedTime).toString()) {
       return StudyResponseModifiedTime().fromJson(json);
-    } else if (type == (StudyResponseCreatedTime).toString()) {
+    }
+    if (type == (StudyResponseCreatedTime).toString()) {
       return StudyResponseCreatedTime().fromJson(json);
-    } else if (type == (StudyResponseCateList).toString()) {
+    }
+    if (type == (StudyResponseCateList).toString()) {
       return StudyResponseCateList().fromJson(json);
-    } else if (type == (StudyResponseCateListModifiedTime).toString()) {
+    }
+    if (type == (StudyResponseCateListModifiedTime).toString()) {
       return StudyResponseCateListModifiedTime().fromJson(json);
-    } else if (type == (StudyResponseCateListCreatedTime).toString()) {
+    }
+    if (type == (StudyResponseCateListCreatedTime).toString()) {
       return StudyResponseCateListCreatedTime().fromJson(json);
-    } else if (type == (StudyResponseDataList).toString()) {
+    }
+    if (type == (StudyResponseDataList).toString()) {
       return StudyResponseDataList().fromJson(json);
-    } else if (type == (StudyResponseDataListModifiedTime).toString()) {
+    }
+    if (type == (StudyResponseDataListModifiedTime).toString()) {
       return StudyResponseDataListModifiedTime().fromJson(json);
-    } else if (type == (StudyResponseDataListCreatedTime).toString()) {
+    }
+    if (type == (StudyResponseDataListCreatedTime).toString()) {
       return StudyResponseDataListCreatedTime().fromJson(json);
-    } else if (type == (BvideoListEntity).toString()) {
+    }
+    if (type == (BvideoListEntity).toString()) {
       return BvideoListEntity().fromJson(json);
-    } else if (type == (BvideoListList).toString()) {
+    }
+    if (type == (BvideoListList).toString()) {
       return BvideoListList().fromJson(json);
-    } else if (type == (BvideoListListOrderEvent).toString()) {
+    }
+    if (type == (BvideoListListOrderEvent).toString()) {
       return BvideoListListOrderEvent().fromJson(json);
-    } else if (type == (GetCardLiveResponseData).toString()) {
+    }
+    if (type == (GetCardLiveResponseData).toString()) {
       return GetCardLiveResponseData().fromJson(json);
-    } else if (type == (GetSettlementSumResponseData).toString()) {
+    }
+    if (type == (GetSettlementSumResponseData).toString()) {
       return GetSettlementSumResponseData().fromJson(json);
-    } else if (type == (GetTagCodeResponseData).toString()) {
+    }
+    if (type == (GetTagCodeResponseData).toString()) {
       return GetTagCodeResponseData().fromJson(json);
-    } else if (type == (GetSelfImInfoData).toString()) {
+    }
+    if (type == (GetSelfImInfoData).toString()) {
       return GetSelfImInfoData().fromJson(json);
-    } else if (type == (ParamsEntity).toString()) {
+    }
+    if (type == (ParamsEntity).toString()) {
       return ParamsEntity().fromJson(json);
-    } else if (type == (SettlementEntity).toString()) {
+    }
+    if (type == (SettlementEntity).toString()) {
       return SettlementEntity().fromJson(json);
-    } else if (type == (GetRecommendProductListResponseData).toString()) {
+    }
+    if (type == (GetRecommendProductListResponseData).toString()) {
       return GetRecommendProductListResponseData().fromJson(json);
-    } else if (type == (GetRecommendProductListItem).toString()) {
+    }
+    if (type == (GetRecommendProductListItem).toString()) {
       return GetRecommendProductListItem().fromJson(json);
-    } else if (type == (GetRecommendProductListItemProduct).toString()) {
+    }
+    if (type == (GetRecommendProductListItemProduct).toString()) {
       return GetRecommendProductListItemProduct().fromJson(json);
-    } else if (type == (GetRecommendProductListItemMerchant).toString()) {
+    }
+    if (type == (GetRecommendProductListItemMerchant).toString()) {
       return GetRecommendProductListItemMerchant().fromJson(json);
-    } else if (type == (OrderInfoEntity).toString()) {
+    }
+    if (type == (OrderInfoEntity).toString()) {
       return OrderInfoEntity().fromJson(json);
-    } else if (type == (OrderInfoStore).toString()) {
+    }
+    if (type == (OrderInfoStore).toString()) {
       return OrderInfoStore().fromJson(json);
-    } else if (type == (OrderInfoOnshelfStore).toString()) {
+    }
+    if (type == (OrderInfoOnshelfStore).toString()) {
       return OrderInfoOnshelfStore().fromJson(json);
-    } else if (type == (OrderInfoUser).toString()) {
+    }
+    if (type == (OrderInfoUser).toString()) {
       return OrderInfoUser().fromJson(json);
-    } else if (type == (OrderInfoVariables).toString()) {
+    }
+    if (type == (OrderInfoVariables).toString()) {
       return OrderInfoVariables().fromJson(json);
-    } else if (type == (OrderInfoItems).toString()) {
+    }
+    if (type == (OrderInfoItems).toString()) {
       return OrderInfoItems().fromJson(json);
-    } else if (type == (OrderInfoItemsCoupons).toString()) {
+    }
+    if (type == (OrderInfoItemsCoupons).toString()) {
       return OrderInfoItemsCoupons().fromJson(json);
-    } else if (type == (OrderInfoProduct).toString()) {
+    }
+    if (type == (OrderInfoProduct).toString()) {
       return OrderInfoProduct().fromJson(json);
-    } else if (type == (OrderInfoProductStore).toString()) {
+    }
+    if (type == (OrderInfoProductStore).toString()) {
       return OrderInfoProductStore().fromJson(json);
-    } else if (type == (OrderInfoProductStoreMerchantCity).toString()) {
+    }
+    if (type == (OrderInfoProductStoreMerchantCity).toString()) {
       return OrderInfoProductStoreMerchantCity().fromJson(json);
-    } else if (type == (OrderInfoProductSkus).toString()) {
+    }
+    if (type == (OrderInfoProductSkus).toString()) {
       return OrderInfoProductSkus().fromJson(json);
-    } else if (type == (OrderInfoProductFileJsonObj).toString()) {
+    }
+    if (type == (OrderInfoProductFileJsonObj).toString()) {
       return OrderInfoProductFileJsonObj().fromJson(json);
-    } else if (type == (ServiceRequest).toString()) {
+    }
+    if (type == (ServiceRequest).toString()) {
       return ServiceRequest().fromJson(json);
-    } else if (type == (PersonalCert).toString()) {
+    }
+    if (type == (PersonalCert).toString()) {
       return PersonalCert().fromJson(json);
-    } else if (type == (GetClerkResponseEntity).toString()) {
+    }
+    if (type == (GetClerkResponseEntity).toString()) {
       return GetClerkResponseEntity().fromJson(json);
-    } else if (type == (GetClerkResponseData).toString()) {
+    }
+    if (type == (GetClerkResponseData).toString()) {
       return GetClerkResponseData().fromJson(json);
-    } else if (type == (ClerkModel).toString()) {
+    }
+    if (type == (ClerkModel).toString()) {
       return ClerkModel().fromJson(json);
     }
+
     return null;
   }
 
@@ -3912,299 +4384,358 @@ class JsonConvert<T> {
           .map<GetCardMallGoodsListResponseData>(
               (e) => GetCardMallGoodsListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetCardMallGoodsListResponseDataList>[] is M) {
+    }
+    if (<GetCardMallGoodsListResponseDataList>[] is M) {
       return data
           .map<GetCardMallGoodsListResponseDataList>(
               (e) => GetCardMallGoodsListResponseDataList().fromJson(e))
           .toList() as M;
-    } else if (<GetCardMallGoodsListResponseDataListProduct>[] is M) {
+    }
+    if (<GetCardMallGoodsListResponseDataListProduct>[] is M) {
       return data
           .map<GetCardMallGoodsListResponseDataListProduct>(
               (e) => GetCardMallGoodsListResponseDataListProduct().fromJson(e))
           .toList() as M;
-    } else if (<GetCardMallGoodsListResponseDataListMerchant>[] is M) {
+    }
+    if (<GetCardMallGoodsListResponseDataListMerchant>[] is M) {
       return data
           .map<GetCardMallGoodsListResponseDataListMerchant>(
               (e) => GetCardMallGoodsListResponseDataListMerchant().fromJson(e))
           .toList() as M;
-    } else if (<GetCardMallGoodsListResponseDataListInRewardEventProduct>[]
-        is M) {
+    }
+    if (<GetCardMallGoodsListResponseDataListInRewardEventProduct>[] is M) {
       return data
           .map<GetCardMallGoodsListResponseDataListInRewardEventProduct>((e) =>
               GetCardMallGoodsListResponseDataListInRewardEventProduct()
                   .fromJson(e))
           .toList() as M;
-    } else if (<CheckInRequest>[] is M) {
+    }
+    if (<CheckInRequest>[] is M) {
       return data
           .map<CheckInRequest>((e) => CheckInRequest().fromJson(e))
           .toList() as M;
-    } else if (<UpgradeRequest>[] is M) {
+    }
+    if (<UpgradeRequest>[] is M) {
       return data
           .map<UpgradeRequest>((e) => UpgradeRequest().fromJson(e))
           .toList() as M;
-    } else if (<UserPayAllSum>[] is M) {
+    }
+    if (<UserPayAllSum>[] is M) {
       return data
           .map<UserPayAllSum>((e) => UserPayAllSum().fromJson(e))
           .toList() as M;
-    } else if (<City>[] is M) {
+    }
+    if (<City>[] is M) {
       return data.map<City>((e) => City().fromJson(e)).toList() as M;
-    } else if (<BranchShowData>[] is M) {
+    }
+    if (<BranchShowData>[] is M) {
       return data
           .map<BranchShowData>((e) => BranchShowData().fromJson(e))
           .toList() as M;
-    } else if (<GetMyCardInfoResponseData>[] is M) {
+    }
+    if (<GetMyCardInfoResponseData>[] is M) {
       return data
           .map<GetMyCardInfoResponseData>(
               (e) => GetMyCardInfoResponseData().fromJson(e))
           .toList() as M;
-    } else if (<MemberRechargeRequest>[] is M) {
+    }
+    if (<MemberRechargeRequest>[] is M) {
       return data
           .map<MemberRechargeRequest>(
               (e) => MemberRechargeRequest().fromJson(e))
           .toList() as M;
-    } else if (<CustomerOptEntity>[] is M) {
+    }
+    if (<CustomerOptEntity>[] is M) {
       return data
           .map<CustomerOptEntity>((e) => CustomerOptEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsInfoEntity>[] is M) {
+    }
+    if (<CustomerDetailsInfoEntity>[] is M) {
       return data
           .map<CustomerDetailsInfoEntity>(
               (e) => CustomerDetailsInfoEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetCertListResponseData>[] is M) {
+    }
+    if (<GetCertListResponseData>[] is M) {
       return data
           .map<GetCertListResponseData>(
               (e) => GetCertListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetCertListResponseDataBankCardData>[] is M) {
+    }
+    if (<GetCertListResponseDataBankCardData>[] is M) {
       return data
           .map<GetCertListResponseDataBankCardData>(
               (e) => GetCertListResponseDataBankCardData().fromJson(e))
           .toList() as M;
-    } else if (<CompanyNews>[] is M) {
+    }
+    if (<CompanyNews>[] is M) {
       return data.map<CompanyNews>((e) => CompanyNews().fromJson(e)).toList()
           as M;
-    } else if (<CompanyNewsList>[] is M) {
+    }
+    if (<CompanyNewsList>[] is M) {
       return data
           .map<CompanyNewsList>((e) => CompanyNewsList().fromJson(e))
           .toList() as M;
-    } else if (<CompanyNewsListEventList>[] is M) {
+    }
+    if (<CompanyNewsListEventList>[] is M) {
       return data
           .map<CompanyNewsListEventList>(
               (e) => CompanyNewsListEventList().fromJson(e))
           .toList() as M;
-    } else if (<CompanyNewsListEventListProduct>[] is M) {
+    }
+    if (<CompanyNewsListEventListProduct>[] is M) {
       return data
           .map<CompanyNewsListEventListProduct>(
               (e) => CompanyNewsListEventListProduct().fromJson(e))
           .toList() as M;
-    } else if (<CompanyNewsListEventListMerchant>[] is M) {
+    }
+    if (<CompanyNewsListEventListMerchant>[] is M) {
       return data
           .map<CompanyNewsListEventListMerchant>(
               (e) => CompanyNewsListEventListMerchant().fromJson(e))
           .toList() as M;
-    } else if (<MemberCardDetailsEntity>[] is M) {
+    }
+    if (<MemberCardDetailsEntity>[] is M) {
       return data
           .map<MemberCardDetailsEntity>(
               (e) => MemberCardDetailsEntity().fromJson(e))
           .toList() as M;
-    } else if (<MemberCardDetailsVipLevelInfo>[] is M) {
+    }
+    if (<MemberCardDetailsVipLevelInfo>[] is M) {
       return data
           .map<MemberCardDetailsVipLevelInfo>(
               (e) => MemberCardDetailsVipLevelInfo().fromJson(e))
           .toList() as M;
-    } else if (<MemberCardDetailsNextVipLevelInfo>[] is M) {
+    }
+    if (<MemberCardDetailsNextVipLevelInfo>[] is M) {
       return data
           .map<MemberCardDetailsNextVipLevelInfo>(
               (e) => MemberCardDetailsNextVipLevelInfo().fromJson(e))
           .toList() as M;
-    } else if (<GetWechatOpenIdResponseData>[] is M) {
+    }
+    if (<GetWechatOpenIdResponseData>[] is M) {
       return data
           .map<GetWechatOpenIdResponseData>(
               (e) => GetWechatOpenIdResponseData().fromJson(e))
           .toList() as M;
-    } else if (<CheckInClerk365Request>[] is M) {
+    }
+    if (<CheckInClerk365Request>[] is M) {
       return data
           .map<CheckInClerk365Request>(
               (e) => CheckInClerk365Request().fromJson(e))
           .toList() as M;
-    } else if (<RecommendList>[] is M) {
+    }
+    if (<RecommendList>[] is M) {
       return data
           .map<RecommendList>((e) => RecommendList().fromJson(e))
           .toList() as M;
-    } else if (<RecommendListList>[] is M) {
+    }
+    if (<RecommendListList>[] is M) {
       return data
           .map<RecommendListList>((e) => RecommendListList().fromJson(e))
           .toList() as M;
-    } else if (<AgentDetailsDataEntity>[] is M) {
+    }
+    if (<AgentDetailsDataEntity>[] is M) {
       return data
           .map<AgentDetailsDataEntity>(
               (e) => AgentDetailsDataEntity().fromJson(e))
           .toList() as M;
-    } else if (<AgentDetailsDataIncomelist7>[] is M) {
+    }
+    if (<AgentDetailsDataIncomelist7>[] is M) {
       return data
           .map<AgentDetailsDataIncomelist7>(
               (e) => AgentDetailsDataIncomelist7().fromJson(e))
           .toList() as M;
-    } else if (<AgentDetailsDataCountList7>[] is M) {
+    }
+    if (<AgentDetailsDataCountList7>[] is M) {
       return data
           .map<AgentDetailsDataCountList7>(
               (e) => AgentDetailsDataCountList7().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseEntity>[] is M) {
+    }
+    if (<ProductManageReponseEntity>[] is M) {
       return data
           .map<ProductManageReponseEntity>(
               (e) => ProductManageReponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseList>[] is M) {
+    }
+    if (<ProductManageReponseList>[] is M) {
       return data
           .map<ProductManageReponseList>(
               (e) => ProductManageReponseList().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseListStore>[] is M) {
+    }
+    if (<ProductManageReponseListStore>[] is M) {
       return data
           .map<ProductManageReponseListStore>(
               (e) => ProductManageReponseListStore().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseListStoreMerchantCity>[] is M) {
+    }
+    if (<ProductManageReponseListStoreMerchantCity>[] is M) {
       return data
           .map<ProductManageReponseListStoreMerchantCity>(
               (e) => ProductManageReponseListStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseListSkus>[] is M) {
+    }
+    if (<ProductManageReponseListSkus>[] is M) {
       return data
           .map<ProductManageReponseListSkus>(
               (e) => ProductManageReponseListSkus().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseListOrderLogisticsTemple>[] is M) {
+    }
+    if (<ProductManageReponseListOrderLogisticsTemple>[] is M) {
       return data
           .map<ProductManageReponseListOrderLogisticsTemple>(
               (e) => ProductManageReponseListOrderLogisticsTemple().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseListCategoryCodes>[] is M) {
+    }
+    if (<ProductManageReponseListCategoryCodes>[] is M) {
       return data
           .map<ProductManageReponseListCategoryCodes>(
               (e) => ProductManageReponseListCategoryCodes().fromJson(e))
           .toList() as M;
-    } else if (<ProductManageReponseListFileJsonObj>[] is M) {
+    }
+    if (<ProductManageReponseListFileJsonObj>[] is M) {
       return data
           .map<ProductManageReponseListFileJsonObj>(
               (e) => ProductManageReponseListFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<GetClerkTagCodeListResponseData>[] is M) {
+    }
+    if (<GetClerkTagCodeListResponseData>[] is M) {
       return data
           .map<GetClerkTagCodeListResponseData>(
               (e) => GetClerkTagCodeListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<QualificationAndIdentityCertificationEntity>[] is M) {
+    }
+    if (<QualificationAndIdentityCertificationEntity>[] is M) {
       return data
           .map<QualificationAndIdentityCertificationEntity>(
               (e) => QualificationAndIdentityCertificationEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetPersonalCertResponseData>[] is M) {
+    }
+    if (<GetPersonalCertResponseData>[] is M) {
       return data
           .map<GetPersonalCertResponseData>(
               (e) => GetPersonalCertResponseData().fromJson(e))
           .toList() as M;
-    } else if (<UserInfoResponseData>[] is M) {
+    }
+    if (<UserInfoResponseData>[] is M) {
       return data
           .map<UserInfoResponseData>((e) => UserInfoResponseData().fromJson(e))
           .toList() as M;
-    } else if (<UserInfoResponseDataCertList>[] is M) {
+    }
+    if (<UserInfoResponseDataCertList>[] is M) {
       return data
           .map<UserInfoResponseDataCertList>(
               (e) => UserInfoResponseDataCertList().fromJson(e))
           .toList() as M;
-    } else if (<UserInfoResponseDataMySolution>[] is M) {
+    }
+    if (<UserInfoResponseDataMySolution>[] is M) {
       return data
           .map<UserInfoResponseDataMySolution>(
               (e) => UserInfoResponseDataMySolution().fromJson(e))
           .toList() as M;
-    } else if (<UserInfoResponseDataMySquare>[] is M) {
+    }
+    if (<UserInfoResponseDataMySquare>[] is M) {
       return data
           .map<UserInfoResponseDataMySquare>(
               (e) => UserInfoResponseDataMySquare().fromJson(e))
           .toList() as M;
-    } else if (<UserInfoResponseDataMyHelp>[] is M) {
+    }
+    if (<UserInfoResponseDataMyHelp>[] is M) {
       return data
           .map<UserInfoResponseDataMyHelp>(
               (e) => UserInfoResponseDataMyHelp().fromJson(e))
           .toList() as M;
-    } else if (<UserInfoResponseDataMyMerchant>[] is M) {
+    }
+    if (<UserInfoResponseDataMyMerchant>[] is M) {
       return data
           .map<UserInfoResponseDataMyMerchant>(
               (e) => UserInfoResponseDataMyMerchant().fromJson(e))
           .toList() as M;
-    } else if (<UserInfoResponseDataMerchants>[] is M) {
+    }
+    if (<UserInfoResponseDataMerchants>[] is M) {
       return data
           .map<UserInfoResponseDataMerchants>(
               (e) => UserInfoResponseDataMerchants().fromJson(e))
           .toList() as M;
-    } else if (<GetIncomePageResponseData>[] is M) {
+    }
+    if (<GetIncomePageResponseData>[] is M) {
       return data
           .map<GetIncomePageResponseData>(
               (e) => GetIncomePageResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetUserShareResponseData>[] is M) {
+    }
+    if (<GetUserShareResponseData>[] is M) {
       return data
           .map<GetUserShareResponseData>(
               (e) => GetUserShareResponseData().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfo>[] is M) {
+    }
+    if (<ProjectInfo>[] is M) {
       return data.map<ProjectInfo>((e) => ProjectInfo().fromJson(e)).toList()
           as M;
-    } else if (<ProjectInfoOnshelf>[] is M) {
+    }
+    if (<ProjectInfoOnshelf>[] is M) {
       return data
           .map<ProjectInfoOnshelf>((e) => ProjectInfoOnshelf().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoOnshelfOnshelfSkus>[] is M) {
+    }
+    if (<ProjectInfoOnshelfOnshelfSkus>[] is M) {
       return data
           .map<ProjectInfoOnshelfOnshelfSkus>(
               (e) => ProjectInfoOnshelfOnshelfSkus().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoMerchant>[] is M) {
+    }
+    if (<ProjectInfoMerchant>[] is M) {
       return data
           .map<ProjectInfoMerchant>((e) => ProjectInfoMerchant().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoMerchantMerchantCity>[] is M) {
+    }
+    if (<ProjectInfoMerchantMerchantCity>[] is M) {
       return data
           .map<ProjectInfoMerchantMerchantCity>(
               (e) => ProjectInfoMerchantMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoMerchantMerchantProvince>[] is M) {
+    }
+    if (<ProjectInfoMerchantMerchantProvince>[] is M) {
       return data
           .map<ProjectInfoMerchantMerchantProvince>(
               (e) => ProjectInfoMerchantMerchantProvince().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoOriginalEventProducts>[] is M) {
+    }
+    if (<ProjectInfoOriginalEventProducts>[] is M) {
       return data
           .map<ProjectInfoOriginalEventProducts>(
               (e) => ProjectInfoOriginalEventProducts().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoFileJsonObj>[] is M) {
+    }
+    if (<ProjectInfoFileJsonObj>[] is M) {
       return data
           .map<ProjectInfoFileJsonObj>(
               (e) => ProjectInfoFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProduct>[] is M) {
+    }
+    if (<ProjectInfoProduct>[] is M) {
       return data
           .map<ProjectInfoProduct>((e) => ProjectInfoProduct().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductOrderRealEstateAttach>[] is M) {
+    }
+    if (<ProjectInfoProductOrderRealEstateAttach>[] is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttach>(
               (e) => ProjectInfoProductOrderRealEstateAttach().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductOrderRealEstateAttachEstateExpandModules>[]
-        is M) {
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateExpandModules>[] is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttachEstateExpandModules>(
               (e) =>
                   ProjectInfoProductOrderRealEstateAttachEstateExpandModules()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry>[]
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry>[]
         is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry>(
@@ -4212,12 +4743,14 @@ class JsonConvert<T> {
                   ProjectInfoProductOrderRealEstateAttachEstateExpandModulesEntry()
                       .fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductOrderRealEstateAttachEstateTags>[] is M) {
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateTags>[] is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttachEstateTags>((e) =>
               ProjectInfoProductOrderRealEstateAttachEstateTags().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos>[]
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos>[]
         is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos>(
@@ -4225,15 +4758,15 @@ class JsonConvert<T> {
                   ProjectInfoProductOrderRealEstateAttachEstateSurroundingInfos()
                       .fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfos>[]
-        is M) {
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfos>[] is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttachEstateUnitInfos>((e) =>
               ProjectInfoProductOrderRealEstateAttachEstateUnitInfos()
                   .fromJson(e))
           .toList() as M;
-    } else if (<
-            ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
         is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList>(
@@ -4241,555 +4774,696 @@ class JsonConvert<T> {
                   ProjectInfoProductOrderRealEstateAttachEstateUnitInfosUnitTagsList()
                       .fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias>[]
-        is M) {
+    }
+    if (<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias>[] is M) {
       return data
           .map<ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias>(
               (e) =>
                   ProjectInfoProductOrderRealEstateAttachEstateUnitInfosMedias()
                       .fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductSkus>[] is M) {
+    }
+    if (<ProjectInfoProductSkus>[] is M) {
       return data
           .map<ProjectInfoProductSkus>(
               (e) => ProjectInfoProductSkus().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductFileJsonObj>[] is M) {
+    }
+    if (<ProjectInfoProductFileJsonObj>[] is M) {
       return data
           .map<ProjectInfoProductFileJsonObj>(
               (e) => ProjectInfoProductFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductStore>[] is M) {
+    }
+    if (<ProjectInfoProductStore>[] is M) {
       return data
           .map<ProjectInfoProductStore>(
               (e) => ProjectInfoProductStore().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductStoreMerchantCity>[] is M) {
+    }
+    if (<ProjectInfoProductStoreMerchantCity>[] is M) {
       return data
           .map<ProjectInfoProductStoreMerchantCity>(
               (e) => ProjectInfoProductStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<ProjectInfoProductStoreMerchantProvince>[] is M) {
+    }
+    if (<ProjectInfoProductStoreMerchantProvince>[] is M) {
       return data
           .map<ProjectInfoProductStoreMerchantProvince>(
               (e) => ProjectInfoProductStoreMerchantProvince().fromJson(e))
           .toList() as M;
-    } else if (<CustomerAddress>[] is M) {
+    }
+    if (<CustomerAddress>[] is M) {
       return data
           .map<CustomerAddress>((e) => CustomerAddress().fromJson(e))
           .toList() as M;
-    } else if (<CardDetailsResponseEntity>[] is M) {
+    }
+    if (<CardDetailsResponseEntity>[] is M) {
       return data
           .map<CardDetailsResponseEntity>(
               (e) => CardDetailsResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<CardInfoResponseData>[] is M) {
+    }
+    if (<CardInfoResponseData>[] is M) {
       return data
           .map<CardInfoResponseData>((e) => CardInfoResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetOtherCardInfoResponseDataGroupList>[] is M) {
+    }
+    if (<GetOtherCardInfoResponseDataGroupList>[] is M) {
       return data
           .map<GetOtherCardInfoResponseDataGroupList>(
               (e) => GetOtherCardInfoResponseDataGroupList().fromJson(e))
           .toList() as M;
-    } else if (<GetBrowseByClerkIdResponseData>[] is M) {
+    }
+    if (<GetBrowseByClerkIdResponseData>[] is M) {
       return data
           .map<GetBrowseByClerkIdResponseData>(
               (e) => GetBrowseByClerkIdResponseData().fromJson(e))
           .toList() as M;
-    } else if (<VerifyBankSmsResponseData>[] is M) {
+    }
+    if (<VerifyBankSmsResponseData>[] is M) {
       return data
           .map<VerifyBankSmsResponseData>(
               (e) => VerifyBankSmsResponseData().fromJson(e))
           .toList() as M;
-    } else if (<VerifyBankSmsResponseDataParams>[] is M) {
+    }
+    if (<VerifyBankSmsResponseDataParams>[] is M) {
       return data
           .map<VerifyBankSmsResponseDataParams>(
               (e) => VerifyBankSmsResponseDataParams().fromJson(e))
           .toList() as M;
-    } else if (<GiftRequest>[] is M) {
+    }
+    if (<AgreementMangaementEntity>[] is M) {
+      return data
+          .map<AgreementMangaementEntity>(
+              (e) => AgreementMangaementEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgreementMangaementSignList>[] is M) {
+      return data
+          .map<AgreementMangaementSignList>(
+              (e) => AgreementMangaementSignList().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgreementMangaementRegionAgentList>[] is M) {
+      return data
+          .map<AgreementMangaementRegionAgentList>(
+              (e) => AgreementMangaementRegionAgentList().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgreementMangaementPromoteList>[] is M) {
+      return data
+          .map<AgreementMangaementPromoteList>(
+              (e) => AgreementMangaementPromoteList().fromJson(e))
+          .toList() as M;
+    }
+    if (<AgreementMangaementCheckinList>[] is M) {
+      return data
+          .map<AgreementMangaementCheckinList>(
+              (e) => AgreementMangaementCheckinList().fromJson(e))
+          .toList() as M;
+    }
+    if (<GiftRequest>[] is M) {
       return data.map<GiftRequest>((e) => GiftRequest().fromJson(e)).toList()
           as M;
-    } else if (<GetChatroomListResponseData>[] is M) {
+    }
+    if (<GetChatroomListResponseData>[] is M) {
       return data
           .map<GetChatroomListResponseData>(
               (e) => GetChatroomListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<CorporateRankResponseEntity>[] is M) {
+    }
+    if (<CorporateRankResponseEntity>[] is M) {
       return data
           .map<CorporateRankResponseEntity>(
               (e) => CorporateRankResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<BankcarkListResponseData>[] is M) {
+    }
+    if (<BankcarkListResponseData>[] is M) {
       return data
           .map<BankcarkListResponseData>(
               (e) => BankcarkListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<ShoppingCartSubmitResponseEntity>[] is M) {
+    }
+    if (<ShoppingCartSubmitResponseEntity>[] is M) {
       return data
           .map<ShoppingCartSubmitResponseEntity>(
               (e) => ShoppingCartSubmitResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<ShoppingCartSubmitResponsePreChangeInfo>[] is M) {
+    }
+    if (<ShoppingCartSubmitResponsePreChangeInfo>[] is M) {
       return data
           .map<ShoppingCartSubmitResponsePreChangeInfo>(
               (e) => ShoppingCartSubmitResponsePreChangeInfo().fromJson(e))
           .toList() as M;
-    } else if (<ShoppingCartSubmitResponseCouponList>[] is M) {
+    }
+    if (<ShoppingCartSubmitResponseCouponList>[] is M) {
       return data
           .map<ShoppingCartSubmitResponseCouponList>(
               (e) => ShoppingCartSubmitResponseCouponList().fromJson(e))
           .toList() as M;
-    } else if (<PayFrpcodesModelEntity>[] is M) {
+    }
+    if (<PayFrpcodesModelEntity>[] is M) {
       return data
           .map<PayFrpcodesModelEntity>(
               (e) => PayFrpcodesModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<ProxyRecord>[] is M) {
+    }
+    if (<ProxyRecord>[] is M) {
       return data.map<ProxyRecord>((e) => ProxyRecord().fromJson(e)).toList()
           as M;
-    } else if (<ProxyRecordList>[] is M) {
+    }
+    if (<ProxyRecordList>[] is M) {
       return data
           .map<ProxyRecordList>((e) => ProxyRecordList().fromJson(e))
           .toList() as M;
-    } else if (<ProxyRecordListAgent>[] is M) {
+    }
+    if (<ProxyRecordListAgent>[] is M) {
       return data
           .map<ProxyRecordListAgent>((e) => ProxyRecordListAgent().fromJson(e))
           .toList() as M;
-    } else if (<ProxyRecordListProduct>[] is M) {
+    }
+    if (<ProxyRecordListProduct>[] is M) {
       return data
           .map<ProxyRecordListProduct>(
               (e) => ProxyRecordListProduct().fromJson(e))
           .toList() as M;
-    } else if (<ProxyRecordListProductStore>[] is M) {
+    }
+    if (<ProxyRecordListProductStore>[] is M) {
       return data
           .map<ProxyRecordListProductStore>(
               (e) => ProxyRecordListProductStore().fromJson(e))
           .toList() as M;
-    } else if (<ProxyRecordListProductStoreMerchantCity>[] is M) {
+    }
+    if (<ProxyRecordListProductStoreMerchantCity>[] is M) {
       return data
           .map<ProxyRecordListProductStoreMerchantCity>(
               (e) => ProxyRecordListProductStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<ProxyRecordListProductSkus>[] is M) {
+    }
+    if (<ProxyRecordListProductSkus>[] is M) {
       return data
           .map<ProxyRecordListProductSkus>(
               (e) => ProxyRecordListProductSkus().fromJson(e))
           .toList() as M;
-    } else if (<ProxyRecordListProductFileJsonObj>[] is M) {
+    }
+    if (<ProxyRecordListProductFileJsonObj>[] is M) {
       return data
           .map<ProxyRecordListProductFileJsonObj>(
               (e) => ProxyRecordListProductFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamPartnerInfoEntity>[] is M) {
+    }
+    if (<BusinessTeamPartnerInfoEntity>[] is M) {
       return data
           .map<BusinessTeamPartnerInfoEntity>(
               (e) => BusinessTeamPartnerInfoEntity().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamPartnerInfoSelfData>[] is M) {
+    }
+    if (<BusinessTeamPartnerInfoSelfData>[] is M) {
       return data
           .map<BusinessTeamPartnerInfoSelfData>(
               (e) => BusinessTeamPartnerInfoSelfData().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamPartnerInfoSubData>[] is M) {
+    }
+    if (<BusinessTeamPartnerInfoSubData>[] is M) {
       return data
           .map<BusinessTeamPartnerInfoSubData>(
               (e) => BusinessTeamPartnerInfoSubData().fromJson(e))
           .toList() as M;
-    } else if (<IdCardInfo>[] is M) {
+    }
+    if (<IdCardInfo>[] is M) {
       return data.map<IdCardInfo>((e) => IdCardInfo().fromJson(e)).toList()
           as M;
-    } else if (<IdCardInfoCardRegion>[] is M) {
+    }
+    if (<IdCardInfoCardRegion>[] is M) {
       return data
           .map<IdCardInfoCardRegion>((e) => IdCardInfoCardRegion().fromJson(e))
           .toList() as M;
-    } else if (<IdCardInfoFaceRect>[] is M) {
+    }
+    if (<IdCardInfoFaceRect>[] is M) {
       return data
           .map<IdCardInfoFaceRect>((e) => IdCardInfoFaceRect().fromJson(e))
           .toList() as M;
-    } else if (<IdCardInfoFaceRectCenter>[] is M) {
+    }
+    if (<IdCardInfoFaceRectCenter>[] is M) {
       return data
           .map<IdCardInfoFaceRectCenter>(
               (e) => IdCardInfoFaceRectCenter().fromJson(e))
           .toList() as M;
-    } else if (<IdCardInfoFaceRectSize>[] is M) {
+    }
+    if (<IdCardInfoFaceRectSize>[] is M) {
       return data
           .map<IdCardInfoFaceRectSize>(
               (e) => IdCardInfoFaceRectSize().fromJson(e))
           .toList() as M;
-    } else if (<IdCardInfoFaceRectVertices>[] is M) {
+    }
+    if (<IdCardInfoFaceRectVertices>[] is M) {
       return data
           .map<IdCardInfoFaceRectVertices>(
               (e) => IdCardInfoFaceRectVertices().fromJson(e))
           .toList() as M;
-    } else if (<TagResponse>[] is M) {
+    }
+    if (<TagResponse>[] is M) {
       return data.map<TagResponse>((e) => TagResponse().fromJson(e)).toList()
           as M;
-    } else if (<OverviewUserResponseEntity>[] is M) {
+    }
+    if (<OverviewUserResponseEntity>[] is M) {
       return data
           .map<OverviewUserResponseEntity>(
               (e) => OverviewUserResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<MemberListModelEntity>[] is M) {
+    }
+    if (<MemberListModelEntity>[] is M) {
       return data
           .map<MemberListModelEntity>(
               (e) => MemberListModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<MemberListModelList>[] is M) {
+    }
+    if (<MemberListModelList>[] is M) {
       return data
           .map<MemberListModelList>((e) => MemberListModelList().fromJson(e))
           .toList() as M;
-    } else if (<UsageInfo>[] is M) {
+    }
+    if (<UsageInfo>[] is M) {
       return data.map<UsageInfo>((e) => UsageInfo().fromJson(e)).toList() as M;
-    } else if (<UsageInfoList>[] is M) {
+    }
+    if (<UsageInfoList>[] is M) {
       return data
           .map<UsageInfoList>((e) => UsageInfoList().fromJson(e))
           .toList() as M;
-    } else if (<UsageInfoListStore>[] is M) {
+    }
+    if (<UsageInfoListStore>[] is M) {
       return data
           .map<UsageInfoListStore>((e) => UsageInfoListStore().fromJson(e))
           .toList() as M;
-    } else if (<UsageInfoListStoreMerchantCity>[] is M) {
+    }
+    if (<UsageInfoListStoreMerchantCity>[] is M) {
       return data
           .map<UsageInfoListStoreMerchantCity>(
               (e) => UsageInfoListStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<UsageInfoListSkus>[] is M) {
+    }
+    if (<UsageInfoListSkus>[] is M) {
       return data
           .map<UsageInfoListSkus>((e) => UsageInfoListSkus().fromJson(e))
           .toList() as M;
-    } else if (<UsageInfoListOrderLogisticsTemple>[] is M) {
+    }
+    if (<UsageInfoListOrderLogisticsTemple>[] is M) {
       return data
           .map<UsageInfoListOrderLogisticsTemple>(
               (e) => UsageInfoListOrderLogisticsTemple().fromJson(e))
           .toList() as M;
-    } else if (<UsageInfoListFileJsonObj>[] is M) {
+    }
+    if (<UsageInfoListFileJsonObj>[] is M) {
       return data
           .map<UsageInfoListFileJsonObj>(
               (e) => UsageInfoListFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<GetImChatListResponseData>[] is M) {
+    }
+    if (<GetImChatListResponseData>[] is M) {
       return data
           .map<GetImChatListResponseData>(
               (e) => GetImChatListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<ServiceList>[] is M) {
+    }
+    if (<ServiceList>[] is M) {
       return data.map<ServiceList>((e) => ServiceList().fromJson(e)).toList()
           as M;
-    } else if (<GoodsCouponsEntity>[] is M) {
+    }
+    if (<GoodsCouponsEntity>[] is M) {
       return data
           .map<GoodsCouponsEntity>((e) => GoodsCouponsEntity().fromJson(e))
           .toList() as M;
-    } else if (<UserPayRequest>[] is M) {
+    }
+    if (<UserPayRequest>[] is M) {
       return data
           .map<UserPayRequest>((e) => UserPayRequest().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoResponseData>[] is M) {
+    }
+    if (<MerchantInfoResponseData>[] is M) {
       return data
           .map<MerchantInfoResponseData>(
               (e) => MerchantInfoResponseData().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoResponseDataMerchantCity>[] is M) {
+    }
+    if (<MerchantInfoResponseDataMerchantCity>[] is M) {
       return data
           .map<MerchantInfoResponseDataMerchantCity>(
               (e) => MerchantInfoResponseDataMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoResponseDataTemplates>[] is M) {
+    }
+    if (<MerchantInfoResponseDataTemplates>[] is M) {
       return data
           .map<MerchantInfoResponseDataTemplates>(
               (e) => MerchantInfoResponseDataTemplates().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoResponseDataServices>[] is M) {
+    }
+    if (<MerchantInfoResponseDataServices>[] is M) {
       return data
           .map<MerchantInfoResponseDataServices>(
               (e) => MerchantInfoResponseDataServices().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoResponseDataCheckProducts>[] is M) {
+    }
+    if (<MerchantInfoResponseDataCheckProducts>[] is M) {
       return data
           .map<MerchantInfoResponseDataCheckProducts>(
               (e) => MerchantInfoResponseDataCheckProducts().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoResponseDataProducts>[] is M) {
+    }
+    if (<MerchantInfoResponseDataProducts>[] is M) {
       return data
           .map<MerchantInfoResponseDataProducts>(
               (e) => MerchantInfoResponseDataProducts().fromJson(e))
           .toList() as M;
-    } else if (<RedEnvelopeRequest>[] is M) {
+    }
+    if (<RedEnvelopeRequest>[] is M) {
       return data
           .map<RedEnvelopeRequest>((e) => RedEnvelopeRequest().fromJson(e))
           .toList() as M;
-    } else if (<AddCardSignatureResponseEntity>[] is M) {
+    }
+    if (<AddCardSignatureResponseEntity>[] is M) {
       return data
           .map<AddCardSignatureResponseEntity>(
               (e) => AddCardSignatureResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<UnExamineInfo>[] is M) {
+    }
+    if (<UnExamineInfo>[] is M) {
       return data
           .map<UnExamineInfo>((e) => UnExamineInfo().fromJson(e))
           .toList() as M;
-    } else if (<UnExamineInfoList>[] is M) {
+    }
+    if (<UnExamineInfoList>[] is M) {
       return data
           .map<UnExamineInfoList>((e) => UnExamineInfoList().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponse>[] is M) {
+    }
+    if (<DelegateResponse>[] is M) {
       return data
           .map<DelegateResponse>((e) => DelegateResponse().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseList>[] is M) {
+    }
+    if (<DelegateResponseList>[] is M) {
       return data
           .map<DelegateResponseList>((e) => DelegateResponseList().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseListStore>[] is M) {
+    }
+    if (<DelegateResponseListStore>[] is M) {
       return data
           .map<DelegateResponseListStore>(
               (e) => DelegateResponseListStore().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseListAgent>[] is M) {
+    }
+    if (<DelegateResponseListAgent>[] is M) {
       return data
           .map<DelegateResponseListAgent>(
               (e) => DelegateResponseListAgent().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseListProduct>[] is M) {
+    }
+    if (<DelegateResponseListProduct>[] is M) {
       return data
           .map<DelegateResponseListProduct>(
               (e) => DelegateResponseListProduct().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseListProductStore>[] is M) {
+    }
+    if (<DelegateResponseListProductStore>[] is M) {
       return data
           .map<DelegateResponseListProductStore>(
               (e) => DelegateResponseListProductStore().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseListProductStoreMerchantCity>[] is M) {
+    }
+    if (<DelegateResponseListProductStoreMerchantCity>[] is M) {
       return data
           .map<DelegateResponseListProductStoreMerchantCity>(
               (e) => DelegateResponseListProductStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseListProductSkus>[] is M) {
+    }
+    if (<DelegateResponseListProductSkus>[] is M) {
       return data
           .map<DelegateResponseListProductSkus>(
               (e) => DelegateResponseListProductSkus().fromJson(e))
           .toList() as M;
-    } else if (<DelegateResponseListProductFileJsonObj>[] is M) {
+    }
+    if (<DelegateResponseListProductFileJsonObj>[] is M) {
       return data
           .map<DelegateResponseListProductFileJsonObj>(
               (e) => DelegateResponseListProductFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<AmapPoisEntity>[] is M) {
+    }
+    if (<AmapPoisEntity>[] is M) {
       return data
           .map<AmapPoisEntity>((e) => AmapPoisEntity().fromJson(e))
           .toList() as M;
-    } else if (<AmapPoisPois>[] is M) {
+    }
+    if (<AmapPoisPois>[] is M) {
       return data.map<AmapPoisPois>((e) => AmapPoisPois().fromJson(e)).toList()
           as M;
-    } else if (<GetClerkBookResponseData>[] is M) {
+    }
+    if (<GetClerkBookResponseData>[] is M) {
       return data
           .map<GetClerkBookResponseData>(
               (e) => GetClerkBookResponseData().fromJson(e))
           .toList() as M;
-    } else if (<CustomerOverviewEntity>[] is M) {
+    }
+    if (<CustomerOverviewEntity>[] is M) {
       return data
           .map<CustomerOverviewEntity>(
               (e) => CustomerOverviewEntity().fromJson(e))
           .toList() as M;
-    } else if (<GoodsRecommendEntity>[] is M) {
+    }
+    if (<GoodsRecommendEntity>[] is M) {
       return data
           .map<GoodsRecommendEntity>((e) => GoodsRecommendEntity().fromJson(e))
           .toList() as M;
-    } else if (<GoodsRecommendList>[] is M) {
+    }
+    if (<GoodsRecommendList>[] is M) {
       return data
           .map<GoodsRecommendList>((e) => GoodsRecommendList().fromJson(e))
           .toList() as M;
-    } else if (<GoodsRecommendListProduct>[] is M) {
+    }
+    if (<GoodsRecommendListProduct>[] is M) {
       return data
           .map<GoodsRecommendListProduct>(
               (e) => GoodsRecommendListProduct().fromJson(e))
           .toList() as M;
-    } else if (<GoodsRecommendListMerchant>[] is M) {
+    }
+    if (<GoodsRecommendListMerchant>[] is M) {
       return data
           .map<GoodsRecommendListMerchant>(
               (e) => GoodsRecommendListMerchant().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsInfoDataEntity>[] is M) {
+    }
+    if (<CustomerDetailsInfoDataEntity>[] is M) {
       return data
           .map<CustomerDetailsInfoDataEntity>(
               (e) => CustomerDetailsInfoDataEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsInfoDataDetailList7>[] is M) {
+    }
+    if (<CustomerDetailsInfoDataDetailList7>[] is M) {
       return data
           .map<CustomerDetailsInfoDataDetailList7>(
               (e) => CustomerDetailsInfoDataDetailList7().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsInfoDataDetailList30>[] is M) {
+    }
+    if (<CustomerDetailsInfoDataDetailList30>[] is M) {
       return data
           .map<CustomerDetailsInfoDataDetailList30>(
               (e) => CustomerDetailsInfoDataDetailList30().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsInfoDataDetail>[] is M) {
+    }
+    if (<CustomerDetailsInfoDataDetail>[] is M) {
       return data
           .map<CustomerDetailsInfoDataDetail>(
               (e) => CustomerDetailsInfoDataDetail().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsInfoDataUser>[] is M) {
+    }
+    if (<CustomerDetailsInfoDataUser>[] is M) {
       return data
           .map<CustomerDetailsInfoDataUser>(
               (e) => CustomerDetailsInfoDataUser().fromJson(e))
           .toList() as M;
-    } else if (<MerchantTypeBuyRequest>[] is M) {
+    }
+    if (<MerchantTypeBuyRequest>[] is M) {
       return data
           .map<MerchantTypeBuyRequest>(
               (e) => MerchantTypeBuyRequest().fromJson(e))
           .toList() as M;
-    } else if (<GetCountCreditCodeResponseData>[] is M) {
+    }
+    if (<GetCountCreditCodeResponseData>[] is M) {
       return data
           .map<GetCountCreditCodeResponseData>(
               (e) => GetCountCreditCodeResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetAdvertListResponseData>[] is M) {
+    }
+    if (<GetAdvertListResponseData>[] is M) {
       return data
           .map<GetAdvertListResponseData>(
               (e) => GetAdvertListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamSaleEntity>[] is M) {
+    }
+    if (<BusinessTeamSaleEntity>[] is M) {
       return data
           .map<BusinessTeamSaleEntity>(
               (e) => BusinessTeamSaleEntity().fromJson(e))
           .toList() as M;
-    } else if (<ConvertImage>[] is M) {
+    }
+    if (<ConvertImage>[] is M) {
       return data.map<ConvertImage>((e) => ConvertImage().fromJson(e)).toList()
           as M;
-    } else if (<ShoppingCartEntity>[] is M) {
+    }
+    if (<ShoppingCartEntity>[] is M) {
       return data
           .map<ShoppingCartEntity>((e) => ShoppingCartEntity().fromJson(e))
           .toList() as M;
-    } else if (<ShoppingCartItems>[] is M) {
+    }
+    if (<ShoppingCartItems>[] is M) {
       return data
           .map<ShoppingCartItems>((e) => ShoppingCartItems().fromJson(e))
           .toList() as M;
-    } else if (<GetManageAllDataResponseEntity>[] is M) {
+    }
+    if (<GetManageAllDataResponseEntity>[] is M) {
       return data
           .map<GetManageAllDataResponseEntity>(
               (e) => GetManageAllDataResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetAgentPartnerStatusResponseData>[] is M) {
+    }
+    if (<GetAgentPartnerStatusResponseData>[] is M) {
       return data
           .map<GetAgentPartnerStatusResponseData>(
               (e) => GetAgentPartnerStatusResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationCityListResponseData>[] is M) {
+    }
+    if (<GetPromoterRelationCityListResponseData>[] is M) {
       return data
           .map<GetPromoterRelationCityListResponseData>(
               (e) => GetPromoterRelationCityListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationUserInfoResponseData>[] is M) {
+    }
+    if (<GetPromoterRelationUserInfoResponseData>[] is M) {
       return data
           .map<GetPromoterRelationUserInfoResponseData>(
               (e) => GetPromoterRelationUserInfoResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationUserInfoResponseDataIncome>[] is M) {
+    }
+    if (<GetPromoterRelationUserInfoResponseDataIncome>[] is M) {
       return data
           .map<GetPromoterRelationUserInfoResponseDataIncome>((e) =>
               GetPromoterRelationUserInfoResponseDataIncome().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationUserInfoResponseDataMerchant>[] is M) {
+    }
+    if (<GetPromoterRelationUserInfoResponseDataMerchant>[] is M) {
       return data
           .map<GetPromoterRelationUserInfoResponseDataMerchant>((e) =>
               GetPromoterRelationUserInfoResponseDataMerchant().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationTagListResponseData>[] is M) {
+    }
+    if (<GetPromoterRelationTagListResponseData>[] is M) {
       return data
           .map<GetPromoterRelationTagListResponseData>(
               (e) => GetPromoterRelationTagListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationMerchantCountResponseEntity>[] is M) {
+    }
+    if (<GetPromoterRelationMerchantCountResponseEntity>[] is M) {
       return data
           .map<GetPromoterRelationMerchantCountResponseEntity>((e) =>
               GetPromoterRelationMerchantCountResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<PayResponseData>[] is M) {
+    }
+    if (<PayResponseData>[] is M) {
       return data
           .map<PayResponseData>((e) => PayResponseData().fromJson(e))
           .toList() as M;
-    } else if (<PayResponseDataParams>[] is M) {
+    }
+    if (<PayResponseDataParams>[] is M) {
       return data
           .map<PayResponseDataParams>(
               (e) => PayResponseDataParams().fromJson(e))
           .toList() as M;
-    } else if (<BankSmsResponseData>[] is M) {
+    }
+    if (<BankSmsResponseData>[] is M) {
       return data
           .map<BankSmsResponseData>((e) => BankSmsResponseData().fromJson(e))
           .toList() as M;
-    } else if (<BankSmsResponseDataParams>[] is M) {
+    }
+    if (<BankSmsResponseDataParams>[] is M) {
       return data
           .map<BankSmsResponseDataParams>(
               (e) => BankSmsResponseDataParams().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationMerchantListResponseEntity>[] is M) {
+    }
+    if (<GetPromoterRelationMerchantListResponseEntity>[] is M) {
       return data
           .map<GetPromoterRelationMerchantListResponseEntity>((e) =>
               GetPromoterRelationMerchantListResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetPromoterRelationMerchantListResponseData>[] is M) {
+    }
+    if (<GetPromoterRelationMerchantListResponseData>[] is M) {
       return data
           .map<GetPromoterRelationMerchantListResponseData>(
               (e) => GetPromoterRelationMerchantListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<BenchmarkEntity>[] is M) {
+    }
+    if (<BenchmarkEntity>[] is M) {
       return data
           .map<BenchmarkEntity>((e) => BenchmarkEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetConfigResponseData>[] is M) {
+    }
+    if (<GetConfigResponseData>[] is M) {
       return data
           .map<GetConfigResponseData>(
               (e) => GetConfigResponseData().fromJson(e))
           .toList() as M;
-    } else if (<EstateList>[] is M) {
+    }
+    if (<EstateList>[] is M) {
       return data.map<EstateList>((e) => EstateList().fromJson(e)).toList()
           as M;
-    } else if (<EstateListList>[] is M) {
+    }
+    if (<EstateListList>[] is M) {
       return data
           .map<EstateListList>((e) => EstateListList().fromJson(e))
           .toList() as M;
-    } else if (<EstateListListOrderRealEstateAttach>[] is M) {
+    }
+    if (<EstateListListOrderRealEstateAttach>[] is M) {
       return data
           .map<EstateListListOrderRealEstateAttach>(
               (e) => EstateListListOrderRealEstateAttach().fromJson(e))
           .toList() as M;
-    } else if (<EstateListListOrderRealEstateAttachEstateExpandModules>[]
-        is M) {
+    }
+    if (<EstateListListOrderRealEstateAttachEstateExpandModules>[] is M) {
       return data
           .map<EstateListListOrderRealEstateAttachEstateExpandModules>((e) =>
               EstateListListOrderRealEstateAttachEstateExpandModules()
                   .fromJson(e))
           .toList() as M;
-    } else if (<EstateListListOrderRealEstateAttachEstateExpandModulesEntry>[]
-        is M) {
+    }
+    if (<EstateListListOrderRealEstateAttachEstateExpandModulesEntry>[] is M) {
       return data
           .map<EstateListListOrderRealEstateAttachEstateExpandModulesEntry>(
               (e) =>
                   EstateListListOrderRealEstateAttachEstateExpandModulesEntry()
                       .fromJson(e))
           .toList() as M;
-    } else if (<EstateListListOrderRealEstateAttachEstateSurroundingInfos>[]
-        is M) {
+    }
+    if (<EstateListListOrderRealEstateAttachEstateSurroundingInfos>[] is M) {
       return data
           .map<EstateListListOrderRealEstateAttachEstateSurroundingInfos>((e) =>
               EstateListListOrderRealEstateAttachEstateSurroundingInfos()
                   .fromJson(e))
           .toList() as M;
-    } else if (<EstateListListOrderRealEstateAttachEstateUnitInfos>[] is M) {
+    }
+    if (<EstateListListOrderRealEstateAttachEstateUnitInfos>[] is M) {
       return data
           .map<EstateListListOrderRealEstateAttachEstateUnitInfos>((e) =>
               EstateListListOrderRealEstateAttachEstateUnitInfos().fromJson(e))
           .toList() as M;
-    } else if (<EstateListListOrderRealEstateAttachEstateUnitInfosMedias>[]
-        is M) {
+    }
+    if (<EstateListListOrderRealEstateAttachEstateUnitInfosMedias>[] is M) {
       return data
           .map<EstateListListOrderRealEstateAttachEstateUnitInfosMedias>((e) =>
               EstateListListOrderRealEstateAttachEstateUnitInfosMedias()
                   .fromJson(e))
           .toList() as M;
-    } else if (<
-            EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
+    }
+    if (<EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
         is M) {
       return data
           .map<EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList>(
@@ -4797,58 +5471,67 @@ class JsonConvert<T> {
                   EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
                       .fromJson(e))
           .toList() as M;
-    } else if (<EstateListListOrderRealEstateAttachEstateTags>[] is M) {
+    }
+    if (<EstateListListOrderRealEstateAttachEstateTags>[] is M) {
       return data
           .map<EstateListListOrderRealEstateAttachEstateTags>((e) =>
               EstateListListOrderRealEstateAttachEstateTags().fromJson(e))
           .toList() as M;
-    } else if (<SignInResponseData>[] is M) {
+    }
+    if (<SignInResponseData>[] is M) {
       return data
           .map<SignInResponseData>((e) => SignInResponseData().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfo>[] is M) {
+    }
+    if (<RealSourceInfo>[] is M) {
       return data
           .map<RealSourceInfo>((e) => RealSourceInfo().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoList>[] is M) {
+    }
+    if (<RealSourceInfoList>[] is M) {
       return data
           .map<RealSourceInfoList>((e) => RealSourceInfoList().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListStore>[] is M) {
+    }
+    if (<RealSourceInfoListStore>[] is M) {
       return data
           .map<RealSourceInfoListStore>(
               (e) => RealSourceInfoListStore().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListStoreMerchantCity>[] is M) {
+    }
+    if (<RealSourceInfoListStoreMerchantCity>[] is M) {
       return data
           .map<RealSourceInfoListStoreMerchantCity>(
               (e) => RealSourceInfoListStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListSkus>[] is M) {
+    }
+    if (<RealSourceInfoListSkus>[] is M) {
       return data
           .map<RealSourceInfoListSkus>(
               (e) => RealSourceInfoListSkus().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListOrderLogisticsTemple>[] is M) {
+    }
+    if (<RealSourceInfoListOrderLogisticsTemple>[] is M) {
       return data
           .map<RealSourceInfoListOrderLogisticsTemple>(
               (e) => RealSourceInfoListOrderLogisticsTemple().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListOrderRealEstateAttach>[] is M) {
+    }
+    if (<RealSourceInfoListOrderRealEstateAttach>[] is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttach>(
               (e) => RealSourceInfoListOrderRealEstateAttach().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListOrderRealEstateAttachEstateExpandModules>[]
-        is M) {
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateExpandModules>[] is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateExpandModules>(
               (e) =>
                   RealSourceInfoListOrderRealEstateAttachEstateExpandModules()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry>[]
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry>[]
         is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry>(
@@ -4856,7 +5539,8 @@ class JsonConvert<T> {
                   RealSourceInfoListOrderRealEstateAttachEstateExpandModulesEntry()
                       .fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos>[]
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos>[]
         is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos>(
@@ -4864,23 +5548,23 @@ class JsonConvert<T> {
                   RealSourceInfoListOrderRealEstateAttachEstateSurroundingInfos()
                       .fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfos>[]
-        is M) {
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfos>[] is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateUnitInfos>((e) =>
               RealSourceInfoListOrderRealEstateAttachEstateUnitInfos()
                   .fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias>[]
-        is M) {
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias>[] is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias>(
               (e) =>
                   RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
         is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList>(
@@ -4888,758 +5572,915 @@ class JsonConvert<T> {
                   RealSourceInfoListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
                       .fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListOrderRealEstateAttachEstateTags>[] is M) {
+    }
+    if (<RealSourceInfoListOrderRealEstateAttachEstateTags>[] is M) {
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateTags>((e) =>
               RealSourceInfoListOrderRealEstateAttachEstateTags().fromJson(e))
           .toList() as M;
-    } else if (<RealSourceInfoListFileJsonObj>[] is M) {
+    }
+    if (<RealSourceInfoListFileJsonObj>[] is M) {
       return data
           .map<RealSourceInfoListFileJsonObj>(
               (e) => RealSourceInfoListFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<CouponEntity>[] is M) {
+    }
+    if (<CouponEntity>[] is M) {
       return data.map<CouponEntity>((e) => CouponEntity().fromJson(e)).toList()
           as M;
-    } else if (<CouponList>[] is M) {
+    }
+    if (<CouponList>[] is M) {
       return data.map<CouponList>((e) => CouponList().fromJson(e)).toList()
           as M;
-    } else if (<CustomerSourceArrayEntity>[] is M) {
+    }
+    if (<CustomerSourceArrayEntity>[] is M) {
       return data
           .map<CustomerSourceArrayEntity>(
               (e) => CustomerSourceArrayEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerSourceArrayData>[] is M) {
+    }
+    if (<CustomerSourceArrayData>[] is M) {
       return data
           .map<CustomerSourceArrayData>(
               (e) => CustomerSourceArrayData().fromJson(e))
           .toList() as M;
-    } else if (<CustomerMerchantListModelEntity>[] is M) {
+    }
+    if (<CustomerMerchantListModelEntity>[] is M) {
       return data
           .map<CustomerMerchantListModelEntity>(
               (e) => CustomerMerchantListModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerMerchantListModelList>[] is M) {
+    }
+    if (<CustomerMerchantListModelList>[] is M) {
       return data
           .map<CustomerMerchantListModelList>(
               (e) => CustomerMerchantListModelList().fromJson(e))
           .toList() as M;
-    } else if (<CheckInServiceListEntity>[] is M) {
+    }
+    if (<CheckInServiceListEntity>[] is M) {
       return data
           .map<CheckInServiceListEntity>(
               (e) => CheckInServiceListEntity().fromJson(e))
           .toList() as M;
-    } else if (<PersonalAcEntity>[] is M) {
+    }
+    if (<PersonalAcEntity>[] is M) {
       return data
           .map<PersonalAcEntity>((e) => PersonalAcEntity().fromJson(e))
           .toList() as M;
-    } else if (<AgentListModelEntity>[] is M) {
+    }
+    if (<AgentListModelEntity>[] is M) {
       return data
           .map<AgentListModelEntity>((e) => AgentListModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<AgentListModelList>[] is M) {
+    }
+    if (<AgentListModelList>[] is M) {
       return data
           .map<AgentListModelList>((e) => AgentListModelList().fromJson(e))
           .toList() as M;
-    } else if (<LogisticsEntity>[] is M) {
+    }
+    if (<LogisticsEntity>[] is M) {
       return data
           .map<LogisticsEntity>((e) => LogisticsEntity().fromJson(e))
           .toList() as M;
-    } else if (<LogisticsList>[] is M) {
+    }
+    if (<LogisticsList>[] is M) {
       return data
           .map<LogisticsList>((e) => LogisticsList().fromJson(e))
           .toList() as M;
-    } else if (<PaySubmitCommitEntity>[] is M) {
+    }
+    if (<PaySubmitCommitEntity>[] is M) {
       return data
           .map<PaySubmitCommitEntity>(
               (e) => PaySubmitCommitEntity().fromJson(e))
           .toList() as M;
-    } else if (<PaySubmitCommitParams>[] is M) {
+    }
+    if (<PaySubmitCommitParams>[] is M) {
       return data
           .map<PaySubmitCommitParams>(
               (e) => PaySubmitCommitParams().fromJson(e))
           .toList() as M;
-    } else if (<MemberCardListEntity>[] is M) {
+    }
+    if (<MemberCardListEntity>[] is M) {
       return data
           .map<MemberCardListEntity>((e) => MemberCardListEntity().fromJson(e))
           .toList() as M;
-    } else if (<MemberCardListList>[] is M) {
+    }
+    if (<MemberCardListList>[] is M) {
       return data
           .map<MemberCardListList>((e) => MemberCardListList().fromJson(e))
           .toList() as M;
-    } else if (<GetOssStsResponseData>[] is M) {
+    }
+    if (<GetOssStsResponseData>[] is M) {
       return data
           .map<GetOssStsResponseData>(
               (e) => GetOssStsResponseData().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamOrderListEntity>[] is M) {
+    }
+    if (<BusinessTeamOrderListEntity>[] is M) {
       return data
           .map<BusinessTeamOrderListEntity>(
               (e) => BusinessTeamOrderListEntity().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamOrderListList>[] is M) {
+    }
+    if (<BusinessTeamOrderListList>[] is M) {
       return data
           .map<BusinessTeamOrderListList>(
               (e) => BusinessTeamOrderListList().fromJson(e))
           .toList() as M;
-    } else if (<MerchantStepRequest>[] is M) {
+    }
+    if (<MerchantStepRequest>[] is M) {
       return data
           .map<MerchantStepRequest>((e) => MerchantStepRequest().fromJson(e))
           .toList() as M;
-    } else if (<BillOutsResponse>[] is M) {
+    }
+    if (<BillOutsResponse>[] is M) {
       return data
           .map<BillOutsResponse>((e) => BillOutsResponse().fromJson(e))
           .toList() as M;
-    } else if (<BillOutsResponseList>[] is M) {
+    }
+    if (<BillOutsResponseList>[] is M) {
       return data
           .map<BillOutsResponseList>((e) => BillOutsResponseList().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseData>[] is M) {
+    }
+    if (<GetGoodsInfoResponseData>[] is M) {
       return data
           .map<GetGoodsInfoResponseData>(
               (e) => GetGoodsInfoResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataRebateEventSales>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataRebateEventSales>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataRebateEventSales>(
               (e) => GetGoodsInfoResponseDataRebateEventSales().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataRebateEventProducts>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataRebateEventProducts>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataRebateEventProducts>(
               (e) => GetGoodsInfoResponseDataRebateEventProducts().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataOnshelf>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataOnshelf>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataOnshelf>(
               (e) => GetGoodsInfoResponseDataOnshelf().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataOnshelfOnshelfSkus>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataOnshelfOnshelfSkus>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataOnshelfOnshelfSkus>(
               (e) => GetGoodsInfoResponseDataOnshelfOnshelfSkus().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataMerchant>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataMerchant>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataMerchant>(
               (e) => GetGoodsInfoResponseDataMerchant().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataMerchantMerchantCity>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataMerchantMerchantCity>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataMerchantMerchantCity>(
               (e) => GetGoodsInfoResponseDataMerchantMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataMerchantMerchantProvince>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataMerchantMerchantProvince>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataMerchantMerchantProvince>((e) =>
               GetGoodsInfoResponseDataMerchantMerchantProvince().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataFileJsonObj>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataFileJsonObj>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataFileJsonObj>(
               (e) => GetGoodsInfoResponseDataFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataProduct>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataProduct>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataProduct>(
               (e) => GetGoodsInfoResponseDataProduct().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataProductSkus>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataProductSkus>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataProductSkus>(
               (e) => GetGoodsInfoResponseDataProductSkus().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataProductFileJsonObj>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataProductFileJsonObj>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataProductFileJsonObj>(
               (e) => GetGoodsInfoResponseDataProductFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataProductStore>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataProductStore>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataProductStore>(
               (e) => GetGoodsInfoResponseDataProductStore().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataProductStoreMerchantCity>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataProductStoreMerchantCity>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataProductStoreMerchantCity>((e) =>
               GetGoodsInfoResponseDataProductStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsInfoResponseDataProductStoreMerchantProvince>[] is M) {
+    }
+    if (<GetGoodsInfoResponseDataProductStoreMerchantProvince>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataProductStoreMerchantProvince>((e) =>
               GetGoodsInfoResponseDataProductStoreMerchantProvince()
                   .fromJson(e))
           .toList() as M;
-    } else if (<CareerPartnerDetailsModelEntity>[] is M) {
+    }
+    if (<CareerPartnerDetailsModelEntity>[] is M) {
       return data
           .map<CareerPartnerDetailsModelEntity>(
               (e) => CareerPartnerDetailsModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<CareerPartnerDetailsModelIncomeList>[] is M) {
+    }
+    if (<CareerPartnerDetailsModelIncomeList>[] is M) {
       return data
           .map<CareerPartnerDetailsModelIncomeList>(
               (e) => CareerPartnerDetailsModelIncomeList().fromJson(e))
           .toList() as M;
-    } else if (<CareerPartnerDetailsModelAddshareList7>[] is M) {
+    }
+    if (<CareerPartnerDetailsModelAddshareList7>[] is M) {
       return data
           .map<CareerPartnerDetailsModelAddshareList7>(
               (e) => CareerPartnerDetailsModelAddshareList7().fromJson(e))
           .toList() as M;
-    } else if (<RechargeCpoponListEntity>[] is M) {
+    }
+    if (<RechargeCpoponListEntity>[] is M) {
       return data
           .map<RechargeCpoponListEntity>(
               (e) => RechargeCpoponListEntity().fromJson(e))
           .toList() as M;
-    } else if (<MapInfo>[] is M) {
+    }
+    if (<MapInfo>[] is M) {
       return data.map<MapInfo>((e) => MapInfo().fromJson(e)).toList() as M;
-    } else if (<MapInfoFeatures>[] is M) {
+    }
+    if (<MapInfoFeatures>[] is M) {
       return data
           .map<MapInfoFeatures>((e) => MapInfoFeatures().fromJson(e))
           .toList() as M;
-    } else if (<MapInfoFeaturesProperties>[] is M) {
+    }
+    if (<MapInfoFeaturesProperties>[] is M) {
       return data
           .map<MapInfoFeaturesProperties>(
               (e) => MapInfoFeaturesProperties().fromJson(e))
           .toList() as M;
-    } else if (<MapInfoFeaturesPropertiesParent>[] is M) {
+    }
+    if (<MapInfoFeaturesPropertiesParent>[] is M) {
       return data
           .map<MapInfoFeaturesPropertiesParent>(
               (e) => MapInfoFeaturesPropertiesParent().fromJson(e))
           .toList() as M;
-    } else if (<MapInfoFeaturesGeometry>[] is M) {
+    }
+    if (<MapInfoFeaturesGeometry>[] is M) {
       return data
           .map<MapInfoFeaturesGeometry>(
               (e) => MapInfoFeaturesGeometry().fromJson(e))
           .toList() as M;
-    } else if (<CustomerChartDataEntity>[] is M) {
+    }
+    if (<CustomerChartDataEntity>[] is M) {
       return data
           .map<CustomerChartDataEntity>(
               (e) => CustomerChartDataEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerChartDataAttract>[] is M) {
+    }
+    if (<CustomerChartDataAttract>[] is M) {
       return data
           .map<CustomerChartDataAttract>(
               (e) => CustomerChartDataAttract().fromJson(e))
           .toList() as M;
-    } else if (<CustomerChartDataOrder>[] is M) {
+    }
+    if (<CustomerChartDataOrder>[] is M) {
       return data
           .map<CustomerChartDataOrder>(
               (e) => CustomerChartDataOrder().fromJson(e))
           .toList() as M;
-    } else if (<RecordListEntity>[] is M) {
+    }
+    if (<RecordListEntity>[] is M) {
       return data
           .map<RecordListEntity>((e) => RecordListEntity().fromJson(e))
           .toList() as M;
-    } else if (<RecordListHistoryPageForClient>[] is M) {
+    }
+    if (<RecordListHistoryPageForClient>[] is M) {
       return data
           .map<RecordListHistoryPageForClient>(
               (e) => RecordListHistoryPageForClient().fromJson(e))
           .toList() as M;
-    } else if (<RecordListHistoryPageForClientValue>[] is M) {
+    }
+    if (<RecordListHistoryPageForClientValue>[] is M) {
       return data
           .map<RecordListHistoryPageForClientValue>(
               (e) => RecordListHistoryPageForClientValue().fromJson(e))
           .toList() as M;
-    } else if (<RecordListHistorySourceTypes>[] is M) {
+    }
+    if (<RecordListHistorySourceTypes>[] is M) {
       return data
           .map<RecordListHistorySourceTypes>(
               (e) => RecordListHistorySourceTypes().fromJson(e))
           .toList() as M;
-    } else if (<SubbranchListEntity>[] is M) {
+    }
+    if (<SubbranchListEntity>[] is M) {
       return data
           .map<SubbranchListEntity>((e) => SubbranchListEntity().fromJson(e))
           .toList() as M;
-    } else if (<SubbranchListList>[] is M) {
+    }
+    if (<SubbranchListList>[] is M) {
       return data
           .map<SubbranchListList>((e) => SubbranchListList().fromJson(e))
           .toList() as M;
-    } else if (<RenewRequest>[] is M) {
+    }
+    if (<RenewRequest>[] is M) {
       return data.map<RenewRequest>((e) => RenewRequest().fromJson(e)).toList()
           as M;
-    } else if (<TradingChannelResponseData>[] is M) {
+    }
+    if (<TradingChannelResponseData>[] is M) {
       return data
           .map<TradingChannelResponseData>(
               (e) => TradingChannelResponseData().fromJson(e))
           .toList() as M;
-    } else if (<AddressListResponse>[] is M) {
+    }
+    if (<AddressListResponse>[] is M) {
       return data
           .map<AddressListResponse>((e) => AddressListResponse().fromJson(e))
           .toList() as M;
-    } else if (<TagTreeEntity>[] is M) {
+    }
+    if (<TagTreeEntity>[] is M) {
       return data
           .map<TagTreeEntity>((e) => TagTreeEntity().fromJson(e))
           .toList() as M;
-    } else if (<TagTreeSubs>[] is M) {
+    }
+    if (<TagTreeSubs>[] is M) {
       return data.map<TagTreeSubs>((e) => TagTreeSubs().fromJson(e)).toList()
           as M;
-    } else if (<TagTreeSubsIcons>[] is M) {
+    }
+    if (<TagTreeSubsIcons>[] is M) {
       return data
           .map<TagTreeSubsIcons>((e) => TagTreeSubsIcons().fromJson(e))
           .toList() as M;
-    } else if (<TagTreeSubsSubs>[] is M) {
+    }
+    if (<TagTreeSubsSubs>[] is M) {
       return data
           .map<TagTreeSubsSubs>((e) => TagTreeSubsSubs().fromJson(e))
           .toList() as M;
-    } else if (<TagTreeSubsSubsIcons>[] is M) {
+    }
+    if (<TagTreeSubsSubsIcons>[] is M) {
       return data
           .map<TagTreeSubsSubsIcons>((e) => TagTreeSubsSubsIcons().fromJson(e))
           .toList() as M;
-    } else if (<GetMinBrowsLoadResponseData>[] is M) {
+    }
+    if (<GetMinBrowsLoadResponseData>[] is M) {
       return data
           .map<GetMinBrowsLoadResponseData>(
               (e) => GetMinBrowsLoadResponseData().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamPartnerListEntity>[] is M) {
+    }
+    if (<BusinessTeamPartnerListEntity>[] is M) {
       return data
           .map<BusinessTeamPartnerListEntity>(
               (e) => BusinessTeamPartnerListEntity().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamPartnerListList>[] is M) {
+    }
+    if (<BusinessTeamPartnerListList>[] is M) {
       return data
           .map<BusinessTeamPartnerListList>(
               (e) => BusinessTeamPartnerListList().fromJson(e))
           .toList() as M;
-    } else if (<GetStyleAllResponseEntity>[] is M) {
+    }
+    if (<GetStyleAllResponseEntity>[] is M) {
       return data
           .map<GetStyleAllResponseEntity>(
               (e) => GetStyleAllResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetStyleAllResponseData>[] is M) {
+    }
+    if (<GetStyleAllResponseData>[] is M) {
       return data
           .map<GetStyleAllResponseData>(
               (e) => GetStyleAllResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetCollectionListResponseData>[] is M) {
+    }
+    if (<GetCollectionListResponseData>[] is M) {
       return data
           .map<GetCollectionListResponseData>(
               (e) => GetCollectionListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetCollectionListResponseDataMerchant>[] is M) {
+    }
+    if (<GetCollectionListResponseDataMerchant>[] is M) {
       return data
           .map<GetCollectionListResponseDataMerchant>(
               (e) => GetCollectionListResponseDataMerchant().fromJson(e))
           .toList() as M;
-    } else if (<EstateFolds>[] is M) {
+    }
+    if (<EstateFolds>[] is M) {
       return data.map<EstateFolds>((e) => EstateFolds().fromJson(e)).toList()
           as M;
-    } else if (<EventTypesEntity>[] is M) {
+    }
+    if (<EventTypesEntity>[] is M) {
       return data
           .map<EventTypesEntity>((e) => EventTypesEntity().fromJson(e))
           .toList() as M;
-    } else if (<EventTypesTypeList>[] is M) {
+    }
+    if (<EventTypesTypeList>[] is M) {
       return data
           .map<EventTypesTypeList>((e) => EventTypesTypeList().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfo>[] is M) {
+    }
+    if (<MerchantInfo>[] is M) {
       return data.map<MerchantInfo>((e) => MerchantInfo().fromJson(e)).toList()
           as M;
-    } else if (<MerchantInfoMerchant>[] is M) {
+    }
+    if (<MerchantInfoMerchant>[] is M) {
       return data
           .map<MerchantInfoMerchant>((e) => MerchantInfoMerchant().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoMerchantMerchantCity>[] is M) {
+    }
+    if (<MerchantInfoMerchantMerchantCity>[] is M) {
       return data
           .map<MerchantInfoMerchantMerchantCity>(
               (e) => MerchantInfoMerchantMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoMerchantTemplate>[] is M) {
+    }
+    if (<MerchantInfoMerchantTemplate>[] is M) {
       return data
           .map<MerchantInfoMerchantTemplate>(
               (e) => MerchantInfoMerchantTemplate().fromJson(e))
           .toList() as M;
-    } else if (<MerchantInfoMerchantTemplates>[] is M) {
+    }
+    if (<MerchantInfoMerchantTemplates>[] is M) {
       return data
           .map<MerchantInfoMerchantTemplates>(
               (e) => MerchantInfoMerchantTemplates().fromJson(e))
           .toList() as M;
-    } else if (<CustomerSourcesListEntity>[] is M) {
+    }
+    if (<CustomerSourcesListEntity>[] is M) {
       return data
           .map<CustomerSourcesListEntity>(
               (e) => CustomerSourcesListEntity().fromJson(e))
           .toList() as M;
-    } else if (<GoodsManageReponseData>[] is M) {
+    }
+    if (<GoodsManageReponseData>[] is M) {
       return data
           .map<GoodsManageReponseData>(
               (e) => GoodsManageReponseData().fromJson(e))
           .toList() as M;
-    } else if (<GoodsManageReponseList>[] is M) {
+    }
+    if (<GoodsManageReponseList>[] is M) {
       return data
           .map<GoodsManageReponseList>(
               (e) => GoodsManageReponseList().fromJson(e))
           .toList() as M;
-    } else if (<GoodsManageReponseListProduct>[] is M) {
+    }
+    if (<GoodsManageReponseListProduct>[] is M) {
       return data
           .map<GoodsManageReponseListProduct>(
               (e) => GoodsManageReponseListProduct().fromJson(e))
           .toList() as M;
-    } else if (<GoodsManageReponseListMerchant>[] is M) {
+    }
+    if (<GoodsManageReponseListMerchant>[] is M) {
       return data
           .map<GoodsManageReponseListMerchant>(
               (e) => GoodsManageReponseListMerchant().fromJson(e))
           .toList() as M;
-    } else if (<DelCardSignatureResponseEntity>[] is M) {
+    }
+    if (<DelCardSignatureResponseEntity>[] is M) {
       return data
           .map<DelCardSignatureResponseEntity>(
               (e) => DelCardSignatureResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetIncomeCountResponseData>[] is M) {
+    }
+    if (<GetIncomeCountResponseData>[] is M) {
       return data
           .map<GetIncomeCountResponseData>(
               (e) => GetIncomeCountResponseData().fromJson(e))
           .toList() as M;
-    } else if (<CompanyInfo>[] is M) {
+    }
+    if (<CompanyInfo>[] is M) {
       return data.map<CompanyInfo>((e) => CompanyInfo().fromJson(e)).toList()
           as M;
-    } else if (<CompanyGoodsType>[] is M) {
+    }
+    if (<CompanyGoodsType>[] is M) {
       return data
           .map<CompanyGoodsType>((e) => CompanyGoodsType().fromJson(e))
           .toList() as M;
-    } else if (<CompanyGoodsTypeList>[] is M) {
+    }
+    if (<CompanyGoodsTypeList>[] is M) {
       return data
           .map<CompanyGoodsTypeList>((e) => CompanyGoodsTypeList().fromJson(e))
           .toList() as M;
-    } else if (<CompanyNewsType>[] is M) {
+    }
+    if (<CompanyNewsType>[] is M) {
       return data
           .map<CompanyNewsType>((e) => CompanyNewsType().fromJson(e))
           .toList() as M;
-    } else if (<CompanyStatus>[] is M) {
+    }
+    if (<CompanyStatus>[] is M) {
       return data
           .map<CompanyStatus>((e) => CompanyStatus().fromJson(e))
           .toList() as M;
-    } else if (<CompanyInfoConfig>[] is M) {
+    }
+    if (<CompanyInfoConfig>[] is M) {
       return data
           .map<CompanyInfoConfig>((e) => CompanyInfoConfig().fromJson(e))
           .toList() as M;
-    } else if (<CompanyInfoMerchant>[] is M) {
+    }
+    if (<CompanyInfoMerchant>[] is M) {
       return data
           .map<CompanyInfoMerchant>((e) => CompanyInfoMerchant().fromJson(e))
           .toList() as M;
-    } else if (<CompanyInfoMerchantMerchantCity>[] is M) {
+    }
+    if (<CompanyInfoMerchantMerchantCity>[] is M) {
       return data
           .map<CompanyInfoMerchantMerchantCity>(
               (e) => CompanyInfoMerchantMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<CompanyInfoMerchantTemplate>[] is M) {
+    }
+    if (<CompanyInfoMerchantTemplate>[] is M) {
       return data
           .map<CompanyInfoMerchantTemplate>(
               (e) => CompanyInfoMerchantTemplate().fromJson(e))
           .toList() as M;
-    } else if (<CompanyInfoMerchantTemplates>[] is M) {
+    }
+    if (<CompanyInfoMerchantTemplates>[] is M) {
       return data
           .map<CompanyInfoMerchantTemplates>(
               (e) => CompanyInfoMerchantTemplates().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceEntity>[] is M) {
+    }
+    if (<GoodsSourceEntity>[] is M) {
       return data
           .map<GoodsSourceEntity>((e) => GoodsSourceEntity().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceStore>[] is M) {
+    }
+    if (<GoodsSourceStore>[] is M) {
       return data
           .map<GoodsSourceStore>((e) => GoodsSourceStore().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceStoreMerchantCity>[] is M) {
+    }
+    if (<GoodsSourceStoreMerchantCity>[] is M) {
       return data
           .map<GoodsSourceStoreMerchantCity>(
               (e) => GoodsSourceStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceStoreMerchantProvince>[] is M) {
+    }
+    if (<GoodsSourceStoreMerchantProvince>[] is M) {
       return data
           .map<GoodsSourceStoreMerchantProvince>(
               (e) => GoodsSourceStoreMerchantProvince().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSkus>[] is M) {
+    }
+    if (<GoodsSourceSkus>[] is M) {
       return data
           .map<GoodsSourceSkus>((e) => GoodsSourceSkus().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceOrderLogisticsTemple>[] is M) {
+    }
+    if (<GoodsSourceOrderLogisticsTemple>[] is M) {
       return data
           .map<GoodsSourceOrderLogisticsTemple>(
               (e) => GoodsSourceOrderLogisticsTemple().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceFileJsonObj>[] is M) {
+    }
+    if (<GoodsSourceFileJsonObj>[] is M) {
       return data
           .map<GoodsSourceFileJsonObj>(
               (e) => GoodsSourceFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<BankEntity>[] is M) {
+    }
+    if (<BankEntity>[] is M) {
       return data.map<BankEntity>((e) => BankEntity().fromJson(e)).toList()
           as M;
-    } else if (<UnArrivalInfo>[] is M) {
+    }
+    if (<UnArrivalInfo>[] is M) {
       return data
           .map<UnArrivalInfo>((e) => UnArrivalInfo().fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityEntity>[] is M) {
+    }
+    if (<AgentManageReponseEntityEntity>[] is M) {
       return data
           .map<AgentManageReponseEntityEntity>(
               (e) => AgentManageReponseEntityEntity().fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityList>[] is M) {
+    }
+    if (<AgentManageReponseEntityList>[] is M) {
       return data
           .map<AgentManageReponseEntityList>(
               (e) => AgentManageReponseEntityList().fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityListAgent>[] is M) {
+    }
+    if (<AgentManageReponseEntityListAgent>[] is M) {
       return data
           .map<AgentManageReponseEntityListAgent>(
               (e) => AgentManageReponseEntityListAgent().fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityListProduct>[] is M) {
+    }
+    if (<AgentManageReponseEntityListProduct>[] is M) {
       return data
           .map<AgentManageReponseEntityListProduct>(
               (e) => AgentManageReponseEntityListProduct().fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityListProductStore>[] is M) {
+    }
+    if (<AgentManageReponseEntityListProductStore>[] is M) {
       return data
           .map<AgentManageReponseEntityListProductStore>(
               (e) => AgentManageReponseEntityListProductStore().fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityListProductStoreMerchantCity>[] is M) {
+    }
+    if (<AgentManageReponseEntityListProductStoreMerchantCity>[] is M) {
       return data
           .map<AgentManageReponseEntityListProductStoreMerchantCity>((e) =>
               AgentManageReponseEntityListProductStoreMerchantCity()
                   .fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityListProductSkus>[] is M) {
+    }
+    if (<AgentManageReponseEntityListProductSkus>[] is M) {
       return data
           .map<AgentManageReponseEntityListProductSkus>(
               (e) => AgentManageReponseEntityListProductSkus().fromJson(e))
           .toList() as M;
-    } else if (<AgentManageReponseEntityListProductFileJsonObj>[] is M) {
+    }
+    if (<AgentManageReponseEntityListProductFileJsonObj>[] is M) {
       return data
           .map<AgentManageReponseEntityListProductFileJsonObj>((e) =>
               AgentManageReponseEntityListProductFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<CertSaveResponseEntity>[] is M) {
+    }
+    if (<CertSaveResponseEntity>[] is M) {
       return data
           .map<CertSaveResponseEntity>(
               (e) => CertSaveResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<CertSaveResponseData>[] is M) {
+    }
+    if (<CertSaveResponseData>[] is M) {
       return data
           .map<CertSaveResponseData>((e) => CertSaveResponseData().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamProductListEntity>[] is M) {
+    }
+    if (<BusinessTeamProductListEntity>[] is M) {
       return data
           .map<BusinessTeamProductListEntity>(
               (e) => BusinessTeamProductListEntity().fromJson(e))
           .toList() as M;
-    } else if (<BusinessTeamProductListList>[] is M) {
+    }
+    if (<BusinessTeamProductListList>[] is M) {
       return data
           .map<BusinessTeamProductListList>(
               (e) => BusinessTeamProductListList().fromJson(e))
           .toList() as M;
-    } else if (<PayResultWechatEntity>[] is M) {
+    }
+    if (<PayResultWechatEntity>[] is M) {
       return data
           .map<PayResultWechatEntity>(
               (e) => PayResultWechatEntity().fromJson(e))
           .toList() as M;
-    } else if (<PayResultWechatParams>[] is M) {
+    }
+    if (<PayResultWechatParams>[] is M) {
       return data
           .map<PayResultWechatParams>(
               (e) => PayResultWechatParams().fromJson(e))
           .toList() as M;
-    } else if (<GetProductListResponseData>[] is M) {
+    }
+    if (<GetProductListResponseData>[] is M) {
       return data
           .map<GetProductListResponseData>(
               (e) => GetProductListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<HomeProductModel>[] is M) {
+    }
+    if (<HomeProductModel>[] is M) {
       return data
           .map<HomeProductModel>((e) => HomeProductModel().fromJson(e))
           .toList() as M;
-    } else if (<GetProductListResponseDataListProduct>[] is M) {
+    }
+    if (<GetProductListResponseDataListProduct>[] is M) {
       return data
           .map<GetProductListResponseDataListProduct>(
               (e) => GetProductListResponseDataListProduct().fromJson(e))
           .toList() as M;
-    } else if (<GetProductListResponseDataListMerchant>[] is M) {
+    }
+    if (<GetProductListResponseDataListMerchant>[] is M) {
       return data
           .map<GetProductListResponseDataListMerchant>(
               (e) => GetProductListResponseDataListMerchant().fromJson(e))
           .toList() as M;
-    } else if (<GetImAuthData>[] is M) {
+    }
+    if (<GetImAuthData>[] is M) {
       return data
           .map<GetImAuthData>((e) => GetImAuthData().fromJson(e))
           .toList() as M;
-    } else if (<DynamicNewsTypeModelEntity>[] is M) {
+    }
+    if (<DynamicNewsTypeModelEntity>[] is M) {
       return data
           .map<DynamicNewsTypeModelEntity>(
               (e) => DynamicNewsTypeModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<MyCollectionResponseEntity>[] is M) {
+    }
+    if (<MyCollectionResponseEntity>[] is M) {
       return data
           .map<MyCollectionResponseEntity>(
               (e) => MyCollectionResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<MyCollectionResponseList>[] is M) {
+    }
+    if (<MyCollectionResponseList>[] is M) {
       return data
           .map<MyCollectionResponseList>(
               (e) => MyCollectionResponseList().fromJson(e))
           .toList() as M;
-    } else if (<MyCollectionResponseListInfo>[] is M) {
+    }
+    if (<MyCollectionResponseListInfo>[] is M) {
       return data
           .map<MyCollectionResponseListInfo>(
               (e) => MyCollectionResponseListInfo().fromJson(e))
           .toList() as M;
-    } else if (<MyCollectionResponseListInfoEventInfo>[] is M) {
+    }
+    if (<MyCollectionResponseListInfoEventInfo>[] is M) {
       return data
           .map<MyCollectionResponseListInfoEventInfo>(
               (e) => MyCollectionResponseListInfoEventInfo().fromJson(e))
           .toList() as M;
-    } else if (<MyCollectionResponseListInfoEventInfoProduct>[] is M) {
+    }
+    if (<MyCollectionResponseListInfoEventInfoProduct>[] is M) {
       return data
           .map<MyCollectionResponseListInfoEventInfoProduct>(
               (e) => MyCollectionResponseListInfoEventInfoProduct().fromJson(e))
           .toList() as M;
-    } else if (<MyCollectionResponseListInfoEventInfoMerchant>[] is M) {
+    }
+    if (<MyCollectionResponseListInfoEventInfoMerchant>[] is M) {
       return data
           .map<MyCollectionResponseListInfoEventInfoMerchant>((e) =>
               MyCollectionResponseListInfoEventInfoMerchant().fromJson(e))
           .toList() as M;
-    } else if (<SettlementInfoResponseData>[] is M) {
+    }
+    if (<SettlementInfoResponseData>[] is M) {
       return data
           .map<SettlementInfoResponseData>(
               (e) => SettlementInfoResponseData().fromJson(e))
           .toList() as M;
-    } else if (<ShoppingRequest>[] is M) {
+    }
+    if (<ShoppingRequest>[] is M) {
       return data
           .map<ShoppingRequest>((e) => ShoppingRequest().fromJson(e))
           .toList() as M;
-    } else if (<EditMyCardInfoResponseEntityEntity>[] is M) {
+    }
+    if (<EditMyCardInfoResponseEntityEntity>[] is M) {
       return data
           .map<EditMyCardInfoResponseEntityEntity>(
               (e) => EditMyCardInfoResponseEntityEntity().fromJson(e))
           .toList() as M;
-    } else if (<AgentLevelRequest>[] is M) {
+    }
+    if (<AgentLevelRequest>[] is M) {
       return data
           .map<AgentLevelRequest>((e) => AgentLevelRequest().fromJson(e))
           .toList() as M;
-    } else if (<FerightEntity>[] is M) {
+    }
+    if (<FerightEntity>[] is M) {
       return data
           .map<FerightEntity>((e) => FerightEntity().fromJson(e))
           .toList() as M;
-    } else if (<FerightEbtityList>[] is M) {
+    }
+    if (<FerightEbtityList>[] is M) {
       return data
           .map<FerightEbtityList>((e) => FerightEbtityList().fromJson(e))
           .toList() as M;
-    } else if (<FerightEbtityListFreeShippAreaList>[] is M) {
+    }
+    if (<FerightEbtityListFreeShippAreaList>[] is M) {
       return data
           .map<FerightEbtityListFreeShippAreaList>(
               (e) => FerightEbtityListFreeShippAreaList().fromJson(e))
           .toList() as M;
-    } else if (<FerightEbtityListNotlogisticAreaList>[] is M) {
+    }
+    if (<FerightEbtityListNotlogisticAreaList>[] is M) {
       return data
           .map<FerightEbtityListNotlogisticAreaList>(
               (e) => FerightEbtityListNotlogisticAreaList().fromJson(e))
           .toList() as M;
-    } else if (<BalanceRecordListEntity>[] is M) {
+    }
+    if (<BalanceRecordListEntity>[] is M) {
       return data
           .map<BalanceRecordListEntity>(
               (e) => BalanceRecordListEntity().fromJson(e))
           .toList() as M;
-    } else if (<BalanceRecordListList>[] is M) {
+    }
+    if (<BalanceRecordListList>[] is M) {
       return data
           .map<BalanceRecordListList>(
               (e) => BalanceRecordListList().fromJson(e))
           .toList() as M;
-    } else if (<BalanceRecordListListValue>[] is M) {
+    }
+    if (<BalanceRecordListListValue>[] is M) {
       return data
           .map<BalanceRecordListListValue>(
               (e) => BalanceRecordListListValue().fromJson(e))
           .toList() as M;
-    } else if (<GetCardSignatureListResponseData>[] is M) {
+    }
+    if (<GetCardSignatureListResponseData>[] is M) {
       return data
           .map<GetCardSignatureListResponseData>(
               (e) => GetCardSignatureListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetMerchantBankCardResponseData>[] is M) {
+    }
+    if (<GetMerchantBankCardResponseData>[] is M) {
       return data
           .map<GetMerchantBankCardResponseData>(
               (e) => GetMerchantBankCardResponseData().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsChartEntityEntity>[] is M) {
+    }
+    if (<CustomerDetailsChartEntityEntity>[] is M) {
       return data
           .map<CustomerDetailsChartEntityEntity>(
               (e) => CustomerDetailsChartEntityEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsChartEntityCustomerPayList>[] is M) {
+    }
+    if (<CustomerDetailsChartEntityCustomerPayList>[] is M) {
       return data
           .map<CustomerDetailsChartEntityCustomerPayList>(
               (e) => CustomerDetailsChartEntityCustomerPayList().fromJson(e))
           .toList() as M;
-    } else if (<CustomerDetailsChartEntityShareList>[] is M) {
+    }
+    if (<CustomerDetailsChartEntityShareList>[] is M) {
       return data
           .map<CustomerDetailsChartEntityShareList>(
               (e) => CustomerDetailsChartEntityShareList().fromJson(e))
           .toList() as M;
-    } else if (<ProvinceClassifyData>[] is M) {
+    }
+    if (<ProvinceClassifyData>[] is M) {
       return data
           .map<ProvinceClassifyData>((e) => ProvinceClassifyData().fromJson(e))
           .toList() as M;
-    } else if (<CityClassifyData>[] is M) {
+    }
+    if (<CityClassifyData>[] is M) {
       return data
           .map<CityClassifyData>((e) => CityClassifyData().fromJson(e))
           .toList() as M;
-    } else if (<CountyOrAreaClassifyData>[] is M) {
+    }
+    if (<CountyOrAreaClassifyData>[] is M) {
       return data
           .map<CountyOrAreaClassifyData>(
               (e) => CountyOrAreaClassifyData().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseEntity>[] is M) {
+    }
+    if (<BrowseRecordsResponseEntity>[] is M) {
       return data
           .map<BrowseRecordsResponseEntity>(
               (e) => BrowseRecordsResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseList>[] is M) {
+    }
+    if (<BrowseRecordsResponseList>[] is M) {
       return data
           .map<BrowseRecordsResponseList>(
               (e) => BrowseRecordsResponseList().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEvent>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEvent>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEvent>(
               (e) => BrowseRecordsResponseListOrderEvent().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventMerchant>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventMerchant>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventMerchant>(
               (e) => BrowseRecordsResponseListOrderEventMerchant().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventMerchantMerchantCity>[]
-        is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventMerchantMerchantCity>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventMerchantMerchantCity>((e) =>
               BrowseRecordsResponseListOrderEventMerchantMerchantCity()
                   .fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventMerchantMerchantProvince>[]
-        is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventMerchantMerchantProvince>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventMerchantMerchantProvince>(
               (e) =>
                   BrowseRecordsResponseListOrderEventMerchantMerchantProvince()
                       .fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventProduct>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventProduct>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventProduct>(
               (e) => BrowseRecordsResponseListOrderEventProduct().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventProductStore>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventProductStore>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventProductStore>((e) =>
               BrowseRecordsResponseListOrderEventProductStore().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventProductStoreMerchantCity>[]
-        is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventProductStoreMerchantCity>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventProductStoreMerchantCity>(
               (e) =>
                   BrowseRecordsResponseListOrderEventProductStoreMerchantCity()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            BrowseRecordsResponseListOrderEventProductStoreMerchantProvince>[]
+    }
+    if (<BrowseRecordsResponseListOrderEventProductStoreMerchantProvince>[]
         is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventProductStoreMerchantProvince>(
@@ -5647,103 +6488,117 @@ class JsonConvert<T> {
                   BrowseRecordsResponseListOrderEventProductStoreMerchantProvince()
                       .fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventProductSkus>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventProductSkus>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventProductSkus>((e) =>
               BrowseRecordsResponseListOrderEventProductSkus().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventProductFileJsonObj>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventProductFileJsonObj>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventProductFileJsonObj>((e) =>
               BrowseRecordsResponseListOrderEventProductFileJsonObj()
                   .fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventOnshelf>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventOnshelf>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventOnshelf>(
               (e) => BrowseRecordsResponseListOrderEventOnshelf().fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus>((e) =>
               BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus()
                   .fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventOriginalEventProducts>[]
-        is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventOriginalEventProducts>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventOriginalEventProducts>((e) =>
               BrowseRecordsResponseListOrderEventOriginalEventProducts()
                   .fromJson(e))
           .toList() as M;
-    } else if (<BrowseRecordsResponseListOrderEventFileJsonObj>[] is M) {
+    }
+    if (<BrowseRecordsResponseListOrderEventFileJsonObj>[] is M) {
       return data
           .map<BrowseRecordsResponseListOrderEventFileJsonObj>((e) =>
               BrowseRecordsResponseListOrderEventFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<GetMyCardEliteResponseEntity>[] is M) {
+    }
+    if (<GetMyCardEliteResponseEntity>[] is M) {
       return data
           .map<GetMyCardEliteResponseEntity>(
               (e) => GetMyCardEliteResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareData>[] is M) {
+    }
+    if (<GoodsSourceSquareData>[] is M) {
       return data
           .map<GoodsSourceSquareData>(
               (e) => GoodsSourceSquareData().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataList>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataList>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataList>(
               (e) => GoodsSourceSquareRepositoryDataList().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListStore>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListStore>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListStore>(
               (e) => GoodsSourceSquareRepositoryDataListStore().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListStoreMerchantCity>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListStoreMerchantCity>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListStoreMerchantCity>((e) =>
               GoodsSourceSquareRepositoryDataListStoreMerchantCity()
                   .fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListSkus>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListSkus>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListSkus>(
               (e) => GoodsSourceSquareRepositoryDataListSkus().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListOrderLogisticsTemple>[]
-        is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderLogisticsTemple>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderLogisticsTemple>((e) =>
               GoodsSourceSquareRepositoryDataListOrderLogisticsTemple()
                   .fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListCategoryCodes>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListCategoryCodes>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListCategoryCodes>((e) =>
               GoodsSourceSquareRepositoryDataListCategoryCodes().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListHomeFurnishingSkus>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListHomeFurnishingSkus>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListHomeFurnishingSkus>((e) =>
               GoodsSourceSquareRepositoryDataListHomeFurnishingSkus()
                   .fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListFileJsonObj>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListFileJsonObj>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListFileJsonObj>((e) =>
               GoodsSourceSquareRepositoryDataListFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttach>[]
-        is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttach>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttach>((e) =>
               GoodsSourceSquareRepositoryDataListOrderRealEstateAttach()
                   .fromJson(e))
           .toList() as M;
-    } else if (<
-            GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules>[]
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules>[]
         is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules>(
@@ -5751,8 +6606,8 @@ class JsonConvert<T> {
                   GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry>[]
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry>[]
         is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry>(
@@ -5760,8 +6615,8 @@ class JsonConvert<T> {
                   GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos>[]
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos>[]
         is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos>(
@@ -5769,8 +6624,8 @@ class JsonConvert<T> {
                   GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos>[]
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos>[]
         is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos>(
@@ -5778,8 +6633,8 @@ class JsonConvert<T> {
                   GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias>[]
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias>[]
         is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias>(
@@ -5787,8 +6642,8 @@ class JsonConvert<T> {
                   GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList>[]
         is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList>(
@@ -5796,8 +6651,8 @@ class JsonConvert<T> {
                   GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList()
                       .fromJson(e))
           .toList() as M;
-    } else if (<
-            GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags>[]
+    }
+    if (<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags>[]
         is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags>(
@@ -5805,330 +6660,401 @@ class JsonConvert<T> {
                   GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags()
                       .fromJson(e))
           .toList() as M;
-    } else if (<GoodsSourceSquareRepositoryDataListAttachSpecList>[] is M) {
+    }
+    if (<GoodsSourceSquareRepositoryDataListAttachSpecList>[] is M) {
       return data
           .map<GoodsSourceSquareRepositoryDataListAttachSpecList>((e) =>
               GoodsSourceSquareRepositoryDataListAttachSpecList().fromJson(e))
           .toList() as M;
-    } else if (<GetRsaResponseData>[] is M) {
+    }
+    if (<GetRsaResponseData>[] is M) {
       return data
           .map<GetRsaResponseData>((e) => GetRsaResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetVideoPlazaListResponseData>[] is M) {
+    }
+    if (<GetVideoPlazaListResponseData>[] is M) {
       return data
           .map<GetVideoPlazaListResponseData>(
               (e) => GetVideoPlazaListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetVideoPlazaListItem>[] is M) {
+    }
+    if (<GetVideoPlazaListItem>[] is M) {
       return data
           .map<GetVideoPlazaListItem>(
               (e) => GetVideoPlazaListItem().fromJson(e))
           .toList() as M;
-    } else if (<GetVideoPlazaListItemJsonUrlItem>[] is M) {
+    }
+    if (<GetVideoPlazaListItemJsonUrlItem>[] is M) {
       return data
           .map<GetVideoPlazaListItemJsonUrlItem>(
               (e) => GetVideoPlazaListItemJsonUrlItem().fromJson(e))
           .toList() as M;
-    } else if (<GetVideoPlazaListItemOrderEvent>[] is M) {
+    }
+    if (<GetVideoPlazaListItemOrderEvent>[] is M) {
       return data
           .map<GetVideoPlazaListItemOrderEvent>(
               (e) => GetVideoPlazaListItemOrderEvent().fromJson(e))
           .toList() as M;
-    } else if (<DefaultBankCard>[] is M) {
+    }
+    if (<DefaultBankCard>[] is M) {
       return data
           .map<DefaultBankCard>((e) => DefaultBankCard().fromJson(e))
           .toList() as M;
-    } else if (<ManagementSasReponseEntity>[] is M) {
+    }
+    if (<ManagementSasReponseEntity>[] is M) {
       return data
           .map<ManagementSasReponseEntity>(
               (e) => ManagementSasReponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerClerkListModelEntity>[] is M) {
+    }
+    if (<CustomerClerkListModelEntity>[] is M) {
       return data
           .map<CustomerClerkListModelEntity>(
               (e) => CustomerClerkListModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<CustomerClerkListModelList>[] is M) {
+    }
+    if (<CustomerClerkListModelList>[] is M) {
       return data
           .map<CustomerClerkListModelList>(
               (e) => CustomerClerkListModelList().fromJson(e))
           .toList() as M;
-    } else if (<CustomerAddressResponse>[] is M) {
+    }
+    if (<CustomerAddressResponse>[] is M) {
       return data
           .map<CustomerAddressResponse>(
               (e) => CustomerAddressResponse().fromJson(e))
           .toList() as M;
-    } else if (<GetImGroupsListEntityData>[] is M) {
+    }
+    if (<GetImGroupsListEntityData>[] is M) {
       return data
           .map<GetImGroupsListEntityData>(
               (e) => GetImGroupsListEntityData().fromJson(e))
           .toList() as M;
-    } else if (<GetApplyListResponseData>[] is M) {
+    }
+    if (<GetApplyListResponseData>[] is M) {
       return data
           .map<GetApplyListResponseData>(
               (e) => GetApplyListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<CheckInFeeListEntity>[] is M) {
+    }
+    if (<CheckInFeeListEntity>[] is M) {
       return data
           .map<CheckInFeeListEntity>((e) => CheckInFeeListEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetRecommendMerchantListResponseData>[] is M) {
+    }
+    if (<GetRecommendMerchantListResponseData>[] is M) {
       return data
           .map<GetRecommendMerchantListResponseData>(
               (e) => GetRecommendMerchantListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<DynamicNewsMerchantTagModelEntity>[] is M) {
+    }
+    if (<DynamicNewsMerchantTagModelEntity>[] is M) {
       return data
           .map<DynamicNewsMerchantTagModelEntity>(
               (e) => DynamicNewsMerchantTagModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<ProductRequest>[] is M) {
+    }
+    if (<ProductRequest>[] is M) {
       return data
           .map<ProductRequest>((e) => ProductRequest().fromJson(e))
           .toList() as M;
-    } else if (<OrderListResponseEntity>[] is M) {
+    }
+    if (<OrderListResponseEntity>[] is M) {
       return data
           .map<OrderListResponseEntity>(
               (e) => OrderListResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<PayPackageResponseData>[] is M) {
+    }
+    if (<PayPackageResponseData>[] is M) {
       return data
           .map<PayPackageResponseData>(
               (e) => PayPackageResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GoodsAnalysisListEntity>[] is M) {
+    }
+    if (<GoodsAnalysisListEntity>[] is M) {
       return data
           .map<GoodsAnalysisListEntity>(
               (e) => GoodsAnalysisListEntity().fromJson(e))
           .toList() as M;
-    } else if (<GoodsAnalysisListList>[] is M) {
+    }
+    if (<GoodsAnalysisListList>[] is M) {
       return data
           .map<GoodsAnalysisListList>(
               (e) => GoodsAnalysisListList().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsSpecListResponseData>[] is M) {
+    }
+    if (<GetGoodsSpecListResponseData>[] is M) {
       return data
           .map<GetGoodsSpecListResponseData>(
               (e) => GetGoodsSpecListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetGoodsSpecListResponseDataProductSpecs>[] is M) {
+    }
+    if (<GetGoodsSpecListResponseDataProductSpecs>[] is M) {
       return data
           .map<GetGoodsSpecListResponseDataProductSpecs>(
               (e) => GetGoodsSpecListResponseDataProductSpecs().fromJson(e))
           .toList() as M;
-    } else if (<CompanyGoods>[] is M) {
+    }
+    if (<CompanyGoods>[] is M) {
       return data.map<CompanyGoods>((e) => CompanyGoods().fromJson(e)).toList()
           as M;
-    } else if (<CompanyGoodsList>[] is M) {
+    }
+    if (<CompanyGoodsList>[] is M) {
       return data
           .map<CompanyGoodsList>((e) => CompanyGoodsList().fromJson(e))
           .toList() as M;
-    } else if (<CompanyGoodsListProduct>[] is M) {
+    }
+    if (<CompanyGoodsListProduct>[] is M) {
       return data
           .map<CompanyGoodsListProduct>(
               (e) => CompanyGoodsListProduct().fromJson(e))
           .toList() as M;
-    } else if (<CompanyGoodsListMerchant>[] is M) {
+    }
+    if (<CompanyGoodsListMerchant>[] is M) {
       return data
           .map<CompanyGoodsListMerchant>(
               (e) => CompanyGoodsListMerchant().fromJson(e))
           .toList() as M;
-    } else if (<BankcardEntity>[] is M) {
+    }
+    if (<BankcardEntity>[] is M) {
       return data
           .map<BankcardEntity>((e) => BankcardEntity().fromJson(e))
           .toList() as M;
-    } else if (<SharesPartnerDetailsModelEntity>[] is M) {
+    }
+    if (<SharesPartnerDetailsModelEntity>[] is M) {
       return data
           .map<SharesPartnerDetailsModelEntity>(
               (e) => SharesPartnerDetailsModelEntity().fromJson(e))
           .toList() as M;
-    } else if (<SharesPartnerDetailsModelIncomeList>[] is M) {
+    }
+    if (<SharesPartnerDetailsModelIncomeList>[] is M) {
       return data
           .map<SharesPartnerDetailsModelIncomeList>(
               (e) => SharesPartnerDetailsModelIncomeList().fromJson(e))
           .toList() as M;
-    } else if (<SharesPartnerDetailsModelCustomerCountList7>[] is M) {
+    }
+    if (<SharesPartnerDetailsModelCustomerCountList7>[] is M) {
       return data
           .map<SharesPartnerDetailsModelCustomerCountList7>(
               (e) => SharesPartnerDetailsModelCustomerCountList7().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponse>[] is M) {
+    }
+    if (<StudyResponse>[] is M) {
       return data
           .map<StudyResponse>((e) => StudyResponse().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseModifiedTime>[] is M) {
+    }
+    if (<StudyResponseModifiedTime>[] is M) {
       return data
           .map<StudyResponseModifiedTime>(
               (e) => StudyResponseModifiedTime().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseCreatedTime>[] is M) {
+    }
+    if (<StudyResponseCreatedTime>[] is M) {
       return data
           .map<StudyResponseCreatedTime>(
               (e) => StudyResponseCreatedTime().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseCateList>[] is M) {
+    }
+    if (<StudyResponseCateList>[] is M) {
       return data
           .map<StudyResponseCateList>(
               (e) => StudyResponseCateList().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseCateListModifiedTime>[] is M) {
+    }
+    if (<StudyResponseCateListModifiedTime>[] is M) {
       return data
           .map<StudyResponseCateListModifiedTime>(
               (e) => StudyResponseCateListModifiedTime().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseCateListCreatedTime>[] is M) {
+    }
+    if (<StudyResponseCateListCreatedTime>[] is M) {
       return data
           .map<StudyResponseCateListCreatedTime>(
               (e) => StudyResponseCateListCreatedTime().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseDataList>[] is M) {
+    }
+    if (<StudyResponseDataList>[] is M) {
       return data
           .map<StudyResponseDataList>(
               (e) => StudyResponseDataList().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseDataListModifiedTime>[] is M) {
+    }
+    if (<StudyResponseDataListModifiedTime>[] is M) {
       return data
           .map<StudyResponseDataListModifiedTime>(
               (e) => StudyResponseDataListModifiedTime().fromJson(e))
           .toList() as M;
-    } else if (<StudyResponseDataListCreatedTime>[] is M) {
+    }
+    if (<StudyResponseDataListCreatedTime>[] is M) {
       return data
           .map<StudyResponseDataListCreatedTime>(
               (e) => StudyResponseDataListCreatedTime().fromJson(e))
           .toList() as M;
-    } else if (<BvideoListEntity>[] is M) {
+    }
+    if (<BvideoListEntity>[] is M) {
       return data
           .map<BvideoListEntity>((e) => BvideoListEntity().fromJson(e))
           .toList() as M;
-    } else if (<BvideoListList>[] is M) {
+    }
+    if (<BvideoListList>[] is M) {
       return data
           .map<BvideoListList>((e) => BvideoListList().fromJson(e))
           .toList() as M;
-    } else if (<BvideoListListOrderEvent>[] is M) {
+    }
+    if (<BvideoListListOrderEvent>[] is M) {
       return data
           .map<BvideoListListOrderEvent>(
               (e) => BvideoListListOrderEvent().fromJson(e))
           .toList() as M;
-    } else if (<GetCardLiveResponseData>[] is M) {
+    }
+    if (<GetCardLiveResponseData>[] is M) {
       return data
           .map<GetCardLiveResponseData>(
               (e) => GetCardLiveResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetSettlementSumResponseData>[] is M) {
+    }
+    if (<GetSettlementSumResponseData>[] is M) {
       return data
           .map<GetSettlementSumResponseData>(
               (e) => GetSettlementSumResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetTagCodeResponseData>[] is M) {
+    }
+    if (<GetTagCodeResponseData>[] is M) {
       return data
           .map<GetTagCodeResponseData>(
               (e) => GetTagCodeResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetSelfImInfoData>[] is M) {
+    }
+    if (<GetSelfImInfoData>[] is M) {
       return data
           .map<GetSelfImInfoData>((e) => GetSelfImInfoData().fromJson(e))
           .toList() as M;
-    } else if (<ParamsEntity>[] is M) {
+    }
+    if (<ParamsEntity>[] is M) {
       return data.map<ParamsEntity>((e) => ParamsEntity().fromJson(e)).toList()
           as M;
-    } else if (<SettlementEntity>[] is M) {
+    }
+    if (<SettlementEntity>[] is M) {
       return data
           .map<SettlementEntity>((e) => SettlementEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetRecommendProductListResponseData>[] is M) {
+    }
+    if (<GetRecommendProductListResponseData>[] is M) {
       return data
           .map<GetRecommendProductListResponseData>(
               (e) => GetRecommendProductListResponseData().fromJson(e))
           .toList() as M;
-    } else if (<GetRecommendProductListItem>[] is M) {
+    }
+    if (<GetRecommendProductListItem>[] is M) {
       return data
           .map<GetRecommendProductListItem>(
               (e) => GetRecommendProductListItem().fromJson(e))
           .toList() as M;
-    } else if (<GetRecommendProductListItemProduct>[] is M) {
+    }
+    if (<GetRecommendProductListItemProduct>[] is M) {
       return data
           .map<GetRecommendProductListItemProduct>(
               (e) => GetRecommendProductListItemProduct().fromJson(e))
           .toList() as M;
-    } else if (<GetRecommendProductListItemMerchant>[] is M) {
+    }
+    if (<GetRecommendProductListItemMerchant>[] is M) {
       return data
           .map<GetRecommendProductListItemMerchant>(
               (e) => GetRecommendProductListItemMerchant().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoEntity>[] is M) {
+    }
+    if (<OrderInfoEntity>[] is M) {
       return data
           .map<OrderInfoEntity>((e) => OrderInfoEntity().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoStore>[] is M) {
+    }
+    if (<OrderInfoStore>[] is M) {
       return data
           .map<OrderInfoStore>((e) => OrderInfoStore().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoOnshelfStore>[] is M) {
+    }
+    if (<OrderInfoOnshelfStore>[] is M) {
       return data
           .map<OrderInfoOnshelfStore>(
               (e) => OrderInfoOnshelfStore().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoUser>[] is M) {
+    }
+    if (<OrderInfoUser>[] is M) {
       return data
           .map<OrderInfoUser>((e) => OrderInfoUser().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoVariables>[] is M) {
+    }
+    if (<OrderInfoVariables>[] is M) {
       return data
           .map<OrderInfoVariables>((e) => OrderInfoVariables().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoItems>[] is M) {
+    }
+    if (<OrderInfoItems>[] is M) {
       return data
           .map<OrderInfoItems>((e) => OrderInfoItems().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoItemsCoupons>[] is M) {
+    }
+    if (<OrderInfoItemsCoupons>[] is M) {
       return data
           .map<OrderInfoItemsCoupons>(
               (e) => OrderInfoItemsCoupons().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoProduct>[] is M) {
+    }
+    if (<OrderInfoProduct>[] is M) {
       return data
           .map<OrderInfoProduct>((e) => OrderInfoProduct().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoProductStore>[] is M) {
+    }
+    if (<OrderInfoProductStore>[] is M) {
       return data
           .map<OrderInfoProductStore>(
               (e) => OrderInfoProductStore().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoProductStoreMerchantCity>[] is M) {
+    }
+    if (<OrderInfoProductStoreMerchantCity>[] is M) {
       return data
           .map<OrderInfoProductStoreMerchantCity>(
               (e) => OrderInfoProductStoreMerchantCity().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoProductSkus>[] is M) {
+    }
+    if (<OrderInfoProductSkus>[] is M) {
       return data
           .map<OrderInfoProductSkus>((e) => OrderInfoProductSkus().fromJson(e))
           .toList() as M;
-    } else if (<OrderInfoProductFileJsonObj>[] is M) {
+    }
+    if (<OrderInfoProductFileJsonObj>[] is M) {
       return data
           .map<OrderInfoProductFileJsonObj>(
               (e) => OrderInfoProductFileJsonObj().fromJson(e))
           .toList() as M;
-    } else if (<ServiceRequest>[] is M) {
+    }
+    if (<ServiceRequest>[] is M) {
       return data
           .map<ServiceRequest>((e) => ServiceRequest().fromJson(e))
           .toList() as M;
-    } else if (<PersonalCert>[] is M) {
+    }
+    if (<PersonalCert>[] is M) {
       return data.map<PersonalCert>((e) => PersonalCert().fromJson(e)).toList()
           as M;
-    } else if (<GetClerkResponseEntity>[] is M) {
+    }
+    if (<GetClerkResponseEntity>[] is M) {
       return data
           .map<GetClerkResponseEntity>(
               (e) => GetClerkResponseEntity().fromJson(e))
           .toList() as M;
-    } else if (<GetClerkResponseData>[] is M) {
+    }
+    if (<GetClerkResponseData>[] is M) {
       return data
           .map<GetClerkResponseData>((e) => GetClerkResponseData().fromJson(e))
           .toList() as M;
-    } else if (<ClerkModel>[] is M) {
+    }
+    if (<ClerkModel>[] is M) {
       return data.map<ClerkModel>((e) => ClerkModel().fromJson(e)).toList()
           as M;
     }
-    throw Exception("not fond");
+
+    throw Exception("not found");
   }
 
   static M fromJsonAsT<M>(json) {

@@ -82,9 +82,6 @@ agreementMangaementSignListFromJson(
   if (json['templateId'] != null) {
     data.templateId = json['templateId'].toString();
   }
-  if (json['merchantCode'] != null) {
-    data.merchantCode = json['merchantCode'];
-  }
   if (json['contractUrl'] != null) {
     data.contractUrl = json['contractUrl'].toString();
   }
@@ -118,18 +115,6 @@ agreementMangaementSignListFromJson(
   if (json['countyName'] != null) {
     data.countyName = json['countyName'].toString();
   }
-  if (json['bankName'] != null) {
-    data.bankName = json['bankName'];
-  }
-  if (json['bankCardNumber'] != null) {
-    data.bankCardNumber = json['bankCardNumber'];
-  }
-  if (json['bankOpenName'] != null) {
-    data.bankOpenName = json['bankOpenName'];
-  }
-  if (json['email'] != null) {
-    data.email = json['email'];
-  }
   if (json['countyCode'] != null) {
     data.countyCode = json['countyCode'].toString();
   }
@@ -152,7 +137,6 @@ Map<String, dynamic> agreementMangaementSignListToJson(
   data['fileUrl'] = entity.fileUrl;
   data['type'] = entity.type;
   data['templateId'] = entity.templateId;
-  data['merchantCode'] = entity.merchantCode;
   data['contractUrl'] = entity.contractUrl;
   data['signIde'] = entity.signIde;
   data['allowSignIde'] = entity.allowSignIde;
@@ -162,10 +146,6 @@ Map<String, dynamic> agreementMangaementSignListToJson(
   data['provinceName'] = entity.provinceName;
   data['cityName'] = entity.cityName;
   data['countyName'] = entity.countyName;
-  data['bankName'] = entity.bankName;
-  data['bankCardNumber'] = entity.bankCardNumber;
-  data['bankOpenName'] = entity.bankOpenName;
-  data['email'] = entity.email;
   data['countyCode'] = entity.countyCode;
   return data;
 }
@@ -187,12 +167,6 @@ agreementMangaementRegionAgentListFromJson(
         ? int.tryParse(json['signStatus'])
         : json['signStatus'].toInt();
   }
-  if (json['signDate'] != null) {
-    data.signDate = json['signDate'];
-  }
-  if (json['dueDate'] != null) {
-    data.dueDate = json['dueDate'];
-  }
   if (json['logoUrl'] != null) {
     data.logoUrl = json['logoUrl'].toString();
   }
@@ -207,17 +181,11 @@ agreementMangaementRegionAgentListFromJson(
   if (json['flowId'] != null) {
     data.flowId = json['flowId'].toString();
   }
-  if (json['fileUrl'] != null) {
-    data.fileUrl = json['fileUrl'];
-  }
   if (json['type'] != null) {
     data.type = json['type'].toString();
   }
   if (json['templateId'] != null) {
     data.templateId = json['templateId'].toString();
-  }
-  if (json['merchantCode'] != null) {
-    data.merchantCode = json['merchantCode'];
   }
   if (json['contractUrl'] != null) {
     data.contractUrl = json['contractUrl'].toString();
@@ -277,16 +245,12 @@ Map<String, dynamic> agreementMangaementRegionAgentListToJson(
   data['fileName'] = entity.fileName;
   data['fileId'] = entity.fileId;
   data['signStatus'] = entity.signStatus;
-  data['signDate'] = entity.signDate;
-  data['dueDate'] = entity.dueDate;
   data['logoUrl'] = entity.logoUrl;
   data['tip'] = entity.tip;
   data['amount'] = entity.amount;
   data['flowId'] = entity.flowId;
-  data['fileUrl'] = entity.fileUrl;
   data['type'] = entity.type;
   data['templateId'] = entity.templateId;
-  data['merchantCode'] = entity.merchantCode;
   data['contractUrl'] = entity.contractUrl;
   data['signIde'] = entity.signIde;
   data['allowSignIde'] = entity.allowSignIde;
@@ -350,9 +314,6 @@ agreementMangaementPromoteListFromJson(
   if (json['templateId'] != null) {
     data.templateId = json['templateId'].toString();
   }
-  if (json['merchantCode'] != null) {
-    data.merchantCode = json['merchantCode'];
-  }
   if (json['contractUrl'] != null) {
     data.contractUrl = json['contractUrl'].toString();
   }
@@ -377,30 +338,6 @@ agreementMangaementPromoteListFromJson(
   if (json['auditMemo'] != null) {
     data.auditMemo = json['auditMemo'].toString();
   }
-  if (json['provinceName'] != null) {
-    data.provinceName = json['provinceName'];
-  }
-  if (json['cityName'] != null) {
-    data.cityName = json['cityName'];
-  }
-  if (json['countyName'] != null) {
-    data.countyName = json['countyName'];
-  }
-  if (json['bankName'] != null) {
-    data.bankName = json['bankName'];
-  }
-  if (json['bankCardNumber'] != null) {
-    data.bankCardNumber = json['bankCardNumber'];
-  }
-  if (json['bankOpenName'] != null) {
-    data.bankOpenName = json['bankOpenName'];
-  }
-  if (json['email'] != null) {
-    data.email = json['email'];
-  }
-  if (json['countyCode'] != null) {
-    data.countyCode = json['countyCode'];
-  }
   return data;
 }
 
@@ -420,21 +357,12 @@ Map<String, dynamic> agreementMangaementPromoteListToJson(
   data['fileUrl'] = entity.fileUrl;
   data['type'] = entity.type;
   data['templateId'] = entity.templateId;
-  data['merchantCode'] = entity.merchantCode;
   data['contractUrl'] = entity.contractUrl;
   data['signIde'] = entity.signIde;
   data['allowSignIde'] = entity.allowSignIde;
   data['promoterStatus'] = entity.promoterStatus;
   data['inviteCode'] = entity.inviteCode;
   data['auditMemo'] = entity.auditMemo;
-  data['provinceName'] = entity.provinceName;
-  data['cityName'] = entity.cityName;
-  data['countyName'] = entity.countyName;
-  data['bankName'] = entity.bankName;
-  data['bankCardNumber'] = entity.bankCardNumber;
-  data['bankOpenName'] = entity.bankOpenName;
-  data['email'] = entity.email;
-  data['countyCode'] = entity.countyCode;
   return data;
 }
 
@@ -455,12 +383,6 @@ agreementMangaementCheckinListFromJson(
         ? int.tryParse(json['signStatus'])
         : json['signStatus'].toInt();
   }
-  if (json['signDate'] != null) {
-    data.signDate = json['signDate'];
-  }
-  if (json['dueDate'] != null) {
-    data.dueDate = json['dueDate'];
-  }
   if (json['logoUrl'] != null) {
     data.logoUrl = json['logoUrl'].toString();
   }
@@ -475,17 +397,11 @@ agreementMangaementCheckinListFromJson(
   if (json['flowId'] != null) {
     data.flowId = json['flowId'].toString();
   }
-  if (json['fileUrl'] != null) {
-    data.fileUrl = json['fileUrl'];
-  }
   if (json['type'] != null) {
     data.type = json['type'].toString();
   }
   if (json['templateId'] != null) {
     data.templateId = json['templateId'].toString();
-  }
-  if (json['merchantCode'] != null) {
-    data.merchantCode = json['merchantCode'];
   }
   if (json['contractUrl'] != null) {
     data.contractUrl = json['contractUrl'].toString();
@@ -508,33 +424,6 @@ agreementMangaementCheckinListFromJson(
   if (json['inviteCode'] != null) {
     data.inviteCode = json['inviteCode'].toString();
   }
-  if (json['auditMemo'] != null) {
-    data.auditMemo = json['auditMemo'];
-  }
-  if (json['provinceName'] != null) {
-    data.provinceName = json['provinceName'];
-  }
-  if (json['cityName'] != null) {
-    data.cityName = json['cityName'];
-  }
-  if (json['countyName'] != null) {
-    data.countyName = json['countyName'];
-  }
-  if (json['bankName'] != null) {
-    data.bankName = json['bankName'];
-  }
-  if (json['bankCardNumber'] != null) {
-    data.bankCardNumber = json['bankCardNumber'];
-  }
-  if (json['bankOpenName'] != null) {
-    data.bankOpenName = json['bankOpenName'];
-  }
-  if (json['email'] != null) {
-    data.email = json['email'];
-  }
-  if (json['countyCode'] != null) {
-    data.countyCode = json['countyCode'];
-  }
   return data;
 }
 
@@ -545,29 +434,16 @@ Map<String, dynamic> agreementMangaementCheckinListToJson(
   data['fileName'] = entity.fileName;
   data['fileId'] = entity.fileId;
   data['signStatus'] = entity.signStatus;
-  data['signDate'] = entity.signDate;
-  data['dueDate'] = entity.dueDate;
   data['logoUrl'] = entity.logoUrl;
   data['tip'] = entity.tip;
   data['amount'] = entity.amount;
   data['flowId'] = entity.flowId;
-  data['fileUrl'] = entity.fileUrl;
   data['type'] = entity.type;
   data['templateId'] = entity.templateId;
-  data['merchantCode'] = entity.merchantCode;
   data['contractUrl'] = entity.contractUrl;
   data['signIde'] = entity.signIde;
   data['allowSignIde'] = entity.allowSignIde;
   data['promoterStatus'] = entity.promoterStatus;
   data['inviteCode'] = entity.inviteCode;
-  data['auditMemo'] = entity.auditMemo;
-  data['provinceName'] = entity.provinceName;
-  data['cityName'] = entity.cityName;
-  data['countyName'] = entity.countyName;
-  data['bankName'] = entity.bankName;
-  data['bankCardNumber'] = entity.bankCardNumber;
-  data['bankOpenName'] = entity.bankOpenName;
-  data['email'] = entity.email;
-  data['countyCode'] = entity.countyCode;
   return data;
 }
