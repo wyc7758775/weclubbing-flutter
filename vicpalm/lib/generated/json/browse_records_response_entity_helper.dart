@@ -1,5 +1,5 @@
-import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 
 browseRecordsResponseEntityFromJson(
     BrowseRecordsResponseEntity data, Map<String, dynamic> json) {
