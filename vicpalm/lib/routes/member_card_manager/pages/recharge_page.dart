@@ -3,7 +3,10 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recharge_page_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/recharge_page_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -274,10 +277,13 @@ class RechargePage extends GetView<dynamic>
                             delegate: SliverChildBuilderDelegate(Cell3,
                                 childCount: 2),
                             itemExtent: 48.0),
-                        SliverFixedExtentList(
-                            delegate: SliverChildBuilderDelegate(Cell4,
-                                childCount: bankCardList.length),
-                            itemExtent: 48.0),
+                        Obx((){return
+                          SliverFixedExtentList(
+                              delegate: SliverChildBuilderDelegate(Cell4,
+                                  childCount: _rechargePageController.bankEntityList.value.length),
+                              itemExtent: 48.0);
+
+                        }),
                         SliverToBoxAdapter(
                           child: Container(
                             padding: EdgeInsets.only(left: 16, right: 16),
@@ -317,20 +323,25 @@ class RechargePage extends GetView<dynamic>
                             // color: Colors.green,
                             child: Column(
                               children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.question_answer,
-                                      color: Color(0xff2F95FB),
-                                    ),
-                                    Text(
-                                      '我了解并同意《充值服务说明》',
-                                      style: TextStyle(
-                                          color: Color(0xff2F95FB),
-                                          fontSize: 12),
-                                    )
-                                  ],
+                                GestureDetector(
+                                  onTap: (){
+                                    Get.toNamed<dynamic>(SettingPageKeys.applyAgreement,parameters: {"title":"预充值说明"});
+                                  },
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.question_answer,
+                                        color: Color(0xff2F95FB),
+                                      ),
+                                      Text(
+                                        '我了解并同意《充值服务说明》',
+                                        style: TextStyle(
+                                            color: Color(0xff2F95FB),
+                                            fontSize: 12),
+                                      )
+                                    ],
+                                  ),
                                 ),
                                 SizedBox(
                                   height: 16,
@@ -732,6 +743,11 @@ class RechargePage extends GetView<dynamic>
     return GestureDetector(
       onTap: () {
         if (index == 1) {
+          Get.toNamed<dynamic>(UserPageKeys.editBankCard)!.then((dynamic value) {
+            if (value != null) {
+              _rechargePageController.getBankerCardListAction();
+            }
+          });
         } else {
           this.payType(cellList[index]);
         }
@@ -812,7 +828,7 @@ class RechargePage extends GetView<dynamic>
   Widget Cell4(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        this.payType(bankCardList[index]);
+        this.payType((_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString());
         // Get.toNamed<dynamic>(MemberCardManagerKeys.recordDetailsPage,parameters:{"title":(dic["title"] as String)});
       },
       child: Container(
@@ -840,17 +856,20 @@ class RechargePage extends GetView<dynamic>
                       SizedBox(
                         width: 8,
                       ),
-                      DSText(
-                          data: bankCardList[index],
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style:
-                              TextStyle(color: Color(0xff37424D), fontSize: 14),
-                          textAlign: TextAlign.center),
+                      Obx((){return
+                        DSText(
+                            data: (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString(),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            style:
+                            TextStyle(color: Color(0xff37424D), fontSize: 14),
+                            textAlign: TextAlign.center);
+
+                      }),
                     ],
                   ),
                   Obx(() {
-                    return this.payType.value == bankCardList[index]
+                    return this.payType.value == (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString()
                         ? Row(
                             children: [
                               Icon(

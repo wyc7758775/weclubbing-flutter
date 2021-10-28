@@ -1,4 +1,6 @@
 
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -36,10 +38,14 @@ class MemberCardDetailsController extends GetxController with MemberCardDetailsS
         String vipStoreCode="",
       }) async {
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
+    Timer(Duration(seconds: 2), ()  {
+      print("2秒后执行");
+      _toastCancel();
+    });
     try {
 
       final result = await getMemberCardListService(userCode: userCode,vipStoreCode:vipStoreCode);
-      await _toastCancel();
+      _toastCancel();
       print("会员卡详情"+result.toJson().toString());
       ApiClientResult<MemberCardDetailsEntity> model = result;
       final MemberCardDetailsEntity entity = model.data!;
@@ -51,7 +57,7 @@ class MemberCardDetailsController extends GetxController with MemberCardDetailsS
 
       return result;
     } catch (error, stackTrace) {
-      await _toastCancel();
+      _toastCancel();
       Logger().debug(
         '会员卡详情',
         error: error,

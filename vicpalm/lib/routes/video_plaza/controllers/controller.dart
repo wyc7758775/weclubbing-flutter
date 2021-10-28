@@ -2,10 +2,9 @@ import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/services/service.dart';
-import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -22,12 +21,6 @@ class VideoPlazaController extends GetxController with VideoPlazaService {
 
   /// 初始化控制器
   Future<void> init() async {}
-
-  /// 列表控制器
-  final listController = DSListController<GetVideoPlazaListItem>();
-
-  /// 列表播放控制器
-  AliPlayerListController? aliPlayerListController;
 
   /// 获取视频广场列表
   Future<DSListRequestNetworkResult<GetVideoPlazaListItem>>
@@ -49,8 +42,6 @@ class VideoPlazaController extends GetxController with VideoPlazaService {
         }
         if (_url != null) {
           e.url = _url;
-          aliPlayerListController?.aliPlayer
-              .addUrlSource(url: e.url!, uid: e.id!.toString());
           _arr.add(e);
         }
       }

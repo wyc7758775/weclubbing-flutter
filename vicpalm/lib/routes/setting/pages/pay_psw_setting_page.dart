@@ -12,13 +12,13 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: SettingPageKeys.payPswSet)
 class PayPswSettingPage extends GetView<dynamic> {
-  const PayPswSettingPage({Key? key}) : super(key: key);
-
+  // const PayPswSettingPage({Key? key}) : super(key: key);
+final pswStr = "".obs;
   @override
   Widget build(BuildContext context) {
-    DSDialog.show(
-      titleText: "dfwq",
-    );
+    // DSDialog.show(
+    //   titleText: "dfwq",
+    // );
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: const DSNavBar(
@@ -28,18 +28,6 @@ class PayPswSettingPage extends GetView<dynamic> {
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
                   ))),
-      // AppBar(
-      //   title: Text("设置/重置支付密码",style: TextStyle(
-      //     color: Colors.black,//设置字体颜色
-      //     fontSize: 20,//设置字体大小
-      //   )),
-      //   leading: IconButton(
-      //     icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
-      //     onPressed:() => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
 
       body:GestureDetector(
         onTap: (){
@@ -70,6 +58,14 @@ class PayPswSettingPage extends GetView<dynamic> {
               DSField.password(
                 maxLength: 6,
                 value: "",
+visible: false,
+                change: (text){
+                  print(text);
+                  pswStr(text);
+                  if (pswStr.value.length == 6) {
+                    //请求
+                  }
+                },
               ),
           ]),
             ),

@@ -1,17 +1,29 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_retrieve_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/pay_psw_retrieve_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/pay_psw_setting_controller.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/count_down/count_down.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_retrieve_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.payPswRetrieve)
+@GetXRouteGetPage(name: SettingPageKeys.payPswRetrieve,binding: PayPswRetrievePageBinding)
 class PayPswRetrievePage extends GetView<dynamic> {
-  const PayPswRetrievePage({Key? key}) : super(key: key);
-  static const list = ['手机号', '验证码', '下一步'];
+  // const PayPswRetrievePage({Key? key}) : super(key: key);
+  static const list = ['手机号', '验证码', "支付密码","确认密码",'重置密码'];
+  final _payPswRetrieveController = Get.find<PayPswRetrieveController>();
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -24,23 +36,7 @@ class PayPswRetrievePage extends GetView<dynamic> {
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
                   ))),
-      // AppBar(
-      //   title: Text("支付设置",
-      //       style: TextStyle(
-      //         color: Colors.black, //设置字体颜色
-      //         fontSize: 20, //设置字体大小
-      //       )),
-      //   leading: IconButton(
-      //     icon: Icon(
-      //       Icons.arrow_back_ios,
-      //       color: Colors.black,
-      //     ),
-      //     onPressed: (){Get.toNamed<dynamic>(SettingPageKeys.payPswSet);},
-      //         // () => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
+
       body:
           // Center(
           //   child:
@@ -51,10 +47,6 @@ class PayPswRetrievePage extends GetView<dynamic> {
             child: Column(
         children: [
             Expanded(
-                // padding:EdgeInsets.only(top: 0) ,
-                // width: MediaQuery.of(context).size.width,
-                // height: 46*10,
-
 
                 child: ListView.separated(
                     padding: EdgeInsets.only(top: 50),
@@ -62,11 +54,11 @@ class PayPswRetrievePage extends GetView<dynamic> {
                     separatorBuilder: (context, index) {
                       return Container(
                         color: Colors.white,
-                        height: index == 1 ? 40 : 0.5,
+                        height: index == 3 ? 40 : 0.5,
                       );
                     },
                     itemBuilder: (context, index) {
-                      return index == 2
+                      return index == 4
                           ? Padding(
                               padding: EdgeInsets.only(left: 12.0, right: 12.0),
                               child: Container(
@@ -76,15 +68,42 @@ class PayPswRetrievePage extends GetView<dynamic> {
                                 color: Colors.white,
                                 child: ElevatedButton(
                                     // color: Colors.blue,
-                                    onPressed: () =>
-                                        Navigator.pop(context, "我是返回值"),
+                                    onPressed: () {
+                                      FocusManager.instance.primaryFocus!.unfocus();
+                                      if (_payPswRetrieveController.phoneString.value.length==0||_payPswRetrieveController.phoneString.value=="") {
+                                        DSToast.show(text:  "请输入手机号");
+                                        return;
+                                      }else if (_payPswRetrieveController.phoneString.value.length>0&&_payPswRetrieveController.phoneString.value.length<11) {
+                                        DSToast.show(text:  "手机号不正确");
+                                        return;
+                                      } else if (_payPswRetrieveController.code.value.length==0||_payPswRetrieveController.code.value=="") {
+                                        DSToast.show(text:  "请输入验证码");
+                                        return;
+                                      }else if (_payPswRetrieveController.psw.value.length==0||_payPswRetrieveController.psw.value==""){
+                                        DSToast.show(text:  "请输入密码");
+                                        return;
+                                      }else if (_payPswRetrieveController.psw2.value.length==0||_payPswRetrieveController.psw2.value==""){
+                                        DSToast.show(text:  "请确认密码");
+                                        return;
+                                      }else if (_payPswRetrieveController.psw.value!=_payPswRetrieveController.psw2.value){
+                                        DSToast.show(text:  "新密码不一致");
+                                        return;
+                                      }                                    _payPswRetrieveController.reSetPayPswAction(
+                                          captcha: _payPswRetrieveController.code.value,
+                                          pin: _payPswRetrieveController.psw.value,
+                                          block: (dynamic v) {
+                                            Navigator.pop(context, "我是返回值");
+                                            Navigator.pop(context, "我是返回值");
+                                          });
+
+                                    },
+
+                                    // =>
+                                    //     Navigator.pop(context, "我是返回值"),
                                     child: Text(list[index],
                                         style: const TextStyle(
                                             color: Colors.white, fontSize: 14.0)),
-                                    // shape: const RoundedRectangleBorder(
-                                    //     side: BorderSide.none,
-                                    //     borderRadius:
-                                    //     BorderRadius.all(Radius.circular(20))),
+
                                     style: ButtonStyle(
                                       backgroundColor:
                                           MaterialStateProperty.all(Colors.blue),
@@ -126,7 +145,7 @@ class PayPswRetrievePage extends GetView<dynamic> {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     Container(
-                                      width:50,
+                                      width:60,
                                       color: Colors.white,
                                       child: Text(list[index],
                                           style: const TextStyle(
@@ -141,21 +160,32 @@ class PayPswRetrievePage extends GetView<dynamic> {
                                         Row(
                                           children: [Container(
                                           color: Colors.white,
-                                          width: index==1?MediaQuery.of(context).size.width - 24-50-10-14-80 :MediaQuery.of(context).size.width - 24-50-10,
+                                          width: index==1?MediaQuery.of(context).size.width - 24-65-10-80 :MediaQuery.of(context).size.width - 24-65-10,
                                           height: 45,
                                           child: TextField(
                                             onChanged: (String text) => {
                                               print(text),
-                                              tapAction(index, context)
+                                              //tapAction(index, context)
+                                              if (index == 0){
+                                                _payPswRetrieveController.phoneString(text),
+                                              }else if (index == 1){
+                                                _payPswRetrieveController.code(text),
+                                              }else if (index == 2){
+                                                _payPswRetrieveController.psw(text),
+                                              }else if (index == 3){
+                                                _payPswRetrieveController.psw2(text),
+                                              }
+
                                             },
+                                            textAlignVertical: TextAlignVertical.center,
                                             // key: tfKey ,
-                                            // maxLength:12,
+                                            obscureText:index>1?true:false,
+                                            maxLength:index==0?11:index==1?6:30,
+keyboardType:index<=1?TextInputType.phone:TextInputType.emailAddress ,
                                             decoration: const InputDecoration(
-                                                hintText: "this.dic String",
-                                                // border: OutlineInputBorder(
-                                                //     borderRadius:
-                                                //         BorderRadius.circular(5.0),
-                                                //     borderSide:  BorderSide()),
+                                                counterText: "",
+                                                //hintText: "this.dic String",
+                                                border: InputBorder.none,
                                                 enabledBorder:
                                                      UnderlineInputBorder(
                                                   borderSide:
@@ -169,50 +199,135 @@ class PayPswRetrievePage extends GetView<dynamic> {
                                             ),
                                           ),
                                       ),
-                                          index==1?Container(width: 80,height: 28,child:ElevatedButton(
-                                            // color: Colors.blue,
-                                              onPressed: (){print('获取验证码');},
-                                                  // () =>
-                                                  // Navigator.pop(context, "我是返回值"),
-                                              child: Text("获取验证码",
-                                                  style: const TextStyle(
-                                                      color: Color(0xff2F95FB), fontSize: 12.0),maxLines: 1,textAlign:TextAlign.left ),
-                                              // shape: const RoundedRectangleBorder(
-                                              //     side: BorderSide.none,
-                                              //     borderRadius:
-                                              //     BorderRadius.all(Radius.circular(20))),
+                                          index==1?GestureDetector(
+                                            onTap: (){
 
-                                              style: ButtonStyle(
-                                                backgroundColor:
-                                                MaterialStateProperty.all(Colors.white),
-                                                //背景颜色
-                                                foregroundColor:
-                                                MaterialStateProperty.all(Color(0xff2F95FB)),
-                                                //字体颜色
-                                                // overlayColor: MaterialStateProperty.all(
-                                                //     Color(0xff2F95FB)),
-                                                // 高亮色
-                                                // shadowColor: MaterialStateProperty.all(
-                                                //     Color(0xffffffff)),
-                                                //阴影颜色
-                                                elevation: MaterialStateProperty.all(0),
-                                                //阴影值
-                                                textStyle: MaterialStateProperty.all(
-                                                    TextStyle(fontSize: 8)),
-                                                //字体
-                                                side: MaterialStateProperty.all(BorderSide(
-                                                    width: 1, color: Color(0xff2F95FB))),
-                                                //边框
-                                                shape: MaterialStateProperty.all(
-                                                    const StadiumBorder(
-                                                        side: BorderSide(
-                                                          //设置 界面效果
-                                                          style: BorderStyle.solid,
-                                                          color: Color(0xff2F95FB),
-                                                        ))), //圆角弧度
-                                              ))):SizedBox()],
+
+                                              if (_payPswRetrieveController.isCountDown) {
+                                                return;
+                                              }
+
+                                              FocusManager.instance.primaryFocus!.unfocus();
+                                              print("获取验证码");
+
+                                              ///https://DOMAIN/weclubbing/remote/personal/cert/captcha/client
+                                              /// DOMAIN = isDebug ? "test.vicpalm.com":"www.vicpalm.com"
+                                              String url;
+                                              if (kReleaseMode) {
+                                                //
+                                                //release
+                                                url =
+                                                "https://www.vicpalm.com/weclubbing/remote/personal/pin/reset/captcha/client";
+                                              } else {
+                                                //debug
+                                                url =
+                                                "https://test.vicpalm.com/weclubbing/remote/personal/pin/reset/captcha/client";
+                                              }
+
+                                              if (_payPswRetrieveController.phoneString.value.length == 0) {
+                                                DSToast.show(text: "请输入手机号！");
+                                                return;
+                                              } else if (_payPswRetrieveController.phoneString.value.length !=
+                                                  11) {
+                                                DSToast.show(text: "输入的手机号码错误！");
+                                                return;
+                                              }
+                                              _payPswRetrieveController.phoneCaptchaClientAction(
+                                                  key: _payPswRetrieveController.rsaEncryptedSalt16!,
+                                                  url: _payPswRetrieveController.salt16EncryptorEncrypt(url));
+
+                                            },
+                                            child: Container(width: 80,height: 28,
+                                              decoration: BoxDecoration(
+                                                border: new Border.all(
+                                                  color: Color(0xff2F95FB), //边框颜色
+                                                  width: 1, //边框宽度
+                                                ), // 边色与边宽度
+                                                color: Colors.white, // 底色
+                                                // boxShadow: [
+                                                //   BoxShadow(
+                                                //     blurRadius: 2, //阴影范围
+                                                //     spreadRadius: 1, //阴影浓度
+                                                //     color: Colors.grey, //阴影颜色
+                                                //   ),
+                                                // ],
+                                                borderRadius: BorderRadius.circular(19), // 圆角也可控件一边圆角大小
+                                                //borderRadius: BorderRadius.only(
+                                                //  topRight: Radius.circular(10),
+                                                // bottomRight: Radius.circular(10)) //单独加某一边圆角
+                                              ),
+                                                alignment: Alignment.center,
+                                                // color: Color(0xffffffff),
+                                                child:
+                                                Obx((){return
+                                                  (!_payPswRetrieveController.isCountDown) == true
+                                                      ?Text("获取验证码",
+                                                      style: const TextStyle(
+                                                          color: Color(0xff2F95FB), fontSize: 12.0),maxLines: 1,textAlign:TextAlign.left ):Container(
+                                                            child: Row(
+                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                    children: [
+                                                      // SizedBox(
+                                                      //   width: 5,
+                                                      // ),
+                                                      Container(
+                                                        // color: Colors.red,
+                                                        width: 20,
+                                                        alignment: Alignment.center,
+                                                        child: DSCountdown(
+                                                          duration: _payPswRetrieveController
+                                                              .countDownDuration,
+                                                          textStyle: TextStyle(
+                                                              color: Color(0xff2F95FB), //设置字体颜色
+                                                              fontSize: CustomTheme.fontSize12,
+                                                              fontFamily:
+                                                              CustomTheme.fontFamily //设置字体大小ß
+                                                          ),
+                                                          onChange: (value) {},
+                                                          onFinished:
+                                                          _payPswRetrieveController.finishCountDown,
+                                                        ),
+                                                      ),
+                                                      Text("s后重试",
+                                                              textAlign: TextAlign.center,
+                                                              style: TextStyle(
+                                                                  color: Color(0xff2F95FB), //设置字体颜色
+                                                                  fontSize: CustomTheme.fontSize12,
+                                                                  fontFamily:
+                                                                  CustomTheme.fontFamily //设置字体大小ß
+                                                              )),
+
+                                                    ],
+                                                  ),
+                                                          );
+                                                }),
+                                                // style: ButtonStyle(
+                                                //   backgroundColor:
+                                                //   MaterialStateProperty.all(Colors.white),
+                                                //   //背景颜色
+                                                //   foregroundColor:
+                                                //   MaterialStateProperty.all(Color(0xff2F95FB)),
+                                                //   //阴影颜色
+                                                //   elevation: MaterialStateProperty.all(0),
+                                                //   //阴影值
+                                                //   textStyle: MaterialStateProperty.all(
+                                                //       TextStyle(fontSize: 8)),
+                                                //   //字体
+                                                //   side: MaterialStateProperty.all(BorderSide(
+                                                //       width: 1, color: Color(0xff2F95FB))),
+                                                //   //边框
+                                                //   shape: MaterialStateProperty.all(
+                                                //       const StadiumBorder(
+                                                //           side: BorderSide(
+                                                //             //设置 界面效果
+                                                //             style: BorderStyle.solid,
+                                                //             color: Color(0xff2F95FB),
+                                                //           ))), //圆角弧度
+                                                // )
+                                            ),
+                                          ):SizedBox()],
                                         ),
-                                        Container(width: MediaQuery.of(context).size.width - 24-50-10,
+                                        Container(width: MediaQuery.of(context).size.width - 24-60-10,
                                           height: 0.5,color: Color(0xffEEEEEE),)
                                       ],
                                     ),
@@ -231,6 +346,6 @@ class PayPswRetrievePage extends GetView<dynamic> {
   }
 
   void tapAction(int index, BuildContext context) {
-    print(index);
+
   }
 }

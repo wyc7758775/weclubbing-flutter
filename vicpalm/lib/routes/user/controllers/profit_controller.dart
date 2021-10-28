@@ -120,7 +120,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
   /// 结算提现列表
   Future<UnExamineInfo> getSettlementByPage(
       {required int pageIndex, required String type}) async {
-    return getSettlementList(
+    return await getSettlementList(
       index: 1,
       limit: 20,
       mode: type == "merchant" ? type : 'order',
@@ -208,9 +208,6 @@ class ProfitController extends GetxController with UserService, ProfitService {
 
   /// 获取用户当前身份认证状态
   Future<void> getUserIDState() async {
-    // final _result = await HttpControl.getInstance().get<PersonalCert>(
-    //     "/remote/personal/cert/find",
-    //     data: {"type": "idCard"});
     PersonalCert? _result = await getUserCert();
     _result ??= PersonalCert();
     userIdState(_result);

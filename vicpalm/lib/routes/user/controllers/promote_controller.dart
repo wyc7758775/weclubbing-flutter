@@ -75,10 +75,10 @@ class PromoteController extends GetxController with PromoteService {
   /// 收益提现请求数据
   Future<void> incomeRequest({bool? loading}) async {
     /// 获取用户金额
-    getSettlementSums(loading: loading);
+    await getSettlementSums(loading: loading);
 
     /// 获取认证数据
-    getCertification(loading: loading);
+    await getCertification(loading: loading);
   }
 
   /// 推广管理请求数据
@@ -273,8 +273,7 @@ class PromoteController extends GetxController with PromoteService {
 
   /// 获取对公银行卡
   Future<void> getMerchantBankCards() async {
-    final result =
-        await getMerchantBankCard(loading: merchantBankCard.id == null);
+    final result = await getMerchantBankCard();
 
     if (result != null) {
       _merchantBankCard(result);
