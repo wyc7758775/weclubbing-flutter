@@ -1,3 +1,5 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -9,14 +11,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/repositories/profit_repository.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 ///收益相关服务
 mixin ProfitService {
-  /// 收益接口实例
-  final _profitRepository = ProfitRepository();
-
   /// 用户控制器
   final _userController = UserController();
 
@@ -26,47 +24,52 @@ mixin ProfitService {
   /// 获取用户银行卡列表
   Future<List<BankcardEntity>> getBankcardList() async {
     List<BankcardEntity> _bankcardEntity = <BankcardEntity>[];
-    // try {
-    //   final _result = await _profitRepository.getBankcardList();
-    //   if (_result.result && _result.data != null) {
-    //     _bankcardEntity = _result.data!;
-    //   }
-    // } catch (e) {
-    //   Logger().debug(e);
-    // }
-
-    final result =
-        await HttpControl().get<List<BankcardEntity>>(ApiProfit.bankCardList);
-    if (result != null) {
-      _bankcardEntity = result;
+    try {
+      final result = await ApiClient()
+          .getResult<List<BankcardEntity>>(path: ApiProfit.bankCardList);
+      if (result.data != null) {
+        _bankcardEntity = result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
     }
+
     return _bankcardEntity;
   }
 
   /// 用户是否有支付密码
   Future<bool> personalHavePin() async {
-    /*
     var tag = false;
     try {
-      final _result = await _profitRepository.personalHavePin();
-      if (_result.result && _result.data != null) {
-        tag = _result.data!;
+      final result =
+          await ApiClient().postResult<bool>(path: ApiProfit.havePin);
+      if (result.data != null) {
+        tag = result.data!;
       }
     } catch (e) {
       Logger().debug(e);
     }
     return tag;
 
-     */
     final result = await HttpControl().post<bool>(ApiProfit.havePin);
     return result ?? false;
   }
 
   /// 验证用户支付密码
   Future<bool> personalCheckPin(String pin) async {
-    final result =
-        await HttpControl().post<bool>(ApiProfit.checkPin, data: {"pin": pin});
-    return result ?? false;
+    bool tag = false;
+
+    try {
+      final result = await ApiClient().postResult<bool>(
+          path: ApiProfit.checkPin, query: <String, String>{"pin": pin});
+      if (result.data != null) {
+        tag = result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return tag;
   }
 
   /// 添加银行卡
@@ -123,67 +126,55 @@ mixin ProfitService {
       data["id"] = id;
     }
 
-    final result = await HttpControl().post<ResultInfo>(
-      ApiProfit.bankCardAdd,
-      data: data,
-    );
+    bool tag = false;
 
-    return result?.result ?? false;
-  }
-
-  /// 解除绑定
-  /*
-  Future<ApiClientResult<bool>> delBandCard(String id) async {
-    var tag = const ApiClientResult<bool>();
     try {
-      final _result = await _profitRepository.delBankCard(id: id);
-      tag = _result;
+      final result = await ApiClient().postResult<bool>(
+        path: ApiProfit.bankCardAdd,
+        query: data,
+      );
+      if (result.data != null) {
+        tag = result.data!;
+      }
     } catch (e) {
       Logger().debug(e);
     }
     return tag;
   }
 
-   */
+  /// 解除绑定
   Future<bool> delBandCard(String id) async {
-    final result = await HttpControl()
-        .post<ResultInfo>(ApiProfit.bankCardDel, data: {"id": id});
-    return result?.result ?? false;
+    var tag = false;
+    try {
+      final result = await ApiClient().postResult<bool>(
+          path: ApiProfit.bankCardDel, query: <String, String>{"id": id});
+      if (result.data != null) {
+        tag = result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return tag;
   }
 
   /// 获取未审核金额
   Future<UnExamineInfo> getUnreviewedList(int index, int type) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
-    /*
     try {
-      final _result = await _profitRepository.getUnreviewedList(
-        index: index,
-        limit: 10,
-        pendingStatus: true,
-        mode: type == 0 ? 'order' : "merchant",
-      );
-      if (_result.result && _result.data != null) {
-        _responseEntity = _result.data!;
+      final result = await ApiClient().getResult<UnExamineInfo>(
+          path: ApiProfit.userSettlements,
+          query: <String, dynamic>{
+            "index": index,
+            "limit": 10,
+            "pendingStatus": true,
+            "mode": type == 0 ? 'order' : "merchant"
+          });
+
+      if (result.data != null) {
+        _responseEntity = result.data!;
       }
     } catch (e) {
-      Logger().debug(
-        'getUnreviewedList',
-        error: e,
-      );
-    }
-
-     */
-
-    final result = await HttpControl()
-        .get<UnExamineInfo>(ApiProfit.userSettlements, data: {
-      "index": index,
-      "limit": 10,
-      "pendingStatus": true,
-      "mode": type == 0 ? 'order' : "merchant"
-    });
-
-    if (result != null) {
-      _responseEntity = result;
+      Logger().debug(e);
     }
 
     return _responseEntity;
@@ -986,51 +977,39 @@ mixin ProfitService {
   }
 
   /// 扫描身份证  configure  0正面 1背面
-  /*
-  Future<ApiClientResult<IdCardInfo>> scanIdCard(
-      {required String url, int? configure = 0}) async {
-    ApiClientResult<IdCardInfo> idCardInfo =
-        const ApiClientResult<IdCardInfo>();
-    try {
-      final _result = await _profitRepository.scanIdCard(
-          imageUrl: url, configure: configure == 0 ? "face" : "back");
-      if (_result.result && _result.data != null) {
-        idCardInfo = _result;
-      }
-    } catch (e) {
-      Logger().debug('scanIdCard', error: e);
-    }
-    return idCardInfo;
-  }
-
-   */
-
-  /// 扫描身份证  configure  0正面 1背面
   Future<IdCardInfo> scanIdCard(
       {required String url, int? configure = 0}) async {
-    final result = await HttpControl().post<IdCardInfo>(ApiProfit.scanIdCard,
-        data: {"imageUrl": url, "configure": configure == 0 ? "face" : "back"});
+    try {
+      final result = await ApiClient().postResult<IdCardInfo>(
+          path: ApiProfit.scanIdCard,
+          query: <String, String>{
+            "imageUrl": url,
+            "configure": configure == 0 ? "face" : "back"
+          });
 
-    return result ?? IdCardInfo();
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return IdCardInfo();
   }
 
   /// 扫描银行卡
   Future<Map<dynamic, dynamic>> scanBankcard({required String url}) async {
-    /*
     try {
-      final _result = await _profitRepository.scanBankcard(imageUrl: url);
-      if (_result.result && _result.data != null) {
-        return _result.data!;
+      final result = await ApiClient().postResult<Map>(
+          path: ApiProfit.scanBankcard,
+          query: <String, String>{"imageUrl": url});
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
       Logger().debug('scanBankcard', error: e);
     }
     return <dynamic, dynamic>{};
-
-     */
-
-    final result = await HttpControl()
-        .post<Map>(ApiProfit.scanBankcard, data: {"imageUrl": url});
-    return result ?? <dynamic, dynamic>{};
   }
 }
